@@ -3,6 +3,7 @@
     "kind": "positive",
     "id": "bill-of-rights",
     "title": "Bill of Rights",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Federal Hall, New York City (where Congress proposed it)",
@@ -92,6 +93,7 @@
     "kind": "positive",
     "id": "reconstruction-amendments",
     "title": "13th, 14th and 15th Amendments",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -213,6 +215,7 @@
     "kind": "positive",
     "id": "nineteenth-amendment",
     "title": "19th Amendment: women's right to vote",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Tennessee State Capitol, Nashville (the 36th and deciding state)",
@@ -302,6 +305,7 @@
     "kind": "positive",
     "id": "civil-rights-act-1964",
     "title": "Civil Rights Act of 1964",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -391,6 +395,7 @@
     "kind": "positive",
     "id": "voting-rights-act-1965",
     "title": "Voting Rights Act of 1965",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Edmund Pettus Bridge, Selma, Alabama",
@@ -514,6 +519,7 @@
     "kind": "positive",
     "id": "fair-housing-act-1968",
     "title": "Fair Housing Act of 1968",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -613,6 +619,7 @@
     "kind": "positive",
     "id": "freedom-of-information-act",
     "title": "Freedom of Information Act",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "LBJ Ranch, Stonewall, Texas (where it was signed)",
@@ -702,6 +709,7 @@
     "kind": "positive",
     "id": "americans-with-disabilities-act",
     "title": "Americans with Disabilities Act",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -791,6 +799,7 @@
     "kind": "positive",
     "id": "homestead-act",
     "title": "Homestead Act",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Homestead National Historical Park, Beatrice, Nebraska",
@@ -891,6 +900,7 @@
     "kind": "positive",
     "id": "morrill-land-grant-act",
     "title": "Morrill Land-Grant College Act",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -977,6 +987,7 @@
     "kind": "positive",
     "id": "pure-food-and-drug-act",
     "title": "Pure Food and Drug Act",
+    "collection": "science",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -1059,6 +1070,7 @@
     "kind": "positive",
     "id": "social-security-act",
     "title": "Social Security Act",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Social Security Administration headquarters, Woodlawn, Maryland",
@@ -1168,6 +1180,7 @@
     "kind": "positive",
     "id": "fair-labor-standards-act",
     "title": "Fair Labor Standards Act",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -1257,6 +1270,7 @@
     "kind": "positive",
     "id": "gi-bill",
     "title": "GI Bill",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -1359,6 +1373,7 @@
     "kind": "positive",
     "id": "medicare-and-medicaid",
     "title": "Medicare and Medicaid",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Harry S. Truman Library, Independence, Missouri (where it was signed)",
@@ -1448,6 +1463,7 @@
     "kind": "positive",
     "id": "nuremberg-trials",
     "title": "Nuremberg trials",
+    "collection": "justice",
     "status": "published",
     "location": {
       "name": "Palace of Justice, Nuremberg",
@@ -1549,6 +1565,7 @@
     "kind": "positive",
     "id": "universal-declaration-of-human-rights",
     "title": "Universal Declaration of Human Rights",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Palais de Chaillot, Paris (where it was adopted)",
@@ -1658,6 +1675,7 @@
     "kind": "positive",
     "id": "marshall-plan",
     "title": "Marshall Plan",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Hôtel de Talleyrand, Paris (Marshall Plan European headquarters)",
@@ -1767,6 +1785,7 @@
     "kind": "positive",
     "id": "berlin-airlift",
     "title": "Berlin Airlift",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Tempelhof Airport, Berlin",
@@ -1853,6 +1872,7 @@
     "kind": "positive",
     "id": "food-for-peace",
     "title": "Food for Peace",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -1945,6 +1965,7 @@
     "kind": "positive",
     "id": "peace-corps",
     "title": "Peace Corps",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -2041,6 +2062,10 @@
     "kind": "positive",
     "id": "smallpox-eradication",
     "title": "Smallpox eradication",
+    "collection": "relief",
+    "also_in": [
+      "science"
+    ],
     "status": "review",
     "location": {
       "name": "Merca, Somalia (last natural case, 1977)",
@@ -2125,6 +2150,7 @@
     "kind": "positive",
     "id": "pepfar",
     "title": "PEPFAR: the President's Emergency Plan for AIDS Relief",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Kampala, Uganda (marker for sub-Saharan Africa)",
@@ -2247,6 +2273,7 @@
     "kind": "positive",
     "id": "yellowstone-national-park",
     "title": "Yellowstone, the first national park",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Yellowstone National Park, Wyoming",
@@ -2346,6 +2373,7 @@
     "kind": "positive",
     "id": "clean-air-act",
     "title": "Clean Air Act",
+    "collection": "science",
     "status": "published",
     "location": {
       "name": "Los Angeles, California (marker for smog-era cities)",
@@ -2445,6 +2473,7 @@
     "kind": "positive",
     "id": "clean-water-act",
     "title": "Clean Water Act",
+    "collection": "science",
     "status": "published",
     "location": {
       "name": "Cuyahoga River, Cleveland, Ohio (burned in 1969)",
@@ -2537,6 +2566,7 @@
     "kind": "positive",
     "id": "endangered-species-act",
     "title": "Endangered Species Act",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -2626,6 +2656,7 @@
     "kind": "positive",
     "id": "montreal-protocol",
     "title": "Montreal Protocol: saving the ozone layer",
+    "collection": "science",
     "status": "review",
     "location": {
       "name": "Montreal, Canada (where it was signed)",
@@ -2720,6 +2751,7 @@
     "kind": "positive",
     "id": "civil-liberties-act-1988",
     "title": "Civil Liberties Act of 1988: apology to Japanese Americans",
+    "collection": "healing",
     "status": "review",
     "location": {
       "name": "Manzanar National Historic Site, California",
@@ -2837,6 +2869,10 @@
     "kind": "positive",
     "id": "tuskegee-settlement-and-apology",
     "title": "Tuskegee: settlement and presidential apology",
+    "collection": "healing",
+    "also_in": [
+      "science"
+    ],
     "status": "published",
     "location": {
       "name": "Tuskegee, Alabama",
@@ -2928,6 +2964,7 @@
     "kind": "positive",
     "id": "radiation-exposure-compensation-act",
     "title": "Radiation Exposure Compensation Act",
+    "collection": "healing",
     "status": "published",
     "location": {
       "name": "St. George, Utah (downwind of the Nevada Test Site)",
@@ -3010,6 +3047,10 @@
     "kind": "positive",
     "id": "nagpra",
     "title": "Native American Graves Protection and Repatriation Act",
+    "collection": "healing",
+    "also_in": [
+      "memory"
+    ],
     "status": "review",
     "location": {
       "name": "Washington, D.C.",
@@ -3084,6 +3125,7 @@
     "kind": "positive",
     "id": "hawaii-apology-resolution",
     "title": "Apology Resolution to Native Hawaiians",
+    "collection": "healing",
     "status": "review",
     "location": {
       "name": "ʻIolani Palace, Honolulu",
@@ -3184,6 +3226,7 @@
     "kind": "positive",
     "id": "northwest-ordinance",
     "title": "Northwest Ordinance",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Marietta, Ohio (first settlement under the ordinance)",
@@ -3282,6 +3325,7 @@
     "kind": "positive",
     "id": "slave-trade-ban-1807",
     "title": "Act Prohibiting Importation of Slaves",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -3367,6 +3411,7 @@
     "kind": "positive",
     "id": "emancipation-proclamation",
     "title": "Emancipation Proclamation",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -3468,6 +3513,7 @@
     "kind": "positive",
     "id": "freedmens-bureau",
     "title": "Freedmen's Bureau",
+    "collection": "relief",
     "status": "published",
     "location": {
       "name": "Howard University, Washington, D.C. (named for Bureau head Oliver O. Howard)",
@@ -3552,6 +3598,7 @@
     "kind": "positive",
     "id": "pendleton-act",
     "title": "Pendleton Civil Service Act",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -3624,6 +3671,7 @@
     "kind": "positive",
     "id": "seventeenth-amendment",
     "title": "17th Amendment: voters elect senators",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -3706,6 +3754,7 @@
     "kind": "positive",
     "id": "indian-citizenship-act",
     "title": "Indian Citizenship Act",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -3788,6 +3837,7 @@
     "kind": "positive",
     "id": "fdic-deposit-insurance",
     "title": "FDIC deposit insurance",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -3860,6 +3910,7 @@
     "kind": "positive",
     "id": "national-labor-relations-act",
     "title": "National Labor Relations Act (Wagner Act)",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -3951,6 +4002,7 @@
     "kind": "positive",
     "id": "executive-order-8802",
     "title": "Executive Order 8802: fair jobs in defense work",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -4037,6 +4089,7 @@
     "kind": "positive",
     "id": "liberation-of-nazi-camps",
     "title": "U.S. forces liberate Nazi camps",
+    "collection": "relief",
     "status": "review",
     "location": {
       "name": "Buchenwald concentration camp, near Weimar",
@@ -4113,6 +4166,7 @@
     "kind": "positive",
     "id": "united-nations-charter",
     "title": "Founding of the United Nations",
+    "collection": "peace",
     "status": "published",
     "location": {
       "name": "War Memorial Opera House, San Francisco",
@@ -4195,6 +4249,7 @@
     "kind": "positive",
     "id": "executive-order-9981",
     "title": "Executive Order 9981: desegregating the military",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -4274,6 +4329,7 @@
     "kind": "positive",
     "id": "brown-v-board-and-little-rock",
     "title": "Brown v. Board of Education and Little Rock",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Little Rock Central High School, Arkansas",
@@ -4373,6 +4429,7 @@
     "kind": "positive",
     "id": "limited-test-ban-treaty",
     "title": "Limited Nuclear Test Ban Treaty",
+    "collection": "peace",
     "status": "published",
     "location": {
       "name": "Moscow (where it was signed)",
@@ -4457,6 +4514,7 @@
     "kind": "positive",
     "id": "twenty-fourth-amendment",
     "title": "24th Amendment: end of the poll tax",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -4536,6 +4594,7 @@
     "kind": "positive",
     "id": "head-start",
     "title": "Head Start",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -4612,6 +4671,7 @@
     "kind": "positive",
     "id": "loving-v-virginia",
     "title": "Loving v. Virginia",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "Caroline County Courthouse, Bowling Green, Virginia",
@@ -4691,6 +4751,7 @@
     "kind": "positive",
     "id": "twenty-sixth-amendment",
     "title": "26th Amendment: voting at 18",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "U.S. Capitol, Washington, D.C.",
@@ -4770,6 +4831,7 @@
     "kind": "positive",
     "id": "title-ix",
     "title": "Title IX",
+    "collection": "rights",
     "status": "published",
     "location": {
       "name": "The White House, Washington, D.C.",
@@ -4849,6 +4911,7 @@
     "kind": "positive",
     "id": "lead-gasoline-phaseout",
     "title": "Getting lead out of gasoline",
+    "collection": "science",
     "status": "published",
     "location": {
       "name": "Washington, D.C.",
@@ -4931,6 +4994,7 @@
     "kind": "positive",
     "id": "nunn-lugar-threat-reduction",
     "title": "Nunn-Lugar: dismantling Soviet nuclear weapons",
+    "collection": "peace",
     "status": "published",
     "location": {
       "name": "Kyiv, Ukraine (marker for former Soviet states)",
@@ -5003,6 +5067,7 @@
     "kind": "positive",
     "id": "gps-opened-to-civilians",
     "title": "GPS made free and accurate for everyone",
+    "collection": "public",
     "status": "published",
     "location": {
       "name": "Schriever Space Force Base, Colorado (GPS master control station)",
@@ -5085,6 +5150,7 @@
     "kind": "positive",
     "id": "chemical-weapons-destroyed",
     "title": "U.S. destroys its chemical weapons stockpile",
+    "collection": "peace",
     "status": "published",
     "location": {
       "name": "Blue Grass Army Depot, Richmond, Kentucky",
@@ -5189,6 +5255,7 @@
     ],
     "id": "argo-canadian-six",
     "title": "Rescue of the \"Canadian Six\" from Tehran",
+    "collection": "relief",
     "location": {
       "name": "Tehran, Iran",
       "country": "Iran",
@@ -5272,6 +5339,7 @@
     ],
     "id": "cuban-missile-crisis-intelligence",
     "title": "Intelligence that exposed Soviet missiles in Cuba",
+    "collection": "peace",
     "location": {
       "name": "Cuba (marker at San Cristóbal missile site)",
       "country": "Cuba",
@@ -5363,6 +5431,7 @@
     ],
     "id": "aq-khan-network-disrupted",
     "title": "Dismantling the A.Q. Khan nuclear smuggling network",
+    "collection": "peace",
     "location": {
       "name": "Washington, D.C. (network based in Pakistan)",
       "country": "Pakistan",
@@ -5444,6 +5513,7 @@
     ],
     "id": "medea-corona-declassification",
     "title": "Spy satellite images opened for science",
+    "collection": "public",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -5525,6 +5595,7 @@
     ],
     "id": "thalidomide-kelsey",
     "title": "FDA reviewer keeps thalidomide off the US market",
+    "collection": "science",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -5596,6 +5667,7 @@
     ],
     "id": "human-genome-project",
     "title": "Human Genome Project",
+    "collection": "public",
     "location": {
       "name": "Bethesda, Maryland",
       "country": "United States",
@@ -5676,6 +5748,7 @@
     ],
     "id": "apollo-11",
     "title": "Apollo 11 Moon landing",
+    "collection": "public",
     "location": {
       "name": "Sea of Tranquility, the Moon (marker at Kennedy Space Center)",
       "country": "United States",
@@ -5744,6 +5817,7 @@
     ],
     "id": "hubble-space-telescope",
     "title": "Hubble Space Telescope",
+    "collection": "public",
     "location": {
       "name": "Low Earth orbit (marker at Goddard Space Flight Center)",
       "country": "United States",
@@ -5815,6 +5889,7 @@
     ],
     "id": "landsat",
     "title": "Landsat Earth observation",
+    "collection": "public",
     "location": {
       "name": "Sioux Falls, South Dakota (USGS EROS Center)",
       "country": "United States",
@@ -5883,6 +5958,7 @@
     ],
     "id": "arpanet",
     "title": "ARPANET, forerunner of the internet",
+    "collection": "public",
     "location": {
       "name": "UCLA, Los Angeles",
       "country": "United States",
@@ -5951,6 +6027,7 @@
     ],
     "id": "hurricane-warning-system",
     "title": "National hurricane warning system",
+    "collection": "public",
     "location": {
       "name": "National Hurricane Center, Miami, Florida",
       "country": "United States",
@@ -6025,6 +6102,7 @@
     ],
     "id": "mississippi-burning-investigation",
     "title": "FBI investigation of the 1964 Mississippi civil rights murders (MIBURN)",
+    "collection": "justice",
     "location": {
       "name": "Philadelphia, Mississippi",
       "country": "United States",
@@ -6099,6 +6177,7 @@
     ],
     "id": "osi-nazi-prosecutions",
     "title": "Justice Department hunt for Nazi war criminals in the US",
+    "collection": "justice",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -6179,6 +6258,7 @@
     ],
     "id": "polio-vaccine-1955",
     "title": "Federal polio vaccine campaign",
+    "collection": "public",
     "location": {
       "name": "Ann Arbor, Michigan (field trial results announced)",
       "country": "United States",
@@ -6260,6 +6340,7 @@
     ],
     "id": "coast-guard-katrina-rescues",
     "title": "Coast Guard rescues after Hurricane Katrina",
+    "collection": "relief",
     "location": {
       "name": "New Orleans, Louisiana",
       "country": "United States",
@@ -6333,6 +6414,7 @@
     ],
     "id": "church-committee-and-fisa",
     "title": "Church Committee and the Foreign Intelligence Surveillance Act",
+    "collection": "justice",
     "location": {
       "name": "US Capitol, Washington, D.C.",
       "country": "United States",
@@ -6420,6 +6502,7 @@
     ],
     "id": "senate-torture-report-2014",
     "title": "Senate report on CIA torture",
+    "collection": "justice",
     "location": {
       "name": "US Capitol, Washington, D.C.",
       "country": "United States",
@@ -6506,6 +6589,7 @@
     ],
     "id": "new-york-times-v-united-states",
     "title": "Pentagon Papers case: New York Times Co. v. United States",
+    "collection": "justice",
     "location": {
       "name": "Supreme Court, Washington, D.C.",
       "country": "United States",
@@ -6589,6 +6673,10 @@
     ],
     "id": "media-pennsylvania-fbi-burglary",
     "title": "Media, Pennsylvania FBI office break-in exposes COINTELPRO (citizen action)",
+    "collection": "courage",
+    "also_in": [
+      "justice"
+    ],
     "location": {
       "name": "Media, Pennsylvania",
       "country": "United States",
@@ -6676,6 +6764,7 @@
     ],
     "id": "tokyo-war-crimes-tribunal",
     "title": "Tokyo War Crimes Tribunal",
+    "collection": "justice",
     "location": {
       "name": "Ichigaya, Tokyo, Japan",
       "country": "Japan",
@@ -6774,6 +6863,7 @@
     ],
     "id": "icty",
     "title": "International Criminal Tribunal for the former Yugoslavia",
+    "collection": "justice",
     "location": {
       "name": "The Hague, Netherlands",
       "country": "Netherlands",
@@ -6879,6 +6969,7 @@
     ],
     "id": "ictr",
     "title": "International Criminal Tribunal for Rwanda",
+    "collection": "justice",
     "location": {
       "name": "Arusha, Tanzania",
       "country": "Tanzania",
@@ -6963,6 +7054,10 @@
     ],
     "id": "south-africa-trc",
     "title": "South Africa's Truth and Reconciliation Commission",
+    "collection": "justice",
+    "also_in": [
+      "healing"
+    ],
     "location": {
       "name": "Cape Town, South Africa",
       "country": "South Africa",
@@ -7034,6 +7129,7 @@
     ],
     "id": "conadep-and-trial-of-the-juntas",
     "title": "Argentina's CONADEP and the Trial of the Juntas",
+    "collection": "justice",
     "location": {
       "name": "Buenos Aires, Argentina",
       "country": "Argentina",
@@ -7119,6 +7215,10 @@
     ],
     "id": "brazil-truth-commission",
     "title": "Brazil's National Truth Commission",
+    "collection": "justice",
+    "also_in": [
+      "memory"
+    ],
     "location": {
       "name": "Brasília, Brazil",
       "country": "Brazil",
@@ -7202,6 +7302,10 @@
     ],
     "id": "guatemala-truth-commission",
     "title": "Guatemala's Historical Clarification Commission",
+    "collection": "justice",
+    "also_in": [
+      "memory"
+    ],
     "location": {
       "name": "Guatemala City, Guatemala",
       "country": "Guatemala",
@@ -7286,6 +7390,10 @@
     ],
     "id": "tulsa-race-massacre-commission",
     "title": "Oklahoma Commission on the Tulsa Race Riot of 1921",
+    "collection": "justice",
+    "also_in": [
+      "memory"
+    ],
     "location": {
       "name": "Tulsa, Oklahoma",
       "country": "United States",
@@ -7360,6 +7468,7 @@
     ],
     "id": "emmett-till-cold-case-act",
     "title": "Emmett Till Unsolved Civil Rights Crime Act",
+    "collection": "justice",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -7443,6 +7552,7 @@
     ],
     "id": "inspector-general-and-whistleblower-acts",
     "title": "Inspector General Act and Whistleblower Protection Act",
+    "collection": "justice",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -7531,6 +7641,7 @@
     ],
     "id": "indian-claims-commission-and-cobell",
     "title": "Indian Claims Commission and the Cobell settlement",
+    "collection": "healing",
     "location": {
       "name": "Washington, D.C.",
       "country": "United States",
@@ -7606,6 +7717,7 @@
     ],
     "id": "australia-national-apology-2008",
     "title": "Australia's National Apology to the Stolen Generations",
+    "collection": "healing",
     "location": {
       "name": "Parliament House, Canberra, Australia",
       "country": "Australia",
@@ -7669,5 +7781,2673 @@
       "stolen-generations"
     ],
     "verified_on": "2026-12-18"
+  },
+  {
+    "kind": "positive",
+    "id": "white-rose",
+    "title": "The White Rose",
+    "status": "review",
+    "collection": "courage",
+    "location": {
+      "name": "Ludwig Maximilian University, Munich",
+      "country": "Germany",
+      "lat": 48.1507,
+      "lng": 11.5805,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1942-06-27",
+      "end": "1943-10-12",
+      "display": "June 1942 to October 1943"
+    },
+    "responsible": [
+      {
+        "party": "White Rose",
+        "unit": "Hans and Sophie Scholl, Alexander Schmorell, Christoph Probst, Willi Graf and Professor Kurt Huber"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A small group of students and one professor in Munich wrote and secretly spread leaflets against the Nazi government. Four leaflets went out between June 27 and July 12, 1942, a fifth in January 1943 and a sixth in February [s1]. The fifth, printed in 6,000 to 9,000 copies, called on the public to resist [s1]. On February 18, 1943 Hans and Sophie Scholl were seen leaving copies on the university campus and were arrested. They and Christoph Probst were convicted and executed on February 22 [s1] [s2].",
+      "who_was_affected": "The members themselves. Kurt Huber and Alexander Schmorell were executed on July 13, 1943, and Willi Graf on October 12 [s1].",
+      "what_the_records_show": "The university's history gives the dates and print runs of the leaflets [s1]. The U.S. Holocaust Memorial Museum describes leaflets that “denounced the regime” [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "1942/43: The White Rose Resistance Group",
+        "publisher": "Ludwig Maximilian University of Munich",
+        "url": "https://www.lmu.de/en/about-lmu/lmu-at-a-glance/history/contexts/1942-43-the-white-rose-resistance-group/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "White Rose",
+        "publisher": "U.S. Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/narrative/10213/en",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The leaflets or the court record would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "warsaw-ghetto-uprising",
+    "title": "Warsaw Ghetto Uprising",
+    "status": "review",
+    "collection": "courage",
+    "location": {
+      "name": "Warsaw Ghetto",
+      "country": "Poland",
+      "lat": 52.2494,
+      "lng": 20.9936,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1943-04-19",
+      "end": "1943-05-16",
+      "display": "April 19 to May 16, 1943"
+    },
+    "responsible": [
+      {
+        "party": "Jewish residents of the Warsaw Ghetto",
+        "unit": "Jewish Combat Organization (ŻOB), led by Mordecai Anielewicz, and Jewish Military Union (ŻZW)"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On April 19, 1943, the eve of Passover, German forces entered the Warsaw Ghetto to deport the Jews who were left. About 700 young Jewish fighters fought back [s1]. They faced about 2,000 soldiers and police with artillery and tanks, and held out for 27 days [s1]. It was the largest Jewish uprising of World War II and the first city uprising in German-occupied Europe [s1].",
+      "who_was_affected": "At least 7,000 Jews died fighting or in hiding. About 7,000 more were sent to the Treblinka killing center and murdered. About 42,000 were sent to forced-labor camps, and most of them were murdered in November 1943 [s1].",
+      "what_the_records_show": "The German commander, Jürgen Stroop, reported on May 16 that the former Jewish quarter was “no more.” The Great Synagogue was destroyed that day [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Warsaw Ghetto Uprising",
+        "publisher": "U.S. Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/warsaw-ghetto-uprising",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The Stroop Report would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "mothers-of-the-plaza-de-mayo",
+    "title": "Mothers of the Plaza de Mayo",
+    "status": "published",
+    "collection": "courage",
+    "location": {
+      "name": "Plaza de Mayo, Buenos Aires",
+      "country": "Argentina",
+      "lat": -34.6084,
+      "lng": -58.3722,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1977-04-30",
+      "end": "",
+      "display": "Since April 30, 1977"
+    },
+    "responsible": [
+      {
+        "party": "Mothers of the Plaza de Mayo",
+        "unit": "Founders including Azucena Villaflor, Esther Ballestrino and María Ponce de Bianco"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On April 30, 1977, mothers whose children had been taken by Argentina's military government met in the square in front of the presidential palace to ask where they were. Meetings were banned and they were told they could not stand there, so they walked in circles [s1]. They wore white headscarves made from their children's cloth diapers [s1].",
+      "who_was_affected": "The mothers and their missing children. Between December 8 and 10, 1977, Azucena Villaflor and about 11 other members and friends of the group were kidnapped by government forces [s2]. The remains of three founders were identified by DNA tests in 2005 [s3].",
+      "what_the_records_show": "U.S. embassy records, now public, tracked the December 1977 kidnappings and the Navy's part in them [s2]. The victims had been held at the Navy Mechanical School [s2]. The three founders were thrown into the sea from aircraft [s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "46 years of the Mothers of Plaza de Mayo",
+        "publisher": "Buenos Aires Herald",
+        "url": "https://buenosairesherald.com/human-rights/46-years-of-the-mothers-of-plaza-de-mayo",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Dirty War in Argentina: declassified U.S. documents on the December 1977 abductions",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB77/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Identificaron los restos de tres Madres de Plaza de Mayo",
+        "publisher": "Página 12",
+        "url": "https://www.pagina12.com.ar/diario/elpais/1-53475-2005-07-09.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "argentina-dirty-war"
+    ],
+    "related": [
+      "conadep-and-trial-of-the-juntas"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "leipzig-october-9-1989",
+    "title": "Leipzig's Monday demonstration of October 9, 1989",
+    "status": "published",
+    "collection": "courage",
+    "location": {
+      "name": "St. Nicholas Church, Leipzig",
+      "country": "Germany",
+      "lat": 51.3404,
+      "lng": 12.3786,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1989-10-09",
+      "end": "1989-10-09",
+      "display": "October 9, 1989"
+    },
+    "responsible": [
+      {
+        "party": "People of Leipzig, East Germany",
+        "unit": "About 70,000 demonstrators; six local figures, including the conductor Kurt Masur, who called for calm"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "About 70,000 people marched through Leipzig against East Germany's one-party government, although the demonstration was not permitted and a large armed force was waiting [s1] [s2]. A joint call for calm by local figures, including the conductor Kurt Masur, was read in four churches [s2]. The security forces did not attack, and the march stayed peaceful [s1] [s2].",
+      "who_was_affected": "The marchers, who did not know whether they would be shot at. One account calls them “fearful yet unyielding” [s2].",
+      "what_the_records_show": "The state security service's own report that evening put the crowd at about 70,000. Its records show that leaders in Leipzig feared losing control of so large a crowd and were waiting for orders from East Berlin [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Die Stasi im Jahr 1989: Oktober 1989 (Stasi records)",
+        "publisher": "German Federal Archives",
+        "url": "https://www.bundesarchiv.de/themen-entdecken/online-entdecken/storys/die-stasi-im-jahr-1989/oktober-1989/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Triumph of Nonviolence in Leipzig (October 9, 1989)",
+        "publisher": "German Historical Institute",
+        "url": "https://germanhistorydocs.org/en/a-new-germany-1990-2018/the-triumph-of-nonviolence-in-leipzig-october-9-1989",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "solidarity-poland"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "first-geneva-convention-1864",
+    "title": "The first Geneva Convention",
+    "status": "published",
+    "collection": "relief",
+    "location": {
+      "name": "Geneva",
+      "country": "Switzerland",
+      "lat": 46.2017,
+      "lng": 6.1466,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1864-08-22",
+      "end": "1864-08-22",
+      "display": "August 22, 1864"
+    },
+    "responsible": [
+      {
+        "party": "Governments of about a dozen countries",
+        "unit": "After a campaign by Henry Dunant and the founders of the Red Cross"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On August 22, 1864, delegates from about a dozen countries signed a treaty that required armies to care for wounded soldiers, whichever side they fought on [s1] [s2]. Henry Dunant, a Geneva businessman, had helped the wounded after the battle of Solferino in 1859 and wrote a book calling for such a treaty [s1] [s2].",
+      "who_was_affected": "Wounded soldiers and the people who care for them. By December 2025, 196 states had signed the Geneva Conventions that grew from this one [s1].",
+      "what_the_records_show": "The Swiss Federal Archives hold the convention, “for the Amelioration of the Condition of the Wounded in Armies in the Field” [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Geneva Conventions",
+        "publisher": "Swiss Federal Archives",
+        "url": "https://www.bar.admin.ch/en/geneva-conventions",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Founding and early years of the ICRC (1863–1914)",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://www.icrc.org/en/document/founding-and-early-years-icrc-1863-1914",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "kindertransport",
+    "title": "Kindertransport",
+    "status": "review",
+    "collection": "relief",
+    "location": {
+      "name": "Harwich, England",
+      "country": "United Kingdom",
+      "lat": 51.9446,
+      "lng": 1.2885,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1938-12-02",
+      "end": "1939-09-01",
+      "display": "December 1938 to September 1939"
+    },
+    "responsible": [
+      {
+        "party": "Refugee aid groups",
+        "unit": "Movement for the Care of Children from Germany, later the Refugee Children's Movement, with Jewish and non-Jewish groups; the British government waived visas"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "program"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Aid groups brought nearly 10,000 refugee children, most of them Jewish, from Nazi-ruled lands to Britain. The first group landed at Harwich on December 2, 1938 and the last on September 1, 1939 [s1]. Britain let in children under 17 without visas, and asked for a £50 guarantee for each child [s1].",
+      "who_was_affected": "The children, and the parents who sent them. Parents were not allowed to travel with them [s1].",
+      "what_the_records_show": "The U.S. Holocaust Memorial Museum's history gives the dates, the numbers and the rules for entry [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who was left out?",
+          "positions": [
+            {
+              "view": "Only children could come. Their parents had to stay behind, and from March 1939 a child needed a foster family with its own financial guarantee.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Kindertransport, 1938–40",
+        "publisher": "U.S. Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/kindertransport-1938-40",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [
+      "ms-st-louis-refugees"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The November 1938 debate in the British Parliament would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "danish-rescue-1943",
+    "title": "Rescue of the Danish Jews",
+    "status": "review",
+    "collection": "relief",
+    "also_in": [
+      "courage"
+    ],
+    "location": {
+      "name": "Øresund coast, Denmark",
+      "country": "Denmark",
+      "lat": 55.87,
+      "lng": 12.62,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1943-10-01",
+      "end": "1943-10-31",
+      "display": "October 1943"
+    },
+    "responsible": [
+      {
+        "party": "People of Denmark",
+        "unit": "Danish resistance, fishermen, police and other citizens; Sweden took the refugees in"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On September 28, 1943, the German diplomat Georg Ferdinand Duckwitz secretly warned the Danish resistance that Denmark's Jews were about to be deported [s1]. People hid them in homes, hospitals and churches. In little more than three weeks, fishermen and others carried about 7,200 Jews and 680 non-Jewish relatives across the water to neutral Sweden [s1].",
+      "who_was_affected": "The Jews of Denmark. The Germans still caught 470 people and sent them to the Theresienstadt ghetto. All but 51 of them survived [s1].",
+      "what_the_records_show": "The U.S. Holocaust Memorial Museum's history of the rescue gives these numbers [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Rescue in Denmark",
+        "publisher": "U.S. Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/rescue-in-denmark",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "refugee-convention-1951",
+    "title": "1951 Refugee Convention",
+    "status": "published",
+    "collection": "relief",
+    "also_in": [
+      "rights"
+    ],
+    "location": {
+      "name": "Geneva",
+      "country": "Switzerland",
+      "lat": 46.2266,
+      "lng": 6.1404,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1951-07-28",
+      "end": "1967-10-04",
+      "display": "Adopted July 1951; widened October 4, 1967"
+    },
+    "responsible": [
+      {
+        "party": "United Nations",
+        "unit": "Conference of governments in Geneva"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Governments meeting in Geneva in July 1951 agreed on who is a refugee and what a country owes them [s1]. Its core rule is that “a refugee should not be returned to a country where they face serious threats to their life or freedom” [s1]. At first it covered only people displaced by events before 1951. A second agreement in 1967 removed those limits [s1].",
+      "who_was_affected": "People forced to flee their countries. 149 states have joined the convention, the 1967 agreement or both [s1].",
+      "what_the_records_show": "The UN refugee agency publishes both texts and the list of states that have joined [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The 1951 Refugee Convention",
+        "publisher": "UNHCR, the UN Refugee Agency",
+        "url": "https://www.unhcr.org/about-unhcr/overview/1951-refugee-convention",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "british-slavery-abolition-act-1833",
+    "title": "Slavery Abolition Act",
+    "status": "published",
+    "collection": "rights",
+    "location": {
+      "name": "Houses of Parliament, London",
+      "country": "United Kingdom",
+      "lat": 51.4995,
+      "lng": -0.1248,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1833-08",
+      "end": "1838-08-01",
+      "display": "Passed August 1833; in force August 1, 1834; full freedom 1838"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "Parliament"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Parliament passed the act in August 1833 [s2]. From August 1, 1834 it declared slavery in most of the British colonies “utterly and for ever abolished” [s1]. People over six did not become free at once. They had to keep working without pay for their former owners as “apprentices” until 1838 [s2].",
+      "who_was_affected": "People enslaved in the British colonies. The act left out the lands of the East India Company, Ceylon and Saint Helena [s1].",
+      "what_the_records_show": "The act set aside twenty million pounds for the owners, for the loss of the people they had enslaved [s1]. The payments went to owners and not to those who had been enslaved, and the last of the cost was not cleared until 2015 [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who was paid?",
+          "positions": [
+            {
+              "view": "Slave owners were paid by the government. The people they had enslaved were not.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Slavery Abolition Act, 1833 (full text)",
+        "publisher": "Irish Statute Book",
+        "url": "https://www.irishstatutebook.ie/eli/1833/act/73/enacted/en/print",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The 1833 Abolition of Slavery Act and compensation claims",
+        "publisher": "The National Archives (UK)",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/georgians/1833-abolition-of-slavery-act-and-compensation-claims/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "atlantic-slave-trade-ouidah",
+      "baptist-war-jamaica"
+    ],
+    "related": [
+      "slave-trade-ban-1807"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "new-zealand-womens-vote-1893",
+    "title": "New Zealand women win the vote",
+    "status": "published",
+    "collection": "rights",
+    "location": {
+      "name": "Parliament, Wellington",
+      "country": "New Zealand",
+      "lat": -41.2784,
+      "lng": 174.7767,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1893-09-19",
+      "end": "1893-09-19",
+      "display": "September 19, 1893"
+    },
+    "responsible": [
+      {
+        "party": "New Zealand",
+        "unit": "Parliament, after a campaign led by Kate Sheppard and the Women's Christian Temperance movement"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On September 19, 1893, New Zealand became “the first self-governing country in the world in which women had the right to vote in parliamentary elections” [s1]. Campaigners had sent Parliament 13 petitions that year with the signatures of 31,872 women [s2]. Kate Sheppard pasted the sheets of the largest one end to end, and it was unrolled down the aisle of the chamber [s2].",
+      "who_was_affected": "Women in New Zealand. In the election less than two months later, 109,461 women enrolled to vote [s2]. Women voted in the Māori seats for the first time on December 20, 1893 [s1].",
+      "what_the_records_show": "Archives New Zealand holds the largest petition, with 25,519 signatures. The other twelve have not survived [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Women and the vote",
+        "publisher": "NZHistory, Ministry for Culture and Heritage",
+        "url": "https://nzhistory.govt.nz/politics/womens-suffrage",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Women's Suffrage Petition",
+        "publisher": "Archives New Zealand",
+        "url": "https://archives.govt.nz/discover-our-stories/womens-suffrage-petition",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "womens-suffrage-campaigns",
+      "nineteenth-amendment"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "genocide-convention-1948",
+    "title": "Genocide Convention",
+    "status": "published",
+    "collection": "rights",
+    "also_in": [
+      "justice"
+    ],
+    "location": {
+      "name": "Palais de Chaillot, Paris",
+      "country": "France",
+      "lat": 48.862,
+      "lng": 2.2885,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1948-12-09",
+      "end": "1951-01-12",
+      "display": "Adopted December 9, 1948; in force January 12, 1951"
+    },
+    "responsible": [
+      {
+        "party": "United Nations",
+        "unit": "General Assembly; Raphael Lemkin was one of three experts who helped prepare the first draft"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On December 9, 1948, the UN General Assembly voted without opposition to make genocide a crime under international law [s1]. Raphael Lemkin, who had created the word in a 1944 book, helped prepare the first draft [s1]. States that join must prevent genocide and pass laws to punish it [s1].",
+      "who_was_affected": "National, ethnic, racial and religious groups, which the convention protects [s1]. By April 2022, 153 states had joined [s2].",
+      "what_the_records_show": "The Nuremberg judgment of 1946 does not use the word genocide. The International Court of Justice gave its first final judgment under the convention in 2007, in Bosnia and Herzegovina v. Serbia and Montenegro [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Whom does it leave out?",
+          "positions": [
+            {
+              "view": "Political groups are not on the list of those protected, and cultural genocide was left out of the final text.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Convention on the Prevention and Punishment of the Crime of Genocide: introduction and procedural history",
+        "publisher": "UN Audiovisual Library of International Law",
+        "url": "https://legal.un.org/avl/HA/cppcg/cppcg.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Genocide Convention: fact sheet",
+        "publisher": "UN Office on Genocide Prevention",
+        "url": "https://static.un.org/en/genocideprevention/documents/Genocide_Convention_FactSheet_ENG_2023.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [
+      "universal-declaration-of-human-rights"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "india-untouchability-ban-1950",
+    "title": "India's constitution abolishes “untouchability”",
+    "status": "published",
+    "collection": "rights",
+    "location": {
+      "name": "New Delhi",
+      "country": "India",
+      "lat": 28.6172,
+      "lng": 77.2081,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1950-01-26",
+      "end": "1955-06-01",
+      "display": "1950 constitution; 1955 law to enforce it"
+    },
+    "responsible": [
+      {
+        "party": "India",
+        "unit": "Constituent Assembly; Parliament"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "India's 1950 constitution abolished “untouchability,” the practice of treating people at the bottom of the caste system as unclean [s2]. A law in force from June 1, 1955 made it a crime to use it to keep someone out of a place of worship, a shop, a hospital or a school, or to force them to scavenge or sweep [s1].",
+      "who_was_affected": "People treated as “untouchable,” many of whom call themselves Dalits.",
+      "what_the_records_show": "The 1955 law was passed to carry out Article 17 of the constitution [s1]. In 2007 Human Rights Watch reported that the practice went on. A survey of 565 villages in 11 states found it in almost 80 percent of them [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did the ban end the practice?",
+          "positions": [
+            {
+              "view": "No. More than 165 million people in India still faced discrimination based on caste, a 2007 report found.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Protection of Civil Rights Act, 1955",
+        "publisher": "National Commission for Scheduled Tribes, Government of India",
+        "url": "https://ncst.gov.in/page/protection-of-civil-rights-act-1955",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Hidden Apartheid: Caste Discrimination against India's “Untouchables”",
+        "publisher": "Human Rights Watch and NYU Center for Human Rights and Global Justice",
+        "url": "https://www.hrw.org/reports/2007/india0207/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "hissene-habre-trial",
+    "title": "Trial of Hissène Habré",
+    "status": "review",
+    "collection": "justice",
+    "location": {
+      "name": "Dakar",
+      "country": "Senegal",
+      "lat": 14.6928,
+      "lng": -17.4467,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2015-07-20",
+      "end": "2017-04-27",
+      "display": "July 2015 to April 2017"
+    },
+    "responsible": [
+      {
+        "party": "Senegal and the African Union",
+        "unit": "Extraordinary African Chambers in the Senegalese courts, after a long campaign by survivors"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On May 30, 2016, a special court in Senegal sentenced Hissène Habré, the former ruler of Chad, to life in prison for torture, war crimes and crimes against humanity, including rape [s1]. Human Rights Watch called it the first trial in the world in which the courts of one country prosecuted the former ruler of another for human rights crimes [s1]. His conviction was upheld in April 2017 [s2]. Survivors had campaigned for years to bring him to court [s1].",
+      "who_was_affected": "People held, tortured or killed under Habré. Ninety-three witnesses testified. Files of his political police name 12,321 victims and record 1,208 people killed or dead in detention [s1].",
+      "what_the_records_show": "The court awarded about €123 million to nearly 7,400 named victims and survivors [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the victims paid?",
+          "positions": [
+            {
+              "view": "Only in part. Chad paid out about €15 million in 2024, and by May 2026 the African Union's trust fund had not begun work.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Chad's Ex-Dictator Convicted of Atrocities",
+        "publisher": "Human Rights Watch",
+        "url": "https://hrw.org/news/2016/05/30/chads-ex-dictator-convicted-atrocities",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Chad: 10 Years On, Habré Conviction Inspires Global Justice",
+        "publisher": "Human Rights Watch and International Commission of Jurists",
+        "url": "https://www.hrw.org/news/2026/05/25/chad-10-years-on-habre-conviction-inspires-global-justice",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The court's judgment would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "khmer-rouge-tribunal",
+    "title": "Khmer Rouge tribunal",
+    "status": "review",
+    "collection": "justice",
+    "location": {
+      "name": "Phnom Penh",
+      "country": "Cambodia",
+      "lat": 11.543,
+      "lng": 104.808,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2006",
+      "end": "2022-09-22",
+      "display": "2006 to 2022"
+    },
+    "responsible": [
+      {
+        "party": "Cambodia and the United Nations",
+        "unit": "Extraordinary Chambers in the Courts of Cambodia"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "A court backed by the United Nations tried leaders of the Khmer Rouge. Over 16 years it convicted three men: Nuon Chea, Khieu Samphan and Kaing Guek Eav, known as Duch [s2]. On September 22, 2022 it upheld the conviction of Khieu Samphan, the last leader alive, for genocide and crimes against humanity [s1].",
+      "who_was_affected": "Survivors and the families of an estimated 1.7 million people who died from execution, torture, hunger and untreated disease [s1].",
+      "what_the_records_show": "The final ruling ended more than 13 years of hearings [s1]. Pol Pot, who led the Khmer Rouge, had died in 1998 and was never tried by this court [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was it worth the cost?",
+          "positions": [
+            {
+              "view": "The court spent $337 million and convicted three men. An observer said the effort may have been out of proportion to the goal.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Cambodia: appeal court upholds conviction of the last Khmer Rouge leader",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2022/09/1127521",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "After 16 years and 3 convictions, an international tribunal closes down in Cambodia",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2022/09/22/1124432798/cambodia-khmer-rouge-tribunal",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "cambodia-khmer-rouge"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The court's judgments would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "gacaca-courts",
+    "title": "Rwanda's gacaca courts",
+    "status": "published",
+    "collection": "justice",
+    "also_in": [
+      "healing"
+    ],
+    "location": {
+      "name": "Kigali",
+      "country": "Rwanda",
+      "lat": -1.9441,
+      "lng": 30.0619,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2005",
+      "end": "2012-05-04",
+      "display": "2005 to 2012"
+    },
+    "responsible": [
+      {
+        "party": "Rwanda",
+        "unit": "More than 12,000 community courts"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "investigation"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Rwanda had far more people accused of taking part in the 1994 genocide than its courts could try. By 1998, 130,000 suspects were held in prisons built for 12,000 [s2]. From 2005, more than 12,000 community courts heard over 1.2 million cases. They closed on May 4, 2012 [s1].",
+      "who_was_affected": "Survivors, the accused and their neighbors. Victims could learn how their relatives died, and those who took part could confess and ask forgiveness [s1].",
+      "what_the_records_show": "Human Rights Watch watched more than 2,000 days of hearings. It credits the courts with swift trials, a smaller prison population and finding victims' bodies [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the trials fair?",
+          "positions": [
+            {
+              "view": "Human Rights Watch found largely untrained judges, corruption, limits on the defense and pressure on witnesses.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Were all crimes heard?",
+          "positions": [
+            {
+              "view": "No. A 2004 change to the law took away the courts' power over crimes by soldiers of the Rwandan Patriotic Front, the force that won the war.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Background note: the justice and reconciliation process in Rwanda",
+        "publisher": "United Nations",
+        "url": "https://static.un.org/fr/preventgenocide/rwanda/assets/pdf/Backgrounder%20Justice%202014.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Rwanda: Mixed Legacy for Community-Based Genocide Courts",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2011/05/31/rwanda-mixed-legacy-community-based-genocide-courts",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "rwanda-genocide-tutsi"
+    ],
+    "related": [
+      "ictr"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "luxembourg-agreement-1952",
+    "title": "Luxembourg Agreement",
+    "status": "published",
+    "collection": "healing",
+    "location": {
+      "name": "Luxembourg City",
+      "country": "Luxembourg",
+      "lat": 49.6117,
+      "lng": 6.1319,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1952-09-10",
+      "end": "1953-03-22",
+      "display": "Signed September 10, 1952; approved March 1953"
+    },
+    "responsible": [
+      {
+        "party": "West Germany and Israel",
+        "unit": "Chancellor Konrad Adenauer and Foreign Minister Moshe Sharett; Nahum Goldmann for the Claims Conference"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "West Germany agreed to pay Israel 3 billion German marks toward the cost of taking in Jewish refugees, and 450 million more to the Conference on Jewish Material Claims against Germany [s1]. The West German parliament approved it on March 18, 1953 by 239 votes to 35, with 86 members not taking a side [s2].",
+      "who_was_affected": "Jewish survivors of Nazi persecution and the state of Israel.",
+      "what_the_records_show": "The official statement issued at the signing gives the sums and their purpose [s1]. The money was to be paid over 12 to 14 years [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Should Israel have taken the money?",
+          "positions": [
+            {
+              "view": "Menachem Begin and his party rejected any talks with Germany and called it “blood money.” Israel's parliament voted 61 to 50 to negotiate.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Communiqué regarding Restitution for Israel and the Jews (September 10, 1952)",
+        "publisher": "German Historical Institute",
+        "url": "https://germanhistorydocs.org/occupation-and-the-emergence-of-two-states-1945-1961/communique-regarding-restitution-for-israel-and-the-jews-september-10-1952",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "18 March 1953: Bundestag approves the agreement with Israel",
+        "publisher": "German Bundestag",
+        "url": "https://www.bundestag.de/dokumente/textarchiv/1953-03-18-wiedergutmachung-israel-937558",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "canada-residential-schools-apology-2008",
+    "title": "Canada apologizes for residential schools",
+    "status": "published",
+    "collection": "healing",
+    "location": {
+      "name": "House of Commons, Ottawa",
+      "country": "Canada",
+      "lat": 45.4247,
+      "lng": -75.7,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2008-06-11",
+      "end": "2008-06-11",
+      "display": "June 11, 2008"
+    },
+    "responsible": [
+      {
+        "party": "Canada",
+        "unit": "Prime Minister Stephen Harper, for the Government of Canada"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "event"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On June 11, 2008, Prime Minister Stephen Harper apologized for the residential schools, which had separated more than 150,000 Aboriginal children from their families and communities [s1]. The statement said a truth and reconciliation commission would teach Canadians about the schools [s1].",
+      "who_was_affected": "First Nations, Inuit and Métis children sent to 132 federally supported schools, and their families. About 80,000 former students were living at the time of the apology [s1].",
+      "what_the_records_show": "The full statement is on the government's website [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2008-06-11",
+          "speaker": "Prime Minister Stephen Harper",
+          "quote": "The Government of Canada sincerely apologizes and asks the forgiveness of the Aboriginal peoples",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Statement of apology to former students of Indian Residential Schools",
+        "publisher": "Government of Canada",
+        "url": "https://www.rcaanc-cirnac.gc.ca/eng/1100100015644/1571589171655",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "canada-residential-schools"
+    ],
+    "related": [
+      "australia-national-apology-2008"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "mau-mau-settlement-2013",
+    "title": "Britain's settlement with Mau Mau survivors",
+    "status": "published",
+    "collection": "healing",
+    "location": {
+      "name": "Nairobi",
+      "country": "Kenya",
+      "lat": -1.2921,
+      "lng": 36.8219,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2013-06-06",
+      "end": "2013-06-06",
+      "display": "June 6, 2013"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom",
+        "unit": "Foreign Secretary William Hague, after survivors took the government to court"
+      }
+    ],
+    "type": {
+      "primary": "redress-apology",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "event"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On June 6, 2013, the British government told Parliament that it recognized that Kenyans had been tortured under colonial rule, and that it would pay £19.9 million to settle the claims of 5,228 people [s1]. It also agreed to support a memorial in Nairobi to the victims of torture [s1].",
+      "who_was_affected": "Kenyans who were held and tortured during the emergency that Britain declared in 1952.",
+      "what_the_records_show": "The statement to Parliament records both the regret and the government's refusal to accept legal responsibility [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2013-06-06",
+          "speaker": "Foreign Secretary William Hague",
+          "quote": "The British Government recognises that Kenyans were subject to torture and other forms of ill treatment",
+          "source_id": "s1"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Did Britain accept legal responsibility?",
+          "positions": [
+            {
+              "view": "No. The government said it continued “to deny liability” for the actions of the colonial administration.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Statement to Parliament on settlement of Mau Mau claims",
+        "publisher": "UK Foreign & Commonwealth Office",
+        "url": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "mau-mau-emergency"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "nuremberg-code-1947",
+    "title": "Nuremberg Code",
+    "status": "review",
+    "collection": "science",
+    "also_in": [
+      "justice"
+    ],
+    "location": {
+      "name": "Palace of Justice, Nuremberg",
+      "country": "Germany",
+      "lat": 49.4544,
+      "lng": 11.0486,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1947-08-19",
+      "end": "1947-08-19",
+      "display": "August 19, 1947"
+    },
+    "responsible": [
+      {
+        "party": "United States military tribunal at Nuremberg",
+        "unit": "Judges in the Doctors Trial"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "An American military court tried 23 leading German physicians and administrators for experiments on prisoners and other crimes [s1]. Its verdict of August 19, 1947 set out ten points for research on people. The first begins: “The voluntary consent of the human subject is absolutely essential” [s1].",
+      "who_was_affected": "Everyone who takes part in medical research.",
+      "what_the_records_show": "The code grew out of six points in a memo of April 17, 1947, which the judges made into ten [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Was the code law?",
+          "positions": [
+            {
+              "view": "Its legal force was not well established, but it shaped later international statements on research ethics.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Nuremberg Code",
+        "publisher": "U.S. Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-code",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [
+      "nuremberg-trials",
+      "tuskegee-syphilis-study"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The published record of the trial would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "declaration-of-helsinki-1964",
+    "title": "Declaration of Helsinki",
+    "status": "published",
+    "collection": "science",
+    "location": {
+      "name": "Helsinki",
+      "country": "Finland",
+      "lat": 60.1699,
+      "lng": 24.9384,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1964-06",
+      "end": "2024-10",
+      "display": "Adopted June 1964; last revised October 2024"
+    },
+    "responsible": [
+      {
+        "party": "World Medical Association",
+        "unit": "18th General Assembly"
+      }
+    ],
+    "type": {
+      "primary": "rights-law",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In June 1964 the world's medical associations agreed on ethical rules for research on people [s1]. The declaration says the goals of research “can never take precedence over the rights and interests of individual research participants” [s1]. A 1975 revision brought in review by independent ethics committees [s2].",
+      "who_was_affected": "People who take part in medical research.",
+      "what_the_records_show": "The World Medical Association publishes the current text, last revised in October 2024 [s1]. It has been revised several times, including in 1975, 1983, 1989, 1996, 2000, 2008 and 2013 [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants",
+        "publisher": "World Medical Association",
+        "url": "https://www.wma.net/policies-post/wma-declaration-of-helsinki",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Background information on the Declaration of Helsinki",
+        "publisher": "World Medical Association",
+        "url": "https://wma.net/?p=23537",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "nuremberg-code-1947"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "biological-weapons-convention-1972",
+    "title": "Biological Weapons Convention",
+    "status": "published",
+    "collection": "science",
+    "also_in": [
+      "peace"
+    ],
+    "location": {
+      "name": "London, Moscow and Washington, D.C.",
+      "country": "United Kingdom",
+      "lat": 51.5034,
+      "lng": -0.1276,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1972-04-10",
+      "end": "1975-03-26",
+      "display": "Signed from April 10, 1972; in force March 26, 1975"
+    },
+    "responsible": [
+      {
+        "party": "Governments that joined the treaty",
+        "unit": "Led by the United Kingdom, the Soviet Union and the United States, which hold the original texts"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The convention bans countries from making, storing, passing on or using germs and toxins as weapons [s2]. It opened for signature on April 10, 1972 and took effect on March 26, 1975 [s1]. It was the first treaty of its kind to ban an entire category of weapons of mass destruction [s2].",
+      "who_was_affected": "Everyone who could be exposed to disease used as a weapon.",
+      "what_the_records_show": "The United Nations publishes the text and its history [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Who checks that countries obey it?",
+          "positions": [
+            {
+              "view": "No one. The convention has no system for verifying that its members comply.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Biological Weapons Convention: introduction and procedural history",
+        "publisher": "UN Audiovisual Library of International Law",
+        "url": "https://legal.un.org/avl/HA/cpdpsbbtwd/cpdpsbbtwd.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Biological Weapons",
+        "publisher": "UN Office for Disarmament Affairs",
+        "url": "https://disarmament.unoda.org/biological-weapons",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "unit-731"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "treaty-of-tlatelolco-1967",
+    "title": "Treaty of Tlatelolco",
+    "status": "published",
+    "collection": "peace",
+    "location": {
+      "name": "Tlatelolco, Mexico City",
+      "country": "Mexico",
+      "lat": 19.451,
+      "lng": -99.137,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1967-02-14",
+      "end": "1967-02-14",
+      "display": "February 14, 1967"
+    },
+    "responsible": [
+      {
+        "party": "Governments of Latin America and the Caribbean",
+        "unit": "Led by Mexico and the diplomat Alfonso García Robles"
+      }
+    ],
+    "type": {
+      "primary": "environment-health",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On February 14, 1967, countries of Latin America and the Caribbean began signing a treaty in Mexico City that keeps nuclear weapons out of the region [s1]. It grew from a declaration by five presidents on April 29, 1963 [s2]. All 33 countries of the region are now members [s1].",
+      "who_was_affected": "The people of Latin America and the Caribbean.",
+      "what_the_records_show": "The United Nations publishes the list of members [s1]. Alfonso García Robles described how it was negotiated in his Nobel lecture [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Treaty of Tlatelolco",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/nwfz/node/651",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Alfonso García Robles: Nobel Lecture",
+        "publisher": "The Nobel Prize",
+        "url": "https://nobelprize.org/prizes/peace/1982/robles/lecture",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "limited-test-ban-treaty"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "mine-ban-treaty-1997",
+    "title": "Mine Ban Treaty",
+    "status": "review",
+    "collection": "peace",
+    "also_in": [
+      "relief"
+    ],
+    "location": {
+      "name": "Ottawa",
+      "country": "Canada",
+      "lat": 45.4215,
+      "lng": -75.6972,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1997",
+      "end": "1999",
+      "display": "Adopted 1997; in force 1999"
+    },
+    "responsible": [
+      {
+        "party": "Governments that joined the treaty",
+        "unit": "After a worldwide campaign to ban landmines"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The treaty bans using, making, storing or passing on antipersonnel landmines. It was adopted in 1997 and took effect in 1999 [s1]. Members have since destroyed more than 55 million stored mines [s2].",
+      "who_was_affected": "People who live near minefields. At least 6,929 people were killed or hurt by mines and leftover explosives in 2025. Where it was known who they were, 84 percent were civilians [s2].",
+      "what_the_records_show": "On November 1, 2026, 162 states belonged to the treaty and 35 did not [s2]. The United States, Russia and China have never joined [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Is the ban holding?",
+          "positions": [
+            {
+              "view": "Five members have left. Estonia, Latvia and Lithuania went in December 2025, Finland in January 2026 and Poland in February 2026.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Frequently asked questions: Anti-Personnel Mine Ban Convention",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://www.icrc.org/en/article/FAQ-anti-personnel-mine-ban-convention-ottawa-treaty",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Landmine Monitor 2026",
+        "publisher": "International Campaign to Ban Landmines",
+        "url": "https://the-monitor.org/online-reader/landmine-monitor-2026",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The treaty text would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "good-friday-agreement-1998",
+    "title": "Good Friday Agreement",
+    "status": "published",
+    "collection": "peace",
+    "location": {
+      "name": "Belfast",
+      "country": "United Kingdom",
+      "lat": 54.603,
+      "lng": -5.832,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1998-04-10",
+      "end": "1999-12-02",
+      "display": "Signed April 10, 1998; in force December 2, 1999"
+    },
+    "responsible": [
+      {
+        "party": "United Kingdom, Ireland and most Northern Ireland parties",
+        "unit": "Including the Ulster Unionist Party, the SDLP and Sinn Féin"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "policy"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The British and Irish governments and most of Northern Ireland's parties signed the agreement on April 10, 1998. It set up a government in which the two communities share power [s1]. The parties committed to “exclusively democratic and peaceful means” of settling political differences [s2].",
+      "who_was_affected": "People in Northern Ireland, the rest of Ireland and Britain who had lived through the conflict. On May 22, 1998 voters approved the agreement, with 71.1 percent in favor in Northern Ireland and 94.4 percent in the Republic of Ireland [s3].",
+      "what_the_records_show": "The agreement opens by saying that “the tragedies of the past have left a deep and profoundly regrettable legacy of suffering” [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Did everyone support it?",
+          "positions": [
+            {
+              "view": "No. The Democratic Unionist Party opposed it.",
+              "source_id": "s4"
+            },
+            {
+              "view": "It also planned the early release of prisoners from groups that kept a complete ceasefire.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "The Belfast Agreement",
+        "publisher": "UK Northern Ireland Office",
+        "url": "https://www.gov.uk/government/publications/the-belfast-agreement",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Agreement reached in the multi-party negotiations (full text)",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/20th_century/good_friday.asp",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The 1998 Referendums",
+        "publisher": "ARK, Northern Ireland elections archive",
+        "url": "https://ark.ac.uk/elections/fref98.htm",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Belfast Agreement/Good Friday Agreement 1998",
+        "publisher": "Northern Ireland Assembly Education Service",
+        "url": "https://education.niassembly.gov.uk/node/99",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "bloody-sunday-1972"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "liberia-womens-peace-2003",
+    "title": "Women of Liberia Mass Action for Peace",
+    "status": "review",
+    "collection": "peace",
+    "also_in": [
+      "courage"
+    ],
+    "location": {
+      "name": "Monrovia",
+      "country": "Liberia",
+      "lat": 6.3005,
+      "lng": -10.7969,
+      "precision": "city"
+    },
+    "date": {
+      "start": "2002",
+      "end": "2003",
+      "display": "2002 to 2003"
+    },
+    "responsible": [
+      {
+        "party": "Women of Liberia Mass Action for Peace",
+        "unit": "Led by Leymah Gbowee"
+      }
+    ],
+    "type": {
+      "primary": "humanitarian-aid",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "movement"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "well-documented",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Leymah Gbowee brought Christian and Muslim women together in public protests against Liberia's civil war [s1] [s2]. In 2003 she led a group of women to the peace talks in Accra, Ghana. Nearly 200 women blocked the way out of the hall so that the two sides could not leave without a deal [s1]. A peace treaty was signed within weeks [s1].",
+      "who_was_affected": "People in Liberia, after years of civil war.",
+      "what_the_records_show": "Gbowee shared the 2011 Nobel Peace Prize “for their non-violent struggle for the safety of women and for women's rights to full participation in peace-building work” [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Leymah Gbowee: Biographical",
+        "publisher": "The Nobel Prize",
+        "url": "https://www.nobelprize.org/prizes/peace/2011/gbowee/biographical/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Leymah Gbowee: Facts",
+        "publisher": "The Nobel Prize",
+        "url": "https://www.nobelprize.org/prizes/peace/2011/gbowee/facts/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The 2003 Accra peace agreement would do. Much of the account of the talks comes from Gbowee's own biography."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "auschwitz-memorial-museum",
+    "title": "Auschwitz-Birkenau Memorial and Museum",
+    "status": "published",
+    "collection": "memory",
+    "location": {
+      "name": "Oświęcim",
+      "country": "Poland",
+      "lat": 50.0266,
+      "lng": 19.2036,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1947-06-14",
+      "end": "1947-07-02",
+      "display": "Opened June 14, 1947; made law July 2, 1947"
+    },
+    "responsible": [
+      {
+        "party": "Poland and former prisoners of Auschwitz",
+        "unit": "A group led by Tadeusz Wąsowicz, a former prisoner; the Polish parliament"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In April 1946 a group of former prisoners led by Tadeusz Wąsowicz went back to Auschwitz to protect the site and build a museum [s2]. It opened on June 14, 1947, with tens of thousands of people there, most of them former prisoners and their relatives [s3]. On July 2 Poland's parliament made the preservation of the camp a law [s1].",
+      "who_was_affected": "Those murdered at Auschwitz, and the survivors who chose to keep the place standing.",
+      "what_the_records_show": "The law says the camp is to be kept for all time as a monument to the martyrdom of the Polish people and other peoples [s1] [s3]. It also gave the museum the task of collecting and studying the evidence of Nazi crimes [s3].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Whom did the first law name?",
+          "positions": [
+            {
+              "view": "The 1947 law speaks of the Polish people and “other peoples.” It does not name the Jews.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Act of July 2, 1947 on the commemoration of martyrdom at Oświęcim",
+        "publisher": "Sejm of Poland",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/1947/265/text/U/D19470265Lj.pdf",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History of the Memorial",
+        "publisher": "Auschwitz-Birkenau State Museum",
+        "url": "https://www.auschwitz.org/en/museum/history-of-the-memorial/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The opening of the Museum",
+        "publisher": "Auschwitz-Birkenau State Museum",
+        "url": "https://www.auschwitz.org/en/museum/history-of-the-memorial/from-liberation-to-the-opening-of-the-memorial/the-opening-of-the-museum",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "holocaust"
+    ],
+    "related": [
+      "liberation-of-nazi-camps"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "hiroshima-dome-preserved",
+    "title": "Hiroshima keeps the Atomic Bomb Dome",
+    "status": "published",
+    "collection": "memory",
+    "location": {
+      "name": "Atomic Bomb Dome, Hiroshima",
+      "country": "Japan",
+      "lat": 34.3955,
+      "lng": 132.4536,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1966-07-11",
+      "end": "1996-12-05",
+      "display": "Resolution July 11, 1966; World Heritage December 5, 1996"
+    },
+    "responsible": [
+      {
+        "party": "City of Hiroshima",
+        "unit": "Hiroshima City Council and donors in Japan and abroad"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On July 11, 1966, Hiroshima's city council voted to preserve the ruined building now called the Atomic Bomb Dome [s1]. People in Japan and abroad gave more than 66 million yen, and the first work to save it began in 1967 [s1]. On December 5, 1996 it became a World Heritage site [s2].",
+      "who_was_affected": "The people killed and injured by the atomic bomb, and those who come to remember them.",
+      "what_the_records_show": "The City of Hiroshima publishes the date of the vote, the sum raised and the record of the repairs [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Preservation of the Atomic Bomb Dome",
+        "publisher": "City of Hiroshima",
+        "url": "https://www.city.hiroshima.lg.jp/english/peace/1029869/1009931.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Atomic Bomb Dome Registered as World Heritage",
+        "publisher": "City of Hiroshima",
+        "url": "https://www.city.hiroshima.lg.jp/english/peace/1029869/1010013.html",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "hiroshima-nagasaki"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "memorial-russia",
+    "title": "Memorial, Russia",
+    "status": "review",
+    "collection": "memory",
+    "also_in": [
+      "courage"
+    ],
+    "location": {
+      "name": "Moscow",
+      "country": "Russia",
+      "lat": 55.7558,
+      "lng": 37.6173,
+      "precision": "city"
+    },
+    "date": {
+      "start": "1987",
+      "end": "2021",
+      "display": "Founded 1987; ordered closed 2021"
+    },
+    "responsible": [
+      {
+        "party": "Memorial",
+        "unit": "Founders including Andrei Sakharov and Svetlana Gannushkina"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "Human rights activists founded Memorial in Moscow in 1987 to record the victims of Stalin's rule [s1]. It built what the Nobel committee's summary calls the most extensive archive of past abuses in Russia [s2]. It also recorded abuses by Russian forces in the Chechen wars [s1].",
+      "who_was_affected": "Victims of Soviet repression and their families, and people whose rights are violated in Russia today. Natalia Estemirova, who led its work in Chechnya, was killed in 2009 [s2].",
+      "what_the_records_show": "In 2021 Russia's Supreme Court ordered Memorial closed [s1]. It shared the Nobel Peace Prize in 2022 [s1] [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Why did Russia close it?",
+          "positions": [
+            {
+              "view": "The court said Memorial had defended people tied to terrorist groups. The authorities had labeled it a “foreign agent” in 2016.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Memorial: Facts",
+        "publisher": "The Nobel Prize",
+        "url": "https://www.nobelprize.org/prizes/peace/2022/memorial/facts/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Memorial: Speed read",
+        "publisher": "The Nobel Prize",
+        "url": "https://nobelprize.org/prizes/peace/2022/memorial/speedread",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "great-terror",
+      "gulag"
+    ],
+    "related": [],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [
+      "Needs a Tier 1 source (an original record) before it can be published. The 2021 court ruling would do."
+    ],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "robben-island-museum",
+    "title": "Robben Island Museum",
+    "status": "published",
+    "collection": "memory",
+    "location": {
+      "name": "Robben Island, Cape Town",
+      "country": "South Africa",
+      "lat": -33.8069,
+      "lng": 18.3662,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1996",
+      "end": "1999",
+      "display": "Prison closed 1996; World Heritage 1999"
+    },
+    "responsible": [
+      {
+        "party": "South Africa",
+        "unit": "Government of South Africa; Robben Island Museum"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "From 1962 to 1991, South Africa's apartheid government held political prisoners on Robben Island. Nelson Mandela was there for about twenty years [s1]. After the prison closed in 1996, the government chose to keep it as a museum of the struggle for freedom [s1]. It became a World Heritage site in 1999 [s2].",
+      "who_was_affected": "Former political prisoners and all who lived under apartheid.",
+      "what_the_records_show": "The expert report for the World Heritage listing says the island symbolizes the triumph of freedom and democracy over oppression [s1]. A 2003 inspection found parts of the prison decaying and about 1,000 visitors a day [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Robben Island: advisory body evaluation, 1999",
+        "publisher": "ICOMOS, for UNESCO",
+        "url": "https://whc.unesco.org/document/154589",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "State of conservation: Robben Island",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/soc/2726",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [],
+    "related": [
+      "anti-apartheid-protests",
+      "south-africa-trc"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
+  },
+  {
+    "kind": "positive",
+    "id": "srebrenica-memorial",
+    "title": "Srebrenica memorial and cemetery",
+    "status": "published",
+    "collection": "memory",
+    "also_in": [
+      "healing"
+    ],
+    "location": {
+      "name": "Potočari, near Srebrenica",
+      "country": "Bosnia and Herzegovina",
+      "lat": 44.1583,
+      "lng": 19.3011,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "2000-10-25",
+      "end": "2003-09-20",
+      "display": "Land set aside October 25, 2000; opened September 20, 2003"
+    },
+    "responsible": [
+      {
+        "party": "High Representative for Bosnia and Herzegovina",
+        "unit": "Wolfgang Petritsch, with survivors and bereaved families"
+      }
+    ],
+    "type": {
+      "primary": "justice-accountability",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "established",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "On October 25, 2000, the international official overseeing the peace in Bosnia set aside land at Potočari “for all time coming as a cemetery” and a memorial to those killed at Srebrenica in July 1995 [s1]. Survivors and relatives had chosen the place [s2]. The first 600 people were buried there on March 31, 2003, and the cemetery officially opened that September [s2].",
+      "who_was_affected": "The families of those killed. In 2000 about 4,000 bodies had been found and still had no resting place [s1].",
+      "what_the_records_show": "The decision calls further delay an affront to humanity [s1]. More than 5,000 people have since been buried there [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Decision on the location of a cemetery and a monument for the victims of Srebrenica",
+        "publisher": "Office of the High Representative",
+        "url": "https://www.ohr.int/decision-on-the-location-of-a-cemetery-and-a-monument-for-the-victims-of-srebrenica/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Srebrenica-Potočari Memorial Centre and Cemetery",
+        "publisher": "Holocaust Memorial Day Trust",
+        "url": "https://hmd.org.uk/resource/srebrenica-potocari-memorial-centre-and-cemetery-victims-1995-genocide/",
+        "archived_url": "",
+        "checked": "2026-12-24",
+        "link_status": "opened and read; claims checked 2026-12-24"
+      }
+    ],
+    "responds_to": [
+      "srebrenica-genocide"
+    ],
+    "related": [
+      "icty"
+    ],
+    "last_checked": "2026-12-24",
+    "changelog": [
+      {
+        "date": "2026-12-24",
+        "change": "Created for the Acts of Humanity collections. Every source was opened and each claim checked against it."
+      }
+    ],
+    "review_notes": [],
+    "additions": [],
+    "verified_on": "2026-12-24"
   }
 ]

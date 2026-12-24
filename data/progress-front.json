@@ -1,5 +1,16 @@
 {
- "_about": "Picked by hand for progress.html (Acts of Humanity), which scripts/build_progress.py writes. Everything else on that page comes from data/good.json. Every quote must stand word for word in that act's record or its photo caption, or the build stops. changed: the first one leads. answered: harm and act are record ids; from, to and answer are years, and the build checks them against both records. limits: which disputed question of a record to show. crop: how a photo sits in its frame, [across, down, zoom].",
+ "_about": "Picked by hand for progress.html (Acts of Humanity), which scripts/build_progress.py writes. Everything else on that page comes from data/good.json. Every quote must stand word for word in that act's record or its photo caption, or the build stops. changed: the first one leads. answered: harm and act are record ids; from, to and answer are years, and the build checks them against both records. collections: the photo (an act in that collection) and the Vault records shown beside each collection. endings: the World Peace Foundation study; its counts and cases are as the study codes them. people: photo is which of the record’s photos to use, counted from 0. limits: which disputed question of a record to show. crop: how a photo sits in its frame, [across, down, zoom].",
+ "collections": {
+  "courage": {"photo": "mothers-of-the-plaza-de-mayo", "crop": [50, 60, 1.12], "vault": ["baptist-war-jamaica", "march-1st-movement", "salt-march", "montgomery-bus-boycott", "anti-apartheid-protests", "solidarity-poland", "people-power-revolution"]},
+  "relief": {"photo": "danish-rescue-1943"},
+  "rights": {"photo": "new-zealand-womens-vote-1893", "crop": [50, 40, 1.2], "vault": ["seneca-falls-convention", "womens-suffrage-campaigns", "march-on-washington-and-selma", "stonewall-uprising", "iceland-womens-day-off", "section-504-sit-in"]},
+  "justice": {"photo": "khmer-rouge-tribunal", "vault": ["international-criminal-court"]},
+  "healing": {"photo": "canada-residential-schools-apology-2008", "vault": ["canada-residential-schools", "stolen-generations", "japanese-american-incarceration"]},
+  "science": {"photo": "nuremberg-code-1947", "vault": ["unit-731", "tuskegee-syphilis-study", "guatemala-syphilis-experiments", "us-human-radiation-experiments"]},
+  "peace": {"photo": "good-friday-agreement-1998"},
+  "memory": {"photo": "hiroshima-dome-preserved"},
+  "public": {}
+ },
  "changed": [
   {"id": "berlin-airlift", "figure": "2.5 million", "text": "people in Berlin were cut off by a Soviet blockade. American and British planes flew in their food and fuel until it was lifted in May 1949.", "quote": "Two and a half million Berliners", "source_id": "s1"},
   {"id": "coast-guard-katrina-rescues", "figure": "33,000+", "text": "people were rescued by the Coast Guard in the two weeks after Hurricane Katrina.", "quote": "rescued more than 33,000 people by September 13", "source_id": "s1"},
@@ -14,21 +25,122 @@
   {"harm": "japanese-american-incarceration", "from": 1942, "to": 1946, "act": "civil-liberties-act-1988", "answer": 1988, "text": "Congress apologized and paid $20,000 to each eligible survivor.", "quote": "paid $20,000 to each eligible survivor"},
   {"harm": "dawes-act-allotment", "from": 1887, "to": 1934, "act": "indian-claims-commission-and-cobell", "answer": 2010, "text": "Congress approved a $3.4 billion settlement over Native trust accounts and land.", "quote": "Congress approved the $3.4 billion Cobell settlement on November 30, 2010"},
   {"harm": "tulsa-race-massacre", "from": 1921, "to": 1921, "act": "tulsa-race-massacre-commission", "answer": 2001, "text": "A state commission published its final report on the massacre.", "quote": "its final report in February 2001"},
-  {"harm": "overthrow-of-hawaii", "from": 1893, "to": 1893, "act": "hawaii-apology-resolution", "answer": 1993, "name": "Overthrow of the Kingdom of Hawaiʻi", "text": "Congress apologized for the part U.S. officials and Marines played.", "quote": "On the 100th anniversary of the 1893 overthrow"}
+  {"harm": "overthrow-of-hawaii", "from": 1893, "to": 1893, "act": "hawaii-apology-resolution", "answer": 1993, "name": "Overthrow of the Kingdom of Hawaiʻi", "text": "Congress apologized for the part U.S. officials and Marines played.", "quote": "On the 100th anniversary of the 1893 overthrow"},
+  {"harm": "mau-mau-emergency", "from": 1952, "to": 1960, "act": "mau-mau-settlement-2013", "answer": 2013, "text": "The British government paid £19.9 million to settle the claims of 5,228 Kenyans.", "quote": "it would pay £19.9 million to settle the claims of 5,228 people"},
+  {"harm": "cambodia-khmer-rouge", "from": 1975, "to": 1979, "act": "khmer-rouge-tribunal", "answer": 2006, "text": "A court backed by the United Nations convicted three leaders over 16 years.", "quote": "Over 16 years it convicted three men"}
  ],
+ "endings": {
+  "intro": "The World Peace Foundation studied 43 campaigns since 1945 that each killed more than 50,000 civilians. This is how it says they ended.",
+  "intro_es": "La World Peace Foundation estudió 43 campañas desde 1945 que mataron cada una a más de 50.000 civiles. Así terminaron, según su estudio.",
+  "kinds": [
+   {
+    "count": 16,
+    "name": "The killers reached their goals",
+    "name_es": "Los asesinos lograron sus objetivos",
+    "text": "The killing stopped when those in charge had done what they set out to do. These campaigns lasted 3.9 years on average. The others lasted 7.3.",
+    "text_es": "La matanza cesó cuando los responsables lograron lo que buscaban. Estas campañas duraron 3,9 años en promedio. Las demás duraron 7,3.",
+    "cases": [
+     {
+      "id": "indonesia-mass-killings-1965",
+      "url": "https://sites.tufts.edu/atrocityendings/2015/08/07/indonesia-assaults-against-the-communist-party"
+     },
+     {
+      "id": "east-timor-occupation",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=81"
+     },
+     {
+      "id": "guatemala-maya-genocide",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=106"
+     },
+     {
+      "id": "anfal-campaign",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=60"
+     }
+    ]
+   },
+   {
+    "count": 16,
+    "name": "The killers changed course",
+    "name_es": "Los asesinos cambiaron de rumbo",
+    "text": "They kept their power but stopped relying on mass killing. The study found this ending becoming more common.",
+    "text_es": "Conservaron el poder, pero dejaron de recurrir a la matanza masiva. El estudio halló que este final es cada vez más frecuente.",
+    "cases": [
+     {
+      "id": "el-salvador-civil-war",
+      "url": "https://sites.tufts.edu/atrocityendings/"
+     }
+    ]
+   },
+   {
+    "count": 11,
+    "name": "The killers were defeated",
+    "name_es": "Los asesinos fueron derrotados",
+    "text": "Armed forces beat them, from inside the country or from outside it.",
+    "text_es": "Los vencieron fuerzas armadas, de dentro o de fuera del país.",
+    "cases": [
+     {
+      "id": "bangladesh-1971",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=92"
+     },
+     {
+      "id": "cambodia-khmer-rouge",
+      "url": "https://sites.tufts.edu/atrocityendings/"
+     },
+     {
+      "id": "rwanda-genocide-tutsi",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=54"
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "head": "No neutral force ended one",
+    "head_es": "Ninguna fuerza neutral puso fin a una",
+    "text": "None of the 43 ended because foreign troops stepped in and stayed neutral.",
+    "text_es": "Ninguna de las 43 terminó porque tropas extranjeras intervinieran y se mantuvieran neutrales.",
+    "source": "World Peace Foundation",
+    "url": "https://worldpeacefoundation.org/blog/new-dataset-and-typology-how-mass-atrocities-end/"
+   },
+   {
+    "head": "Politics at home decided most",
+    "head_es": "La política interna fue lo decisivo",
+    "text": "The study says national politics determine how atrocities end. Outside pressure can affect how the ending unfolds.",
+    "text_es": "El estudio dice que la política nacional determina cómo terminan las atrocidades. La presión externa puede influir en cómo se desarrolla el final.",
+    "source": "World Peace Foundation",
+    "url": "https://worldpeacefoundation.org/blog/new-dataset-and-typology-how-mass-atrocities-end/"
+   },
+   {
+    "head": "An ending is not yet justice",
+    "head_es": "Un final todavía no es justicia",
+    "text": "Ending the killing is not the same as bringing democracy, and the two goals can conflict.",
+    "text_es": "Poner fin a la matanza no es lo mismo que traer democracia, y ambos fines pueden chocar.",
+    "source": "World Peace Foundation",
+    "url": "https://worldpeacefoundation.org/blog/new-dataset-and-typology-how-mass-atrocities-end/"
+   }
+  ]
+ },
  "people": [
   {"id": "universal-declaration-of-human-rights", "name": "Eleanor Roosevelt", "text": "Led the committee that drafted the Universal Declaration of Human Rights.", "quote": "Eleanor Roosevelt chaired the drafting committee", "crop": [22, 12, 1.5]},
   {"id": "thalidomide-kelsey", "name": "Frances Kelsey", "text": "Refused to approve thalidomide, so it was never sold in the United States.", "quote": "Frances Kelsey refused to approve thalidomide", "crop": [0, 12, 1.25]},
   {"id": "executive-order-8802", "name": "A. Philip Randolph", "text": "Threatened a mass march on Washington. The president then banned job discrimination in defense work.", "quote": "A. Philip Randolph's threat to lead a mass march on Washington", "crop": [52, 45, 1.2]},
   {"id": "loving-v-virginia", "name": "Mildred and Richard Loving", "text": "Were told to leave Virginia for being married. Their case ended bans on interracial marriage.", "quote": "on condition that they leave the state", "crop": [50, 25, 1]},
   {"id": "polio-vaccine-1955", "name": "Jonas Salk", "text": "Created the polio vaccine that was licensed in 1955, when epidemics came every year.", "quote": "the Salk polio vaccine was licensed", "crop": [50, 10, 1]},
-  {"id": "south-africa-trc", "name": "Desmond Tutu", "text": "Chaired the commission that heard testimony about abuses under apartheid.", "quote": "Archbishop Desmond Tutu, who chaired the commission", "crop": [50, 15, 1]}
+  {"id": "south-africa-trc", "name": "Desmond Tutu", "text": "Chaired the commission that heard testimony about abuses under apartheid.", "quote": "Archbishop Desmond Tutu, who chaired the commission", "crop": [50, 15, 1]},
+  {"id": "first-geneva-convention-1864", "photo": 1, "name": "Henry Dunant", "text": "Helped the wounded at Solferino, then called for the treaty that became the first Geneva Convention.", "quote": "had helped the wounded after the battle of Solferino in 1859", "crop": [50, 20, 1]},
+  {"id": "new-zealand-womens-vote-1893", "photo": 1, "name": "Kate Sheppard", "text": "Led the campaign that made New Zealand the first self-governing country where women could vote.", "quote": "after a campaign led by Kate Sheppard", "crop": [50, 20, 1]},
+  {"id": "treaty-of-tlatelolco-1967", "name": "Alfonso García Robles", "text": "Helped negotiate the treaty that keeps nuclear weapons out of Latin America and the Caribbean.", "quote": "Alfonso García Robles described how it was negotiated in his Nobel lecture", "crop": [50, 20, 1]},
+  {"id": "liberia-womens-peace-2003", "name": "Leymah Gbowee", "text": "Brought Christian and Muslim women together to protest against Liberia’s civil war.", "quote": "brought Christian and Muslim women together in public protests", "crop": [45, 8, 1.25]}
  ],
  "limits": [
   {"id": "gi-bill", "question": "Did Black veterans get the same benefits?"},
   {"id": "homestead-act", "question": "Who really benefited?"},
   {"id": "voting-rights-act-1965", "question": "How much of the act still works?"},
-  {"id": "reconstruction-amendments", "question": "How quickly did the promises take effect?"}
+  {"id": "reconstruction-amendments", "question": "How quickly did the promises take effect?"},
+  {"id": "british-slavery-abolition-act-1833", "question": "Who was paid?"},
+  {"id": "gacaca-courts", "question": "Were the trials fair?"},
+  {"id": "khmer-rouge-tribunal", "question": "Was it worth the cost?"},
+  {"id": "mine-ban-treaty-1997", "question": "Is the ban holding?"}
  ],
  "crop": {
   "tulsa-race-massacre-commission": [50, 45, 1.22], "hawaii-apology-resolution": [50, 38, 1.1], "argo-canadian-six": [50, 38, 1.1], "title-ix": [50, 20, 1.1], "new-york-times-v-united-states": [50, 70, 1.12],
