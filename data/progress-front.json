@@ -5,7 +5,7 @@
   "relief": {"photo": "danish-rescue-1943"},
   "rights": {"photo": "new-zealand-womens-vote-1893", "crop": [50, 40, 1.2], "vault": ["seneca-falls-convention", "womens-suffrage-campaigns", "march-on-washington-and-selma", "stonewall-uprising", "iceland-womens-day-off", "section-504-sit-in"]},
   "justice": {"photo": "khmer-rouge-tribunal", "vault": ["international-criminal-court"]},
-  "healing": {"photo": "canada-residential-schools-apology-2008", "vault": ["canada-residential-schools", "stolen-generations", "japanese-american-incarceration"]},
+  "healing": {"photo": "mau-mau-settlement-2013", "vault": ["canada-residential-schools", "stolen-generations", "japanese-american-incarceration"]},
   "science": {"photo": "nuremberg-code-1947", "vault": ["unit-731", "tuskegee-syphilis-study", "guatemala-syphilis-experiments", "us-human-radiation-experiments"]},
   "peace": {"photo": "good-friday-agreement-1998"},
   "memory": {"photo": "hiroshima-dome-preserved"},
@@ -26,7 +26,7 @@
   {"harm": "dawes-act-allotment", "from": 1887, "to": 1934, "act": "indian-claims-commission-and-cobell", "answer": 2010, "text": "Congress approved a $3.4 billion settlement over Native trust accounts and land.", "quote": "Congress approved the $3.4 billion Cobell settlement on November 30, 2010"},
   {"harm": "tulsa-race-massacre", "from": 1921, "to": 1921, "act": "tulsa-race-massacre-commission", "answer": 2001, "text": "A state commission published its final report on the massacre.", "quote": "its final report in February 2001"},
   {"harm": "overthrow-of-hawaii", "from": 1893, "to": 1893, "act": "hawaii-apology-resolution", "answer": 1993, "name": "Overthrow of the Kingdom of Hawaiʻi", "text": "Congress apologized for the part U.S. officials and Marines played.", "quote": "On the 100th anniversary of the 1893 overthrow"},
-  {"harm": "mau-mau-emergency", "from": 1952, "to": 1960, "act": "mau-mau-settlement-2013", "answer": 2013, "text": "The British government paid £19.9 million to settle the claims of 5,228 Kenyans.", "quote": "it would pay £19.9 million to settle the claims of 5,228 people"},
+  {"harm": "mau-mau-emergency", "from": 1952, "to": 1960, "act": "mau-mau-settlement-2013", "answer": 2013, "text": "The British government agreed to pay £19.9 million to settle the claims of 5,228 Kenyans.", "quote": "it would pay £19.9 million to settle the claims of 5,228 people"},
   {"harm": "cambodia-khmer-rouge", "from": 1975, "to": 1979, "act": "khmer-rouge-tribunal", "answer": 2006, "text": "A court backed by the United Nations convicted three leaders over 16 years.", "quote": "Over 16 years it convicted three men"}
  ],
  "endings": {
@@ -111,8 +111,8 @@
     "url": "https://worldpeacefoundation.org/blog/new-dataset-and-typology-how-mass-atrocities-end/"
    },
    {
-    "head": "An ending is not yet justice",
-    "head_es": "Un final todavía no es justicia",
+    "head": "Stopping the killing is its own goal",
+    "head_es": "Detener la matanza es un fin en sí mismo",
     "text": "Ending the killing is not the same as bringing democracy, and the two goals can conflict.",
     "text_es": "Poner fin a la matanza no es lo mismo que traer democracia, y ambos fines pueden chocar.",
     "source": "World Peace Foundation",
@@ -143,6 +143,7 @@
   {"id": "mine-ban-treaty-1997", "question": "Is the ban holding?"}
  ],
  "crop": {
+  "liberia-womens-peace-2003": [45, 6, 1], "hissene-habre-trial": [50, 12, 1], "luxembourg-agreement-1952": [50, 12, 1], "treaty-of-tlatelolco-1967": [50, 14, 1], "kindertransport": [50, 12, 1], "biological-weapons-convention-1972": [50, 22, 1], "mine-ban-treaty-1997": [50, 18, 1], "warsaw-ghetto-uprising": [50, 30, 1], "mothers-of-the-plaza-de-mayo": [50, 60, 1.12], "new-zealand-womens-vote-1893": [50, 40, 1.2], "british-slavery-abolition-act-1833": [50, 5, 1.06],
   "tulsa-race-massacre-commission": [50, 45, 1.22], "hawaii-apology-resolution": [50, 38, 1.1], "argo-canadian-six": [50, 38, 1.1], "title-ix": [50, 20, 1.1], "new-york-times-v-united-states": [50, 70, 1.12],
   "food-for-peace": [50, 38, 1.1], "executive-order-8802": [52, 22, 1.14], "brown-v-board-and-little-rock": [50, 40, 1.07], "universal-declaration-of-human-rights": [30, 30, 1.1], "tokyo-war-crimes-tribunal": [50, 50, 1.15],
   "united-nations-charter": [50, 50, 1.1], "gi-bill": [50, 60, 1.04], "fair-labor-standards-act": [40, 40, 1.14], "social-security-act": [50, 55, 1.4], "national-labor-relations-act": [50, 18, 1.12], "fdic-deposit-insurance": [50, 50, 1.12],

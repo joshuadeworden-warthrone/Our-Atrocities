@@ -21,7 +21,7 @@ GROUPS = {  # The collections. key: name, Spanish, short name for the filter bar
 KINDS = {"rights-law": "Rights and laws", "justice-accountability": "Justice and accountability", "redress-apology": "Redress and apology", "humanitarian-aid": "Humanitarian aid",
          "welfare-opportunity": "Welfare and opportunity", "environment-health": "Environment and health", "science-security": "Science and security"}
 ERAS = [("before-1900", "Before 1900", "Antes de 1900", 0, 1899), ("1900-1945", "1900 to 1945", "1900 a 1945", 1900, 1945), ("1946-1979", "1946 to 1979", "1946 a 1979", 1946, 1979), ("since-1980", "Since 1980", "Desde 1980", 1980, 9999)]
-FIRST_YEAR, LAST_YEAR = 1885, 2015  # the time line of harms and answers
+FIRST_YEAR, LAST_YEAR = 1885, 2020  # the time line of harms and answers
 plain = lambda s: re.sub(r"\s*\[s\d+\]", "", s or "").strip()
 
 def opening(text, limit=230):
