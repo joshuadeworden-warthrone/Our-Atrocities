@@ -1,5 +1,5 @@
-/* The Now page and Acts of Humanity: filters over the cards that scripts/build_now.py and scripts/build_progress.py wrote.
-   Without this script both pages still show every record. The page says what to filter by: its tabs (data-key) and its menus. */
+/* The Now page, Acts of Humanity and Research Sources: filters over the cards that build_now.py, build_progress.py and build_sources.py wrote.
+   Without this script the pages still show every card. The page says what to filter by: its tabs (data-key) and its menus. */
 (function(){
 'use strict';
 var url=new URLSearchParams(location.search);
@@ -22,7 +22,9 @@ var today=new Date(),iso=[today.getFullYear(),('0'+(today.getMonth()+1)).slice(-
 document.querySelectorAll('.now-next li').forEach(function(li){li.hidden=li.dataset.until<iso;});
 if(document.querySelector('.now-next'))document.querySelector('.now-next').hidden=!document.querySelector('.now-next li:not([hidden])');
 
-var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),key=document.querySelector('.now-tabs').dataset.key,picks=Array.from(document.querySelectorAll('.now-picks select')).map(function(s){return s.name;}).filter(function(k){return k!=='sort';}),status='',all=false,FIRST=9;
+var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),key=document.querySelector('.now-tabs').dataset.key,picks=Array.from(document.querySelectorAll('.now-picks select')).map(function(s){return s.name;}).filter(function(k){return k!=='sort';}),status='',all=false,FIRST=+grid.dataset.first||9;
+// What the cards are called: records, unless the page says otherwise.
+var one=tr(grid.dataset.one||'record',grid.dataset.oneEs||'registro'),many=tr(grid.dataset.many||'records',grid.dataset.manyEs||'registros');
 var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 cards.forEach(function(c){c.words=plain(c.dataset.words);});
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
@@ -49,8 +51,8 @@ function render(){
  var found=order.filter(function(c){return fits(c);}),shown=found.length;
  cards.forEach(function(c){c.hidden=true;});
  (all?found:found.slice(0,FIRST)).forEach(function(c){c.hidden=false;});
- $('now-all').hidden=all||shown<=FIRST;$('now-all').textContent=tr('Show all '+shown+' records','Mostrar los '+shown+' registros');
- $('now-count').textContent=shown+' '+(shown===1?tr('record','registro'):tr('records','registros'));
+ $('now-all').hidden=all||shown<=FIRST;$('now-all').textContent=tr('Show all ','Mostrar los ')+shown+' '+many;
+ $('now-count').textContent=shown+' '+(shown===1?one:many);
  document.querySelector('.now-none').hidden=shown>0;
  $('now-vault').href='index.html'+(query?'?q='+encodeURIComponent(query):'');
  var p=new URLSearchParams();if(query)p.set('q',query);

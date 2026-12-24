@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep the site's own copy of every photo: assets/photos/<name>.webp (and <name>-small.webp for small cards).
 
-Photos are added to data/media.json, data/topics.json, data/tours.json, data/portraits.json, data/cases.json, data/classroom.json and data/workspace.json with the address
+Photos are added to data/media.json, data/topics.json, data/tours.json, data/portraits.json, data/cases.json, data/classroom.json, data/sources-front.json and data/workspace.json with the address
 they come from in "src". This script downloads each one, saves a resized copy, and changes "src" to that copy.
 The credit, license and link to the source record are never touched. Where each file came from is recorded in
 data/photos.json: {"assets/photos/x.webp": {"from", "w", "h", "saved", "sha256" (of the file as downloaded)}}
@@ -17,7 +17,7 @@ from PIL import Image, ImageOps
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = "assets/photos"
 MANIFEST = ROOT / "data" / "photos.json"
-FILES = ["media.json", "topics.json", "tours.json", "portraits.json", "card-photos.json", "cases.json", "classroom.json", "workspace.json"]
+FILES = ["media.json", "topics.json", "tours.json", "portraits.json", "card-photos.json", "cases.json", "classroom.json", "sources-front.json", "workspace.json"]
 AGENT = "Mozilla/5.0 (compatible; photo-copies/1.0)"
 LARGE, SMALL = 1200, 640
 SITE_LIMIT_MB = 250  # GitHub Pages allows 1 GB for the whole site; photos should stay well inside it.
