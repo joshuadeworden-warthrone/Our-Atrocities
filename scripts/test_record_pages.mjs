@@ -26,7 +26,8 @@ try{
    for(const id of ids){const ask=()=>{location.hash='from=all&event='+id;};ask();const until=Date.now()+15000;while(!document.querySelector('#story .oa-story-actions a[href="events/'+id+'.html"]')){if(Date.now()>until)throw Error('the Atlas did not open '+id+' '+location.hash+' '+document.querySelector('#story .oa-story-actions a')?.href);await new Promise(r=>setTimeout(r,5));if(!location.hash.endsWith('event='+id))ask();   // the app was still writing the last story's address
     }
     const el=document.querySelector('#story');el.querySelector('#ack')?.click();const copy=el.cloneNode(true);
-    copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.close').forEach(x=>x.remove());
+    // The last two describe the marker and the borders on the globe, so a page with no map leaves them out.
+    copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.close,.oa-place-kind,.oa-see-borders').forEach(x=>x.remove());
     out[id]=text(copy);}
    return out;},ids.filter((x,i)=>i%pages.length===n)))));
   const problems=await page.evaluate(async ({stories,near})=>{const bad=[];
