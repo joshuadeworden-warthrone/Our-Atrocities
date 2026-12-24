@@ -23,12 +23,12 @@ if(only!=='atlas'){
   }
   // Every Theia bar: the eye, the gold border, and text large enough that a phone does not zoom in on it.
   await page.setViewportSize({width:390,height:844});
-  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#hist-query'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
+  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#hist-query'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['research.html','#src-q'],['research.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
     await page.goto(base+path);await page.waitForSelector(q);
     const s=await page.$eval(q,i=>{const w=i.closest('.theia-input-wrap'),eye=w&&w.querySelector('.theia-eye'),mark=document.querySelector('.theia-wordmark'),c=getComputedStyle(i);return {eye:!!eye&&eye.getBoundingClientRect().width>8&&getComputedStyle(eye).backgroundImage!=='none',border:c.borderTopColor,size:parseFloat(c.fontSize),old:!!mark&&!['none','normal'].includes(getComputedStyle(mark,'::before').content)&&getComputedStyle(mark,'::before').display!=='none'};});
     check(s.eye&&s.border==='rgb(209, 174, 117)'&&s.size>=16&&!s.old,`${path} ${q} is a Theia bar ${JSON.stringify(s)}`);
     await page.evaluate(()=>document.activeElement.blur());await page.keyboard.press('/');
-    if(q!=='#web-query')check(await page.evaluate(q=>document.activeElement===document.querySelector(q),q),`${path} "/" goes to Theia`);
+    if(q!=='#web-query'&&path+q!=='research.html#now-q')check(await page.evaluate(q=>document.activeElement===document.querySelector(q),q),`${path} "/" goes to Theia`);
   }
   await page.goto(base+'now.html');await page.fill('#now-q','palistine');check(await page.locator('.now-grid>:not([hidden])').count()>0,'Theia on the Now page reads a typo');
   // A sideways swipe over the archive map moves the map, not the page or the browser history.
