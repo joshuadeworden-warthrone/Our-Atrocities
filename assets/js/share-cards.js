@@ -180,6 +180,21 @@
     g.fillStyle = color; g.beginPath(); g.arc(m[0], m[1], dot, 0, 7); g.fill();
     g.strokeStyle = '#fff'; g.lineWidth = small ? 2 : 3; g.stroke();
   }
+  // One light for each person who was killed, for a serial murder case. The same case always gets the same picture.
+  function drawLights(g, n, a, color, top, bottom) {
+    var spots = [], seed = n * 7919 + 13, next = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var left = a.x + 50, w = a.w - 100, h = bottom - top, gap = Math.min(150, Math.sqrt(w * h / n) * 0.78), r = Math.max(3.2, Math.min(9, gap * 0.1));
+    for (var tries = 0; spots.length < n; tries++) {
+      var x = left + next() * w, y = top + next() * h, near = gap * Math.pow(0.97, Math.floor(tries / 400));
+      if (spots.every(function (s) { return Math.hypot(s[0] - x, s[1] - y) >= near; })) spots.push([x, y]);
+    }
+    spots.forEach(function (s) {
+      var size = r * (0.8 + next() * 0.5), glow = g.createRadialGradient(s[0], s[1], 0, s[0], s[1], size * 4.5);
+      glow.addColorStop(0, rgba(color, 0.5)); glow.addColorStop(1, rgba(color, 0));
+      g.fillStyle = glow; g.beginPath(); g.arc(s[0], s[1], size * 4.5, 0, 7); g.fill();
+      g.fillStyle = '#fff3d8'; g.beginPath(); g.arc(s[0], s[1], size, 0, 7); g.fill();
+    });
+  }
   // The site's mark: the red octahedron in its orbit (assets/img/favicon.svg).
   function drawMark(g, x, y, s) {
     var k = s / 64; g.save(); g.translate(x, y); g.scale(k, k);
@@ -226,6 +241,9 @@
     } else if (d.place) {
       if (tall) { drawGlobe(g, parts.world, d.place, f.w / 2, a.h * 0.49, a.h * 0.36, d.color, false); shade(g, 0, a.h * 0.5, f.w, a.h * 0.5 + 40, true, [[0, 0], [0.75, 0.9], [1, 1]]); }
       else { drawGlobe(g, parts.world, d.place, 960, 306, 236, d.color, false); shade(g, 640, 0, 200, f.h, false, [[0, 1], [1, 0]]); }
+    } else if (d.lights) {
+      drawLights(g, d.lights, a, d.color, tall ? p.brand[1] + 60 : 60, tall ? t.top + 40 : a.h - 60);
+      if (tall) shade(g, 0, a.h * 0.55, f.w, a.h * 0.45 + 40, true, [[0, 0], [0.8, 0.85], [1, 1]]);
     }
     drawBrand(g, p.brand[0], p.brand[1], p.brand[2]);
 
@@ -311,7 +329,7 @@
   // format: link, feed or story. picture: "globe" leaves the photo out.
   function draw(d, format, picture) {
     var text = [d.kicker, d.title, d.meta, d.text, d.credit, d.sources.join(), d.facts.join()].join(' ');
-    return Promise.all([fontsFor(text + ' ABCDEFGHIJKLMNOPQRSTUVWXYZ…:'), picture === 'globe' ? null : loadPhoto(d.id), optional(world()), format === 'link' ? null : optional(qrLibrary())])
+    return Promise.all([fontsFor(text + ' ABCDEFGHIJKLMNOPQRSTUVWXYZ…:'), picture === 'globe' || d.lights ? null : loadPhoto(d.id), d.lights ? null : optional(world()), format === 'link' ? null : optional(qrLibrary())])
       .then(function (r) { return drawCard(d, format, { photo: r[1], world: r[2], qr: r[3] }); });
   }
 
@@ -352,7 +370,7 @@
         else if (!ev.shiftKey && document.activeElement === els[els.length - 1]) { ev.preventDefault(); els[0].focus(); }
       });
     }
-    modal.innerHTML = '<div class="about-card share-card"><button type="button" class="icon close" data-close="1" aria-label="Close">&times;</button><h2 id="share-title">Share this story</h2>' +
+    modal.innerHTML = '<div class="about-card share-card"><button type="button" class="icon close" data-close="1" aria-label="Close">&times;</button><h2 id="share-title">' + (d.path ? 'Share this case' : 'Share this story') + '</h2>' +
       '<div class="share-grid"><div class="share-preview" aria-live="polite"><img alt=""></div><div class="share-options">' +
       '<fieldset><legend>Shape</legend>' + radios('share-format', Object.keys(FORMATS).map(function (k) { return [k, FORMATS[k].label, FORMATS[k].hint]; }), window.innerWidth <= 700 ? 'feed' : 'link') + '</fieldset>' +
       '<fieldset class="share-picture" hidden><legend>Picture</legend>' + radios('share-picture', [['photo', 'Photo'], ['globe', 'Globe']], 'photo') + '</fieldset>' +
@@ -377,7 +395,7 @@
         buttons.forEach(function (b) { b.disabled = false; });
       }).catch(function () { if (mine === turn) box.innerHTML = '<p class="notes">This browser could not draw the image. The link and caption still work.</p>'; });
     }
-    photoList().then(function (list) { card.querySelector('.share-picture').hidden = !(list[d.id] && d.place); }).catch(function () {});
+    if (!d.path) photoList().then(function (list) { card.querySelector('.share-picture').hidden = !(list[d.id] && d.place); }).catch(function () {});
     card.addEventListener('change', function (ev) { if (ev.target.type === 'radio') render(); });
     card.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-do]'); if (!b) return;

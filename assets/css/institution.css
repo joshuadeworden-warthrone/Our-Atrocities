@@ -1,4 +1,4 @@
-@import url("design-system.css?v=20270102a-mission-1");
+@import url("design-system.css?v=20270102sk2-mission-1");
 /* Our Atrocities | evidence-led identity. Loaded after the existing atlas styles. */
 :root{--bg:#080b11;--panel:#111722;--line:#293241;--text:#f0eee8;--muted:#a8b0bd;--accent:#c9a46a;--red:#b94a4a;--green:#739a83;--radius:7px;--oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;--oa-mono:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--oa-sans)}
 *{box-sizing:border-box}

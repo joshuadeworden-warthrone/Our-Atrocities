@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270102a"
+ASSET_V = "20270102sk2"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -199,7 +199,7 @@ def write_power(base):
 
 def write_killers(base):
     import build_killers
-    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website" if path == "serial-killers.html" else "article")
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, og_image(base, path.replace("/", "-").removesuffix(".html").replace("serial-killers-", "case-")), "website" if path == "serial-killers.html" else "article")
     return build_killers.write(site_header("", "serial-killers.html"), seo, ASSET_V)
 
 def write_sources(base):

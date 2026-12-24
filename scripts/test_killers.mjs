@@ -15,17 +15,20 @@ try{
   await page.waitForSelector('#sk-name.is-on');const lit=await page.evaluate(()=>{const n=document.getElementById('sk-name').getBoundingClientRect(),s=document.querySelector('.sk-sky').getBoundingClientRect(),w=document.querySelector('.sk-hero .now-note').getBoundingClientRect();return n.left>=0&&n.right<=innerWidth&&n.top>=s.top&&n.bottom<=s.bottom&&(n.left>w.right||n.top>w.bottom||n.bottom<w.top);});
   assert(lit,`the lit name fits at ${width}`);
   const seen=await page.evaluate(()=>{const s=document.querySelector('.sk-hero').getBoundingClientRect();return [...document.querySelectorAll('.sk-lights i')].filter(i=>{const r=i.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=s.top&&r.bottom<=s.bottom;}).length;});
-  assert(seen>200&&(await page.locator('.sk-hero .now-note').textContent()).includes(`${seen} people`),`every light the page counts can be seen at ${width}: ${seen}`);
+  assert(seen>300&&(await page.locator('.sk-hero .now-note').textContent()).includes(`${seen} people`),`every light the page counts can be seen at ${width}: ${seen}`);
   await page.click('#now-all');assert.equal(await shown(page),cases.length);assert(await wide(page));
   await page.click('.now-tabs [data-status="medical"]');assert.equal(await shown(page),cases.filter(c=>c.kind==='medical').length);assert.match(page.url(),/kind=medical/);
   await page.selectOption('#now-place','Germany');assert.equal(await shown(page),1);
   await page.reload();await page.waitForSelector('.sk-card:visible');assert.equal(await shown(page),1,'the address keeps the filters');
   await page.click('#now-clear');await page.selectOption('#now-outcome','unidentified');assert.equal(await shown(page),cases.filter(c=>c.outcome==='unidentified').length);
   await page.click('#now-clear');await page.fill('#now-q','Konerak');assert.equal(await page.locator('.sk-card:visible h3').first().textContent(),'The Dahmer case','a victim\u2019s name finds the case');
+  await page.click('#now-clear');await page.selectOption('#now-how','silent');assert.equal(await shown(page),cases.filter(c=>(c.how||[]).some(h=>h.why==='silent')).length,'a case with several reasons is found by each');
   assert.deepEqual(errors,[]);await page.close();
  }));
  const page=await browser.newPage({viewport:{width:1366,height:900}});
  await page.goto(base+'serial-killers.html');
+ assert.equal(await page.locator('.sk-lives li').count(),9);
+ for(const row of await page.locator('.sk-went li').all()){const n=+await row.locator('.sk-tally b').textContent();assert.equal(await row.locator('.is-on').count(),n);assert(n>0);}
  const sorts=await page.locator('#now-sort option').allTextContents();assert.deepEqual(sorts,['Earliest first','Latest first','Name A\u2013Z'],'no ranking by number of victims');
  const starts=await page.locator('.sk-card').evaluateAll(l=>l.map(c=>c.dataset.id));
  await page.selectOption('#now-sort','latest');assert.equal(await page.locator('.sk-card').first().getAttribute('data-id'),starts.at(-1));
@@ -35,10 +38,28 @@ try{
   await page.goto(base+`serial-killers/${c.id}.html`);assert(await wide(page),c.id+' fits');
   const order=await page.locator('main h2').allTextContents();assert.equal(order[0],'The people who were killed',c.id+': victims first');
   assert.equal(await page.locator('.sk-count').count(),4);
+  assert.equal(await page.locator('.sk-told li').count(),c.victims.filter(v=>v.life).length,c.id+': every life is told');
+  assert.equal(await page.locator('.sk-people .sk-told li,.sk-people .sk-named li').count(),c.victims.length+(c.unnamed||0),c.id+': nobody is left out');
+  assert.equal(await page.locator('.sk-reason p').count(),(c.how||[]).length);
+  const card=await page.evaluate(()=>document.getElementById('sk-card').textContent);for(const v of c.victims)assert(!card.includes(v.name)||c.summary.includes(v.name),c.id+': no victim is named on the share card');
   const broken=await page.evaluate(()=>[...document.querySelectorAll('.sk-ref')].filter(a=>!document.getElementById(a.hash.slice(1))).length);assert.equal(broken,0,c.id+': every citation has its source');
   for(const [k,v] of Object.entries(c.counts))if(v.n)assert.equal(await page.locator(`.sk-count .sk-dots.is-${k} circle`).count(),v.n,c.id+' '+k+': one mark for each person');
  }
  await page.goto(base+'serial-killers.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Asesinos en serie');
+ // The share window, on a case page that has no site.css.
+ for(const width of [1366,360]){
+  await page.setViewportSize({width,height:800});await page.goto(base+'serial-killers/stephen-port.html');await page.click('#sk-share');await page.waitForSelector('#share-modal img[src]');
+  assert.equal(await page.locator('#share-modal h2').textContent(),'Share this case');assert(await wide(page));
+  for(const shape of ['story','feed','link']){await page.locator(`#share-modal input[value="${shape}"]`).check({force:true});await page.waitForSelector('#share-modal [data-do="save"]:not([disabled])');}
+  await page.keyboard.press('Escape');assert(await page.locator('#share-modal').isHidden());assert.equal(await page.evaluate(()=>document.activeElement.id),'sk-share');
+ }
+ // Theia: a case is found by its name, another name for it, a typo or a victim, and an ordinary search is left alone.
+ await page.goto(base+'index.html');await page.waitForFunction(()=>window.Theia);const ask=q=>page.evaluate(q=>Theia.cases(q).then(l=>l.map(c=>c.id)),q);
+ for(const [q,id] of [['Shipman','harold-shipman'],['jack the ripper','whitechapel-1888'],['Chikatillo','andrei-chikatilo'],['Konerak Sinthasomphone','jeffrey-dahmer'],['murders in Bowraville','bowraville']])assert.equal((await ask(q))[0],id,q);
+ assert.equal((await ask('serial killers')).length,cases.length);assert.deepEqual((await ask('serial killers in Canada')).sort(),cases.filter(c=>c.country==='Canada').map(c=>c.id).sort());
+ for(const q of ['Canada','Germany','Holocaust','Vietnam War','massacre','young','park','Emmett Till'])assert.deepEqual(await ask(q),[],q);
+ await page.goto(base+'index.html?q=Bowraville');await page.waitForSelector('#library-cases li');assert.match(await page.locator('#library-cases a').first().getAttribute('href'),/bowraville/);
+ await page.fill('#library-query','holocaust');await page.waitForFunction(()=>document.getElementById('library-cases').hidden);
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'serial-killers.html');assert.equal(await shown(plain),cases.length,'every case shows without scripts');
  console.log('Passed the Serial Killers section.');
 }finally{await browser.close();}

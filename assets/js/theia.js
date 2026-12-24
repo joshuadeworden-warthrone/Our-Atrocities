@@ -80,6 +80,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
+  var murders = []; // serial murder cases, searched by caseHits
   var entityIndex = {}, phraseKeys = [], usStates = [], surface = {};
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
 
@@ -135,7 +136,7 @@
     ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
-        usStates = ix.states || [];
+        usStates = ix.states || []; murders = ix.cases || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
       }
@@ -583,6 +584,23 @@
     return fixed.length > 1 ? done(run(fixed, 0.6), read) : empty;
   }
 
+  // Serial murder cases live in their own section. A case is found by its name or a victim's; the country, place and kind only count
+  // when the question is about murder, so an ordinary search for a country is not answered with killers.
+  function caseHits(q) {
+    var asked = tokens(q), about = /\b(?:serial|killers?|murder\w*)\b/.test(norm(q));
+    var items = murders.map(function (c) { return { name: c.name, find: [c.known_as, c.victims.join(' '), about ? 'serial killer killing murder murderer case ' + c.place + ' ' + c.country + ' ' + (c.kind === 'medical' ? 'medical nurse doctor hospital' : '') : ''].join(' '), c: c }; });
+    var got = rankList(q, items), read = got.read ? tokens(got.read) : asked;
+    if (!read.length) return [];
+    return got.items.filter(function (it) {
+      var d = termsOf(it), all = read.every(function (t) { return d.all.indexOf(t) !== -1; });
+      // One everyday word ("Young", "Park") is not a search for a person who had that name.
+      return all && (about || read.length > 1 || d.name.indexOf(read[0]) !== -1 || !(df[read[0]] > 12));
+    }).map(function (it) {
+      var who = it.c.victims.filter(function (v) { return read.every(function (t) { return tokens(v).indexOf(t) !== -1; }); });
+      return { id: it.c.id, name: it.c.name, known_as: it.c.known_as, years: it.c.years, place: it.c.place, victim: who[0] || '' };
+    });
+  }
+
   // A sort menu beside a search box: "Best match" is offered, and chosen, only while there is a search. A sort the reader picked is left alone.
   function orderFor(input, select, label) {
     var first = select.options[0], on = !!input.value.trim(), best = first.value === 'match';
@@ -591,7 +609,9 @@
     else { var was = select.value; select.remove(0); if (was === 'match') select.selectedIndex = 0; }
   }
 
-  window.Theia = { rankList: rankList, orderFor: orderFor, warm: load,
+  window.Theia = { rankList: rankList,
+    cases: function (q) { return load().then(function () { return caseHits(q); }); },
+    orderFor: orderFor, warm: load,
     // The records that answer a question, for lists whose entries quote records.
     records: function (q, n) { return load().then(function () { return answer(q).r.filter(function (r) { return !isPerson(r.e); }).slice(0, n || 4).map(function (r) { return { id: r.e.id, title: r.e.title }; }); }); },
     parse: function (q) { return load().then(function () { return parse(q); }); }, edit: function () { if (box) expand(); },
