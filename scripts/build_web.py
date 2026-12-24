@@ -47,6 +47,13 @@ LAW_WORDS = re.compile(r"\b(Act|Amendments?|Bill|Order|Treaty|Ordinance|Charter|
 ABBREV = re.compile(r"(?:\b(?:v|Lt|Col|Gen|Maj|Capt|Sgt|Dr|Mr|Mrs|Ms|St|No|Jr|Sr|vs|Pub|Stat|Rep|Sen|Gov|Brig|Prof|[A-Z])|\b[A-Z]\.[A-Z])\.$")
 
 
+# What a connection means. The words the reader sees for each are in assets/js/web-means.js. Rules: docs/historical-web.md, "What a connection means".
+MEANINGS = ("directed", "authorized", "funded", "investigated", "exposed", "opposed", "alleged", "related", "responsible", "harmed")
+# What a line made from a record's own field means. "supporting role" is not "related": the record does name that party.
+FIELD_MEANINGS = {"is recorded as a responsible party in": ("responsible", "from"), "is recorded in a supporting role in": ("responsible", "from"), "is the authority challenged in": ("opposed", "to"),
+                  "has a personal story within": ("harmed", "from")}
+
+
 def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
@@ -72,6 +79,50 @@ def is_theory(ev):
     return ev.get("evidence_strength") in ("unproven", "disproven")
 
 
+def years_in(text):
+    """Every year in a text, in order. "1937-38" counts as 1937 and 1938."""
+    out = []
+    for m in re.finditer(r"\b(1[0-9]{3}|20[0-9]{2})(?:\s?[–-]\s?(\d{2}))?\b(?!\d)", text):
+        out.append(int(m.group(1)))
+        if m.group(2) and int(m.group(1)[2:]) < int(m.group(2)):
+            out.append(int(m.group(1)[:2] + m.group(2)))
+    return out
+
+
+def dates_of(where, when, quotes, problems):
+    """The years a connection covers, taken only from its quoted words. None when the quotes do not date it.
+
+    `when` is set by hand where a quote holds several years: [year], [first, last], or false when none of them dates the connection."""
+    found = [y for q in quotes for y in years_in(q)]
+    if when is False:
+        return None
+    if when:
+        if any(y not in found for y in when) or list(when) != sorted(when) or len(when) > 2:
+            problems.append(f"{where}: when {when} must be one or two years, in order, from the quoted words")
+        return [when[0], when[-1]]
+    if len(set(found)) == 1:
+        return [found[0], found[0]]
+    if len(found) == 2 and any(re.search(rf"\b{found[0]}\s?(?:[–-]|to|until)\s?(?:{found[1]}|{str(found[1])[2:]})\b", q) for q in quotes):
+        return found
+    return None
+
+
+def event_years(ev):
+    """The years of the event itself, for a connection whose own date no source gives."""
+    ys = [re.match(r"\d{4}", str(ev["date"].get(k) or "")) for k in ("start", "end")]
+    ys = [int(y.group(0)) for y in ys if y]
+    return [ys[0], ys[-1]] if ys else None
+
+
+def meaning(where, item, problems):
+    """The meaning set by hand, and which end it describes ("to" for the second)."""
+    if item.get("means") not in MEANINGS:
+        problems.append(f"{where}: `means` must be one of {', '.join(MEANINGS)}")
+    if item.get("bears") not in (None, "to"):
+        problems.append(f"{where}: `bears` can only be \"to\"")
+    return item.get("means"), item.get("bears")
+
+
 def record_kind(ev):
     kind = ev["type"]["primary"]
     if ev.get("kind") != "positive":
@@ -91,7 +142,7 @@ def build(check_only=False):
         for ev in load(name):
             records.setdefault(ev["id"], ev)
     curated, leaders, people = load("web-links.json"), load("leaders.json")["leaders"], load("people.json")["people"]
-    problems, nodes, links, sources, source_ids = [], {}, {}, [], {}
+    problems, nodes, links, sources, source_ids, whens, unset = [], {}, {}, [], {}, {}, []
 
     def source(owner, src):
         key = (src.get("url") or "", src.get("title") or "")
@@ -113,9 +164,13 @@ def build(check_only=False):
         nodes[rid] = {"id": rid, "name": ev["title"], "kind": record_kind(ev), "about": ". ".join(x for x in (ev["date"].get("display"), ev["location"].get("name")) if x),
                       "url": f"events/{rid}.html", "status": ev["status"]}
 
-    def add_link(a, b, relation, level, evidence, stage=None, review=False):
+    def add_link(a, b, relation, level, evidence, stage=None, review=False, means="related", bears=None, when=None):
         key = (a, relation, b)
-        link = links.setdefault(key, {"a": a, "b": b, "rel": relation, "level": level, "ev": []})
+        link = links.setdefault(key, {"a": a, "b": b, "rel": relation, "level": level, "means": means, "ev": []})
+        if bears == "to" and means != "related":
+            link["bears"] = "b"  # the meaning describes the second entry, not the first
+        if when is not None:
+            whens[key] = when
         if stage:
             link["stage"] = stage
         if review:
@@ -158,7 +213,7 @@ def build(check_only=False):
             else:
                 relation = "is recorded as a responsible party in"
             add_record(ev["id"])
-            add_link(pid, ev["id"], relation, "record", {"q": f"{r['party']}: {unit}" if unit else r["party"], "rec": ev["id"], "s": record_sources(ev)}, review=ev["status"] != "published")
+            add_link(pid, ev["id"], relation, "record", {"q": f"{r['party']}: {unit}" if unit else r["party"], "rec": ev["id"], "s": record_sources(ev)}, None, ev["status"] != "published", *FIELD_MEANINGS.get(relation, ("related", None)))
         parent = ev.get("parent")
         if parent in records and not is_theory(records[parent]):
             add_record(ev["id"]); add_record(parent)
@@ -189,10 +244,10 @@ def build(check_only=False):
         evidence = {"q": re.sub(r"\s*\[s\d+\]", "", sentence), "rec": ev["id"], "s": record_sources(ev, cited or None)}
         if not cited:
             evidence["whole"] = True  # the record lists its sources but does not tie one to this sentence
-        add_link(link["from"], link["to"], link["relation"], "statement", evidence, link.get("stage"), ev["status"] != "published")
+        add_link(link["from"], link["to"], link["relation"], "statement", evidence, link.get("stage"), ev["status"] != "published", *meaning(where, link, problems), link.get("when"))
 
     # Checked lines about presidents and public figures.
-    excluded = curated["people_links_excluded"]
+    excluded, chosen = curated["people_links_excluded"], curated["people_meanings"]
     for person in leaders:
         sids = {s["id"]: s for s in person["sources"]}
         for rid in excluded.get(person["id"], []):
@@ -209,11 +264,17 @@ def build(check_only=False):
                     add_record(rid)
                     ids = [source(person["id"], sids[s]) for s in item["sources"] if s in sids]
                     evidence = {"q": item["text"], "who": person["id"], "s": ids}
+                    if part == "disputed":
+                        evidence["disputed"] = True
+                    pick = chosen.get(person["id"], {}).get(rid)
+                    if pick is None:
+                        unset.append(f"{person['id']} and {rid}")
+                    pick = pick if isinstance(pick, dict) else {"means": pick or "related"}
                     if check.get("record") in records:
                         evidence["rec"] = check["record"]
                         if not ids:
                             evidence["s"], evidence["whole"] = record_sources(records[check["record"]]), True
-                    add_link(person["id"], rid, "is connected by a checked statement to", "checked", evidence)
+                    add_link(person["id"], rid, "is connected by a checked statement to", "checked", evidence, None, False, *meaning(f"{person['id']} and {rid} (people_meanings)", pick, problems), pick.get("when"))
 
     for person in people:
         ev = records.get(person["event"])
@@ -221,8 +282,43 @@ def build(check_only=False):
             add_record(ev["id"])
             nodes[person["id"]] = {"id": person["id"], "name": person["name"], "kind": "person", "about": person["role"], "url": f"people/{person['id']}.html", "status": person["status"]}
             add_link(person["id"], ev["id"], "has a personal story within", "record",
-                     {"q": person["role"], "who": person["id"], "s": [source(person["id"], s) for s in person["sources"]]}, review=person["status"] != "published")
+                     {"q": person["role"], "who": person["id"], "s": [source(person["id"], s) for s in person["sources"]]}, None, person["status"] != "published", curated["story_meanings"].get(person["id"], "harmed"))
 
+    # How strong the evidence is, when it happened, and what the people concerned said about it.
+    for key, link in links.items():
+        ev = records.get(link["ev"][0].get("rec")) or records.get(key[2]) or records.get(key[0])
+        cited = [([sources[i] for i in e["s"]], e.get("whole")) for e in link["ev"]]
+        link["proof"] = ("grouping" if link["level"] == "archive" else "alleged" if link["means"] == "alleged" else "listed" if link["level"] == "record"
+                         else "record" if not link.get("review") and any(s and (all if whole else any)(x["r"] == 1 for x in s) for s, whole in cited) else "reported")
+        years = dates_of(f"{key[0]} -> {key[2]}", whens.get(key), [e["q"] for e in link["ev"]], problems) if link["level"] in ("statement", "checked") else None
+        if years:
+            link["y"] = years
+        elif ev and event_years(ev):
+            link["y"], link["about"] = event_years(ev), True  # these are the event's years; no source here dates the connection
+        said = []
+        for rid in (r for r in (key[0], key[2]) if r in records):
+            for row in records[rid]["sections"].get("what_those_responsible_said") or []:
+                ids = [s for s in records[rid]["sources"] if s["id"] == row.get("source_id")]
+                if row.get("quote") and ids and any(speaks(nodes[e], row["speaker"]) for e in (key[0], key[2])):
+                    said.append({"who": row["speaker"], "q": row["quote"], "date": row.get("date"), "rec": rid, "s": source(rid, ids[0])})
+        if said:
+            link["said"] = said[:4]
+    # What each record itself says is disputed, its sources, and what followed. Loaded only when a reader opens a connection or a record.
+    details = {}
+    for rid in [n for n in nodes if n in records]:
+        ev, row = records[rid], {}
+        row["s"] = record_sources(ev)
+        disputed = [{"q": d["question"], "v": [[p["view"], *[source(rid, s) for s in ev["sources"] if s["id"] == p.get("source_id")]] for p in d["positions"]]} for d in ev["sections"].get("what_is_disputed") or [] if d.get("positions")]
+        if disputed:
+            row["d"] = disputed
+        acc = ev.get("accountability", {})
+        for short, rows in (("c", acc.get("after", {}).get("changed")), ("f", acc.get("fates"))):
+            if rows:
+                row[short] = [[r.get("when") or f"{r['name']}, {r['role']}", re.sub(r"\s*\[s\d+\]", "", r["text"]), *[source(rid, s) for s in ev["sources"] if f"[{s['id']}]" in r["text"]]] for r in rows]
+        details[rid] = row
+    if unset:
+        print("No meaning chosen yet, so shown as Related (people_meanings in data/web-links.json): " + "; ".join(sorted(set(unset))))
+    problems += [f"people_meanings: {who} has no checked line about {rid}" for who, rows in chosen.items() for rid in rows if (who, "is connected by a checked statement to", rid) not in links]
     if problems:
         raise SystemExit("Historical Web problems:\n  " + "\n  ".join(problems) + "\nFix the quote or the link in data/web-links.json, then run scripts/build_web.py again.")
     linked = {end for key in links for end in (key[0], key[2])}
@@ -234,8 +330,20 @@ def build(check_only=False):
             if not ev["s"] and link["level"] != "archive":
                 raise SystemExit(f"{link['a']} -> {link['b']}: evidence without a source")
     if not check_only:
+        (DATA / "web-details.json").write_text(json.dumps({"_note": "Generated by scripts/build_web.py. Do not edit by hand. s: sources, d: what is disputed, c: what changed, f: what happened to those responsible.", "records": details}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
         (DATA / "web.json").write_text(json.dumps(graph, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return graph
+
+
+def speaks(node, speaker):
+    """Is this entry the one speaking? A person by surname, anything else by its full name or initials."""
+    name = re.sub(r"\s*\(.*\)", "", node["name"])
+    if node["kind"] == "person":
+        return bool(re.search(rf"\b{re.escape(name.split()[-1])}\b", speaker)) and name.split()[-1] not in ("Jr.", "Sr.")
+    if node["kind"] not in ("organization", "corporation", "military"):
+        return False
+    short = re.search(r"\(([A-Z][A-Za-z0-9.]+)\)", node["name"])
+    return any(re.match(rf"{re.escape(n)}\b", speaker) for n in [name] + ([short.group(1)] if short else []))
 
 
 def record_passages(ev):
@@ -346,6 +454,21 @@ def build_topics(check_only=False):
         if not item.get("proof") and ALLEGED.search(item["says"]):
             problems.append(f"{where}: the text sounds like an allegation, so set proof by hand (record, reported or alleged)")
         return proof_of(item, ev)
+
+    def tie(where, t, found):
+        """A thread between two points: what it means, how strong it is, and the years its quotes give it."""
+        means, bears = meaning(where, t, problems)
+        out = {"a": t["from"], "b": t["to"], "says": t["says"], "means": means, "ev": found, "proof": proof(where, t, found)}
+        if means == "alleged" and out["proof"] != "alleged":
+            problems.append(f"{where}: an alleged thread needs proof alleged")
+        if bears and means != "related":
+            out["bears"] = "b"
+        years = dates_of(where, t.get("when"), [e["q"] for e in found], problems)
+        if years:
+            out["y"] = years
+        if t.get("other"):
+            out["other"] = other_side(where, t)
+        return out
 
     def other_side(where, item):
         """Rulings, official findings, and what the accused said on the record. Opinion does not belong here."""
@@ -590,7 +713,7 @@ def build_topics(check_only=False):
             if t["from"] not in points or t["to"] not in points:
                 problems.append(f"{where}: joins an unknown point")
             found = evidence(where, t)
-            ties.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
+            ties.append(tie(where, t, found))
         if w.get("record") and w["record"] not in records:
             problems.append(f"{w['id']}: no record called {w['record']}")
         # The opening view: a summary short enough to read in 30 seconds, and four key points that each open their own evidence.
@@ -611,7 +734,7 @@ def build_topics(check_only=False):
         if t["from"] not in known or t["to"] not in known:
             problems.append(f"{where}: joins an unknown war")
         found = evidence(where, t)
-        threads.append({"a": t["from"], "b": t["to"], "says": t["says"], "ev": found, "proof": proof(where, t, found)})
+        threads.append(tie(where, t, found))
     changes = []
     for c in data.get("changes", []):  # a ruling, law or release that changed a point; its month must be on the point or in its evidence
         p = next((p for w in webs if w["id"] == c["web"] for s in w["strands"] for p in s["points"] if p["id"] == c["point"]), None)
@@ -710,11 +833,11 @@ def build_near(graph, topics):
     for link in graph["links"]:
         for here, there in ((link["a"], link["b"]), (link["b"], link["a"])):
             if names[here].get("url", "").startswith("events/"):
-                near.setdefault(here, {}).setdefault(there, []).append((bool(link.get("review")), rank[link["level"]]))
+                near.setdefault(here, {}).setdefault(there, []).append((bool(link.get("review")), rank[link["level"]], link["means"]))
     out = {}
     for rid, found in near.items():
         best = sorted(found, key=lambda t: (min(found[t]), names[t]["name"]))
-        out[rid] = {"n": len(best), "p": [[t, names[t]["name"], names[t]["kind"], int(min(found[t])[0])] for t in best[:6]]}
+        out[rid] = {"n": len(best), "p": [[t, names[t]["name"], names[t]["kind"], int(min(found[t])[0]), min(found[t])[2]] for t in best[:6]]}
     for web in topics["webs"]:
         for rid in [web.get("record")] + [p.get("open") for s in web["strands"] for p in s["points"]]:
             if rid and web["id"] not in out.setdefault(rid, {"n": 0, "p": []}).setdefault("w", []):
@@ -724,6 +847,11 @@ def build_near(graph, topics):
 
 if __name__ == "__main__":
     g = build("--check" in sys.argv)
+    if "--check" not in sys.argv:
+        kinds = {}
+        for l in g["links"]:
+            kinds[l["means"]] = kinds.get(l["means"], 0) + 1
+        print("What they mean: " + ", ".join(f"{v} {k}" for k, v in sorted(kinds.items(), key=lambda x: -x[1])))
     levels = {}
     for l in g["links"]:
         levels[l["level"]] = levels.get(l["level"], 0) + 1
