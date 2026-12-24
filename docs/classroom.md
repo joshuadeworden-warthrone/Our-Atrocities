@@ -2,7 +2,12 @@
 
 Students and teachers have separate pages.
 
-- `workspace.html` is for students. Its four rooms are My research, Investigate, Evidence board and Assignments. The address after `#` picks the room. Nothing in it may link to the teachers' page or name it.
+- `workspace.html` is for students and anyone else doing research. Its four rooms are My research, Investigate, Evidence board and Assignments. The address after `#` picks the room. Nothing in it may link to the teachers' page or name it.
+- **The front of the workspace** (`#research`, `assets/js/workspace.js`, `assets/css/workspace.css`) has the search, questions to start from, unfinished work, the shelf of saved records, a marked document, citations and the backup file. Its own content is `data/workspace.json`:
+  - `questions` open an evidence board with four records. Name published records only, ask a question the records can answer more than one way, and never word it so it gives the answer.
+  - `read` is one real document with six marked places. Each `box` is left, top, width and height as percentages of the scan. Every note must be true of the page shown or of its record.
+  - `cards` are pictures for case cards. A picture must not give the case away or show someone being harmed. The My Lai and Abu Ghraib cases have none for that reason.
+  - The opening photo is written in `workspace.html`, not by script, and `data-desk-room` on `<html>` hides it in the other rooms.
 - `teachers.html` is for teachers: lessons, a page for each lesson (`#lesson/us`), cases, the skills chart, handouts, the assignment builder (`#build`) and everything that prints with answers (`#print/...`). The site has no sign-in, so a student who has the address can still open it.
 - **Its name** is written in the `<title>` and `<h1>` of `teachers.html` (Spanish in `data-es`). The menu has its own copy in `scripts/build_pages.py`.
 - Both pages use `assets/js/classroom.js`. `elsewhere()` moves an address to the page it belongs to, so old `workspace.html#teach` links still arrive. The teachers' screens are in `assets/js/teachers.js` and `assets/css/teachers.css`.
@@ -27,4 +32,4 @@ Students and teachers have separate pages.
 - **Handouts** open as a white page at `#print/...` and print alone. Answer keys start on their own page.
 - **Cite this page** is `assets/js/cite.js`. A button needs `data-cite-title`, `data-cite-path` and `data-cite-date`. The date is the last entry in the record's change log, not the day it was last checked.
 
-Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs`.
+Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs` and `node scripts/test_workspace.mjs`.
