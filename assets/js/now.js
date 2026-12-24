@@ -23,8 +23,8 @@ document.querySelectorAll('.now-next li').forEach(function(li){li.hidden=li.data
 if(document.querySelector('.now-next'))document.querySelector('.now-next').hidden=!document.querySelector('.now-next li:not([hidden])');
 
 var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tabs=Array.from(document.querySelectorAll('.now-tabs button')),key=document.querySelector('.now-tabs').dataset.key,picks=Array.from(document.querySelectorAll('.now-picks select')).map(function(s){return s.name;}).filter(function(k){return k!=='sort';}),status='',all=false,FIRST=9;
-var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
-cards.forEach(function(c){c.words=plain(c.dataset.words);});
+// Theia reads the search here as it does in every other list, so typos and other names work.
+var items=cards.map(function(c){return {name:c.querySelector('h3').textContent,find:c.dataset.words,card:c};});
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
 markSaved();
 
@@ -35,10 +35,10 @@ function fill(from){
  picks.concat('sort').forEach(function(k){var s=$('now-'+k);s.value=from.get(k)||'';if(s.selectedIndex<0)s.value='';});
 }
 function render(){
- var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),want={},sort=$('now-sort').value;
+ var query=$('now-q').value.trim(),hits=query?new Set(Theia.rankList(query,items).items.map(function(i){return i.card;})):null,want={},sort=$('now-sort').value;
  want[key]=status;
  picks.forEach(function(k){want[k]=$('now-'+k).value;$('now-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
- var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&words.every(function(w){return c.words.includes(w);});};
+ var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&(!hits||hits.has(c));};
 
  tabs.forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.status===status));

@@ -232,8 +232,9 @@
   function release(e) { var d = drag, one = Object.keys(touches).length === 1; delete touches[e.pointerId]; canvas.classList.remove('is-drag'); drag = null; pinch = 0; if (e.type === 'pointerup' && d && one && !d.moved) { var n = hit(d.x, d.y); if (n && picking) pickEnd(n.id); else if (n && n.id !== focusId) open(n.id, true); } }
   canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('pointerleave', function () { if (!drag && hover) { hover = null; draw(); } tip.hidden = true; });
-  // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms.
-  canvas.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * .004), p[0], p[1]); }, { passive: false });
+  // Plain scrolling moves the page; Ctrl or Command with the wheel (and trackpad pinch) zooms. A sideways swipe moves the map,
+  // so it cannot push the page sideways or send the browser back a page.
+  canvas.addEventListener('wheel', function (e) { if (!e.ctrlKey && !e.metaKey) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); cam.x += e.deltaX * (e.deltaMode ? 16 : 1) / cam.k; tip.hidden = true; draw(); } return; } e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * .004), p[0], p[1]); }, { passive: false });
   $('web-in').addEventListener('click', function () { zoomAt(1.45, W / 2, H / 2); });
   $('web-out').addEventListener('click', function () { zoomAt(1 / 1.45, W / 2, H / 2); });
   $('web-fit').addEventListener('click', function () { cam = { x: home.x, y: home.y, k: home.k }; draw(); });

@@ -99,3 +99,8 @@
  .web-tip{display:none}
  .web-stage canvas{touch-action:pan-y}
 }
+
+/* The opening section is 100vw wide, which includes the scrollbar, so the page was a scrollbar's width too wide.
+   Only the maps, tabs and tables inside the page may scroll sideways. */
+html,body{overflow-x:clip}
+.web-panel,.tw-tabs,.tw-found{overscroll-behavior-x:contain}

@@ -88,7 +88,8 @@
 .now-tabs button:hover{color:var(--text)}
 .now-tabs button[aria-pressed=true]{color:var(--text);border-color:var(--accent)}
 .now-tabs b{font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-.now-refine input{width:100%;max-width:380px;justify-self:end;height:42px;padding:0 14px;border:1px solid #3d4958;border-radius:21px;background:#0b111a;font-size:14px}
+.now-refine .theia-input-wrap{max-width:380px;justify-self:end}
+.now-refine input{width:100%;height:42px;padding:0 14px;border-radius:7px;background:#0b111a;font-size:14px}
 .now-refine input::placeholder{color:#9aa5b3}
 .now-picks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 30px;padding:10px 0;border-top:1px solid var(--line)}
 .now-picks label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted)}
@@ -132,7 +133,7 @@
 .now-language select{min-height:40px;padding:0 10px;border:1px solid #3d4958;border-radius:7px;background:#0b111a;color:var(--text)}
 .now-page+.footer{margin-top:0}
 
-@media(max-width:1100px){.now-docket{grid-template-columns:repeat(2,minmax(0,1fr))}.now-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.now-refine{grid-template-columns:1fr}.now-refine input{justify-self:start;margin:4px 0 14px;max-width:none}}
+@media(max-width:1100px){.now-docket{grid-template-columns:repeat(2,minmax(0,1fr))}.now-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.now-refine{grid-template-columns:1fr}.now-refine .theia-input-wrap{justify-self:start;margin:4px 0 14px;max-width:none}}
 /* Below this width the words need the space, so the map moves under them. */
 @media(max-width:900px){
  .now-hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}
