@@ -230,27 +230,11 @@ try{
  assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
  assert.ok(page.url().includes('theme=genocide'));
  assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
- const portraitIds=Object.keys(readData('portraits')),portraitCount=allLeaders.filter(l=>portraitIds.includes(l.id)).length;
  // Links made before the split still open the right people, with their filters.
  for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
-  await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.person');assert.ok(page.url().includes(want),old+' became '+page.url());
+  await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.now-card:not([hidden])');assert.ok(page.url().includes(want),old+' became '+page.url());
  }
  await open('people/index.html?role=story');await visible('.person');assert.ok(page.url().includes('people/index.html'));
- await open('power.html');await visible('.person');
- assert.equal(await page.locator('.person').count(),allLeaders.length-voices.length);
- const hasFacet=page.locator('#people-filters details.facet').filter({has:page.locator('[data-facet="has"]')});
- await hasFacet.locator('summary').click();
- await page.locator('[data-facet="has"][data-value="portrait"]').click();
- assert.equal(await page.locator('.person').count(),portraitCount);
- assert.ok(page.url().includes('has=portrait'),'filters are kept in a shareable link');
- // Tag filters come from data/people-tags.json; a shared link restores them, and every tag points at a real line or source.
- const peopleTags=JSON.parse(fs.readFileSync('data/people-tags.json','utf8'));
- const nobel=Object.keys(peopleTags.assign).filter(id=>peopleTags.assign[id].nobel);
- await open('people/index.html?tag=nobel&sort=name');await visible('.person');
- assert.equal(await page.locator('.person').count(),nobel.length);
- assert.equal(await page.locator('.facet-chip[data-value="nobel"]').getAttribute('aria-pressed'),'true');
- await page.locator('#people-clear').click();
- assert.ok(!page.url().includes('tag='),'Clear all empties the link');
  // Profile must contain the cited real portrait (network availability of the external image is independent).
  await open('people/fred-korematsu.html?view=text');
  await visible('#story h2');

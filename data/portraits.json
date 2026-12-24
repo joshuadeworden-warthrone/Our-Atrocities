@@ -640,5 +640,77 @@
     "link": "https://www.loc.gov/item/93505758/",
     "license": "No known restrictions on publication",
     "license_url": ""
+  },
+  "bill-clinton": {
+    "src": "assets/portraits/bill-clinton.jpg",
+    "alt": "Official portrait of Bill Clinton, 1993",
+    "credit": "Bob McNeely, The White House, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Bill_Clinton.jpg",
+    "license": "Public domain",
+    "license_url": ""
+  },
+  "colin-powell": {
+    "src": "assets/portraits/colin-powell.jpg",
+    "alt": "Official portrait of Colin Powell as secretary of state, 2001",
+    "credit": "U.S. Department of State, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Colin_Powell_official_Secretary_of_State_photo.jpg",
+    "license": "Public domain",
+    "license_url": ""
+  },
+  "joseph-stalin": {
+    "src": "assets/portraits/joseph-stalin.jpg",
+    "alt": "Joseph Stalin at the Tehran Conference, November 1943",
+    "credit": "U.S. Signal Corps, Library of Congress, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:CroppedStalin1943.jpg",
+    "license": "Public domain",
+    "license_url": ""
+  },
+  "adolf-hitler": {
+    "src": "assets/portraits/adolf-hitler.jpg",
+    "alt": "Portrait of Adolf Hitler, 1938",
+    "credit": "Heinrich Hoffmann, Bundesarchiv, Bild 183-H1216-0500-002, via Wikimedia Commons (cropped and retouched there)",
+    "link": "https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop.jpg",
+    "license": "CC BY-SA 3.0 DE",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "nelson-mandela": {
+    "src": "assets/portraits/nelson-mandela.jpg",
+    "alt": "Nelson Mandela, October 1994",
+    "credit": "Kingkongphoto and celebrity-photos.com, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "vladimir-putin": {
+    "src": "assets/portraits/vladimir-putin.jpg",
+    "alt": "Vladimir Putin, February 2020",
+    "credit": "TASS, kremlin.ru, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2020-02-20).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "radovan-karadzic": {
+    "src": "assets/portraits/radovan-karadzic.jpg",
+    "alt": "Radovan Karadžić, March 1994",
+    "credit": "Mikhail Evstafiev, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Evstafiev-Radovan_Karadzic_3MAR94.jpg",
+    "license": "CC BY-SA 2.5",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "winston-churchill": {
+    "src": "assets/portraits/winston-churchill.jpg",
+    "alt": "Winston Churchill, August 1944",
+    "credit": "British Government, Imperial War Museums HU 90973, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Churchill_HU_90973.jpg",
+    "license": "Public domain",
+    "license_url": ""
+  },
+  "mao-zedong": {
+    "src": "assets/portraits/mao-zedong.jpg",
+    "alt": "Mao Zedong, February 1972, cropped from a photo with Richard Nixon",
+    "credit": "White House Photo Office, U.S. National Archives 194759, via Wikimedia Commons (cropped)",
+    "link": "https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_Mao_Zedong.jpg",
+    "license": "Public domain",
+    "license_url": ""
   }
 }
