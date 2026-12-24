@@ -14,7 +14,7 @@ try{
   await page.goto(base+'progress.html');await page.waitForSelector('#now-all:visible');
   const wide=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
   assert(await wide(),`no sideways scrolling at ${width}`);
-  assert.equal(await page.locator('.act-chart .now-pin').count(),total,'one dot for each act');assert.equal(await shown(page),9);
+  assert.equal(await page.locator('.act-lane .now-pin').count(),total,'one dot for each act');assert.equal(await shown(page),9);
   assert.equal(await page.locator('.act-waits>ol>li').count(),cfg.answered.length);assert.equal(await page.locator('.act-people li').count(),cfg.people.length);
   assert.equal(await page.locator('main aside,main dialog').count(),0,'no side panel');
   const box=await page.locator('.now-refine').boundingBox(),grid=await page.locator('.now-grid').boundingBox();
@@ -36,14 +36,22 @@ try{
  const page=await browser.newPage({viewport:{width:1366,height:900}});
  // Every dot opens its card, and no card runs off the side of the screen.
  await page.goto(base+'progress.html');
- const off=await page.evaluate(()=>[...document.querySelectorAll('.act-chart .now-tip')].filter(t=>{const r=t.getBoundingClientRect();return r.left<0||r.right>innerWidth;}).map(t=>t.textContent));
+ const off=await page.evaluate(()=>[...document.querySelectorAll('.act-lane .now-tip')].filter(t=>{const r=t.getBoundingClientRect();return r.left<0||r.right>innerWidth;}).map(t=>t.textContent));
  assert.deepEqual(off,[]);
- const pin=page.locator('.act-chart .now-pin').nth(40);await pin.hover();assert.equal(await pin.evaluate(p=>getComputedStyle(p.nextElementSibling).visibility),'visible');
+ const pin=page.locator('.act-lane .now-pin').nth(40);await pin.hover();assert.equal(await pin.evaluate(p=>getComputedStyle(p.nextElementSibling).visibility),'visible');
  // The years beside each wait add up.
  for(const [i,n] of [...cfg.answered].sort((a,b)=>a.answer-a.to-b.answer+b.to).entries()){
   const text=await page.locator('.act-wait').nth(i).textContent();assert.match(text,n.answer===n.to?/same year/:new RegExp(`^${n.answer-n.to} years`));}
- // The counts above the chart filter the records.
- await page.click('.now-tally [data-status="care"]');await page.waitForFunction(()=>/group=care/.test(location.search));
+ // A row's name filters the records, and so does a collection. An act in two collections shows in both.
+ await page.click('.act-lanes [data-status="relief"]');await page.waitForFunction(()=>/group=relief/.test(location.search));
+ const acts=json('good.json'),held=k=>acts.filter(a=>[a.collection,...a.also_in||[]].includes(k)).length;
+ assert.equal(await page.locator('.act-shelf').count(),8);
+ for(const k of ['courage','memory']){
+  await page.goto(base+'progress.html');await page.click(`.act-shelf[data-status="${k}"]`);await page.waitForFunction(k=>location.search.includes('group='+k),k);
+  if(await page.locator('#now-all').isVisible())await page.click('#now-all');assert.equal(await shown(page),held(k));
+  assert.equal(await page.locator('.act-about:visible').count(),1);assert.equal(await page.locator('.now-card:visible[data-id="memorial-russia"]').count(),1);}
+ // The World Peace Foundation counted 43 campaigns.
+ assert.equal(cfg.endings.kinds.reduce((n,k)=>n+k.count,0),43);assert.equal(await page.locator('.act-endings>li').count(),3);
  // From a filtered view to a record and back.
  await page.goto(base+'progress.html?group=science');await page.locator('.now-card:visible h3 a').first().click();await page.waitForURL(/events\//);
  await page.click('#record-back');await page.waitForURL(/progress\.html\?group=science/);

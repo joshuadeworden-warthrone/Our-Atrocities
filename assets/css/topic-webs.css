@@ -339,3 +339,12 @@
 .is-photo figcaption{margin:0 0 6px;padding:10px 12px;border-radius:8px;background:#0b1019f2;color:#d5dae2;font-size:13px;line-height:1.45;text-align:left}
 .tw-rest>.tw-news{margin-bottom:30px}.tw-ways+h2{margin-top:44px}
 @media(max-width:560px){.tw-cards,.tw-halves .tw-cards{grid-template-columns:1fr}.web-main #tw-find-all input{height:54px;font-size:16px}.is-photo figure{aspect-ratio:16/9}}
+
+/* What a thread between two points means (docs/historical-web.md, "What a connection means"). */
+.tw-knot::before{background:var(--m,#f0dcb0)}.tw-tie.is-related{stroke-width:1.1;filter:none}
+.tw-ties .web-mean{display:flex;margin:3px 0;font-size:13px;color:var(--text)}.tw-route .web-mean{color:var(--text)}
+.tw-means{align-items:center;flex-basis:100%}.tw-means[hidden]{display:none}.tw-means>span{font-size:13px;color:#c0c7d1;margin-right:6px}
+.tw-means:not(:has([aria-pressed=true])) button{opacity:1;text-decoration:none}.tw-means button[aria-pressed=true]{border-color:var(--accent)}
+.tw-when-list strong{display:block;padding-top:9px;font:600 14px/1.4 var(--sans);color:#e4c78e;font-variant-numeric:tabular-nums}
+.tw-text{max-width:860px}.tw-text h2{font-size:30px;margin:0 0 8px}.tw-text>p{color:var(--muted);margin:0 0 8px}.tw-text h3{font:500 23px/1.3 var(--serif);margin:28px 0 6px}
+.tw-text ul{list-style:none;margin:0;padding:0}.tw-text section>ul>li{padding:12px 0;border-top:1px solid #283341;margin:0}.tw-text b{font:500 18px/1.35 var(--serif)}.tw-text li small{color:#c4ab7c;font-size:13px}.tw-text li p{margin:4px 0 6px}
