@@ -107,6 +107,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-3.log 2>&1 &
           sleep 1
           node scripts/test_web_browser.mjs
+          node scripts/test_web_meanings.mjs
       - name: Exercise sentence-level evidence
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &

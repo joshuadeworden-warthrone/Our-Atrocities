@@ -69,7 +69,7 @@
     nodes = {}; keyOf = {}; var byName = {};
     g.nodes.forEach(function (n) { nodes[n.id] = { name: n.name, kind: n.kind, url: n.url, out: [] }; if (ACTORS[n.kind]) byName[n.kind + fold(n.name)] = n.id; });
     g.links.forEach(function (l) {
-      join(l.a, l.b, { a: l.a, b: l.b, says: nodes[l.a].name + ' ' + l.rel + ' ' + nodes[l.b].name + '.', ev: l.ev.map(function (v) { return { q: v.q, s: v.s.map(function (i) { return g.sources[i]; }), rec: v.rec, who: v.who, review: v.review || l.review }; }) });
+      join(l.a, l.b, { a: l.a, b: l.b, says: nodes[l.a].name + ' ' + l.rel + ' ' + nodes[l.b].name + '.', means: l.means, ev: l.ev.map(function (v) { return { q: v.q, s: v.s.map(function (i) { return g.sources[i]; }), rec: v.rec, who: v.who, review: v.review || l.review }; }) });
     });
     entries.forEach(function (e) { // the same person, company or government in two webs is one entry
       var known = e.person && nodes[e.person] ? e.person : ACTORS[e.kind] && (byName[e.kind + fold(e.name)]), key = known || (ACTORS[e.kind] ? 'name:' + e.kind + fold(e.name) : e.ref);
@@ -84,7 +84,7 @@
         join(key, to, { a: key, b: to, says: v.from === 'record' ? 'The record “' + v.name + '” is quoted for “' + e.name + '”.' : 'A checked line about ' + nodes[to].name + ' is quoted for “' + e.name + '”.', ev: [v], quoted: 1 });
       });
     });
-    Object.keys(webs).forEach(function (w) { if (!webs[w].index) webs[w].ties.forEach(function (t) { var a = keyOf[w + '/' + t.a], b = keyOf[w + '/' + t.b]; if (a && b) join(a, b, { a: a, b: b, says: t.says, ev: t.ev, tie: 1 }); }); });
+    Object.keys(webs).forEach(function (w) { if (!webs[w].index) webs[w].ties.forEach(function (t) { var a = keyOf[w + '/' + t.a], b = keyOf[w + '/' + t.b]; if (a && b) join(a, b, { a: a, b: b, says: t.says, ev: t.ev, tie: 1, means: t.means }); }); });
     archive = g.nodes.map(function (n) { return { ref: n.id, name: n.name, kind: n.kind, where: 'Whole archive', find: n.about || '' }; });
   }
   function broad(n) { return n.out.length > 45 || (n.kind === 'government' && !n.refs && n.out.length > 3); }

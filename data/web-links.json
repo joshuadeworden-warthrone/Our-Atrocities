@@ -579,14 +579,20 @@
    "to": "nazi-germany",
    "record": "nuremberg-trials",
    "quote": "tried 22 major Nazi leaders",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "nuremberg-trials",
    "relation": "received evidence about",
    "to": "holocaust",
    "record": "holocaust",
-   "quote": "entered as evidence at the International Military Tribunal at Nuremberg"
+   "quote": "entered as evidence at the International Military Tribunal at Nuremberg",
+   "means": "investigated",
+   "when": [
+    1945,
+    1946
+   ]
   },
   {
    "from": "nuremberg-trials",
@@ -594,35 +600,40 @@
    "to": "world-war-ii",
    "record": "world-war-ii",
    "quote": "The Nuremberg tribunal's 1946 judgment found",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "ss",
    "relation": "kept records documenting",
    "to": "holocaust",
    "record": "holocaust",
-   "quote": "Einsatzgruppen reports and SS correspondence"
+   "quote": "Einsatzgruppen reports and SS correspondence",
+   "means": "related"
   },
   {
    "from": "heinrich-himmler",
    "relation": "spoke openly to SS officers about",
    "to": "holocaust",
    "record": "holocaust",
-   "quote": "Heinrich Himmler described the killing of Jews openly"
+   "quote": "Heinrich Himmler described the killing of Jews openly",
+   "means": "related"
   },
   {
    "from": "reinhard-heydrich",
    "relation": "announced the planned extent of",
    "to": "holocaust",
    "record": "holocaust",
-   "quote": "Reinhard Heydrich told government and Nazi Party officials"
+   "quote": "Reinhard Heydrich told government and Nazi Party officials",
+   "means": "related"
   },
   {
    "from": "near-east-relief",
    "relation": "aided survivors of",
    "to": "armenian-genocide",
    "record": "armenian-genocide",
-   "quote": "Near East Relief, was set up to aid them"
+   "quote": "Near East Relief, was set up to aid them",
+   "means": "related"
   },
   {
    "from": "joe-biden",
@@ -630,7 +641,8 @@
    "to": "federal-indian-boarding-schools",
    "record": "federal-indian-boarding-schools",
    "quote": "President Biden formally apologized",
-   "stage": "Official apology"
+   "stage": "Official apology",
+   "means": "related"
   },
   {
    "from": "us-supreme-court",
@@ -638,14 +650,19 @@
    "to": "jim-crow-segregation",
    "record": "jim-crow-segregation",
    "quote": "the Supreme Court upheld a Louisiana law",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized",
+   "when": [
+    1896
+   ]
   },
   {
    "from": "civil-rights-act-1964",
    "relation": "ended segregation in public places under",
    "to": "jim-crow-segregation",
    "record": "jim-crow-segregation",
-   "quote": "which ended segregation in public places"
+   "quote": "which ended segregation in public places",
+   "means": "opposed"
   },
   {
    "from": "brown-v-board-and-little-rock",
@@ -653,7 +670,11 @@
    "to": "jim-crow-segregation",
    "record": "jim-crow-segregation",
    "quote": "it reversed itself for schools in Brown v. Board",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "opposed",
+   "when": [
+    1954
+   ]
   },
   {
    "from": "us-supreme-court",
@@ -661,35 +682,49 @@
    "to": "colfax-massacre",
    "record": "colfax-massacre",
    "quote": "the Supreme Court ordered the defendants discharged",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "related"
   },
   {
    "from": "wilmington-commission",
    "relation": "investigated",
    "to": "wilmington-coup-1898",
    "record": "wilmington-coup-1898",
-   "quote": "1898 Wilmington Race Riot Commission"
+   "quote": "1898 Wilmington Race Riot Commission",
+   "means": "investigated",
+   "when": [
+    2000,
+    2006
+   ]
   },
   {
    "from": "chicago-commission",
    "relation": "reported on the Chicago riot in",
    "to": "red-summer-1919",
    "record": "red-summer-1919",
-   "quote": "The Chicago Commission on Race Relations reported"
+   "quote": "The Chicago Commission on Race Relations reported",
+   "means": "investigated"
   },
   {
    "from": "us-congress",
    "relation": "extended and later repealed",
    "to": "chinese-exclusion-act",
    "record": "chinese-exclusion-act",
-   "quote": "Congress repealed the exclusion acts in 1943"
+   "quote": "Congress repealed the exclusion acts in 1943",
+   "means": "authorized",
+   "when": [
+    1892,
+    1943
+   ]
   },
   {
    "from": "radiation-exposure-compensation-act",
    "relation": "compensates people exposed at",
    "to": "nevada-test-site-downwinders",
    "record": "nevada-test-site-downwinders",
-   "quote": "pays a one-time $100,000"
+   "quote": "pays a one-time $100,000",
+   "means": "related",
+   "when": false
   },
   {
    "from": "us-supreme-court",
@@ -697,14 +732,16 @@
    "to": "guantanamo-detention",
    "record": "guantanamo-detention",
    "quote": "the Supreme Court ruled that the detainees",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "un-security-council",
    "relation": "imposed",
    "to": "iraq-sanctions-1990s",
    "record": "iraq-sanctions-1990s",
-   "quote": "the UN Security Council imposed economic sanctions"
+   "quote": "the UN Security Council imposed economic sanctions",
+   "means": "authorized"
   },
   {
    "from": "un-coi-dprk",
@@ -712,7 +749,8 @@
    "to": "north-korea-prison-camps",
    "record": "north-korea-prison-camps",
    "quote": "found in February 2014 that crimes against humanity",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "icty",
@@ -720,7 +758,8 @@
    "to": "radovan-karadzic",
    "record": "bosnian-ethnic-cleansing",
    "quote": "the UN tribunal convicted Radovan Karadžić",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "radovan-karadzic",
@@ -728,7 +767,8 @@
    "to": "bosnian-ethnic-cleansing",
    "record": "bosnian-ethnic-cleansing",
    "quote": "the UN tribunal convicted Radovan Karadžić",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "radovan-karadzic",
@@ -736,7 +776,8 @@
    "to": "srebrenica-genocide",
    "record": "bosnian-ethnic-cleansing",
    "quote": "the UN tribunal convicted Radovan Karadžić",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "icty",
@@ -744,7 +785,8 @@
    "to": "ratko-mladic",
    "record": "srebrenica-genocide",
    "quote": "The ICTY convicted Ratko Mladić",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "ratko-mladic",
@@ -752,7 +794,8 @@
    "to": "srebrenica-genocide",
    "record": "srebrenica-genocide",
    "quote": "The ICTY convicted Ratko Mladić",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "icty",
@@ -760,7 +803,8 @@
    "to": "srebrenica-genocide",
    "record": "srebrenica-genocide",
    "quote": "Appeals Chamber ruled on April 19, 2004",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "icj",
@@ -768,21 +812,28 @@
    "to": "srebrenica-genocide",
    "record": "srebrenica-genocide",
    "quote": "The International Court of Justice found on February 26, 2007",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated",
+   "when": [
+    2007
+   ]
   },
   {
    "from": "un-security-council",
    "relation": "created",
    "to": "icty",
    "record": "icty",
-   "quote": "The UN Security Council created the ICTY"
+   "quote": "The UN Security Council created the ICTY",
+   "means": "authorized"
   },
   {
    "from": "un-security-council",
    "relation": "created",
    "to": "ictr",
    "record": "ictr",
-   "quote": "The UN Security Council created the ICTR"
+   "quote": "The UN Security Council created the ICTR",
+   "means": "authorized",
+   "when": false
   },
   {
    "from": "ictr",
@@ -790,7 +841,8 @@
    "to": "rwanda-genocide-tutsi",
    "record": "rwanda-genocide-tutsi",
    "quote": "delivered the first judgment by an international court for genocide",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "ictr",
@@ -798,7 +850,8 @@
    "to": "jean-paul-akayesu",
    "record": "rwanda-genocide-tutsi",
    "quote": "convicting Jean-Paul Akayesu",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "jean-paul-akayesu",
@@ -806,7 +859,8 @@
    "to": "rwanda-genocide-tutsi",
    "record": "rwanda-genocide-tutsi",
    "quote": "convicting Jean-Paul Akayesu",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "un-coi-darfur",
@@ -814,7 +868,8 @@
    "to": "darfur-genocide",
    "record": "darfur-genocide",
    "quote": "In February 2005 a UN Commission of Inquiry concluded",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "icc",
@@ -822,7 +877,8 @@
    "to": "darfur-genocide",
    "record": "darfur-genocide",
    "quote": "the International Criminal Court found reasonable grounds",
-   "stage": "Court finding of reasonable grounds, not a conviction"
+   "stage": "Court finding of reasonable grounds, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "omar-al-bashir",
@@ -830,7 +886,8 @@
    "to": "darfur-genocide",
    "record": "darfur-genocide",
    "quote": "the International Criminal Court found reasonable grounds",
-   "stage": "Court finding of reasonable grounds, not a conviction"
+   "stage": "Court finding of reasonable grounds, not a conviction",
+   "means": "alleged"
   },
   {
    "from": "icc",
@@ -838,7 +895,8 @@
    "to": "russia-ukraine-war",
    "record": "russia-ukraine-war",
    "quote": "The International Criminal Court issued arrest warrants",
-   "stage": "Arrest warrant, not a conviction"
+   "stage": "Arrest warrant, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "vladimir-putin",
@@ -846,7 +904,8 @@
    "to": "russia-ukraine-war",
    "record": "russia-ukraine-war",
    "quote": "The International Criminal Court issued arrest warrants",
-   "stage": "Arrest warrant, not a conviction"
+   "stage": "Arrest warrant, not a conviction",
+   "means": "alleged"
   },
   {
    "from": "maria-lvova-belova",
@@ -854,7 +913,8 @@
    "to": "russia-ukraine-war",
    "record": "russia-ukraine-war",
    "quote": "The International Criminal Court issued arrest warrants",
-   "stage": "Arrest warrant, not a conviction"
+   "stage": "Arrest warrant, not a conviction",
+   "means": "alleged"
   },
   {
    "from": "un-coi-ukraine",
@@ -862,14 +922,16 @@
    "to": "russia-ukraine-war",
    "record": "russia-ukraine-war",
    "quote": "the UN Independent International Commission of Inquiry on Ukraine found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "un-security-council",
    "relation": "condemned the attack that began",
    "to": "korean-war",
    "record": "korean-war",
-   "quote": "The UN Security Council, with the Soviet Union absent"
+   "quote": "The UN Security Council, with the Soviet Union absent",
+   "means": "opposed"
   },
   {
    "from": "korea-trc",
@@ -877,7 +939,12 @@
    "to": "korean-war",
    "record": "korean-war",
    "quote": "Truth and Reconciliation Commission (2005-2010) confirmed",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated",
+   "when": [
+    2005,
+    2010
+   ]
   },
   {
    "from": "eccc",
@@ -885,7 +952,8 @@
    "to": "cambodia-khmer-rouge",
    "record": "cambodia-khmer-rouge",
    "quote": "convicted the two most senior surviving leaders",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "nuon-chea",
@@ -893,7 +961,8 @@
    "to": "cambodia-khmer-rouge",
    "record": "cambodia-khmer-rouge",
    "quote": "convicted the two most senior surviving leaders",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "khieu-samphan",
@@ -901,14 +970,16 @@
    "to": "cambodia-khmer-rouge",
    "record": "cambodia-khmer-rouge",
    "quote": "convicted the two most senior surviving leaders",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "khmer-rouge",
    "relation": "emptied the cities at the start of",
    "to": "cambodia-khmer-rouge",
    "record": "cambodia-khmer-rouge",
-   "quote": "the Khmer Rouge emptied the cities"
+   "quote": "the Khmer Rouge emptied the cities",
+   "means": "directed"
   },
   {
    "from": "guatemala-truth-commission",
@@ -916,7 +987,11 @@
    "to": "guatemala-maya-genocide",
    "record": "guatemala-maya-genocide",
    "quote": "reported in 1999 that agents of the State committed acts of genocide",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated",
+   "when": [
+    1999
+   ]
   },
   {
    "from": "efrain-rios-montt",
@@ -924,7 +999,8 @@
    "to": "guatemala-maya-genocide",
    "record": "guatemala-maya-genocide",
    "quote": "a Guatemalan court convicted Ríos Montt",
-   "stage": "Conviction later overturned"
+   "stage": "Conviction later overturned",
+   "means": "alleged"
   },
   {
    "from": "tokyo-war-crimes-tribunal",
@@ -932,7 +1008,12 @@
    "to": "japan-war-crimes-asia",
    "record": "japan-war-crimes-asia",
    "quote": "heard evidence from across the occupied territories",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated",
+   "when": [
+    1946,
+    1948
+   ]
   },
   {
    "from": "tokyo-war-crimes-tribunal",
@@ -940,7 +1021,8 @@
    "to": "nanjing-massacre",
    "record": "nanjing-massacre",
    "quote": "The Tokyo tribunal found that",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "tokyo-war-crimes-tribunal",
@@ -948,7 +1030,8 @@
    "to": "matsui-iwane",
    "record": "nanjing-massacre",
    "quote": "It convicted General Matsui Iwane",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "investigated"
   },
   {
    "from": "matsui-iwane",
@@ -956,63 +1039,73 @@
    "to": "nanjing-massacre",
    "record": "nanjing-massacre",
    "quote": "It convicted General Matsui Iwane",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "unit-731-unit",
    "relation": "were not tried at",
    "to": "tokyo-war-crimes-tribunal",
    "record": "unit-731",
-   "quote": "Unit leaders were not tried at Tokyo"
+   "quote": "Unit leaders were not tried at Tokyo",
+   "means": "related"
   },
   {
    "from": "unit-731-unit",
    "relation": "were granted immunity in exchange for data, one historian writes, after",
    "to": "unit-731",
    "record": "unit-731",
-   "quote": "Unit leaders were not tried at Tokyo"
+   "quote": "Unit leaders were not tried at Tokyo",
+   "means": "related"
   },
   {
    "from": "lothar-von-trotha",
    "relation": "issued the order behind",
    "to": "herero-nama-genocide",
    "record": "herero-nama-genocide",
-   "quote": "General Lothar von Trotha ordered"
+   "quote": "General Lothar von Trotha ordered",
+   "means": "directed"
   },
   {
    "from": "joseph-stalin",
    "relation": "signed lists approving death sentences in",
    "to": "great-terror",
    "record": "great-terror",
-   "quote": "Stalin personally signed lists approving death sentences"
+   "quote": "Stalin personally signed lists approving death sentences",
+   "means": "authorized"
   },
   {
    "from": "nkvd",
    "relation": "set quotas for",
    "to": "great-terror",
    "record": "great-terror",
-   "quote": "NKVD Order No. 00447"
+   "quote": "NKVD Order No. 00447",
+   "means": "directed"
   },
   {
    "from": "joseph-stalin",
    "relation": "ordered",
    "to": "katyn-massacre",
    "record": "world-war-ii",
-   "quote": "Russia's State Duma acknowledged in 2010"
+   "quote": "Russia's State Duma acknowledged in 2010",
+   "means": "directed",
+   "when": false
   },
   {
    "from": "mao-zedong",
    "relation": "launched",
    "to": "great-leap-forward-famine",
    "record": "great-leap-forward-famine",
-   "quote": "In 1958 Mao Zedong launched the Great Leap Forward"
+   "quote": "In 1958 Mao Zedong launched the Great Leap Forward",
+   "means": "directed"
   },
   {
    "from": "famine-inquiry-commission",
    "relation": "reported on",
    "to": "bengal-famine-1943",
    "record": "bengal-famine-1943",
-   "quote": "The Famine Inquiry Commission published"
+   "quote": "The Famine Inquiry Commission published",
+   "means": "investigated"
   },
   {
    "from": "peers-inquiry",
@@ -1020,7 +1113,8 @@
    "to": "my-lai-massacre",
    "record": "my-lai-massacre",
    "quote": "The Army's Peers inquiry concluded",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "william-calley",
@@ -1028,21 +1122,24 @@
    "to": "my-lai-massacre",
    "record": "my-lai-massacre",
    "quote": "only Lt. William Calley was convicted",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "hugh-thompson",
    "relation": "intervened to stop killings at",
    "to": "my-lai-massacre",
    "record": "my-lai-massacre",
-   "quote": "Hugh Thompson intervened"
+   "quote": "Hugh Thompson intervened",
+   "means": "opposed"
   },
   {
    "from": "seymour-hersh",
    "relation": "helped expose",
    "to": "my-lai-massacre",
    "record": "my-lai-massacre",
-   "quote": "reporting by Seymour Hersh"
+   "quote": "reporting by Seymour Hersh",
+   "means": "exposed"
   },
   {
    "from": "taguba-investigation",
@@ -1050,7 +1147,8 @@
    "to": "abu-ghraib",
    "record": "abu-ghraib",
    "quote": "Antonio Taguba",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "fay-jones-investigation",
@@ -1058,7 +1156,8 @@
    "to": "abu-ghraib",
    "record": "abu-ghraib",
    "quote": "The Fay-Jones investigation",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "charles-graner",
@@ -1066,7 +1165,8 @@
    "to": "abu-ghraib",
    "record": "abu-ghraib",
    "quote": "Specialist Charles Graner received",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "iachr",
@@ -1074,7 +1174,8 @@
    "to": "panama-invasion-1989",
    "record": "panama-invasion-1989",
    "quote": "the Inter-American Commission on Human Rights found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "iachr",
@@ -1082,21 +1183,24 @@
    "to": "carandiru-massacre",
    "record": "carandiru-massacre",
    "quote": "held Brazil responsible in 2000",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "us-congress",
    "relation": "passed a centennial resolution on",
    "to": "wounded-knee-massacre",
    "record": "wounded-knee-massacre",
-   "quote": "Congress passed Senate Concurrent Resolution 153"
+   "quote": "Congress passed Senate Concurrent Resolution 153",
+   "means": "related"
   },
   {
    "from": "bill-clinton",
    "relation": "issued a statement of regret, not an apology, for",
    "to": "no-gun-ri-massacre",
    "record": "no-gun-ri-massacre",
-   "quote": "President Clinton issued a statement of regret"
+   "quote": "President Clinton issued a statement of regret",
+   "means": "related"
   },
   {
    "from": "cwric",
@@ -1104,7 +1208,8 @@
    "to": "japanese-american-incarceration",
    "record": "japanese-american-incarceration",
    "quote": "Commission on Wartime Relocation and Internment of Civilians found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "civil-liberties-act-1988",
@@ -1112,84 +1217,96 @@
    "to": "japanese-american-incarceration",
    "record": "japanese-american-incarceration",
    "quote": "The Civil Liberties Act of 1988 adopted that finding",
-   "stage": "Official apology"
+   "stage": "Official apology",
+   "means": "related"
   },
   {
    "from": "us-congress",
    "relation": "passed the Indian Removal Act that led to",
    "to": "trail-of-tears",
    "record": "trail-of-tears",
-   "quote": "Congress passed the Indian Removal Act in 1830"
+   "quote": "Congress passed the Indian Removal Act in 1830",
+   "means": "authorized"
   },
   {
    "from": "george-custer",
    "relation": "led the surprise attack in",
    "to": "washita-massacre",
    "record": "washita-massacre",
-   "quote": "George Armstrong Custer made a surprise attack"
+   "quote": "George Armstrong Custer made a surprise attack",
+   "means": "directed"
   },
   {
    "from": "seventh-cavalry",
    "relation": "carried out",
    "to": "washita-massacre",
    "record": "washita-massacre",
-   "quote": "George Armstrong Custer made a surprise attack"
+   "quote": "George Armstrong Custer made a surprise attack",
+   "means": "responsible"
   },
   {
    "from": "cia",
    "relation": "ran",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "MKUltra was the CIA's secret program"
+   "quote": "MKUltra was the CIA's secret program",
+   "means": "directed"
   },
   {
    "from": "allen-dulles",
    "relation": "authorized",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "Allen Dulles authorized MKUltra"
+   "quote": "Allen Dulles authorized MKUltra",
+   "means": "authorized"
   },
   {
    "from": "sidney-gottlieb",
    "relation": "ran",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "Chemist Sidney Gottlieb ran it"
+   "quote": "Chemist Sidney Gottlieb ran it",
+   "means": "directed"
   },
   {
    "from": "sidney-gottlieb",
    "relation": "ordered the destruction of files on",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "Gottlieb ordered the destruction"
+   "quote": "Gottlieb ordered the destruction",
+   "means": "directed"
   },
   {
    "from": "richard-helms",
    "relation": "argued to continue",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "Helms and Gottlieb argued to continue"
+   "quote": "Helms and Gottlieb argued to continue",
+   "means": "related"
   },
   {
    "from": "rockefeller-commission",
    "relation": "helped reveal",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "The 1975 Rockefeller Commission and the Church Committee revealed"
+   "quote": "The 1975 Rockefeller Commission and the Church Committee revealed",
+   "means": "exposed"
   },
   {
    "from": "church-committee-and-fisa",
    "relation": "helped reveal",
    "to": "mkultra",
    "record": "mkultra",
-   "quote": "The 1975 Rockefeller Commission and the Church Committee revealed"
+   "quote": "The 1975 Rockefeller Commission and the Church Committee revealed",
+   "means": "exposed"
   },
   {
    "from": "fbi",
    "relation": "ran",
    "to": "cointelpro",
    "record": "cointelpro",
-   "quote": "was a set of secret FBI operations"
+   "quote": "was a set of secret FBI operations",
+   "means": "directed"
   },
   {
    "from": "church-committee-and-fisa",
@@ -1197,49 +1314,60 @@
    "to": "cointelpro",
    "record": "cointelpro",
    "quote": "The Church Committee's 1976 Book III documented the program",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "cointelpro",
    "relation": "targeted",
    "to": "black-panther-party",
    "record": "cointelpro",
-   "quote": "Black political groups including the Black Panther Party"
+   "quote": "Black political groups including the Black Panther Party",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "cointelpro",
    "relation": "targeted",
    "to": "sclc",
    "record": "cointelpro",
-   "quote": "included the Southern Christian Leadership Conference"
+   "quote": "included the Southern Christian Leadership Conference",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "cointelpro",
    "relation": "targeted",
    "to": "ku-klux-klan",
    "record": "cointelpro",
-   "quote": "white hate groups such as the Ku Klux Klan"
+   "quote": "white hate groups such as the Ku Klux Klan",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "cointelpro",
    "relation": "began by targeting",
    "to": "communist-party-usa",
    "record": "cointelpro",
-   "quote": "It began in 1956 against the Communist Party"
+   "quote": "It began in 1956 against the Communist Party",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "media-pennsylvania-fbi-burglary",
    "relation": "exposed",
    "to": "cointelpro",
    "record": "cointelpro",
-   "quote": "activists took files from an FBI office in Media, Pennsylvania"
+   "quote": "activists took files from an FBI office in Media, Pennsylvania",
+   "means": "exposed"
   },
   {
    "from": "cia",
    "relation": "planned",
    "to": "cia-assassination-plots",
    "record": "cia-assassination-plots",
-   "quote": "The Church Committee found that the CIA planned to kill"
+   "quote": "The Church Committee found that the CIA planned to kill",
+   "means": "directed"
   },
   {
    "from": "church-committee-and-fisa",
@@ -1247,7 +1375,8 @@
    "to": "cia-assassination-plots",
    "record": "cia-assassination-plots",
    "quote": "The Church Committee's November 1975 interim report",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "cia-assassination-plots",
@@ -1255,7 +1384,9 @@
    "to": "fidel-castro",
    "record": "cia-assassination-plots",
    "quote": "The Church Committee found that the CIA planned to kill",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "cia-assassination-plots",
@@ -1263,84 +1394,116 @@
    "to": "patrice-lumumba",
    "record": "cia-assassination-plots",
    "quote": "it was never used, and the committee found no U.S. involvement",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "harmed",
+   "bears": "to",
+   "when": [
+    1960
+   ]
   },
   {
    "from": "church-committee-and-fisa",
    "relation": "investigated",
    "to": "cia",
    "record": "church-committee-and-fisa",
-   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA"
+   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA",
+   "means": "investigated",
+   "when": [
+    1975,
+    1976
+   ]
   },
   {
    "from": "church-committee-and-fisa",
    "relation": "investigated",
    "to": "fbi",
    "record": "church-committee-and-fisa",
-   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA"
+   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA",
+   "means": "investigated",
+   "when": [
+    1975,
+    1976
+   ]
   },
   {
    "from": "church-committee-and-fisa",
    "relation": "investigated",
    "to": "nsa",
    "record": "church-committee-and-fisa",
-   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA"
+   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA",
+   "means": "investigated",
+   "when": [
+    1975,
+    1976
+   ]
   },
   {
    "from": "church-committee-and-fisa",
    "relation": "investigated",
    "to": "irs",
    "record": "church-committee-and-fisa",
-   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA"
+   "quote": "Church Committee investigated the CIA, FBI, IRS and NSA",
+   "means": "investigated",
+   "when": [
+    1975,
+    1976
+   ]
   },
   {
    "from": "us-congress",
    "relation": "passed a war-powers resolution after",
    "to": "gulf-of-tonkin-incident",
    "record": "gulf-of-tonkin-incident",
-   "quote": "Congress passed the Gulf of Tonkin Resolution"
+   "quote": "Congress passed the Gulf of Tonkin Resolution",
+   "means": "related"
   },
   {
    "from": "nsa",
    "relation": "declassified a study of",
    "to": "gulf-of-tonkin-incident",
    "record": "gulf-of-tonkin-incident",
-   "quote": "In 2005 the NSA declassified a study"
+   "quote": "In 2005 the NSA declassified a study",
+   "means": "exposed"
   },
   {
    "from": "cia",
    "relation": "trained the invasion force for",
    "to": "bay-of-pigs-and-operation-mongoose",
    "record": "bay-of-pigs-and-operation-mongoose",
-   "quote": "CIA-trained Cuban exiles landed"
+   "quote": "CIA-trained Cuban exiles landed",
+   "means": "directed"
   },
   {
    "from": "fidel-castro",
    "relation": "was the target of",
    "to": "bay-of-pigs-and-operation-mongoose",
    "record": "bay-of-pigs-and-operation-mongoose",
-   "quote": "to overthrow Fidel Castro and was defeated"
+   "quote": "to overthrow Fidel Castro and was defeated",
+   "means": "harmed"
   },
   {
    "from": "cia",
    "relation": "carried out",
    "to": "argo-canadian-six",
    "record": "argo-canadian-six",
-   "quote": "a CIA team posing as a Canadian film crew"
+   "quote": "a CIA team posing as a Canadian film crew",
+   "means": "directed"
   },
   {
    "from": "cia",
    "relation": "assessed the missiles in",
    "to": "cuban-missile-crisis-intelligence",
    "record": "cuban-missile-crisis-intelligence",
-   "quote": "The CIA's assessments of the missiles"
+   "quote": "The CIA's assessments of the missiles",
+   "means": "related"
   },
   {
    "from": "lincoln-gordon",
    "relation": "recommended clandestine arms deliveries for",
    "to": "brazil-coup-1964",
    "record": "brazil-coup-1964",
-   "quote": "Lincoln Gordon, recommended"
+   "quote": "Lincoln Gordon, recommended",
+   "means": "related"
   },
   {
    "from": "us-supreme-court",
@@ -1348,7 +1511,8 @@
    "to": "pentagon-papers",
    "record": "pentagon-papers",
    "quote": "the Supreme Court ruled that the government had not met",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "investigated"
   },
   {
    "from": "us-supreme-court",
@@ -1356,7 +1520,8 @@
    "to": "new-york-times-v-united-states",
    "record": "new-york-times-v-united-states",
    "quote": "the Supreme Court ruled 6 to 3",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized"
   },
   {
    "from": "new-york-times-v-united-states",
@@ -1364,56 +1529,66 @@
    "to": "pentagon-papers",
    "record": "new-york-times-v-united-states",
    "quote": "the Supreme Court ruled 6 to 3",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized"
   },
   {
    "from": "new-york-times",
    "relation": "was sued by the government over publishing",
    "to": "pentagon-papers",
    "record": "pentagon-papers",
-   "quote": "The government sued to stop the New York Times"
+   "quote": "The government sued to stop the New York Times",
+   "means": "exposed"
   },
   {
    "from": "washington-post",
    "relation": "was sued by the government over publishing",
    "to": "pentagon-papers",
    "record": "pentagon-papers",
-   "quote": "The government sued to stop the New York Times"
+   "quote": "The government sued to stop the New York Times",
+   "means": "exposed"
   },
   {
    "from": "march-on-washington-and-selma",
    "relation": "influenced the passage of",
    "to": "voting-rights-act-1965",
    "record": "march-on-washington-and-selma",
-   "quote": "the marches influenced the passage of the Voting Rights Act"
+   "quote": "the marches influenced the passage of the Voting Rights Act",
+   "means": "related"
   },
   {
    "from": "fbi",
    "relation": "investigated the murders in",
    "to": "mississippi-burning-investigation",
    "record": "mississippi-burning-investigation",
-   "quote": "the FBI opened a major investigation, MIBURN"
+   "quote": "the FBI opened a major investigation, MIBURN",
+   "means": "investigated"
   },
   {
    "from": "scientology",
    "relation": "had its intelligence arm run",
    "to": "operation-snow-white",
    "record": "operation-snow-white",
-   "quote": "the Church of Scientology's Guardian's Office"
+   "quote": "the Church of Scientology's Guardian's Office",
+   "means": "directed"
   },
   {
    "from": "operation-snow-white",
    "relation": "targeted",
    "to": "irs",
    "record": "operation-snow-white",
-   "quote": "called for an attack on the IRS"
+   "quote": "called for an attack on the IRS",
+   "means": "harmed",
+   "bears": "to",
+   "when": false
   },
   {
    "from": "fbi",
    "relation": "searched church offices in",
    "to": "operation-snow-white",
    "record": "operation-snow-white",
-   "quote": "FBI agents searched the church's offices"
+   "quote": "FBI agents searched the church's offices",
+   "means": "investigated"
   },
   {
    "from": "mary-sue-hubbard",
@@ -1421,7 +1596,9 @@
    "to": "operation-snow-white",
    "record": "operation-snow-white",
    "quote": "Church officials including Mary Sue Hubbard",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible",
+   "when": false
   },
   {
    "from": "bp",
@@ -1429,7 +1606,8 @@
    "to": "bp-deepwater-horizon",
    "record": "bp-deepwater-horizon",
    "quote": "BP pleaded guilty to 14 counts",
-   "stage": "Guilty plea"
+   "stage": "Guilty plea",
+   "means": "responsible"
   },
   {
    "from": "boeing",
@@ -1437,7 +1615,8 @@
    "to": "boeing-737-max",
    "record": "boeing-737-max",
    "quote": "Boeing was charged with conspiracy to defraud",
-   "stage": "Charge or civil claim, not a conviction"
+   "stage": "Charge or civil claim, not a conviction",
+   "means": "alleged"
   },
   {
    "from": "dupont",
@@ -1445,7 +1624,8 @@
    "to": "dupont-pfoa",
    "record": "dupont-pfoa",
    "quote": "DuPont agreed to pay $10.25 million",
-   "stage": "Settlement or penalty"
+   "stage": "Settlement or penalty",
+   "means": "related"
   },
   {
    "from": "epa",
@@ -1453,7 +1633,9 @@
    "to": "dupont-pfoa",
    "record": "dupont-pfoa",
    "quote": "The EPA charged that",
-   "stage": "Charge or civil claim, not a conviction"
+   "stage": "Charge or civil claim, not a conviction",
+   "means": "investigated",
+   "when": false
   },
   {
    "from": "purdue-pharma",
@@ -1461,7 +1643,8 @@
    "to": "purdue-pharma-oxycontin",
    "record": "purdue-pharma-oxycontin",
    "quote": "agreed in October 2020 to plead guilty",
-   "stage": "Guilty plea"
+   "stage": "Guilty plea",
+   "means": "responsible"
   },
   {
    "from": "general-motors",
@@ -1469,7 +1652,8 @@
    "to": "gm-ignition-switch",
    "record": "gm-ignition-switch",
    "quote": "GM was charged with concealing",
-   "stage": "Charge or civil claim, not a conviction"
+   "stage": "Charge or civil claim, not a conviction",
+   "means": "alleged"
   },
   {
    "from": "volkswagen",
@@ -1477,7 +1661,8 @@
    "to": "volkswagen-dieselgate",
    "record": "volkswagen-dieselgate",
    "quote": "Volkswagen AG agreed to plead guilty",
-   "stage": "Guilty plea"
+   "stage": "Guilty plea",
+   "means": "responsible"
   },
   {
    "from": "canada-trc",
@@ -1485,7 +1670,8 @@
    "to": "canada-residential-schools",
    "record": "canada-residential-schools",
    "quote": "The Truth and Reconciliation Commission's 2015 report",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "saville-inquiry",
@@ -1493,7 +1679,9 @@
    "to": "bloody-sunday-1972",
    "record": "bloody-sunday-1972",
    "quote": "the Saville Inquiry found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated",
+   "when": false
   },
   {
    "from": "british-army",
@@ -1501,7 +1689,8 @@
    "to": "bloody-sunday-1972",
    "record": "bloody-sunday-1972",
    "quote": "the British Army fired the first shot",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "responsible"
   },
   {
    "from": "hreoc-inquiry",
@@ -1509,7 +1698,8 @@
    "to": "stolen-generations",
    "record": "stolen-generations",
    "quote": "'Bringing Them Home' report",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "australia-national-apology-2008",
@@ -1517,7 +1707,8 @@
    "to": "stolen-generations",
    "record": "australia-national-apology-2008",
    "quote": "moved a formal apology in Parliament",
-   "stage": "Official apology"
+   "stage": "Official apology",
+   "means": "related"
   },
   {
    "from": "kevin-rudd",
@@ -1525,14 +1716,20 @@
    "to": "australia-national-apology-2008",
    "record": "australia-national-apology-2008",
    "quote": "moved a formal apology in Parliament",
-   "stage": "Official apology"
+   "stage": "Official apology",
+   "means": "authorized"
   },
   {
    "from": "tulsa-race-massacre-commission",
    "relation": "studied",
    "to": "tulsa-race-massacre",
    "record": "tulsa-race-massacre-commission",
-   "quote": "a commission studied the 1921 Tulsa massacre"
+   "quote": "a commission studied the 1921 Tulsa massacre",
+   "means": "investigated",
+   "when": [
+    1997,
+    2001
+   ]
   },
   {
    "from": "tuskegee-settlement-and-apology",
@@ -1540,28 +1737,32 @@
    "to": "tuskegee-syphilis-study",
    "record": "tuskegee-settlement-and-apology",
    "quote": "A 1974 out-of-court settlement paid $10 million",
-   "stage": "Settlement or penalty"
+   "stage": "Settlement or penalty",
+   "means": "related"
   },
   {
    "from": "frances-kelsey",
    "relation": "refused approval of the drug in",
    "to": "thalidomide-kelsey",
    "record": "thalidomide-kelsey",
-   "quote": "Frances Kelsey refused to approve thalidomide"
+   "quote": "Frances Kelsey refused to approve thalidomide",
+   "means": "opposed"
   },
   {
    "from": "a-philip-randolph",
    "relation": "threatened a mass march that preceded",
    "to": "executive-order-8802",
    "record": "executive-order-8802",
-   "quote": "Facing A. Philip Randolph's threat"
+   "quote": "Facing A. Philip Randolph's threat",
+   "means": "related"
   },
   {
    "from": "un-general-assembly",
    "relation": "adopted",
    "to": "universal-declaration-of-human-rights",
    "record": "universal-declaration-of-human-rights",
-   "quote": "The UN General Assembly adopted it"
+   "quote": "The UN General Assembly adopted it",
+   "means": "authorized"
   },
   {
    "from": "us-supreme-court",
@@ -1569,7 +1770,8 @@
    "to": "brown-v-board-and-little-rock",
    "record": "brown-v-board-and-little-rock",
    "quote": "the Supreme Court ruled unanimously",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized"
   },
   {
    "from": "us-supreme-court",
@@ -1577,84 +1779,105 @@
    "to": "loving-v-virginia",
    "record": "loving-v-virginia",
    "quote": "the Supreme Court ruled that such laws violate",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "civil-rights-act-1964",
    "record": "civil-rights-act-1964",
-   "quote": "Congress passed the Civil Rights Act"
+   "quote": "Congress passed the Civil Rights Act",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "voting-rights-act-1965",
    "record": "voting-rights-act-1965",
-   "quote": "Congress passed the Voting Rights Act"
+   "quote": "Congress passed the Voting Rights Act",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "nineteenth-amendment",
    "record": "nineteenth-amendment",
-   "quote": "Congress passed the 19th Amendment"
+   "quote": "Congress passed the 19th Amendment",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "social-security-act",
    "record": "social-security-act",
-   "quote": "Congress passed the Social Security Act"
+   "quote": "Congress passed the Social Security Act",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "freedmens-bureau",
    "record": "freedmens-bureau",
-   "quote": "Congress created the Bureau"
+   "quote": "Congress created the Bureau",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "pendleton-act",
    "record": "pendleton-act",
-   "quote": "Congress passed the Pendleton Act"
+   "quote": "Congress passed the Pendleton Act",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "seventeenth-amendment",
    "record": "seventeenth-amendment",
-   "quote": "Passed by Congress on May 13, 1912"
+   "quote": "Passed by Congress on May 13, 1912",
+   "means": "authorized",
+   "when": [
+    1912
+   ]
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "twenty-fourth-amendment",
    "record": "twenty-fourth-amendment",
-   "quote": "Passed by Congress on August 27, 1962"
+   "quote": "Passed by Congress on August 27, 1962",
+   "means": "authorized",
+   "when": [
+    1962
+   ]
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "twenty-sixth-amendment",
    "record": "twenty-sixth-amendment",
-   "quote": "Passed by Congress on March 23, 1971"
+   "quote": "Passed by Congress on March 23, 1971",
+   "means": "authorized"
   },
   {
    "from": "us-congress",
    "relation": "passed",
    "to": "yellowstone-national-park",
    "record": "yellowstone-national-park",
-   "quote": "Congress made Yellowstone"
+   "quote": "Congress made Yellowstone",
+   "means": "authorized"
   },
   {
    "from": "emmanuel-macron",
    "relation": "recognized systematic torture in",
    "to": "algerian-war-torture",
    "record": "algerian-war-torture",
-   "quote": "President Emmanuel Macron in 2018 called"
+   "quote": "President Emmanuel Macron in 2018 called",
+   "means": "related",
+   "when": [
+    2018
+   ]
   },
   {
    "from": "gao",
@@ -1662,7 +1885,8 @@
    "to": "yemen-war-us-support",
    "record": "yemen-war-us-support",
    "quote": "The US Government Accountability Office reported",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "us-supreme-court",
@@ -1670,7 +1894,8 @@
    "to": "eugenic-forced-sterilization",
    "record": "eugenic-forced-sterilization",
    "quote": "the Supreme Court upheld",
-   "stage": "Court ruling"
+   "stage": "Court ruling",
+   "means": "authorized"
   },
   {
    "from": "senate-torture-report-2014",
@@ -1678,14 +1903,16 @@
    "to": "cia-detention-interrogation",
    "record": "senate-torture-report-2014",
    "quote": "released the executive summary of its study",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "cia",
    "relation": "ran",
    "to": "cia-detention-interrogation",
    "record": "cia-detention-interrogation",
-   "quote": "the CIA held people in secret prisons overseas"
+   "quote": "the CIA held people in secret prisons overseas",
+   "means": "directed"
   },
   {
    "from": "church-committee-and-fisa",
@@ -1693,14 +1920,19 @@
    "to": "chile-coup-1973",
    "record": "chile-coup-1973",
    "quote": "no hard evidence of direct U.S. assistance to the coup",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "cia",
    "relation": "was directed to try to organize a coup before",
    "to": "chile-coup-1973",
    "record": "chile-coup-1973",
-   "quote": "President Nixon directed the CIA"
+   "quote": "President Nixon directed the CIA",
+   "means": "related",
+   "when": [
+    1970
+   ]
   },
   {
    "from": "salvador-truth-commission",
@@ -1708,7 +1940,9 @@
    "to": "el-salvador-civil-war",
    "record": "el-salvador-civil-war",
    "quote": "The UN-sponsored Truth Commission documented",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated",
+   "when": false
   },
   {
    "from": "oscar-romero",
@@ -1716,7 +1950,11 @@
    "to": "el-salvador-civil-war",
    "record": "el-salvador-civil-war",
    "quote": "The UN-sponsored Truth Commission documented",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "harmed",
+   "when": [
+    1980
+   ]
   },
   {
    "from": "salvador-truth-commission",
@@ -1724,7 +1962,8 @@
    "to": "el-mozote-massacre",
    "record": "el-mozote-massacre",
    "quote": "found a deliberate strategy to eliminate or terrorize the peasant population",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "kahan-commission",
@@ -1732,7 +1971,8 @@
    "to": "sabra-and-shatila-massacre",
    "record": "sabra-and-shatila-massacre",
    "quote": "Kahan Commission (February 1983) found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "lebanese-phalange-militia",
@@ -1740,7 +1980,8 @@
    "to": "sabra-and-shatila-massacre",
    "record": "sabra-and-shatila-massacre",
    "quote": "Kahan Commission (February 1983) found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "responsible"
   },
   {
    "from": "ariel-sharon",
@@ -1748,7 +1989,8 @@
    "to": "sabra-and-shatila-massacre",
    "record": "sabra-and-shatila-massacre",
    "quote": "Kahan Commission (February 1983) found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "responsible"
   },
   {
    "from": "brazil-truth-commission",
@@ -1756,7 +1998,11 @@
    "to": "brazil-dictatorship-repression",
    "record": "brazil-truth-commission",
    "quote": "Brazil's National Truth Commission investigated",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated",
+   "when": [
+    2014
+   ]
   },
   {
    "from": "conadep-and-trial-of-the-juntas",
@@ -1764,7 +2010,8 @@
    "to": "argentina-dirty-war",
    "record": "argentina-dirty-war",
    "quote": "The truth commission CONADEP documented",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "jorge-videla",
@@ -1772,7 +2019,8 @@
    "to": "conadep-and-trial-of-the-juntas",
    "record": "conadep-and-trial-of-the-juntas",
    "quote": "convicted five, including Jorge Videla",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "mengistu",
@@ -1780,7 +2028,8 @@
    "to": "ethiopia-red-terror",
    "record": "ethiopia-red-terror",
    "quote": "convicted Mengistu",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible"
   },
   {
    "from": "yamashita",
@@ -1788,7 +2037,12 @@
    "to": "manila-massacre-1945",
    "record": "manila-massacre-1945",
    "quote": "tried General Tomoyuki Yamashita",
-   "stage": "Conviction"
+   "stage": "Conviction",
+   "means": "responsible",
+   "when": [
+    1945,
+    1946
+   ]
   },
   {
    "from": "union-carbide",
@@ -1796,7 +2050,8 @@
    "to": "bhopal-gas-disaster",
    "record": "bhopal-gas-disaster",
    "quote": "Union Carbide Corporation agreed to pay $470 million",
-   "stage": "Settlement or penalty"
+   "stage": "Settlement or penalty",
+   "means": "related"
   },
   {
    "from": "michigan-crc",
@@ -1804,7 +2059,8 @@
    "to": "flint-water-crisis",
    "record": "flint-water-crisis",
    "quote": "The Michigan Civil Rights Commission's report",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "move-commission",
@@ -1812,14 +2068,16 @@
    "to": "move-bombing-1985",
    "record": "move-bombing-1985",
    "quote": "The city's special investigation commission found",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "attica-commission",
    "relation": "investigated",
    "to": "attica-uprising-1971",
    "record": "attica-uprising-1971",
-   "quote": "New York State Special Commission on Attica investigated"
+   "quote": "New York State Special Commission on Attica investigated",
+   "means": "investigated"
   },
   {
    "from": "mcaleese-committee",
@@ -1827,14 +2085,16 @@
    "to": "magdalene-laundries",
    "record": "magdalene-laundries",
    "quote": "McAleese report",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "mcclelland-commission",
    "relation": "reported on",
    "to": "maralinga-nuclear-tests",
    "record": "maralinga-nuclear-tests",
-   "quote": "McClelland Royal Commission"
+   "quote": "McClelland Royal Commission",
+   "means": "investigated"
   },
   {
    "from": "un-coi-opt",
@@ -1842,56 +2102,69 @@
    "to": "hind-rajab-killing",
    "record": "hind-rajab-killing",
    "quote": "Navi Pillay",
-   "stage": "Finding of an inquiry, not a conviction"
+   "stage": "Finding of an inquiry, not a conviction",
+   "means": "investigated"
   },
   {
    "from": "cia",
    "relation": "carried out",
    "to": "operation-ajax-iran-1953",
    "record": "operation-ajax-iran-1953",
-   "quote": "the CIA planned and carried out a covert operation, TPAJAX"
+   "quote": "the CIA planned and carried out a covert operation, TPAJAX",
+   "means": "directed"
   },
   {
    "from": "mi6",
    "relation": "helped finance",
    "to": "operation-ajax-iran-1953",
    "record": "operation-ajax-iran-1953",
-   "quote": "British intelligence provided part of the financing"
+   "quote": "British intelligence provided part of the financing",
+   "means": "funded"
   },
   {
    "from": "operation-ajax-iran-1953",
    "relation": "removed from power",
    "to": "mohammad-mosaddeq",
    "record": "operation-ajax-iran-1953",
-   "quote": "overthrew Mosaddeq"
+   "quote": "overthrew Mosaddeq",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "cia",
    "relation": "organized",
    "to": "operation-pbsuccess-guatemala-1954",
    "record": "operation-pbsuccess-guatemala-1954",
-   "quote": "a CIA-organized armed force"
+   "quote": "a CIA-organized armed force",
+   "means": "directed"
   },
   {
    "from": "operation-pbsuccess-guatemala-1954",
    "relation": "removed from power",
    "to": "jacobo-arbenz",
    "record": "operation-pbsuccess-guatemala-1954",
-   "quote": "Árbenz resigned on June 27, 1954"
+   "quote": "Árbenz resigned on June 27, 1954",
+   "means": "harmed",
+   "bears": "to"
   },
   {
    "from": "united-fruit",
    "relation": "had ties to the U.S. decision makers behind",
    "to": "operation-pbsuccess-guatemala-1954",
    "record": "operation-pbsuccess-guatemala-1954",
-   "quote": "had a family, business or professional tie to the United Fruit Company"
+   "quote": "had a family, business or professional tie to the United Fruit Company",
+   "means": "related"
   },
   {
    "from": "emmett-till-cold-case-act",
    "relation": "ordered reinvestigation of killings such as",
    "to": "racial-terror-lynching",
    "record": "emmett-till-cold-case-act",
-   "quote": "directed the Justice Department and FBI to reinvestigate"
+   "quote": "directed the Justice Department and FBI to reinvestigate",
+   "means": "investigated",
+   "when": [
+    2008
+   ]
   }
  ],
  "people_links_excluded": {
@@ -1904,5 +2177,418 @@
   "lyndon-b-johnson": [
    "my-lai-massacre"
   ]
+ },
+ "people_meanings": {
+  "abraham-lincoln": {
+   "american-civil-war": "directed",
+   "dakota-1862-execution-expulsion": "authorized",
+   "emancipation-proclamation": "directed",
+   "freedmens-bureau": "authorized",
+   "homestead-act": "authorized",
+   "morrill-land-grant-act": "authorized",
+   "reconstruction-amendments": "related"
+  },
+  "adolf-hitler": {
+   "holocaust": "authorized",
+   "world-war-ii": "directed"
+  },
+  "andrew-jackson": {
+   "slavery-united-states": "responsible",
+   "trail-of-tears": "directed"
+  },
+  "andrew-johnson": {
+   "freedmens-bureau": "opposed"
+  },
+  "barack-obama": {
+   "cia-detention-interrogation": "opposed",
+   "iraq-war": "directed",
+   "us-drone-strikes": {
+    "means": "directed",
+    "when": [
+     2009,
+     2015
+    ]
+   },
+   "yemen-war-us-support": "related"
+  },
+  "benjamin-harrison": {
+   "overthrow-of-hawaii": "related",
+   "wounded-knee-massacre": "related"
+  },
+  "bill-clinton": {
+   "bosnian-ethnic-cleansing": "opposed",
+   "hawaii-apology-resolution": {
+    "means": "authorized",
+    "when": [
+     1993
+    ]
+   },
+   "kosovo-war": "directed",
+   "rwanda-genocide-tutsi": "related",
+   "tuskegee-settlement-and-apology": {
+    "means": "related",
+    "when": [
+     1997
+    ]
+   }
+  },
+  "calvin-coolidge": {
+   "indian-citizenship-act": "related",
+   "us-occupation-nicaragua": {
+    "means": "directed",
+    "when": [
+     1927,
+     1933
+    ]
+   }
+  },
+  "chester-a-arthur": {
+   "chinese-exclusion-act": {
+    "means": "related",
+    "when": [
+     1882
+    ]
+   },
+   "pendleton-act": "related"
+  },
+  "colin-powell": {
+   "darfur-genocide": "exposed"
+  },
+  "donald-rumsfeld": {
+   "abu-ghraib": {
+    "means": "authorized",
+    "when": [
+     2002
+    ]
+   }
+  },
+  "donald-trump": {
+   "cecot-deportations-2025": "directed",
+   "family-separation-2018": "directed",
+   "ice-detention-deaths-2025": "related",
+   "iran-war-2026": "directed",
+   "national-guard-deployments-2025": "directed",
+   "us-boat-strikes-2025": "directed",
+   "us-venezuela-raid-2026": "directed"
+  },
+  "dwight-d-eisenhower": {
+   "brown-v-board-and-little-rock": "directed",
+   "korean-war": "authorized",
+   "operation-ajax-iran-1953": {
+    "means": "authorized",
+    "when": [
+     1953
+    ]
+   },
+   "operation-pbsuccess-guatemala-1954": {
+    "means": "authorized",
+    "when": [
+     1954
+    ]
+   }
+  },
+  "earl-warren": {
+   "brown-v-board-and-little-rock": "authorized",
+   "japanese-american-incarceration": "related",
+   "loving-v-virginia": "authorized"
+  },
+  "eleanor-roosevelt": {
+   "racial-terror-lynching": "opposed",
+   "universal-declaration-of-human-rights": "directed"
+  },
+  "franklin-d-roosevelt": {
+   "executive-order-8802": "directed",
+   "fair-labor-standards-act": "authorized",
+   "fdic-deposit-insurance": "authorized",
+   "gi-bill": "authorized",
+   "japanese-american-incarceration": "authorized",
+   "national-labor-relations-act": "authorized",
+   "social-security-act": "authorized",
+   "world-war-ii": "directed"
+  },
+  "franklin-pierce": {
+   "slavery-united-states": "related"
+  },
+  "frederick-douglass": {
+   "american-civil-war": "related",
+   "reconstruction-amendments": "related",
+   "seneca-falls-convention": "related",
+   "slavery-united-states": {
+    "means": "exposed",
+    "when": [
+     1838,
+     1845
+    ]
+   }
+  },
+  "george-h-w-bush": {
+   "americans-with-disabilities-act": "authorized",
+   "gulf-war": "directed",
+   "iran-contra-affair": "related",
+   "panama-invasion-1989": "directed"
+  },
+  "george-w-bush": {
+   "cia-detention-interrogation": "authorized",
+   "guantanamo-detention": "directed",
+   "iraq-war": "directed",
+   "iraq-wmd-claims": "related",
+   "pepfar": "directed"
+  },
+  "george-washington": {
+   "slavery-united-states": "responsible"
+  },
+  "gerald-ford": {
+   "cia-assassination-plots": "opposed",
+   "east-timor-occupation": "related",
+   "watergate-cover-up": "related"
+  },
+  "grover-cleveland": {
+   "dawes-act-allotment": "authorized",
+   "overthrow-of-hawaii": "opposed"
+  },
+  "harriet-tubman": {
+   "american-civil-war": "directed",
+   "slavery-united-states": "opposed"
+  },
+  "harry-s-truman": {
+   "executive-order-9981": "directed",
+   "hiroshima-nagasaki": "authorized",
+   "korean-war": "directed",
+   "marshall-plan": "authorized"
+  },
+  "henry-kissinger": {
+   "bangladesh-1971": {
+    "means": "related",
+    "when": [
+     1971
+    ]
+   },
+   "bombing-of-cambodia": "authorized",
+   "chile-coup-1973": "related",
+   "east-timor-occupation": {
+    "means": "related",
+    "when": [
+     1975
+    ]
+   }
+  },
+  "herbert-hoover": {
+   "mexican-repatriation-1930s": "related"
+  },
+  "j-edgar-hoover": {
+   "cointelpro": "directed",
+   "mississippi-burning-investigation": "investigated",
+   "palmer-raids": "directed"
+  },
+  "james-a-garfield": {
+   "pendleton-act": "related"
+  },
+  "james-buchanan": {
+   "american-civil-war": "related",
+   "slavery-united-states": "related"
+  },
+  "james-k-polk": {
+   "mexican-american-war": "directed",
+   "slavery-united-states": "responsible"
+  },
+  "james-madison": {
+   "bill-of-rights": "related",
+   "slavery-united-states": "responsible",
+   "war-of-1812": "directed"
+  },
+  "james-monroe": {
+   "slavery-united-states": "authorized"
+  },
+  "joe-biden": {
+   "afghanistan-war": "directed",
+   "gaza-war-arms-and-funding": "funded",
+   "us-drone-strikes": "related"
+  },
+  "john-f-kennedy": {
+   "bay-of-pigs-and-operation-mongoose": "authorized",
+   "civil-rights-act-1964": "related",
+   "cuban-missile-crisis-intelligence": "directed",
+   "limited-test-ban-treaty": "authorized",
+   "peace-corps": "directed",
+   "vietnam-war": "directed"
+  },
+  "john-lewis": {
+   "march-on-washington-and-selma": {
+    "means": "directed",
+    "when": [
+     1963,
+     1965
+    ]
+   }
+  },
+  "john-quincy-adams": {
+   "slavery-united-states": "opposed"
+  },
+  "john-tyler": {
+   "american-civil-war": "related",
+   "slavery-united-states": "related"
+  },
+  "joseph-stalin": {
+   "great-terror": "authorized",
+   "world-war-ii": {
+    "means": "directed",
+    "when": [
+     1941,
+     1945
+    ]
+   }
+  },
+  "lyndon-b-johnson": {
+   "civil-rights-act-1964": {
+    "means": "authorized",
+    "when": [
+     1964
+    ]
+   },
+   "fair-housing-act-1968": {
+    "means": "authorized",
+    "when": [
+     1968
+    ]
+   },
+   "freedom-of-information-act": "authorized",
+   "gulf-of-tonkin-incident": "related",
+   "medicare-and-medicaid": "related",
+   "operation-chaos-shamrock-minaret": "related",
+   "vietnam-war": "directed",
+   "voting-rights-act-1965": {
+    "means": "authorized",
+    "when": [
+     1965
+    ]
+   }
+  },
+  "malcolm-x": {
+   "march-on-washington-and-selma": "opposed"
+  },
+  "mao-zedong": {
+   "great-leap-forward-famine": {
+    "means": "directed",
+    "when": [
+     1958,
+     1962
+    ]
+   }
+  },
+  "martin-luther-king-jr": {
+   "cointelpro": "harmed",
+   "march-on-washington-and-selma": {
+    "means": "directed",
+    "when": [
+     1963,
+     1965
+    ]
+   },
+   "montgomery-bus-boycott": "related",
+   "vietnam-war": {
+    "means": "opposed",
+    "when": [
+     1967
+    ]
+   },
+   "voting-rights-act-1965": "related"
+  },
+  "martin-van-buren": {
+   "slavery-united-states": "opposed",
+   "trail-of-tears": "directed"
+  },
+  "millard-fillmore": {
+   "slavery-united-states": "directed"
+  },
+  "radovan-karadzic": {
+   "bosnian-ethnic-cleansing": "responsible"
+  },
+  "richard-nixon": {
+   "bombing-of-cambodia": "directed",
+   "chile-coup-1973": {
+    "means": "authorized",
+    "when": false
+   },
+   "clean-air-act": "authorized",
+   "endangered-species-act": "authorized",
+   "pentagon-papers": "opposed",
+   "watergate-cover-up": "directed"
+  },
+  "robert-mcnamara": {
+   "cuban-missile-crisis-intelligence": "related",
+   "pentagon-papers": "directed",
+   "vietnam-war": "directed"
+  },
+  "ronald-reagan": {
+   "civil-liberties-act-1988": "authorized",
+   "el-salvador-civil-war": "related",
+   "iran-contra-affair": "related"
+  },
+  "rosa-parks": {
+   "montgomery-bus-boycott": "related"
+  },
+  "susan-b-anthony": {
+   "nineteenth-amendment": "related",
+   "reconstruction-amendments": "opposed",
+   "womens-suffrage-campaigns": "directed"
+  },
+  "theodore-roosevelt": {
+   "bud-dajo-massacre": "related",
+   "pure-food-and-drug-act": "authorized"
+  },
+  "thomas-jefferson": {
+   "slave-trade-ban-1807": {
+    "means": "authorized",
+    "when": [
+     1807
+    ]
+   },
+   "slavery-united-states": "responsible"
+  },
+  "thurgood-marshall": {
+   "brown-v-board-and-little-rock": "related"
+  },
+  "ulysses-s-grant": {
+   "reconstruction-amendments": "related"
+  },
+  "vladimir-putin": {
+   "russia-ukraine-war": "alleged"
+  },
+  "william-howard-taft": {
+   "philippine-american-war": "directed",
+   "us-occupation-nicaragua": "directed"
+  },
+  "william-mckinley": {
+   "overthrow-of-hawaii": "directed",
+   "philippine-american-war": "directed",
+   "spanish-american-war": "directed"
+  },
+  "winston-churchill": {
+   "amritsar-massacre-1919": "opposed",
+   "bengal-famine-1943": "directed"
+  },
+  "woodrow-wilson": {
+   "jim-crow-segregation": "directed",
+   "palmer-raids": "related",
+   "us-occupation-dominican-republic": {
+    "means": "directed",
+    "when": [
+     1916
+    ]
+   },
+   "us-occupation-of-haiti": {
+    "means": "directed",
+    "when": [
+     1915
+    ]
+   }
+  },
+  "zachary-taylor": {
+   "mexican-american-war": "directed",
+   "slavery-united-states": "responsible"
+  }
+ },
+ "story_meanings": {
+  "mohamed-hadid": "alleged"
  }
 }
