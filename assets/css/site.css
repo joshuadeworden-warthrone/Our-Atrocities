@@ -763,3 +763,14 @@ body.tour-finding #globe, body.tour-finding #globe canvas { cursor: crosshair !i
 .lab-web-stage b{font-size:12.5px;line-height:1.2;font-weight:600;background:#121a2bd9;border-radius:4px;padding:1px 3px}
 .lab-web-list{list-style:none;margin:8px 0 0;padding:0}.lab-web-list li{margin:0;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.lab-web-list p{margin:3px 0 5px}.lab-web-list li.is-new b{color:var(--accent)}
 @media(prefers-reduced-motion:reduce){.lab-web-stage path.is-new{animation:none}}
+
+/* Claims Observatory: the seven questions (story.js inquiryHtml). Used by the Atlas panel and the record pages. */
+.oa-q { display: inline-block; min-width: 1.7em; margin-right: .3em; padding: 0 .35em; border: 1px solid currentColor; border-radius: 999px; font-size: .8em; line-height: 1.6; text-align: center; letter-spacing: 0; }
+.oa-inquiry-note { margin-top: 26px; font-size: .92em; opacity: .85; }
+.oa-exact-claim { padding: 2px 0 2px 14px; border-left: 3px solid var(--accent, #e0a458); font-size: 1.08em; }
+.oa-group-note { padding: 10px 14px; border: 1px solid rgba(127,183,255,.4); border-radius: 8px; background: rgba(127,183,255,.07); }
+.oa-checked { padding: 8px 12px; border-radius: 8px; background: rgba(201,206,216,.08); border: 1px solid rgba(201,206,216,.25); }
+.oa-checked.is-yes b { color: #7bd88f; } .oa-checked.is-partly b { color: #f0c85a; } .oa-checked.is-no b { color: #ff9aa2; }
+.oa-would { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 12px 0; }
+.oa-would > div { padding: 10px 14px; border: 1px solid rgba(201,206,216,.25); border-radius: 8px; }
+.oa-would dt { font-weight: 700; margin-bottom: 4px; } .oa-would dd { margin: 0; }
