@@ -86,6 +86,7 @@ function library(){
   {k:'justice',cat:'history',title:tr('What happened to those responsible','Qué pasó con los responsables'),any:tr('Any outcome','Cualquier resultado'),opts:justice(tr),has:function(e,x){return (tags.justice[e.id]||[]).some(function(t){return t.how===x;});}},
   {k:'label',cat:'claims',title:tr('Has a part rated','Tiene una parte calificada como'),any:tr('Any rating','Cualquiera'),opts:[['disproven',tr('Disproven','Refutado'),tr('Evidence shows that part is false','La evidencia muestra que esa parte es falsa')],['unproven',tr('Unproven','Sin pruebas'),tr('No evidence shows that part is true','Ninguna prueba muestra que esa parte sea cierta')],['contested',tr('Contested','En disputa'),tr('Qualified people still disagree about that part','Los expertos aún no se ponen de acuerdo')],['well-documented',tr('Well documented','Bien documentado'),tr('Strong records support that part','Registros sólidos respaldan esa parte')],['established',tr('Established','Establecido'),tr('That part is true','Esa parte es cierta')]],has:function(e,x){return e.evidence_strength===x||(e.claims||[]).some(function(c){return c.label===x;});}},
   {k:'topic',cat:'claims',title:tr('What it is about','De qué trata'),any:tr('Any topic','Cualquier tema'),opts:[['secret-groups',tr('Secret groups','Grupos secretos')],['governments',tr('Governments','Gobiernos')],['science-health',tr('Science and health','Ciencia y salud')],['space-aliens',tr('Space and aliens','Espacio y extraterrestres')],['ancient',tr('Ancient history','Historia antigua')],['deaths-mysteries',tr('Deaths and mysteries','Muertes y misterios')]],has:function(e,x){return (tags.topic[e.id]||[]).includes(x);}},
+  {k:'checked',cat:'claims',title:tr('Independently verified','Verificado de forma independiente'),any:tr('Any answer','Cualquiera'),opts:[['yes',tr('Yes','Sí'),tr('Someone with no stake in the claim has confirmed the main facts','Alguien ajeno a la afirmación ha confirmado los hechos principales')],['partly',tr('Partly','En parte'),tr('Some main facts rest on a party to the claim, or on one source','Algunos hechos dependen de una de las partes o de una sola fuente')],['no',tr('Not yet','Todavía no'),tr('The main facts come from one side, or there is nothing yet to check','Los hechos vienen de una sola parte, o aún no hay nada que comprobar')]],has:function(e,x){return ((e.record||{}).inquiry||{}).independent===x;}},
   {k:'kind',cat:'good',title:tr('The kind of good','El tipo de bien'),any:tr('Any kind','Cualquiera'),opts:[['rights-law',tr('Rights','Derechos')],['justice-accountability',tr('Justice','Justicia')],['environment-health',tr('Health and nature','Salud y naturaleza')],['welfare-opportunity',tr('Schools, jobs and support','Escuelas, empleo y apoyo')],['humanitarian-aid',tr('Rescue and aid','Rescate y ayuda')],['science-security',tr('Science and safety','Ciencia y seguridad')],['redress-apology',tr('Apology and repair','Disculpa y reparación')]],has:function(e,x){return e.type.primary===x||(e.type.secondary||[]).includes(x);}}
  ],after=$('library-categories'),afterField=$('filter-category').closest('label');
  facets.forEach(function(t){
@@ -94,6 +95,15 @@ function library(){
   t.bar=document.createElement('div');t.bar.className='library-out';t.bar.id='library-'+t.k;t.bar.setAttribute('role','group');t.bar.setAttribute('aria-label',t.title);after.after(t.bar);after=t.bar;
   t.bar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var s=$('filter-'+t.k),v=b.dataset[t.k];s.value=s.value===v?'':v;render(true);var again=t.bar.querySelector('[data-'+t.k+'="'+v+'"]');if(again)again.focus();});
  });
+ // The seven questions, above the results when the Claims Observatory is open.
+ var claimsNote=null;
+ if(page==='library'){
+  claimsNote=document.createElement('details');claimsNote.className='claims-note';claimsNote.id='claims-note';claimsNote.hidden=true;
+  claimsNote.innerHTML='<summary>'+tr('Every claim here answers the same seven questions','Cada afirmación responde a las mismas siete preguntas')+'</summary><ol>'+[
+   ['What exactly is being claimed?','¿Qué se afirma exactamente?'],['Where did the claim come from?','¿De dónde viene la afirmación?'],['What evidence is offered in support?','¿Qué pruebas se ofrecen a favor?'],['What evidence goes against it?','¿Qué pruebas hay en contra?'],['What has been independently verified?','¿Qué se ha verificado de forma independiente?'],['What is missing?','¿Qué falta?'],['What would change this assessment?','¿Qué cambiaría esta evaluación?']
+  ].map(function(q){return '<li>'+tr(q[0],q[1])+'</li>';}).join('')+'</ol><p>'+tr('A claim is not false because it is a theory, and not credible because it is popular. The same standard applies whoever is accused.','Una afirmación no es falsa por ser una teoría, ni creíble por ser popular. Se aplica la misma norma sin importar a quién se acuse.')+' <a href="methodology.html#claims">'+tr('How we investigate a claim','Cómo investigamos una afirmación')+'</a></p>';
+  after.after(claimsNote);
+ }
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
  collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
@@ -141,6 +151,7 @@ function library(){
   $('library-count').textContent=results.length+' '+(results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
+  if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
   $('library-results').classList.toggle('table-view',layout==='table');

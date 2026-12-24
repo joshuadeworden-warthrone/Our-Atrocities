@@ -130,6 +130,23 @@ The Claims section is a research archive of conspiracy theories, historical alle
 | Authentic, appropriately licensed imagery where available | `data/media.json` |
 | Date of last editorial review | `record.last_reviewed` |
 
+**The seven questions (Joshua, Dec 24 2026).** Every record is shown as the same seven questions, in this order (`inquiryHtml` in `assets/js/story.js`). `record.inquiry` holds the parts the older fields did not cover.
+
+| Question | Fields |
+|---|---|
+| 1. What exactly is being claimed? | `inquiry.claim` (one sentence that starts with "That" and could be shown true or false), `claims[]` |
+| 2. Where did the claim come from? | `origins`, `background`, `timeline` |
+| 3. What evidence is offered in support? | `proponent_evidence` |
+| 4. What evidence goes against it? | `contradictory_evidence`, `alternative_explanations` |
+| 5. What has been independently verified? | `inquiry.independent` (`yes`, `partly` or `no`), `inquiry.verified`, `documented_facts` |
+| 6. What is missing? | `inquiry.missing`, `unanswered_questions` |
+| 7. What would change this assessment? | `inquiry.would_strengthen`, `inquiry.would_weaken` |
+
+- `independent` is `yes` only when someone with no stake in the claim confirmed the main facts. A denial by the accused party, or a finding from its own office, is not an independent check. Use `partly` when some main facts rest on a party to the claim or on one source.
+- Question 7 always names both directions, and names something that could really be found.
+- **Same kind of allegation, same label.** Before labeling, look at how the archive rates the same kind of allegation about someone else. `contested` needs credible evidence for the allegation itself, not only for facts around it.
+- **Peoples, religions and nationalities.** If a claim accuses one, or is often turned against one, add `record.group_note`. It is shown at the top. Never word an allegation so that its label could be read as support for the accusation.
+
 Rules:
 - **Five labels.** Each allegation in `claims[]` gets one `label`: `established` (strong, independently corroborated evidence), `well-documented` (substantial reliable documentation), `contested` (credible evidence exists, but significant interpretations remain disputed), `unproven` (insufficient reliable evidence) or `disproven` (reliable evidence contradicts the specific allegation). Assess allegations separately when a subject mixes documented facts with unsupported claims.
 - The entry's own `evidence_strength` is the label of its **central allegation**. Claims entries are `unproven` or `disproven` at entry level; a subject whose central claim is established belongs in History or Covert instead.

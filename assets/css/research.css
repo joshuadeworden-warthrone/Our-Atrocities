@@ -514,3 +514,6 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
  .site-header .site-nav summary{font-size:13px;padding:9px 11px}
  .site-header .site-nav details>div{max-height:calc(100dvh - 84px)}
 }
+
+.claims-note{flex:1 1 100%;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.claims-note summary{cursor:pointer;font-weight:600}.claims-note ol{margin:10px 0;padding-left:22px;columns:2 280px;column-gap:28px}.claims-note li{break-inside:avoid;margin:3px 0}.claims-note p{margin:8px 0 0}
