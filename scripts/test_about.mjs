@@ -19,6 +19,7 @@ try{
  }
  const page=await browser.newPage({viewport:{width:1440,height:900}});await page.goto(base+'about.html');
  assert.match(await page.locator('.abt-statement').textContent(),/regardless of who's responsible/);
+ assert.equal(await page.locator('.abt-slogan').textContent(),'Discover history. Examine the evidence. Remember humanity.');
  assert.deepEqual((await page.locator('.abt-facts li b').allTextContents()).map(Number).filter((n,i)=>i!==1),[records.length,done,records.length-done]);
  const off=Number((await page.locator('.abt-off').textContent()).match(/^\d+/)[0]);
  assert.equal(await page.locator('.abt-map svg>circle').count(),records.length-off,'one dot for each record on the map');

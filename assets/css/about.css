@@ -25,6 +25,8 @@ a:hover>.abt-frame img,a.abt-frame:hover img{filter:brightness(1.12)}
 .abt-page h1{font-size:clamp(46px,5.9vw,96px);line-height:.98;letter-spacing:-.045em;margin:0 0 0 -3px}
 .abt-page h1 span,.abt-page h1 em{display:block}
 .abt-page h1 em{font-weight:400;color:#e3c08a}
+.abt-page .abt-slogan{font:600 clamp(14px,1.05vw,16px)/1.5 var(--sans);color:#e3c08a;margin-bottom:12px}
+.abt-slogan span{display:inline-block;margin-right:.45em}
 .abt-page .abt-statement{font:500 clamp(19px,1.6vw,25px)/1.36 var(--serif);margin-bottom:20px}
 .abt-hero .btn.secondary{background:#0b111acc}
 .abt-page .abt-caption{padding:12px var(--edge) 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
