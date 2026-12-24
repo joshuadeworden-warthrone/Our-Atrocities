@@ -57,7 +57,8 @@
   var DEFAULT_FROM = 1992;
 
   function defaultState() {
-    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', subject: '', conduct: '', legal: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '' };
+    return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', subject: '', conduct: '', legal: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '',
+      borders: window.OABorders ? window.OABorders.wanted() : null };
   }
 
   // Region from the event's country (first listed); a few cross-border entries fall back to coordinates.
@@ -137,6 +138,7 @@
     s.has = (p.get('has') || '').split(',').filter(function (k) { return ['t1', 'dc', 'ps', 'sub'].indexOf(k) !== -1; });
     s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
+    s.borders = window.OABorders && p.get('borders') ? window.OABorders.parse(p.get('borders')) : null;
     s.covert = s.section === 'covert';
     return s;
   }
@@ -167,6 +169,7 @@
     if (state.has.length) p.set('has', state.has.join(','));
     if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
+    if (state.borders != null) p.set('borders', state.borders);
     var h = p.toString();
     var url = location.pathname + location.search + (h ? '#' + h : ''), was = (history.state || {}).oa;
     if (opening) history[was === 'closed' ? 'replaceState' : 'pushState']({ oa: 'story' }, '', url);
@@ -453,7 +456,7 @@
         if (hoverObj && window.OAIcons) window.OAIcons.setHover(hoverObj, true);
         $('globe').style.cursor = e ? 'pointer' : '';
       })
-      .onGlobeClick(function (at, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return; if (finding() && at) dropPin(at.lat, at.lng); })
+      .onGlobeClick(function (at, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return; if (finding() && at) dropPin(at.lat, at.lng); else if (borderData && at) openBorder(window.OABorders.at(borderData, at.lng, at.lat), at.lng, at.lat); })
       .pointsData([]).pointLat('lat').pointLng('lng').pointColor(function () { return '#ffffff'; }).pointAltitude(0.015).pointRadius(0.45).pointsTransitionDuration(0)
       .ringLat(function (e) { return plat(e); })
       .ringLng(function (e) { return plng(e); })
@@ -498,11 +501,13 @@
           placeFeatures = { countries: countries, states: states };
           assignPlaces();
           if (window.OAAtlas) {
-            atlasLabels = window.OAAtlas.geographicLabels(countries.concat(states));
-            window.OAAtlas.features(countries, atlasLabels, states);
+            modernLabels = atlasLabels = window.OAAtlas.geographicLabels(countries.concat(states));
+            if (borderData) atlasLabels = window.OAAtlas.geographicLabels(borderData.features);
+            window.OAAtlas.features(countries, modernLabels, states);
             updateAtlasLabels();
           }
-          globe.polygonsData(countries.concat(states))
+          modernPolygons = countries.concat(states);
+          globe.polygonsData(borderData ? [] : modernPolygons)
             .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
             .polygonCapColor(function (d) {
               if (d !== hovered) return 'rgba(0,0,0,0)';
@@ -599,19 +604,21 @@
       el = document.createElement('div');
       el.className = 'node-anchor';el.dataset.markerId=e.id;
       el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
-        '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '</span>';
+        '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '<small class="oa-node-where"></small></span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
       el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); markerClick(e); });
-      el.addEventListener('mouseenter', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
-      el.addEventListener('focusin', function () { labelHover = el; fitLabel(el); kickLabelLoop(); });
-      el.addEventListener('mouseleave', function () { if (labelHover === el) labelHover = null; });
+      el.addEventListener('mouseenter', function () { labelHover = el; fitLabel(el); kickLabelLoop(); showArea(e); });
+      el.addEventListener('focusin', function () { labelHover = el; fitLabel(el); kickLabelLoop(); showArea(e); });
+      el.addEventListener('mouseleave', function () { if (labelHover === el) labelHover = null; showArea(openRecord()); });
       el.style.setProperty('--d', (-(Object.keys(nodeCache).length * 0.37) % 3).toFixed(2) + 's');
       nodeCache[e.id] = el;
     }
     el.style.setProperty('--c', markerColor(e));
     el.style.setProperty('--s', nodeSize(e) + 'px');
     el.classList.toggle('theory', isTheory(e));
-    var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};el.classList.toggle('oa-node-uncertain',!precision.exact);el.querySelector('.node').setAttribute('aria-label',e.title+' · '+precision.label);el.querySelector('.node').title=precision.label;
+    var precision=window.OAResearch?window.OAResearch.precision(e):{label:'Location precision not recorded',exact:false};var where=window.OAPlaces;el.className=el.className.replace(/ ?kind-\w+/,'')+(where?' kind-'+where.kind(e):'');
+    el.classList.toggle('oa-node-uncertain',where?where.uncertain(e):!precision.exact);el.querySelector('.node').setAttribute('aria-label',e.title+' · '+precision.label+(where?' · '+where.label(e):''));
+    el.querySelector('.oa-node-where').textContent=where?where.label(e):precision.label;
     el.classList.toggle('active', state.event === e.id);
     return el;
   }
@@ -661,8 +668,13 @@
     var el = document.createElement('div'); el.className = 'oa-cluster-anchor';el.dataset.markerId=e.id;
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
     button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
+    if(e.kind)el.classList.add('kind-'+e.kind);
+    if(window.OAAtlas){
+      button.style.setProperty('--ring',window.OAAtlas.clusterRing(e.members,markerColor));
+      var lines=window.OAAtlas.groupLabel(e).split('\n'),peek=document.createElement('span');peek.className='node-label oa-cluster-peek';peek.setAttribute('aria-hidden','true');
+      peek.innerHTML='<b>'+esc(lines[0])+'</b>'+lines.slice(1).map(function(l){return '<span>'+esc(l)+'</span>';}).join('');el.appendChild(peek);
+    }
     button.style.setProperty('--cluster-size',Math.min(40,34+Math.round(Math.log2(e.members.length)*1.5))+'px'); button.setAttribute('aria-label', e.members.length + ' records in this area');
-    button.title = e.members.length + (e.colocated?' records at the same mapped location':' local records') + ' · click to explore';
     button.dataset.clusterSize=e.members.length;button.dataset.colocated=String(e.colocated);
     el.appendChild(button);
     if(window.OAAtlas)window.OAAtlas.bindMarker(button);
@@ -691,7 +703,7 @@
       if(point&&(!Number.isFinite(point.x)||!Number.isFinite(point.y)||point.x<24||point.x>innerWidth-24||point.y<135||point.y>innerHeight-130))return;
       if(point&&markerScreens.some(function(m){return m&&Math.abs(m.x-point.x)<l.name.length*3.4+14&&Math.abs(m.y-point.y)<19;}))return;
       if(point&&chosen.some(function(a){return a.point&&Math.abs(a.point.x-point.x)<(l.name.length+a.name.length)*3.1+18&&Math.abs(a.point.y-point.y)<23;}))return;
-      chosen.push({id:'geo:'+l.kind+':'+l.name,geoLabel:true,name:l.name,kind:l.kind,location:{lat:l.lat,lng:l.lng},point:point});
+      chosen.push({id:'geo:'+l.kind+':'+l.name+':'+l.lat.toFixed(1)+','+l.lng.toFixed(1),geoLabel:true,name:l.name,kind:l.kind,location:{lat:l.lat,lng:l.lng},point:point});
     });
     var next=new Map();atlasLabelRecords=chosen.map(function(l){var old=stableGeoLabels.get(l.id)||l;next.set(l.id,old);return old;});stableGeoLabels=next;
     scheduleCrowding();
@@ -701,7 +713,7 @@
   }
   function renderClustered(force) {
     if(!globe)return;
-    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'detailed':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
+    var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'lesson':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
@@ -749,6 +761,9 @@
           (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</button>';
       }).join('');
     }
+    if (window.OAPlaces) rows = '<h4>' + esc((window.OAPrefs && window.OAPrefs.t || String)('Shape: what kind of place')) + '</h4>' + Object.keys(window.OAPlaces.KINDS).map(function (k) {
+      return '<div class="lg-row kind-' + k + '"><i class="oa-kind-mark" aria-hidden="true"></i>' + esc((window.OAPrefs && window.OAPrefs.t || String)(window.OAPlaces.KINDS[k][0])) + '</div>';
+    }).join('') + '<h4>' + esc((window.OAPrefs && window.OAPrefs.t || String)('Color and symbol: what happened')) + '</h4>' + rows;
     lg.classList.toggle('collapsed', !legendOpen);
     lg.innerHTML = '<button type="button" class="legend-head" aria-expanded="' + legendOpen + '">Map key <span aria-hidden="true">' + (legendOpen ? '&#9662;' : '&#9652;') + '</span></button><div class="legend-rows">' + rows + '</div>';
   }
@@ -850,6 +865,7 @@
       if (window.OAEventWeb) window.OAEventWeb.draw(el);
     }
     el.setAttribute('data-story', e.id);
+    storyBorders(e, el); storyPlace(e, el); showArea(e);
     if (window.innerWidth <= 700) closeFilters();
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
@@ -894,7 +910,7 @@
       (p.portrait.license_url?' · <a href="'+esc(p.portrait.license_url)+'" target="_blank" rel="noopener">'+esc(p.portrait.license)+'</a>':' · '+esc(p.portrait.license||'Rights information at source'))+'</figcaption></figure>';
     else h += '<div class="oa-portrait-unavailable"><strong>Portrait not yet cleared</strong><span>The archive has not established a suitable, rights-cleared image of this person.</span></div>';
     h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>'+esc(evidenceLabel[p.evidence_strength]||'Not assessed')+'</b></div><div><small>Editorial review</small><b>'+(p.status==='published'?'Published':'Under review')+'</b></div><div><small>Source citations</small><b>'+(p.sources||[]).length+'</b></div></div>';
-    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html'+(TEXT_VIEW?'">View on globe':'?view=text">Read full profile ↗')+'</a><a href="people/index.html">Human Cost</a></div>';
+    h += '<div class="oa-story-actions"><a href="people/'+esc(p.id)+'.html">Read the full profile ↗</a><a href="people/index.html">Human Cost</a></div>';
     if (p.status !== 'published') h += '<div class="banner">Draft under review. Facts and quotes are still being checked against the sources below.</div>';
     (p.story || []).forEach(function (para) { h += '<p class="person-para">' + cited(p, para) + '</p>'; });
     (p.quotes || []).filter(function (q) { return q.quote; }).forEach(function (q) {
@@ -1003,7 +1019,7 @@
     if (state.person) { state.person = ''; }
     if (wasOpen && !tour.active) flyOut();
     if (tour.active) $('tour').hidden = false;
-    state.event = ''; writeHash(); if(globe)renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,'');
+    state.event = ''; showArea(null); writeHash(); if(globe)renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,'');
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
     if (window.OAIcons) window.OAIcons.setActive(null);
     if (wasOpen) returnFocus();
@@ -1425,6 +1441,7 @@
       var keep = { section: state.section, color: state.color }, p = new URLSearchParams(found.hash);
       if (keep.section) p.set('section', keep.section);
       if (keep.color === 'party') p.set('color', 'party');
+      if (state.borders != null) p.set('borders', state.borders);
       history.replaceState(null, '', location.pathname + location.search + '#' + p.toString());
       askCache = { q: found.q, ids: {}, corrected: found.corrected };
       found.ids.forEach(function (id) { askCache.ids[id] = 1; });
@@ -1450,6 +1467,113 @@
       openPlace(f); return !!f;
     }
   };
+
+  /* ---------- Borders by year ---------- */
+  var borderData = null, borderLayer = null, modernPolygons = [], modernLabels = [], beforeOnly = null;
+  function setupBorders() {
+    var B = window.OABorders; if (!B || TEXT_VIEW) return;
+    // The timeline's scale, stretched back to the first year the border data covers.
+    var first = Math.min(yearMin, B.first), stretch = first < yearMin ? 60 : 0;
+    B.connect({
+      max: TL_MAX + stretch,
+      toPos: function (y) { return y < yearMin ? (y - first) / (yearMin - first) * stretch : stretch + yearToPos(y); },
+      toYear: function (p) { return (p < stretch ? Math.round(first + (yearMin - first) * p / stretch) : posToYear(p - stretch)) || 1; },
+      first: function () { var e = state.event && events.find(function (x) { return x.id === state.event; }); return e && startYear(e) || (state.from != null && state.from !== DEFAULT_FROM ? state.from : 1914); },
+      year: function (y) {
+        state.borders = y;
+        if (y == null && beforeOnly) onlyYear(false); else if (y != null && beforeOnly) setRange(y, y); else writeHash();
+      },
+      only: onlyYear,
+      changed: drawBorders
+    });
+    if (state.borders != null) B.set(state.borders, true);
+    $('globe').addEventListener('pointermove', function (ev) {
+      if (!borderData || !globe || ev.pointerType === 'touch') return;
+      var on = ev.buttons || ev.target.closest('.node-anchor,.oa-cluster-anchor') ? null : globe.toGlobeCoords(ev.clientX, ev.clientY), f = on && B.at(borderData, on.lng, on.lat);
+      if (borderLayer && f !== borderLayer.over) { borderLayer.over = f; borderLayer.hover(f); }
+      B.point(f, ev.clientX, ev.clientY);
+    });
+    $('globe').addEventListener('pointerleave', function () { B.point(null); });
+  }
+  // Show only records whose dates include the year on the map; unticking brings the reader's own range back.
+  function onlyYear(on, y) {
+    if (on) { beforeOnly = beforeOnly || [state.from, state.to]; setRange(y, y); }
+    else if (beforeOnly) { var was = beforeOnly; beforeOnly = null; setRange(was[0], was[1]); }
+    $('b-only').checked = !!beforeOnly;
+  }
+  function layer() {
+    if (globe && !borderLayer) borderLayer = window.OABorders.globeLayer(globe, window.innerWidth <= 700 || window.OAPrefs && window.OAPrefs.lite());
+    return borderLayer;
+  }
+  function openRecord() { return state.event && !$('story').hidden ? events.find(function (e) { return e.id === state.event; }) : null; }
+  // Outline the whole area a record is about, so a law or a war is not read as one dot.
+  var areaAsked = null;
+  function showArea(e) {
+    var B = window.OABorders, where = window.OAPlaces, codes = e && where && B && !tour.active ? where.areas(e) : [];
+    if (areaAsked === codes.join()) return;
+    areaAsked = codes.join();
+    var draw = function (features) { if (layer()) borderLayer.focus(features); if (window.OAAtlas) window.OAAtlas.focus(features); };
+    if (!codes.length) { if (borderLayer || !globe) draw([]); return; }
+    var asked = areaAsked;
+    B.shapes(codes).then(function (features) { if (areaAsked === asked) draw(features); }).catch(function () { areaAsked = null; });
+  }
+  function storyPlace(e, el) {
+    var line = el.querySelector('.oa-location-precision'), where = window.OAPlaces; if (!line || !where) return;
+    var p = document.createElement('p'); p.className = 'oa-place-kind kind-' + where.kind(e);
+    p.innerHTML = '<i class="oa-kind-mark" aria-hidden="true"></i><span><b>' + esc(where.label(e)) + '.</b> ' + esc(where.text(e)) + (where.areas(e).length ? ' ' + esc((window.OAPrefs && window.OAPrefs.t || String)(where.areas(e).some(function (a) { return /:/.test(a); }) ? 'The outline shows land held at the time.' : 'The outline uses present-day borders.')) : '') + '</span>';
+    line.before(p);
+  }
+  function drawBorders(data) {
+    borderData = data;
+    if (globe) {
+      if (data) layer();
+      if (borderLayer) { borderLayer.draw(data); if (data) borderLayer.lines(bordersVisible); }
+      globe.polygonsData(data ? [] : modernPolygons);
+    }
+    if (window.OAAtlas) {
+      if (!modernLabels.length) modernLabels = atlasLabels;
+      atlasLabels = data ? window.OAAtlas.geographicLabels(data.features) : modernLabels;
+      window.OAAtlas.history(data, atlasLabels); updateAtlasLabels();
+    }
+  }
+  function modernAt(lng, lat) { return placeFeatures && placeFeatures.countries.find(function (f) { return featureContains(f, lng, lat); }); }
+  function openBorder(f, lng, lat) {
+    if (tour.active || !borderData) return;
+    var B = window.OABorders, y = borderData.year, now = modernAt(lng, lat), when = B.format(y), t = window.OAPrefs && window.OAPrefs.t || String;
+    if (!f && !now) return;
+    if (window.OAAtlas) window.OAAtlas.closeCluster(false);
+    B.point(null);
+    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="oa-border-card">';
+    if (f) h += '<h2>' + esc(f.properties.name) + '</h2><p class="meta">' + esc(t('Borders in')) + ' ' + esc(when) + '</p>' +
+      (f.properties.ruler ? '<p>' + esc(t('Ruled or held by')) + ' <b>' + esc(f.properties.ruler) + '</b>.</p>' : '') +
+      (f.properties.status ? '<p class="oa-border-status is-' + f.properties.status + '">' + esc(t(B.status[f.properties.status])) + '.</p>' : '') + B.noteHtml(f.properties.note);
+    else h += '<h2>' + esc(t('No state is recorded here')) + '</h2><p class="meta">' + esc(t('Borders in')) + ' ' + esc(when) + '</p><p>' + esc(t('That does not mean nobody lived here. The border data records states, so many nations and peoples are missing from it.')) + '</p>';
+    if (now) h += '<h3>' + esc(t('Today')) + '</h3><p>' + esc(t('The spot you chose is in')) + ' <button type="button" class="link" data-modern="1">' + esc(countryName(now)) + '</button>.</p>';
+    if (f) {
+      var here = events.filter(function (e) { return !isTheory(e) && startYear(e) <= y && endYear(e) >= y && B.contains(f, e.location.lng, e.location.lat); });
+      h += '<h3>' + esc(t('Records mapped inside these borders for')) + ' ' + esc(when) + '</h3>' + (here.length ? eventButtons(here) : '<p class="notes">' + esc(t('None yet.')) + '</p>');
+    }
+    h += '<p class="notes">' + B.cautions(y) + B.creditHtml(borderData) + '</p></div>';
+    var el = $('story');
+    if (state.event) { state.event = ''; writeHash(); if (globe) renderClustered(true); }
+    el.innerHTML = h; el.removeAttribute('data-story');
+    if (window.innerWidth <= 700) closeFilters();
+    el.hidden = false; el.scrollTop = 0; el.focus();
+    el.querySelector('.close').addEventListener('click', closeStory);
+    Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { openStory(b.getAttribute('data-go')); }); });
+    var m = el.querySelector('[data-modern]'); if (m) m.addEventListener('click', function () { openPlace(now); });
+    if (globe) globe.controls().autoRotate = false;
+  }
+  // A record opens on the borders of its own time when they are showing, and offers them when they are not.
+  function storyBorders(e, el) {
+    var y = startYear(e); if (!window.OABorders || !y || tour.active || y < window.OABorders.first || isTheory(e)) return;
+    if (state.borders != null) { if (state.borders !== y) window.OABorders.set(y); return; }
+    var line = el.querySelector('.oa-location-precision'); if (!line) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'link oa-see-borders';
+    b.textContent = (window.OAPrefs && window.OAPrefs.t || String)('See the borders of') + ' ' + window.OABorders.format(y);
+    b.addEventListener('click', function () { window.OABorders.set(y); b.remove(); });
+    line.after(b);
+  }
 
   /* ---------- Guided tour ---------- */
   var tours = {};
@@ -1972,6 +2096,8 @@
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   function update() {
+    // Moving the timeline by hand ends "Only records from this year".
+    if (beforeOnly && ((state.from == null ? yearMin : state.from) !== Math.max(yearMin, state.borders) || (state.to == null ? yearMax : state.to) !== Math.max(yearMin, state.borders))) { beforeOnly = null; $('b-only').checked = false; }
     shown = tour.active ? lessonEvents() : events.filter(matches);
     if (globe) setNodes(shown);
     if (window.OAAtlas) window.OAAtlas.update(shown,state.event);
@@ -2001,8 +2127,10 @@
     renderLegend();
     if (window.OAAtlas) window.OAAtlas.connect({
       open:function(id){ var e = tour.active && tour.steps.map(function (s) { return s.event; }).find(function (x) { return x.id === id; }); if (e) markerClick(e); else openStory(id); },
-      cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
+      cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';showArea(null);state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
 
+      area:function(id){ showArea(id ? events.find(function(x){return x.id===id;}) : openRecord()); },
+      border:function(f,lng,lat){ openBorder(f,lng,lat); },
       place:function(name,kind){ var f=placeFeatures && (kind==='state'?placeFeatures.states:placeFeatures.countries).find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
       mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
       layers:function(options,historical){
@@ -2018,7 +2146,7 @@
         if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude*(k==='plus'?.65:1.5)))},350);
         if(k==='home')globe.pointOfView({lat:39,lng:-98,altitude:2.3},650);
         if(k==='labels'){labelsVisible=!labelsVisible;b.setAttribute('aria-pressed',String(labelsVisible));updateAtlasLabels();}
-        if(k==='borders'){bordersVisible=!bordersVisible;b.setAttribute('aria-pressed',String(bordersVisible));globe.polygonStrokeColor(globe.polygonStrokeColor());}
+        if(k==='borders'){bordersVisible=!bordersVisible;b.setAttribute('aria-pressed',String(bordersVisible));globe.polygonStrokeColor(globe.polygonStrokeColor());if(borderLayer&&borderData)borderLayer.lines(bordersVisible);}
         if(k==='markers'&&!window.OAIcons){b.disabled=true;return;}
         if(k==='markers'&&window.OAIcons){use3DIcons=!use3DIcons;b.setAttribute('aria-pressed',String(use3DIcons));renderClustered(true);}
         if(k==='rotate'){controls.autoRotate=!controls.autoRotate;b.setAttribute('aria-pressed',String(controls.autoRotate));}
@@ -2047,6 +2175,7 @@
         }).catch(function(){});
       }
     }
+    setupBorders();
     fitSectionToEvent();
     syncControls();
     update();
@@ -2079,6 +2208,7 @@
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
+      if (window.OABorders && window.OABorders.wanted() !== state.borders) window.OABorders.set(state.borders, true);
       if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else if (!$('story').hidden) closeStory();
       showTopics(!state.event && !state.person);
     });
@@ -2095,12 +2225,13 @@
   var getOpt = function (u, dflt) { return fetch(u).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
   var pending = {
     tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null), history: getOpt('data/history.json', null),
-    learning: getOpt('data/learning.json', {}), media: getOpt('data/media.json', {}),
+    learning: getOpt('data/learning.json', {}), where: getOpt('data/map-places.json', null), media: getOpt('data/media.json', {}),
     expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null), portraits:getOpt('data/portraits.json', {}),
     events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   };
-  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.history])
+  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.history, pending.where])
     .then(function (res) {
+      if (window.OAPlaces) window.OAPlaces.load(res[5]);
       tours = res[0] || {};
       var pl = res[1]; if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
       learning = (res[2] && res[2].events) || {}; media = (res[3] && res[3].events) || {};

@@ -101,3 +101,7 @@ Same permission notice and disclaimer as globe.gl above.
 
 ## Source Serif 4 and Inter (assets/fonts, used on share cards)
 SIL Open Font License 1.1. Full texts: assets/fonts/LICENSE-SourceSerif4.txt and assets/fonts/LICENSE-Inter.txt
+
+## Borders by year (assets/borders)
+Up to 1945: Cliopatria, Seshat Global History Databank, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Bennett et al., Scientific Data 12, 247 (2025), https://doi.org/10.1038/s41597-025-04516-9. Changed here: simplified, some names corrected, split into one file per period.
+From 1946: shapes from Natural Earth (public domain); dates from the CIA World Factbook (public domain) and the sources in data/borders/notes.json.

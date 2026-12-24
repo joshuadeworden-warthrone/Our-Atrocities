@@ -25,7 +25,7 @@ OLD_POWERS = {"Hunnic Empire", "Visigoths", "Vandals", "Holy Roman Empire", "Byz
 GROUPS = {"No state party", "Disputed", "Various", "Hamas", "Hezbollah", "Taliban", "Islamic State", "Islamic State (ISIS)", "al-Qaeda", "Houthis (Ansar Allah)", "Rapid Support Forces (Sudan)", "National Liberation Front", "Iraqi insurgent and militia groups",
           "Syrian armed opposition groups", "Tigray People's Liberation Front", "Blackwater USA", "Wampanoag-led alliance", "M23 / AFC rebels", "Haitian armed gangs", "Irgun (Irgun Zvai Le'umi)", "Irgun and Lehi", "Israeli settlers", "FMLN", "Biafra", "LTTE (Tamil Tigers)",
           "Lebanese Phalange militia", "Jewish diaspora rebels", "An Lushan and Shi Siming's Yan state", "Huang Chao's rebel army", "Zanj rebels", "Catholic Church and northern French crusaders", "Crusader bands and local mobs", "Town councils and mobs", "Constantinople crowds",
-          "Vendéan royalist and Catholic rebels", "Zaporozhian Cossacks and allied rebels", "Crimean Tatars", "Orphanage operators and child recruiters"}
+          "Vendéan royalist and Catholic rebels", "Zaporozhian Cossacks and allied rebels", "Crimean Tatars", "Armed militias in Benghazi", "Orphanage operators and child recruiters"}
 PLACES = {"Türkiye": "Turkey", "Soviet Union": "Russia", "East Germany": "Germany"}
 NOT_COUNTRIES = {"Various", "International", "worldwide", "International waters", "Arctic Ocean", "Central Asia", "Antarctica (Antarctic Treaty area)"}
 # A record can name several states and several places. This says where a state acted, when it was not in every place the record names.

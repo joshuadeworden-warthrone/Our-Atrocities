@@ -3,7 +3,7 @@
 Students and teachers have separate pages.
 
 - `workspace.html` is for students and anyone else doing research. Its four rooms are My research, Investigate, Evidence board and Assignments. The address after `#` picks the room. Nothing in it may link to the teachers' page or name it.
-- **The front of the workspace** (`#research`, `assets/js/workspace.js`, `assets/css/workspace.css`) has the search, questions to start from, unfinished work, the shelf of saved records, a marked document, citations and the backup file. Its own content is `data/workspace.json`:
+- **The front of the workspace** (`#research`, `assets/js/workspace.js`, `assets/css/workspace.css`) has the search, questions to start from, unfinished work, the shelf of saved records and saved investigations from the Historical Web (`#investigations`), a marked document, citations and the backup file. Its own content is `data/workspace.json`:
   - `questions` open an evidence board with four records. Name published records only, ask a question the records can answer more than one way, and never word it so it gives the answer.
   - `read` is one real document with six marked places. Each `box` is left, top, width and height as percentages of the scan. Every note must be true of the page shown or of its record.
   - `cards` are pictures for case cards. A picture must not give the case away or show someone being harmed. The My Lai and Abu Ghraib cases have none for that reason.

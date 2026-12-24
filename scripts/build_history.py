@@ -25,10 +25,10 @@ OUTCOMES = {  # the names the Evidence Vault uses (assets/js/research-ui.js)
             "convicted": ("Convicted", "Condenados"), "penalty": ("Paid a penalty", "Pagaron una multa"), "compensated": ("Survivors were paid", "Se pagó a las víctimas"), "apology": ("Official apology", "Disculpa oficial"), "removed": ("Lost their post", "Perdieron el cargo"),
             "undone": ("Overturned or cut short", "Anulado o reducido"), "pardoned": ("Pardoned", "Indultados"), "nobody": ("Nobody convicted", "Nadie condenado"), "answer": ("Answered by", "Respuesta")}
 REGIONS = {
-    "Africa": ("África", "Algeria;Benin;Democratic Republic of the Congo;Egypt;Eritrea;Ethiopia;Kenya;Libya;Mali;Namibia;Nigeria;Rwanda;Somalia;South Africa;Sudan;Tanzania;Tunisia;Uganda"),
+    "Africa": ("África", "Algeria;Benin;Democratic Republic of the Congo;Egypt;Eritrea;Ethiopia;Kenya;Liberia;Libya;Mali;Namibia;Nigeria;Rwanda;Senegal;Somalia;South Africa;Sudan;Tanzania;Tunisia;Uganda"),
     "Americas": ("América", "Argentina;Brazil;Canada;Chile;Cuba;Dominican Republic;El Salvador;Guatemala;Haiti;Jamaica;Mexico;Nicaragua;Panama;Peru;United States;Venezuela"),
-    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;Nepal;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
-    "Europe": ("Europa", "Belgium;Bosnia and Herzegovina;Cyprus;Czechia;France;Germany;Greece;Iceland;Ireland;Italy;Kosovo;Netherlands;Poland;Portugal;Russia;Serbia;Spain;Sweden;Ukraine;United Kingdom"),
+    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;Nepal;New Zealand;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
+    "Europe": ("Europa", "Belgium;Bosnia and Herzegovina;Cyprus;Czechia;Denmark;Finland;France;Germany;Greece;Iceland;Ireland;Italy;Kosovo;Luxembourg;Netherlands;Poland;Portugal;Russia;Serbia;Spain;Sweden;Switzerland;Ukraine;United Kingdom"),
     "Middle East": ("Oriente Medio", "Bahrain;Iran;Iraq;Israel;Kuwait;Lebanon;Palestine;Saudi Arabia;Syria;Turkey;United Arab Emirates;Yemen"),
 }
 MAP_NAMES = {"United States of America": "United States", "Dem. Rep. Congo": "Democratic Republic of the Congo", "Dominican Rep.": "Dominican Republic", "Bosnia and Herz.": "Bosnia and Herzegovina"}

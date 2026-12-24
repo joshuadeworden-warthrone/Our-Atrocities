@@ -32,6 +32,8 @@ var items=cards.map(function(c){return {name:c.querySelector('h3').textContent,f
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
 markSaved();
 
+// A card can belong to more than one tab.
+function holds(c,k,v){return k===key?c.dataset[k].split(' ').includes(v):c.dataset[k]===v;}
 function fill(from){
  status=tabs.some(function(b){return b.dataset.status===from.get(key);})?from.get(key):'';
  all=from.get('all')==='1';
@@ -42,12 +44,13 @@ function render(){
  var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),hits=query?new Set(Theia.rankList(query,items).items.map(function(i){return i.card;})):null,want={},sort=$('now-sort').value;
  want[key]=status;
  picks.forEach(function(k){want[k]=$('now-'+k).value;$('now-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
- var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&(!hits||hits.has(c)||words.every(function(w){return c.words.includes(w);}));};
+ var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||holds(c,k,want[k]);})&&(!hits||hits.has(c)||words.every(function(w){return c.words.includes(w);}));};
 
  tabs.forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.status===status));
-  b.querySelector('b').textContent=cards.filter(function(c){return fits(c,key)&&(!b.dataset.status||c.dataset[key]===b.dataset.status);}).length;
+  b.querySelector('b').textContent=cards.filter(function(c){return fits(c,key)&&(!b.dataset.status||holds(c,key,b.dataset.status));}).length;
  });
+ document.querySelectorAll('[data-about]').forEach(function(d){d.hidden=d.dataset.about!==status;});
  var order=sort==='title'?cards.slice().sort(function(a,b){return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent);}):sort==='oldest'?cards.slice().reverse():cards;
  if(order.some(function(c,i){return grid.children[i]!==c;}))grid.append.apply(grid,order);
  var found=order.filter(function(c){return fits(c);}),shown=found.length;
@@ -66,7 +69,7 @@ function render(){
 }
 function choose(value){status=value;render();}
 tabs.forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.status);});});
-document.querySelectorAll('.now-tally a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();fill(new URLSearchParams([[key,a.dataset.status]]));render();$('records').scrollIntoView();tabs.find(function(b){return b.dataset.status===status;}).focus({preventScroll:true});});});
+document.querySelectorAll('.now-tally a,.act-shelf,.act-lanes h3 a').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();fill(new URLSearchParams([[key,a.dataset.status]]));render();$('records').scrollIntoView();tabs.find(function(b){return b.dataset.status===status;}).focus({preventScroll:true});});});
 document.querySelector('.now-refine').addEventListener('submit',function(ev){ev.preventDefault();render();});
 $('now-q').addEventListener('input',render);
 picks.concat('sort').forEach(function(k){$('now-'+k).addEventListener('change',render);});

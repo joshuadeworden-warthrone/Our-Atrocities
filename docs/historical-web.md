@@ -17,15 +17,54 @@
 - Editorial `related` lists. They carry no evidence, so they stay as reading suggestions on the record.
 - A People-page record link whose line does not itself state that connection. These are listed under `people_links_excluded`.
 
-Convictions, court rulings, charges, warrants, inquiry findings, settlements and apologies carry a `stage` label. An overturned conviction says so. Threads from records under review are off by default, and dashed when a reader turns them on.
+Convictions, court rulings, charges, warrants, inquiry findings, settlements and apologies carry a `stage` label. An overturned conviction says so. Threads from records under review are off by default, and drawn with a broken line when a reader turns them on.
+
+## What a connection means
+
+Two entries being joined proves nothing by itself. So every connection has one of ten meanings, and the page never draws one without it. Do not reword the first eight definitions.
+
+| `means` | Definition |
+| --- | --- |
+| `directed` | Exercised documented authority |
+| `authorized` | Approved a documented decision |
+| `funded` | Provided documented financial support |
+| `investigated` | Examined through an official inquiry |
+| `exposed` | Publicly disclosed documented wrongdoing |
+| `opposed` | Resisted or challenged an action |
+| `alleged` | Claimed but not established |
+| `related` | Shares historical context without implying responsibility |
+| `responsible` | Named as responsible by a court, an inquiry or the record |
+| `harmed` | Hurt, or singled out as a target, according to the record |
+
+The last two exist because about half the connections fit none of the eight: a record's list of responsible parties does not say who gave orders, and calling the people harmed "related" would hide what was done to them.
+
+- The names, definitions, colors and the line "What it does not show" are in `assets/js/web-kinds.js`. The allowed values are in `scripts/build_web.py`.
+- Choose the weakest meaning that the quoted sentence supports. If none fits, use `related`.
+- The meaning describes the first entry. `"bears": "to"` says that it describes the second. Read from the other end, the page turns it round: "Investigated by", never "Investigated".
+- `means` is required on every link in `data/web-links.json` and every tie in `data/topic-webs.json`. The build fails without it. Lines from the People page are set in `people_meanings`, victims' stories in `story_meanings`. A People line with no meaning shows as Related, and the build prints it.
+- An `alleged` connection must also have `proof` `alleged`.
+
+**Years.** The build takes the years from the quoted words. `when` sets them by hand: `[1971]`, `[1945, 1946]`, or `false` for none. Where no source dates the connection, the page shows the years of the event and labels them "event".
+
+**How strong.** `record` is solid, `reported` dashed, `listed` a thin solid line (the record names the party but lists its sources together), `alleged` dotted, and `grouping` widely dotted (our own filing, always `related`).
+
+**What disagrees.** "Why are these connected?" also shows the questions the record lists as disputed, a line the People page calls disputed, an overturned conviction, and what the person or institution said on the record. A tie may have `other`, in the same form as a point. When there is nothing, the page says that this can also mean we have not found it. These come from `data/web-details.json`, which the build writes and the page loads after the map.
+
+## Ways to read the map
+
+- **Branches.** A record opens as six groups: people, laws, institutions, documents, consequences and accountability. A branch with nothing in it stays, and says so. Any other entry with 25 or more neighbors opens in groups by meaning, then by period.
+- **Filters** by meaning, strength and years, a **timeline** beside the map, and a **text list** with every connection the map draws. The list works without the drawing.
+- **Profiles.** An institution, company or person shows counts of its own connections, the span of its records, and outcomes on record. Nothing in a profile is written by hand.
+- **Address.** `node`, `group`, `link=a~b`, `means`, `proof`, `years`, `hide` and `view` hold the whole view, so a link or a saved investigation opens the same thing.
+- **Saved investigations** (`assets/js/web-save.js`) are kept in the browser under `oa-saved-webs`, listed in the Research Workspace, and included in its backup file. Only addresses on our own page are accepted from a backup.
 
 ## Adding a thread
 
 1. The sentence must already be in the record and meet the evidence standard. Fix the record first if it does not.
 2. Add an entry to `entities` in `data/web-links.json` if the person or institution is new.
-3. Add a link: `from`, `relation`, `to`, `record`, `quote` (a run of words copied exactly from the sentence) and `stage` where a legal or official outcome is involved. Read it aloud as "from relation to". It must not say more than the sentence.
+3. Add a link: `from`, `relation`, `to`, `record`, `quote` (a run of words copied exactly from the sentence) `means` (see above) and `stage` where a legal or official outcome is involved. Read it aloud as "from relation to". It must not say more than the sentence.
 4. Run `python3 scripts/build_web.py`. It fails if a quote is no longer in its record, so an edited record cannot leave a stale thread behind.
-5. Run `node scripts/test_web_browser.mjs`.
+5. Run `node scripts/test_web_browser.mjs` and `node scripts/test_web_meanings.mjs`.
 
 `scripts/build_pages.py` also rebuilds `data/web.json`.
 
