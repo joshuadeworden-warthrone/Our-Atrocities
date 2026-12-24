@@ -224,6 +224,7 @@
     });
     flat.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[data-record],[data-cluster],[data-place]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
     var svg=$('oa-map-svg');
+    globalThis.addEventListener('resize',function(){if(currentMode==='map')queueFlatRender();});
     // Handle wheel/pinch on the complete atlas, including HTML markers and side controls
     // that sit outside the WebGL event target. Normal scrolling stays inside reading panels.
     document.addEventListener('wheel',function(ev){
@@ -351,7 +352,9 @@
     var request=++listRequest,q=$('oa-list-query').value;
     scoped(q,currentRecords).then(function(records){if(request!==listRequest)return;
       $('oa-list-count').textContent=records.length+' of '+currentRecords.length+' records in view';
-      $('oa-atlas-list-body').innerHTML=records.length?(q.trim()?records:records.sort(byDate)).map(recordRow).join(''):'<p class="oa-empty">No matching records. Adjust your search or atlas filters.</p>';
+      var body=$('oa-atlas-list-body'),at=body.contains(document.activeElement)&&document.activeElement.dataset.record; // redrawing must not lose the reader's place
+      body.innerHTML=records.length?(q.trim()?records:records.sort(byDate)).map(recordRow).join(''):'<p class="oa-empty">No matching records. Adjust your search or atlas filters.</p>';
+      if(at){var row=Array.from(body.querySelectorAll('[data-record]')).find(function(r){return r.dataset.record===at;});if(row)row.focus({preventScroll:true});}
     });
   }
   function ready(){ui.loaded=true;if(ui.loader)ui.loader.hidden=true;clearTimeout(ui.timeout);}
@@ -380,12 +383,18 @@
     if(currentMode==='map')zoomFlat(factor,x,y);
     else if(currentMode==='globe'&&callbacks.zoom)callbacks.zoom(factor);
   }
+  // A phone screen is taller than it is wide. Fitting the whole world across it makes every marker too small to tap,
+  // so there the map fills the height and the reader drags it sideways.
+  function flatSize(scale){
+    var svg=$('oa-map-svg'),h=500/scale;
+    return {w:Math.min(1000/scale,svg&&svg.clientHeight?h*svg.clientWidth/svg.clientHeight:1000/scale),h:h};
+  }
   function flatView(){
-    var center=proj(flatCenter.lat,flatCenter.lng),w=1000/flatScale,h=500/flatScale;
+    var center=proj(flatCenter.lat,flatCenter.lng),size=flatSize(flatScale),w=size.w,h=size.h;
     return {x:Math.max(0,Math.min(1000-w,center[0]-w/2)),y:Math.max(0,Math.min(500-h,center[1]-h/2)),w:w,h:h};
   }
   function setFlatOrigin(x,y){
-    var w=1000/flatScale,h=500/flatScale;
+    var size=flatSize(flatScale),w=size.w,h=size.h;
     x=Math.max(0,Math.min(1000-w,x));y=Math.max(0,Math.min(500-h,y));
     flatCenter={lat:90-(y+h/2)*180/500,lng:(x+w/2)*360/1000-180};
   }
@@ -406,7 +415,7 @@
       var m=svg.getScreenCTM();if(m){var pt=svg.createSVGPoint();pt.x=x;pt.y=y;pt=pt.matrixTransform(m.inverse());fx=Math.max(0,Math.min(1,(pt.x-v.x)/v.w));fy=Math.max(0,Math.min(1,(pt.y-v.y)/v.h));}
     }
     var next=Math.max(1,Math.min(16,flatScale*factor));if(next===flatScale)return;
-    flatScale=next;setFlatOrigin(v.x+fx*v.w-fx*1000/next,v.y+fy*v.h-fy*500/next);renderFlatViewport();queueFlatRender();
+    var size=flatSize(next);flatScale=next;setFlatOrigin(v.x+fx*v.w-fx*size.w,v.y+fy*v.h-fy*size.h);renderFlatViewport();queueFlatRender();
   }
   function renderFlat(){
     if(!ui.flat)return;
@@ -416,8 +425,9 @@
       $('oa-flat-historical').innerHTML=historicalLayer?historicalLayer.paths.map(function(r){return '<path d="'+historicalPath(r)+'" class="oa-historical-path"/>';}).join(''):'';
     var show=ui.tools.querySelector('[data-map-action="labels"]').getAttribute('aria-pressed')==='true';$('oa-flat-world').classList.toggle('oa-hide-borders',ui.tools.querySelector('[data-map-action="borders"]').getAttribute('aria-pressed')!=='true');
     labels.innerHTML=show?flatLabels.filter(function(l){return (l.kind==='country'||l.kind==='state'&&flatScale>=3)&&l.area>60/flatScale;}).slice(0,flatScale>2?130:28).map(function(l){var p=proj(l.lat,l.lng);return '<text x="'+p[0]+'" y="'+p[1]+'" class="oa-map-label" font-size="'+(8/Math.sqrt(flatScale))+'">'+esc(l.name)+'</text>';}).join(''):'';
-    var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density),units=6/flatScale;ui.flatClusterMap={};
+    var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density);ui.flatClusterMap={};
     var matrix=svg.getScreenCTM(),v=flatView(),pixelScale=matrix&&Math.abs(matrix.a)>0?Math.abs(matrix.a):1;
+    var units=innerWidth<=650?Math.max(6/flatScale,8.5/pixelScale):6/flatScale; // never too small to tap on a phone
     var entries=c.singles.map(function(e){return {id:e.id,p:proj(e.location.lat,e.location.lng),r:units*1.15,e:e,priority:e.id===ui.selected?3:1};}).concat(c.clusters.map(function(g,i){ui.flatClusterMap[i]=g;return {id:g.id,p:proj(g.location.lat,g.location.lng),r:units*1.8,g:g,i:i,priority:2};}));
     var points=entries.filter(function(m){return m.p[0]>=v.x&&m.p[0]<=v.x+v.w&&m.p[1]>=v.y&&m.p[1]<=v.y+v.h;}).map(function(m){return {id:m.id,x:(m.p[0]-v.x)*pixelScale,y:(m.p[1]-v.y)*pixelScale,r:m.r*pixelScale,priority:m.priority};});
     var offsets=separateMarkers(points,{left:0,top:0,right:v.w*pixelScale,bottom:v.h*pixelScale});
@@ -425,7 +435,7 @@
       var shift=offsets.get(m.id)||{dx:0,dy:0},dx=shift.dx/pixelScale,dy=shift.dy/pixelScale;
       var line=dx||dy?'<line x1="0" y1="0" x2="'+dx+'" y2="'+dy+'" class="oa-flat-marker-leader"/>':'';
       var e=m.e,g=m.g;
-      return '<g transform="translate('+m.p+')">'+line+(e?'<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+dx+' '+dy+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(9/flatScale)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>':'<g data-cluster="'+m.i+'" data-cluster-size="'+g.members.length+'" data-colocated="'+g.colocated+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+dx+' '+dy+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(12/flatScale)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>')+'</g>';
+      return '<g transform="translate('+m.p+')">'+line+(e?'<g data-record="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.title)+'" transform="translate('+dx+' '+dy+')"><circle r="'+(units*1.15)+'" class="oa-flat-pin '+(e.location.precision==='exact'?'':'oa-flat-uncertain')+'"/><text class="oa-flat-glyph" font-size="'+(units*1.5)+'" dy=".35em">'+esc(markerGlyph(e))+'</text><title>'+esc(e.title)+' · '+esc(window.OAResearch?window.OAResearch.precision(e).label:'Location precision not recorded')+'</title></g>':'<g data-cluster="'+m.i+'" data-cluster-size="'+g.members.length+'" data-colocated="'+g.colocated+'" role="button" tabindex="0" aria-label="'+g.members.length+' records in this area" transform="translate('+dx+' '+dy+')"><circle r="'+(units*2.1)+'" class="oa-flat-cluster-halo"/><circle r="'+(units*1.7)+'" class="oa-flat-cluster"/><text font-size="'+(units*2)+'" class="oa-cluster-text" dy=".35em">'+g.members.length+'</text></g>')+'</g>';
     }).join('');
   }
   var progressCleanup=null;

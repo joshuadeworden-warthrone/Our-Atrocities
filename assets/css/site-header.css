@@ -36,3 +36,5 @@
  .site-header .site-nav summary{font-size:13px;padding:9px 11px}
  .site-header .site-nav details>div{max-height:calc(100dvh - 84px)}
 }
+/* The header is 100vw wide, which includes the scrollbar; without this the page scrolls sideways by that much. */
+html{overflow-x:clip}
