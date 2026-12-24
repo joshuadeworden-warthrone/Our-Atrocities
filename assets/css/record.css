@@ -16,7 +16,10 @@
 .record-back[hidden]{display:none}
 .record-back:hover{background:#d1ae752b}
 .record-search{display:flex;gap:8px;margin-left:auto;flex:0 1 340px;min-width:0}
-.record-search input{flex:1;min-width:0;min-height:40px;padding:0 13px;border:1px solid #394654;border-radius:7px;background:#0b1119;color:var(--oa-ink);font:14px var(--oa-sans)}
+.record-search .theia-input-wrap{position:relative;flex:1;min-width:0}.record-search .theia-eye{position:absolute;z-index:1;left:12px;top:50%;width:20px;height:12px;transform:translateY(-50%) rotate(45deg) scale(.82);border-radius:75% 0;background:radial-gradient(circle at 50% 50%,#120d02 0 22%,#f7d77a 24% 40%,#c98b2b 42% 58%,rgba(0,0,0,0) 60%),#f3ead2;box-shadow:0 0 8px rgba(247,215,122,.55)}
+.record-search input{width:100%;min-width:0;min-height:40px;padding:0 10px 0 42px;border:1px solid #d1ae75;border-radius:7px;background:#0b1119;color:var(--oa-ink);font:14px var(--oa-sans)}
+.record-search input:focus{outline:0;border-color:#f0c85a;box-shadow:0 0 0 1px #f0c85a55,0 0 22px 3px rgba(240,200,90,.45)}
+@media(max-width:700px){.record-search input{font-size:16px}}
 .record-search button{min-height:40px;padding:0 14px;border-radius:7px;font:600 13px var(--oa-sans)}
 
 /* Title, picture and the ways out to the globe and the web */

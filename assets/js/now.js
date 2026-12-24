@@ -27,6 +27,8 @@ var grid=document.querySelector('.now-grid'),cards=Array.from(grid.children),tab
 var one=tr(grid.dataset.one||'record',grid.dataset.oneEs||'registro'),many=tr(grid.dataset.many||'records',grid.dataset.manyEs||'registros');
 var plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
 cards.forEach(function(c){c.words=plain(c.dataset.words);});
+// Theia reads the search here as it does in every other list, so typos and other names work. Part of a word still counts too.
+var items=cards.map(function(c){return {name:c.querySelector('h3').textContent,find:c.dataset.words,card:c};});
 var markSaved=function(){cards.forEach(function(c){if(!R.saved('record',c.dataset.id))return;var b=c.querySelector('[data-oa-save]');b.setAttribute('aria-pressed','true');b.textContent=tr('Saved ✓','Guardado ✓');});};
 markSaved();
 
@@ -37,10 +39,10 @@ function fill(from){
  picks.concat('sort').forEach(function(k){var s=$('now-'+k);s.value=from.get(k)||'';if(s.selectedIndex<0)s.value='';});
 }
 function render(){
- var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),want={},sort=$('now-sort').value;
+ var query=$('now-q').value.trim(),words=plain(query).split(/\s+/).filter(Boolean),hits=query?new Set(Theia.rankList(query,items).items.map(function(i){return i.card;})):null,want={},sort=$('now-sort').value;
  want[key]=status;
  picks.forEach(function(k){want[k]=$('now-'+k).value;$('now-'+k).closest('label').classList.toggle('is-set',!!want[k]);});
- var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&words.every(function(w){return c.words.includes(w);});};
+ var fits=function(c,skip){return Object.keys(want).every(function(k){return k===skip||!want[k]||c.dataset[k]===want[k];})&&(!hits||hits.has(c)||words.every(function(w){return c.words.includes(w);}));};
 
  tabs.forEach(function(b){
   b.setAttribute('aria-pressed',String(b.dataset.status===status));

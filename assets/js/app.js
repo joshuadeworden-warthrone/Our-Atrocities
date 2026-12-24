@@ -136,7 +136,8 @@
   // The address as last read or written here. If it differs, a link was just followed and "hashchange" is on its
   // way: writing now would erase that link, so the story it names would never open.
   var knownHash = null;
-  function writeHash() {
+  // opening: a story is about to show, so Back should close it. A closed story leaves its entry behind, and the next one reuses it.
+  function writeHash(opening) {
     if (knownHash !== null && location.hash !== knownHash) return;
     var p = new URLSearchParams();
     if (state.ask) p.set('ask', state.ask);
@@ -159,8 +160,27 @@
     if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
     var h = p.toString();
-    history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+    var url = location.pathname + location.search + (h ? '#' + h : ''), was = (history.state || {}).oa;
+    if (opening) history[was === 'closed' ? 'replaceState' : 'pushState']({ oa: 'story' }, '', url);
+    else history.replaceState(was ? { oa: state.event || state.person ? was : 'closed' } : null, '', url);
     knownHash = location.hash;
+  }
+  // The keyboard goes back to whatever opened a story once it closes. Lists and markers are redrawn, so find it by its record.
+  var storyOpener = null;
+  function rememberOpener() {
+    var el = document.activeElement;
+    if (!$('story').hidden || !el || el === document.body) return;
+    storyOpener = { el: el, record: el.getAttribute('data-record') };
+  }
+  function returnFocus() {
+    var from = storyOpener; storyOpener = null;
+    if (from) setTimeout(function () { giveFocus(from); }, 0);   // after the list has been redrawn
+  }
+  function giveFocus(from) {
+    var el = from.el, now = document.activeElement;
+    if (now && now !== document.body && now !== el && now.isConnected && !now.closest('#story')) return;
+    if (!el.isConnected && from.record) el = Array.prototype.find.call(document.querySelectorAll('[data-record]'), function (x) { return x.getAttribute('data-record') === from.record && x.getClientRects().length; });   // the views not on screen hold markers too
+    if (el && el.isConnected && el.focus) el.focus({ preventScroll: true });
   }
 
   /* ---------- Filtering ---------- */
@@ -322,6 +342,7 @@
     Array.prototype.forEach.call($('f-evidence').querySelectorAll('input'), function (i) { i.checked = state.evidence.indexOf(i.value) !== -1; });
     Array.prototype.forEach.call($('f-out').querySelectorAll('input'), function (i) { i.checked = state.out.indexOf(i.value) !== -1; });
   }
+  var closeFilters;   // set by setupFilters()
   function setupFilters() {
     buildChecks($('f-type'), [], 'types', true);
     buildChecks($('f-evidence'), [], 'evidence', false);
@@ -366,14 +387,18 @@
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () { prompt('Copy this link', location.href); });
       else prompt('Copy this link', location.href);
     });
-    var toggle = function (open) {
+    var layers = $('oa-layer-panel');
+    var toggle = closeFilters = function (open) {
+      open = open === true;
       $('filters').classList.toggle('open', open);
       document.body.classList.toggle('filters-open', open);
-      if (open && window.innerWidth <= 700) { $('story').hidden = true; showTopics(false); }
+      if (open && window.innerWidth <= 700) { if (!$('story').hidden) closeStory(); showTopics(false); }
+      if (open && layers) layers.open = false;
       $('toggle-filters').setAttribute('aria-expanded', open ? 'true' : 'false');
     };
     $('toggle-filters').addEventListener('click', function () { toggle(!$('filters').classList.contains('open')); });
-    $('close-filters').addEventListener('click', function () { toggle(false); });
+    $('close-filters').addEventListener('click', function () { toggle(false); $('toggle-filters').focus(); });
+    if (layers) layers.addEventListener('toggle', function () { if (layers.open) toggle(false); });
   }
 
   /* ---------- Globe ---------- */
@@ -790,7 +815,9 @@
       // Opening an older event moves the timeline back far enough to show it.
       state.from = null; $('f-from').value = ''; syncTimeline(); update();
     }
-    state.event = id; writeHash(); if(globe) renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,id);
+    rememberOpener();
+    var opening = state.event !== id && !tour.active;
+    state.event = id; writeHash(opening); if(globe) renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,id);
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.toggle('active', k === id); });
     if (window.OAIcons) window.OAIcons.setActive(id);
     kickLabelLoop();
@@ -804,7 +831,7 @@
       if (window.OAEventWeb) window.OAEventWeb.draw(el);
     }
     el.setAttribute('data-story', e.id);
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); $('toggle-filters').setAttribute('aria-expanded', 'false'); }
+    if (window.innerWidth <= 700) closeFilters();
     if (tour.active && window.innerWidth <= 700) $('tour').hidden = true;
     el.hidden = false;
     el.scrollTop = 0;
@@ -872,7 +899,9 @@
     var p = people.find(function (x) { return x.id === id; });
     if (!p) return;
     var ev = events.find(function (x) { return x.id === personEvents(p)[0]; });
-    state.person = id; state.event = ''; writeHash();
+    rememberOpener();
+    var opening = state.person !== id && !tour.active;
+    state.person = id; state.event = ''; writeHash(opening);
     if (window.OAIcons) window.OAIcons.setActive(ev ? ev.id : null);
     var el = $('story');
     if (window.OA_READ === id) acknowledged['p:' + id] = true;   // they pressed Continue before the scripts arrived
@@ -881,7 +910,7 @@
       el.innerHTML = '<button type="button" class="icon close" aria-label="Close">&times;</button><div class="warning"><h2>' + esc(p.name) + '</h2><p>This story describes violence and loss.</p><button type="button" id="ack">Continue reading</button></div>';
     } else el.innerHTML = personHtml(p);
     el.setAttribute('data-story', 'person:' + id);
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    if (window.innerWidth <= 700) closeFilters();
     el.hidden = false; el.scrollTop = 0; el.focus();
     var ack = $('ack');
     if (ack) ack.addEventListener('click', function () { acknowledged['p:' + id] = true; openPerson(id, { noFly: true }); });
@@ -958,6 +987,7 @@
     state.event = ''; writeHash(); if(globe)renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,'');
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
     if (window.OAIcons) window.OAIcons.setActive(null);
+    if (wasOpen) returnFocus();
   }
 
   /* ---------- Timeline ---------- */
@@ -1336,7 +1366,7 @@
     }
     var el = $('story');
     el.innerHTML = h;
-    if (window.innerWidth <= 700) { $('filters').classList.remove('open'); }
+    if (window.innerWidth <= 700) closeFilters();
     el.hidden = false; el.scrollTop = 0; el.focus();
     el.querySelector('.close').addEventListener('click', closeStory);
     Array.prototype.forEach.call(el.querySelectorAll('[data-go]'), function (b) {
@@ -2030,7 +2060,7 @@
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
-      if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else $('story').hidden = true;
+      if (state.event) openStory(state.event); else if (state.person) openPerson(state.person); else if (!$('story').hidden) closeStory();
       showTopics(!state.event && !state.person);
     });
     document.addEventListener('keydown', function (ev) {
@@ -2038,7 +2068,7 @@
       var sm = $('share-modal'), od = $('otd');
       if (sm && !sm.hidden) { window.OACards.close(); return; }
       if (od && !od.hidden) { od.hidden = true; return; }
-      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
+      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if ($('filters').classList.contains('open')) { closeFilters(); $('toggle-filters').focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 
