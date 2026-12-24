@@ -587,6 +587,7 @@
   // Serial murder cases live in their own section. A case is found by its name or a victim's; the country, place and kind only count
   // when the question is about murder, so an ordinary search for a country is not answered with killers.
   function caseHits(q) {
+    q = q.replace(/\bstolen lives\b/i, 'serial killers');  // the section's own name
     var asked = tokens(q), about = /\b(?:serial|killers?|murder\w*)\b/.test(norm(q));
     var items = murders.map(function (c) { return { name: c.name, find: [c.known_as, c.victims.join(' '), about ? 'serial killer killing murder murderer case ' + c.place + ' ' + c.country + ' ' + (c.kind === 'medical' ? 'medical nurse doctor hospital' : '') : ''].join(' '), c: c }; });
     var got = rankList(q, items), read = got.read ? tokens(got.read) : asked;

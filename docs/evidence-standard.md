@@ -321,6 +321,8 @@ Rules:
 
 ## 17. Serial murder cases (Dec 24 2026)
 
+The section is called **Stolen Lives** (page title "Stolen Lives: Serial Killers and the People They Killed"). Its parts are **Names Before Killers** (the lives), **Unheard** (what was said about people who were not taken seriously; the quotes are in `UNHEARD` in `scripts/build_killers.py` and must be in the case's own data) and **The Warnings Missed** (how each killer got away with it).
+
 Cases live in `data/serial-killers.json`, not in `events.json`, because they are crimes by individuals and not by a state or an organized group. `scripts/build_killers.py` writes `serial-killers.html` and a page for each case.
 
 - **The people who were killed come first**, on the page, in the cards and in the opening picture.
@@ -330,9 +332,10 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **No portraits of killers**, no graphic detail, and no names of survivors or of suspects who were never charged.
 - **Names of the dead** need a source. Leave out the names of children when we do not know their families' wishes, and say so in `named_note`.
 - **Lives** (`victims[].life`): one to three plain sentences about the person, each with a source. What they did, loved and were to others; never how they died. When reports disagree on an age or a number of children, leave it out. The page says whose lives we have no source for.
-- **How it went on** (`how`): each entry has a `why` key from `WHYS` in `scripts/build_killers.py` and its own source. Report what an inquiry, court, reporter or relative said, and say who said it. `how_note` says that we found nothing. An empty mark on the main page means no source, not that it did not happen.
+- **The Warnings Missed** (`how`): each entry has a `why` key from `whys` at the top of the data file and its own source. Report what an inquiry, court, reporter or relative said, and say who said it. `how_note` says that we found nothing. An empty mark on the main page means no source, not that it did not happen.
 - **People who were acquitted are not named**, and neither is anyone police only suspected, unless the point is that they were wrongly blamed and a source says so. A case with nobody convicted has the outcome `unsolved` and a `known_as` of "".
 - `notice` holds a warning some readers need first, such as the one for Aboriginal and Torres Strait Islander readers.
 - **Share cards** show one light for each person, the counts and the outcome. No victim's name and no photo. After adding or changing a case, run `node scripts/build_og.js --killers`, then `python3 scripts/build_pages.py`.
+- **Evidence Vault:** the "Stolen Lives" category (`index.html?category=killers`) lists the cases, with menus for the kind of case and the warnings missed. They are not counted among the records.
 - **Search:** Theia finds a case by its name or a victim's name (`Theia.cases`). A country only finds cases when the question is about murder.
 - `published` needs a Tier 1 source and nothing left to check. Otherwise the case is under review and `open` tells the reader what is missing. The build stops if this is broken.
