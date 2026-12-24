@@ -75,7 +75,7 @@ if (part !== 'data') {
   const flat = async () => {
     const page = await open('#from=all', { width: 1440, height: 900 });
     await page.locator('[data-view=map]').click();
-    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(r => /assets\/borders\/\d/.test(r.name))), false, 'no border file is loaded until someone asks');
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource').some(r => /assets\/borders\/(b?ce|since)/.test(r.name))), false, 'no border file is loaded until someone asks');
     await page.locator('#t-borders').click();
     await page.locator('#b-year').fill('1914'); await page.locator('#b-year').press('Enter'); await year(page, 1914);
     assert.match(page.url(), /borders=1914/); assert.ok(await page.locator('#oa-flat-world .oa-border-shape').count() > 50, '1914 is drawn on the 2D map');

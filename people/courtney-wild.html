@@ -24,10 +24,11 @@
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/courtney-wild.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Courtney Wild", "description": "Courtney Wild was 14 when Jeffrey Epstein began abusing her. When federal prosecutors made a deal with him and did not tell his victims, she sued.", "about": {"@type": "Person", "name": "Courtney Wild"}, "image": "https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/courtney-wild.jpg"}</script>
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20261231p">
-<link rel="stylesheet" href="assets/css/theia.css?v=20261231p">
-<link rel="stylesheet" href="assets/css/institution.css?v=20261231p">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20261231p">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231q">
+<link rel="stylesheet" href="assets/css/theia.css?v=20261231q">
+<link rel="stylesheet" href="assets/css/institution.css?v=20261231q">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20261231q">
+<link rel="stylesheet" href="assets/css/atlas-history.css?v=20261231q">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="data/events.json" as="fetch" crossorigin>
@@ -45,7 +46,7 @@ window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(wi
 h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
 l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
 </script>
-<script src="assets/js/prefs.js?v=20261231p"></script>
+<script src="assets/js/prefs.js?v=20261231q"></script>
 </head>
 <body class="story-open">
 <a class="skip-link" href="index.html">Skip to the Evidence Vault</a>
@@ -160,7 +161,7 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
   <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
   <div id="legend" class="legend" aria-hidden="true"></div>
   <section id="timeline" class="timeline is-loading" aria-label="Timeline">
-    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button></div>
+    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button><button type="button" id="t-borders" class="t-all t-borders-btn" aria-pressed="false" aria-controls="t-borders-row">Borders by year</button></div>
     <div class="t-track">
       <div id="histogram" class="histogram" aria-hidden="true"></div>
       <div id="t-sel" class="t-sel" aria-hidden="true"></div>
@@ -170,9 +171,20 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
       </div>
     </div>
     <div id="t-eras" class="t-eras" role="group" aria-label="Eras: choose one to show it"></div>
+    <div id="t-borders-row" class="t-borders-row" hidden>
+      <div class="t-borders-line">
+        <label class="t-borders-year"><span>Borders in</span><input type="text" id="b-year" inputmode="text" autocomplete="off" title="Type a year, such as 1914 or 200 BCE"></label>
+        <button type="button" id="b-prev" aria-label="Go back to the previous border change" title="Previous border change">&#8249;</button>
+        <input type="range" id="b-slide" aria-label="Year of the borders">
+        <button type="button" id="b-next" aria-label="Go to the next border change" title="Next border change">&#8250;</button>
+        <label class="t-borders-only"><input type="checkbox" id="b-only"> Only records from this year</label>
+      </div>
+      <details class="t-borders-about"><summary>This map shows who controlled the land, not who had a right to it.</summary><p>It shows 1 January of the year you choose. Striped land was under military occupation or in dispute. Borders were often vague, and no map settles a dispute.</p><p id="b-status" role="status"></p></details>
+    </div>
   </section>
+  <div id="oa-borders-now" class="oa-borders-now" hidden><span>Borders in <b id="oa-borders-now-year"></b></span><button type="button" id="b-off">Show today’s</button></div>
 </main>
-<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">List</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">Clusters stay local to the mapped country and, where known, state. Large groups occur only at the same mapped coordinates.</p><p class="oa-layer-hint">Dashed symbols indicate a location not recorded as exact. No precise radius is inferred.</p><h3>Historical boundaries</h3><p class="oa-layer-hint">Import an attributed polygon GeoJSON snapshot or a simplified date-stamped dataset. If it contains startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device. Modern borders remain a separate layer.</p><a href="https://icr.ethz.ch/data/cshapes/" target="_blank" rel="noopener">CShapes historical mapping source ↗</a><p class="oa-layer-hint">CShapes is licensed CC BY-NC-SA 4.0. Use the publisher’s citation and respect its licensing terms. No historical boundary dataset is distributed with this archive.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No historical layer loaded. Present-day boundaries are shown.</p></div></details></div>
+<div id="oa-canvas-tools" class="oa-canvas-tools"><div class="oa-view-switch" role="group" aria-label="View mode"><button data-view="globe" aria-pressed="true">3D</button><button data-view="map" aria-pressed="false">2D</button><button data-view="list" aria-pressed="false">List</button></div><div class="oa-map-control" role="group" aria-label="Map controls"><button data-map-action="plus" aria-label="Zoom in" title="Zoom in">+</button><button data-map-action="minus" aria-label="Zoom out" title="Zoom out">−</button><button data-map-action="home" aria-label="Reset map" title="Reset map">⌂</button><button data-map-action="labels" aria-label="Toggle geographic labels" title="Toggle geographic labels" aria-pressed="true">Aa</button><button data-map-action="borders" aria-label="Toggle present-day borders" title="Toggle present-day borders" aria-pressed="true">▧</button><button data-map-action="markers" aria-label="Switch between symbols and 3D icons" title="Toggle 3D marker icons" aria-pressed="false">◇</button><button data-map-action="rotate" aria-label="Toggle globe rotation" title="Toggle globe rotation" aria-pressed="false">↻</button></div><details class="oa-layer-panel" id="oa-layer-panel"><summary aria-label="Atlas layers">Layers</summary><div class="oa-layer-content"><div class="oa-layer-heading"><h3>Atlas layers</h3><button type="button" id="oa-layer-close" aria-label="Close atlas layers">×</button></div><h3>Map appearance</h3><label>Marker density<select id="oa-layer-density"><option value="balanced">Balanced</option><option value="detailed">Detailed</option><option value="compact">Grouped</option></select></label><label>Earth surface<select id="oa-layer-base"><option value="photo">Photographic</option><option value="terrain">Terrain</option></select></label><label class="oa-layer-check"><input type="checkbox" id="oa-layer-precision" checked> Indicate geographic uncertainty</label><p class="oa-layer-hint">From far away a group holds up to 10 records from one country. Closer in, it holds records from one state or area. Laws, worldwide events and subjects with no place of their own get one marker for each country.</p><p class="oa-layer-hint">A dashed outline means the exact spot is uncertain. The map does not claim how close the marker is.</p><h3>Your own boundary layer</h3><p class="oa-layer-hint">For borders in a given year, press “Borders by year” above the timeline. To add a map of your own, load a polygon GeoJSON file here. If it has startdate and enddate fields, choose a date (YYYY-MM-DD) to see only matching outlines. Files stay on this device.</p><label>Layer date / year<input id="oa-layer-date" type="text" maxlength="50" placeholder="e.g. 1950-01-01"></label><label>Source / attribution<input id="oa-layer-credit" type="text" maxlength="200" placeholder="Dataset and source"></label><label>GeoJSON file<input id="oa-layer-file" type="file" accept=".json,.geojson,application/json,application/geo+json"></label><div class="oa-layer-actions"><button id="oa-layer-import" type="button">Load outline</button><button id="oa-layer-remove" type="button" disabled>Remove layer</button></div><p id="oa-layer-status" role="status">No layer of your own is loaded.</p></div></details></div>
 <div id="oa-atlas-status" class="oa-atlas-status" role="status"><span class="oa-status-dot"></span><span id="oa-atlas-status-text">Preparing the atlas…</span><a href="transparency.html">Coverage &amp; verification</a></div>
 <div id="oa-atlas-loading" class="oa-loader" role="status"><span class="oa-loader-ring" aria-hidden="true"></span><h2>Loading the Atlas of Humanity</h2><p>Preparing the globe and its records.</p><a href="index.html">Open the Evidence Vault instead</a></div>
 
@@ -262,18 +274,20 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
 
 <script>setTimeout(function(){OAFail();},25000);</script>
 <script>window.OA_START = {"person": "courtney-wild"};</script>
-<script type="module" src="assets/js/boot.mjs?v=20261231p" onerror="OAFail()"></script>
+<script type="module" src="assets/js/boot.mjs?v=20261231q" onerror="OAFail()"></script>
 <script nomodule>document.documentElement.className+=' oa-basic';</script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20261231p"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20261231p"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20261231p"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20261231p"></script>
-<script nomodule src="assets/js/share-cards.js?v=20261231p"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20261231p"></script>
-<script nomodule src="assets/js/event-web.js?v=20261231p"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20261231p"></script>
-<script nomodule src="assets/js/story.js?v=20261231p"></script>
-<script nomodule src="assets/js/app.js?v=20261231p"></script>
-<script nomodule src="assets/js/theia.js?v=20261231p"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20261231q"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20261231q"></script>
+<script nomodule src="assets/js/map-places.js?v=20261231q"></script>
+<script nomodule src="assets/js/borders.js?v=20261231q"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20261231q"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20261231q"></script>
+<script nomodule src="assets/js/share-cards.js?v=20261231q"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20261231q"></script>
+<script nomodule src="assets/js/event-web.js?v=20261231q"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20261231q"></script>
+<script nomodule src="assets/js/story.js?v=20261231q"></script>
+<script nomodule src="assets/js/app.js?v=20261231q"></script>
+<script nomodule src="assets/js/theia.js?v=20261231q"></script>
 </body>
 </html>
