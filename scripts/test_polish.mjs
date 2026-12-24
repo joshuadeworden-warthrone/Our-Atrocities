@@ -11,7 +11,7 @@ const touch=(a,b)=>a&&b&&a.l<b.r-1&&b.l<a.r-1&&a.t<b.b-1&&b.t<a.b-1;
 
 if(only!=='atlas'){
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  for(const path of ['index.html','web.html','web.html#web=world-war-ii','events/index.html','events/my-lai-massacre.html','history/index.html','people/index.html','research.html','teachers.html','now.html','progress.html','glossary.html','collections.html','workspace.html','about.html','power.html']){
+  for(const path of ['index.html','web.html','web.html#web=world-war-ii','events/index.html','events/my-lai-massacre.html','history/index.html','people/index.html','research.html','teachers.html','now.html','progress.html','glossary.html','collections.html','workspace.html','about.html','power.html','serial-killers.html','serial-killers/harold-shipman.html']){
     await page.goto('about:blank');await page.goto(base+path);if(path.startsWith('web.html'))await page.waitForSelector('#web-stage[data-ready]',{state:'attached'});
     const moved=[];
     for(const width of [1440,1024]){
@@ -23,7 +23,7 @@ if(only!=='atlas'){
   }
   // Every Theia bar: the eye, the gold border, and text large enough that a phone does not zoom in on it.
   await page.setViewportSize({width:390,height:844});
-  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#ch-q'],['power.html','#pow-q'],['workspace.html','#ask-q'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['research.html','#src-q'],['research.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
+  for(const [path,q] of [['index.html','#library-query'],['people/index.html','#people-query'],['collections.html','#collection-query'],['history/index.html','#ch-q'],['power.html','#pow-q'],['workspace.html','#ask-q'],['glossary.html','#glossary-query'],['web.html','#tw-f2'],['web.html','#web-query'],['now.html','#now-q'],['progress.html','#now-q'],['serial-killers.html','#now-q'],['research.html','#src-q'],['research.html','#now-q'],['events/my-lai-massacre.html','#record-q']]){
     await page.goto(base+path);await page.waitForSelector(q);
     const s=await page.$eval(q,i=>{const w=i.closest('.theia-input-wrap'),eye=w&&w.querySelector('.theia-eye'),mark=document.querySelector('.theia-wordmark'),c=getComputedStyle(i);return {eye:!!eye&&eye.getBoundingClientRect().width>8&&getComputedStyle(eye).backgroundImage!=='none',border:c.borderTopColor,size:parseFloat(c.fontSize),old:!!mark&&!['none','normal'].includes(getComputedStyle(mark,'::before').content)&&getComputedStyle(mark,'::before').display!=='none'};});
     const off=[];

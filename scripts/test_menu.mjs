@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://localhost:8765/';
 const MAIN=['Evidence Vault','Atlas of Humanity','Historical Web','Human Cost','Now'];
-const MORE=['Research workspace','Acts of Humanity','Power and Accountability','Country histories','Thematic collections','Teach This History','Methodology','Transparency','Research sources','About Our Mission'];
+const MORE=['Research workspace','Acts of Humanity','Power and Accountability','Serial Killers','Country histories','Thematic collections','Teach This History','Methodology','Transparency','Research sources','About Our Mission'];
 const person=JSON.parse(fs.readFileSync('data/people.json','utf8')).people[0].id;
-const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='library.html'),'people/index.html',`people/${person}.html`,'history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];
+const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='library.html'),'people/index.html',`people/${person}.html`,'serial-killers/zodiac.html','history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];
 const browser=await chromium.launch(),queue=[...pages];let checked=0;
 await Promise.all([0,1,2,3].map(async()=>{
  const page=await browser.newPage();
