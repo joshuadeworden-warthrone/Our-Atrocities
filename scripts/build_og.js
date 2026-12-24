@@ -33,7 +33,7 @@ const server = http.createServer((req, res) => {
     await page.goto(`http://localhost:${port}/serial-killers.html`);
     const lights = await page.locator('.sk-lights i').count();
     for (const id of cases) { await page.goto(`http://localhost:${port}/serial-killers/${id}.html`); await save('case-' + id); }
-    await save('serial-killers', { path: 'serial-killers.html', title: 'Serial Killers', kicker: 'The people who were killed come first', meta: 'What was proven, and what was only claimed', lights,
+    await save('serial-killers', { path: 'serial-killers.html', title: 'Stolen Lives', kicker: 'Serial killers and the people they killed', meta: 'What was proven, and what was only claimed', lights,
       text: 'Each light is one person whose murder was proven in court.', facts: [['Cases', String(cases.length)], ['People, proven in court', String(lights)]], sources: [] });
     await page.close(); console.log(`Wrote ${cases.length + 1} serial murder preview images`);
   };

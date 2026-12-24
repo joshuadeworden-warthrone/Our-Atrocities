@@ -3,7 +3,7 @@
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-var page=document.currentScript.dataset.page, evs=[], people=[], collections=[], queue=[], portraits={},guides={},media={};
+var page=document.currentScript.dataset.page, evs=[], murders={cases:[]}, people=[], collections=[], queue=[], portraits={},guides={},media={};
 var labels={established:'Established','well-documented':'Well documented',contested:'Contested',unproven:'Unproven claim',disproven:'Disproven claim'};
 var types={'genocide':'Genocide','massacre':'Massacre','war':'War or military campaign','concealment':'Cover-up or deception','industrial-disaster':'Industrial or health disaster','criminal-case':'Criminal case','claim':'Claim or allegation under examination','war-crime':'War crime','torture-detention':'Torture and detention abuse','forced-removal':'Forced removal and internment','enslavement-forced-labor':'Enslavement and forced labor','repression':'Repression','famine':'Famine','covert-intervention':'Covert intervention','protest-resistance':'Protest and resistance','covert-program':'Covert program','human-experimentation':'Human experimentation','conquest-occupation':'Conquest and occupation','rights-law':'Rights and laws','welfare-opportunity':'Welfare and opportunity','humanitarian-aid':'Humanitarian aid','environment-health':'Environment and health','redress-apology':'Redress and apology','justice-accountability':'Justice and accountability','science-security':'Science and security'};
 var normalize=function(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
@@ -22,7 +22,7 @@ function collectionHas(e,c){
  var ty=[e.type.primary].concat(e.type.secondary||[]),key=normalize(e.id+' '+e.title);
  return (c.types||[]).some(function(t){return ty.includes(t);})||(c.keywords||[]).some(function(k){return key.includes(normalize(k));});
 }
-function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(c==='covert')return covert(e);if(c==='good')return good(e);if(c==='now')return !!(e.current&&e.current.status);return !theory(e)&&!good(e);}
+function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(c==='covert')return covert(e);if(c==='good')return good(e);if(c==='killers')return !!e.murder;if(c==='now')return !!(e.current&&e.current.status);return !theory(e)&&!good(e);}
 function option(select,value,label){var o=document.createElement('option');o.value=value;o.textContent=label||value;select.appendChild(o);}
 function periodHas(e,p){if(!p)return true;var y=year(e),ranges={ancient:[-99999,1499],early:[1500,1799],1800:[1800,1899],1900:[1900,1945],cold:[1946,1991],modern:[1992,99999]};return y!==null&&ranges[p]&&y>=ranges[p][0]&&y<=ranges[p][1];}
 var tags={justice:{},topic:{}};
@@ -37,7 +37,7 @@ function searchText(e){
 function relevance(e,q){if(!q)return (e.status==='published'?4:0)-(theory(e)?3:good(e)?1:0);var t=normalize(e.title),w=q.split(/\s+/);return (t===q?100:0)+(t.includes(q)?30:0)+w.filter(function(x){return t.includes(x);}).length*8+(e.status==='published'?2:0);}
 function picture(p,full){var m=portraits[p.id];if(!m)return '<div class="person-portrait portrait-missing" aria-label="Portrait not yet cleared"><span>Portrait pending</span></div>';
  return '<figure class="person-portrait"><img src="'+esc(m.src)+'" alt="'+esc(m.alt)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden class="portrait-missing">Image unavailable</span><figcaption><a href="'+esc(m.link)+'" target="_blank" rel="noopener">'+esc(m.credit)+'</a> · '+(m.license_url?'<a href="'+esc(m.license_url)+'" target="_blank" rel="noopener">'+esc(m.license)+'</a>':esc(m.license))+'</figcaption></figure>';}
-function sectionLabel(id){return {'history':'History','covert':'Secrets Exposed','claims':'Claims Observatory','good':'Acts of Humanity','now':'Now'}[id]||'All records';}
+function sectionLabel(id){return {'history':'History','covert':'Secrets Exposed','claims':'Claims Observatory','good':'Acts of Humanity','now':'Now','killers':'Stolen Lives'}[id]||'All records';}
 
 try{saved=new Set(JSON.parse(localStorage.getItem('oa-saved-records')||'[]'));}catch(e){}
 function recordImage(e){
@@ -53,7 +53,14 @@ function bindRecordImages(root){
   img.addEventListener('error',failed,{once:true});if(img.complete&&!img.naturalWidth)failed();
  });
 }
+// A serial murder case, shaped like a record so the Vault's filters can read it. Cases are listed on their own and never counted as records.
+function murderRecord(c){return {id:'case-'+c.id,murder:c,title:c.name,type:{primary:'criminal-case'},date:{start:String(c.start),display:c.years},location:{name:c.place,country:c.country},status:c.status,sources:c.sources};}
+function murderCard(e){
+ var c=e.murder,tr=window.OAResearch?OAResearch.tr:function(x){return x;},n=countSources(e),url='serial-killers/'+encodeURIComponent(c.id)+'.html',names=c.victims.map(function(v){return v.name;}),label=function(x){return esc(tr(x[0],x[1]));};
+ return '<article class="record-card murder-card"><a class="record-media record-names" href="'+url+'" tabindex="-1" aria-hidden="true">'+(names.length?names.slice(0,8).map(esc).join(', ')+(names.length>8?' …':''):esc(c.named_note))+'</a><div class="record-header"><div class="record-kind">'+esc(tr('Serial murder','Asesinatos en serie'))+' · '+label(murders.kinds[c.kind])+'</div></div><div><h3><a href="'+url+'">'+esc(c.name)+'</a></h3><p class="record-summary" title="'+esc(c.summary)+'">'+esc(c.summary)+'</p><div class="record-date">'+esc(c.years)+' · '+esc(c.country)+'</div></div><div class="record-bottom"><span class="chip '+(c.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip">'+label(murders.outcomes[c.outcome])+'</span><span class="small">'+n.total+' citations · '+n.primary+' primary</span></div><div class="record-actions"><a class="read-record" href="'+url+'">'+esc(tr('Read case','Leer el caso'))+' ↗</a></div></article>';
+}
 function card(e){
+ if(e.murder)return murderCard(e);
  var c=countSources(e),kind=categoryName(e),current=e.current&&e.current.status;var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
  return '<article class="record-card">'+recordImage(e)+'<div class="record-header"><div class="record-kind">'+esc(kind)+'</div><button class="save" data-save="'+esc(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save to research workspace')+'" title="Save or remove this record in your private research workspace on this device" aria-pressed="'+saved.has(e.id)+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button></div><div><h3><a href="'+eventURL(e)+'">'+esc(e.title)+'</a></h3><p class="record-summary" title="'+esc(description)+'">'+esc(description)+'</p><div class="record-date">'+esc((e.date||{}).display||'')+' · '+esc(country(e).join(', '))+'</div>'+(current?'<div class="current-meta">Recorded update: '+esc(e.current.as_of||'Date not recorded')+'</div>':'')+((e.came_out&&window.OAResearch)||tags.justice[e.id]?'<div class="oa-outs">'+(e.came_out&&window.OAResearch?OAResearch.outTags(e):'')+(tags.justice[e.id]?outcomes(e):'')+'</div>':'')+'</div><div class="record-bottom"><span class="chip '+(e.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip '+(theory(e)?'claim':'')+'">'+esc(labels[e.evidence_strength]||'Not assessed')+'</span><span class="small">'+c.total+' citations · '+c.primary+' primary'+(c.archived?' · '+c.archived+' archived':'')+'</span></div><div class="record-actions"><a class="read-record" href="'+eventURL(e)+'">Read record ↗</a><a href="'+mapURL(e)+'">On globe</a><button class="citation-copy" data-citation="'+esc(e.id)+'" title="Copy formatted citation including the direct record link">Copy citation</button></div></article>';
 }
@@ -73,7 +80,7 @@ function library(){
  var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');work.title=tr('Open your saved records, sources and research notes','Abrir registros, fuentes y notas guardados');top.appendChild(work);
  if(R){var language=document.createElement('label');language.className=page==='library'?'collection-language library-language-control':'collection-language';language.innerHTML=page==='library'?'<span class="library-language-label">'+tr('Language','Idioma')+'</span><span class="library-language-field"><select aria-label="'+tr('Research interface language','Idioma de la interfaz')+'"><option value="en">English</option><option value="es">Español</option></select><span class="library-language-chevron" aria-hidden="true"></span></span>':'Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});if(page==='library')top.insertBefore(language,$('copy-library-view'));else top.appendChild(language);}}
  if(R&&R.lang()==='es'){
-  var translations={'All records':'Todos los registros','History':'Historia','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Collection':'Colección','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All collections':'Todas las colecciones','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
+  var translations={'All records':'Todos los registros','History':'Historia','Secrets Exposed':'Secretos revelados','Claims Observatory':'Observatorio de afirmaciones','Acts of Humanity':'Actos de humanidad','Now':'Ahora','Stolen Lives':'Vidas robadas','Copy view link':'Copiar enlace','Filters':'Filtros','Refine results':'Refinar resultados','Collection':'Colección','Record category':'Categoría','Country':'País','Historical period':'Período histórico','Evidence strength':'Solidez de la evidencia','Editorial review':'Revisión editorial','Source availability':'Disponibilidad de fuentes','Saved records':'Registros guardados','All collections':'Todas las colecciones','All categories':'Todas las categorías','All countries':'Todos los países','All periods':'Todos los períodos','Grid':'Cuadrícula','Table':'Tabla','Previous':'Anterior','Next':'Siguiente','Search the archive':'Buscar en el archivo','Search':'Buscar','Sort':'Ordenar','Reset filters':'Restablecer filtros','View results':'Ver resultados','Published':'Publicado','Under review':'En revisión','Any status':'Cualquier estado','Relevance / published first':'Relevancia / publicados primero','Name A–Z':'Nombre A–Z','Oldest first':'Más antiguos','Newest first':'Más recientes','Recently checked':'Revisados recientemente','Recently recorded update':'Actualización reciente'};
   document.querySelectorAll('.library-top-tools button,#library-filter-label,#library-filter-done,.filter-panel h2,.filter-panel option,.filter-caption,.result-bar label,.result-bar option,.result-bar button,.pagination button,#mobile-filters,#filters-reset,.theia-identity span,.searchbar button').forEach(function(el){if(el.classList.contains('filter-caption')){Array.from(el.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){var t=n.textContent.trim();if(translations[t])n.textContent=translations[t];});}else if(el.id!=='mobile-filters'||!el.classList.contains('library-filter-trigger'))if(translations[el.textContent.trim()])el.textContent=translations[el.textContent.trim()];});
   $('library-query').placeholder='Pregunte a Theia o busque registros…';
   var title=document.querySelector('.hero h1');if(title&&page==='library')title.textContent='Bóveda de evidencias';
@@ -88,7 +95,10 @@ function library(){
   {k:'topic',cat:'claims',title:tr('What it is about','De qué trata'),any:tr('Any topic','Cualquier tema'),opts:[['secret-groups',tr('Secret groups','Grupos secretos')],['governments',tr('Governments','Gobiernos')],['science-health',tr('Science and health','Ciencia y salud')],['space-aliens',tr('Space and aliens','Espacio y extraterrestres')],['ancient',tr('Ancient history','Historia antigua')],['deaths-mysteries',tr('Deaths and mysteries','Muertes y misterios')]],has:function(e,x){return (tags.topic[e.id]||[]).includes(x);}},
   {k:'checked',cat:'claims',title:tr('Independently verified','Verificado de forma independiente'),any:tr('Any answer','Cualquiera'),opts:[['yes',tr('Yes','Sí'),tr('Someone with no stake in the claim has confirmed the main facts','Alguien ajeno a la afirmación ha confirmado los hechos principales')],['partly',tr('Partly','En parte'),tr('Some main facts rest on a party to the claim, or on one source','Algunos hechos dependen de una de las partes o de una sola fuente')],['no',tr('Not yet','Todavía no'),tr('The main facts come from one side, or there is nothing yet to check','Los hechos vienen de una sola parte, o aún no hay nada que comprobar')]],has:function(e,x){return ((e.record||{}).inquiry||{}).independent===x;}},
   {k:'kind',cat:'good',title:tr('The kind of good','El tipo de bien'),any:tr('Any kind','Cualquiera'),opts:[['rights-law',tr('Rights','Derechos')],['justice-accountability',tr('Justice','Justicia')],['environment-health',tr('Health and nature','Salud y naturaleza')],['welfare-opportunity',tr('Schools, jobs and support','Escuelas, empleo y apoyo')],['humanitarian-aid',tr('Rescue and aid','Rescate y ayuda')],['science-security',tr('Science and safety','Ciencia y seguridad')],['redress-apology',tr('Apology and repair','Disculpa y reparación')]],has:function(e,x){return e.type.primary===x||(e.type.secondary||[]).includes(x);}}
- ],after=$('library-categories');
+ ].concat(page==='library'&&murders.cases.length?[
+  {k:'case',cat:'killers',title:tr('Kind of case','Tipo de caso'),any:tr('Any kind','Cualquiera'),opts:Object.keys(murders.kinds).map(function(k){var w=murders.kinds[k];return [k,tr(w[0],w[1]),w[2]];}),has:function(e,x){return e.murder.kind===x;}},
+  {k:'how',cat:'killers',title:tr('The Warnings Missed','Las advertencias ignoradas'),any:tr('Any reason','Cualquiera'),opts:Object.keys(murders.whys).map(function(k){var w=murders.whys[k];return [k,tr(w[0],w[1]),w[2]];}),has:function(e,x){return (e.murder.how||[]).some(function(h){return h.why===x;});}}
+ ]:[]),after=$('library-categories');
  // The five separate fields of a record's classification (classification.js). These are lists in the filter panel, without a row of buttons.
  var K=window.OAClasses,past=['','history','covert','now'],any=tr('Any','Cualquiera');
  if(K)facets=[
@@ -116,7 +126,8 @@ function library(){
  var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
  collections.forEach(function(c){option($('filter-collection'),c.id,c.title);});
- Array.from(new Set(evs.flatMap(country))).sort().forEach(function(c){option($('filter-country'),c);});
+ var cases=murders.cases.map(murderRecord);
+ Array.from(new Set(evs.concat(cases).flatMap(country))).sort().forEach(function(c){option($('filter-country'),c);});
  Object.keys(labels).forEach(function(k){option($('filter-evidence'),k,labels[k]);});
  var url=new URLSearchParams(location.search);
  filters.forEach(function(k){if(url.has(k))$('filter-'+k).value=url.get(k);});
@@ -141,16 +152,24 @@ function library(){
   if(reset)currentPage=1;
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
+  // Serial murder cases have no collection, evidence label or place in the workspace.
+  var killers=f.category==='killers',pool=killers?cases:evs;
+  ['collection','evidence','saved'].forEach(function(k){$('filter-'+k).closest('label').hidden=killers;if(killers){f[k]=$('filter-'+k).value='';if(k==='collection')c=undefined;}});
   facets.forEach(function(t){
    var on=t.cats?t.cats.includes(f.category):t.cat===f.category;t.field.hidden=!on;if(t.bar)t.bar.hidden=!on;if(!on)f[t.k]=$('filter-'+t.k).value='';if(!on||!t.bar)return;
-   t.bar.innerHTML='<span>'+t.title+'</span>'+t.opts.map(function(w){var n=evs.filter(function(e){return categoryHas(e,t.cat)&&t.has(e,w[0]);}).length;return n?'<button type="button" data-'+t.k+'="'+w[0]+'" class="is-'+w[0]+'" aria-pressed="'+(f[t.k]===w[0])+'"'+(w[2]?' title="'+esc(w[2])+'"':'')+'>'+esc(w[1])+' <small>'+n+'</small></button>':'';}).join('');
+   t.bar.innerHTML='<span>'+t.title+'</span>'+t.opts.map(function(w){var n=pool.filter(function(e){return categoryHas(e,t.cat)&&t.has(e,w[0]);}).length;return n?'<button type="button" data-'+t.k+'="'+w[0]+'" class="is-'+w[0]+'" aria-pressed="'+(f[t.k]===w[0])+'"'+(w[2]?' title="'+esc(w[2])+'"':'')+'>'+esc(w[1])+' <small>'+n+'</small></button>':'';}).join('');
   });
-  var results=evs.filter(function(e){
-   var hay=index.get(e.id),src=countSources(e);
+  var results=pool.filter(function(e){
+   var src=countSources(e);
    return collectionHas(e,c)&&categoryHas(e,f.category)&&facets.every(function(t){return !f[t.k]||t.has(e,f[t.k]);})&&(!f.country||country(e).includes(f.country))&&periodHas(e,f.period)&&(!f.evidence||e.evidence_strength===f.evidence)&&(!f.status||(f.status==='published'?e.status==='published':e.status!=='published'))&&(!f.source||(f.source==='primary'?src.primary>0:f.source==='archived'?src.archived>0:src.total===0))&&(!f.saved||saved.has(e.id));
   });
   var searchRanks=new Map();
-  if(q){
+  if(q&&killers){
+   showResults();
+   // Read like every other list on the site, so a victim's name, a town or a typo all work.
+   window.Theia.rankList($('library-query').value,results.map(function(e){var m=e.murder;return {name:m.name,find:[m.known_as,m.place,m.country,m.summary].concat(m.victims.map(function(v){return v.name;})).join(' '),record:e};})).items.forEach(function(it,i){searchRanks.set(it.record.id,i);});
+   results=results.filter(function(e){return searchRanks.has(e.id);});
+  }else if(q){
    showResults();
    $('library-count').textContent='Theia is searching…';
    try{
@@ -163,17 +182,17 @@ function library(){
   var sort=$('library-sort').value;
   results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
-  var murders=q&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
+  var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
-  showCases(murders);
-  $('library-count').textContent=results.length+' '+(results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
+  showCases(found);
+  $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+c.title:'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
   if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
   $('library-results').classList.toggle('table-view',layout==='table');
-  $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):murders.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
+  $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
@@ -427,10 +446,10 @@ function transparency(){
  $('transparency-content').innerHTML=h;
  $('research-queue').innerHTML='<p class="small">'+queue.length+' proposed research subjects. None is presented as a verified new record until separately researched.</p>'+queue.map(function(q){return '<div class="queue-row"><div><h3>'+esc(q.title)+'</h3><p>'+esc(q.scope)+(q.source_lead?' · <a href="'+esc(q.source_lead)+'" target="_blank" rel="noopener">Source lead ↗</a>':' · Source discovery needed')+'</p></div><aside>'+esc(q.region)+'</aside></div>';}).join('');
 }
-if(!sendLeaderLinksOn())Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),page==='people'?get('data/leaders.json'):Promise.resolve(null),page==='people'?get('data/people-tags.json'):Promise.resolve(null),['library','collections','now','progress'].includes(page)?get('data/vault-tags.json'):Promise.resolve(null),page==='people'?get('data/people-groups.json',true):Promise.resolve(null)]).then(function(r){
+if(!sendLeaderLinksOn())Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),page==='people'?get('data/leaders.json'):Promise.resolve(null),page==='people'?get('data/people-tags.json'):Promise.resolve(null),['library','collections','now','progress'].includes(page)?get('data/vault-tags.json'):Promise.resolve(null),page==='people'?get('data/people-groups.json',true):Promise.resolve(null),page==='library'?get('data/serial-killers.json'):Promise.resolve(null)]).then(function(r){
  var seen=new Set();evs=asArray(r[0],'events').concat(asArray(r[1],'events'),asArray(r[2],'events')).filter(function(e){if(!e||!e.id||!e.type||seen.has(e.id))return false;seen.add(e.id);return true;});
  var patches=r[6]&&(r[6].patches||r[6])||{};evs.forEach(function(e){var p=patches[e.id];if(!p)return;if(p.current)e.current=p.current;if(p.court)e.court=p.court;if(p.sources_add){e.sources=e.sources||[];p.sources_add.forEach(function(s){if(!e.sources.some(function(x){return x.id===s.id;}))e.sources.push(s);});}});
- people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};guides=r[8]||{};media=(r[9]&&r[9].events)||{};window.__oaLeaders=r[10];window.__oaPeopleTags=r[11];window.__oaPeopleGroups=r[13];if(r[12]&&r[12].justice)tags=r[12];
+ people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};guides=r[8]||{};media=(r[9]&&r[9].events)||{};window.__oaLeaders=r[10];window.__oaPeopleTags=r[11];window.__oaPeopleGroups=r[13];if(r[14]&&r[14].cases)murders=r[14];if(r[12]&&r[12].justice)tags=r[12];
  if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
 }).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
 })();
