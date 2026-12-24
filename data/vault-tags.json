@@ -506,6 +506,12 @@
     "how": "convicted",
     "quote": "convicting a former ISIS member"
    }
+  ],
+  "orphanage-trafficking": [
+   {
+    "how": "convicted",
+    "quote": "sentenced to 210 years in May 2025"
+   }
   ]
  },
  "topic": {
@@ -712,6 +718,9 @@
   ],
   "vaccines-autism-claim": [
    "science-health"
+  ],
+  "missing-children-secret-network-claims": [
+   "secret-groups"
   ]
  }
 }

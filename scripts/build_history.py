@@ -27,7 +27,7 @@ OUTCOMES = {  # the names the Evidence Vault uses (assets/js/research-ui.js)
 REGIONS = {
     "Africa": ("África", "Algeria;Benin;Democratic Republic of the Congo;Egypt;Eritrea;Ethiopia;Kenya;Libya;Mali;Namibia;Nigeria;Rwanda;Somalia;South Africa;Sudan;Tanzania;Tunisia;Uganda"),
     "Americas": ("América", "Argentina;Brazil;Canada;Chile;Cuba;Dominican Republic;El Salvador;Guatemala;Haiti;Jamaica;Mexico;Nicaragua;Panama;Peru;United States;Venezuela"),
-    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
+    "Asia and the Pacific": ("Asia y el Pacífico", "Afghanistan;Australia;Bangladesh;Cambodia;China;India;Indonesia;Japan;Kazakhstan;Laos;Marshall Islands;Mongolia;Myanmar;Nepal;North Korea;Pakistan;Philippines;South Korea;Sri Lanka;Thailand;Timor-Leste;Turkmenistan;Uzbekistan;Vietnam"),
     "Europe": ("Europa", "Belgium;Bosnia and Herzegovina;Cyprus;Czechia;France;Germany;Greece;Iceland;Ireland;Italy;Kosovo;Netherlands;Poland;Portugal;Russia;Serbia;Spain;Sweden;Ukraine;United Kingdom"),
     "Middle East": ("Oriente Medio", "Bahrain;Iran;Iraq;Israel;Kuwait;Lebanon;Palestine;Saudi Arabia;Syria;Turkey;United Arab Emirates;Yemen"),
 }
