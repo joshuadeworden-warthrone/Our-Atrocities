@@ -112,6 +112,11 @@ The paragraph follows the same rules as the rest of the entry: every claim needs
 - Cite the story sentence by sentence with `[sN]` markers, and give each person at least one of the `themes` listed in `assets/js/research-ui.js` (they drive the filters on Human Cost).
 - Say when an account is the person's own ("she said", "by her account"), and give any official denial or dispute.
 - A story resting on one source stays under review until a second, independent one is found.
+- Never make or use a fictional portrait, a drawing or a generated image to fill a missing photograph. `portrait_note` says why there is none, but only for someone who has died: for a survivor who may be living the page simply shows no picture.
+- A full profile adds `profile`: `background`, `family`, `work`, `acts` (resistance, advocacy, contributions) and `remembrance`, each a list of paragraphs with an `[sN]` marker in every one. Leave out a part the sources do not cover. The page says what is still unwritten.
+- `documents` holds letters, photographs and papers: `kind`, `title`, `date`, `src`, `alt`, `text`, `credit`, `link`, `license`, `license_url`. Each needs the same licence basis as a portrait and shows nobody else who may be a living survivor (crop, and say so).
+- `data/people-groups.json` puts everyone in one or more of ten sections. The first is where their card appears. Every section stands for something the record says they did or lived through. The build stops if someone is in none.
+- The Remembrance Wall (`wall` in the same file) names only people who have died and whose story is on the site. The line says who the person was, from their own story. The order is alphabetical, and there are no counts, votes, candles or visit numbers.
 - Human Cost holds victims, survivors and people who spoke up (`"spoke_up": true` in `data/leaders.json`). Everyone else in that file appears on `power.html`, Power and Accountability.
 
 ## 10. Claims archive records (Joshua, Dec 18 2026)
@@ -136,6 +141,23 @@ The Claims section is a research archive of conspiracy theories, historical alle
 | Credible primary and secondary sources | `sources` (tiers in section 2) |
 | Authentic, appropriately licensed imagery where available | `data/media.json` |
 | Date of last editorial review | `record.last_reviewed` |
+
+**The seven questions (Joshua, Dec 24 2026).** Every record is shown as the same seven questions, in this order (`inquiryHtml` in `assets/js/story.js`). `record.inquiry` holds the parts the older fields did not cover.
+
+| Question | Fields |
+|---|---|
+| 1. What exactly is being claimed? | `inquiry.claim` (one sentence that starts with "That" and could be shown true or false), `claims[]` |
+| 2. Where did the claim come from? | `origins`, `background`, `timeline` |
+| 3. What evidence is offered in support? | `proponent_evidence` |
+| 4. What evidence goes against it? | `contradictory_evidence`, `alternative_explanations` |
+| 5. What has been independently verified? | `inquiry.independent` (`yes`, `partly` or `no`), `inquiry.verified`, `documented_facts` |
+| 6. What is missing? | `inquiry.missing`, `unanswered_questions` |
+| 7. What would change this assessment? | `inquiry.would_strengthen`, `inquiry.would_weaken` |
+
+- `independent` is `yes` only when someone with no stake in the claim confirmed the main facts. A denial by the accused party, or a finding from its own office, is not an independent check. Use `partly` when some main facts rest on a party to the claim or on one source.
+- Question 7 always names both directions, and names something that could really be found.
+- **Same kind of allegation, same label.** Before labeling, look at how the archive rates the same kind of allegation about someone else. `contested` needs credible evidence for the allegation itself, not only for facts around it. If one is rated differently on purpose, its `assessment` says why (example: two allegations in `nine-eleven-inside-job`).
+- **Peoples, religions and nationalities.** If a claim accuses one, or is often turned against one, add `record.group_note`. It is shown at the top. Never word an allegation so that its label could be read as support for the accusation.
 
 Rules:
 - **Five labels.** Each allegation in `claims[]` gets one `label`: `established` (strong, independently corroborated evidence), `well-documented` (substantial reliable documentation), `contested` (credible evidence exists, but significant interpretations remain disputed), `unproven` (insufficient reliable evidence) or `disproven` (reliable evidence contradicts the specific allegation). Assess allegations separately when a subject mixes documented facts with unsupported claims.

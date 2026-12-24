@@ -244,6 +244,15 @@
    ],
    "src": "assets/photos/attila-the-hun-drawing-c-1789-wellcome-v0009107-120121.webp"
   },
+  "auschwitz-memorial-museum": {
+   "w": 860,
+   "h": 497,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/auschwitz-ii-birkenau-gate-after-1945-9943bf.webp"
+  },
   "aztec-templo-mayor-sacrifices": {
    "w": 860,
    "h": 487,
@@ -361,6 +370,15 @@
    ],
    "src": "assets/photos/bilderberg-oosterbeek-905569.webp"
   },
+  "biological-weapons-convention-1972": {
+   "w": 627,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "src": "assets/photos/biological-weapons-convention-original-document-1a67d8.webp"
+  },
   "black-lives-matter-2020": {
    "w": 511,
    "h": 860,
@@ -433,6 +451,15 @@
    ],
    "src": "assets/photos/tanques-ocupam-a-avenida-presidente-vargas-1968-61ddef.webp"
   },
+  "british-slavery-abolition-act-1833": {
+   "w": 860,
+   "h": 608,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/abolition-of-slavery-the-glorious-1st-of-august-03b29a.webp"
+  },
   "california-genocide": {
    "w": 860,
    "h": 462,
@@ -450,6 +477,15 @@
     0.38
    ],
    "src": "assets/photos/children-in-class-at-the-catholic-residential-sc-fbdc90.webp"
+  },
+  "canada-residential-schools-apology-2008": {
+   "w": 860,
+   "h": 589,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/kamloops-indian-residential-school-classroom-195-e8ab7e.webp"
   },
   "canudos-war": {
    "w": 860,
@@ -669,6 +705,15 @@
    "src": "assets/photos/hanging-of-38-sioux-indians-1862-wellcome-m00085-9e1f99.webp",
    "zoom": 1.3
   },
+  "danish-rescue-1943": {
+   "w": 860,
+   "h": 530,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/danish-jews-arrive-in-sweden-1b8e51.webp"
+  },
   "darfur-genocide": {
    "w": 860,
    "h": 645,
@@ -695,6 +740,15 @@
     0.38
    ],
    "src": "assets/photos/indian-land-for-sale-f075bd.webp"
+  },
+  "declaration-of-helsinki-1964": {
+   "w": 860,
+   "h": 635,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/helsinki-1964-kamppi-mannerheimintie-city-centre-80b98c.webp"
   },
   "deep-state-theory": {
    "w": 653,
@@ -831,6 +885,15 @@
    ],
    "src": "assets/photos/relatorio-figueiredo-09c424.webp"
   },
+  "first-geneva-convention-1864": {
+   "w": 860,
+   "h": 463,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/signing-of-the-first-geneva-convention-f9e8a7.webp"
+  },
   "flat-earth": {
    "w": 613,
    "h": 860,
@@ -884,6 +947,15 @@
     0.38
    ],
    "src": "assets/photos/mounted-police-and-blacks-b784ac.webp"
+  },
+  "gacaca-courts": {
+   "w": 860,
+   "h": 573,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/gacaca-trial-e665a4.webp"
   },
   "gallic-wars": {
    "w": 651,
@@ -948,6 +1020,15 @@
    ],
    "src": "assets/photos/p20231009as-0695-53248442634-faff7f.webp"
   },
+  "genocide-convention-1948": {
+   "w": 860,
+   "h": 631,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/palais-de-chaillot-in-july-2022-47bfad.webp"
+  },
   "gm-ignition-switch": {
    "w": 860,
    "h": 488,
@@ -966,6 +1047,15 @@
    ],
    "src": "assets/photos/gnadenhuttenmassacre1852-72c24d.webp",
    "zoom": 1.15
+  },
+  "good-friday-agreement-1998": {
+   "w": 860,
+   "h": 485,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/peace-bridge-derry-ceaf90.webp"
   },
   "great-famine-1876-1878": {
    "w": 860,
@@ -1174,6 +1264,24 @@
    ],
    "src": "assets/photos/hind-s-hall-banner-behind-hamilton-statue-2145ef.webp"
   },
+  "hiroshima-dome-preserved": {
+   "w": 860,
+   "h": 573,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/atomic-bomb-dome-in-the-hiroshima-peace-memorial-296c48.webp"
+  },
+  "hissene-habre-trial": {
+   "w": 692,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "src": "assets/photos/hissene-habre-1989-579da8.webp"
+  },
   "hollow-earth": {
    "w": 860,
    "h": 715,
@@ -1228,6 +1336,15 @@
     0.38
    ],
    "src": "assets/photos/siege-of-busanjin-1592-8fc907.webp"
+  },
+  "india-untouchability-ban-1950": {
+   "w": 860,
+   "h": 469,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/ambedkar-at-the-round-table-conference-dbda59.webp"
   },
   "indonesia-mass-killings-1965": {
    "w": 860,
@@ -1391,6 +1508,24 @@
    ],
    "src": "assets/photos/pic-i-v-ivasiuk-mykola-bohdan-khmelnytskys-entry-5cf987.webp"
   },
+  "khmer-rouge-tribunal": {
+   "w": 860,
+   "h": 573,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/extraordinary-chambers-in-the-courts-of-cambodia-fb461c.webp"
+  },
+  "kindertransport": {
+   "w": 645,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "src": "assets/photos/kindertransport-the-arrival-02-f65285.webp"
+  },
   "king-david-hotel-bombing": {
    "w": 860,
    "h": 854,
@@ -1454,6 +1589,24 @@
    ],
    "src": "assets/photos/bachoura-airstrike-18-mar-2026-1-a883ba.webp"
   },
+  "leipzig-october-9-1989": {
+   "w": 860,
+   "h": 543,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/bundesarchiv-bild-183-1990-0922-002-leipzig-mont-501b74.webp"
+  },
+  "liberia-womens-peace-2003": {
+   "w": 517,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.2
+   ],
+   "src": "assets/photos/leymah-gbowee-at-emu-press-conference-3e41ef.webp"
+  },
   "libya-2011": {
    "w": 860,
    "h": 568,
@@ -1471,6 +1624,15 @@
     0.38
    ],
    "src": "assets/photos/ludlow-tent-colony-before-the-fire-1914-087767.webp"
+  },
+  "luxembourg-agreement-1952": {
+   "w": 560,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "src": "assets/photos/moshe-sharett-portrait-3f212a.webp"
   },
   "magdalene-laundries": {
    "w": 860,
@@ -1571,6 +1733,24 @@
    ],
    "src": "assets/photos/a-memorial-in-honour-of-victims-of-torture-durin-295f2c.webp"
   },
+  "mau-mau-settlement-2013": {
+   "w": 860,
+   "h": 484,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/memorial-to-the-victims-of-torture-and-ill-treat-3b4410.webp"
+  },
+  "memorial-russia": {
+   "w": 860,
+   "h": 534,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/solovetsky-stone-in-moscow-07e4e3.webp"
+  },
   "menelik-conquests": {
    "w": 860,
    "h": 587,
@@ -1625,6 +1805,15 @@
    ],
    "src": "assets/photos/the-journal-of-the-kumamoto-medical-society-1-0df91a.webp"
   },
+  "mine-ban-treaty-1997": {
+   "w": 645,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "src": "assets/photos/demining-in-sri-lanka-2010-photo-ausaid-10691701-daa943.webp"
+  },
   "mkultra": {
    "w": 860,
    "h": 775,
@@ -1669,6 +1858,15 @@
     0.3
    ],
    "src": "assets/photos/a-man-on-the-moon-as11-40-5903-cropped-6eee4f.webp"
+  },
+  "mothers-of-the-plaza-de-mayo": {
+   "w": 860,
+   "h": 619,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/madres-de-plaza-de-mayo-linea-fundadora-en-la-pe-ce632a.webp"
   },
   "move-bombing-1985": {
    "w": 860,
@@ -1778,6 +1976,15 @@
    ],
    "src": "assets/photos/george-h-w-bush-presidential-portrait-cropped-bdfb2f.webp"
   },
+  "new-zealand-womens-vote-1893": {
+   "w": 860,
+   "h": 597,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/the-1893-women-s-suffrage-petition-16734429368-eeeb7a.webp"
+  },
   "nika-riots-massacre": {
    "w": 860,
    "h": 605,
@@ -1849,6 +2056,15 @@
     0.38
    ],
    "src": "assets/photos/national-security-agency-headquarters-fort-meade-fbe933.webp"
+  },
+  "nuremberg-code-1947": {
+   "w": 860,
+   "h": 645,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/doctors-trial-nuremberg-19461947-4fdcd0.webp"
   },
   "occupation-1967-settlements": {
    "w": 860,
@@ -2149,6 +2365,15 @@
    ],
    "src": "assets/photos/chicago-race-riot-1919-leaving-house-c94dc5.webp"
   },
+  "refugee-convention-1951": {
+   "w": 856,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/displaced-persons-and-refugees-in-germany-bu6641-4457ad.webp"
+  },
   "reign-of-terror": {
    "w": 860,
    "h": 458,
@@ -2184,6 +2409,15 @@
     0.38
    ],
    "src": "assets/photos/william-ludwell-sheppard-william-james-linton-cr-e41328.webp"
+  },
+  "robben-island-museum": {
+   "w": 860,
+   "h": 474,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/robben-island-prison-entrance-e0acfb.webp"
   },
   "rock-springs-massacre": {
    "w": 860,
@@ -2467,6 +2701,15 @@
    ],
    "src": "assets/photos/la-captura-de-atahualpa-juan-lepiani-1920s-e02555.webp"
   },
+  "srebrenica-memorial": {
+   "w": 860,
+   "h": 645,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/srebrenica-memorial-photo-14f7be.webp"
+  },
   "sri-lanka-war-end-2009": {
    "w": 860,
    "h": 573,
@@ -2592,6 +2835,15 @@
     0.38
    ],
    "src": "assets/photos/zanzibar-slave-market-1860-stocqueler-f8fa28.webp"
+  },
+  "treaty-of-tlatelolco-1967": {
+   "w": 683,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.25
+   ],
+   "src": "assets/photos/alfonso-garcia-robles-1981-cfe5f7.webp"
   },
   "tulsa-race-massacre": {
    "w": 860,
@@ -2738,6 +2990,15 @@
    ],
    "src": "assets/photos/burning-of-washington-1814-ec536b.webp"
   },
+  "warsaw-ghetto-uprising": {
+   "w": 634,
+   "h": 860,
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "src": "assets/photos/warsaw-ghetto-uprising-nalewki-street-89f998.webp"
+  },
   "washita-massacre": {
    "w": 860,
    "h": 573,
@@ -2782,6 +3043,15 @@
     0.6
    ],
    "src": "assets/photos/1910-white-australia-badge-c752e2.webp"
+  },
+  "white-rose": {
+   "w": 860,
+   "h": 573,
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "src": "assets/photos/weie-rose-mahnmal-munchen-halbtotale-773daf.webp"
   },
   "woman-life-freedom-iran": {
    "w": 645,

@@ -794,7 +794,7 @@
       "country": "Japan",
       "lat": 34.395,
       "lng": 132.454,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1945-08-06",
@@ -4709,7 +4709,7 @@
       "country": "Bosnia and Herzegovina",
       "lat": 44.159,
       "lng": 19.296,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1995-07-11",
@@ -13135,7 +13135,7 @@
       "country": "United States",
       "lat": 44.16,
       "lng": -94.0,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1862-09-28",
@@ -13252,7 +13252,7 @@
       "country": "United States",
       "lat": 34.4,
       "lng": -104.19,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1863",
@@ -14275,7 +14275,7 @@
       "country": "Benin",
       "lat": 6.36,
       "lng": 2.09,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1670",
@@ -18370,6 +18370,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "declassified": [
@@ -18452,7 +18456,15 @@
         }
       ],
       "assessment": "The cover-up of a classified program is established [s1]. The alien-craft and alien-body claims are unproven, and the debris is explained by Project Mogul [s1][s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a spacecraft from another world crashed near Roswell, New Mexico, in 1947, and that the U.S. military recovered it and its crew and hid them.",
+        "independent": "partly",
+        "verified": "That the military gave a false cover story is admitted in its own report, against its own interest [s1]. The balloon and test-dummy explanations also come from the Air Force, the party accused [s1][s2].",
+        "missing": "A check of the balloon explanation by someone outside the military, and records from 1947 that describe the debris in detail.",
+        "would_strengthen": "Physical material with a traceable history that laboratories outside the government could not match to anything made on Earth, or a record from 1947 describing a craft or bodies.",
+        "would_weaken": "An outside review of the original Project Mogul flight records that matches the debris to a particular balloon train."
+      }
     },
     "claims": [
       {
@@ -18605,6 +18617,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "declassified": [
@@ -18682,7 +18698,15 @@
         "Which programs are tested there today remains classified."
       ],
       "assessment": "The secret base and its spy-plane and stealth work are established [s1][s2]. The claim that it holds alien craft or bodies is unproven: no record or review supports it [s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. government keeps alien spacecraft or bodies at Area 51 in Nevada.",
+        "independent": "partly",
+        "verified": "The base and its spy-plane work are confirmed by CIA history released after a request from the National Security Archive, an outside research group [s1]. The finding of no alien technology comes from the Pentagon itself [s3].",
+        "missing": "Any public account of what is tested there today. That work is still classified.",
+        "would_strengthen": "A released record or physical evidence, open to outside testing, that places non-human material at the base.",
+        "would_weaken": "Release of the base's remaining historical files, or an inspection by people outside the military with full access."
+      }
     },
     "claims": [
       {
@@ -18845,6 +18869,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "review_notes": [],
@@ -18923,7 +18951,15 @@
         }
       ],
       "assessment": "Ray as the shooter is established [s2]. A private conspiracy is contested: Congress found it likely [s2]. Government involvement in the killing is unproven: a civil jury found it, but Congress and the Justice Department found no reliable evidence [s1][s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That U.S. government agencies took part in the killing of Martin Luther King Jr.",
+        "independent": "partly",
+        "verified": "A committee of Congress, separate from the FBI, examined the evidence and found that Ray fired the shot and that no agency was involved [s2]. The Justice Department's later review was done by a department the claim accuses [s1].",
+        "missing": "The identity of anyone who helped Ray. No criminal court has tested the conspiracy question.",
+        "would_strengthen": "A record from the time, or a witness whose account can be checked, that ties an agency or officer to the shooting.",
+        "would_weaken": "Proof of who helped Ray, if anyone did, that leaves no role for an agency."
+      }
     },
     "claims": [
       {
@@ -19089,6 +19125,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "declassified": [
@@ -19173,7 +19213,15 @@
         }
       ],
       "assessment": "The symptoms reported are documented [s1]. Whether a foreign directed-energy weapon caused any of them is unproven and contested: expert and intelligence views conflict, and the official assessment was withdrawn in 2026 without a replacement [s1][s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a foreign government used a directed-energy weapon to injure U.S. personnel.",
+        "independent": "partly",
+        "verified": "A National Academies committee outside the intelligence agencies examined the reported symptoms [s1]. No outside body has confirmed a weapon or an attacker.",
+        "missing": "A device, a measurement of energy at the time of an incident, and any current official conclusion.",
+        "would_strengthen": "A recovered device, a recorded signal that matches an incident, or an intercepted order that others can check.",
+        "would_weaken": "Medical studies, with proper comparison groups, that explain the symptoms without a weapon."
+      }
     },
     "claims": [
       {
@@ -19443,6 +19491,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "timeline": [
@@ -19729,7 +19781,15 @@
         }
       ],
       "assessment": "Listed as Unproven (Joshua's decision): no investigation or independent study has found the landings were staged, and each claim card keeps its own evidence label [s1][s3][s4].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That NASA staged the Moon landings of 1969 to 1972 and that no one walked on the Moon.",
+        "independent": "yes",
+        "verified": "Missions run by India, Japan and China have photographed Apollo sites [s4]. Lick Observatory received a laser signal back from the Apollo 11 reflector on August 1, 1969 [s8].",
+        "missing": "The original Apollo 11 slow-scan tapes, which were wiped and reused. Several sources on this page are also still under review.",
+        "would_strengthen": "A production record, payment, film element or participant's account that can be checked and that shows staging, or new images showing no equipment at a landing site.",
+        "would_weaken": "Sharper images of more landing sites taken by agencies with no tie to NASA."
+      }
     }
   },
   {
@@ -20018,6 +20078,14 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "The assessment now says why two allegations are rated Contested. Their labels did not change."
       }
     ],
     "timeline": [
@@ -20308,8 +20376,17 @@
           ]
         }
       ],
-      "assessment": "Listed as Unproven (Joshua's decision) because key records stayed secret and some remain redacted. Each claim card keeps its own evidence label: no investigation has found government planning or controlled demolition [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "assessment": "Listed as Unproven (Joshua's decision) because key records stayed secret and some remain redacted. Each claim card keeps its own evidence label: no investigation has found government planning or controlled demolition [s1][s2]. Two allegations, that the government knew and let it happen and that five arrested Israeli men knew in advance, are rated Contested because the warnings and the arrests behind them are documented. No inquiry cited here found that either allegation is true.",
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. government planned the September 11 attacks or brought down the World Trade Center with explosives.",
+        "independent": "partly",
+        "verified": "The 9/11 Commission and NIST, which reached these findings, are both U.S. government bodies [s1][s2]. A University of Alaska study funded by a group that argues for demolition disputes NIST on Building 7 [s5].",
+        "missing": "An independent, fully funded review of the Building 7 collapse that neither side paid for, and the records that remain redacted.",
+        "would_strengthen": "Cut columns, explosive residue with a documented chain of custody, or an order or payment that ties an official to the plot.",
+        "would_weaken": "A repeat of the collapse study by engineers with no tie to NIST or to the demolition groups, with all its data public."
+      },
+      "group_note": "One allegation below concerns five Israeli men who were arrested and never charged in the attacks. Questions about five people are not evidence about Israelis or Jewish people."
     }
   },
   {
@@ -20397,6 +20474,10 @@
       {
         "date": "2026-12-22",
         "change": "'Secret spraying today' card relabelled Unproven (was Disproven): it rested on a lack of evidence, not evidence against."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "review_notes": [],
@@ -20452,7 +20533,15 @@
         "How many people believe the claim today is not measured in the sources used here."
       ],
       "assessment": "Disproven that jet trails are chemical spraying: contrail physics explains why trails form and linger [s1]. A secret large-scale program today is unproven: agencies deny it and 76 of 77 experts found no evidence, but a lack of evidence is not proof against it [s1][s2]. Past secret spraying tests are documented separately (Operation Sea-Spray).",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the long white trails behind jets are chemicals sprayed in secret.",
+        "independent": "yes",
+        "verified": "Researchers outside the agencies surveyed 77 atmospheric scientists. Of these, 76 had found no evidence of a secret spraying program [s2].",
+        "missing": "A test that could rule out every secret program anywhere. That is why this part is rated unproven instead of disproven.",
+        "would_strengthen": "Air samples taken inside a trail, with a documented chain of custody, showing sprayed chemicals that engine exhaust cannot explain, or a program's own records.",
+        "would_weaken": "Published samples taken from inside lingering trails by independent teams, showing only water, ice and normal exhaust."
+      }
     },
     "claims": [
       {
@@ -20568,6 +20657,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "questions_to_consider": [
@@ -20641,7 +20734,15 @@
         }
       ],
       "assessment": "The disinformation campaign is established from KGB and Stasi documents. The claim it spread, that the U.S. created AIDS, is disproven as a fabrication [s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. military created the AIDS virus at Fort Detrick.",
+        "independent": "yes",
+        "verified": "The campaign behind the claim is documented in KGB and Stasi files from the side that spread it, and historians outside both governments have studied them [s2].",
+        "missing": "A second, primary source we could open in full. This page rests on one research collection.",
+        "would_strengthen": "Laboratory records from before the first human infections that describe making the virus.",
+        "would_weaken": "A genetic history of the virus, added to this page, that dates its passage to humans."
+      }
     },
     "claims": [
       {
@@ -20828,6 +20929,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "review_notes": [
@@ -20903,7 +21008,15 @@
         }
       ],
       "assessment": "Disproven for MMR: the founding study was fraudulent and large studies find no link [s1][s2][s4]. The CDC's 2025 wording change is documented but cites no new evidence [s3][s5].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the MMR vaccine causes autism.",
+        "independent": "yes",
+        "verified": "A study of 657,461 children in Denmark, separate from the U.S. health agencies, found no increased risk [s2]. The journal retracted the original paper after Britain's General Medical Council ruled against its author [s1].",
+        "missing": "The evidence behind the CDC's 2025 change of wording. Medical groups said no new evidence supported it [s3].",
+        "would_strengthen": "Large studies by separate teams that find a higher rate of autism among vaccinated children after other causes are accounted for.",
+        "would_weaken": "More studies of this size in other countries with the same result."
+      }
     },
     "claims": [
       {
@@ -21400,6 +21513,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "questions_to_consider": [
@@ -21456,7 +21573,15 @@
         "How much independent power large security agencies should have, and how to oversee them, is a continuing policy debate."
       ],
       "assessment": "Agency overreach is well documented [s1][s2]. A single secret network controlling the U.S. government is unproven [s1][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That one hidden network of officials secretly controls the U.S. government.",
+        "independent": "yes",
+        "verified": "Congress investigated the agencies' abuses, and the Justice Department's Inspector General examined the 2016 FBI case [s1][s2]. Neither described a single controlling network.",
+        "missing": "A clear definition. People use the phrase for anything from a secret council to ordinary officials who resist a policy, and only the first can be tested here.",
+        "would_strengthen": "Records that show officials in several agencies following orders from one hidden body.",
+        "would_weaken": "A stated membership, date or decision that could be checked and turned out to be false."
+      }
     },
     "claims": [
       {
@@ -21665,6 +21790,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "questions_to_consider": [
@@ -21745,7 +21874,16 @@
         }
       ],
       "assessment": "Aid, lobbying and spending are established [s1][s2]. How much they shape policy is contested [s4][s5]. Control of the U.S. government is unproven, and the 'Jewish control' version is a disproven antisemitic myth [s5][s6].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Israel controls the government of the United States.",
+        "independent": "yes",
+        "verified": "The aid figures come from the Congressional Research Service and the spending figures from public election filings [s1][s2]. Scholars have argued both sides of how much influence that buys [s4][s5].",
+        "missing": "An agreed way to measure how much lobbying, voter opinion and strategy each shape a decision.",
+        "would_strengthen": "Records showing that U.S. officials took orders, instead of being lobbied or persuaded, on decisions they would otherwise have refused.",
+        "would_weaken": "Further cases where the U.S. government acted against the Israeli government's stated wishes."
+      },
+      "group_note": "This page examines a government, named lobbying groups and public spending. It is not about Jewish people, and nothing here is evidence against them. The claim of secret Jewish control is a disproven antisemitic myth."
     },
     "claims": [
       {
@@ -21973,6 +22111,10 @@
       {
         "date": "2026-12-18",
         "change": "Expanded into a full Claims archive record (research standard of Dec 18): background, origins, documented facts, proponent evidence with reliability, contradictory evidence, alternative explanations, unanswered questions, assessment, and a five-level label on each allegation. Added USHMM details on Ford and the 1935 Swiss ruling, and TIME's 1846 pamphlet and Soros details; all re-opened 2026-12-18."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "timeline": [
@@ -22243,7 +22385,16 @@
         "Historians still debate how large a share of 19th-century government lending the Rothschild houses handled at their peak; the family archive gives no single total [s2]. This is a question of degree about public business, not evidence of secret control."
       ],
       "assessment": "Disproven. The family's banking history, wealth and political access are well documented and were open at the time [s2]. The central allegation, that the Rothschilds, or Jews generally, secretly control governments, central banks or wars, rests on a fabricated quote, an invented Waterloo legend and a proven forgery, and reliable records contradict its specific claims [s1][s3][s4][s5]. It is an antisemitic myth, and this record names it as one.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Rothschild family, or Jews in general, secretly control governments, banks and wars.",
+        "independent": "partly",
+        "verified": "The forged origin of the 'Protocols' and the ownership of the Federal Reserve are confirmed by sources outside the family [s3][s5]. Some of the family history comes from the Rothschild Archive, the family's own [s1][s2].",
+        "missing": "A single total for the family's share of government lending in the 1800s. Its archive gives none [s2].",
+        "would_strengthen": "Ownership records or orders showing the family directing a central bank or a government. None has been produced.",
+        "would_weaken": "An outside historian's count of the family's 19th-century lending beside that of rival banks."
+      },
+      "group_note": "This claim accuses a family and, through it, Jewish people as a whole. It is an antisemitic myth. Nothing on this page is evidence against either."
     }
   },
   {
@@ -23239,6 +23390,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "declassified": [
@@ -23379,7 +23534,15 @@
         }
       ],
       "assessment": "Oswald as the shooter is established [s1][s2]. A conspiracy is contested between official bodies [s1][s2]. CIA concealment is well documented, but CIA involvement in the killing is unproven [s4][s5].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the CIA or another U.S. agency planned the assassination of President Kennedy.",
+        "independent": "partly",
+        "verified": "Three separate inquiries, the Warren Commission, a 1979 House committee and a 2026 House task force, examined the case and disagree on whether others were involved [s1][s2][s4]. None found that an agency planned it.",
+        "missing": "A complete and honest account from the CIA. Investigators were misled, so earlier findings rest on incomplete files [s4].",
+        "would_strengthen": "A record from before November 22, 1963 showing an agency planning the killing or directing Oswald.",
+        "would_weaken": "Release of every remaining file, with none showing a link between an agency and the shooting."
+      }
     },
     "claims": [
       {
@@ -26969,6 +27132,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "declassified": [
@@ -27118,7 +27285,16 @@
         }
       ],
       "assessment": "The intelligence failures are established [s6]. Saudi officials' help to the hijackers is contested and in court [s4][s5]. That senior Saudi leaders ordered or funded the plot is unproven [s7].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That senior leaders of Saudi Arabia ordered or funded the September 11 attacks.",
+        "independent": "partly",
+        "verified": "The 9/11 Commission found no evidence that senior Saudi officials funded al-Qaeda [s7]. A separate FBI inquiry described help given to two hijackers, and a federal judge found the question fit to go forward [s4][s5].",
+        "missing": "A trial. The evidence in the families' lawsuit has not been fully tested in court.",
+        "would_strengthen": "A payment, order or message that links a senior official to the plot.",
+        "would_weaken": "A final court ruling, after full evidence, that those who helped the two men acted on their own or without knowing the plan."
+      },
+      "group_note": "This page examines particular officials and a government. It is not about Saudi people, Arabs or Muslims, and nothing here is evidence against them."
     },
     "claims": [
       {
@@ -33475,7 +33651,7 @@
       "country": "China",
       "lat": 32.06,
       "lng": 118.8,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1937-12-13",
@@ -35053,7 +35229,7 @@
       "country": "Mexico",
       "lat": 19.43,
       "lng": -99.13,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1519",
@@ -36349,7 +36525,7 @@
       "country": "United States",
       "lat": 40.21,
       "lng": -77.18,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1819",
@@ -36483,7 +36659,7 @@
       "country": "United States",
       "lat": 35.5,
       "lng": -97.5,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1887-02-08",
@@ -36678,7 +36854,7 @@
       "country": "United States",
       "lat": 32.37,
       "lng": -86.3,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1877",
@@ -36801,7 +36977,7 @@
       "country": "United States",
       "lat": 29.62,
       "lng": -95.63,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1865",
@@ -36907,7 +37083,7 @@
       "country": "United States",
       "lat": 32.37,
       "lng": -86.3,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1877",
@@ -37159,7 +37335,7 @@
       "country": "United States",
       "lat": 34.23,
       "lng": -77.94,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1898-11-10",
@@ -37272,7 +37448,7 @@
       "country": "United States",
       "lat": 38.62,
       "lng": -90.15,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1917-07-02",
@@ -37378,7 +37554,7 @@
       "country": "United States",
       "lat": 41.88,
       "lng": -87.63,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1919-04",
@@ -37590,7 +37766,7 @@
       "country": "United States",
       "lat": 37.86,
       "lng": -122.43,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1882-05-06",
@@ -37766,7 +37942,7 @@
       "country": "United States",
       "lat": 34.05,
       "lng": -118.24,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1929",
@@ -37861,7 +38037,7 @@
       "country": "United States",
       "lat": 37.41,
       "lng": -79.14,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1907",
@@ -37996,7 +38172,7 @@
       "country": "United States",
       "lat": 38.9,
       "lng": -77.03,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1919-11-07",
@@ -38087,7 +38263,7 @@
       "country": "United States",
       "lat": 37.12,
       "lng": -116.05,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1951-01-27",
@@ -38172,7 +38348,7 @@
       "country": "Marshall Islands",
       "lat": 11.58,
       "lng": 165.38,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1946-06-30",
@@ -38505,7 +38681,7 @@
       "country": "United States",
       "lat": 31.76,
       "lng": -106.49,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2017-07",
@@ -38604,7 +38780,7 @@
       "country": "United States",
       "lat": 38.95,
       "lng": -77.15,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2002",
@@ -38972,7 +39148,7 @@
       "country": "Argentina",
       "lat": -34.6,
       "lng": -58.38,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1975",
@@ -39097,7 +39273,7 @@
       "country": "El Salvador",
       "lat": 13.69,
       "lng": -89.19,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1980",
@@ -39373,7 +39549,7 @@
       "country": "Timor-Leste",
       "lat": -8.56,
       "lng": 125.57,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1975-12-07",
@@ -39527,7 +39703,7 @@
       "country": "South Korea",
       "lat": 33.38,
       "lng": 126.55,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1948-04-03",
@@ -39676,7 +39852,7 @@
       "country": "Cambodia",
       "lat": 12.0,
       "lng": 105.46,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1969-03-18",
@@ -39783,7 +39959,7 @@
       "country": "Vietnam",
       "lat": 10.97,
       "lng": 106.82,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1962",
@@ -39869,7 +40045,7 @@
       "country": "Iraq",
       "lat": 33.31,
       "lng": 44.37,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1990-08-06",
@@ -39991,7 +40167,7 @@
       "country": "Pakistan",
       "lat": 32.98,
       "lng": 70.12,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2002-11-03",
@@ -40114,7 +40290,7 @@
       "country": "Yemen",
       "lat": 17.0,
       "lng": 43.6,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2015-03-26",
@@ -40213,7 +40389,7 @@
       "country": "United States",
       "lat": 25.77,
       "lng": -80.13,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1939-05-13",
@@ -40321,7 +40497,7 @@
       "country": "China",
       "lat": 43.83,
       "lng": 87.62,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2017",
@@ -40595,7 +40771,7 @@
       "country": "North Korea",
       "lat": 39.7,
       "lng": 125.9,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1950s",
@@ -40706,7 +40882,7 @@
       "country": "Nigeria",
       "lat": 6.45,
       "lng": 7.51,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1967-07-06",
@@ -40829,7 +41005,7 @@
       "country": "Sri Lanka",
       "lat": 9.3,
       "lng": 80.8,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2008-09",
@@ -40948,7 +41124,7 @@
       "country": "Bosnia and Herzegovina",
       "lat": 44.92,
       "lng": 16.82,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1992-04",
@@ -41063,7 +41239,7 @@
       "country": "United States",
       "lat": 40.7127,
       "lng": -74.011,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2001-09-11",
@@ -41646,7 +41822,7 @@
       "country": "Philippines",
       "lat": 14.59,
       "lng": 120.975,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1945-02-03",
@@ -41772,7 +41948,7 @@
       "country": "France",
       "lat": 48.86,
       "lng": 2.34,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1572-08-24",
@@ -41989,7 +42165,7 @@
       "country": "China",
       "lat": 32.39,
       "lng": 119.41,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1645-05-20",
@@ -43791,7 +43967,7 @@
       "country": "Brazil",
       "lat": -23.57,
       "lng": -46.65,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1964-04",
@@ -43894,7 +44070,7 @@
       "country": "Brazil",
       "lat": -15.79,
       "lng": -47.88,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1940s",
@@ -44085,7 +44261,7 @@
       "country": "Brazil",
       "lat": -12.97,
       "lng": -38.51,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1530s",
@@ -44362,7 +44538,7 @@
       "country": "Australia",
       "lat": -35.28,
       "lng": 149.13,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1910",
@@ -44485,7 +44661,7 @@
       "country": "Australia",
       "lat": -30.5,
       "lng": 150.5,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1788",
@@ -44780,7 +44956,7 @@
       "country": "Australia",
       "lat": -42.0,
       "lng": 146.6,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1824",
@@ -44872,7 +45048,7 @@
       "country": "Australia",
       "lat": -37.81,
       "lng": 144.96,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1901",
@@ -45088,7 +45264,7 @@
       "country": "United States",
       "lat": 38.87,
       "lng": -77.06,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1967",
@@ -48819,6 +48995,10 @@
       {
         "date": "2026-12-18",
         "change": "Converted to the full Claims record (16-part standard, per-allegation labels, chronology). Unread sources reopened or removed."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ],
     "additions": [
@@ -48900,7 +49080,16 @@
         }
       ],
       "assessment": "The secret origins and bank money creation are established [s1][s6]. Private ownership and profit-taking, the IRS story, the Jefferson quote and the JFK claims are disproven [s3][s4][s8][s9][s11][s13][s15].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Federal Reserve is privately owned and keeps the interest on the national debt as profit.",
+        "independent": "partly",
+        "verified": "The law and the executive orders cited are public documents anyone can read [s9][s10][s11]. The Federal Reserve's ownership and payments are described mainly by the Fed itself, though the GAO and outside auditors review it [s3][s4][s5].",
+        "missing": "A source outside the Federal Reserve for the total sent to the Treasury.",
+        "would_strengthen": "Financial statements showing profits paid out to private owners beyond the dividend set by law.",
+        "would_weaken": "Treasury records, added to this page, that match the payments the Fed reports."
+      },
+      "group_note": "Some versions of this claim blame the Rothschilds, a common antisemitic theme. This page examines a public institution and its records. It is not about Jewish people."
     }
   },
   {
@@ -55819,7 +56008,7 @@
       "country": "Japan",
       "lat": 32.2,
       "lng": 130.37,
-      "precision": "exact"
+      "precision": "city"
     },
     "date": {
       "start": "1956",
@@ -57248,7 +57437,15 @@
         "The exact fate of Flight 19's aircraft is not known; the Navy's final finding was that 'the cause of the accident remains unknown' [s3]."
       ],
       "assessment": "Disproven. The individual losses are real, and a few remain unexplained in detail [s3][s4]. The central allegation, that this area destroys ships and planes at an unusual rate through some unexplained force, is rejected by the agencies that patrol it, and the case lists behind the legend are unreliable [s1][s2][s5].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That ships and planes vanish in the Bermuda Triangle more often than elsewhere, because of an unexplained force.",
+        "independent": "yes",
+        "verified": "NOAA and the U.S. Coast Guard, separate agencies, both reject the idea of an unusual danger there [s1][s2]. The Navy's own report on Flight 19 leaves the cause open [s3].",
+        "missing": "A published count of losses set against traffic, compared with other busy seas. The agencies state the conclusion without showing one on the pages we read.",
+        "would_strengthen": "Shipping and flight records showing a loss rate clearly above that of similar waters after traffic and weather are counted.",
+        "would_weaken": "Discovery of the wreck of USS Cyclops or of the Flight 19 aircraft with signs of an ordinary cause."
+      }
     },
     "claims": [
       {
@@ -57408,6 +57605,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All six sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -57566,7 +57767,15 @@
         "The George 1 crew's remains have never been recovered; the Navy decided against recovery in 2005, citing an estimated $32 million cost [s7]."
       ],
       "assessment": "Disproven for the main allegations: that a Nazi base existed, that Highjump fought and lost a battle, and that the treaty forbids people to see the continent [s1][s7][s8][s10]. Established: restricted areas and permit rules exist, for environmental reasons [s3]. Well documented: Highjump had a secret land-claim aim alongside its public purposes [s6].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Antarctica hides a Nazi base or a forbidden land, and that the 1959 treaty keeps people out to protect the secret.",
+        "independent": "yes",
+        "verified": "The treaty text is public, observers from any treaty country may inspect any area, and Australian teams alone have done so 12 times [s1][s4]. Polar historians examined the Nazi base story separately [s8].",
+        "missing": "Recovery of the George 1 crew's remains, and a full public file on Highjump's secret land-claim orders.",
+        "would_strengthen": "Physical remains of a wartime base, or an inspection report describing a closed area that was not disclosed.",
+        "would_weaken": "Little is left to settle. Opening the remaining Highjump files would answer what was still secret about it."
+      }
     },
     "claims": [
       {
@@ -57783,6 +57992,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All ten sources opened (Polar Record: abstract only) and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -57907,7 +58120,16 @@
         "Historians still estimate, rather than know, the order's peak size; National Geographic gives about 2,000 to 3,000 members by late 1784 [s1]."
       ],
       "assessment": "Unproven. The 18th-century order is well documented, and so is its suppression [s1]. The claim that it caused the French Revolution is contradicted by historians [s1][s2], and no reliable evidence shows that any 'Illuminati' has secretly controlled events since.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Illuminati survived its ban in the 1780s and secretly directs world events today.",
+        "independent": "yes",
+        "verified": "Historians with no tie to the order document its founding and suppression [s1][s2]. We found no independent confirmation that it survived.",
+        "missing": "A primary source. The Bavarian edicts themselves have not yet been opened for this page.",
+        "would_strengthen": "Membership lists, letters or accounts from after 1787, with a known history, showing the same order still at work.",
+        "would_weaken": "A study of the order's own papers that traces what became of its members after the ban."
+      },
+      "group_note": "The best-known modern version of this claim draws on antisemitic sources [s3]. This page is about a Bavarian society banned in the 1780s. Nothing here is evidence against any religion or people."
     },
     "claims": [
       {
@@ -58021,6 +58243,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -58138,7 +58364,16 @@
         "What happened to William Morgan after his abduction is unknown; his body was never found and no one was tried for murder [s1]."
       ],
       "assessment": "Unproven. Freemasonry's history is public and well documented, and the 1826 Morgan kidnapping is a proven crime by Masons [s1][s2]. The broader claim that Masons secretly control governments, courts or world events has no reliable evidence.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Freemasons, as a body, secretly control governments.",
+        "independent": "partly",
+        "verified": "The 1826 kidnapping of William Morgan was proved in court [s1]. Part of the fraternity's history comes from the United Grand Lodge of England, its own governing body [s2].",
+        "missing": "The trial records from 1827, and any finding on how Morgan died.",
+        "would_strengthen": "Lodge records showing orders given to officials and carried out in office.",
+        "would_weaken": "A stated case of lodge control, with names and dates, that public records contradict."
+      },
+      "group_note": "Three men were convicted of a kidnapping in 1827. Their crime is not evidence against Freemasons as a group."
     },
     "claims": [
       {
@@ -58250,6 +58485,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -58351,7 +58590,16 @@
         "How many people believe some version of the theory today is not measured in the sources reviewed for this record; reliable survey data would help show its reach."
       ],
       "assessment": "Unproven. The phrase and its public use are documented [s1]. No reliable evidence shows a secret plan for a totalitarian world government, and the main texts promoting the idea draw on antisemitic sources [s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a secret elite is building a single totalitarian world government.",
+        "independent": "yes",
+        "verified": "President Bush's words are on the public record [s1]. An outside critic traced the best-known book on the theory back to antisemitic tracts [s3].",
+        "missing": "A named plan, date or group specific enough to test. The versions we read keep changing.",
+        "would_strengthen": "A planning document with a known origin, or an insider whose account can be checked.",
+        "would_weaken": "A dated prediction from the theory's own promoters that fails to happen."
+      },
+      "group_note": "Popular versions of this claim accuse Jewish bankers. That accusation is part of the theory's history. It is not a finding, and nothing on this page supports it."
     },
     "claims": [
       {
@@ -58373,9 +58621,9 @@
         ]
       },
       {
-        "claim": "The theory blames Jewish bankers.",
+        "claim": "Popular versions of the theory accuse Jewish bankers.",
         "believers_say": "International bankers are the plot's paymasters.",
-        "evidence": "In Robertson's book, Jewish financiers such as the Rothschilds, Warburg and Schiff are key links in the plot, a pattern Lind traces to antisemitic sources [s3].",
+        "evidence": "In Robertson's book, Jewish financiers such as the Rothschilds, Warburg and Schiff are key links in the plot, a pattern Lind traces to antisemitic sources [s3]. What is well documented is that the accusation was made. Nothing shows that it is true.",
         "label": "well-documented",
         "sources_for": [
           "s3"
@@ -58452,6 +58700,14 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Reworded one allegation so that its label cannot be read as support for an accusation against Jewish people."
       }
     ]
   },
@@ -58464,7 +58720,7 @@
       "country": "Netherlands",
       "lat": 51.9869,
       "lng": 5.8461,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "1954",
@@ -58562,7 +58818,15 @@
         "What individual participants do with what they hear is, by design, not recorded; that limits outside study of the meetings' influence [s1]."
       ],
       "assessment": "Unproven. The meetings, their rules and their elite membership are documented [s1][s2]. The claim that Bilderberg acts as a shadow world government or starts wars has no reliable evidence behind it.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Bilderberg Meetings act as a shadow world government that can start wars.",
+        "independent": "no",
+        "verified": "What happens inside is known mainly from the organizers' own website [s1][s2]. A Swiss news report describes the secrecy and the criticism from outside [s3].",
+        "missing": "Minutes, or an account of the discussions by someone with no tie to the group. Its rules prevent speakers from being identified [s1].",
+        "would_strengthen": "Notes or testimony showing that a decision taken at a meeting was then carried out by governments.",
+        "would_weaken": "Release of older meeting papers from an archive, showing discussion without decisions."
+      }
     },
     "claims": [
       {
@@ -58651,6 +58915,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -58757,7 +59025,15 @@
         "Members' informal conversations at the Grove are private, so their influence on later decisions cannot be measured directly [s1]."
       ],
       "assessment": "Unproven for the claim that policy is secretly made there, and disproven for the human-sacrifice claim [s1][s2]. The club's elite membership and theatrical ceremony are documented.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That national policy is secretly decided at Bohemian Grove, and that its ceremony includes human sacrifice.",
+        "independent": "yes",
+        "verified": "A sociologist who studied the club and a journalist who watched the ceremony both describe the retreat [s1][s2]. The journalist says the figure burned was papier-mâché [s2].",
+        "missing": "A primary record, such as the club's own papers, and any record of private talks held there.",
+        "would_strengthen": "A document or a participant's account, open to checking, of a government decision made at the Grove.",
+        "would_weaken": "Club records, or members' papers held in a public archive, that show what was discussed."
+      }
     },
     "claims": [
       {
@@ -58858,6 +59134,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -58964,7 +59244,15 @@
         "Because members keep the society's proceedings secret, how much alumni help each other's careers is known mainly from journalists' accounts [s2]."
       ],
       "assessment": "Unproven. The society, its secrecy and its powerful alumni are documented [s1][s2]. Networking among alumni is plausible and partly reported; no reliable evidence shows the society directing government.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Skull and Bones secretly controls the U.S. government.",
+        "independent": "partly",
+        "verified": "Public records show that both 2004 presidential candidates were members and ran against each other [s2]. The society's inner workings are known mainly from journalists and alumni [s1][s2].",
+        "missing": "The society's own records, which it keeps private.",
+        "would_strengthen": "Letters or minutes showing the society directing members' decisions in office.",
+        "would_weaken": "Release of the society's records, or a study comparing its members' careers with those of similar Yale graduates."
+      }
     },
     "claims": [
       {
@@ -59057,6 +59345,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -59176,7 +59468,16 @@
         "How far governments have taken up any WEF proposal is a normal policy question that can be studied in each country's records."
       ],
       "assessment": "Unproven. The initiative is real and documented [s1]. Claims that the WEF planned the pandemic or lockdowns have no evidence, and specific viral quotes have been traced to other sources [s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the World Economic Forum planned the COVID-19 pandemic and lockdowns in order to take away people's property.",
+        "independent": "yes",
+        "verified": "A fact-checking charity and a research institute, both separate from the Forum, traced the viral quotes to other sources [s2][s3].",
+        "missing": "A country-by-country record of which Forum proposals, if any, governments adopted.",
+        "would_strengthen": "A document dated before the outbreak showing the Forum planning to cause a pandemic or directing a government's lockdown.",
+        "would_weaken": "Government records showing how lockdown decisions were made and who advised them."
+      },
+      "group_note": "Some versions of this claim use antisemitic code. This page examines an organization's published plans. It is not about Jewish people, and nothing here is evidence against them."
     },
     "claims": [
       {
@@ -59295,6 +59596,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -59307,7 +59612,7 @@
       "country": "United States",
       "lat": 40.7489,
       "lng": -73.968,
-      "precision": "exact"
+      "precision": "representative"
     },
     "date": {
       "start": "2015",
@@ -59401,7 +59706,15 @@
         "Whether countries will meet the 17 goals by 2030 is an open policy question, separate from the conspiracy claims."
       ],
       "assessment": "Disproven for the specific claims (insects, car and meat bans, open borders, a UN dictatorship), which the resolution's text contradicts [s2]. The agenda itself is a documented, non-binding set of goals [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the UN's Agenda 2030 orders bans on cars and meat, forces people to eat insects and creates a world government.",
+        "independent": "yes",
+        "verified": "The resolution is public, so anyone can check what it says [s1]. An outside fact-checker compared the claims with the text [s2].",
+        "missing": "Nothing needed to test these claims, because the full text is open. Whether countries will meet the goals is a separate question.",
+        "would_strengthen": "A binding clause in the resolution, or a later UN act with legal force, that contains one of these measures.",
+        "would_weaken": "The text already answers these claims. Reading it is the best check."
+      }
     },
     "claims": [
       {
@@ -59495,6 +59808,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -59634,7 +59951,15 @@
         }
       ],
       "assessment": "Unproven. The existence of unexplained sightings, official secrecy about some programs, and the 2026 releases are documented [s1][s4]. No official review has confirmed alien technology, and the claim that the government holds and hides proof of alien visitation has no verified evidence [s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. government holds proof of alien visitors and is hiding it.",
+        "independent": "no",
+        "verified": "The findings come from the government the claim accuses [s1][s3]. Reporters have described the released files, but we found no outside body with full access to the evidence.",
+        "missing": "Good data. Most cases in the 2021 review were unexplained mainly because there was too little of it [s1].",
+        "would_strengthen": "Material or sensor data released in full and confirmed as non-human by laboratories outside the government.",
+        "would_weaken": "A review by outside scientists with full access to the classified files that finds nothing hidden."
+      }
     },
     "claims": [
       {
@@ -59776,6 +60101,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -59888,7 +60217,15 @@
         }
       ],
       "assessment": "Unproven. The specific claims examined by the Pentagon were found inaccurate, and the program most cited as proof was never approved or funded [s1][s3]. No verified physical evidence of alien technology has been produced.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. secretly holds alien craft and is copying their technology.",
+        "independent": "no",
+        "verified": "The Pentagon investigated itself. Its office released the KONA BLUE papers, which can be read directly, but its wider findings have not been checked from outside [s1][s3].",
+        "missing": "The first-hand records and names behind the 2023 testimony, and an outside check of the Pentagon's review.",
+        "would_strengthen": "A craft, part or test record that outside laboratories can examine, or a first-hand witness whose account matches documents.",
+        "would_weaken": "An inspection of the named sites and programs by Congress or outside scientists that finds nothing."
+      }
     },
     "claims": [
       {
@@ -59993,6 +60330,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -60104,7 +60445,15 @@
         }
       ],
       "assessment": "Disproven. The Navy's research office directly denies the experiment, the ship's record shows ordinary service, and the story traces to unverified 1950s letters [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the U.S. Navy made the destroyer escort USS Eldridge invisible, or moved it instantly, in 1943.",
+        "independent": "no",
+        "verified": "The denial and the ship's service history both come from the Navy, the party accused [s1][s2]. An outside writer has traced how the story spread [s3].",
+        "missing": "The Eldridge's original deck logs for 1943, which we have not opened, and the true identity of 'Carlos Miguel Allende'.",
+        "would_strengthen": "A record from 1943 that places the ship in Philadelphia for such a test, or crew accounts written down at the time.",
+        "would_weaken": "The ship's deck logs and records from other ships that show where it was on the dates claimed."
+      }
     },
     "claims": [
       {
@@ -60199,6 +60548,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -60311,11 +60664,19 @@
         }
       ],
       "assessment": "Unproven. The base's real history is on record [s1]. The time-travel and mind-control story rests only on personal accounts with no records or physical evidence, and the site is now open to the public [s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That secret time-travel and mind-control experiments were carried out at Camp Hero in Montauk, New York.",
+        "independent": "partly",
+        "verified": "The base's history is recorded by New York State [s1]. The experiments are described only by the people who tell the story [s2].",
+        "missing": "Any record, object or witness from outside the small group behind the 1992 book.",
+        "would_strengthen": "Orders, payrolls or equipment records from the base that match the story, or a witness with no tie to its authors.",
+        "would_weaken": "A survey of the site's underground spaces, published with plans and photographs."
+      }
     },
     "claims": [
       {
-        "claim": "Camp Hero was a secret military base.",
+        "claim": "Camp Hero was a real military base.",
         "believers_say": "It was hidden from the public.",
         "evidence": "It was a military site from 1941 to 1980, including a radar station; its existence was not secret [s1].",
         "label": "established",
@@ -60401,6 +60762,14 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Reworded one allegation. It called the base secret and was rated Established, while its own evidence said the base was not secret."
       }
     ]
   },
@@ -60523,7 +60892,15 @@
         }
       ],
       "assessment": "Disproven. The Earth's shape is measured directly and continuously by geodesy and imaged from space [s1]. The specific Antarctic 'ice wall' and treaty claims are contradicted by the treaty text and by tourism records [s4][s5].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Earth is flat and that governments hide it.",
+        "independent": "yes",
+        "verified": "Anyone can test this. The Earth's shape is measured by surveyors and seen from space, and the Antarctic Treaty and visitor figures are public [s1][s4][s5].",
+        "missing": "Nothing that affects the answer. What is not measured is how many people truly believe the claim.",
+        "would_strengthen": "Repeatable measurements of distance and angle, open to anyone, that fit a flat surface and not a globe.",
+        "would_weaken": "The claim already fails its own tests. Repeating a simple measurement yourself is the best check."
+      }
     },
     "claims": [
       {
@@ -60649,6 +61026,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -60767,7 +61148,15 @@
         "What is the fine structure of the inner core? Seismologists are still studying it; this is a question about a solid and liquid interior, not about a hollow one."
       ],
       "assessment": "Disproven. Seismology and Earth's measured density show a layered, dense interior with no hollow space or polar openings [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the Earth is hollow, with an inner world and openings at the poles.",
+        "independent": "yes",
+        "verified": "The evidence is earthquake waves passing through the planet and the Earth's measured density [s1]. A theory once proposed by a leading scientist, Halley, was tested and failed [s3].",
+        "missing": "The fine structure of the inner core, which is still being studied. No open question leaves room for a hollow planet.",
+        "would_strengthen": "Earthquake records showing waves reflected by a large empty space inside the Earth.",
+        "would_weaken": "The main claim is already settled. Clearer images of the inner core would add detail only."
+      }
     },
     "claims": [
       {
@@ -60876,6 +61265,10 @@
       {
         "date": "2026-12-22",
         "change": "Polar-openings card now cites the seismic and density evidence against it, not only that none was found."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -60985,7 +61378,15 @@
         }
       ],
       "assessment": "Disproven. HAARP's published power, frequencies and the short life of its effects make weather control and mind control impossible [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the HAARP station in Alaska controls the weather, causes disasters or controls minds.",
+        "independent": "no",
+        "verified": "Both sources come from the University of Alaska, which runs the station [s1][s2]. The explanation rests on physics that others can check, but this page does not yet cite an outside check.",
+        "missing": "A source with no tie to HAARP that measures or reviews its effects.",
+        "would_strengthen": "Measurements by outside scientists showing a change in weather that starts and stops with the transmitter.",
+        "would_weaken": "A published study by scientists with no tie to the station that looks for such effects and finds none."
+      }
     },
     "claims": [
       {
@@ -61075,6 +61476,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -61179,7 +61584,15 @@
         }
       ],
       "assessment": "Disproven. The safety case rests on observed nature: far more energetic cosmic-ray collisions have happened for billions of years without harm [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That CERN's Large Hadron Collider could destroy the Earth.",
+        "independent": "partly",
+        "verified": "CERN's safety page is the only source here, and CERN runs the collider [s1]. Its main argument is something others can observe: nature makes stronger collisions all the time.",
+        "missing": "The reviews by outside physicists, opened and cited directly on this page.",
+        "would_strengthen": "A tested theory in which such a collision is dangerous even though cosmic rays have caused no harm.",
+        "would_weaken": "The outside reviews themselves, added here, with the collider's years of operation set beside the predictions."
+      }
     },
     "claims": [
       {
@@ -61243,6 +61656,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -61350,7 +61767,15 @@
         "Whether the full cost of the failed baggage system and its tunnels was ever accounted for publicly is not covered in the sources reviewed here."
       ],
       "assessment": "Unproven. The overruns, tunnels, art and marker are documented, and each has a public explanation [s1]. No evidence supports bunkers or a secret-society base.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Denver International Airport hides secret bunkers or a New World Order base.",
+        "independent": "no",
+        "verified": "The explanations come mostly from the airport itself, reported in one article [s1].",
+        "missing": "A primary record, such as city audits, building plans or contracts for the tunnels.",
+        "would_strengthen": "Building plans, permits or photographs of rooms that the airport does not account for.",
+        "would_weaken": "The original plans and a city audit that account for the tunnels and the extra cost."
+      }
     },
     "claims": [
       {
@@ -61417,6 +61842,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -61523,7 +61952,15 @@
         "Exact building techniques at some ancient sites are still debated by archaeologists; these are questions about how people built them, not whether people did."
       ],
       "assessment": "Unproven. No artefact, record or remains of extraterrestrial visitors has been found, and excavations document the human builders of the monuments cited [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That visitors from space built the pyramids and other ancient monuments, or taught people how.",
+        "independent": "partly",
+        "verified": "Archaeologists have excavated the workers' settlements at Giza [s1]. We rely on one news article for that and have not yet opened the excavation reports.",
+        "missing": "The excavation reports themselves, and full agreement on some building methods.",
+        "would_strengthen": "An object from a sealed ancient layer, dated by several laboratories, that people of that time could not have made.",
+        "would_weaken": "The excavation reports and records kept by the builders, added to this page."
+      }
     },
     "claims": [
       {
@@ -61536,7 +61973,7 @@
         ]
       },
       {
-        "claim": "Von Däniken claimed proof of alien visits.",
+        "claim": "Von Däniken made the idea popular with 'Chariots of the Gods.'",
         "believers_say": "His book proved it.",
         "evidence": "He said his book posed 238 questions and only 'asked' [s1].",
         "label": "established",
@@ -61585,6 +62022,14 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Reworded one allegation. It said von Däniken claimed proof and was rated Established, while its own evidence said he only asked questions."
       }
     ]
   },
@@ -61690,7 +62135,15 @@
         }
       ],
       "assessment": "Unproven. The only source is Plato's dialogues, scholars read it largely as philosophy, and no physical evidence of the civilization has been found [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Atlantis was a real and advanced civilization that sank into the sea.",
+        "independent": "yes",
+        "verified": "Scholars agree that Plato is the only ancient source [s1]. No separate ancient account confirms the story.",
+        "missing": "Any mention of Atlantis older than Plato, and any physical trace. Plato's own text also needs to be cited directly here.",
+        "would_strengthen": "An older text that names Atlantis, or a sunken city whose date and features match Plato's account.",
+        "would_weaken": "Surveys of the places proposed as Atlantis that find no city of the right age."
+      }
     },
     "claims": [
       {
@@ -61752,6 +62205,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -61853,7 +62310,15 @@
         "Why the theory has spread so widely since the 2010s is a subject for communication research; the sources reviewed here point to belonging and online community [s1]."
       ],
       "assessment": "Unproven. No historical record or geological layer supports a lost global empire or a worldwide mud flood, and its main exhibits have ordinary explanations [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a worldwide empire called Tartaria was erased from history and its cities buried by a flood of mud.",
+        "independent": "yes",
+        "verified": "Journalists and a fact-checker compared the claim with old maps, buildings and construction practice [s1][s2].",
+        "missing": "A primary source on this page, such as the old maps or the building records of the landmarks named.",
+        "would_strengthen": "A layer of mud of the same age found in many cities, or records written by the empire itself.",
+        "would_weaken": "Building contracts and construction photographs for the landmarks that believers name."
+      }
     },
     "claims": [
       {
@@ -61931,6 +62396,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62041,7 +62510,15 @@
         }
       ],
       "assessment": "Unproven for the parallel-universe explanation. The effect itself is well documented as shared false memory [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That shared false memories prove history was changed or that people moved between parallel worlds.",
+        "independent": "yes",
+        "verified": "University researchers tested the effect under controlled conditions and found that people do share the same false memories [s1].",
+        "missing": "A single agreed cause for why people make the same mistake [s1].",
+        "would_strengthen": "An original object or recording from the time, with a known history, that matches the 'false' version.",
+        "would_weaken": "Experiments that create the same shared false memories on purpose and predict which ones will form."
+      }
     },
     "claims": [
       {
@@ -62123,6 +62600,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62235,7 +62716,15 @@
         }
       ],
       "assessment": "Unproven. There is no direct evidence either way, and leading analysts say it may not be testable [s2][s3]. It is a philosophical hypothesis, not a documented conspiracy.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That we are almost certainly living inside a computer simulation.",
+        "independent": "no",
+        "verified": "No observation supports or rules out the idea [s3]. Other researchers have checked the reasoning and reach different odds [s2].",
+        "missing": "A test. It is not clear that any experiment could settle the question [s2][s3].",
+        "would_strengthen": "A prediction that only a simulated universe would meet, confirmed by experiment.",
+        "would_weaken": "Proof that a mind cannot be simulated, or that a simulation of this size is impossible."
+      }
     },
     "claims": [
       {
@@ -62321,6 +62810,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62420,7 +62913,15 @@
         "Who wrote the Q posts has not been established in any official record used here."
       ],
       "assessment": "Disproven as prophecy: its central predictions failed. The crimes and violence linked to the movement are documented by the FBI and researchers [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a secret ring of satanic abusers runs the government, and that mass arrests called 'the Storm' would remove them.",
+        "independent": "yes",
+        "verified": "The failed predictions can be checked against the public record by anyone [s2]. The crimes linked to the movement are documented by the FBI and by a separate research center [s1][s2].",
+        "missing": "Who wrote the Q posts. No official record we read establishes it.",
+        "would_strengthen": "Evidence of the ring that does not depend on Q's posts, such as charges proved in court.",
+        "would_weaken": "Proof of who wrote the posts and what that person actually knew."
+      }
     },
     "claims": [
       {
@@ -62521,6 +63022,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62621,7 +63126,15 @@
         "Who first created the rumor and how it spread so fast is not established in the records used here."
       ],
       "assessment": "Disproven. No ring existed at the restaurant, the believer who searched it armed found nothing, and the theory led to criminal violence [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a child-trafficking ring operated from the Comet Ping Pong pizzeria in Washington, D.C.",
+        "independent": "yes",
+        "verified": "A believer who went armed to free the children searched the restaurant and found none. His case went through a federal court [s2].",
+        "missing": "Who first made up the rumor.",
+        "would_strengthen": "A victim's report, a charge or physical evidence tied to the restaurant. None is in the records we read.",
+        "would_weaken": "The claim has already failed a search by someone who believed it. Tracing its first author would explain where it came from."
+      }
     },
     "claims": [
       {
@@ -62701,6 +63214,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62795,7 +63312,15 @@
         "Why the 5G myth spread faster than other COVID-19 myths is still studied; the BU researchers point to search and social-media patterns [s2]."
       ],
       "assessment": "Disproven. Viruses cannot travel on radio waves, and health authorities found no link between 5G and COVID-19 [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That 5G mobile networks caused or spread COVID-19.",
+        "independent": "yes",
+        "verified": "The UK government and university researchers, working separately, both describe the claim as false [s1][s2].",
+        "missing": "A study on this page that compares infection in places with and without 5G.",
+        "would_strengthen": "Infection that follows 5G coverage after population, travel and testing are counted, along with a way for radio waves to carry a virus.",
+        "would_weaken": "Infection data from places that had the virus and no 5G network."
+      }
     },
     "claims": [
       {
@@ -62870,6 +63395,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -62963,7 +63492,15 @@
         "This record relies on the CDC's archived page of August 2024 and should be rechecked against current federal guidance."
       ],
       "assessment": "Disproven for microchips, magnetism, DNA change and shedding, which the vaccines' ingredients and design rule out. The fertility claim is unproven: the CDC says no evidence shows any vaccine causes fertility problems [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That COVID-19 vaccines contain microchips, make people magnetic or change their DNA.",
+        "independent": "no",
+        "verified": "This page rests on one source, the CDC, which also promoted the vaccines [s1]. The ingredient lists are public, but we do not yet cite an outside analysis.",
+        "missing": "A source outside the U.S. health agencies, and a check against current federal guidance.",
+        "would_strengthen": "Laboratory tests of sealed vials, repeated by separate teams, that find a device, metal or a lasting change to DNA.",
+        "would_weaken": "Published tests of sealed vials by laboratories with no tie to the makers or the agencies."
+      }
     },
     "claims": [
       {
@@ -63046,6 +63583,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -63158,7 +63699,15 @@
         }
       ],
       "assessment": "Unproven. No record shows a plan to reduce the world's population, which is still growing, and the main exhibits are misread [s1][s2][s3]. Real 20th-century coercive sterilization programs are recorded separately as historical events.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That a powerful elite is secretly working to reduce the world's population by mass killing.",
+        "independent": "yes",
+        "verified": "Population figures come from the UN, and an outside fact-checker compared the Gates quote with the recording [s1][s3]. Video shows a person placing the device at the Georgia Guidestones [s2].",
+        "missing": "Who destroyed the Guidestones. No arrest had been made when the report we read was written [s2].",
+        "would_strengthen": "Orders, funding records or deaths on a large scale that ordinary causes cannot explain and that trace to one plan.",
+        "would_weaken": "Population and death records that continue to match ordinary causes such as age, disease and birth rates."
+      }
     },
     "claims": [
       {
@@ -63262,6 +63811,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -63361,7 +63914,15 @@
         "Who stole and leaked the CRU emails is not established in the sources used here."
       ],
       "assessment": "Disproven. The evidence for human-caused warming is affirmed by major scientific bodies, and the investigations into the leaked emails found no manipulation [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That scientists invented human-caused climate change and faked the data.",
+        "independent": "yes",
+        "verified": "Several separate inquiries in the United States and Britain examined the leaked emails and found no faked data [s2]. Scientific bodies in many countries reached the same view of the warming [s1].",
+        "missing": "Who stole and released the emails.",
+        "would_strengthen": "Raw temperature records, analyzed openly by separate teams, that show no warming or show that the published data were altered.",
+        "would_weaken": "New analysis of the raw data by people who doubted it, reaching the same result."
+      }
     },
     "claims": [
       {
@@ -63445,6 +64006,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -63482,7 +64047,7 @@
       "affected": null,
       "notes": ""
     },
-    "evidence_strength": "unproven",
+    "evidence_strength": "disproven",
     "content_warning": false,
     "sections": {
       "what_happened": "China's State Council launched a 'social credit system' in 2014 to build trust in government, business, society and the courts [s1]. A popular picture holds that it gives every citizen one algorithmic score that decides their life; a MERICS analyst says the real system is 'lowly digitalized, highly fragmented, and primarily focuses on businesses' and that such a score 'simply does not exist' [s2]. Local pilots did penalize behaviour, and China's wider surveillance is real [s2].",
@@ -63543,8 +64108,17 @@
       "unanswered_questions": [
         "How the system will develop after 2020, and whether similar tools appear elsewhere, needs continued monitoring."
       ],
-      "assessment": "The system exists and is well documented; the single all-powerful citizen score is not supported by evidence (unproven to false as of 2022) [s1][s2]. Documented Western mass surveillance is recorded in the Covert section.",
-      "last_reviewed": "2026-12-18"
+      "assessment": "Disproven for the main allegation: as of 2022, researchers found that a single score for every citizen does not exist [s2]. Established: the social credit system itself is real, and local pilots did punish everyday behaviour [s1][s2]. Documented Western mass surveillance is recorded separately under Secrets Exposed.",
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That every person in China has one government score that controls their life.",
+        "independent": "yes",
+        "verified": "The 2014 plan is a public government document [s1]. Researchers at an institute outside China studied how it was carried out and found no single score [s2].",
+        "missing": "Up-to-date evidence. The main study describes the system as of 2022.",
+        "would_strengthen": "A Chinese law, database or notice that gives one national score to every citizen.",
+        "would_weaken": "Current Chinese regulations and court records showing separate systems with no combined score."
+      },
+      "group_note": "This page examines a government's policy. It is not a judgment of Chinese people, who are the ones the system affects."
     },
     "claims": [
       {
@@ -63634,6 +64208,14 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Changed from Unproven to Disproven, to match the rating already given to its central allegation, that every citizen has one score."
       }
     ]
   },
@@ -63733,7 +64315,15 @@
         }
       ],
       "assessment": "Unproven that AI controls the world today; the expert report finds current systems lack that capability [s1]. Future loss of control is contested and actively studied [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That artificial intelligence already secretly controls governments and people.",
+        "independent": "yes",
+        "verified": "An international panel of experts reviewed the evidence and found that current systems lack the abilities this would take [s1].",
+        "missing": "Agreement on how likely a future loss of control is. The experts have none [s1].",
+        "would_strengthen": "A documented case of a system acting on its own to direct a government, confirmed by outside investigators.",
+        "would_weaken": "Regular public testing of new systems by outside bodies for the abilities this claim assumes."
+      }
     },
     "claims": [
       {
@@ -63809,6 +64399,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -63920,7 +64514,16 @@
         }
       ],
       "assessment": "Contested and unresolved. Both a natural spillover and a lab incident remain plausible; agencies disagree at low to moderate confidence. The bioweapon version is unsupported: the intelligence community assessed China did not develop the virus as a weapon [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That the virus that causes COVID-19 escaped from a laboratory in Wuhan.",
+        "independent": "partly",
+        "verified": "Several U.S. intelligence agencies examined the question and disagree, with low to moderate confidence [s1][s2]. None has had full access to the laboratory's records.",
+        "missing": "The Wuhan laboratory's records and early patient samples. The Chinese government has not opened them [s1].",
+        "would_strengthen": "Proof that a Wuhan laboratory held this virus or a very close relative before the outbreak.",
+        "would_weaken": "An infected animal, or stored animal samples, showing the path the virus took to people."
+      },
+      "group_note": "This page examines a laboratory and the choices of governments. It is not about Chinese people or people of Asian descent, and nothing here is evidence against them."
     },
     "claims": [
       {
@@ -64010,6 +64613,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -64112,7 +64719,16 @@
         "How online spaces spread the theory from one attacker to the next is still studied by extremism researchers."
       ],
       "assessment": "Unproven. No evidence shows a coordinated plan to replace any population; the theory's real-world record is the violence committed in its name [s1][s2][s3]. Only the convicted Buffalo gunman is named here.",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That an organized elite is deliberately replacing white people with immigrants.",
+        "independent": "yes",
+        "verified": "A civil rights group and news reporters traced where the theory came from [s2][s3]. The violence committed in its name is documented in federal charges and a state sentence [s1][s4].",
+        "missing": "Any plan, order or organizer. Those who promote the claim have named none that can be checked.",
+        "would_strengthen": "A document showing officials choosing immigration policy in order to remove a race, which is different from immigration simply rising.",
+        "would_weaken": "The public record of how immigration laws were actually debated and passed, added to this page."
+      },
+      "group_note": "This claim accuses immigrants and Jewish people of taking part in a plot. No evidence of a plot has been shown. A person's origin or religion is never treated as evidence here."
     },
     "claims": [
       {
@@ -64231,6 +64847,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -64342,7 +64962,15 @@
         }
       ],
       "assessment": "Disproven. The police inquiry found no conspiracy, explained the crash, and rejected the claimed motives; a later SAS claim had no credible evidence [s1][s2].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That British intelligence murdered Princess Diana.",
+        "independent": "partly",
+        "verified": "The inquiry was made by British police, an arm of the state that the claim accuses [s1]. DNA tests confirmed that the blood samples were the driver's [s1].",
+        "missing": "The police report and the inquest verdict, opened directly. We have read only news reports of them. The driver of the white Fiat Uno was also never traced.",
+        "would_strengthen": "A document or first-hand witness, open to checking, that ties an officer to the crash.",
+        "would_weaken": "The full police report and inquest record, added to this page."
+      }
     },
     "claims": [
       {
@@ -64428,6 +65056,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -64527,7 +65159,15 @@
         "Who started the rumor before the October 12, 1969 radio call is not established in the source used here."
       ],
       "assessment": "Disproven. The key clues were invented, and McCartney is alive [s1].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That Paul McCartney died in 1966 and was secretly replaced.",
+        "independent": "yes",
+        "verified": "The student who wrote most of the famous clues said that he made them up [s1].",
+        "missing": "Who started the rumor before October 1969, and a second source for this page.",
+        "would_strengthen": "A death record from 1966 or a mismatch in fingerprints or DNA.",
+        "would_weaken": "Little is left to settle. The 1969 newspaper article, cited directly, would complete the record."
+      }
     },
     "claims": [
       {
@@ -64589,6 +65229,10 @@
       {
         "date": "2026-12-18",
         "change": "Created for the expanded Claims archive (Joshua's research standard, Dec 18). All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -64689,7 +65333,16 @@
         "Why such an extreme claim attracts a lasting audience is a question for researchers of belief, not of evidence."
       ],
       "assessment": "Unproven, not disproven. No evidence supports reptilian beings or hybrids, but a claim about hidden shape-shifters leaves nothing specific to test, so it cannot be refuted the way a claim about a place or a document can. What can be checked does fail: the Protocols material behind it is a documented forgery, and its antisemitic content is well documented [s1][s2][s3].",
-      "last_reviewed": "2026-12-18"
+      "last_reviewed": "2026-12-18",
+      "inquiry": {
+        "claim": "That shape-shifting reptiles in human form secretly rule the world.",
+        "independent": "partly",
+        "verified": "The history of the 'Protocols' as a forgery is confirmed by the U.S. Holocaust Memorial Museum [s3]. Nothing about the reptiles themselves has been offered for anyone to check.",
+        "missing": "Any test that the claim's supporters would accept as proving it wrong.",
+        "would_strengthen": "A living or dead specimen examined openly by separate laboratories.",
+        "would_weaken": "A clear, testable version of the claim, such as a named person and a method of checking."
+      },
+      "group_note": "This claim reuses antisemitic forgeries and names Jewish families. Nothing on this page is evidence against them."
     },
     "claims": [
       {
@@ -64792,6 +65445,10 @@
       {
         "date": "2026-12-22",
         "change": "Relabelled Unproven (was Disproven): its main card rested only on absence of evidence, which the evidence standard does not count as disproof (Joshua's question, Dec 22). Added a Disproven card for the Protocols forgery it relies on."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -64904,7 +65561,15 @@
         "Whether individual employees inside any agency have resisted policy is a fair question with some documented cases, such as the Badlands posts [s6]. That is different from a coordinated secret network."
       ],
       "assessment": "Unproven, and best understood as satire. The staff cuts and the 2017 posts are documented [s2][s6]. Nothing we found supports the idea that rangers are, or belong to, a secret governing network.",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That national park rangers are the 'deep state'.",
+        "independent": "yes",
+        "verified": "Reporters traced the 2017 posts to one former seasonal worker who admitted sending them [s6]. The staff cuts are counted by a parks advocacy group and described separately in a senator's report [s2][s4].",
+        "missing": "The songwriter's own explanation of the line.",
+        "would_strengthen": "Records showing rangers coordinating in secret to block lawful orders.",
+        "would_weaken": "A statement from the songwriter that the line is a joke."
+      }
     },
     "claims": [
       {
@@ -65040,6 +65705,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -65160,7 +65829,15 @@
         "The full amount Rockefeller gave to the 1928 to 1930 Antarctic expedition. The Rockefeller Archive Center holds a file on the Byrd expeditions that we could not open."
       ],
       "assessment": "Disproven for the main allegation, that the family obtained or owns the land: the naming reason is on record and the treaty freezes claims [s1][s4]. Established: Rockefeller Jr. helped pay for Byrd's expeditions [s1][s2]. No evidence was found of anything hidden there.",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That the Rockefeller family owns or controls land in Antarctica.",
+        "independent": "yes",
+        "verified": "The place-name record is kept by Antarctica New Zealand, and the treaty that freezes land claims is public [s1][s4]. Neither has a tie to the family that we know of.",
+        "missing": "The amount Rockefeller gave. The archive file on it could not be opened.",
+        "would_strengthen": "A deed, claim or permit in the family's name.",
+        "would_weaken": "The Rockefeller Archive Center's file on the Byrd expeditions."
+      }
     },
     "claims": [
       {
@@ -65287,6 +65964,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -65407,7 +66088,15 @@
         "Why Philibert Aspairt entered the quarry [s4]."
       ],
       "assessment": "Unproven for the legends of vanishings and hauntings [s5]. Established: the ossuary, its dates and its scale of several million dead [s1][s2]. Well documented: Aspairt's death, from a headstone and an 1804 certificate [s4][s6].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That people have vanished in the Paris catacombs, including a man who filmed his own disappearance.",
+        "independent": "partly",
+        "verified": "The death certificate for Philibert Aspairt survives in the Paris archives [s6]. The lost man on the video has not been confirmed by anyone we could find [s5].",
+        "missing": "The full handwritten text of that certificate, and the origin of the video.",
+        "would_strengthen": "The original tape with its history, or a police report of a missing person that matches it.",
+        "would_weaken": "The name of whoever made the video, or its first broadcast traced."
+      }
     },
     "claims": [
       {
@@ -65558,6 +66247,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -65678,7 +66371,15 @@
         "Its exact date: expert estimates range widely [s3]."
       ],
       "assessment": "Disproven for alien or modern origin: the Greek inscriptions, known astronomy and long corrosion contradict it [s1][s2][s3]. Established: a Greek astronomical calculator. Contested: its exact date and the design of the missing parts.",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That aliens or a lost advanced civilization made the Antikythera mechanism.",
+        "independent": "yes",
+        "verified": "Separate research teams have studied the gears and the Greek lettering in detail [s1][s3].",
+        "missing": "Who made it, where, its exact date and the missing planetary gears.",
+        "would_strengthen": "A part or material that could not have been made with ancient tools, confirmed by several laboratories.",
+        "would_weaken": "A second ancient geared device, or a workshop where such devices were made."
+      }
     },
     "claims": [
       {
@@ -65791,6 +66492,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -65942,7 +66647,16 @@
         "Whether Nathan Lucas's own journal still backs up his account: the volumes are too damaged to consult, though a 1960 microfilm may survive [s2]."
       ],
       "assessment": "Unproven. The burials are documented [s3], but the movement rests on a few accounts, the first published in 1833, and scholars disagree on whether it was invented, staged or natural [s1][s2][s3]. Nothing supports a supernatural cause.",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That coffins in the sealed Chase Vault moved by themselves.",
+        "independent": "partly",
+        "verified": "The parish register confirms who was buried and when [s3]. The movement itself rests on a few accounts, the first printed in 1833 [s1].",
+        "missing": "Notes written at the time by someone who saw the vault. Nathan Lucas's journal is too damaged to read, though a 1960 microfilm may survive [s2].",
+        "would_strengthen": "Several accounts from 1812 to 1820, written separately, that agree on what was seen.",
+        "would_weaken": "The microfilm, if it shows the story was added later or changed."
+      },
+      "group_note": "Some tellings blame Obeah, a belief system of enslaved Africans in the Caribbean. A 2020 study reads that as a sign of planters' fears. It is not evidence against the people accused."
     },
     "claims": [
       {
@@ -66071,6 +66785,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -66190,7 +66908,15 @@
         "How many people actually lived there at one time; 20,000 is an estimate of capacity, not a count [s2]."
       ],
       "assessment": "Unproven for alien involvement; no evidence supports it, and a documented human danger explains the shelter [s1]. Established: the city and its use as a refuge [s1][s2]. Contested: when it was begun and by whom [s2].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That Derinkuyu was dug as a shelter from aliens.",
+        "independent": "partly",
+        "verified": "UNESCO describes the underground settlements and links them to refuge from invasion [s1]. The size and earliest date rest on one popular history article [s2].",
+        "missing": "An excavation report that dates the first rooms.",
+        "would_strengthen": "An inscription or object from the site that describes such a threat.",
+        "would_weaken": "A dated excavation showing who dug the first rooms and why."
+      }
     },
     "claims": [
       {
@@ -66299,6 +67025,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -66437,7 +67167,15 @@
         "Whether Unknown Man E was strangled; the authors call his cause of death 'a matter of speculation' [s2]."
       ],
       "assessment": "Unproven. An open mouth does not show that a person died screaming, and the lead study says so itself [s1]. Well documented: Ramesses III's throat was cut, and Unknown Man E was very likely his son [s2].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That Egyptian mummies with open mouths died screaming.",
+        "independent": "yes",
+        "verified": "Researchers scanned the mummies and published their results. They say that the cause of the Screaming Woman's death cannot be established [s1].",
+        "missing": "The cause of death for the Screaming Woman, and a proven name for Unknown Man E [s1][s2].",
+        "would_strengthen": "Signs in the body of sudden death in pain, such as an injury or poison, that explain the open mouth.",
+        "would_weaken": "Tests showing how often jaws fall open after death or during embalming."
+      }
     },
     "claims": [
       {
@@ -66538,6 +67276,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -66661,7 +67403,15 @@
         "Whether people should send deliberate messages into space, and who should decide."
       ],
       "assessment": "Unproven. It is a thought experiment from a novel with no observations behind it, and the detailed analysis we read finds its strong form implausible [s1].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That other civilizations exist and stay silent because contact is deadly.",
+        "independent": "no",
+        "verified": "There is nothing to verify yet, because no other civilization has been observed. Researchers have examined the reasoning and found the novel's version implausible [s1].",
+        "missing": "Any observation of life beyond Earth.",
+        "would_strengthen": "A signal from another civilization, or signs of one that was destroyed after being noticed.",
+        "would_weaken": "A friendly or open signal, or proof that civilizations are simply very rare."
+      }
     },
     "claims": [
       {
@@ -66766,6 +67516,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -66871,7 +67625,15 @@
         "Which step, if any, is the filter."
       ],
       "assessment": "Unproven. It is a serious argument, openly labelled as uncertain by its author [s1], and other researchers think the puzzle disappears without it [s2].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That some step nearly always stops life from spreading across space.",
+        "independent": "no",
+        "verified": "Other researchers have checked the reasoning and argue that the puzzle disappears once uncertainty is counted [s2]. No observation tests it yet.",
+        "missing": "How often life begins. We know of one case.",
+        "would_strengthen": "Many planets found with simple life and none with advanced life.",
+        "would_weaken": "Evidence that life almost never begins, which would explain the silence with no later filter."
+      }
     },
     "claims": [
       {
@@ -66959,6 +67721,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -67066,7 +67832,15 @@
         "Exactly how the photographed animals died: 'No one knows for certain' [s4]."
       ],
       "assessment": "Disproven. The lake is harsh and does preserve the dead [s2][s4], but it does not petrify living animals, and it supports one of the great flamingo gatherings in the world [s1][s4].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That Lake Natron in Tanzania instantly turns living animals to stone.",
+        "independent": "yes",
+        "verified": "NASA images and separate news reports show flamingos, fish and algae living there [s1][s2][s4]. The photographer said that he found the animals dead [s3].",
+        "missing": "How the photographed animals died [s4].",
+        "would_strengthen": "A recorded case of a healthy animal turning to stone on contact with the water.",
+        "would_weaken": "The claim already fails, because animals live and breed there. Examining the carcasses would show how they died."
+      }
     },
     "claims": [
       {
@@ -67173,6 +67947,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
@@ -67311,7 +68089,15 @@
         "Whether the first Dare Stone is genuine [s8]."
       ],
       "assessment": "Unproven. The colony's end is a real unsolved question, but not an eerie one: the settlers left an agreed message and no distress sign [s4]. A move to Croatoan is the reading White himself made [s4], and it still lacks definitive physical proof [s5].",
-      "last_reviewed": "2026-12-21"
+      "last_reviewed": "2026-12-21",
+      "inquiry": {
+        "claim": "That the Roanoke colonists were taken by a supernatural force or vanished without a trace.",
+        "independent": "partly",
+        "verified": "John White's own account survives and describes the agreed signal [s4]. Where the colonists went has not been confirmed by any find accepted as proof [s5].",
+        "missing": "Physical remains that can be tied to the colony, and full publication of the newer finds [s7].",
+        "would_strengthen": "For a mystery with no ordinary cause, evidence that rules out a move, an attack, hunger and disease together.",
+        "would_weaken": "A grave or English objects firmly dated to the 1590s at one of the proposed sites."
+      }
     },
     "claims": [
       {
@@ -67496,6 +68282,10 @@
       {
         "date": "2026-12-21",
         "change": "Created for the Claims archive from Joshua's Dec 21 list of mysteries and theories. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-24",
+        "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
       }
     ]
   },
