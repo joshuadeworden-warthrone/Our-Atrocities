@@ -21,7 +21,7 @@ Convictions, court rulings, charges, warrants, inquiry findings, settlements and
 
 ## What a connection means
 
-Two entries being joined proves nothing by itself. So every connection has one of ten meanings, and the page never draws one without it. The first eight and their definitions are Joshua's.
+Two entries being joined proves nothing by itself. So every connection has one of ten meanings, and the page never draws one without it. Do not reword the first eight definitions.
 
 | `means` | Definition |
 | --- | --- |
@@ -36,7 +36,7 @@ Two entries being joined proves nothing by itself. So every connection has one o
 | `responsible` | Named as responsible by a court, an inquiry or the record |
 | `harmed` | Hurt, or singled out as a target, according to the record |
 
-The last two were added because about half the connections fit none of the eight: a record's list of responsible parties does not say who gave orders, and calling the people harmed "related" would hide what was done to them.
+The last two exist because about half the connections fit none of the eight: a record's list of responsible parties does not say who gave orders, and calling the people harmed "related" would hide what was done to them.
 
 - The names, definitions, colors and the line "What it does not show" are in `assets/js/web-kinds.js`. The allowed values are in `scripts/build_web.py`.
 - Choose the weakest meaning that the quoted sentence supports. If none fits, use `related`.
