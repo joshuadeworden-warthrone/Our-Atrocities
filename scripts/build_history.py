@@ -310,7 +310,7 @@ def front_page(h, state_lanes, counts, tools):
     rows = []
     for n in names:
         c = h.sorted.get(n); told = h.told.get(n) or {}; tps = told.get("turning_points", [])
-        every = {ev["id"] for k in LANES for ev in c[k]}
+        every = list(dict.fromkeys(ev["id"] for k in LANES for ev in c[k]))
         first = min([records.year(ev) for k in LANES for ev in c[k]] + [tp_year(t) for t in tps])
         bar = "".join(f'<i class="is-{k}" style="flex:{len(c[k])}"></i>' for k in LANES if c[k])
         words = " ".join([n, h.summary(n)] + sorted(c["earlier"]) + [t["title"] for t in tps] + [h.by_id[i]["title"] for i in every]).lower()
@@ -323,12 +323,12 @@ def front_page(h, state_lanes, counts, tools):
         c = h.sorted[n]; x, y = middle(h, n)
         entry = {"at": [round(x, 1), round(y, 1)]}
         if n in names:
-            cross = records.crossings(n, c); own = {ev["id"] for k in ("home", "abroad") for ev in c[k]}
+            cross = records.crossings(n, c); own = dict.fromkeys(ev["id"] for k in ("home", "abroad") for ev in c[k])
             for v in cross.values():
                 for ev in v["by"] + v["from"]: titles[ev["id"]] = ev["title"]
             how = {}
             for i in own:
-                for k in {t["how"] for t in h.tags.get(i, [])} | ({"answer"} if h.answers.get(i) else set()): how[k] = how.get(k, 0) + 1
+                for k in sorted({t["how"] for t in h.tags.get(i, [])} | ({"answer"} if h.answers.get(i) else set())): how[k] = how.get(k, 0) + 1
             entry.update(url=f"{slug(n)}.html", about=h.summary(n), n=[len(c[k]) for k in LANES], own=len(own), marked=sum(bool(h.tags.get(i) or h.answers.get(i)) for i in own), how=how, cross={o: [[ev["id"] for ev in v["by"]], [ev["id"] for ev in v["from"]]] for o, v in cross.items()})
         data[n] = entry
     blob = json.dumps({"lanes": [[k, *l[:2]] for k, l in LANES.items()], "how": {k: v for k, v in OUTCOMES.items()}, "titles": titles, "countries": data, "map": cfg["map"], "compare": cfg["compare"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
