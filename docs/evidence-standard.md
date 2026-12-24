@@ -329,4 +329,10 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Kinds:** `medical` (killed people in their care), `street` (killed strangers or people met outside medical care), `other`.
 - **No portraits of killers**, no graphic detail, and no names of survivors or of suspects who were never charged.
 - **Names of the dead** need a source. Leave out the names of children when we do not know their families' wishes, and say so in `named_note`.
+- **Lives** (`victims[].life`): one to three plain sentences about the person, each with a source. What they did, loved and were to others; never how they died. When reports disagree on an age or a number of children, leave it out. The page says whose lives we have no source for.
+- **How it went on** (`how`): each entry has a `why` key from `WHYS` in `scripts/build_killers.py` and its own source. Report what an inquiry, court, reporter or relative said, and say who said it. `how_note` says that we found nothing. An empty mark on the main page means no source, not that it did not happen.
+- **People who were acquitted are not named**, and neither is anyone police only suspected, unless the point is that they were wrongly blamed and a source says so. A case with nobody convicted has the outcome `unsolved` and a `known_as` of "".
+- `notice` holds a warning some readers need first, such as the one for Aboriginal and Torres Strait Islander readers.
+- **Share cards** show one light for each person, the counts and the outcome. No victim's name and no photo. After adding or changing a case, run `node scripts/build_og.js --killers`, then `python3 scripts/build_pages.py`.
+- **Search:** Theia finds a case by its name or a victim's name (`Theia.cases`). A country only finds cases when the question is about murder.
 - `published` needs a Tier 1 source and nothing left to check. Otherwise the case is under review and `open` tells the reader what is missing. The build stops if this is broken.

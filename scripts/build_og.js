@@ -1,6 +1,7 @@
 // Generate social preview images (assets/og/<id>.jpg, 1200x630) for every event and person,
 // plus assets/og/site.jpg for the home page. Needs Playwright with Chromium.
-// Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone;
+// Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone,
+// or --killers for only the serial murder cases;
 // then python3 scripts/build_pages.py)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -19,6 +20,25 @@ const server = http.createServer((req, res) => {
     await page.addInitScript(() => localStorage.setItem('oa-seen-about', '1'));
     return page;
   };
+  // Serial murder cases: the card each case page offers to share. The section itself gets one with every light.
+  const drawKillers = async () => {
+    const page = await openPage(), cases = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'serial-killers.json'), 'utf8')).cases.map((c) => c.id);
+    const save = async (name, change) => {
+      const image = await page.evaluate(async ([more, site]) => {
+        const d = Object.assign(JSON.parse(document.getElementById('sk-card').textContent), more); d.url = site + d.path;
+        return (await window.OACards.draw(d, 'link')).toDataURL('image/jpeg', 0.86);
+      }, [change || {}, JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8')).base_url]);
+      fs.writeFileSync(path.join(out, name + '.jpg'), Buffer.from(image.split(',')[1], 'base64'));
+    };
+    await page.goto(`http://localhost:${port}/serial-killers.html`);
+    const lights = await page.locator('.sk-lights i').count();
+    for (const id of cases) { await page.goto(`http://localhost:${port}/serial-killers/${id}.html`); await save('case-' + id); }
+    await save('serial-killers', { path: 'serial-killers.html', title: 'Serial Killers', kicker: 'The people who were killed come first', meta: 'What was proven, and what was only claimed', lights,
+      text: 'Each light is one person whose murder was proven in court.', facts: [['Cases', String(cases.length)], ['People, proven in court', String(lights)]], sources: [] });
+    await page.close(); console.log(`Wrote ${cases.length + 1} serial murder preview images`);
+  };
+  await drawKillers();
+  if (process.argv.includes('--killers')) { await b.close(); server.close(); return; }
   // The cards come from the reading view, which has the same data but no 3D globe to slow it down.
   const drawers = await Promise.all([0, 1, 2].map(openPage));
   await Promise.all(drawers.map(async (page) => {

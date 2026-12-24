@@ -286,6 +286,28 @@
       h += '<div class="oa-story-actions"><a href="events/' + esc(e.id) + '.html">Read the full record</a><a href="events/' + esc(e.id) + '.html#verify">Verify this</a><a href="index.html">Evidence Vault</a>'+(window.OAResearch?window.OAResearch.saveButton('record',e.id):'')+'</div>';
       return h;
     }
+    // Is the same child counted again? The answer is a word and a shape, never a colour alone.
+    var AGAIN = { yes: 'Yes', both: 'Shown separately', none: 'Not counted at all', unknown: 'Not stated' };
+    // Charts and checklists inside an optional extra section. bars: {title, rows: [{label, value, text}], note};
+    // table: {title, head, rows: [{name, counts, again, again_text, out}]}; groups: [{title, kind: warn or help, items: [{head, text}]}].
+    function contextExtras(e, c) {
+      var h = '', b = c.bars, t = c.table;
+      if (b) {
+        var max = Math.max.apply(null, b.rows.map(function (r) { return r.value; }));
+        h += '<figure class="oa-bars"><figcaption>' + esc(b.title) + '</figcaption><dl>' + b.rows.map(function (r) {
+          return '<div><dt>' + esc(r.label) + '</dt><dd><i style="width:' + (r.value / max * 100).toFixed(1) + '%" aria-hidden="true"></i><span><b>' + r.value.toLocaleString('en-US') + '</b>' + cited(e, r.text || '') + '</span></dd></div>';
+        }).join('') + '</dl>' + (b.note ? '<p>' + cited(e, b.note) + '</p>' : '') + '</figure>';
+      }
+      if (t) h += '<div class="oa-counts"><table><caption>' + esc(t.title) + '</caption><thead><tr>' + t.head.map(function (x) { return '<th scope="col">' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (r) {
+        var cell = function (i, x) { return '<td><small aria-hidden="true">' + esc(t.head[i]) + '</small>' + x + '</td>'; };
+        return '<tr><th scope="row">' + esc(r.name) + '</th>' + cell(1, cited(e, r.counts)) +
+          cell(2, '<b class="oa-again ' + esc(r.again) + '">' + AGAIN[r.again] + '</b>' + (r.again_text ? '<span>' + cited(e, r.again_text) + '</span>' : '')) + cell(3, cited(e, r.out)) + '</tr>';
+      }).join('') + '</tbody></table></div>';
+      (c.groups || []).forEach(function (g) {
+        h += '<section class="oa-checks ' + esc(g.kind) + '"><h4>' + esc(g.title) + '</h4><ul>' + g.items.map(function (x) { return '<li><b>' + esc(x.head) + '</b> ' + cited(e, x.text) + '</li>'; }).join('') + '</ul></section>';
+      });
+      return h;
+    }
     // The story in parts, so the Atlas panel and the Evidence Vault's record page show the same words in their own order.
     function storyParts(e) {
       var s = e.sections || {};
@@ -309,8 +331,9 @@
       // Optional extra sections: [{title, text, items, after}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
       (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
         h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
-        // items: [{head, text}], a dated or named list. after: a closing paragraph.
-        if ((c.items || []).length) h += '<ol class="key-dates">' + c.items.map(function (x) { return '<li><b>' + esc(x.head) + '</b> ' + cited(e, x.text) + '</li>'; }).join('') + '</ol>';
+        // items: [{head, text}], a dated or named list. look: 'steps' numbers them. bars, table and groups: see contextExtras. after: a closing paragraph.
+        if ((c.items || []).length) h += '<ol class="' + (c.look === 'steps' ? 'oa-steps' : 'key-dates') + '">' + c.items.map(function (x) { return '<li><b>' + esc(x.head) + '</b> ' + cited(e, x.text) + '</li>'; }).join('') + '</ol>';
+        h += contextExtras(e, c);
         if (c.after) h += '<p>' + cited(e, c.after) + '</p>';
       });
       var account = window.OAAccountability ? OAAccountability.html(e, cited, esc) : { story: '', said: '', end: '' };
