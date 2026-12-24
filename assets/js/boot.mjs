@@ -15,6 +15,7 @@ await load('assets/js/shared-navigation.js');
 await load('assets/js/theia.js');
 await load('assets/js/research-tools.js');
 await load('assets/js/map-places.js');
+await load('assets/js/type-icons.js');
 if (!await load('assets/js/atlas-ux.js')) window.OAFail?.();
 try { window.THREE = await import('../vendor/three/three.module.min.js'); } catch(e) { console.warn('3D engine unavailable', e); }
 await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);

@@ -285,7 +285,7 @@
   function fillChecks(container, items, withSwatch) {
     container.innerHTML = items.map(function (it) {
       var sw = withSwatch ? '<span class="swatch" style="background:' + it[2] + '"></span>' : '';
-      var gl = withSwatch && window.OAIcons && window.OAIcons.glyphs[it[0]];
+      var gl = withSwatch && window.OATypeIcons && window.OATypeIcons.has(it[0]) && window.OATypeIcons.svg(it[0]);
       if (gl) sw = '<span class="glyph" style="color:' + it[2] + '">' + gl + '</span>';
       return '<label><input type="checkbox" value="' + it[0] + '">' + sw + esc(it[1]) + '</label>';
     }).join('');
@@ -440,13 +440,13 @@
       .htmlElementVisibilityModifier(function (el, visible) { el.classList.toggle('behind', !visible); })
       .objectLat(function (e) { return plat(e); })
       .objectLng(function (e) { return plng(e); })
-      .objectAltitude(0.03)
+      .objectAltitude(0.008)
       .objectFacesSurface(true)
       .objectThreeObject(iconObject)
       .objectLabel(function (e) {
         var ti = typeInfo[e.type.primary] || {};
         return '<div style="box-sizing:border-box;max-width:280px;white-space:normal;overflow-wrap:break-word;background:rgba(10,14,24,.94);padding:7px 11px;border-radius:8px;font:13px system-ui;border:1px solid ' + markerColor(e) + '">' +
-          '<span style="color:' + markerColor(e) + '">' + esc(glyph(e)) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
+          '<span style="color:' + markerColor(e) + '">' + glyph(e) + ' ' + esc(isTheory(e) ? evidenceLabel[e.evidence_strength] : (ti.label || '')) + '</span><br>' +
           '<b>' + esc(e.title) + '</b><br><span style="opacity:.75">' + esc(e.date.display) + ' · click to open</span></div>';
       })
       .onObjectClick(function (e, ev) { if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;markerClick(e); })
@@ -539,9 +539,9 @@
         }).catch(function () { /* borders are optional */ });
     }
 
+    if (window.OAIcons) window.OAIcons.setView({ camera: function () { return globe.camera(); }, height: function () { return window.innerHeight; } });
     if (typeof globe.onZoom === 'function') {
       globe.onZoom(function (pov) {
-        if (window.OAIcons) window.OAIcons.setScale(Math.max(0.6, Math.min(2.4, 0.35 + pov.altitude * 0.8)));
         scheduleCrowding();scheduleMarkerSeparation();
         updateAtlasLabels();
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
@@ -597,13 +597,13 @@
     });
   }
   var nodeCache = {};
-  function nodeSize(e) { return e.parent ? 23 : 28; }
+  function nodeSize(e) { return e.parent ? 27 : 32; }
   function nodeElement(e) {
     var el = nodeCache[e.id];
     if (!el) {
       el = document.createElement('div');
       el.className = 'node-anchor';el.dataset.markerId=e.id;
-      el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + esc(glyph(e)) + '</span></button>' +
+      el.innerHTML = '<button type="button" class="node" aria-label="' + esc(e.title) + '"><span class="oa-node-symbol" aria-hidden="true">' + glyph(e) + '</span></button>' +
         '<span class="node-shadow"></span><span class="node-label"><b>' + esc(e.title) + '</b><br>' + esc(e.date.display) + '<small class="oa-node-where"></small></span>';
       if(window.OAAtlas)window.OAAtlas.bindMarker(el.querySelector('.node'));
       el.querySelector('.node').addEventListener('click', function (ev) { ev.stopPropagation(); markerClick(e); });
@@ -652,12 +652,12 @@
     });
   }
   var iconCache = {}, hoverObj = null, stableClusters = new Map(), stableGeoLabels = new Map(), visibleAtlasMarkers = [];
-  function glyph(e) { if(window.OAAtlas)return window.OAAtlas.markerGlyph(e);var g = window.OAIcons ? window.OAIcons.glyphs : {}; return isTheory(e) ? (g.theory || '?') : (g[e.type.primary] || '◆'); }
+  function glyph(e) { return window.OATypeIcons ? window.OATypeIcons.svg(window.OATypeIcons.kindOf(e)) : ''; } // our own drawing, already HTML
   function iconKey(e) { return e.id + '|' + markerColor(e); }
   function iconObject(e) {
     var k = iconKey(e);
     if (!iconCache[k]) {
-      iconCache[k] = window.OAIcons.make(e, e.type.primary, markerColor(e), { theory: isTheory(e), now: isNow(e), size: e.parent ? 0.65 : 0.9 });
+      iconCache[k] = window.OAIcons.make(e, window.OATypeIcons.kindOf(e), markerColor(e), { now: isNow(e), size: e.parent ? 0.82 : 1 });
     }
     if(window.OAIcons.track)window.OAIcons.track(iconCache[k]);
     return iconCache[k];
@@ -755,7 +755,7 @@
       var used = {};
       events.filter(inSection).forEach(function (e) { used[e.type.primary] = 1; });
       rows = TYPES.filter(function (t) { return used[t[0]]; }).map(function (t) {
-        var gl = window.OAAtlas ? window.OAAtlas.markerGlyph({type:{primary:t[0]}}) : (window.OAIcons ? window.OAIcons.glyphs[t[0]] : '');
+        var gl = window.OATypeIcons ? window.OATypeIcons.svg(t[0]) : '';
         var on = state.types.indexOf(t[0]) !== -1;
         return '<button type="button" class="lg-row" data-type="' + esc(t[0]) + '" aria-pressed="' + on + '" title="Show only this type (click again to clear)">' +
           (gl ? '<span class="glyph" style="color:' + t[2] + '">' + gl + '</span>' : '<span class="swatch" style="background:' + t[2] + '"></span>') + esc(t[1]) + '</button>';
@@ -1200,7 +1200,7 @@
   function fileCard(e) {
     var c = markerColor(e), m = (media[e.id] || [])[0], rv = revealedYear(e);
     return '<article class="lesson-card file-card" style="--c:' + c + '">' +
-      '<div class="lesson-art"><span class="lesson-glyph">' + esc(glyph(e)) + '</span>' +
+      '<div class="lesson-art"><span class="lesson-glyph">' + glyph(e) + '</span>' +
       (m ? '<img src="' + esc(m.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<span class="file-badge badge ' + esc(e.evidence_strength) + '">' + esc(evidenceLabel[e.evidence_strength] || e.evidence_strength) + '</span></div>' +
       '<div class="lesson-info"><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' +
@@ -1234,7 +1234,7 @@
     var rv = revealedYear(e);
     var nk = events.filter(function (x) { return x.parent === e.id; }).length;
     return '<button type="button" class="topic-card" data-go="' + esc(e.id) + '" style="--c:' + markerColor(e) + '">' +
-      '<span class="card-top"><span class="card-glyph">' + esc(glyph(e)) + '</span>' + cardBadge(e) + '</span>' +
+      '<span class="card-top"><span class="card-glyph">' + glyph(e) + '</span>' + cardBadge(e) + '</span>' +
       '<b>' + esc(e.title) + '</b><span class="yrs">' + esc(e.date.display) + (rv && state.section === 'covert' ? ' · came to light ' + rv : '') + '</span>' +
       '<span class="teaser" title="'+esc(teaser(e))+'">' + esc(teaser(e)) + '</span>' + (nk ? '<span class="deeper">' + nk + ' incidents inside</span>' : '') + '</button>';
   }
@@ -1621,9 +1621,9 @@
       var at = Math.max(0, Math.min(n, p.done ? n : p.i + 1));
       var pct = Math.round(at / n * 100);
       var cta = p.done ? 'Review' : at > 0 ? 'Continue: stop ' + Math.min(n, at + (p.i >= 0 ? 0 : 1)) + ' of ' + n : 'Start';
-      var g = window.OAIcons ? window.OAIcons.glyphs[l.def.icon] || '◆' : '◆';
+      var g = window.OATypeIcons ? window.OATypeIcons.svg(l.def.icon) : '';
       var cover = lessonCover(l);
-      var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + esc(g) + '</span>' +
+      var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + g + '</span>' +
         (cover ? '<img src="' + esc(cover.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
         (p.done ? '<span class="lesson-done">Completed</span>' : '') + '</div>';
       var chapters = [];
@@ -2126,6 +2126,7 @@
     setupTopics();
     renderLegend();
     if (window.OAAtlas) window.OAAtlas.connect({
+      color:function(e){ return markerColor(e); },
       open:function(id){ var e = tour.active && tour.steps.map(function (s) { return s.event; }).find(function (x) { return x.id === id; }); if (e) markerClick(e); else openStory(id); },
       cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';showArea(null);state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
 

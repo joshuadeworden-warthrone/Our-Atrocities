@@ -31,3 +31,12 @@ Outline an area only when the record itself says the event covered it. If the ar
 ## Grouping
 
 From far away, up to 10 records from one country share a marker. Closer in, a group holds one state or area. Laws, events in several places, and subjects with no place get their own group for each country, because where their marker stands says little.
+
+## The icons
+
+`assets/js/type-icons.js` holds one drawn icon for each kind of event. The globe, the 2D map, the 3D icons, the map key and the filters all read it, so change an icon there and nowhere else.
+
+- Color and symbol say what happened. The marker's outline says what kind of place it is. A broken outline means the exact spot is uncertain. This is the same in the flat and the 3D icons.
+- Anything unproven or disproven shows the question mark, whatever it is about.
+- An icon is drawn on a 24 by 24 grid with the path commands M, L, C and Z only, because `icons.js` builds the 3D version from the same outline. `node scripts/test_institution.mjs` checks this, and that no two kinds share an icon.
+- Icons show things, not people being hurt.

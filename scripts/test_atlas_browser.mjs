@@ -73,6 +73,15 @@ try{
  assert.equal(await page.locator('#oa-cluster-expand').getAttribute('aria-pressed'),'true');
  assert.ok(await page.locator('#oa-cluster-tray').evaluate(el=>el.clientWidth>innerWidth*.7),'expanded explorer width');
  await page.locator('#oa-cluster-expand').click();
+ // Every marker and every row of the map key uses our own drawn icons, and the 3D icons can be switched on and off.
+ await page.locator('#oa-close-cluster').click();
+ assert.ok(await page.locator('.node-anchor .node').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.oa-node-symbol svg.oa-type-icon path'))),'every marker has a drawn icon');
+ assert.ok(await page.locator('.legend .lg-row[data-type]').evaluateAll(n=>n.length>0&&n.every(b=>b.querySelector('.glyph svg'))),'every type in the map key has a drawn icon');
+ const icons3d=page.locator('[data-map-action=markers]');
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'true');
+ await page.waitForFunction(()=>!document.querySelector('#globe .node'));
+ await icons3d.click();assert.equal(await icons3d.getAttribute('aria-pressed'),'false');
+ await page.waitForFunction(()=>document.querySelector('#globe .node'));
  console.log('Single-click 3D cluster inspector, full-height scrolling and expanded explorer passed.');
  await page.locator('#oa-cluster-query').fill('zzzzzzzzzzzzzz');
  await page.waitForFunction(()=>document.querySelector('#oa-cluster-body .oa-empty'));
