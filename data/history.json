@@ -5067,6 +5067,1434 @@
           "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
+    },
+    "Cambodia": {
+      "summary": "The seat of a great empire, then a French protectorate, a country bombed in a neighbor's war, a genocide that killed nearly a quarter of its people, and a tribunal that convicted three men for it.",
+      "turning_points": [
+        {
+          "year": "802 to the 1500s",
+          "title": "The Angkor empire",
+          "text": "In 802 a king declared himself universal ruler near Angkor and founded a dynasty that lasted until the city was abandoned in the 1500s. States in what is now Thailand later broke away and invaded. By the mid-1800s, wars between its neighbors had almost made Cambodia disappear.",
+          "source": "s1"
+        },
+        {
+          "year": "1863 to 1953",
+          "title": "French rule",
+          "text": "France made Cambodia a protectorate in 1863 and joined it to French Indochina in 1887. In 1897 it reduced the king to a figurehead. Cambodia became independent on November 9, 1953, under King Norodom Sihanouk.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1969 to 1973",
+          "title": "The American bombing",
+          "text": "In March 1969 President Nixon secretly ordered heavy bombing of eastern Cambodia, to strike North Vietnamese bases. American planes dropped more than 2.7 million tons of bombs on over 113,000 sites from 1965 to 1973. Congress ended it on August 15, 1973.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ],
+          "event": "bombing-of-cambodia"
+        },
+        {
+          "year": "1970",
+          "title": "The coup and the killing of Vietnamese",
+          "text": "General Lon Nol overthrew Sihanouk in March 1970, and Sihanouk sided with his old enemies, the Khmer Rouge. Civil war followed. That year a deliberate campaign against ethnic Vietnamese in Cambodia killed thousands and forced many more out of the country.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ]
+        },
+        {
+          "year": "April 1975 to January 1979",
+          "title": "The Khmer Rouge",
+          "text": "The Khmer Rouge emptied the cities and forced people into labor camps. About 1.7 million people died by execution, torture, hunger and neglect, nearly a quarter of the country. The Cham Muslim and ethnic Vietnamese minorities were singled out for killing.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "cambodia-khmer-rouge"
+        },
+        {
+          "year": "1979 to 1989",
+          "title": "The Vietnamese occupation",
+          "text": "Vietnam drove out the Khmer Rouge in January 1979, set up a new government and stayed for ten years. Hundreds of thousands of Cambodians fled to the Thai border. The United States and others still voted to let the Khmer Rouge keep Cambodia's seat at the United Nations.",
+          "source": "s9",
+          "also": [
+            "s1"
+          ]
+        },
+        {
+          "year": "1991 to 1993",
+          "title": "The peace accords and a UN-run vote",
+          "text": "Peace agreements signed in Paris on October 23, 1991 put the country under a UN mission. Nearly 90 percent of registered voters took part in the May 1993 election. The royalist party won the most seats, but Hun Sen, whose party came second, became second prime minister.",
+          "source": "s10"
+        },
+        {
+          "year": "1992 to 1993",
+          "title": "Attacks on ethnic Vietnamese",
+          "text": "Amnesty International counted almost 130 ethnic Vietnamese civilians killed in targeted attacks, 33 of them in one night at Chong Khneas in March 1993. UN investigators held Khmer Rouge forces responsible for nearly all of the attacks.",
+          "source": "s6"
+        },
+        {
+          "year": "1997",
+          "title": "The grenade attack and the July coup",
+          "text": "On March 30 grenades killed at least 16 people at an opposition rally. On July 5 and 6 Hun Sen's forces routed the royalists, then executed many of their officers. Human Rights Watch says the government never investigated or prosecuted anyone for the July killings.",
+          "source": "s11",
+          "also": [
+            "s12"
+          ]
+        },
+        {
+          "year": "2006 to 2022",
+          "title": "The Khmer Rouge tribunal",
+          "text": "A court run by Cambodia and the United Nations convicted three men in 16 years. Nuon Chea and Khieu Samphan were found guilty of genocide and crimes against humanity. Duch ran a prison where all but 12 of some 20,000 inmates died. Pol Pot had died in 1998, never tried by it.",
+          "source": "s7",
+          "also": [
+            "s13"
+          ],
+          "event": "khmer-rouge-tribunal"
+        },
+        {
+          "year": "2017 to 2026",
+          "title": "The opposition is banned",
+          "text": "In November 2017 the Supreme Court dissolved the main opposition party and barred 118 of its members from politics for five years. Its leader, Kem Sokha, was sentenced to 27 years for treason, a charge he denies. He was pardoned in May 2026.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "2025 to today",
+          "title": "The border war with Thailand",
+          "text": "Fighting broke out in July 2025 and again from December 7 to 27. Thailand reported 26 soldiers and 45 civilians dead in December. Cambodia reported 30 civilians killed and gave no military figure. A year after the ceasefire, about 20,000 Cambodians were still displaced.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Cambodia: A Historical Overview",
+          "publisher": "Asia Society",
+          "url": "https://asiasociety.org/node/13103",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Cambodia: Background",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://www.ushmm.org/confront-genocide/cases/cambodia/background",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "Cambodia Gains Independence from France",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/history/cambodia-gains-independence-france",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Bombs over Cambodia (Taylor Owen and Ben Kiernan, The Walrus, October 2006)",
+          "publisher": "Yale University Genocide Studies Program (copy)",
+          "url": "https://gsp.yale.edu/sites/default/files/walrus_cambodiabombing_oct06.pdf",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Cambodia: War Closes In",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://www.ushmm.org/id/genocide-prevention/countries/cambodia/war-closes-in",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Cambodia: Arbitrary killings of ethnic Vietnamese (1993)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/wp-content/uploads/2021/06/asa230051993en.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "UN-backed tribunal ends with conviction upheld for last living Khmer Rouge leader (September 22, 2022)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2022/09/1127521",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Summary of Judgement, Case 002/02 (16 November 2018)",
+          "publisher": "Extraordinary Chambers in the Courts of Cambodia (via DC-Cam)",
+          "url": "https://d.dccam.org/Archives/Chronology/pdf/Summary_of_Judgement_Case_002-02_EN.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Cambodia: Renewed War",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://www.ushmm.org/genocide-prevention/countries/cambodia/renewed-war",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Cambodia: UNTAC, background",
+          "publisher": "United Nations Peacekeeping",
+          "url": "https://peacekeeping.un.org/sites/default/files/past/untacbackgr2.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Cambodia: July 1997: Shock and Aftermath (July 27, 2007)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2007/07/27/cambodia-july-1997-shock-and-aftermath",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "'Tell Them That I Want to Kill Them': Two Decades of Impunity in Hun Sen's Cambodia (November 13, 2012)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/report/2012/11/13/tell-them-i-want-kill-them/two-decades-impunity-hun-sens-cambodia",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "After 16 years and 3 convictions, an international tribunal closes down in Cambodia (September 22, 2022)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2022/09/22/1124432798/cambodia-khmer-rouge-tribunal",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Cambodia Supreme Court dissolves opposition CNRP party (November 16, 2017)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2017/11/16/cambodia-supreme-court-dissolves-opposition-cnrp-party",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Cambodian opposition leader Kem Sokha receives royal pardon for treason (May 2026)",
+          "publisher": "WTOP (AP)",
+          "url": "https://wtop.com/world/2026/05/cambodian-opposition-leader-kem-sokha-receives-royal-pardon-for-treason/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Thailand and Cambodia sign new ceasefire agreement to end border fighting (December 27, 2025)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2025/12/27/g-s1-103785/thailand-cambodia-new-ceasefire-agreement",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "One year after renewed Cambodia-Thailand fighting, questions remain over ceasefire (December 8, 2026)",
+          "publisher": "Asia News Network",
+          "url": "https://asianews.network/one-year-after-renewed-cambodia-thailand-fighting-questions-remain-over-ceasefire/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Syria": {
+      "summary": "Sacked by Timur, shelled by France, ruled by one family for 54 years, and broken by a war that killed more than 300,000 civilians in its first ten years. Its new courts are now trying the men who ran the old state, and some of the new state's own.",
+      "turning_points": [
+        {
+          "year": "1401",
+          "title": "Timur sacks Damascus",
+          "text": "Timur's army attacked Damascus in March 1401. Many people were tortured, burned or enslaved, and the city's skilled craftsmen were deported to Samarkand.",
+          "source": "s1",
+          "event": "timur-conquests"
+        },
+        {
+          "year": "1920",
+          "title": "France takes Syria",
+          "text": "In July 1920 a French general gave King Faisal an ultimatum to surrender. French troops then defeated a small Syrian force at Maysalun, where more than 150 Syrians and 42 French soldiers died. French rule lasted until 1946.",
+          "source": "s2"
+        },
+        {
+          "year": "1925 to 1927",
+          "title": "The great revolt",
+          "text": "A Druze uprising in July 1925 spread across Syria. On October 18 French forces began shelling Damascus without warning its civilians. The toll is still debated: one account says several hundred died, another 1,416 civilians. About 6,000 rebels and 2,000 French soldiers died in the revolt.",
+          "source": "s3",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1945 to 1946",
+          "title": "Independence",
+          "text": "French troops shelled the parliament in Damascus in May 1945, and about 500 people died. The last French troops left on April 17, 1946, and Syria became independent.",
+          "source": "s2"
+        },
+        {
+          "year": "1962",
+          "title": "Kurds are stripped of citizenship",
+          "text": "A special census took citizenship from about 120,000 Kurds, some 20 percent of Syria's Kurds. They could not hold passports, own land or vote, and children inherited the status. From 1973 the state settled Arab villagers in a strip of the Kurdish northeast.",
+          "source": "s4"
+        },
+        {
+          "year": "1963 to 1970",
+          "title": "The Ba'ath Party and the Assads",
+          "text": "The Ba'ath Party took power in March 1963 and declared a state of emergency that lasted until 2011. In 1970 General Hafez al-Assad seized control. He and then his son Bashar ruled until December 2024.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ]
+        },
+        {
+          "year": "June 27, 1980",
+          "title": "The Tadmor prison massacre",
+          "text": "The day after an attempt to kill President Hafez al-Assad, commandos were flown to Tadmor prison in Palmyra and killed prisoners in their dormitories. An estimated 500 were killed.",
+          "source": "s7"
+        },
+        {
+          "year": "February 1982",
+          "title": "The Hama massacre",
+          "text": "After Muslim Brotherhood fighters ambushed soldiers in Hama, Syrian troops attacked the city for 27 days. Mass arrests and house-to-house searches followed. Up to 25,000 people may have died, counting both sides.",
+          "source": "s8",
+          "event": "hama-massacre-1982"
+        },
+        {
+          "year": "2011 to 2024",
+          "title": "The civil war",
+          "text": "Security forces met peaceful protests in March 2011 with force, and war followed. It drew in rebel groups, the Islamic State, Russia, Iran, Turkey and a U.S.-led coalition. The UN estimates that more than 306,000 civilians were killed by March 2021. Assad's government fell in December 2024.",
+          "source": "s9",
+          "event": "syrian-civil-war"
+        },
+        {
+          "year": "2011 to 2015",
+          "title": "The hangings at Saydnaya",
+          "text": "Amnesty International found that as many as 13,000 people, most of them civilians, were hanged in secret at Saydnaya prison in groups of up to 50. It said prisoners were also tortured and denied food, water and medicine.",
+          "source": "s10"
+        },
+        {
+          "year": "August 21, 2013",
+          "title": "The Ghouta chemical attack",
+          "text": "A poison gas attack hit Ghouta, near Damascus. More than 1,000 people were estimated killed, many of them civilians. UN inspectors confirmed that sarin was used, but assigning blame was outside their mandate. The United States, Britain and France blamed the government, and Assad denied it.",
+          "source": "s11"
+        },
+        {
+          "year": "June to October 2017",
+          "title": "The battle of Raqqa",
+          "text": "The Islamic State had tortured and killed opponents in Raqqa and used its people as human shields. Amnesty International counted more than 1,600 civilians killed by the U.S.-led coalition as it retook the city. The coalition had admitted to 159.",
+          "source": "s12"
+        },
+        {
+          "year": "March 2025",
+          "title": "Killings on the coast",
+          "text": "About 1,400 people, mostly civilians and many of them Alawites, were killed in a few days. A UN commission said war crimes may have been committed. In October 2026 a Syrian court sentenced two men to death and three to prison. Those on trial included both Assad loyalists and government forces.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ]
+        },
+        {
+          "year": "July 2025",
+          "title": "Killings in Sweida",
+          "text": "More than 1,700 people were killed and nearly 200,000 displaced. A UN commission found that government forces, joined by tribal fighters, murdered Druze civilians, and that Druze armed groups attacked Bedouin civilians. It said these acts may amount to war crimes.",
+          "source": "s15"
+        },
+        {
+          "year": "August 2026",
+          "title": "Assad is sentenced in his absence",
+          "text": "A Damascus court sentenced Bashar al-Assad, his brother Maher and six others to death for war crimes and crimes against humanity. Only one, former security chief Atef Najib, was in court. Human Rights Watch questioned whether the trial was fair.",
+          "source": "s6",
+          "also": [
+            "s16"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The Sack of Damascus",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/archive/months-past/sack-damascus",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "French Syria (1918-1946)",
+          "publisher": "University of Central Arkansas, Dynamic Analysis of Dispute Management Project",
+          "url": "https://uca.edu/politicalscience/home/research-projects/dadm-project/middle-eastnorth-africapersian-gulf-region/french-syria-1918-1946",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Images of the 1925 bombing of Damascus (January 2019)",
+          "publisher": "Massachusetts Historical Society",
+          "url": "https://masshist.org/beehiveblog/2019/01/images-of-the-1925-bombing-of-damascus",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Syria: The Silenced Kurds (October 1996)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/reports/1996/Syria.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Syria: constitutional history",
+          "publisher": "ConstitutionNet, International IDEA",
+          "url": "https://constitutionnet.org/country/syria",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Syria: First Assad-Era Verdicts a Test for Justice (August 23, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/08/23/syria-first-assad-era-verdicts-a-test-for-justice",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Syria's Tadmor Prison: Dissent Still Hostage to a Legacy of Terror (April 1996)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/legacy/reports/1996/Syria2.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Syria: 30 years on, Hama survivors recount the horror (2012)",
+          "publisher": "Amnesty International",
+          "url": "https://amnesty.org/en/latest/news/2012/02/syria-years-hama-survivors-recount-horror",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "UN Human Rights Office estimates more than 306,000 civilians were killed over 10 years in Syria conflict (June 28, 2022)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2022/06/1121532",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Syria: Secret campaign of mass hangings and extermination at Saydnaya Prison (February 2017)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/press-release/2017/02/syria-investigation-uncovers-governments-secret-campaign-of-mass-hangings-and-extermination-at-saydnaya-prison/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Timeline of Syrian Chemical Weapons Activity, 2012-2022",
+          "publisher": "Arms Control Association",
+          "url": "https://www.armscontrol.org/factsheets/timeline-syrian-chemical-weapons-activity-2012-2022",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "US-led Coalition killed more than 1,600 civilians in Raqqa 'death trap' (April 2019)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2019/04/syria-unprecedented-investigation-reveals-us-led-coalition-killed-more-than-1600-civilians-in-raqqa-death-trap/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "UN Syria Commission report on the coastal violence (August 2025)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2025/08/1165649",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Syrian court sentences two to death over 2025 coastal violence (October 15, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/10/15/syrian-court-sentences-two-to-death-over-2025-coastal-violence",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "UN Syria Commission report on the July 2025 violence in Sweida (March 2026)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2026/03/1167210",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Bashar, Maher al-Assad and Atef Najib Sentenced to Death (August 2026)",
+          "publisher": "Enab Baladi",
+          "url": "https://english.enabbaladi.net/archives/2026/08/bashar-maher-al-assad-and-atef-najib-sentenced-to-death/?so=related",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Cuba": {
+      "summary": "Conquest and slavery under Spain, decades under American pressure, a revolution that jailed and shot its opponents, and sixty years of conflict with the United States.",
+      "turning_points": [
+        {
+          "year": "1511 to 1512",
+          "title": "The Spanish conquest",
+          "text": "Diego Velázquez led the Spanish conquest of Cuba. The Taíno leader Hatuey, who had fought the Spanish on Hispaniola, resisted them again and was publicly executed on February 2, 1512.",
+          "source": "s1"
+        },
+        {
+          "year": "1790 to 1886",
+          "title": "Slavery and sugar",
+          "text": "Ships brought more than 700,000 enslaved Africans to Cuba in the 1800s. By 1841 enslaved people were 43 percent of the population. Spain passed a gradual emancipation law in 1870 and ended slavery on October 7, 1886.",
+          "source": "s2",
+          "also": [
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "year": "1844",
+          "title": "The year of the ladder",
+          "text": "Spanish officials said they had uncovered a vast slave conspiracy. Suspects were tied to a ladder, head down, and tortured. Thousands of enslaved and free people of color were jailed, banished, tortured or executed, among them the poet Plácido. Historians still debate how real the plot was.",
+          "source": "s3",
+          "also": [
+            "s5"
+          ]
+        },
+        {
+          "year": "1895 to 1898",
+          "title": "Reconcentration",
+          "text": "To cut off Cuban rebels, Spain forced 300,000 or more rural people into fortified towns, where hunger and disease spread. President McKinley said more than half had died by March 1897. Historians' estimates vary widely.",
+          "source": "s6",
+          "event": "spanish-american-war"
+        },
+        {
+          "year": "1898 to 1934",
+          "title": "Under American control",
+          "text": "U.S. troops occupied Cuba after the war with Spain. The Platt Amendment let the United States step into Cuban affairs, and it did so in 1906, 1912, 1917 and 1920. It was repealed in 1934, but the United States kept its lease on Guantánamo Bay.",
+          "source": "s7"
+        },
+        {
+          "year": "1912",
+          "title": "The massacre of Afro-Cubans",
+          "text": "The Independent Party of Color, founded by Black veterans of the war for independence, held an armed protest in May 1912 to be made legal. Government forces killed an estimated 6,000 Afro-Cubans, many of them peasants with no link to the party.",
+          "source": "s8"
+        },
+        {
+          "year": "1952 to 1958",
+          "title": "Batista's dictatorship",
+          "text": "Fulgencio Batista seized power on March 10, 1952. After Fidel Castro's failed attack on the Moncada barracks in 1953, he suspended constitutional rights, and his police used open brutality to frighten people. He fled on New Year's Eve 1958.",
+          "source": "s9"
+        },
+        {
+          "year": "1959",
+          "title": "The firing squads",
+          "text": "Castro's new government tried officials of the old one in special revolutionary tribunals. The Inter-American Commission on Human Rights reported mass executions by firing squad, at times 20 to 25 a week, and said basic legal protections were suspended.",
+          "source": "s10"
+        },
+        {
+          "year": "1961 to 1962",
+          "title": "The Bay of Pigs and the missile crisis",
+          "text": "A force of Cuban exiles trained by the CIA landed in April 1961 and was defeated. The United States then began a covert program to overthrow Castro, and the CIA plotted to kill him. In October 1962 Soviet missiles in Cuba brought the world close to nuclear war.",
+          "source": "s11",
+          "also": [
+            "s12",
+            "s13"
+          ],
+          "event": "bay-of-pigs-and-operation-mongoose"
+        },
+        {
+          "year": "1965 to 1968",
+          "title": "The UMAP labor camps",
+          "text": "The government sent gay men, Jehovah's Witnesses, Catholics and others to fenced farm camps in Camagüey, where they worked about 60 hours a week. Two former intelligence agents put the total at about 35,000. In 2010 Castro called it 'a great injustice.'",
+          "source": "s14"
+        },
+        {
+          "year": "October 6, 1976",
+          "title": "The bombing of Flight 455",
+          "text": "A bomb destroyed a Cuban airliner and killed all 73 people aboard. CIA and FBI reports named two Cuban exiles, Luis Posada Carriles and Orlando Bosch, as its planners. Neither was convicted of it, and the United States later gave Bosch residency.",
+          "source": "s15"
+        },
+        {
+          "year": "July 13, 1994",
+          "title": "The sinking of the 13 de Marzo",
+          "text": "Forty-one people died when a tugboat carrying Cubans trying to leave the country was sunk. The Inter-American Commission on Human Rights found the state responsible and said the sinking was intentional. Cuba's government called it a collision.",
+          "source": "s16"
+        },
+        {
+          "year": "2003",
+          "title": "The arrest of 75 critics",
+          "text": "Cuba jailed 75 rights defenders, journalists, trade unionists and other critics. Human Rights Watch said many served years in inhumane prisons. It also said the U.S. embargo caused hardship for all Cubans and did nothing for human rights.",
+          "source": "s17"
+        },
+        {
+          "year": "July 2021",
+          "title": "The July 11 protests",
+          "text": "Mass protests broke out in July 2021. In its 2026 report Human Rights Watch said 359 people connected with the protests were still in prison, with sentences of up to 22 years. Cuba has lost about 10 percent of its population in recent years.",
+          "source": "s18"
+        },
+        {
+          "year": "2026",
+          "title": "The fuel blockade",
+          "text": "In January 2026 the United States moved to stop oil reaching Cuba, calling its government 'an unusual and extraordinary threat.' UN experts said fuel shortages and blackouts were breaking down energy, transport and basic services. Washington says it is open to a deal that leads to democracy.",
+          "source": "s19",
+          "also": [
+            "s20"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 3,
+          "title": "February 2, 1512: Hatuey",
+          "publisher": "Zinn Education Project",
+          "url": "https://www.zinnedproject.org/news/tdih/hatuey/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Routes into Eighteenth-Century Cuban Slavery",
+          "publisher": "Elena Schneider, University of California, Berkeley",
+          "url": "https://history.berkeley.edu/sites/default/files/schneider_routes_into_18c_cuban_slavery_published.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Ghosts of British slavery",
+          "publisher": "School of Advanced Study, University of London",
+          "url": "https://sas-space.sas.ac.uk/3096/2/Ghosts_of_British_slavery.doc",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Gradual Abolition and the Dynamics of Slave Emancipation in Cuba, 1868-86",
+          "publisher": "Hispanic American Historical Review",
+          "url": "https://dup.silverchair.com/hahr/article/63/3/449/148684/Gradual-Abolition-and-the-Dynamics-of-Slave",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 3,
+          "title": "La Escalera, Conspiracy of",
+          "publisher": "Encyclopedia.com",
+          "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/la-escalera-conspiracy",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Message to Congress Requesting a Declaration of War With Spain (April 11, 1898)",
+          "publisher": "The American Presidency Project, UC Santa Barbara",
+          "url": "https://www.presidency.ucsb.edu/documents/message-congress-requesting-declaration-war-with-spain",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s7",
+          "tier": 1,
+          "title": "Platt Amendment (1903)",
+          "publisher": "U.S. National Archives",
+          "url": "https://www.archives.gov/milestone-documents/platt-amendment",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 3,
+          "title": "Partido Independiente de Color (Cuba, 1908-1912)",
+          "publisher": "BlackPast",
+          "url": "https://new.blackpast.org/?p=63873",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Fulgencio Batista (1901-1973)",
+          "publisher": "PBS American Experience",
+          "url": "https://www.pbs.org/wgbh/americanexperience/features/castro-fulgencio-batista-1901-1973",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "The Situation of Human Rights in Cuba, Seventh Report, chapter 3 (1983)",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://hrlibrary.umn.edu/iachr/country-reports/cuba1983-ch3.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "Preface, Foreign Relations of the United States, 1961–1963, Volume X, Cuba",
+          "publisher": "US Department of State, Office of the Historian",
+          "url": "https://history.state.gov/historicaldocuments/frus1961-63v10/preface",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Alleged Assassination Plots Involving Foreign Leaders: An Interim Report (Church Committee), November 20, 1975",
+          "publisher": "U.S. Senate Select Committee to Study Governmental Operations with Respect to Intelligence Activities",
+          "url": "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94465.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; Castro 1960-65 plots, Lumumba poison, Trujillo/Diem/Schneider findings, plausible denial confirmed (first 100,000 characters) 2026-12-17"
+        },
+        {
+          "id": "s13",
+          "tier": 1,
+          "title": "The Cuban Missile Crisis, October 1962 (Milestones in the History of U.S. Foreign Relations)",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Demystifying las UMAP: The Politics of Sugar, Gender, and Religion in 1960s Cuba",
+          "publisher": "Delaware Review of Latin American Studies",
+          "url": "https://www1.udel.edu/LAS/Vol14-2Tahbaz.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Cubana Flight 455: An Act of Aviation Terrorism, 50 Years Later (October 2026)",
+          "publisher": "National Security Archive",
+          "url": "https://nsarchive.gwu.edu/briefing-book/cuba/2026-10-08/cubana-flight-455-act-aviation-terrorism-50-years-later",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 1,
+          "title": "Report No. 47/96, Victims of the Tugboat 13 de Marzo v. Cuba",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://hrlibrary.umn.edu/cases/1996/cuba47-96.htm",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Cuba: Fidel Castro's Record of Repression (November 26, 2016)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2016/11/26/cuba-fidel-castros-record-repression",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "World Report 2026: Cuba",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2026/country-chapters/cuba",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 1,
+          "title": "UN experts on the fuel blockade of Cuba (August 6, 2026)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2026/08/1168094",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 1,
+          "title": "U.S.-Cuba Policy: Selected Issues in the 119th Congress (December 2, 2026)",
+          "publisher": "Congressional Research Service",
+          "url": "https://www.everycrsreport.com/files/2026-12-02_R49526_d84007d1202046932737f3bd98838a1fd99b1887.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Spain": {
+      "summary": "Expulsions at home and conquest abroad, a civil war with mass killing on both sides, a dictatorship that lasted 36 years, and a long argument over whether to dig up the past.",
+      "turning_points": [
+        {
+          "year": "1478 to 1492",
+          "title": "The Inquisition and the expulsion of the Jews",
+          "text": "Ferdinand and Isabella set up the Inquisition in 1478 to police converts from Judaism. By 1530 it had sent some 2,000 to the stake. In 1492 Jews were given four months to convert or leave, and between 40,000 and 150,000 fled. In 2015 Spain offered citizenship to their descendants.",
+          "source": "s1"
+        },
+        {
+          "year": "1492 to the 1800s",
+          "title": "Conquest of the Americas",
+          "text": "Spanish conquerors destroyed the Aztec and Inca empires. Disease, war and forced labor killed most Indigenous people: one study finds that about 90 percent of the peoples of the Americas died within a century. The friar Bartolomé de las Casas recorded the cruelty in 1542.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ],
+          "event": "colonization-of-the-americas"
+        },
+        {
+          "year": "1609 to 1614",
+          "title": "The expulsion of the Moriscos",
+          "text": "Philip III ordered out the Moriscos, descendants of Spain's Muslims who had been made to convert. About 300,000 people were removed. Thousands died, and thousands of children were taken to be raised as Christians or sold as slaves.",
+          "source": "s4"
+        },
+        {
+          "year": "1790 to 1886",
+          "title": "Slavery in Cuba",
+          "text": "Under Spanish rule, more than 700,000 enslaved Africans were brought to Cuba in the 1800s, most of them after Spain had signed a treaty with Britain in 1817 to suppress the trade. Spain ended slavery there on October 7, 1886.",
+          "source": "s5",
+          "also": [
+            "s6",
+            "s7"
+          ]
+        },
+        {
+          "year": "1895 to 1898",
+          "title": "Reconcentration in Cuba",
+          "text": "To defeat Cuban rebels, Spain forced 300,000 or more rural people into fortified towns, where many died of hunger and disease. War with the United States in 1898 ended Spain's rule in Cuba, Puerto Rico, Guam and the Philippines.",
+          "source": "s8",
+          "event": "spanish-american-war"
+        },
+        {
+          "year": "1921 to 1927",
+          "title": "The Rif War",
+          "text": "Berber fighters in northern Morocco defeated Spain at Annual in July 1921. They killed 2,000 to 3,000 Spanish soldiers after they surrendered at Monte Arruit. The Spanish army made heavy use of poison gas. There is no reliable count of the civilians killed.",
+          "source": "s9"
+        },
+        {
+          "year": "1936 to 1939",
+          "title": "The Civil War",
+          "text": "A military revolt in July 1936 began a war that killed about 350,000 people. Behind the lines, historians count 130,199 people killed by Francisco Franco's side and 49,272 in the Republican zone. The dead include right-wingers massacred at Paracuellos, near Madrid.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ]
+        },
+        {
+          "year": "April 26, 1937",
+          "title": "The bombing of Guernica",
+          "text": "Planes of the German Condor Legion, fighting for Franco, bombed the Basque town of Guernica. Estimates of the dead run from 300 to 1,500. In November 2025 Germany's president called it a 'brutal crime' and bowed to the victims.",
+          "source": "s12"
+        },
+        {
+          "year": "1939 to 1975",
+          "title": "Franco's dictatorship",
+          "text": "About 20,000 Republicans were executed after the war, and half a million people had fled. Some 200,000 died of repression, hunger and disease between 1940 and 1942. Franco ruled until he died on November 20, 1975. Spain then became a parliamentary democracy.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ]
+        },
+        {
+          "year": "May 2018",
+          "title": "ETA disbands",
+          "text": "The Basque separatist group ETA killed at least 840 people in its campaign for independence, about 340 of them civilians. After a ceasefire it decided to disarm in 2017, and in May 2018 it announced that it had disbanded.",
+          "source": "s13"
+        },
+        {
+          "year": "1977",
+          "title": "The amnesty law",
+          "text": "Two years after Franco's death, parliament passed an amnesty that shielded his officials from trial. It became known as the pact of forgetting. In 2013 UN experts said no one had been convicted over the disappeared, and listed the law among the obstacles.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "1983 to 1987",
+          "title": "The dirty war against ETA",
+          "text": "Death squads called GAL killed at least 23 people, and at least a third had no known link to ETA. In 1998 the Supreme Court sentenced former interior minister José Barrionuevo and his deputy, Rafael Vera, to ten years over a GAL kidnapping.",
+          "source": "s16",
+          "also": [
+            "s17",
+            "s18"
+          ]
+        },
+        {
+          "year": "March 11, 2004",
+          "title": "The Madrid train bombings",
+          "text": "Bombs on commuter trains killed 191 people and wounded about 1,800. In 2007 a court convicted 21 of 28 defendants. The judge found no evidence that ETA was involved.",
+          "source": "s19"
+        },
+        {
+          "year": "June 24, 2022",
+          "title": "Deaths at the Melilla border",
+          "text": "At least 23 people died when African migrants tried to cross from Morocco into the Spanish city of Melilla. Amnesty International counted 37 dead and 77 missing, and accused both countries' forces of abuse. Spanish prosecutors found no crime by border agents.",
+          "source": "s20",
+          "also": [
+            "s21"
+          ]
+        },
+        {
+          "year": "2022 to today",
+          "title": "Digging up the past",
+          "text": "More than 100,000 victims of Franco's side are thought to lie in unmarked graves. The 2022 Democratic Memory law declared his regime's political sentences illegal and made the state responsible for finding the dead. By November 2025 the remains of 9,000 people had been recovered.",
+          "source": "s14",
+          "also": [
+            "s22",
+            "s11"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Expelled from Spain: July 31, 1492",
+          "publisher": "PBS, Exploring Hate",
+          "url": "https://www.pbs.org/wnet/exploring-hate/2022/07/26/expelled-from-spain-july-31-1492",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Earth system impacts of the European arrival and Great Dying in the Americas after 1492 (Koch, Brierley, Maslin and Lewis, Quaternary Science Reviews 207, 2019)",
+          "publisher": "White Rose Research Online (author manuscript)",
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/154711/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s3",
+          "tier": 1,
+          "title": "Bartolomé de las Casas, An Account, Much Abbreviated, of the Destruction of the Indies (written 1542, published 1552; trans. Andrew Hurley, ed. Franklin W. Knight, 2003), excerpt",
+          "publisher": "National Humanities Center",
+          "url": "https://nationalhumanitiescenter.org/pds/amerbegin/contact/text7/casas_destruction.pdf",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Spain's Ethnic Cleansing of the Muslim Moriscos",
+          "publisher": "History Today",
+          "url": "https://historytoday.com/archive/feature/spains-ethnic-cleansing-muslim-moriscos",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Routes into Eighteenth-Century Cuban Slavery",
+          "publisher": "Elena Schneider, University of California, Berkeley",
+          "url": "https://history.berkeley.edu/sites/default/files/schneider_routes_into_18c_cuban_slavery_published.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Ghosts of British slavery",
+          "publisher": "School of Advanced Study, University of London",
+          "url": "https://sas-space.sas.ac.uk/3096/2/Ghosts_of_British_slavery.doc",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Gradual Abolition and the Dynamics of Slave Emancipation in Cuba, 1868-86",
+          "publisher": "Hispanic American Historical Review",
+          "url": "https://dup.silverchair.com/hahr/article/63/3/449/148684/Gradual-Abolition-and-the-Dynamics-of-Slave",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Message to Congress Requesting a Declaration of War With Spain (April 11, 1898)",
+          "publisher": "The American Presidency Project, UC Santa Barbara",
+          "url": "https://www.presidency.ucsb.edu/documents/message-congress-requesting-declaration-war-with-spain",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "The Rif War: A forgotten war?",
+          "publisher": "International Review of the Red Cross",
+          "url": "https://international-review.icrc.org/sites/default/files/reviews-pdf/2023-06/the-rif-war-a-forgotten-war-923.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Paul Preston on the Spanish Holocaust (September 2011)",
+          "publisher": "The Volunteer, Abraham Lincoln Brigade Archives",
+          "url": "https://albavolunteer.org/2011/09/paul-preston-on-the-spanish-holocaust/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "The Death of Franco",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/milestones/death-franco-spanish-civil-war",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Germany's Steinmeier acknowledges 'brutal crime' of Guernica bombing (November 28, 2025)",
+          "publisher": "Yahoo News",
+          "url": "https://www.yahoo.com/news/articles/germanys-steinmeier-acknowledges-brutal-crime-164640925.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "ETA: Basque separatist group disbands after decades of conflict (May 3, 2018)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2018/5/3/eta-basque-separatist-group-disbands-after-decades-of-conflict",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Can a new law help Spain move on from its fascist past?",
+          "publisher": "National Geographic",
+          "url": "https://www.nationalgeographic.com/history/article/can-a-new-law-help-spain-move-on-from-its-fascist-past",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "UN experts urge Spain to do more to ensure justice for relatives of disappeared persons (September 2013)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2013/09/451832",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Spain: State terrorists sentenced (1998)",
+          "publisher": "Statewatch",
+          "url": "https://www.statewatch.org/statewatch-database/spain-state-terrorists-sentenced",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Ex-minister ordered to jail (September 10, 1998)",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/ex-minister-ordered-to-jail-1.191646",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Study of ETA and state action",
+          "publisher": "University of Girona",
+          "url": "https://dugi-doc.udg.edu/bitstream/10256/18553/1/AM-ETAStateAction.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "21 Convicted, 7 Acquitted in Madrid Train Bombings (October 31, 2007)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2007/10/31/15801453/21-convicted-7-acquitted-in-madrid-train-bombings",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Spain absolves border agents over Melilla asylum seeker deaths (December 23, 2022)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2022/12/23/spanish-forces-absolved-over-melilla-migrant-deaths",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s21",
+          "tier": 2,
+          "title": "Morocco/Spain: Inquiries 'smack of cover-up' six months after 37 deaths at Melilla border (December 2022)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2022/12/morocco-spain-stalled-and-inadequate-inquiries-smack-of-cover-up-six-months-after-37-deaths-at-melilla-border/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s22",
+          "tier": 1,
+          "title": "The Democratic Memory Act has made it possible to recover the remains of 9,000 people (November 18, 2025)",
+          "publisher": "Government of Spain, Ministry of Territorial Policy and Democratic Memory",
+          "url": "https://mptmd.gob.es/en/portal/prensa/noticias/2025/Noviembre/20251118_2",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
+    },
+    "Libya": {
+      "summary": "Italian concentration camps, four decades under Muammar Gaddafi, a revolution backed by NATO bombs, and a divided country where migrants are enslaved and the first Libyan suspect to reach trial at the International Criminal Court is due there in 2027.",
+      "turning_points": [
+        {
+          "year": "1911",
+          "title": "Italy invades",
+          "text": "Italy landed an army in 1911 and quickly took the towns of the coast. On November 1 an Italian pilot dropped bombs on a camp near Tripoli, the first aerial bombing in history. Armed resistance to Italian rule went on for two decades.",
+          "source": "s1",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "From 1930",
+          "title": "The concentration camps",
+          "text": "To crush the resistance in the east, Italy deported at least 100,000 herders and their families to desert camps. Estimates of the dead run from 60,000 to more than 100,000. The resistance leader Omar al-Mukhtar was executed at a camp in 1931, and its prisoners were made to watch.",
+          "source": "s3",
+          "also": [
+            "s2"
+          ]
+        },
+        {
+          "year": "1942 to 1967",
+          "title": "The end of Jewish Libya",
+          "text": "Under Italian rule almost 2,600 Jews were sent to the camp at Giado, where 562 died. In 1945 rioters murdered 120 Jews. More than 30,000 left for Israel, and in 1967 an Italian airlift took out 6,000 of the last 7,000.",
+          "source": "s4"
+        },
+        {
+          "year": "1951 to 1970",
+          "title": "Independence and Gaddafi's coup",
+          "text": "Libya became an independent kingdom in 1951. On September 1, 1969 army officers led by Muammar Gaddafi overthrew the king. He then expelled Italians and many Jews and seized their property.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ]
+        },
+        {
+          "year": "1977 to 1980",
+          "title": "Killing opponents",
+          "text": "Twenty-two army officers were executed in April 1977 for a failed revolt. In 1980 at least nine Libyan dissidents were killed abroad after refusing to come home.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ]
+        },
+        {
+          "year": "December 21, 1988",
+          "title": "The Lockerbie bombing",
+          "text": "A bomb destroyed Pan Am Flight 103 over Scotland and killed 270 people. A Libyan agent was convicted in 2001. In 2003 Libya accepted responsibility for the actions of its officials and agreed to pay about $2.7 billion. A second Libyan, who pleads not guilty, goes on trial in the United States in January 2027.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ]
+        },
+        {
+          "year": "June 28 and 29, 1996",
+          "title": "The Abu Salim prison massacre",
+          "text": "Guards on the roofs shot more than 1,200 prisoners at Abu Salim prison in Tripoli after a protest. The government kept it secret until 2001. As of 2012 the bodies had not been found.",
+          "source": "s9"
+        },
+        {
+          "year": "2008",
+          "title": "Italy apologizes",
+          "text": "Prime Minister Silvio Berlusconi expressed Italy's 'regret and apologies' for colonial rule and promised $5 billion over 20 years. Critics said the deal was really about oil and stopping migrants.",
+          "source": "s3"
+        },
+        {
+          "year": "February to October 2011",
+          "title": "The revolution and the NATO war",
+          "text": "Gaddafi used warplanes and tanks against an uprising. The UN Security Council allowed force to protect civilians, and NATO bombed his forces. Human Rights Watch found that eight NATO strikes killed 72 civilians. NATO said all its targets were military.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ],
+          "event": "libya-2011"
+        },
+        {
+          "year": "October 20, 2011",
+          "title": "Killings at Sirte",
+          "text": "Militias from Misrata captured Gaddafi alive and wounded, and he was dead soon after. Human Rights Watch found that they also executed at least 66 captured members of his convoy. Officials said he died in crossfire, and the promised investigation was not carried out.",
+          "source": "s12"
+        },
+        {
+          "year": "2014 to 2020",
+          "title": "A country split in two",
+          "text": "Rival governments have divided Libya since 2014. From April 2019 to June 2020 Khalifa Hiftar's forces attacked Tripoli, and both sides shelled indiscriminately. Mass graves were then found in the town of Tarhouna. A ceasefire was signed in October 2020, but elections have been postponed indefinitely.",
+          "source": "s13",
+          "also": [
+            "s14"
+          ]
+        },
+        {
+          "year": "2016 to today",
+          "title": "The enslavement of migrants",
+          "text": "In 2023 a UN mission found crimes against humanity, including the enslavement and sexual slavery of migrants. Many were held in centers under the control of the authorities. In 2025 Libyan forces returned more than 25,000 people caught at sea to Libya.",
+          "source": "s15",
+          "also": [
+            "s14"
+          ]
+        },
+        {
+          "year": "September 2023",
+          "title": "The Derna flood",
+          "text": "Two neglected dams above Derna broke in a storm. At least 5,923 people died and thousands are missing. In July 2024 a court sentenced 12 people to between 9 and 26 years in prison. Human Rights Watch says no one has answered for the orders that kept people in their homes.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "July 2026",
+          "title": "The first Libyan case goes to trial",
+          "text": "International Criminal Court judges sent Khaled El Hishri to trial on 17 counts of war crimes and crimes against humanity at Mitiga prison in Tripoli, including murder, rape and enslavement. He denies them. The trial is due to open on May 4, 2027.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "100 Years Ago, World's First Aerial Bomb Dropped Over Libya (March 21, 2011)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/sections/thetwo-way/2011/03/21/134735395/100-years-ago-the-first-aerial-bomb-fell-over-libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s2",
+          "tier": 3,
+          "title": "Senior thesis on the Italian camps in Cyrenaica (2021)",
+          "publisher": "Columbia University",
+          "url": "https://sites.asit.columbia.edu/wp-content/uploads/sites/29/2021/04/Mingo-Senior-Thesis-Final-Draft_REDUCED.pdf",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Assessing Italy's Grande Gesto to Libya (March 2009)",
+          "publisher": "Middle East Research and Information Project (MERIP)",
+          "url": "https://merip.org/2009/03/assessing-italys-grande-gesto-to-libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The Jews of Libya",
+          "publisher": "Yad Vashem",
+          "url": "https://yadvashem.org/articles/general/the-jews-of-libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Libya (1951-present)",
+          "publisher": "University of Central Arkansas, Dynamic Analysis of Dispute Management Project",
+          "url": "https://uca.edu/politicalscience/dadm-project/middle-eastnorth-africapersian-gulf-region/libya-1951-present",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s6",
+          "tier": 3,
+          "title": "Moammar Gadhafi Becomes Head of Libya",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/military-history-and-science/moammar-gadhafi-becomes-head-libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Libya accepts responsibility for Lockerbie (August 2003)",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/libya-accepts-responsibility-for-lockerbie-1.493530",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Judge sets new US trial in Lockerbie bombing case for January 2027 (October 5, 2026)",
+          "publisher": "The Star (Reuters)",
+          "url": "https://www.thestar.com.my/news/world/2026/10/05/judge-sets-new-us-trial-in-lockerbie-bombing-case-for-january-2027",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Libya: Abu Salim Prison Massacre Remembered (June 27, 2012)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2012/06/27/libya-abu-salim-prison-massacre-remembered",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s10",
+          "tier": 1,
+          "title": "Security Council authorizes 'all necessary measures' to protect civilians in Libya (17 March 2011)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/node/369382",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "NATO: Investigate civilian deaths in Libya (May 14, 2012)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2012/05/14/nato-investigate-civilian-deaths-libya",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Libya: New Proof of Mass Killings at Gaddafi Death Site (October 16, 2012)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2012/10/16/libya-new-proof-mass-killings-gaddafi-death-site",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "World Report 2021: Libya",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2021/country-chapters/libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "World Report 2026: Libya",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2026/country-chapters/libya",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "Libya: Crimes against humanity committed since 2016 (March 2023)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2023/03/1135052",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Libya: Slow Flood Recovery Failing Displaced Survivors (September 10, 2024)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/09/10/libya-slow-flood-recovery-failing-displaced-survivors",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Libya court convicts twelve for role in deadly floods (July 2024)",
+          "publisher": "JURIST",
+          "url": "https://www.jurist.org/news/2024/07/libya-court-convicts-twelve-for-role-in-deadly-floods-that-killed-thousands/",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "Libya: ICC Greenlights First Case to Move to Trial (July 16, 2026)",
+          "publisher": "Human Rights Watch (via ecoi.net)",
+          "url": "https://www.ecoi.net/en/document/2142785.html",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "ICC trial of Libya prison boss to start 4 May (September 2026)",
+          "publisher": "The New Arab",
+          "url": "https://www.newarab.com/news/icc-trial-angel-death-libya-prison-boss-start-4-may",
+          "checked": "2026-12-24",
+          "link_status": "opened and read; claims checked 2026-12-24"
+        }
+      ]
     }
   },
   "us_states": {
