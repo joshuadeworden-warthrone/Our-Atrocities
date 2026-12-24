@@ -55,6 +55,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sources.log 2>&1 &
           sleep 1
           node scripts/test_sources.mjs
+      - name: Exercise About Our Mission
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-10.log 2>&1 &
+          sleep 1
+          node scripts/test_about.mjs
       - name: Exercise the Evidence Vault record pages
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &

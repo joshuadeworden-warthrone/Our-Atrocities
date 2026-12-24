@@ -183,6 +183,11 @@ def write_sources(base):
     seo = seo_head(base, "Research Sources", "Where our proof comes from, and where to look for yourself: archives, courts, testimony and datasets, and every website our records cite.", "research.html", f"{base}assets/og/site.jpg", "website")
     return build_sources.write(site_header("", "research.html"), seo, ASSET_V)
 
+def write_about(base):
+    import build_about
+    seo = seo_head(base, "About Our Mission", "Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.", "about.html", f"{base}assets/og/site.jpg", "website")
+    return build_about.write(site_header("", "about.html"), seo, ASSET_V)
+
 def with_seo(page_html, base, title, path, desc, jsonld=None):
     head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
     out, n = re.subn(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: head, page_html, count=1, flags=re.S)
@@ -756,6 +761,7 @@ def main():
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
+    print(f"Wrote about.html: {write_about(base)} translated lines")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
