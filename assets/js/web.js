@@ -215,7 +215,7 @@
       var spoke = focusId && (l.a === focusId || l.b === focusId), quiet = l.means === 'related' || l.means === 'alleged' || l.level === 'archive';
       ctx.globalAlpha = l.spoke ? (l.empty ? .3 : .85) : own ? 1 : lane ? .08 : hover || hot || pair ? .13 : focusId ? (spoke ? .75 : .2) : a.d > 60 || b.d > 60 ? .16 : .72; // an entry linked to almost everything would hide every other pattern
       ctx.strokeStyle = l.means ? MEANS[l.means][3] : '#AB956B'; ctx.lineWidth = own && !l.spoke ? (quiet ? 1.8 : 2.4) : l.spoke ? 1.6 : quiet ? .8 : (l.level === 'statement' || l.level === 'checked') ? 1.2 : .7;
-      ctx.setLineDash(l.empty ? [3, 5] : l.review ? [8, 3, 1, 3] : l.proof === 'alleged' || l.level === 'archive' ? [1.5, 4] : l.proof === 'reported' ? [6, 4] : []);
+      ctx.setLineDash(l.empty ? [3, 5] : l.review ? [8, 3, 1, 3] : l.level === 'archive' ? [1.5, 8] : l.proof === 'alleged' ? [1.5, 4] : l.proof === 'reported' ? [6, 4] : []);
       ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.quadraticCurveTo(c[2], c[3], c[4], c[5]); ctx.stroke();
     });
     ctx.setLineDash([]);
@@ -457,7 +457,7 @@
   });
   /* ---------- sift: what a connection means, how strong its evidence is, and when. The first choice shows only that one. ---------- */
   function sift() {
-    var line = function (k) { return '<svg viewBox="0 0 34 6" aria-hidden="true"><path d="M1 3h32" stroke-dasharray="' + ({ reported: '6 4', alleged: '1.500 4', grouping: '1.500 4' }[k] || '') + '" stroke-width="' + (k === 'listed' ? 1 : 2) + '"/></svg>'; };
+    var line = function (k) { return '<svg viewBox="0 0 34 6" aria-hidden="true"><path d="M1 3h32" stroke-dasharray="' + ({ reported: '6 4', alleged: '1.500 4', grouping: '1.500 8' }[k] || '') + '" stroke-width="' + (k === 'listed' ? 1 : 2) + '"/></svg>'; };
     $('web-means').innerHTML = MEAN_ORDER.map(function (k) { return '<button type="button" data-means="' + k + '" aria-pressed="' + !!onMeans[k] + '" style="--m:' + MEANS[k][3] + '"><i class="is-' + k + '" aria-hidden="true"></i><b>' + MEANS[k][0] + '</b><span>' + MEANS[k][1] + '</span></button>'; }).join('');
     $('web-proof').innerHTML = Object.keys(PROOF).map(function (k) { return '<button type="button" data-prove="' + k + '" aria-pressed="' + !!onProof[k] + '" title="' + PROOF[k][1] + '">' + line(k) + PROOF[k][0] + '</button>'; }).join('');
     $('web-y1').value = years && years[0] > -9999 ? years[0] : ''; $('web-y2').value = years && years[1] < 9999 ? years[1] : ''; $('web-clear-sift').hidden = !sifted(); $('web-sift').classList.toggle('is-sifted', sifted());

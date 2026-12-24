@@ -207,3 +207,4 @@
  .web-stage .web-body{display:block;flex:none}.web-stage .web-body canvas{width:100%;height:min(56vh,430px)}
  .web-stage[data-mode=list]{height:auto}.web-stage[data-mode=list] .web-side{max-height:75vh;padding:14px 14px 20px}
 }
+.web-ev>.web-chip.is-stage{display:inline-block;margin:0 0 12px}
