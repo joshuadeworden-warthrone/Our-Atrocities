@@ -1,0 +1,42 @@
+{
+ "_about": "Picked by hand for progress.html (Acts of Humanity), which scripts/build_progress.py writes. Everything else on that page comes from data/good.json. Every quote must stand word for word in that act's record or its photo caption, or the build stops. changed: the first one leads. answered: harm and act are record ids; from, to and answer are years, and the build checks them against both records. limits: which disputed question of a record to show. crop: how a photo sits in its frame, [across, down, zoom].",
+ "changed": [
+  {"id": "berlin-airlift", "figure": "2.5 million", "text": "people in Berlin were cut off by a Soviet blockade. American and British planes flew in their food and fuel until it was lifted in May 1949.", "quote": "Two and a half million Berliners", "source_id": "s1"},
+  {"id": "coast-guard-katrina-rescues", "figure": "33,000+", "text": "people were rescued by the Coast Guard in the two weeks after Hurricane Katrina.", "quote": "rescued more than 33,000 people by September 13", "source_id": "s1"},
+  {"id": "pepfar", "figure": "26 million", "text": "lives saved, by the program’s own estimate, through HIV testing, treatment and prevention.", "quote": "an estimated 26 million lives", "source_id": "s1"},
+  {"id": "smallpox-eradication", "figure": "1980", "text": "The world was declared free of smallpox. It had killed about 3 in every 10 people who caught it.", "quote": "declared the world free of smallpox on May 8, 1980", "source_id": "s2"}
+ ],
+ "answered": [
+  {"harm": "holocaust", "from": 1941, "to": 1945, "act": "nuremberg-trials", "answer": 1945, "text": "Four nations put 22 major Nazi leaders on trial.", "quote": "tried 22 major Nazi leaders"},
+  {"harm": "rwanda-genocide-tutsi", "from": 1994, "to": 1994, "act": "ictr", "answer": 1994, "text": "The UN created a court. In 1998 it gave the first judgment for genocide by any international court.", "quote": "first-ever judgment by an international court for the crime of genocide"},
+  {"harm": "tuskegee-syphilis-study", "from": 1932, "to": 1972, "act": "tuskegee-settlement-and-apology", "answer": 1997, "text": "President Clinton apologized to the surviving men. A 1974 settlement had paid $10 million.", "quote": "On May 16, 1997, President Clinton formally apologized"},
+  {"harm": "stolen-generations", "from": 1910, "to": 1970, "act": "australia-national-apology-2008", "answer": 2008, "text": "Prime Minister Kevin Rudd said “we say sorry” in Parliament.", "quote": "we say sorry"},
+  {"harm": "japanese-american-incarceration", "from": 1942, "to": 1946, "act": "civil-liberties-act-1988", "answer": 1988, "text": "Congress apologized and paid $20,000 to each eligible survivor.", "quote": "paid $20,000 to each eligible survivor"},
+  {"harm": "dawes-act-allotment", "from": 1887, "to": 1934, "act": "indian-claims-commission-and-cobell", "answer": 2010, "text": "Congress approved a $3.4 billion settlement over Native trust accounts and land.", "quote": "Congress approved the $3.4 billion Cobell settlement on November 30, 2010"},
+  {"harm": "tulsa-race-massacre", "from": 1921, "to": 1921, "act": "tulsa-race-massacre-commission", "answer": 2001, "text": "A state commission published its final report on the massacre.", "quote": "its final report in February 2001"},
+  {"harm": "overthrow-of-hawaii", "from": 1893, "to": 1893, "act": "hawaii-apology-resolution", "answer": 1993, "name": "Overthrow of the Kingdom of Hawaiʻi", "text": "Congress apologized for the part U.S. officials and Marines played.", "quote": "On the 100th anniversary of the 1893 overthrow"}
+ ],
+ "people": [
+  {"id": "universal-declaration-of-human-rights", "name": "Eleanor Roosevelt", "text": "Led the committee that drafted the Universal Declaration of Human Rights.", "quote": "Eleanor Roosevelt chaired the drafting committee", "crop": [22, 12, 1.5]},
+  {"id": "thalidomide-kelsey", "name": "Frances Kelsey", "text": "Refused to approve thalidomide, so it was never sold in the United States.", "quote": "Frances Kelsey refused to approve thalidomide", "crop": [0, 12, 1.25]},
+  {"id": "executive-order-8802", "name": "A. Philip Randolph", "text": "Threatened a mass march on Washington. The president then banned job discrimination in defense work.", "quote": "A. Philip Randolph's threat to lead a mass march on Washington", "crop": [52, 45, 1.2]},
+  {"id": "loving-v-virginia", "name": "Mildred and Richard Loving", "text": "Were told to leave Virginia for being married. Their case ended bans on interracial marriage.", "quote": "on condition that they leave the state", "crop": [50, 25, 1]},
+  {"id": "polio-vaccine-1955", "name": "Jonas Salk", "text": "Created the polio vaccine that was licensed in 1955, when epidemics came every year.", "quote": "the Salk polio vaccine was licensed", "crop": [50, 10, 1]},
+  {"id": "south-africa-trc", "name": "Desmond Tutu", "text": "Chaired the commission that heard testimony about abuses under apartheid.", "quote": "Archbishop Desmond Tutu, who chaired the commission", "crop": [50, 15, 1]}
+ ],
+ "limits": [
+  {"id": "gi-bill", "question": "Did Black veterans get the same benefits?"},
+  {"id": "homestead-act", "question": "Who really benefited?"},
+  {"id": "voting-rights-act-1965", "question": "How much of the act still works?"},
+  {"id": "reconstruction-amendments", "question": "How quickly did the promises take effect?"}
+ ],
+ "crop": {
+  "tulsa-race-massacre-commission": [50, 45, 1.22], "hawaii-apology-resolution": [50, 38, 1.1], "argo-canadian-six": [50, 38, 1.1], "title-ix": [50, 20, 1.1], "new-york-times-v-united-states": [50, 70, 1.12],
+  "food-for-peace": [50, 38, 1.1], "executive-order-8802": [52, 22, 1.14], "brown-v-board-and-little-rock": [50, 40, 1.07], "universal-declaration-of-human-rights": [30, 30, 1.1], "tokyo-war-crimes-tribunal": [50, 50, 1.15],
+  "united-nations-charter": [50, 50, 1.1], "gi-bill": [50, 60, 1.04], "fair-labor-standards-act": [40, 40, 1.14], "social-security-act": [50, 55, 1.4], "national-labor-relations-act": [50, 18, 1.12], "fdic-deposit-insurance": [50, 50, 1.12],
+  "indian-citizenship-act": [50, 60, 1.06], "nineteenth-amendment": [50, 60, 1.14], "voting-rights-act-1965": [50, 48, 1.12], "freedmens-bureau": [50, 45, 1.14], "morrill-land-grant-act": [6, 30, 1.95], "homestead-act": [50, 50, 1.16],
+  "yellowstone-national-park": [50, 47, 1.75], "northwest-ordinance": [50, 50, 1.12], "bill-of-rights": [50, 20, 1.1], "slave-trade-ban-1807": [50, 30, 1.12], "reconstruction-amendments": [45, 20, 1.12], "seventeenth-amendment": [40, 25, 1.14],
+  "pure-food-and-drug-act": [50, 40, 1.06], "pendleton-act": [40, 40, 1.12], "montreal-protocol": [50, 45, 1.45], "liberation-of-nazi-camps": [50, 50, 1.05], "apollo-11": [50, 20, 1.12], "radiation-exposure-compensation-act": [50, 70, 1.03], "clean-water-act": [50, 60, 1.05],
+  "lead-gasoline-phaseout": [50, 40, 1], "emmett-till-cold-case-act": [50, 22, 1], "polio-vaccine-1955": [50, 12, 1], "south-africa-trc": [50, 32, 1], "loving-v-virginia": [50, 22, 1], "nunn-lugar-threat-reduction": [50, 15, 1], "thalidomide-kelsey": [50, 14, 1], "senate-torture-report-2014": [50, 15, 1], "head-start": [50, 50, 1.03]
+ }
+}

@@ -215,7 +215,7 @@ def build(header, seo, version):
 <section class="now-next" aria-labelledby="next-h"><h2 id="next-h" data-es="Qué viene después">What comes next</h2><ol>{"".join(ahead)}</ol></section>
 <section class="now-court" aria-labelledby="court-h"><header><h2 id="court-h" data-es="En los tribunales">In court</h2><p data-es="Una orden de arresto o un juicio es una acusación, no una condena.">A warrant or a trial is an accusation, not a finding of guilt.</p></header><div class="now-docket">{"".join(columns)}</div></section>
 <section class="now-records" id="records" aria-labelledby="records-h"><h2 id="records-h" data-es="Todos los registros en desarrollo">Every developing record</h2>
-<form class="now-refine" role="search" aria-label="Refine the records"><div class="now-tabs" role="group" aria-label="Status">{tabs}</div>
+<form class="now-refine" role="search" aria-label="Refine the records"><div class="now-tabs" data-key="status" role="group" aria-label="Status">{tabs}</div>
 <input type="search" id="now-q" name="q" autocomplete="off" aria-label="Search these records" placeholder="Search a place, person or court" data-es-placeholder="Busque un lugar, una persona o un tribunal">
 <div class="now-picks">{pick("region", "Region", "Región", "Everywhere", "Todo el mundo", [(r, r, s) for r, (s, _) in REGIONS.items() if any(ev["region"] == r for ev in records)])}
 {pick("kind", "Kind", "Tipo", "Every kind", "Todos", used(KINDS, lambda ev: ev["type"]["primary"]))}

@@ -1839,6 +1839,13 @@
     ],
     "nineteenth-amendment": [
       {
+        "src": "assets/photos/08208v-20f801.webp",
+        "alt": "Women holding banners in front of a brick building",
+        "caption": "Suffragists with their White House picket banners, 1917.",
+        "credit": "Harris & Ewing, Library of Congress, no known restrictions",
+        "link": "https://www.loc.gov/item/2016867550/"
+      },
+      {
         "src": "assets/photos/the-19th-amendment-7a8b51.webp",
         "alt": "Original joint resolution proposing the Nineteenth Amendment",
         "caption": "Congressional resolution proposing the Nineteenth Amendment.",
@@ -1848,6 +1855,13 @@
     ],
     "civil-rights-act-1964": [
       {
+        "src": "assets/photos/lyndon-johnson-signing-civil-rights-act-july-2-1-b72c2a.webp",
+        "alt": "President Johnson signing at a desk with Martin Luther King Jr. standing behind him",
+        "caption": "President Lyndon B. Johnson signs the Civil Rights Act on July 2, 1964. Martin Luther King Jr. stands behind him.",
+        "credit": "Cecil Stoughton, White House Press Office via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Lyndon_Johnson_signing_Civil_Rights_Act,_July_2,_1964.jpg"
+      },
+      {
         "src": "https://www.archives.gov/files/milestone-documents/images/doc-097-big.jpg",
         "alt": "Digitized page of the Civil Rights Act",
         "caption": "Civil Rights Act of 1964, enrolled act.",
@@ -1856,6 +1870,13 @@
       }
     ],
     "voting-rights-act-1965": [
+      {
+        "src": "assets/photos/08102v-c5f803.webp",
+        "alt": "Marchers carrying American flags along a road",
+        "caption": "Marchers on the way from Selma to Montgomery, Alabama, 1965.",
+        "credit": "Peter Pettus, Library of Congress, no known restrictions",
+        "link": "https://www.loc.gov/item/2003675345/"
+      },
       {
         "src": "assets/photos/voting-rights-act-first-page-hi-res-e06b6c.webp",
         "alt": "Digitized page of the Voting Rights Act",
@@ -3423,6 +3444,13 @@
     ],
     "nuremberg-trials": [
       {
+        "src": "assets/photos/defendants-in-the-dock-at-nuremberg-trials-ed23e3.webp",
+        "alt": "Two rows of defendants in a courtroom with guards standing behind them",
+        "caption": "The defendants in the dock at Nuremberg, November 1945.",
+        "credit": "Raymond D'Addario via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Defendants_in_the_dock_at_nuremberg_trials.jpg"
+      },
+      {
         "src": "assets/photos/72872v-f4dba8.webp",
         "alt": "Drawing of the Nuremberg courtroom",
         "caption": "The Nuremberg trial, drawn by Diana Denny, 1946.",
@@ -3440,6 +3468,13 @@
       }
     ],
     "smallpox-eradication": [
+      {
+        "src": "assets/photos/directors-of-global-smallpox-eradication-program-8116cb.webp",
+        "alt": "Three men reading a magazine announcing that smallpox is gone",
+        "caption": "Three former directors of the global smallpox eradication program read that the disease is gone, 1980.",
+        "credit": "CDC via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Directors_of_Global_Smallpox_Eradication_Program.jpg"
+      },
       {
         "src": "assets/photos/3f05173v-1fe7f7.webp",
         "alt": "Poster urging smallpox vaccination for children",
@@ -3602,6 +3637,13 @@
       }
     ],
     "americans-with-disabilities-act": [
+      {
+        "src": "assets/photos/bush-signs-in-ada-of-1990-8f9959.webp",
+        "alt": "President Bush signing at an outdoor table between two men in wheelchairs",
+        "caption": "President George H. W. Bush signs the Americans with Disabilities Act, July 26, 1990. Evan Kemp and Justin Dart sit beside him.",
+        "credit": "Joyce Boghosian, White House via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Bush_signs_in_ADA_of_1990.jpg"
+      },
       {
         "src": "assets/photos/americans-with-disabilities-act-of-1990-page-1-7f70b9.webp",
         "alt": "First page of the signed law",
@@ -3891,6 +3933,13 @@
     ],
     "berlin-airlift": [
       {
+        "src": "assets/photos/germans-airlift-1948-10f788.webp",
+        "alt": "People standing on rubble watching a plane come in to land",
+        "caption": "Berliners watch an airlift plane land at Tempelhof, 1948.",
+        "credit": "U.S. Air Force via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Germans-airlift-1948.jpg"
+      },
+      {
         "src": "assets/photos/luftbrucke-ffm2-e1fc5b.webp",
         "alt": "Old transport plane on display beside a monument",
         "caption": "A Douglas C-47 at the Berlin Airlift memorial in Frankfurt.",
@@ -3950,6 +3999,150 @@
         "caption": "Inside the burned church in Taybeh, east of Ramallah, photographed on December 1, 2026, after an arson attack the UN attributed to settlers.",
         "credit": "Photo by Oded Yedaya (עודד ידעיה) via Wikimedia Commons, CC BY 4.0",
         "link": "https://commons.wikimedia.org/wiki/File:The_burnt_church_in_Taybeh._November_30,_2026_5.jpg"
+      }
+    ],
+    "fair-housing-act-1968": [
+      {
+        "src": "assets/photos/lbjsigningbill-61c557.webp",
+        "alt": "President Johnson signing a bill in a crowded room",
+        "caption": "President Lyndon B. Johnson signs the Civil Rights Act of 1968, which includes the Fair Housing Act.",
+        "credit": "Warren K. Leffler via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Lbjsigningbill.jpg"
+      }
+    ],
+    "gi-bill": [
+      {
+        "src": "assets/photos/gi-bill-signing-c76f7f.webp",
+        "alt": "President Roosevelt signing a bill at his desk with men and one woman standing around him",
+        "caption": "President Franklin D. Roosevelt signs the G.I. Bill in the Oval Office, June 22, 1944.",
+        "credit": "Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:GI_Bill_signing.jpg"
+      }
+    ],
+    "medicare-and-medicaid": [
+      {
+        "src": "assets/photos/lyndon-johnson-signing-medicare-bill-with-harry-241938.webp",
+        "alt": "President Johnson signing at a table with Harry Truman seated beside him",
+        "caption": "President Lyndon B. Johnson signs the Medicare bill at the Truman Library, July 30, 1965. Former president Harry Truman sits beside him.",
+        "credit": "White House Press Office via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Lyndon_Johnson_signing_Medicare_bill,_with_Harry_Truman,_July_30,_1965.jpg"
+      }
+    ],
+    "peace-corps": [
+      {
+        "src": "assets/photos/kennedy-peace-corps-group-1961-b003a-a048ec.webp",
+        "alt": "President Kennedy with a group of young volunteers in the White House Rose Garden",
+        "caption": "President Kennedy meets the first Peace Corps volunteers bound for Ghana and Tanganyika, now Tanzania, August 28, 1961.",
+        "credit": "U.S. government photographer via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Kennedy_Peace_Corps_group_1961_B003a.jpg"
+      }
+    ],
+    "pepfar": [
+      {
+        "src": "assets/photos/secretary-john-kerry-visits-pepfar-supported-hiv-80f12c.webp",
+        "alt": "A pharmacist showing shelves of medicine to John Kerry",
+        "caption": "A pharmacist shows Secretary of State John Kerry the supplies at a PEPFAR-supported HIV clinic in Addis Ababa, Ethiopia, May 1, 2014.",
+        "credit": "U.S. Department of State via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Secretary_John_Kerry_Visits_PEPFAR-Supported_HIV_Clinic_in_Ethiopia.jpg"
+      }
+    ],
+    "civil-liberties-act-1988": [
+      {
+        "src": "assets/photos/ronald-reagan-signing-japanese-reparations-bill-497e13.webp",
+        "alt": "President Reagan signing a bill with members of Congress around him",
+        "caption": "President Ronald Reagan signs the Civil Liberties Act of 1988, August 10, 1988.",
+        "credit": "Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Ronald_Reagan_signing_Japanese_reparations_bill.jpg"
+      }
+    ],
+    "radiation-exposure-compensation-act": [
+      {
+        "src": "assets/photos/exercise-desert-rock-i-buster-jangle-dog-002-3d5ddd.webp",
+        "alt": "Soldiers sitting on the ground watching a mushroom cloud",
+        "caption": "U.S. troops watch a nuclear test about six miles away at the Nevada Test Site, November 1, 1951. The law pays people made ill by tests like this one.",
+        "credit": "U.S. federal government via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Exercise_Desert_Rock_I_(Buster-Jangle_Dog)_002.jpg"
+      }
+    ],
+    "limited-test-ban-treaty": [
+      {
+        "src": "assets/photos/president-kennedy-signs-nuclear-test-ban-treaty-7adfbf.webp",
+        "alt": "President Kennedy signing at a desk with men standing around him",
+        "caption": "President Kennedy signs the Limited Nuclear Test Ban Treaty, October 7, 1963.",
+        "credit": "Robert Knudsen, White House via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:President_Kennedy_signs_Nuclear_Test_Ban_Treaty,_07_October_1963.jpg"
+      }
+    ],
+    "head-start": [
+      {
+        "src": "assets/photos/teacher-helping-girl-put-batter-in-a-cake-pan-as-5c4c07.webp",
+        "alt": "A teacher helping a girl pour batter while other children watch",
+        "caption": "A teacher and children bake during a Head Start program, April 30, 1979.",
+        "credit": "Thomas J. O'Halloran, Library of Congress, no known restrictions",
+        "link": "https://commons.wikimedia.org/wiki/File:(Teacher_helping_girl_put_batter_in_a_cake_pan_as_other_childen_look_on_during_a_Head_Start_program)_(LOC).jpg"
+      }
+    ],
+    "loving-v-virginia": [
+      {
+        "src": "assets/photos/mildred-and-richard-loving-1967-by-upi-8c1231.webp",
+        "alt": "Portrait of Richard and Mildred Loving",
+        "caption": "Richard and Mildred Loving in a press photo dated June 12, 1967, the day the Supreme Court ruled for them.",
+        "credit": "United Press International via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Mildred_and_Richard_Loving_1967_by_UPI.jpg"
+      }
+    ],
+    "aq-khan-network-disrupted": [
+      {
+        "src": "assets/photos/president-george-w-bush-8003096992-bc5a56.webp",
+        "alt": "President Bush speaking at a podium",
+        "caption": "President George W. Bush at Oak Ridge in July 2004, on a visit to see nuclear equipment sent there from Libya.",
+        "credit": "U.S. Department of Energy via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:President_George_W._Bush_(8003096992).jpg"
+      }
+    ],
+    "mississippi-burning-investigation": [
+      {
+        "src": "assets/photos/fbi-poster-of-missing-civil-rights-workers-38a55b.webp",
+        "alt": "FBI poster with the photographs of Goodman, Chaney and Schwerner",
+        "caption": "The FBI's 1964 poster for the missing civil rights workers Andrew Goodman, James Chaney and Michael Schwerner.",
+        "credit": "Federal Bureau of Investigation via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:FBI_Poster_of_Missing_Civil_Rights_Workers.jpg"
+      }
+    ],
+    "coast-guard-katrina-rescues": [
+      {
+        "src": "assets/photos/new-orleans-survivor-flyover-b089ea.webp",
+        "alt": "A Coast Guard crew member looking out of a helicopter over flooded houses",
+        "caption": "Coast Guard Petty Officer Shawn Beaty looks for survivors from a helicopter over New Orleans, August 30, 2005.",
+        "credit": "Petty Officer 2nd Class NyxoLyno Cangemi, U.S. Coast Guard via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:New_Orleans_Survivor_Flyover.jpg"
+      }
+    ],
+    "brazil-truth-commission": [
+      {
+        "src": "assets/photos/presidencia-do-senado-15807516639-192f17.webp",
+        "alt": "A man showing a thick report to another man while a woman looks on",
+        "caption": "Commission coordinator Pedro Dallari hands the final report to Senate president Renan Calheiros, December 10, 2014.",
+        "credit": "Senado Federal via Wikimedia Commons, CC BY 2.0",
+        "link": "https://commons.wikimedia.org/wiki/File:Presid%C3%AAncia_do_Senado_(15807516639).jpg"
+      }
+    ],
+    "media-pennsylvania-fbi-burglary": [
+      {
+        "src": "assets/photos/one-vets-sq-media-delco-pa-35c866.webp",
+        "alt": "A corner apartment building on a town street",
+        "caption": "The building in Media, Pennsylvania, that held the FBI office in 1971. It is now the County Court Apartments.",
+        "credit": "Smallbones via Wikimedia Commons, CC0",
+        "link": "https://commons.wikimedia.org/wiki/File:One_Vets_Sq_Media_Delco_PA.JPG"
+      }
+    ],
+    "lead-gasoline-phaseout": [
+      {
+        "src": "assets/photos/ethylcorporationsign-77062f.webp",
+        "alt": "Ethyl sign on an antique gasoline pump",
+        "caption": "A sign on an antique gasoline pump advertises Ethyl, the brand name of a lead additive.",
+        "credit": "Plazak via Wikimedia Commons, CC BY-SA 3.0",
+        "link": "https://commons.wikimedia.org/wiki/File:EthylCorporationSign.jpg"
       }
     ]
   }
