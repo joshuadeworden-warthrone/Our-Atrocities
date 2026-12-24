@@ -6,6 +6,7 @@
   var TYPES = [
     ['genocide', 'Genocide', '#d7263d'],
     ['massacre', 'Massacre', '#f46036'],
+    ['war', 'War or military campaign', '#a9886b'],
     ['war-crime', 'War crime', '#e0a458'],
     ['torture-detention', 'Torture and detention abuse', '#c45bd6'],
     ['forced-removal', 'Forced removal and internment', '#4f9dde'],
@@ -15,6 +16,10 @@
     ['covert-intervention', 'Covert intervention', '#8a8fa3'],
     ['protest-resistance', 'Protest and resistance', '#f2e94e'],
     ['covert-program', 'Covert program', '#5fd3c6'],
+    ['concealment', 'Cover-up or deception', '#6f8fd6'],
+    ['industrial-disaster', 'Industrial or health disaster', '#d9d08a'],
+    ['criminal-case', 'Criminal case', '#d08c8c'],
+    ['claim', 'Claim or allegation under examination', '#b8bcc8'],
     ['human-experimentation', 'Human experimentation', '#e86fa5'],
     ['conquest-occupation', 'Conquest and occupation', '#b07cf0'],
     ['rights-law', 'Rights and laws', '#6fd08c'],
@@ -110,6 +115,7 @@
 
   // ctx: events, people, media and learning (read live, so they may load later), page (true on a record page: links instead of
   // buttons that open the panel), color(e) and glyph(e) for markers, answered() after a quiz answer, base (site address outside a browser).
+  var CLASS_NOTE = '<p>Subject type says what the record is about, and never implies blame. Documented misconduct names specific acts, each with the record’s own words. Legal status lists only what a named court or official body decided; no entry does not mean that nobody was responsible. Evidence strength describes the support for the record. Editorial status describes the archive’s own review process.</p>';
   function create(ctx) {
     var PAGE = !!ctx.page, color = ctx.color || typeColor;
     var glyph = ctx.glyph || function (e) { return window.OAAtlas ? window.OAAtlas.markerGlyph(e) : '◆'; };
@@ -224,9 +230,9 @@
     function saveStudy() { try { localStorage.setItem('oa-learning', JSON.stringify(study)); } catch (e) {} }
     // Title, date, place, responsible party and tags: shown on the story and above a content note.
     function storyHead(e) {
-      var good = isGood(e);
+      var good = isGood(e), C = root.OAClasses;
       var h = '<button type="button" class="icon close" aria-label="Close">&times;</button>';
-      h += '<h2><span class="eyebrow">' + esc((typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
+      h += '<h2><span class="eyebrow">' + esc((!good && C && C.subject(e)) || (typeInfo[e.type.primary] || {}).label || '') + ' · ' + esc(e.date.display) + '</span>' + esc(e.title) + '</h2>';
       var par = e.parent && ctx.events.find(function (x) { return x.id === e.parent; });
       if (par) h += '<p class="part-of">Part of <button type="button" class="link" data-go="' + esc(par.id) + '">' + esc(par.title) + '</button></p>';
       h += '<p class="meta">' + esc(e.date.display) + ' · ' + esc(e.location.name) + '</p>';
@@ -241,9 +247,10 @@
         return '<span class="tag" style="border-color:' + ti.color + '">' + esc(ti.label) + '</span>';
       }).join('') + '</div>';
       h += '<div class="oa-evidence-grid"><div><small>Evidence</small><b>' + esc(evidenceLabel[e.evidence_strength] || 'Not assessed') + '</b></div>' +
-        '<div><small>Editorial review</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
-        '<div><small>Legal record</small><b>' + ((e.court || []).length ? 'See court record below' : 'Not separately classified') + '</b></div></div>' +
-        '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary><p>Evidence strength describes the support for the claim. Editorial status describes the archive’s own review process. Legal record indicates whether separate court material is present; it does not determine guilt or innocence.</p><a href="methodology.html">Read our methodology ↗</a></details>';
+        '<div><small>Editorial status</small><b>' + (e.status === 'published' ? 'Published' : 'Under review') + '</b></div>' +
+        (C && C.subject(e) ? '<div><small>Subject type</small><b>' + esc(C.subject(e)) + '</b></div>' : '') +
+        (C && C.detailed(e) ? '<div><small>Legal status</small><b>' + esc(C.legalList(e).join('; ')) + '</b></div>' : '') + '</div>' +
+        '<details class="oa-evidence-explainer"><summary>Understand these classifications</summary>' + CLASS_NOTE + '<a href="methodology.html">Read our methodology ↗</a></details>';
       var sources=e.sources||[],primary=sources.filter(function(x){return x.tier===1;}).length,archived=sources.filter(function(x){return !!x.archived_url;}).length;
       h += '<div class="oa-provenance"><div><strong>'+sources.length+'</strong><span>Source citations</span></div><div><strong>'+primary+'</strong><span>Primary records</span></div><div><strong>'+archived+'</strong><span>Archived links</span></div></div><p class="oa-provenance-note">'+(e.last_checked?'Recorded review date: '+esc(e.last_checked)+'. ':'No recorded review date. ')+'Source counts are not a measure of certainty.</p>';
 
@@ -297,6 +304,7 @@
           }).join('') + '</ul>';
         });
       }
+      if (root.OAClasses) h += root.OAClasses.html(e, esc);
       // Claims archive records (docs/evidence-standard.md section 9): fixed research headings, in order.
       var recList = function (arr, k) {
         return '<ul>' + arr.map(function (x) {
@@ -432,7 +440,7 @@
       facts.push(['Sources', !primary ? String(total) : primary < total ? total + ' (' + primary + ' primary)' : total === 1 ? '1 primary record' : total + ', all primary']);
       if (e.status !== 'published' && facts.length < 3) facts.push(['Status', 'Under review']);
       return { id: e.id, url: siteBase() + 'events/' + e.id + '.html', title: e.title, when: e.date.display,
-        kicker: (theory ? 'Checked against the record' : (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
+        kicker: (theory ? 'Checked against the record' : (!isGood(e) && root.OAClasses && root.OAClasses.subject(e)) || (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
         verdict: verdict, verdictColor: e.evidence_strength === 'disproven' ? '#ff8d85' : '#e6c384',
         meta: [e.date.display, e.location.name].filter(Boolean).join(' · '), color: theory ? '#b8bcc8' : (typeInfo[e.type.primary] || {}).color || '#e0a458',
         text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),
@@ -440,5 +448,5 @@
     }
     return { study: study, usRole: usRole, typeColor: typeColor, sourceRef: sourceRef, cited: cited, usRoleHtml: usRoleHtml, linkList: linkList, nowHtml: nowHtml, figureHtml: figureHtml, personCard: personCard, peopleFor: peopleFor, quizHtml: quizHtml, reflectHtml: reflectHtml, learningHtml: learningHtml, bindLearning: bindLearning, saveStudy: saveStudy, storyHead: storyHead, teaser: teaser, siteBase: siteBase, reportUrl: reportUrl, share: share, killedShort: killedShort, eventCardData: eventCardData, storyParts: storyParts, storyHtml: storyHtml };
   }
-  root.OAStory = { create: create, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
+  root.OAStory = { create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
 })(typeof window !== 'undefined' ? window : globalThis);
