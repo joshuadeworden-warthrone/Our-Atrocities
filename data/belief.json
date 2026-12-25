@@ -551,29 +551,19 @@
  },
  "next": [
   [
-   "The Origins of Religion",
-   "Los orígenes de la religión",
-   "When ritual first appears in the ground, and why people may have come to believe. Whether gods exist is a separate question that archaeology cannot settle."
+   "Fill the thirteen areas",
+   "Completar las trece áreas",
+   "More profiles and the thematic collections, beginning with “Those who said no.”"
   ],
   [
-   "Sacrifice: When Humanity Offered Life to the Divine",
-   "Sacrificio: cuando la humanidad ofreció la vida a lo divino",
-   "The Mexica, the Inca, Carthage, Mesopotamia, Egypt, the Shang and the Norse, with the disputes left in."
-  ],
-  [
-   "Paganism, Witchcraft and the Occult",
-   "Paganismo, brujería y ocultismo",
-   "Four collections, from ancient religion to people accused of witchcraft today. Claims that can be tested go to the Claims Observatory."
-  ],
-  [
-   "Historical Impact Assessments",
-   "Evaluaciones del impacto histórico",
-   "Ten areas, from human rights to science. One institution, place and period at a time, and never a score for a whole religion."
-  ],
-  [
-   "Belief on the Atlas",
-   "Las creencias en el Atlas",
+   "Belief on the Atlas and the Historical Web",
+   "Las creencias en el Atlas y la Red Histórica",
    "Religions by period, sacred sites, persecution and reform, with uncertain places marked as uncertain."
+  ],
+  [
+   "The Sanctuary",
+   "El Santuario",
+   "Rooms for reflection, and a Remembrance Hall tied to the stories in Human Cost."
   ]
  ],
  "look": [
@@ -689,7 +679,8 @@
        ],
        "role": "both",
        "why": "The law served conversion and conquest at once.",
-       "against": "Alcuin of York, a churchman who advised Charlemagne, objected. Faith, he wrote, “is a thing of free will, not of constraint.” [s14]"
+       "against": "Alcuin of York, a churchman who advised Charlemagne, objected. Faith, he wrote, “is a thing of free will, not of constraint.” [s14]",
+       "year": 785
       },
       {
        "when": "1096 to 1229",
@@ -704,7 +695,8 @@
         "rhineland-and-black-death-pogroms",
         "crusader-massacres-jerusalem-acre",
         "albigensian-crusade-beziers"
-       ]
+       ],
+       "year": 1096
       },
       {
        "when": "1480 to 1834",
@@ -713,7 +705,8 @@
         "Church courts backed by the Spanish crown tried people suspected of secretly keeping another faith or holding forbidden beliefs. Old claims of more than 30,000 executions do not hold up. Modern historians' estimates run from about 3,000 to about 10,000, and the early records are incomplete. [s17]"
        ],
        "role": "motive",
-       "why": "Belief itself was the offense."
+       "why": "Belief itself was the offense.",
+       "year": 1480
       },
       {
        "when": "1492 to 1614",
@@ -724,7 +717,8 @@
        ],
        "role": "both",
        "why": "Rulers wanted a kingdom of one faith, and made belief the test of loyalty.",
-       "against": "Hernando de Talavera, archbishop of Granada, mostly kept the promise and tried to persuade people instead, until a harsher policy replaced his. A century later some leading churchmen opposed the expulsion. [s49]"
+       "against": "Hernando de Talavera, archbishop of Granada, mostly kept the promise and tried to persuade people instead, until a harsher policy replaced his. A century later some leading churchmen opposed the expulsion. [s49]",
+       "year": 1492
       },
       {
        "when": "From 1452",
@@ -739,7 +733,8 @@
         "columbus-hispaniola",
         "conquest-of-mexico",
         "spanish-conquest-of-the-inca"
-       ]
+       ],
+       "year": 1452
       },
       {
        "when": "1400s to 1700s",
@@ -752,7 +747,8 @@
        "against": "Charlemagne's law for Saxony, centuries earlier, had set the death penalty for anyone who, believing in witches, burned a person as one. [s13]",
        "records": [
         "salem-witch-trials"
-       ]
+       ],
+       "year": 1450
       },
       {
        "when": "1500s to 1800s",
@@ -776,7 +772,8 @@
        "records": [
         "slavery-united-states",
         "baptist-war-jamaica"
-       ]
+       ],
+       "year": 1550
       },
       {
        "when": "1553 to 1685",
@@ -803,7 +800,8 @@
        "records": [
         "st-bartholomews-day-massacre",
         "thirty-years-war"
-       ]
+       ],
+       "year": 1572
       },
       {
        "when": "1560 to 1812",
@@ -814,7 +812,8 @@
        ],
        "role": "both",
        "why": "The court policed belief, and it did so inside a colony that Portugal wanted to control.",
-       "against": "In 1555 a Jesuit, Baltasar Dias, asked that local converts be left out of the court's reach. His reason was practical: otherwise “no one would convert to Christianity.” [s57]"
+       "against": "In 1555 a Jesuit, Baltasar Dias, asked that local converts be left out of the court's reach. His reason was practical: otherwise “no one would convert to Christianity.” [s57]",
+       "year": 1560
       },
       {
        "when": "1562",
@@ -824,7 +823,8 @@
        ],
        "role": "motive",
        "why": "The friars wanted to end the old worship among people already baptized.",
-       "against": "Francisco de Toral, the first bishop of Yucatán, stopped the campaign, overturned the sentences and reported Landa to the king. Landa was never punished, and he became the next bishop. [s56]"
+       "against": "Francisco de Toral, the first bishop of Yucatán, stopped the campaign, overturned the sentences and reported Landa to the king. Landa was never punished, and he became the next bishop. [s56]",
+       "year": 1562
       },
       {
        "when": "1666 to 1691",
@@ -834,7 +834,8 @@
         "Whole groups shut themselves in churches and burned to death rather than submit. A figure of 20,000 dead by 1690 is often repeated, but the source we read does not say how it was reached. [s59]"
        ],
        "role": "both",
-       "why": "Church and state together enforced one way to worship."
+       "why": "Church and state together enforced one way to worship.",
+       "year": 1666
       },
       {
        "when": "1880s to 1990s",
@@ -848,7 +849,8 @@
         "canada-residential-schools",
         "federal-indian-boarding-schools"
        ],
-       "own_record": true
+       "own_record": true,
+       "year": 1885
       },
       {
        "when": "1933 to 1945",
@@ -862,7 +864,8 @@
        "records": [
         "holocaust",
         "white-rose"
-       ]
+       ],
+       "year": 1933
       },
       {
        "when": "1950 to today",
@@ -875,7 +878,8 @@
        "why": "No teaching called for this. Religious authority gave abusers access and helped to protect them.",
        "records": [
         "magdalene-laundries"
-       ]
+       ],
+       "year": 1950
       },
       {
        "when": "1976 to 1983",
@@ -889,7 +893,8 @@
        "records": [
         "argentina-dirty-war",
         "el-salvador-civil-war"
-       ]
+       ],
+       "year": 1976
       }
      ]
     },
@@ -1485,7 +1490,289 @@
      "checked": "2026-12-17"
     }
    ],
-   "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo"
+   "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo",
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "Jesus of Nazareth, a Jew in Roman Judea. Followers such as Paul carried the movement beyond it. [s1] [s2]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Catholic, Protestant, Eastern Orthodox, and the Oriental Orthodox churches of Egypt, Ethiopia, Syria and Armenia. [s11] [s41]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Jewish scriptures and a New Testament of 27 books. [s8]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The fight against slavery and the American civil rights movement both had Christian leaders. [s22] [s32]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "2.3 billion, 28.8 percent of the world. [s37]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 30,
+     "when": "About 30",
+     "title": "Jesus is executed",
+     "text": "The Roman governor Pontius Pilate had him put to death. A Roman historian wrote it down about 116. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 70,
+     "when": "About 70",
+     "title": "The Gospel of Mark",
+     "text": "Scholars think that it is the first of the four gospels. Its author's name was added later. [s2]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 232,
+     "when": "About 232",
+     "title": "A house church at Dura-Europos",
+     "text": "One of the few early Christian buildings to survive, in today's Syria. [s3]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": 313,
+     "when": "313",
+     "title": "Freedom to worship",
+     "text": "The emperors gave “the Christians and others” the right to follow the religion each preferred. [s4]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 330,
+     "when": "300s",
+     "title": "Aksum becomes Christian",
+     "text": "King Ezana put the cross on his coins, the first ruler anywhere to do so. [s12]",
+     "kind": "spread",
+     "evidence": "archaeology",
+     "part": "expansion"
+    },
+    {
+     "year": 372,
+     "when": "About 372",
+     "title": "Basil's house for the sick and poor",
+     "text": "A bishop built a hostel and care for the sick outside his city, in today's Turkey. [s29]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 451,
+     "when": "451",
+     "title": "The Council of Chalcedon",
+     "text": "Churches in Egypt, Syria and Armenia rejected its teaching about Christ and went their own way. [s41]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 635,
+     "when": "635",
+     "title": "A mission reaches China",
+     "text": "A stone set up in 781 records the arrival of a priest from Syria. [s43]",
+     "kind": "spread",
+     "evidence": "archaeology",
+     "part": "expansion"
+    },
+    {
+     "year": 1054,
+     "when": "1054",
+     "title": "Rome and Constantinople divide",
+     "text": "Their leaders excommunicated each other. The sentences were withdrawn in 1965, but the churches are still apart. [s42]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1688,
+     "when": "1688",
+     "title": "The Germantown petition",
+     "text": "Four Quakers wrote the first protest against African slavery by a religious body in the English colonies. [s22]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1691,
+     "when": "1690s",
+     "title": "Sor Juana defends women's learning",
+     "text": "A nun in Mexico answered a bishop who had rebuked her for writing. [s63]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1931,
+     "when": "1931",
+     "title": "A priest proposes the Big Bang",
+     "text": "Georges Lemaître published the idea that the universe began from a “primeval atom.” [s31]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1942,
+     "when": "1942",
+     "title": "Le Chambon hides the hunted",
+     "text": "A French Protestant village gave refuge to about 5,000 people, most of them Jews. [s26]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1963,
+     "when": "1963",
+     "title": "King writes from jail",
+     "text": "Martin Luther King Jr. told white churches that they stood on the sideline. [s32]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Roman Empire, 313 to 380",
+     "what": "The emperors allowed everyone to choose a religion in 313. By 380 the law favored one kind of Christian and threatened the rest. [s4] [s5]",
+     "drivers": [
+      "political"
+     ]
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "The Spanish crown and church courts, 1492 to 1614",
+     "what": "Jews and Muslims were ordered to convert or leave, and the Moriscos were later driven out. [s47] [s48]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Spain: convert or leave"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "France, August 1572",
+     "what": "Catholics killed Protestants in Paris and other cities. [s50]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Catholics and Protestants at war"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Canada, 1880s to 1990s",
+     "what": "Churches ran most of the schools that took Indigenous children from their families. [s23] [s24]",
+     "drivers": [
+      "religious",
+      "political",
+      "ethnic"
+     ],
+     "chapter": "Residential schools in Canada"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Catholic Church in France; Southern Baptist Convention",
+     "what": "Church leaders ignored or hid the sexual abuse of children. [s27] [s28]",
+     "chapter": "Sexual abuse and its concealment"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Argentina, 1976 to 1983",
+     "what": "Bishops knew that the state was making people disappear and protested only in private, while other clergy were murdered for speaking out. [s60] [s61]",
+     "drivers": [
+      "political"
+     ],
+     "chapter": "Argentina’s bishops and the dictatorship"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Medieval Europe",
+     "what": "Universities grew out of abbey and cathedral schools. [s30]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "negative",
+     "scope": "British West Indies, 1807",
+     "what": "A Bible for enslaved people was printed without the story of the Israelites escaping slavery. [s9]",
+     "drivers": [
+      "economic",
+      "religious"
+     ]
+    },
+    {
+     "area": "science",
+     "effect": "mixed",
+     "scope": "Rome, 1633; Belgium, 1931",
+     "what": "The Inquisition banned Galileo's book in 1633. A priest was among the first to propose the Big Bang in 1931. [s33] [s31]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Two churches today",
+     "what": "The Catholic Church says it cannot ordain women. The Church of England has had women bishops since 2015. [s35] [s36]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Le Chambon-sur-Lignon, France, 1940s",
+     "what": "A village led by its pastor sheltered about 5,000 people from the Nazis. [s26]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "negative",
+     "scope": "Yucatán, 1562",
+     "what": "Friars burned 27 Maya books. At most four Maya books are known today. [s56]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Maya books burned at Maní"
+    },
+    {
+     "area": "peace",
+     "effect": "mixed",
+     "scope": "Rome and Constantinople, 1965",
+     "what": "A pope and a patriarch withdrew the sentences of 1054, and said themselves that it was not enough. [s42]",
+     "drivers": [
+      "religious"
+     ]
+    }
+   ]
   },
   {
    "id": "islam",
@@ -1564,7 +1851,9 @@
         "The story comes from accounts written more than a century later. The scholar W. N. Arafat argued in 1976 that it was exaggerated or wrong, and noted that the Qur'an itself gives no numbers. [s10] Others find his case weak. We report it as a disputed event, not a settled one."
        ],
        "role": "context",
-       "why": "The accounts describe a wartime punishment for treason. The leader who ordered it was also a prophet, so later readers gave it religious weight."
+       "why": "The accounts describe a wartime punishment for treason. The leader who ordered it was also a prophet, so later readers gave it religious weight.",
+       "year": 627,
+       "evidence": "contested"
       },
       {
        "when": "From 1147",
@@ -1574,7 +1863,8 @@
         "The family of the Jewish thinker Maimonides was among those who fled. [s11]"
        ],
        "role": "motive",
-       "why": "The rulers ended the protection that other Muslim states gave to Jews and Christians."
+       "why": "The rulers ended the protection that other Muslim states gave to Jews and Christians.",
+       "year": 1147
       },
       {
        "when": "About 650 to 1900",
@@ -1584,7 +1874,8 @@
        ],
        "role": "justification",
        "why": "The trade was run for labor, soldiers and profit. Religion was not the main driver, though religious law was used to say who could be enslaved. [s12]",
-       "against": "In 1846 Ahmad Bey, the Muslim ruler of Tunis, abolished slavery and asked religious scholars to rule on it. A historian calls it the first formal abolition in the modern Islamic world. [s13]"
+       "against": "In 1846 Ahmad Bey, the Muslim ruler of Tunis, abolished slavery and asked religious scholars to rule on it. A historian calls it the first formal abolition in the modern Islamic world. [s13]",
+       "year": 650
       },
       {
        "when": "July 1860",
@@ -1604,7 +1895,8 @@
         "license_url": "",
         "link": "https://commons.wikimedia.org/wiki/File:Abd_Al_Qadir_Al_Djazairi_at_Damascus,1862.jpg",
         "focus": "50% 25%"
-       }
+       },
+       "year": 1860
       },
       {
        "when": "1915 to 1916",
@@ -1620,7 +1912,8 @@
         "hamidian-massacres",
         "assyrian-greek-genocides"
        ],
-       "own_record": true
+       "own_record": true,
+       "year": 1915
       },
       {
        "when": "Since 1979",
@@ -1629,7 +1922,8 @@
         "After the 1979 revolution, Iran's new Islamic government “executed or forcibly disappeared hundreds of Baha'is.” Baháʼís have since been jailed, shut out of universities and stripped of property. Human Rights Watch calls it the crime against humanity of persecution. [s19]"
        ],
        "role": "motive",
-       "why": "The faith began in Iran after Islam, and the authorities treat it as a false religion."
+       "why": "The faith began in Iran after Islam, and the authorities treat it as a false religion.",
+       "year": 1979
       },
       {
        "when": "1988",
@@ -1639,7 +1933,8 @@
        ],
        "role": "justification",
        "why": "The state was destroying its political opponents, and used a religious crime to do it.",
-       "against": "Ayatollah Hossein-Ali Montazeri, then Khomeini's chosen successor, told the officials that this was “the biggest crime in the history of the Islamic Republic.” He was forced to resign in March 1989. [s21]"
+       "against": "Ayatollah Hossein-Ali Montazeri, then Khomeini's chosen successor, told the officials that this was “the biggest crime in the history of the Islamic Republic.” He was forced to resign in March 1989. [s21]",
+       "year": 1988
       },
       {
        "when": "September 11, 2001",
@@ -1653,7 +1948,8 @@
        "records": [
         "september-11-attacks"
        ],
-       "own_record": true
+       "own_record": true,
+       "year": 2001
       },
       {
        "when": "2012",
@@ -1673,7 +1969,8 @@
         "license_url": "",
         "link": "https://commons.wikimedia.org/wiki/File:2007_Sankore_Mosque_Timbuktu_01.jpg",
         "focus": "50% 50%"
-       }
+       },
+       "year": 2012
       },
       {
        "when": "From 2014",
@@ -1688,7 +1985,8 @@
         "yazidi-genocide",
         "war-against-isis"
        ],
-       "own_record": true
+       "own_record": true,
+       "year": 2014
       },
       {
        "when": "Since 2021",
@@ -1702,7 +2000,8 @@
        "records": [
         "taliban-gender-persecution"
        ],
-       "own_record": true
+       "own_record": true,
+       "year": 2021
       }
      ]
     },
@@ -2051,6 +2350,283 @@
      "tier": 2,
      "checked": "2026-12-25"
     }
+   ],
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "Muhammad, of Mecca. Muslims see him as the last prophet, not as the founder of a new religion."
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Sunni, 87 to 90 percent in 2009, and Shia, 10 to 13 percent. [s7] Sufi Muslims can be either."
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Qur'an. Hadith, the reports of what Muhammad said and did, come next."
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The end of slavery in Tunis was argued in religious terms, and women such as Amina Wadud have led prayers. [s13] [s35]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "About 2 billion, 25.6 percent of the world. [s36]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 622,
+     "when": "622",
+     "title": "The move to Medina",
+     "text": "Muslims count their years from Muhammad's move from Mecca. An early agreement there joined Muslims and Jews. [s2]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 632,
+     "when": "632",
+     "title": "Muhammad dies",
+     "text": "A Greek text from the next two years mentions a prophet among the Arabs. The split between Sunni and Shia grew from the question of who should follow him. [s1] [s3]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 645,
+     "when": "568 to 645",
+     "title": "The Birmingham Qur'an leaves",
+     "text": "This is the tested age of the parchment, not of the ink. [s4]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 805,
+     "when": "805",
+     "title": "A public hospital in Baghdad",
+     "text": "The earliest general hospital on record in the Muslim world. [s30]",
+     "kind": "good",
+     "evidence": "scholarship",
+     "part": "contributions"
+    },
+    {
+     "year": 825,
+     "when": "Early 800s",
+     "title": "Al-Khwarizmi and algebra",
+     "text": "He worked at Baghdad's House of Wisdom. Algorithm comes from his name. [s31]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 859,
+     "when": "859",
+     "title": "The Qarawiyyin in Fez",
+     "text": "By tradition Fatima al-Fihri founded it. The main account was written more than 400 years later. [s32]",
+     "kind": "good",
+     "evidence": "contested",
+     "part": "contributions"
+    },
+    {
+     "year": 1284,
+     "when": "1284",
+     "title": "A free hospital in Cairo",
+     "text": "It promised to keep patients, men and women, until they had recovered. [s30]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1292,
+     "when": "Late 1200s",
+     "title": "Muslim towns in Sumatra",
+     "text": "Marco Polo noted them. Trade, rulers and Sufi teachers carried Islam through Southeast Asia. [s9]",
+     "kind": "spread",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1846,
+     "when": "1846",
+     "title": "Tunis abolishes slavery",
+     "text": "Ahmad Bey asked religious scholars to rule on it. [s13]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "controversies"
+    },
+    {
+     "year": 1943,
+     "when": "1943 to 1944",
+     "title": "Albanians hide Jews",
+     "text": "Muslim and Christian families sheltered them during the German occupation. [s33]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 2005,
+     "when": "March 2005",
+     "title": "A woman leads the prayer",
+     "text": "Amina Wadud led men and women in prayer in New York. Some scholars called it heresy. [s35]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "controversies"
+    },
+    {
+     "year": 2014,
+     "when": "September 2014",
+     "title": "Scholars answer ISIS",
+     "text": "More than 120 Muslim scholars rejected its killing and slavery in an open letter. [s27]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "dark"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "State laws, 2019",
+     "what": "In 2019, 22 countries had laws against leaving a religion, all in the Middle East, Asia or Africa. [s34]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Many Muslim states before modern times",
+     "what": "Jews and Christians could usually keep their religion, as protected but unequal subjects. [s8]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Iran, since 1979",
+     "what": "The government has killed, jailed and dispossessed Baháʼís. [s19]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Baháʼís persecuted in Iran"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Sinjar, Iraq, from 2014",
+     "what": "ISIS committed genocide against the Yazidis and wrote down religious reasons for it. [s25] [s26]",
+     "drivers": [
+      "religious",
+      "territorial"
+     ],
+     "chapter": "ISIS and the Yazidis"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Ottoman Empire, 1915 to 1916",
+     "what": "The Ottoman state killed at least 664,000 Armenians. [s16]",
+     "drivers": [
+      "ethnic",
+      "political",
+      "religious"
+     ],
+     "chapter": "The Armenian genocide"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Iran, 1988",
+     "what": "Iran executed political prisoners as enemies of God. [s20] [s21]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Iran’s prison executions"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Fez, Morocco, from the 800s",
+     "what": "A mosque in Fez grew into one of the world's oldest centers of higher learning. [s32]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "negative",
+     "scope": "Afghanistan, since 2021",
+     "what": "Girls are barred from secondary school and women from universities. [s28]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Afghan women shut out by the Taliban"
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "Baghdad, 800s",
+     "what": "Scholars translated Greek science into Arabic and built on it. [s31]",
+     "drivers": [
+      "political"
+     ]
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "New York, 2005",
+     "what": "A scholar led men and women in prayer in 2005. Three mosques had refused to host her. [s35]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Cairo, from 1284",
+     "what": "Hospitals treated people whatever their wealth or origin. [s30]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Damascus, July 1860",
+     "what": "Emir Abdelkader sheltered thousands of Christians. [s14]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Christians killed in Damascus"
+    },
+    {
+     "area": "culture",
+     "effect": "negative",
+     "scope": "Timbuktu, 2012",
+     "what": "Armed groups destroyed the shrines of Muslim saints. [s24]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "The shrines of Timbuktu"
+    },
+    {
+     "area": "peace",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have not yet opened a source on a case we could judge."
+    }
    ]
   },
   {
@@ -2129,7 +2705,8 @@
         "Josephus wrote about 200 years later. The historian Steven Weitzman argues that circumcision could be used to mark Jewish power over a defeated people. [s10]"
        ],
        "role": "both",
-       "why": "Conquest and conversion worked together. This is one of the few times that Judaism had an army behind it."
+       "why": "Conquest and conversion worked together. This is one of the few times that Judaism had an army behind it.",
+       "year": -125
       },
       {
        "when": "523",
@@ -2139,7 +2716,8 @@
         "Christian Ethiopia invaded with Byzantine support and ended the Jewish kingdom in 525. [s6]"
        ],
        "role": "both",
-       "why": "The victims were chosen by faith. Himyar's Christians were also tied to its rivals, Ethiopia and Byzantium."
+       "why": "The victims were chosen by faith. Himyar's Christians were also tied to its rivals, Ethiopia and Byzantium.",
+       "year": 523
       },
       {
        "when": "1656",
@@ -2159,7 +2737,8 @@
         "license_url": "",
         "link": "https://commons.wikimedia.org/wiki/File:Portret_van_Spinoza_mogelijk_rond_1665-1666.jpg",
         "focus": "50% 30%"
-       }
+       },
+       "year": 1656
       },
       {
        "when": "January 1861",
@@ -2169,7 +2748,8 @@
        ],
        "role": "justification",
        "why": "He used scripture to defend a system that had been built for profit.",
-       "against": "Rabbi David Einhorn of Baltimore called the claim that God had blessed slavery a “shame and reproach” that Jews had a duty to disown. [s12] In April 1861 rioters put his life in danger. He fled the city and gave up his post rather than be silenced. [s13]"
+       "against": "Rabbi David Einhorn of Baltimore called the claim that God had blessed slavery a “shame and reproach” that Jews had a duty to disown. [s12] In April 1861 rioters put his life in danger. He fled the city and gave up his post rather than be silenced. [s13]",
+       "year": 1861
       },
       {
        "when": "February 25, 1994",
@@ -2180,7 +2760,8 @@
        ],
        "role": "both",
        "why": "He mixed religious and nationalist extremism. He chose a holy day and a holy place.",
-       "against": "Prime Minister Yitzhak Rabin told parliament that the killer was “a shame on Zionism and an embarrassment to Judaism.” The chief rabbis condemned the massacre. Rabbi Yehuda Amital wrote that Goldstein had “stained the Jewish people and the Torah with innocent blood.” [s14]"
+       "against": "Prime Minister Yitzhak Rabin told parliament that the killer was “a shame on Zionism and an embarrassment to Judaism.” The chief rabbis condemned the massacre. Rabbi Yehuda Amital wrote that Goldstein had “stained the Jewish people and the Torah with innocent blood.” [s14]",
+       "year": 1994
       },
       {
        "when": "November 4, 1995",
@@ -2190,7 +2771,8 @@
        ],
        "role": "both",
        "why": "He gave a religious reason for stopping a political decision.",
-       "against": "The Orthodox Union, a leading body of Orthodox Jews in America, said that the murder violated all principles of Torah and could not be justified, and called for soul-searching. [s17] Rabbi David Forman of Rabbis for Human Rights blamed the silence of most rabbis for letting an extreme minority seem to speak for all. [s18]"
+       "against": "The Orthodox Union, a leading body of Orthodox Jews in America, said that the murder violated all principles of Torah and could not be justified, and called for soul-searching. [s17] Rabbi David Forman of Rabbis for Human Rights blamed the silence of most rabbis for letting an extreme minority seem to speak for all. [s18]",
+       "year": 1995
       },
       {
        "when": "Examined in 2015",
@@ -2200,7 +2782,8 @@
        ],
        "role": "institution",
        "why": "Loyalty to the community was put before children.",
-       "against": "In 2010 the Rabbinical Council of Victoria had ruled that the ban “did not apply to child sexual abuse,” and that reporting it was a duty under Jewish law. [s19]"
+       "against": "In 2010 the Rabbinical Council of Victoria had ruled that the ban “did not apply to child sexual abuse,” and that reporting it was a duty under Jewish law. [s19]",
+       "year": 2015
       }
      ]
     },
@@ -2520,7 +3103,423 @@
      "tier": 2,
      "checked": "2026-12-25"
     }
+   ],
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "Tradition names Abraham and Moses. Archaeology can confirm neither. [s25]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Orthodox, Conservative and Reform, and many Jews who are not religious."
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Hebrew Bible. The Mishnah and the Talmud record how rabbis read its law. [s5]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Regina Jonas, ordained in 1935, was the first woman rabbi. Work to free chained wives goes on. [s23] [s30]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "Nearly 15 million, about 0.2 percent of the world. [s31]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -1208,
+     "when": "About 1208 BCE",
+     "title": "Israel's name on a stone",
+     "text": "The earliest known mention of Israel is on an Egyptian victory stone. [s1]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": -550,
+     "when": "500s BCE",
+     "title": "A blessing on silver",
+     "text": "Two tiny scrolls from a Jerusalem tomb carry the oldest known copies of a biblical text. [s3]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": -150,
+     "when": "200s BCE to first century CE",
+     "title": "The Dead Sea Scrolls",
+     "text": "They hold at least part of every book of the Hebrew Bible except Esther. [s4]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 70,
+     "when": "70",
+     "title": "Rome destroys the Temple",
+     "text": "Study, prayer and law took the place of sacrifice. [s2]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 200,
+     "when": "About 200",
+     "title": "The Mishnah",
+     "text": "Rabbis gathered their legal teaching. The Talmud grew around it over the next 300 years. [s5]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 425,
+     "when": "About 425",
+     "title": "A Jewish kingdom in Arabia",
+     "text": "The rulers of Himyar, in today's Yemen, had taken up Judaism. [s6]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "expansion"
+    },
+    {
+     "year": 1180,
+     "when": "1100s",
+     "title": "Maimonides",
+     "text": "A physician and judge whose books on law and philosophy are still studied. [s21]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1861,
+     "when": "April 1861",
+     "title": "Rabbi Einhorn leaves Baltimore",
+     "text": "Rioters threatened him for preaching against slavery. [s13]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1935,
+     "when": "1935",
+     "title": "The first woman rabbi",
+     "text": "Regina Jonas was ordained in Germany. She was murdered at Auschwitz in 1944. [s23]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1965,
+     "when": "March 1965",
+     "title": "Heschel marches at Selma",
+     "text": "He said he felt that his “legs were praying.” [s22]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "Amsterdam, 1656",
+     "what": "Community leaders banned all contact with Spinoza because of his ideas. [s11]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "The ban on Baruch Spinoza"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Najran, Arabia, 523",
+     "what": "A Jewish king attacked Christians who refused to convert. [s6]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Christians killed at Najran"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Hebron, February 1994",
+     "what": "A settler killed 29 Muslims at prayer. The chief rabbis condemned it. [s14]",
+     "drivers": [
+      "religious",
+      "ethnic",
+      "political"
+     ],
+     "chapter": "The Hebron massacre"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Jewish institutions in Sydney and Melbourne",
+     "what": "Religious ideas were used in ways that discouraged people from reporting the abuse of children. [s19]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Sexual abuse and its concealment"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Israel, November 1995",
+     "what": "A man who claimed the backing of Jewish law murdered the prime minister. [s16]",
+     "drivers": [
+      "religious",
+      "political",
+      "territorial"
+     ],
+     "chapter": "The murder of Yitzhak Rabin"
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Study is at the center of Jewish practice, but we have not yet opened a source that measures what it did for literacy."
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "Egypt, 1100s",
+     "what": "Maimonides wrote ten medical works, some of them classics in medieval times. [s21]"
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Different movements, today",
+     "what": "Traditional law lets only the husband grant a divorce. Some movements now ordain women and prevent the problem by agreement. [s30] [s23]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Jewish law, from the 1100s in this form",
+     "what": "Law made giving to the poor a duty, and ranked helping a person stand on their own highest. [s20]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "Rabbinic learning, about 200 to 500",
+     "what": "The Talmud kept the opinions that lost beside those that won. We have not yet sourced what that did beyond Judaism. [s5]"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "West Bank, reported in 2013",
+     "what": "Rabbis go with Palestinian farmers to help them harvest their olives. [s24]",
+     "drivers": [
+      "religious"
+     ]
+    }
    ]
+  }
+ ],
+ "areas": [
+  {
+   "id": "world-religions",
+   "name": "World Religions",
+   "es": "Religiones del mundo",
+   "state": "open",
+   "text": "Every tradition in the same nine parts. Three profiles are written so far.",
+   "links": [
+    [
+     "Christianity",
+     "belief/christianity.html"
+    ],
+    [
+     "Islam",
+     "belief/islam.html"
+    ],
+    [
+     "Judaism",
+     "belief/judaism.html"
+    ],
+    [
+     "All eleven collections",
+     "belief.html#collections"
+    ]
+   ]
+  },
+  {
+   "id": "origins",
+   "name": "Origins of Belief",
+   "es": "Orígenes de la creencia",
+   "state": "planned",
+   "text": "When ritual first appears in the ground, and why people may have come to believe. Whether gods exist is a separate question that archaeology cannot settle.",
+   "links": []
+  },
+  {
+   "id": "ancient-religions",
+   "name": "Ancient Religions",
+   "es": "Religiones antiguas",
+   "state": "planned",
+   "text": "Egypt, Mesopotamia, Greece, Rome, Canaan, and the Americas before conquest.",
+   "links": [
+    [
+     "Religions of early states",
+     "belief.html#ancient"
+    ],
+    [
+     "Pre-Columbian religions",
+     "belief.html#pre-columbian"
+    ]
+   ]
+  },
+  {
+   "id": "paganism",
+   "name": "Paganism",
+   "es": "Paganismo",
+   "state": "planned",
+   "text": "The older religions of Europe, and the modern movements that draw on them, kept apart.",
+   "links": [
+    [
+     "European paganism",
+     "belief.html#european-paganism"
+    ],
+    [
+     "Modern paganism",
+     "belief.html#modern-paganism"
+    ]
+   ]
+  },
+  {
+   "id": "witchcraft",
+   "name": "Witchcraft and Esotericism",
+   "es": "Brujería y esoterismo",
+   "state": "started",
+   "text": "People accused of witchcraft are not the same as people who practice magic. We study both, and people accused today. Claims that can be tested go to the Claims Observatory.",
+   "links": [
+    [
+     "Witch trials in Europe",
+     "belief/christianity.html#witch-trials"
+    ],
+    [
+     "Salem",
+     "events/salem-witch-trials.html"
+    ]
+   ]
+  },
+  {
+   "id": "mythology",
+   "name": "Mythology",
+   "es": "Mitología",
+   "state": "planned",
+   "text": "Creation stories, gods and heroes, and what each people says about death. Told as their stories, not as evidence.",
+   "links": []
+  },
+  {
+   "id": "sacred-texts",
+   "name": "Sacred Texts",
+   "es": "Textos sagrados",
+   "state": "started",
+   "text": "Who wrote them, how old the copies are, and how readings differ.",
+   "links": [
+    [
+     "The Hebrew Bible and the Talmud",
+     "belief/judaism.html#scriptures"
+    ],
+    [
+     "The New Testament",
+     "belief/christianity.html#scriptures"
+    ],
+    [
+     "The Qur'an",
+     "belief/islam.html#scriptures"
+    ]
+   ]
+  },
+  {
+   "id": "sacrifice",
+   "name": "Rituals and Sacrifice",
+   "es": "Rituales y sacrificio",
+   "state": "started",
+   "text": "The Mexica, the Inca, Carthage, Mesopotamia, Egypt, the Shang and the Norse, with the disputes left in. History only, never instructions.",
+   "links": [
+    [
+     "The Mexica Templo Mayor",
+     "events/aztec-templo-mayor-sacrifices.html"
+    ]
+   ]
+  },
+  {
+   "id": "persecution",
+   "name": "Religious Persecution",
+   "es": "Persecución religiosa",
+   "state": "started",
+   "text": "People harmed for what they believed, or for the group they were born into.",
+   "links": [
+    [
+     "Records in the archive",
+     "belief.html#archive"
+    ],
+    [
+     "Where each group was harassed",
+     "belief.html#world"
+    ]
+   ]
+  },
+  {
+   "id": "reform",
+   "name": "Religious Reform",
+   "es": "Reforma religiosa",
+   "state": "planned",
+   "text": "Believers who challenged their own institutions, and what changed. The gallery “Those who said no” will open this area.",
+   "links": []
+  },
+  {
+   "id": "secular",
+   "name": "Philosophical and Secular Worldviews",
+   "es": "Visiones filosóficas y seculares",
+   "state": "planned",
+   "text": "Atheism, agnosticism and humanism, in the same nine parts, with the harm done by states that enforced atheism.",
+   "links": [
+    [
+     "Nonreligious worldviews",
+     "belief.html#nonreligious"
+    ]
+   ]
+  },
+  {
+   "id": "impact",
+   "name": "Impact on Humanity",
+   "es": "Impacto en la humanidad",
+   "state": "started",
+   "text": "Ten areas, from human rights to science. One institution, place and period at a time, and never a score for a whole religion.",
+   "links": [
+    [
+     "Christianity",
+     "belief/christianity.html#impact"
+    ],
+    [
+     "Islam",
+     "belief/islam.html#impact"
+    ],
+    [
+     "Judaism",
+     "belief/judaism.html#impact"
+    ]
+   ]
+  },
+  {
+   "id": "sanctuary",
+   "name": "The Sanctuary",
+   "es": "El Santuario",
+   "state": "planned",
+   "text": "A quiet place to remember, reflect and learn. What you write there will stay on your own device.",
+   "links": []
   }
  ]
 }

@@ -27,10 +27,21 @@ try{
  for(const href of links)assert(existsSync(new URL('../'+href,import.meta.url)),href+' exists');
  const bar=await page.evaluate(()=>[...document.querySelectorAll('.bp-band li')].map(e=>e.getBoundingClientRect().width));
  assert(Math.abs(bar[0]/bar[3]-data.world.rows[0][2]/data.world.rows[3][2])<.12,'the bar is drawn to scale');
+ assert.equal(await page.locator('.bp-areas>ol>li').count(),13);
+ const lost=await page.evaluate(()=>[...document.querySelectorAll('.bp-areas a[href^="belief.html#"]')].filter(a=>!document.querySelector(a.hash)).map(a=>a.hash));assert.deepEqual(lost,[],'every area link lands');
  for(const p of data.profiles){
   await page.goto(base+`belief/${p.id}.html`);
   assert.deepEqual(await page.locator('.bp-text>section:not(.bp-sources)>h2').allTextContents(),PARTS);
   const dead=await page.evaluate(()=>[...document.querySelectorAll('.bp-ref,.bp-index a')].filter(a=>!document.querySelector(a.hash)).length);assert.equal(dead,0,'every citation and index link lands');
+  // The line of time: true to scale, no two dots touching, and each one shows its own moment.
+  const moments=p.chronology.length+p.parts.find(x=>x.id==='dark').chapters.length;
+  for(const width of [1366,390,320]){await page.setViewportSize({width,height:900});
+   const [dots,touching]=await page.evaluate(()=>{const r=[...document.querySelectorAll('.bp-line-box a')].map(a=>a.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(0,i).forEach(b=>{if(Math.hypot(a.x-b.x,a.y-b.y)<18)n++;}));return [r.length,n];});
+   assert.equal(dots,moments);assert.equal(touching,0,`no dots touch on ${p.id} at ${width}`);}
+  await page.setViewportSize({width:1366,height:900});
+  const last=page.locator('.bp-line-box a.is-dark').last();await last.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');
+  assert((await last.getAttribute('aria-label')).endsWith(await page.locator('.bp-moment h3').textContent()),'the keyboard reaches a moment');
+  assert.equal(await page.locator('.bp-impact>div').count(),10,'ten areas, the same for every tradition');
   await page.click('.bp-index a[href$="#dark"]');await page.waitForSelector('.bp-index a[href$="#dark"][aria-current]');assert.match(page.url(),new RegExp(`belief/${p.id}\\.html#dark$`));
   const against=p.parts.find(x=>x.id==='dark').chapters.filter(c=>c.against).length;assert.equal(await page.locator('.bp-against').count(),against);
  }

@@ -5,6 +5,7 @@ missing, if a citation has no source, or if a linked record does not exist. scri
 Rules: docs/evidence-standard.md, section 18. Test: node scripts/test_belief.mjs.
 """
 import re, unicodedata
+from datetime import date
 from build_now import ROOT, day, e_, es, read
 
 PARTS = {  # key: name, Spanish, what it covers
@@ -25,7 +26,29 @@ ROLES = {  # What part religion played in a dark chapter: label, Spanish, what i
     "context": ("Part of the setting", "Parte del contexto", "Something else drove it, and religious bodies went along or stayed silent."),
     "institution": ("The institution’s failure", "Fallo de la institución", "No belief called for it, but a religious body allowed or hid it."),
 }
-TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
+KINDS = {  # What a moment on the line of time was
+    "origins": ("Beginnings", "Comienzos"), "text": ("Texts", "Textos"), "spread": ("Spread", "Expansión"), "split": ("Division", "División"),
+    "rights": ("Freedom of belief", "Libertad de creencia"), "good": ("People who helped", "Personas que ayudaron"), "reform": ("Reform", "Reforma"),
+}
+EVIDENCE = {  # What a statement rests on: label, Spanish, what it means. docs/evidence-standard.md, section 18
+    "archaeology": ("Archaeology", "Arqueología", "An object, building or inscription from the time."),
+    "testimony": ("Historical record", "Registro histórico", "A text, law, photograph or witness."),
+    "scholarship": ("Scholars’ reading", "Lectura académica", "What experts conclude from the evidence."),
+    "teaching": ("Religious teaching", "Enseñanza religiosa", "What a tradition holds to be true."),
+    "symbolic": ("Traditional meaning", "Significado tradicional", "What a sign or rite has stood for."),
+    "contested": ("Contested", "En disputa", "Sources or experts disagree."),
+    "unverified": ("Unverified claim", "Afirmación sin verificar", "Said to be so, without evidence that we could check."),
+}
+AREAS = {  # The ten areas of the impact assessment, the same for every tradition
+    "conscience": ("Freedom of belief", "Libertad de creencia"), "persecution": ("Religious persecution", "Persecución religiosa"),
+    "violence": ("Violence and coercion", "Violencia y coacción"), "politics": ("Political power", "Poder político"),
+    "education": ("Education and literacy", "Educación y alfabetización"), "science": ("Science", "Ciencia"),
+    "gender": ("Equality of women and men", "Igualdad entre mujeres y hombres"), "humanitarian": ("Care for others", "Ayuda humanitaria"),
+    "culture": ("Culture", "Cultura"), "peace": ("Peace and reconciliation", "Paz y reconciliación"),
+}
+EFFECTS = {"positive": ("Positive", "Positivo"), "negative": ("Negative", "Negativo"), "mixed": ("Mixed", "Mixto"), "insufficient": ("Not enough evidence", "Evidencia insuficiente")}
+DRIVERS = {"religious": ("religion", "religión"), "political": ("politics", "política"), "economic": ("money", "dinero"), "ethnic": ("ethnic hatred or nationalism", "odio étnico o nacionalismo"), "territorial": ("land", "territorio")}
+STATES = {"open": ("Open", "Abierta"), "started": ("Started", "Iniciada"), "planned": ("Planned", "Prevista")}
 TITLE, DESC = "Belief & Power", "How religious and nonreligious beliefs have shaped civilizations, conflict, compassion and human rights, with a source for every claim."
 slug = lambda t: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t.replace("’", "").replace("'", "")).encode("ascii", "ignore").decode().lower()).strip("-")  # a dark chapter's own address
 small = lambda src: re.sub(r"^(assets/photos/.+)\.webp$", r"\1-small.webp", src)
@@ -49,14 +72,24 @@ def load():
             if t.get("profile") and t["profile"] not in profiles: stop(f"{t['name']} has no profile {t['profile']}")
     for p in data["profiles"]:
         if [part["id"] for part in p["parts"]] != list(PARTS): stop(f"{p['id']} must have the nine parts, in order")
-        text, known = str(p["parts"]), {s["id"] for s in p["sources"]}
+        text, known = str([p["parts"], p["facts"], p["chronology"], p["impact"]]), {s["id"] for s in p["sources"]}
         used = set(re.findall(r"\[(s\d+)\]", text))
         if used != known: stop(f"{p['id']}: cited without a source {sorted(used - known)}, never cited {sorted(known - used)}")
         for c in next(part for part in p["parts"] if part["id"] == "dark")["chapters"]:
             if c["role"] not in ROLES: stop(f"{c['title']} has no known role")
             for i in c.get("records", []):
                 if i not in records: stop(f"there is no record {i}")
-        ids = [*PARTS, *known, "main", "sources"] + [slug(c["title"]) for part in p["parts"] for c in part.get("chapters", [])]
+        dark = next(part for part in p["parts"] if part["id"] == "dark")["chapters"]
+        for m in p["chronology"]:
+            if m["kind"] not in KINDS or m["evidence"] not in EVIDENCE or m["part"] not in PARTS: stop(f"{p['id']}: {m['title']} has an unknown kind, evidence or part")
+        for c in dark:
+            if not isinstance(c.get("year"), int) or c.get("evidence", "testimony") not in EVIDENCE: stop(f"{c['title']} needs a year for the line of time")
+        if list(dict.fromkeys(x["area"] for x in p["impact"])) != list(AREAS): stop(f"{p['id']}: the impact assessment must cover the ten areas, in order")
+        for x in p["impact"]:
+            if x["effect"] not in EFFECTS or set(x.get("drivers", [])) - set(DRIVERS): stop(f"{p['id']}: unknown effect or driver in {x['area']}")
+            if x["effect"] != "insufficient" and not (x["scope"] and "[s" in x["what"]): stop(f"{p['id']}: {x['area']} must name a place and time, and a source")
+            if x.get("chapter") and x["chapter"] not in [c["title"] for c in dark]: stop(f"{p['id']}: there is no chapter {x['chapter']}")
+        ids = [*PARTS, *known, "main", "sources", "timeline", "impact"] + [slug(c["title"]) for part in p["parts"] for c in part.get("chapters", [])]
         if len(ids) != len(set(ids)): stop(f"{p['id']}: two chapters share an address")
     return data, records, profiles
 
@@ -111,6 +144,7 @@ def main_page(data, records, profiles, header, seo, version):
     bars = "".join(f'<li><span>{es(a, b)}</span><i style="--n:{n / harassed["of"]:.4f}"></i><b>{n}</b></li>' for a, b, n in harassed["rows"])
     nxt = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["next"])
     look = "".join(f'<li><h3><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a></h3><p class="now-place">{e_(who)}</p><p>{e_(text)}</p></li>' for a, who, text, u in data["look"])
+    areas = "".join(f'<li id="area-{a["id"]}" class="is-{a["state"]}"><h3>{es(a["name"], a["es"])}</h3><p class="bp-area-state">{es(*STATES[a["state"]])}</p><p>{e_(a["text"])}</p>' + (f'<ul>' + "".join(f'<li><a href="{u}">{e_(n)}</a></li>' for n, u in a["links"]) + "</ul>" if a["links"] else "") + "</li>" for a in data["areas"])
     m = first["photo"]
     body = f"""<a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page bp-page" id="main">
@@ -119,11 +153,12 @@ def main_page(data, records, profiles, header, seo, version):
 <p class="now-lede" data-es="Las creencias de la humanidad, las instituciones que crearon y las consecuencias que dejaron.">Humanity’s beliefs, the institutions they created, and the consequences they left behind.</p></div>
 <p class="bp-caption">{e_(hero["caption"])} {es("Source:", "Fuente:")} {outside(data["hero_source"])}. {es("Photo:", "Foto:")} {by(hero)}</p></section>
 <section class="bp-rule" aria-label="Our rule"><p data-es="La evidencia por encima de la lealtad. Cada tradición, religiosa o no, se estudia con las mismas nueve preguntas. Contamos sus peores capítulos y a quienes, dentro de ella, se opusieron.">Evidence above allegiance. Every tradition, religious or not, is studied in the same nine parts. We tell its worst chapters, and we tell who inside it stood against them.</p></section>
-<section class="bp-subjects" aria-labelledby="subjects-h"><header><h2 id="subjects-h" data-es="Once colecciones">Eleven collections</h2><p data-es="Los nombres subrayados ya tienen un perfil completo. Los demás están por escribir.">Underlined names have a full profile. The others are still to be written.</p></header><ul>{"".join(subjects)}</ul></section>
+<section class="bp-areas" id="areas" aria-labelledby="areas-h"><header><h2 id="areas-h" data-es="Trece áreas de investigación">Thirteen areas of research</h2><p data-es="Lo previsto aún no está escrito, y lo decimos.">Where an area is only planned, we say so.</p></header><ol>{areas}</ol></section>
+<section class="bp-subjects" id="collections" aria-labelledby="subjects-h"><header><h2 id="subjects-h" data-es="Religiones del mundo: once colecciones">World religions: eleven collections</h2><p data-es="Los nombres subrayados ya tienen un perfil completo. Los demás están por escribir.">Underlined names have a full profile. The others are still to be written.</p></header><ul>{"".join(subjects)}</ul></section>
 <section class="bp-first" aria-labelledby="first-h"><figure>{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>
 <div><h2 id="first-h"><a href="belief/{first["id"]}.html">{es(first["name"], first["es"])}</a></h2><p class="bp-kind">{es("The first full profile", "El primer perfil completo")}{review(first)}</p><p class="now-lede">{e_(first["lede"])}</p><p>{e_(first["why"])}</p><ol>{parts}</ol><a class="btn" href="belief/{first["id"]}.html" data-es="Leer el perfil">Read the profile</a></div></section>
-<section class="bp-archive" aria-labelledby="archive-h"><header><h2 id="archive-h" data-es="Ya en el archivo">Already in the archive</h2><p data-es="Registros en los que la creencia tuvo un papel.">Records where belief played a part.</p></header><div>{archive}</div></section>
-<section class="bp-world" aria-labelledby="world-h"><header><h2 id="world-h" data-es="En qué creía el mundo en {world["year"]}">What the world believed in {world["year"]}</h2><p data-es="Porcentaje de la población mundial.">Share of the world’s people.</p></header><ol class="bp-band">{band}</ol><ul class="bp-small" aria-hidden="true">{thin}</ul>
+<section class="bp-archive" id="archive" aria-labelledby="archive-h"><header><h2 id="archive-h" data-es="Ya en el archivo">Already in the archive</h2><p data-es="Registros en los que la creencia tuvo un papel.">Records where belief played a part.</p></header><div>{archive}</div></section>
+<section class="bp-world" id="world" aria-labelledby="world-h"><header><h2 id="world-h" data-es="En qué creía el mundo en {world["year"]}">What the world believed in {world["year"]}</h2><p data-es="Porcentaje de la población mundial.">Share of the world’s people.</p></header><ol class="bp-band">{band}</ol><ul class="bp-small" aria-hidden="true">{thin}</ul>
 <p class="now-from">{es("These are estimates of how people identify, not of how they live or what they do. “No religion” includes atheists, agnostics and people who say “nothing in particular.”", "Son estimaciones de cómo se identifica la gente, no de cómo vive.")} {es("Source:", "Fuente:")} {outside(world["source"])}</p>
 <div class="bp-harassed"><div><h3 data-es="Dónde sufrió acoso cada grupo">Where each group was harassed</h3><p>Countries and territories, of the {harassed["of"]} studied, where a government or other people harassed members of the group in {harassed["year"]}. One reported case is enough to count a country, so this shows how widespread harassment was. It does not show how severe it was, or who suffered most.</p><p class="now-from">{es("Source:", "Fuente:")} {outside(harassed["source"])}</p></div><ol>{bars}</ol></div></section>
 <section class="bp-next" aria-labelledby="next-h"><header><h2 id="next-h" data-es="Lo que sigue">What comes next</h2><p data-es="En este orden.">In this order.</p></header><ol>{nxt}</ol></section>
@@ -133,6 +168,51 @@ def main_page(data, records, profiles, header, seo, version):
 <div><p>A profile stays under review until every sentence has been checked against its source.</p><p><a href="report.html">Report a mistake</a> <a href="corrections.html">See our corrections</a> <a href="methodology.html">How we check records</a></p>{LANGUAGE}</div></section>
 </main>"""
     return shell(TITLE, DESC, header, seo, version, body, ["research-tools", "theia", "belief", "shared-navigation"])
+
+def place(moments, first, last):
+    """Where each dot sits on the line of time: its left edge as a share of the line, true to scale, and how far from the line it is stacked
+    so that no two dots touch. Worked out twice, for a wide and a narrow screen, because the same years are closer together on a phone."""
+    for key, room in (("w", 34), ("n", 11)):
+        rows = []
+        for m in moments:
+            at = (m["year"] - first) / (last - first)
+            level = next((i for i, end in enumerate(rows) if at - end >= 1 / room), len(rows))
+            rows[level:level + 1] = [at]
+            m["at"], m[key] = at, level
+        yield len(rows)
+
+def timeline(p):
+    """The line of time under a profile's name. Dark chapters hang below it and everything else stands above. Every dot is a plain link."""
+    here = f"belief/{p['id']}.html"
+    dark = [{**c, "text": c["text"][0], "dark": True, "href": f"{here}#{slug(c['title'])}"} for part in p["parts"] for c in part.get("chapters", [])]
+    good = [{**m, "href": f"{here}#{m['part']}"} for m in p["chronology"]]
+    every = sorted(good + dark, key=lambda m: m["year"])
+    first, last = every[0]["year"], date.today().year
+    (gw, gn), (dw, dn) = (tuple(place(sorted(side, key=lambda m: m["year"]), first, last)) for side in (good, dark))
+    label = lambda m: ROLES[m["role"]][:2] if m.get("dark") else KINDS[m["kind"]]
+    proof = lambda m: EVIDENCE[m.get("evidence", "testimony")]
+    dots = "".join(f'<a class="{"is-dark is-" + m["role"] if m.get("dark") else "is-" + m["kind"]}" style="--at:{m["at"]:.4f};--w:{m["w"]};--n:{m["n"]}" href="{m["href"]}" data-moment="{i}" aria-label="{e_(m["when"])}: {e_(m["title"])}"></a>' for i, m in enumerate(every))
+    step = next(s for s in (100, 250, 500, 1000) if (last - first) / s <= 6)
+    marks = "".join(f'<span style="--at:{(y - first) / (last - first):.4f}">{f"{-y} BCE" if y < 0 else y}</span>' for y in range(-(-first // step) * step, last - step // 3, step) if y)
+    rows = "".join(f'<li class="{"is-dark is-" + m["role"] if m.get("dark") else "is-" + m["kind"]}"><p class="bp-when">{e_(m["when"])}</p><h3><a href="{m["href"]}">{e_(m["title"])}</a></h3><p>{cited(p, m["text"])}</p><p class="bp-tags"><span>{es(*label(m))}</span><span title="{e_(proof(m)[2])}">{es(*proof(m)[:2])}</span></p></li>' for m in every)
+    key = "".join(f'<li class="is-dark is-{k}">{es(a, b)}</li>' for k, (a, b, _) in ROLES.items() if any(m.get("role") == k for m in dark))
+    return f"""<section class="bp-time" id="timeline" aria-labelledby="time-h"><header><h2 id="time-h" data-es="La línea del tiempo">The line of time</h2><p data-es="A escala. Encima de la línea: comienzos, textos, expansión y personas que ayudaron. Debajo: capítulos oscuros.">Drawn to scale. Above the line: beginnings, texts, spread and people who helped. Below it: dark chapters.</p></header>
+<div class="bp-line-box" style="--gw:{gw};--gn:{gn};--dw:{dw};--dn:{dn}">{dots}<i></i>{marks}</div><ul class="bp-line-key">{key}</ul><div class="bp-moment" aria-live="polite" hidden></div>
+<p class="bp-note" data-es="Es una selección de este perfil, no todo lo que ocurrió. El número de puntos no permite comparar religiones.">This is a selection from this profile, not everything that happened. Do not compare religions by counting dots.</p>
+<details><summary data-es="Leerla como lista">Read it as a list</summary><ol class="bp-moments">{rows}</ol></details></section>"""
+
+def impact(p):
+    """The ten areas, one finding for each documented case. There is no total and no score, on purpose."""
+    here, out = f"belief/{p['id']}.html", ""
+    for k, names in AREAS.items():
+        cases = ""
+        for x in (x for x in p["impact"] if x["area"] == k):
+            why = x.get("drivers")
+            cases += (f'<li><b class="bp-effect is-{x["effect"]}">{es(*EFFECTS[x["effect"]])}</b><div>' + (f'<p class="bp-scope">{e_(x["scope"])}</p>' if x["scope"] else "") + f'<p>{cited(p, x["what"])}</p>'
+                      + (f'<p class="bp-scope">{es("Behind it:", "Detrás:")} ' + ", ".join(es(*DRIVERS[d]) for d in why) + "</p>" if why else "")
+                      + (f'<p class="bp-scope"><a href="{here}#{slug(x["chapter"])}">{es("Read the chapter", "Leer el capítulo")}</a></p>' if x.get("chapter") else "") + "</div></li>")
+        out += f"<div><h4>{es(*names)}</h4><ul>{cases}</ul></div>"
+    return f'<div class="bp-impact" id="impact"><h3 data-es="El impacto, área por área">Impact, area by area</h3><p class="bp-key" data-es="Cada línea juzga un caso, en un lugar y un tiempo. No se suman, y no hay nota para la religión. “Detrás” es nuestra lectura de lo que lo impulsó.">Each line judges one case, in one place and time. They do not add up to a score for the religion. “Behind it” is our own reading of what drove it.</p>{out}</div>'
 
 def profile_page(p, subject, records, header, seo, version):
     out = []
@@ -153,14 +233,20 @@ def profile_page(p, subject, records, header, seo, version):
                       + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "") + "</article>")
         for q, a in part.get("questions", []): inner += f"<div class=\"bp-question\"><h3>{e_(q)}</h3><p>{cited(p, a)}</p></div>"
         if k == "dark": inner = f'<p class="bp-key">{es("After each chapter we give our own reading of what part religion played, and name people of the same faith who objected, where we have found them.", "Tras cada capítulo damos nuestra lectura del papel de la religión y nombramos a creyentes que se opusieron, si los hemos hallado.")}</p>' + inner
+        if k == "evidence": inner += impact(p)
         out.append(f'<section id="{k}" aria-labelledby="{k}-h"><h2 id="{k}-h">{es(name, spanish)}</h2>{inner}</section>')
     index = "".join(f'<li><a href="{here}#{k}">{es(a, b)}</a></li>' for k, (a, b, _) in PARTS.items())
-    sources = "".join(f'<li id="{s["id"]}" value="{s["id"][1:]}"><a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a><span>{e_(s["publisher"])}. {TIERS[s["tier"]]}</span></li>' for s in p["sources"])
+    source = lambda s: (f'<li id="{s["id"]}" value="{s["id"][1:]}"><a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a><span>{e_(s["publisher"])}</span></li>')
+    sources = "".join(f'<h3>{es(a, b)}</h3><ol>' + "".join(source(s) for s in p["sources"] if s["tier"] == n) + "</ol>" for n, a, b in (
+        (1, "Primary sources", "Fuentes primarias"), (2, "Scholarship and investigations", "Estudios e investigaciones"), (3, "Reference works and press", "Obras de referencia y prensa")) if any(s["tier"] == n for s in p["sources"]))
+    facts = "".join(f"<div><dt>{es(a, b)}</dt><dd>{cited(p, c)}</dd></div>" for a, b, c in p["facts"])
     m = p["photo"]
     body = f"""<a class="skip" href="{here}#main">Skip to content</a>{header}
 <main class="now-page bp-profile" id="main"><header>{image(m, None, ' fetchpriority="high"')}<div><a class="bp-back" href="belief.html#{subject["id"]}">{es("Belief &amp; Power", "Creencia y poder")}: {es(subject["name"], subject["es"])}</a><h1>{es(p["name"], p["es"])}</h1><p class="now-lede">{e_(p["lede"])}</p><p class="bp-state">{"" if p["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '}{es("Sources opened", "Fuentes abiertas")} {day(p["checked"])}.</p></div><p class="bp-caption">{e_(m["caption"])} {by(m)}</p></header>
+<dl class="bp-facts">{facts}</dl>
+{timeline(p)}
 <div class="bp-body"><nav class="bp-index" aria-label="The nine parts"><details open><summary>{es("The nine parts", "Las nueve partes")}</summary><ol>{index}</ol></details></nav>
-<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2><ol>{sources}</ol><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
+<div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{sources}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 def search_index():
