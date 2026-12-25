@@ -9183,6 +9183,1268 @@
           "link_status": "opened and read; claims checked 2026-12-24"
         }
       ]
+    },
+    "Myanmar": {
+      "summary": "Conquered by Britain, worked to death under Japan, then ruled for most of its independence by an army that has fired on its own people and, the world's highest court has found, committed genocide.",
+      "turning_points": [
+        {
+          "year": "November 1885 to the 1890s",
+          "title": "The British conquest",
+          "text": "Britain sent about 10,000 troops up the Irrawaddy after a trade dispute, exiled King Thibaw to India and annexed the last independent part of Burma on January 1, 1886. Burmese fighters resisted until the mid-1890s. The British called them bandits.",
+          "source": "s1"
+        },
+        {
+          "year": "1942 to 1943",
+          "title": "The Burma Railway",
+          "text": "Japan forced prisoners of war and Asian laborers to build a railway between Thailand and Burma. Estimates of the Burmese workers run from 65,000 to 90,000, most of them coerced. Between 30,000 and 42,000 of them are thought to have died.",
+          "source": "s2",
+          "event": "romusha-forced-labor"
+        },
+        {
+          "year": "July 19, 1947",
+          "title": "The murder of Aung San",
+          "text": "Gunmen killed Aung San, who was leading the country to independence, and six fellow ministers at a meeting in Rangoon. A rival politician, U Saw, was convicted and hanged in 1948.",
+          "source": "s3",
+          "also": [
+            "s4"
+          ]
+        },
+        {
+          "year": "March 2, 1962",
+          "title": "The army takes power",
+          "text": "General Ne Win overthrew the elected government in a coup. The army would rule, openly or from behind the scenes, for most of the next six decades.",
+          "source": "s5"
+        },
+        {
+          "year": "1988",
+          "title": "The 8888 uprising",
+          "text": "Soldiers fired on huge crowds calling for democracy. Estimates of the dead run from 1,000 to 10,000, and 3,000 is the figure most often used. A new group of generals took over in September.",
+          "source": "s5"
+        },
+        {
+          "year": "May 1990",
+          "title": "An election ignored",
+          "text": "Aung San's daughter, Aung San Suu Kyi, had been under house arrest since July 1989. Her party still won almost 80 percent of the seats. The generals refused to hand over power.",
+          "source": "s5"
+        },
+        {
+          "year": "September 2007",
+          "title": "The Saffron Revolution",
+          "text": "Buddhist monks led marches against military rule. Security forces beat monks and fired into crowds. The government said ten people died. Human Rights Watch documented 20 deaths in Rangoon alone and believes there were many more.",
+          "source": "s6"
+        },
+        {
+          "year": "August 2017",
+          "title": "The attack on the Rohingya",
+          "text": "The army, police and local militias burned villages and killed people from the mostly Muslim Rohingya minority. Doctors Without Borders estimates that at least 6,700 died by violence in the first month. More than 647,000 fled to Bangladesh.",
+          "source": "s7",
+          "event": "rohingya-genocide"
+        },
+        {
+          "year": "February 1, 2021",
+          "title": "The coup",
+          "text": "The army arrested Aung San Suu Kyi and overthrew the elected government. One monitoring group has recorded 8,888 people killed since then. She was moved to house arrest in 2026, with a sentence cut to 18 years.",
+          "source": "s8",
+          "also": [
+            "s9"
+          ]
+        },
+        {
+          "year": "August 2025 to January 2026",
+          "title": "An election under bombardment",
+          "text": "The army stepped up air strikes before and during a staged vote. The UN verified at least 702 civilians killed by the military in that period. Parties backed by the military dominated, and coup leader Min Aung Hlaing became president.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ],
+          "event": "myanmar-election-airstrikes"
+        },
+        {
+          "year": "November 19, 2026",
+          "title": "The genocide ruling",
+          "text": "The International Court of Justice ruled, 9 to 6, that Myanmar committed genocide against the Rohingya. It ordered trials, compensation and safe return for those who fled. Myanmar called the ruling unfair.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ],
+          "event": "rohingya-genocide"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Third Burma War",
+          "publisher": "National Army Museum",
+          "url": "https://nam.ac.uk/explore/third-burma-war",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Burmese and Thais on the Burma-Thailand Railway",
+          "publisher": "Anzac Portal, Australian Department of Veterans’ Affairs",
+          "url": "https://anzacportal.dva.gov.au/wars-and-missions/ww2/pows/burma-thailand-railway/burmese-thais",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Who Killed Aung San?",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/archive/feature/who-killed-aung-san",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "Assassination of Aung San, July 19, 1947",
+          "publisher": "GlobalSecurity.org",
+          "url": "https://www.globalsecurity.org/military/world/myanmar/history-british-8.htm",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Crackdown: Repression of the 2007 Popular Protests in Burma, background chapter (2007)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/reports/2007/burma1207/5.htm",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Burma: Crackdown Bloodier Than Government Admits (December 7, 2007)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2007/12/07/burma-crackdown-bloodier-government-admits",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "MSF: At least 6,700 Rohingya killed during attacks in Myanmar (14 December 2017)",
+          "publisher": "Médecins Sans Frontières",
+          "url": "https://www.msf.org/myanmarbangladesh-msf-surveys-estimate-least-6700-rohingya-were-killed-during-attacks-myanmar",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "New photo of Aung San Suu Kyi released as military says she is moved from prison to house arrest (May 1, 2026)",
+          "publisher": "ABC News (Australia)",
+          "url": "https://www.abc.net.au/news/2026-05-01/aung-san-suu-kyi-moved-from-prison-to-house-arrest/106628858",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Daily Briefing in Relation to the Military Coup (December 21, 2026)",
+          "publisher": "Assistance Association for Political Prisoners",
+          "url": "https://aappb.org/%E2%81%A8daily-21-12-26/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Myanmar army killed over 700 civilians in six months: UN",
+          "publisher": "AFP via Dawn",
+          "url": "https://www.dawn.com/news/2010173",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Myanmar military strikes central heartland to crush resistance (December 1, 2026)",
+          "publisher": "The Kathmandu Post",
+          "url": "https://kathmandupost.com/world/2026/12/01/myanmar-military-strikes-central-heartland-to-crush-resistance",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "The Gambia v. Myanmar: Judgment of 19 November 2026 (press release)",
+          "publisher": "International Court of Justice (via Refworld)",
+          "url": "https://www.refworld.org/sites/default/files/2026-11/178-20261119-pre-01-00-en.pdf",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Myanmar dismisses the UN court's ruling on its responsibility for Rohingya genocide as 'unfair'",
+          "publisher": "Khaosod English (AP)",
+          "url": "https://www.khaosodenglish.com/news/international/2026/11/20/myanmar-dismisses-the-un-courts-ruling-on-its-responsibility-for-rohingya-genocide-as-unfair/",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        }
+      ]
+    },
+    "Afghanistan": {
+      "summary": "Invaded by Britain, the Soviet Union and the United States, and torn by its own rulers and militias, with the Hazara minority attacked again and again and few people ever tried.",
+      "turning_points": [
+        {
+          "year": "1839 to 1842",
+          "title": "The first British invasion",
+          "text": "Britain feared Russian influence and replaced the Afghan ruler with its own choice. Afghans rose up, and almost the whole British force was killed or captured as it retreated from Kabul. A second British army returned and destroyed Kabul's citadel and bazaar.",
+          "source": "s1"
+        },
+        {
+          "year": "1890 to 1893",
+          "title": "The war on the Hazaras",
+          "text": "Abdur Rahman Khan declared a holy war on the Hazaras, a mostly Shia people. His forces killed thousands, enslaved women and children, and gave away their land. By some estimates more than half were killed, enslaved or driven out. Some Hazaras call it genocide.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ]
+        },
+        {
+          "year": "1978 and 1979",
+          "title": "The communist death lists",
+          "text": "Communists seized power in April 1978. Dutch prosecutors later published the regime's own lists of almost 5,000 people it had executed in 1978 and 1979. The lists give each person's name, father's name, job and supposed offense.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ]
+        },
+        {
+          "year": "December 1979 to 1989",
+          "title": "The Soviet war",
+          "text": "Soviet troops fought beside the communist government against rebels. Bombing emptied whole areas of the countryside. Estimates of the dead run from 500,000 to 1.5 million. By 1989 about 6.2 million Afghans were refugees.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ],
+          "event": "soviet-afghan-war"
+        },
+        {
+          "year": "April 1992 to 1993",
+          "title": "The battle for Kabul",
+          "text": "Militias that had fought the Soviets shelled the capital and one another. Tens of thousands of civilians were killed or wounded in the first year. In Afshar in February 1993 fighters killed and abducted hundreds of people. In 2006 parliament passed an amnesty.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ]
+        },
+        {
+          "year": "August 8, 1998",
+          "title": "The Mazar-i-Sharif massacre",
+          "text": "Taliban fighters took the city and hunted down Hazara men and boys. Human Rights Watch believes at least 2,000 people were killed. The Taliban were avenging captured fighters of their own, killed by opposing forces the year before.",
+          "source": "s9"
+        },
+        {
+          "year": "October 2001 to 2021",
+          "title": "The American-led war",
+          "text": "The United States and its allies overthrew the Taliban after the September 11 attacks and stayed for 20 years. The Taliban killed civilians with bombs and targeted attacks. American, allied and Afghan government forces killed civilians in air strikes and raids.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ],
+          "event": "afghanistan-war"
+        },
+        {
+          "year": "October 3, 2015",
+          "title": "The Kunduz hospital strike",
+          "text": "An American plane attacked a Doctors Without Borders hospital and killed 42 people, 14 of them staff. The U.S. military disciplined 16 service members. Nobody was charged with a crime.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ]
+        },
+        {
+          "year": "November 2020",
+          "title": "The Brereton report",
+          "text": "An official Australian inquiry found credible information that its special forces unlawfully killed 39 people in Afghanistan. It said that 25 Australian personnel were involved.",
+          "source": "s14",
+          "event": "afghanistan-war"
+        },
+        {
+          "year": "August 2021 to today",
+          "title": "Women shut out of public life",
+          "text": "The Taliban returned to power and barred girls from secondary school and women from universities and most jobs. The International Criminal Court has issued warrants for four Taliban leaders for persecution, including the supreme leader.",
+          "source": "s15",
+          "event": "taliban-gender-persecution"
+        },
+        {
+          "year": "November 2026",
+          "title": "The older crimes dropped",
+          "text": "Judges at the International Criminal Court closed the investigation into crimes before 2021, which covered the Taliban, Afghan forces and American troops and agents. They said evidence was too hard to secure. The prosecutor has appealed.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "Winter 2026",
+          "title": "Hunger",
+          "text": "About 19 million people, 38 percent of the population, are expected to face serious hunger between November 2026 and April 2027. Aid agencies say more than 4 million children will need treatment for malnutrition.",
+          "source": "s17"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "First Afghan War",
+          "publisher": "National Army Museum",
+          "url": "https://www.nam.ac.uk/explore/first-afghan-war",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Hazaras in Afghanistan",
+          "publisher": "Minority Rights Group",
+          "url": "https://minorityrights.org/minorities/haza",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Afghanistan’s Hazaras: the unknown genocide",
+          "publisher": "NIOD Institute for War, Holocaust and Genocide Studies",
+          "url": "https://niod.nl/en/longreads/afghanistans-hazaras-unknown-genocide",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Afghanistan death lists",
+          "publisher": "Netherlands Public Prosecution Service",
+          "url": "https://www.prosecutionservice.nl/topics/international-crimes/afghanistan-death-lists",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Afghanistan: Soviet invasion and civil war",
+          "publisher": "Mass Atrocity Endings, World Peace Foundation, Tufts University",
+          "url": "https://sites.tufts.edu/atrocityendings/?p=87",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Afghan refugees: briefing note (February 12, 1999)",
+          "publisher": "UN High Commissioner for Refugees",
+          "url": "https://www.unhcr.org/asia/node/8533",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Afghanistan: Bring War Criminals to Justice (July 7, 2005)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2005/07/07/afghanistan-bring-war-criminals-justice",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Dispatches: Afghanistan’s Afshar Agonies Remembered (February 11, 2015)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2015/02/11/dispatches-afghanistans-afshar-agonies-remembered",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Afghanistan: The Massacre in Mazar-i Sharif (November 1, 1998)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.refworld.org/reference/countryrep/hrw/1998/en/40490",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Calculating the costs of the Afghanistan War in lives, dollars and years (Neta Crawford, September 1, 2021)",
+          "publisher": "The Conversation",
+          "url": "https://theconversation.com/calculating-the-costs-of-the-afghanistan-war-in-lives-dollars-and-years-164588",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "UN says Afghan civilian casualties down by 15% last year (AP, February 24, 2021), reporting UNAMA's 2020 annual report",
+          "publisher": "Military Times",
+          "url": "https://www.militarytimes.com/news/your-military/2021/02/24/un-says-afghan-civilian-casualties-down-by-15-last-year/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Initial reaction from MSF on the public release of the US military investigative report",
+          "publisher": "Doctors Without Borders",
+          "url": "https://www.doctorswithoutborders.org/what-we-do/news-stories/news/initial-reaction-msf-public-release-us-military-investigative-report",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Pentagon hospital attack report falls short (May 4, 2016)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2016/05/04/pentagon-hospital-attack-report-falls-short",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s14",
+          "tier": 1,
+          "title": "Chief of Defence Force statement on the IGADF Afghanistan Inquiry (November 19, 2020)",
+          "publisher": "Australian Department of Defence",
+          "url": "https://www.defence.gov.au/news-events/releases/2020-11-19/chief-defence-force-statement-igadf-afghanistan-inquiry",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s15",
+          "tier": 1,
+          "title": "ICC unseals arrest warrants for four Taliban officials",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2026/10/1168521",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "ICC stops probe into alleged crimes by US troops in Afghanistan (November 14, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/11/14/icc-stops-probe-into-alleged-crimes-by-us-troops-in-afghanistan",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Afghanistan, December 2026 Monthly Forecast",
+          "publisher": "Security Council Report",
+          "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-12/afghanistan-36.php",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        }
+      ]
+    },
+    "Belgium": {
+      "summary": "A small country that ran one of the most brutal colonies in Africa, was itself occupied twice, and whose own courts have now ruled on a colonial crime.",
+      "turning_points": [
+        {
+          "year": "1885 to 1908",
+          "title": "King Leopold's Congo",
+          "text": "King Leopold II owned the Congo as his personal property. His agents and companies used hostage-taking, flogging and mutilation to force people to gather rubber. Belgium took over the territory in 1908. In 2020 King Philippe expressed his deepest regrets.",
+          "source": "s1",
+          "also": [
+            "s2",
+            "s3"
+          ],
+          "event": "congo-free-state"
+        },
+        {
+          "year": "Summer 1897",
+          "title": "The human zoo at Tervuren",
+          "text": "Leopold brought 267 Congolese people to Belgium by force and put them on show near Brussels. Seven died. Congolese people were shown behind a bamboo fence again at the Brussels world's fair in 1958.",
+          "source": "s4",
+          "also": [
+            "s5"
+          ]
+        },
+        {
+          "year": "August 1914",
+          "title": "The German invasion",
+          "text": "German troops killed more than 600 civilians at Dinant, and executed hundreds and burned the university library at Leuven. About 6,500 Belgian and French civilians were killed in the first months of the war.",
+          "source": "s6",
+          "also": [
+            "s7"
+          ],
+          "event": "world-war-i"
+        },
+        {
+          "year": "By 1930",
+          "title": "Ethnic papers in Rwanda",
+          "text": "Belgium ruled Rwanda and Burundi after the First World War and governed through the Tutsi elite. By 1930 it had written ethnic group onto identity papers, which helped to turn social groups into fixed races.",
+          "source": "s8"
+        },
+        {
+          "year": "1942 to 1944",
+          "title": "Deportation from Mechelen",
+          "text": "Trains took 25,257 Jews from a camp at Mechelen to occupied Poland, and later several trainloads of Roma. The Jewish underground and the resistance stopped several trains, and about 500 people escaped. In 2012 the prime minister said Belgian authorities had taken part in the persecution.",
+          "source": "s9",
+          "also": [
+            "s10"
+          ]
+        },
+        {
+          "year": "1944 to 1950",
+          "title": "Punishing collaborators",
+          "text": "Belgian courts sentenced 1,214 people to death in person after the war, and 242 were executed. That was three times as many executions as in the previous 110 years. Most of those shot had been involved in killings.",
+          "source": "s11"
+        },
+        {
+          "year": "January 17, 1961",
+          "title": "The murder of Patrice Lumumba",
+          "text": "Congo's first elected prime minister was killed months after independence. A parliamentary inquiry in 2001 found that Belgium bore moral responsibility. The last Belgian accused died in May 2026 while appealing an order to stand trial.",
+          "source": "s12",
+          "also": [
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "year": "April 1994",
+          "title": "Leaving Rwanda",
+          "text": "After ten Belgian peacekeepers were killed, Belgium withdrew its troops from the UN force as the genocide began. In 2000 Prime Minister Guy Verhofstadt asked Rwandans for forgiveness in Kigali.",
+          "source": "s8",
+          "also": [
+            "s15"
+          ],
+          "event": "rwanda-genocide-tutsi"
+        },
+        {
+          "year": "March 22, 2016",
+          "title": "The Brussels bombings",
+          "text": "Suicide bombers from the Islamic State group killed 32 people at the airport and on the metro. In 2023 a court convicted eight men, six of them of murder, and gave sentences of up to life in prison.",
+          "source": "s16",
+          "also": [
+            "s17"
+          ]
+        },
+        {
+          "year": "December 2022",
+          "title": "No apology from parliament",
+          "text": "A commission spent more than two years on the colonial past in Congo, Rwanda and Burundi. It ended without agreement because parties split over a formal apology. Some feared large claims for compensation.",
+          "source": "s18",
+          "also": [
+            "s19"
+          ]
+        },
+        {
+          "year": "December 2024 to May 2026",
+          "title": "A crime against humanity",
+          "text": "A Brussels court ruled that taking mixed-race children from their Congolese mothers was a crime against humanity, and awarded five women compensation. Belgium's highest court upheld the ruling in May 2026.",
+          "source": "s20",
+          "also": [
+            "s21"
+          ]
+        },
+        {
+          "year": "July 2026",
+          "title": "The railway sued",
+          "text": "A Jewish foundation sued the state railway and the Belgian government over the trains that deported Jews. A historian found that the railway was paid nearly 51 million francs for them. The company announced an apology in 2025, but talks over compensation have failed so far.",
+          "source": "s22"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The Three Lives of the Casement Report: Its Impact on Official Reactions and Popular Opinion in Belgium (Pierre-Luc Plasman and Catherine Thewissen, 2016)",
+          "publisher": "Breac: A Digital Journal of Irish Studies, University of Notre Dame",
+          "url": "https://breac.nd.edu/articles/the-three-lives-of-the-casement-report-its-impact-on-official-reactions-and-popular-opinion-in-belgium/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s2",
+          "tier": 1,
+          "title": "Congo Free State (A Guide to the United States' History of Recognition, Diplomatic, and Consular Relations)",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/countries/congo-free-state",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Belgian King Conveys 'Deepest Regrets' For Brutal Colonial Past In Congo (June 30, 2020)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/sections/live-updates-protests-for-racial-justice/2020/06/30/885178095/belgian-king-conveys-deepest-regrets-for-brutal-colonial-past-in-congo",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The human zoo of Tervuren (1897)",
+          "publisher": "Royal Museum for Central Africa",
+          "url": "https://www.africamuseum.be/de/discover/history_articles/the_human_zoo_of_tervuren_1897",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Where Human Zoos Once Stood, a Belgian Museum Now Faces Its Colonial Past (September 26, 2018)",
+          "publisher": "NPR",
+          "url": "https://www.npr.org/2018/09/26/649600217/where-human-zoos-once-stood-a-belgian-museum-now-faces-its-colonial-past",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Germans burn Belgian town of Louvain",
+          "publisher": "History.com",
+          "url": "https://www.history.com/this-day-in-history/august-25/germans-burn-belgian-town-of-louvain",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "German Atrocities, 1914: A History of Denial (John Horne and Alan Kramer)",
+          "publisher": "Yale University Press",
+          "url": "https://yalebooks.yale.edu/9780300107913/german-atrocities-1914",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "The Belgian seeds of Rwanda’s genocide",
+          "publisher": "The Brussels Times",
+          "url": "https://www.brusselstimes.com/world/1114873/the-belgian-seeds-of-rwandas-genocide/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "Mechelen",
+          "publisher": "United States Holocaust Memorial Museum",
+          "url": "https://encyclopedia.ushmm.org/content/en/article/mechelen",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Divided Belgium finally admits Holocaust complicity",
+          "publisher": "The Times of Israel",
+          "url": "https://www.timesofisrael.com/divided-belgium-finally-admits-holocaust-complicity/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "POSTWAREX: final report on the postwar executions in Belgium",
+          "publisher": "Belgian Science Policy Office",
+          "url": "https://belspo.be/Belspo/brain2-be/projects/FinalReports/POSTWAREX_FinRep.pdf",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "Once Again in Belgium: Prosecuting a Colonial Crime: The Assassination of Patrice Lumumba",
+          "publisher": "EJIL: Talk!, European Journal of International Law",
+          "url": "https://www.ejiltalk.org/once-again-in-belgium-prosecuting-a-colonial-crime-the-assassination-of-patrice-lumumba/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Decision on whether former Belgian diplomat should stand trial for war crimes postponed until 2026",
+          "publisher": "The Brussels Times",
+          "url": "https://www.brusselstimes.com/belgium/1630559/decision-on-whether-former-belgian-diplomat-should-stand-trial-for-war-crimes-postponed-until-2026/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Belgian diplomat linked to Lumumba case dies before landmark trial (May 18, 2026)",
+          "publisher": "Africanews",
+          "url": "https://www.africanews.com/2026/05/18/belgian-diplomat-linked-to-lumumba-case-dies-before-landmark-trial/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Belgium requests Rwandan forgiveness",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/news/belgium-requests-rwandan-forgiveness-1.262700",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Six men found guilty of murder over 2016 Brussels terrorist attacks that killed 32 (July 25, 2023)",
+          "publisher": "The Irish Times",
+          "url": "https://www.irishtimes.com/world/europe/2023/07/25/six-men-found-guilty-of-murder-over-2016-brussels-terrorist-attacks-that-killed-32",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s17",
+          "tier": 2,
+          "title": "Court Sentences 5 Suspects to Prison for 2016 Belgian Terror Attack",
+          "publisher": "Voice of America",
+          "url": "https://www.voanews.com/a/court-sentences-5-suspects-to-prison-for-2016-belgian-terror-attack-/7271437.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s18",
+          "tier": 2,
+          "title": "No apologies from Belgium to Congo, Burundi and Rwanda for colonial past for now",
+          "publisher": "Belga News Agency",
+          "url": "https://belganewsagency.eu/no-apologies-from-belgium-to-congo-burundi-and-rwanda-for-colonial-past-for-now",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s19",
+          "tier": 2,
+          "title": "Belgian colonial past: “This issue will come back and demand to be tackled”",
+          "publisher": "JusticeInfo.net",
+          "url": "https://www.justiceinfo.net/en/114310-belgian-colonial-past-this-issue-will-come-back-and-demand-to-be-tackled.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s20",
+          "tier": 2,
+          "title": "Crime against humanity: Why has a court found Belgium guilty of kidnapping? (December 3, 2024)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2024/12/3/crime-against-humanity-why-has-a-court-found-belgium-guilty-of-kidnapping",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s21",
+          "tier": 2,
+          "title": "Belgian Supreme Court upholds historic conviction over colonial atrocities in Congo (May 22, 2026)",
+          "publisher": "Escudo Digital",
+          "url": "https://www.escudodigital.com/en/defense/europe/belgian-supreme-court-upholds-historic-conviction-colonial-atrocities-congo.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s22",
+          "tier": 2,
+          "title": "Jewish Foundation seeks damages over Belgian Holocaust trains (July 29, 2026)",
+          "publisher": "newmobility.news",
+          "url": "https://newmobility.news/en/2026/07/29/jewish-foundation-seeks-damages-over-belgian-holocaust-trains/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        }
+      ]
+    },
+    "Ethiopia": {
+      "summary": "The African state that defeated a European invasion, and one whose own emperors, soldiers and governments have used conquest, famine and war against its people, most recently in Tigray.",
+      "turning_points": [
+        {
+          "year": "1880 to 1900",
+          "title": "Menelik's conquests",
+          "text": "Menelik II expanded the empire to the south, where the Arsi Oromo fought back fiercely for years. A study of the period describes brutal suppression of the newly conquered regions.",
+          "source": "s1",
+          "event": "menelik-conquests"
+        },
+        {
+          "year": "March 1, 1896",
+          "title": "The Battle of Adwa",
+          "text": "Menelik's army routed an Italian invasion, and European powers recognized Ethiopia's independence. About 3,000 Italian prisoners were treated well and later freed. African soldiers who had fought for Italy were reportedly mutilated.",
+          "source": "s2"
+        },
+        {
+          "year": "1935 and 1936",
+          "title": "Italian gas",
+          "text": "Fascist Italy invaded and used mustard gas against soldiers and towns. A Soviet estimate says chemical weapons caused 15,000 of 50,000 Ethiopian casualties. Italy did not officially admit it until 1996.",
+          "source": "s3"
+        },
+        {
+          "year": "February 19 to 21, 1937",
+          "title": "The Addis Ababa massacre",
+          "text": "After grenades were thrown at an Italian ceremony, soldiers and Fascist civilians killed people across the capital for three days. One historian estimates 19,000 dead; another suggested about 10,000. No Italian was punished for it.",
+          "source": "s4"
+        },
+        {
+          "year": "1972 to 1975",
+          "title": "The hidden famine",
+          "text": "At least 40,000 people starved in Wollo and 55,000 in the Ogaden. Emperor Haile Selassie's government concealed the Wollo famine and refused to consider help. The army overthrew him in September 1974.",
+          "source": "s5",
+          "also": [
+            "s6"
+          ]
+        },
+        {
+          "year": "1976 to 1978",
+          "title": "The Red Terror",
+          "text": "The military government led by Mengistu Haile Mariam killed thousands of suspected opponents, many of them young, and left bodies in the streets. The usual estimate is 10,000 to 20,000 dead. Opposition groups also carried out killings, on a smaller scale.",
+          "source": "s7",
+          "also": [
+            "s8"
+          ],
+          "event": "ethiopia-red-terror"
+        },
+        {
+          "year": "1983 to 1985",
+          "title": "Famine as a weapon",
+          "text": "War and government policy turned poor harvests into mass starvation. One scholar puts the famine deaths at 275,000 or more. The government also moved people south by force, which killed at least 50,000. It expelled Doctors Without Borders for speaking out.",
+          "source": "s8"
+        },
+        {
+          "year": "May 1998 to 2000",
+          "title": "War with Eritrea",
+          "text": "The two countries fought over their border. Ethiopia expelled about 75,000 people of Eritrean origin and marked their papers so that they could never return. Eritrea interned about 7,500 Ethiopians and deported thousands.",
+          "source": "s9"
+        },
+        {
+          "year": "June and November 2005",
+          "title": "Killings after an election",
+          "text": "Security forces shot people protesting disputed election results. The deputy head of the official inquiry said 193 were killed, three times the figure the government gave, and accused it of a cover-up. Six police officers also died.",
+          "source": "s10"
+        },
+        {
+          "year": "2006 to 2008",
+          "title": "Mengistu convicted",
+          "text": "An Ethiopian court found Mengistu guilty of genocide after a trial of 12 years. He was sentenced to life in prison and then, on appeal, to death. He had fled in 1991 to Zimbabwe, which refused to send him back.",
+          "source": "s11",
+          "also": [
+            "s6"
+          ],
+          "event": "ethiopia-red-terror"
+        },
+        {
+          "year": "November 2020 to 2022",
+          "title": "The Tigray war",
+          "text": "Federal troops, Eritrean soldiers and Amhara forces fought the party that ran Tigray. UN and Ethiopian investigators found that all sides committed torture and gang rape. An African Union envoy said as many as 600,000 people may have died.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ],
+          "event": "tigray-war"
+        },
+        {
+          "year": "September 2026",
+          "title": "War returns to Tigray",
+          "text": "The 2022 peace deal collapsed, and federal forces took the regional capital, Mekelle, in October. Human Rights Watch says army shelling killed at least 44 civilians in Alamata, and that Tigrayan forces also put civilians at risk.",
+          "source": "s14",
+          "also": [
+            "s15"
+          ]
+        },
+        {
+          "year": "October 30, 2026",
+          "title": "The strike at Rama",
+          "text": "An apparent Ethiopian drone killed 14 civilians who were collecting sorghum from a truck hit the day before, Human Rights Watch says. The government did not answer its questions.",
+          "source": "s16"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "The advent of the Ethiopian empire and Arsi Oromo resistance, 1880 to 1900 (book description)",
+          "publisher": "Brill",
+          "url": "https://www.degruyterbrill.com/document/isbn/9789004265486/html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "How Ethiopia Beat Back Colonizers at the Battle of Adwa",
+          "publisher": "History.com",
+          "url": "https://www.history.com/articles/battle-adwa-ethiopia-africa-colonization",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Italo-Ethiopian war",
+          "publisher": "Stockholm International Peace Research Institute",
+          "url": "https://www.sipri.org/sites/default/files/Italo-Ethiopian-war.pdf",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The Addis Ababa Massacre (review)",
+          "publisher": "History Today",
+          "url": "https://www.historytoday.com/reviews/addis-ababa-massacre",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Evil Days: 30 Years of War and Famine in Ethiopia, introduction (1991)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/reports/pdfs/e/ethiopia/ethiopia.919/b3intro.pdf",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s6",
+          "tier": 2,
+          "title": "Mengistu Haile Mariam",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/biography/mengistu-haile-mariam/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Ethiopian Dictator Mengistu Haile Mariam (1999)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/1999/11/24/ethiopian-dictator-mengistu-haile-mariam",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s8",
+          "tier": 2,
+          "title": "Ethiopia: Red Terror and Famine",
+          "publisher": "Mass Atrocity Endings, World Peace Foundation, Tufts University",
+          "url": "https://sites.tufts.edu/atrocityendings/?p=34",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s9",
+          "tier": 2,
+          "title": "The Horn of Africa War: mass expulsions and the nationality issue (January 30, 2003)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/press/2003/01/ethioerit013003.htm",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "Ethiopian security forces killed 193 protesters, judge says",
+          "publisher": "Sudan Tribune",
+          "url": "https://sudantribune.com/?p=18684",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s11",
+          "tier": 2,
+          "title": "Ethiopia's Mengistu found guilty of genocide (December 2006)",
+          "publisher": "RTÉ News",
+          "url": "https://www.rte.ie/news/2006/1212/83581-ethiopia",
+          "checked": "2026-12-18",
+          "link_status": "opened and read; claims checked 2026-12-18"
+        },
+        {
+          "id": "s12",
+          "tier": 2,
+          "title": "U.N. report says Ethiopia's war marked by 'extreme brutality' (AP, November 3, 2021)",
+          "publisher": "PBS NewsHour",
+          "url": "https://www.pbs.org/newshour/world/u-n-report-says-ethiopias-war-marked-by-extreme-brutality",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Tigray death toll could be as high as 600,000, African Union envoy says (January 16, 2023)",
+          "publisher": "The National",
+          "url": "https://thenationalnews.com/world/africa/2023/01/16/tigray-death-toll-could-be-as-high-as-600000-african-union-envoy-says",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "Ethiopian government forces seize Tigray capital Mekelle as TPLF withdraws (October 4, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/10/4/government-forces-seize-capital-of-ethiopias-tigray-region-from-rebels",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "Human Rights Watch urges probe into alleged war crimes in Ethiopia’s Tigray (December 11, 2026)",
+          "publisher": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/12/11/human-rights-watch-urges-probe-into-alleged-war-crimes-in-ethiopias-tigray",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s16",
+          "tier": 2,
+          "title": "Ethiopia: Drone Strike in Tigray Kills Civilians (December 17, 2026)",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2026/12/17/ethiopia-drone-strike-in-tigray-kills-civilians",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        }
+      ]
+    },
+    "Nicaragua": {
+      "summary": "Invaded by an American adventurer and then by the U.S. Marines, ruled by one family for four decades, and now run by a former revolutionary whose government UN experts accuse of crimes against humanity.",
+      "turning_points": [
+        {
+          "year": "1855 to 1857",
+          "title": "William Walker",
+          "text": "An American adventurer landed with a private army, made himself president in 1856 and canceled the country's ban on slavery to win support from the American South. Central American armies drove him out. He was shot by firing squad in Honduras in 1860.",
+          "source": "s1"
+        },
+        {
+          "year": "1912 to 1933",
+          "title": "The American occupation",
+          "text": "U.S. Marines were in Nicaragua for most of these years. From 1927 they fought the rebels of Augusto César Sandino, partly with bombing from the air, and built a new National Guard. The last of them left in January 1933.",
+          "source": "s2",
+          "also": [
+            "s3"
+          ],
+          "event": "us-occupation-nicaragua"
+        },
+        {
+          "year": "February 21, 1934",
+          "title": "The murder of Sandino",
+          "text": "The National Guard, trained by the Marines, killed Sandino. The Guard then helped its commander, Anastasio Somoza García, to power in 1936. His family ruled for more than 40 years.",
+          "source": "s4"
+        },
+        {
+          "year": "1972",
+          "title": "The Managua earthquake",
+          "text": "An earthquake struck the capital. People close to President Anastasio Somoza Debayle stole most of the relief money sent from abroad.",
+          "source": "s5"
+        },
+        {
+          "year": "1978 and 1979",
+          "title": "The fall of Somoza",
+          "text": "The National Guard bombed its own towns and executed people for living in rebel neighborhoods, the Inter-American Commission found. By one estimate 35,000 people were killed in two years. Sandinista rebels took Managua on July 19, 1979.",
+          "source": "s6",
+          "also": [
+            "s7",
+            "s5"
+          ]
+        },
+        {
+          "year": "December 1981 to 1982",
+          "title": "The removal of the Miskito",
+          "text": "The Sandinista government moved about 8,500 Indigenous people away from the Honduran border, and about half the people of the Coco River fled to Honduras. The Inter-American Commission found that it also illegally killed many at Leimus. The government blamed a rebel plot and fighting.",
+          "source": "s8",
+          "also": [
+            "s9"
+          ]
+        },
+        {
+          "year": "1981 to 1990",
+          "title": "The Contra war",
+          "text": "Rebels armed by the United States fought the Sandinistas. Human Rights Watch found that the Contras attacked civilians, murdered people who were not fighting and mistreated prisoners, systematically. It also documented executions of peasants by Sandinista forces, some of which were prosecuted.",
+          "source": "s10",
+          "also": [
+            "s11"
+          ],
+          "event": "iran-contra-affair"
+        },
+        {
+          "year": "June 27, 1986",
+          "title": "The World Court ruling",
+          "text": "The International Court of Justice found that the United States broke international law by arming the Contras, mining harbors and attacking ports. It ordered reparations. The amount was never settled, and a new Nicaraguan government dropped the case in 1991.",
+          "source": "s12",
+          "also": [
+            "s13"
+          ]
+        },
+        {
+          "year": "April 2018",
+          "title": "The protests",
+          "text": "Police and armed groups loyal to President Daniel Ortega, the former Sandinista leader, crushed nationwide protests. At least 328 people were killed and some 2,000 injured. No police officer has been convicted.",
+          "source": "s14"
+        },
+        {
+          "year": "February 2023",
+          "title": "Citizens no more",
+          "text": "The government put 222 political prisoners on a plane to the United States and took away their nationality. By 2026 it had stripped 452 people of citizenship and closed more than 5,000 organizations, most of them religious.",
+          "source": "s14",
+          "also": [
+            "s15",
+            "s16"
+          ]
+        },
+        {
+          "year": "2026",
+          "title": "What the UN experts found",
+          "text": "UN experts say there are reasonable grounds to believe that crimes against humanity have been committed under Ortega and his wife and co-president, Rosario Murillo. They also reported at least a dozen killings or attempted killings of exiles. Nicaragua called the UN council manipulated.",
+          "source": "s15",
+          "also": [
+            "s16"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "William Walker Invades Nicaragua",
+          "publisher": "EBSCO Research Starters",
+          "url": "https://www.ebsco.com/research-starters/history/william-walker-invades-nicaragua",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Marine Air-Ground Task Force in Nicaragua (Lt. Col. Micheal D. Russ)",
+          "publisher": "Marine Corps History, Marine Corps University Press",
+          "url": "https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/MCH/Marine-Corps-History-Summer-2016/The-Marine-AirGround-Task-Force-in-Nicaragua/",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "'Never Known a Day of Peace' (Mark R. Folse, Naval History, August 2021)",
+          "publisher": "U.S. Naval Institute",
+          "url": "https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace",
+          "checked": "2026-12-17",
+          "link_status": "opened and read; claims checked 2026-12-17"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "The Sandino Manifesto and the Birth of the Nicaraguan Revolution",
+          "publisher": "Origins, Ohio State University",
+          "url": "https://origins.osu.edu/read/sandino-manifesto-nicaraguan-revolution",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Central America, 1977 to 1980",
+          "publisher": "U.S. Department of State, Office of the Historian",
+          "url": "https://history.state.gov/milestones/1977-1980/central-america-carter",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s6",
+          "tier": 1,
+          "title": "Report on the Situation of Human Rights in Nicaragua: conclusions (1978)",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://hrlibrary.umn.edu/iachr/country-reports/nicaragua1978-concl.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s7",
+          "tier": 2,
+          "title": "Human Rights in Nicaragua: Yesterday and Today (1980)",
+          "publisher": "International Commission of Jurists",
+          "url": "https://www.icj.org/wp-content/uploads/1980/01/Nicaragua-human-rights-yesterday-and-today-fact-finding-mission-report-1980-eng.pdf",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s8",
+          "tier": 1,
+          "title": "Report on the Situation of Human Rights of a Segment of the Nicaraguan Population of Miskito Origin: conclusions (1983)",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://hrlibrary.umn.edu/iachr/country-reports/nicaragua1983-ch3.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s9",
+          "tier": 1,
+          "title": "Report on the Situation of Human Rights of a Segment of the Nicaraguan Population of Miskito Origin: the facts (1983)",
+          "publisher": "Inter-American Commission on Human Rights",
+          "url": "https://hrlibrary.umn.edu/iachr/country-reports/nicaragua1983-ch2.html",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s10",
+          "tier": 2,
+          "title": "World Report 1989: Nicaragua",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.refworld.org/node/41388",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s11",
+          "tier": 1,
+          "title": "Final Report of the Independent Counsel for Iran/Contra Matters: Part I, The Underlying Facts",
+          "publisher": "Office of Independent Counsel (copy at FAS)",
+          "url": "https://irp.fas.org/offdocs/walsh/part_i.htm",
+          "checked": "2026-12-22",
+          "link_status": "opened and read; claims checked 2026-12-22"
+        },
+        {
+          "id": "s12",
+          "tier": 1,
+          "title": "Military and Paramilitary Activities in and against Nicaragua: Judgment of June 27, 1986",
+          "publisher": "International Court of Justice (copy, San Diego State University)",
+          "url": "https://loveman.sdsu.edu/docs/1986ICCMilitaryActivities.pdf",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s13",
+          "tier": 2,
+          "title": "Reopening Proceedings for Reparations and Abuse of Process at the International Court of Justice",
+          "publisher": "EJIL: Talk!, European Journal of International Law",
+          "url": "https://www.ejiltalk.org/reopening-proceedings-for-reparations-and-abuse-of-process-at-the-international-court-of-justice/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s14",
+          "tier": 2,
+          "title": "World Report 2024: Nicaragua",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/world-report/2024/country-chapters/nicaragua",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s15",
+          "tier": 2,
+          "title": "UN experts allege Nicaragua’s leaders may have committed crimes against humanity (October 28, 2026)",
+          "publisher": "CP24",
+          "url": "https://www.cp24.com/news/world/2026/10/28/un-experts-allege-nicaraguas-leaders-may-have-committed-crimes-against-humanity/",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        },
+        {
+          "id": "s16",
+          "tier": 1,
+          "title": "Nicaragua: UN Experts uncover corrupt financing of repression and spy network targeting exiles (March 2026)",
+          "publisher": "UN Human Rights Office",
+          "url": "https://www.ohchr.org/en/press-releases/2026/03/nicaragua-un-experts-uncover-corrupt-financing-repression-and-spy-network",
+          "checked": "2026-12-25",
+          "link_status": "opened and read; claims checked 2026-12-25"
+        }
+      ]
     }
   },
   "us_states": {
