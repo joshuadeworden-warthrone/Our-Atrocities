@@ -84,6 +84,12 @@ if(only!=='pages'){
   await rows.first().click();const n=await page.evaluate(()=>history.length);
   await page.keyboard.press('Escape');check(await page.waitForFunction(id=>document.activeElement.dataset&&document.activeElement.dataset.record===id,id,{timeout:3000}).then(()=>true,()=>false),'closing a story returns the keyboard to its row');
   await rows.nth(1).click();await page.keyboard.press('Escape');check(await page.evaluate(()=>history.length)===n,'closed stories do not pile up in the history');
+  // On shorter phones the map buttons and Layers stay above the timeline, and off Browse topics.
+  for(const [width,height] of [[390,844],[390,750],[390,664],[375,600],[375,553],[320,500]]){
+    await page.setViewportSize({width,height});await open();await page.waitForTimeout(250);
+    const [t,f,l,b]=await boxes(page,['.timeline','.oa-map-control','#oa-layer-panel summary','.topics-pill']);
+    check(t&&f&&l&&!touch(t,f)&&!touch(t,l)&&!touch(b,f),`${width}x${height} map buttons leave the timeline clear`);
+  }
   // The 2D map on a phone is large enough to use.
   await page.setViewportSize({width:390,height:844});await open();await page.waitForTimeout(300);
   const m=await page.evaluate(()=>{const s=document.querySelector('#oa-map-svg').getBoundingClientRect(),r=[...document.querySelectorAll('#oa-flat-markers [data-record] circle,#oa-flat-markers [data-cluster] .oa-flat-cluster')].map(c=>c.getBoundingClientRect().width);return {h:Math.round(s.height),min:Math.round(Math.min(...r))};});
