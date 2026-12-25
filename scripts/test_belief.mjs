@@ -37,6 +37,16 @@ try{
  await page.setViewportSize({width:390,height:844});await page.reload();assert.equal(await page.locator('.bp-index ol').isVisible(),false,'the index starts folded on a phone');
  await page.click('.bp-index summary');await page.click('.bp-index a >> nth=6');await page.waitForFunction(()=>!document.querySelector('.bp-index details').open);
  await page.goto(base+'belief.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Creencia y poder');
+ // The site's search finds a profile, or the one chapter asked for, and leaves an ordinary search alone.
+ await page.evaluate(()=>localStorage.clear());await page.setViewportSize({width:1366,height:900});
+ await page.goto(base+'index.html');await page.waitForFunction(()=>window.Theia);const ask=q=>page.evaluate(q=>Theia.profiles(q).then(l=>l.map(p=>p.url)),q);
+ for(const [q,url] of [['Christianity','belief/christianity.html'],['christianty','belief/christianity.html'],['Vatican','belief/christianity.html'],['Protestants','belief/christianity.html#catholics-and-protestants-at-war'],['religion','belief/christianity.html'],['Belief & Power','belief/christianity.html'],['goa inquisition','belief/christianity.html#the-inquisition-in-goa'],['Old Believers','belief/christianity.html#russias-old-believers'],['witch trials','belief/christianity.html#witch-trials']])assert.equal((await ask(q))[0],url,q);
+ for(const q of ['Holocaust','Gaza','Vietnam War','Canada','slavery','Emmett Till'])assert.deepEqual(await ask(q),[],q);
+ await page.goto(base+'index.html?q=goa inquisition');await page.waitForSelector('#library-profiles li');await page.click('#library-profiles a');await page.waitForURL(/christianity\.html#the-inquisition-in-goa$/);
+ for(const size of [{width:1366,height:900},{width:390,height:844}]){await page.setViewportSize(size);await page.goto(base+'belief.html');await page.goto(base+'belief/christianity.html#the-inquisition-in-goa');
+  await page.evaluate(async()=>{for(let last=-1,same=0;same<4;){await new Promise(r=>setTimeout(r,250));same=scrollY===last?same+1:0;last=scrollY;}}); // the smooth scroll has ended
+  const [top,under]=await page.evaluate(()=>[document.querySelector('#the-inquisition-in-goa .bp-when').getBoundingClientRect().top,Math.max(...[...document.querySelectorAll('header,.bp-index')].filter(e=>/sticky|fixed/.test(getComputedStyle(e).position)&&e.getBoundingClientRect().right>380).map(e=>e.getBoundingClientRect()).filter(r=>r.height<200).map(r=>r.bottom))]);
+  assert(top>=under&&top<size.height/2,`a chapter link lands on its heading at ${size.width} (${top} under ${under})`);}
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+`belief/${data.profiles[0].id}.html`);assert.equal(await plain.locator('.bp-index li:visible').count(),9,'the index works without JavaScript');
  console.log('Belief & Power: all checks pass');
 }finally{await browser.close();}

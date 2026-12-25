@@ -168,10 +168,17 @@ function library(){
  // On the home page a search puts the results straight under the search box. They stay there until the reader goes back to the front page.
  function showResults(){if(page!=='library')return;var root=document.documentElement;if(!root.classList.contains('vault-browsing')){root.classList.add('vault-browsing');window.scrollTo(0,0);}}
  // Serial murder cases are not records, so a search that finds some shows them on their own, above the records.
+ // Answers from sections that are not records: serial murder cases and Belief & Power profiles.
+ function showBeside(id,title,rows,all,more){
+  var box=$(id);if(!box){box=document.createElement('section');box.id=id;box.className='library-cases';box.setAttribute('aria-labelledby',id+'-h');$('library-results').before(box);}
+  box.hidden=!rows.length;if(!rows.length){box.innerHTML='';return;}
+  box.innerHTML='<h2 id="'+id+'-h">'+title+'</h2><ul>'+rows.slice(0,4).map(function(r){return '<li><a href="'+esc(r.url)+'">'+esc(r.name)+'</a><span>'+esc(r.note)+'</span></li>';}).join('')+'</ul><a class="library-cases-all" href="'+all+'">'+more+'</a>';
+ }
  function showCases(found){
-  var box=$('library-cases');if(!box){box=document.createElement('section');box.id='library-cases';box.className='library-cases';box.setAttribute('aria-labelledby','library-cases-h');$('library-results').before(box);}
-  box.hidden=!found.length;if(!found.length){box.innerHTML='';return;}
-  box.innerHTML='<h2 id="library-cases-h">'+tr('Serial murder cases','Casos de asesinos en serie')+'</h2><ul>'+found.slice(0,4).map(function(c){return '<li><a href="serial-killers/'+esc(c.id)+'.html">'+esc(c.name)+'</a><span>'+esc(c.victim?c.victim+' '+tr('was killed in this case','murió en este caso'):[c.known_as,c.years,c.place].filter(Boolean).join('. '))+'</span></li>';}).join('')+'</ul><a class="library-cases-all" href="serial-killers.html">'+(found.length>4?tr('See all the cases','Ver todos los casos'):tr('About these cases','Sobre estos casos'))+'</a>';
+  showBeside('library-cases',tr('Serial murder cases','Casos de asesinos en serie'),found.map(function(c){return {url:'serial-killers/'+c.id+'.html',name:c.name,note:c.victim?c.victim+' '+tr('was killed in this case','murió en este caso'):[c.known_as,c.years,c.place].filter(Boolean).join('. ')};}),'serial-killers.html',found.length>4?tr('See all the cases','Ver todos los casos'):tr('About these cases','Sobre estos casos'));
+ }
+ function showProfiles(found){
+  showBeside('library-profiles',tr('In Belief &amp; Power','En Creencia y poder'),found,'belief.html',tr('Open Belief &amp; Power','Abrir Creencia y poder'));
  }
  async function render(reset){
   var version=++renderVersion;
@@ -209,8 +216,9 @@ function library(){
   results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
   var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
+  var belief=q&&!killers&&window.Theia&&Theia.profiles?await Theia.profiles($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
-  showCases(found);
+  showCases(found);showProfiles(belief);
   $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
@@ -223,7 +231,7 @@ function library(){
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
 
   $('library-results').classList.toggle('table-view',layout==='table');
-  $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
+  $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(card).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':belief.length?'<p class="empty">'+tr('No record here matches. The Belief & Power pages above do.','Ningún registro coincide. Las páginas de Creencia y poder de arriba sí.')+'</p>':'<p class="empty">No matching records in this archive. Try broader filters or suggest a new record.</p>';
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
