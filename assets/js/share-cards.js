@@ -112,14 +112,15 @@
   }
   // As many whole sentences as fit the space at a comfortable size, so a card never stops mid-thought.
   // Later sentences often carry the harm itself, so more words beat bigger words.
+  // `complete` marks a line written for the card: its last sentence is often the point, so the title gives way to it.
   function fitSentences(g, text, o) {
     var all = sentences(text), comfortable = o.min + (o.max - o.min) * 0.2, size, n, l;
     for (n = Math.min(4, all.length); n > 0; n--) {
       if (n > 1 && all.slice(0, n).join(' ').length > 300) continue; // a card is read at a glance
-      for (size = o.max; size >= (n > 1 ? comfortable : o.min); size--) {
+      for (size = o.max; size >= (n > 1 && !(o.complete && n === all.length) ? comfortable : o.min); size--) {
         font(g, 500, size, SANS);
         l = lines(g, all.slice(0, n).join(' '), o.width);
-        if (l.length * Math.round(size * 1.45) <= o.height) return { size: size, lines: l, leading: Math.round(size * 1.45), whole: n === all.length || all.slice(0, n).join(' ').length > 110 };
+        if (l.length * Math.round(size * 1.45) <= o.height) return { size: size, lines: l, leading: Math.round(size * 1.45), whole: n === all.length || (!o.complete && all.slice(0, n).join(' ').length > 110) };
       }
     }
     var room = Math.floor(o.height / Math.round(o.min * 1.45));
@@ -282,7 +283,7 @@
       // A very long title takes a fourth line before it loses any words.
       if (/…$/.test(title.lines[title.lines.length - 1])) { shape.lines = 4; shape.min = p.title.min * 0.72; title = fit(g, d.title, shape); }
       fixed = p.kicker * 1.1 + 18 * p.gap + title.lines.length * title.leading + 8 * p.gap + meta.lines.length * meta.leading + 18 * p.gap;
-      lede = fitSentences(g, d.text, { max: p.lede.max, min: p.lede.min, width: t.w - 20, height: t.bottom - t.top - fixed });
+      lede = fitSentences(g, d.text, { max: p.lede.max, min: p.lede.min, width: t.w - 20, height: t.bottom - t.top - fixed, complete: !!d.own });
       most = title.size - 2; first = first || [title, fixed, lede];
     } while (!lede.whole && most >= p.title.min);
     // If a smaller title won no more of the story, keep the large one.
@@ -333,7 +334,7 @@
   }
   // format: link, feed or story. picture: "globe" leaves the photo out.
   function draw(d, format, picture) {
-    return cardLines().catch(function () { return {}; }).then(function (own) { return drawWith(own[d.id] ? Object.assign({}, d, { text: own[d.id] }) : d, format, picture); });
+    return cardLines().catch(function () { return {}; }).then(function (own) { return drawWith(own[d.id] ? Object.assign({}, d, { text: own[d.id], own: true }) : d, format, picture); });
   }
   function drawWith(d, format, picture) {
     var text = [d.kicker, d.title, d.meta, d.text, d.credit, d.sources.join(), d.facts.join()].join(' ');
