@@ -135,7 +135,7 @@ def build(header, seo, version):
     (ROOT / "data" / "source-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Sources | Our Atrocities</title><meta name="description" content="Where our proof comes from, and where to look for yourself: archives, courts, testimony and datasets, and every website our records cite.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/sources.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/sources.css{v}"></head>
 <body data-category="sources"><!-- Written by scripts/build_sources.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page src-page" id="main">
 <section class="src-hero" aria-labelledby="now-title"><div class="now-intro"><h1 id="now-title" data-es="Fuentes de investigación">Research Sources</h1><p class="now-lede" data-es="De dónde viene nuestra evidencia y dónde puede buscar usted.">Where our proof comes from, and where to look for yourself.</p>

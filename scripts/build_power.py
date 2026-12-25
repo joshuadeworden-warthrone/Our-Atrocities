@@ -143,7 +143,7 @@ def build(header, seo, version):
     v = f"?v={version}"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Power and Accountability | Our Atrocities</title><meta name="description" content="Who held power, what they did with it, and what happened to those responsible for documented harm. Every line links to its source.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/power.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/power.css{v}"></head>
 <body><!-- Written by scripts/build_power.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page pow-page" id="main">
 <section class="pow-hero" aria-labelledby="pow-title"><ul class="pow-wall" aria-label="People on this page">{wall}</ul>

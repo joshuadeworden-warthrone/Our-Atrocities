@@ -205,7 +205,7 @@ def build(header, seo, version):
     SHOWN = 5
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Now | Our Atrocities</title><meta name="description" content="What is still happening, which cases are in court and what comes next, with a date and a source for every update.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"></head>
 <body><!-- Written by scripts/build_now.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page" id="main">
 <section class="now-hero" aria-labelledby="now-title"><div class="now-map"><img src="assets/img/now-map.svg{v}" alt="" width="{WIDTH * 5:.0f}" height="{HEIGHT * 5}"><ul aria-label="Developing records on the map">{"".join(pins)}</ul></div>

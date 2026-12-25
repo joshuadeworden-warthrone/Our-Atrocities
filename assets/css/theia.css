@@ -21,17 +21,6 @@
 .theia-kbd { font: 11px/1 ui-monospace, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
 .theia-form:focus-within .theia-kbd { display: none; }
 
-/* The eye: Theia was linked to sight, and to the old idea that eyes cast light. */
-.theia-eye {
-  position: relative; flex: none; width: 22px; height: 13px;
-  border-radius: 75% 0; transform: rotate(45deg) scale(.82);
-  background: radial-gradient(circle at 50% 50%, #120d02 0 22%, #f7d77a 24% 40%, #c98b2b 42% 58%, rgba(0,0,0,0) 60%), #f3ead2;
-  box-shadow: 0 0 8px rgba(247, 215, 122, .55);
-}
-.theia-form:focus-within .theia-eye { animation: theia-glow 2.4s ease-in-out infinite; }
-@keyframes theia-glow { 0%, 100% { box-shadow: 0 0 6px rgba(247, 215, 122, .5); } 50% { box-shadow: 0 0 16px 3px rgba(247, 215, 122, .9); } }
-@media (prefers-reduced-motion: reduce) { .theia-eye { animation: none !important; } }
-
 /* Narrower screens: the bar folds into an eye button and opens over the top bar. */
 @media (max-width: 1100px) {
   .theia { flex: none; margin: 0; }
@@ -55,7 +44,7 @@
   background: rgba(13, 18, 32, 0.94); border: 1px solid #6b5a28; box-shadow: 0 6px 24px rgba(0,0,0,.45);
 }
 .ask-chip[hidden] { display: none; }
-.ask-chip .theia-eye { width: 18px; height: 11px; }
+.ask-chip .theia-eye { --eye: 20px; }
 .ask-chip .ask-q { background: none; border: 0; padding: 0; color: #f3ead2; font: inherit; font-weight: 600; cursor: pointer;
   min-width: 0; max-width: 36vw; overflow: hidden; text-overflow: ellipsis; }
 .ask-chip .ask-q:hover, .ask-chip .ask-q:focus-visible { color: #f0c85a; text-decoration: underline; }
