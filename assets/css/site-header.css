@@ -1,4 +1,4 @@
-@import url("brand.css?v=20270105sc");
+@import url("brand.css?v=20270105sd");
 /* Shared Our Atrocities header for the plain text pages (events/index, history/*, research.html).
    Mirrors the header on the research pages (research.css) so every page carries the same logo and nav. */
 .site-header{position:sticky;top:0;z-index:10;margin:0 calc(50% - 50vw) 28px;width:100vw;background:linear-gradient(105deg,#111922,#0b1018 65%);border-bottom:1px solid #35404d;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -31,3 +31,5 @@
 }
 /* The header is 100vw wide, which includes the scrollbar; without this the page scrolls sideways by that much. */
 html{overflow-x:clip}
+/* The phone row of main pages sits right under this header, so the space below moves from the header to the row. */
+@media screen and (max-width:650px){.site-header:has(+.main-row){margin-bottom:0}.site-header+.main-row{width:100vw;margin:0 calc(50% - 50vw) 28px}}

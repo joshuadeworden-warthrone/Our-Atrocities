@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270105sc"
+ASSET_V = "20270105sd"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -76,11 +76,21 @@ def site_nav(root="", current=""):
     main, more = menu_links(root, current)
     return f'<nav class="site-nav" aria-label="Main navigation">{main}<details class="nav-more">{more}</details></nav>'
 
+def main_row(root="", current=""):
+    """The main pages as one row under the header, which phones slide sideways (styles at the end of brand.css).
+    The short script runs before the row is drawn: it brings the current page into view (again when the phone is turned) and tells the fades which side has more."""
+    links = "".join(f'<a href="{root}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in NAV_LINKS)
+    return (f'<!-- row:start --><nav class="main-row" aria-label="Main pages"><div>{links}</div></nav><script>(function(n){{var r=n.firstChild,c=r.querySelector("[aria-current]"),w=0;'
+            'function f(){var m=r.scrollWidth-r.clientWidth;n.classList.toggle("more-left",r.scrollLeft>4);n.classList.toggle("more-right",r.scrollLeft<m-4)}'
+            'function s(){if(c&&r.clientWidth!==w)r.scrollLeft=c.offsetLeft-(r.clientWidth-c.offsetWidth)/2;w=r.clientWidth;f()}'
+            's();r.addEventListener("scroll",f,{passive:true});addEventListener("resize",s)})'
+            '(document.currentScript.previousElementSibling)</script><!-- row:end -->')
+
 def site_header(root, current="", tools=""):
     """The same Our Atrocities header (logo, wordmark, nav) used on the research pages. root is the path to the site root."""
     return (f'<header class="site-header"><div class="header-inner"><a class="wordmark" href="{root}index.html">'
             f'<span class="brand-symbol oa-logo" aria-hidden="true"></span><span>Our <strong>Atrocities</strong></span></a>'
-            f'{site_nav(root, current)}{tools}</div></header>')
+            f'{site_nav(root, current)}{tools}</div></header>{main_row(root, current)}')
 
 def atlas_nav():
     main, more = menu_links("", "atlas.html")
@@ -93,6 +103,8 @@ def stamp_menus():
         current = {"collections.html": "index.html"}.get(path.name, path.relative_to(ROOT).as_posix())
         text = path.read_text(encoding="utf-8")
         new = re.sub(r'<nav class="site-nav".*?</nav>', lambda m: site_nav("", current), text, count=1, flags=re.S)
+        if 'class="site-header"' in new:
+            new = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", "", new, flags=re.S).replace("</header>", "</header>" + main_row("", current), 1)
         if new != text: path.write_text(new, encoding="utf-8")
 
 def page(title, desc, body, canonical):
@@ -547,7 +559,8 @@ def main():
     stamp_menus()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe.
     atlas_path = ROOT / "atlas.html"
-    atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)
+    atlas_html = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", lambda m: main_row("", "atlas.html"), atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)
+    atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_html, count=1, flags=re.S)
     template = with_seo(atlas_html, base, "Atlas of Humanity: a documented world map", "atlas.html",
                         "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.")
     atlas_path.write_text(template, encoding="utf-8")
