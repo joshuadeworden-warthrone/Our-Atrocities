@@ -1,7 +1,7 @@
 /* The Evidence Vault's record page (events/<id>.html). It loads after site.css, institution.css and accountability.css, which style
    the story's own parts (quotes, outcomes, sources, evidence), so those look the same here and in the Atlas panel. */
 .record-page body{overflow:visible!important;font:16px/1.6 var(--oa-sans)}
-.record-page .site-header{position:sticky;margin:0;width:100%;z-index:20}
+.record-page .site-header{position:sticky;margin:0;width:100%;z-index:20}.record-page .site-header+.main-row{width:100%;margin:0}
 .record-page .site-nav{margin-left:auto}
 #settings-slot{flex:none;width:38px;height:38px}
 #settings-slot .settings-btn{position:static;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #394654;border-radius:7px;background:#0e1520;color:var(--oa-ink)}

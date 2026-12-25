@@ -44,3 +44,22 @@
 }
 @media(prefers-reduced-motion:reduce){:is(.brand-symbol,.brand-mark),:is(.brand-symbol,.brand-mark)::after{animation:none!important}}
 .oa-reduce-motion :is(.brand-symbol,.brand-mark),.oa-reduce-motion :is(.brand-symbol,.brand-mark)::after{animation:none!important}
+
+/* The row of main pages under the header, on phones only. It slides sideways; the page you are on is lit and starts in view.
+   It scrolls away with the page, so reading keeps its room, and the header's Menu still lists the same pages.
+   The links are written by main_row() in scripts/build_pages.py. */
+.main-row{display:none}
+@media screen and (max-width:650px){
+ .main-row{display:block;position:relative;height:44px;background:#0b1018;border-bottom:1px solid #35404d;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+ .main-row>div{position:relative;display:flex;height:100%;padding:0 6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+ .main-row>div::-webkit-scrollbar{display:none}
+ .main-row a{position:relative;flex:none;display:flex;align-items:center;padding:0 12px;color:#b9c1cc;font-size:15px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap}
+ .main-row a:active{color:#f3f0e9}
+ .main-row a[aria-current]{color:#f0d6a6}
+ .main-row a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#d9b36c}
+ .main-row a:focus-visible{outline:2px solid #f0d6a6;outline-offset:-4px;border-radius:8px}
+ .main-row::before,.main-row::after{content:"";position:absolute;z-index:1;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .15s}
+ .main-row::before{left:0;background:linear-gradient(90deg,#0b1018,#0b101800)}
+ .main-row::after{right:0;background:linear-gradient(270deg,#0b1018,#0b101800)}
+ .main-row.more-left::before,.main-row.more-right::after{opacity:1}
+}

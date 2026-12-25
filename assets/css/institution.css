@@ -1,5 +1,5 @@
-@import url("design-system.css?v=20270104br-mission-1");
-@import url("brand.css?v=20270104br");
+@import url("design-system.css?v=20270104bs-mission-1");
+@import url("brand.css?v=20270104bs");
 /* Our Atrocities | evidence-led identity. Loaded after the existing atlas styles. */
 :root{--bg:#080b11;--panel:#111722;--line:#293241;--text:#f0eee8;--muted:#a8b0bd;--accent:#c9a46a;--red:#b94a4a;--green:#739a83;--radius:7px;--oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;--oa-mono:"IBM Plex Mono",ui-monospace,monospace;font-family:var(--oa-sans)}
 *{box-sizing:border-box}
@@ -567,4 +567,14 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 @media(max-width:650px){
  .oa-flat-map{padding:0 0 185px}.oa-map-frame{width:100%;height:100%;display:flex;flex-direction:column}
  #oa-map-svg{flex:1 1 0;min-height:0;aspect-ratio:auto;border-width:0 0 1px;border-radius:0}
+}
+/* Phones: the row of main pages (brand.css) sits between the header and the map's own section bar, so what is pinned below moves down. */
+@media screen and (max-width:650px){
+ .oa-institution:not(.record-page) .main-row{position:fixed;z-index:25;top:63px;left:0;right:0;height:40px}
+ .oa-mapbar{top:103px}
+ .oa-atlas-status{top:160px}.oa-canvas-tools{top:160px}.oa-institution .topics-pill{top:198px}
+ .oa-institution .filters,.oa-institution .topics{top:158px}
+ .oa-atlas-list{top:210px}.oa-flat-map{top:152px}.oa-layer-content{top:160px;max-height:calc(100dvh - 174px)}
+ .oa-borders-now{top:160px}
+ .oa-institution.text-view .oa-reading-progress{top:103px}.oa-institution.text-view .story{margin-top:117px}
 }

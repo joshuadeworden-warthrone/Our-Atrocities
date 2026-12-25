@@ -1,4 +1,5 @@
 // The More menu is the same list, in the same order, on every page and at every width, and the header fits.
+// On phones the main pages also stand in a row under the header that slides sideways.
 // Run: python3 -m http.server 8765 & node scripts/test_menu.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -30,4 +31,22 @@ await Promise.all([0,1,2,3].map(async()=>{
 const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto(base+'methodology.html');
 await page.click('.nav-more summary');assert.ok(await page.isVisible('.nav-more a.nav-main[href="now.html"]'));
 await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-more').getAttribute('open'),null,'Escape closes the menu');
-await browser.close();console.log(`Passed: same menu on ${pages.length} pages, ${checked} page and width pairs.`);
+await page.close();
+// Phones: the row of main pages under the header slides sideways, shows part of the next page, starts on the current one and covers nothing.
+const rows=[...pages];await Promise.all([0,1,2,3].map(async()=>{
+ const page=await browser.newPage({viewport:{width:390,height:800}});
+ for(let path;(path=rows.shift());){
+  await page.goto(base+path,{waitUntil:'load'});await page.waitForTimeout(300);
+  for(const width of [390,320,360,430,650,651,1440]){
+   await page.setViewportSize({width,height:800});await page.waitForTimeout(60);
+   const at=`${path} row at ${width}px`,r=await page.evaluate(async()=>{scrollTo({top:0,behavior:'instant'});for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);const n=document.querySelector('.main-row'),b=n.getBoundingClientRect();if(!b.height)return null;
+    const d=n.firstChild,bar=document.querySelector('.site-header,.topbar').getBoundingClientRect(),next=(document.querySelector('.oa-mapbar')||document.querySelector('.main-row~:not(script)')).getBoundingClientRect(),c=d.querySelector('[aria-current]'),k=c&&c.getBoundingClientRect();
+    return {names:Array.from(d.children,a=>a.textContent),under:Math.abs(b.top-bar.bottom)<1.5,clear:next.top>=b.bottom-1,wide:b.left<=0&&b.right>=innerWidth-1,tall:b.height>=40,slides:d.scrollWidth>d.clientWidth,hint:n.classList.contains('more-right')||n.classList.contains('more-left'),inView:!c||(k.left>=0&&k.right<=innerWidth),page:document.documentElement.scrollWidth<=innerWidth};});
+   if(width>650){assert.equal(r,null,at+': hidden');continue;}
+   assert.deepEqual(r.names,MAIN,at);for(const k of ['under','clear','wide','tall','page'])assert.ok(r[k],`${at}: ${k} ${JSON.stringify(r)}`);
+   assert.equal(r.hint,r.slides,at+': fade says there is more');assert.ok(r.inView,at+': current page in view');
+  }
+ }
+ await page.close();
+}));
+await browser.close();console.log(`Passed: same menu on ${pages.length} pages, ${checked} page and width pairs, and the phone row on every one.`);
