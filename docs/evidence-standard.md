@@ -341,3 +341,16 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Evidence Vault:** the "Stolen Lives" category (`index.html?category=killers`) lists the cases, with menus for the kind of case and the warnings missed. They are not counted among the records.
 - **Search:** Theia finds a case by its name or a victim's name (`Theia.cases`). A country only finds cases when the question is about murder.
 - `published` needs a Tier 1 source and nothing left to check. Otherwise the case is under review and `open` tells the reader what is missing. The build stops if this is broken.
+
+## 18. Belief & Power (Joshua, Dec 25 2026)
+
+`belief.html` and the profiles in `belief/` are written by `scripts/build_belief.py` from `data/belief.json`. The rule is evidence above allegiance.
+
+- **The same nine parts, in the same order, for every tradition**, religious or not: origins and development, scriptures and sacred texts, beliefs and practices, historical expansion, dark chapters, contributions to humanity, controversies and contradictions, modern-day influence, evidence and assessment. The build stops if a part is missing, if a citation has no source or if a source is never cited.
+- **Worst chapters are told whoever is responsible.** Each has a `role`, our own reading of what religion did there: `motive`, `justification` (shown as "the excuse"), `both`, `context` or `institution`, with one line saying why. `against` names people of the same faith who objected. Leave it out when no source has been opened. Never fill it to look balanced.
+- **No score for a religion.** Judge a named institution, movement, place and period. The assessment says what is missing.
+- **Indigenous peoples are never grouped as one religion.** Each people gets a profile of its own.
+- **Belief is not proof.** That people believed in witchcraft does not show that it worked. A supernatural claim that can be tested goes to Claims. Whether gods exist is not something this archive rules on.
+- **Counts need their limits beside them.** Pew's harassment figures count countries with at least one case, not severity.
+- A new profile starts as `review`. It becomes `published` when every sentence has been checked against its source.
+- After adding a profile: `python3 scripts/build_photos.py`, `node scripts/build_og.js --belief`, then `python3 scripts/build_pages.py`. Test: `node scripts/test_belief.mjs`.

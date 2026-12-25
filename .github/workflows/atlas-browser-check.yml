@@ -71,6 +71,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-killers.log 2>&1 &
           sleep 1
           node scripts/test_killers.mjs
+      - name: Exercise Belief & Power
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-belief.log 2>&1 &
+          sleep 1
+          node scripts/test_belief.mjs
       - name: Exercise the Research Sources page
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sources.log 2>&1 &

@@ -1,7 +1,7 @@
 // Generate social preview images (assets/og/<id>.jpg, 1200x630) for every event and person,
 // plus assets/og/site.jpg for the home page. Needs Playwright with Chromium.
 // Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone,
-// --killers for only the serial murder cases, or --site for only site.jpg;
+// --belief for only Belief & Power and its profiles, --killers for only the serial murder cases, or --site for only site.jpg;
 // then python3 scripts/build_pages.py)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -49,8 +49,20 @@ const server = http.createServer((req, res) => {
     await page.screenshot({ path: path.join(out, 'serial-killers.jpg'), type: 'jpeg', quality: 86 });
     await page.close(); console.log(`Wrote ${cases.length + 1} serial murder preview images`);
   };
+  // Belief & Power and each profile: the opening picture and title, without the menu.
+  const drawBelief = async () => {
+    const page = await openPage(), ids = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'belief.json'), 'utf8')).profiles.map((p) => p.id);
+    for (const [url, name] of [['belief.html', 'belief'], ...ids.map((i) => [`belief/${i}.html`, 'belief-' + i])]) {
+      await page.goto(`http://localhost:${port}/${url}`);
+      await page.addStyleTag({ content: '.site-header,.main-row,.bp-caption,.bp-state,.bp-back{display:none!important}.now-page>.bp-hero,.now-page.bp-profile>header{min-height:630px!important}' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 86 });
+    }
+    await page.close(); console.log(`Wrote ${ids.length + 1} Belief & Power preview images`);
+  };
+  if (process.argv.includes('--belief')) { await drawBelief(); await b.close(); server.close(); return; }
   if (process.argv.includes('--site')) { const page = await openPage(); await drawSite(page, port); await page.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return; }
-  await drawKillers();
+  await drawKillers(); await drawBelief();
   if (process.argv.includes('--killers')) { await b.close(); server.close(); return; }
   // The cards come from the reading view, which has the same data but no 3D globe to slow it down.
   const drawers = await Promise.all([0, 1, 2].map(openPage));
