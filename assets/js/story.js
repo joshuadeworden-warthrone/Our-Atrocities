@@ -471,6 +471,11 @@
       return (k.high == null ? 'At least ' + m(k.low) : k.low == null ? 'Up to ' + m(k.high) : k.low === k.high ? m(k.low) : m(k.low) + ' to ' + m(k.high)) + ' million';
     }
     // The facts on a share card. share-cards.js draws them. The words come from the entry itself, never from a generic blurb.
+    // A card names what was done, from the documented misconduct, and falls back to the subject type.
+    function cardKicker(e) {
+      var C = root.OAClasses, done = C.detailed(e) ? C.conductList(e).slice(0, 2).join(' · ') : '';
+      return done || C.subject(e);
+    }
     function eventCardData(e) {
       var theory = isTheory(e), k = e.scale && e.scale.killed, sec = e.sections || {}, m = (ctx.media[e.id] || [])[0], facts = [];
       var verdict = theory ? evidenceLabel[e.evidence_strength].replace(/ theory$/i, '') + ' claim' : '';
@@ -481,7 +486,7 @@
       facts.push(['Sources', !primary ? String(total) : primary < total ? total + ' (' + primary + ' primary)' : total === 1 ? '1 primary record' : total + ', all primary']);
       if (e.status !== 'published' && facts.length < 3) facts.push(['Status', 'Under review']);
       return { id: e.id, url: siteBase() + 'events/' + e.id + '.html', title: e.title, when: e.date.display,
-        kicker: (theory ? 'Checked against the record' : (!isGood(e) && root.OAClasses && root.OAClasses.subject(e)) || (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
+        kicker: (theory ? 'Checked against the record' : (!isGood(e) && root.OAClasses && cardKicker(e)) || (typeInfo[e.type.primary] || {}).label || '') + (e.status === 'published' ? '' : ' · Draft'),
         verdict: verdict, verdictColor: e.evidence_strength === 'disproven' ? '#ff8d85' : '#e6c384',
         meta: [e.date.display, e.location.name].filter(Boolean).join(' · '), color: theory ? '#b8bcc8' : (typeInfo[e.type.primary] || {}).color || '#e0a458',
         text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),

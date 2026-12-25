@@ -8,10 +8,10 @@ html:has(.workspace){overflow-x:clip}
 .workspace .desk-hero h1:focus{outline:0}
 .workspace .desk-hero{border:0;margin-bottom:0;padding-bottom:22px}
 
-/* Opening: the photo runs to the right edge, the words sit over the open book. */
+/* Opening: the photo runs to the right edge, the words sit over its dark side. */
 [data-desk-room=research] .workspace .desk-hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(520px,43vw,700px);margin:0 var(--wide);padding:44px var(--in) 50px;background:#0c0d10}
 [data-desk-room=research] .workspace .w-photo{display:block;position:absolute;inset:0 0 0 auto;width:66%;margin:0;z-index:-1}
-.w-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%;-webkit-mask:linear-gradient(90deg,#0000,#0005 30%,#000 62%);mask:linear-gradient(90deg,#0000,#0005 30%,#000 62%)}
+.w-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%;filter:brightness(.86);-webkit-mask:linear-gradient(90deg,#0000,#0005 30%,#000 62%);mask:linear-gradient(90deg,#0000,#0005 30%,#000 62%)}
 .w-photo figcaption{position:absolute;right:max(18px,calc(50vw - 612px));bottom:14px;max-width:370px;padding:6px 10px;border-radius:6px;background:#0b0d10d9;font-size:12px;line-height:1.45;color:#c4ccd6}
 .w-photo figcaption a{color:inherit}
 [data-desk-room=research] .workspace .desk-hero>div{max-width:620px;position:relative;z-index:1}
@@ -185,10 +185,11 @@ html:has(.workspace){overflow-x:clip}
 @media(max-width:700px){
  [data-desk-room=research] .workspace .desk-hero{display:block;min-height:0;padding-top:0;padding-bottom:30px}
  [data-desk-room=research] .workspace .w-photo{position:relative;inset:auto;width:auto;margin:0 calc(0px - var(--in))}
- .w-photo img{height:72vw;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
+ .w-photo img{height:76vw;object-position:62% 30%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}
  .w-photo figcaption{position:static;max-width:none;margin:0;padding:0 4vw;background:none;font-size:11.5px}
  [data-desk-room=research] .workspace .desk-hero h1{margin-top:18px;font-size:clamp(46px,14vw,62px)}
- [data-desk-room=research] .workspace .desk-language{top:12px;right:4vw}.workspace .desk-language{flex-direction:column}
+ /* Below the words on a phone, so it never covers the face in the photo. */
+ [data-desk-room=research] .workspace .desk-language{position:static;flex-direction:row;align-items:center;justify-content:space-between;margin-top:20px}
  .ask-hits{padding:4px 13px}.ask-hits article{grid-template-columns:52px minmax(0,1fr)}.ask-hits .w-do{grid-column:2;flex-direction:row;align-items:center;gap:16px}
  .ask-line .btn{padding:0 17px}
  .workspace .rooms{overflow-x:auto;scrollbar-width:none;margin-right:calc(0px - var(--in))}.workspace .rooms a{flex:none;padding:15px 13px 13px}
