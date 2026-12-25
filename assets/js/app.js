@@ -32,6 +32,7 @@
   var PARTY_PALETTE = ['#e0a458', '#4f9dde', '#d7263d', '#7bc47f', '#c45bd6', '#f2e94e', '#f46036', '#5fd3c6', '#9b6b43', '#8a8fa3'];
   var zoomScale = 1, zoomTimer = null, atlasLabels = [], labelsVisible = true, bordersVisible=true, lastClusterSignature = '', markerList = [], atlasLabelRecords = [], use3DIcons = false;
   var learning = {}, media = {}, people = [];
+  var finishEarth = function () {};
   var placeFeatures = null, places = { aliases: {}, states: {}, countries: {} }, countryHistory = {}, stateHistory = {};
   var story = Story.create({
     get events() { return events; }, get people() { return people; }, get media() { return media; }, get learning() { return learning; },
@@ -428,7 +429,7 @@
     if (typeof Globe !== 'function') throw new Error('Globe library missing');
     var P = window.OAPrefs || {}, lite = P.lite ? P.lite() : false;
     globe = Globe({ rendererConfig: { antialias: !lite, powerPreference: lite ? 'low-power' : 'high-performance' } })($('globe'))
-      .globeImageUrl(lite ? 'assets/img/earth-blue-marble-lite.jpg' : 'assets/img/earth-blue-marble.jpg')
+      .globeImageUrl('assets/img/earth-blue-marble-lite.jpg')   // the small image first, so the globe shows early; finishEarth() sharpens it
       .backgroundColor('#080B11')
       .atmosphereColor('#8099B6')
       .atmosphereAltitude(0.12)
@@ -471,17 +472,14 @@
       .arcDashAnimateTime(2200)
       .arcAltitudeAutoScale(0.35);
 
+    globe.__oaBase = 'photo';
     // Shiny oceans: a water mask drives the specular highlight, so land stays matte.
     try {
       var gm = globe.globeMaterial(), T3 = window.THREE;
-      if (!lite) globe.bumpImageUrl('assets/img/earth-topology.jpg');
       // Sharp enough on phones without drawing 9x the pixels.
       var dpr = window.devicePixelRatio || 1, small = window.innerWidth <= 700;
       globe.renderer().setPixelRatio(Math.min(dpr, lite ? 1 : small ? 1.5 : 2));
       if (gm && T3 && T3.TextureLoader && !lite) {
-        new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
-          gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
-        });
         gm.bumpScale = 6;
       }
       if (lite) gm.shininess = 6;
@@ -570,6 +568,24 @@
         sharpState = 2;
       });
     }
+    // Once the globe is on screen, fetch what only makes it look better: the 4K Earth, the relief and the shine on the oceans.
+    finishEarth = function () {
+      finishEarth = function () {};
+      if (lite) return;
+      var T3 = window.THREE, gm = globe.globeMaterial();
+      if (!T3 || !T3.TextureLoader || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.jpg').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
+      new T3.TextureLoader().load('assets/img/earth-blue-marble.jpg', function (tex) {
+        // The reader may already have zoomed in to a sharper image or chosen the terrain base.
+        if (sharpState === 2 || (window.OAAtlas && window.OAAtlas.layerOptions().base !== 'photo')) { tex.dispose(); return; }
+        if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
+        var old = gm.map; gm.map = tex; gm.needsUpdate = true;
+        if (old && old !== tex) old.dispose();
+      });
+      globe.bumpImageUrl('assets/img/earth-topology.jpg');
+      new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
+        gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
+      });
+    };
     var controls = globe.controls();
     controls.autoRotate = false;
     document.addEventListener('oa-prefs', function () { if (P.reducedMotion && P.reducedMotion()) { controls.autoRotate = false; globe.ringsData([]); } else scheduleCrowding(); });
@@ -1357,6 +1373,25 @@
     }).join('') + '</ul>';
   }
   function slug(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  // The country histories are a large file that only a place panel shows, so they load after the globe, or when a place is opened.
+  var historyLoad = null;
+  function loadHistory() {
+    return historyLoad = historyLoad || getJson('data/history.json').then(function (d) { countryHistory = d.countries || {}; stateHistory = d.us_states || {}; }).catch(function () { historyLoad = null; });
+  }
+  function placeHistory(name, isState) {
+    var hist = isState ? stateHistory[name] : countryHistory[name], h = '';
+    if (hist && hist.turning_points && hist.turning_points.length) {
+      var hs = {}; (hist.sources || []).forEach(function (s, i) { hs[s.id] = { n: i + 1, s: s }; });
+      h += '<h3>General history</h3><ol class="place-history">' + hist.turning_points.map(function (t) {
+        var src = hs[t.source];
+        return '<li><span class="ph-year">' + esc(t.year) + '</span><b>' + esc(t.title) + '</b><p>' + esc(t.text) +
+          (src ? ' <a class="theia-cite" href="' + esc(src.s.url) + '" target="_blank" rel="noopener" title="' + esc(src.s.title + ', ' + src.s.publisher) + '">[' + src.n + ']</a>' : '') + '</p>' +
+          (t.event ? '<button type="button" data-go="' + esc(t.event) + '">Read the entry</button>' : '') + '</li>';
+      }).join('') + '</ol>';
+      h += '<p class="notes"><a href="history/' + (isState ? 'us-' : '') + esc(slug(name)) + '.html">Full history page for ' + esc(name) + '</a></p>';
+    }
+    return h;
+  }
   function openPlace(f) {
     if (!f) return;
     if (tour.active) return;
@@ -1378,17 +1413,7 @@
       h += '</dl>';
       if (info.summary) h += '<p>' + esc(info.summary) + '</p>';
     }
-    var hist = isState ? stateHistory[name] : countryHistory[name];
-    if (hist && hist.turning_points && hist.turning_points.length) {
-      var hs = {}; (hist.sources || []).forEach(function (s, i) { hs[s.id] = { n: i + 1, s: s }; });
-      h += '<h3>General history</h3><ol class="place-history">' + hist.turning_points.map(function (t) {
-        var src = hs[t.source];
-        return '<li><span class="ph-year">' + esc(t.year) + '</span><b>' + esc(t.title) + '</b><p>' + esc(t.text) +
-          (src ? ' <a class="theia-cite" href="' + esc(src.s.url) + '" target="_blank" rel="noopener" title="' + esc(src.s.title + ', ' + src.s.publisher) + '">[' + src.n + ']</a>' : '') + '</p>' +
-          (t.event ? '<button type="button" data-go="' + esc(t.event) + '">Read the entry</button>' : '') + '</li>';
-      }).join('') + '</ol>';
-      h += '<p class="notes"><a href="history/' + (isState ? 'us-' : '') + esc(slug(name)) + '.html">Full history page for ' + esc(name) + '</a></p>';
-    }
+    h += '<div class="place-history-slot">' + placeHistory(name, isState) + '</div>';
     h += '<h3>Events on the map here</h3>';
     h += here.length ? eventButtons(here) : '<p class="notes">No events on the map are located here yet.</p>';
     if (here.length) {
@@ -1417,6 +1442,13 @@
     var pp = $('place-party');
     if (pp) pp.addEventListener('click', function () { state.party = name; syncControls(); update(); });
     if (globe) { globe.controls().autoRotate = false; }
+    // Opened before the histories arrived: add this place's history when they do, if the panel still shows it.
+    var slot = el.querySelector('.place-history-slot');
+    if (!slot.innerHTML) loadHistory().then(function () {
+      if (!slot.isConnected || slot.innerHTML) return;
+      slot.innerHTML = placeHistory(name, isState);
+      Array.prototype.forEach.call(slot.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { openStory(b.getAttribute('data-go')); }); });
+    });
   }
 
   // In-page links like "#src-..." must not follow <base href> on pre-rendered pages.
@@ -2160,7 +2192,7 @@
           // Wait until the renderer has loaded the plane texture, with a fallback for a failed image.
           var checks=0;
           var timer=setInterval(function(){checks++;
-            try { if(globe && globe.globeMaterial().map && globe.globeMaterial().map.image){clearInterval(timer);window.OAAtlas.ready();} }
+            try { if(globe && globe.globeMaterial().map && globe.globeMaterial().map.image){clearInterval(timer);window.OAAtlas.ready();requestAnimationFrame(function(){finishEarth();});loadHistory();} }
             catch(e){}
             if(checks>100){clearInterval(timer);window.OAAtlas.fail('The Earth texture did not finish loading. Try the 2D map or records list.');}
           },100);
@@ -2225,19 +2257,17 @@
   // Start every data request at once; nothing waits on anything else.
   var getOpt = function (u, dflt) { return fetch(u).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
   var pending = {
-    tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null), history: getOpt('data/history.json', null),
+    tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null),
     learning: getOpt('data/learning.json', {}), where: getOpt('data/map-places.json', null), media: getOpt('data/media.json', {}),
     expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null), portraits:getOpt('data/portraits.json', {}),
     events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   };
-  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.history, pending.where])
+  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.where])
     .then(function (res) {
-      if (window.OAPlaces) window.OAPlaces.load(res[5]);
+      if (window.OAPlaces) window.OAPlaces.load(res[4]);
       tours = res[0] || {};
       var pl = res[1]; if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
       learning = (res[2] && res[2].events) || {}; media = (res[3] && res[3].events) || {};
-      countryHistory = (res[4] && res[4].countries) || {};
-      stateHistory = (res[4] && res[4].us_states) || {};
       return pending.events;
     })
     .then(function (main) {

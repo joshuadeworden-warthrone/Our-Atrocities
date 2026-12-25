@@ -1,16 +1,23 @@
 // Initialize the research interface before expensive graphics. The atlas's list and
 // library remain available when WebGL, textures, or the 3D library fail.
-const VERSION = '?v=20270105sd';
+const VERSION = '?v=20270106a';
 // A page saved by the browser before the header moved into atlas.html has no frame for these scripts. Fetch the current page once.
 if (!document.getElementById('oa-canvas-tools')) {
   let tried = true; try { tried = sessionStorage.getItem('oa-refetched') === VERSION; sessionStorage.setItem('oa-refetched', VERSION); } catch (e) {}
   if (!tried) { try { await fetch(location.href, {cache: 'reload'}); location.reload(); await new Promise(() => {}); } catch (e) {} }
 }
+// Library files never change under the same name, so they carry no version. That way they match the preload links in
+// atlas.html; a different address would download them twice.
+const at = (src) => src.startsWith('assets/vendor/') ? src : src + VERSION;
 const load = (src) => new Promise(resolve => {
-  const s = document.createElement('script'); s.src = src + VERSION;
+  const s = document.createElement('script'); s.src = at(src);
   s.onload = () => resolve(true); s.onerror = () => resolve(false);
   document.body.appendChild(s);
 });
+// Ask for every script at once. They still run one after another, in the order below, but nobody waits for each trip.
+for (const name of ['shared-navigation', 'theia', 'research-tools', 'map-places', 'type-icons', 'atlas-ux', 'borders', 'icons', 'claim-evidence', 'share-cards', 'cite', 'accountability', 'classification', 'lesson-lab', 'story', 'app']) {
+  const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = at(`assets/js/${name}.js`); document.head.appendChild(l);
+}
 await load('assets/js/shared-navigation.js');
 await load('assets/js/theia.js');
 await load('assets/js/research-tools.js');

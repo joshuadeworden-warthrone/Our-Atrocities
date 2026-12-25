@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270105sd"
+ASSET_V = "20270106a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -232,6 +232,22 @@ def with_seo(page_html, base, title, path, desc, jsonld=None):
     if not n: raise SystemExit(f"{path or 'index.html'} has lost its seo:start and seo:end markers")
     return out
 
+def archive_stats(events):
+    """The archive's totals, in one place: written to data/archive-stats.json for the Transparency page and stamped on the
+    Evidence Vault's front page. Counts the sources current-patches.json adds, as every page that shows a record does."""
+    patches = json.loads((ROOT / "data" / "current-patches.json").read_text(encoding="utf-8"))
+    patches = patches.get("patches", patches)
+    sources = []
+    for e in events:
+        own = e.get("sources") or []
+        known = {s["id"] for s in own}
+        patch = patches.get(e["id"])
+        sources += own + [s for s in (patch.get("sources_add") or [] if isinstance(patch, dict) else []) if s["id"] not in known]
+    stats = {"records": len(events), "published": sum(e.get("status") == "published" for e in events),
+             "citations": len(sources), "archived_citations": sum(bool(s.get("archived_url")) for s in sources)}
+    (ROOT / "data" / "archive-stats.json").write_text(json.dumps(stats, indent=1) + "\n", encoding="utf-8")
+    return stats
+
 def vault_front(page_html, events, people):
     """Fill the front page of the Evidence Vault from data/vault-front.json: counts, the record of the day, the lesson and the person."""
     read = lambda name: json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
@@ -274,8 +290,9 @@ def vault_front(page_html, events, people):
     for q in cfg["searches"]: documents.append(f'<li>{photo(q["finds"])[1]}</li>')
     faces = [(folk[f["id"]]["name"], portrait_of(f["id"])) for f in cfg["human_cost"]["portraits"]]
     licence = lambda m: f', <a href="{e_(m["license_url"])}" target="_blank" rel="noopener">{e_(m["license"])}</a>' if m.get("license_url") else f', {e_(m["license"].lower())}'
+    stats = archive_stats(events)
     parts = {
-        "counts": f'<b>{len(events):,}</b> <span data-es="registros">records</span> · <b>{sum(len(e.get("sources", [])) for e in events):,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{sum(1 for e in events if e.get("status") == "published"):,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
+        "counts": f'<b>{stats["records"]:,}</b> <span data-es="registros">records</span> · <b>{stats["citations"]:,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{stats["published"]:,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
         "searches": "".join(f'<li><a href="index.html?q={quote(q["ask"])}" data-finds="{e_(q["finds"])}"><img src="assets/img/vault-ask/{e_(q["finds"])}.webp" alt="" width="176" height="176"><span data-es="{e_(q["es"])}">{e_(q["ask"])}</span></a></li>' for q in cfg["searches"]),
         "documents": "".join(dict.fromkeys(documents)),
         "human-cost": f'<b data-es="El costo humano.">Human Cost.</b> <span data-es="{sum(p["status"] == "published" for p in people)} historias publicadas de personas detrás de los registros.">{sum(p["status"] == "published" for p in people)} published life stories of the people behind the records.</span>',

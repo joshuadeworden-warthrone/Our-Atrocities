@@ -16,6 +16,7 @@ jobs:
       - name: Static and data tests
         run: |
           node scripts/test_institution.mjs
+          node scripts/test_archive_stats.mjs
           node scripts/test_theia_ranking.mjs
           node scripts/test_atlas_history.mjs data
           python3 scripts/check_claims_records.py
@@ -34,6 +35,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server.log 2>&1 &
           node scripts/test_atlas_browser.mjs
           node scripts/test_atlas_history.mjs browser
+          node scripts/test_atlas_loading.mjs
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
