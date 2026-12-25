@@ -12,7 +12,7 @@
     story: { w: 1080, h: 1920, label: 'Story', hint: 'Instagram, TikTok, WhatsApp' }
   };
   var INK = '#f6f2ea', SOFT = '#ccd3de', MUTED = '#97a1b1', GOLD = '#d9b67c', BACK = '#090c13', LINE = '#2a3342';
-  var SERIF = '"OA Card Serif", Georgia, serif', SANS = '"OA Card Sans", system-ui, sans-serif';
+  var SERIF = '"OA Card Serif", Georgia, serif', SANS = '"OA Card Sans", system-ui, sans-serif', WORDMARK = '"OA Wordmark", Georgia, serif';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -37,7 +37,7 @@
   function fontsFor(text) {
     if (!window.FontFace || !document.fonts) return Promise.resolve();
     return addFonts().then(function () {
-      return Promise.all(['600 40px "OA Card Serif"', '500 20px "OA Card Sans"', '700 20px "OA Card Sans"'].map(function (f) { return document.fonts.load(f, text); }));
+      return Promise.all(['600 40px "OA Card Serif"', '500 20px "OA Card Sans"', '700 20px "OA Card Sans"', '600 20px "OA Wordmark"'].map(function (f) { return document.fonts.load(f, text); }));
     }).catch(function () { /* system fonts are a fine fallback */ });
   }
   var photoList = once(function () { return json('data/card-photos.json').then(function (d) { return d.photos || {}; }); });
@@ -60,6 +60,17 @@
       });
     }).catch(function () { return null; });
   }
+  // One plain line per record, written from the record's own text, for the records that have one. The rest use their opening sentences.
+  var cardLines = once(function () { return json('data/card-lines.json'); });
+  function image(src) { return new Promise(function (resolve, reject) { var im = new Image(); im.onload = function () { resolve(im); }; im.onerror = reject; im.src = src; }); }
+  var emblem = once(function () { return image('assets/img/logo-still.webp'); });
+  // The Earth's surface, read once as pixels, for cards that have no photo.
+  var earth = once(function () {
+    return image('assets/img/earth-blue-marble-lite.jpg').then(function (im) {
+      var c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+      var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g.getImageData(0, 0, c.width, c.height);
+    });
+  });
   var optional = function (p) { return p.catch(function () { return null; }); };
 
   /* ---------- Text ---------- */
@@ -104,10 +115,11 @@
   function fitSentences(g, text, o) {
     var all = sentences(text), comfortable = o.min + (o.max - o.min) * 0.2, size, n, l;
     for (n = Math.min(4, all.length); n > 0; n--) {
+      if (n > 1 && all.slice(0, n).join(' ').length > 300) continue; // a card is read at a glance
       for (size = o.max; size >= (n > 1 ? comfortable : o.min); size--) {
         font(g, 500, size, SANS);
         l = lines(g, all.slice(0, n).join(' '), o.width);
-        if (l.length * Math.round(size * 1.45) <= o.height) return { size: size, lines: l, leading: Math.round(size * 1.45), whole: n === all.length || all.slice(0, n).join(' ').length > 100 };
+        if (l.length * Math.round(size * 1.45) <= o.height) return { size: size, lines: l, leading: Math.round(size * 1.45), whole: n === all.length || all.slice(0, n).join(' ').length > 110 };
       }
     }
     var room = Math.floor(o.height / Math.round(o.min * 1.45));
@@ -133,52 +145,45 @@
     // Quiet the brightest photos so the words and the photo sit in one picture.
     g.fillStyle = rgba(BACK, 0.16); g.fillRect(x, y, w, h);
   }
-  // The Earth as seen from above the event, with a marker on the place.
-  function drawGlobe(g, features, at, cx, cy, r, color, small) {
-    var rad = Math.PI / 180, la0 = (at.lat - (small ? 0 : 12)) * rad, ln0 = (at.lng + (small ? 0 : 10)) * rad;
+  // The Earth as seen from above the event, the same Earth as in the emblem, with a gold ring on the place.
+  function drawGlobe(g, surface, features, at, cx, cy, r, color) {
+    var rad = Math.PI / 180, la0 = (at.lat - 10) * rad, ln0 = (at.lng + 8) * rad, sin0 = Math.sin(la0), cos0 = Math.cos(la0);
     var project = function (lng, lat) {
       var la = lat * rad, d = lng * rad - ln0;
-      var x = Math.cos(la) * Math.sin(d), y = Math.cos(la0) * Math.sin(la) - Math.sin(la0) * Math.cos(la) * Math.cos(d);
-      var front = Math.sin(la0) * Math.sin(la) + Math.cos(la0) * Math.cos(la) * Math.cos(d);
-      // Points behind the horizon slide to the rim, which closes each coastline neatly.
-      if (front < 0) { var k = Math.hypot(x, y) || 1; x /= k; y /= k; }
-      return [cx + x * r, cy - y * r, front];
+      return [cx + Math.cos(la) * Math.sin(d) * r, cy - (cos0 * Math.sin(la) - sin0 * Math.cos(la) * Math.cos(d)) * r, sin0 * Math.sin(la) + cos0 * Math.cos(la) * Math.cos(d)];
     };
-    g.save();
-    if (!small) {
-      var glow = g.createRadialGradient(cx, cy, r * 0.96, cx, cy, r * 1.22);
-      glow.addColorStop(0, 'rgba(110,150,205,.30)'); glow.addColorStop(1, 'rgba(110,150,205,0)');
-      g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, r * 1.22, 0, 7); g.fill();
+    var glow = g.createRadialGradient(cx, cy, r * 0.97, cx, cy, r * 1.16);
+    glow.addColorStop(0, 'rgba(120,165,225,.38)'); glow.addColorStop(1, 'rgba(120,165,225,0)');
+    g.fillStyle = glow; g.beginPath(); g.arc(cx, cy, r * 1.16, 0, 7); g.fill();
+    var size = Math.ceil(r * 2), c = document.createElement('canvas'), W = surface ? surface.width : 0, H = surface ? surface.height : 0; c.width = c.height = size;
+    var b = c.getContext('2d'), out = b.createImageData(size, size), px = out.data, from = surface && surface.data;
+    for (var j = 0; j < size; j++) for (var i = 0; i < size; i++) {
+      var x = (i + 0.5) / r - 1, y = 1 - (j + 0.5) / r, rr = x * x + y * y; if (rr >= 1) continue;
+      var z = Math.sqrt(1 - rr), o = (j * size + i) * 4, light = Math.max(0.16, Math.min(1.25, 0.28 + 1.05 * (-0.42 * x + 0.42 * y + 0.8 * z)));
+      var rim = Math.pow(1 - z, 3) * 70, R = 18, G = 34, B = 58;
+      if (from) {
+        var u = ((ln0 + Math.atan2(x, z * cos0 - y * sin0)) / (2 * Math.PI) + 0.5) % 1, v = 0.5 - Math.asin(Math.max(-1, Math.min(1, y * cos0 + z * sin0))) / Math.PI; if (u < 0) u += 1;
+        // Blend the four nearest points, so the coastlines stay smooth when enlarged.
+        var fx = u * W - 0.5, fy = Math.max(0, Math.min(H - 1.001, v * H - 0.5)), x0 = Math.floor(fx), y0 = Math.floor(fy), ax = fx - x0, ay = fy - y0;
+        var p0 = (y0 * W + (x0 + W) % W) * 4, p1 = (y0 * W + (x0 + 1) % W) * 4, q0 = p0 + W * 4, q1 = p1 + W * 4;
+        var mix = function (k) { return (from[p0 + k] * (1 - ax) + from[p1 + k] * ax) * (1 - ay) + (from[q0 + k] * (1 - ax) + from[q1 + k] * ax) * ay; };
+        R = mix(0) * 1.25 + 6; G = mix(1) * 1.25 + 8; B = mix(2) * 1.2 + 12;
+      }
+      px[o] = R * light + rim * 0.5; px[o + 1] = G * light + rim * 0.8; px[o + 2] = B * light + rim * 1.3;
+      px[o + 3] = Math.min(1, (1 - Math.sqrt(rr)) * r) * 255;
     }
-    var sea = g.createRadialGradient(cx - r * 0.35, cy - r * 0.4, r * 0.1, cx, cy, r);
-    sea.addColorStop(0, '#1d3049'); sea.addColorStop(1, '#0b1422');
-    g.fillStyle = sea; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.clip();
-    g.lineWidth = small ? 0.6 : 1;
-    if (!small) {
-      g.strokeStyle = 'rgba(160,185,215,.10)';
-      for (var i = -180; i < 180; i += 20) { g.beginPath(); for (var a = -80; a <= 80; a += 4) { var p = project(i, a); if (p[2] > 0) g.lineTo(p[0], p[1]); } g.stroke(); }
-      for (i = -60; i <= 60; i += 20) { g.beginPath(); for (a = -180; a <= 180; a += 4) { p = project(a, i); if (p[2] > 0) g.lineTo(p[0], p[1]); else { g.stroke(); g.beginPath(); } } g.stroke(); }
-    }
-    g.fillStyle = small ? '#7f8ea3' : '#4a5a70'; g.strokeStyle = small ? '#5c6a7e' : '#24344a';
+    b.putImageData(out, 0, 0); g.drawImage(c, cx - r, cy - r);
+    // Borders, faint, to help a reader place it.
+    g.strokeStyle = 'rgba(255,255,255,.24)'; g.lineWidth = 0.9;
     (features || []).forEach(function (f) {
-      var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
-      polys.forEach(function (rings) {
-        var seen = false; g.beginPath();
-        rings.forEach(function (ring) { ring.forEach(function (c, k) { var q = project(c[0], c[1]); if (q[2] > 0) seen = true; if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); });
-        if (seen) { g.fill('evenodd'); g.stroke(); }
+      (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(function (rings) {
+        rings.forEach(function (ring) { var on = false; g.beginPath(); ring.forEach(function (at) { var q = project(at[0], at[1]); if (q[2] > 0.02) { if (on) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); on = true; } else on = false; }); g.stroke(); });
       });
     });
-    if (!small) {
-      var night = g.createRadialGradient(cx - r * 0.3, cy - r * 0.35, r * 0.5, cx, cy, r * 1.02);
-      night.addColorStop(0, 'rgba(5,8,14,0)'); night.addColorStop(1, 'rgba(5,8,14,.72)');
-      g.fillStyle = night; g.fillRect(cx - r, cy - r, r * 2, r * 2);
-    }
-    g.restore();
-    g.strokeStyle = small ? rgba(GOLD, 0.8) : 'rgba(150,180,215,.35)'; g.lineWidth = small ? 2 : 1.5; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
-    var m = project(at.lng, at.lat), dot = small ? 6 : 11;
-    if (!small) [[46, 0.12], [30, 0.24]].forEach(function (z) { g.fillStyle = rgba(color, z[1]); g.beginPath(); g.arc(m[0], m[1], z[0], 0, 7); g.fill(); });
-    g.fillStyle = color; g.beginPath(); g.arc(m[0], m[1], dot, 0, 7); g.fill();
-    g.strokeStyle = '#fff'; g.lineWidth = small ? 2 : 3; g.stroke();
+    var m = project(at.lng, at.lat);
+    g.fillStyle = 'rgba(9,12,19,.35)'; g.beginPath(); g.arc(m[0], m[1], 30, 0, 7); g.fill();
+    g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.arc(m[0], m[1], 30, 0, 7); g.stroke();
+    g.fillStyle = color; g.beginPath(); g.arc(m[0], m[1], 10, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
   }
   // One light for each person who was killed, for a serial murder case. The same case always gets the same picture.
   function drawLights(g, n, a, color, top, bottom) {
@@ -195,19 +200,12 @@
       g.fillStyle = '#fff3d8'; g.beginPath(); g.arc(s[0], s[1], size, 0, 7); g.fill();
     });
   }
-  // The site's mark: the red octahedron in its orbit, as on every card made so far.
-  function drawMark(g, x, y, s) {
-    var k = s / 64; g.save(); g.translate(x, y); g.scale(k, k);
-    g.strokeStyle = '#ff6b74'; g.lineWidth = 3.5; g.beginPath(); g.ellipse(32, 34, 28, 9, 0, 0, 7); g.stroke();
-    g.fillStyle = '#e63946'; g.beginPath(); g.moveTo(32, 4); g.lineTo(52, 32); g.lineTo(32, 60); g.lineTo(12, 32); g.closePath(); g.fill();
-    g.fillStyle = '#ff7b84'; g.beginPath(); g.moveTo(32, 4); g.lineTo(52, 32); g.lineTo(12, 32); g.closePath(); g.fill();
-    g.restore();
-  }
-  function drawBrand(g, x, y, size) {
-    drawMark(g, x, y - size * 1.12, size * 1.5);
-    font(g, 600, size, SERIF); spaced(g, '', size * 0.06); x += size * 1.95;
-    g.fillStyle = INK; g.fillText('OUR ', x, y); x += g.measureText('OUR ').width;
-    g.fillStyle = GOLD; g.fillText('ATROCITIES', x, y); spaced(g, '', 0);
+  // The emblem and the name, as in the site's header. x is the left edge, y the middle of the emblem's globe. Returns the right edge.
+  function drawBrand(g, mark, x, y, size) {
+    var w = size * 3.1;
+    if (mark) { var h = w * mark.height / mark.width; g.imageSmoothingQuality = 'high'; g.drawImage(mark, x, y - h * 0.6, w, h); x += w + size * 0.62; }
+    font(g, 600, size, WORDMARK); spaced(g, '', size * 0.13); g.fillStyle = '#f4ecdb'; g.fillText('OUR ATROCITIES', x, y + size * 0.36);
+    x += g.measureText('OUR ATROCITIES').width; spaced(g, '', 0); return x;
   }
   function drawQr(g, make, url, x, y, size) {
     var q = make(0, 'M'); q.addData(url); q.make();
@@ -220,12 +218,12 @@
   /* ---------- Layout ---------- */
   // What each shape measures. "text" is the column the words sit in; the picture fills "art".
   function plan(name) {
-    if (name === 'link') return { pad: 54, art: { x: 660, y: 0, w: 540, h: 630 }, text: { x: 54, w: 620, top: 112, bottom: 478 }, brand: [54, 66, 19],
-      kicker: 16, title: { max: 62, min: 36, lines: 3 }, meta: 20, lede: { max: 24, min: 18 }, facts: { y: 524, label: 13, value: 25 }, credit: 13, gap: 1 };
-    if (name === 'feed') return { pad: 68, art: { x: 0, y: 0, w: 1080, h: 640 }, text: { x: 68, w: 944, top: 500, bottom: 1010 }, brand: [68, 88, 28],
-      kicker: 23, title: { max: 78, min: 46, lines: 3 }, meta: 28, lede: { max: 33, min: 23 }, facts: { y: 1070, label: 18, value: 34 }, credit: 17, gap: 1.5, foot: 1158 };
-    return { pad: 80, art: { x: 0, y: 0, w: 1080, h: 980 }, text: { x: 80, w: 920, top: 740, bottom: 1346 }, brand: [80, 190, 32],
-      kicker: 26, title: { max: 86, min: 52, lines: 3 }, meta: 32, lede: { max: 38, min: 27 }, facts: { y: 1412, label: 20, value: 38 }, credit: 19, gap: 1.7, foot: 1520 };
+    if (name === 'link') return { pad: 56, art: { x: 480, y: 0, w: 720, h: 630 }, text: { x: 56, w: 610, top: 48, bottom: 496 }, brand: [50, 560, 19],
+      kicker: 19, title: { max: 84, min: 46, lines: 3 }, meta: 23, lede: { max: 30, min: 21 }, facts: { y: 545, label: 13, value: 27 }, credit: 13, gap: 1 };
+    if (name === 'feed') return { pad: 68, art: { x: 0, y: 0, w: 1080, h: 760 }, text: { x: 68, w: 944, top: 540, bottom: 1016 }, brand: [60, 92, 30],
+      kicker: 25, title: { max: 92, min: 52, lines: 3 }, meta: 29, lede: { max: 37, min: 27 }, facts: { y: 1072, label: 19, value: 38 }, credit: 17, gap: 1.5, foot: 1158 };
+    return { pad: 80, art: { x: 0, y: 0, w: 1080, h: 1120 }, text: { x: 80, w: 920, top: 800, bottom: 1346 }, brand: [72, 190, 34],
+      kicker: 28, title: { max: 104, min: 58, lines: 3 }, meta: 33, lede: { max: 42, min: 30 }, facts: { y: 1412, label: 21, value: 42 }, credit: 19, gap: 1.7, foot: 1520 };
   }
   function drawCard(d, name, parts) {
     var f = FORMATS[name], p = plan(name), tall = name !== 'link', c = document.createElement('canvas');
@@ -236,20 +234,21 @@
     // Picture: the event's photo, or the globe turned to the place.
     if (parts.photo) {
       drawPhoto(g, parts.photo, a.x, a.y, a.w, a.h);
-      if (tall) { shade(g, 0, 0, f.w, p.brand[1] * 2.3, true, [[0, 0.88], [0.5, 0.7], [1, 0]]); shade(g, 0, a.h * 0.4, f.w, a.h * 0.6 + 1, true, [[0, 0], [0.6, 0.86], [1, 1]]); }
-      else { shade(g, a.x - 1, 0, 230, f.h, false, [[0, 1], [0.35, 0.72], [1, 0]]); shade(g, a.x, f.h - 170, a.w, 170, true, [[0, 0], [1, 0.8]]); }
+      if (tall) { shade(g, 0, 0, f.w, p.brand[1] * 2.3, true, [[0, 0.82], [0.5, 0.6], [1, 0]]); shade(g, 0, a.h * 0.5, f.w, a.h * 0.5 + 1, true, [[0, 0], [0.55, 0.8], [1, 1]]); }
+      else { shade(g, a.x - 1, 0, 430, f.h, false, [[0, 1], [0.35, 0.86], [0.7, 0.4], [1, 0]]); shade(g, a.x, f.h - 230, a.w, 230, true, [[0, 0], [0.6, 0.72], [1, 0.94]]); }
     } else if (d.place) {
-      if (tall) { drawGlobe(g, parts.world, d.place, f.w / 2, a.h * 0.49, a.h * 0.36, d.color, false); shade(g, 0, a.h * 0.5, f.w, a.h * 0.5 + 40, true, [[0, 0], [0.75, 0.9], [1, 1]]); }
-      else { drawGlobe(g, parts.world, d.place, 960, 306, 236, d.color, false); shade(g, 640, 0, 200, f.h, false, [[0, 1], [1, 0]]); }
+      if (tall) { drawGlobe(g, parts.earth, parts.world, d.place, f.w / 2, a.h * 0.51, a.h * 0.36, d.color); shade(g, 0, a.h * 0.55, f.w, a.h * 0.45 + 40, true, [[0, 0], [0.7, 0.9], [1, 1]]); }
+      else { drawGlobe(g, parts.earth, parts.world, d.place, 950, 300, 262, d.color); shade(g, 600, 0, 200, f.h, false, [[0, 0.9], [1, 0]]); shade(g, a.x, f.h - 200, a.w, 200, true, [[0, 0], [0.7, 0.8], [1, 0.95]]); }
     } else if (d.lights) {
-      drawLights(g, d.lights, a, d.color, tall ? p.brand[1] + 60 : 60, tall ? t.top + 40 : a.h - 60);
+      drawLights(g, d.lights, tall ? a : { x: 660, y: 0, w: 540, h: 630 }, d.color, tall ? p.brand[1] + 90 : 60, tall ? t.top + 40 : 480);
       if (tall) shade(g, 0, a.h * 0.55, f.w, a.h * 0.45 + 40, true, [[0, 0], [0.8, 0.85], [1, 1]]);
     }
-    drawBrand(g, p.brand[0], p.brand[1], p.brand[2]);
+    var edge = drawBrand(g, parts.emblem, p.brand[0], p.brand[1], p.brand[2]);
 
     // Facts sit at a fixed height, so a row of cards lines up.
-    var fx = p.facts, facts = d.facts, room = t.w - (tall ? 0 : 40), gap = fx.value * 1.5, vs = fx.value, widths, sum;
-    g.fillStyle = LINE; g.fillRect(t.x, fx.y - fx.label * 2, room, 1);
+    var fx = p.facts, facts = tall ? d.facts : d.facts.slice(0, 2), start = tall ? t.x : edge + 58, room = tall ? t.w : 850 - start, gap = fx.value * 1.5, vs = fx.value, widths, sum;
+    // Under the words on a tall card; beside the name on a wide one, after a thin rule.
+    g.fillStyle = tall ? LINE : '#4a5566'; if (tall) g.fillRect(t.x, fx.y - fx.label * 2, room, 1); else g.fillRect(start - 30, fx.y - 14, 1, 52);
     // Each column takes the width its words need; if they need too much, all of them get smaller together.
     do {
       widths = facts.map(function (x) {
@@ -258,7 +257,7 @@
       });
       sum = widths.reduce(function (n, w) { return n + w; }, 0) + gap * (facts.length - 1);
     } while (sum > room && --vs > fx.value * 0.72);
-    var left = t.x, spare = Math.max(0, Math.min((room - sum) / facts.length, fx.value * 2)), over = Math.max(0, sum - room), widest = widths.indexOf(Math.max.apply(null, widths));
+    var left = start, spare = Math.max(0, Math.min((room - sum) / facts.length, fx.value * 2)), over = Math.max(0, sum - room), widest = widths.indexOf(Math.max.apply(null, widths));
     facts.forEach(function (x, i) {
       var w = widths[i] - (i === widest ? over : 0);
       font(g, 700, fx.label, SANS); spaced(g, '', fx.label * 0.1); g.fillStyle = MUTED; g.fillText(x[0].toUpperCase(), left, fx.y); spaced(g, '', 0);
@@ -267,16 +266,28 @@
     });
 
     // Words, measured first and then set against the facts row so short stories leave no hole in the middle.
-    var kick = d.kicker.toUpperCase(), title, fixed, lede, most = p.title.max;
-    var meta = fit(g, d.meta, { weight: 500, family: SANS, max: p.meta, min: Math.round(p.meta * 0.85), lines: 2, width: t.w - 20, leading: 1.4 });
+    // Two labels that do not fit side by side become one, never a cut word.
+    var label = d.kicker; font(g, 700, p.kicker, SANS); spaced(g, '', p.kicker * 0.09);
+    if (!d.verdict && g.measureText(label.toUpperCase()).width > t.w - 30) { var bits = label.split(' · '), draft = bits[bits.length - 1] === 'Draft' ? ' · Draft' : ''; label = bits[0] + draft; while (g.measureText(label.toUpperCase()).width > t.w - 30 && p.kicker > 14) { p.kicker--; font(g, 700, p.kicker, SANS); } }
+    spaced(g, '', 0);
+    var kick = label.toUpperCase(), title, fixed, lede, most = p.title.max, first = null;
+    // A date and place too long for one line lose the notes in brackets after the place first.
+    var place = d.meta; font(g, 500, p.meta, SANS);
+    if (g.measureText(place).width > t.w - 20 && place.lastIndexOf(' · ') > 0) { var at = place.lastIndexOf(' · '); place = place.slice(0, at) + place.slice(at).replace(/\s*\([^)]*\)/g, ''); }
+    var meta = fit(g, place, { weight: 500, family: SANS, max: p.meta, min: Math.round(p.meta * 0.85), lines: 2, width: t.w - 20, leading: 1.4 });
     // A long title gives up size until the story under it says something: a whole sentence, and not only a very short one.
     do {
-      title = fit(g, d.title, { weight: 600, family: SERIF, max: most, min: Math.min(most, p.title.min), lines: p.title.lines, width: t.w - (tall ? 0 : 16), leading: 1.08 });
+      var shape = { weight: 600, family: SERIF, max: most, min: Math.min(most, p.title.min), lines: p.title.lines, width: t.w - (tall ? 0 : 16), leading: 1.05 };
+      title = fit(g, d.title, shape);
+      // A very long title takes a fourth line before it loses any words.
+      if (/…$/.test(title.lines[title.lines.length - 1])) { shape.lines = 4; shape.min = p.title.min * 0.72; title = fit(g, d.title, shape); }
       fixed = p.kicker * 1.1 + 18 * p.gap + title.lines.length * title.leading + 8 * p.gap + meta.lines.length * meta.leading + 18 * p.gap;
       lede = fitSentences(g, d.text, { max: p.lede.max, min: p.lede.min, width: t.w - 20, height: t.bottom - t.top - fixed });
-      most = title.size - 2;
+      most = title.size - 2; first = first || [title, fixed, lede];
     } while (!lede.whole && most >= p.title.min);
-    var used = fixed + lede.lines.length * lede.leading, y = tall ? t.bottom - used : t.top + Math.max(0, (t.bottom - t.top - used) * 0.45);
+    // If a smaller title won no more of the story, keep the large one.
+    if (first[2].lines.join(' ') === lede.lines.join(' ')) { title = first[0]; fixed = first[1]; lede = first[2]; }
+    var used = fixed + lede.lines.length * lede.leading, y = tall ? t.bottom - used : t.top + Math.max(0, (t.bottom - t.top - used) * 0.5);
     y += p.kicker;
     font(g, 700, p.kicker, SANS); spaced(g, '', p.kicker * 0.09);
     if (d.verdict) {
@@ -284,7 +295,7 @@
       var vw = g.measureText(d.verdict.toUpperCase()).width + p.kicker * 1.4;
       g.fillStyle = d.verdictColor; g.fillRect(t.x, y - p.kicker * 1.22, vw, p.kicker * 1.74);
       g.fillStyle = '#0b0e15'; g.fillText(d.verdict.toUpperCase(), t.x + p.kicker * 0.7, y);
-      g.fillStyle = MUTED; g.fillText(clip(g, kick, t.w - vw - 30), t.x + vw + p.kicker * 0.8, y);
+      g.fillStyle = MUTED; if (g.measureText(kick).width <= t.w - vw - 10) g.fillText(kick, t.x + vw + p.kicker * 0.8, y);
     } else {
       g.fillStyle = d.color; g.fillRect(t.x, y - p.kicker * 0.84, p.kicker * 0.32, p.kicker);
       g.fillText(clip(g, kick, t.w - 30), t.x + p.kicker * 0.85, y);
@@ -297,8 +308,7 @@
     y += 18 * p.gap + lede.size * 0.95;
     font(g, 500, lede.size, SANS); g.fillStyle = SOFT; write(g, lede, t.x, y);
 
-    // Footer: where to read the record. Images cannot carry links, so the tall cards carry a code to scan.
-    var short = d.url.replace(/^https?:\/\//, '');
+    // Footer. Tall cards say where to read the record: images cannot carry links, so the tall cards carry a code to scan.
     if (tall) {
       var qs = name === 'feed' ? 144 : 190, qx = f.w - p.pad - qs, tw = parts.qr ? qx - t.x - 36 : t.w;
       if (parts.qr) drawQr(g, parts.qr, d.url, qx, p.foot, qs);
@@ -310,27 +320,29 @@
       sl.forEach(function (l, i) { g.fillText(l, t.x, fy + p.meta * (1.45 + i * 1.12)); });
       if (parts.photo && d.credit) { font(g, 500, p.credit, SANS); g.fillStyle = '#7d8797'; g.fillText(clip(g, 'Photo: ' + d.credit, t.w), t.x, p.foot + qs + p.credit * 2.1); }
     } else {
-      fit(g, short, { weight: 500, family: SANS, max: 14, min: 10, width: t.w - 30, lines: 1, leading: 1 }); g.fillStyle = MUTED; g.fillText(clip(g, short, t.w - 30), t.x, 600);
       if (parts.photo && d.credit) {
         // Two lines if needed: the license comes last and must stay readable.
         font(g, 500, p.credit, SANS); g.fillStyle = 'rgba(236,239,244,.86)'; g.textAlign = 'right';
-        var cl = lines(g, 'Photo: ' + d.credit, 440);
-        if (cl.length > 2) cl = [cl[0], clip(g, cl[1] + ' ' + cl[2], 440)];
+        var cl = lines(g, 'Photo: ' + d.credit, 300);
+        if (cl.length > 3) cl = [cl[0], cl[1], clip(g, cl.slice(2).join(' '), 300)];
         cl.forEach(function (l, i) { g.fillText(l, f.w - 24, 608 - (cl.length - 1 - i) * 17); });
         g.textAlign = 'left';
       }
-    }
-    if (parts.photo && d.place && parts.world) {
-      if (tall) drawGlobe(g, parts.world, d.place, f.w - p.pad - 62, p.brand[1] + 36, 62, d.color, true);
-      else drawGlobe(g, parts.world, d.place, 1130, 70, 44, d.color, true);
     }
     return c;
   }
   // format: link, feed or story. picture: "globe" leaves the photo out.
   function draw(d, format, picture) {
+    return cardLines().catch(function () { return {}; }).then(function (own) { return drawWith(own[d.id] ? Object.assign({}, d, { text: own[d.id] }) : d, format, picture); });
+  }
+  function drawWith(d, format, picture) {
     var text = [d.kicker, d.title, d.meta, d.text, d.credit, d.sources.join(), d.facts.join()].join(' ');
-    return Promise.all([fontsFor(text + ' ABCDEFGHIJKLMNOPQRSTUVWXYZ…:'), picture === 'globe' || d.lights ? null : loadPhoto(d.id), d.lights ? null : optional(world()), format === 'link' ? null : optional(qrLibrary())])
-      .then(function (r) { return drawCard(d, format, { photo: r[1], world: r[2], qr: r[3] }); });
+    return Promise.all([fontsFor(text + ' ABCDEFGHIJKLMNOPQRSTUVWXYZ…:'), picture === 'globe' || d.lights ? null : loadPhoto(d.id), format === 'link' ? null : optional(qrLibrary()), optional(emblem())])
+      .then(function (r) {
+        var parts = { photo: r[1], qr: r[2], emblem: r[3] };
+        if (r[1] || !d.place) return drawCard(d, format, parts);
+        return Promise.all([optional(earth()), optional(world())]).then(function (e) { parts.earth = e[0]; parts.world = e[1]; return drawCard(d, format, parts); });
+      });
   }
 
   /* ---------- Dialog ---------- */

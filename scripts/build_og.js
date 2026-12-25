@@ -1,12 +1,23 @@
 // Generate social preview images (assets/og/<id>.jpg, 1200x630) for every event and person,
 // plus assets/og/site.jpg for the home page. Needs Playwright with Chromium.
 // Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone,
-// or --killers for only the serial murder cases;
+// --killers for only the serial murder cases, or --site for only site.jpg;
 // then python3 scripts/build_pages.py)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const { chromium } = require(process.env.PW || 'playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+// The site's own preview: the emblem and the name over the Vault's wall of documents. The page supplies the fonts.
+const drawSite = async (page, port) => {
+  await page.goto(`http://localhost:${port}/about.html`);
+  await page.evaluate(async () => {
+    document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 46%,#090c13d9 0 38%,#090c13f2 78%),url(assets/img/vault-wall.webp) center/cover;color:#f4ecdb;text-align:center}
+      .og img{width:372px;margin:-18px 0 30px}.og b{font:600 74px/1 "OA Wordmark",Georgia,serif;letter-spacing:.13em;margin-right:-.13em;text-transform:uppercase}.og span{margin-top:26px;font:500 29px/1.3 Inter,system-ui,sans-serif;color:#ccd3de}</style>
+      <div class="og"><img src="assets/img/logo-still.webp" alt=""><b>Our Atrocities</b><span>Documented history, with the evidence attached.</span></div>`;
+    await document.fonts.load('600 74px "OA Wordmark"'); await document.querySelector('.og img').decode();
+  });
+  await page.waitForTimeout(600);
+};
 const server = http.createServer((req, res) => {
   const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
@@ -38,6 +49,7 @@ const server = http.createServer((req, res) => {
     await page.screenshot({ path: path.join(out, 'serial-killers.jpg'), type: 'jpeg', quality: 86 });
     await page.close(); console.log(`Wrote ${cases.length + 1} serial murder preview images`);
   };
+  if (process.argv.includes('--site')) { const page = await openPage(); await drawSite(page, port); await page.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return; }
   await drawKillers();
   if (process.argv.includes('--killers')) { await b.close(); server.close(); return; }
   // The cards come from the reading view, which has the same data but no 3D globe to slow it down.
@@ -58,13 +70,8 @@ const server = http.createServer((req, res) => {
   }));
   if (process.argv.includes('--cards-only')) { console.log(`Wrote ${n} preview images`); await b.close(); server.close(); return; }
   const p = await openPage();
-  await p.goto(`http://localhost:${port}/atlas.html`, { waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
-  // Home page preview: the globe with the title.
-  await p.evaluate(() => { document.getElementById('topics').hidden = true; document.querySelectorAll('.legend,.timeline,.foot,.otd-btn,#topics-open,.views,#theia').forEach(el => el.style.display = 'none');
-    const t = document.createElement('div'); t.style.cssText = 'position:fixed;left:60px;bottom:70px;z-index:99;font:400 64px Georgia,serif;color:#fff;text-shadow:0 2px 20px #000';
-    t.innerHTML = 'Our <span style="color:#e0a458">Atrocities</span><div style="font:26px system-ui,sans-serif;color:#d5dae4;margin-top:10px">Documented history, with the evidence attached.</div>'; document.body.appendChild(t); });
-  await p.waitForTimeout(1500);
-  await p.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 80 });
+  await drawSite(p, port);
+  await p.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 });
   console.log(`Wrote ${n} preview images and site.jpg`);
   await b.close(); server.close();
 });
