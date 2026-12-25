@@ -102,7 +102,7 @@ def build(header, seo, version):
     v = f"?v={version}"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About Our Mission | Our Atrocities</title><meta name="description" content="Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/about.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/about.css{v}"></head>
 <body><!-- Written by scripts/build_about.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page abt-page" id="main">
 <section class="abt-hero" aria-labelledby="mission-title"><img src="assets/img/about-parade.webp" srcset="assets/img/about-parade-small.webp 1200w, assets/img/about-parade.webp 2400w" sizes="(max-width:760px) 180vw, 100vw" width="2400" height="1366" alt="Hundreds of Black women in white march in rows down Fifth Avenue. A man in front carries a sign: The first blood for American independence was shed by a Negro, Crispus Attucks." fetchpriority="high">

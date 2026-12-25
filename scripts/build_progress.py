@@ -165,7 +165,7 @@ def build(header, seo, version):
     v = f"?v={version}"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acts of Humanity | Our Atrocities</title><meta name="description" content="What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/progress.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/now.css{v}"><link rel="stylesheet" href="assets/css/progress.css{v}"></head>
 <body data-category="good"><!-- Written by scripts/build_progress.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page act-page" id="main">
 <section class="act-hero" aria-labelledby="now-title"><img src="{e_(hero["src"])}" alt="{e_(hero["alt"])}" fetchpriority="high">

@@ -144,7 +144,7 @@ def build(header="", seo="", version=""):
     blob = json.dumps(keep, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     (ROOT / "gaza-timeline.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From the occupation to October 7 to Gaza | Our Atrocities</title><meta name="description" content="One timeline, a year-by-year map of the West Bank and a chart of settler attacks since 2006, with the source and last-checked date for every number.">
 {seo}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/gaza-timeline.css{v}"></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/gaza-timeline.css{v}"></head>
 <body><a class="skip" href="#main">Skip to content</a>{header}
 <main class="container" id="main">
 {body(data, recs)}

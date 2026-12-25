@@ -176,7 +176,7 @@ def document(tools, title, desc, body, path, script="", kind="country", dated=""
     footer = '<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="../methodology.html">Methodology</a><a href="../transparency.html">Transparency</a><a href="../research.html">Research sources</a><a href="../about.html#support">Support</a><a href="../report.html">Report a mistake</a><a href="../corrections.html">Corrections</a></nav></footer>'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
 {tools["seo"](title, desc, path)}
-<link rel="icon" href="../assets/img/favicon.svg"><link rel="stylesheet" href="../assets/css/research.css{v}"><link rel="stylesheet" href="../assets/css/now.css{v}"><link rel="stylesheet" href="../assets/css/countries.css{v}"></head>
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png"><link rel="stylesheet" href="../assets/css/research.css{v}"><link rel="stylesheet" href="../assets/css/now.css{v}"><link rel="stylesheet" href="../assets/css/countries.css{v}"></head>
 <body><!-- Written by scripts/build_history.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{tools["header"]}
 <main class="now-page ch-page ch-{kind}" id="main">
 {body}

@@ -97,7 +97,7 @@ def write(H):
 <html lang="en"><head><base href="../"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
 {H["seo_head"](base, title, desc, here, H["og_image"](base, pid), "article", ld)}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/profile.css{v}">
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/profile.css{v}">
 <script src="assets/js/profile.js{v}"></script></head>
 <body class="profile-page"><!-- Written by scripts/build_people.py. Edit that file or data/people.json, not this one. --><a class="skip" href="{here}#main">Skip to content</a>{H["header"]}
 <main class="container" id="main">
@@ -129,7 +129,7 @@ def write(H):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Remembrance Wall | Our Atrocities</title><meta name="description" content="{desc}">
 {H["seo_head"](base, "Remembrance Wall", desc, "remembrance.html", f"{base}assets/og/site.jpg", "website")}
-<link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/profile.css{v}"><script src="assets/js/profile.js{v}"></script></head>
+<link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/profile.css{v}"><script src="assets/js/profile.js{v}"></script></head>
 <body class="wall-page"><!-- Written by scripts/build_people.py. Edit that file or data/people-groups.json, not this one. --><a class="skip" href="#main">Skip to content</a>{H["header"]}
 <main class="container" id="main"><header class="wall-head"><h1 data-es="Muro del recuerdo">Remembrance Wall</h1><p data-es="Quiénes fueron, antes de lo que les hicieron.">Who they were, before what was done to them.</p></header>
 <ol class="wall">{"".join(wall)}</ol>

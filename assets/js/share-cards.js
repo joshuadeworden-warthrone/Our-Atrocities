@@ -195,7 +195,7 @@
       g.fillStyle = '#fff3d8'; g.beginPath(); g.arc(s[0], s[1], size, 0, 7); g.fill();
     });
   }
-  // The site's mark: the red octahedron in its orbit (assets/img/favicon.svg).
+  // The site's mark: the red octahedron in its orbit, as on every card made so far.
   function drawMark(g, x, y, s) {
     var k = s / 64; g.save(); g.translate(x, y); g.scale(k, k);
     g.strokeStyle = '#ff6b74'; g.lineWidth = 3.5; g.beginPath(); g.ellipse(32, 34, 28, 9, 0, 0, 7); g.stroke();

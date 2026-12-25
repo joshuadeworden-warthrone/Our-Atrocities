@@ -26,7 +26,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 18px; background: linear-gradient(var(--bg), rgba(5,7,13,0));
 }
-.brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+
 .brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .views { display: flex; gap: 6px; }
 
@@ -59,7 +59,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); font-size: 13px;
 }
 .legend div { display: flex; align-items: center; gap: 6px; }
-
 
 .story {
   position: fixed; z-index: 40; top: 70px; right: 14px; bottom: 44px; width: min(520px, calc(100vw - 28px));
@@ -124,7 +123,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .story-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 0; }
 .story-nav button { font-size: 13px; }
 
-
 .about { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(3,5,10,.72); padding: 18px; }
 .about[hidden] { display: none; }
 .about-card { max-width: 520px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; line-height: 1.55; }
@@ -133,13 +131,13 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
 @media (max-width: 1100px) { .timeline { width: calc(100vw - 28px); } .legend { bottom: 150px; } }
 @media (max-width: 700px) {
-  .brand h1 { font-size: 16px; }
+
   .views button { padding: 6px 9px; font-size: 14px; }
   .timeline { bottom: 30px; padding: 6px 10px 4px; }
   .histogram { height: 22px; }
 }
 @media (max-width: 700px) {
-  .brand h1 { font-size: 14px; white-space: nowrap; letter-spacing: .04em; }
+
   .views { gap: 4px; }
   .views button { padding: 5px 7px; font-size: 13px; white-space: nowrap; }
 }
@@ -263,18 +261,13 @@ body.touring .legend, body.touring .timeline { opacity: .35; }
 @media (prefers-reduced-motion: reduce) { .node, .node-shadow { animation: none; } }
 
 /* ---------- Titles ---------- */
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark { width: 16px; height: 22px; flex: none; clip-path: polygon(50% 0, 100% 42%, 50% 100%, 0 42%);
-  background: linear-gradient(180deg, #f3c987 0 42%, #a8742e 42% 100%); filter: drop-shadow(0 0 6px rgba(224,164,88,.7)); }
-.brand h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 22px; letter-spacing: .22em; }
-.brand h1 span { color: var(--accent); }
+
 .brand p { letter-spacing: .04em; }
 .story h2, .tour h2, .about-card h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .01em; }
 .story h2 { font-size: 26px; line-height: 1.2; }
 .eyebrow { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 .story h3 { display: flex; align-items: center; gap: 10px; }
 .story h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 50%, transparent), transparent); }
-@media (max-width: 700px) { .brand h1 { font-size: 16px; letter-spacing: .14em; } .brand-mark { width: 12px; height: 16px; } }
 
 /* ---------- Topic cards ---------- */
 .topics {
@@ -420,8 +413,6 @@ figure.thumb img { display: block; width: 100%; height: 150px; object-fit: cover
   .tabs .section-btn { padding: 5px 9px; }
 }
 body:has(#topics:not([hidden])) .topbar::after { display: none; }
-@media (max-width: 700px) {
-}
 
 /* ---------- Compact topic cards with icons (all sections) ---------- */
 .topics[data-section=facts] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
@@ -511,8 +502,7 @@ body.touring .otd-btn { display: none; }
 .brand p { white-space: nowrap; }
 @media (max-width: 1480px) and (min-width: 701px) { .brand p { display: none; } }
 @media (max-width: 1250px) and (min-width: 701px) { .tabs .section-btn { padding: 6px 10px; } }
-.brand h1 { white-space: nowrap; }
-@media (max-width: 1250px) and (min-width: 701px) { .brand h1 { font-size: 17px; letter-spacing: .05em; } }
+
 .flash { background: rgba(224,164,88,.18); transition: background .6s; }
 
 /* ---------- Settings, accessibility and reader preferences ---------- */
@@ -546,14 +536,13 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px 
 .oa-reduce-motion *, .oa-reduce-motion *::before, .oa-reduce-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 
 /* Header fit with the Settings button (and longer Spanish labels). */
-@media (max-width: 1480px) and (min-width: 701px) { .brand h1 { font-size: 17px; letter-spacing: .05em; } }
 @media (max-width: 1360px) and (min-width: 701px) {
   .tabs .section-btn { padding: 6px 9px; font-size: 14px; }
   #open-about { font-size: 0; min-width: 36px; }
   #open-about::before { content: "i"; font: italic 700 16px Georgia, serif; }
 }
 @media (max-width: 1180px) and (min-width: 701px) {
-  .brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
   .views button { padding: 5px 8px; }
 }
 
@@ -575,11 +564,6 @@ details.changelog summary { cursor: pointer; color: var(--muted, #9aa3b5); }
 .text-view .story { position: static; width: min(760px, calc(100vw - 28px)); margin: 96px auto 60px; max-height: none; bottom: auto; overflow: visible; }
 
 .text-view .story, .text-view .story * { scroll-margin-top: 110px; }
-
-/* 3D logo (rendered by icons.js; the CSS diamond stays as the fallback) */
-.brand-mark.logo-3d { width: 34px; height: 34px; clip-path: none; background: none; filter: drop-shadow(0 0 8px rgba(230,57,70,.55)); }
-.brand-mark.logo-3d canvas { display: block; width: 34px !important; height: 34px !important; }
-@media (max-width: 700px) { .brand-mark.logo-3d, .brand-mark.logo-3d canvas { width: 26px !important; height: 26px !important; } }
 
 /* ---------- Dec 17 polish: more menu, story focus, legend, type floor ---------- */
 .more-menu { display: contents; }
