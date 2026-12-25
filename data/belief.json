@@ -630,7 +630,9 @@
      "blocks": [
       "Jesus was a Jew who taught in Roman Judea. He left no writings. The Roman historian Tacitus, no friend of the movement, wrote about 116 that the founder of the name was put to death by Pontius Pilate while Tiberius was emperor. [s1]",
       "The oldest Christian writings we have are the letters of Paul. The four gospels came 20 or 30 years after them. [s2]",
-      "For its first centuries the movement had no public power. One of its few early buildings to survive is at Dura-Europos in Syria, built around 232. [s3] In 313 the emperors granted “to the Christians and others full authority to observe that religion which each preferred.” [s4] In 380 an imperial law took the other side of that freedom away: it favored “Catholic Christians” and threatened those it called heretics with punishment. [s5]"
+      "For its first centuries the movement had no public power. One of its few early buildings to survive is at Dura-Europos in Syria, built around 232. [s3] In 313 the emperors granted “to the Christians and others full authority to observe that religion which each preferred.” [s4] In 380 an imperial law took the other side of that freedom away: it favored “Catholic Christians” and threatened those it called heretics with punishment. [s5]",
+      "The church also split, more than once. Many Christians in Egypt, Syria and Armenia rejected what the Council of Chalcedon said in 451 about how Christ is both divine and human. Today's Coptic, Ethiopian, Syriac and Armenian churches come from that refusal and have 60 to 70 million members. [s41]",
+      "The churches of Rome and Constantinople drifted apart later, and in 1054 their leaders excommunicated each other. In 1965 a pope and a patriarch regretted the “offensive words” of that quarrel and withdrew the sentences. They added that this was “not sufficient” to end their differences. [s42] The two churches are still divided."
      ]
     },
     {
@@ -666,8 +668,10 @@
      "blocks": [
       "Christianity spread by trade, preaching, royal conversion and force, often mixed together.",
       "In Aksum, in today's Ethiopia and Eritrea, it became the royal religion under Emperor Ezana in the 300s, and one story says merchants brought it. Ezana was the first ruler anywhere to put the cross on his coins. [s12] Christianity in Africa is older than in much of northern Europe.",
+      "It went east as well. A stone set up in China in 781 says that a priest from Syria reached the capital in 635, and that three years later the emperor let his religion be taught throughout the empire. [s43] In South India, the Thomas Christians had ties to the churches of the Middle East before the Portuguese arrived, though little written evidence from that time survives. [s44]",
+      "In Japan the rulers banned it in 1614. Christians had to become Buddhists, hide or face execution, and some kept their faith in secret until the ban ended in 1873. [s45]",
       "In Saxony, Charlemagne's law gave the death penalty to any Saxon who hid from baptism, refused it and wished “to remain a pagan.” [s13] In the Americas and Africa, missions often moved with colonial rule, and part five covers what that did.",
-      "The center has moved. In 1910 about two-thirds of Christians lived in Europe. By 2010 it was 26 percent, and sub-Saharan Africa had gone from fewer than 9 million Christians to more than 516 million. [s11]"
+      "The center has moved. In 1910 about two-thirds of Christians lived in Europe. By 2010 it was 26 percent. Sub-Saharan Africa had gone from fewer than 9 million Christians to more than 516 million, and 37 percent of all Christians lived in the Americas. In Asia and the Pacific they had grown from 3 to 7 percent of the people. [s11]"
      ]
     },
     {
@@ -687,11 +691,11 @@
        "when": "1096 to 1229",
        "title": "Crusades",
        "text": [
-        "Crusaders set out for Jerusalem in 1096 and first killed Jews along the Rhine. A Jewish chronicle counts 1,100 dead in one day at Mainz. [s16] In 1099 they killed Jerusalem's Muslim and Jewish inhabitants, and from 1209 a crusade called by the pope was fought against Christians in southern France."
+        "Crusaders set out for Jerusalem in 1096 and first killed Jews along the Rhine. A Jewish chronicle counts 1,100 dead in one day at Mainz. [s16] In 1099 they killed Jerusalem's Muslim and Jewish inhabitants, and from 1209 a crusade called by the pope was fought against Christians in southern France. In 1204 crusaders sacked Constantinople, the greatest city of Eastern Christianity. [s46]"
        ],
        "role": "motive",
        "why": "The wars were called and fought as religious acts. Land and power mattered too.",
-       "against": "At Mainz the bishop had promised to protect the Jews, but his men were the first to flee. [s16]",
+       "against": "At Mainz the bishop had promised to protect the Jews, but his men were the first to flee. [s16] After Constantinople, Pope Innocent III wrote that the crusaders “have spared neither age nor sex,” and that the Greek church now had good reason to detest the Latins. [s46]",
        "records": [
         "rhineland-and-black-death-pogroms",
         "crusader-massacres-jerusalem-acre",
@@ -706,6 +710,17 @@
        ],
        "role": "motive",
        "why": "Belief itself was the offense."
+      },
+      {
+       "when": "1492 to 1614",
+       "title": "Spain: convert or leave",
+       "text": [
+        "In 1492 the rulers of Spain ordered all Jews to leave by the end of July and “never to return,” on pain of death. The edict's stated reason was that contact with Jews drew converts away from Christianity. [s47]",
+        "Muslims came next. When Granada surrendered they had been promised that they could keep their religion. [s49] After a revolt they were baptized by force. In 1502 the Muslims of Castile were told to convert or leave, and leaving was made so hard that the order amounted to forced conversion. From 1609 to 1614 their descendants, the Moriscos, were expelled. Historians widely accept that 275,000 to 300,000 people were driven out or died. [s48]"
+       ],
+       "role": "both",
+       "why": "Rulers wanted a kingdom of one faith, and made belief the test of loyalty.",
+       "against": "Hernando de Talavera, archbishop of Granada, mostly kept the promise and tried to persuade people instead, until a harsher policy replaced his. A century later some leading churchmen opposed the expulsion. [s49]"
       },
       {
        "when": "From 1452",
@@ -760,6 +775,64 @@
        ]
       },
       {
+       "when": "1553 to 1685",
+       "title": "Catholics and Protestants at war",
+       "figure": {
+        "src": "assets/photos/francois-dubois-001-9d795a.webp",
+        "alt": "A crowded painting of soldiers killing men, women and children in the streets of Paris",
+        "caption": "The massacre of 1572, painted by François Dubois, a Protestant from Amiens who took refuge in Geneva after it.",
+        "credit": "François Dubois, about 1572 to 1584, via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Francois_Dubois_001.jpg",
+        "focus": "50% 50%"
+       },
+       "text": [
+        "In August 1572 Catholics killed about 4,000 Protestants in Paris, and the killing spread to other cities. Estimates for the whole of France run from 7,000 to 21,000. [s50] King Charles IX claimed responsibility, and Pope Gregory XIII ordered masses of thanksgiving. [s51]",
+        "Protestants also killed over doctrine. In 1553 Geneva executed Michael Servetus for rejecting the Trinity. [s55]",
+        "The Edict of Nantes of 1598 gave French Protestants freedom of conscience, but let them worship only in certain places. [s52] Louis XIV revoked it in 1685. About 200,000 are said to have fled, a figure that some historians think is too high. [s53]",
+        "The Thirty Years' War, from 1618 to 1648, killed at least 5 million people in the Holy Roman Empire. Peter Wilson, a historian of the war, argues that it was not mainly a war of religion, although appeals to religion helped each side find support. [s54]"
+       ],
+       "role": "both",
+       "why": "Faith marked the sides. Kings and princes also fought for power, and the balance differed from war to war.",
+       "against": "After Servetus died, the Protestant scholar Sebastian Castellio wrote: “Killing a man is not defending a doctrine, but killing a man.” [s55] In France in 1572 one governor said he had served the king as a soldier and “would be sorry to act now as an executioner.” [s50]",
+       "records": [
+        "st-bartholomews-day-massacre",
+        "thirty-years-war"
+       ]
+      },
+      {
+       "when": "1560 to 1812",
+       "title": "The Inquisition in Goa",
+       "text": [
+        "In Portuguese Goa, in western India, an Inquisition court held about 15,000 trials between 1561 and 1812 and passed more than 200 death sentences. In its first 60 years, 44 percent of the cases were against local converts accused of “paganism.” [s57]",
+        "Christians who were already there were not spared. In 1599 the archbishop of Goa held a synod in Kerala to bring the Thomas Christians into line with Rome, and books judged heretical were burned. Their anger led to an open revolt in 1653. [s58]"
+       ],
+       "role": "both",
+       "why": "The court policed belief, and it did so inside a colony that Portugal wanted to control.",
+       "against": "In 1555 a Jesuit, Baltasar Dias, asked that local converts be left out of the court's reach. His reason was practical: otherwise “no one would convert to Christianity.” [s57]"
+      },
+      {
+       "when": "1562",
+       "title": "Maya books burned at Maní",
+       "text": [
+        "In Yucatán, in today's Mexico, the Franciscan friar Diego de Landa hunted for signs of the old religion. By July 1562 the friars had questioned 6,300 Maya, many of them under torture. At least 157 people died. Thousands of sacred images were destroyed and 27 books were burned. At most four Maya books are known to exist today. [s56]"
+       ],
+       "role": "motive",
+       "why": "The friars wanted to end the old worship among people already baptized.",
+       "against": "Francisco de Toral, the first bishop of Yucatán, stopped the campaign, overturned the sentences and reported Landa to the king. Landa was never punished, and he became the next bishop. [s56]"
+      },
+      {
+       "when": "1666 to 1691",
+       "title": "Russia’s Old Believers",
+       "text": [
+        "When the patriarch of Moscow changed the rites of the Russian church, many people kept the old ones. Church councils condemned them in 1666 and 1667. A later council barred them from worshipping even at home and told priests to report them to the government. [s59]",
+        "Whole groups shut themselves in churches and burned to death rather than submit. A figure of 20,000 dead by 1690 is often repeated, but the source we read does not say how it was reached. [s59]"
+       ],
+       "role": "both",
+       "why": "Church and state together enforced one way to worship."
+      },
+      {
        "when": "1880s to 1990s",
        "title": "Residential schools in Canada",
        "text": [
@@ -798,6 +871,20 @@
        "records": [
         "magdalene-laundries"
        ]
+      },
+      {
+       "when": "1976 to 1983",
+       "title": "Argentina’s bishops and the dictatorship",
+       "text": [
+        "Human rights groups say that some 30,000 people were disappeared under military rule. [s61] By 1979 the Catholic bishops knew that this was state policy, and they kept their protests private. That comes from a study of the church's own archives, whose editor called the bishops' action “weak” but “not complicit.” [s60] Its authors also reported that some chaplains and nuns took part in disappearances and in taking babies. In 2023 the bishops asked for forgiveness. [s61]"
+       ],
+       "role": "context",
+       "why": "The army drove the killing. The bishops feared communism and chose to stay quiet.",
+       "against": "Other clergy paid with their lives. One sociologist counts two bishops, 24 priests and more than a dozen nuns murdered in Argentina. [s61] In El Salvador in 1980 Archbishop Óscar Romero told soldiers, “I order you in the name of God: stop the repression!” He was assassinated the next day. [s62]",
+       "records": [
+        "argentina-dirty-war",
+        "el-salvador-civil-war"
+       ]
       }
      ]
     },
@@ -816,6 +903,7 @@
      "blocks": [
       "Care for the sick and poor. Around 372, Basil of Caesarea founded a complex outside his city, in today's Turkey, with a hostel, a house for the poor and care for the sick by attendants and doctors. Some scholars call it an early hospital and others a hospice, and similar shelters may have come before it. [s29]",
       "Learning. Europe's universities grew out of abbey and cathedral schools, although popes and rulers more often recognized them than founded them. [s30] Georges Lemaître, a Catholic priest, published in 1931 the idea that the universe began from a “primeval atom,” now known as the Big Bang. [s31]",
+      "Women's learning. In the 1690s Sor Juana Inés de la Cruz, a nun in Mexico, was rebuked by a bishop for writing about theology. She answered that for women to study, write and teach in private was “most advantageous and useful.” [s63] Her reply is an early defense of women's right to education. In 1693 she sold her library to help the poor. [s64]",
       "Reform. The fight against slavery had Christian voices on both sides, and the Germantown petition rested its case on the Golden Rule. [s22] Black churches and ministers helped to lead the American civil rights movement. From a jail cell in 1963, the Reverend Martin Luther King Jr. told white churches that they stood on the sideline and spoke “pious irrelevancies.” [s32]",
       "Rescue. Pastor André Trocmé told his village in 1942 that the church “must kneel down and ask God to forgive its present failings and cowardice,” and the village kept hiding people. [s26]"
      ]
@@ -856,6 +944,7 @@
      "blocks": [
       "In 2020 there were 2.3 billion Christians, 28.8 percent of the world. The number grew by 122 million in ten years, but the share fell by 1.8 points, because other groups grew faster and many people left. For every person who joined Christianity, about three left it. [s37]",
       "Christians were a majority in 120 countries and territories in 2020. [s37] They were also harassed, by governments or by other people, in 165 countries in 2023, the most of any religious group. That counts countries with at least one case. It does not measure how bad the harm was, or who suffers most. [s38]",
+      "Christians have been victims of genocide too. In 2007 the International Association of Genocide Scholars said that the Ottoman campaign against Armenians, Assyrians and Greeks during and after the First World War was genocide. [s65]",
       "Church and state still meet in war. In March 2024 a council led by Patriarch Kirill of Moscow described Russia's war in Ukraine as a “holy war.” [s39] The World Council of Churches, to which his church belongs, said that it could not reconcile that with what he had told them. [s40]"
      ]
     },
@@ -863,8 +952,8 @@
      "id": "evidence",
      "blocks": [
       "Strongest ground. Laws, letters, court sentences and official inquiries, many of them written by the institutions themselves. Most of part five rests on these.",
-      "Weaker ground. Numbers before about 1800. The totals for the Inquisition and the witch trials are estimates from partial records, and a medieval chronicle's count is a claim, not a census.",
-      "What is missing. This first version leans on Western Europe and North America. It says too little about the Orthodox and Eastern churches, Latin America, Asia and women's own accounts, and it does not yet cover the wars between Catholics and Protestants, or the conversion of Jews and Muslims by force in Spain. We are still checking every sentence.",
+      "Weaker ground. Numbers before about 1800. The totals for the Inquisition, the witch trials, the massacre of 1572 and the Old Believers are estimates from partial records, and a medieval chronicle's count is a claim, not a census.",
+      "What is missing. This profile now covers the Eastern churches, Asia and Latin America, but still more thinly than Western Europe and North America. It says little about Korea, modern China, the Pacific, African churches since independence, the growth of Protestant churches in Latin America, or women's own accounts. We are still checking every sentence.",
       "Our conclusion. The record does not support one verdict on Christianity. It shows that churches did their greatest harm where they shared power with a state or answered to nobody, and that in many of those cases other Christians said so at the time. That is our reading of the cases on this page, not a finding about the whole religion."
      ]
     }
@@ -1189,8 +1278,209 @@
      "url": "https://vaticannews.va/en/world/news/2024-04/wcc-russia-decree-war-ukraine-statement.html",
      "tier": 2,
      "checked": "2026-12-25"
+    },
+    {
+     "id": "s41",
+     "title": "The other Eastern churches (2017)",
+     "publisher": "Philip Jenkins, The Christian Century",
+     "url": "https://christiancentury.org/node/32614",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s42",
+     "title": "Joint Catholic-Orthodox Declaration (December 7, 1965)",
+     "publisher": "Holy See",
+     "url": "https://www.vatican.va/content/paul-vi/en/speeches/1965/documents/hf_p-vi_spe_19651207_common-declaration.html",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s43",
+     "title": "The Nestorian Tablet (781), in translation",
+     "publisher": "Fordham University East Asian History Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/halsall/eastasia/781nestorian.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s44",
+     "title": "Thomas Christians",
+     "publisher": "Gorgias Encyclopedic Dictionary of the Syriac Heritage",
+     "url": "https://gedsh.bethmardutho.org/Thomas-Christians",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s45",
+     "title": "Hidden Christian Sites in the Nagasaki Region",
+     "publisher": "Japan National Tourism Organization",
+     "url": "https://www.japan.travel/en/world-heritage/hidden-christian-sites-in-the-nagasaki-region/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s46",
+     "title": "Innocent III: Reprimand of a Papal Legate, on the sack of Constantinople",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/1204innocent.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s47",
+     "title": "Edict of the Expulsion of the Jews from Spain (1492), translated by Edward Peters",
+     "publisher": "Center for Online Judaic Studies",
+     "url": "https://cojs.org/Edict_of_the_Expulsion_of_the_Jews_from_Spain-_1492/",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s48",
+     "title": "Expulsion of the Muslims from Spain (2020)",
+     "publisher": "Luis Fernando Bernabé-Pons, European History Online",
+     "url": "https://d-nb.info/1222749491/34",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s49",
+     "title": "Spain’s Ethnic Cleansing of the Muslim Moriscos",
+     "publisher": "Matt Carr, History Today",
+     "url": "https://historytoday.com/archive/feature/spains-ethnic-cleansing-muslim-moriscos",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s50",
+     "title": "Fourth war of Religion and Saint Bartholomew (1572 to 1573)",
+     "publisher": "Musée protestant, Paris",
+     "url": "https://museeprotestant.org/en/notice/quatrieme-guerre-de-religion-et-la-saint-barthelemy-1572-1573/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s51",
+     "title": "St. Bartholomew’s Day",
+     "publisher": "Musée protestant, Paris",
+     "url": "https://museeprotestant.org/en/notice/st-bartholomews-day-24th-august-1572/?parc=25505",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s52",
+     "title": "The Edict of Nantes",
+     "publisher": "Musée protestant, Paris",
+     "url": "https://museeprotestant.org/en/notice/ledit-de-nantes/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s53",
+     "title": "Louis XIV and the Huguenots",
+     "publisher": "Lumen Learning, World History",
+     "url": "https://courses.lumenlearning.com/suny-worldhistory/chapter/louis-xiv-and-the-huguenots/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s54",
+     "title": "The 30 Years’ War (1618-48) and the Second Defenestration of Prague (2018)",
+     "publisher": "Peter Wilson, Gresham College",
+     "url": "https://www.gresham.ac.uk/sites/default/files/2018-05-23_PeterWilson_ThirtyYearsWar-T.pdf",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s55",
+     "title": "Sébastien Castellion (1515-1563)",
+     "publisher": "Musée protestant, Paris",
+     "url": "https://museeprotestant.org/en/notice/sebastien-castellion-1515-1563-2",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s56",
+     "title": "Acts of Faith (2025)",
+     "publisher": "Daniel Weiss, Archaeology magazine",
+     "url": "https://archaeology.org/issues/november-december-2025/features/acts-of-faith/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s57",
+     "title": "The Inquisition Tribunal in Goa: Why and for What Purpose? (2017)",
+     "publisher": "José Pedro Paiva, Journal of Early Modern History",
+     "url": "https://estudogeral.sib.uc.pt/bitstream/10316/45000/1/The%20Inquisition%20Tribunal.pdf",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s58",
+     "title": "Diamper, Synod of (20–27 June 1599)",
+     "publisher": "Hidemi Takahashi, Gorgias Encyclopedic Dictionary of the Syriac Heritage",
+     "url": "https://gedsh.bethmardutho.org/Diamper-Synod-of",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s59",
+     "title": "Self-Immolation of the Old Believers",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/self-immolation-old-believers",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s60",
+     "title": "What Argentina’s bishops knew and did during the dictatorship (2023)",
+     "publisher": "America magazine",
+     "url": "https://www.americamagazine.org/faith/2023/06/23/argentina-dirty-war-pope-francis-bishops-disappeared-245548/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s61",
+     "title": "Argentina’s Church offers mea culpa, 40 years on from end of dictatorship",
+     "publisher": "Buenos Aires Times",
+     "url": "https://batimes.com.ar/news/argentina/argentinas-church-offers-mea-culpa-40-years-on-from-end-of-dictatorship.phtml",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s62",
+     "title": "“Learn from History”: the assassination of Archbishop Óscar Romero (2011)",
+     "publisher": "National Security Archive, George Washington University",
+     "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB339/",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s63",
+     "title": "The Reply (La Respuesta), excerpts",
+     "publisher": "Sor Juana Inés de la Cruz, North Carolina State University",
+     "url": "https://faculty.chass.ncsu.edu/slatta/hi216/documents/sorjuana2.htm",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s64",
+     "title": "Sor Juana Inés de la Cruz",
+     "publisher": "National Museum of Women in the Arts",
+     "url": "https://nmwa.org/?p=16593",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s65",
+     "title": "Resolution on the genocides of Ottoman Christians (2007)",
+     "publisher": "International Association of Genocide Scholars, text at greek-genocide.net",
+     "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
+     "tier": 2,
+     "checked": "2026-12-17"
     }
-   ]
+   ],
+   "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo"
   }
  ]
 }

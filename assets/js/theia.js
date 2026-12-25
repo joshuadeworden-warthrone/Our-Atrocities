@@ -80,6 +80,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
+  var profiles = []; // Belief & Power profiles and their dark chapters, searched by profileHits
   var murders = []; // serial murder cases, searched by caseHits
   var entityIndex = {}, phraseKeys = [], usStates = [], surface = {};
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
@@ -136,7 +137,7 @@
     ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
-        usStates = ix.states || []; murders = ix.cases || [];
+        usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
       }
@@ -602,6 +603,19 @@
     });
   }
 
+  // Belief & Power profiles live in their own section too. Every word asked must be there. One everyday word, or a country alone,
+  // finds a profile by its name but not a chapter that only mentions it.
+  function profileHits(q) {
+    q = q.replace(/\b(?:belief (?:&|and) power|religions?)\b/gi, ' ').trim();
+    if (!q) return profiles.filter(function (p) { return p.url.indexOf('#') === -1; }); // the section's own name: its full profiles
+    var got = rankList(q, profiles), read = tokens(got.read || q);
+    if (!read.length) return [];
+    return got.items.filter(function (it) {
+      var d = termsOf(it), chapter = it.url.indexOf('#') !== -1;
+      return read.every(function (t) { return d.all.indexOf(t) !== -1; }) && (!chapter || read.some(function (t) { return d.name.indexOf(t) !== -1; }) && (read.length > 1 || !(df[read[0]] > 12) && !entityIndex[norm(q)]));
+    });
+  }
+
   // A sort menu beside a search box: "Best match" is offered, and chosen, only while there is a search. A sort the reader picked is left alone.
   function orderFor(input, select, label) {
     var first = select.options[0], on = !!input.value.trim(), best = first.value === 'match';
@@ -612,6 +626,7 @@
 
   window.Theia = { rankList: rankList,
     cases: function (q) { return load().then(function () { return caseHits(q); }); },
+    profiles: function (q) { return load().then(function () { return profileHits(q); }); },
     orderFor: orderFor, warm: load,
     // The records that answer a question, for lists whose entries quote records.
     records: function (q, n) { return load().then(function () { return answer(q).r.filter(function (r) { return !isPerson(r.e); }).slice(0, n || 4).map(function (r) { return { id: r.e.id, title: r.e.title }; }); }); },

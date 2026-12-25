@@ -100,6 +100,9 @@ def build():
     }
     # Serial murder cases have their own section, not records, so Theia finds them apart (Theia.cases).
     index["cases"] = [pick(c, ["id", "name", "known_as", "years", "place", "country", "kind"]) | {"victims": [v["name"] for v in c["victims"]]} for c in load("serial-killers.json", {}).get("cases", [])]
+    # Belief & Power profiles are not records either (Theia.profiles).
+    from build_belief import search_index
+    index["profiles"] = search_index()
     out = DATA / "theia-index.json"
     out.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index["events"]), len(index["people"]), out.stat().st_size

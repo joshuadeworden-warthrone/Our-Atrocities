@@ -4,7 +4,7 @@ Everything shown comes from data/belief.json. A profile always has the nine part
 missing, if a citation has no source, or if a linked record does not exist. scripts/build_pages.py runs this.
 Rules: docs/evidence-standard.md, section 18. Test: node scripts/test_belief.mjs.
 """
-import re
+import re, unicodedata
 from build_now import ROOT, day, e_, es, read
 
 PARTS = {  # key: name, Spanish, what it covers
@@ -27,6 +27,7 @@ ROLES = {  # What part religion played in a dark chapter: label, Spanish, what i
 }
 TIERS = {1: "Primary record", 2: "Investigation or scholarship", 3: "Reference"}
 TITLE, DESC = "Belief & Power", "How religious and nonreligious beliefs have shaped civilizations, conflict, compassion and human rights, with a source for every claim."
+slug = lambda t: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", t.replace("’", "").replace("'", "")).encode("ascii", "ignore").decode().lower()).strip("-")  # a dark chapter's own address
 small = lambda src: re.sub(r"^(assets/photos/.+)\.webp$", r"\1-small.webp", src)
 
 def curly(node):
@@ -55,6 +56,8 @@ def load():
             if c["role"] not in ROLES: stop(f"{c['title']} has no known role")
             for i in c.get("records", []):
                 if i not in records: stop(f"there is no record {i}")
+        ids = [*PARTS, *known, "main", "sources"] + [slug(c["title"]) for part in p["parts"] for c in part.get("chapters", [])]
+        if len(ids) != len(set(ids)): stop(f"{p['id']}: two chapters share an address")
     return data, records, profiles
 
 def cited(p, text):
@@ -70,7 +73,12 @@ def lead(p, text):
 
 review = lambda ev: "" if ev.get("status") == "published" else f' <span class="now-review" title="We are still checking this record">{es("Under review", "En revisión")}</span>'
 by = lambda m: f'<a href="{e_(m["link"])}" target="_blank" rel="noopener">{e_(m["credit"])}</a>, ' + (f'<a href="{m["license_url"]}" target="_blank" rel="noopener">{m["license"]}</a>' if m["license_url"] else m["license"])
-image = lambda m, src=None, more=' loading="lazy"': f'<img src="{e_(src or m["src"])}" alt="{e_(m["alt"])}" style="object-position:{m["focus"]}"{more}>'
+PHOTOS = read("photos.json")
+def shape(m):
+    """The photo's width over its height. The page keeps room for it, so a link to a chapter still lands there once photos load."""
+    p = PHOTOS.get(m["src"]) or {}
+    return f';--r:{p["w"] / p["h"]:.4f}' if p.get("w") and p.get("h") else ""
+image = lambda m, src=None, more=' loading="lazy"': f'<img src="{e_(src or m["src"])}" alt="{e_(m["alt"])}" style="object-position:{m["focus"]}{shape(m)}"{more}>'
 outside = lambda s: f'<a class="now-source" href="{e_(s["url"])}" target="_blank" rel="noopener" title="{e_(s["title"])}">{e_(s["publisher"])}</a>'
 
 def shell(title, desc, header, seo, version, body, scripts, root=""):
@@ -138,7 +146,7 @@ def profile_page(p, subject, records, header, seo, version):
         for c in part.get("chapters", []):
             label, label_es, _ = ROLES[c["role"]]
             m = c.get("figure")
-            inner += (f'<article class="bp-chapter"><p class="bp-when">{e_(c["when"])}</p><h3>{e_(c["title"])}</h3>' + "".join(f"<p>{cited(p, t)}</p>" for t in c["text"])
+            inner += (f'<article class="bp-chapter" id="{slug(c["title"])}"><p class="bp-when">{e_(c["when"])}</p><h3>{e_(c["title"])}</h3>' + "".join(f"<p>{cited(p, t)}</p>" for t in c["text"])
                       + (f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "")
                       + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{e_(c["why"])}</p></div>'
                       + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p></div>' if c.get("against") else "") + "</div>"
@@ -154,6 +162,15 @@ def profile_page(p, subject, records, header, seo, version):
 <div class="bp-body"><nav class="bp-index" aria-label="The nine parts"><details open><summary>{es("The nine parts", "Las nueve partes")}</summary><ol>{index}</ol></details></nav>
 <div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2><ol>{sources}</ol><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
+
+def search_index():
+    """What the site's search needs to find a profile, or one dark chapter of it. scripts/build_theia_index.py stores this."""
+    out = []
+    for p in curly(read("belief.json"))["profiles"]:
+        here = f"belief/{p['id']}.html"
+        out.append({"name": p["name"], "url": here, "find": f'{p["es"]} {p.get("find", "")}', "note": "A full profile in nine parts"})
+        out += [{"name": c["title"], "url": f"{here}#{slug(c['title'])}", "find": p["name"], "note": f'{p["name"]}, {c["when"][0].lower() + c["when"][1:]}'} for part in p["parts"] for c in part.get("chapters", [])]
+    return out
 
 def write(header, seo, version):
     """seo(title, desc, path) writes the preview tags. Returns the paths written, for the sitemap."""

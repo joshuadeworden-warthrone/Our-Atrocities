@@ -90,7 +90,7 @@
 .bp-harassed i{height:16px;border-radius:2px;background:linear-gradient(90deg,var(--lapis) calc(var(--n)*100%),#ffffff14 0)}
 .bp-harassed b{font:500 24px/1 var(--serif);font-variant-numeric:lining-nums;text-align:right}
 
-.now-page .bp-next ol{counter-reset:n;margin-top:26px}
+.now-page .bp-next ol{counter-reset:n;margin-top:26px}.bp-chapter{scroll-margin-top:62px}
 .bp-next li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.25fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line);align-items:baseline}
 .bp-next li::before{content:counter(n);font:500 24px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--lapis)}
 .bp-next p{font-size:16px;line-height:1.6;max-width:42em}
@@ -127,12 +127,12 @@
 .now-page .bp-text p+p{margin-top:16px}
 .now-page .bp-text .bp-key{font:15px/1.6 var(--sans);color:var(--muted)}
 .bp-figure{margin:0 0 28px}
-.bp-figure img{display:block;max-width:100%;max-height:560px;border-radius:4px}
+.bp-figure img{--h:560px;display:block;width:min(100%,calc(var(--h)*var(--r,1.5)));height:auto;aspect-ratio:var(--r,1.5);border-radius:4px}
 .bp-chapter{padding:34px 0 30px;border-top:1px solid var(--line)}.bp-key+.bp-chapter{margin-top:26px}
 .now-page .bp-text .bp-when{font:600 14px/1.4 var(--sans);color:var(--lapis)}
 .now-page .bp-when+h3{margin:4px 0 14px}
 .bp-chapter h3,.bp-question h3{font-size:clamp(25px,2.3vw,33px);line-height:1.18}
-.bp-chapter .bp-figure{margin:24px 0 0}.bp-chapter .bp-figure img{max-height:380px;background:#fff}
+.bp-chapter .bp-figure{margin:24px 0 0}.bp-chapter .bp-figure img{--h:380px;background:#fff}
 .bp-sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 32px;margin-top:24px;padding:20px 22px;border-radius:4px;background:#121a30}
 .bp-sides>:only-child{grid-column:1/-1}
 .now-page .bp-sides h4{font:600 14.5px/1.4 var(--sans);color:var(--lapis);margin-bottom:5px}
@@ -161,7 +161,7 @@
  .bp-index{position:sticky;top:var(--bar,62px);z-index:5;margin:0 calc(var(--edge)*-1) 30px;padding:0 var(--edge);background:#0c1120;border-block:1px solid var(--line)}
  .bp-index details{position:static}.bp-index summary{padding:13px 0;color:var(--text)}
  .now-page .bp-index ol{padding-bottom:12px}
- .bp-text>section{scroll-margin-top:130px}
+ .bp-text>section{scroll-margin-top:130px}.bp-chapter{scroll-margin-top:104px}
 }
 @media(max-width:650px){
  .bp-hero{display:flex;flex-direction:column;justify-content:space-between;min-height:min(720px,calc(100svh - 110px))}
