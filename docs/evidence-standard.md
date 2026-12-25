@@ -348,6 +348,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 
 - **The same nine parts, in the same order, for every tradition**, religious or not: origins and development, scriptures and sacred texts, beliefs and practices, historical expansion, dark chapters, contributions to humanity, controversies and contradictions, modern-day influence, evidence and assessment. The build stops if a part is missing, if a citation has no source or if a source is never cited.
 - **Worst chapters are told whoever is responsible.** Each has a `role`, our own reading of what religion did there: `motive`, `justification` (shown as "the excuse"), `both`, `context` or `institution`, with one line saying why. `against` names people of the same faith who objected. Leave it out when no source has been opened. Never fill it to look balanced.
+- **A search for an event must not put one religion's name beside it.** A chapter about an event with its own full record gets `own_record: true`, which keeps it out of the site's search. The same failing gets the same chapter title in every tradition, so a search finds all of them.
 - **No score for a religion.** Judge a named institution, movement, place and period. The assessment says what is missing.
 - **Indigenous peoples are never grouped as one religion.** Each people gets a profile of its own.
 - **Belief is not proof.** That people believed in witchcraft does not show that it worked. A supernatural claim that can be tested goes to Claims. Whether gods exist is not something this archive rules on.

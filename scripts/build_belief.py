@@ -164,12 +164,15 @@ def profile_page(p, subject, records, header, seo, version):
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 def search_index():
-    """What the site's search needs to find a profile, or one dark chapter of it. scripts/build_theia_index.py stores this."""
+    """What the site's search needs to find a profile, or one dark chapter of it. scripts/build_theia_index.py stores this.
+
+    A chapter marked own_record is about an event the archive already has a full record of. A search for that event finds the
+    record, and does not put a religion's name beside it."""
     out = []
     for p in curly(read("belief.json"))["profiles"]:
         here = f"belief/{p['id']}.html"
         out.append({"name": p["name"], "url": here, "find": f'{p["es"]} {p.get("find", "")}', "note": "A full profile in nine parts"})
-        out += [{"name": c["title"], "url": f"{here}#{slug(c['title'])}", "find": p["name"], "note": f'{p["name"]}, {c["when"][0].lower() + c["when"][1:]}'} for part in p["parts"] for c in part.get("chapters", [])]
+        out += [{"name": c["title"], "url": f"{here}#{slug(c['title'])}", "find": p["name"], "note": f'{p["name"]}, {c["when"][0].lower() + c["when"][1:]}'} for part in p["parts"] for c in part.get("chapters", []) if not c.get("own_record")]
     return out
 
 def write(header, seo, version):

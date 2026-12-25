@@ -28,10 +28,14 @@
      "profile": "christianity"
     },
     {
-     "name": "Islam"
+     "name": "Islam",
+     "profile": "islam",
+     "es": "Islam"
     },
     {
-     "name": "Judaism"
+     "name": "Judaism",
+     "profile": "judaism",
+     "es": "Judaísmo"
     },
     {
      "name": "Baháʼí Faith"
@@ -843,7 +847,8 @@
        "records": [
         "canada-residential-schools",
         "federal-indian-boarding-schools"
-       ]
+       ],
+       "own_record": true
       },
       {
        "when": "1933 to 1945",
@@ -1481,6 +1486,1041 @@
     }
    ],
    "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo"
+  },
+  {
+   "id": "islam",
+   "name": "Islam",
+   "es": "Islam",
+   "subject": "abrahamic",
+   "status": "review",
+   "checked": "2026-12-25",
+   "lede": "A religion that began in Arabia in the 600s and is now followed by about a quarter of the world. In its name people have run free hospitals and sheltered the hunted, and others have enslaved, silenced and killed.",
+   "why": "Islam is held to the same nine parts as every other tradition. Muslims appear here as people who did harm, people who stopped it and people it was done to.",
+   "find": "Muslim Muslims Quran Koran Qur'an Muhammad Mohammed Prophet mosque mosques Sunni Shia Shiite Sufi sharia jihad imam Mecca Medina caliphate Ramadan Islamismo",
+   "photo": {
+    "src": "assets/photos/great-mosque-of-djenne-1-5018c9.webp",
+    "alt": "A large mosque built of mud, with rows of wooden beams standing out from its walls",
+    "caption": "The Great Mosque of Djenné, Mali, built of mud brick.",
+    "credit": "Andy Gilham via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Djenn%C3%A9_1.jpg",
+    "focus": "50% 45%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Muslims believe that God spoke to Muhammad, a merchant of Mecca in Arabia, through the angel Gabriel in the early 600s. He won followers, moved to Medina in 622, returned to Mecca as its ruler and died in 632.",
+      "The historian Patricia Crone, who doubted much of the traditional story, wrote that “there is no doubt that Mohammed existed.” A Greek text written during the invasion of Syria, between 632 and 634, already mentions “a false prophet” among the Saracens. The earliest Muslim literary accounts of his life came much later, from about 750 to 800. [s1]",
+      "A document kept in those accounts, now called the Constitution of Medina, joined the groups of the town under one agreement. One line reads: “The Jews have their religion and the Muslims have theirs.” [s2]",
+      "After Muhammad died, Muslims disagreed over who should lead them. Those who held that the leader should come from his family became the Shia, and the majority became the Sunni. [s3]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/birmingham-quran-manuscript-d545e0.webp",
+      "alt": "Two parchment leaves covered in early Arabic script in brown ink",
+      "caption": "The Birmingham Qur'an leaves. The parchment is among the oldest of any known Qur'an.",
+      "credit": "Unknown scribe via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript.jpg",
+      "focus": "50% 50%"
+     },
+     "blocks": [
+      "Muslims hold that the Qur'an is the word of God, revealed in Arabic. By tradition, the caliph Uthman had an agreed text copied around 650.",
+      "Two leaves in Birmingham, England, carry parts of chapters 18 to 20. Tests date the parchment to between 568 and 645, with 95.4 percent confidence. [s4] That dates the animal skin, not the ink, so the writing could be somewhat later. It does show that parts of the text are very old. How soon after Muhammad's death the whole book was collected is still argued over. [s1]",
+      "Most Muslims also follow hadith, reports of what Muhammad said and did, which scholars collected and graded over the next centuries. Sunni and Shia Muslims rely on different collections.",
+      "One book has been read in opposite ways. A verse says: “Let there be no compulsion in religion.” [s5] Another says to fight some of those who were given scripture until they pay a tax, “fully humbled.” [s6] Parts five and seven show people using each."
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Muslims believe in one God and in Muhammad as the last of a line of prophets that includes Abraham, Moses and Jesus. Five duties are widely shared: declaring that faith, praying five times a day, giving to the poor, fasting in the month of Ramadan and, for those who are able, going once to Mecca.",
+      "Between 87 and 90 percent of Muslims were Sunni in 2009, and 10 to 13 percent were Shia. These are rough ranges, because few countries count them. [s7]",
+      "Sharia is often translated as Islamic law. For Muslims it means the way God wants people to live. Working it out in practice is human work, done by several schools of law that disagree. Sufi Muslims seek closeness to God through poetry, music and the memory of holy men and women, and some other Muslims reject that.",
+      "There is no pope. No one person or council speaks for all Muslims."
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Within a century of Muhammad's death, Muslim armies had conquered lands from Spain to Central Asia. Ruling a country did not make its people Muslim, and in many places that took centuries.",
+      "Jews and Christians could usually keep their religion under Muslim rule, as protected but unequal subjects. A text called the Pact of Umar has Christians promise not to build new churches or show their crosses in public. [s8] Its date is uncertain, and rulers applied such rules strictly, loosely or not at all.",
+      "In Southeast Asia, Islam came first with trade. Marco Polo noted Muslim towns in Sumatra in the late 1200s. Rulers often converted first, and Sufi teachers eased the way. Some later spread, above all in Java, came through war between kingdoms. [s9] Almost 62 percent of the world's Muslims lived in Asia and the Pacific in 2009, and about 20 percent in the Middle East and North Africa. [s7]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "627",
+       "title": "The killing of the Banu Qurayza",
+       "text": [
+        "After a siege of Medina, the Muslims accused the Banu Qurayza, a Jewish tribe of the town, of siding with the attackers. Muslim tradition says the tribe's men were executed and the women and children were enslaved. Its figures for the men range from 400 to 900. [s10]",
+        "The story comes from accounts written more than a century later. The scholar W. N. Arafat argued in 1976 that it was exaggerated or wrong, and noted that the Qur'an itself gives no numbers. [s10] Others find his case weak. We report it as a disputed event, not a settled one."
+       ],
+       "role": "context",
+       "why": "The accounts describe a wartime punishment for treason. The leader who ordered it was also a prophet, so later readers gave it religious weight."
+      },
+      {
+       "when": "From 1147",
+       "title": "Convert or die under the Almohads",
+       "text": [
+        "The Almohads, a reform movement from Morocco, took Marrakesh in 1147 and went on to rule Muslim Spain. When they took Tunisia, their ruler gave Jews and Christians the choice of “conversion to Islam or death.” In Spain it was mostly pressure to convert in public. [s11]",
+        "The family of the Jewish thinker Maimonides was among those who fled. [s11]"
+       ],
+       "role": "motive",
+       "why": "The rulers ended the protection that other Muslim states gave to Jews and Christians."
+      },
+      {
+       "when": "About 650 to 1900",
+       "title": "Slavery and the trade across the Sahara",
+       "text": [
+        "Early Islam did not ban slavery. It set rules for it and praised freeing a slave. Muslim rulers and merchants went on to run a trade in enslaved people for more than a thousand years. Historians estimate that 10 to 18 million Africans were taken by the trades across the Sahara, the Red Sea and the Indian Ocean from 650 to 1900. The figure is uncertain, because few records survive. [s12]"
+       ],
+       "role": "justification",
+       "why": "The trade was run for labor, soldiers and profit. Religion was not the main driver, though religious law was used to say who could be enslaved. [s12]",
+       "against": "In 1846 Ahmad Bey, the Muslim ruler of Tunis, abolished slavery and asked religious scholars to rule on it. A historian calls it the first formal abolition in the modern Islamic world. [s13]"
+      },
+      {
+       "when": "July 1860",
+       "title": "Christians killed in Damascus",
+       "text": [
+        "In July 1860 mobs attacked the Christian quarter of Damascus, after fighting between Druze and Christians in nearby Lebanon. Thousands of Christians were at risk. [s14]"
+       ],
+       "role": "both",
+       "why": "The victims were chosen by religion. Anger over rank, taxes and foreign power also fed the violence.",
+       "against": "Emir Abdelkader, a Muslim scholar who had led Algeria's fight against France, went into the quarter with his men and sheltered thousands of Christians. He had already written to the city's religious scholars about their duty to protect minorities. [s14] He is reported to have told the mob: “You will not touch a single Christian here. They are my brothers!” [s15]",
+       "figure": {
+        "src": "assets/photos/abd-al-qadir-al-djazairi-at-damascus-1862-33bc11.webp",
+        "alt": "A bearded man in a white turban and dark robe, seated with his hands folded",
+        "caption": "Emir Abdelkader in Damascus, photographed around 1862.",
+        "credit": "Unknown photographer via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Abd_Al_Qadir_Al_Djazairi_at_Damascus,1862.jpg",
+        "focus": "50% 25%"
+       }
+      },
+      {
+       "when": "1915 to 1916",
+       "title": "The Armenian genocide",
+       "text": [
+        "The Ottoman government deported and killed its Armenian subjects. At least 664,000 died, and possibly 1.2 million. Tens of thousands of children were taken from their families and converted to Islam. [s16]"
+       ],
+       "role": "justification",
+       "why": "The leaders wanted Turkish Muslim dominance in Anatolia. That was a national aim, and religion helped mark who was killed and who could be absorbed.",
+       "against": "Mehmet Celal Bey, governor of Aleppo and then Konya, opposed the deportations and lost both posts. “I could not act against my conscience,” he said later. [s17] In 1917 the Sharif of Mecca, keeper of Islam's holiest city, told Arab Muslims to protect the Armenians living among them. [s18]",
+       "records": [
+        "armenian-genocide",
+        "hamidian-massacres",
+        "assyrian-greek-genocides"
+       ],
+       "own_record": true
+      },
+      {
+       "when": "Since 1979",
+       "title": "Baháʼís persecuted in Iran",
+       "text": [
+        "After the 1979 revolution, Iran's new Islamic government “executed or forcibly disappeared hundreds of Baha'is.” Baháʼís have since been jailed, shut out of universities and stripped of property. Human Rights Watch calls it the crime against humanity of persecution. [s19]"
+       ],
+       "role": "motive",
+       "why": "The faith began in Iran after Islam, and the authorities treat it as a false religion."
+      },
+      {
+       "when": "1988",
+       "title": "Iran's prison executions",
+       "text": [
+        "In the summer of 1988 Iran executed political prisoners who were already serving sentences. Human Rights Watch estimates that between 2,800 and 5,000 were killed in at least 32 cities. [s20] Ayatollah Khomeini's order described them as people who “wage war on God.” [s21]"
+       ],
+       "role": "justification",
+       "why": "The state was destroying its political opponents, and used a religious crime to do it.",
+       "against": "Ayatollah Hossein-Ali Montazeri, then Khomeini's chosen successor, told the officials that this was “the biggest crime in the history of the Islamic Republic.” He was forced to resign in March 1989. [s21]"
+      },
+      {
+       "when": "September 11, 2001",
+       "title": "Al-Qaeda and September 11",
+       "text": [
+        "Nineteen men hijacked four airliners and killed more than 2,900 people in the United States. The official commission found the attack was carried out at the behest of Islamist extremists based in Afghanistan and driven by Osama bin Laden. [s22]"
+       ],
+       "role": "motive",
+       "why": "Al-Qaeda called its war a religious duty. It also named political grievances.",
+       "against": "Three days later the imam of Al-Azhar in Cairo, one of Sunni Islam's leading centers of learning, said: “Attacking innocent people is not courageous, it is stupid and will be punished on the day of judgement.” Many other Muslim leaders condemned it the same month. [s23]",
+       "records": [
+        "september-11-attacks"
+       ],
+       "own_record": true
+      },
+      {
+       "when": "2012",
+       "title": "The shrines of Timbuktu",
+       "text": [
+        "Armed Islamist groups that had seized Timbuktu, Mali, attacked ten religious and historic sites between June 30 and July 11, 2012. They held that building over a tomb is forbidden in Islam. The people who honored those tombs were Muslims too. [s24]"
+       ],
+       "role": "motive",
+       "why": "One reading of Islam was forced on Muslims who followed another.",
+       "against": "Ahmad al-Faqi al-Mahdi, who helped to direct the attacks, had first advised against them. He admitted guilt at the International Criminal Court, spoke of his “deep regret and great pain,” and was sentenced to nine years. [s24]",
+       "figure": {
+        "src": "assets/photos/2007-sankore-mosque-timbuktu-01-de022f.webp",
+        "alt": "A mud-brick mosque in Timbuktu with a tapering tower and red doors",
+        "caption": "A mosque in Timbuktu in 2007, probably Sankore. It is shown for the city, not as one of the sites destroyed.",
+        "credit": "Anne and David via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:2007_Sankore_Mosque_Timbuktu_01.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "when": "From 2014",
+       "title": "ISIS and the Yazidis",
+       "text": [
+        "In August 2014 the group calling itself Islamic State attacked the Yazidis of Sinjar, Iraq. It killed men and boys who refused to convert and held women and girls in sexual slavery. A UN commission found that it was genocide. [s25] ISIS defended the slavery in its own magazine as a return to religious law. [s26]"
+       ],
+       "role": "motive",
+       "why": "ISIS wrote down its religious reasons. Most of its Muslim critics said those reasons were false.",
+       "against": "In September 2014 more than 120 Muslim scholars wrote an open letter to its leader: “It is forbidden in Islam to force people to convert,” and “The re-introduction of slavery is forbidden in Islam.” [s27]",
+       "records": [
+        "yazidi-genocide",
+        "war-against-isis"
+       ],
+       "own_record": true
+      },
+      {
+       "when": "Since 2021",
+       "title": "Afghan women shut out by the Taliban",
+       "text": [
+        "Since taking power again, the Taliban have barred girls from secondary school and women from universities and most jobs. In July 2025 the International Criminal Court issued warrants for two Taliban leaders for persecution on the ground of gender. [s28]"
+       ],
+       "role": "motive",
+       "why": "The Taliban say that their rules follow Islamic law.",
+       "against": "The Grand Imam of Al-Azhar said that the university ban was “radically contradictory to Quranic teachings.” [s29]",
+       "records": [
+        "taliban-gender-persecution"
+       ],
+       "own_record": true
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Free hospitals. A general hospital was running in Baghdad by 805. In Cairo, a hospital finished in 1284 promised to “keep all patients, men and women, until they are completely recovered,” whatever their wealth or origin. [s30]",
+      "Mathematics. Al-Khwarizmi worked in Baghdad in the early 800s, at the House of Wisdom, where Greek science was translated into Arabic. The word algebra comes from the title of his book, and algorithm comes from his name. [s31]",
+      "Learning. Tradition says that Fatima al-Fihri, a merchant's daughter, founded the Qarawiyyin mosque in Fez in 859. It grew into one of the world's oldest centers of higher learning. The main account of her was written more than 400 years later, so the details are uncertain. [s32]",
+      "Rescue. Albania, the only European country with a Muslim majority, had about 200 Jews before the Second World War. It had more at the end than at the beginning, because Albanians, Muslim and Christian, hid them. They called it besa, a code of honor that means keeping a promise. [s33]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is anyone free to leave Islam?",
+       "It depends on where they live, and Muslims disagree about it. The Qur'an says “Let there be no compulsion in religion.” [s5] In 2019, 22 countries had laws against leaving a religion, all of them in the Middle East, Asia or Africa. In the same year 79 countries had laws against blasphemy, 14 of them in Europe. In seven, all with large Muslim populations, blasphemy could be punished by death. [s34]"
+      ],
+      [
+       "What does jihad mean?",
+       "The word means striving. Muslims use it for the effort to live well and also for war, which classical law allowed under rules. The scholars who wrote to ISIS argued that its killings broke those rules. [s27] Al-Qaeda and ISIS claim the word, and so do Muslims who reject them."
+      ],
+      [
+       "Can women lead?",
+       "In most mosques only men lead prayers for men and women together. In March 2005 the scholar Amina Wadud led about 80 to 100 people in New York. Three mosques had refused to host her, and the service was held in a building of an Episcopal cathedral. The scholar Yusuf al-Qaradawi called it heresy. Her supporters pointed to women with religious authority in Islam's first years. [s35]"
+      ],
+      [
+       "Did Islam support slavery or end it?",
+       "Both arguments were made from the same sources. Traders and rulers relied on religious law for more than a thousand years. In 1846 the ruler of Tunis used religious argument to abolish slavery. [s13] In 2014 the scholars who answered ISIS said that slavery had been abolished “by universal consensus.” [s27]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "About 2 billion people were Muslim in 2020, 25.6 percent of the world. The number grew by 347 million in ten years, more than all other religions combined. Most of that is because Muslims are younger and have more children, not because of conversion. Muslims are a majority in 53 countries and territories. [s36]",
+      "Muslims were harassed, by governments or by other people, in 143 countries in 2023. [s37] That counts countries with at least one case. It does not measure how bad the harm was.",
+      "Muslims have also been killed and imprisoned for being Muslim. This archive holds records on the genocide at Srebrenica in Bosnia, the attack on the Rohingya in Myanmar and the mass detention of Uyghurs in China."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Court judgments, laws, inquiries and the words of the people responsible. The chapters since 1915 rest mostly on these.",
+      "Weaker ground. The first century of Islam, where the detailed accounts were written long after the events, and the totals for the slave trades, which are estimates from few records.",
+      "What is missing. This profile says little about Muslim life in India, West Africa, Turkey and Indonesia, or about wars between Sunni and Shia. It has no chapter on Hamas, whose attacks have separate records in this archive and mix national and religious aims. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Islam. In these cases the worst harm came when rulers or armed groups claimed the sole right to say what God wants. In many of them Muslims, some of them leading scholars, said no. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "What do we actually know about Mohammed? (Patricia Crone)",
+     "publisher": "Institute for Advanced Study",
+     "url": "https://www.ias.edu/sites/default/files/hs/Crone_Articles/Crone_What_do_we_actually_know_about_Mohammed.pdf",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s2",
+     "title": "The Constitution of Medina (translated by R. B. Serjeant)",
+     "publisher": "Cleveland State University",
+     "url": "https://pressbooks.ulib.csuohio.edu/premodernmiddleeast/wp-content/uploads/sites/153/2023/06/Constitution-ol-Medina.pdf",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s3",
+     "title": "The Sunni-Shia divide",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/short-reads/2014/06/18/the-sunni-shia-divide-where-they-live-what-they-believe-and-how-they-view-each-other/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s4",
+     "title": "What is the Birmingham Qur'an?",
+     "publisher": "University of Birmingham",
+     "url": "https://www.birmingham.ac.uk/facilities/cadbury/birmingham-quran-mingana-collection/birmingham-quran/what-is",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s5",
+     "title": "Qur'an 2:256 (translated by Mustafa Khattab)",
+     "publisher": "Quran.com",
+     "url": "https://quran.com/en/al-baqarah/256",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s6",
+     "title": "Qur'an 9:29",
+     "publisher": "Quran.com",
+     "url": "https://quran.com/at-tawbah/29-36",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s7",
+     "title": "Mapping the Global Muslim Population (2009)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2009/10/07/mapping-the-global-muslim-population/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s8",
+     "title": "Pact of Umar",
+     "publisher": "Fordham University",
+     "url": "https://sourcebooks.web.fordham.edu/source/pact-umar.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s9",
+     "title": "The spread of Islam in Southeast Asia (Peter Sluglett)",
+     "publisher": "Middle East Institute, National University of Singapore",
+     "url": "https://mei.nus.edu.sg/wp-content/uploads/2012/03/Download-Insight-55-Sluglett-HERE2.pdf",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s10",
+     "title": "New Light on the Story of Banū Qurayẓa and the Jews of Medina (W. N. Arafat, 1976)",
+     "publisher": "Journal of the Royal Asiatic Society",
+     "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/new-light-on-the-story-of-banu-qurayza-and-the-jews-of-medina/A58B7CE9831C07049AF0D212B472DD44",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s11",
+     "title": "The Almohads",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/the-almohads/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s12",
+     "title": "Trans-Saharan Slave Trade",
+     "publisher": "Lumen Learning",
+     "url": "https://human.libretexts.org/Courses/Lumen_Learning/Book%3A_History_of_World_Civilization_II-2_(Lumen)/04%3A_2%3A_African_Slave_Trade/04.2%3A_TransSaharan_Slave_Trade",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s13",
+     "title": "Ahmad Bey's 1846 Istiftāʾ (Ismael Montana, 2024)",
+     "publisher": "Law and History Review",
+     "url": "https://www.cambridge.org/core/journals/law-and-history-review/article/ahmad-beys-1846-istifta-its-dual-legislative-framework-and-religiopolitical-context/1F6E264D15D111EF41160A3B169062A7",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s14",
+     "title": "Abd el-Kader and the Christians of Damascus",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/file_url/1477",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s15",
+     "title": "Remembering Emir Abdelkader",
+     "publisher": "Majalla",
+     "url": "https://en.majalla.com/node/317871/documents-memoirs/remembering-emir-abdelkader-tale-heroism-and-tolerance",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s16",
+     "title": "The Armenian Genocide (1915–16): In Depth",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s17",
+     "title": "Mehmet Celal Bey (2015)",
+     "publisher": "Agos",
+     "url": "https://www.agos.com.tr/en/article/11243",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s18",
+     "title": "How Arabs reached out to Armenians amid 1915 massacre",
+     "publisher": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2015/4/24/how-arabs-reached-out-to-armenians-amid-1915-massacre",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s19",
+     "title": "Iran: Persecution of Baha'is (2024)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2024/04/01/iran-persecution-bahais",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s20",
+     "title": "Iran's 1988 Mass Executions (2022)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2022/06/08/irans-1988-mass-executions",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s21",
+     "title": "Raisi: Role in 1988 Massacre",
+     "publisher": "The Iran Primer, United States Institute of Peace",
+     "url": "https://iranprimer.usip.org/node/9381",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s22",
+     "title": "The 9/11 Commission Report: Executive Summary (2004)",
+     "publisher": "9/11 Commission",
+     "url": "https://9-11commission.gov/report/911Report_Exec.htm",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s23",
+     "title": "Islamic Statements Against Terrorism (collected by Charles Kurzman)",
+     "publisher": "University of North Carolina",
+     "url": "https://kurzman.unc.edu/islamic-statements-against-terrorism/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s24",
+     "title": "Mr Al Mahdi found guilty of the war crime of attacking historic and religious buildings in Timbuktu (2016)",
+     "publisher": "International Criminal Court",
+     "url": "https://www.icc-cpi.int/news/icc-trial-chamber-viii-declares-mr-al-mahdi-guilty-war-crime-attacking-historic-and-religious",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s25",
+     "title": "UN human rights panel concludes ISIL is committing genocide against Yazidis (2016)",
+     "publisher": "UN News",
+     "url": "https://news.un.org/en/node/532312",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s26",
+     "title": "Satan's slaves: Why ISIS wants to enslave a religious minority in Iraq (William McCants, 2014)",
+     "publisher": "Brookings Institution",
+     "url": "https://www.brookings.edu/2014/10/14/satans-slaves-why-isis-wants-to-enslave-a-religious-minority-in-iraq/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s27",
+     "title": "Muslims Against ISIS: Open Letter to al-Baghdadi (2014)",
+     "publisher": "Wilson Center",
+     "url": "https://www.wilsoncenter.org/article/muslims-against-isis-part-3-open-letter-to-al-baghdadi",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s28",
+     "title": "Situation in Afghanistan: arrest warrants for Haibatullah Akhundzada and Abdul Hakim Haqqani (2025)",
+     "publisher": "International Criminal Court",
+     "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s29",
+     "title": "Taliban ban on women's education contradicts Quranic teachings, says Al-Azhar's Grand Imam (2022)",
+     "publisher": "KabulNow",
+     "url": "https://kabulnow.com/2022/12/taliban-ban-on-womens-education-contradicts-quranic-teachings-says-al-azhars-grand-imam/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s30",
+     "title": "The Islamic Roots of the Modern Hospital (David W. Tschanz)",
+     "publisher": "AramcoWorld",
+     "url": "https://www.aramcoworld.com/articles/2017/the-islamic-roots-of-the-modern-hospital",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s31",
+     "title": "Muhammad ibn Musa al-Khwarizmi",
+     "publisher": "University of St Andrews",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s32",
+     "title": "Fatima Al-Fihri and Al-Qarawiyyin University",
+     "publisher": "World History Encyclopedia",
+     "url": "https://www.worldhistory.org/article/2662/fatima-al-fihri-and-al-qarawiyyin-university/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s33",
+     "title": "Besa: A Code of Honor",
+     "publisher": "Yad Vashem",
+     "url": "https://wwv.yadvashem.org/yv/en/exhibitions/besa/index.asp",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s34",
+     "title": "Four-in-ten countries and territories worldwide had blasphemy laws in 2019",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/short-reads/2022/01/25/four-in-ten-countries-and-territories-worldwide-had-blasphemy-laws-in-2019-2/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s35",
+     "title": "Amina Wadud (2005)",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralismarchive.hsites.harvard.edu/amina-wadud-2005",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s36",
+     "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s37",
+     "title": "Harassment of religious groups around the world in 2023",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "judaism",
+   "name": "Judaism",
+   "es": "Judaísmo",
+   "subject": "abrahamic",
+   "status": "review",
+   "checked": "2026-12-25",
+   "lede": "The religion of the Jewish people, more than 2,500 years old and followed by about 15 million. For most of its history it held no state power, and its people were far more often the victims of religious violence than its authors.",
+   "why": "Judaism is held to the same nine parts as every other tradition. Part five covers only harm done in Judaism's name or by its institutions. What was done to Jews is told in parts four and eight and in the archive's own records.",
+   "find": "Jew Jews Jewish Torah Talmud Hebrew Bible rabbi rabbis synagogue synagogues Israelites Moses Orthodox Reform Hasidic kosher Sabbath Zionism antisemitism Judaísmo",
+   "photo": {
+    "src": "assets/photos/torah-sroll-3cc883.webp",
+    "alt": "An open Torah scroll with columns of Hebrew, lit in warm light",
+    "caption": "A Torah scroll. Scribes still copy each one by hand.",
+    "credit": "Spurgeon56 via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Torah_Sroll.JPG",
+    "focus": "50% 60%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "The Hebrew Bible traces the Jewish people to Abraham, to an escape from slavery in Egypt led by Moses, and to a covenant with one God. Archaeology cannot confirm those first stories. Part seven takes up the question.",
+      "The earliest known mention of Israel outside the Bible is on an Egyptian stone from about 1208 BCE. It boasts: “Israel is laid waste, his seed is no more.” [s1]",
+      "Worship once centered on a Temple in Jerusalem, where priests offered sacrifices. Rome destroyed it in 70 CE. A center of study at Yavneh became “the hub for rabbinic Judaism,” in which prayer, study and law took the place of sacrifice. [s2]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/merenptah-israel-stele-cairo-ad4677.webp",
+      "alt": "A tall dark stone slab covered in Egyptian writing, with carved figures at the top",
+      "caption": "The Merneptah stele in Cairo, about 1208 BCE. Its text holds the earliest known mention of Israel.",
+      "credit": "Webscribe via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Merenptah_Israel_Stele_Cairo.jpg",
+      "focus": "50% 15%"
+     },
+     "blocks": [
+      "The Hebrew Bible has three parts: the Torah, the Prophets and the Writings. Its books were written and edited by many hands over centuries.",
+      "Two small silver scrolls from a tomb in Jerusalem, from the 500s BCE, carry a version of the blessing in Numbers 6. They are the oldest known copies of any biblical text. [s3]",
+      "The Dead Sea Scrolls include about 230 biblical manuscripts, with at least part of every book except Esther. They are over a thousand years older than the Hebrew copies known before. Many closely match today's text, and others have additions and gaps, so more than one version was in use. [s4]",
+      "Rabbis gathered their legal teaching in the Mishnah around 200 CE. The Talmud, which records generations of argument about it, was compiled in Jerusalem around 400 and in Babylonia around 500. [s5] It often keeps the opinion that lost."
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Jews traditionally believe in one God, who made a covenant with the Jewish people and gave them commandments to live by. The Sabbath, the dietary laws, the yearly cycle of holidays and the study of Torah are at the center of practice.",
+      "Judaism is both a religion and a people. Many Jews who keep few commandments, or do not believe in God, are still Jews in their own eyes and in Jewish law.",
+      "Orthodox Jews hold the law to be binding. Conservative Jews hold that it is binding and can develop. Reform Jews give more room to personal choice. No single leader or council speaks for all of them."
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Judaism has mostly spread by the movement of Jews, not by missions. Revolts, expulsions and trade carried communities from Judea to Babylonia, North Africa, Europe, Yemen and India.",
+      "There were exceptions. In the late 300s the people of Himyar, in today's Yemen, took up Judaism, and a Jewish kingdom had formed by about 425. [s6]",
+      "In Christian Europe, Jews were accused again and again of killing children for ritual. The charge was false. It appeared in England in 1144, and the Nazis were still using it 800 years later. [s7] In the Holocaust, Nazi Germany and its helpers murdered six million Jews.",
+      "Almost one million Jews lived in the Arab world and Iran before 1948, some in communities thousands of years old. Most left within a few decades. Some were drawn by the new state of Israel, and others were driven out by attacks, lost jobs and hostile laws. [s8]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 125 BCE",
+       "title": "The Idumeans made to convert",
+       "text": [
+        "John Hyrcanus, a high priest who ruled Judea, conquered the Idumeans to the south. The historian Josephus says that they could stay in their country only if they were circumcised and kept Jewish law. [s9]",
+        "Josephus wrote about 200 years later. The historian Steven Weitzman argues that circumcision could be used to mark Jewish power over a defeated people. [s10]"
+       ],
+       "role": "both",
+       "why": "Conquest and conversion worked together. This is one of the few times that Judaism had an army behind it."
+      },
+      {
+       "when": "523",
+       "title": "Christians killed at Najran",
+       "text": [
+        "Joseph, the Jewish king of Himyar, attacked the Christians of Najran, in the south of Arabia. The historian G. W. Bowersock calls it “a savage pogrom” against Christians who refused to become Jews. Greek, Syriac and Arabic accounts tell of it, and inscriptions found since support them. We give no death toll, because we have not found a reliable one. [s6]",
+        "Christian Ethiopia invaded with Byzantine support and ended the Jewish kingdom in 525. [s6]"
+       ],
+       "role": "both",
+       "why": "The victims were chosen by faith. Himyar's Christians were also tied to its rivals, Ethiopia and Byzantium."
+      },
+      {
+       "when": "1656",
+       "title": "The ban on Baruch Spinoza",
+       "text": [
+        "The leaders of the Portuguese Jewish community in Amsterdam expelled Spinoza, then 23, for “horrible heresies.” The writ says: “We order that nobody should communicate with him orally or in writing, or show him any favor.” Nobody was to read anything he wrote. [s11]",
+        "He went on to become one of the founders of modern philosophy."
+       ],
+       "role": "motive",
+       "why": "He was cast out for his ideas. The community could not jail or kill him, and shunning was its harshest penalty.",
+       "figure": {
+        "src": "assets/photos/portret-van-spinoza-mogelijk-rond-1665-1666-ea0eff.webp",
+        "alt": "Painted portrait of a young man with long dark hair and a white collar",
+        "caption": "Baruch Spinoza, in a painting from the 1700s.",
+        "credit": "Unknown painter via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Portret_van_Spinoza_mogelijk_rond_1665-1666.jpg",
+        "focus": "50% 30%"
+       }
+      },
+      {
+       "when": "January 1861",
+       "title": "A sermon for slavery",
+       "text": [
+        "As the United States split over slavery, Rabbi Morris Raphall of New York preached that “slaveholding is no sin” in the Bible. He said that he did not favor slavery himself. Supporters of slavery spread his sermon widely. [s12]"
+       ],
+       "role": "justification",
+       "why": "He used scripture to defend a system that had been built for profit.",
+       "against": "Rabbi David Einhorn of Baltimore called the claim that God had blessed slavery a “shame and reproach” that Jews had a duty to disown. [s12] In April 1861 rioters put his life in danger. He fled the city and gave up his post rather than be silenced. [s13]"
+      },
+      {
+       "when": "February 25, 1994",
+       "title": "The Hebron massacre",
+       "text": [
+        "Baruch Goldstein, an Israeli settler and doctor, shot Muslims at prayer in the Tomb of the Patriarchs in Hebron. He killed 29 people and injured 125. He was a follower of Rabbi Meir Kahane, whose party had been barred from Israeli elections. [s14] An official inquiry found that he acted alone, and criticized weak enforcement of the law in the territories. [s15]",
+        "More than 1,000 people came to his funeral, and his grave became a place of pilgrimage for the extreme right. In 2000 Israel's Supreme Court had the shrine around it removed. [s14]"
+       ],
+       "role": "both",
+       "why": "He mixed religious and nationalist extremism. He chose a holy day and a holy place.",
+       "against": "Prime Minister Yitzhak Rabin told parliament that the killer was “a shame on Zionism and an embarrassment to Judaism.” The chief rabbis condemned the massacre. Rabbi Yehuda Amital wrote that Goldstein had “stained the Jewish people and the Torah with innocent blood.” [s14]"
+      },
+      {
+       "when": "November 4, 1995",
+       "title": "The murder of Yitzhak Rabin",
+       "text": [
+        "Yigal Amir, a religious Jew of 25 who opposed giving biblical land to the Palestinians, shot Prime Minister Rabin after a peace rally in Tel Aviv. In court he said that Jewish law marked Rabin as a rodef, a person who must be killed because he puts Jewish lives in danger. [s16]"
+       ],
+       "role": "both",
+       "why": "He gave a religious reason for stopping a political decision.",
+       "against": "The Orthodox Union, a leading body of Orthodox Jews in America, said that the murder violated all principles of Torah and could not be justified, and called for soul-searching. [s17] Rabbi David Forman of Rabbis for Human Rights blamed the silence of most rabbis for letting an extreme minority seem to speak for all. [s18]"
+      },
+      {
+       "when": "Examined in 2015",
+       "title": "Sexual abuse and its concealment",
+       "text": [
+        "An Australian royal commission studied abuse at Jewish schools and centers in Sydney and Melbourne. It found that the way religious ideas were applied, such as a ban on handing a fellow Jew to outside authorities, discouraged some people from reporting. Witnesses said that survivors who went to the authorities were treated as outcasts. [s19]"
+       ],
+       "role": "institution",
+       "why": "Loyalty to the community was put before children.",
+       "against": "In 2010 the Rabbinical Council of Victoria had ruled that the ban “did not apply to child sexual abuse,” and that reporting it was a duty under Jewish law. [s19]"
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "figure": {
+      "src": "assets/photos/abraham-joshua-heschel-in-selma-to-montgomery-ma-e8984f.webp",
+      "alt": "A row of civil rights marchers with linked arms and flower garlands, among them Martin Luther King Jr. and a white-bearded rabbi",
+      "caption": "Rabbi Abraham Joshua Heschel, second from right, on the march from Selma on March 21, 1965.",
+      "credit": "Associated Press via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Abraham_Joshua_Heschel_in_Selma_to_Montgomery_march.jpg",
+      "focus": "60% 45%"
+     },
+     "blocks": [
+      "Charity as a duty. Jewish law treats giving to the poor as an obligation, not only a kindness. In the 1100s Maimonides ranked the ways to give. The highest was to help a person stand on their own, with a gift, a loan or a partnership. [s20]",
+      "Medicine and thought. Maimonides, who had fled religious persecution, was also a physician and wrote ten medical works. [s21] His books on law and philosophy are still studied by Jews and others.",
+      "Civil rights. Rabbi Abraham Joshua Heschel walked beside Martin Luther King Jr. at Selma in 1965, and said he felt that his “legs were praying.” [s22]",
+      "Women as rabbis. In 1930 Regina Jonas wrote a thesis in Berlin on the question “May a woman hold rabbinic office?” Her answer was yes, and in 1935 she became the first woman ordained as a rabbi. She was deported to Auschwitz in October 1944 and murdered there. [s23]",
+      "Defending others. Rabbis for Human Rights, an Israeli group, helps Palestinian farmers reach and harvest their olive trees. One of its rabbis said that this is “part of honoring the image of God in every human being.” [s24]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Did the Exodus happen?",
+       "Not as the Bible tells it, as far as archaeology can show. Israel Finkelstein and Neil Asher Silberman write that there is no compelling archaeological evidence for it. [s25] Carol Meyers of Duke University notes that Egyptian documents record a few people fleeing Egypt, but nothing ties them directly to the Bible's story. A small escape that grew in the telling is possible, not proven. [s26]"
+      ],
+      [
+       "What about the commands to destroy the people of Canaan?",
+       "They are in the text. Deuteronomy 20 tells Israel to leave nothing alive in certain cities. [s27] Surveys on the ground point to a slow change in who lived there, not a sudden conquest. [s25] Rabbinic tradition limits the command to nations that no longer exist, and reads Maimonides as making it a last resort even then. [s28] The text can still trouble readers, and extremists can still quote it."
+      ],
+      [
+       "Is Judaism the same as Zionism or Israel?",
+       "No. Judaism is a religion and a people. Zionism is a political movement that began in the 1800s, and Israel is a state. Many Orthodox and Reform Jews opposed Zionism at first. In 1885 American Reform rabbis declared: “We consider ourselves no longer a nation, but a religious community.” Reform Judaism changed its position in the 1930s. Some ultra-Orthodox groups still reject Zionism. [s29] What a government does is not the act of every Jew, and this archive records Israel's actions as those of a state."
+      ],
+      [
+       "Can a wife end a marriage?",
+       "Under traditional Jewish law a husband must grant the divorce, called a get. Women whose husbands refuse are called agunot, or chained women. Some husbands demand money or custody in return. Rabbinic courts can fine or even jail such men in Israel, but rarely order a divorce quickly. Some Jewish movements now use agreements or conditional marriages to prevent it. [s30]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "There were nearly 15 million Jews in 2020, about 0.2 percent of the world. That is still fewer than the 16.6 million alive in 1939, before the Holocaust. Nearly half live in Israel, the only country with a Jewish majority, and about four in ten live in the United States. [s31]",
+      "Few groups are so small and so widely targeted. In 2023 governments harassed Jews in 69 countries, and private people or groups did so in 92. [s32] That counts countries with at least one case. It does not measure how bad the harm was.",
+      "In Israel, religious authorities control Jewish marriage and divorce, and part seven shows what that can mean for women. How much religion should shape the state is one of the country's longest arguments."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Court testimony, official inquiries, and the writ, sermons and statements quoted above. The chapters since 1656 rest mostly on these.",
+      "Weaker ground. The ancient chapters. Josephus wrote long after Hyrcanus, and most accounts of Najran come from Christians who honored the dead as martyrs.",
+      "What is missing. This profile says little about Jewish life in Ethiopia, India and the Arab world, about Hasidic Judaism, or about daily religious pressure inside closed communities. The archive has records of Israeli settler violence, but we have not yet researched how far religion drives it, so it is not listed as a dark chapter of Judaism. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Judaism. The harm on this page came in the rare times when Jewish rulers had an army, when leaders had power over a closed community, or when an extremist claimed the law for himself. In most of the modern cases other Jews said so at once. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "The Merneptah Stela: Israel Enters History",
+     "publisher": "Biblical Archaeology Society",
+     "url": "https://library.biblicalarchaeology.org/sidebar/the-merneptah-stela-israel-enters-history/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s2",
+     "title": "Rabbinic Jewish Period of Talmud Development (70–500 CE)",
+     "publisher": "Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/rabbinic-jewish-period-of-talmud-development-70-500-ce",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s3",
+     "title": "Priestly Benediction on amulets",
+     "publisher": "The Israel Museum, Jerusalem",
+     "url": "https://artsandculture.google.com/asset/priestly-benediction-on-amulets-unknown/WgGs7fls-QiYdw",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s4",
+     "title": "The Dead Sea Scrolls: Introduction",
+     "publisher": "Israel Antiquities Authority",
+     "url": "https://deadseascrolls.org.il/learn-about-the-scrolls/introduction",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s5",
+     "title": "What Is the Talmud?",
+     "publisher": "Biblical Archaeology Society",
+     "url": "https://library.biblicalarchaeology.org/sidebar/what-is-the-talmud/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s6",
+     "title": "Jewish Arabia (G. W. Bowersock, 2011)",
+     "publisher": "Institute for Advanced Study",
+     "url": "https://www.ias.edu/ideas/2011/bowersock-jewish-arabia",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s7",
+     "title": "Blood Libel: History and Impact",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/blood-libel",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s8",
+     "title": "Losing the Jews of Arabia (2008)",
+     "publisher": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2008/3/3/losing-the-jews-of-arabia",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s9",
+     "title": "Josephus, Antiquities of the Jews 13.257 (Whiston translation)",
+     "publisher": "Lexundria",
+     "url": "https://lexundria.com/j_aj/13.257/wst",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s10",
+     "title": "Forced Circumcision and the Shifting Role of Gentiles in Hasmonean Ideology (Steven Weitzman, 1999)",
+     "publisher": "Harvard Theological Review",
+     "url": "https://www.cambridge.org/core/journals/harvard-theological-review/article/abs/forced-circumcision-and-the-shifting-role-of-gentiles-in-hasmonean-ideology/D2DF5F3C1E32C140F4475D9F837EFE7C",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s11",
+     "title": "The writ of excommunication against Baruch Spinoza (1656)",
+     "publisher": "Berkley Center, Georgetown University",
+     "url": "https://berkleycenter.georgetown.edu/quotes/the-writ-of-excommunication-against-baruch-spinoza",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s12",
+     "title": "Three Views on Slavery and Secession",
+     "publisher": "Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/three-views-on-slavery-and-secession-judaic-treasures",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s13",
+     "title": "Antislavery Movement in America",
+     "publisher": "The Jewish Encyclopedia (1906)",
+     "url": "https://jewishencyclopedia.com/articles/1605-antislavery-movement-in-america",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s14",
+     "title": "Baruch Goldstein",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/baruch-goldstein/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s15",
+     "title": "Commission of Inquiry: Massacre at the Tomb of the Patriarchs (1994)",
+     "publisher": "Government of Israel",
+     "url": "https://embassies.gov.il/MFA/AboutIsrael/state/Law/Pages/COMMISSION%20OF%20INQUIRY-%20MASSACRE%20AT%20THE%20TOMB%20OF%20THE.aspx",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s16",
+     "title": "Killer of Rabin testifies Jewish law dictated actions (1996)",
+     "publisher": "Jewish Telegraphic Agency",
+     "url": "https://jta.org/archive/killer-of-rabin-testifies-jewish-law-dictated-actions",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s17",
+     "title": "The Orthodox condemn murder, call for national soul-searching (1995)",
+     "publisher": "Jewish Telegraphic Agency",
+     "url": "https://jta.org/archive/op-ed-the-orthodox-condemn-murder-call-for-national-soul-searching",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s18",
+     "title": "Rabin Killing Widens Israel's Jewish Divide (1995)",
+     "publisher": "The Christian Science Monitor",
+     "url": "https://www.csmonitor.com/layout/set/amphtml/1995/1114/14071.html",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s19",
+     "title": "Report into Yeshiva Bondi and Yeshivah Melbourne released",
+     "publisher": "Royal Commission into Institutional Responses to Child Sexual Abuse",
+     "url": "https://www.childabuseroyalcommission.gov.au/media-releases/report-released-yeshiva-bondi-and-yeshivah-melbourne",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s20",
+     "title": "Maimonides' Ladder of Tzedakah",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/maimonides-ladder-of-tzedakah/?PRET",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s21",
+     "title": "Moses Maimonides: Biographic Outlines (Fred Rosner, 2010)",
+     "publisher": "Rambam Maimonides Medical Journal",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3721660",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s22",
+     "title": "Heschel, Abraham Joshua",
+     "publisher": "The King Institute, Stanford University",
+     "url": "https://kinginstitute.stanford.edu/heschel-abraham-joshua",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s23",
+     "title": "Regina Jonas",
+     "publisher": "Jewish Women's Archive",
+     "url": "https://jwa.org/encyclopedia/article/jonas-regina",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s24",
+     "title": "Why rabbis are helping Palestinians defend their olive harvest (2013)",
+     "publisher": "The Christian Science Monitor",
+     "url": "https://www.csmonitor.com/World/Middle-East/Olive-Press/2013/1022/Why-rabbis-are-helping-Palestinians-defend-their-olive-harvest",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s25",
+     "title": "The Bible Unearthed (Israel Finkelstein and Neil Asher Silberman, 2001)",
+     "publisher": "Bible and Interpretation, University of Arizona",
+     "url": "https://bibleinterp.arizona.edu/articles/Finkelstein_Silberman022001",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s26",
+     "title": "Moses and the Exodus (interview with Carol Meyers)",
+     "publisher": "PBS NOVA",
+     "url": "https://www.pbs.org/wgbh/nova/article/moses-exodus",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s27",
+     "title": "Deuteronomy 20",
+     "publisher": "eBible.org",
+     "url": "https://ebible.org/engourb/DEU20.htm",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s28",
+     "title": "Destroying the Seven Canaanite Nations",
+     "publisher": "Chabad.org",
+     "url": "https://www.chabad.org/library/article_cdo/aid/9787/jewish/Sefer-Hamitzvot-Lesson-337.htm",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s29",
+     "title": "Anti-Zionism Among Jews",
+     "publisher": "Jewish Virtual Library",
+     "url": "https://www.jewishvirtuallibrary.org/anti-zionism-among-jews",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s30",
+     "title": "Agunot",
+     "publisher": "Jewish Women's Archive",
+     "url": "https://cdn.jwa.org/encyclopedia/article/agunot",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s31",
+     "title": "Jewish population change (2025)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/jewish-population-change/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s32",
+     "title": "Harassment of religious groups around the world in 2023",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    }
+   ]
   }
  ]
 }

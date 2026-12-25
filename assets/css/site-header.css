@@ -1,4 +1,4 @@
-@import url("brand.css?v=20270107b");
+@import url("brand.css?v=20270107c");
 /* Shared Our Atrocities header for the plain text pages (events/index, history/*, research.html).
    Mirrors the header on the research pages (research.css) so every page carries the same logo and nav. */
 .site-header{position:sticky;top:0;z-index:10;margin:0 calc(50% - 50vw) 28px;width:100vw;background:linear-gradient(105deg,#111922,#0b1018 65%);border-bottom:1px solid #35404d;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
