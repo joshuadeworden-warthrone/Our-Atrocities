@@ -1,0 +1,1196 @@
+{
+ "hero": {
+  "src": "assets/photos/gobekli-tepe-urfa-e591a2.webp",
+  "alt": "Excavated rings of tall carved stone pillars on a bare hillside",
+  "caption": "Göbekli Tepe in Turkey, built between 9600 and 8200 BC. UNESCO says it was probably used for rituals. Nobody knows what its builders believed.",
+  "credit": "Teomancimit via Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "link": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe%2C_Urfa.jpg",
+  "focus": "50% 60%"
+ },
+ "hero_source": {
+  "title": "Göbekli Tepe",
+  "publisher": "UNESCO World Heritage Centre",
+  "url": "https://whc.unesco.org/en/list/1572/"
+ },
+ "subjects": [
+  {
+   "id": "abrahamic",
+   "name": "Abrahamic traditions",
+   "es": "Tradiciones abrahámicas",
+   "text": "Traditions that look back to Abraham and to one God.",
+   "text_es": "Tradiciones que se remontan a Abraham y a un solo Dios.",
+   "traditions": [
+    {
+     "name": "Christianity",
+     "es": "Cristianismo",
+     "profile": "christianity"
+    },
+    {
+     "name": "Islam"
+    },
+    {
+     "name": "Judaism"
+    },
+    {
+     "name": "Baháʼí Faith"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/hagia-sophia-interior-6648803923-54e7eb.webp",
+    "alt": "Golden vaults of Hagia Sophia with a mosaic of Mary and large round panels of Arabic calligraphy",
+    "caption": "Hagia Sophia, Istanbul: a Christian mosaic between Islamic calligraphy.",
+    "credit": "Michael Day via Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_interior_%286648803923%29.jpg",
+    "focus": "50% 60%"
+   }
+  },
+  {
+   "id": "dharmic",
+   "name": "Dharmic traditions",
+   "es": "Tradiciones dhármicas",
+   "text": "Traditions that began in South Asia and have argued with and learned from each other ever since.",
+   "text_es": "Tradiciones nacidas en el sur de Asia, en diálogo y debate desde entonces.",
+   "traditions": [
+    {
+     "name": "Hinduism"
+    },
+    {
+     "name": "Buddhism"
+    },
+    {
+     "name": "Sikhism"
+    },
+    {
+     "name": "Jainism"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/ellora-caves-4-14e0cb.webp",
+    "alt": "A tall carved pillar and temple cut from the rock at Ellora",
+    "caption": "Ellora, India, where Buddhist, Hindu and Jain caves stand on one site.",
+    "credit": "Soumendra Kumar Sahoo via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Ellora_Caves-4.jpg",
+    "focus": "45% 50%"
+   }
+  },
+  {
+   "id": "east-asian",
+   "name": "East Asian traditions",
+   "es": "Tradiciones de Asia oriental",
+   "text": "Traditions that many people have practiced side by side, not one at a time.",
+   "text_es": "Tradiciones que mucha gente ha practicado a la vez.",
+   "traditions": [
+    {
+     "name": "Taoism"
+    },
+    {
+     "name": "Confucianism"
+    },
+    {
+     "name": "Shinto"
+    },
+    {
+     "name": "Chinese folk religion"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/hanging-monastery-02-541260.webp",
+    "alt": "Wooden temple halls built against a sheer cliff",
+    "caption": "The Hanging Temple near Datong, China.",
+    "credit": "Nicor via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_02.JPG",
+    "focus": "60% 60%"
+   }
+  },
+  {
+   "id": "ancient",
+   "name": "Ancient religions",
+   "es": "Religiones antiguas",
+   "text": "Religions of early states, known from temples, tombs and texts.",
+   "text_es": "Religiones de los primeros Estados, conocidas por templos, tumbas y textos.",
+   "traditions": [
+    {
+     "name": "Egyptian"
+    },
+    {
+     "name": "Mesopotamian"
+    },
+    {
+     "name": "Greek"
+    },
+    {
+     "name": "Roman"
+    },
+    {
+     "name": "Canaanite"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/karnak-r04-f92e4e.webp",
+    "alt": "Carved relief on a temple wall at Karnak",
+    "caption": "A relief at Karnak, Egypt.",
+    "credit": "Marc Ryckaert via Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Karnak_R04.jpg",
+    "focus": "50% 55%"
+   }
+  },
+  {
+   "id": "pre-columbian",
+   "name": "Pre-Columbian religions",
+   "es": "Religiones precolombinas",
+   "text": "Religions of the Americas before European conquest. Much of the written record was made afterward, by the conquerors.",
+   "text_es": "Religiones de América antes de la conquista. Gran parte de lo escrito lo hicieron después los conquistadores.",
+   "traditions": [
+    {
+     "name": "Mexica"
+    },
+    {
+     "name": "Maya"
+    },
+    {
+     "name": "Inca"
+    },
+    {
+     "name": "Other regional traditions"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/tikal-plaza-and-north-acropolis-39e028.webp",
+    "alt": "Stepped stone temples around a grass plaza in the forest at Tikal",
+    "caption": "The great plaza of the Maya city of Tikal, Guatemala.",
+    "credit": "Bjørn Christian Tørrissen via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-And-North-Acropolis.jpg",
+    "focus": "70% 50%"
+   }
+  },
+  {
+   "id": "european-paganism",
+   "name": "European paganism",
+   "es": "Paganismo europeo",
+   "text": "Older religions of Europe, often described in writing only by the Christians who replaced them.",
+   "text_es": "Religiones más antiguas de Europa, a menudo descritas solo por los cristianos que las reemplazaron.",
+   "traditions": [
+    {
+     "name": "Norse"
+    },
+    {
+     "name": "Celtic"
+    },
+    {
+     "name": "Slavic"
+    },
+    {
+     "name": "Baltic"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/rok-runestone-rok-odeshog-municipality-ostergotl-c95226.webp",
+    "alt": "A tall stone covered with carved runes",
+    "caption": "The Rök runestone, Sweden.",
+    "credit": "L'imaginaire via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k%2C_%C3%96desh%C3%B6g_Municipality%2C_%C3%96sterg%C3%B6tland%2C_Sweden%29.jpg",
+    "focus": "50% 55%"
+   }
+  },
+  {
+   "id": "indigenous",
+   "name": "Indigenous traditions, people by people",
+   "es": "Tradiciones indígenas, pueblo por pueblo",
+   "text": "There is no single Indigenous religion. Each people gets a profile of its own, beginning with these.",
+   "text_es": "No existe una sola religión indígena. Cada pueblo tendrá su propio perfil, empezando por estos.",
+   "groups": [
+    [
+     "Africa",
+     "África",
+     [
+      "Yoruba",
+      "Akan",
+      "Zulu"
+     ]
+    ],
+    [
+     "The Americas",
+     "América",
+     [
+      "Lakota",
+      "Diné (Navajo)",
+      "Haudenosaunee"
+     ]
+    ],
+    [
+     "Australia",
+     "Australia",
+     [
+      "Arrernte",
+      "Yolŋu"
+     ]
+    ],
+    [
+     "Oceania",
+     "Oceanía",
+     [
+      "Māori",
+      "Kānaka Maoli (Native Hawaiian)"
+     ]
+    ]
+   ],
+   "photo": {
+    "src": "assets/photos/osun-osogbo-sacred-groove-03-bb7097.webp",
+    "alt": "Tall trees in dense green forest",
+    "caption": "The Osun-Osogbo Sacred Grove, Nigeria, dedicated to the Yoruba goddess Osun.",
+    "credit": "Obibillion1 via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Osun-Osogbo_sacred_groove_03.jpg",
+    "focus": "50% 50%"
+   }
+  },
+  {
+   "id": "iranian",
+   "name": "Iranian religions",
+   "es": "Religiones iranias",
+   "text": "One is still practiced. The other once had followers across Asia and the Mediterranean, and died out.",
+   "text_es": "Una sigue viva. La otra tuvo seguidores en Asia y el Mediterráneo, y desapareció.",
+   "traditions": [
+    {
+     "name": "Zoroastrianism"
+    },
+    {
+     "name": "Manichaeism"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/zoroastrian-fire-temple-yazd-02-44da80.webp",
+    "alt": "A columned temple behind a round pool",
+    "caption": "The Zoroastrian fire temple in Yazd, Iran.",
+    "credit": "Bernard Gagnon via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple%2C_Yazd_02.jpg",
+    "focus": "50% 55%"
+   }
+  },
+  {
+   "id": "modern-paganism",
+   "name": "Modern paganism",
+   "es": "Paganismo moderno",
+   "text": "Movements of recent centuries that draw on older religions. Their claims to be ancient are checked, not assumed.",
+   "text_es": "Movimientos recientes que se inspiran en religiones antiguas. Comprobamos si de verdad lo son.",
+   "traditions": [
+    {
+     "name": "Wicca"
+    },
+    {
+     "name": "Druidry"
+    },
+    {
+     "name": "Heathenry"
+    },
+    {
+     "name": "Reconstructionist movements"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/druids-celebrating-at-stonehenge-0-9a5af9.webp",
+    "alt": "People in white robes gathered beside Stonehenge",
+    "caption": "Modern Druids at Stonehenge, England, in 2007.",
+    "credit": "sandyraidy via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Druids_celebrating_at_Stonehenge_%280%29.png",
+    "focus": "50% 55%"
+   }
+  },
+  {
+   "id": "new-movements",
+   "name": "New religious movements",
+   "es": "Nuevos movimientos religiosos",
+   "text": "Movements whose beginnings are recent enough to check against documents.",
+   "text_es": "Movimientos lo bastante recientes para cotejarlos con documentos.",
+   "traditions": [
+    {
+     "name": "Spiritualism"
+    },
+    {
+     "name": "Scientology"
+    },
+    {
+     "name": "Modern esoteric movements"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/fox-sisters-dpla-ce024adb1125d0db5108e1f41fb5a59-44ab28.webp",
+    "alt": "Framed portraits of three women",
+    "caption": "The Fox sisters, whose séances helped to start Spiritualism.",
+    "credit": "Unknown photographer via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Fox_Sisters_-_DPLA_-_ce024adb1125d0db5108e1f41fb5a59d.jpg",
+    "focus": "50% 45%"
+   }
+  },
+  {
+   "id": "nonreligious",
+   "name": "Nonreligious worldviews",
+   "es": "Visiones no religiosas",
+   "text": "People without a religion are studied by the same nine parts, including the harm done by states that enforced atheism.",
+   "text_es": "Las personas sin religión se estudian con las mismas nueve partes, incluido el daño de los Estados que impusieron el ateísmo.",
+   "traditions": [
+    {
+     "name": "Atheism"
+    },
+    {
+     "name": "Agnosticism"
+    },
+    {
+     "name": "Secular humanism"
+    },
+    {
+     "name": "Freethought"
+    }
+   ],
+   "photo": {
+    "src": "assets/photos/thomas-paine-a16220-ecaefe.webp",
+    "alt": "Painted portrait of Thomas Paine",
+    "caption": "Thomas Paine, who attacked organized religion in The Age of Reason.",
+    "credit": "John Wesley Jarvis via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Thomas_Paine_A16220.jpg",
+    "focus": "50% 22%"
+   }
+  }
+ ],
+ "archive": [
+  {
+   "id": "targeted",
+   "name": "Attacked for who they were",
+   "es": "Atacados por ser quienes eran",
+   "text": "Communities singled out by their religion, or by a religious identity others gave them.",
+   "text_es": "Comunidades perseguidas por su religión, o por la identidad religiosa que otros les atribuyeron.",
+   "records": [
+    [
+     "holocaust",
+     "Nazi Germany hunted Jews as a people, whatever they believed."
+    ],
+    [
+     "yazidi-genocide",
+     "ISIS called the Yazidis a “pagan minority” and killed and enslaved them."
+    ],
+    [
+     "rohingya-genocide",
+     "Myanmar's army drove out a mostly Muslim minority."
+    ],
+    [
+     "xinjiang-uyghur-detention",
+     "China detained Uyghurs and other mostly Muslim minorities."
+    ],
+    [
+     "rhineland-and-black-death-pogroms",
+     "Crusader bands attacked the Jewish communities of the Rhineland."
+    ]
+   ]
+  },
+  {
+   "id": "done-by",
+   "name": "Done in a faith's name, or by its institutions",
+   "es": "En nombre de una fe, o por sus instituciones",
+   "text": "Belief was sometimes the motive, sometimes the excuse. Each record says what its sources show.",
+   "text_es": "La fe fue a veces el motivo y a veces la excusa. Cada registro dice lo que muestran sus fuentes.",
+   "records": [
+    [
+     "crusader-massacres-jerusalem-acre",
+     "The First Crusade killed Jerusalem's Muslim and Jewish inhabitants."
+    ],
+    [
+     "aztec-templo-mayor-sacrifices",
+     "Human sacrifice in the Mexica capital."
+    ],
+    [
+     "st-bartholomews-day-massacre",
+     "Catholic mobs and militia killed Protestants across Paris."
+    ],
+    [
+     "salem-witch-trials",
+     "A court accepted testimony about visions as evidence."
+    ],
+    [
+     "canada-residential-schools",
+     "Schools paid for by the state and run by churches."
+    ],
+    [
+     "magdalene-laundries",
+     "Women held and put to work by Catholic religious orders."
+    ],
+    [
+     "scientology-compounds-allegations",
+     "What former members allege, and what was proven."
+    ]
+   ]
+  },
+  {
+   "id": "acted",
+   "name": "People of faith who acted",
+   "es": "Personas de fe que actuaron",
+   "text": "Believers who resisted, sheltered others or made peace.",
+   "text_es": "Creyentes que resistieron, dieron refugio o hicieron la paz.",
+   "records": [
+    [
+     "liberia-womens-peace-2003",
+     "Christian and Muslim women protested together to end a war."
+    ],
+    [
+     "danish-rescue-1943",
+     "People hid Danish Jews in homes, hospitals and churches."
+    ],
+    [
+     "baptist-war-jamaica",
+     "Samuel Sharpe, an enslaved Baptist deacon, led a strike for wages."
+    ]
+   ]
+  }
+ ],
+ "world": {
+  "year": 2020,
+  "rows": [
+   [
+    "Christians",
+    "Cristianos",
+    28.8
+   ],
+   [
+    "Muslims",
+    "Musulmanes",
+    25.6
+   ],
+   [
+    "No religion",
+    "Sin religión",
+    24.2
+   ],
+   [
+    "Hindus",
+    "Hindúes",
+    14.9
+   ],
+   [
+    "Buddhists",
+    "Budistas",
+    4.1
+   ],
+   [
+    "Other religions",
+    "Otras religiones",
+    2.2
+   ],
+   [
+    "Jews",
+    "Judíos",
+    0.2
+   ]
+  ],
+  "source": {
+   "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+   "publisher": "Pew Research Center, June 2025",
+   "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+  },
+  "harassed": {
+   "year": 2023,
+   "of": 198,
+   "rows": [
+    [
+     "Christians",
+     "Cristianos",
+     165
+    ],
+    [
+     "Muslims",
+     "Musulmanes",
+     143
+    ],
+    [
+     "Jews",
+     "Judíos",
+     98
+    ],
+    [
+     "Other religions",
+     "Otras religiones",
+     64
+    ],
+    [
+     "No religion",
+     "Sin religión",
+     31
+    ]
+   ],
+   "source": {
+    "title": "Harassment of religious groups around the world in 2023",
+    "publisher": "Pew Research Center, June 2026",
+    "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/"
+   }
+  }
+ },
+ "next": [
+  [
+   "The Origins of Religion",
+   "Los orígenes de la religión",
+   "When ritual first appears in the ground, and why people may have come to believe. Whether gods exist is a separate question that archaeology cannot settle."
+  ],
+  [
+   "Sacrifice: When Humanity Offered Life to the Divine",
+   "Sacrificio: cuando la humanidad ofreció la vida a lo divino",
+   "The Mexica, the Inca, Carthage, Mesopotamia, Egypt, the Shang and the Norse, with the disputes left in."
+  ],
+  [
+   "Paganism, Witchcraft and the Occult",
+   "Paganismo, brujería y ocultismo",
+   "Four collections, from ancient religion to people accused of witchcraft today. Claims that can be tested go to the Claims Observatory."
+  ],
+  [
+   "Historical Impact Assessments",
+   "Evaluaciones del impacto histórico",
+   "Ten areas, from human rights to science. One institution, place and period at a time, and never a score for a whole religion."
+  ],
+  [
+   "Belief on the Atlas",
+   "Las creencias en el Atlas",
+   "Religions by period, sacred sites, persecution and reform, with uncertain places marked as uncertain."
+  ]
+ ],
+ "look": [
+  [
+   "Religion and Public Life",
+   "Harvard Divinity School",
+   "Our starting rule comes from here: religions are “internally diverse, evolve and change over time, and are embedded in culture.”",
+   "https://rpl.hds.harvard.edu/what-we-do/our-approach"
+  ],
+  [
+   "Religion research",
+   "Pew Research Center",
+   "Counts of believers, government restrictions and social hostility, country by country.",
+   "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+  ],
+  [
+   "Survey of Scottish Witchcraft",
+   "University of Edinburgh",
+   "A database of people accused of witchcraft in Scotland between 1563 and 1736.",
+   "https://witches.hca.ed.ac.uk/about/"
+  ],
+  [
+   "Museo del Templo Mayor",
+   "INAH, Mexico",
+   "The excavated main temple of the Mexica, and what was found there.",
+   "https://templomayor.inah.gob.mx/index.php/salas-del-museo/sala-2-ritual-y-sacrificio"
+  ],
+  [
+   "Library of Congress",
+   "Washington",
+   "Manuscripts, photographs and court papers.",
+   "https://www.loc.gov/"
+  ]
+ ],
+ "profiles": [
+  {
+   "id": "christianity",
+   "name": "Christianity",
+   "es": "Cristianismo",
+   "subject": "abrahamic",
+   "status": "review",
+   "checked": "2026-12-25",
+   "lede": "A movement that began among Jews in Roman Judea and became the world's largest religion. Its followers have built hospitals and burned heretics, defended slavery and fought it.",
+   "why": "Christianity comes first because this archive already holds more records tied to it than to any other tradition. Every other tradition will be held to the same nine parts.",
+   "photo": {
+    "src": "assets/photos/bete-giyorgis-lalibela-3-e1d9ca.webp",
+    "alt": "A church cut down into red rock, seen from above, with a roof carved as a cross",
+    "caption": "The Church of Saint George at Lalibela, Ethiopia, cut from solid rock. Ethiopia's rulers adopted Christianity in the 300s.",
+    "credit": "Ji-Elle via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Bete_Giyorgis-Lalibela_%283%29.jpg",
+    "focus": "50% 60%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Jesus was a Jew who taught in Roman Judea. He left no writings. The Roman historian Tacitus, no friend of the movement, wrote about 116 that the founder of the name was put to death by Pontius Pilate while Tiberius was emperor. [s1]",
+      "The oldest Christian writings we have are the letters of Paul. The four gospels came 20 or 30 years after them. [s2]",
+      "For its first centuries the movement had no public power. One of its few early buildings to survive is at Dura-Europos in Syria, built around 232. [s3] In 313 the emperors granted “to the Christians and others full authority to observe that religion which each preferred.” [s4] In 380 an imperial law took the other side of that freedom away: it favored “Catholic Christians” and threatened those it called heretics with punishment. [s5]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/codex-sinaiticus-pagina-gd009896-b67840.webp",
+      "alt": "A manuscript page written in four narrow columns of Greek",
+      "caption": "A page of Codex Sinaiticus, from an old lantern slide.",
+      "credit": "Unknown photographer via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus._Pagina%2C_GD009896.jpg",
+      "focus": "50% 50%"
+     },
+     "blocks": [
+      "Christians read the Jewish scriptures as the Old Testament, and add a New Testament written in Greek.",
+      "Scholars generally hold that all four gospels were first published without an author's name, and that Mark was written around the year 70. Matthew and Luke used it as a source. [s2]",
+      "A scrap of the Gospel of John known as P52 is often called the oldest Christian manuscript and dated to about 125. That date rests on handwriting alone, and the possible range runs into the 200s. [s6] The earliest complete New Testament is in Codex Sinaiticus, from the middle of the 300s, whose text was corrected by many early hands. [s7]",
+      "The first known list that matches today's 27 books is in a letter of Athanasius from 367, which warns: “Let no man add to these.” [s8] It did not settle the matter. The list came from slow agreement, not one decision. [s2]",
+      "What is left out can matter as much as what is kept. A Bible printed in 1807 for enslaved people in the British West Indies cut the story of the Israelites escaping slavery in Egypt. [s9]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Most Christians believe in one God, in Jesus as the Son of God, and in his death and resurrection. Most baptize new members and share a ritual meal of bread and wine. How often, by whom and what it means differ from church to church.",
+      "Creeds were written to settle such arguments, and sometimes started new ones. The creed of 325 was written over how the Son relates to the Father. A few words added later in the West, saying the Holy Spirit comes from the Father “and Son,” are still rejected by the Eastern Orthodox churches. [s10]",
+      "In 2010 about half of all Christians were Catholic, 37 percent were Protestant in a broad sense and 12 percent were Orthodox. [s11] No single leader or rulebook speaks for all of them."
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Christianity spread by trade, preaching, royal conversion and force, often mixed together.",
+      "In Aksum, in today's Ethiopia and Eritrea, it became the royal religion under Emperor Ezana in the 300s, and one story says merchants brought it. Ezana was the first ruler anywhere to put the cross on his coins. [s12] Christianity in Africa is older than in much of northern Europe.",
+      "In Saxony, Charlemagne's law gave the death penalty to any Saxon who hid from baptism, refused it and wished “to remain a pagan.” [s13] In the Americas and Africa, missions often moved with colonial rule, and part five covers what that did.",
+      "The center has moved. In 1910 about two-thirds of Christians lived in Europe. By 2010 it was 26 percent, and sub-Saharan Africa had gone from fewer than 9 million Christians to more than 516 million. [s11]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 775 to 790",
+       "title": "Baptism or death in Saxony",
+       "text": [
+        "As Charlemagne conquered the Saxons, his law ordered death for refusing baptism and for burning the dead in the old way. It also made everyone give a tenth of their property and labor to the church. [s13]"
+       ],
+       "role": "both",
+       "why": "The law served conversion and conquest at once.",
+       "against": "Alcuin of York, a churchman who advised Charlemagne, objected. Faith, he wrote, “is a thing of free will, not of constraint.” [s14]"
+      },
+      {
+       "when": "1096 to 1229",
+       "title": "Crusades",
+       "text": [
+        "Crusaders set out for Jerusalem in 1096 and first killed Jews along the Rhine. A Jewish chronicle counts 1,100 dead in one day at Mainz. [s16] In 1099 they killed Jerusalem's Muslim and Jewish inhabitants, and from 1209 a crusade called by the pope was fought against Christians in southern France."
+       ],
+       "role": "motive",
+       "why": "The wars were called and fought as religious acts. Land and power mattered too.",
+       "against": "At Mainz the bishop had promised to protect the Jews, but his men were the first to flee. [s16]",
+       "records": [
+        "rhineland-and-black-death-pogroms",
+        "crusader-massacres-jerusalem-acre",
+        "albigensian-crusade-beziers"
+       ]
+      },
+      {
+       "when": "1480 to 1834",
+       "title": "The Spanish Inquisition",
+       "text": [
+        "Church courts backed by the Spanish crown tried people suspected of secretly keeping another faith or holding forbidden beliefs. Old claims of more than 30,000 executions do not hold up. Modern historians' estimates run from about 3,000 to about 10,000, and the early records are incomplete. [s17]"
+       ],
+       "role": "motive",
+       "why": "Belief itself was the offense."
+      },
+      {
+       "when": "From 1452",
+       "title": "Conquest blessed by the pope",
+       "text": [
+        "Papal bulls of the 1400s were used to justify taking the lands of peoples who were not Christian. In 2023 the Vatican said that the bulls did not adequately reflect the equal dignity and rights of Indigenous peoples, and that it “repudiates those concepts” behind the “doctrine of discovery.” It also said that colonial powers had manipulated the bulls for political ends. [s15]"
+       ],
+       "role": "justification",
+       "why": "Religion gave a legal reason for a seizure of land and labor.",
+       "against": "Bartolomé de las Casas had profited from Indigenous labor himself before he turned against it. He wrote that the Spaniards came “like fierce wolves and tigers.” [s18] In 1537 Pope Paul III declared that Indigenous peoples were “by no means to be deprived of their liberty or the possession of their property.” [s15]",
+       "records": [
+        "columbus-hispaniola",
+        "conquest-of-mexico",
+        "spanish-conquest-of-the-inca"
+       ]
+      },
+      {
+       "when": "1400s to 1700s",
+       "title": "Witch trials",
+       "text": [
+        "About 45,000 people were executed as witches in Europe, by an estimate that most scholars broadly accept. About three in four of the accused were women. [s19] The total covers every kind of court, not only church courts. Claims of nine million dead have no support."
+       ],
+       "role": "both",
+       "why": "Fear of the devil drove the accusations. Local quarrels and courts turned them into deaths.",
+       "against": "Charlemagne's law for Saxony, centuries earlier, had set the death penalty for anyone who, believing in witches, burned a person as one. [s13]",
+       "records": [
+        "salem-witch-trials"
+       ]
+      },
+      {
+       "when": "1500s to 1800s",
+       "title": "Slavery defended from the pulpit",
+       "text": [
+        "Many churches in slaveholding countries accepted slavery, and some argued for it from the Bible. The Southern Baptist Convention said in 1995 that slavery played a role in its founding, that many of its forebears “defended the right to own slaves,” and that it apologized to African Americans. [s20]"
+       ],
+       "role": "justification",
+       "why": "The profit came from forced labor. Scripture was used to excuse it.",
+       "figure": {
+        "src": "assets/photos/select-parts-of-the-holy-bible-for-use-of-the-ne-1446c7.webp",
+        "alt": "Title page reading Select Parts of the Holy Bible, for the use of the Negro Slaves, in the British West-India Islands",
+        "caption": "The Bible of 1807 that left out the escape from Egypt.",
+        "credit": "Law & Gilbert, 1807 via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Select_Parts_of_the_Holy_Bible_for_use_of_the_Negro_Slaves.jpg",
+        "focus": "50% 30%"
+       },
+       "against": "In 1688 four Quakers in Germantown, Pennsylvania, wrote the first protest against African slavery by a religious body in the English colonies. Their meetings passed it on without acting. [s22] Frederick Douglass, once enslaved and a believer, saw “the widest possible difference” between the Christianity of his country and the Christianity of Christ. [s21]",
+       "records": [
+        "slavery-united-states",
+        "baptist-war-jamaica"
+       ]
+      },
+      {
+       "when": "1880s to 1990s",
+       "title": "Residential schools in Canada",
+       "text": [
+        "The government paid for schools that took Indigenous children from their families to erase their cultures, and churches ran most of them. At least 150,000 children attended. [s23] Catholic bodies ran about 60 percent of the schools and the Anglican Church about 25 percent. [s24]"
+       ],
+       "role": "both",
+       "why": "The state wanted assimilation. The churches wanted converts and supplied the staff.",
+       "records": [
+        "canada-residential-schools",
+        "federal-indian-boarding-schools"
+       ]
+      },
+      {
+       "when": "1933 to 1945",
+       "title": "German churches under the Nazis",
+       "text": [
+        "Almost all Germans belonged to a church. A movement called the German Christians wanted a national church in line with Nazi ideas. The Confessing Church opposed that movement, but there was almost no public church opposition to antisemitism in those years. [s25]"
+       ],
+       "role": "context",
+       "why": "The Nazis' hatred was racial. The churches' failure was mostly silence and complicity.",
+       "against": "In the French village of Le Chambon-sur-Lignon, led by the Protestant pastor André Trocmé, people gave refuge to about 5,000 people, including 3,000 to 3,500 Jews. [s26]",
+       "records": [
+        "holocaust",
+        "white-rose"
+       ]
+      },
+      {
+       "when": "1950 to today",
+       "title": "Sexual abuse and its concealment",
+       "text": [
+        "An independent commission estimated that clergy and members of religious orders abused about 216,000 children in France's Catholic Church from 1950 to 2020. It gave a range of 165,000 to 270,000, and said that for a long time the Church showed “complete, even cruel, indifference” to those abused. [s27]",
+        "The problem is not only Catholic. A 2022 report found that leaders of the Southern Baptist Convention had “stonewalled and denigrated” survivors for almost two decades while a staff member kept a list of accused ministers. [s28]"
+       ],
+       "role": "institution",
+       "why": "No teaching called for this. Religious authority gave abusers access and helped to protect them.",
+       "records": [
+        "magdalene-laundries"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "figure": {
+      "src": "assets/photos/the-1688-germantown-quaker-petition-against-slav-e9d2c9.webp",
+      "alt": "A handwritten petition in brown ink on aged paper",
+      "caption": "The Germantown petition of 1688. It was lost, found, lost again and found in 2005.",
+      "credit": "The Germantown Quakers via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:The_1688_Germantown_Quaker_petition_against_slavery.jpg",
+      "focus": "50% 20%"
+     },
+     "blocks": [
+      "Care for the sick and poor. Around 372, Basil of Caesarea founded a complex outside his city, in today's Turkey, with a hostel, a house for the poor and care for the sick by attendants and doctors. Some scholars call it an early hospital and others a hospice, and similar shelters may have come before it. [s29]",
+      "Learning. Europe's universities grew out of abbey and cathedral schools, although popes and rulers more often recognized them than founded them. [s30] Georges Lemaître, a Catholic priest, published in 1931 the idea that the universe began from a “primeval atom,” now known as the Big Bang. [s31]",
+      "Reform. The fight against slavery had Christian voices on both sides, and the Germantown petition rested its case on the Golden Rule. [s22] Black churches and ministers helped to lead the American civil rights movement. From a jail cell in 1963, the Reverend Martin Luther King Jr. told white churches that they stood on the sideline and spoke “pious irrelevancies.” [s32]",
+      "Rescue. Pastor André Trocmé told his village in 1942 that the church “must kneel down and ask God to forgive its present failings and cowardice,” and the village kept hiding people. [s26]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "figure": {
+      "src": "assets/photos/galileo-before-the-holy-office-40f4a6.webp",
+      "alt": "Painting of Galileo standing before a table of robed churchmen",
+      "caption": "Galileo before the Holy Office, painted in 1847, more than 200 years after the trial.",
+      "credit": "Joseph-Nicolas Robert-Fleury via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Galileo_before_the_Holy_Office.jpg",
+      "focus": "50% 60%"
+     },
+     "questions": [
+      [
+       "Did the Church punish Galileo for science?",
+       "Yes, on the record of the case. In 1633 the Inquisition found him “vehemently suspected of heresy” for holding that the Earth moves around the Sun, banned his book and sentenced him to prison at its pleasure. [s33] In 1992 Pope John Paul II said that most theologians of the time had failed to separate scripture from its interpretation. [s34] One case does not show that Christianity always opposed science, as part six shows."
+      ],
+      [
+       "Does the Bible support slavery or condemn it?",
+       "Christians used it for both. Slaveholders quoted it, and the 1807 Bible for enslaved people had its story of liberation removed. [s9] The Germantown Quakers and Frederick Douglass drew the opposite lesson from the same faith. [s21] [s22]"
+      ],
+      [
+       "Can women lead?",
+       "Churches disagree. The Catholic Church teaches that it “has no authority whatsoever to confer priestly ordination on women.” [s35] The Church of England consecrated its first woman bishop in January 2015. [s36]"
+      ],
+      [
+       "Did the events in the gospels happen?",
+       "History can say that Jesus lived and was executed under Pilate, which a hostile Roman writer reports. [s1] It cannot confirm or rule out miracles or the resurrection. Those are matters of faith, and this page does not rule on them."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "In 2020 there were 2.3 billion Christians, 28.8 percent of the world. The number grew by 122 million in ten years, but the share fell by 1.8 points, because other groups grew faster and many people left. For every person who joined Christianity, about three left it. [s37]",
+      "Christians were a majority in 120 countries and territories in 2020. [s37] They were also harassed, by governments or by other people, in 165 countries in 2023, the most of any religious group. That counts countries with at least one case. It does not measure how bad the harm was, or who suffers most. [s38]",
+      "Church and state still meet in war. In March 2024 a council led by Patriarch Kirill of Moscow described Russia's war in Ukraine as a “holy war.” [s39] The World Council of Churches, to which his church belongs, said that it could not reconcile that with what he had told them. [s40]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Laws, letters, court sentences and official inquiries, many of them written by the institutions themselves. Most of part five rests on these.",
+      "Weaker ground. Numbers before about 1800. The totals for the Inquisition and the witch trials are estimates from partial records, and a medieval chronicle's count is a claim, not a census.",
+      "What is missing. This first version leans on Western Europe and North America. It says too little about the Orthodox and Eastern churches, Latin America, Asia and women's own accounts, and it does not yet cover the wars between Catholics and Protestants, or the conversion of Jews and Muslims by force in Spain. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Christianity. It shows that churches did their greatest harm where they shared power with a state or answered to nobody, and that in many of those cases other Christians said so at the time. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "The Annals, book 15, chapter 44 (about 116)",
+     "publisher": "Tacitus, University of Oregon",
+     "url": "https://pages.uoregon.edu/sshoemak/321/texts/tacitus.htm",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s2",
+     "title": "Introduction to New Testament History and Literature, lecture 2: From Stories to Canon",
+     "publisher": "Dale B. Martin, Yale University",
+     "url": "https://oyc.yale.edu/node/1750",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s3",
+     "title": "House call: a new study rethinks an early Christian landmark",
+     "publisher": "Yale News, 2024",
+     "url": "https://news.yale.edu/2024/08/12/house-call-new-study-rethinks-early-christian-landmark",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s4",
+     "title": "Edict of Milan (313)",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/edict-milan.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s5",
+     "title": "Theodosian Code XVI.1.2 (380)",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/theodcodeXVI.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s6",
+     "title": "Palaeography, Precision and Publicity: Further Thoughts on P.Ryl.III.457 (P52)",
+     "publisher": "New Testament Studies, Cambridge",
+     "url": "https://www.cambridge.org/core/journals/new-testament-studies/article/palaeography-precision-and-publicity-further-thoughts-on-pryliii457-p52/1D4E56BF0E9D4DDDA313D0C2754E2F28",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s7",
+     "title": "Codex Sinaiticus",
+     "publisher": "Codex Sinaiticus Project",
+     "url": "https://codexsinaiticus.org/en/codex/",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s8",
+     "title": "Festal Letter 39 (367)",
+     "publisher": "Athanasius, Christian Classics Ethereal Library",
+     "url": "https://ccel.org/ccel/schaff/npnf204.xxv.iii.iii.xxv.html",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s9",
+     "title": "The Slave Bible of 1807",
+     "publisher": "Bodleian Libraries, University of Oxford",
+     "url": "https://blogs.bodleian.ox.ac.uk/theconveyor/the-slave-bible-of-1807/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s10",
+     "title": "Which Creed Is Which?",
+     "publisher": "Christian History",
+     "url": "https://www.christianitytoday.com/history/issues/issue-85/which-creed-is-which.html",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s11",
+     "title": "Global Christianity: A Report on the Size and Distribution of the World's Christian Population (2011)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2011/12/19/global-christianity-exec/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s12",
+     "title": "African Christianity in Ethiopia",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/african-christianity-in-ethiopia",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s13",
+     "title": "Capitulary for Saxony (775 to 790)",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/carol-saxony.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s14",
+     "title": "Letters of Alcuin on the conversion of the Saxons",
+     "publisher": "Quoted in Neander, Light in the Dark Places",
+     "url": "https://ccel.org/ccel/neander_a/light/light.iv.ii.vii.html",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s15",
+     "title": "Joint Statement on the “Doctrine of Discovery” (March 30, 2023)",
+     "publisher": "Holy See, text at EWTN",
+     "url": "https://www.ewtn.com/catholicism/library/on-the-doctrine-of-discovery-30-march-2023-29517",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s16",
+     "title": "The Mainz massacre of 1096, from a Jewish chronicle",
+     "publisher": "University of Texas at Austin",
+     "url": "https://www.laits.utexas.edu/bodian/me-jewishCrusades.html",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s17",
+     "title": "The number of victims of the Spanish Inquisition",
+     "publisher": "Ereticopedia",
+     "url": "https://www.ereticopedia.org/number-of-victims-spanish-inquisition",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s18",
+     "title": "A Brief Account of the Destruction of the Indies (1552), excerpts",
+     "publisher": "Bartolomé de las Casas, National Humanities Center",
+     "url": "https://nationalhumanitiescenter.org/pds/amerbegin/contact/text7/casas_destruction.pdf",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s19",
+     "title": "Searching for the Victims of the Early Modern European Witch-Hunt (2019)",
+     "publisher": "Joe W. E. Chaplin, Essex Student Journal",
+     "url": "https://publications.essex.ac.uk/esj/article/id/12/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s20",
+     "title": "Resolution on Racial Reconciliation (1995)",
+     "publisher": "Southern Baptist Convention",
+     "url": "https://www.sbc.net/resource-library/resolutions/resolution-on-racial-reconciliation-on-the-150th-anniversary-of-the-southern-baptist-convention/",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s21",
+     "title": "Narrative of the Life of Frederick Douglass, appendix (1845)",
+     "publisher": "Standard Ebooks",
+     "url": "https://standardebooks.org/ebooks/frederick-douglass/narrative-of-the-life-of-frederick-douglass/text/appendix",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s22",
+     "title": "The Germantown Quaker petition against slavery (1688)",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/quakerpetition.htm",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s23",
+     "title": "The Residential School System",
+     "publisher": "Parks Canada",
+     "url": "https://www.canada.ca/en/parks-canada/news/2020/09/the-residential-school-system.html",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s24",
+     "title": "The Role of the Churches",
+     "publisher": "Facing History & Ourselves",
+     "url": "https://www.facinghistory.org/en-ca/resource-library/role-churches-Historical-Background",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s25",
+     "title": "The German Churches and the Nazi State",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/the-german-churches-and-the-nazi-state",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s26",
+     "title": "Le Chambon-sur-Lignon",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/le-chambon-sur-lignon?series=37",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s27",
+     "title": "Summary of the Final Report (October 5, 2021)",
+     "publisher": "CIASE, independent commission on sexual abuse in the Church, France",
+     "url": "https://www.ciase.fr/medias/Ciase-Summary-of-the-Final-Report-5-october-2021.pdf",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s28",
+     "title": "Top Southern Baptists stonewalled and denigrated sex abuse victims, report says (2022)",
+     "publisher": "NPR",
+     "url": "https://www.npr.org/2022/05/22/1100616952/southern-baptists-sex-abuse",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s29",
+     "title": "Christian Perfection in Basilian Monastic Hospitals from the Fourth to Sixth Centuries (2024)",
+     "publisher": "Sung Hyun Nam, in the journal Religions",
+     "url": "https://mdpi.com/2077-1444/15/7/793",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s30",
+     "title": "European Universities Emerge",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/history/european-universities-emerge",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s31",
+     "title": "Georges Lemaître, Father of the Big Bang",
+     "publisher": "American Museum of Natural History",
+     "url": "https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/georges-lemaitre-big-bang",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s32",
+     "title": "Letter from a Birmingham Jail (1963)",
+     "publisher": "Martin Luther King Jr., University of Colorado",
+     "url": "https://spot.colorado.edu/~mcguire/MLK.htm",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s33",
+     "title": "The Crime of Galileo: Indictment and Abjuration of 1633",
+     "publisher": "Fordham University Modern History Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/mod/1630galileo.asp",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s34",
+     "title": "Upon Further Review (John Paul II on Galileo, 1992)",
+     "publisher": "Christian History Institute",
+     "url": "https://christianhistoryinstitute.org/magazine/article/upon-further-review",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s35",
+     "title": "Ordinatio Sacerdotalis (1994)",
+     "publisher": "Holy See",
+     "url": "https://www.vatican.va/content/john-paul-ii/en/apost_letters/1994/documents/hf_jp-ii_apl_19940522_ordinatio-sacerdotalis.html",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s36",
+     "title": "The Revd Libby Lane announced as Bishop of Stockport (2014)",
+     "publisher": "Church of England",
+     "url": "https://www.churchofengland.org/media/press-releases/revd-libby-lane-announced-bishop-stockport",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s37",
+     "title": "How the Global Religious Landscape Changed From 2010 to 2020 (2025)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s38",
+     "title": "Harassment of religious groups around the world in 2023 (2026)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s39",
+     "title": "A holy war: the Russian Orthodox Church blesses the war against the West (2024)",
+     "publisher": "Centre for Eastern Studies, Warsaw",
+     "url": "https://www.osw.waw.pl/en/publikacje/osw-commentary/2024-04-12/a-holy-war-russian-orthodox-church-blesses-war-against-west?page=0",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s40",
+     "title": "The World Council of Churches on the “holy war” decree (2024)",
+     "publisher": "Vatican News",
+     "url": "https://vaticannews.va/en/world/news/2024-04/wcc-russia-decree-war-ukraine-statement.html",
+     "tier": 2,
+     "checked": "2026-12-25"
+    }
+   ]
+  }
+ ]
+}

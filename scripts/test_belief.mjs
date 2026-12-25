@@ -1,0 +1,42 @@
+// Belief & Power and its profiles: the collections, the nine parts, the citations and the index that follows the reader.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_belief.mjs
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+const base=process.env.OA_BASE||'http://127.0.0.1:8765/';
+const data=JSON.parse(readFileSync(new URL('../data/belief.json',import.meta.url)));
+const browser=await chromium.launch({args:['--no-sandbox']});
+const PARTS=['Origins and development','Scriptures and sacred texts','Beliefs and practices','Historical expansion','Dark chapters','Contributions to humanity','Controversies and contradictions','Modern-day influence','Evidence and assessment'];
+try{
+ await Promise.all([1440,1000,820,390,320].map(async width=>{
+  const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const path of ['belief.html',...data.profiles.map(p=>`belief/${p.id}.html`)]){
+   await page.goto(base+path);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`no sideways scrolling on ${path} at ${width}`);
+   const cut=await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3,main p,main dd')].filter(e=>e.offsetWidth>1&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent.slice(0,40)));
+   assert.deepEqual(cut,[],`no text is wider than its box on ${path} at ${width}`);
+  }
+  assert.deepEqual(errors,[]);await page.close();
+ }));
+ const page=await browser.newPage({viewport:{width:1366,height:900}});
+ await page.goto(base+'belief.html');
+ assert.equal(await page.locator('.bp-subjects>ul>li').count(),11);
+ assert.deepEqual(await page.locator('.bp-first ol a').allTextContents(),PARTS);
+ assert.equal(await page.locator('.bp-names a').count(),data.profiles.length,'only a written profile is a link');
+ const links=await page.evaluate(()=>[...document.querySelectorAll('main a[href^="events/"],main a[href^="belief/"]')].map(a=>a.getAttribute('href').split('#')[0]));
+ for(const href of links)assert(existsSync(new URL('../'+href,import.meta.url)),href+' exists');
+ const bar=await page.evaluate(()=>[...document.querySelectorAll('.bp-band li')].map(e=>e.getBoundingClientRect().width));
+ assert(Math.abs(bar[0]/bar[3]-data.world.rows[0][2]/data.world.rows[3][2])<.12,'the bar is drawn to scale');
+ for(const p of data.profiles){
+  await page.goto(base+`belief/${p.id}.html`);
+  assert.deepEqual(await page.locator('.bp-text>section:not(.bp-sources)>h2').allTextContents(),PARTS);
+  const dead=await page.evaluate(()=>[...document.querySelectorAll('.bp-ref,.bp-index a')].filter(a=>!document.querySelector(a.hash)).length);assert.equal(dead,0,'every citation and index link lands');
+  await page.click('.bp-index a[href$="#dark"]');await page.waitForSelector('.bp-index a[href$="#dark"][aria-current]');assert.match(page.url(),new RegExp(`belief/${p.id}\\.html#dark$`));
+  const against=p.parts.find(x=>x.id==='dark').chapters.filter(c=>c.against).length;assert.equal(await page.locator('.bp-against').count(),against);
+ }
+ await page.setViewportSize({width:390,height:844});await page.reload();assert.equal(await page.locator('.bp-index ol').isVisible(),false,'the index starts folded on a phone');
+ await page.click('.bp-index summary');await page.click('.bp-index a >> nth=6');await page.waitForFunction(()=>!document.querySelector('.bp-index details').open);
+ await page.goto(base+'belief.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Creencia y poder');
+ const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+`belief/${data.profiles[0].id}.html`);assert.equal(await plain.locator('.bp-index li:visible').count(),9,'the index works without JavaScript');
+ console.log('Belief & Power: all checks pass');
+}finally{await browser.close();}
