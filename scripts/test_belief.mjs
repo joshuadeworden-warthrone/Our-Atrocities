@@ -27,10 +27,21 @@ try{
  for(const href of links)assert(existsSync(new URL('../'+href,import.meta.url)),href+' exists');
  const bar=await page.evaluate(()=>[...document.querySelectorAll('.bp-band li')].map(e=>e.getBoundingClientRect().width));
  assert(Math.abs(bar[0]/bar[3]-data.world.rows[0][2]/data.world.rows[3][2])<.12,'the bar is drawn to scale');
+ assert.equal(await page.locator('.bp-areas>ol>li').count(),13);
+ const lost=await page.evaluate(()=>[...document.querySelectorAll('.bp-areas a[href^="belief.html#"]')].filter(a=>!document.querySelector(a.hash)).map(a=>a.hash));assert.deepEqual(lost,[],'every area link lands');
  for(const p of data.profiles){
   await page.goto(base+`belief/${p.id}.html`);
   assert.deepEqual(await page.locator('.bp-text>section:not(.bp-sources)>h2').allTextContents(),PARTS);
   const dead=await page.evaluate(()=>[...document.querySelectorAll('.bp-ref,.bp-index a')].filter(a=>!document.querySelector(a.hash)).length);assert.equal(dead,0,'every citation and index link lands');
+  // The line of time: true to scale, no two dots touching, and each one shows its own moment.
+  const moments=p.chronology.length+p.parts.find(x=>x.id==='dark').chapters.length;
+  for(const width of [1366,390,320]){await page.setViewportSize({width,height:900});
+   const [dots,touching]=await page.evaluate(()=>{const r=[...document.querySelectorAll('.bp-line-box a')].map(a=>a.getBoundingClientRect());let n=0;r.forEach((a,i)=>r.slice(0,i).forEach(b=>{if(Math.hypot(a.x-b.x,a.y-b.y)<18)n++;}));return [r.length,n];});
+   assert.equal(dots,moments);assert.equal(touching,0,`no dots touch on ${p.id} at ${width}`);}
+  await page.setViewportSize({width:1366,height:900});
+  const last=page.locator('.bp-line-box a.is-dark').last();await last.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');
+  assert((await last.getAttribute('aria-label')).endsWith(await page.locator('.bp-moment h3').textContent()),'the keyboard reaches a moment');
+  assert.equal(await page.locator('.bp-impact>div').count(),10,'ten areas, the same for every tradition');
   await page.click('.bp-index a[href$="#dark"]');await page.waitForSelector('.bp-index a[href$="#dark"][aria-current]');assert.match(page.url(),new RegExp(`belief/${p.id}\\.html#dark$`));
   const against=p.parts.find(x=>x.id==='dark').chapters.filter(c=>c.against).length;assert.equal(await page.locator('.bp-against').count(),against);
  }
@@ -40,8 +51,9 @@ try{
  // The site's search finds a profile, or the one chapter asked for, and leaves an ordinary search alone.
  await page.evaluate(()=>localStorage.clear());await page.setViewportSize({width:1366,height:900});
  await page.goto(base+'index.html');await page.waitForFunction(()=>window.Theia);const ask=q=>page.evaluate(q=>Theia.profiles(q).then(l=>l.map(p=>p.url)),q);
- for(const [q,url] of [['Christianity','belief/christianity.html'],['christianty','belief/christianity.html'],['Vatican','belief/christianity.html'],['Protestants','belief/christianity.html#catholics-and-protestants-at-war'],['religion','belief/christianity.html'],['Belief & Power','belief/christianity.html'],['goa inquisition','belief/christianity.html#the-inquisition-in-goa'],['Old Believers','belief/christianity.html#russias-old-believers'],['witch trials','belief/christianity.html#witch-trials']])assert.equal((await ask(q))[0],url,q);
- for(const q of ['Holocaust','Gaza','Vietnam War','Canada','slavery','Emmett Till'])assert.deepEqual(await ask(q),[],q);
+ for(const [q,url] of [['Christianity','belief/christianity.html'],['christianty','belief/christianity.html'],['Vatican','belief/christianity.html'],['Protestants','belief/christianity.html#catholics-and-protestants-at-war'],['religion','belief/christianity.html'],['Belief & Power','belief/christianity.html'],['goa inquisition','belief/christianity.html#the-inquisition-in-goa'],['Old Believers','belief/christianity.html#russias-old-believers'],['witch trials','belief/christianity.html#witch-trials'],['Islam','belief/islam.html'],['Quran','belief/islam.html'],['Timbuktu shrines','belief/islam.html#the-shrines-of-timbuktu'],['Judaism','belief/judaism.html'],['Torah','belief/judaism.html'],['Spinoza','belief/judaism.html#the-ban-on-baruch-spinoza']])assert.equal((await ask(q))[0],url,q);
+ for(const q of ['Holocaust','Gaza','Vietnam War','Canada','slavery','Emmett Till','Afghanistan','Iran','September 11','Armenian genocide','ISIS','Yazidis','Taliban','child abuse'])assert.deepEqual(await ask(q),[],q);
+ assert.deepEqual((await ask('sexual abuse')).map(u=>u.split('#')[0]).sort(),['belief/christianity.html','belief/judaism.html'],'the same failure is found in both traditions');
  await page.goto(base+'index.html?q=goa inquisition');await page.waitForSelector('#library-profiles li');await page.click('#library-profiles a');await page.waitForURL(/christianity\.html#the-inquisition-in-goa$/);
  for(const size of [{width:1366,height:900},{width:390,height:844}]){await page.setViewportSize(size);await page.goto(base+'belief.html');await page.goto(base+'belief/christianity.html#the-inquisition-in-goa');
   await page.evaluate(async()=>{for(let last=-1,same=0;same<4;){await new Promise(r=>setTimeout(r,250));same=scrollY===last?same+1:0;last=scrollY;}}); // the smooth scroll has ended
