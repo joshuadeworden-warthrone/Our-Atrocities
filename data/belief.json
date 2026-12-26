@@ -14,33 +14,17 @@
   "publisher": "UNESCO World Heritage Centre",
   "url": "https://whc.unesco.org/en/list/1572/"
  },
- "subjects": [
+ "families": [
   {
    "id": "abrahamic",
+   "tab": "Abrahamic",
+   "tab_es": "Abrahámicas",
    "name": "Abrahamic traditions",
    "es": "Tradiciones abrahámicas",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
    "text": "Traditions that look back to Abraham and to one God.",
    "text_es": "Tradiciones que se remontan a Abraham y a un solo Dios.",
-   "traditions": [
-    {
-     "name": "Christianity",
-     "es": "Cristianismo",
-     "profile": "christianity"
-    },
-    {
-     "name": "Islam",
-     "profile": "islam",
-     "es": "Islam"
-    },
-    {
-     "name": "Judaism",
-     "profile": "judaism",
-     "es": "Judaísmo"
-    },
-    {
-     "name": "Baháʼí Faith"
-    }
-   ],
    "photo": {
     "src": "assets/photos/hagia-sophia-interior-6648803923-54e7eb.webp",
     "alt": "Golden vaults of Hagia Sophia with a mosaic of Mary and large round panels of Arabic calligraphy",
@@ -50,28 +34,51 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "link": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_interior_%286648803923%29.jpg",
     "focus": "50% 60%"
-   }
+   },
+   "groups": [
+    {
+     "traditions": [
+      {
+       "name": "Baháʼí Faith",
+       "es": "Fe bahá’í"
+      },
+      {
+       "name": "Christianity",
+       "es": "Cristianismo",
+       "profile": "christianity"
+      },
+      {
+       "name": "Islam",
+       "es": "Islam",
+       "profile": "islam"
+      },
+      {
+       "name": "Judaism",
+       "es": "Judaísmo",
+       "profile": "judaism"
+      }
+     ]
+    }
+   ],
+   "records": [
+    "crusader-massacres-jerusalem-acre",
+    "holocaust",
+    "canada-residential-schools",
+    "rohingya-genocide",
+    "danish-rescue-1943"
+   ],
+   "people": []
   },
   {
    "id": "dharmic",
+   "tab": "Dharmic",
+   "tab_es": "Dhármicas",
    "name": "Dharmic traditions",
    "es": "Tradiciones dhármicas",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
    "text": "Traditions that began in South Asia and have argued with and learned from each other ever since.",
    "text_es": "Tradiciones nacidas en el sur de Asia, en diálogo y debate desde entonces.",
-   "traditions": [
-    {
-     "name": "Hinduism"
-    },
-    {
-     "name": "Buddhism"
-    },
-    {
-     "name": "Sikhism"
-    },
-    {
-     "name": "Jainism"
-    }
-   ],
    "photo": {
     "src": "assets/photos/ellora-caves-4-14e0cb.webp",
     "alt": "A tall carved pillar and temple cut from the rock at Ellora",
@@ -81,28 +88,45 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "link": "https://commons.wikimedia.org/wiki/File:Ellora_Caves-4.jpg",
     "focus": "45% 50%"
-   }
+   },
+   "groups": [
+    {
+     "traditions": [
+      {
+       "name": "Buddhism",
+       "es": "Budismo"
+      },
+      {
+       "name": "Hinduism",
+       "es": "Hinduismo"
+      },
+      {
+       "name": "Jainism",
+       "es": "Jainismo"
+      },
+      {
+       "name": "Sikhism",
+       "es": "Sijismo"
+      }
+     ]
+    }
+   ],
+   "records": [
+    "partition-of-india-violence",
+    "india-untouchability-ban-1950"
+   ],
+   "people": []
   },
   {
    "id": "east-asian",
+   "tab": "East Asian",
+   "tab_es": "Asia oriental",
    "name": "East Asian traditions",
    "es": "Tradiciones de Asia oriental",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
    "text": "Traditions that many people have practiced side by side, not one at a time.",
    "text_es": "Tradiciones que mucha gente ha practicado a la vez.",
-   "traditions": [
-    {
-     "name": "Taoism"
-    },
-    {
-     "name": "Confucianism"
-    },
-    {
-     "name": "Shinto"
-    },
-    {
-     "name": "Chinese folk religion"
-    }
-   ],
    "photo": {
     "src": "assets/photos/hanging-monastery-02-541260.webp",
     "alt": "Wooden temple halls built against a sheer cliff",
@@ -112,147 +136,326 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "link": "https://commons.wikimedia.org/wiki/File:Hanging_Monastery_02.JPG",
     "focus": "60% 60%"
-   }
-  },
-  {
-   "id": "ancient",
-   "name": "Ancient religions",
-   "es": "Religiones antiguas",
-   "text": "Religions of early states, known from temples, tombs and texts.",
-   "text_es": "Religiones de los primeros Estados, conocidas por templos, tumbas y textos.",
-   "traditions": [
-    {
-     "name": "Egyptian"
-    },
-    {
-     "name": "Mesopotamian"
-    },
-    {
-     "name": "Greek"
-    },
-    {
-     "name": "Roman"
-    },
-    {
-     "name": "Canaanite"
-    }
-   ],
-   "photo": {
-    "src": "assets/photos/karnak-r04-f92e4e.webp",
-    "alt": "Carved relief on a temple wall at Karnak",
-    "caption": "A relief at Karnak, Egypt.",
-    "credit": "Marc Ryckaert via Wikimedia Commons",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0/",
-    "link": "https://commons.wikimedia.org/wiki/File:Karnak_R04.jpg",
-    "focus": "50% 55%"
-   }
-  },
-  {
-   "id": "pre-columbian",
-   "name": "Pre-Columbian religions",
-   "es": "Religiones precolombinas",
-   "text": "Religions of the Americas before European conquest. Much of the written record was made afterward, by the conquerors.",
-   "text_es": "Religiones de América antes de la conquista. Gran parte de lo escrito lo hicieron después los conquistadores.",
-   "traditions": [
-    {
-     "name": "Mexica"
-    },
-    {
-     "name": "Maya"
-    },
-    {
-     "name": "Inca"
-    },
-    {
-     "name": "Other regional traditions"
-    }
-   ],
-   "photo": {
-    "src": "assets/photos/tikal-plaza-and-north-acropolis-39e028.webp",
-    "alt": "Stepped stone temples around a grass plaza in the forest at Tikal",
-    "caption": "The great plaza of the Maya city of Tikal, Guatemala.",
-    "credit": "Bjørn Christian Tørrissen via Wikimedia Commons",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "link": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-And-North-Acropolis.jpg",
-    "focus": "70% 50%"
-   }
-  },
-  {
-   "id": "european-paganism",
-   "name": "European paganism",
-   "es": "Paganismo europeo",
-   "text": "Older religions of Europe, often described in writing only by the Christians who replaced them.",
-   "text_es": "Religiones más antiguas de Europa, a menudo descritas solo por los cristianos que las reemplazaron.",
-   "traditions": [
-    {
-     "name": "Norse"
-    },
-    {
-     "name": "Celtic"
-    },
-    {
-     "name": "Slavic"
-    },
-    {
-     "name": "Baltic"
-    }
-   ],
-   "photo": {
-    "src": "assets/photos/rok-runestone-rok-odeshog-municipality-ostergotl-c95226.webp",
-    "alt": "A tall stone covered with carved runes",
-    "caption": "The Rök runestone, Sweden.",
-    "credit": "L'imaginaire via Wikimedia Commons",
-    "license": "public domain",
-    "license_url": "",
-    "link": "https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k%2C_%C3%96desh%C3%B6g_Municipality%2C_%C3%96sterg%C3%B6tland%2C_Sweden%29.jpg",
-    "focus": "50% 55%"
    },
-   "collection": "paganism"
+   "groups": [
+    {
+     "traditions": [
+      {
+       "name": "Chinese folk religion",
+       "es": "Religión popular china"
+      },
+      {
+       "name": "Confucianism",
+       "es": "Confucianismo"
+      },
+      {
+       "name": "Shinto",
+       "es": "Sintoísmo"
+      },
+      {
+       "name": "Taoism",
+       "es": "Taoísmo"
+      }
+     ]
+    }
+   ],
+   "records": [],
+   "people": []
   },
   {
-   "id": "indigenous",
-   "name": "Indigenous traditions, people by people",
-   "es": "Tradiciones indígenas, pueblo por pueblo",
-   "text": "There is no single Indigenous religion. Each people gets a profile of its own, beginning with these.",
-   "text_es": "No existe una sola religión indígena. Cada pueblo tendrá su propio perfil, empezando por estos.",
+   "id": "pagan",
+   "tab": "Pagan and ancient",
+   "tab_es": "Paganas y antiguas",
+   "name": "Pagan and ancient religions",
+   "es": "Religiones paganas y antiguas",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
+   "text": "Religions of early states and of old Europe, and the modern movements that draw on them. “Pagan” was often a word that others used for them.",
+   "text_es": "Religiones de los primeros Estados y de la antigua Europa, y los movimientos modernos que se inspiran en ellas. “Pagano” fue a menudo una palabra que usaban otros.",
    "groups": [
-    [
-     "Africa",
-     "África",
-     [
-      "Yoruba",
-      "Akan",
-      "Zulu"
+    {
+     "id": "ancient",
+     "name": "Ancient religions",
+     "es": "Religiones antiguas",
+     "text": "Religions of early states, known from temples, tombs and texts.",
+     "text_es": "Religiones de los primeros Estados, conocidas por templos, tumbas y textos.",
+     "photo": {
+      "src": "assets/photos/karnak-r04-f92e4e.webp",
+      "alt": "Carved relief on a temple wall at Karnak",
+      "caption": "A relief at Karnak, Egypt.",
+      "credit": "Marc Ryckaert via Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Karnak_R04.jpg",
+      "focus": "50% 55%"
+     },
+     "traditions": [
+      {
+       "name": "Canaanite",
+       "es": "Cananea",
+       "see": [
+        [
+         "The infants of Carthage",
+         "belief/sacrifice.html#the-infants-of-carthage"
+        ]
+       ]
+      },
+      {
+       "name": "Egyptian",
+       "es": "Egipcia",
+       "see": [
+        [
+         "Weighing the heart",
+         "belief/origins.html#weighing-the-heart"
+        ]
+       ]
+      },
+      {
+       "name": "Greek",
+       "es": "Griega",
+       "see": [
+        [
+         "Greece and Rome, then and now",
+         "belief/paganism.html#greece-and-rome"
+        ],
+        [
+         "A Greek sacrifice",
+         "belief/sacrifice.html#greek-sacrifice"
+        ]
+       ]
+      },
+      {
+       "name": "Mesopotamian",
+       "es": "Mesopotámica",
+       "see": [
+        [
+         "Marduk and the sea",
+         "belief/origins.html#enuma-elish"
+        ],
+        [
+         "The attendants buried at Ur",
+         "belief/sacrifice.html#the-attendants-buried-at-ur"
+        ]
+       ]
+      },
+      {
+       "name": "Roman",
+       "es": "Romana",
+       "see": [
+        [
+         "Greece and Rome, then and now",
+         "belief/paganism.html#greece-and-rome"
+        ]
+       ]
+      }
      ]
-    ],
-    [
-     "The Americas",
-     "América",
-     [
-      "Lakota",
-      "Diné (Navajo)",
-      "Haudenosaunee"
+    },
+    {
+     "id": "european-paganism",
+     "name": "European paganism",
+     "es": "Paganismo europeo",
+     "text": "Older religions of Europe, often described in writing only by the Christians who replaced them.",
+     "text_es": "Religiones más antiguas de Europa, a menudo descritas solo por los cristianos que las reemplazaron.",
+     "photo": {
+      "src": "assets/photos/rok-runestone-rok-odeshog-municipality-ostergotl-c95226.webp",
+      "alt": "A tall stone covered with carved runes",
+      "caption": "The Rök runestone, Sweden.",
+      "credit": "L'imaginaire via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k%2C_%C3%96desh%C3%B6g_Municipality%2C_%C3%96sterg%C3%B6tland%2C_Sweden%29.jpg",
+      "focus": "50% 55%"
+     },
+     "traditions": [
+      {
+       "name": "Baltic",
+       "es": "Báltica",
+       "see": [
+        [
+         "Baltic religion, then and now",
+         "belief/paganism.html#baltic"
+        ]
+       ]
+      },
+      {
+       "name": "Celtic",
+       "es": "Celta",
+       "see": [
+        [
+         "The Druids, then and now",
+         "belief/paganism.html#druids"
+        ]
+       ]
+      },
+      {
+       "name": "Norse",
+       "es": "Nórdica",
+       "see": [
+        [
+         "The Norse gods, then and now",
+         "belief/paganism.html#norse"
+        ]
+       ]
+      },
+      {
+       "name": "Slavic",
+       "es": "Eslava",
+       "see": [
+        [
+         "Slavic religion, then and now",
+         "belief/paganism.html#slavic"
+        ]
+       ]
+      }
      ]
-    ],
-    [
-     "Australia",
-     "Australia",
-     [
-      "Arrernte",
-      "Yolŋu"
+    },
+    {
+     "id": "pre-columbian",
+     "name": "Pre-Columbian religions",
+     "es": "Religiones precolombinas",
+     "text": "Religions of the Americas before European conquest. Much of the written record was made afterward, by the conquerors.",
+     "text_es": "Religiones de América antes de la conquista. Gran parte de lo escrito lo hicieron después los conquistadores.",
+     "photo": {
+      "src": "assets/photos/tikal-plaza-and-north-acropolis-39e028.webp",
+      "alt": "Stepped stone temples around a grass plaza in the forest at Tikal",
+      "caption": "The great plaza of the Maya city of Tikal, Guatemala.",
+      "credit": "Bjørn Christian Tørrissen via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Tikal-Plaza-And-North-Acropolis.jpg",
+      "focus": "70% 50%"
+     },
+     "traditions": [
+      {
+       "name": "Inca",
+       "es": "Inca",
+       "see": [
+        [
+         "The children of Llullaillaco",
+         "belief/sacrifice.html#the-children-of-llullaillaco"
+        ]
+       ]
+      },
+      {
+       "name": "Maya",
+       "es": "Maya"
+      },
+      {
+       "name": "Mexica",
+       "es": "Mexica",
+       "see": [
+        [
+         "The skull tower of Tenochtitlan",
+         "belief/sacrifice.html#the-skull-tower-of-tenochtitlan"
+        ]
+       ]
+      }
      ]
-    ],
-    [
-     "Oceania",
-     "Oceanía",
-     [
-      "Māori",
-      "Kānaka Maoli (Native Hawaiian)"
+    },
+    {
+     "id": "iranian",
+     "name": "Iranian religions",
+     "es": "Religiones iranias",
+     "text": "One is still practiced. The other once had followers across Asia and the Mediterranean, and died out.",
+     "text_es": "Una sigue viva. La otra tuvo seguidores en Asia y el Mediterráneo, y desapareció.",
+     "photo": {
+      "src": "assets/photos/zoroastrian-fire-temple-yazd-02-44da80.webp",
+      "alt": "A columned temple behind a round pool",
+      "caption": "The Zoroastrian fire temple in Yazd, Iran.",
+      "credit": "Bernard Gagnon via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple%2C_Yazd_02.jpg",
+      "focus": "50% 55%"
+     },
+     "traditions": [
+      {
+       "name": "Manichaeism",
+       "es": "Maniqueísmo"
+      },
+      {
+       "name": "Zoroastrianism",
+       "es": "Zoroastrismo"
+      }
      ]
-    ]
+    },
+    {
+     "id": "modern-paganism",
+     "name": "Modern paganism",
+     "es": "Paganismo moderno",
+     "text": "Movements of recent centuries that draw on older religions. Their claims to be ancient are checked, not assumed.",
+     "text_es": "Movimientos recientes que se inspiran en religiones antiguas. Comprobamos si de verdad lo son.",
+     "photo": {
+      "src": "assets/photos/druids-celebrating-at-stonehenge-0-9a5af9.webp",
+      "alt": "People in white robes gathered beside Stonehenge",
+      "caption": "Modern Druids at Stonehenge, England, in 2007.",
+      "credit": "sandyraidy via Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Druids_celebrating_at_Stonehenge_%280%29.png",
+      "focus": "50% 55%"
+     },
+     "traditions": [
+      {
+       "name": "Druidry",
+       "es": "Druidismo",
+       "see": [
+        [
+         "The Druids, then and now",
+         "belief/paganism.html#druids"
+        ]
+       ]
+      },
+      {
+       "name": "Heathenry",
+       "es": "Heathenry",
+       "see": [
+        [
+         "The Norse gods, then and now",
+         "belief/paganism.html#norse"
+        ]
+       ]
+      },
+      {
+       "name": "Reconstructionist movements",
+       "es": "Movimientos reconstruccionistas",
+       "see": [
+        [
+         "Paganism, then and now",
+         "belief/paganism.html"
+        ]
+       ]
+      },
+      {
+       "name": "Wicca",
+       "es": "Wicca",
+       "see": [
+        [
+         "Wicca, then and now",
+         "belief/paganism.html#wicca"
+        ]
+       ]
+      }
+     ]
+    }
    ],
+   "records": [
+    "massacre-of-verden",
+    "aztec-templo-mayor-sacrifices",
+    "conquest-of-mexico"
+   ],
+   "people": []
+  },
+  {
+   "id": "african",
+   "tab": "African",
+   "tab_es": "Africanas",
+   "name": "African traditions",
+   "es": "Tradiciones africanas",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
+   "text": "There is no single African religion. Each people is studied on its own, and so are the religions that enslaved Africans carried and remade in the Americas.",
+   "text_es": "No existe una sola religión africana. Cada pueblo se estudia por separado, igual que las religiones que los africanos esclavizados llevaron y rehicieron en América.",
    "photo": {
     "src": "assets/photos/osun-osogbo-sacred-groove-03-bb7097.webp",
     "alt": "Tall trees in dense green forest",
@@ -262,82 +465,359 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
     "link": "https://commons.wikimedia.org/wiki/File:Osun-Osogbo_sacred_groove_03.jpg",
     "focus": "50% 50%"
-   }
-  },
-  {
-   "id": "iranian",
-   "name": "Iranian religions",
-   "es": "Religiones iranias",
-   "text": "One is still practiced. The other once had followers across Asia and the Mediterranean, and died out.",
-   "text_es": "Una sigue viva. La otra tuvo seguidores en Asia y el Mediterráneo, y desapareció.",
-   "traditions": [
-    {
-     "name": "Zoroastrianism"
-    },
-    {
-     "name": "Manichaeism"
-    }
-   ],
-   "photo": {
-    "src": "assets/photos/zoroastrian-fire-temple-yazd-02-44da80.webp",
-    "alt": "A columned temple behind a round pool",
-    "caption": "The Zoroastrian fire temple in Yazd, Iran.",
-    "credit": "Bernard Gagnon via Wikimedia Commons",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "link": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple%2C_Yazd_02.jpg",
-    "focus": "50% 55%"
-   }
-  },
-  {
-   "id": "modern-paganism",
-   "name": "Modern paganism",
-   "es": "Paganismo moderno",
-   "text": "Movements of recent centuries that draw on older religions. Their claims to be ancient are checked, not assumed.",
-   "text_es": "Movimientos recientes que se inspiran en religiones antiguas. Comprobamos si de verdad lo son.",
-   "traditions": [
-    {
-     "name": "Wicca"
-    },
-    {
-     "name": "Druidry"
-    },
-    {
-     "name": "Heathenry"
-    },
-    {
-     "name": "Reconstructionist movements"
-    }
-   ],
-   "photo": {
-    "src": "assets/photos/druids-celebrating-at-stonehenge-0-9a5af9.webp",
-    "alt": "People in white robes gathered beside Stonehenge",
-    "caption": "Modern Druids at Stonehenge, England, in 2007.",
-    "credit": "sandyraidy via Wikimedia Commons",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "link": "https://commons.wikimedia.org/wiki/File:Druids_celebrating_at_Stonehenge_%280%29.png",
-    "focus": "50% 55%"
    },
-   "collection": "paganism"
+   "groups": [
+    {
+     "id": "african-peoples",
+     "name": "People by people",
+     "es": "Pueblo por pueblo",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Akan",
+       "es": "Akan"
+      },
+      {
+       "name": "Yoruba",
+       "es": "Yoruba"
+      },
+      {
+       "name": "Zulu",
+       "es": "Zulu"
+      }
+     ]
+    },
+    {
+     "id": "african-diaspora",
+     "name": "Remade in the Americas",
+     "es": "Rehechas en América",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Candomblé",
+       "es": "Candomblé"
+      },
+      {
+       "name": "Haitian Vodou",
+       "es": "Vudú haitiano"
+      },
+      {
+       "name": "Santería (Lucumí)",
+       "es": "Santería (lucumí)"
+      }
+     ]
+    }
+   ],
+   "records": [],
+   "people": []
+  },
+  {
+   "id": "indigenous",
+   "tab": "Indigenous",
+   "tab_es": "Indígenas",
+   "name": "Indigenous traditions, people by people",
+   "es": "Tradiciones indígenas, pueblo por pueblo",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
+   "text": "There is no single Indigenous religion. Each people gets a profile of its own, beginning with these.",
+   "text_es": "No existe una sola religión indígena. Cada pueblo tendrá su propio perfil, empezando por estos.",
+   "photo": {
+    "src": "assets/photos/atene-athens-whanganui-river-by-burton-brothers-8e5e24.webp",
+    "alt": "A still river between steep forested hills, in black and white",
+    "caption": "The Whanganui River at Ātene, 1885.",
+    "credit": "Burton Brothers via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Atene_%28Athens%29,_Whanganui_River,_by_Burton_Brothers,_May_1885_%28Te_Papa_C.015058%29.jpg",
+    "focus": "50% 50%"
+   },
+   "groups": [
+    {
+     "id": "indigenous-americas",
+     "name": "The Americas",
+     "es": "América",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Diné (Navajo)",
+       "es": "Diné (Navajo)"
+      },
+      {
+       "name": "Haudenosaunee",
+       "es": "Haudenosaunee",
+       "see": [
+        [
+         "Sky Woman",
+         "belief/origins.html#sky-woman"
+        ]
+       ]
+      },
+      {
+       "name": "Lakota",
+       "es": "Lakota"
+      }
+     ]
+    },
+    {
+     "id": "indigenous-australia",
+     "name": "Australia",
+     "es": "Australia",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Arrernte",
+       "es": "Arrernte"
+      },
+      {
+       "name": "Yolŋu",
+       "es": "Yolŋu"
+      }
+     ]
+    },
+    {
+     "id": "indigenous-oceania",
+     "name": "Oceania",
+     "es": "Oceanía",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Kānaka Maoli (Native Hawaiian)",
+       "es": "Kānaka Maoli (Native Hawaiian)"
+      },
+      {
+       "name": "Māori",
+       "es": "Māori",
+       "see": [
+        [
+         "The Whanganui River",
+         "belief/origins.html#whanganui"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "records": [
+    "wounded-knee-massacre",
+    "stolen-generations",
+    "nagpra"
+   ],
+   "people": []
+  },
+  {
+   "id": "witchcraft-family",
+   "tab": "Witchcraft",
+   "tab_es": "Brujería",
+   "name": "Witchcraft",
+   "es": "Brujería",
+   "kind": "An accusation, and a practice",
+   "kind_es": "Una acusación y una práctica",
+   "text": "Most people called witches never practiced magic. The accused and the practitioners are kept apart here.",
+   "text_es": "La mayoría de las personas llamadas brujas nunca practicó la magia. Aquí separamos a los acusados de quienes la practicaban.",
+   "photo": {
+    "label": "Accused",
+    "es": "Acusadas",
+    "src": "assets/photos/zeitung-derenburg-1555-crop-5911d4.webp",
+    "alt": "Colored woodcut of people being burned as witches while men tend the fire",
+    "caption": "A news sheet on a witch burning at Derenburg, Germany, 1555.",
+    "credit": "Printed 1555 via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Zeitung_Derenburg_1555_crop.jpg",
+    "focus": "20% 50%"
+   },
+   "groups": [
+    {
+     "id": "witchcraft-accused",
+     "name": "People accused",
+     "es": "Personas acusadas",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Germany",
+       "es": "Alemania",
+       "see": [
+        [
+         "The prince-bishops’ trials",
+         "belief/witchcraft.html#the-prince-bishops-trials-in-germany"
+        ]
+       ]
+      },
+      {
+       "name": "Salem",
+       "es": "Salem",
+       "see": [
+        [
+         "Salem, Massachusetts",
+         "belief/witchcraft.html#salem-massachusetts"
+        ]
+       ]
+      },
+      {
+       "name": "Scotland",
+       "es": "Escocia",
+       "see": [
+        [
+         "Scotland’s witch trials",
+         "belief/witchcraft.html#scotlands-witch-trials"
+        ]
+       ]
+      },
+      {
+       "name": "Today",
+       "es": "Hoy",
+       "see": [
+        [
+         "Papua New Guinea, Ghana, India and beyond",
+         "belief/witchcraft.html#today"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "witchcraft-practiced",
+     "name": "People who practiced",
+     "es": "Personas que la practicaban",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Cunning folk",
+       "es": "Curanderos y adivinos",
+       "see": [
+        [
+         "Cunning folk",
+         "belief/witchcraft.html#cunning-folk"
+        ]
+       ]
+      },
+      {
+       "name": "Modern witchcraft",
+       "es": "Brujería moderna",
+       "see": [
+        [
+         "Wicca and modern witchcraft",
+         "belief/witchcraft.html#modern-witchcraft"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "records": [
+    "european-witch-trials",
+    "salem-witch-trials",
+    "witchcraft-accusation-attacks"
+   ],
+   "people": [
+    "johannes-junius",
+    "lilias-adie",
+    "anna-goldi",
+    "rebecca-nurse",
+    "tituba",
+    "kepari-leniata",
+    "akua-denteh",
+    "chhutni-mahato"
+   ]
+  },
+  {
+   "id": "esotericism",
+   "tab": "Esotericism",
+   "tab_es": "Esoterismo",
+   "name": "Esotericism",
+   "es": "Esoterismo",
+   "kind": "Magical practice and hidden knowledge",
+   "kind_es": "Práctica mágica y saber oculto",
+   "text": "Ideas and practices built on the belief that some knowledge is hidden. Followers may belong to any religion or to none.",
+   "text_es": "Ideas y prácticas basadas en la creencia de que hay un saber oculto. Sus seguidores pueden ser de cualquier religión o de ninguna.",
+   "photo": {
+    "src": "assets/photos/isaac-newton-alchemical-manuscript-page-aq17-2-5c6090.webp",
+    "alt": "A handwritten page in brown ink",
+    "caption": "A page of Newton’s notes on alchemy.",
+    "credit": "Isaac Newton via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Isaac_Newton_alchemical_manuscript_page_AQ17_%282%29.jpg",
+    "focus": "50% 20%"
+   },
+   "groups": [
+    {
+     "id": "esoteric-systems",
+     "name": "Ideas and orders",
+     "es": "Ideas y órdenes",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Alchemy",
+       "es": "Alquimia",
+       "see": [
+        [
+         "Alchemy",
+         "belief/witchcraft.html#alchemy"
+        ]
+       ]
+      },
+      {
+       "name": "Astrology",
+       "es": "Astrología",
+       "see": [
+        [
+         "Astrology",
+         "belief/witchcraft.html#astrology"
+        ]
+       ]
+      },
+      {
+       "name": "Hermeticism",
+       "es": "Hermetismo",
+       "see": [
+        [
+         "Hermeticism",
+         "belief/witchcraft.html#hermeticism"
+        ]
+       ]
+      },
+      {
+       "name": "The Golden Dawn",
+       "es": "La Aurora Dorada",
+       "see": [
+        [
+         "The Golden Dawn",
+         "belief/witchcraft.html#golden-dawn"
+        ]
+       ]
+      },
+      {
+       "name": "Theosophy",
+       "es": "Teosofía"
+      }
+     ]
+    }
+   ],
+   "records": [
+    "astrology-personality-claims",
+    "spirit-rapping-claims"
+   ],
+   "people": []
   },
   {
    "id": "new-movements",
+   "tab": "New movements",
+   "tab_es": "Nuevos movimientos",
    "name": "New religious movements",
    "es": "Nuevos movimientos religiosos",
+   "kind": "Religious traditions",
+   "kind_es": "Tradiciones religiosas",
    "text": "Movements whose beginnings are recent enough to check against documents.",
    "text_es": "Movimientos lo bastante recientes para cotejarlos con documentos.",
-   "traditions": [
-    {
-     "name": "Spiritualism"
-    },
-    {
-     "name": "Scientology"
-    },
-    {
-     "name": "Modern esoteric movements"
-    }
-   ],
    "photo": {
     "src": "assets/photos/fox-sisters-dpla-ce024adb1125d0db5108e1f41fb5a59-44ab28.webp",
     "alt": "Framed portraits of three women",
@@ -348,28 +828,57 @@
     "link": "https://commons.wikimedia.org/wiki/File:Fox_Sisters_-_DPLA_-_ce024adb1125d0db5108e1f41fb5a59d.jpg",
     "focus": "50% 45%"
    },
-   "collection": "witchcraft"
+   "groups": [
+    {
+     "traditions": [
+      {
+       "name": "Cao Đài",
+       "es": "Cao Đài"
+      },
+      {
+       "name": "Rastafari",
+       "es": "Rastafari"
+      },
+      {
+       "name": "Scientology",
+       "es": "Cienciología",
+       "see": [
+        [
+         "Records in the archive",
+         "events/scientology-compounds-allegations.html"
+        ]
+       ]
+      },
+      {
+       "name": "Spiritualism",
+       "es": "Espiritismo",
+       "see": [
+        [
+         "Spiritualism",
+         "belief/witchcraft.html#spiritualism"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "records": [
+    "scientology-compounds-allegations",
+    "operation-snow-white",
+    "spirit-rapping-claims"
+   ],
+   "people": []
   },
   {
    "id": "nonreligious",
+   "tab": "Nonreligious",
+   "tab_es": "No religiosas",
    "name": "Nonreligious worldviews",
    "es": "Visiones no religiosas",
+   "kind": "Philosophical worldviews",
+   "kind_es": "Visiones filosóficas",
    "text": "People without a religion are studied by the same nine parts, including the harm done by states that enforced atheism.",
    "text_es": "Las personas sin religión se estudian con las mismas nueve partes, incluido el daño de los Estados que impusieron el ateísmo.",
-   "traditions": [
-    {
-     "name": "Atheism"
-    },
-    {
-     "name": "Agnosticism"
-    },
-    {
-     "name": "Secular humanism"
-    },
-    {
-     "name": "Freethought"
-    }
-   ],
    "photo": {
     "src": "assets/photos/thomas-paine-a16220-ecaefe.webp",
     "alt": "Painted portrait of Thomas Paine",
@@ -379,7 +888,120 @@
     "license_url": "",
     "link": "https://commons.wikimedia.org/wiki/File:Thomas_Paine_A16220.jpg",
     "focus": "50% 22%"
-   }
+   },
+   "groups": [
+    {
+     "traditions": [
+      {
+       "name": "Agnosticism",
+       "es": "Agnosticismo"
+      },
+      {
+       "name": "Atheism",
+       "es": "Ateísmo"
+      },
+      {
+       "name": "Freethought",
+       "es": "Librepensamiento"
+      },
+      {
+       "name": "Secular humanism",
+       "es": "Humanismo secular"
+      }
+     ]
+    }
+   ],
+   "records": [
+    "great-terror",
+    "cambodia-khmer-rouge"
+   ],
+   "people": []
+  },
+  {
+   "id": "compare",
+   "tab": "Compare",
+   "tab_es": "Comparar",
+   "name": "Comparative religion",
+   "es": "Religión comparada",
+   "kind": "One question, asked of many",
+   "kind_es": "Una pregunta, hecha a muchas",
+   "text": "The same question put to different traditions. We never add up the answers or rank them.",
+   "text_es": "La misma pregunta para distintas tradiciones. Nunca sumamos ni clasificamos las respuestas.",
+   "photo": {
+    "label": "Carved",
+    "es": "Tallado",
+    "src": "assets/photos/loewenmensch1-a10c56.webp",
+    "alt": "Ivory figure standing upright, with a human body and the head of a lion",
+    "caption": "The Lion Man, carved from mammoth ivory.",
+    "credit": "Dagmar Hollmann via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg",
+    "focus": "50% 2%"
+   },
+   "groups": [
+    {
+     "id": "compare-questions",
+     "name": "Questions across traditions",
+     "es": "Preguntas para todas",
+     "text": "",
+     "text_es": "",
+     "traditions": [
+      {
+       "name": "Where did belief begin?",
+       "es": "¿Dónde empezó la creencia?",
+       "see": [
+        [
+         "Origins of Belief",
+         "belief/origins.html"
+        ]
+       ]
+      },
+      {
+       "name": "How did the world begin?",
+       "es": "¿Cómo empezó el mundo?",
+       "see": [
+        [
+         "Creation stories",
+         "belief/origins.html#creation"
+        ]
+       ]
+      },
+      {
+       "name": "What comes after death?",
+       "es": "¿Qué hay tras la muerte?",
+       "see": [
+        [
+         "Egypt’s answers",
+         "belief/origins.html#afterlife"
+        ]
+       ]
+      },
+      {
+       "name": "Why was life offered to gods?",
+       "es": "¿Por qué se ofrecían vidas a los dioses?",
+       "see": [
+        [
+         "Sacrifice",
+         "belief/sacrifice.html"
+        ]
+       ]
+      },
+      {
+       "name": "Who stood against their own side?",
+       "es": "¿Quién se opuso a los suyos?",
+       "see": [
+        [
+         "Those who said no",
+         "belief/those-who-said-no.html"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "records": [],
+   "people": []
   }
  ],
  "archive": [
@@ -606,7 +1228,6 @@
    "id": "christianity",
    "name": "Christianity",
    "es": "Cristianismo",
-   "subject": "abrahamic",
    "status": "review",
    "checked": "2026-12-25",
    "lede": "A movement that began among Jews in Roman Judea and became the world's largest religion. Its followers have built hospitals and burned heretics, defended slavery and fought it.",
@@ -1813,7 +2434,6 @@
    "id": "islam",
    "name": "Islam",
    "es": "Islam",
-   "subject": "abrahamic",
    "status": "review",
    "checked": "2026-12-25",
    "lede": "A religion that began in Arabia in the 600s and is now followed by about a quarter of the world. In its name people have run free hospitals and sheltered the hunted, and others have enslaved, silenced and killed.",
@@ -2708,7 +3328,6 @@
    "id": "judaism",
    "name": "Judaism",
    "es": "Judaísmo",
-   "subject": "abrahamic",
    "status": "review",
    "checked": "2026-12-25",
    "lede": "The religion of the Jewish people, more than 2,500 years old and followed by about 15 million. For most of its history it held no state power, and its people were far more often the victims of religious violence than its authors.",
@@ -3471,7 +4090,7 @@
      "belief/judaism.html"
     ],
     [
-     "All eleven collections",
+     "All the families",
      "belief.html#collections"
     ]
    ]
@@ -4563,7 +5182,8 @@
      "tier": 1,
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "family": "pagan"
   },
   {
    "id": "witchcraft",
@@ -5234,7 +5854,8 @@
      "tier": 2,
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "family": "witchcraft-family"
   },
   {
    "id": "origins",
@@ -5862,7 +6483,8 @@
      "tier": 1,
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "family": "compare"
   },
   {
    "id": "sacrifice",
@@ -6199,7 +6821,8 @@
      "tier": 2,
      "checked": "2026-12-26"
     }
-   ]
+   ],
+   "family": "compare"
   }
  ]
 }

@@ -71,9 +71,20 @@ def load():
     for group in data["archive"]:
         for i, _ in group["records"]:
             if i not in records: stop(f"there is no record {i}")
-    for s in data["subjects"]:
-        for t in s.get("traditions", []):
-            if t.get("profile") and t["profile"] not in profiles: stop(f"{t['name']} has no profile {t['profile']}")
+    for f in data["families"]:
+        for i in f["records"]:
+            if i not in records: stop(f"there is no record {i}")
+        for i in f["people"]:
+            if i not in PEOPLE: stop(f"there is no story {i}")
+        for g in f["groups"]:
+            names = [t["name"] for t in g["traditions"]]
+            if f["id"] != "compare" and names != sorted(names, key=slug): stop(f"{f['name']}: traditions stand in alphabetical order, so that none comes first")
+            for t in g["traditions"]:
+                if t.get("profile") and t["profile"] not in profiles: stop(f"{t['name']} has no profile {t['profile']}")
+    listed = [t["profile"] for f in data["families"] for g in f["groups"] for t in g["traditions"] if t.get("profile")]
+    if sorted(listed) != sorted(profiles): stop("every profile belongs to exactly one family")
+    anchors = [f["id"] for f in data["families"]] + [g["id"] for f in data["families"] for g in f["groups"] if g.get("id")]
+    if len(anchors) != len(set(anchors)): stop("two families or groups share an address")
     for p in data["profiles"]:
         if [part["id"] for part in p["parts"]] != list(PARTS): stop(f"{p['id']} must have the nine parts, in order")
         text, known = str([p["parts"], p["facts"], p["chronology"], p["impact"]]), {s["id"] for s in p["sources"]}
@@ -83,6 +94,8 @@ def load():
             if c["role"] not in ROLES: stop(f"{c['title']} has no known role")
             for i in c.get("records", []):
                 if i not in records: stop(f"there is no record {i}")
+            for i in c.get("people", []):
+                if i not in PEOPLE: stop(f"there is no story {i}")
         dark = next(part for part in p["parts"] if part["id"] == "dark")["chapters"]
         for m in p["chronology"]:
             if m["kind"] not in KINDS or m["evidence"] not in EVIDENCE or m["part"] not in PARTS: stop(f"{p['id']}: {m['title']} has an unknown kind, evidence or part")
@@ -105,6 +118,8 @@ def load():
             if x["proof"] not in EVIDENCE: stop(f"{x['name']} has an unknown kind of evidence")
         for i in [i for x in inside("chapters") for i in x.get("records", [])] + [x["record"] for x in inside("tests")]:
             if i not in records: stop(f"there is no record {i}")
+        for i in [i for x in inside("chapters") for i in x.get("people", [])]:
+            if i not in PEOPLE: stop(f"there is no story {i}")
         ids = [*known, "main", "sources"] + [part["id"] for part in c["parts"]] + [x["id"] for x in inside("pairs") + inside("entries")] + [slug(x["title"]) for x in inside("chapters")]
         if len(ids) != len(set(ids)): stop(f"{c['id']}: two parts share an address")
     people = data["refusers"]["people"]
@@ -148,18 +163,57 @@ def shell(title, desc, header, seo, version, body, scripts, root=""):
 
 LANGUAGE = '<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 
+def tradition(t, profiles, records):
+    """One name inside a family. All look the same, and each says plainly what we have: a full profile, something in a collection, or nothing yet."""
+    p = profiles.get(t.get("profile"))
+    if p:
+        name = f'<a href="belief/{p["id"]}.html">{es(t["name"], t["es"])}</a>'
+        dark = len(next(part for part in p["parts"] if part["id"] == "dark")["chapters"])
+        line = es(f'Full profile: nine parts, {dark} dark chapters, {len(p["sources"])} sources.', f'Perfil completo: nueve partes, {dark} capítulos oscuros, {len(p["sources"])} fuentes.') + review(p)
+    elif t.get("see"):
+        name = es(t["name"], t["es"])
+        line = es("No full profile yet. We do have:", "Aún sin perfil completo. Tenemos:") + " " + ", ".join(f'<a href="{e_(u)}">{e_(n)}</a>' for n, u in t["see"])
+    else: name, line = es(t["name"], t["es"]), es("Not written yet.", "Aún por escribir.")
+    return f"<li><h4>{name}</h4><p>{line}</p></li>"
+
+def family(f, data, records, profiles):
+    """One tab. Without JavaScript the families simply follow one another down the page, and each tab is a link to its family."""
+    themed = f["id"] in ("compare", "witchcraft-family", "esotericism")
+    when = {f"belief/{c['id']}.html#{x.get('id') or slug(x['title'])}": x["when"] for c in data["collections"] for part in c["parts"] for x in part.get("chapters", []) + part.get("entries", [])}
+    groups = ""
+    for g in f["groups"]:
+        m = g.get("photo")
+        rows = "".join(tradition(t, profiles, records) if not themed else f'<li><h4><a href="{e_(t["see"][0][1])}">{es(t["name"], t["es"])}</a></h4><p>{e_(when.get(t["see"][0][1]) or t["see"][0][0])}</p></li>' if t.get("see") else tradition(t, profiles, records) for t in g["traditions"])
+        head = (f'<h3>{es(g["name"], g["es"])}</h3>' if g.get("name") else "") + (f'<p>{es(g["text"], g["text_es"])}</p>' if g.get("text") else "")
+        groups += (f'<div class="bp-group{" has-photo" if m else ""}"{f" id={g["id"]}" if g.get("id") else ""}>' + (f'<figure>{image(m, small(m["src"]))}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "") + f'<div>{head}<ul class="bp-traditions">{rows}</ul></div></div>')
+    found = [f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>' for i in f["records"]]
+    stories = [f'<a href="people/{i}.html">{e_(PEOPLE[i])}</a>' for i in f["people"]]
+    more = (f'<p><b>{es("In the archive:", "En el archivo:")}</b> {", ".join(found)}</p>' if found else "") + (f'<p><b>{es("Their stories:", "Sus historias:")}</b> {", ".join(stories)}</p>' if stories else "")
+    if f["id"] == "compare": groups += parts_compared(data, profiles)
+    m = f.get("photo")
+    figure = f'<figure class="bp-family-photo">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else ""
+    return (f'<section class="bp-family{"" if m else " is-wide"}" id="{f["id"]}" aria-labelledby="tab-{f["id"]}">{figure}<div class="bp-family-text"><p class="bp-kind">{es(f["kind"], f["kind_es"])}</p><h3 class="bp-family-name">{es(f["name"], f["es"])}</h3><p class="now-lede">{es(f["text"], f["text_es"])}</p>'
+            f'<div class="bp-groups">{groups}</div>' + (f'<div class="bp-found">{more}</div>' if more else "") + "</div></section>")
+
+def parts_compared(data, profiles):
+    """The same part of every profile, side by side. Links only: nothing is added up and nothing is ranked."""
+    ready = sorted(profiles.values(), key=lambda p: slug(p["name"]))
+    links = lambda k: ", ".join(f'<a href="belief/{p["id"]}.html#{k}">{es(p["name"], p["es"])}</a>' for p in ready)
+    rows = "".join(f'<tr><th scope="row">{es(a, b)}<span>{c}</span></th><td>{links(k)}</td></tr>' for k, (a, b, c) in PARTS.items())
+    rows += f'<tr><th scope="row">{es("Impact, area by area", "El impacto, área por área")}<span>Ten areas, from freedom of belief to peace.</span></th><td>{links("impact")}</td></tr>'
+    return f'<div class="bp-group"><div><h3>{es("The same part of every profile", "La misma parte de cada perfil")}</h3><table class="bp-same"><tbody>{rows}</tbody></table></div></div>'
+
+def family_bar(data, here, current):
+    """The same tabs on every page inside Belief & Power, as links, with the other traditions of this family under them."""
+    tabs = "".join(f'<a href="belief.html#{f["id"]}"{" aria-current=true" if f["id"] == current else ""}>{es(f["tab"], f["tab_es"])}</a>' for f in data["families"])
+    group = next((g for f in data["families"] if f["id"] == current for g in f["groups"] if any(t.get("profile") and here == f'belief/{t["profile"]}.html' for t in g["traditions"])), None)
+    names = "".join(f'<li>' + (f'<a href="belief/{t["profile"]}.html"{" aria-current=page" if here == f"belief/{t["profile"]}.html" else ""}>{es(t["name"], t["es"])}</a>' if t.get("profile") else f'{es(t["name"], t["es"])} <span>{es("not written yet", "aún por escribir")}</span>') + "</li>" for t in group["traditions"]) if group else ""
+    return f'<nav class="bp-bar" aria-label="Families of belief"><div class="bp-tabs">{tabs}</div>{f"<ul>{names}</ul>" if names else ""}</nav>'
+
 def main_page(data, records, profiles, header, seo, version):
-    hero, first = data["hero"], data["profiles"][0]
-    subjects, titles = [], {c["id"]: c for c in data["collections"]}
-    for s in data["subjects"]:
-        if "groups" in s:
-            names = '<dl class="bp-peoples">' + "".join(f'<div><dt>{es(a, b)}</dt><dd>{", ".join(map(e_, who))}</dd></div>' for a, b, who in s["groups"]) + "</dl>"
-        else:
-            names = '<ul class="bp-names">' + "".join(f'<li><a href="belief/{t["profile"]}.html">{e_(t["name"])}</a></li>' if t.get("profile") else f'<li>{e_(t["name"])}</li>' for t in s["traditions"]) + "</ul>"
-        m, c = s["photo"], titles.get(s.get("collection"))
-        more = f'<p class="bp-more"><a href="belief/{c["id"]}.html">{e_(c["title"])}</a></p>' if c else ""
-        subjects.append(f'<li id="{s["id"]}"><figure>{image(m, small(m["src"]))}</figure><div><h3>{es(s["name"], s["es"])}</h3>{names}<p>{es(s["text"], s["text_es"])}</p>{more}<p class="now-credit">{e_(m["caption"])} {by(m)}</p></div></li>')
-    parts = "".join(f'<li><a href="belief/{first["id"]}.html#{k}">{es(a, b)}</a><span>{c}</span></li>' for k, (a, b, c) in PARTS.items())
+    hero = data["hero"]
+    tabs = "".join(f'<a id="tab-{f["id"]}" href="belief.html#{f["id"]}">{es(f["tab"], f["tab_es"])}</a>' for f in data["families"])
+    panels = "".join(family(f, data, records, profiles) for f in data["families"])
     archive = "".join(f'<div><h3>{es(g["name"], g["es"])}</h3><p>{es(g["text"], g["text_es"])}</p><ul>' + "".join(f'<li><a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}<span>{e_(line)}</span></li>' for i, line in g["records"]) + "</ul></div>" for g in data["archive"])
     world, harassed = data["world"], data["world"]["harassed"]
     share = lambda n: f"{n:g}%"
@@ -169,7 +223,6 @@ def main_page(data, records, profiles, header, seo, version):
     nxt = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["next"])
     look = "".join(f'<li><h3><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a></h3><p class="now-place">{e_(who)}</p><p>{e_(text)}</p></li>' for a, who, text, u in data["look"])
     areas = "".join(f'<li id="area-{a["id"]}" class="is-{a["state"]}"><h3>{es(a["name"], a["es"])}</h3><p class="bp-area-state">{es(*STATES[a["state"]])}</p><p>{e_(a["text"])}</p>' + (f'<ul>' + "".join(f'<li><a href="{u}">{e_(n)}</a></li>' for n, u in a["links"]) + "</ul>" if a["links"] else "") + "</li>" for a in data["areas"])
-    m = first["photo"]
     body = f"""<a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page bp-page" id="main">
 <section class="bp-hero" aria-labelledby="bp-title">{image(hero, "assets/img/belief-hero.webp", ' fetchpriority="high"')}
@@ -177,14 +230,13 @@ def main_page(data, records, profiles, header, seo, version):
 <p class="now-lede" data-es="Las creencias de la humanidad, las instituciones que crearon y las consecuencias que dejaron.">Humanity’s beliefs, the institutions they created, and the consequences they left behind.</p></div>
 <p class="bp-caption">{e_(hero["caption"])} {es("Source:", "Fuente:")} {outside(data["hero_source"])}. {es("Photo:", "Foto:")} {by(hero)}</p></section>
 <section class="bp-rule" aria-label="Our rule"><p data-es="La evidencia por encima de la lealtad. Cada tradición, religiosa o no, se estudia con las mismas nueve preguntas. Contamos sus peores capítulos y a quienes, dentro de ella, se opusieron.">Evidence above allegiance. Every tradition, religious or not, is studied in the same nine parts. We tell its worst chapters, and we tell who inside it stood against them.</p></section>
-<section class="bp-areas" id="areas" aria-labelledby="areas-h"><header><h2 id="areas-h" data-es="Trece áreas de investigación">Thirteen areas of research</h2><p data-es="Lo previsto aún no está escrito, y lo decimos.">Where an area is only planned, we say so.</p></header><ol>{areas}</ol></section>
-<section class="bp-subjects" id="collections" aria-labelledby="subjects-h"><header><h2 id="subjects-h" data-es="Religiones del mundo: once colecciones">World religions: eleven collections</h2><p data-es="Los nombres subrayados ya tienen un perfil completo. Los demás están por escribir.">Underlined names have a full profile. The others are still to be written.</p></header><ul>{"".join(subjects)}</ul></section>
-<section class="bp-first" aria-labelledby="first-h"><figure>{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>
-<div><h2 id="first-h"><a href="belief/{first["id"]}.html">{es(first["name"], first["es"])}</a></h2><p class="bp-kind">{es("The first full profile", "El primer perfil completo")}{review(first)}</p><p class="now-lede">{e_(first["lede"])}</p><p>{e_(first["why"])}</p><ol>{parts}</ol><a class="btn" href="belief/{first["id"]}.html" data-es="Leer el perfil">Read the profile</a></div></section>
+<section class="bp-families" id="collections" aria-labelledby="families-h"><header><h2 id="families-h" data-es="Elija una tradición">Choose a tradition</h2><p data-es="Todas reciben las mismas partes y las mismas reglas. Dentro de cada familia van por orden alfabético.">Each one gets the same parts and the same rules. Inside a family they stand in alphabetical order.</p></header>
+<nav class="bp-tabs" aria-label="Families of belief">{tabs}</nav>{panels}</section>
 <section class="bp-archive" id="archive" aria-labelledby="archive-h"><header><h2 id="archive-h" data-es="Ya en el archivo">Already in the archive</h2><p data-es="Registros en los que la creencia tuvo un papel.">Records where belief played a part.</p></header><div>{archive}</div></section>
 <section class="bp-world" id="world" aria-labelledby="world-h"><header><h2 id="world-h" data-es="En qué creía el mundo en {world["year"]}">What the world believed in {world["year"]}</h2><p data-es="Porcentaje de la población mundial.">Share of the world’s people.</p></header><ol class="bp-band">{band}</ol><ul class="bp-small" aria-hidden="true">{thin}</ul>
 <p class="now-from">{es("These are estimates of how people identify, not of how they live or what they do. “No religion” includes atheists, agnostics and people who say “nothing in particular.”", "Son estimaciones de cómo se identifica la gente, no de cómo vive.")} {es("Source:", "Fuente:")} {outside(world["source"])}</p>
 <div class="bp-harassed"><div><h3 data-es="Dónde sufrió acoso cada grupo">Where each group was harassed</h3><p>Countries and territories, of the {harassed["of"]} studied, where a government or other people harassed members of the group in {harassed["year"]}. One reported case is enough to count a country, so this shows how widespread harassment was. It does not show how severe it was, or who suffered most.</p><p class="now-from">{es("Source:", "Fuente:")} {outside(harassed["source"])}</p></div><ol>{bars}</ol></div></section>
+<section class="bp-areas" id="areas" aria-labelledby="areas-h"><header><h2 id="areas-h" data-es="Trece áreas de investigación">Thirteen areas of research</h2><p data-es="Lo previsto aún no está escrito, y lo decimos.">Where an area is only planned, we say so.</p></header><ol>{areas}</ol></section>
 <section class="bp-next" aria-labelledby="next-h"><header><h2 id="next-h" data-es="Lo que sigue">What comes next</h2><p data-es="En este orden.">In this order.</p></header><ol>{nxt}</ol></section>
 <section class="bp-look" aria-labelledby="look-h"><h2 id="look-h" data-es="Dónde investigamos">Where we look</h2><ul>{look}</ul></section>
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo se mantiene esta página">How this page is kept</h2>
@@ -261,9 +313,10 @@ def source_list(p):
     return "".join(f'<h3>{es(a, b)}</h3><ol>' + "".join(source(s) for s in p["sources"] if s["tier"] == n) + "</ol>" for n, a, b in (
         (1, "Primary sources", "Fuentes primarias"), (2, "Scholarship and investigations", "Estudios e investigaciones"), (3, "Reference works and press", "Obras de referencia y prensa")) if any(s["tier"] == n for s in p["sources"]))
 
-def profile_page(p, subject, records, refusers, header, seo, version):
+def profile_page(p, data, records, refusers, header, seo, version):
     out = []
     here = f"belief/{p['id']}.html"
+    subject = next(f for f in data["families"] if any(t.get("profile") == p["id"] for g in f["groups"] for t in g["traditions"]))
     for part in p["parts"]:
         k = part["id"]; name, spanish, _ = PARTS[k]
         inner = "".join((lead(p, t) if k in ("contributions", "evidence") else f"<p>{cited(p, t)}</p>") for t in part.get("blocks", []))
@@ -280,7 +333,7 @@ def profile_page(p, subject, records, refusers, header, seo, version):
     facts = "".join(f"<div><dt>{es(a, b)}</dt><dd>{cited(p, c)}</dd></div>" for a, b, c in p["facts"])
     m = p["photo"]
     body = f"""<a class="skip" href="{here}#main">Skip to content</a>{header}
-<main class="now-page bp-profile" id="main"><header>{image(m, None, ' fetchpriority="high"')}<div><a class="bp-back" href="belief.html#{subject["id"]}">{es("Belief &amp; Power", "Creencia y poder")}: {es(subject["name"], subject["es"])}</a><h1>{es(p["name"], p["es"])}</h1><p class="now-lede">{e_(p["lede"])}</p><p class="bp-state">{"" if p["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '}{es("Sources opened", "Fuentes abiertas")} {day(p["checked"])}.</p></div><p class="bp-caption">{e_(m["caption"])} {by(m)}</p></header>
+<main class="now-page bp-profile" id="main">{family_bar(data, here, subject["id"])}<header>{image(m, None, ' fetchpriority="high"')}<div><a class="bp-back" href="belief.html#{subject["id"]}">{es("Belief &amp; Power", "Creencia y poder")}: {es(subject["name"], subject["es"])}</a><h1>{es(p["name"], p["es"])}</h1><p class="now-lede">{e_(p["lede"])}</p><p class="bp-state">{"" if p["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '}{es("Sources opened", "Fuentes abiertas")} {day(p["checked"])}.</p></div><p class="bp-caption">{e_(m["caption"])} {by(m)}</p></header>
 <dl class="bp-facts">{facts}</dl>
 {timeline(p)}
 <div class="bp-body"><nav class="bp-index" aria-label="The nine parts"><details open><summary>{es("The nine parts", "Las nueve partes")}</summary><ol>{index}</ol></details></nav>
@@ -288,7 +341,7 @@ def profile_page(p, subject, records, refusers, header, seo, version):
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
 GALLERY = "belief/those-who-said-no.html"
-def collection_page(c, records, header, seo, version):
+def collection_page(c, data, records, header, seo, version):
     """A thematic collection. It opens on pictures of the things the page keeps apart, then follows its own parts, each made of
     chapters (what was done to people), pairs (an old religion beside the new one), entries (a practice) or tests (a claim)."""
     here, out = f"belief/{c['id']}.html", []
@@ -312,13 +365,13 @@ def collection_page(c, records, header, seo, version):
     panels = "".join(f'<figure>{image(m, None, " fetchpriority=\"high\"")}<figcaption><b>{es(m["label"], m["es"])}</b><span>{e_(m["caption"])} {by(m)}</span></figcaption></figure>' for m in c["panels"])
     facts = "".join(f"<div><dt>{es(a, b)}</dt><dd>{cited(c, t)}</dd></div>" for a, b, t in c["facts"])
     body = f"""<a class="skip" href="{here}#main">Skip to content</a>{header}
-<main class="now-page bp-profile bp-collection" id="main"><header><div class="bp-opening"><a class="bp-back" href="belief.html#area-{c["area"]}">{es("Belief &amp; Power", "Creencia y poder")}</a><h1>{es(c["title"], c["es"])}</h1><p class="now-lede">{e_(c["lede"])}</p><p class="bp-state">{"" if c["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> '}{es("Sources opened", "Fuentes abiertas")} {day(c["checked"])}.</p></div><div class="bp-panels">{panels}</div></header>
+<main class="now-page bp-profile bp-collection" id="main">{family_bar(data, here, c["family"])}<header><div class="bp-opening"><a class="bp-back" href="belief.html#area-{c["area"]}">{es("Belief &amp; Power", "Creencia y poder")}</a><h1>{es(c["title"], c["es"])}</h1><p class="now-lede">{e_(c["lede"])}</p><p class="bp-state">{"" if c["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> '}{es("Sources opened", "Fuentes abiertas")} {day(c["checked"])}.</p></div><div class="bp-panels">{panels}</div></header>
 <dl class="bp-facts">{facts}</dl>
 <div class="bp-body"><nav class="bp-index" aria-label="On this page"><details open><summary>{es("On this page", "En esta página")}</summary><ol>{index}</ol></details></nav>
 <div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{source_list(c)}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
     return shell(c["title"], c["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
-def gallery(g, profiles, header, seo, version):
+def gallery(g, data, profiles, header, seo, version):
     """Believers who stood against their own institutions, in order of time. A person without a free portrait gets their words instead."""
     wall, people = [], []
     for n, p in enumerate(g["people"]):
@@ -334,7 +387,7 @@ def gallery(g, profiles, header, seo, version):
             + f'</dl><p class="bp-person-more"><a href="{e_(p["link"])}">{es("Read the chapter in", "Lea el capítulo en")} {e_(tradition["name"])}</a></p><p class="now-from">{es("Sources:", "Fuentes:")} {" ".join(map(outside, p["sources"]))}</p>'
             + (f'<p class="now-from">{es("We have not found a portrait we are free to use.", "No hemos hallado un retrato de uso libre.")}</p>' if not m else "") + "</div></article>")
     body = f"""<a class="skip" href="{GALLERY}#main">Skip to content</a>{header}
-<main class="now-page bp-gallery" id="main"><header><div><a class="bp-back" href="belief.html#area-reform">{es("Belief &amp; Power", "Creencia y poder")}: {es("Religious reform", "Reforma religiosa")}</a><h1>{es(g["title"], g["es"])}</h1><p class="now-lede">{e_(g["lede"])}</p><p class="bp-state"><b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} {es("Sources opened", "Fuentes abiertas")} {day(g["checked"])}.</p></div><ol class="bp-wall">{"".join(wall)}</ol></header>
+<main class="now-page bp-gallery" id="main">{family_bar(data, GALLERY, "compare")}<header><div><a class="bp-back" href="belief.html#area-reform">{es("Belief &amp; Power", "Creencia y poder")}: {es("Religious reform", "Reforma religiosa")}</a><h1>{es(g["title"], g["es"])}</h1><p class="now-lede">{e_(g["lede"])}</p><p class="bp-state"><b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} {es("Sources opened", "Fuentes abiertas")} {day(g["checked"])}.</p></div><ol class="bp-wall">{"".join(wall)}</ol></header>
 {"".join(people)}
 <section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo elegimos">How we chose</h2><div><p>They stand in order of time, not of religion, and this is a selection. It does not show that one tradition has more or fewer such people than another. More will be added as we write more profiles.</p></div><div><p>Courage in one thing is not innocence in everything. Where a source shows that someone also did harm, we say so.</p><p><a href="report.html">Report a mistake</a> <a href="belief.html">All of Belief &amp; Power</a></p>{LANGUAGE}</div></section></main>"""
     return shell(g["title"], g["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
@@ -355,6 +408,9 @@ def search_index():
         for part in c["parts"]:
             out += [{"name": x["title"], "url": f"{here}#{slug(x['title'])}", "find": c["name"], "note": f'{c["name"]}, {x["when"][0].lower() + x["when"][1:]}'} for x in part.get("chapters", []) if not x.get("records")]
             out += [{"name": x["name"], "url": f"{here}#{x['id']}", "find": f'{x["es"]} {c["name"]}', "note": c["title"]} for x in part.get("pairs", []) + part.get("entries", [])]
+    for f in data["families"]:
+        names = [t["name"] for g in f["groups"] for t in g["traditions"]]
+        out.append({"name": f["name"], "url": f"belief.html#{f['id']}", "find": " ".join([f["es"], *([] if f["id"] in ("compare", "witchcraft-family") else names)]), "note": "A family of traditions in Belief & Power"})
     g = data["refusers"]
     out.append({"name": g["title"], "url": GALLERY, "find": f'{g["es"]} reform dissent conscience', "note": "Believers who stood against their own institutions"})
     out += [{"name": p["name"], "url": f'{GALLERY}#{p["id"]}', "find": p["who"], "note": f'{p["who"]}, {p["year"]}'} for p in g["people"]]
@@ -367,13 +423,12 @@ def write(header, seo, version):
     out = ROOT / "belief"; out.mkdir(exist_ok=True)
     for old in out.glob("*.html"):
         if old.stem not in [*profiles, *(c["id"] for c in data["collections"])] and old.name != Path(GALLERY).name: old.unlink()
-    subjects = {s["id"]: s for s in data["subjects"]}
     for i, p in profiles.items():
         path = f"belief/{i}.html"
-        (ROOT / path).write_text(profile_page(p, subjects[p["subject"]], records, data["refusers"]["people"], header, seo(p["name"], p["lede"], path), version), encoding="utf-8")
+        (ROOT / path).write_text(profile_page(p, data, records, data["refusers"]["people"], header, seo(p["name"], p["lede"], path), version), encoding="utf-8")
     g = data["refusers"]
-    (ROOT / GALLERY).write_text(gallery(g, profiles, header, seo(g["title"], g["lede"], GALLERY), version), encoding="utf-8")
+    (ROOT / GALLERY).write_text(gallery(g, data, profiles, header, seo(g["title"], g["lede"], GALLERY), version), encoding="utf-8")
     for c in data["collections"]:
         path = f"belief/{c['id']}.html"
-        (ROOT / path).write_text(collection_page(c, records, header, seo(c["title"], c["lede"], path), version), encoding="utf-8")
+        (ROOT / path).write_text(collection_page(c, data, records, header, seo(c["title"], c["lede"], path), version), encoding="utf-8")
     return ["belief.html"] + [f"belief/{i}.html" for i in profiles] + [GALLERY] + [f"belief/{c['id']}.html" for c in data["collections"]]
