@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "rooms", "hall", "scene", "practice", "art", "tarot", "flame"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "practice", "art", "tarot", "flame"]
 
 CITE = r"\[(\d+)\]"
 
@@ -95,6 +95,11 @@ def check(data):
     kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
     for key, (_, _, about) in data["things"].items():
         if about not in ids: raise SystemExit(f"sanctuary.json: {key} has no entry in learn")
+    for kind, all_of in data["which"].items():
+        names = [name for name, _, _ in all_of.values()]
+        if names != sorted(names, key=str.lower): raise SystemExit(f"sanctuary.json: which.{kind} must stay in alphabetical order, so that no tradition is put first")
+        for key, (_, _, faith) in all_of.items():
+            if f"{kind}-{key}" not in ids or faith not in data["from"]: raise SystemExit(f"sanctuary.json: {kind} {key} needs a tradition and an entry in learn called {kind}-{key}")
     rebuilt = {l["id"] for l in data["learn"] if l["kind"] == "rebuilt"}
     if {p[4] for p in data["places"].values() if len(p) > 4} != rebuilt: raise SystemExit("sanctuary.json: a rebuilt place and its entry in learn must name each other")
     for key in data["places"]:
@@ -123,7 +128,7 @@ def write(header, seo, version):
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10], "flame": "assets/sanctuary/flame.json?v=" + flame()}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10], "flame": "assets/sanctuary/flame.json?v=" + flame()}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])

@@ -5,6 +5,7 @@ import { t, speak, lang } from './words.js';
 import { practices } from './practice.js';
 import { tarot } from './tarot.js';
 import { flame } from './flame.js';
+import { SIGN, INNER, RING } from './symbols.js';
 
 const $ = (s, r = document) => r.querySelector(s), DATA = JSON.parse($('#s-data').textContent), stage = $('#s-stage'), app = $('#s-app'), root = document.documentElement;
 const prefs = (() => { try { return JSON.parse(localStorage.getItem('oa-prefs')) || {}; } catch (e) { return {}; } })();
@@ -24,11 +25,12 @@ const btn = (label, onclick, more = {}) => el('button', { type: 'button', onclic
 const ICON = { flame: 'M12 3c.6 3.200 5 5.200 5 10a5 5 0 0 1-10 0c0-2 1-3.300 2-4.300.3 1.300 1 2 1.700 2.200C10.300 8 10.800 5 12 3Z', candles: 'M7 11v9M7 20h10v-6h-4v6M7 12.500h6V14M10 9.800c1.300-1 .9-2.200 0-3.600-.9 1.400-1.300 2.600 0 3.600ZM15 11.500c1.200-1 .8-2 0-3.300-.8 1.300-1.200 2.300 0 3.300Z', silence: 'M12 4a8 8 0 1 0 8 8M12 8v4l3 2', days: 'M4 6h16v14H4ZM4 10.500h16M8 3.500V8m8-4.500V8', cards: 'M9 4h9v14H9ZM9 7.500 4.500 9l3.700 11.500 6.300-2.100M13.500 8.500 15 11l-1.500 2.500L12 11Z', place: 'M3 20V11a9 9 0 0 1 18 0v9M8 20v-8a4 4 0 0 1 8 0v8M2 20h20', altar: 'M3 11h18M5 11v9h14v-9M12 11V7m0-1.2c1.4-1.2.9-2.4 0-3.8-.9 1.4-1.4 2.6 0 3.8Z', keep: 'M6 3h12v18l-6-4.5L6 21Z', light: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5V5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3 7 7m10 10 1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7', leave: 'M15 5l-7 7 7 7', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', hide: 'M3 3l18 18M10 5.5A10 10 0 0 1 21.5 12a13 13 0 0 1-2.5 3.3M6.5 7.2A13 13 0 0 0 2.5 12 10 10 0 0 0 15 17.6', practice: 'M4 6h10M4 12h16M4 18h7M18 4v5M15.5 6.500h5', pause: 'M9 6v12M15 6v12', show: 'M2.5 12a10.5 10.5 0 0 1 19 0 10.5 10.5 0 0 1-19 0ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', on: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', off: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5m0-5-5 5', close: 'M6 6l12 12M18 6 6 18', left: 'M14 6l-6 6 6 6', right: 'M10 6l6 6-6 6', back: 'M6 14l6-6 6 6', forward: 'M6 10l6 6 6-6', tl: 'M4 5v5h5M4.5 10a8 8 0 1 1-.4 4', tr: 'M20 5v5h-5M19.5 10a8 8 0 1 0 .4 4' };
 function icon(name) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[name]); s.append(p); return s; }
 const iconBtn = (name, label, onclick, more = {}) => el('button', { type: 'button', class: 's-icon', 'aria-label': label, title: label, onclick, ...more }, icon(name));
-const nameOf = type => say(DATA.things[type][0], DATA.things[type][1]);
+const nameOf = type => say(DATA.things[type][0], DATA.things[type][1]), which = o => DATA.which[o.type]?.[o.of], called = o => which(o) ? say(...which(o)) : nameOf(o.type), about = o => which(o) ? `${o.type}-${o.of}` : DATA.things[o.type][2];
 const find = id => S.things.find(o => o.id === id);
 const spot = o => { const z = o.z < -.13 ? 'back' : o.z > .13 ? 'front' : 'middle', x = o.x < -.32 ? 'left' : o.x > .32 ? 'right' : 'middle'; return t(z === 'middle' && x === 'middle' ? 'center' : `${z} ${x}`); };
 const doing = o => { const d = TYPES[o.type].does; return d === 'light' ? t(o.on ? (o.type === 'incense' ? 'burning' : 'lit') : 'not lit') : d === 'fill' ? t(o.on ? 'full' : 'empty') : d === 'open' ? t(o.on ? 'open' : 'closed') : ''; };
-const action = o => { const d = TYPES[o.type].does; return d === 'light' ? t(o.on ? 'Put out' : 'Light') : d === 'fill' ? t(o.on ? 'Empty' : 'Fill with water') : d === 'open' ? t(o.on ? 'Close it' : 'Open') : d === 'ring' ? t('Ring') : ''; };
+const action = o => { const d = TYPES[o.type].does; return d === 'light' ? t(o.on ? 'Put out' : 'Light') : d === 'fill' ? t(o.on ? 'Empty' : 'Fill with water') : d === 'open' ? t(o.on ? 'Close it' : 'Open') : d === 'ring' ? t('Ring') : d === 'cards' ? t('Open the cards') : ''; };
+const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [faith(o), doing(o), spot(o)].filter(Boolean).join(', ');
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 let toastTimer; function toast(text, undo, label = t('Undo')) {
@@ -52,14 +54,14 @@ addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === nul
 /* ---------- The altar ---------- */
 function change(o, how) { room?.sync(o, how); save(); if (how !== 'text') draw(); }
 const relay = () => { room?.setCloth(S.cloth); room?.setThings(S.things); chosen = null; room?.choose(null); save(); };
-function act(o) { if (!TYPES[o.type].does) return; if (o.type === 'bell') { sound.level(S.volume, S.mute); sound.bell(); return change(o, 'ring'); } o.on = !o.on; change(o); toast(`${nameOf(o.type)}: ${doing(o)}`); }
+function act(o) { if (!TYPES[o.type].does) return; if (o.type === 'deck') return S.session || open('cards'); if (o.type === 'bell') { sound.level(S.volume, S.mute); sound.bell(); return change(o, 'ring'); } o.on = !o.on; change(o); toast(`${called(o)}: ${doing(o)}`); }
 function turn(o, by) { o.turn = (o.turn + by) % 360; change(o); }
-function move(o, dx, dz) { const x = o.x, z = o.z; o.x += dx; o.z += dz; const ok = settle(S.things, o); if (!ok) { o.x = x; o.z = z; } if (Math.hypot(o.x - x, o.z - z) < .004) return toast(t('There is no room there.')); change(o); live(`${nameOf(o.type)}, ${spot(o)}`); }
+function move(o, dx, dz) { const x = o.x, z = o.z; o.x += dx; o.z += dz; const ok = settle(S.things, o); if (!ok) { o.x = x; o.z = z; } if (Math.hypot(o.x - x, o.z - z) < .004) return toast(t('There is no room there.')); change(o); live(`${called(o)}, ${spot(o)}`); }
 function add(type) {
   const at = S.things.length < MOST && freeSpot(S.things, type); if (!at) return toast(t('The altar is full. Remove something first.'));
-  const o = clean({ things: [{ type, ...at, on: false }] }).things[0]; S.things.push(o); room?.add(o); save(); choose(o.id, true); toast(`${nameOf(type)} ${t('added')}, ${spot(o)}`);
+  const o = clean({ things: [{ type, ...at, on: false }] }).things[0]; S.things.push(o); room?.add(o); save(); choose(o.id, true); toast(`${called(o)} ${t('added')}, ${spot(o)}`);
 }
-function remove(o) { const i = S.things.indexOf(o); S.things.splice(i, 1); room?.remove(o.id); chosen = null; save(); draw(); toast(`${nameOf(o.type)} ${t('removed')}`, () => { if (S.things.length >= MOST) return; S.things.splice(i, 0, o); settle(S.things, o); room?.add(o); save(); draw(); }); }
+function remove(o) { const i = S.things.indexOf(o); S.things.splice(i, 1); room?.remove(o.id); chosen = null; save(); draw(); toast(`${called(o)} ${t('removed')}`, () => { if (S.things.length >= MOST) return; S.things.splice(i, 0, o); settle(S.things, o); room?.add(o); save(); draw(); }); }
 function choose(id, focus) { chosen = id; room?.choose(id); draw(); if (id && focus) $(`[data-thing="${id}"] .s-thing-name, .s-card .s-act, .s-card textarea`, app)?.focus({ preventScroll: false }); }
 function show(a) { relay(); if (hall.on()) hall.paint(true); if (a) go(where()); draw(); }
 const allLit = () => { const c = S.things.filter(o => TYPES[o.type].does === 'light' && o.type !== 'incense'); return c.length && c.every(o => o.on); };
@@ -68,12 +70,19 @@ function every() { const on = !allLit(); S.things.forEach(o => { if (TYPES[o.typ
 function controls(o) {  // The same controls in the Altar list and on the small card over the picture
   const T = TYPES[o.type], out = [];
   if (T.does) out.push(btn(action(o), () => act(find(o.id)), { class: 's-act' }));
+  if (T.of) out.push(el('div', { class: 's-one-of' }, o.type === 'symbol' && sign(o.of), el('label', { class: 's-field' }, t(o.type === 'symbol' ? 'Symbol' : 'Object'), el('select', { onchange: e => { o.of = e.target.value; change(o); live(`${called(o)}, ${faith(o)}`); } }, T.of.map(k => el('option', { value: k, selected: k === o.of }, `${called({ type: o.type, of: k })} (${faith({ type: o.type, of: k })})`))))));
   if (T.colors) out.push(choice(t('Color'), 'color-' + o.id, T.colors.map(c => [c, t(c[0].toUpperCase() + c.slice(1))]), o.color, v => { o.color = v; change(o); }));
   if (T.text) out.push(el('label', { class: 's-field' }, t(o.type === 'note' ? 'Your words' : 'A name, or a few words'), el(o.type === 'note' ? 'textarea' : 'input', { rows: 4, maxlength: T.text, value: o.text, autocomplete: 'off', oninput: e => { o.text = e.target.value; change(o, 'text'); } }), el('small', {}, t('Only you can see this. It is saved in this browser.'))));
   out.push(el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => move(o, -.06, 0)), iconBtn('back', t('Back'), () => move(o, 0, -.06)), iconBtn('forward', t('Forward'), () => move(o, 0, .06)), iconBtn('right', t('Right'), () => move(o, .06, 0)), iconBtn('tl', t('Turn left'), () => turn(o, -15)), iconBtn('tr', t('Turn right'), () => turn(o, 15))));
-  out.push(el('div', { class: 's-row' }, btn(t('About this'), () => learn(DATA.things[o.type][2]), { class: 's-link' }), btn(t('Remove'), () => remove(o), { class: 's-link' })));
+  out.push(el('div', { class: 's-row' }, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Remove'), () => remove(o), { class: 's-link' })));
   return out;
 }
+function sign(of) {  // The symbol as a small picture, for whoever uses the list
+  const N = 'http://www.w3.org/2000/svg', s = document.createElementNS(N, 'svg'), put = (tag, at) => { const e = document.createElementNS(N, tag); for (const k in at) e.setAttribute(k, at[k]); s.append(e); }; s.setAttribute('viewBox', '-62 -62 124 124'); s.setAttribute('class', 's-sign'); s.setAttribute('aria-hidden', 'true');
+  put('path', { d: SIGN[of] }); if (RING[of]) put('circle', { r: RING[of], class: 'is-ring' }); if (INNER[of]) put('path', { d: INNER[of].d, class: 'is-inner', transform: `translate(0 ${INNER[of].y}) scale(${INNER[of].by})` }); return s;
+}
+// Things from several traditions may stand together, but the page says that no tradition put them there.
+function mixed() { const all = [...new Set(S.things.map(faith).filter(Boolean))].sort((a, b) => a.localeCompare(b, lang)); return all.length > 1 && el('p', { class: 's-hint s-mixed' }, `${t('Things from different traditions stand together here:')} ${all.join(', ')}. ${t('This is your own arrangement and not a practice of any of them. “About this” tells where each one comes from.')}`); }
 function choice(label, name, list, value, pick, cls = '') {
   return el('fieldset', { class: 's-choice ' + cls }, el('legend', {}, label), el('div', {}, list.map(([v, text, extra]) => el('label', {}, el('input', { type: 'radio', name, value: v, checked: v === value, onchange: () => pick(v) }), el('span', {}, extra, text)))));
 }
@@ -92,7 +101,7 @@ const PANELS = {
   altar: ['Altar', () => [
     el('section', {}, el('h3', {}, t('Add to the altar')), el('div', { class: 's-add' }, Object.keys(TYPES).map(k => btn(nameOf(k), () => add(k))))),
     el('section', {}, el('h3', {}, t('On the altar')), S.things.length ? el('ul', { class: 's-things' }, S.things.map(o => el('li', { 'data-thing': o.id, class: o.id === chosen ? 'is-on' : '' },
-      el('button', { type: 'button', class: 's-thing-name', 'aria-expanded': String(o.id === chosen), onclick: () => choose(o.id === chosen ? null : o.id, true) }, el('b', {}, nameOf(o.type)), el('span', {}, [doing(o), spot(o)].filter(Boolean).join(', '))), o.id === chosen && el('div', { class: 's-controls' }, controls(o))))) : el('p', { class: 's-hint' }, t('Nothing yet. Add something above.'))),
+      el('button', { type: 'button', class: 's-thing-name', 'aria-expanded': String(o.id === chosen), onclick: () => choose(o.id === chosen ? null : o.id, true) }, el('b', {}, called(o)), el('span', {}, told(o))), o.id === chosen && el('div', { class: 's-controls' }, controls(o))))) : el('p', { class: 's-hint' }, t('Nothing yet. Add something above.')), mixed()),
     S.things.length ? el('div', { class: 's-row' }, S.things.some(o => TYPES[o.type].does === 'light' && o.type !== 'incense') && btn(t(allLit() ? 'Put out every candle' : 'Light every candle'), every, { class: 's-link' }), btn(t('Clear the altar'), () => { const was = S.things; S.things = []; show(); toast(t('Altar cleared'), () => { S.things = was; show(); }); }, { class: 's-link' })) : null,
     choice(t('Altar cloth'), 'cloth', CLOTHS.map(c => [c, t(c[0].toUpperCase() + c.slice(1)), el('i', { class: 's-swatch is-' + c })]), S.cloth, v => { S.cloth = v; room?.setCloth(v); save(); }, 's-cloths'),
     el('div', { class: 's-row' }, btn(t('About this') + ': ' + low(t('Altar cloth')), () => learn('cloth'), { class: 's-link' }))]],
@@ -133,7 +142,7 @@ let drawing; function draw() {
   if (!guide || !was || guide.outerHTML !== was.outerHTML || !was.contains(a)) { const had = was?.contains(a) && [...was.querySelectorAll('button,input,textarea')].indexOf(a); was?.remove(); if (guide) { app.insertBefore(guide, $('.s-toast', app)); guide.scrollTop = y1 || 0; if (had !== false && had >= 0) $('.s-next', guide)?.focus({ preventScroll: true }); } }
   app.classList.toggle('has-guide', !!guide); app.classList.toggle('in-hall', inHall); app.classList.toggle('is-hushed', inHall && !!guide); app.querySelectorAll('.s-bar').forEach(b => { b.hidden = !!guide || table || b.classList.contains('is-hall') !== inHall; }); const way = $('.s-way', app); way.hidden = !!guide || table; way.replaceChildren(icon(inHall ? 'altar' : 'flame'), el('span', {}, t(inHall ? 'Your altar' : 'The Eternal Flame'))); way.setAttribute('aria-label', t(inHall ? 'Your altar' : 'The Eternal Flame'));
   p.hidden = !wide; if (wide) { p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === first) && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === first ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || (inHall && 'You are using the Eternal Flame without 3D. Everything works the same way.') || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
-  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, nameOf(o.type)), el('span', {}, doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o)] : []));
+  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, called(o)), el('span', {}, faith(o) || doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o), which(o) && mixed() || ''] : []));
   app.querySelectorAll('.s-bar [data-panel]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.panel === wide)));
   const m = $('.s-mute', app); m.replaceChildren(icon(S.mute ? 'off' : 'on')); m.title = t(S.mute ? 'Unmute' : 'Mute'); m.setAttribute('aria-label', m.title);
   app.classList.toggle('has-panel', !!wide); app.classList.toggle('has-card', !!(o || held) && !wide); aside(); if (room && !S.flat) table ? room.stop() : room.start();  // The table covers the room, so the room rests.
