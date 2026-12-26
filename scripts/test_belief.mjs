@@ -20,9 +20,21 @@ try{
  }));
  const page=await browser.newPage({viewport:{width:1366,height:900}});
  await page.goto(base+'belief.html');
- assert.equal(await page.locator('.bp-subjects>ul>li').count(),11);
- assert.deepEqual(await page.locator('.bp-first ol a').allTextContents(),PARTS);
- assert.equal(await page.locator('.bp-names a').count(),data.profiles.length,'only a written profile is a link');
+ // The families are tabs: one open at a time, each with its own address, and reachable by keyboard.
+ const fams=data.families,shown=()=>page.evaluate(()=>[...document.querySelectorAll('.bp-family')].filter(e=>e.offsetHeight).map(e=>e.id));
+ assert.equal(await page.locator('.bp-families [role=tab]').count(),fams.length);assert.deepEqual(await shown(),[fams[0].id]);
+ for(const f of fams){await page.click(`#tab-${f.id}`);assert.deepEqual(await shown(),[f.id]);assert(page.url().endsWith(`belief.html#${f.id}`));}
+ await page.goBack();assert.deepEqual(await shown(),[fams.at(-2).id],'Back returns to the family before');
+ await page.focus(`#tab-${fams.at(-2).id}`);await page.keyboard.press('ArrowRight');assert.deepEqual(await shown(),[fams.at(-1).id]);await page.keyboard.press('ArrowRight');assert.deepEqual(await shown(),[fams[0].id]);
+ for(const g of fams.flatMap(f=>f.groups.map(g=>[f.id,g.id])).filter(g=>g[1])){await page.goto('about:blank');await page.goto(base+'belief.html#'+g[1]);assert.deepEqual(await shown(),[g[0]],`${g[1]} opens its family`);}
+ for(const size of [{width:1366,height:900},{width:390,height:844}]){await page.setViewportSize(size);await page.goto('about:blank');await page.goto(base+'belief.html#dharmic');await page.waitForTimeout(700);
+  const [top,under]=await page.evaluate(()=>[document.querySelector('#tab-dharmic').getBoundingClientRect().top,document.querySelector('header').getBoundingClientRect().bottom]);assert(top>=under&&top<size.height/2,`a family link shows its tab at ${size.width}`);}
+ await page.setViewportSize({width:1366,height:900});await page.goto(base+'belief.html');
+ // Every tradition looks the same, and only a written profile is called one.
+ assert.equal(await page.locator('.bp-traditions>li').count(),fams.flatMap(f=>f.groups.flatMap(g=>g.traditions)).length);
+ assert.equal(await page.locator('.bp-traditions p:has-text("Full profile:")').count(),data.profiles.length);
+ assert.deepEqual(await page.locator('.bp-same th').evaluateAll(l=>l.slice(0,9).map(e=>e.firstChild.textContent)),PARTS);
+ for(const u of fams.flatMap(f=>f.groups.flatMap(g=>g.traditions.flatMap(t=>(t.see||[]).map(s=>s[1]))))){const [file,hash]=u.split('#');const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');assert(!hash||html.includes(`id="${hash}"`),u+' lands');}
  const links=await page.evaluate(()=>[...document.querySelectorAll('main a[href^="events/"],main a[href^="belief/"]')].map(a=>a.getAttribute('href').split('#')[0]));
  for(const href of links)assert(existsSync(new URL('../'+href,import.meta.url)),href+' exists');
  const bar=await page.evaluate(()=>[...document.querySelectorAll('.bp-band li')].map(e=>e.getBoundingClientRect().width));
@@ -32,6 +44,7 @@ try{
  for(const p of data.profiles){
   await page.goto(base+`belief/${p.id}.html`);
   assert.deepEqual(await page.locator('.bp-text>section:not(.bp-sources)>h2').allTextContents(),PARTS);
+  assert.equal(await page.locator('.bp-bar [aria-current=page]').textContent(),p.name,'the tabs show where the reader is');
   const dead=await page.evaluate(()=>[...document.querySelectorAll('.bp-ref,.bp-index a')].filter(a=>!document.querySelector(a.hash)).length);assert.equal(dead,0,'every citation and index link lands');
   // The line of time: true to scale, no two dots touching, and each one shows its own moment.
   const moments=p.chronology.length+p.parts.find(x=>x.id==='dark').chapters.length;
@@ -80,6 +93,6 @@ try{
   await page.evaluate(async()=>{for(let last=-1,same=0;same<4;){await new Promise(r=>setTimeout(r,250));same=scrollY===last?same+1:0;last=scrollY;}}); // the smooth scroll has ended
   const [top,under]=await page.evaluate(()=>[document.querySelector('#the-inquisition-in-goa .bp-when').getBoundingClientRect().top,Math.max(...[...document.querySelectorAll('header,.bp-index')].filter(e=>/sticky|fixed/.test(getComputedStyle(e).position)&&e.getBoundingClientRect().right>380).map(e=>e.getBoundingClientRect()).filter(r=>r.height<200).map(r=>r.bottom))]);
   assert(top>=under&&top<size.height/2,`a chapter link lands on its heading at ${size.width} (${top} under ${under})`);}
- const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+`belief/${data.profiles[0].id}.html`);assert.equal(await plain.locator('.bp-index li:visible').count(),9,'the index works without JavaScript');
+ const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base+'belief.html');assert.equal(await plain.locator('.bp-family:visible').count(),fams.length,'every family can be read without JavaScript');await plain.goto(base+`belief/${data.profiles[0].id}.html`);assert.equal(await plain.locator('.bp-index li:visible').count(),9,'the index works without JavaScript');
  console.log('Belief & Power: all checks pass');
 }finally{await browser.close();}
