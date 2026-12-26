@@ -1,5 +1,7 @@
 {
   "_about": "Theia search aliases: a phrase a reader might type (left) is searched as the words on the right. Lowercase; edit freely.",
+  "_groups": "A people a reader might name (left) and the names of its nations as our records use them. A record that has any of them is found. Leave out names with other meanings, such as Creek, Osage or Apache.",
+  "groups": {"native american": ["cheyenne", "arapaho", "kiowa", "lakota", "dakota", "cherokee", "choctaw", "chickasaw", "seminole", "muscogee", "navajo", "shoshone", "pequot", "wampanoag", "narragansett", "yuki", "pomo", "piegan", "blackfeet", "lenape"], "native americans": ["cheyenne", "arapaho", "kiowa", "lakota", "dakota", "cherokee", "choctaw", "chickasaw", "seminole", "muscogee", "navajo", "shoshone", "pequot", "wampanoag", "narragansett", "yuki", "pomo", "piegan", "blackfeet", "lenape"], "american indian": ["cheyenne", "arapaho", "kiowa", "lakota", "dakota", "cherokee", "choctaw", "chickasaw", "seminole", "muscogee", "navajo", "shoshone", "pequot", "wampanoag", "narragansett", "yuki", "pomo", "piegan", "blackfeet", "lenape"], "american indians": ["cheyenne", "arapaho", "kiowa", "lakota", "dakota", "cherokee", "choctaw", "chickasaw", "seminole", "muscogee", "navajo", "shoshone", "pequot", "wampanoag", "narragansett", "yuki", "pomo", "piegan", "blackfeet", "lenape"]},
   "aliases": {
     "shoah": "holocaust",
     "meds yeghern": "armenian genocide",

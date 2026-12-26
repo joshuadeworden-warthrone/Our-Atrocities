@@ -98,6 +98,10 @@ def build():
         "states": sorted((places.get("states") or {}).keys()),
         "aliases": load("theia-aliases.json", {}).get("aliases", {}),
     }
+    # A country's earlier states, so that "Russia" finds what the Soviet Union did. The Country Histories use the same list.
+    from country_records import STATES
+    index["earlier"] = STATES
+    index["groups"] = load("theia-aliases.json", {}).get("groups", {})
     # Serial murder cases have their own section, not records, so Theia finds them apart (Theia.cases).
     index["cases"] = [pick(c, ["id", "name", "known_as", "years", "place", "country", "kind"]) | {"victims": [v["name"] for v in c["victims"]]} for c in load("serial-killers.json", {}).get("cases", [])]
     # Belief & Power profiles are not records either (Theia.profiles).
