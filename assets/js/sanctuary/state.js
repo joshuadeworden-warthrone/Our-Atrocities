@@ -1,5 +1,6 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
+import { CARDS, whole } from './deck.js';
 const KEY = 'oa-sanctuary', V = 1;
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words.
@@ -49,6 +50,23 @@ function session(p) {
   return { ritual: r, own: p.own === true, at, quiet, left: num(p.left, 0, quiet * 60, quiet * 60), paused: true, bell: p.bell === true, did: (Array.isArray(p.did) ? p.did : []).slice(0, MOST_STEPS).filter(n => Number.isInteger(n) && n >= 0 && n < MOST_STEPS), text: words(p.text, 4000), before: p.before && typeof p.before === 'object' ? altar(p.before) : null };
 }
 
+// Tarot. A spread is a list of places. A reading keeps the cards that were drawn, never a chance to draw them again.
+export const DECKS = ['smith', 'line'], MOST_PLACES = 12, MOST_SPREADS = 20, MOST_READINGS = 100;
+const list = (v, most) => (Array.isArray(v) ? v : []).slice(0, most).filter(x => x && typeof x === 'object');
+const code = v => typeof v === 'string' && CARDS.includes(v.slice(0, 3)) && /^...r?$/.test(v) ? v : null;
+export const spread = s => ({ id: newId(), name: words(s?.name, 60), of: ofOurs(s?.of), places: list(s?.places, MOST_PLACES).map(p => ({ name: words(p.name, 60) })) });
+export function reading(r) {
+  if (!r || typeof r !== 'object') return null; const s = spread(r.spread), used = new Set(), cards = [];
+  for (const c of list(r.cards, s.places.length)) { const v = code(c.c); if (!v || used.has(v.slice(0, 3))) return null; used.add(v.slice(0, 3)); cards.push({ c: v, up: c.up === true, own: words(c.own, 1000) }); }
+  return s.places.length ? { id: newId(), when: day(r.when), spread: s, deck: one(r.deck, DECKS, 'smith'), question: words(r.question, 300), cards, text: words(r.text, 4000) } : null;
+}
+function table(r) {  // The reading on the table: still in the pile, being chosen, or laid out
+  const out = reading(r); if (!out) return null; const n = out.spread.places.length;
+  if (out.cards.length === n) return { ...out, stage: 'laid', kept: r.kept === true };
+  if (!whole(r.order) || out.cards.some(c => !r.order.includes(c.c))) return null;
+  return { ...out, stage: one(r.stage, ['pile', 'pick'], 'pile'), order: [...r.order], kept: false };
+}
+
 // The first altar a visitor sees. It is our own arrangement and follows no tradition.
 export const FIRST = { cloth: 'red', things: [
   { type: 'pillar', x: -.52, z: -.12, on: true }, { type: 'pillar', x: -.36, z: -.21, on: true }, { type: 'taper', x: .4, z: -.2, on: true }, { type: 'taper', x: .58, z: -.13, on: true },
@@ -62,14 +80,16 @@ export function clean(s) {
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a) })),
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
-    session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000) })) };
+    session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000) })),
+    tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300) },
+    spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table) };
 }
 
 export const store = {
   data: null, kept: true,  // kept: false when the browser refuses to save
   load() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} this.data = clean(s); return this.data; },
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
-  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, reflections and settings.', ...this.data }, null, 1); },
+  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections and settings.', ...this.data }, null, 1); },
   import(text) {  // Throws when the file is not ours, and then changes nothing.
     if (text.length > 4e6) throw new Error('too big');
     const s = JSON.parse(text);

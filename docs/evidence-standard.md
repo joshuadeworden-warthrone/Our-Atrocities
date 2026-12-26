@@ -380,4 +380,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **No scores, streaks, counts of candles or reminders to return.** Sound never starts by itself. Leaving is always one press.
 - **Everything works without 3D.** A new control must also work in the Altar list, with a keyboard, and in Spanish (`words.js`).
 - The stone, wood and bark are drawn by `scripts/make_sanctuary_textures.py`; shapes and sounds are made in code. If a place changes, take its picture (`assets/sanctuary/place-*.webp`) again, then run `node scripts/build_og.js --sanctuary`.
+- **Cards** live in `data/sanctuary-tarot.json`. For every card three things stay apart: what is in the picture, a suggestion we wrote (`think`, `ask`), and what Waite's 1911 book said (`waite`, quoted as printed). A suggestion never says what will happen, and hard cards such as Death say plainly that they predict nothing.
+- **Chance is honest.** Only `deck.js` shuffles, with the browser's secure random source, and nothing a visitor writes or does changes the order afterwards. Never weigh, filter or redraw cards, not even to spare someone a hard one.
+- **Card pictures**: Pamela Colman Smith's 1909 designs, copied from Wikimedia Commons (`RWS_Tarot_*`, `Wands*`, `Cups*`, `Swords*`, `Pents*`), where they are marked public domain. Name her. The Gold line deck is drawn by `art.js`.
 - Test: `node scripts/test_sanctuary.mjs`.
