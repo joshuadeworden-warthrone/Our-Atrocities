@@ -6395,6 +6395,942 @@
       "events": [
         "nakba-1948"
       ]
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "johannes-junius",
+      "name": "Johannes Junius",
+      "event": "european-witch-trials",
+      "country": "Germany",
+      "role": "Mayor who told his daughter the truth",
+      "life": "executed August 1628 in Bamberg, Germany, aged 55",
+      "location": {
+        "name": "Bamberg, Germany",
+        "lat": 49.89,
+        "lng": 10.89
+      },
+      "summary": "Johannes Junius was a mayor of Bamberg. Tortured until he confessed to being a witch, he wrote to his daughter in secret to tell her that none of it was true.",
+      "story": [
+        "Johannes Junius was 55 and a mayor of Bamberg when he was questioned as a witch on June 28, 1628. He said that he had done nothing. [s1] At least seven other mayors of the town were executed in the same years. [s2]",
+        "Two days later he was tortured. By his own account his hands were crushed so badly that he could not use them for four weeks. He says that the executioner begged him to invent something, because he would not survive what was coming. On July 5 he confessed. [s1]",
+        "On July 24 he wrote to his daughter Veronica. He told her that he was innocent, that the confession was made up to end the torture, and that she must keep the letter hidden. [s1] [s3] It is one of the few accounts from inside the trials by someone who was about to die in them.",
+        "He was burned that August. [s1] [s4]"
+      ],
+      "quotes": [
+        {
+          "quote": "Many hundred thousand good-nights, dearly beloved daughter Veronica.",
+          "speaker": "Johannes Junius, in the opening of his letter (translated from German)",
+          "date": "1628-07-24",
+          "source_id": "s1"
+        },
+        {
+          "quote": "Good night, for your father Johannes Junius will never see you more.",
+          "speaker": "Johannes Junius, at the end of his letter",
+          "date": "1628-07-24",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1628-06-28",
+          "text": "Questioned; he denies everything.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1628-06-30",
+          "text": "Tortured.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1628-07-05",
+          "text": "Confesses.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1628-07-24",
+          "text": "Writes to Veronica.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1628-08-06",
+          "text": "His confession is read back to him and he confirms it.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "The Witch Hunts at Bamberg (trial record and letter, translated)",
+          "publisher": "Hanover College",
+          "url": "https://history.hanover.edu/courses/excerpts/244bamb.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Hexenprozesse in Bamberg (guide, in German)",
+          "publisher": "City of Bamberg tourism office",
+          "url": "https://bamberg.info/media-download/pdf/broschuere-hexenprozesse-in-bamberg.pdf",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Von der Faszination des Bösen (2012, in German)",
+          "publisher": "University of Bamberg",
+          "url": "https://www.uni-bamberg.de/news/artikel/hexenverfolgung-bamberg/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "1628: Johannes Junius “will never see you more”",
+          "publisher": "ExecutedToday.com",
+          "url": "https://www.executedtoday.com/?p=4575",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Find a scholarly edition of the letter and how it left the prison."
+      ],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "prison"
+      ],
+      "documents": [
+        {
+          "kind": "Print",
+          "title": "The witch prison at Bamberg",
+          "date": "1627",
+          "src": "assets/photos/bamberger-malefizhaus-1627-staatsbiblithek-bambe-5cb1f6.webp",
+          "alt": "Old print of a tall house with a steep roof beside a yard, with floor plans of small cells below",
+          "text": "The prison was built in 1627 to hold people accused of witchcraft. The plan shows the rows of cells.",
+          "credit": "Unknown artist, 1627; Staatsbibliothek Bamberg, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Bamberger_Malefizhaus_1627_Staatsbiblithek_Bamberg.jpg",
+          "license": "Public domain",
+          "license_url": ""
+        }
+      ],
+      "portrait_note": "No portrait of Johannes Junius is known to us."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "lilias-adie",
+      "name": "Lilias Adie",
+      "event": "european-witch-trials",
+      "country": "United Kingdom",
+      "role": "Woman who would not name new names",
+      "life": "died in prison in Torryburn, Scotland, 1704",
+      "location": {
+        "name": "Torryburn, Fife, Scotland",
+        "lat": 56.06,
+        "lng": -3.57
+      },
+      "summary": "Lilias Adie died in prison before she could be tried as a witch. Under pressure to accuse other women, she gave only names that her jailers already had.",
+      "story": [
+        "Lilias Adie was an old and frail woman from Torryburn, a village on the coast of Fife. [s2] In 1704 she was accused of witchcraft, held for weeks and tortured, and she confessed. [s1] [s3]",
+        "Her questioners wanted more names. She said that the other women had been “masked like gentlewomen,” so that she could not tell who they were, and she named only people already known to them. Two of those, Elspeth Williamson and Agnes Currie, were in prison at the time. [s1] [s3] The historian Louise Yeoman sees courage in that. [s1]",
+        "She died in prison before a trial. It is believed that she may have taken her own life. [s1] She was buried on the shore, below the high-tide mark, under a heavy stone that was meant to keep her there. [s2] [s3]",
+        "In the 1800s collectors dug up her bones. Her skull went to a university museum in St Andrews, was photographed, and has since been lost. [s1] In 2019 people from the area held a service at her grave and asked for help in finding her remains. [s2]"
+      ],
+      "quotes": [
+        {
+          "quote": "Lilias died a lonely unmourned death, but she was also a courageous woman.",
+          "speaker": "Louise Yeoman, historian",
+          "date": "2017",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I hope by raising the profile of Lilias we can find her missing remains and give them the dignified rest they deserve.",
+          "speaker": "Julie Ford, Fife councillor",
+          "date": "2019",
+          "source_id": "s4"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1704",
+          "text": "Accused, jailed and tortured. She dies in prison and is buried on the shore.",
+          "source_id": "s3"
+        },
+        {
+          "date": "1852",
+          "text": "Her grave has been robbed; a walking stick said to be made from her coffin is given to Andrew Carnegie.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2019-08-31",
+          "text": "A memorial service is held at her grave.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Forensic artist Dr Christopher Rynn reconstructs face of Scottish ‘witch’ (2017)",
+          "publisher": "University of Dundee",
+          "url": "https://dundee.ac.uk/stories/forensic-artist-dr-christopher-rynn-reconstructs-face-scottish-witch",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Someone Stole the Bones of an 18th-Century ‘Witch.’ Scottish Authorities Want Them Back. (2019)",
+          "publisher": "Live Science",
+          "url": "https://livescience.com/scottish-witch-missing-bones.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Witches Trail Fife: route guide and historic trail",
+          "publisher": "Fife Coast and Countryside Trust",
+          "url": "https://fifecoastandcountrysidetrust.co.uk/?p=8331",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "Report on the search for Lilias Adie’s remains (2019)",
+          "publisher": "CNN",
+          "url": "https://amp.cnn.com/cnn/travel/article/scotland-witch-remains-intl-scli-gbr",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [
+        "Read the Torryburn kirk session record of 1704 itself."
+      ],
+      "additions": [],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "prison"
+      ],
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "The shore near Torryburn",
+          "date": "2015",
+          "src": "assets/photos/forth-estuary-between-shoreside-and-torryburn-ge-52ada1.webp",
+          "alt": "A flat muddy shore at low tide under a pale sky",
+          "text": "She was buried on the shore at Torryburn, which the sea covers at high tide.",
+          "credit": "William Starkey via Geograph and Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Forth_estuary_between_Shoreside_and_Torryburn_-_geograph.org.uk_-_4343272.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ],
+      "portrait_note": "Her face has been reconstructed by computer from photographs of her skull. That is an artist’s estimate, so we link to it and do not show it as a portrait."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "anna-goldi",
+      "name": "Anna Göldi",
+      "event": "european-witch-trials",
+      "country": "Switzerland",
+      "role": "Servant cleared 226 years after her death",
+      "life": "1734 – June 13, 1782, Glarus, Switzerland",
+      "location": {
+        "name": "Glarus, Switzerland",
+        "lat": 47.04,
+        "lng": 9.07
+      },
+      "summary": "Anna Göldi worked as a maid for a powerful doctor. When his daughter fell ill she was tortured and beheaded. In 2008 the parliament of Glarus declared her innocent.",
+      "story": [
+        "Anna Göldi was born poor in 1734 and went to work as a maid in her teens. [s2] She came to serve in the house of Johann Jakob Tschudi, a doctor and magistrate in Glarus. He apparently had a sexual relationship with her, and feared that it would become known. [s1]",
+        "His eight-year-old daughter was said to be spitting out pins. Göldi was dismissed and then accused of bewitching the child. [s1] [s2] Under torture she said that the devil had helped her. [s3]",
+        "On June 13, 1782 she was beheaded with a sword. She was 48. [s2] The court recorded her crime as poisoning, although the girl had not died and the law did not allow death for that. [s1] [s2]",
+        "Walter Hauser, a local lawyer and journalist, worked for years to clear her name. In 2008 the government of Glarus said that the church council that tried her had no legal authority and had decided on her guilt in advance, and parliament cleared her. [s1] [s3] Since 2014 two lamps have burned day and night on the courthouse in her memory. [s3]"
+      ],
+      "quotes": [
+        {
+          "quote": "It will be an eternal light for Anna Göldi.",
+          "speaker": "Walter Hauser, on the lamps at the courthouse",
+          "date": "2014-06",
+          "source_id": "s3"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1734",
+          "text": "Born into a poor family.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1782-06-13",
+          "text": "Beheaded in Glarus.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2008-08-27",
+          "text": "Parliament clears her name.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2014-06",
+          "text": "Two lamps are lit for her on the courthouse.",
+          "source_id": "s3"
+        },
+        {
+          "date": "2017-08-20",
+          "text": "The Anna Göldi Museum opens.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "“Last witch in Europe” cleared (2008)",
+          "publisher": "swissinfo.ch",
+          "url": "https://www.swissinfo.ch/eng/culture/last-witch-in-europe-cleared/662078",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Last Witch Executed in Europe Gets a Museum (2017)",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/last-witch-executed-europe-gets-museum-180964633/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "Last “witch” given “eternal light” memorial (2014)",
+          "publisher": "swissinfo.ch",
+          "url": "https://www.swissinfo.ch/eng/culture/last-witch-given-eternal-light-memorial/38782780",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "prison"
+      ],
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "The clothes of a maid",
+          "date": "2024",
+          "src": "assets/photos/anna-goldi-museum-kleidung-einer-magd-4703af.webp",
+          "alt": "A museum figure in the plain dress and apron of a servant",
+          "text": "The Anna Göldi Museum shows what a maid of her time wore. These are not her own clothes.",
+          "credit": "Rudolf H. Boettcher via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Anna_G%C3%B6ldi_Museum,_Kleidung_einer_Magd.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "portrait_note": "Pictures sold as Anna Göldi were made long after her death."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "rebecca-nurse",
+      "name": "Rebecca Nurse",
+      "event": "salem-witch-trials",
+      "country": "United States",
+      "role": "Grandmother a jury first found not guilty",
+      "life": "executed July 19, 1692, Salem, Massachusetts, aged about 70",
+      "location": {
+        "name": "Salem Village (now Danvers), Massachusetts",
+        "lat": 42.558,
+        "lng": -70.948
+      },
+      "summary": "Rebecca Nurse was a respected church member of about 70. Thirty-nine neighbors signed for her and a jury found her not guilty. The judges sent it back, and she was hanged.",
+      "story": [
+        "Rebecca Nurse was sick, about 70 and a full member of the church, with a high standing in Salem Village. [s2] [s3] She was arrested in March 1692 on the word of people who said that her spirit was attacking them. [s1] [s3]",
+        "She was questioned in the meeting house on March 24, and said that she was innocent. [s1] Her husband asked the neighbors for help. Thirty-nine names stand on a petition for her, which took courage when anyone could be accused next. [s1]",
+        "The jury found her not guilty. The judges objected and sent the jurors out again. One of them, Thomas Fisk, wrote that a remark of hers about another prisoner became a main reason for changing the verdict. She explained that she had only meant that the woman was a fellow prisoner. [s1]",
+        "She was hanged on July 19, 1692. [s1] [s2] In 1706 Ann Putnam Jr., who had accused her as a girl, asked the Salem Village church for forgiveness. [s4]"
+      ],
+      "quotes": [
+        {
+          "quote": "I can say before my Eternal father I am innocent, & God will clear my innocency",
+          "speaker": "Rebecca Nurse, under questioning",
+          "date": "1692-03-24",
+          "source_id": "s1"
+        },
+        {
+          "quote": "I never afflicted no child never in my life.",
+          "speaker": "Rebecca Nurse, under questioning",
+          "date": "1692-03-24",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1692-03-23",
+          "text": "A warrant is issued for her arrest.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1692-03-24",
+          "text": "Questioned and sent to prison.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1692-07-19",
+          "text": "Hanged.",
+          "source_id": "s1"
+        },
+        {
+          "date": "1706",
+          "text": "Ann Putnam Jr. apologizes in church.",
+          "source_id": "s4"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 1,
+          "title": "Rebecca Nurse: court papers, petition and juror’s statement",
+          "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
+          "url": "https://salem.lib.virginia.edu/n94.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Rebecca Nurse in court",
+          "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
+          "url": "https://salem.lib.virginia.edu/people/nursecourt.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Salem Witch Trials According to the Historical Records (2022)",
+          "publisher": "National Endowment for the Humanities",
+          "url": "https://www.neh.gov/article/records-salem-witch-trials",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "The Aftermath",
+          "publisher": "Massachusetts Archives",
+          "url": "https://digitalarchives.sec.state.ma.us/the-aftermath",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "prison"
+      ],
+      "documents": [
+        {
+          "kind": "Photograph",
+          "title": "Her family’s house",
+          "date": "2015",
+          "src": "assets/photos/rebecca-nurse-homestead-1d7d07.webp",
+          "alt": "A dark wooden house with a steep roof in a field",
+          "text": "The Rebecca Nurse Homestead in Danvers, once part of Salem Village.",
+          "credit": "Fletcher via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Rebecca_Nurse_Homestead.jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "Court paper",
+          "title": "Sarah Holton’s statement against her",
+          "date": "June 29, 1692",
+          "src": "assets/photos/deposition-of-sarah-holton-v-rebecca-nurse-2689ce.webp",
+          "alt": "A handwritten page in brown ink",
+          "text": "A neighbor blamed her husband’s illness on Rebecca Nurse, who had been angry about the family’s pigs.",
+          "credit": "Sarah Holton, 1692, via Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Deposition_of_Sarah_Holton_v._Rebecca_Nurse.jpg",
+          "license": "Public domain",
+          "license_url": ""
+        }
+      ],
+      "portrait_note": "No portrait of Rebecca Nurse was made in her lifetime that we know of. Later drawings are imagined."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "tituba",
+      "name": "Tituba",
+      "event": "salem-witch-trials",
+      "country": "United States",
+      "role": "Enslaved woman beaten into a confession",
+      "life": "accused 1692, released 1693; the rest of her life is unknown",
+      "location": {
+        "name": "Salem Village (now Danvers), Massachusetts",
+        "lat": 42.567,
+        "lng": -70.96
+      },
+      "summary": "Tituba was enslaved in the house of the Salem Village minister. She was among the first three people arrested, and later said that he had beaten her into confessing.",
+      "story": [
+        "Tituba was enslaved in the household of the minister Samuel Parris. The court papers call her Indian about 15 times. Later writers made her Black, which the records of her time do not say. Where she was born is not known. [s1] [s2]",
+        "She was one of the first three people arrested, on March 1, 1692. [s3] She said that the devil had come to her and told her to serve him, and she spoke of other witches. Her account spread the fear. [s1] She later said that Parris had beaten her and told her to confess. [s2] [s4]",
+        "She was in jail for more than a year. A grand jury refused to charge her in May 1693, and she was the last of the accused to be freed. [s1] Prisoners had to pay for their own time in jail. Parris would not pay for hers, and someone whose name is lost did. [s1] [s4]",
+        "The colony later paid money to victims’ families. She received nothing, and no later record of her has been found. [s4]"
+      ],
+      "quotes": [
+        {
+          "quote": "The devil came to me and bid me serve him.",
+          "speaker": "Tituba, under questioning. She later said that she was beaten into confessing.",
+          "date": "1692-03",
+          "source_id": "s1"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1692-03-01",
+          "text": "Arrested with Sarah Good and Sarah Osborne.",
+          "source_id": "s3"
+        },
+        {
+          "date": "1693-05-09",
+          "text": "A grand jury declines to charge her.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Unraveling the Many Mysteries of Tituba, by Stacy Schiff (2015)",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/unraveling-mysteries-tituba-salem-witch-trials-180956960/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Tituba",
+          "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
+          "url": "https://salem.lib.virginia.edu/people/tituba.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Salem Witch Trials According to the Historical Records (2022)",
+          "publisher": "National Endowment for the Humanities",
+          "url": "https://www.neh.gov/article/records-salem-witch-trials",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 3,
+          "title": "The Mysterious Enslaved Woman Who Sparked Salem’s Witch Hunt (2018)",
+          "publisher": "History.com",
+          "url": "https://www.history.com/articles/salem-witch-trials-first-accused-woman-slave",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "slavery",
+        "prison"
+      ],
+      "portrait_note": "No picture of Tituba was made in her lifetime. The well-known ones are inventions of the 1800s."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "kepari-leniata",
+      "name": "Kepari Leniata",
+      "event": "witchcraft-accusation-attacks",
+      "country": "Papua New Guinea",
+      "role": "Mother of two killed in front of a crowd",
+      "life": "killed February 6, 2013, Mount Hagen, Papua New Guinea, aged 20",
+      "location": {
+        "name": "Mount Hagen, Papua New Guinea",
+        "lat": -5.86,
+        "lng": 144.23
+      },
+      "summary": "Kepari Leniata was 20 and had two children. Relatives of a boy who had died blamed her and burned her alive. Nine years later no one had been punished.",
+      "story": [
+        "Kepari Leniata was 20 and the mother of two. [s1] A six-year-old boy had died in the hospital at Mount Hagen, and his relatives said that she had killed him by sorcery. [s1]",
+        "On February 6, 2013 they tortured her and burned her alive in front of hundreds of people. Police officers were there, and were outnumbered. [s1] [s2]",
+        "Her body lay unclaimed in the morgue. Ruth Kissam, who was not related to her, saw her name on a notice there. She fought for months for the right to bury her, and did. She also adopted Kepari’s daughter. [s3]",
+        "That May, parliament ended a law that had allowed a lighter sentence for attackers who said that their victim was a sorcerer. [s2] In January 2022 the people who killed her had still not been brought to justice. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "So we stopped this from happening to the next generation.",
+          "speaker": "Ruth Kissam, on raising Kepari Leniata’s daughter",
+          "date": "2023",
+          "source_id": "s3"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2013-02-06",
+          "text": "Killed in Mount Hagen.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2013-05",
+          "text": "Parliament repeals the Sorcery Act.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2022-01",
+          "text": "Nine years on, her killers are still free.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Still no justice for PNG sorcery burning victim Kepari Leniata after nine years (January 14, 2022)",
+          "publisher": "Asia Pacific Report",
+          "url": "https://asiapacificreport.nz/2022/01/14/still-no-justice-for-png-sorcery-burning-victim-kepari-leniata-after-nine-years/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "No justice for woman burned alive in “sorcery” attack (2014)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2014/02/png-no-justice-woman-burned-alive-sorcery-attack-2/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "When Ruth Kissam buried the body of a woman accused of sorcery in PNG, it changed her life",
+          "publisher": "ABC Pacific",
+          "url": "https://www.abc.net.au/pacific/stopping-sorcery-related-violence-in-png/102555722",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [
+        "Check for any arrest or trial since 2022."
+      ],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch"
+      ],
+      "portrait_note": "Photographs of her death were published around the world. We do not show or link to them."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "akua-denteh",
+      "name": "Akua Denteh",
+      "event": "witchcraft-accusation-attacks",
+      "country": "Ghana",
+      "role": "Grandmother killed at 90",
+      "life": "killed July 23, 2020, Kafaba, Ghana, aged 90",
+      "location": {
+        "name": "Kafaba, Savannah Region, Ghana",
+        "lat": 8.55,
+        "lng": -0.75
+      },
+      "summary": "Akua Denteh was 90 and had 21 grandchildren. She was beaten to death in public after a self-described healer blamed her for a lack of rain.",
+      "story": [
+        "Akua Denteh was 90 and lived in northern Ghana. She had 21 grandchildren. [s3]",
+        "On July 23, 2020 two women beat her in public in Kafaba. A sorcerer had claimed that her witchcraft was keeping the rain away. She died of her injuries. [s1] The attack was filmed, and the video shocked the country. [s2]",
+        "In 2023 the High Court in Tamale sentenced the two women to 12 years in prison, after they admitted manslaughter. Five other people were let go on the advice of the state’s lawyers. [s1]",
+        "That same month parliament passed a law against accusing people of witchcraft. The president did not sign it. [s2] A year after her death her son Dominic Mahama had asked that she be the last. [s4]"
+      ],
+      "quotes": [
+        {
+          "quote": "this barbaric issue should be a thing of the past, our mother should be the last",
+          "speaker": "Dominic Mahama, her son",
+          "date": "2021-07-23",
+          "source_id": "s4"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2020-07-23",
+          "text": "Killed in Kafaba.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2023-07",
+          "text": "Two women are sentenced to 12 years.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2023-07",
+          "text": "Parliament passes a law against witchcraft accusations. It is never signed.",
+          "source_id": "s2"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "Two jailed for lynching 90-year-old woman (July 5, 2023)",
+          "publisher": "Graphic Online",
+          "url": "https://www.graphic.com.gh/news/general-news/ghana-news-two-jailed-for-lynching-90-year-old-woman.html",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "Ghana: Still no law criminalizing witchcraft accusations six years after Akua Denteh’s fatal lynching (July 2026)",
+          "publisher": "Amnesty International",
+          "url": "https://www.amnesty.org/en/latest/news/2026/07/ghana-witchcraft-akua/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 3,
+          "title": "My mother is not a witch, she has 21 grandchildren (2020)",
+          "publisher": "Daily View Ghana",
+          "url": "https://dailyviewgh.com/my-mother-is-not-a-witch-she-has-21-grandchildren-son-of-90yrs-lynched-old-woman-speaks/",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 2,
+          "title": "My mother should be last to die out of witchcraft accusation (July 23, 2021)",
+          "publisher": "3news",
+          "url": "https://3news.com/my-mother-should-be-last-to-die-out-of-witchcraft-accusation-son-of-late-akua-denteh",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "Her son Dominic Mahama asked that his mother be the last person to die this way.",
+      "review_notes": [],
+      "additions": [
+        "Update if Ghana’s bill becomes law."
+      ],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch"
+      ],
+      "portrait_note": "We do not show or link to the video of her death."
+    },
+    {
+      "status": "review",
+      "last_checked": "2026-12-26",
+      "changelog": [
+        {
+          "date": "2026-12-26",
+          "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        }
+      ],
+      "id": "chhutni-mahato",
+      "name": "Chhutni Mahato",
+      "event": "witchcraft-accusation-attacks",
+      "country": "India",
+      "role": "Survivor who defends accused women",
+      "life": "lives in Jharkhand, India",
+      "location": {
+        "name": "Seraikela Kharsawan district, Jharkhand, India",
+        "lat": 22.7,
+        "lng": 85.93
+      },
+      "summary": "Chhutni Mahato was called a witch in 1995, fined by her village and abused. She escaped with her children, and has since helped scores of women who were accused.",
+      "story": [
+        "Chhutni Mahato was married at 14. [s1] In August 1995 a girl in the family fell ill, and a village meeting declared Mahato a witch and fined her 500 rupees. [s2] [s3] By her account she was then abused and humiliated for days. [s1] She believes that relatives wanted her family’s land. [s1]",
+        "Some villagers helped her to get away at night with her children. [s1] Her husband left her. [s1] [s3]",
+        "She did not hide. From 1996 she worked with a legal aid group in Jharkhand, performed in street plays about witch-hunting, and helped other accused women to find shelter and go to the police. [s1] Reports say that she has helped from more than 100 to more than 150 women. [s2] [s3]",
+        "In 2021 India gave her the Padma Shri, one of its highest civilian honors. [s1] [s2] She says that the law against witch-hunting, passed in 2001, has not worked as well as it should. [s1]"
+      ],
+      "quotes": [
+        {
+          "quote": "I had decided that we would rather die than tolerate humiliation any more.",
+          "speaker": "Chhutni Mahato, to Outlook",
+          "date": "2023-02",
+          "source_id": "s1"
+        },
+        {
+          "quote": "If we are witches, then let the government put up a notice in front of our house labelling us so, until then we will fight.",
+          "speaker": "Chhutni Mahato, to The Quint",
+          "date": "",
+          "source_id": "s2"
+        }
+      ],
+      "timeline": [
+        {
+          "date": "1995-08",
+          "text": "Declared a witch by a village meeting. She escapes.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1996",
+          "text": "Begins work with the Free Legal Aid Committee.",
+          "source_id": "s1"
+        },
+        {
+          "date": "2021",
+          "text": "Receives the Padma Shri.",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "tier": 2,
+          "title": "When A ‘Witch’ Fights Back (2023)",
+          "publisher": "Outlook India",
+          "url": "https://www.outlookindia.com/national/when-a-witch-fights-back-magazine-265326",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "‘Will Fight Till The End’: Once Branded a ‘Witch’, Jharkhand Woman Now Saves Lives",
+          "publisher": "The Quint",
+          "url": "https://www.thequint.com/videos/witch-hunt-survivor-turned-saviour-rural-jharkhand",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s3",
+          "tier": 2,
+          "title": "The Scars Of Witch Hunting Exist In Jharkhand But There Are Pockets Showing Women Out Of Fear (2025)",
+          "publisher": "ETV Bharat",
+          "url": "https://www.etvbharat.com/en/!bharat/the-scars-of-witch-hunting-exist-in-jharkhand-but-there-are-pockets-showing-women-out-of-fear-enn25062604680",
+          "archived_url": "",
+          "checked": "2026-12-26",
+          "link_status": "opened and read; claims checked 2026-12-26"
+        }
+      ],
+      "content_warning": true,
+      "evidence_strength": "established",
+      "family_wishes": "",
+      "review_notes": [],
+      "additions": [],
+      "verified_on": "2026-12-26",
+      "themes": [
+        "witch",
+        "protest"
+      ]
     }
   ]
 }

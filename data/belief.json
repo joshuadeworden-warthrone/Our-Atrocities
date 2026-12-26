@@ -4659,7 +4659,13 @@
        ],
        "role": "both",
        "why": "Fear of the devil met local quarrels, and the courts of church and state acted on both.",
-       "year": 1650
+       "year": 1650,
+       "records": [
+        "european-witch-trials"
+       ],
+       "people": [
+        "lilias-adie"
+       ]
       },
       {
        "when": "1616 to 1631",
@@ -4681,7 +4687,13 @@
         "license_url": "",
         "link": "https://commons.wikimedia.org/wiki/File:Cautio_criminalis_1631.jpg",
         "focus": "50% 50%"
-       }
+       },
+       "records": [
+        "european-witch-trials"
+       ],
+       "people": [
+        "johannes-junius"
+       ]
       },
       {
        "when": "1692 to 1693",
@@ -4694,7 +4706,11 @@
        "records": [
         "salem-witch-trials"
        ],
-       "year": 1692
+       "year": 1692,
+       "people": [
+        "rebecca-nurse",
+        "tituba"
+       ]
       },
       {
        "when": "1980s and 1990s",
@@ -4727,7 +4743,13 @@
        "role": "motive",
        "why": "The killers acted on a belief about the cause of a death.",
        "against": "More than 100 local human rights defenders around Mount Hagen rescue people who are accused, and a theater group tours with the message “women, not witches.” [s11]",
-       "year": 2013
+       "year": 2013,
+       "records": [
+        "witchcraft-accusation-attacks"
+       ],
+       "people": [
+        "kepari-leniata"
+       ]
       },
       {
        "when": "Today",
@@ -4749,7 +4771,13 @@
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
         "link": "https://commons.wikimedia.org/wiki/File:Gambaga_Witch_Camp.jpg",
         "focus": "50% 50%"
-       }
+       },
+       "records": [
+        "witchcraft-accusation-attacks"
+       ],
+       "people": [
+        "akua-denteh"
+       ]
       },
       {
        "when": "Today",
@@ -4769,7 +4797,13 @@
        ],
        "role": "motive",
        "why": "This is the motive that the police recorded.",
-       "year": 2002
+       "year": 2002,
+       "records": [
+        "witchcraft-accusation-attacks"
+       ],
+       "people": [
+        "chhutni-mahato"
+       ]
       }
      ]
     },
