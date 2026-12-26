@@ -91,8 +91,9 @@ const range = (label, value, input) => el('label', { class: 's-range' }, label, 
 /* ---------- Panels ---------- */
 const PANELS = {
   place: ['Place', () => [
+    // First, so that it is in reach without passing every place. The box keeps one height, so the places below do not jump.
+    !S.flat && el('div', { class: 's-weather' }, OPEN.includes(S.place) ? choice(t('Weather'), 'weather', WEATHER.map(w => [w, t(w[0].toUpperCase() + w.slice(1))]), S.weather, v => { S.weather = v; save(); room?.setWeather(v); }) : el('p', { class: 's-hint' }, t('This place is indoors, so it has no weather.'))),
     el('div', { class: 's-places', role: 'radiogroup', 'aria-label': t('Place') }, PLACES.map(p => el('label', {}, el('input', { type: 'radio', name: 'place', value: p, checked: S.place === p, onchange: () => { S.place = p; save(); go(p); draw(); } }), el('img', { src: `assets/sanctuary/place-${p}.webp`, alt: '', loading: 'lazy' }), el('span', {}, el('b', {}, say(DATA.places[p][0], DATA.places[p][1])), el('i', { class: 's-made' }, DATA.places[p][4] ? say(...DATA.kinds.rebuilt) : t('Imagined')), say(DATA.places[p][2], DATA.places[p][3]))))),
-    OPEN.includes(S.place) ? !S.flat && choice(t('Weather'), 'weather', WEATHER.map(w => [w, t(w[0].toUpperCase() + w.slice(1))]), S.weather, v => { S.weather = v; save(); room?.setWeather(v); }) : el('p', { class: 's-hint' }, t('This place is indoors, so it has no weather.')),
     DATA.places[S.place][4] && el('div', { class: 's-row' }, btn(t('About this place'), () => learn(DATA.places[S.place][4]), { class: 's-link' })),
     el('p', { class: 's-hint' }, t('An imagined place copies no real building or site. A reconstruction follows the measurements of a real one, and says what we had to guess.'))]],
   practice: ['Practice', () => ritual.panel()],
