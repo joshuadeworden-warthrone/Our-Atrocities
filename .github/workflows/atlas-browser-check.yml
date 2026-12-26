@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -76,11 +76,6 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-belief.log 2>&1 &
           sleep 1
           node scripts/test_belief.mjs
-      - name: Exercise the Sanctuary
-        run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
-          sleep 1
-          node scripts/test_sanctuary.mjs
       - name: Exercise the Research Sources page
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sources.log 2>&1 &
@@ -144,3 +139,21 @@ jobs:
           name: claim-evidence-screens
           path: claim-evidence-screens
           if-no-files-found: ignore
+  # The Sanctuary draws 3D rooms without a graphics card, which is slow, so it runs beside the other tests.
+  sanctuary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the Sanctuary
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
+          sleep 1
+          node scripts/test_sanctuary.mjs

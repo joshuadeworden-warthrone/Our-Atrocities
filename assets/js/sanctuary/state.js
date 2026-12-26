@@ -3,12 +3,16 @@
 const KEY = 'oa-sanctuary', V = 1;
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words.
-  pillar: { r: .055, does: 'light' }, taper: { r: .055, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill' },
+  pillar: { r: .055, does: 'light' }, taper: { r: .055, does: 'light' }, lamp: { r: .065, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill' },
   bell: { r: .065, does: 'ring' }, book: { r: .15, does: 'open' }, flowers: { r: .1, colors: ['white', 'gold', 'red'] },
-  crystal: { r: .075 }, stone: { r: .06 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 }
+  crystal: { r: .075 }, stone: { r: .06 }, beads: { r: .085 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 }
 };
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
 export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'high'];
+
+// A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
+export const PARTS = ['prepare', 'open', 'words', 'act', 'quiet', 'close'], QUIET = [0, 1, 3, 5, 10, 20], MOST_RITUALS = 40, MOST_STEPS = 20, MOST_NOTES = 200;
+export const DOES = ['light:pillar', 'light:taper', 'light:lamp', 'light:incense', 'out', 'fill', 'ring', 'open', 'place:flowers', 'place:stone', 'place:crystal', 'place:beads', 'write', 'name'];
 
 const one = (v, list, other) => list.includes(v) ? v : other;
 const num = (v, lo, hi, other) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : other;
@@ -22,10 +26,28 @@ function thing(o) {
   const out = { id: newId(), type: o.type, x: num(o.x, -x, x, 0), z: num(o.z, -z, z, 0), turn: num(o.turn, -360, 360, 0), on: o.on === true };
   if (t.colors) out.color = one(o.color, t.colors, t.colors[0]);
   if (t.text) out.text = words(o.text, t.text);
+  if (o.made === true) out.made = true;  // Set out by the practice under way
   return out;
 }
 const things = list => (Array.isArray(list) ? list : []).slice(0, MOST).map(thing).filter(Boolean);
 const altar = a => ({ cloth: one(a?.cloth, CLOTHS, 'red'), things: things(a?.things) });
+
+const day = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
+const ofOurs = v => typeof v === 'string' && /^[a-z]{1,20}$/.test(v) ? v : '';  // The id of a practice or tradition in data/sanctuary-practices.json
+function step(s) {
+  const out = { part: one(s.part, PARTS, 'act'), title: words(s.title, 80), text: words(s.text, 1200) };
+  if (DOES.includes(s.do)) out.do = s.do; if (out.part === 'quiet') out.minutes = 1; if (s.optional === true) out.optional = true;
+  if (s.quote) { out.quote = words(s.quote, 400); out.by = words(s.by, 120); } return out;
+}
+export function ritual(r) {  // of: the practice of ours it started from. An own practice always counts as the visitor's, whatever a file says.
+  r = r && typeof r === 'object' ? r : {};
+  return { id: newId(), title: words(r.title, 80), intention: words(r.intention, 300), for: ofOurs(r.for), of: ofOurs(r.of), steps: (Array.isArray(r.steps) ? r.steps : []).slice(0, MOST_STEPS).filter(s => s && typeof s === 'object').map(step) };
+}
+function session(p) {
+  if (!p || typeof p !== 'object') return null; const r = ritual(p.ritual); if (!r.steps.length) return null;
+  const quiet = one(p.quiet, QUIET, 1), at = Math.round(num(p.at, 0, r.steps.length, 0));
+  return { ritual: r, own: p.own === true, at, quiet, left: num(p.left, 0, quiet * 60, quiet * 60), paused: true, bell: p.bell === true, did: (Array.isArray(p.did) ? p.did : []).slice(0, MOST_STEPS).filter(n => Number.isInteger(n) && n >= 0 && n < MOST_STEPS), text: words(p.text, 4000), before: p.before && typeof p.before === 'object' ? altar(p.before) : null };
+}
 
 // The first altar a visitor sees. It is our own arrangement and follows no tradition.
 export const FIRST = { cloth: 'red', things: [
@@ -38,16 +60,18 @@ export function clean(s) {
   return { v: V, place: one(s.place, PLACES, 'chamber'), ...altar(s.things ? s : FIRST),
     light: num(s.light, 0, 1, .5), sound: one(s.sound, SOUNDS, 'none'), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
-    saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: /^\d{4}-\d\d-\d\d$/.test(a.when) ? a.when : '', place: one(a.place, PLACES, 'chamber'), ...altar(a) })) };
+    saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a) })),
+    rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
+    session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000) })) };
 }
 
 export const store = {
   data: null, kept: true,  // kept: false when the browser refuses to save
   load() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} this.data = clean(s); return this.data; },
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
-  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar and settings.', ...this.data }, null, 1); },
+  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, reflections and settings.', ...this.data }, null, 1); },
   import(text) {  // Throws when the file is not ours, and then changes nothing.
-    if (text.length > 1e6) throw new Error('too big');
+    if (text.length > 4e6) throw new Error('too big');
     const s = JSON.parse(text);
     if (!s || s.v !== V || !Array.isArray(s.things)) throw new Error('not ours');
     return this.data = clean(s);
@@ -67,11 +91,11 @@ export function settle(list, o) {
   }
   return !hit();
 }
-export function freeSpot(list, type) {  // The free place nearest the front and middle, or null when the altar is full.
+export function freeSpot(list, type, near = { x: 0, z: .15 }) {  // The free place nearest the front and middle, or nearest the one asked for. Null when the altar is full.
   const r = TYPES[type].r; let best = null;
   for (let x = -TABLE.w / 2 + r; x <= TABLE.w / 2 - r + .001; x += .04) for (let z = -TABLE.d / 2 + r; z <= TABLE.d / 2 - r + .001; z += .04) {
     if (list.some(b => Math.hypot(b.x - x, b.z - z) < r + TYPES[b.type].r + .01)) continue;
-    const far = Math.abs(x) + Math.abs(z - .15);
+    const far = Math.abs(x - near.x) + Math.abs(z - near.z);
     if (!best || far < best.far) best = { x, z, far };
   }
   return best && { x: best.x, z: best.z };

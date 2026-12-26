@@ -1,0 +1,1084 @@
+{
+ "_note": "Written by hand. Guided practices and tradition profiles for sanctuary.html, checked and added by scripts/build_sanctuary.py. Every [n] points to a source of the same tradition. Rules: docs/evidence-standard.md, section 19.",
+ "intentions": [
+  [
+   "remembrance",
+   "Remembrance",
+   "Recuerdo",
+   "Who or what do you want to keep?",
+   "place:flowers"
+  ],
+  [
+   "gratitude",
+   "Gratitude",
+   "Gratitud",
+   "What are you thankful for?",
+   "fill"
+  ],
+  [
+   "devotion",
+   "Devotion",
+   "Devoción",
+   "To whom, or to what, do you give yourself?",
+   "light:incense"
+  ],
+  [
+   "growth",
+   "Personal growth",
+   "Crecimiento personal",
+   "What do you want to practice?",
+   "open"
+  ],
+  [
+   "confidence",
+   "Confidence",
+   "Confianza",
+   "What have you already come through?",
+   "light:taper"
+  ],
+  [
+   "closure",
+   "Emotional closure",
+   "Cierre emocional",
+   "What is over?",
+   "place:stone"
+  ],
+  [
+   "creativity",
+   "Creativity",
+   "Creatividad",
+   "What do you want to make?",
+   "open"
+  ],
+  [
+   "compassion",
+   "Compassion",
+   "Compasión",
+   "Who needs kindness, you included?",
+   "light:lamp"
+  ],
+  [
+   "boundaries",
+   "Setting boundaries",
+   "Poner límites",
+   "What will you say no to?",
+   "place:stone"
+  ]
+ ],
+ "traditions": [
+  {
+   "id": "buddhism",
+   "name": "Buddhism",
+   "es": "Budismo",
+   "text": {
+    "background": "The Buddha’s first teaching names suffering, traces it to craving, says there is a way out, and lays out that way as eight parts of a life well lived.[1]",
+    "practice": "The path includes mindfulness of breathing, of walking and of the body.[1] Many Buddhists also practice metta, which means loving-kindness: wishing well to yourself and then, step by step, to everyone alive.[2]",
+    "texts": "The Karaniya Metta Sutta is a short discourse on that boundless goodwill. It is also recited as a protective chant.[2][3]",
+    "days": "Theravada Buddhists mark the Buddha’s birth, enlightenment and passing together at Vesak, usually in May. A Japanese American community keeps the birthday on April 8.[4]",
+    "altar": "We set out a lamp, incense and flowers, and no image of the Buddha. If you keep one at home, that is the better place for it.",
+    "care": "Buddhist traditions differ a great deal, and some teachings are given only by a teacher to a student. We leave those out."
+   },
+   "links": [
+    [
+     "belief.html",
+     "Belief & Power"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "The Dharma: the teachings of the Buddha",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/religions/buddhism/introduction-to-buddhism/the-dharma-the-teachings-of-the-buddha"
+    ],
+    [
+     "Metta: the philosophy and practice of universal love, by Acharya Buddharakkhita",
+     "Buddhist Publication Society, on Access to Insight",
+     "https://accesstoinsight.org/lib/authors/buddharakkhita/wheel365.html"
+    ],
+    [
+     "Karaniya Metta Sutta (Sn 1.8), translated by Thanissaro Bhikkhu",
+     "Access to Insight",
+     "https://accesstoinsight.org/tipitaka/kn/snp/snp.1.08.than.html"
+    ],
+    [
+     "Buddha’s Birthday",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/buddha%E2%80%99s-birthday-0"
+    ]
+   ]
+  },
+  {
+   "id": "christianity",
+   "name": "Christianity",
+   "es": "Cristianismo",
+   "text": {
+    "background": "Christians follow Jesus of Nazareth. Our own page tells the longer history, including the harm done in his name and the people who stood against it.",
+    "practice": "The central rite is the Eucharist, a shared meal of bread and wine in thanks to God.[1] Many Christians also pray alone. The Examen, a look back over the day, comes from Ignatius Loyola’s Spiritual Exercises. Jesuits are asked to pray it twice a day, and many other Christians use it too.[2][3]",
+    "texts": "The Bible. The Examen as Jesuits teach it can end with the Our Father.[3]",
+    "days": "Lent is forty days of preparation, not counting Sundays, and leads to Easter, the greatest festival of the Christian year. At the Easter vigil a single flame is carried into a dark church.[4]",
+    "altar": "We set out one candle and a book. A church altar is something else: it is where the Eucharist is celebrated, and we do not copy that rite.",
+    "care": "Churches differ on candles, set prayers and much more. This is one Catholic practice, not Christianity as a whole."
+   },
+   "links": [
+    [
+     "belief/christianity.html",
+     "Christianity on this site"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Eucharist",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/eucharist"
+    ],
+    [
+     "The Daily Examen",
+     "IgnatianSpirituality.com, Loyola Press",
+     "https://ignatianspirituality.com/ignatian-prayer/the-examen/"
+    ],
+    [
+     "The Daily Examen",
+     "Jesuits USA East Province",
+     "https://www.jesuitseast.org/spirituality/the-daily-examen/"
+    ],
+    [
+     "Ash Wednesday to Easter Sunday",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/ash-wednesday-to-easter-sunday"
+    ]
+   ]
+  },
+  {
+   "id": "hinduism",
+   "name": "Hinduism",
+   "es": "Hinduismo",
+   "text": {
+    "background": "Puja is the act of showing reverence to a god or another aspect of the divine. The image in a shrine is not the deity itself. It is believed to be filled with the deity’s energy.[1]",
+    "practice": "Puja at home needs no priest and is usually done every day.[2] Water, flowers, fruit, food and a lighted lamp are offered, and the family then shares the food as a blessing.[3] The lamp offering is called arati.[4]",
+    "texts": "Families may read scripture or sing devotional songs before the altar.[5]",
+    "days": "Festivals come to the home altar too. At Navaratri some families fill it with small images and colored lights. On Sarasvati Puja, school books are stacked there to be blessed.[5]",
+    "altar": "We set out a lamp, water, flowers and incense. There is no image of a deity, because choosing one belongs to the worshiper. A real shrine can be a whole room or a small niche. Its size does not matter.[2]",
+    "care": "Some rites come with initiation. In the sacred thread ceremony a guru teaches the student a prayer to say every day of their life.[6] We tell you about it and do not act it out."
+   },
+   "links": [
+    [
+     "belief.html",
+     "Belief & Power"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Puja: background",
+     "National Museum of Asian Art, Smithsonian",
+     "https://archive.asia.si.edu/pujaonline/puja/background.html"
+    ],
+    [
+     "Puja in homes",
+     "National Museum of Asian Art, Smithsonian",
+     "https://archive.asia.si.edu/pujaonline/puja/homes.html"
+    ],
+    [
+     "How is puja performed?",
+     "National Museum of Asian Art, Smithsonian",
+     "https://archive.asia.si.edu/pujaonline/puja/how.html"
+    ],
+    [
+     "Lamp offerings: Hindu worship",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/lamp-offerings-hindu-worship"
+    ],
+    [
+     "Home altar",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/home-altar"
+    ],
+    [
+     "Upanayana: the sacred thread",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/religions/hinduism/the-hindu-experience/upanayana-the-sacred-thread"
+    ]
+   ]
+  },
+  {
+   "id": "humanism",
+   "name": "Humanism and philosophy",
+   "es": "Humanismo y filosofía",
+   "text": {
+    "background": "Humanists explain the world without the supernatural and start from the equal worth of every person. They have no creed and no holy book.[1]",
+    "practice": "Humanism has no required practice, though some humanists meet to talk about their values and mark occasions together.[1] Philosophers have had daily exercises for a very long time. The Roman writer Seneca went over his whole day each night, once the lamp was out.[2]",
+    "texts": "The Humanist Manifestos set down what humanists broadly agree on, and they can be revised.[1] Seneca describes his evening habit in his book on anger.[2]",
+    "days": "None are set. Any day will do.",
+    "altar": "We set out one lamp, because Seneca mentions his. You can take everything away and sit at an empty table.",
+    "care": "Seneca was a Stoic, and he wrote about God. He was not a modern humanist. We put the two together because his exercise asks nothing about belief."
+   },
+   "links": [
+    [
+     "belief.html#area-secular",
+     "Philosophical and secular worldviews"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Humanism as a belief system",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/humanism-as-a-belief-system"
+    ],
+    [
+     "Of Anger, Book III, by Seneca, translated by Aubrey Stewart",
+     "Wikisource",
+     "https://en.wikisource.org/wiki/Of_Anger/Book_III"
+    ]
+   ]
+  },
+  {
+   "id": "islam",
+   "name": "Islam",
+   "es": "Islam",
+   "text": {
+    "background": "Muslims worship one God. Our own page tells the longer history, with its worst chapters and its gifts.",
+    "practice": "Adult Muslims pray five times a day, facing Mecca, after washing.[1] That prayer, salat, is done with the whole body, and we do not act it out on a screen. After it, many Muslims say short phrases in remembrance of God. This is called dhikr.[2][3]",
+    "texts": "The Qur’an, and the hadith, which report what the Prophet Muhammad said and did. The phrases in our guided practice come from a hadith in Sahih Muslim.[3]",
+    "days": "Muslims fast from dawn to sunset through Ramadan, the ninth month of a lunar calendar. Eid al-Fitr, the festival of breaking the fast, follows it.[4]",
+    "altar": "Muslim prayer uses no altar and no candles, so we clear the table and leave only a string of beads. You can clear those too.",
+    "care": "These are words of worship. If you are not Muslim you are welcome to read them and learn what they mean."
+   },
+   "links": [
+    [
+     "belief/islam.html",
+     "Islam on this site"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Salat: daily prayers",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/salat-daily-prayers"
+    ],
+    [
+     "Prayer beads",
+     "The Islamic World, British Museum",
+     "https://islamicworld.britishmuseum.org/collection/RRM53236"
+    ],
+    [
+     "Sahih Muslim 597a",
+     "Sunnah.com",
+     "https://sunnah.com/muslim:597a"
+    ],
+    [
+     "Ramadan and Eid al-Fitr",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/religions/islam/the-muslim-experience/ramadan-and-eid-al-fitr"
+    ]
+   ]
+  },
+  {
+   "id": "judaism",
+   "name": "Judaism",
+   "es": "Judaísmo",
+   "text": {
+    "background": "Judaism is the faith and the way of life of the Jewish people. Our own page tells the longer history.",
+    "practice": "Much of Jewish practice happens at home. Shabbat begins there at sunset on Friday, with candles and with blessings over wine and bread.[1] On the anniversary of a death, the yahrzeit, Jews light a candle that burns for about a day.[2]",
+    "texts": "The Torah and the rest of the Hebrew Bible. A verse from Proverbs is often linked to the memorial candle.[3]",
+    "days": "Memorial candles are also lit during the first week of mourning, before Yom Kippur, and at Sukkot, Passover and Shavuot.[3]",
+    "altar": "We set out one candle and a name. A Jewish home has no altar for this. Any safe shelf will do.",
+    "care": "The Mourner’s Kaddish is said in community,[2] so we do not stage it here. Orthodox Jews do not use electricity on Shabbat,[1] so this page is not for that day."
+   },
+   "links": [
+    [
+     "belief/judaism.html",
+     "Judaism on this site"
+    ],
+    [
+     "remembrance.html",
+     "Remembrance Wall"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Keeping Shabbat",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/keeping-shabbat"
+    ],
+    [
+     "Yahrzeit: remembering on the anniversary of a death",
+     "My Jewish Learning",
+     "https://www.myjewishlearning.com/article/yahrzeit-remembering-on-the-anniversary-of-a-death/"
+    ],
+    [
+     "How to light a yahrzeit candle",
+     "The Forward",
+     "https://forward.com/life/437907/how-to-light-a-yahrzeit-candle/?amp=1"
+    ]
+   ]
+  },
+  {
+   "id": "paganism",
+   "name": "Modern Paganism",
+   "es": "Paganismo moderno",
+   "text": {
+    "background": "Modern Paganism is a family of recent movements that look to older religions. In the 1950s Gerald Gardner published what he said was his initiation into an old line of witches, and called the religion Wicca. Scholars today think parts of that account were made up.[1]",
+    "practice": "Many Pagans begin by building an altar at home. By one estimate, about four in five American Pagans mostly practice alone. Some also practice what they call magick, which starts from a clear intention.[2]",
+    "texts": "No single scripture has authority over all Pagans. Heathens look to the Icelandic sagas and Eddas. Witches may keep a Book of Shadows, a growing collection of rites.[1]",
+    "days": "The Wheel of the Year has eight festivals: the solstices, the equinoxes and the four points between them. The set comes from Wicca. Samhain, on the eve of November 1, is a time to remember the dead.[3]",
+    "altar": "We set out candles, a stone, flowers and a name. Use your own photographs and keepsakes at home if you have them.",
+    "care": "Covens are private, and some teach only the people they initiate.[4] We do not show those rites."
+   },
+   "links": [
+    [
+     "belief/paganism.html",
+     "Paganism, then and now"
+    ],
+    [
+     "belief/witchcraft.html",
+     "Witchcraft and esotericism"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Traditions, texts, and values",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/traditions-texts-and-values"
+    ],
+    [
+     "What do Pagans do?",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/what-do-pagans-do"
+    ],
+    [
+     "Cycles of celebration",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/cycles-of-celebration"
+    ],
+    [
+     "Paganism glossary",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/paganism-glossary-terms"
+    ],
+    [
+     "Celebrating Samhain, by Selena Fox",
+     "Circle Sanctuary",
+     "https://circlesanctuary.org/teachings/Celebrating-Samhain"
+    ]
+   ]
+  }
+ ],
+ "rituals": [
+  {
+   "id": "metta",
+   "for": "buddhism",
+   "kind": "contemporary",
+   "title": "Loving-kindness",
+   "es": "Bondad amorosa",
+   "intention": "To wish others well, starting with yourself.",
+   "about": [
+    "The order of people here, and the wish itself, follow a guide by the Buddhist monk Acharya Buddharakkhita.[2]"
+   ],
+   "here": "We shortened it. The lamp and incense are our addition, and the practice does not need them.",
+   "safety": "Leave out anyone who is painful to think of. Wishing someone well does not mean you must forgive them or go near them.",
+   "cloth": "ivory",
+   "set": [
+    {
+     "type": "lamp",
+     "x": 0,
+     "z": -0.1
+    },
+    {
+     "type": "incense",
+     "x": 0.36,
+     "z": -0.05
+    },
+    {
+     "type": "flowers",
+     "x": -0.4,
+     "z": -0.14,
+     "color": "gold"
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Settle",
+     "text": "Sit comfortably somewhere quiet. Close your eyes if you like."
+    },
+    {
+     "part": "open",
+     "title": "Light the lamp",
+     "text": "A small light to begin by.",
+     "do": "light:lamp",
+     "optional": true
+    },
+    {
+     "part": "words",
+     "title": "Begin with yourself",
+     "text": "Say this slowly, and try to mean it.",
+     "quote": "May I be free from hostility, free from affliction, free from distress; may I live happily.",
+     "by": "After Acharya Buddharakkhita"
+    },
+    {
+     "part": "quiet",
+     "title": "Someone you respect, then someone you love",
+     "text": "Picture a teacher or an elder who is living, and wish them the same. Then someone close to you.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Someone you hardly know",
+     "text": "A neighbor, or a person who served you today. Give them the same wish.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Someone you find hard",
+     "text": "Only if you feel ready. The guide adds one plain sentence for this person.",
+     "minutes": 1,
+     "optional": true,
+     "quote": "I have no hostility towards him/her.",
+     "by": "Acharya Buddharakkhita"
+    },
+    {
+     "part": "act",
+     "title": "Everyone",
+     "text": "Let the wish go out through your street, your country and every direction."
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Open your eyes. Notice where you are."
+    }
+   ]
+  },
+  {
+   "id": "examen",
+   "for": "christianity",
+   "kind": "contemporary",
+   "title": "The Examen",
+   "es": "El examen ignaciano",
+   "intention": "To look back over the day with God.",
+   "about": [
+    "Ignatius Loyola put this prayer in his Spiritual Exercises. The five steps are the ones Jesuits teach today.[2][3]"
+   ],
+   "here": "The candle is our addition. Nothing in the Examen requires one.",
+   "safety": "If the day was a bad one, you can stop at thanks. You do not have to go back through what hurt.",
+   "cloth": "red",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.12
+    },
+    {
+     "type": "book",
+     "x": -0.4,
+     "z": 0.05,
+     "turn": 6
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Find a moment",
+     "text": "Noon and the end of the day are the usual times."
+    },
+    {
+     "part": "open",
+     "title": "Light a candle",
+     "text": "One light is enough.",
+     "do": "light:pillar",
+     "optional": true
+    },
+    {
+     "part": "words",
+     "title": "Be aware of God’s presence",
+     "text": "Give thanks, and ask for help to see the day clearly."
+    },
+    {
+     "part": "quiet",
+     "title": "Go back over the day with gratitude",
+     "text": "Start from when you woke up. Small things count.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Notice what you felt",
+     "text": "Where were you glad, angry, bored, moved? Do not judge it yet.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Choose one moment and pray from it",
+     "text": "It can be a good one or a hard one.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Look toward tomorrow",
+     "text": "What will you need? Ask for it. Many people end with the Our Father."
+    }
+   ]
+  },
+  {
+   "id": "puja",
+   "for": "hinduism",
+   "kind": "contemporary",
+   "title": "Offerings at a home shrine",
+   "es": "Ofrendas en un altar doméstico",
+   "intention": "To give, and to receive what is given back.",
+   "about": [
+    "Household puja differs from family to family. These offerings are the ones the Smithsonian’s guide and the Pluralism Project describe.[3][4][5]"
+   ],
+   "here": "A picture on a screen is not an offering. This shows the shape of the practice, to learn from or to follow beside your own shrine.",
+   "safety": "If you light a real lamp, keep it away from cloth and hair, and never leave it burning alone.",
+   "cloth": "red",
+   "set": [
+    {
+     "type": "lamp",
+     "x": 0,
+     "z": -0.12
+    },
+    {
+     "type": "bowl",
+     "x": -0.32,
+     "z": 0
+    },
+    {
+     "type": "incense",
+     "x": 0.36,
+     "z": -0.12
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Prepare",
+     "text": "Bring to mind the form of the divine you honor. If you honor none, simply watch."
+    },
+    {
+     "part": "act",
+     "title": "Offer water",
+     "text": "Water for washing and for drinking.",
+     "do": "fill"
+    },
+    {
+     "part": "act",
+     "title": "Offer flowers",
+     "text": "Fresh flowers are offered at many home altars.",
+     "do": "place:flowers"
+    },
+    {
+     "part": "act",
+     "title": "Offer incense",
+     "text": "",
+     "do": "light:incense",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Offer the light",
+     "text": "In arati the lamp is moved in slow circles before the deity, so that its light touches every part.",
+     "do": "light:lamp"
+    },
+    {
+     "part": "words",
+     "title": "Your prayer",
+     "text": "At home, the head of the household often chants the prayers. Use words your own family uses, or none.",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Stay a while",
+     "text": "",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Share what was offered",
+     "text": "The food and water are now a blessing, and the family shares them."
+    }
+   ]
+  },
+  {
+   "id": "evening",
+   "for": "humanism",
+   "kind": "documented",
+   "title": "Seneca’s evening review",
+   "es": "El examen nocturno de Séneca",
+   "intention": "To see the day as it was, and be fair to yourself.",
+   "about": [
+    "In his book on anger, Seneca says he took this habit from the philosopher Sextius. When the lamp was gone he went over the whole day and hid nothing from himself.[2]"
+   ],
+   "here": "The questions are Seneca’s, in Aubrey Stewart’s translation. The steps between them are ours.",
+   "safety": "Seneca pardons himself. If this turns into blame, stop there.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "lamp",
+     "x": 0,
+     "z": -0.05,
+     "on": true
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "At the end of the day",
+     "text": "Sit down when your work is over."
+    },
+    {
+     "part": "open",
+     "title": "Put out the lamp",
+     "text": "Seneca begins once the light is gone.",
+     "do": "out",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "The first question",
+     "text": "Answer it honestly. No one else will hear.",
+     "minutes": 1,
+     "quote": "What bad habit of yours have you cured to-day?",
+     "by": "Sextius, in Seneca, Of Anger, Book III"
+    },
+    {
+     "part": "quiet",
+     "title": "The second question",
+     "text": "Small answers count.",
+     "minutes": 1,
+     "quote": "In what respect are you better?",
+     "by": "Sextius, in Seneca, Of Anger, Book III"
+    },
+    {
+     "part": "quiet",
+     "title": "Go over the whole day",
+     "text": "What you said and what you did, from morning on. Hide nothing and pass over nothing.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Pardon yourself",
+     "text": "Then let the day be finished.",
+     "quote": "I pardon you this time.",
+     "by": "Seneca, Of Anger, Book III"
+    }
+   ]
+  },
+  {
+   "id": "dhikr",
+   "for": "islam",
+   "kind": "documented",
+   "title": "Remembrance after prayer",
+   "es": "El recuerdo después de la oración",
+   "intention": "To remember God.",
+   "about": [
+    "A hadith in Sahih Muslim tells of saying each of three phrases thirty-three times after the daily prayers, and then declaring once that God is one, to make a hundred.[3] Beads help some people keep count.[2]"
+   ],
+   "here": "The hadith places this after salat, and this page does not replace that prayer. We do not count for you. Use your fingers or your own beads.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "beads",
+     "x": 0,
+     "z": 0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "After you have prayed",
+     "text": "Stay where you are, or sit quietly."
+    },
+    {
+     "part": "words",
+     "title": "SubhanAllah",
+     "text": "Glory be to God. Thirty-three times, in your own time."
+    },
+    {
+     "part": "words",
+     "title": "Alhamdulillah",
+     "text": "Praise be to God. Thirty-three times."
+    },
+    {
+     "part": "words",
+     "title": "Allahu Akbar",
+     "text": "God is greatest. Thirty-three times."
+    },
+    {
+     "part": "words",
+     "title": "Once more",
+     "text": "The declaration that there is no god but God, alone and without partner. This makes a hundred."
+    },
+    {
+     "part": "close",
+     "title": "Your own prayer",
+     "text": "Ask for what you need, in any language.",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "yahrzeit",
+   "for": "judaism",
+   "kind": "contemporary",
+   "title": "A light on the anniversary",
+   "es": "Una luz en el aniversario",
+   "intention": "To remember someone who has died.",
+   "about": [
+    "Lighting a yahrzeit candle is a custom many centuries old. It is not part of Jewish law, and no set prayer goes with it. It is lit at sundown as the anniversary begins, and burns for about a day.[2][3]"
+   ],
+   "here": "This light is a drawing. It does not take the place of a real yahrzeit candle, and nobody else sees it.",
+   "safety": "A real candle that burns all night needs a safe place. An electric one is accepted too.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0.14,
+     "z": -0.1
+    },
+    {
+     "type": "name",
+     "x": -0.18,
+     "z": -0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Whose day is it?",
+     "text": "Write the name, if you wish. It stays in this browser.",
+     "do": "name",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Light the candle",
+     "text": "There are no required words.",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "A verse",
+     "text": "Some connect the custom with this line.",
+     "optional": true,
+     "quote": "The soul of man is the candle of God.",
+     "by": "Proverbs 20:27"
+    },
+    {
+     "part": "quiet",
+     "title": "Remember",
+     "text": "A voice, a habit, something they said.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Leave it lit",
+     "text": "The candle is meant to go on burning after you stand up."
+    }
+   ]
+  },
+  {
+   "id": "samhain",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "An altar for ancestors",
+   "es": "Un altar para los antepasados",
+   "intention": "To honor the people who came before you.",
+   "about": [
+    "Selena Fox of Circle Sanctuary describes this as one way to keep Samhain. She says the altar can also stay up all year.[5]"
+   ],
+   "here": "This is a modern Pagan practice. We do not claim that it is how Samhain was kept in the ancient world.",
+   "safety": "Grief can come up. Stop whenever you want to, and talk to someone if it stays heavy.",
+   "cloth": "black",
+   "set": [
+    {
+     "type": "pillar",
+     "x": -0.3,
+     "z": -0.18
+    },
+    {
+     "type": "pillar",
+     "x": 0.3,
+     "z": -0.18
+    },
+    {
+     "type": "flowers",
+     "x": 0,
+     "z": -0.2,
+     "color": "gold"
+    },
+    {
+     "type": "stone",
+     "x": 0.42,
+     "z": 0.12
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Gather",
+     "text": "At home you might bring photographs and heirlooms. Here, write a name.",
+     "do": "name",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Light a candle for them",
+     "text": "Say the name aloud if you can.",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Thank them",
+     "text": "Tell them what they gave you, and wish them well."
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "act",
+     "title": "Write it down",
+     "text": "A memory, or a story you do not want to lose.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Leave the altar as it is, or put out the light.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "someone",
+   "for": "",
+   "kind": "ours",
+   "title": "A light for someone",
+   "es": "Una luz para alguien",
+   "intention": "To remember a person, living or dead.",
+   "about": [],
+   "here": "We wrote this. It belongs to no tradition, and you can change every part of it.",
+   "safety": "",
+   "cloth": "red",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0.12,
+     "z": -0.1
+    },
+    {
+     "type": "name",
+     "x": -0.2,
+     "z": -0.05
+    },
+    {
+     "type": "flowers",
+     "x": 0.44,
+     "z": -0.16,
+     "color": "white"
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Who is it for?",
+     "text": "Write a name, or leave it empty for someone whose name you do not know.",
+     "do": "name",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Light a candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "quiet",
+     "title": "Keep them company",
+     "text": "",
+     "minutes": 1
+    },
+    {
+     "part": "act",
+     "title": "Set down a stone",
+     "text": "For having come.",
+     "do": "place:stone",
+     "optional": true
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "The light can stay."
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "for": "",
+   "kind": "ours",
+   "title": "Sitting still",
+   "es": "Quedarse quieto",
+   "intention": "To rest for a few minutes.",
+   "about": [],
+   "here": "We wrote this. It is not a treatment for anything.",
+   "safety": "Breathe the way you always do. If sitting still feels bad today, stop.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.05,
+     "on": true
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Get comfortable",
+     "text": "Sit, stand or lie down. Eyes open or closed."
+    },
+    {
+     "part": "open",
+     "title": "Ring the bell",
+     "text": "If you like a sound to begin with.",
+     "do": "ring",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Be here",
+     "text": "Watch the flame, or nothing. When your mind wanders, let it come back.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Come back",
+     "text": "Move your hands and feet. There is nothing to have achieved."
+    }
+   ]
+  },
+  {
+   "id": "putdown",
+   "for": "",
+   "kind": "ours",
+   "title": "Putting something down",
+   "es": "Dejar algo atrás",
+   "intention": "To close something that is over.",
+   "about": [],
+   "here": "We wrote this. It will not change another person or undo what happened. It is a way to mark an ending.",
+   "safety": "If what you are carrying puts you in danger, please reach a person who can help today.",
+   "cloth": "black",
+   "set": [
+    {
+     "type": "taper",
+     "x": 0,
+     "z": -0.16,
+     "on": true
+    },
+    {
+     "type": "bowl",
+     "x": 0.34,
+     "z": 0,
+     "on": true
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Name it",
+     "text": "Write down what you are done carrying. Nobody else will read it.",
+     "do": "write"
+    },
+    {
+     "part": "quiet",
+     "title": "Read it once more",
+     "text": "Slowly.",
+     "minutes": 1
+    },
+    {
+     "part": "act",
+     "title": "Set a stone beside it",
+     "text": "The weight can stay here.",
+     "do": "place:stone"
+    },
+    {
+     "part": "close",
+     "title": "Put out the light",
+     "text": "That is the end of it, for now.",
+     "do": "out"
+    }
+   ]
+  },
+  {
+   "id": "thanks",
+   "for": "",
+   "kind": "ours",
+   "title": "Three thanks",
+   "es": "Tres agradecimientos",
+   "intention": "To notice what was good.",
+   "about": [],
+   "here": "We wrote this. Many faiths give thanks, and this copies none of them.",
+   "safety": "",
+   "cloth": "ivory",
+   "set": [
+    {
+     "type": "taper",
+     "x": -0.3,
+     "z": -0.14
+    },
+    {
+     "type": "taper",
+     "x": 0,
+     "z": -0.18
+    },
+    {
+     "type": "taper",
+     "x": 0.3,
+     "z": -0.14
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "For a person",
+     "text": "Light the first candle and think of who.",
+     "do": "light:taper"
+    },
+    {
+     "part": "act",
+     "title": "For something ordinary",
+     "text": "A meal, a warm room, a good joke.",
+     "do": "light:taper"
+    },
+    {
+     "part": "act",
+     "title": "For something you did",
+     "text": "It counts.",
+     "do": "light:taper"
+    },
+    {
+     "part": "quiet",
+     "title": "Look at the three",
+     "text": "",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Tell one of them",
+     "text": "Is there someone you could thank today?",
+     "optional": true
+    }
+   ]
+  }
+ ]
+}

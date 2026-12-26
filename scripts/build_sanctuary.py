@@ -1,15 +1,49 @@
 """Write sanctuary.html, the Sanctuary of Belief & Power: a 3D altar that a visitor arranges, with the history of each thing on it.
 
-The words and sources come from data/sanctuary.json. The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
+The words and sources come from data/sanctuary.json, and the guided practices from data/sanctuary-practices.json. The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
 The build stops if a citation has no source, a source is never cited or a link inside the site is broken. scripts/build_pages.py runs this.
 Rules: docs/evidence-standard.md, section 19. Test: node scripts/test_sanctuary.mjs.
 """
-import json, re
+import hashlib, json, re
 from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["state", "words", "sound", "effects", "things", "places", "scene"]
+SCRIPTS = ["state", "words", "sound", "effects", "things", "places", "scene", "practice"]
+
+CITE = r"\[(\d+)\]"
+
+def linked(who, links):
+    for href, _ in links:
+        path, _, anchor = href.partition("#")
+        if not (ROOT / path).exists() or (anchor and f'id="{anchor}"' not in (ROOT / path).read_text(encoding="utf-8")): raise SystemExit(f"{who} links to {href}, which does not exist")
+
+def cited(who, text, sources):
+    found = set(map(int, re.findall(CITE, text)))
+    if found != set(range(1, len(sources) + 1)): raise SystemExit(f"{who} cites {sorted(found)} but has {len(sources)} sources")
+    return found
+
+def check_practices(p, data):
+    """Every tradition has the same parts, its statements have sources, and a practice only asks for things that the page can do."""
+    state = (ROOT / "assets/js/sanctuary/state.js").read_text(encoding="utf-8")
+    words = lambda name: set(re.findall(r"'([^']+)'", re.search(rf"{name} = \[([^\]]*)\]", state)[1]))
+    parts, does, need = words("PARTS"), words("DOES"), ["background", "practice", "texts", "days", "altar", "care"]
+    names = [t["name"] for t in p["traditions"]]
+    if names != sorted(names): raise SystemExit("sanctuary-practices.json: traditions must stay in alphabetical order")
+    for t in p["traditions"]:
+        who, own = f"sanctuary-practices.json: {t['id']}", [r for r in p["rituals"] if r["for"] == t["id"]]
+        if list(t["text"]) != need or not all(t["text"].values()): raise SystemExit(f"{who} needs the parts {need}")
+        if not own: raise SystemExit(f"{who} has no practice")
+        cited(who, " ".join([*t["text"].values(), *(x for r in own for x in r["about"])]), t["sources"]); linked(who, t["links"])
+    for r in p["rituals"]:
+        who = f"sanctuary-practices.json: {r['id']}"
+        if r["kind"] not in data["kinds"] or (r["kind"] != "ours") != bool(r["for"]): raise SystemExit(f"{who}: only a practice of our own has no tradition")
+        if r["for"] and not re.search(CITE, " ".join(r["about"])): raise SystemExit(f"{who} has no source")
+        if any(o["type"] not in data["things"] for o in r["set"]): raise SystemExit(f"{who} sets out something unknown")
+        for s in r["steps"]:
+            if s["part"] not in parts or s.get("do", "out") not in does or not s["title"]: raise SystemExit(f"{who} has a step the page cannot show: {s['title']}")
+            if ("quote" in s) != bool(s.get("by")): raise SystemExit(f"{who} quotes someone without saying who")
+    if any(i[4] not in does for i in p["intentions"]): raise SystemExit("sanctuary-practices.json: an intention asks for something unknown")
 
 def check(data):
     kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
@@ -17,24 +51,29 @@ def check(data):
         if about not in ids: raise SystemExit(f"sanctuary.json: {key} has no entry in learn")
     for l in data["learn"]:
         if l["kind"] not in kinds: raise SystemExit(f"sanctuary.json: {l['id']} has an unknown kind")
-        cited = set(map(int, re.findall(r"\[(\d)\]", " ".join(l["text"]))))
-        if cited != set(range(1, len(l["sources"]) + 1)): raise SystemExit(f"sanctuary.json: {l['id']} cites {sorted(cited)} but has {len(l['sources'])} sources")
-        if l["kind"] == "documented" and not cited: raise SystemExit(f"sanctuary.json: {l['id']} is called documented without a source")
-        for href, _ in l["links"]:
-            path, _, anchor = href.partition("#")
-            if not (ROOT / path).exists() or (anchor and f'id="{anchor}"' not in (ROOT / path).read_text(encoding="utf-8")): raise SystemExit(f"sanctuary.json: {l['id']} links to {href}, which does not exist")
+        found = cited(f"sanctuary.json: {l['id']}", " ".join(l["text"]), l["sources"])
+        if l["kind"] == "documented" and not found: raise SystemExit(f"sanctuary.json: {l['id']} is called documented without a source")
+        linked(f"sanctuary.json: {l['id']}", l["links"])
 
 def entry(l, kinds):
-    text = "".join("<p>" + re.sub(r"\[(\d)\]", lambda m: f'<sup><a href="#{l["id"]}-{m[1]}" aria-label="Source {m[1]}">{m[1]}</a></sup>', e_(p)) + "</p>" for p in l["text"])
+    text = "".join("<p>" + re.sub(CITE, lambda m: f'<sup><a href="#{l["id"]}-{m[1]}" aria-label="Source {m[1]}">{m[1]}</a></sup>', e_(p)) + "</p>" for p in l["text"])
     sources = "<ol>" + "".join(f'<li id="{l["id"]}-{i}"><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a>, {e_(b)}</li>' for i, (a, b, u) in enumerate(l["sources"], 1)) + "</ol>" if l["sources"] else ""
     more = '<p class="s-more">' + " ".join(f'<a href="{u}">{e_(n)}</a>' for u, n in l["links"]) + "</p>" if l["links"] else ""
     kind = kinds[l["kind"]]
     return f'<article id="about-{l["id"]}"><header><h3>{es(l["name"], l["es"])}</h3><p class="s-kind">{es(kind[0], kind[1])}</p></header><div>{text}<p class="s-here">{e_(l["here"])}</p></div><footer>{sources}{more}</footer></article>'
 
+def tradition(t, rituals, kinds):
+    """A tradition as one more entry in the list, so that everything can be read without entering the room."""
+    own = [r for r in rituals if r["for"] == t["id"]]
+    x = t["text"]; text = [x["background"], x["practice"], x["texts"], x["days"], *(p for r in own for p in r["about"])]
+    return entry({"id": t["id"], "name": t["name"], "es": t["es"], "kind": own[0]["kind"], "text": text, "here": " ".join([x["altar"], x["care"]]), "sources": t["sources"], "links": t["links"]}, kinds)
+
 def write(header, seo, version):
-    data = read("sanctuary.json"); check(data)
-    v = f"?v={version}"
-    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")}, ensure_ascii=False).replace("<", "\\u003c")
+    data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data)
+    # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
+    mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
+    v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
+    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
@@ -44,16 +83,17 @@ def write(header, seo, version):
 <div class="s-door" data-out><h1 id="s-title" data-es="El Santuario">The Sanctuary</h1><p data-es="Un lugar tranquilo para recordar, reflexionar y aprender.">A quiet place to remember, reflect and learn.</p>
 <div><button type="button" id="s-enter" disabled data-es="Entrar">Enter</button><button type="button" id="s-enter-flat" disabled data-es="Entrar sin 3D">Enter without 3D</button></div><noscript><p>The Sanctuary needs JavaScript. The history of each thing on the altar is below and does not.</p></noscript></div></section>
 <div data-out>
-<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
-<div><h2 data-es="Es privado">It is private</h2><p>Your altar and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
+<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, or write your own. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
+<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
 <div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
 <section class="s-learn-list" id="objects" aria-labelledby="objects-h"><header><h2 id="objects-h" data-es="De dónde vienen estas cosas">Where these things come from</h2><p>What people have done with them, and which sources say so. This part is under review until a person has checked it line by line.</p></header>{"".join(entry(l, data["kinds"]) for l in data["learn"])}</section>
+<section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Las prácticas guiadas">The guided practices</h2><p>One from each of {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(practices["traditions"])] if len(practices["traditions"]) < 11 else len(practices["traditions"])} traditions so far, in alphabetical order. Many are still missing, among them Sikhism, Shinto, Daoism and the religions of Africa and of Indigenous peoples. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
 <div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog>
 <script type="application/json" id="s-data">{app}</script><script type="importmap">{maps}</script>"""
     page = shell(TITLE, DESC, header, seo(TITLE, DESC, "sanctuary.html"), version, body, ["research-tools", "shared-navigation"])
-    page = page.replace(f'<link rel="stylesheet" href="assets/css/belief.css{v}">', f'<link rel="stylesheet" href="assets/css/sanctuary.css{v}">').replace("scripts/build_belief.py from data/belief.json", "scripts/build_sanctuary.py from data/sanctuary.json").replace("</body>", f'<script type="module" src="assets/js/sanctuary/ui.js{v}"></script></body>').replace('<footer class="footer">', '<footer class="footer" data-out>')
+    page = page.replace(f'<link rel="stylesheet" href="assets/css/belief.css?v={version}">', f'<link rel="stylesheet" href="assets/css/sanctuary.css{v}">').replace("scripts/build_belief.py from data/belief.json", "scripts/build_sanctuary.py from data/sanctuary.json").replace("</body>", f'<script type="module" src="assets/js/sanctuary/ui.js{v}"></script></body>').replace('<footer class="footer">', '<footer class="footer" data-out>')
     (ROOT / "sanctuary.html").write_text(page, encoding="utf-8")
-    return len(data["learn"])
+    return len(data["learn"]), len(practices["rituals"])

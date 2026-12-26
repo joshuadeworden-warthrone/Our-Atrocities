@@ -42,6 +42,8 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .s-later ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,3.4vw,56px)}
 .s-later h3{font-size:21px;line-height:1.25}.s-later li p{margin-top:5px;color:var(--dim);font-size:15.5px;line-height:1.55}
 
+#practices,#objects{scroll-margin-top:74px}
+
 /* Inside */
 .s-inside,.s-inside body{overflow:hidden}
 .s-inside #s-stage{position:fixed;z-index:900}
@@ -120,6 +122,33 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .is-quiet .s-bar,.is-quiet .s-panel,.is-quiet .s-card,.is-quiet .s-mute,.is-quiet .s-fullscreen{display:none}
 .is-quiet .s-top{right:16px}.is-quiet .s-leave,.is-quiet .s-hide{opacity:.6;background:#0d0a0880}.is-quiet .s-leave:is(:hover,:focus-visible),.is-quiet .s-hide:is(:hover,:focus-visible){opacity:1}
 
+/* A practice under way: the words stand on the picture, and everything else steps back. */
+.s-now{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(680px,100%);max-height:62%;overflow-y:auto;padding:16px 28px max(22px,env(safe-area-inset-bottom));border:1px solid var(--edge-line);border-bottom:0;border-radius:10px 10px 0 0;background:#100c0ae8;scrollbar-width:thin;scrollbar-color:#ffffff30 #0000}
+.s-now header{display:flex;align-items:center;gap:4px 6px}.s-now header p{flex:1;margin:0;font-size:14px;color:var(--dim)}.s-now header .s-link{margin-right:10px;font-size:14px}.s-now header .s-icon{border:0;background:none}
+#s-app .s-now h2{margin-top:4px;font-size:clamp(25px,2.2vw,32px);line-height:1.18}.s-now h2 small{margin-left:12px;font:400 14px/1 var(--sans);color:var(--dim)}
+.s-now .s-say{margin:8px 0 0;font:400 18.5px/1.55 var(--serif);max-width:36em}
+#s-app blockquote{margin:14px 0 0;padding:0 0 0 18px;border-left:2px solid var(--gold)}#s-app blockquote p{margin:0;font:italic 400 20px/1.5 var(--serif)}#s-app blockquote cite{display:block;margin-top:4px;font:400 14px/1.5 var(--sans);color:var(--dim)}
+.s-now .s-time{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px 0 0;color:var(--dim)}.s-clock{font:500 30px/1.2 var(--serif);font-variant-numeric:tabular-nums;color:var(--gold)}
+.s-now .s-field{margin-top:14px}
+.s-steps{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 14px;margin-top:18px}.s-steps>.s-link{margin-right:auto}.s-steps .s-did{color:var(--dim)}
+.s-steps button:not(.s-link,.s-act){min-height:46px;padding:0 18px;border:1px solid var(--gold);border-radius:5px;background:#d1ae7514;color:#f0d6a6;font-weight:600}.s-steps button:not(.s-link,.s-act):hover{background:#d1ae7533}
+.s-now.is-paused{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:14px max(16px,env(safe-area-inset-bottom))}.is-paused>div{flex:1 1 220px}#s-app .is-paused h2{font-size:21px;margin:0}
+.s-bar[hidden],.is-quiet .s-now{display:none}
+#s-app h2:focus,#s-app h3:focus{outline:none}
+.has-guide .s-toast{bottom:auto;top:72px}
+
+/* Choosing and writing a practice */
+#s-app .s-panel .s-view{margin:0!important;font-size:27px;line-height:1.18}
+.s-back{display:inline-flex;align-items:center;gap:4px;margin-left:-6px}#s-app .s-panel>.s-back+*{margin-top:2px}.s-back svg{width:18px!important}
+.s-panel .s-kind{margin:4px 0 0;font-size:14px;color:var(--gold)}.s-panel .s-lead{margin-top:10px;font:400 18px/1.5 var(--serif)}.s-panel .s-care{padding-left:14px;border-left:2px solid #b8484c;font-size:15px}
+#s-app .s-panel>div+.s-hint{margin-top:12px}#s-app .s-panel>.s-hint.s-after{margin-top:8px}.s-panel .s-after{margin-top:10px}
+.s-prose{font:400 16.5px/1.58 var(--serif)}.s-prose h4,.s-edit h4{margin:16px 0 2px;font:600 14px/1.4 var(--sans);color:var(--gold)}.s-prose p{margin:0}.s-prose sup{font:600 11px/0 var(--sans);color:var(--gold)}.s-prose a{color:#e6c891}
+#s-app ol.s-prose,.s-prose ol{margin:0;padding-left:22px}.s-prose li{margin-bottom:5px}.s-prose ol{font:14.5px/1.5 var(--sans);color:var(--dim)}
+.s-tick{display:flex;align-items:center;gap:10px;min-height:44px}#s-app .s-panel>.s-tick{margin-top:6px}.s-tick input{width:20px;height:20px;accent-color:var(--gold)}
+.s-field select{width:100%;min-height:46px;padding:0 10px;border:1px solid #ffffff3d;border-radius:5px;background:#060403;color:var(--pale);font:400 16px/1.5 var(--sans)}
+.s-edit,.s-notes{list-style:none;margin:0;padding:0}.s-edit>li{display:grid;gap:12px;padding:14px 0 10px;border-top:1px solid var(--edge-line)}.s-edit header{display:flex;gap:6px;align-items:center}.s-edit h4{flex:1;margin:0;font-size:16px}.s-edit .s-icon{background:#ffffff0a}.s-edit .s-icon:disabled{opacity:.3}
+.s-notes li{padding:14px 0 4px;border-top:1px solid var(--edge-line)}.s-notes b,.s-notes span{display:block}.s-notes span{font-size:14px;color:var(--dim)}.s-notes p{margin-top:8px;font:400 17px/1.55 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* Without 3D the list is the altar */
 .is-flat .s-panel{left:50%;right:auto;top:72px;bottom:86px;width:min(720px,calc(100% - 32px));transform:translateX(-50%);border:1px solid var(--edge-line);border-radius:8px}
 .is-flat.has-panel .s-top{right:16px}.is-flat.has-panel :is(.s-bar,.s-toast),.is-flat :is(.s-bar,.s-toast){left:50%}
@@ -140,11 +169,12 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
  .s-bar button{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0 2px;font-size:12.5px!important}
  .s-card{left:12px;right:12px;bottom:90px;width:auto;max-height:46%}
  .s-toast,.has-card .s-toast{bottom:auto;top:72px}
+ .s-now{padding:10px 18px max(16px,env(safe-area-inset-bottom));max-height:64%}.s-now header .s-link{margin-right:0}.s-which{display:none}.s-steps{gap:8px}
  .is-flat .s-panel{height:auto;border-radius:8px;padding-bottom:28px;bottom:92px;top:70px;width:calc(100% - 24px);left:50%}
 }
 @media(max-width:600px){.s-about,.s-later ul{grid-template-columns:1fr}.s-door button{flex:1 1 100%;min-width:230px}.now-page>.s-hero{height:clamp(560px,calc(100svh - 110px),780px)}}
 @media(max-width:900px) and (min-width:641px) and (orientation:landscape){.has-panel:not(.is-flat) .s-bar span{display:none}}
-@media(max-height:480px) and (orientation:landscape){.is-flat .s-panel{top:12px;bottom:70px;width:min(560px,calc(100% - 330px))}.s-bar button{min-height:42px}.s-bar span{display:none}.s-card{bottom:16px;max-height:calc(100% - 90px)}.s-door{padding-top:16px}}
+@media(max-height:480px) and (orientation:landscape){.is-flat .s-panel{top:12px;bottom:70px;width:min(560px,calc(100% - 330px))}.s-bar button{min-height:42px}.s-bar span{display:none}.s-card{bottom:16px;max-height:calc(100% - 90px)}.s-now{max-height:78%;width:min(560px,calc(100% - 330px))}.s-door{padding-top:16px}}
 .oa-contrast .s-hint,.oa-contrast .s-saved span,.oa-contrast .s-thing-name span{color:var(--pale)}
 @media(prefers-contrast:more){#s-app,.s-page,#s-learn{--dim:#e8dfd2;--edge-line:#ffffff80}}
 .s-still #s-stage>canvas{transition:none}
