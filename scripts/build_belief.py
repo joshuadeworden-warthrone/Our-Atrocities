@@ -22,6 +22,7 @@ PARTS = {  # key: name, Spanish, what it covers
     "today": ("Modern-day influence", "Influencia actual", "Followers, politics and freedom of belief."),
     "evidence": ("Evidence and assessment", "Evidencia y evaluación", "What is well proven, what is not, and what we conclude."),
 }
+PEOPLE = {p["id"]: p["name"] for p in read("people.json")["people"]}
 ROLES = {  # What part religion played in a dark chapter: label, Spanish, what it means
     "motive": ("Religion was the motive", "La religión fue el motivo", "People acted because of what they believed."),
     "justification": ("Religion was the excuse", "La religión fue la excusa", "The aim was something else, and belief was used to defend it."),
@@ -251,7 +252,8 @@ def chapter(p, c, here, records, refusers):
             + (f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "")
             + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{e_(c["why"])}</p></div>'
             + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p>{said_no(refusers, here, c)}</div>' if c.get("against") else "") + "</div>"
-            + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "") + "</article>")
+            + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "")
+            + (f'<p class="bp-records">{es("Their stories:", "Sus historias:")} ' + ", ".join(f'<a href="people/{i}.html">{e_(PEOPLE[i])}</a>' for i in c["people"]) + "</p>" if c.get("people") else "") + "</article>")
 
 def source_list(p):
     """Every source of one page, by kind: primary sources first."""

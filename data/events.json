@@ -70680,5 +70680,429 @@
         "change": "Created with the Belief & Power page on witchcraft and esotericism. All sources opened and claims checked."
       }
     ]
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-26",
+    "verified_on": "2026-12-26",
+    "content_warning": true,
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "change": "Created with the stories of people accused of witchcraft. All sources opened and claims checked."
+      }
+    ],
+    "id": "european-witch-trials",
+    "title": "Witch trials in Europe",
+    "summary": "From the 1400s to the 1700s, courts across Europe tortured and killed people for a crime they could not have committed. About 45,000 were put to death.",
+    "related": [
+      "salem-witch-trials",
+      "witchcraft-accusation-attacks"
+    ],
+    "location": {
+      "name": "Germany, Scotland, Switzerland and other countries (marker at Bamberg, Germany)",
+      "country": "Germany; United Kingdom; Switzerland",
+      "lat": 49.89,
+      "lng": 10.89,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1400",
+      "end": "1782",
+      "display": "1400s to 1782"
+    },
+    "responsible": [
+      {
+        "party": "Courts of many states, cities and churches",
+        "unit": "Among them the prince-bishops of Bamberg and Würzburg, the courts of Scotland and the Protestant Church council of Glarus"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": [
+        "torture-detention"
+      ]
+    },
+    "classification": {
+      "subject": "policy",
+      "misconduct": [
+        {
+          "kind": "execution",
+          "quote": "900 to 1,200 people were executed"
+        },
+        {
+          "kind": "torture",
+          "quote": "Torture was a lawful way of finding the truth"
+        }
+      ]
+    },
+    "scale": {
+      "killed": {
+        "low": 45000,
+        "high": 60000,
+        "note": "About 45,000 in a 2019 review of the research [s3]. The city of Bamberg’s guide gives 50,000 to 60,000 [s5]."
+      },
+      "affected": null,
+      "notes": "Every total is an estimate, because many court files are lost. A claim of nine million is far outside what historians accept [s3]."
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "Most of the killing took place between the 1400s and the 1700s [s3]. In Bamberg and Würzburg, towns ruled by Catholic prince-bishops, 900 to 1,200 people were executed, most of them around 1626 to 1630 [s2]. Torture was a lawful way of finding the truth, and a trial there could end only in acquittal or death [s2]. In Scotland at least 3,837 people were accused, and the most common torture was keeping them awake [s1]. In 1782 the Swiss state of Glarus beheaded a servant, Anna Göldi, after a child fell ill [s6].",
+      "who_was_affected": "About three in four of the accused were women [s3]. In Scotland the share was 84 percent [s1]. Children were among the dead in the region of Würzburg and Bamberg [s2]. Eight mayors were executed in Bamberg [s5].",
+      "what_the_records_show": "In Scotland sentences are known for only 305 of the accused, and 205 of those were to be executed. Researchers who studied every known Scottish case found no evidence of an organized witch cult [s1]. In Bamberg one prisoner, Johannes Junius, wrote to his daughter that he had confessed to things he had never done [s7].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "About 45,000, in a review of the research.",
+              "source_id": "s3"
+            },
+            {
+              "view": "50,000 to 60,000, in the city of Bamberg’s guide.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role: this happened in Europe, almost all of it before the United States existed."
+    },
+    "timeline": [
+      {
+        "date": "1626",
+        "event": "The heaviest years of the trials in Bamberg and Würzburg begin.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1628-08",
+        "event": "Johannes Junius, mayor of Bamberg, is burned.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1631",
+        "event": "Friedrich Spee, a Jesuit priest, publishes a book against the trials.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1782-06-13",
+        "event": "Anna Göldi is beheaded in Glarus.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2008-08-27",
+        "event": "The parliament of Glarus clears her.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2022-03",
+        "event": "Scotland’s first minister apologizes to everyone accused.",
+        "source_id": "s4"
+      }
+    ],
+    "questions_to_consider": [
+      "If torture can make anyone confess, what is a confession worth?",
+      "Who gained when a neighbor, a servant or a mayor was accused?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Introduction to Scottish witchcraft",
+        "publisher": "Survey of Scottish Witchcraft, University of Edinburgh",
+        "url": "https://witches.hca.ed.ac.uk/about/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Persecution of witches",
+        "publisher": "Historisches Lexikon Bayerns",
+        "url": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3APersecution_of_witches",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "Searching for the Victims of the Early Modern European Witch-Hunt (2019)",
+        "publisher": "Joe W. E. Chaplin, Essex Student Journal",
+        "url": "https://publications.essex.ac.uk/esj/article/id/12/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s4",
+        "tier": 3,
+        "title": "Scotland issues formal apology to thousands accused of witchcraft (2022)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smart-news/scotland-issues-formal-apology-to-thousands-accused-of-witchcraft-180979869/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Hexenprozesse in Bamberg (guide, in German)",
+        "publisher": "City of Bamberg tourism office",
+        "url": "https://bamberg.info/media-download/pdf/broschuere-hexenprozesse-in-bamberg.pdf",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "“Last witch in Europe” cleared (2008)",
+        "publisher": "swissinfo.ch",
+        "url": "https://www.swissinfo.ch/eng/culture/last-witch-in-europe-cleared/662078",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "The Witch Hunts at Bamberg (trial record and letter, translated)",
+        "publisher": "Hanover College",
+        "url": "https://history.hanover.edu/courses/excerpts/244bamb.html",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "The Last Witch Executed in Europe Gets a Museum (2017)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smart-news/last-witch-executed-europe-gets-museum-180964633/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      }
+    ],
+    "review_notes": [
+      "Covers Bamberg, Würzburg, Scotland and Glarus in detail. France, Denmark, Norway, Hungary, Poland and others are still to be added.",
+      "The marker stands at Bamberg only to represent the whole."
+    ],
+    "additions": []
+  },
+  {
+    "status": "review",
+    "last_checked": "2026-12-26",
+    "verified_on": "2026-12-26",
+    "content_warning": true,
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "change": "Created with the stories of people accused of witchcraft. All sources opened and claims checked."
+      }
+    ],
+    "id": "witchcraft-accusation-attacks",
+    "title": "Killings and attacks over accusations of witchcraft",
+    "summary": "People are still beaten, driven out and killed because someone calls them a witch. At least 20,000 victims were reported in 60 countries between 2009 and 2019.",
+    "related": [
+      "european-witch-trials",
+      "salem-witch-trials"
+    ],
+    "location": {
+      "name": "Papua New Guinea, Ghana, India and other countries (marker at Gambaga, Ghana)",
+      "country": "Papua New Guinea; Ghana; India",
+      "lat": 10.53,
+      "lng": -0.44,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2000",
+      "end": "",
+      "display": "Counted here from 2000 to today"
+    },
+    "responsible": [
+      {
+        "party": "Relatives, neighbors and self-described healers",
+        "unit": "Private people in many countries. Governments are named for weak protection."
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "violence",
+      "misconduct": [
+        {
+          "kind": "killing",
+          "quote": "126 such murders in 2000"
+        },
+        {
+          "kind": "removal",
+          "quote": "They fled there after being accused"
+        },
+        {
+          "kind": "failure",
+          "quote": "Ghana had no law against such accusations"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "Tamale High Court, Ghana (2023)",
+          "quote": "sentenced two women to 12 years"
+        }
+      ]
+    },
+    "scale": {
+      "killed": null,
+      "affected": {
+        "low": 20000,
+        "high": null,
+        "note": "Victims of accusations and ritual attacks reported in 60 countries from 2009 to 2019 [s2]. The true number is higher."
+      },
+      "notes": "The United Nations calls the data underreported and incomplete [s2]. The count also includes ritual attacks that do not follow an accusation."
+    },
+    "evidence_strength": "established",
+    "sections": {
+      "what_happened": "An illness, a death or a failed harvest is blamed on a person, who is then beaten, driven out or killed. In Mount Hagen, Papua New Guinea, relatives of a boy who had died burned Kepari Leniata alive in February 2013 [s3]. In Kafaba, Ghana, 90-year-old Akua Denteh was beaten to death in July 2020 [s5]. India’s crime bureau counts witchcraft as a motive for murder. It recorded 126 such murders in 2000, 126 in 2001, 151 in 2002 and 129 in 2003 [s7].",
+      "who_was_affected": "The groups most at risk are women, older people, children, people with disabilities and people with albinism [s1][s2]. More than 500 people, most of them older women, were living in four camps in northern Ghana when Amnesty International visited in 2023 and 2024. They fled there after being accused [s4].",
+      "what_the_records_show": "In 2021 the UN Human Rights Council condemned killings, burning and torture that follow accusations of witchcraft, and told governments to keep these crimes apart from the lawful practice of religion [s1]. A Ghana court sentenced two women to 12 years for the killing of Akua Denteh [s5]. In July 2026, six years after her death, Ghana had no law against such accusations [s6].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "How many people are harmed?",
+          "positions": [
+            {
+              "view": "At least 20,000 victims were reported from 2009 to 2019. The UN says that the data are incomplete.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "We found no U.S. role in the cases described here."
+    },
+    "timeline": [
+      {
+        "date": "2013-02-06",
+        "event": "Kepari Leniata is killed in Mount Hagen, Papua New Guinea.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2020-07-23",
+        "event": "Akua Denteh is killed in Kafaba, Ghana.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2021-07",
+        "event": "The UN Human Rights Council adopts a resolution on such accusations.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2023-07",
+        "event": "Two women are sentenced for killing Akua Denteh, and Ghana’s parliament passes a law that the president does not sign.",
+        "source_id": "s6"
+      }
+    ],
+    "questions_to_consider": [
+      "What would make it safe for a person who has been accused to go home?",
+      "How can a law punish the violence without attacking anyone’s religion?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Resolution 47/8 on harmful practices related to accusations of witchcraft (2021)",
+        "publisher": "United Nations Human Rights Council",
+        "url": "https://digitallibrary.un.org/record/3936009/files/A_HRC_RES_47_8-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Study on harmful practices related to accusations of witchcraft (2023)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://static1.squarespace.com/static/636a707e71e94d4e82623edb/t/640af5d6aec9b87f874dc17f/1727226202720/G2300784.pdf",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "No justice for woman burned alive in “sorcery” attack (2014)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2014/02/png-no-justice-woman-burned-alive-sorcery-attack-2/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Ghana: Hundreds accused of witchcraft urgently need protection (2025)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2025/04/ghana-witchcraft-accusations/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Two jailed for lynching 90-year-old woman (July 5, 2023)",
+        "publisher": "Graphic Online",
+        "url": "https://www.graphic.com.gh/news/general-news/ghana-news-two-jailed-for-lynching-90-year-old-woman.html",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Ghana: Still no law criminalizing witchcraft accusations six years after Akua Denteh’s fatal lynching (July 2026)",
+        "publisher": "Amnesty International",
+        "url": "https://www.amnesty.org/en/latest/news/2026/07/ghana-witchcraft-akua/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Answer on murders due to witchcraft (2004)",
+        "publisher": "Parliament of India, Lok Sabha",
+        "url": "https://eparlib.sansad.in/bitstream/123456789/528441/1/28927.pdf",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Still no justice for PNG sorcery burning victim Kepari Leniata after nine years (January 14, 2022)",
+        "publisher": "Asia Pacific Report",
+        "url": "https://asiapacificreport.nz/2022/01/14/still-no-justice-for-png-sorcery-burning-victim-kepari-leniata-after-nine-years/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      }
+    ],
+    "review_notes": [
+      "Needs official figures for India after 2003, and records from Tanzania, Nigeria, Malawi and Nepal."
+    ],
+    "additions": [
+      "Update when Ghana’s bill becomes law."
+    ]
   }
 ]
