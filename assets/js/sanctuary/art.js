@@ -52,6 +52,8 @@ const line = (d, more = {}) => make('path', { d, fill: 'none', stroke: '#d9b979'
 const word = (y, size, text) => { const e = make('text', { x: 50, y, 'text-anchor': 'middle', 'font-size': size, fill: '#ecd9b0', 'font-family': '"Source Serif 4",Georgia,serif' }); e.textContent = text; return e; };
 const sheet = (...kids) => make('svg', { viewBox: '0 0 100 172', 'aria-hidden': 'true', focusable: 'false' }, ...kids);
 
+export { star, leaf, ring, rays, make, line, full, word, sheet };  // Also used by signs.js
+
 export function face(id, name) {
   const suit = id[0], n = +id.slice(1), g = [make('rect', { width: 100, height: 172, fill: '#12100f' }), line('M5 5H95V167H5Z', { 'stroke-width': .8 }), line('M7.500 7.500H92.500V164.500H7.500Z', { 'stroke-width': .35 })];
   if (suit === 'm') { const [l, red, gold] = TRUMP[n]; if (red) g.push(full(red, '#8e2226')); if (gold) g.push(full(gold, '#d9b979')); g.push(line(l), word(22, 9, ROMAN[n])); }

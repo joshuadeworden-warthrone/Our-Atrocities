@@ -3,7 +3,7 @@ import { store, clean, settle, freeSpot, newId, TYPES, PLACES, OPEN, CLOTHS, SOU
 import * as sound from './sound.js';
 import { t, speak, lang } from './words.js';
 import { practices } from './practice.js';
-import { tarot } from './tarot.js';
+import { oracles } from './oracles.js';
 import { flame } from './flame.js';
 import { SIGN, INNER, RING } from './symbols.js';
 
@@ -34,7 +34,7 @@ const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [fait
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 let toastTimer; function toast(text, undo, label = t('Undo')) {
-  const box = $('.s-toast', app); clearTimeout(toastTimer); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); toastTimer = setTimeout(() => box.replaceChildren(), undo ? 9000 : 4200);
+  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); toastTimer = setTimeout(() => box.replaceChildren(), undo ? 9000 : 4200);
 }
 let saveTimer; function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { meet(); const was = store.kept; store.save(); if (was !== store.kept && panel === 'keep') draw(); }, 200); }
 addEventListener('pagehide', () => store.data && inside && store.save());
@@ -46,7 +46,7 @@ function meet() {
   if (!got.length) return; const had = app.contains(document.activeElement);
   clearTimeout(toastTimer); $('.s-toast', app).replaceChildren();  // An Undo from before would now undo the other tab's work.
   if (has('things', 'cloth')) { room?.setCloth(S.cloth); room?.setThings(S.things); if (!find(chosen)) chosen = null; room?.choose(chosen); }
-  if (has('session')) { if (!hall.on()) $('.s-now', app)?.remove(); ritual.tick(); } if (has('rituals')) ritual.moved(); if (has('table', 'spreads')) cards.moved(); if (has('candles')) hall.paint(true);
+  if (has('session')) { if (!hall.on()) $('.s-now', app)?.remove(); ritual.tick(); } if (has('rituals')) ritual.moved(); if (has('table', 'spreads', 'cast', 'casts')) cards.moved(); if (has('candles')) hall.paint(true);
   draw(); if (had && !app.contains(document.activeElement)) (S.flat || !room ? $('.s-now h2, .s-read h2, .s-panel h2, .s-leave', app) : $('#s-canvas'))?.focus({ preventScroll: true });
 }
 addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === null) meet(); }); addEventListener('pageshow', e => { if (e.persisted) meet(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) meet(); });
@@ -54,7 +54,7 @@ addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === nul
 /* ---------- The altar ---------- */
 function change(o, how) { room?.sync(o, how); save(); if (how !== 'text') draw(); }
 const relay = () => { room?.setCloth(S.cloth); room?.setThings(S.things); chosen = null; room?.choose(null); save(); };
-function act(o) { if (!TYPES[o.type].does) return; if (o.type === 'deck') return S.session || open('cards'); if (o.type === 'bell') { sound.level(S.volume, S.mute); sound.bell(); return change(o, 'ring'); } o.on = !o.on; change(o); toast(`${called(o)}: ${doing(o)}`); }
+function act(o) { if (!TYPES[o.type].does) return; if (o.type === 'deck') { if (!S.session) { cards.tarot(); panel = null; open('cards'); } return; } if (o.type === 'bell') { sound.level(S.volume, S.mute); sound.bell(); return change(o, 'ring'); } o.on = !o.on; change(o); toast(`${called(o)}: ${doing(o)}`); }
 function turn(o, by) { o.turn = (o.turn + by) % 360; change(o); }
 function move(o, dx, dz) { const x = o.x, z = o.z; o.x += dx; o.z += dz; const ok = settle(S.things, o); if (!ok) { o.x = x; o.z = z; } if (Math.hypot(o.x - x, o.z - z) < .004) return toast(t('There is no room there.')); change(o); live(`${called(o)}, ${spot(o)}`); }
 function add(type) {
@@ -97,7 +97,7 @@ const PANELS = {
     DATA.places[S.place][4] && el('div', { class: 's-row' }, btn(t('About this place'), () => learn(DATA.places[S.place][4]), { class: 's-link' })),
     el('p', { class: 's-hint' }, t('An imagined place copies no real building or site. A reconstruction follows the measurements of a real one, and says what we had to guess.'))]],
   practice: ['Practice', () => ritual.panel()],
-  cards: ['Cards', () => cards.panel()],
+  cards: ['Cards and signs', () => cards.panel()],
   altar: ['Altar', () => [
     el('section', {}, el('h3', {}, t('Add to the altar')), el('div', { class: 's-add' }, Object.keys(TYPES).map(k => btn(nameOf(k), () => add(k))))),
     el('section', {}, el('h3', {}, t('On the altar')), S.things.length ? el('ul', { class: 's-things' }, S.things.map(o => el('li', { 'data-thing': o.id, class: o.id === chosen ? 'is-on' : '' },
@@ -114,9 +114,9 @@ const PANELS = {
     el('p', { class: store.kept ? 's-hint' : 's-warn' }, t(store.newer ? OLD : store.kept ? 'Your altar is saved in this browser as you go. It is not sent to us, and it is not on your other devices. Clearing your browser data removes it, and so may a private window. Anyone who uses this browser could open it.' : 'This browser is not letting us save. Your altar will be gone when you close the page, unless you save a copy as a file.')),
     el('div', { class: 's-stack' }, btn(t('Save a copy as a file'), () => { const u = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })), a = el('a', { href: u, download: 'my-sanctuary.json' }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }),
       el('label', { class: 's-file' }, t('Open a saved file'), el('input', { type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (f) { asked = { file: f.size > 4e6 ? '' : await f.text() }; draw(); $('.s-ask .s-act', app)?.focus(); } } })),
-      asked?.file != null && ask('This replaces the altar, saved altars, practices, readings, candles, reflections and settings you have now. Open it?', 'Open it', 'Cancel', () => { try { S = store.import(asked.file); asked = null; settings(); show(true); toast(t('Your file has been opened')); } catch (e) { asked = null; draw(); toast(t('That is not a Sanctuary file, so nothing was changed.')); } }),
+      asked?.file != null && ask('This replaces the altar, saved altars, practices, readings, castings, candles, reflections and settings you have now. Open it?', 'Open it', 'Cancel', () => { try { S = store.import(asked.file); asked = null; settings(); show(true); toast(t('Your file has been opened')); } catch (e) { asked = null; draw(); toast(t('That is not a Sanctuary file, so nothing was changed.')); } }),
       btn(t('Erase everything'), () => { asked = { erase: true }; draw(); $('.s-ask .s-act', app)?.focus(); }),
-      asked?.erase && ask('This removes your altar, saved altars, practices, readings, candles, reflections, notes and settings from this browser. It cannot be undone.', 'Yes, erase everything', 'Keep it', () => { clearTimeout(saveTimer); S = store.erase(); asked = null; settings(); show(true); clearTimeout(saveTimer); toast(t('Everything has been erased')); }))]],
+      asked?.erase && ask('This removes your altar, saved altars, practices, readings, castings, candles, reflections, notes and settings from this browser. It cannot be undone.', 'Yes, erase everything', 'Keep it', () => { clearTimeout(saveTimer); S = store.erase(); asked = null; settings(); show(true); clearTimeout(saveTimer); toast(t('Everything has been erased')); }))]],
   light: ['Light and sound', () => [
     !S.flat && range(t('Room light'), S.light, v => { S.light = v; room?.setLight(v); save(); }),
     choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')]], S.sound, v => { S.sound = v; sound.level(S.volume, S.mute); sound.play(v); save(); }),
@@ -165,7 +165,7 @@ $('#s-learn').addEventListener('click', e => { if (e.target.id === 's-learn') e.
 const ritual = practices({ el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
   add: o => { S.things.push(o); room?.add(o); save(); }, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }) });
 
-const cards = tarot({ el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); } });
+const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); } });
 
 /* ---------- The 3D room ---------- */
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
@@ -206,8 +206,8 @@ function quiet(v) { app.classList.toggle('is-quiet', v); const b = $('.s-hide', 
 const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.().catch(() => {});
 
 app.append(el('div', { class: 's-top' }, el('button', { type: 'button', class: 's-leave', onclick: out }, icon('leave'), t('Leave')), el('button', { type: 'button', class: 's-leave s-way', onclick: () => cross(!hall.on()) }), el('div', {}, iconBtn('on', t('Mute'), () => { S.mute = !S.mute; sound.level(S.volume, S.mute); save(); draw(); }, { class: 's-icon s-mute' }), document.fullscreenEnabled ? iconBtn('full', t('Full screen'), full, { class: 's-icon s-fullscreen' }) : '', iconBtn('hide', t('Hide controls'), () => quiet(!app.classList.contains('is-quiet')), { class: 's-icon s-hide' }))),
-  cards.box, el('section', { class: 's-panel', hidden: true }), el('section', { class: 's-card', hidden: true }),
-  el('nav', { class: 's-bar', 'aria-label': t('Sanctuary controls') }, ['practice', 'cards', 'altar', 'place', 'light', 'keep'].map(k => el('button', { type: 'button', 'data-panel': k, 'aria-label': t(PANELS[k][0]), title: t(PANELS[k][0]), 'aria-expanded': 'false', onclick: () => open(k) }, icon(k), el('span', {}, t(PANELS[k][0]))))),
+  ...cards.boxes, el('section', { class: 's-panel', hidden: true }), el('section', { class: 's-card', hidden: true }),
+  el('nav', { class: 's-bar', 'aria-label': t('Sanctuary controls') }, ['practice', 'cards', 'altar', 'place', 'light', 'keep'].map(k => el('button', { type: 'button', 'data-panel': k, 'aria-label': t(PANELS[k][0]), title: t(PANELS[k][0]), 'aria-expanded': 'false', onclick: () => open(k) }, icon(k), el('span', {}, t(k === 'cards' ? 'Cards' : PANELS[k][0]))))),
   el('nav', { class: 's-bar is-hall', hidden: true, 'aria-label': t('Controls of the hall') }, [['remember', 'flame'], ['candles', 'candles'], ['silence', 'silence'], ['days', 'days'], ['light', 'light']].map(([k, i]) => el('button', { type: 'button', 'data-panel': k, 'aria-label': t(PANELS[k][0]), title: t(PANELS[k][0]), 'aria-expanded': 'false', onclick: () => open(k) }, icon(i), el('span', {}, t(k === 'candles' ? 'Candles' : PANELS[k][0]))))),
   el('div', { class: 's-toast', role: 'status' }), el('p', { class: 's-live', 'aria-live': 'polite' }));
 document.addEventListener('fullscreenchange', () => { const b = $('.s-fullscreen', app); if (b) { b.title = t(document.fullscreenElement ? 'Exit full screen' : 'Full screen'); b.setAttribute('aria-label', b.title); } });

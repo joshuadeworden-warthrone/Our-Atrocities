@@ -1,6 +1,6 @@
 """Write sanctuary.html, the Sanctuary of Belief & Power: a 3D altar that a visitor arranges, with the history of each thing on it.
 
-The words and sources come from data/sanctuary.json, the guided practices from data/sanctuary-practices.json, and the tarot from data/sanctuary-tarot.json (fetched when someone opens the cards). The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
+The words and sources come from data/sanctuary.json, the guided practices from data/sanctuary-practices.json, the tarot from data/sanctuary-tarot.json, and the other cards and signs from data/sanctuary-divination.json and data/sanctuary-iching.json (fetched when someone opens them). The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
 The build stops if a citation has no source, a source is never cited or a link inside the site is broken. scripts/build_pages.py runs this.
 Rules: docs/evidence-standard.md, section 19. Test: node scripts/test_sanctuary.mjs.
 """
@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "practice", "art", "tarot", "flame"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "practice", "art", "tarot", "signs", "oracles", "flame"]
 
 CITE = r"\[(\d+)\]"
 
@@ -59,6 +59,23 @@ def check_tarot(t):
         if s["kind"] == "documented" and not s.get("note"): raise SystemExit(f"sanctuary-tarot.json: {s['id']} must say what we changed")
     text = " ".join([*(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values())])
     if any(int(n) > len(t["sources"]) for n in re.findall(CITE, text)): raise SystemExit("sanctuary-tarot.json cites a source that is not there")
+
+def check_divination(d, hexagrams, data):
+    """Every way of asking has its history, every set of signs is whole, and what is quoted fits the figure it stands under."""
+    who = "sanctuary-divination.json"
+    for x in d["systems"] + d["history"]:
+        if x["kind"] not in data["kinds"] or not all([x["name"], x["es"], x["here"], x.get("line") or x.get("when"), x.get("lineEs") or x.get("whenEs")]): raise SystemExit(f"{who}: {x['id']} is missing a part")
+        if not cited(f"{who}: {x['id']}", " ".join(x["text"]), x["sources"]): raise SystemExit(f"{who}: {x['id']} has no source")
+        linked(f"{who}: {x['id']}", x["links"])
+    if {x["id"] for x in d["systems"] if x.get("fair")} != {"oracle", "runes", "iching", "geomancy"}: raise SystemExit(f"{who}: what is drawn by chance, and only that, says how in fair")
+    for kind, count, key in (("oracle", 24, "name"), ("runes", 24, "name"), ("geomancy", 16, "rows"), ("signs", 12, 0), ("stars", 13, 0)):
+        if len(d[kind]) != count or len({x[key] for x in d[kind]}) != count: raise SystemExit(f"{who}: {kind} must hold {count} different ones")
+    if not all(x[k] for x in d["oracle"] for k in ("see", "seeEs", "think", "thinkEs", "ask", "askEs")): raise SystemExit(f"{who}: an oracle card is missing a part")
+    if any(not x["ask"].endswith("?") for x in d["oracle"] + d["runes"] + hexagrams): raise SystemExit(f"{who}: a suggestion must end in a question")
+    if len(hexagrams) != 64 or len({h["lines"] for h in hexagrams}) != 64: raise SystemExit("sanctuary-iching.json: the 64 figures must be there once each")
+    for n, h in enumerate(hexagrams, 1):  # Legge says in every line whether it is divided, so a verse under the wrong figure is found
+        for line, text in zip(h["lines"], h["text"], strict=True):
+            if re.search(r"\bundivided\b", text) and line != "1" or re.search(r"\bdivided\b", text) and line != "0": raise SystemExit(f"sanctuary-iching.json: a line of figure {n} does not fit what it quotes")
 
 # A candle is for people: records with a count of the dead, records of these kinds, and any record that a person or a day here points to.
 # ELSEWHERE are of these kinds, but are about orders and money and not about someone who was lost.
@@ -125,10 +142,12 @@ def tradition(t, rituals, kinds):
 
 def write(header, seo, version):
     data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data); check_tarot(read("sanctuary-tarot.json"))
+    signs = read("sanctuary-divination.json"); check_divination(signs, read("sanctuary-iching.json")["hexagrams"], data)
+    versioned = lambda f: f"data/{f}?v=" + hashlib.sha256((ROOT / "data" / f).read_bytes()).hexdigest()[:10]
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10], "flame": "assets/sanctuary/flame.json?v=" + flame()}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "flame": "assets/sanctuary/flame.json?v=" + flame()}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
@@ -138,11 +157,12 @@ def write(header, seo, version):
 <div class="s-door" data-out><h1 id="s-title" data-es="El Santuario">The Sanctuary</h1><p data-es="Un lugar tranquilo para recordar, reflexionar y aprender.">A quiet place to remember, reflect and learn.</p>
 <div><button type="button" id="s-enter" disabled data-es="Entrar">Enter</button><button type="button" id="s-enter-flame" disabled data-es="La llama eterna">The Eternal Flame</button><button type="button" id="s-enter-flat" disabled data-es="Entrar sin 3D">Enter without 3D</button></div><noscript><p>The Sanctuary needs JavaScript. The history of each thing on the altar is below and does not.</p></noscript></div></section>
 <div data-out>
-<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, write your own, or lay out tarot cards. In the hall of the Eternal Flame, light a candle for someone this archive remembers. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
-<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your card readings, your candles and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
+<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, write your own, lay out tarot cards, or try the runes and the I Ching. In the hall of the Eternal Flame, light a candle for someone this archive remembers. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
+<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your readings of cards and signs, your candles and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
 <div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site, apart from one historic tarot deck, which says who drew it. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
 <section class="s-learn-list" id="objects" aria-labelledby="objects-h"><header><h2 id="objects-h" data-es="De dónde vienen estas cosas">Where these things come from</h2><p>What people have done with them, and which sources say so. This part is under review until a person has checked it line by line.</p></header>{"".join(entry(l, data["kinds"]) for l in data["learn"])}</section>
 <section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Tradiciones y prácticas">Traditions and practices</h2><p>{len(practices["traditions"])} traditions so far, in alphabetical order. {sum("closed" not in t for t in practices["traditions"])} have a guided practice. The others are only described, because their ceremonies belong to the people who keep them. Many traditions are still missing. A nation or a people here stands for itself, not for a whole continent. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
+<section class="s-learn-list" id="signs" aria-labelledby="signs-h"><header><h2 id="signs-h" data-es="Cartas y signos">Cards and signs</h2><p>Ways that people have asked questions, apart from the tarot. They come from different peoples and do not work alike. Four can be cast inside, by honest chance, and three can be tried to see how they work. The older and living ones after them are only described. None of them can tell the future, and nothing here claims that they can.</p></header>{"".join(entry({**x, "id": "sign-" + x["id"]}, data["kinds"]) for x in signs["systems"] + signs["history"])}</section>
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
