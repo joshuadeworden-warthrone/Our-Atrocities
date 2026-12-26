@@ -1,5 +1,5 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
-import { store, clean, settle, freeSpot, newId, TYPES, PLACES, CLOTHS, SOUNDS, WEATHER, MOST, MOST_SAVED } from './state.js';
+import { store, clean, settle, freeSpot, newId, TYPES, PLACES, OPEN, CLOTHS, SOUNDS, WEATHER, MOST, MOST_SAVED } from './state.js';
 import * as sound from './sound.js';
 import { t, speak, lang } from './words.js';
 import { practices } from './practice.js';
@@ -82,9 +82,10 @@ const range = (label, value, input) => el('label', { class: 's-range' }, label, 
 /* ---------- Panels ---------- */
 const PANELS = {
   place: ['Place', () => [
-    el('div', { class: 's-places', role: 'radiogroup', 'aria-label': t('Place') }, PLACES.map(p => el('label', {}, el('input', { type: 'radio', name: 'place', value: p, checked: S.place === p, onchange: () => { S.place = p; save(); go(p); draw(); } }), el('img', { src: `assets/sanctuary/place-${p}.webp`, alt: '', loading: 'lazy' }), el('span', {}, el('b', {}, say(DATA.places[p][0], DATA.places[p][1])), say(DATA.places[p][2], DATA.places[p][3]))))),
-    ['ruin', 'woodland', 'sky'].includes(S.place) ? !S.flat && choice(t('Weather'), 'weather', WEATHER.map(w => [w, t(w[0].toUpperCase() + w.slice(1))]), S.weather, v => { S.weather = v; save(); room?.setWeather(v); }) : el('p', { class: 's-hint' }, t('This place is indoors, so it has no weather.')),
-    el('p', { class: 's-hint' }, t('All five are imagined places. None copies a real building or site.'))]],
+    el('div', { class: 's-places', role: 'radiogroup', 'aria-label': t('Place') }, PLACES.map(p => el('label', {}, el('input', { type: 'radio', name: 'place', value: p, checked: S.place === p, onchange: () => { S.place = p; save(); go(p); draw(); } }), el('img', { src: `assets/sanctuary/place-${p}.webp`, alt: '', loading: 'lazy' }), el('span', {}, el('b', {}, say(DATA.places[p][0], DATA.places[p][1])), el('i', { class: 's-made' }, DATA.places[p][4] ? say(...DATA.kinds.rebuilt) : t('Imagined')), say(DATA.places[p][2], DATA.places[p][3]))))),
+    OPEN.includes(S.place) ? !S.flat && choice(t('Weather'), 'weather', WEATHER.map(w => [w, t(w[0].toUpperCase() + w.slice(1))]), S.weather, v => { S.weather = v; save(); room?.setWeather(v); }) : el('p', { class: 's-hint' }, t('This place is indoors, so it has no weather.')),
+    DATA.places[S.place][4] && el('div', { class: 's-row' }, btn(t('About this place'), () => learn(DATA.places[S.place][4]), { class: 's-link' })),
+    el('p', { class: 's-hint' }, t('An imagined place copies no real building or site. A reconstruction follows the measurements of a real one, and says what we had to guess.'))]],
   practice: ['Practice', () => ritual.panel()],
   cards: ['Cards', () => cards.panel()],
   altar: ['Altar', () => [
@@ -145,7 +146,7 @@ function aside() {  // Move the altar into the part of the picture that a panel 
 
 function learn(id) {  // The history of a thing, by its id, or of a practice, as the same kind of record
   const l = typeof id === 'string' ? DATA.learn.find(x => x.id === id) : id, d = $('#s-learn'), kind = DATA.kinds[l.kind], cite = s => s.split(/(\[\d+\])/).map(x => /^\[\d+\]$/.test(x) ? el('sup', {}, x) : x);
-  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', {}, cite(x))), el('h3', {}, l.heading || t('On this altar')), el('p', {}, l.here),
+  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', {}, cite(x))), el('h3', {}, l.heading || t(l.kind === 'rebuilt' ? 'How we rebuilt it' : 'On this altar')), el('p', {}, l.here),
     l.sources.length ? el('h3', {}, t('Sources')) : '', l.sources.length ? el('ol', {}, l.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))) : '', l.links.length ? el('h3', {}, t('More on this site')) : '', l.links.length ? el('ul', {}, l.links.map(([u, n]) => el('li', {}, el('a', { href: u, target: '_blank' }, n)))) : '');
   d.showModal(); $('h2', d).focus();
 }

@@ -8,7 +8,7 @@ export const TYPES = {  // r: how much room it takes on the altar, in meters. do
   bell: { r: .065, does: 'ring' }, book: { r: .15, does: 'open' }, flowers: { r: .1, colors: ['white', 'gold', 'red'] },
   crystal: { r: .075 }, stone: { r: .06 }, beads: { r: .085 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 }
 };
-export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
+export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
 export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'high'];
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
