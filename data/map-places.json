@@ -498,6 +498,8 @@
   "robben-island-museum": {"kind": "site"},
   "srebrenica-memorial": {"kind": "site"},
   "orphanage-trafficking": {"kind": "several", "areas": ["NPL", "KHM", "HTI"]},
-  "missing-children-secret-network-claims": {"kind": "none"}
+  "missing-children-secret-network-claims": {"kind": "none"},
+  "astrology-personality-claims": {"kind": "none"},
+  "spirit-rapping-claims": {"kind": "area"}
  }
 }

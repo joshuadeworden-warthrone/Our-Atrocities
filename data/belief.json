@@ -208,7 +208,8 @@
     "license_url": "",
     "link": "https://commons.wikimedia.org/wiki/File:R%C3%B6k_runestone_%28R%C3%B6k%2C_%C3%96desh%C3%B6g_Municipality%2C_%C3%96sterg%C3%B6tland%2C_Sweden%29.jpg",
     "focus": "50% 55%"
-   }
+   },
+   "collection": "paganism"
   },
   {
    "id": "indigenous",
@@ -317,7 +318,8 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
     "link": "https://commons.wikimedia.org/wiki/File:Druids_celebrating_at_Stonehenge_%280%29.png",
     "focus": "50% 55%"
-   }
+   },
+   "collection": "paganism"
   },
   {
    "id": "new-movements",
@@ -345,7 +347,8 @@
     "license_url": "",
     "link": "https://commons.wikimedia.org/wiki/File:Fox_Sisters_-_DPLA_-_ce024adb1125d0db5108e1f41fb5a59d.jpg",
     "focus": "50% 45%"
-   }
+   },
+   "collection": "witchcraft"
   },
   {
    "id": "nonreligious",
@@ -744,7 +747,7 @@
        ],
        "role": "both",
        "why": "Fear of the devil drove the accusations. Local quarrels and courts turned them into deaths.",
-       "against": "Charlemagne's law for Saxony, centuries earlier, had set the death penalty for anyone who, believing in witches, burned a person as one. [s13]",
+       "against": "Friedrich Spee, a Jesuit priest, published a book against the trials in 1631. [s69] Centuries earlier, Charlemagne's law for Saxony had set the death penalty for anyone who, believing in witches, burned a person as one. [s13]",
        "records": [
         "salem-witch-trials"
        ],
@@ -1512,6 +1515,14 @@
      "url": "https://www.posenlibrary.com/node/12688",
      "tier": 1,
      "checked": "2026-12-25"
+    },
+    {
+     "id": "s69",
+     "title": "Persecution of witches",
+     "publisher": "Historisches Lexikon Bayerns",
+     "url": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3APersecution_of_witches",
+     "tier": 2,
+     "checked": "2026-12-26"
     }
    ],
    "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo",
@@ -3494,16 +3505,12 @@
    "id": "paganism",
    "name": "Paganism",
    "es": "Paganismo",
-   "state": "planned",
+   "state": "started",
    "text": "The older religions of Europe, and the modern movements that draw on them, kept apart.",
    "links": [
     [
-     "European paganism",
-     "belief.html#european-paganism"
-    ],
-    [
-     "Modern paganism",
-     "belief.html#modern-paganism"
+     "Paganism, then and now",
+     "belief/paganism.html"
     ]
    ]
   },
@@ -3515,8 +3522,8 @@
    "text": "People accused of witchcraft are not the same as people who practice magic. We study both, and people accused today. Claims that can be tested go to the Claims Observatory.",
    "links": [
     [
-     "Witch trials in Europe",
-     "belief/christianity.html#witch-trials"
+     "Witchcraft and esotericism",
+     "belief/witchcraft.html"
     ],
     [
      "Salem",
@@ -4087,5 +4094,1095 @@
     }
    }
   ]
- }
+ },
+ "collections": [
+  {
+   "id": "paganism",
+   "area": "paganism",
+   "name": "Paganism",
+   "es": "Paganismo",
+   "title": "Paganism, then and now",
+   "lede": "“Pagan” was a word used by Christians for people who were not. It covers many old religions that never thought of themselves as one, and new movements that look back to them. This page keeps the two apart.",
+   "status": "review",
+   "checked": "2026-12-26",
+   "find": "pagan heathen druid druidry norse asatru wicca hellenism romuva rodnovery slavic native faith celtic baltic greek roman gods polytheism",
+   "panels": [
+    {
+     "label": "Then",
+     "es": "Antes",
+     "src": "assets/photos/altar-domitius-ahenobarbus-louvre-n2-cropped-clo-64ac13.webp",
+     "alt": "Marble carving of Roman men at an altar with an animal led up for sacrifice",
+     "caption": "Sacrifice at a Roman altar, late 100s BCE.",
+     "credit": "Jastrow via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Altar_Domitius_Ahenobarbus_Louvre_n2_%28cropped%29%2C_closeup_of_sacrificial_scene.jpg",
+     "focus": "55% 40%"
+    },
+    {
+     "label": "Now",
+     "es": "Ahora",
+     "src": "assets/photos/jore-kulionyse-9b151b.webp",
+     "alt": "A crowd in a forest around a small fire, with a banner that reads Romuva",
+     "caption": "A spring festival of Romuva in Lithuania, 2015.",
+     "credit": "Šarūnas Šimkus-Kalvaitis via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Jor%C4%97_Kulionyse.JPG",
+     "focus": "50% 60%"
+    }
+   ],
+   "facts": [
+    [
+     "What it covers",
+     "Qué abarca",
+     "Six old and new religions of Europe, side by side. There were many more."
+    ],
+    [
+     "The main problem",
+     "El problema principal",
+     "Most old European religions are known mainly from outsiders, and often from the people who ended them. [s9]"
+    ],
+    [
+     "People today",
+     "Personas hoy",
+     "74,000 people wrote in “Pagan” and 13,000 “Wicca” in the 2021 census of England and Wales. [s15] We know of no reliable count for the world."
+    ],
+    [
+     "Oldest or newest?",
+     "¿Antiguo o nuevo?",
+     "None of the modern movements here has been shown to descend unbroken from an ancient one."
+    ],
+    [
+     "Not covered here",
+     "No incluido",
+     "Indigenous religions, which are not “pagan” and are studied community by community."
+    ]
+   ],
+   "parts": [
+    {
+     "id": "side-by-side",
+     "name": "The old religion and the new one",
+     "es": "La religión antigua y la nueva",
+     "text": [
+      "For each, we say what the evidence shows about the old religion, who told us, and what really connects it with the people who honor those gods today. A recent beginning does not make a religion less sincere. It does mean that its history has to be told truthfully."
+     ],
+     "pairs": [
+      {
+       "id": "greece-and-rome",
+       "name": "Greece and Rome",
+       "es": "Grecia y Roma",
+       "then": "Greeks honored twelve chief gods and many others. They had no holy book like the Bible and no strict class of priests. The central act was sacrificing an animal at an outdoor altar, often followed by a shared meal, and festivals filled the year. [s1]",
+       "told": "Here, unusually, the worshippers left their own temples, laws and writing.",
+       "now": "In Greece, followers of the old gods won legal standing in 2017, according to the council that represents them. Before that they could not, for example, buy land for a house of worship. [s18]",
+       "link": "A revival. Laws of the 300s closed the temples and made sacrifice a crime punished by death. [s4]",
+       "proof": "testimony"
+      },
+      {
+       "id": "norse",
+       "name": "The Norse gods",
+       "es": "Los dioses nórdicos",
+       "then": "Viking Age people made offerings in wells, lakes and halls. At Trelleborg in Denmark, five people were found in wells, four of them children aged about 4 to 7. Archaeologists read them as sacrifices. [s6]",
+       "told": "Mostly Christians, writing later or from far away. The two best-known accounts of mass sacrifice, at Lejre and Uppsala, came from men who never saw one, and may be propaganda. [s6]",
+       "now": "Iceland recognized a revived Norse religion in 1973. It has about 7,000 members in a country of 387,000. Its leader says it has “no revealed truth or strict commandments.” [s13]",
+       "link": "A revival from medieval texts and archaeology.",
+       "proof": "archaeology"
+      },
+      {
+       "id": "druids",
+       "name": "The Druids",
+       "es": "Los druidas",
+       "then": "Druids were a learned and priestly class among Celtic peoples. Almost everything written about them comes from the Romans who conquered them, and experts agree on no object that was certainly theirs. [s7] Lindow Man, killed in England about 2,000 years ago, is often called a Druid sacrifice. The British Museum says that cannot be known for certain. [s8]",
+       "told": "Their enemies. Historians treat Julius Caesar’s claims with caution. [s7]",
+       "now": "In 2010 the Charity Commission for England and Wales accepted The Druid Network as a religious charity. Its Druidry holds nature sacred, and its rules reject killing any person or animal as sacrifice. [s12]",
+       "link": "A modern religion inspired by an ancient name. The network describes itself as heir to a native tradition; the Commission judged the present belief, not that history. [s12] The tie between Druids and Stonehenge is also modern. [s7]",
+       "proof": "contested"
+      },
+      {
+       "id": "baltic",
+       "name": "Baltic religion",
+       "es": "La religión báltica",
+       "then": "Lithuania’s rulers accepted baptism only in the 1380s, largely as a political choice when their grand duke married the queen of Poland. In the region of Samogitia, old practice lasted for generations after that. [s10]",
+       "told": "Largely the chronicles of the Teutonic Knights, who were at war with them. [s10]",
+       "now": "Romuva revives the old Baltic faith. Followers numbered about 5,100 in 2015. [s19]",
+       "link": "A revival that draws on Lithuanian folk custom. The sources we opened do not settle how much of that custom is older than Christianity.",
+       "proof": "contested"
+      },
+      {
+       "id": "slavic",
+       "name": "Slavic religion",
+       "es": "La religión eslava",
+       "then": "In 980 Vladimir of Kiev set up a wooden figure of the thunder god Perun, with a silver head and a gold mouth, on a hill by his palace. Eight years later he threw the idols down and had the city baptized by force. [s9]",
+       "told": "Christian chroniclers and foreign travelers. Writing reached the Slavs along with Christianity, so there is no pagan literature. Some temples were described by the very people who destroyed them. [s9]",
+       "now": "Slavic Native Faith grew out of the Romantic movement of the 1800s and expanded after the fall of communism. It has no single doctrine. Some branches use nationalist and xenophobic language, though quieter patriotism is more common. [s11]",
+       "link": "A revival. One text that some followers use, the Book of Veles, is only alleged to be ancient. It was first published in the 1950s. [s11]",
+       "proof": "scholarship"
+      },
+      {
+       "id": "wicca",
+       "name": "Wicca",
+       "es": "La wicca",
+       "then": "There is no ancient Wicca. The idea that people tried as witches were members of a surviving pagan religion was disproved by historians from the 1970s on. [s14]",
+       "told": "Gerald Gardner, an Englishman, said that he was initiated into a group of witches in 1939. He is still the only source for it. [s14]",
+       "now": "Wiccans honor a goddess and a god, often in small groups called covens. [s14] Since 2007 their five-pointed star may be carved on the headstones of American veterans. [s22]",
+       "link": "A new religion, most likely developed by Gardner and his friends. [s14]",
+       "proof": "scholarship"
+      }
+     ]
+    },
+    {
+     "id": "harm-done",
+     "name": "Harm done in the name of the old gods",
+     "es": "Daños en nombre de los dioses antiguos",
+     "text": [
+      "These are historical events. No one we cite defends them today."
+     ],
+     "chapters": [
+      {
+       "when": "About 225 to 114 BCE",
+       "title": "Buried alive in Rome",
+       "text": [
+        "More than once, in times of fear, Romans buried a Greek man and woman and a Gaulish man and woman alive in the cattle market of Rome. They acted on the instructions of sacred books. [s2] Roman writers disagree about the years."
+       ],
+       "role": "motive",
+       "why": "The killings were meant to win the favor of the gods. War set the moment.",
+       "against": "In 97 BCE, by Pliny’s account, the Senate forbade human sacrifice. [s2]",
+       "year": -216
+      },
+      {
+       "when": "186 BCE",
+       "title": "Rome crushes the followers of Bacchus",
+       "text": [
+        "Rome’s Senate broke up the groups that worshipped the wine god Bacchus across Italy. No more than five people could meet without permission. Shared funds, oaths and secret rites were banned, and breaking the rules could mean death. [s3]"
+       ],
+       "role": "both",
+       "why": "The state wanted control over worship, and over any group that it did not run.",
+       "year": -186
+      }
+     ]
+    },
+    {
+     "id": "harm-suffered",
+     "name": "Harm done to people called pagan",
+     "es": "Daños contra quienes llamaron paganos",
+     "text": [],
+     "chapters": [
+      {
+       "when": "300s",
+       "title": "The temples are closed",
+       "text": [
+        "A Roman law of the 300s ordered all temples closed at once and forbade sacrifice. Anyone who disobeyed was to be killed and their property taken. Governors who failed to act faced the same. [s4] A law is not proof of how often it was carried out."
+       ],
+       "role": "both",
+       "why": "Christian emperors wanted one public religion, and an obedient empire.",
+       "year": 340
+      },
+      {
+       "when": "March 415",
+       "title": "The killing of Hypatia",
+       "text": [
+        "Hypatia taught philosophy in Alexandria. A crowd of Christians, led by a church reader named Peter, killed her. They blamed her for a quarrel between the governor, whom she knew, and the bishop, Cyril. [s5]"
+       ],
+       "role": "both",
+       "why": "It was a fight over power in the city, carried out by a religious crowd.",
+       "against": "Socrates, a Christian historian of the time, wrote that it brought disgrace on Cyril and on the whole church of Alexandria. Nothing, he said, is further from the spirit of Christianity than massacres. [s5]",
+       "year": 415
+      },
+      {
+       "when": "About 775 to 790",
+       "title": "Death for refusing baptism",
+       "text": [
+        "In conquered Saxony, Charlemagne’s law set the death penalty for refusing baptism and for burning the dead in the old way. [s20]"
+       ],
+       "role": "both",
+       "why": "The law served conversion and conquest at once.",
+       "against": "Alcuin of York, a churchman who advised him, wrote that faith is “a thing of free will, not of constraint.” [s21]",
+       "year": 785
+      },
+      {
+       "when": "1300s",
+       "title": "Crusade in the Baltic",
+       "text": [
+        "Crusaders fighting Lithuania emptied western Samogitia of its people and burned holy woods and shrines elsewhere. [s10] Raids went on around the time that Lithuania itself was becoming Christian, which later writers have called hypocrisy. [s10]"
+       ],
+       "role": "both",
+       "why": "The Teutonic Knights fought for the church and for land.",
+       "year": 1385
+      },
+      {
+       "when": "2019 to 2021",
+       "title": "Refused as a religion in Lithuania",
+       "text": [
+        "Lithuania’s parliament turned down Romuva’s request for state recognition in 2019, with 40 in favor, 31 against and 15 abstaining. [s19] The Catholic bishops’ conference had written to members of parliament that its beliefs were “superstitions and peasants’ customs, with a shade of magic.” [s16]"
+       ],
+       "role": "both",
+       "why": "Lawmakers judged a belief that the state had no right to judge.",
+       "against": "In 2021 the European Court of Human Rights found that Lithuania had broken the group’s rights and had given no reasonable, objective justification. [s16] [s19] The state has since recognized it. [s17]",
+       "year": 2019
+      }
+     ]
+    },
+    {
+     "id": "misuse",
+     "name": "When racists claim the old gods",
+     "es": "Cuando los racistas reclaman a los dioses antiguos",
+     "text": [],
+     "chapters": [
+      {
+       "when": "Today",
+       "title": "Norse symbols and white supremacy",
+       "text": [
+        "The Asatru Folk Assembly, an American group, practices Norse paganism “with a white supremacist slant,” according to the Anti-Defamation League. The League also says that most followers of Asatru are not racist, and that a minority are. [s23]"
+       ],
+       "role": "justification",
+       "why": "A religion is used to dress up an idea about race.",
+       "against": "In 2016 Heathen groups signed Declaration 127, refusing to “promote, associate, or do business with” the Assembly. [s24] Iceland’s Norse religion “strictly distances itself” from such groups. “We are open to all,” its leader says. [s13]",
+       "year": 2016
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "name": "What we cannot say",
+     "es": "Lo que no podemos decir",
+     "text": [
+      "How common human sacrifice was in northern Europe is not known. Some was real, because bones show it. Some was invented or enlarged by enemies. The Romans condemned it in others while their own city had done it. [s2] [s6] [s7]",
+      "No one can say what ordinary Druid, Baltic or Slavic worshippers thought of their own gods, because none of them left us a text.",
+      "We still lack good sources on women in these religions, on the religions of Finland, Hungary and pre-Roman Spain, and on how modern Pagans in the United States describe themselves."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Greek Gods and Religious Practices",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/greek-gods-and-religious-practices",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Livy, Pliny, Plutarch and Dio on Roman human sacrifice",
+     "publisher": "Ethnic Relations and Migration in the Ancient World, Philip A. Harland",
+     "url": "https://www.philipharland.com/Blog/2024/05/romans-plutarch-on-customs-related-to-human-sacrifice-early-second-century-ce/",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Decree of the Senate on the Bacchanalia (186 BCE)",
+     "publisher": "Roman Law Library, University of Grenoble",
+     "url": "https://droitromain.univ-grenoble-alpes.fr/Anglica/Bacchanal_johnson.htm",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Theodosian Code XVI.10.4: closing the temples",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/codex-theod1.asp",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "Socrates Scholasticus: The Murder of Hypatia",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/hypatia.asp",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Human sacrifices?",
+     "publisher": "National Museum of Denmark",
+     "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/religion-magic-death-and-rituals/human-sacrifices/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Why do we know so little about the Druids?",
+     "publisher": "National Geographic",
+     "url": "https://www.nationalgeographic.com/history/article/why-know-little-druids",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Lindow Man",
+     "publisher": "British Museum",
+     "url": "https://www.britishmuseum.org/explore/highlights/highlight_objects/pe_prb/l/lindow_man.aspx",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "Slavic Religion",
+     "publisher": "Encyclopedia of Religion, Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/slavic-religion",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "The Conversion of Lithuania, 1387 (1987)",
+     "publisher": "William Urban, Lituanus",
+     "url": "https://www.lituanus.org/wp-content/uploads/2025/01/3-The-Conversion-of-Lithuania-1387.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Slavic Native Faith (excerpt)",
+     "publisher": "Cambridge University Press",
+     "url": "https://assets.cambridge.org/97810095/39593/excerpt/9781009539593_excerpt.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "The Druid Network: decision of September 21, 2010",
+     "publisher": "Charity Commission for England and Wales",
+     "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/324236/druiddec.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "After 1,000 years, a new temple to the Norse gods rises in Iceland (2024)",
+     "publisher": "Religion News Service",
+     "url": "https://religionnews.com/2024/02/06/after-1000-years-a-new-temple-to-the-norse-gods-rises-in-iceland/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "Lecture on modern pagan witchcraft (2025)",
+     "publisher": "Ronald Hutton, Gresham College",
+     "url": "https://www.gresham.ac.uk/sites/default/files/transcript/2025-04-28_1425_Hutton-T.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "Religion, England and Wales: Census 2021",
+     "publisher": "Office for National Statistics",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Recognition of paganism, or not, in Lithuania: Romuva (2021)",
+     "publisher": "Law & Religion UK",
+     "url": "https://lawandreligionuk.com/2021/06/15/recognition-of-paganism-or-not-in-lithuania-romuva/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Lithuanian pagans find government recognition, want more (2025)",
+     "publisher": "Religion Watch, Baylor University",
+     "url": "https://religionwatch.web.baylor.edu/news/story/2025/lithuanian-pagans-find-government-recognition-want-more",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "Paganism accorded status of a “known religion” in Greece (2017)",
+     "publisher": "ConstitutionNet",
+     "url": "https://constitutionnet.org/news/paganism-accorded-status-known-religion-protected-constitution-greece",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "ECHR sides with Lithuania’s neo-pagans in dispute over state recognition",
+     "publisher": "LRT, Lithuania’s public broadcaster",
+     "url": "https://www.lrt.lt/en/news-in-english/19/1427404/echr-sides-with-lithuania-s-neo-pagans-in-dispute-over-state-recognition",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "Capitulary for Saxony (775 to 790)",
+     "publisher": "Fordham University Medieval Sourcebook",
+     "url": "https://sourcebooks.web.fordham.edu/source/carol-saxony.asp",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "Letters of Alcuin on the conversion of the Saxons",
+     "publisher": "Quoted in Neander, Light in the Dark Places",
+     "url": "https://ccel.org/ccel/neander_a/light/light.iv.ii.vii.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Veterans win right to post religious symbol on headstones (2007)",
+     "publisher": "American Civil Liberties Union",
+     "url": "https://www.aclu.org/press-releases/veterans-win-right-post-religious-symbol-headstones",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "Hate symbols: Asatru Folk Assembly",
+     "publisher": "Anti-Defamation League",
+     "url": "https://go.adl.org/resources/hate-symbol/asatru-folk-assembly",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s24",
+     "title": "Declaration 127",
+     "publisher": "The Troth",
+     "url": "https://thetroth.org/?p=6629",
+     "tier": 1,
+     "checked": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "witchcraft",
+   "area": "witchcraft",
+   "name": "Witchcraft and Esotericism",
+   "es": "Brujería y esoterismo",
+   "title": "Witchcraft and esotericism",
+   "lede": "Three things share one word. Some people were accused of witchcraft. Others practiced magic, then or now. And some claims about hidden powers can be tested. Mixing them up has cost lives.",
+   "status": "review",
+   "checked": "2026-12-26",
+   "find": "witch witches magic occult occultism esoteric esotericism hermeticism alchemy astrology spiritualism golden dawn wicca cunning folk witch trials sorcery albinism satanic panic",
+   "panels": [
+    {
+     "label": "Accused",
+     "es": "Acusadas",
+     "src": "assets/photos/zeitung-derenburg-1555-crop-5911d4.webp",
+     "alt": "Colored woodcut of people being burned as witches while men tend the fire",
+     "caption": "A news sheet on a witch burning at Derenburg, Germany, 1555.",
+     "credit": "Printed 1555 via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Zeitung_Derenburg_1555_crop.jpg",
+     "focus": "20% 50%"
+    },
+    {
+     "label": "Practiced",
+     "es": "Practicada",
+     "src": "assets/photos/horned-god-and-mother-goddess-doreen-valiente-s-738146.webp",
+     "alt": "Two carved wooden figures of a horned god and a goddess between candles",
+     "caption": "The god and goddess of Wicca, from the altar of Doreen Valiente.",
+     "credit": "Midnightblueowl via Wikimedia Commons",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Horned_God_and_Mother_Goddess_%28Doreen_Valiente%27s_Altar%29.jpg",
+     "focus": "50% 60%"
+    },
+    {
+     "label": "Claimed",
+     "es": "Afirmada",
+     "src": "assets/photos/fox-sisters-dpla-ce024adb1125d0db5108e1f41fb5a59-44ab28.webp",
+     "alt": "Framed portraits of three women",
+     "caption": "The Fox sisters, who said that they spoke with the dead.",
+     "credit": "Unknown photographer via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Fox_Sisters_-_DPLA_-_ce024adb1125d0db5108e1f41fb5a59d.jpg",
+     "focus": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Killed in Europe",
+     "Muertes en Europa",
+     "About 45,000 people, mostly from the 1400s to the 1700s. About three in four of the accused were women. [s3]"
+    ],
+    [
+     "Were they witches?",
+     "¿Eran brujas?",
+     "Researchers who studied every known Scottish case found no evidence of an organized witch cult. [s1]"
+    ],
+    [
+     "Still happening",
+     "Sigue ocurriendo",
+     "At least 20,000 victims of accusations and ritual attacks were reported in 60 countries from 2009 to 2019. The true number is higher. [s6]"
+    ],
+    [
+     "People who practice",
+     "Quienes la practican",
+     "13,000 people wrote in “Wicca” in the 2021 census of England and Wales. [s7]"
+    ],
+    [
+     "What tests show",
+     "Qué muestran las pruebas",
+     "Two famous claims, astrology and spirit rapping, did not hold up well when examined. [s20] [s21]"
+    ]
+   ],
+   "parts": [
+    {
+     "id": "accused",
+     "name": "People accused",
+     "es": "Personas acusadas",
+     "text": [
+      "Being accused says nothing about what a person believed or did. Most of the people in this part were ordinary neighbors."
+     ],
+     "chapters": [
+      {
+       "when": "1563 to 1736",
+       "title": "Scotland’s witch trials",
+       "text": [
+        "At least 3,837 people were accused in Scotland, and 84 percent of them were women. Sentences are known for only 305 people. Of those, 205 were to be executed. The most common torture was keeping people awake. [s1]",
+        "The records correct some familiar ideas. Only nine of the accused were midwives, folk healing came up in about 4 percent of cases, and the coven of thirteen is a modern invention. [s1]",
+        "In 2022 Scotland’s first minister, Nicola Sturgeon, formally apologized. “It was injustice on a colossal scale,” she said. [s4]"
+       ],
+       "role": "both",
+       "why": "Fear of the devil met local quarrels, and the courts of church and state acted on both.",
+       "year": 1650
+      },
+      {
+       "when": "1616 to 1631",
+       "title": "The prince-bishops’ trials in Germany",
+       "text": [
+        "In Bamberg and Würzburg, towns ruled by Catholic prince-bishops, 900 to 1,200 people were executed, most of them around 1626 to 1630. Fewer can be confirmed by name or file: at least 376 in Würzburg and 203 in Bamberg. Children were among the victims in the wider region. [s2]",
+        "Torture was a lawful way of finding the truth, and a trial could end only in acquittal or death. [s2]"
+       ],
+       "role": "both",
+       "why": "Rulers who were also bishops had the belief, the courts and the power in one hand.",
+       "against": "Friedrich Spee, a Jesuit priest, published a book against the trials in 1631. In 1652 a lawyer, Georg Christoph Walther, wrote that it was better “to let 100 guilty people go free than to condemn one innocent person.” [s2]",
+       "year": 1628,
+       "figure": {
+        "src": "assets/photos/cautio-criminalis-1631-a3b08c.webp",
+        "alt": "Title page of a book in Latin, printed in red and black",
+        "caption": "Spee’s book, 1631. It names the author only as “an unknown Roman theologian.”",
+        "credit": "Friedrich Spee via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Cautio_criminalis_1631.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "when": "1692 to 1693",
+       "title": "Salem, Massachusetts",
+       "text": [
+        "Nineteen people were hanged and one man was pressed to death after a court accepted testimony about visions. [s8] [s9] No one was burned."
+       ],
+       "role": "both",
+       "why": "Belief in the devil’s power shaped what the court counted as proof.",
+       "records": [
+        "salem-witch-trials"
+       ],
+       "year": 1692
+      },
+      {
+       "when": "1980s and 1990s",
+       "title": "The “satanic panic”",
+       "text": [
+        "In the United States, more than 12,000 claims of satanic ritual abuse were made. Nearly 200 people were charged and dozens were convicted. The claims were unsubstantiated, and many of the convicted were later freed. In the best-known case, at the McMartin preschool, children were asked leading questions and the trial ended without a conviction. [s23]",
+        "Child abuse is real and common. The false part was a secret satanic network."
+       ],
+       "role": "context",
+       "why": "Talk shows, untrained questioning and fear of the devil fed one another.",
+       "year": 1986
+      }
+     ]
+    },
+    {
+     "id": "today",
+     "name": "Accused today",
+     "es": "Acusadas hoy",
+     "text": [
+      "In 2021 the United Nations Human Rights Council condemned killings, mutilation, burning and torture that follow accusations of witchcraft. It also told governments to keep these crimes apart from the lawful practice of religion. [s5] The groups most at risk are women, older people, children, people with disabilities and people with albinism. [s5] [s6]"
+     ],
+     "chapters": [
+      {
+       "when": "2013",
+       "title": "Kepari Leniata, Papua New Guinea",
+       "text": [
+        "Kepari Leniata was 20. In Mount Hagen, the relatives of a boy who had died of an illness blamed her for his death, and burned her alive. A year later no one had been brought to justice. [s10]",
+        "That May, parliament repealed a 1971 law that had allowed a lighter sentence for an attacker who said that the victim was a sorcerer. [s10]"
+       ],
+       "role": "motive",
+       "why": "The killers acted on a belief about the cause of a death.",
+       "against": "More than 100 local human rights defenders around Mount Hagen rescue people who are accused, and a theater group tours with the message “women, not witches.” [s11]",
+       "year": 2013
+      },
+      {
+       "when": "Today",
+       "title": "The camps of northern Ghana",
+       "text": [
+        "More than 500 people, most of them older women, were living in four camps when Amnesty International visited in 2023 and 2024. They fled there after being accused, often following a death or an illness in the family. [s12]",
+        "Parliament passed a law against such accusations in 2023, but the president at the time did not sign it. It was brought back in July 2026. [s13]"
+       ],
+       "role": "both",
+       "why": "Belief names the culprit. Poverty, age and family disputes decide who it is.",
+       "against": "Zeinab Bogie has lived in the Gambaga camp for 25 years. “I don’t want to die here,” she said. Mariama Wambie, at Kukuo, wants the law passed so that “what happened to me should not happen to the next generation.” [s13]",
+       "year": 2024,
+       "figure": {
+        "src": "assets/photos/gambaga-witch-camp-1e522e.webp",
+        "alt": "Round mud houses with thatched roofs around a yard",
+        "caption": "The camp at Gambaga, Ghana.",
+        "credit": "Ruky Wunpini via Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Gambaga_Witch_Camp.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "when": "Today",
+       "title": "People with albinism",
+       "text": [
+        "A charity, Under the Same Sun, has recorded 745 attacks on people with albinism in 31 countries, including 255 killings. Tanzania has the most reports, 214. The true number is likely much higher. [s14]"
+       ],
+       "role": "both",
+       "why": "The attacks rest on beliefs about their bodies. Money also plays a part.",
+       "year": 2015
+      },
+      {
+       "when": "2000 to 2003",
+       "title": "Killings counted by India’s police",
+       "text": [
+        "India’s crime bureau counts witchcraft as a motive for murder. It recorded 126 such murders in 2000, 126 in 2001, 151 in 2002 and 129 in 2003. [s15] We have not yet found a newer official table that we could open."
+       ],
+       "role": "motive",
+       "why": "This is the motive that the police recorded.",
+       "year": 2002
+      }
+     ]
+    },
+    {
+     "id": "practiced",
+     "name": "People who practiced magic",
+     "es": "Personas que practicaban la magia",
+     "text": [
+      "These people used the word magic, or something like it, for what they themselves did."
+     ],
+     "entries": [
+      {
+       "id": "cunning-folk",
+       "name": "Cunning folk",
+       "es": "Curanderos y adivinos",
+       "when": "England and Wales, 1700s and 1800s",
+       "text": "Neighbors paid “cunning folk” to find stolen goods, tell fortunes, treat illness and lift curses. Most were tradesmen such as shoemakers and blacksmiths. They also named supposed witches, so they could feed accusations as well as calm them. The law on fortune-telling was rarely used in the 1700s. [s16]",
+       "shows": "A paid service that people used widely. That it was popular is not proof that it worked.",
+       "proof": "scholarship"
+      },
+      {
+       "id": "modern-witchcraft",
+       "name": "Wicca and modern witchcraft",
+       "es": "Wicca y brujería moderna",
+       "when": "England, from the 1940s",
+       "text": "Gerald Gardner made Wicca public, and Doreen Valiente, whom he initiated in 1953, wrote many of its chants. [s17] [s18] Wiccans honor a goddess and a god. [s17]",
+       "shows": "A new religion, not a survival. Historians have shown that the people tried as witches were not pagans in hiding. [s17]",
+       "proof": "scholarship",
+       "more": [
+        "The full comparison is on the page about paganism",
+        "belief/paganism.html#wicca"
+       ]
+      },
+      {
+       "id": "golden-dawn",
+       "name": "The Golden Dawn",
+       "es": "La Aurora Dorada",
+       "when": "London, from 1888",
+       "text": "Three Freemasons founded this order to teach astrology, tarot and ritual magic. Women joined as equals, which Freemasonry did not allow. The poet W. B. Yeats was a member. [s19]",
+       "shows": "Its founding papers were said to come from a German adept. Whether they were real, or whether she existed, has been doubted since the start. [s19]",
+       "proof": "contested"
+      }
+     ]
+    },
+    {
+     "id": "esoteric",
+     "name": "Hidden knowledge",
+     "es": "Conocimiento oculto",
+     "text": [
+      "Scholars use “esotericism” as an umbrella word for currents as different as alchemy, astrology and Spiritualism. [s22] One historian calls it a wastebasket for knowledge that others rejected. [s26]"
+     ],
+     "entries": [
+      {
+       "id": "hermeticism",
+       "name": "Hermeticism",
+       "es": "Hermetismo",
+       "when": "Egypt, from about the first century",
+       "text": "Writings credited to Hermes Trismegistus were put into Latin from 1463 by Marsilio Ficino, for Cosimo de’ Medici. Scholars of the time thought them very ancient. In 1614 Isaac Casaubon showed that they were much later. [s24]",
+       "shows": "The writings are real. Their claimed age was wrong, and a careful reader proved it.",
+       "proof": "scholarship",
+       "figure": {
+        "src": "assets/photos/hermes-mercurius-trismegistus-siena-cathedral-6018e1.webp",
+        "alt": "Floor mosaic of a bearded man in a tall hat handing a book to two others",
+        "caption": "Hermes shown as living in the time of Moses. Siena Cathedral, 1480s.",
+        "credit": "Unknown artist via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Hermes_mercurius_trismegistus_siena_cathedral.jpg",
+        "focus": "50% 30%"
+       }
+      },
+      {
+       "id": "alchemy",
+       "name": "Alchemy",
+       "es": "Alquimia",
+       "when": "Europe, to the 1700s",
+       "text": "Isaac Newton wrote more than a million words on alchemy and kept the work private. Alchemy had been illegal in England since 1404, and the chemist Robert Boyle lobbied to lift the ban in 1689. [s25]",
+       "shows": "Its aim of making gold failed. Its laboratory work fed into chemistry, and some historians trace a debt to it in Newton’s study of light. [s25]",
+       "proof": "scholarship",
+       "figure": {
+        "src": "assets/photos/isaac-newton-alchemical-manuscript-page-aq17-2-5c6090.webp",
+        "alt": "A handwritten page in brown ink",
+        "caption": "A page of Newton’s notes on alchemy.",
+        "credit": "Isaac Newton via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Isaac_Newton_alchemical_manuscript_page_AQ17_%282%29.jpg",
+        "focus": "50% 20%"
+       }
+      },
+      {
+       "id": "astrology",
+       "name": "Astrology",
+       "es": "Astrología",
+       "when": "Mesopotamia, from the second millennium BCE",
+       "text": "Babylonian priests read the sky for warnings to the king and the state. Greek thinkers later joined this to birth charts, and Ptolemy wrote the book that Western astrology still builds on. [s27]",
+       "shows": "Early sky-watching produced real records. The claim that a birth chart shows character has been tested, and has not been shown.",
+       "proof": "testimony",
+       "more": [
+        "See the test below",
+        "belief/witchcraft.html#tested"
+       ]
+      },
+      {
+       "id": "spiritualism",
+       "name": "Spiritualism",
+       "es": "Espiritismo",
+       "when": "New York, from 1848",
+       "text": "Spiritualists believe that the living can speak with the dead. The movement drew people bereaved by the Civil War, and it was tied to campaigns against slavery and for votes for women. Most mediums were women. [s21] [s28]",
+       "shows": "It gave comfort, and it gave women a public voice. Its first famous proof was later confessed to be a trick. [s21]",
+       "proof": "testimony",
+       "more": [
+        "See the confession below",
+        "belief/witchcraft.html#tested"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tested",
+     "name": "Claims put to the test",
+     "es": "Afirmaciones puestas a prueba",
+     "text": [
+      "Whether a spirit exists may be beyond any test. Whether an astrologer can match a chart to a person is not. Where a claim can be tested, it has its own record in the Claims Observatory."
+     ],
+     "tests": [
+      {
+       "name": "Can astrologers match a birth chart to a person?",
+       "es": "¿Puede un astrólogo emparejar una carta con una persona?",
+       "how": "Shawn Carlson’s test, published in Nature in 1985, gave astrologers a birth chart and three personality profiles. One belonged to the person. Neither side knew which. [s20]",
+       "score": [
+        34,
+        33,
+        50
+       ],
+       "labels": [
+        "They were right",
+        "Guessing alone",
+        "What the astrologers predicted"
+       ],
+       "end": "The result was no better than guessing. [s20] A second test, in the Netherlands, found the same. [s31] A later reanalysis of the first says the astrologers did slightly better than chance, though not enough to prove astrology. [s30]",
+       "record": "astrology-personality-claims"
+      },
+      {
+       "name": "Were the Fox sisters hearing the dead?",
+       "es": "¿Oían a los muertos las hermanas Fox?",
+       "how": "In 1848 two girls in Hydesville, New York, said that knocks in their house were a spirit. Their fame helped start Spiritualism. In 1888 Maggie Fox stood on a New York stage and said they had made the sounds themselves, with an apple on a string and then with their joints and toes. [s21]",
+       "end": "She called it “a very common delusion.” About a year later she took the confession back. [s21]",
+       "record": "spirit-rapping-claims"
+      }
+     ]
+    },
+    {
+     "id": "banned",
+     "name": "When a state decides what is occult",
+     "es": "Cuando el Estado decide qué es ocultismo",
+     "text": [],
+     "chapters": [
+      {
+       "when": "1941",
+       "title": "The Nazi arrests of astrologers",
+       "text": [
+        "Nazi leaders took up some occult ideas and tolerated what they called “border science.” In May 1941 Hitler’s deputy, Rudolf Hess, flew to Scotland, and his flight was blamed on astrology. Hundreds of occultists were then detained, and thousands of books were taken. [s29]"
+       ],
+       "role": "context",
+       "why": "The aim was control. The same state used such ideas when they suited it.",
+       "year": 1941
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "name": "What we cannot say",
+     "es": "Lo que no podemos decir",
+     "text": [
+      "The number killed as witches in Europe is an estimate, because many court files are lost. A claim of nine million dead is far outside what historians accept. [s3]",
+      "Nobody knows how many people are killed over accusations today. The United Nations calls the data underreported and incomplete. [s6]",
+      "We do not decide whether magic or spirits exist. We say what was claimed, what was tested and what was done to people."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Introduction to Scottish witchcraft",
+     "publisher": "Survey of Scottish Witchcraft, University of Edinburgh",
+     "url": "https://witches.hca.ed.ac.uk/about/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Persecution of witches",
+     "publisher": "Historisches Lexikon Bayerns",
+     "url": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3APersecution_of_witches",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Searching for the Victims of the Early Modern European Witch-Hunt (2019)",
+     "publisher": "Joe W. E. Chaplin, Essex Student Journal",
+     "url": "https://publications.essex.ac.uk/esj/article/id/12/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Scotland issues formal apology to thousands accused of witchcraft (2022)",
+     "publisher": "Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/smart-news/scotland-issues-formal-apology-to-thousands-accused-of-witchcraft-180979869/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "Resolution 47/8 on harmful practices related to accusations of witchcraft (2021)",
+     "publisher": "United Nations Human Rights Council",
+     "url": "https://digitallibrary.un.org/record/3936009/files/A_HRC_RES_47_8-EN.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Study on harmful practices related to accusations of witchcraft (2023)",
+     "publisher": "Office of the UN High Commissioner for Human Rights",
+     "url": "https://static1.squarespace.com/static/636a707e71e94d4e82623edb/t/640af5d6aec9b87f874dc17f/1727226202720/G2300784.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Religion, England and Wales: Census 2021",
+     "publisher": "Office for National Statistics",
+     "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "The Executions",
+     "publisher": "Massachusetts Archives",
+     "url": "https://digitalarchives.sec.state.ma.us/the-executions/",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "The Trials",
+     "publisher": "Massachusetts Archives",
+     "url": "https://digitalarchives.sec.state.ma.us/the-trials/",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "No justice for woman burned alive in “sorcery” attack (2014)",
+     "publisher": "Amnesty International",
+     "url": "https://www.amnesty.org/en/latest/news/2014/02/png-no-justice-woman-burned-alive-sorcery-attack-2/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Women, Not Witches (2019)",
+     "publisher": "Ms. Magazine",
+     "url": "https://msmagazine.com/2019/10/30/women-not-witches/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "Ghana: Hundreds accused of witchcraft urgently need protection (2025)",
+     "publisher": "Amnesty International",
+     "url": "https://www.amnesty.org/en/latest/news/2025/04/ghana-witchcraft-accusations/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "“I wish they could pass the bill today” (2026)",
+     "publisher": "Amnesty International",
+     "url": "https://amnesty.org/en/latest/campaigns/2026/11/bill-witches-legislation/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "Reported attacks of persons with albinism (October 10, 2025)",
+     "publisher": "Under the Same Sun",
+     "url": "https://www.underthesamesun.com/wp-content/uploads/2025/10/Attacks-of-PWA-2-page_10.10.2025.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "Answer on murders due to witchcraft (2004)",
+     "publisher": "Parliament of India, Lok Sabha",
+     "url": "https://eparlib.sansad.in/bitstream/123456789/528441/1/28927.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Cunning-Folk in England and Wales during the Eighteenth and Nineteenth Centuries (1997)",
+     "publisher": "Owen Davies, Rural History",
+     "url": "https://uhra.herts.ac.uk/id/eprint/3510/1/906673.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Lecture on modern pagan witchcraft (2025)",
+     "publisher": "Ronald Hutton, Gresham College",
+     "url": "https://www.gresham.ac.uk/sites/default/files/transcript/2025-04-28_1425_Hutton-T.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "Modern Pagan Witchcraft",
+     "publisher": "Julia Phillips, Institute of Historical Research",
+     "url": "https://www.history.ac.uk/sites/default/files/Modern%20Pagan%20Witchcraft%201.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "The Hermetic Order of the Golden Dawn, 1888-1901",
+     "publisher": "Dennis Denisoff, BRANCH",
+     "url": "https://branchcollective.org/?p=1987",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "A double-blind test of astrology (1985)",
+     "publisher": "Shawn Carlson, Nature, on eScholarship",
+     "url": "https://escholarship.org/content/qt0b40b045/qt0b40b045_noSplash_aa3bf76a6b22470b8665af02a57d27ae.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "The Fox Sisters and the Rap on Spiritualism (2012)",
+     "publisher": "Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/history/the-fox-sisters-and-the-rap-on-spiritualism-99663697/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "About the Center for Hermetic Philosophy",
+     "publisher": "University of Amsterdam",
+     "url": "https://hermetica.uva.nl/about-hhp",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "Satanic panic",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/communication-and-mass-media/satanic-panic",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s24",
+     "title": "Hermeticism",
+     "publisher": "Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/hermeticism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s25",
+     "title": "Newton, the Last Magician (2011)",
+     "publisher": "National Endowment for the Humanities",
+     "url": "https://www.neh.gov/humanities/2011/januaryfebruary/feature/newton-the-last-magician",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s26",
+     "title": "Review of Hanegraaff, Esotericism and the Academy (2013)",
+     "publisher": "Glenn Magee, Journal of the History of Philosophy",
+     "url": "https://muse.jhu.edu/journals/journal_of_the_history_of_philosophy/v051/51.3.magee.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s27",
+     "title": "What are the ancient origins of your zodiac sign?",
+     "publisher": "National Geographic",
+     "url": "https://www.nationalgeographic.com/history/article/history-of-horoscopes",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s28",
+     "title": "Spiritualism",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/spiritualism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s29",
+     "title": "“Border science” vs. commercial occultism: a Nazi debate",
+     "publisher": "JSTOR Daily",
+     "url": "https://daily.jstor.org/border-science-vs-commercial-occultism-a-nazi-debate/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s30",
+     "title": "Reanalysis of Shawn Carlson’s astrology tests (abstract)",
+     "publisher": "PhilPapers",
+     "url": "https://api.philpapers.org/rec/ERTAOS",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s31",
+     "title": "The Astrotest (1996/97)",
+     "publisher": "Rob Nanninga, Correlation",
+     "url": "https://casa.colorado.edu/~dduncan/pseudoscience/astrology-test.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    }
+   ]
+  }
+ ]
 }
