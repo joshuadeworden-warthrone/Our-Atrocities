@@ -10,7 +10,7 @@ const PARTS=['Origins and development','Scriptures and sacred texts','Beliefs an
 try{
  await Promise.all([1440,1000,820,390,320].map(async width=>{
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  for(const path of ['belief.html',...data.profiles.map(p=>`belief/${p.id}.html`)]){
+  for(const path of ['belief.html',...data.profiles.map(p=>`belief/${p.id}.html`),...data.collections.map(c=>`belief/${c.id}.html`)]){
    await page.goto(base+path);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`no sideways scrolling on ${path} at ${width}`);
    const cut=await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3,main p,main dd')].filter(e=>e.offsetWidth>1&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent.slice(0,40)));
@@ -45,6 +45,18 @@ try{
   await page.click('.bp-index a[href$="#dark"]');await page.waitForSelector('.bp-index a[href$="#dark"][aria-current]');assert.match(page.url(),new RegExp(`belief/${p.id}\\.html#dark$`));
   const against=p.parts.find(x=>x.id==='dark').chapters.filter(c=>c.against).length;assert.equal(await page.locator('.bp-against').count(),against);
  }
+ // A thematic collection: its parts in order, every citation and link landing, and a claim record behind each test.
+ for(const c of data.collections){
+  await page.goto(base+`belief/${c.id}.html`);
+  assert.deepEqual(await page.locator('.bp-text>section:not(.bp-sources)>h2').allTextContents(),c.parts.map(x=>x.name));
+  assert.equal(await page.locator('.bp-panels figure').count(),c.panels.length);
+  const count=kind=>c.parts.reduce((n,x)=>n+(x[kind]||[]).length,0);
+  assert.equal(await page.locator('.bp-pair').count(),count('pairs'));assert.equal(await page.locator('.bp-chapter').count(),count('chapters'));
+  const [dead,uncredited]=await page.evaluate(()=>[[...document.querySelectorAll('.bp-ref,.bp-index a')].filter(a=>!document.querySelector(a.hash)).length,[...document.querySelectorAll('main figure')].filter(f=>!f.querySelector('figcaption a')?.offsetWidth).length]);
+  assert.equal(dead,0,'every citation and index link lands on '+c.id);assert.equal(uncredited,0,'every picture shows its credit');
+  for(const t of c.parts.flatMap(x=>x.tests||[]))assert(existsSync(new URL(`../events/${t.record}.html`,import.meta.url)),t.record+' exists');
+ }
+ await page.goto(base+`belief/${data.profiles.at(-1).id}.html`);
  await page.setViewportSize({width:390,height:844});await page.reload();assert.equal(await page.locator('.bp-index ol').isVisible(),false,'the index starts folded on a phone');
  await page.click('.bp-index summary');await page.click('.bp-index a >> nth=6');await page.waitForFunction(()=>!document.querySelector('.bp-index details').open);
  await page.goto(base+'belief.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent==='Creencia y poder');

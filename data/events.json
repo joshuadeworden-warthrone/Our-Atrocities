@@ -70265,5 +70265,420 @@
         "after": "Children who migrate alone are often missed. At least 51,433 were reported missing across Europe from 2021 to 2023 [s16]. Missing Children Europe says their real number cannot be known at present, and that nobody knows how many children go missing in the European Union each year [s14]."
       }
     ]
+  },
+  {
+    "id": "astrology-personality-claims",
+    "title": "Can a birth chart show who you are? Astrology put to the test",
+    "status": "review",
+    "location": {
+      "name": "Lawrence Berkeley Laboratory, California (where the best-known test was run)",
+      "country": "United States",
+      "lat": 37.8767,
+      "lng": -122.2506,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1985",
+      "end": "",
+      "display": "Tested from 1985"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "The claim is made by many astrologers. It accuses no one."
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In 1985 the journal Nature published a test by Shawn Carlson, a physicist at Lawrence Berkeley Laboratory. Astrologers were given a birth chart and three personality profiles, one of which belonged to the person, and neither side knew which [s1]. They chose correctly 34 percent of the time. Guessing would give 33 percent, and they had predicted 50 percent [s1].",
+      "who_was_affected": "No victims.",
+      "what_the_records_show": "A second test, in the Netherlands, asked astrologers to match seven charts to seven questionnaires that they had written themselves. Of the 44 who finished, the best got three right and 22 got none [s2].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Astrologers say that the positions of the sun, moon and planets at birth show a person’s character. Two careful tests found no better than guessing; one later reanalysis disagrees.",
+      "background": "Astrology began in Mesopotamia, where priests read the sky for the king and the state. Personal horoscopes came later, when Babylonian and Greek ideas met [s3].",
+      "origins": "The version tested here is Western birth-chart astrology, which rests on Ptolemy’s work in Alexandria [s3].",
+      "documented_facts": [
+        {
+          "text": "Three respected astrologers advised on the Berkeley test, and two of them drew the charts.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "28 astrologers took part and 116 usable answers came back.",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "In the Dutch test the average was 0.75 correct matches out of seven, slightly under what guessing gives.",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "A reanalysis of the Berkeley data says that the astrologers did somewhat better than chance.",
+          "reliability": "The results were borderline (p = .054 and p = .04). Its author says that they do not prove astrology, but that they make Carlson’s verdict untenable [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "evidence": "Many people recognize themselves in a horoscope.",
+          "reliability": "In the Berkeley test, people could not pick out their own personality profile either, so recognition is a weak measure [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Astrologers who felt surer of a match were not right more often [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Experienced astrologers did no better than beginners in the Dutch test [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "A general description can seem personal. The Berkeley test found that people could not reliably tell which description was their own [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "Would a larger test, planned in advance and agreed by both sides, settle the dispute over the Berkeley data?"
+      ],
+      "assessment": "Unproven. Two tests that astrologers helped to design or agreed to found nothing better than guessing [s1][s2]. A later reanalysis disputes the first one but does not claim to prove astrology [s4].",
+      "inquiry": {
+        "claim": "That a birth chart shows a person’s character well enough for an astrologer to match the two.",
+        "independent": "yes",
+        "verified": "Two separate tests found that astrologers did no better than guessing [s1][s2].",
+        "missing": "A large repeat of the Berkeley test that both sides agreed to in advance.",
+        "would_strengthen": "Astrologers matching charts to people clearly more often than chance, in a repeated blind test.",
+        "would_weaken": "Another large blind test with a result at chance."
+      },
+      "last_reviewed": "2026-12-26"
+    },
+    "claims": [
+      {
+        "claim": "An astrologer can match a birth chart to a personality profile.",
+        "believers_say": "Trained astrologers can see character in the chart.",
+        "evidence": "They were right 34 percent of the time, when guessing gives 33 percent [s1].",
+        "label": "unproven",
+        "sources_for": [
+          "s1"
+        ]
+      },
+      {
+        "claim": "The Berkeley test really favored astrology.",
+        "believers_say": "The data were analyzed badly.",
+        "evidence": "A reanalysis found borderline results and says they do not verify astrology [s4].",
+        "label": "contested",
+        "sources_for": [
+          "s1",
+          "s4"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1985",
+        "event": "Nature publishes the Berkeley test.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1994-12",
+        "event": "The Dutch test sends its data to 50 astrologers.",
+        "source_id": "s2"
+      }
+    ],
+    "questions_to_consider": [
+      "What result would change your mind, in either direction?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 1,
+        "title": "Carlson, S., \"A Double-blind Test of Astrology\" (1985)",
+        "publisher": "Nature, on eScholarship, University of California",
+        "url": "https://escholarship.org/content/qt0b40b045/qt0b40b045_noSplash_aa3bf76a6b22470b8665af02a57d27ae.pdf",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Nanninga, R., \"The Astrotest\" (1996/97)",
+        "publisher": "Correlation, on a University of Colorado page",
+        "url": "https://casa.colorado.edu/~dduncan/pseudoscience/astrology-test.html",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "What are the ancient origins of your zodiac sign?",
+        "publisher": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/article/history-of-horoscopes",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Reanalysis of Shawn Carlson’s astrology tests (abstract)",
+        "publisher": "PhilPapers",
+        "url": "https://api.philpapers.org/rec/ERTAOS",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      }
+    ],
+    "related": [
+      "spirit-rapping-claims",
+      "mandela-effect"
+    ],
+    "last_checked": "2026-12-26",
+    "verified_on": "2026-12-26",
+    "review_notes": [
+      "Only the abstract of the reanalysis was read, not the full article."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "change": "Created with the Belief & Power page on witchcraft and esotericism. All sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "spirit-rapping-claims",
+    "title": "The Fox sisters: were the knocks from the dead?",
+    "status": "review",
+    "location": {
+      "name": "Hydesville, New York",
+      "country": "United States",
+      "lat": 43.0667,
+      "lng": -77.1,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1848-03",
+      "end": "1889",
+      "display": "March 1848 to 1889"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "The Fox sisters said that spirits made the knocks. Maggie Fox later said that she and her sister made them."
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "In late March 1848 Maggie Fox, 14, and Kate Fox, 11, reported knocks at night in their house in Hydesville, New York [s1]. Their fame helped to start Spiritualism, the belief that the living can speak with the dead [s3]. On October 21, 1888, Maggie said on a New York stage that the sisters had made the sounds themselves [s1].",
+      "who_was_affected": "Many who sought out mediums were grieving, especially after the Civil War [s1].",
+      "what_the_records_show": "Maggie said they first bumped an apple tied to a string, and later used their joints and toes [s1]. She showed the crowd how [s2]. About a year later she took the confession back and said that her spirit guides had told her to [s1].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "Two girls said that knocks in their house came from a spirit. Forty years later one of them said they had made the sounds, and later took that back.",
+      "background": "The girls moved to Rochester, where a committee of skeptics examined them and found no sign of a trick [s2].",
+      "origins": "The sisters’ mother tested the “spirit” with counted knocks in 1848 [s1].",
+      "documented_facts": [
+        {
+          "text": "Maggie Fox called the knocks “a very common delusion” in 1888.",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "She was paid $1,500 for the newspaper interview that came with the confession.",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "text": "She later showed how several mediums did their tricks.",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "A committee examined the sisters and found no evidence of a hoax.",
+          "reliability": "Not finding a trick is not proof of a spirit. Maggie later showed one way to do it [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        },
+        {
+          "evidence": "Bones were found in the walls of the house in 1904.",
+          "reliability": "A doctor who examined them about 1909 found a few ribs and scraps, along with chicken bones, and reported a rumor that they were planted [s2].",
+          "sources_for": [
+            "s2"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Maggie Fox confessed in public and demonstrated the method [s1][s2].",
+          "sources_for": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The sisters made the sounds with an apple on a string and then by cracking their joints [s1].",
+          "sources_for": [
+            "s1"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How far did money, drink and a family quarrel shape both the confession and its withdrawal?"
+      ],
+      "assessment": "Unproven. No evidence shows that a spirit made the knocks. One of the two sisters said and showed how they were made [s1][s2]. She was paid, and she later took it back, so we do not call the matter closed by her word alone.",
+      "inquiry": {
+        "claim": "That the knocks heard around the Fox sisters were made by the spirits of the dead.",
+        "independent": "partly",
+        "verified": "Maggie Fox confessed on stage and showed how the sounds could be made [s1][s2].",
+        "missing": "The original newspaper pages from October 1888, cited directly.",
+        "would_strengthen": "Knocks produced under controlled conditions that rule out the sisters’ own movements.",
+        "would_weaken": "The full 1888 newspaper reports, with the demonstration described by witnesses."
+      },
+      "last_reviewed": "2026-12-26"
+    },
+    "claims": [
+      {
+        "claim": "Spirits made the knocks.",
+        "believers_say": "Skeptics examined the girls and found no trick.",
+        "evidence": "Maggie Fox later showed how the sounds were made, then withdrew the confession [s1][s2].",
+        "label": "unproven",
+        "sources_for": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "claim": "The confession proves that all of Spiritualism is false.",
+        "believers_say": "The first proof was a trick, so everything is.",
+        "evidence": "A confession about one case cannot settle every claim. Each must be examined for itself.",
+        "label": "unproven",
+        "sources_for": []
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1848-03",
+        "event": "The knocks are reported at Hydesville.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1888-10-21",
+        "event": "Maggie Fox confesses at the New York Academy of Music.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1889",
+        "event": "She takes the confession back.",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "Why might people go on believing after a confession?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Abbott, K., \"The Fox Sisters and the Rap on Spiritualism\" (2012)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/the-fox-sisters-and-the-rap-on-spiritualism-99663697/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "\"A Very Common Delusion\": Spiritualism and the Fox Sisters",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/a-very-common-delusion-spiritualism-and-the-fox-sisters-97825064/",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Spiritualism",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/spiritualism",
+        "archived_url": "",
+        "checked": "2026-12-26",
+        "link_status": "opened and read; claims checked 2026-12-26"
+      }
+    ],
+    "related": [
+      "astrology-personality-claims",
+      "barbados-moving-coffins"
+    ],
+    "last_checked": "2026-12-26",
+    "verified_on": "2026-12-26",
+    "review_notes": [
+      "Needs the 1888 newspaper reports (primary sources) before publishing."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "change": "Created with the Belief & Power page on witchcraft and esotericism. All sources opened and claims checked."
+      }
+    ]
   }
 ]
