@@ -1,11 +1,12 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot doors layout)
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot flame doors layout). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {clean,ritual,settle,freeSpot,TYPES,PLACES,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
+import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {CARDS,shuffle,below,whole} from '../assets/js/sanctuary/deck.js';
 const base=(process.env.OA_BASE||'http://127.0.0.1:8765/')+'sanctuary.html',want=process.argv.slice(2),TIME=45000;
 const text=readFileSync(new URL('../sanctuary.html',import.meta.url),'utf8');
@@ -171,6 +172,46 @@ const PARTS={
    const {page,context}=await visit({state:{motion:'moving',things:[{type:'name',text:'Rosa'}]}});await page.waitForSelector('#s-stage.is-live');assert(await page.evaluate(()=>[...Sanctuary.room.items.values()].every(g=>g.userData.o.type!=='name')));await context.close();})());
   await Promise.all(jobs);
  },
+ // The Eternal Flame: only the dead, nothing counted, nothing sent, and candles that stay where they were put.
+ async flame(){
+  const D=JSON.parse(readFileSync(new URL('../assets/sanctuary/flame.json',import.meta.url))),day=(on,from)=>{const d=dayOf(on,new Date(from+'T23:30'));return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');};
+  assert.deepEqual([day('12-29','2026-12-29'),day('12-29','2026-12-30'),day('11-sat4','2026-01-01'),day('11-sat4','2026-11-28'),day('11-sat4','2026-11-29')],['2026-12-29','2027-12-29','2026-11-28','2026-11-28','2027-11-27']);
+  for(const d of D.days){assert(!isNaN(dayOf(d.on)),d.name);assert(/^https:\/\//.test(d.source[2])&&d.text&&d.es,d.name);if(d.event)assert(D.events.some(e=>e.id===d.event),d.event);}
+  const wall=readFileSync(new URL('../remembrance.html',import.meta.url),'utf8'),names=D.people.map(p=>p.name);assert.equal(new Set(D.people.map(p=>p.id)).size,names.length);for(const p of D.people){assert(p.story.length&&p.line&&/\d/.test(p.years),p.name);assert(wall.includes(p.name.replace(/&/g,'&amp;').replace(/'/g,'&#x27;'))||wall.includes(p.name),`${p.name} is on the Remembrance Wall`);}
+  const odd=clean({candles:[{kind:'person',of:'../x'},{kind:'living',of:'a'},{kind:'own',name:'A\u0000'.repeat(300),text:'t'.repeat(9999),at:3},{kind:'lost',at:3},null,...Array(400).fill({kind:'lost'})]}).candles;assert(odd.length<=200&&odd[0].kind==='own'&&odd[0].name.length<=120&&odd[0].text.length<=600&&!/\u0000/.test(odd[0].name));assert.equal(new Set(odd.map(c=>c.at)).size,odd.length,'no two candles stand in one place');
+  const lightOne=async(page,kind,pick)=>{await page.click('[data-panel=remember]');if(await page.locator('.s-back').count())await page.click('.s-back');if(!pick)return page.click(`.s-else button >> nth=${kind==='lost'?0:1}`);await page.check(`[name=for][value=${kind}]`,{force:true});await page.click(`.s-panel .s-thing-name:has-text("${pick}")`);};
+  await Promise.all([async()=>{
+   const {page,errors,away,S,saved,context}=await visit();await page.click('#s-enter-flame');await page.waitForSelector('#s-stage.is-live:not(.is-changing)');assert(page.url().endsWith('#flame'));
+   assert.equal(await page.evaluate(()=>Sanctuary.sound().running),'off','silent until asked');
+   assert.equal(await page.evaluate(async()=>new Set((await import('./assets/js/sanctuary/hall.js')).SLOTS.map(s=>`${s.r} ${s.a}`)).size),200,'a place of its own for every candle');
+   await page.click('[data-panel=remember]');await page.fill('.s-panel [inputmode=search]','anne fr');assert.deepEqual(await page.locator('.s-found b').allTextContents(),['Anne Frank']);await page.click('.s-found button');
+   assert.equal(await page.getAttribute('.s-panel a[href^="people/"]','href'),'people/anne-frank.html');await page.fill('.s-panel textarea','<img src=x onerror=alert(1)> She wrote.');await page.click('.s-light');
+   assert.equal(await page.textContent('.s-card h2'),'Anne Frank');let c=(await S()).candles;assert.deepEqual([c.length,c[0].kind,c[0].of],[1,'person','anne-frank']);
+   assert(await page.evaluate(id=>{const w=Sanctuary.room.whereLight(id),b=document.querySelector('.s-card').getBoundingClientRect();return w.x>b.right&&w.x<innerWidth&&w.y>60&&w.y<innerHeight-90;},c[0].id),'the new candle is in sight, clear of its card');
+   await page.click('.s-card button:has-text("Put out")');assert.equal((await S()).candles.length,0);await page.click('.s-toast button');assert.equal((await S()).candles[0].text,'<img src=x onerror=alert(1)> She wrote.','Undo lights it again');
+   await lightOne(page,'event','Wounded Knee');assert.match(await page.getAttribute('.s-panel a[href^="events/"]','href'),/^events\/.+\.html$/);await page.click('.s-light');
+   await lightOne(page,'people',D.peoples[0].name);await page.click('.s-light');await lightOne(page,'lost');await page.click('.s-light');await lightOne(page,'own');await page.fill('.s-panel input[type=text]','My grandmother');await page.click('.s-light');
+   assert.deepEqual((await S()).candles.map(c=>c.kind),['person','event','people','lost','own']);await page.click('[data-panel=candles]');assert.equal(await page.locator('.s-panel .s-things>li').count(),5);assert.doesNotMatch(await page.textContent('.s-panel'),/\b5\b(?! *min)(?!,)/,'candles are not counted');
+   // A lamp on the wall opens the story of the person it stands for.
+   await page.click('.s-panel [aria-label=Close]');await page.waitForTimeout(500);const lamp=await page.evaluate(()=>{for(const id of Sanctuary.room.at.hall.all().map(c=>c.id).filter(i=>i.startsWith('person:'))){const w=Sanctuary.room.whereLight(id);if(w.x>300&&w.x<900&&w.y>70&&w.y<300&&document.elementFromPoint(w.x,w.y)?.id==='s-canvas'&&Sanctuary.room.pickLight(w.x,w.y)===id)return [w.x,w.y,id.slice(7)];}});
+   assert(lamp,'a lamp is in reach');await page.mouse.click(lamp[0],lamp[1]);assert.equal(await page.textContent('.s-view'),D.people.find(p=>p.id===lamp[2]).name);
+   // Silence hides everything else, calls names from the Wall, and stops at once.
+   await page.click('[data-panel=silence]');await page.click('.s-panel .s-act');assert([...names,...D.peoples.map(p=>p.name)].includes(await page.textContent('.s-called b')));assert(await page.isHidden('.s-bar.is-hall'));await page.click('.s-hush button');assert.equal(await page.locator('.s-hush').count(),0);assert(await page.isVisible('.s-bar.is-hall'));
+   await page.click('[data-panel=silence]');await page.click('.s-panel .s-act');await page.keyboard.press('Escape');assert.equal(await page.locator('.s-hush').count(),0,'Escape ends the silence');assert(await page.isVisible('.s-bar.is-hall'),'and stays in the hall');
+   // Back to the altar and away: the candles are still there.
+   await page.click('.s-way');await page.waitForSelector('#s-stage.is-live:not(.is-changing)');assert(await page.isVisible('[data-panel=altar]'));assert(page.url().endsWith('#inside'));const kept=(await saved()).candles;await page.goto(base+'#flame');await page.reload();await page.waitForSelector('#s-stage.is-live:not(.is-changing)');const plain=l=>l.map(({id,...c})=>c);assert.deepEqual(plain((await S()).candles),plain(kept));
+   assert(!await page.evaluate(()=>document.querySelector('img[src=x]')));assert.deepEqual(errors,[]);assert.deepEqual(away,[],'nothing is sent anywhere');await context.close();
+  },async()=>{  // Without 3D, in Spanish, straight to one person, and by the days.
+   const {page,errors,context,S}=await visit({state:{flat:true},init:()=>localStorage.setItem('oa-research-language','"es"')});await page.goto(base+'#flame=person:anne-frank');await page.reload();await page.waitForSelector('.s-view');assert.equal(await page.textContent('.s-view'),'Anne Frank');assert.match(await page.textContent('.s-light'),/Encender una vela/);await page.click('.s-light');assert.equal((await S()).candles.length,1);assert.equal(await page.locator('.s-panel .s-things .is-on textarea').count(),1);
+   await page.click('[data-panel=days]');assert.equal(await page.locator('.s-days>li').count(),D.days.length);await page.click('.s-days li >> nth=0 >> button');assert.match(await page.textContent('.s-back'),/Todos|Todas/);
+   await page.click('[data-panel=silence]');await page.click('.s-panel .s-act');assert(await page.isVisible('.s-hush .s-called'));await page.click('.s-hush button');assert.deepEqual(errors,[]);await context.close();
+  },async()=>{  // The names do not load: it says so, and a second try works. The clock runs out by itself.
+   const {page,context,S}=await visit({state:{flat:true,candles:[{kind:'lost',at:0}]}});let down=true;await page.route('**/flame.json*',r=>down?r.abort():r.continue());await page.click('#s-enter-flat');await page.click('.s-way');await page.click('[data-panel=remember]');await page.waitForSelector('.s-warn');down=false;await page.click('.s-panel button:has-text("Try again")');await page.waitForSelector('.s-found');
+   await page.evaluate(()=>{const real=performance.now.bind(performance),at=real();performance.now=()=>at+(real()-at)*60;});await page.click('[data-panel=silence]');await page.click('.s-panel .s-act');await page.waitForSelector('.s-hush .s-act');assert.equal(await page.textContent('.s-hush h2'),'The time is up');await page.click('.s-hush .s-act');
+   // Erasing takes the candles too.
+   assert.equal((await S()).candles.length,1);await page.click('.s-way');await page.click('[data-panel=keep]');await page.click('button:has-text("Erase everything")');await page.click('.s-ask .s-act');assert.equal((await S()).candles.length,0);await context.close();
+  }].map(f=>f()));
+ },
  async layout(){
   await Promise.all([[1440,900],[1024,768],[820,1180],[390,844],[320,600],[844,390]].map(async size=>{
    const {page,errors,panel,context}=await visit({size,state:{flat:true}}),at=size.join('x');
@@ -178,9 +219,9 @@ const PARTS={
    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3,main p')].filter(e=>e.offsetWidth>1&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent.slice(0,40))),[],`no text is cut at ${at}`);
    await page.click('#s-enter-flat');
    for(const mode of ['is-flat','']){await page.evaluate(m=>{document.querySelector('#s-app').classList.toggle('is-flat',!!m);},mode);
-    for(const n of ['place','altar','keep','light','cards','practice']){await panel(n);if(n==='cards')await page.waitForSelector('.s-peek');const bad=await page.evaluate(()=>{const q=s=>document.querySelector('#s-app '+s),r=e=>e.getBoundingClientRect(),out=[],p=q('.s-panel'),hit=(a,b)=>{a=r(a);b=r(b);return a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;};
+    for(const n of ['place','altar','keep','light','cards','practice','remember','candles','silence','days']){if(n==='remember'&&await page.isHidden('.s-bar.is-hall'))await page.click('.s-way');await panel(n);if(n==='remember')await page.waitForSelector('.s-found');if(n==='cards')await page.waitForSelector('.s-peek');const bad=await page.evaluate(()=>{const q=s=>document.querySelector('#s-app '+s),r=e=>e.getBoundingClientRect(),out=[],p=q('.s-panel'),hit=(a,b)=>{a=r(a);b=r(b);return a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;};
       if(p.scrollWidth>p.clientWidth+1)out.push('panel scrolls sideways');for(const s of ['.s-leave','.s-bar']){const b=r(q(s));if(b.left<0||b.right>innerWidth||b.top<0||b.bottom>innerHeight)out.push(s+' is off the screen');}if(hit(q('.s-leave'),p)||hit(q('.s-top>div'),p))out.push('the panel covers the top buttons');
-      p.scrollTop=1e6;const last=[...p.querySelectorAll('button,input,p')].filter(e=>e.offsetHeight).at(-1),bar=q('.s-bar');if(last&&hit(last,bar))out.push('the bar covers the end of the panel');for(const e of p.querySelectorAll('button')){const b=r(e);if(b.height<43.5||b.width<30)out.push('small button: '+e.textContent);}return out;});assert.deepEqual(bad,[],`${n} at ${at} ${mode}`);}}
+      p.scrollTop=1e6;const last=[...p.querySelectorAll('button,input,p')].filter(e=>e.offsetHeight).at(-1),bar=q('.s-bar');if(last&&hit(last,bar))out.push('the bar covers the end of the panel');for(const e of p.querySelectorAll('button')){const b=r(e);if(b.height<43.5||b.width<30)out.push('small button: '+e.textContent);}return out;});assert.deepEqual(bad,[],`${n} at ${at} ${mode}`);}await page.click('.s-way');}
    // The table: nothing leaves the screen, and every button can be pressed.
    await panel('cards');await page.check('[name=spread][value=celtic]',{force:true});await page.click('button:has-text("Shuffle the cards")');
    for(const stage of ['pile','pick','laid','one']){if(stage==='pick')await page.click('button:has-text("Choose the cards yourself")');if(stage==='laid')await page.click('button:has-text("Deal them for me")');if(stage==='one')await page.click('.s-tc >> nth=9');

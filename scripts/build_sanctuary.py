@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "scene", "practice", "art", "tarot"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "hall", "scene", "practice", "art", "tarot", "flame"]
 
 CITE = r"\[(\d+)\]"
 
@@ -60,6 +60,37 @@ def check_tarot(t):
     text = " ".join([*(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values())])
     if any(int(n) > len(t["sources"]) for n in re.findall(CITE, text)): raise SystemExit("sanctuary-tarot.json cites a source that is not there")
 
+# A candle is for people: records with a count of the dead, records of these kinds, and any record that a person or a day here points to.
+# ELSEWHERE are of these kinds, but are about orders and money and not about someone who was lost.
+ELSEWHERE = {"student-protester-deportations-2025", "national-guard-deployments-2025", "gaza-war-arms-and-funding"}
+HARM = {"genocide", "massacre", "war", "war-crime", "repression", "conquest-occupation", "forced-removal", "enslavement-forced-labor", "famine", "torture-detention", "human-experimentation", "industrial-disaster"}
+
+def flame():
+    """assets/sanctuary/flame.json: who a candle can be lit for. The people and communities come from the Remembrance Wall, the events from the records, the days from data/sanctuary-flame.json."""
+    days, cfg, folk = read("sanctuary-flame.json")["days"], read("people-groups.json"), {p["id"]: p for p in read("people.json")["people"]}
+    events, faces = {e["id"]: e for e in read("events.json")}, read("portraits.json")
+    plain = lambda s: re.sub(r"\s*\[s\d+\]", "", s)
+    last = lambda w: re.sub(r"[^a-z ]", "", (w.get("sort") or (w.get("name") or folk[w["id"]]["name"]).split(" (")[0].split()[-1]).lower())
+    people, seen = [], set()
+    for w in sorted(cfg["wall"], key=lambda w: (last(w), w.get("name") or folk[w["id"]]["name"])):
+        p, m = folk[w["id"]], faces.get(w["id"]); name = w.get("name") or p["name"]
+        key = w["id"] if w["id"] not in seen else re.sub(r"[^a-z]+", "-", name.lower()); seen.add(key)
+        face = {"src": re.sub(r"^(assets/photos/.+)\.webp$", r"\1-small.webp", m["src"]), "alt": m["alt"], "credit": m["credit"], "link": m["link"], "license": m.get("license", "")} if m else None
+        people.append({"id": key, "page": w["id"], "name": name, "years": w["years"], "line": w["line"], "event": p["event"], "story": [plain(x) for x in p["story"]]} | ({"face": face} if face else {}) | ({"warn": 1} if p.get("content_warning") else {}) | ({"review": 1} if p["status"] != "published" else {}))
+    needed = {p["event"] for p in people} | {c["event"] for c in cfg["communities"]} | {d["event"] for d in days if d["event"]}
+    if needed - set(events): raise SystemExit(f"sanctuary-flame.json: unknown records {sorted(needed - set(events))}")
+    for d in days:
+        if not re.fullmatch(r"(0[1-9]|1[0-2])-([0-3]\d|sat[1-4])", d["on"]) or not all([d["name"], d["es"], d["text"], *d["source"]]) or len(d["source"]) != 3: raise SystemExit(f"sanctuary-flame.json: {d['name']} is missing a part")
+    records = []
+    for e in events.values():
+        killed = (e.get("scale") or {}).get("killed")
+        if e["classification"]["subject"] == "claim" or e["id"] in ELSEWHERE or not (killed or e["type"]["primary"] in HARM or e["id"] in needed): continue
+        records.append({"id": e["id"], "name": e["title"], "years": e["date"]["display"], "place": e["location"].get("country", ""), "text": [plain(x) for x in (e["sections"]["what_happened"], e["sections"].get("who_was_affected")) if x]} | ({"review": 1} if e["status"] != "published" else {}))
+    records.sort(key=lambda e: re.sub(r"^(the|a) ", "", e["name"].lower()))
+    out = {"people": people, "peoples": [{k: c[k] for k in ("id", "name", "place", "event", "text")} for c in cfg["communities"]], "events": records, "days": days}
+    text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/flame.json").write_text(text, encoding="utf-8")
+    return hashlib.sha256(text.encode()).hexdigest()[:10]
+
 def check(data):
     kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
     for key, (_, _, about) in data["things"].items():
@@ -88,7 +119,7 @@ def write(header, seo, version):
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10]}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10], "flame": "assets/sanctuary/flame.json?v=" + flame()}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
@@ -96,10 +127,10 @@ def write(header, seo, version):
 <main class="now-page s-page" id="main">
 <section class="s-hero" aria-labelledby="s-title"><div id="s-stage"><img id="s-still" src="assets/sanctuary/place-chamber.webp" alt="" fetchpriority="high"><canvas id="s-canvas" tabindex="-1" role="application"></canvas><p class="s-wait" data-es="Abriendo el lugar">Opening the room</p></div>
 <div class="s-door" data-out><h1 id="s-title" data-es="El Santuario">The Sanctuary</h1><p data-es="Un lugar tranquilo para recordar, reflexionar y aprender.">A quiet place to remember, reflect and learn.</p>
-<div><button type="button" id="s-enter" disabled data-es="Entrar">Enter</button><button type="button" id="s-enter-flat" disabled data-es="Entrar sin 3D">Enter without 3D</button></div><noscript><p>The Sanctuary needs JavaScript. The history of each thing on the altar is below and does not.</p></noscript></div></section>
+<div><button type="button" id="s-enter" disabled data-es="Entrar">Enter</button><button type="button" id="s-enter-flame" disabled data-es="La llama eterna">The Eternal Flame</button><button type="button" id="s-enter-flat" disabled data-es="Entrar sin 3D">Enter without 3D</button></div><noscript><p>The Sanctuary needs JavaScript. The history of each thing on the altar is below and does not.</p></noscript></div></section>
 <div data-out>
-<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, write your own, or lay out tarot cards. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
-<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your card readings and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
+<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, write your own, or lay out tarot cards. In the hall of the Eternal Flame, light a candle for someone this archive remembers. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
+<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your card readings, your candles and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
 <div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site, apart from one historic tarot deck, which says who drew it. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
 <section class="s-learn-list" id="objects" aria-labelledby="objects-h"><header><h2 id="objects-h" data-es="De dónde vienen estas cosas">Where these things come from</h2><p>What people have done with them, and which sources say so. This part is under review until a person has checked it line by line.</p></header>{"".join(entry(l, data["kinds"]) for l in data["learn"])}</section>
 <section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Las prácticas guiadas">The guided practices</h2><p>One from each of {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(practices["traditions"])] if len(practices["traditions"]) < 11 else len(practices["traditions"])} traditions so far, in alphabetical order. Many are still missing, among them Sikhism, Shinto, Daoism and the religions of Africa and of Indigenous peoples. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>

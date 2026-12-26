@@ -1186,9 +1186,9 @@
    "Religions by period, sacred sites, persecution and reform, with uncertain places marked as uncertain."
   ],
   [
-   "The Sanctuary",
-   "El Santuario",
-   "Rooms for reflection, and a Remembrance Hall tied to the stories in Human Cost."
+   "More in the Sanctuary",
+   "Más en el Santuario",
+   "Oracle cards, runes, a private journal, and a flame for the people in this archive."
   ]
  ],
  "look": [
@@ -4278,9 +4278,14 @@
    "id": "sanctuary",
    "name": "The Sanctuary",
    "es": "El Santuario",
-   "state": "planned",
-   "text": "A quiet place to remember, reflect and learn. What you write there will stay on your own device.",
-   "links": []
+   "state": "started",
+   "text": "A quiet place to remember, reflect and learn, with an altar, guided practices and tarot cards. What you write there stays on your own device.",
+   "links": [
+    [
+     "Visit the Sanctuary",
+     "sanctuary.html"
+    ]
+   ]
   }
  ],
  "refusers": {
