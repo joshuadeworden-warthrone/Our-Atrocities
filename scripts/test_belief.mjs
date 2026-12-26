@@ -40,6 +40,7 @@ try{
  const bar=await page.evaluate(()=>[...document.querySelectorAll('.bp-band li')].map(e=>e.getBoundingClientRect().width));
  assert(Math.abs(bar[0]/bar[3]-data.world.rows[0][2]/data.world.rows[3][2])<.12,'the bar is drawn to scale');
  assert.equal(await page.locator('.bp-areas>ol>li').count(),13);
+ {const door=await page.locator('.bp-hero a[href="sanctuary.html"]').boundingBox();assert(door.y+door.height<=page.viewportSize().height,'the way into the Sanctuary shows without scrolling');}
  const lost=await page.evaluate(()=>[...document.querySelectorAll('.bp-areas a[href^="belief.html#"]')].filter(a=>!document.querySelector(a.hash)).map(a=>a.hash));assert.deepEqual(lost,[],'every area link lands');
  for(const p of data.profiles){
   await page.goto(base+`belief/${p.id}.html`);
