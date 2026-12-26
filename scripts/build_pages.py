@@ -222,6 +222,11 @@ def write_belief(base):
     seo = lambda title, desc, path: seo_head(base, title, desc, path, image(path), "website" if path == "belief.html" else "article")
     return build_belief.write(site_header("", "belief.html"), seo, ASSET_V)
 
+def write_sanctuary(base):
+    import build_sanctuary
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/sanctuary.jpg", "website")
+    return build_sanctuary.write(site_header("", "belief.html"), seo, ASSET_V)
+
 def write_sources(base):
     import build_sources
     seo = seo_head(base, "Research Sources", "Where our proof comes from, and where to look for yourself: archives, courts, testimony and datasets, and every website our records cite.", "research.html", f"{base}assets/og/site.jpg", "website")
@@ -624,7 +629,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html"] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html"] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -639,6 +644,7 @@ def main():
     print(f"Wrote history/: {len(histories)} country and state histories")
     print(f"Wrote serial-killers.html and {len(killers) - 1} case pages")
     print(f"Wrote belief.html and {len(belief) - 1} pages under it")
+    print(f"Wrote sanctuary.html: the history of {write_sanctuary(base)} things on the altar")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
     import build_theia_index

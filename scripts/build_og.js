@@ -1,7 +1,7 @@
 // Generate social preview images (assets/og/<id>.jpg, 1200x630) for every event and person,
 // plus assets/og/site.jpg for the home page. Needs Playwright with Chromium.
 // Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone,
-// --belief for only Belief & Power and its profiles, --killers for only the serial murder cases, or --site for only site.jpg;
+// --belief for only Belief & Power and its profiles, --killers for only the serial murder cases, --sanctuary for only the Sanctuary, or --site for only site.jpg;
 // then python3 scripts/build_pages.py)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -60,6 +60,16 @@ const server = http.createServer((req, res) => {
     }
     await page.close(); console.log(`Wrote ${ids.length + 1} Belief & Power preview images`);
   };
+  if (process.argv.includes('--sanctuary')) {
+    const page = await openPage(); await page.goto(`http://localhost:${port}/sanctuary.html`);
+    await page.evaluate(async () => {
+      document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;text-align:center;color:#f3ead9;background:#0d0a08}.og img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.og::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d0a08e0,#0d0a0800 62%)}
+        .og div{position:absolute;z-index:1;inset:58px 0 auto}.og b{display:block;font:500 112px/1 "Source Serif 4",serif;letter-spacing:-.035em}.og span{display:block;margin-top:20px;font:500 30px/1.3 "Source Serif 4",serif}.og i{position:absolute;z-index:1;left:0;right:0;bottom:24px;font:600 21px/1 "OA Wordmark",serif;letter-spacing:.13em;text-transform:uppercase}</style>
+        <div class="og"><img src="assets/sanctuary/place-chamber.webp" alt=""><div><b>The Sanctuary</b><span>A quiet place to remember, reflect and learn.</span></div><i>Our Atrocities</i></div>`;
+      await Promise.all([document.fonts.load('500 112px "Source Serif 4"'), document.fonts.load('600 21px "OA Wordmark"'), document.querySelector('.og img').decode()]);
+    });
+    await page.screenshot({ path: path.join(out, 'sanctuary.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
+  }
   if (process.argv.includes('--belief')) { await drawBelief(); await b.close(); server.close(); return; }
   if (process.argv.includes('--site')) { const page = await openPage(); await drawSite(page, port); await page.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return; }
   await drawKillers(); await drawBelief();

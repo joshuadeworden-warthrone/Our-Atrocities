@@ -1,0 +1,128 @@
+// The room itself: camera, light, the altar and what stands on it. It knows nothing about buttons; ui.js drives it.
+import * as T from 'three';
+import { TYPES, settle } from './state.js';
+import { air, rainfall, motes } from './effects.js';
+import { PLACE, TOP } from './places.js';
+import { build, drop, cloth } from './things.js';
+
+const LIGHTS = 4;  // A fixed number of lamps shared by all candles: lighting one never makes the graphics card start over.
+
+export class Room {
+  constructor(canvas, { still, quality, assets }) {
+    this.canvas = canvas; this.assets = assets; this.still = still; this.items = new Map(); this.level = quality; this.places = 0; this.events = new EventTarget();
+    const r = this.gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
+    this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(36, 1, .05, 140); this.altar = new T.Group(); this.altar.position.y = TOP; this.scene.add(this.altar);
+    this.look = { turn: 0, up: 1.43, far: 2.95 }; this.now = { ...this.look }; this.limit = { turn: .6, near: 1.35, far: 3.4, low: 1.45, high: 1 }; this.shift = { x: 0, y: 0, tx: 0, ty: 0 };
+    this.lamps = Array.from({ length: LIGHTS }, (_, i) => { const l = new T.PointLight(0xffb474, 0, 9, 1.75); if (!i) { l.castShadow = true; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.004; l.shadow.normalBias = .012; l.shadow.radius = 5; l.shadow.camera.near = .04; l.shadow.camera.far = 7; } this.scene.add(l); return l; });
+    this.sun = new T.SpotLight(0xffffff, 0, 40, .3, .7, 1.2); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .02; this.sun.shadow.radius = 4; this.scene.add(this.sun, this.sun.target);
+    this.fill = new T.HemisphereLight(0xffffff, 0x222222, 0); this.scene.add(this.fill); this.bounce = new T.PointLight(0xffffff, 0, 12, 1.4); this.bounce.position.set(0, 2.1, 2.6); this.scene.add(this.bounce);
+    this.ring = new T.Mesh(new T.RingGeometry(.97, 1, 72).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xf0cf94, transparent: true, opacity: .85, depthWrite: false, side: T.DoubleSide })); this.ring.visible = false; this.ring.position.y = .006; this.altar.add(this.ring);
+    this.ray = new T.Raycaster(); this.top = new T.Plane(new T.Vector3(0, 1, 0), -TOP); this.wind = new T.Vector2(); this.push = new T.Vector2();
+    this.reflections(); this.textures = new Map(); this.dim = .5; this.setQuality(quality);
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.stop(); this.events.dispatchEvent(new Event('lost')); });
+    this.onSize = () => this.size(); this.sizer = new ResizeObserver(this.onSize); this.sizer.observe(canvas); this.size();
+  }
+
+  reflections() {  // What metal and glass mirror: a dark room with a few warm lights in it.
+    const s = new T.Scene(), glow = (c, i, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+    s.add(new T.Mesh(new T.SphereGeometry(12, 24, 12), new T.MeshBasicMaterial({ color: 0x15110e, side: T.BackSide })));
+    glow(0xffa65a, 9, -4, 2, 3, 1.3, 2.2); glow(0xffb56e, 7, 4.5, 1.6, 2, 1, 2); glow(0x9db4dd, 3.4, 1, 6, -1, 4, 2.5); glow(0xffc48a, 4, 0, 1.2, 6, 2.4, .8); glow(0x4a3524, 1.6, 0, -5, 0, 9, 9);
+    const p = new T.PMREMGenerator(this.gl), t = p.fromScene(s, .035); this.scene.environment = t.texture; p.dispose(); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+  }
+
+  async tex(name, more) {
+    const one = async (file, color) => {
+      const key = file; if (this.textures.has(key)) return this.textures.get(key);
+      const t = await new T.TextureLoader().loadAsync(`${this.assets}${file}.webp`); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, this.gl.capabilities.getMaxAnisotropy()); if (color) t.colorSpace = T.SRGBColorSpace; this.textures.set(key, t); return t;
+    };
+    const [map, normalMap] = await Promise.all([one(name, true), one(name + '-n')]);
+    return new T.MeshStandardMaterial({ map, normalMap, ...more });
+  }
+
+  async setPlace(name, weather = 'clear') {  // Resolves true when shown, false when another choice overtook it. Rejects when a picture did not load.
+    const turn = ++this.places, g = new T.Group(), old = this.place, had = new Set(this.textures.keys()), used = new Set();
+    const tex = (n, more) => { used.add(n); used.add(n + '-n'); return this.tex(n, more); };
+    const p = await PLACE[name](g, tex, this.level !== 'low');
+    if (turn !== this.places) { drop(g); return false; }
+    this.scene.add(g); if (p.air) g.add(p.air); this.place = g; this.at = { ...p, name };
+    if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
+    for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
+    const [c, power, from, to, wide] = p.sun; this.sun.color.setHex(c); this.sun.userData.power = power; this.sun.position.copy(from); this.sun.target.position.copy(to); this.sun.angle = wide; this.sun.penumbra = .75;
+    this.fill.color.setHex(p.fill[0]); this.fill.groundColor.setHex(p.fill[1]); this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
+    if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
+    this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.changed(true);
+    return true;
+  }
+  setWeather(kind) {
+    if (this.weather) { drop(this.weather); this.weather = null; }
+    if (!this.at?.open) kind = 'clear';
+    const [c, thick] = this.at.fog, f = kind === 'mist' ? 1.45 : kind === 'rain' ? 1.5 : 1;
+    this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c);
+    if (kind === 'rain') this.weather = rainfall(this.level === 'low' ? 350 : 900);
+    if (kind === 'mist') this.weather = motes(this.level === 'low' ? 14 : 34, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
+    if (this.weather) this.scene.add(this.weather);
+    this.setLight(this.dim); this.changed();
+  }
+  setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.sun.intensity = this.sun.userData.power * k; this.fill.intensity = p.fill[2] * k; this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
+  setQuality(q) {
+    this.level = q; const low = q === 'low'; this.ratio = low ? 1 : 2; this.fixed = q !== 'auto';
+    this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, this.ratio)); this.lamps[0].castShadow = !low; this.changed(true); this.size?.();
+  }
+  setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.lift = this.cloth ? .0045 : 0; for (const g of this.items.values()) g.position.y = this.lift; this.changed(true); }
+
+  setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); list.forEach(o => this.add(o)); }
+  add(o) { const g = build(o); g.position.y = this.lift || 0; g.userData.o = o; g.userData.seed = Math.random() * 40; this.items.set(o.id, g); this.altar.add(g); this.changed(true); }
+  remove(id) { const g = this.items.get(id); if (!g) return; drop(g); this.items.delete(id); if (this.chosen === id) this.choose(null); this.changed(true); }
+  sync(o, how) {
+    const g = this.items.get(o.id); if (!g) return; const u = g.userData;
+    if (how === 'ring') u.act?.(); if (u.on !== o.on) u.set?.(o.on, this.still); if (o.color) u.color?.(o.color); if (how === 'text') u.text?.(o.text);
+    g.position.set(o.x, this.lift || 0, o.z); g.rotation.y = -o.turn * Math.PI / 180; if (this.chosen === o.id) this.choose(o.id); u.busy = true; this.changed(true);
+  }
+  choose(id) { this.chosen = id; const g = id && this.items.get(id); this.ring.visible = !!g; if (g) { this.ring.position.set(g.position.x, .0075, g.position.z); this.ring.scale.setScalar(TYPES[g.userData.o.type].r * 1.12); } this.changed(); }
+
+  aim(v) { const l = this.limit, k = this.look; Object.assign(k, v); k.turn = T.MathUtils.clamp(k.turn, -l.turn, l.turn); k.up = T.MathUtils.clamp(k.up, l.high * .62, l.low); k.far = T.MathUtils.clamp(k.far, l.near, l.far); if (this.still) this.now = { ...k }; this.changed(); }
+  view(name) { this.aim({ front: { turn: 0, up: 1.43, far: 2.95 }, near: { turn: 0, up: 1.24, far: 1.55 }, above: { turn: 0, up: .64, far: 2.2 }, left: { turn: -9, up: 1.38, far: 2.6 }, right: { turn: 9, up: 1.38, far: 2.6 } }[name]); }
+  leave(px, py) { this.shift.tx = px; this.shift.ty = py; if (this.still) { this.shift.x = px; this.shift.y = py; } this.changed(); }  // Keep the altar in the middle of what a panel leaves free
+
+  pick(x, y) { this.point(x, y); const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
+    if (o) return o.userData.o.id; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
+    let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - TYPES[g.userData.o.type].r; if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
+  point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
+  onTop(x, y) { this.point(x, y); const v = new T.Vector3(); return this.ray.ray.intersectPlane(this.top, v) ? { x: v.x, z: v.z } : null; }
+  where(id) { const g = this.items.get(id); if (!g) return null; const b = new T.Box3().setFromObject(g), v = new T.Vector3(g.position.x, TOP + .1, g.position.z).project(this.cam), r = this.canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, b }; }
+  stir(dx, dy) { if (!this.still) { this.push.x += T.MathUtils.clamp(dx * .0016, -.16, .16); this.push.y += T.MathUtils.clamp(dy * .0008, -.08, .08); } }
+
+  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
+  changed(shadows) { if (shadows) this.gl.shadowMap.needsUpdate = true; this.dirty = 3; if (this.still && this.running && !this.asked) { this.asked = true; requestAnimationFrame(() => { this.asked = false; this.frame(.05); }); } }
+
+  frame(dt) {
+    air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
+    for (const a of ['turn', 'up', 'far']) n[a] += (k[a] - n[a]) * ease; this.shift.x += (this.shift.tx - this.shift.x) * ease; this.shift.y += (this.shift.ty - this.shift.y) * ease;
+    // Narrow screens step back, so the whole altar stays in view.
+    const back = n.far * Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95)), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
+    const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); aim.set(0, TOP + .1 + low * .3, 0);
+    this.cam.position.set(Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
+    this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
+    this.burn(dt, t); this.gl.render(this.scene, this.cam);
+  }
+  burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
+    const lit = []; let busy = false;
+    for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
+      if (u.power && u.life > 0) { const f = this.still ? 1 : 1 + (Math.sin(t * 9.1 + u.seed) * .3 + Math.sin(t * 5.3 + u.seed * 2) * .4 + Math.sin(t * 17.7 + u.seed * 3) * .2) * .11 * (.5 + air.draft.value); lit.push({ x: g.position.x, y: TOP + u.glow, z: g.position.z, p: u.power * u.life * f }); } }
+    if (busy && this.still) this.changed();
+    const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
+    groups.sort((a, b) => b.p - a.p); const share = .92 / (1 + lit.length * .1);
+    this.lamps.forEach((l, i) => { const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (i === 0 && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
+  }
+
+  start() { if (this.running) return; this.running = true; if (this.still) return this.changed(true); let last = performance.now(), sum = 0, n = 0;
+    const loop = now => { if (!this.running) return; this.raf = requestAnimationFrame(loop); const ms = now - last; last = now; if (document.hidden) return; this.frame(Math.min(.05, ms / 1000));
+      // On its own setting, the picture gets simpler when the device cannot keep up.
+      if (!this.fixed && ms < 400) { sum += ms; if (++n === 70) { const avg = sum / n; sum = n = 0; if (avg > 27 && this.ratio > .75) { this.ratio = this.ratio > 1.5 ? 1.5 : this.ratio > 1 ? 1 : .75; this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, this.ratio)); this.size(); if (this.ratio <= 1) { this.lamps[0].castShadow = false; if (this.at?.air) this.at.air.visible = false; } } } } };
+    this.raf = requestAnimationFrame(loop); }
+  stop() { this.running = false; cancelAnimationFrame(this.raf); }
+  setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (was) this.start(); }
+  place_(o, list, x, z) { o.x = x; o.z = z; settle(list, o); this.sync(o); }
+}

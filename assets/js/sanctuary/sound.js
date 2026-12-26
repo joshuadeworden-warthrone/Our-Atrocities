@@ -1,0 +1,35 @@
+// Quiet sounds, made here from filtered noise and sine waves. No recordings are used and nothing plays until the visitor asks.
+let ctx, out, now = null, volume = .5, mute = false;
+const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); level(volume, mute); };
+export function level(v, m) { volume = v; mute = m; if (ctx) out.gain.setTargetAtTime(m ? 0 : v * v, ctx.currentTime, .12); }
+
+function hiss(kind) {  // Eight seconds of noise, joined at the ends so that the loop cannot be heard
+  const n = ctx.sampleRate * 8, over = ctx.sampleRate / 2 | 0, b = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const raw = new Float32Array(n + over), d = b.getChannelData(c); let low = 0; for (let i = 0; i < raw.length; i++) { const w = Math.random() * 2 - 1; if (kind === 'brown') { low = (low + w * .02) / 1.02; raw[i] = low * 3.2; } else raw[i] = w; }
+    for (let i = 0; i < n; i++) d[i] = i < over ? raw[i] * Math.sqrt(i / over) + raw[n + i] * Math.sqrt(1 - i / over) : raw[i]; }
+  const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; return s;
+}
+const filter = (type, f, q = .7) => { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; };
+const gain = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+const chain = (...n) => { n.reduce((a, b) => (a.connect(b), b)); return n[0]; };
+
+const MAKE = {
+  wind(to, parts) { for (const [f, q, v, s] of [[320, .9, .5, .07], [620, 1.6, .16, .11]]) { const h = hiss('brown'), p = filter('bandpass', f, q), g = gain(v), o = ctx.createOscillator(), m = gain(v * .55), o2 = ctx.createOscillator(), m2 = gain(f * .35); chain(h, p, g, to); o.frequency.value = s; o2.frequency.value = s * .63; chain(o, m, g.gain); chain(o2, m2, p.frequency); for (const x of [h, o, o2]) { x.start(); parts.push(x); } } },
+  rain(to, parts) { for (const [t, f, v] of [['highpass', 1400, .05], ['bandpass', 500, .05]]) { const h = hiss('white'); chain(h, filter(t, f, .4), filter('lowpass', 7000), gain(v), to); h.start(); parts.push(h); } },
+  fire(to, parts, timers) { const h = hiss('brown'); chain(h, filter('lowpass', 260), gain(.5), to); h.start(); parts.push(h);
+    const pop = () => { const t = ctx.currentTime, s = hissBit(), g = gain(0); chain(s, filter('bandpass', 900 + Math.random() * 3200, 3), g, to); g.gain.setValueAtTime(.05 + Math.random() ** 3 * .3, t); g.gain.exponentialRampToValueAtTime(.0004, t + .02 + Math.random() * .05); s.start(t, Math.random() * .8, .1); timers.next = setTimeout(pop, 60 + Math.random() ** 2 * 900); }; pop(); },
+  night(to, parts) { const h = hiss('brown'); chain(h, filter('lowpass', 420), gain(.14), to); h.start(); parts.push(h);
+    for (const [f, rate, v, pan] of [[4150, 14, .012, -.6], [4480, 11.5, .009, .55], [3890, 16, .006, .1]]) { const o = ctx.createOscillator(), g = gain(0), trill = ctx.createOscillator(), tg = gain(v), slow = ctx.createOscillator(), sg = gain(1), call = gain(0), p = ctx.createStereoPanner(); o.frequency.value = f; trill.frequency.value = rate; slow.frequency.value = .21 + rate / 90; p.pan.value = pan; chain(o, g, call, p, to); chain(trill, tg, g.gain); chain(slow, sg, call.gain); for (const x of [o, trill, slow]) { x.start(); parts.push(x); } } }
+};
+let bit; function hissBit() { if (!bit) { bit = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = bit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(); s.buffer = bit; return s; }
+
+export function play(kind) {  // 'none' stops
+  if (now?.kind === kind) return; if (kind === 'none' && !ctx) return;
+  wake(); const old = now; now = null;
+  if (old) { old.gain.gain.setTargetAtTime(0, ctx.currentTime, .5); setTimeout(() => { clearTimeout(old.timers.next); old.parts.forEach(p => { try { p.stop(); } catch (e) {} }); old.gain.disconnect(); }, 2500); }
+  if (!MAKE[kind]) return;
+  now = { kind, gain: gain(0), parts: [], timers: {} }; now.gain.connect(out); MAKE[kind](now.gain, now.parts, now.timers); now.gain.gain.setTargetAtTime(1, ctx.currentTime, .9);
+}
+export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+export const hush = () => { play('none'); };
+export const state = () => ({ kind: now?.kind || 'none', running: ctx?.state || 'off' });
