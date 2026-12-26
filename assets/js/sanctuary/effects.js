@@ -2,9 +2,9 @@
 import * as T from 'three';
 
 export const air = { time: { value: 0 }, wind: { value: new T.Vector2() }, draft: { value: .3 } };
-const shared = { uTime: air.time, uWind: air.wind, uDraft: air.draft };
+export const shared = { uTime: air.time, uWind: air.wind, uDraft: air.draft };
 
-const NOISE = `
+export const NOISE = `
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -13,8 +13,8 @@ float sway(float t,float s){return (noise(vec2(t*.9,s))+.5*noise(vec2(t*2.3,s+9.
 const FACE = `
 vec4 face(vec2 p,float lean){vec3 c=(modelMatrix*vec4(0,0,0,1)).xyz;vec3 to=cameraPosition-c;vec3 right=normalize(cross(vec3(0,1,0),to));
  return projectionMatrix*viewMatrix*vec4(c+right*p.x+vec3(uWind.x*lean,p.y,uWind.y*lean),1.);}`;
-const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
-const lit = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
+export const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
+export const lit = { transparent: true, depthWrite: false, blending: T.AdditiveBlending };
 
 const flameGeo = new T.PlaneGeometry(1, 1, 1, 14).translate(0, .5, 0), haloGeo = new T.PlaneGeometry(1, 1);
 export function flame(size = 1) {

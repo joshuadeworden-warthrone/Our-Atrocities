@@ -67,6 +67,16 @@ function table(r) {  // The reading on the table: still in the pile, being chose
   return { ...out, stage: one(r.stage, ['pile', 'pick'], 'pile'), order: [...r.order], kept: false };
 }
 
+// The Eternal Flame. A candle is for someone in the archive (of: their id), or for someone only the visitor knows. at: where it stands in the hall.
+export const FOR = ['person', 'event', 'people', 'lost', 'own'], MOST_CANDLES = 200;
+function candles(v) {
+  const used = new Set(), out = [];
+  for (const c of list(v, MOST_CANDLES)) { const kind = one(c.kind, FOR, null), of = typeof c.of === 'string' && /^[a-z0-9-]{1,80}$/.test(c.of) ? c.of : ''; if (!kind || (['person', 'event', 'people'].includes(kind) && !of)) continue;
+    let at = Number.isInteger(c.at) && c.at >= 0 && c.at < MOST_CANDLES && !used.has(c.at) ? c.at : 0; while (used.has(at)) at++; used.add(at); out.push({ id: newId(), kind, of, name: words(c.name, 120), text: words(c.text, 600), when: day(c.when), at }); }
+  return out;
+}
+export const candle = (all, c) => { if (all.length >= MOST_CANDLES) return null; const used = new Set(all.map(x => x.at)); let at = 0; while (used.has(at)) at++; return candles([{ ...c, at }])[0] || null; };
+
 // The first altar a visitor sees. It is our own arrangement and follows no tradition.
 export const FIRST = { cloth: 'red', things: [
   { type: 'pillar', x: -.52, z: -.12, on: true }, { type: 'pillar', x: -.36, z: -.21, on: true }, { type: 'taper', x: .4, z: -.2, on: true }, { type: 'taper', x: .58, z: -.13, on: true },
@@ -82,14 +92,15 @@ export function clean(s) {
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000) })),
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300) },
-    spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table) };
+    spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
+    candles: candles(s.candles) };
 }
 
 export const store = {
   data: null, kept: true,  // kept: false when the browser refuses to save
   load() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} this.data = clean(s); return this.data; },
   save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
-  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections and settings.', ...this.data }, null, 1); },
+  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections, candles and settings.', ...this.data }, null, 1); },
   import(text) {  // Throws when the file is not ours, and then changes nothing.
     if (text.length > 4e6) throw new Error('too big');
     const s = JSON.parse(text);

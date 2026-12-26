@@ -4,6 +4,7 @@ import { TYPES, settle } from './state.js';
 import { air, rainfall, motes } from './effects.js';
 import { PLACE, TOP } from './places.js';
 import { build, drop, cloth } from './things.js';
+import { hall } from './hall.js';
 
 const LIGHTS = 4;  // A fixed number of lamps shared by all candles: lighting one never makes the graphics card start over.
 
@@ -43,14 +44,15 @@ export class Room {
   async setPlace(name, weather = 'clear') {  // Resolves true when shown, false when another choice overtook it. Rejects when a picture did not load.
     const turn = ++this.places, g = new T.Group(), old = this.place, had = new Set(this.textures.keys()), used = new Set();
     const tex = (n, more) => { used.add(n); used.add(n + '-n'); return this.tex(n, more); };
-    const p = await PLACE[name](g, tex, this.level !== 'low');
+    const p = await (name === 'hall' ? hall : PLACE[name])(g, tex, this.level !== 'low');
     if (turn !== this.places) { drop(g); return false; }
-    this.scene.add(g); if (p.air) g.add(p.air); this.place = g; this.at = { ...p, name };
+    this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     const [c, power, from, to, wide] = p.sun; this.sun.color.setHex(c); this.sun.userData.power = power; this.sun.position.copy(from); this.sun.target.position.copy(to); this.sun.angle = wide; this.sun.penumbra = .75;
     this.fill.color.setHex(p.fill[0]); this.fill.groundColor.setHex(p.fill[1]); this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
+    if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.changed(true);
     return true;
   }
@@ -70,6 +72,17 @@ export class Room {
     this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, this.ratio)); this.lamps[0].castShadow = !low; this.changed(true); this.size?.();
   }
   setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.lift = this.cloth ? .0045 : 0; for (const g of this.items.values()) g.position.y = this.lift; this.changed(true); }
+
+  // The hall of the Eternal Flame: its lamps, the visitor's candles, and which one is being looked at
+  setMemory(people, candles, now) { this.memory = { people, candles }; if (this.at?.hall) { if (this.memory.shown !== people) { this.at.hall.people(people); this.memory.shown = people; } this.at.hall.candles(candles, now); this.changed(); } }
+  remember() { if (!this.memory) return; this.at.hall.people(this.memory.people); this.memory.shown = this.memory.people; this.at.hall.candles(this.memory.candles, true); }
+  regard(id, near) {  // near: go up to it, so that it stands in the middle with the fire beside it
+    const hall = this.at?.hall, c = hall?.hold(id); if (!hall) return; if (c && near) { const wide = this.cam.aspect > 1.1; this.toward = c.v.clone().setY(c.v.y + .42).lerp(this.at.focus, wide ? .5 : .26); this.aim({ turn: T.MathUtils.clamp(c.v.x * .1, -.3, .3), up: 1.4, far: wide ? 4.5 : 3.3 }); }
+    else if (!c && this.toward) { this.toward = null; this.aim(this.at.start); } this.changed(); }
+  pickLight(x, y) {  // The light nearest to the finger, within reach of it
+    if (!this.at?.hall) return null; const b = this.canvas.getBoundingClientRect(), v = new T.Vector3(); let best = null;
+    for (const c of this.at.hall.all()) { v.copy(c.v); v.y += (c.tall || .08) + .03; const near = v.distanceTo(this.cam.position); v.project(this.cam); if (v.z > 1) continue; const d = Math.hypot(b.left + (v.x + 1) / 2 * b.width - x, b.top + (1 - v.y) / 2 * b.height - y); if (d < Math.max(16, 90 / near) && (!best || d < best.d)) best = { id: c.id, d }; } return best?.id ?? null; }
+  whereLight(id) { const c = this.at?.hall?.all().find(c => c.id === id); if (!c) return null; const v = c.v.clone(); v.y += (c.tall || .08) + .03; v.project(this.cam); const b = this.canvas.getBoundingClientRect(); return { x: b.left + (v.x + 1) / 2 * b.width, y: b.top + (1 - v.y) / 2 * b.height }; }
 
   setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); list.forEach(o => this.add(o)); }
   add(o) { const g = build(o); g.position.y = this.lift || 0; g.userData.o = o; g.userData.seed = Math.random() * 40; this.items.set(o.id, g); this.altar.add(g); this.changed(true); }
@@ -100,21 +113,22 @@ export class Room {
     air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
     for (const a of ['turn', 'up', 'far']) n[a] += (k[a] - n[a]) * ease; this.shift.x += (this.shift.tx - this.shift.x) * ease; this.shift.y += (this.shift.ty - this.shift.y) * ease;
     // Narrow screens step back, so the whole altar stays in view.
-    const back = n.far * Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95)), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
-    const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); aim.set(0, TOP + .1 + low * .3, 0);
-    this.cam.position.set(Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
+    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
+    const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); focus ? (this.spotAt ??= focus.clone()).lerp(this.toward || focus, ease) && aim.copy(this.spotAt) : aim.set(0, TOP + .1 + low * .3, 0);
+    this.cam.position.set(aim.x + Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, aim.z + Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     this.burn(dt, t); this.gl.render(this.scene, this.cam);
   }
   burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
     const lit = []; let busy = false;
+    if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
       if (u.power && u.life > 0) { const f = this.still ? 1 : 1 + (Math.sin(t * 9.1 + u.seed) * .3 + Math.sin(t * 5.3 + u.seed * 2) * .4 + Math.sin(t * 17.7 + u.seed * 3) * .2) * .11 * (.5 + air.draft.value); lit.push({ x: g.position.x, y: TOP + u.glow, z: g.position.z, p: u.power * u.life * f }); } }
     if (busy && this.still) this.changed();
     const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
     groups.sort((a, b) => b.p - a.p); const share = .92 / (1 + lit.length * .1);
-    this.lamps.forEach((l, i) => { const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (i === 0 && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
+    this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (i === 0 && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
   }
 
   start() { if (this.running) return; this.running = true; if (this.still) return this.changed(true); let last = performance.now(), sum = 0, n = 0;
