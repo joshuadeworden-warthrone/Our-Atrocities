@@ -377,6 +377,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **A practice never holds anyone.** Every step can be passed over, and pausing or ending is one press. The visitor's own altar is put aside first and comes back afterwards.
 - **No promises.** Nothing predicts, heals or controls another person, and nothing takes the place of medical care.
 - **Private means private.** Everything a visitor makes stays in `localStorage` under `oa-sanctuary`. Saved data and imported files pass through `clean()` in `state.js`, and written words are only ever inserted as text. Theia never searches them. Before a visitor enters, the page shows our own altar, not theirs. Do not write that it is encrypted or synced.
+- **Saving never erases what it did not change.** Several tabs can be open, and one may run older code. `store` in `state.js` writes only the parts that a tab changed and keeps parts it does not know. Give a new kind of data its own top-level key, and raise `V` only when older code must stop saving.
 - **No scores, streaks, counts of candles or reminders to return.** Sound never starts by itself. Leaving is always one press.
 - **Everything works without 3D.** A new control must also work in the Altar list, with a keyboard, and in Spanish (`words.js`).
 - The stone, wood and bark are drawn by `scripts/make_sanctuary_textures.py`; shapes and sounds are made in code. If a place changes, take its picture (`assets/sanctuary/place-*.webp`) again, then run `node scripts/build_og.js --sanctuary`.

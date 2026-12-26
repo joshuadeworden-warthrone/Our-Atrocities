@@ -145,5 +145,5 @@ export function tarot(ui) {
         el('div', { class: 's-stack' }, P.length < MOST_PLACES ? btn(t('Add a place'), () => { P.push({ name: '' }); save(); draw(); app.querySelector('.s-edit>li:last-child input').focus(); }) : el('p', { class: 's-hint' }, t('A spread can have 12 places.'))), el('div', { class: 's-row' }, btn(t('Done'), () => go('home'), { class: 's-act' }), btn(t('Delete this spread'), () => { s.spreads.splice(i, 1); own = null; save(); go('home'); toast(t('Spread deleted'), () => { s.spreads.splice(i, 0, x); save(); draw(); }); }, { class: 's-link' }))]; }
   };
   addEventListener('resize', arrange);
-  return { box, sync, panel: () => D ? VIEW[view.at](view.id).filter(Boolean) : waiting(), reset() { view = { at: 'home' }; at = null; own = null; }, esc() { if (!on()) return false; if (at != null && laid()) { at = null; draw(); focus('h2'); } return true; }, on };
+  return { box, sync, panel: () => D ? VIEW[view.at](view.id).filter(Boolean) : waiting(), reset() { view = { at: 'home' }; at = null; own = null; }, moved() { if (view.at === 'spread') view = { at: 'home' }; at = null; own = null; }, esc() { if (!on()) return false; if (at != null && laid()) { at = null; draw(); focus('h2'); } return true; }, on };
 }
