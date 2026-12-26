@@ -8,13 +8,25 @@
   "plain": ["Quiet room", "Sala tranquila", "Bare walls, a wooden table and daylight. No religious setting.", "Paredes desnudas, una mesa de madera y luz de día. Sin ambiente religioso."]
  },
  "things": {
-  "pillar": ["Pillar candle", "Vela gruesa", "candle"], "taper": ["Tall candle", "Vela alta", "candle"], "incense": ["Incense", "Incienso", "incense"], "bowl": ["Offering bowl", "Cuenco de ofrendas", "bowl"],
-  "bell": ["Hand bell", "Campanilla", "bell"], "book": ["Book", "Libro", "book"], "flowers": ["Flowers", "Flores", "flowers"], "crystal": ["Crystal", "Cristal", "crystal"],
-  "stone": ["Stone", "Piedra", "stone"], "note": ["Written note", "Nota escrita", "note"], "name": ["Name card", "Tarjeta con un nombre", "name"]
+  "pillar": ["Pillar candle", "Vela gruesa", "candle"],
+  "taper": ["Tall candle", "Vela alta", "candle"],
+  "lamp": ["Oil lamp", "Lámpara de aceite", "lamp"],
+  "incense": ["Incense", "Incienso", "incense"],
+  "bowl": ["Offering bowl", "Cuenco de ofrendas", "bowl"],
+  "bell": ["Hand bell", "Campanilla", "bell"],
+  "book": ["Book", "Libro", "book"],
+  "flowers": ["Flowers", "Flores", "flowers"],
+  "crystal": ["Crystal", "Cristal", "crystal"],
+  "stone": ["Stone", "Piedra", "stone"],
+  "beads": ["String of beads", "Sarta de cuentas", "beads"],
+  "note": ["Written note", "Nota escrita", "note"],
+  "name": ["Name card", "Tarjeta con un nombre", "name"]
  },
  "kinds": {
   "documented": ["Documented practice", "Práctica documentada", "What people did, from a source we opened."],
-  "ours": ["Our own design", "Diseño propio", "Made for this site. It does not come from any tradition."]
+  "contemporary": ["Living tradition", "Tradición viva", "What people do today, as they describe it."],
+  "ours": ["Our own design", "Diseño propio", "Made for this site. It does not come from any tradition."],
+  "personal": ["Your own creation", "Creación tuya", "Made by you, in this browser."]
  },
  "learn": [
   {"id": "altar", "name": "The altar", "es": "El altar", "kind": "documented",
@@ -27,6 +39,11 @@
    "here": "A candle has no fixed meaning here. It burns until you put it out.",
    "links": [["belief/origins.html", "Origins of Belief"], ["belief/paganism.html", "Paganism, then and now"]],
    "sources": [["Lighting", "Lascaux, French Ministry of Culture", "https://archeologie.culture.gouv.fr/lascaux/en/lighting"], ["Candles", "Catholic Encyclopedia, 1908", "https://www.newadvent.org/advent/cathen/03246a.htm"]]},
+  {"id": "lamp", "name": "Oil lamps", "es": "Lámparas de aceite", "kind": "documented",
+   "text": ["In the ancient Mediterranean a small lamp, usually burning olive oil, was light you could carry. Lamps were also used in ceremonies, given as offerings and placed in burial chambers.[1]", "In Hindu worship the lamp offering, arati, stands for fire. The lamp is circled slowly before the deity and then carried among the worshipers.[2]"],
+   "here": "This is a plain clay lamp of our own. It copies no lamp from any one tradition.",
+   "links": [["belief/origins.html", "Origins of Belief"]],
+   "sources": [["Ancient oil lamps", "Archaeology and Anthropology Collections, Wesleyan University", "https://www.wesleyan.edu/libr/collections/arch-anth/highlights/ancient_oil_lamps.html"], ["Lamp offerings: Hindu worship", "Pluralism Project, Harvard University", "https://pluralism.org/lamp-offerings-hindu-worship"]]},
   {"id": "incense", "name": "Incense", "es": "Incienso", "kind": "documented",
    "text": ["Incense was offered to Egyptian gods by about 2450 BC. Christians, Jews, Buddhists and Hindus have all used it. Some Christians have compared its rising smoke to prayer.[1]", "Frankincense and myrrh made the kingdoms of southwestern Arabia rich for about a thousand years, until the sixth century AD.[2]"],
    "here": "The smoke is drawn by the computer. Nothing here asks you to burn anything at home.",
@@ -62,6 +79,11 @@
    "here": "You can set down a stone for anyone, or for no reason at all.",
    "links": [["belief/judaism.html", "Judaism"], ["remembrance.html", "Remembrance Wall"]],
    "sources": [["Putting stones on Jewish graves", "Jewish Virtual Library", "https://www.jewishvirtuallibrary.org/putting-stones-on-jewish-graves"]]},
+  {"id": "beads", "name": "Prayer beads", "es": "Cuentas de oración", "kind": "documented",
+   "text": ["Several religions count prayers on a string. Muslims may use 99 beads, for the names of God, while repeating short phrases of praise.[1] A Chinese Buddhist string in the Metropolitan Museum has 108.[2] A Catholic rosary usually has five groups of ten.[3]"],
+   "here": "Ours has 33 plain wooden beads and no cross, knot or pendant that belongs to one faith. The page never counts for you.",
+   "links": [],
+   "sources": [["Prayer beads", "The Islamic World, British Museum", "https://islamicworld.britishmuseum.org/collection/RRM53236"], ["String of 108 Buddhist beads, China", "The Metropolitan Museum of Art", "https://www.metmuseum.org/art/collection/search/42017"], ["What is the rosary?", "Religion News Service, 2022", "https://religionnews.com/2022/11/10/what-is-the-rosary-why-a-set-of-beads-and-prayers-are-central-to-catholic-faith/"]]},
   {"id": "note", "name": "Written notes", "es": "Notas escritas", "kind": "documented",
    "text": ["Ancient Egyptians wrote to relatives who had recently died, asking for help with illness or a quarrel over property. About fifteen of these letters survive. Most are written on bowls, and some on linen or papyrus.[1]"],
    "here": "What you write stays folded on the altar and is saved only in this browser. We never see it.",
@@ -79,11 +101,10 @@
    "sources": []}
  ],
  "later": [
-  ["Guided practice", "Práctica guiada", "Step by step, at your own pace, with the history beside it."],
   ["Tarot and other card and sign systems", "Tarot y otros sistemas", "All 78 cards, fairly shuffled, with where the meanings come from."],
-  ["A private journal", "Un diario privado", "Your reflections, kept on your own device."],
+  ["A private journal", "Un diario privado", "Folders, tags and search for what you write. Reflections after a practice are already kept, on your own device."],
   ["A calendar of the moon and holy days", "Un calendario de la luna y las fiestas", "Astronomy and tradition, kept apart."],
-  ["Meditation", "Meditación", "A timer, silence or quiet sound."],
+  ["Meditation", "Meditación", "Breathing guidance, chimes and a choice of what to look at. A quiet timer already works, inside the guided practices."],
   ["The Eternal Flame", "La llama eterna", "A place to remember the people in this archive."]
  ]
 }

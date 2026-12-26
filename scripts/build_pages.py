@@ -644,7 +644,8 @@ def main():
     print(f"Wrote history/: {len(histories)} country and state histories")
     print(f"Wrote serial-killers.html and {len(killers) - 1} case pages")
     print(f"Wrote belief.html and {len(belief) - 1} pages under it")
-    print(f"Wrote sanctuary.html: the history of {write_sanctuary(base)} things on the altar")
+    things, rituals = write_sanctuary(base)
+    print(f"Wrote sanctuary.html: the history of {things} things on the altar and {rituals} guided practices")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
     import build_theia_index

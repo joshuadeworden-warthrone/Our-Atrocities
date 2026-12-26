@@ -7,6 +7,7 @@ const mat = (color, roughness, metalness = 0, more) => new T.MeshStandardMateria
 const M = {  // Shared by every piece, so ten candles cost no more than one.
   brass: mat(0xb98a42, .3, 1), bronze: mat(0x6e4f30, .42, 1), silver: mat(0xb9b6ae, .26, 1), wick: mat(0x16110d, 1), ash: mat(0x8d8780, 1), stick: mat(0x4a2f20, .95),
   grip: mat(0x2a150c, .45), leather: mat(0x3c1013, .52), page: mat(0xd9ccb0, .9), river: mat(0x5c5a57, .62), clay: mat(0x23201f, .5), stem: mat(0x32462a, .8), leaf: mat(0x3a5230, .75, 0, { side: T.DoubleSide }),
+  terra: mat(0x7d4526, .82), oil: mat(0x4a3108, .12, 0, { shadowSide: T.DoubleSide }), wood: mat(0x4b2413, .42),
   paper: mat(0xdccfb3, .88, 0, { side: T.DoubleSide }), wax: mat(0x7c1519, .38), water: new T.MeshPhysicalMaterial({ color: 0x1b2326, roughness: .05, metalness: 0, transparent: true, opacity: .72, clearcoat: 1 }),
   quartz: new T.MeshPhysicalMaterial({ color: 0xdfe4ea, roughness: .08, metalness: 0, transparent: true, opacity: .62, flatShading: true, clearcoat: 1, envMapIntensity: 2.4, side: T.DoubleSide })
 };
@@ -65,6 +66,12 @@ const MAKE = {
     g.add(mesh(lathe([[0, 0], [.05, 0], [.052, .004], [.047, .009], [.03, .013], [.014, .02], [.0085, .032], [.0085, .042], [.0155, .05], [.017, .056], [.0155, .062], [.008, .07], [.007, .088], [.013, .096], [.026, .1], [.028, .104], [.025, .105], [.014, .104], [.0135, .124], [.0148, .127], [.0148, .13], [.0118, .13], [.0118, .112], [0, .112]]), M.brass));
     candle(g, lathe([[0, .112], [.0114, .112], [.0112, .2], [.0098, .33], [.0085, .355], [.006, .3625], [0, .361]], 28), 0xe7dcc3, .361, .92);
   },
+  lamp(g) {  // A small open clay lamp, pinched at the lip where the wick rests
+    const b = lathe([[0, .004], [.026, .004], [.03, 0], [.033, .001], [.05, .016], [.056, .03], [.0575, .034], [.055, .0345], [.05, .029], [.032, .014], [0, .0115]], 72), p = b.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), k = Math.exp(-a * a * 9) * Math.min(1, y / .034) ** 1.5; p.setXYZ(i, x * (1 + k * .3), y + k * .006, z * (1 - k * .25)); }
+    g.add(mesh(rough(b, .0004, 70, 4), M.terra)); const o = mesh(new T.CircleGeometry(.0475, 40).rotateX(-Math.PI / 2), M.oil); o.position.y = .026; g.add(o);
+    const w = new T.Group(); candle(w, new T.CylinderGeometry(.0022, .0026, .03, 8).rotateZ(-1.1).translate(-.012, .03, 0), 0xb5a88c, .036, .82); w.position.x = .054; g.add(w); g.userData = w.userData; g.rotation.y = -.5;
+  },
   incense(g) {
     g.add(mesh(lathe([[0, .012], [.03, .012], [.034, 0], [.038, 0], [.036, .014], [.052, .02], [.072, .036], [.079, .056], [.077, .068], [.082, .073], [.081, .077], [.074, .076], [.071, .064], [0, .062]]), M.bronze));
     g.add(mesh(rough(lathe([[0, .069], [.03, .0675], [.055, .065], [.073, .064]], 40), .001, 90), M.ash, false));
@@ -121,6 +128,13 @@ const MAKE = {
     }
   },
   stone(g) { g.add(mesh(rough(new T.SphereGeometry(.05, 40, 24).scale(1.05, .46, .8).translate(0, .022, 0), .0016, 42, 5), M.river)); },
+  beads(g) {  // Thirty-three beads laid down in a loose loop, with a plain tassel
+    const N = 33, at = a => { const r = .058 + .008 * Math.sin(a * 2 + .6) + .004 * Math.sin(a * 3); return new T.Vector3(Math.cos(a) * r * 1.12, .0055, Math.sin(a) * r * .82 - .008); }, m = new T.Matrix4(), round = new T.InstancedMesh(new T.SphereGeometry(.0058, 18, 12), M.wood, N); round.castShadow = round.receiveShadow = true;
+    const line = new T.CatmullRomCurve3(Array.from({ length: 60 }, (_, i) => at(i / 60 * Math.PI * 2)), true); line.getSpacedPoints(N).slice(0, N).forEach((p, i) => round.setMatrixAt(i, m.makeTranslation(p.x, p.y, p.z))); round.computeBoundingSphere();
+    const end = at(1.2), knot = mesh(new T.SphereGeometry(.0072, 16, 12).scale(.8, .8, 1.3), M.brass); knot.position.copy(end).add(new T.Vector3(.004, 0, .013));
+    g.add(round, mesh(new T.TubeGeometry(line, 160, .0009, 5, true), M.stick, false), knot);
+    for (let i = 0; i < 14; i++) { const a = (i / 13 - .5) * .55, s = knot.position.clone(), e = s.clone().add(new T.Vector3(Math.sin(a + .25) * .036, -.0035, Math.cos(a + .25) * .036)), q = s.clone().lerp(e, .5); q.y += .0015 + (i % 3) * .0008; g.add(mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(s, q, e), 6, .0009, 4), M.wax)); }
+  },
   note(g) {
     const p = new T.PlaneGeometry(.13, .09, 12, 6).rotateX(-Math.PI / 2), a = p.attributes.position;
     for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i); a.setY(i, .004 + Math.abs(x) ** 2 * 1.6 + Math.abs(z) * .03); }
