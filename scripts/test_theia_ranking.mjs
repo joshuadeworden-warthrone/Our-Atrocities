@@ -55,4 +55,16 @@ assert.ok((await Theia.records('gaza',4)).every(x=>/gaza/i.test(x.title)),'recor
 // 8. Lists of names (people, web points, terms): a name that says it beats a mention, even with a bonus for the mention.
 const list=[{name:'Ariel Sharon',find:'Gaza Gaza disengagement',b:45},{name:'Zone of Gaza',find:'',b:0}];
 assert.equal(Theia.rankList('gaza',list,x=>x.b).items[0].name,'Zone of Gaza');
+// 9. Records that say the word only in their text are found too, however strong the titles above them are.
+const holds=async(q,ids)=>{const got=(await search(q)).map(title);for(const id of ids)assert.ok(got.includes(title(id)),`"${q}" finds "${title(id)}"`);};
+await holds('Germany',['holocaust','nazi-forced-labor','world-war-ii']);await holds('Jewish',['holocaust']);await holds('Jews',['holocaust']);
+await holds('famine',['holodomor']);await holds('Native American',['trail-of-tears']);await holds('mylai',['my-lai-massacre']);
+await holds('Black Americans',['tulsa-race-massacre']);await holds('African American',['tulsa-race-massacre']);
+// 10. Claim records never lead a search that did not ask for them, and one that only shares a word stays out.
+const theory=id=>['unproven','disproven'].includes(events.get(id).evidence_strength);
+const germany=await search('Germany');assert.ok(germany.indexOf('holocaust')<8,'the Holocaust is near the top for Germany');
+for(const q of ['Germany','Jews','Jewish']){const got=await search(q),at=got.findIndex(theory);assert.ok(at<0||at>got.indexOf('holocaust'),q+': no claim record comes before the Holocaust');}
+assert.deepEqual(await search('who killed fred hampton'),['cointelpro']);
+assert.ok((await search('rothschild')).includes('rothschild-conspiracy-myth'),'a claim record is still found by name');
+assert.ok((await search('illuminati'))[0]==='illuminati');
 console.log(`Theia ranking passed: ${queries.length} searches and ${all.length} full titles.`);

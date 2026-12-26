@@ -17,7 +17,10 @@
     var work = function (id) { var w = all()[id]; return w && typeof w === 'object' ? w : { trust: {}, why: {}, signs: {}, now: {}, key: [], gaps: [] }; };
     var seen = function (c, w) { return w.done ? c.two.length : Math.min(Math.max(1, +w.seen || 1), c.two.length); };
     var signs = function (w, n) { return h.list((w.signs || {})[n]); };
-    function save(id, fn) { var m = all(), w = work(id); fn(w); w.at = Date.now(); m[id] = w; h.keep(KEY, m); return w; }
+    function save(id, fn) { var m = all(), w = work(id); fn(w); w.at = Date.now(); m[id] = w; h.keep(KEY, m); drawn = JSON.stringify(w); return w; }
+    // The work this page shows. When another tab saves the same case, it is drawn again.
+    var drawn = '';
+    function sync(id) { if (!id) list(); else if (JSON.stringify(work(id)) !== drawn) view(id); }
     var trustName = function (k) { var t = TRUST.find(function (x) { return x[0] === k; }); return t ? tr(t[1][0], t[1][1]) : ''; };
     var docs = function (c) { return c.one.concat(c.two).map(function (d, i) { return { d: d, n: i + 1 }; }); };
     var stage = function (w) { return w.done ? 3 : w.first != null && w.open ? 2 : 1; };
@@ -120,7 +123,7 @@
     }
     function view(id, jump) {
       if (!has(id)) { h.go('cases'); return; }
-      var c = cases()[id], w = work(id), at = stage(w), one = docs(c).slice(0, c.one.length), two = docs(c).slice(c.one.length), e = h.record(c.record);
+      var c = cases()[id], w = work(id), at = stage(w), one = docs(c).slice(0, c.one.length), two = docs(c).slice(c.one.length), e = h.record(c.record); drawn = JSON.stringify(w);
       h.head(c.title, c.question); opening(c, at === 3); used = [];
       var html = '<p class="case-back"><a href="workspace.html#cases">← ' + tr('All cases', 'Todos los casos') + '</a></p>' + rail(c, w, at) + '<section class="case-scene"><p>' + esc(c.scene) + '</p><div class="scene-side">' + words(c) + '<p class="small">' + tr('Content note: ', 'Aviso de contenido: ') + esc(c.content) + '</p></div></section>';
       if (at === 3) {
@@ -216,14 +219,14 @@
         '<section class="p-break"><p class="p-kicker">Team sheet</p><h1>The missing evidence</h1><p>Every file has holes. Your job is to work out what is not here, who might have it, and why it might be missing. Then question the other teams.</p><p><b>' + esc(c.question) + '</b></p><p>' + esc(c.scene) + '</p>' + ['Whose voice would you expect to hear, and why might it be missing?', 'What document would settle the question? Who would have it?', 'What will you ask the other teams?'].map(function (q) { return '<div class="p-q"><p><b>' + q + '</b></p>' + h.lines(4) + '</div>'; }).join('') + '</section>' +
         '<section class="p-break">' + h.nameRow + '<h1>' + esc(c.title) + '</h1>' + answer(c, 'First guess') + answer(c, 'Final answer, after the hearing') + '<p>The documents I used:</p>' + h.lines(2) + '</section>' + teacher(c);
     }
-    function restore(x) {
+    function restore(x, n) {
       var m = all(); if (!x || typeof x !== 'object') return true;
-      Object.keys(x).forEach(function (id) { var w = x[id]; if (!has(id) || m[id] || !w || typeof w !== 'object') return; var c = cases()[id], o = { trust: {}, why: {}, signs: {}, now: {}, gaps: h.list(w.gaps).filter(function (n) { return h.list(c.gaps)[n]; }).slice(0, 9), gap: typeof w.gap === 'string' ? w.gap.slice(0, 300) : '', seen: Math.floor(+w.seen) || 1, key: h.list(w.key).filter(function (n) { return Number.isInteger(n); }).slice(0, 3), at: +w.at || 0 };
+      Object.keys(x).forEach(function (id) { var w = x[id]; if (!has(id) || !w || typeof w !== 'object' || !h.take(m[id], +w.at || 0, n)) return; var c = cases()[id], o = { trust: {}, why: {}, signs: {}, now: {}, gaps: h.list(w.gaps).filter(function (n) { return h.list(c.gaps)[n]; }).slice(0, 9), gap: typeof w.gap === 'string' ? w.gap.slice(0, 300) : '', seen: Math.floor(+w.seen) || 1, key: h.list(w.key).filter(function (n) { return Number.isInteger(n); }).slice(0, 3), at: +w.at || 0 };
         docs(c).forEach(function (d) { if (c.options[(w.now || {})[d.n]]) o.now[d.n] = w.now[d.n]; o.signs[d.n] = signs(w, d.n).filter(function (x) { return SIGNS.some(function (g) { return g[0] === x; }); }); if (trustName((w.trust || {})[d.n])) o.trust[d.n] = w.trust[d.n]; if (typeof (w.why || {})[d.n] === 'string') o.why[d.n] = w.why[d.n].slice(0, 400); });
         ['first', 'final'].forEach(function (k) { if (c.options[w[k]]) o[k] = w[k]; if (typeof w[k + 'Why'] === 'string') o[k + 'Why'] = w[k + 'Why'].slice(0, 2000); });
         if (o.first != null && w.open) o.open = 1; if (o.open && o.final != null && w.done) o.done = 1; m[id] = o; });
       return h.write(KEY, m);
     }
-    return { key: KEY, has: has, list: list, view: view, listen: listen, report: report, file: file, team: team, restore: restore, all: all, stage: function (id) { var w = all()[id]; return w ? stage(w) : 0; } };
+    return { key: KEY, has: has, list: list, view: view, listen: listen, report: report, file: file, team: team, restore: restore, sync: sync, all: all, stage: function (id) { var w = all()[id]; return w ? stage(w) : 0; } };
   } };
 })();

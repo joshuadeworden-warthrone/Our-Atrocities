@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "hall", "scene", "practice", "art", "tarot", "flame"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "rooms", "hall", "scene", "practice", "art", "tarot", "flame"]
 
 CITE = r"\[(\d+)\]"
 
@@ -95,10 +95,14 @@ def check(data):
     kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
     for key, (_, _, about) in data["things"].items():
         if about not in ids: raise SystemExit(f"sanctuary.json: {key} has no entry in learn")
+    rebuilt = {l["id"] for l in data["learn"] if l["kind"] == "rebuilt"}
+    if {p[4] for p in data["places"].values() if len(p) > 4} != rebuilt: raise SystemExit("sanctuary.json: a rebuilt place and its entry in learn must name each other")
+    for key in data["places"]:
+        if not (ROOT / f"assets/sanctuary/place-{key}.webp").exists(): raise SystemExit(f"assets/sanctuary/place-{key}.webp is missing")
     for l in data["learn"]:
         if l["kind"] not in kinds: raise SystemExit(f"sanctuary.json: {l['id']} has an unknown kind")
         found = cited(f"sanctuary.json: {l['id']}", " ".join(l["text"]), l["sources"])
-        if l["kind"] == "documented" and not found: raise SystemExit(f"sanctuary.json: {l['id']} is called documented without a source")
+        if l["kind"] in ("documented", "rebuilt") and not found: raise SystemExit(f"sanctuary.json: {l['id']} is called {l['kind']} without a source")
         linked(f"sanctuary.json: {l['id']}", l["links"])
 
 def entry(l, kinds):
