@@ -16,7 +16,7 @@
 .record-back[hidden]{display:none}
 .record-back:hover{background:#d1ae752b}
 .record-search{display:flex;gap:8px;margin-left:auto;flex:0 1 340px;min-width:0}
-.record-search .theia-input-wrap{position:relative;flex:1;min-width:0}.record-search .theia-eye{position:absolute;z-index:1;left:12px;top:50%;transform:translateY(-50%)}
+.record-search .theia-input-wrap{position:relative;flex:1;min-width:0}.record-search .theia-eye{position:absolute;z-index:1;left:12px;top:50%;translate:0 -50%}
 .record-search input{width:100%;min-width:0;min-height:40px;padding:0 10px 0 42px;border:1px solid #d1ae75;border-radius:7px;background:#0b1119;color:var(--oa-ink);font:14px var(--oa-sans)}
 .record-search input:focus{outline:0;border-color:#f0c85a;box-shadow:0 0 0 1px #f0c85a55,0 0 22px 3px rgba(240,200,90,.45)}
 @media(max-width:700px){.record-search input{font-size:16px}}

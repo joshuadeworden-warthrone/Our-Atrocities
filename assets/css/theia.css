@@ -44,7 +44,7 @@
   background: rgba(13, 18, 32, 0.94); border: 1px solid #6b5a28; box-shadow: 0 6px 24px rgba(0,0,0,.45);
 }
 .ask-chip[hidden] { display: none; }
-.ask-chip .theia-eye { --eye: 20px; }
+.ask-chip .theia-eye { width: 18px; height: 11px; }
 .ask-chip .ask-q { background: none; border: 0; padding: 0; color: #f3ead2; font: inherit; font-weight: 600; cursor: pointer;
   min-width: 0; max-width: 36vw; overflow: hidden; text-overflow: ellipsis; }
 .ask-chip .ask-q:hover, .ask-chip .ask-q:focus-visible { color: #f0c85a; text-decoration: underline; }
