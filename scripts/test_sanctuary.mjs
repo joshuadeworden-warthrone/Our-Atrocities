@@ -7,7 +7,9 @@ import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {store,clean,ritual,settle,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
+import {SIGN} from '../assets/js/sanctuary/symbols.js';
 import {CARDS,shuffle,below,whole} from '../assets/js/sanctuary/deck.js';
+const DATA=JSON.parse(readFileSync(new URL('../data/sanctuary.json',import.meta.url)));
 const base=(process.env.OA_BASE||'http://127.0.0.1:8765/')+'sanctuary.html',want=process.argv.slice(2),TIME=45000;
 const text=readFileSync(new URL('../sanctuary.html',import.meta.url),'utf8');
 const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']});
@@ -39,8 +41,12 @@ const PARTS={
   for(const [i,type] of Object.keys(TYPES).entries()){
    await page.click(`.s-add button >> nth=${i}`);let o=(await S()).things.at(-1);assert.equal(o.type,type);assert.equal(await page.locator('.s-things>li').count(),i+1);
    const act=page.locator('.s-things .is-on .s-act');
-   if(TYPES[type].does&&type!=='bell'){const before=await act.textContent();await act.click();assert.equal((await S()).things.at(-1).on,true);assert.notEqual(await act.textContent(),before);}
+   if(type==='deck'){await act.click();await page.waitForSelector('.s-peek');assert.equal(await page.textContent('.s-panel h2'),'Cards');await panel('altar');}
+   else if(TYPES[type].does&&type!=='bell'){const before=await act.textContent();await act.click();assert.equal((await S()).things.at(-1).on,true);assert.notEqual(await act.textContent(),before);}
    else if(type==='bell'){assert.equal(await page.evaluate(()=>Sanctuary.sound().running),'off','silent until asked');await act.click();assert.notEqual(await page.evaluate(()=>Sanctuary.sound().running),'off');}else assert.equal(await act.count(),0);
+   if(TYPES[type].of){const all=TYPES[type].of,pick=page.locator('.s-things .is-on select');assert.equal(await pick.locator('option').count(),all.length);
+    for(const of of all){await pick.selectOption(of);o=(await S()).things.at(-1);assert.equal(o.of,of);assert.equal(await page.textContent('.s-things .is-on b'),DATA.which[type][of][0]);assert.equal(await page.evaluate(id=>Sanctuary.room.items.get(id).userData.of,o.id),of,'the model is that one');assert.equal(await page.evaluate(()=>[...Sanctuary.room.items.values()].length),i+1,'and the one before it is gone');
+     await page.click('.s-things .is-on button:has-text("About this")');assert.equal(await page.textContent('#s-learn h2'),DATA.learn.find(l=>l.id===`${type}-${of}`).name);assert(await page.locator('#s-learn ol a').count()>=1);await page.keyboard.press('Escape');}}
    if(TYPES[type].colors){await page.locator('.s-things .is-on .s-choice input').nth(2).check();assert.equal((await S()).things.at(-1).color,'red');}
    if(TYPES[type].text){await page.locator('.s-things .is-on').locator('input,textarea').fill('<img src=x onerror=alert(1)> Ana');assert.match((await S()).things.at(-1).text,/Ana$/);}
    o=(await S()).things.at(-1);await page.click('.s-things .is-on [aria-label="Turn right"]');assert.equal((await S()).things.at(-1).turn,o.turn+15);assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Turn right','the button keeps its place');
@@ -49,6 +55,8 @@ const PARTS={
   await page.click('.s-things .is-on button:has-text("Remove")');assert.equal((await S()).things.length,Object.keys(TYPES).length-1);await page.click('.s-toast button');assert.equal((await S()).things[0].id,o.id,'Undo puts it back');
   await page.click('button:has-text("every candle")');assert((await S()).things.filter(t=>TYPES[t.type].does==='light'&&t.type!=='incense').every(t=>!t.on),'puts out every candle');
   await page.click('.s-cloths label:nth-child(5)');await page.click('.s-thing-name >> nth=0');await page.click('.s-things .is-on button:has-text("About this")');assert.equal(await page.textContent('#s-learn h2'),'Candles');assert(await page.locator('#s-learn ol a').count()>=1);await page.keyboard.press('Escape');
+  // Two traditions on one altar are named, and the page says that no tradition put them there. One alone needs no such words.
+  assert.match(await page.textContent('.s-mixed'),/Buddhism, Daoism\. This is your own arrangement/);
   // What was set up is still there after the page is opened again.
   const kept=await saved();await page.reload();await page.waitForSelector('#s-stage.is-live:not(.is-changing)');const again=await S();const plain=l=>l.map(({id,...o})=>o);assert.deepEqual(plain(again.things),plain(kept.things));assert.equal(again.cloth,'blue');
   // By hand on the picture: a tap chooses, a second tap uses, a drag moves, arrows move, Delete removes.
@@ -126,7 +134,12 @@ const PARTS={
   start({rituals:[{title:'one'},{title:'two'}],draft:{title:'two!',steps:[],edits:1}});A.data.rituals.shift();A.data.draft.edits=0;A.save();B.data.draft.title='two!!';B.save();assert.deepEqual([on().draft.title,on().draft.edits],['two!!',null]);assert.deepEqual(on().rituals.map(r=>r.title),['two']);
   // Older code keeps what it does not know, and stands back from a later version.
   start({journal:[{text:'later'}]});A.data.notes.push(note('a'));A.save();assert.deepEqual(on().journal,[{text:'later'}]);
-  raw=JSON.stringify({...on(),v:2});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
+  raw=JSON.stringify({...on(),v:3});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
+  // Things that version 1 would throw away make it stand back, wherever they are kept. Without them it can go on saving.
+  const sign={type:'symbol',of:'om',x:0,z:0},v=()=>on().v;start({});A.data.notes.push(note('a'));A.save();assert.equal(v(),1);A.data.things.push(clean({things:[sign]}).things[0]);A.save();assert.equal(v(),2);B.data.notes.push(note('b'));B.save();assert.deepEqual([v(),on().things[0].of,B.data.things[0].of],[2,'om','om']);A.data.things=[];A.save();assert.equal(v(),1);
+  start({saved:[{name:'x',things:[sign]}]});assert.equal(v(),2);assert.equal(clean({things:[],session:{ritual:{steps:[{part:'act'}]},before:{things:[sign]}}}).v,2);
+  for(const n of [1,2])assert.equal(A.import(JSON.stringify({v:n,things:[sign]})).things[0].of,'om');assert.throws(()=>A.import(JSON.stringify({v:3,things:[]})));A.data.things=[];assert.equal(JSON.parse(A.export()).v,1);
+  assert.equal(clean({things:[{type:'symbol',of:'swastika'},{type:'artifact',of:'<b>'}]}).things.map(o=>o.of).join(),'ankh,cone');
   // Erased is erased, also when the other tab saves afterwards. A full browser loses nothing that was already there.
   start({notes:[note('secret')],candles:[{kind:'own',name:'Ana',at:0}]});A.erase();B.data.light=1;B.save();assert(!/secret|Ana/.test(raw));
   start({notes:[note('kept')]});full=true;A.data.notes.push(note('new'));assert.equal(A.save(),false);full=false;B.data.notes.push(note('b'));B.save();assert.equal(A.save(),true);assert.deepEqual(said(),['b','kept','new']);
@@ -143,7 +156,7 @@ const PARTS={
   // Erasing in one tab clears the other.
   await panel('keep');await a.click('button:has-text("Erase everything")');await a.click('button:has-text("Yes, erase everything")');await b.waitForFunction(()=>!Sanctuary.state.notes.length);await b.click('.s-mute');await b.waitForTimeout(400);assert(!/from b/.test(await b.evaluate(()=>localStorage.getItem('oa-sanctuary'))));
   // A later version saved from another tab.
-  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:2}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
+  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:3}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
   assert.deepEqual(errors,[]);await context.close();
  },
  // The cards: chance is fair, no card comes twice, the order stays as it was shuffled, and readings and spreads are kept, opened and thrown away.
@@ -270,6 +283,6 @@ const PARTS={
 };
 try{
  // The page itself: no unknown words, every statement has a source, and the whole history can be read without 3D or scripts.
- const data=JSON.parse(readFileSync(new URL('../data/sanctuary.json',import.meta.url)));for(const l of data.learn)assert(text.includes(`id="about-${l.id}"`),l.id);assert.deepEqual(Object.keys(data.things),Object.keys(TYPES));assert.deepEqual(Object.keys(data.places),PLACES);
+ const data=DATA;for(const l of data.learn)assert(text.includes(`id="about-${l.id}"`),l.id);assert.deepEqual(Object.keys(data.things),Object.keys(TYPES));assert.deepEqual(Object.keys(data.places),PLACES);for(const k in data.which)assert.deepEqual(Object.keys(data.which[k]),TYPES[k].of);assert.deepEqual(Object.keys(SIGN),TYPES.symbol.of);
  for(const n of want.length?want:Object.keys(PARTS)){const t=Date.now();await PARTS[n]();console.log(`${n} passed (${((Date.now()-t)/1000).toFixed(0)} s)`);}
 }finally{await browser.close();}

@@ -1,13 +1,15 @@
 // The things that can stand on the altar. Every shape is drawn here in code, in meters, standing on y = 0.
 import * as T from 'three';
 import { flame, smoke } from './effects.js';
+import { SIGN, INNER, RING } from './symbols.js';
 
 const lathe = (pts, n = 56) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n);
 const mat = (color, roughness, metalness = 0, more) => new T.MeshStandardMaterial({ color, roughness, metalness, ...more });
 const M = {  // Shared by every piece, so ten candles cost no more than one.
   brass: mat(0xb98a42, .3, 1), bronze: mat(0x6e4f30, .42, 1), silver: mat(0xb9b6ae, .26, 1), wick: mat(0x16110d, 1), ash: mat(0x8d8780, 1), stick: mat(0x4a2f20, .95),
   grip: mat(0x2a150c, .45), leather: mat(0x3c1013, .52), page: mat(0xd9ccb0, .9), river: mat(0x5c5a57, .62), clay: mat(0x23201f, .5), stem: mat(0x32462a, .8), leaf: mat(0x3a5230, .75, 0, { side: T.DoubleSide }),
-  terra: mat(0x7d4526, .82), oil: mat(0x4a3108, .12, 0, { shadowSide: T.DoubleSide }), wood: mat(0x4b2413, .42),
+  terra: mat(0x7d4526, .82), oil: mat(0x4a3108, .12, 0, { shadowSide: T.DoubleSide }), wood: mat(0x4b2413, .42), gilt: mat(0xc99a45, .27, 1), copper: mat(0x9a5230, .33, 1), enamel: mat(0x1d3a72, .3), shell: mat(0xcdb59a, .55, 0, { side: T.DoubleSide }), facets: mat(0xc99a45, .27, 1, { flatShading: true }),
+  glass: new T.MeshPhysicalMaterial({ color: 0xd8c79c, roughness: .1, metalness: 0, transparent: true, opacity: .42, clearcoat: 1, envMapIntensity: 1.8, side: T.DoubleSide, depthWrite: false }),
   paper: mat(0xdccfb3, .88, 0, { side: T.DoubleSide }), wax: mat(0x7c1519, .38), water: new T.MeshPhysicalMaterial({ color: 0x1b2326, roughness: .05, metalness: 0, transparent: true, opacity: .72, clearcoat: 1 }),
   quartz: new T.MeshPhysicalMaterial({ color: 0xdfe4ea, roughness: .08, metalness: 0, transparent: true, opacity: .62, flatShading: true, clearcoat: 1, envMapIntensity: 2.4, side: T.DoubleSide })
 };
@@ -154,17 +156,80 @@ const MAKE = {
       do { font(); lines = ['']; for (const w of t.trim().split(/\s+/)) { const next = (lines.at(-1) + ' ' + w).trim(); if (x.measureText(next).width > 590 && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = next; } size -= 6; } while (size > 24 && (lines.length * size * 1.2 > 360 || lines.some(l => x.measureText(l).width > 600)));
       lines.forEach((l, i) => x.fillText(l, 340, 214 + (i - (lines.length - 1) / 2) * size * 1.24)); tex.needsUpdate = true; } };
     g.userData.text(o.text || '');
+  },
+  symbol(g, o) {  // Every symbol on the same disc of dark wood, gilded in the same gold
+    const R = .066, stand = new T.Group(), { map, relief } = gilded(o.of), face = mesh(new T.CircleGeometry(R - .002, 64), new T.MeshStandardMaterial({ map, metalnessMap: relief, roughnessMap: relief, bumpMap: relief, bumpScale: .6, metalness: 1, roughness: 1 }), false);
+    face.position.z = .0062; stand.add(mesh(new T.CylinderGeometry(R, R, .012, 64).rotateX(Math.PI / 2), M.grip), mesh(new T.TorusGeometry(R, .0032, 12, 72), M.brass), face);
+    stand.position.set(0, R + .014, 0); stand.rotation.x = -.14; g.add(stand);
+    g.add(mesh(lathe([[0, 0], [.036, 0], [.038, .004], [.034, .008], [.02, .011], [.012, .018], [0, .018]]).scale(1, 1, .72), M.brass));
+  },
+  artifact(g, o) { MODEL[o.of](g); },
+  deck(g) {  // A pack lying face down, squared up by hand and so never quite straight
+    const W = .07, D = .12, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 280; c.height = 480;
+    x.fillStyle = '#4d1115'; x.fillRect(0, 0, 280, 480); x.strokeStyle = '#d9b979'; x.lineWidth = 1.5; x.globalAlpha = .5; for (let i = -480; i < 760; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 480, 480); x.moveTo(i, 480); x.lineTo(i + 480, 0); x.stroke(); }
+    x.globalAlpha = 1; x.lineWidth = 4; x.strokeRect(14, 14, 252, 452); x.lineWidth = 2; x.strokeRect(24, 24, 232, 432); x.beginPath(); x.moveTo(140, 130); x.lineTo(215, 240); x.lineTo(140, 350); x.lineTo(65, 240); x.closePath(); x.fillStyle = '#3a0c10'; x.fill(); x.stroke();
+    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const top = new T.MeshStandardMaterial({ map, roughness: .6 });
+    for (let i = 0; i < 16; i++) { const h = .0019, m = mesh(new T.BoxGeometry(W, h - .0002, D), i === 15 ? [M.page, M.page, top, M.page, M.page, M.page] : M.page); m.position.set(Math.sin(i * 5) * .0011, h * (i + .5), Math.cos(i * 3) * .0011); m.rotation.y = Math.sin(i * 7 + 1) * .014; g.add(m); }
+  }
+};
+
+function gilded(of) {  // The symbol as a picture in color, and as a map of what is metal (blue), how rough it is (green) and how high it stands (red)
+  const S = 640, both = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = S; return c; }), [x, y] = both.map(c => c.getContext('2d')), d = SIGN[of], inner = INNER[of];
+  x.fillStyle = '#23120a'; x.fillRect(0, 0, S, S); for (let i = 0; i < S; i += 3) { x.fillStyle = `rgba(${i % 2 ? '120,70,36' : '0,0,0'},${(.05 + .07 * Math.abs(Math.sin(i * .37) * Math.sin(i * .11))).toFixed(3)})`; x.fillRect(0, i, S, 2); }
+  y.fillStyle = 'rgb(0,132,0)'; y.fillRect(0, 0, S, S);
+  for (const [q, gold, wood] of [[x, '#e2b45c', '#23120a'], [y, 'rgb(255,104,176)', 'rgb(0,132,0)']]) {
+    q.save(); q.translate(S / 2, S / 2); q.strokeStyle = gold; q.lineWidth = 3; q.beginPath(); q.arc(0, 0, S * .455, 0, Math.PI * 2); q.stroke();
+    q.scale(S * .0066, S * .0066); q.fillStyle = gold; q.fill(new Path2D(d)); if (RING[of]) { q.lineWidth = 4; q.beginPath(); q.arc(0, 0, RING[of], 0, Math.PI * 2); q.stroke(); }
+    if (inner) { q.translate(0, inner.y); q.scale(inner.by, inner.by); q.fillStyle = wood; q.fill(new Path2D(inner.d)); } q.restore();
+  }
+  const [map, relief] = both.map(c => { const t = new T.CanvasTexture(c); t.anisotropy = 8; return t; }); map.colorSpace = T.SRGBColorSpace; return { map, relief };
+}
+
+// Models after objects in museums. data/sanctuary.json names each one and says what we changed.
+const MODEL = {
+  cone(g) {  // The nail of Gudea, 11.6 by 5.9 cm, lying on a small wooden rest. The marks are strokes, not signs.
+    const nail = new T.Group(), body = mesh(rough(lathe([[0, 0], [.022, .001], [.0285, .006], [.0295, .012], [.027, .018], [.02, .022], [.0185, .027], [.0165, .055], [.0125, .088], [.0065, .111], [.003, .1155], [0, .116]], 48), .0005, 80, 2), M.terra); nail.add(body);
+    const marks = new T.InstancedMesh(new T.ConeGeometry(.0009, .0052, 3), M.clay, 150), at = new T.Object3D(); let n = 0;
+    for (let row = 0; row < 10; row++) for (let k = 0; k < 15; k++) { const h = .031 + row * .0068, r = T.MathUtils.lerp(.0186, .0112, (h - .027) / .066) + .0001, a = k / 15 * Math.PI * 2 + Math.sin(row * 9 + k * 4) * .09; at.position.set(Math.cos(a) * r, h, Math.sin(a) * r); at.rotation.set(0, -a, (row + k) % 3 ? 0 : 1.2); at.updateMatrix(); marks.setMatrixAt(n++, at.matrix); }
+    marks.computeBoundingSphere(); nail.add(marks); nail.rotation.z = -Math.PI / 2 - .08; nail.position.set(-.056, .034, 0); g.add(nail);
+    for (const x of [-.028, .034]) g.add(mesh(new T.BoxGeometry(.008, x < 0 ? .014 : .017, .036).translate(x, x < 0 ? .007 : .0085, 0), M.wood)); g.add(mesh(new T.BoxGeometry(.1, .005, .042).translate(.002, .0025, 0), M.wood));
+  },
+  kiddush(g) {  // 12.5 cm high, eight sides, a stepped foot
+    g.add(mesh(lathe([[0, 0], [.0335, 0], [.0335, .004], [.027, .008], [.026, .012], [.018, .017], [.009, .022], [.0065, .03], [.0115, .037], [.012, .041], [.0065, .048], [.0085, .054], [.022, .06], [.033, .07], [.037, .086], [.04, .106], [.0475, .125], [.0455, .125], [.038, .106], [.035, .087], [.03, .073], [0, .064]], 8), M.facets));
+  },
+  lota(g) {  // Round body, narrow neck and wide lip: brass, with a band and a foot of copper
+    g.add(mesh(lathe([[0, .004], [.03, .008], [.055, .022], [.0715, .046], [.0757, .07], [.0725, .092], [.058, .112], [.04, .122], [.036, .13], [.038, .138], [.049, .148], [.058, .155], [.0575, .159], [.05, .154], [.034, .139], [.032, .13], [0, .118]]), M.brass));
+    g.add(mesh(lathe([[.0755, .0585], [.0772, .06], [.0778, .07], [.0772, .08], [.0745, .0825]]), M.copper), mesh(lathe([[0, 0], [.034, 0], [.036, .003], [.031, .0095], [.028, .012]]), M.copper), mesh(new T.TorusGeometry(.0372, .0022, 10, 56).rotateX(Math.PI / 2).translate(0, .126, 0), M.copper));
+  },
+  lamp(g) {  // The shape of a Mamluk lamp at half its height, with bands of blue and gold and no writing
+    const wall = [[.019, .012], [.022, .016], [.04, .03], [.058, .052], [.0635, .07], [.06, .086], [.045, .1], [.036, .108], [.041, .13], [.052, .16], [.061, .18]], r = y => { const i = Math.max(1, wall.findIndex(p => p[1] >= y)), [a, b] = [wall[i - 1], wall[i]]; return T.MathUtils.lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1])); };
+    const band = (a, b, m, out = .0006) => mesh(lathe(Array.from({ length: 7 }, (_, i) => { const y = a + (b - a) * i / 6; return [r(y) + out, y]; })), m, false); g.add(mesh(lathe(wall), M.glass, false), mesh(lathe([[0, 0], [.03, 0], [.031, .003], [.022, .008], [.0185, .013], [0, .013]]), M.glass, false));
+    g.add(band(.041, .0475, M.enamel), band(.136, .154, M.enamel)); for (const y of [.039, .0475, .134, .154, .1765]) g.add(band(y, y + .0018, M.gilt, .0011));
+    for (let i = 0; i < 12; i++) for (const [y, s] of [[.145, .0052], [.0443, .0022]]) { const a = i / 12 * Math.PI * 2, b = mesh(new T.OctahedronGeometry(s).scale(1, 1.3, .3), M.gilt, false); b.position.set(Math.sin(a) * (r(y) + .001), y, Math.cos(a) * (r(y) + .001)); b.rotation.y = a; g.add(b); }
+    for (let i = 0; i < 6; i++) { const a = (i + .5) / 6 * Math.PI * 2, l = mesh(new T.TorusGeometry(.0075, .0017, 8, 22), M.gilt); l.position.set(Math.sin(a) * .066, .077, Math.cos(a) * .066); l.rotation.y = a + Math.PI / 2; g.add(l); }
+  },
+  shell(g) {  // A scallop: ribs that run out from the hinge, over a shallow dome
+    const N = 96, K = 20, R = .083, pts = [], idx = [];
+    for (let j = 0; j <= K; j++) for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, v = j / K, a = u * 1.12, rib = Math.cos(u * Math.PI * 11), edge = R * (1 - .16 * u * u) * (1 + .018 * rib) * v; pts.push(Math.sin(a) * edge, Math.cos(a) * edge, .021 * Math.sin(Math.min(1, v * 1.06) * Math.PI * .86) * (1 - .55 * u * u) + rib * .0019 * v); }
+    for (let j = 0; j < K; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + N + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    const s = new T.BufferGeometry(); s.setAttribute('position', new T.Float32BufferAttribute(pts, 3)); s.setIndex(idx); s.computeVertexNormals(); const lean = new T.Group(); lean.add(mesh(s, M.shell), mesh(new T.BoxGeometry(.036, .011, .006).translate(0, .003, .001), M.shell));
+    lean.position.set(0, .012, .012); lean.rotation.x = -.5; g.add(lean, mesh(new T.BoxGeometry(.05, .008, .034).translate(0, .004, .012), M.wood)); const leg = mesh(new T.BoxGeometry(.012, .056, .003), M.wood); leg.position.set(0, .027, -.028); leg.rotation.x = .28; g.add(leg);
+  },
+  stupa(g) {  // Base, dome, railing and a spire of 13 discs
+    for (const [w, h, y] of [[.1, .012, 0], [.088, .01, .012], [.078, .012, .022]]) g.add(mesh(new T.BoxGeometry(w, h, w).translate(0, y + h / 2, 0), M.bronze));
+    g.add(mesh(lathe([[0, .034], [.037, .034], [.039, .038], [.036, .041], [.0365, .05], [.039, .053], [.0385, .062], [.035, .078], [.026, .092], [.013, .099], [0, .1]]), M.bronze), mesh(new T.BoxGeometry(.024, .013, .024).translate(0, .1045, 0), M.bronze), mesh(new T.BoxGeometry(.029, .003, .029).translate(0, .1125, 0), M.bronze), mesh(new T.CylinderGeometry(.002, .003, .076, 10).translate(0, .15, 0), M.bronze));
+    for (let i = 0; i < 13; i++) { const r = .0165 - i * .00085; g.add(mesh(new T.CylinderGeometry(r * .86, r, .0026, 28).translate(0, .1175 + i * .0052, 0), M.bronze)); } g.add(mesh(new T.SphereGeometry(.0045, 16, 12).scale(1, 1.4, 1).translate(0, .191, 0), M.brass));
   }
 };
 
 export function build(o) {
-  const g = new T.Group(); MAKE[o.type](g, o); g.userData.on = o.on; g.userData.set?.(o.on, true);
+  const g = new T.Group(); MAKE[o.type](g, o); g.userData.on = o.on; g.userData.of = o.of; g.userData.set?.(o.on, true);
   g.name = o.id; g.position.set(o.x, 0, o.z); g.rotation.y = -o.turn * Math.PI / 180;
   return g;
 }
 const keep = new Set(Object.values(M));
 export function drop(root) {  // Give the graphics card back what a removed piece was using.
-  root.traverse(m => { if (m.geometry && !m.userData.shared) m.geometry.dispose(); for (const x of [m.material].flat()) if (x && !keep.has(x)) { x.map?.isCanvasTexture && x.map.dispose(); x.dispose(); } });
+  root.traverse(m => { if (m.geometry && !m.userData.shared) m.geometry.dispose(); for (const x of [m.material].flat()) if (x && !keep.has(x)) { for (const k of ['map', 'metalnessMap']) x[k]?.isCanvasTexture && x[k].dispose(); x.dispose(); } });
   root.removeFromParent();
 }
 

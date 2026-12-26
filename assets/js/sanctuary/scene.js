@@ -89,6 +89,7 @@ export class Room {
   remove(id) { const g = this.items.get(id); if (!g) return; drop(g); this.items.delete(id); if (this.chosen === id) this.choose(null); this.changed(true); }
   sync(o, how) {
     const g = this.items.get(o.id); if (!g) return; const u = g.userData;
+    if (u.of !== o.of) { drop(g); this.items.delete(o.id); this.add(o); if (this.chosen === o.id) this.choose(o.id); return; }  // Another symbol or object is another model
     if (how === 'ring') u.act?.(); if (u.on !== o.on) u.set?.(o.on, this.still); if (o.color) u.color?.(o.color); if (how === 'text') u.text?.(o.text);
     g.position.set(o.x, this.lift || 0, o.z); g.rotation.y = -o.turn * Math.PI / 180; if (this.chosen === o.id) this.choose(o.id); u.busy = true; this.changed(true);
   }

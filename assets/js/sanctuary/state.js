@@ -1,13 +1,16 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 1;
+const KEY = 'oa-sanctuary', V = 2;  // Version 2 knows the things in LATER. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
-export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words.
+export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
   pillar: { r: .055, does: 'light' }, taper: { r: .055, does: 'light' }, lamp: { r: .065, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill' },
   bell: { r: .065, does: 'ring' }, book: { r: .15, does: 'open' }, flowers: { r: .1, colors: ['white', 'gold', 'red'] },
-  crystal: { r: .075 }, stone: { r: .06 }, beads: { r: .085 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 }
+  crystal: { r: .075 }, stone: { r: .06 }, beads: { r: .085 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 },
+  symbol: { r: .08, of: ['ankh', 'crescent', 'cross', 'wheel', 'khanda', 'ninestar', 'om', 'hand', 'pentacle', 'david', 'hammer', 'torii', 'yinyang'] },
+  artifact: { r: .085, of: ['cone', 'kiddush', 'lota', 'lamp', 'shell', 'stupa'] }, deck: { r: .085, does: 'cards' }
 };
+const LATER = ['symbol', 'artifact', 'deck'];  // Things that version 1 of this file does not know and would throw away
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
 export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'high'];
 
@@ -27,6 +30,7 @@ function thing(o) {
   const out = { id: newId(), type: o.type, x: num(o.x, -x, x, 0), z: num(o.z, -z, z, 0), turn: num(o.turn, -360, 360, 0), on: o.on === true };
   if (t.colors) out.color = one(o.color, t.colors, t.colors[0]);
   if (t.text) out.text = words(o.text, t.text);
+  if (t.of) out.of = one(o.of, t.of, t.of[0]);
   if (o.made === true) out.made = true;  // Set out by the practice under way
   return out;
 }
@@ -83,9 +87,14 @@ export const FIRST = { cloth: 'red', things: [
   { type: 'flowers', x: -.7, z: -.2, color: 'white' }, { type: 'bowl', x: 0, z: -.14, on: true }, { type: 'incense', x: .77, z: .03, on: true },
   { type: 'book', x: -.2, z: .17, turn: 6 }, { type: 'bell', x: .28, z: .14 }, { type: 'stone', x: .5, z: .2 }] };
 
-export function clean(s) {
+// An open tab that still runs version 1 would drop the things in LATER as soon as it saves an altar. So what holds one of them is marked as version 2, which makes that tab stand back
+// and ask to be loaded again. Everything else stays version 1, so that such a tab can go on saving.
+const needs = s => [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+
+export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
+function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
-  return { v: V, place: one(s.place, PLACES, 'chamber'), ...altar(s.things ? s : FIRST),
+  return { v: 1, place: one(s.place, PLACES, 'chamber'), ...altar(s.things ? s : FIRST),
     light: num(s.light, 0, 1, .5), sound: one(s.sound, SOUNDS, 'none'), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a) })),
@@ -98,7 +107,7 @@ export function clean(s) {
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
-// Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving.
+// Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
 const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles'], SINGLE = ['draft', 'tarot', 'table'], ALTAR = ['things', 'cloth', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
 const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
@@ -132,14 +141,15 @@ export const store = {
   save() {
     this.sync(); const [, s] = this.read(); if (this.newer) return false;
     const now = parts(this.data), mine = Object.keys(now).filter(k => !s || !Object.hasOwn(s, k) || now[k] !== this.base[k]);
-    if (this.write({ ...s, ...Object.fromEntries(mine.map(k => [k, this.data[k]])) })) for (const k of mine) this.base[k] = now[k];
+    this.data.v = needs(this.data);
+    if (this.write({ ...s, ...Object.fromEntries(mine.map(k => [k, this.data[k]])), v: this.data.v })) for (const k of mine) this.base[k] = now[k];
     return this.kept;
   },
-  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections, candles and settings.', ...this.data }, null, 1); },
+  export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections, candles and settings.', ...this.data, v: needs(this.data) }, null, 1); },
   import(text) {  // Throws when the file is not ours, and then changes nothing.
     if (text.length > 4e6) throw new Error('too big');
     const s = JSON.parse(text);
-    if (!s || s.v !== V || !Array.isArray(s.things)) throw new Error('not ours');
+    if (!s || !(s.v >= 1 && s.v <= V) || !Array.isArray(s.things)) throw new Error('not ours');
     this.data = clean(s); this.read(); if (!this.newer && this.write(this.data)) this.base = parts(this.data);  // A file replaces everything
     return this.data;
   },
