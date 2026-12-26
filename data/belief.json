@@ -553,7 +553,7 @@
   [
    "Fill the thirteen areas",
    "Completar las trece áreas",
-   "More profiles and the thematic collections, beginning with “Those who said no.”"
+   "More profiles and the thematic collections, beginning with the origins of belief."
   ],
   [
    "Belief on the Atlas and the Historical Web",
@@ -3475,9 +3475,14 @@
    "id": "reform",
    "name": "Religious Reform",
    "es": "Reforma religiosa",
-   "state": "planned",
-   "text": "Believers who challenged their own institutions, and what changed. The gallery “Those who said no” will open this area.",
-   "links": []
+   "state": "started",
+   "text": "Believers who challenged their own institutions, and what changed.",
+   "links": [
+    [
+     "Those who said no",
+     "belief/those-who-said-no.html"
+    ]
+   ]
   },
   {
    "id": "secular",
@@ -3521,5 +3526,447 @@
    "text": "A quiet place to remember, reflect and learn. What you write there will stay on your own device.",
    "links": []
   }
- ]
+ ],
+ "refusers": {
+  "title": "Those who said no",
+  "es": "Quienes dijeron que no",
+  "checked": "2026-12-25",
+  "lede": "Twelve believers who stood against their own churches, courts, rulers or crowds. What they said, what it cost them, and what changed.",
+  "people": [
+   {
+    "id": "bartolome-de-las-casas",
+    "name": "Bartolomé de las Casas",
+    "years": "1474 or 1484 to 1566",
+    "year": 1514,
+    "who": "Dominican friar and bishop, Spanish America",
+    "quote": "Like fierce wolves and tigers.",
+    "quote_note": "How he described the Spaniards who came to the Indies, in his account of 1552",
+    "faced": "Spain's settlers forced Indigenous people to work for them, and many clergy lived from that system, as he had himself.",
+    "did": "In 1514 he gave up the people assigned to him and spent the rest of his life arguing for them. As bishop of Chiapas he told his priests to refuse absolution to settlers who would not free the people they held.",
+    "cost": "Settlers threatened his life. He left Chiapas in 1547 and went back to Spain for good.",
+    "changed": "The New Laws of 1542 banned the enslavement of Indigenous people. The king took back part of them three years later.",
+    "link": "belief/christianity.html#conquest-blessed-by-the-pope",
+    "sources": [
+     {
+      "title": "A Brief Account of the Destruction of the Indies (1552), excerpts",
+      "publisher": "Bartolomé de las Casas, National Humanities Center",
+      "url": "https://nationalhumanitiescenter.org/pds/amerbegin/contact/text7/casas_destruction.pdf",
+      "tier": 1,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Las Casas, Bartolomé de",
+      "publisher": "Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/people/history/latin-american-history-biographies/bartolome-de-las-casas",
+      "tier": 3,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/fray-bartolome-de-las-casas-3123c5.webp",
+     "alt": "Painting of a friar in black and white robes, bent over a desk and writing",
+     "caption": "",
+     "credit": "Unknown painter via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Fray_Bartolom%C3%A9_de_las_Casas.jpg",
+     "focus": "50% 25%"
+    },
+    "wrong": "He once suggested bringing enslaved Africans to replace Indigenous workers. He later repented and condemned that slavery too."
+   },
+   {
+    "id": "sebastian-castellio",
+    "name": "Sebastian Castellio",
+    "years": "1515 to 1563",
+    "year": 1553,
+    "who": "Protestant scholar, Geneva and Basel",
+    "quote": "Killing a man is not defending a doctrine, but killing a man.",
+    "quote_note": "From his answer to John Calvin",
+    "faced": "In 1553 Protestant Geneva burned Michael Servetus for rejecting the Trinity, and Calvin defended it.",
+    "did": "He collected Christian writings against killing people for their beliefs and published them under a false name. Then he wrote a direct reply to Calvin.",
+    "cost": "The reply was censored and was not printed until 1612, long after his death. In 1563 a church assembly in Lyon condemned another of his books, a plea for freedom of religion.",
+    "changed": "Little in his lifetime. Three centuries later, liberal Protestants took him up as a voice for tolerance and freedom of thought.",
+    "link": "belief/christianity.html#catholics-and-protestants-at-war",
+    "sources": [
+     {
+      "title": "Sébastien Castellion (1515-1563)",
+      "publisher": "Musée protestant, Paris",
+      "url": "https://museeprotestant.org/en/notice/sebastien-castellion-1515-1563-2",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/sebastian-castellio-anonym-cropped-32cce5.webp",
+     "alt": "Engraving of a bearded man in a dark coat with a wide white collar",
+     "caption": "",
+     "credit": "Unknown engraver via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Sebastian_Castellio_-_anonym_(cropped).jpg",
+     "focus": "50% 25%"
+    }
+   },
+   {
+    "id": "sor-juana",
+    "name": "Sor Juana Inés de la Cruz",
+    "years": "1648 or 1651 to 1695",
+    "year": 1691,
+    "who": "Nun, poet and scholar, Mexico",
+    "quote": "Not only permissible, but most advantageous and useful.",
+    "quote_note": "On women who study, write and teach in private, from her Reply of 1691",
+    "faced": "The bishop of Puebla, signing with a nun's name, rebuked her for what she wrote and studied.",
+    "did": "She answered with a long defense of women's right to learn.",
+    "cost": "In 1693 she sold her library to help the poor, and renewed her vows in her own blood. Two years later she died nursing her sisters through a plague.",
+    "changed": "The bishops did not give way. Her Reply outlived them as an early defense of women's right to education.",
+    "link": "belief/christianity.html#contributions",
+    "sources": [
+     {
+      "title": "The Reply (La Respuesta), excerpts",
+      "publisher": "Sor Juana Inés de la Cruz, North Carolina State University",
+      "url": "https://faculty.chass.ncsu.edu/slatta/hi216/documents/sorjuana2.htm",
+      "tier": 1,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Sor Juana Inés de la Cruz",
+      "publisher": "National Museum of Women in the Arts",
+      "url": "https://nmwa.org/?p=16593",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/retrato-de-sor-juana-ines-de-la-cruz-c-1750-migu-e64ff2.webp",
+     "alt": "Painting of a nun seated at a desk in front of shelves full of books",
+     "caption": "Painted about 1750, after her death.",
+     "credit": "Miguel Cabrera via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Retrato_de_Sor_Juana_In%C3%A9s_de_la_Cruz_-_c.1750_-_Miguel_Cabrera_-_Museo_Nacional_de_Historia_-_Castillo_Chapultepec.jpg",
+     "focus": "50% 38%"
+    }
+   },
+   {
+    "id": "emir-abdelkader",
+    "name": "Emir Abdelkader",
+    "years": "1808 to 1883",
+    "year": 1860,
+    "who": "Muslim scholar and leader, Algeria and Damascus",
+    "quote": "You will not touch a single Christian here. They are my brothers!",
+    "quote_note": "Reported words to the crowd at his door",
+    "faced": "In July 1860 mobs attacked the Christian quarter of Damascus. Thousands of people were at risk.",
+    "did": "He warned the city's religious scholars beforehand. Then he went into the quarter with his men and sheltered thousands of Christians.",
+    "cost": "A mob surrounded his house and demanded the Christians inside. He had already spent about four years as a prisoner of France, a mostly Christian country, where 25 of his family died.",
+    "changed": "The people he sheltered lived. The Vatican gave him a medal, and Abraham Lincoln sent him two revolvers.",
+    "link": "belief/islam.html#christians-killed-in-damascus",
+    "sources": [
+     {
+      "title": "Abd el-Kader and the Christians of Damascus",
+      "publisher": "The Pluralism Project, Harvard University",
+      "url": "https://pluralism.org/file_url/1477",
+      "tier": 2,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Remembering Emir Abdelkader",
+      "publisher": "Majalla",
+      "url": "https://en.majalla.com/node/317871/documents-memoirs/remembering-emir-abdelkader-tale-heroism-and-tolerance",
+      "tier": 3,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/abd-al-qadir-al-djazairi-at-damascus-1862-33bc11.webp",
+     "alt": "A bearded man in a white turban and dark robe, seated with his hands folded",
+     "caption": "Emir Abdelkader in Damascus, photographed around 1862.",
+     "credit": "Unknown photographer via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Abd_Al_Qadir_Al_Djazairi_at_Damascus,1862.jpg",
+     "focus": "50% 25%"
+    }
+   },
+   {
+    "id": "david-einhorn",
+    "name": "Rabbi David Einhorn",
+    "years": "1809 to 1879",
+    "year": 1861,
+    "who": "Reform rabbi, Baltimore",
+    "quote": "Such a shame and reproach the Jewish religious press is in duty bound to disown.",
+    "quote_note": "On the claim that God had blessed slavery, 1861",
+    "faced": "In January 1861 a leading New York rabbi preached that the Bible allows slavery. Einhorn's own city was in a slave state.",
+    "did": "He called the sermon a foul charge against Judaism, and answered it in his German-language journal.",
+    "cost": "In April a mob attacked his press and threatened to tar and feather him. He fled Baltimore and gave up his post rather than keep silent.",
+    "changed": "He went on preaching in Philadelphia. Slavery ended across the United States in 1865.",
+    "link": "belief/judaism.html#a-sermon-for-slavery",
+    "sources": [
+     {
+      "title": "Three Views on Slavery and Secession",
+      "publisher": "Jewish Virtual Library",
+      "url": "https://www.jewishvirtuallibrary.org/three-views-on-slavery-and-secession-judaic-treasures",
+      "tier": 2,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Antislavery Movement in America",
+      "publisher": "The Jewish Encyclopedia (1906)",
+      "url": "https://jewishencyclopedia.com/articles/1605-antislavery-movement-in-america",
+      "tier": 3,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "April 23: The Abolitionist Rabbi",
+      "publisher": "Jewish Currents",
+      "url": "https://jewishcurrents.org/april-23-the-abolitionist-rabbi",
+      "tier": 3,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/carte-de-visite-of-abolitionist-crusader-rabbi-d-6ba34b.webp",
+     "alt": "Old photograph of a man in a long dark coat, one hand on a book",
+     "caption": "",
+     "credit": "Bendann Brothers via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Carte-de-Visite_of_Abolitionist_Crusader_Rabbi_David_Einhorn.jpg",
+     "focus": "50% 22%"
+    }
+   },
+   {
+    "id": "regina-jonas",
+    "name": "Rabbi Regina Jonas",
+    "years": "1902 to 1944",
+    "year": 1935,
+    "who": "The first woman ordained as a rabbi, Berlin",
+    "quote": "God planted in our heart skills and a vocation without asking about gender.",
+    "quote_note": "In a Jewish newspaper, 1938",
+    "faced": "No woman had been ordained as a rabbi. Her teacher refused to ordain her, and none of the other professors spoke up for her.",
+    "did": "In 1930 she argued from Jewish law that almost nothing but prejudice stood in the way. Five years later a liberal rabbis' association ordained her.",
+    "cost": "She was deported to Theresienstadt in 1942, where she went on working as a rabbi. In October 1944 she was sent to Auschwitz and murdered.",
+    "changed": "Leading men who had known her, Leo Baeck among them, did not mention her after the war. Her papers came to light only after the Berlin Wall fell.",
+    "link": "belief/judaism.html#contributions",
+    "sources": [
+     {
+      "title": "Regina Jonas",
+      "publisher": "Jewish Women's Archive",
+      "url": "https://jwa.org/encyclopedia/article/jonas-regina",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/reginajonas-f19e53.webp",
+     "alt": "Photograph of a woman in a dark robe and cap, holding a book",
+     "caption": "",
+     "credit": "Centrum Judaicum Archives via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:ReginaJonas.jpg",
+     "focus": "50% 20%"
+    }
+   },
+   {
+    "id": "andre-trocme",
+    "name": "André Trocmé",
+    "years": "1901 to 1971",
+    "year": 1942,
+    "who": "Protestant pastor, Le Chambon-sur-Lignon, France",
+    "quote": "The Christian Church must kneel down and ask God to forgive its present failings and cowardice.",
+    "quote_note": "From a public sermon, August 16, 1942",
+    "faced": "In July 1942 French police rounded up Jews in Paris for deportation.",
+    "did": "He preached against it in public. His village and the farms around it hid about 5,000 people, most of them Jews. Many others did the work, among them his wife, Magda, who took over when he had to hide.",
+    "cost": "Police held him in a camp for 28 days in 1943, and he later went into hiding. His cousin Daniel, a teacher, was arrested by German police and killed at Majdanek.",
+    "changed": "Between 3,000 and 3,500 Jews were sheltered there. In 1990 Israel honored the people of Le Chambon and the nearby villages together.",
+    "link": "belief/christianity.html#german-churches-under-the-nazis",
+    "sources": [
+     {
+      "title": "Le Chambon-sur-Lignon",
+      "publisher": "United States Holocaust Memorial Museum",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/le-chambon-sur-lignon?series=37",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/andre-trocme-roger-darcissac-edourd-theis-mars-1-8e80dd.webp",
+     "alt": "Three men in heavy coats standing side by side outdoors",
+     "caption": "Trocmé, left, with Roger Darcissac and Édouard Theis after their release, March 1943.",
+     "credit": "Unknown photographer via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Trocm%C3%A9,_Roger_Darcissac,_Edourd_Theis_-_mars_1943.jpg",
+     "focus": "30% 30%"
+    }
+   },
+   {
+    "id": "oscar-romero",
+    "name": "Archbishop Óscar Romero",
+    "years": "1917 to 1980",
+    "year": 1980,
+    "who": "Catholic archbishop, San Salvador",
+    "quote": "I implore you, I beg you, I order you in the name of God: stop the repression!",
+    "quote_note": "To the soldiers of El Salvador, March 23, 1980",
+    "faced": "El Salvador's security forces were killing civilians in a mostly Catholic country.",
+    "did": "In his Sunday sermon he told soldiers to stop.",
+    "cost": "The next day a gunman shot him while he was saying Mass.",
+    "changed": "In 1993 a United Nations truth commission named Roberto D'Aubuisson and others as responsible.",
+    "link": "belief/christianity.html#argentinas-bishops-and-the-dictatorship",
+    "sources": [
+     {
+      "title": "“Learn from History”: the assassination of Archbishop Óscar Romero (2011)",
+      "publisher": "National Security Archive, George Washington University",
+      "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB339/",
+      "tier": 1,
+      "checked": "2026-12-25"
+     }
+    ]
+   },
+   {
+    "id": "mahmoud-mohamed-taha",
+    "name": "Mahmoud Mohamed Taha",
+    "years": "About 1909 to 1985",
+    "year": 1985,
+    "who": "Muslim reformer, Sudan",
+    "quote": "The shari‘a is not heavenly-revealed law in every aspect.",
+    "quote_note": "How his movement put his teaching",
+    "faced": "In 1983 Sudan's president, Jaafar Numairi, imposed harsh laws in the name of Islam.",
+    "did": "He taught that Islamic law had to be rethought for modern life, and defended the rights of women and of non-Muslims. His movement was nonviolent.",
+    "cost": "He was jailed without charge for 19 months. After a trial of two hours he was hanged in public on January 18, 1985. He was in his seventies.",
+    "changed": "Protests brought Numairi down within three months. The next year Sudan's supreme court found that the trial had been wrong.",
+    "link": "belief/islam.html#controversies",
+    "sources": [
+     {
+      "title": "Sudan's Republican Brothers (1987)",
+      "publisher": "Middle East Research and Information Project",
+      "url": "https://merip.org/1987/07/sudans-republican-brothers/",
+      "tier": 2,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "1985: Mahmoud Mohammed Taha",
+      "publisher": "Executed Today",
+      "url": "https://www.executedtoday.com/?p=115",
+      "tier": 3,
+      "checked": "2026-12-25"
+     }
+    ]
+   },
+   {
+    "id": "hossein-ali-montazeri",
+    "name": "Ayatollah Hossein-Ali Montazeri",
+    "years": "1922 to 2009",
+    "year": 1988,
+    "who": "Shia cleric, Iran",
+    "quote": "The biggest crime in the history of the Islamic Republic.",
+    "quote_note": "To the officials who were carrying out the prison executions, August 1988",
+    "faced": "Iran was executing thousands of political prisoners as enemies of God. He was the man chosen to be its next leader.",
+    "did": "He told the officials to their faces that history would condemn them, and wrote to protest.",
+    "cost": "He was forced to resign in March 1989, and never became leader. After his death his son was sentenced to prison for releasing the recording.",
+    "changed": "The killings were not stopped. His words, published in 2016, are some of the strongest evidence that they happened.",
+    "link": "belief/islam.html#irans-prison-executions",
+    "sources": [
+     {
+      "title": "Raisi: Role in 1988 Massacre",
+      "publisher": "The Iran Primer, United States Institute of Peace",
+      "url": "https://iranprimer.usip.org/node/9381",
+      "tier": 2,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Iran's 1988 Mass Executions (2022)",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2022/06/08/irans-1988-mass-executions",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/hussainalimontazeri-917d27.webp",
+     "alt": "A bearded cleric in glasses and a white turban, at a microphone",
+     "caption": "",
+     "credit": "Unknown photographer via Wikimedia Commons",
+     "license": "public domain in Iran",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:HussainAliMontazeri.jpg",
+     "focus": "50% 25%"
+    },
+    "wrong": "He had helped to build the system that he later condemned."
+   },
+   {
+    "id": "yehuda-amital",
+    "name": "Rabbi Yehuda Amital",
+    "years": "1924 to 2010",
+    "year": 1994,
+    "who": "Orthodox rabbi and yeshiva head, Israel",
+    "quote": "Stained the Jewish people and the Torah with innocent blood.",
+    "quote_note": "On Baruch Goldstein, who had killed 29 Muslims at prayer",
+    "faced": "In February 1994 a religious settler massacred worshippers in Hebron. More than 1,000 people came to the killer's funeral.",
+    "did": "He condemned it in the strongest religious terms. He had lost his parents, brother and sister at Auschwitz, and he led a yeshiva in a West Bank settlement himself.",
+    "cost": "We have not found a source on what it cost him.",
+    "changed": "He founded Meimad, a moderate religious movement. After Rabin's murder in 1995 he joined the government of Shimon Peres.",
+    "link": "belief/judaism.html#the-hebron-massacre",
+    "sources": [
+     {
+      "title": "Baruch Goldstein",
+      "publisher": "My Jewish Learning",
+      "url": "https://www.myjewishlearning.com/article/baruch-goldstein/",
+      "tier": 3,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Harav Yehuda Amital: Biography",
+      "publisher": "Yeshivat Har Etzion",
+      "url": "https://etzion.org.il/en/philosophy/great-thinkers/harav-yehuda-amital/harav-yehuda-amital-ztl-biography",
+      "tier": 3,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/rav-yehuda-amital-portrait-5cd408.webp",
+     "alt": "A smiling older man with a white beard, glasses and a black skullcap",
+     "caption": "",
+     "credit": "Yeshivat Har Etzion via Wikimedia Commons",
+     "license": "CC BY-SA 2.5",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+     "link": "https://commons.wikimedia.org/wiki/File:Rav_yehuda_amital_portrait.JPG",
+     "focus": "50% 25%"
+    }
+   },
+   {
+    "id": "amina-wadud",
+    "name": "Amina Wadud",
+    "years": "Born 1952",
+    "year": 2005,
+    "who": "Muslim scholar of the Qur'an, United States",
+    "quote": "Islam clarified for me that no, I don't have to turn the other cheek to oppression.",
+    "quote_note": "On why she became a Muslim",
+    "faced": "In most mosques only men may lead men and women in prayer.",
+    "did": "On March 18, 2005 she led about 80 to 100 people, men and women, in Friday prayer in New York.",
+    "cost": "Three mosques refused to host it. There were bomb and death threats, and the scholar Yusuf al-Qaradawi called it heresy.",
+    "changed": "It opened a wide argument among Muslims. In most mosques the rule has not changed. Her supporters point to women with religious authority in Islam's first years.",
+    "link": "belief/islam.html#controversies",
+    "sources": [
+     {
+      "title": "Amina Wadud (2005)",
+      "publisher": "The Pluralism Project, Harvard University",
+      "url": "https://pluralismarchive.hsites.harvard.edu/amina-wadud-2005",
+      "tier": 2,
+      "checked": "2026-12-25"
+     }
+    ],
+    "photo": {
+     "src": "assets/photos/amina-wadud-db0293.webp",
+     "alt": "A woman in a patterned blue and white headscarf, smiling behind a lectern",
+     "caption": "",
+     "credit": "Oregon State University via Wikimedia Commons",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Amina_Wadud.jpg",
+     "focus": "55% 30%"
+    }
+   }
+  ]
+ }
 }
