@@ -365,7 +365,8 @@
   }
   function entityMatch(e, name) {
     if (name === 'Korea') return countries(e).some(function (c) { return /Korea/.test(c); }) || parties(e).some(function (c) { return /Korea/.test(c); });
-    return parties(e).indexOf(name) !== -1 || countries(e).indexOf(name) !== -1;
+    // A country also answers for a state that carried its name: "Germany" finds what Nazi Germany did.
+    return countries(e).indexOf(name) !== -1 || parties(e).some(function (c) { return c === name || (' ' + norm(c) + ' ').indexOf(' ' + norm(name) + ' ') !== -1; });
   }
   // How well a title answers what was typed: 4 is the title itself, 3 starts with it, 2 has the phrase, 1 has every word, 0 does not.
   function titleMatch(d, words, phrase) {
@@ -380,6 +381,8 @@
     var out = [];
     // With nothing left to look up but filters, results are still ordered by how much they are about what was typed.
     var about = p.subject.concat(tokens(p.entities.join(' ')).filter(function (t) { return p.subject.indexOf(t) === -1; }));
+    // The reader's own words, without the extra ones an alias adds or those already read as a country or a kind of event.
+    var own = p.subject.filter(function (w) { return p.terms.indexOf(w) !== -1; });
     function passes(e) {
       // Personal stories match by name and text only; filters are about events.
       if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return false;
@@ -419,10 +422,20 @@
       if (terms.length && terms.every(function (t) { return d.tf.title[t]; })) score += 8;
       // The whole question names the place ("Jekyll Island").
       if (qn.length > 5 && norm(e.location && e.location.name).indexOf(qn) !== -1) score += 12;
+      // A country alone says nothing about what is wanted, so the records with the heaviest loss of life lead: "Germany" and the Holocaust.
+      if (!terms.length && p.entities.length && !p.types.length && !isTheory(e)) { var k = e.scale && e.scale.killed; score *= 1 + Math.log((k && (k.low || k.high)) || 1) / Math.LN10 / 4; }
       // On a plain name search, the event itself leads and its apology or settlement follows as a connection.
       if (isGood(e) && !p.good && terms.length) score *= 0.85;
-      out.push({ e: e, score: score, title: title, whole: whole });
+      var holds = function (t) { return Object.keys(FIELDS).some(function (f) { return d.tf[f][t]; }); };
+      out.push({ e: e, score: score, title: title, whole: whole, all: !!terms.length && (terms.every(holds) || (own.length > 0 && own.every(holds))) });
     });
+    // A claim record is not evidence about its subject. Unless claims were asked for, or are all there is to search, it follows the
+    // documented records, and one that only shares a word or two is left out when a documented record has them all.
+    if (!p.theories && out.some(function (r) { return !isTheory(r.e); })) {
+      var answered = out.some(function (r) { return r.all && !isTheory(r.e) && !isPerson(r.e); });
+      out = out.filter(function (r) { return !isTheory(r.e) || r.title || r.all || !answered; });
+      out.forEach(function (r) { if (isTheory(r.e) && !r.title) r.score *= 0.5; });
+    }
     if (!hasFilters && !terms.length) out = out.filter(function (r) { return r.title; });
     var byYear = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0) || a.e.title.localeCompare(b.e.title); };
     var typeFirst = function (r) { return p.types.length && !terms.length && p.types.indexOf(r.e.type.primary) === -1 ? 1 : 0; };
@@ -434,8 +447,11 @@
     out.sort(sortFn);
     if (terms.length && !p.sort) {
       // Drop weak tail matches: keep results scoring at least a quarter of the best, and every title match.
-      var top = out.reduce(function (m, r) { return Math.max(m, r.score); }, 0);
-      out = out.filter(function (r) { return r.title || r.score >= top * 0.25; });
+      // A title counts for so much that it would hide every record that says the word only in its text ("famine" and the Holodomor),
+      // so a record with every word is measured against the best of those instead.
+      var best = function (rows) { return rows.reduce(function (m, r) { return Math.max(m, r.score); }, 0); };
+      var top = best(out), topText = best(out.filter(function (r) { return !r.title; }));
+      out = out.filter(function (r) { return r.title || r.score >= top * 0.25 || (r.all && r.score >= topText * 0.05); });
     }
     return out;
   }
