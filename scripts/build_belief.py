@@ -1,4 +1,5 @@
-"""Write belief.html (Belief & Power) and belief/<tradition>.html, one full profile for each tradition that has been researched.
+"""Write belief.html (Belief & Power), belief/<tradition>.html, one full profile for each tradition that has been researched, and
+belief/those-who-said-no.html, the gallery of believers who stood against their own institutions.
 
 Everything shown comes from data/belief.json. A profile always has the nine parts in PARTS, in that order, and the build stops if one is
 missing, if a citation has no source, or if a linked record does not exist. scripts/build_pages.py runs this.
@@ -6,6 +7,7 @@ Rules: docs/evidence-standard.md, section 18. Test: node scripts/test_belief.mjs
 """
 import re, unicodedata
 from datetime import date
+from pathlib import Path
 from build_now import ROOT, day, e_, es, read
 
 PARTS = {  # key: name, Spanish, what it covers
@@ -91,6 +93,13 @@ def load():
             if x.get("chapter") and x["chapter"] not in [c["title"] for c in dark]: stop(f"{p['id']}: there is no chapter {x['chapter']}")
         ids = [*PARTS, *known, "main", "sources", "timeline", "impact"] + [slug(c["title"]) for part in p["parts"] for c in part.get("chapters", [])]
         if len(ids) != len(set(ids)): stop(f"{p['id']}: two chapters share an address")
+    people = data["refusers"]["people"]
+    if [p["year"] for p in people] != sorted(p["year"] for p in people): stop("the people who said no must stand in order of time")
+    for p in people:
+        page, _, chapter = p["link"].partition("#")
+        home = profiles.get(page.removeprefix("belief/").removesuffix(".html"))
+        if not home or chapter not in [*PARTS, *(slug(c["title"]) for part in home["parts"] for c in part.get("chapters", []))]: stop(f"{p['name']} links to a chapter that does not exist")
+        if not p["sources"] or not all(p.get(k) for k in ("quote", "quote_note", "faced", "did", "cost", "changed")): stop(f"{p['name']} is missing a part or a source")
     return data, records, profiles
 
 def cited(p, text):
@@ -214,7 +223,12 @@ def impact(p):
         out += f"<div><h4>{es(*names)}</h4><ul>{cases}</ul></div>"
     return f'<div class="bp-impact" id="impact"><h3 data-es="El impacto, área por área">Impact, area by area</h3><p class="bp-key" data-es="Cada línea juzga un caso, en un lugar y un tiempo. No se suman, y no hay nota para la religión. “Detrás” es nuestra lectura de lo que lo impulsó.">Each line judges one case, in one place and time. They do not add up to a score for the religion. “Behind it” is our own reading of what drove it.</p>{out}</div>'
 
-def profile_page(p, subject, records, header, seo, version):
+def said_no(people, here, chapter):
+    """Links from a dark chapter to the people in the gallery who stood against it."""
+    found = [f'<a href="{GALLERY}#{x["id"]}">{e_(x["name"])}</a>' for x in people if x["link"] == f'{here}#{slug(chapter["title"])}']
+    return f'<p class="bp-met">{es("What it cost them:", "Lo que les costó:")} {", ".join(found)}</p>' if found else ""
+
+def profile_page(p, subject, records, refusers, header, seo, version):
     out = []
     here = f"belief/{p['id']}.html"
     for part in p["parts"]:
@@ -229,7 +243,7 @@ def profile_page(p, subject, records, header, seo, version):
             inner += (f'<article class="bp-chapter" id="{slug(c["title"])}"><p class="bp-when">{e_(c["when"])}</p><h3>{e_(c["title"])}</h3>' + "".join(f"<p>{cited(p, t)}</p>" for t in c["text"])
                       + (f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "")
                       + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{e_(c["why"])}</p></div>'
-                      + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p></div>' if c.get("against") else "") + "</div>"
+                      + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p>{said_no(refusers, here, c)}</div>' if c.get("against") else "") + "</div>"
                       + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "") + "</article>")
         for q, a in part.get("questions", []): inner += f"<div class=\"bp-question\"><h3>{e_(q)}</h3><p>{cited(p, a)}</p></div>"
         if k == "dark": inner = f'<p class="bp-key">{es("After each chapter we give our own reading of what part religion played, and name people of the same faith who objected, where we have found them.", "Tras cada capítulo damos nuestra lectura del papel de la religión y nombramos a creyentes que se opusieron, si los hemos hallado.")}</p>' + inner
@@ -249,16 +263,41 @@ def profile_page(p, subject, records, header, seo, version):
 <div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{sources}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""
     return shell(p["name"] + ", in nine parts", p["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
 
+GALLERY = "belief/those-who-said-no.html"
+def gallery(g, profiles, header, seo, version):
+    """Believers who stood against their own institutions, in order of time. A person without a free portrait gets their words instead."""
+    wall, people = [], []
+    for n, p in enumerate(g["people"]):
+        m, here = p.get("photo"), f'{GALLERY}#{p["id"]}'
+        tradition = profiles[p["link"].split("/")[1].split(".")[0]]
+        wall.append(f'<li><a href="{here}"{"" if m else " class=is-words"}>{image({**m, "alt": ""}, small(m["src"]), "") if m else ""}<span><b>{e_(p["name"])}</b> {p["year"]}</span></a></li>')
+        rows = [("What they faced", "A qué se enfrentó", "faced"), ("What they did", "Qué hizo", "did"), ("What it cost", "Qué le costó", "cost"), ("What changed", "Qué cambió", "changed"), ("Where they fell short", "En qué falló", "wrong")]
+        people.append(f'<article class="bp-person{"" if m else " is-words"}" id="{p["id"]}" aria-labelledby="{p["id"]}-h">'
+            + (f'<figure>{image(m)}<figcaption>{e_(m.get("caption", ""))} {by(m)}</figcaption></figure>' if m else "")
+            + f'<div><p class="bp-when">{p["year"]}</p><h2 id="{p["id"]}-h">{e_(p["name"])}</h2><p class="bp-kind">{e_(p["who"])}. {e_(p["years"])}.</p>'
+            + f'<blockquote><p>“{e_(p["quote"])}”</p><footer>{e_(p["quote_note"])}</footer></blockquote><dl>'
+            + "".join(f'<div class="is-{k}"><dt>{es(a, b)}</dt><dd>{e_(p[k])}</dd></div>' for a, b, k in rows if p.get(k))
+            + f'</dl><p class="bp-person-more"><a href="{e_(p["link"])}">{es("Read the chapter in", "Lea el capítulo en")} {e_(tradition["name"])}</a></p><p class="now-from">{es("Sources:", "Fuentes:")} {" ".join(map(outside, p["sources"]))}</p>'
+            + (f'<p class="now-from">{es("We have not found a portrait we are free to use.", "No hemos hallado un retrato de uso libre.")}</p>' if not m else "") + "</div></article>")
+    body = f"""<a class="skip" href="{GALLERY}#main">Skip to content</a>{header}
+<main class="now-page bp-gallery" id="main"><header><div><a class="bp-back" href="belief.html#area-reform">{es("Belief &amp; Power", "Creencia y poder")}: {es("Religious reform", "Reforma religiosa")}</a><h1>{es(g["title"], g["es"])}</h1><p class="now-lede">{e_(g["lede"])}</p><p class="bp-state"><b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} {es("Sources opened", "Fuentes abiertas")} {day(g["checked"])}.</p></div><ol class="bp-wall">{"".join(wall)}</ol></header>
+{"".join(people)}
+<section class="now-how" aria-labelledby="how-h"><h2 id="how-h" data-es="Cómo elegimos">How we chose</h2><div><p>They stand in order of time, not of religion, and this is a selection. It does not show that one tradition has more or fewer such people than another. More will be added as we write more profiles.</p></div><div><p>Courage in one thing is not innocence in everything. Where a source shows that someone also did harm, we say so.</p><p><a href="report.html">Report a mistake</a> <a href="belief.html">All of Belief &amp; Power</a></p>{LANGUAGE}</div></section></main>"""
+    return shell(g["title"], g["lede"], header, seo, version, body, ["research-tools", "belief", "shared-navigation"], "../")
+
 def search_index():
     """What the site's search needs to find a profile, or one dark chapter of it. scripts/build_theia_index.py stores this.
 
     A chapter marked own_record is about an event the archive already has a full record of. A search for that event finds the
     record, and does not put a religion's name beside it."""
-    out = []
-    for p in curly(read("belief.json"))["profiles"]:
+    out, data = [], curly(read("belief.json"))
+    for p in data["profiles"]:
         here = f"belief/{p['id']}.html"
         out.append({"name": p["name"], "url": here, "find": f'{p["es"]} {p.get("find", "")}', "note": "A full profile in nine parts"})
         out += [{"name": c["title"], "url": f"{here}#{slug(c['title'])}", "find": p["name"], "note": f'{p["name"]}, {c["when"][0].lower() + c["when"][1:]}'} for part in p["parts"] for c in part.get("chapters", []) if not c.get("own_record")]
+    g = data["refusers"]
+    out.append({"name": g["title"], "url": GALLERY, "find": f'{g["es"]} reform dissent conscience', "note": "Believers who stood against their own institutions"})
+    out += [{"name": p["name"], "url": f'{GALLERY}#{p["id"]}', "find": p["who"], "note": f'{p["who"]}, {p["year"]}'} for p in g["people"]]
     return out
 
 def write(header, seo, version):
@@ -267,9 +306,11 @@ def write(header, seo, version):
     (ROOT / "belief.html").write_text(main_page(data, records, profiles, header, seo(TITLE, DESC, "belief.html"), version), encoding="utf-8")
     out = ROOT / "belief"; out.mkdir(exist_ok=True)
     for old in out.glob("*.html"):
-        if old.stem not in profiles: old.unlink()
+        if old.stem not in profiles and old.name != Path(GALLERY).name: old.unlink()
     subjects = {s["id"]: s for s in data["subjects"]}
     for i, p in profiles.items():
         path = f"belief/{i}.html"
-        (ROOT / path).write_text(profile_page(p, subjects[p["subject"]], records, header, seo(p["name"], p["lede"], path), version), encoding="utf-8")
-    return ["belief.html"] + [f"belief/{i}.html" for i in profiles]
+        (ROOT / path).write_text(profile_page(p, subjects[p["subject"]], records, data["refusers"]["people"], header, seo(p["name"], p["lede"], path), version), encoding="utf-8")
+    g = data["refusers"]
+    (ROOT / GALLERY).write_text(gallery(g, profiles, header, seo(g["title"], g["lede"], GALLERY), version), encoding="utf-8")
+    return ["belief.html"] + [f"belief/{i}.html" for i in profiles] + [GALLERY]

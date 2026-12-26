@@ -237,3 +237,40 @@
 @media(max-width:760px){.bp-line-box{--up:var(--gn);--down:var(--dn)}.bp-line-box a{--l:var(--n)}}
 @media(max-width:650px){.now-page .bp-areas>ol,.bp-facts{grid-template-columns:minmax(0,1fr)}.bp-facts{gap:16px}.bp-impact li{grid-template-columns:minmax(0,1fr)}.bp-moment{padding:18px;min-height:250px}}
 @media(prefers-reduced-motion:reduce){.bp-line-box a::before{transition:none}}
+/* Those who said no: a wall of faces, then one person to a screen. */
+.now-page.bp-gallery>header{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:center;min-height:calc(100svh - 74px);padding:32px clamp(18px,5vw,84px);background:linear-gradient(115deg,#141d3d,#0b1020 62%)}
+.now-page.bp-gallery h1{font-size:clamp(46px,5.6vw,92px);line-height:1;margin:18px 0 22px}
+.now-page .bp-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;max-width:max(520px,calc((100svh - 160px)*1.23));justify-self:end;margin:0;padding:0;list-style:none}
+.bp-wall li{margin:0;padding:0}
+.bp-wall a{position:relative;display:block;aspect-ratio:1/1.08;overflow:hidden;background:#1a2447;color:#fff;text-decoration:none}
+.bp-wall img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);transition:filter .35s}
+.bp-wall a:hover img,.bp-wall a:focus-visible img{filter:none}
+.bp-wall span{position:absolute;inset:auto 0 0;padding:34px 10px 9px;font-size:13px;line-height:1.3;color:#d5dae5;background:linear-gradient(transparent,#080c18e6)}
+.bp-wall b{display:block;font-weight:600;color:#fff}
+.bp-wall .is-words{border:1px solid #c9a46a66}
+.bp-wall .is-words b{margin-bottom:6px;font:500 clamp(17px,1.6vw,25px)/1.15 var(--serif);color:#ead3a2}
+.bp-person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;border-top:1px solid var(--line);scroll-margin-top:74px}
+.bp-gallery>.bp-person{padding:0}
+.bp-person>figure{position:relative;margin:0;min-height:100%;background:#0a0e1b}
+.bp-person>figure img{position:sticky;top:74px;display:block;width:100%;height:calc(100svh - 74px);max-height:1100px;object-fit:cover}
+.bp-person>figure figcaption{position:absolute;inset:auto 0 0;padding:44px 22px 14px;font-size:13px;line-height:1.5;color:#dde1ea;background:linear-gradient(transparent,#080c18e6)}
+.bp-person>div{align-self:center;max-width:720px;padding:clamp(36px,5vw,84px) clamp(22px,5vw,84px)}
+.now-page .bp-person .bp-when{font-size:18px;color:var(--accent);margin:0}
+.now-page .bp-person h2{font-size:clamp(32px,3.2vw,50px);line-height:1.08;margin:4px 0 8px}
+.bp-person blockquote{margin:28px 0 30px;padding:0;border:0}
+.now-page .bp-person blockquote p{font-family:var(--serif);font-size:clamp(25px,2.3vw,36px);line-height:1.28;color:#ead3a2;margin:0;text-wrap:balance}
+.bp-person blockquote footer{margin-top:10px;font-size:14px;color:var(--muted)}
+.now-page .bp-person dl{display:grid;gap:16px;margin:0 0 22px}
+.bp-person dl>div{display:grid;grid-template-columns:138px minmax(0,1fr);gap:4px 20px}
+.bp-person dt{font-size:14px;line-height:1.7;font-weight:600;color:var(--lapis)}
+.bp-person dd{margin:0;font-size:16px;line-height:1.6;color:#d6dae3}
+.bp-person .is-cost{padding-block:16px;border-block:1px solid #c4423f8c}
+.bp-person .is-cost dt{color:#f0908c}
+.bp-person .is-cost dd{color:#fff}
+.bp-person-more a,.bp-met a{color:var(--lapis);font-weight:600}
+.bp-person.is-words{grid-template-columns:minmax(0,1fr);background:linear-gradient(115deg,#141d3d,#0b1020 62%)}
+.bp-person.is-words>div{max-width:1180px;width:100%;justify-self:center}
+.now-page .bp-person.is-words blockquote p{font-size:clamp(34px,5.2vw,80px);line-height:1.1}
+.bp-person.is-words dl,.bp-person.is-words dl~p{max-width:720px}
+@media(max-width:960px){.now-page.bp-gallery>header{grid-template-columns:minmax(0,1fr);min-height:0}.now-page .bp-wall{max-width:none}.bp-person{grid-template-columns:minmax(0,1fr);min-height:0}.bp-person>figure img{position:static;height:min(82svh,130vw)}.bp-person>div{align-self:start;max-width:760px}}
+@media(max-width:650px){.now-page .bp-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.bp-wall span{padding:26px 7px 7px;font-size:12px}@media(prefers-reduced-motion:reduce){.bp-wall img{transition:none}}
