@@ -98,10 +98,15 @@
    "text": ["A small frame for one name or a few words. We made it so that a person can have a place on the altar. We have not taken it from any religion."],
    "here": "The name is saved only in this browser.",
    "links": [["remembrance.html", "Remembrance Wall"], ["people/index.html", "Human Cost"]],
-   "sources": []}
+   "sources": []},
+  {"id": "tarot", "name": "Tarot cards", "es": "Cartas del tarot", "kind": "documented",
+   "text": ["Tarot began as a card game in northern Italy. The first mentions date from the 1440s and 1450s, and the picture cards were trumps that beat the other suits.[1] People still play it, with packs of 78 cards, in parts of Italy and Switzerland.[2]", "In 1781 a French pastor, Antoine Court de Gébelin, wrote that Egyptian priests had invented the pack. He had no evidence, and the Egyptian words he gave are in no Egyptian dictionary.[3] A writer in Smithsonian magazine calls his account “entirely speculative”.[4] Around the same time a Paris fortune-teller who called himself Etteilla worked out a way to read the pack.[3]", "In 1909 A. E. Waite asked the artist Pamela Colman Smith to draw a new deck. He gave detailed directions for the trumps. She designed the numbered cards herself and gave each one a scene. The deck was long called “Rider-Waite”, which left her out.[5]", "Readings can feel strikingly personal. A 1988 review traced this to our habit of accepting broad descriptions as our own, and to readers who watch a person’s reactions and adjust.[6]"],
+   "here": "The cards here never predict anything. They were shuffled by chance, and the questions were written before any card was drawn. If your faith or your own judgment tells you to leave cards alone, nothing else in the Sanctuary depends on them.",
+   "links": [["events/astrology-personality-claims.html", "Astrology and personality"], ["belief/witchcraft.html", "Witchcraft and Esotericism"]],
+   "sources": [["Before Fortune-Telling: The History and Structure of Tarot Cards", "The Metropolitan Museum of Art, 2016", "https://www.metmuseum.org/fr/perspectives/tarot-2"], ["Italian suited Tarot games", "Card Games, pagat.com", "https://pagat.com/class/itarot.html"], ["The theft of the Tarot Pack, and the history of Tarot", "The Skeptic, 1993", "https://www.skeptic.org.uk/?p=54496"], ["The Colorful History of Tarot", "Smithsonian magazine, 2025", "https://www.smithsonianmag.com/arts-culture/colorful-history-tarot-mesmerizing-decks-themselves-180986811/"], ["Ten of Pentacles, from the Rider-Waite-Smith deck", "Victoria and Albert Museum", "https://collections.vam.ac.uk/item/O1028154"], ["The cold reading technique", "Experientia, 1988", "https://pubmed.ncbi.nlm.nih.gov/3360083/"]]}
  ],
  "later": [
-  ["Tarot and other card and sign systems", "Tarot y otros sistemas", "All 78 cards, fairly shuffled, with where the meanings come from."],
+  ["Oracle cards, runes and other signs", "Oráculos, runas y otros signos", "Our own oracle deck, runes, the I Ching, geomancy and more, each with its own history. The tarot is ready."],
   ["A private journal", "Un diario privado", "Folders, tags and search for what you write. Reflections after a practice are already kept, on your own device."],
   ["A calendar of the moon and holy days", "Un calendario de la luna y las fiestas", "Astronomy and tradition, kept apart."],
   ["Meditation", "Meditación", "Breathing guidance, chimes and a choice of what to look at. A quiet timer already works, inside the guided practices."],

@@ -1,6 +1,6 @@
 """Write sanctuary.html, the Sanctuary of Belief & Power: a 3D altar that a visitor arranges, with the history of each thing on it.
 
-The words and sources come from data/sanctuary.json, and the guided practices from data/sanctuary-practices.json. The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
+The words and sources come from data/sanctuary.json, the guided practices from data/sanctuary-practices.json, and the tarot from data/sanctuary-tarot.json (fetched when someone opens the cards). The room is drawn by assets/js/sanctuary/ and nothing a visitor makes leaves their browser.
 The build stops if a citation has no source, a source is never cited or a link inside the site is broken. scripts/build_pages.py runs this.
 Rules: docs/evidence-standard.md, section 19. Test: node scripts/test_sanctuary.mjs.
 """
@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["state", "words", "sound", "effects", "things", "places", "scene", "practice"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "things", "places", "scene", "practice", "art", "tarot"]
 
 CITE = r"\[(\d+)\]"
 
@@ -45,6 +45,21 @@ def check_practices(p, data):
             if ("quote" in s) != bool(s.get("by")): raise SystemExit(f"{who} quotes someone without saying who")
     if any(i[4] not in does for i in p["intentions"]): raise SystemExit("sanctuary-practices.json: an intention asks for something unknown")
 
+def check_tarot(t):
+    """78 different cards, each with all its parts and both its pictures, and spreads that fit on the table."""
+    ids = [f"m{i:02d}" for i in range(22)] + [f"{s}{i:02d}" for s in "wcsp" for i in range(1, 15)]
+    if [c["id"] for c in t["cards"]] != ids or len({c["name"] for c in t["cards"]}) != 78 or len({c["es"] for c in t["cards"]}) != 78: raise SystemExit("sanctuary-tarot.json: the 78 cards must be there once each, in order")
+    for c in t["cards"]:
+        if not all([c["see"], c["ask"], *c["think"], c["waite"][0]]) or len(c["think"]) != 2 or len(c["waite"]) != 2 or not c["ask"].endswith("?"): raise SystemExit(f"sanctuary-tarot.json: {c['id']} is missing a part")
+        if ("old" in c) != (c["id"][0] == "m"): raise SystemExit(f"sanctuary-tarot.json: {c['id']}: the trumps, and only they, have an older name")
+        for f in (f"{c['id']}.webp", f"small/{c['id']}.webp"):
+            if not (ROOT / "assets/sanctuary/tarot" / f).exists(): raise SystemExit(f"assets/sanctuary/tarot/{f} is missing")
+    for s in t["spreads"]:
+        if not 1 <= len(s["places"]) <= 12 or len(s.get("at", s["places"])) != len(s["places"]) or s["kind"] not in ("ours", "documented"): raise SystemExit(f"sanctuary-tarot.json: {s['id']} does not fit on the table")
+        if s["kind"] == "documented" and not s.get("note"): raise SystemExit(f"sanctuary-tarot.json: {s['id']} must say what we changed")
+    text = " ".join([*(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values())])
+    if any(int(n) > len(t["sources"]) for n in re.findall(CITE, text)): raise SystemExit("sanctuary-tarot.json cites a source that is not there")
+
 def check(data):
     kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
     for key, (_, _, about) in data["things"].items():
@@ -69,11 +84,11 @@ def tradition(t, rituals, kinds):
     return entry({"id": t["id"], "name": t["name"], "es": t["es"], "kind": own[0]["kind"], "text": text, "here": " ".join([x["altar"], x["care"]]), "sources": t["sources"], "links": t["links"]}, kinds)
 
 def write(header, seo, version):
-    data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data)
+    data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data); check_tarot(read("sanctuary-tarot.json"))
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({k: data[k] for k in ("places", "things", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": "data/sanctuary-tarot.json?v=" + hashlib.sha256((ROOT / "data/sanctuary-tarot.json").read_bytes()).hexdigest()[:10]}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
@@ -83,9 +98,9 @@ def write(header, seo, version):
 <div class="s-door" data-out><h1 id="s-title" data-es="El Santuario">The Sanctuary</h1><p data-es="Un lugar tranquilo para recordar, reflexionar y aprender.">A quiet place to remember, reflect and learn.</p>
 <div><button type="button" id="s-enter" disabled data-es="Entrar">Enter</button><button type="button" id="s-enter-flat" disabled data-es="Entrar sin 3D">Enter without 3D</button></div><noscript><p>The Sanctuary needs JavaScript. The history of each thing on the altar is below and does not.</p></noscript></div></section>
 <div data-out>
-<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, or write your own. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
-<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
-<div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
+<section class="s-about" aria-label="About the Sanctuary"><div><h2 data-es="Es tuyo">It is yours</h2><p>Choose a place, set out candles, flowers, a stone or a name, and light what you like. Follow a guided practice, write your own, or lay out tarot cards. Come from any faith or none. We never ask what you believe, and you can leave at any moment.</p></div>
+<div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your card readings and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
+<div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site, apart from one historic tarot deck, which says who drew it. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
 <section class="s-learn-list" id="objects" aria-labelledby="objects-h"><header><h2 id="objects-h" data-es="De dónde vienen estas cosas">Where these things come from</h2><p>What people have done with them, and which sources say so. This part is under review until a person has checked it line by line.</p></header>{"".join(entry(l, data["kinds"]) for l in data["learn"])}</section>
 <section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Las prácticas guiadas">The guided practices</h2><p>One from each of {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(practices["traditions"])] if len(practices["traditions"]) < 11 else len(practices["traditions"])} traditions so far, in alphabetical order. Many are still missing, among them Sikhism, Shinto, Daoism and the religions of Africa and of Indigenous peoples. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
