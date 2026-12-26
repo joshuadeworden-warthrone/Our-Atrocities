@@ -3480,9 +3480,14 @@
    "id": "origins",
    "name": "Origins of Belief",
    "es": "Orígenes de la creencia",
-   "state": "planned",
+   "state": "started",
    "text": "When ritual first appears in the ground, and why people may have come to believe. Whether gods exist is a separate question that archaeology cannot settle.",
-   "links": []
+   "links": [
+    [
+     "Origins of Belief",
+     "belief/origins.html"
+    ]
+   ]
   },
   {
    "id": "ancient-religions",
@@ -3535,9 +3540,18 @@
    "id": "mythology",
    "name": "Mythology",
    "es": "Mitología",
-   "state": "planned",
+   "state": "started",
    "text": "Creation stories, gods and heroes, and what each people says about death. Told as their stories, not as evidence.",
-   "links": []
+   "links": [
+    [
+     "How the world began",
+     "belief/origins.html#creation"
+    ],
+    [
+     "What comes after death",
+     "belief/origins.html#afterlife"
+    ]
+   ]
   },
   {
    "id": "sacred-texts",
@@ -3567,6 +3581,10 @@
    "state": "started",
    "text": "The Mexica, the Inca, Carthage, Mesopotamia, Egypt, the Shang and the Norse, with the disputes left in. History only, never instructions.",
    "links": [
+    [
+     "Sacrifice",
+     "belief/sacrifice.html"
+    ],
     [
      "The Mexica Templo Mayor",
      "events/aztec-templo-mayor-sacrifices.html"
@@ -5179,6 +5197,971 @@
      "title": "The Astrotest (1996/97)",
      "publisher": "Rob Nanninga, Correlation",
      "url": "https://casa.colorado.edu/~dduncan/pseudoscience/astrology-test.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "origins",
+   "area": "origins",
+   "name": "Origins of Belief",
+   "es": "Orígenes de la creencia",
+   "title": "Origins of Belief",
+   "lede": "Belief leaves no fossil. What survives is a grave, a carving, a building and, much later, a text. This page says what each one can show, what people have said about how the world began, and why researchers think that humans came to believe.",
+   "status": "review",
+   "checked": "2026-12-26",
+   "find": "origins of religion prehistory archaeology burial ritual creation myth flood afterlife animism nature worship evolution of religion homo naledi neanderthal gobekli tepe catalhoyuk lion man cave art gilgamesh enuma elish sky woman rainbow serpent dreaming pyramid texts mother goddess divine king",
+   "panels": [
+    {
+     "label": "Carved",
+     "es": "Tallado",
+     "src": "assets/photos/loewenmensch1-a10c56.webp",
+     "alt": "Ivory figure standing upright, with a human body and the head of a lion",
+     "caption": "The Lion Man, carved from mammoth ivory.",
+     "credit": "Dagmar Hollmann via Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg",
+     "focus": "50% 2%"
+    },
+    {
+     "label": "Built",
+     "es": "Construido",
+     "src": "assets/photos/excavated-enclosures-with-t-shaped-pillars-seen-4a3385.webp",
+     "alt": "Stone pillars shaped like the letter T standing among low walls under a roof",
+     "caption": "Göbekli Tepe, Turkey.",
+     "credit": "Middle East Minorities via Wikimedia Commons",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Excavated_enclosures_with_T-shaped_pillars_seen_from_a_walkway,_G%C3%B6bekli_Tepe,_%C5%9Eanl%C4%B1urfa_Province,_Turkey,_2024.jpg",
+     "focus": "50% 45%"
+    },
+    {
+     "label": "Written",
+     "es": "Escrito",
+     "src": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
+     "alt": "Stone chamber with a peaked ceiling, its walls covered in carved writing",
+     "caption": "Prayers for a dead king, in the pyramid of Unas.",
+     "credit": "Vincent Brown via Wikimedia Commons",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Burial_chamber_in_Unas%27_pyramid.jpg",
+     "focus": "50% 45%"
+    }
+   ],
+   "facts": [
+    [
+     "Oldest burials",
+     "Entierros más antiguos",
+     "About 100,000 years old, at Qafzeh in Israel. [s1] A claim that is far older is still disputed. [s3] [s4]"
+    ],
+    [
+     "Oldest religious texts",
+     "Textos religiosos más antiguos",
+     "Among the oldest are the prayers carved in Egypt’s pyramids, from about 2686 to 2181 BCE. [s15]"
+    ],
+    [
+     "The gap",
+     "El vacío",
+     "For most of human time there was no writing. What people believed then is worked out from objects, not read."
+    ],
+    [
+     "Why people believe",
+     "Por qué se cree",
+     "There are several theories, and none has settled the matter. [s22]"
+    ],
+    [
+     "Does it prove or disprove God?",
+     "¿Prueba o niega a Dios?",
+     "Neither. Showing how a belief arose does not show that it is false. [s22]"
+    ]
+   ],
+   "parts": [
+    {
+     "id": "first-signs",
+     "name": "The first signs of ritual",
+     "es": "Las primeras señales de ritual",
+     "text": [
+      "A grave shows that somebody cared for the dead. It does not show what they believed. These finds run roughly from oldest to newest, and the oldest claim is also the least certain."
+     ],
+     "entries": [
+      {
+       "id": "homo-naledi",
+       "name": "Did Homo naledi bury its dead?",
+       "es": "¿Enterraba Homo naledi a sus muertos?",
+       "when": "South Africa, about 335,000 to 241,000 years ago",
+       "text": "A team working in the Rising Star caves says that Homo naledi, a human relative with a small brain, buried its dead. Four archaeologists replied in 2023 that the evidence was “not compelling enough to support the deliberate burial of the dead,” because natural causes had not been ruled out. [s4]",
+       "shows": "It is unsettled. After the study was revised in 2025, one of its reviewers found the evidence of burial convincing. Another said that the cave’s history could not be understood without studying its other openings. [s3]",
+       "proof": "contested"
+      },
+      {
+       "id": "qafzeh",
+       "name": "The graves at Qafzeh",
+       "es": "Las tumbas de Qafzeh",
+       "when": "Israel, about 100,000 years ago",
+       "text": "As many as 15 people of our own species lay in a cave with 71 pieces of red ocher and stone tools stained with it. [s1]",
+       "shows": "Because the ocher was near the bones, the Smithsonian suggests that it was used in a ritual. [s1] What the color meant is unknown.",
+       "proof": "archaeology"
+      },
+      {
+       "id": "mtoto",
+       "name": "A child laid to rest",
+       "es": "Una criatura puesta a descansar",
+       "when": "Kenya, about 78,000 years ago",
+       "text": "At Panga ya Saidi a child of two and a half to three was placed on one side in a small pit and covered soon after death. The way the head had moved suggests that it once rested on something like a pillow. [s2]",
+       "shows": "This is the oldest known human burial in Africa. The researchers say that the group “may have undertaken some form of funerary rite.” Few such graves are known from Africa, partly because so much of it has not been excavated. [s2]",
+       "proof": "archaeology"
+      },
+      {
+       "id": "shanidar",
+       "name": "The flower burial that may not have been",
+       "es": "El entierro con flores que quizá no lo fue",
+       "when": "Iraq, found in 1960",
+       "text": "Pollen around a Neanderthal skeleton in Shanidar Cave was read as flowers laid on a grave, and the story reached most textbooks. A study in 2023 found that the pollen was more likely the work of bees. [s5]",
+       "shows": "A famous reading was probably wrong. Neanderthals may still have had funeral customs, since they came back to the same place to bury their dead. [s5]",
+       "proof": "contested"
+      },
+      {
+       "id": "sulawesi",
+       "name": "The oldest known picture stories",
+       "es": "Las historias pintadas más antiguas",
+       "when": "Indonesia, at least 51,200 years ago",
+       "text": "In a cave on Sulawesi, three humanlike figures gather around a painted pig. Another cave has small figures with what look like a tail and a beak. [s7] [s8]",
+       "shows": "The dates are minimum ages for the paint. The authors say that the scene is hard to interpret. [s7] An archaeologist outside the team doubts that the small figures are part human at all. [s8]",
+       "proof": "contested",
+       "figure": {
+        "src": "assets/photos/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5.webp",
+        "alt": "A dark red pig painted on a pale cave wall",
+        "caption": "A painted pig in a third Sulawesi cave, Leang Tedongnge.",
+        "credit": "Basran Burhan via Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Leang_Tedongnge_rock_art_panel_credit_Basran_Burhan.jpg",
+        "focus": "30% 50%"
+       }
+      },
+      {
+       "id": "mungo-lady",
+       "name": "Mungo Lady and Mungo Man",
+       "es": "Mungo Lady y Mungo Man",
+       "when": "Australia, 40,000 to 42,000 years ago",
+       "text": "At Lake Mungo a woman was cremated, and her bones were crushed, burned again and buried. A man was laid on his back with his hands crossed and red ocher sprinkled over him. [s9]",
+       "shows": "People in Australia had careful funerals more than 40,000 years ago. Their remains were taken away, and for the Paakantji, Mutthi Mutthi and Ngyimpaa peoples it mattered greatly that they come home. Mungo Lady was returned in 1992 and Mungo Man in 2017. [s9]",
+       "proof": "archaeology",
+       "figure": {
+        "src": "assets/photos/lake-mungo-lunette-bcf350.webp",
+        "alt": "Eroded pale ridges of sand and clay under a blue sky",
+        "caption": "The dunes at Lake Mungo.",
+        "credit": "Rueparadis via Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Lake_Mungo_lunette.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "id": "lion-man",
+       "name": "The Lion Man",
+       "es": "El Hombre León",
+       "when": "Germany, about 40,000 years ago",
+       "text": "This figure with a human body and a lion’s head was carved from mammoth tusk. It was found in 1939 in about 200 pieces, and nearly a thousand more were added later. [s6]",
+       "shows": "Someone imagined a being that does not exist. A British Museum curator reads it as a sign that ideas of the supernatural are far older than writing. [s6] That is a reading. No one can say whether it was a god, a spirit or a character in a story.",
+       "proof": "scholarship"
+      }
+     ]
+    },
+    {
+     "id": "authority",
+     "name": "From gathering place to god-king",
+     "es": "Del lugar de reunión al rey dios",
+     "text": [
+      "Ritual seems to have come before temples, and temples before full-time priests. As states grew, some rulers said that they spoke for the gods, or were gods."
+     ],
+     "entries": [
+      {
+       "id": "gobekli-tepe",
+       "name": "Göbekli Tepe",
+       "es": "Göbekli Tepe",
+       "when": "Turkey, about 9500 to 8000 BCE",
+       "text": "People who had no farm crops or herds raised rings of tall carved pillars here. It is often called the world’s first temple. [s10]",
+       "shows": "One of its researchers calls the word “temple” highly problematic, because it suggests gods and trained priests. He describes special buildings used for gatherings as well as ritual. The team is also testing the old idea that nobody lived there. [s10]",
+       "proof": "contested"
+      },
+      {
+       "id": "catalhoyuk",
+       "name": "The goddess of Çatalhöyük",
+       "es": "La diosa de Çatalhöyük",
+       "when": "Turkey, about 9,000 years ago",
+       "text": "In the 1960s the archaeologist James Mellaart said that this town worshipped a mother goddess and was ruled by women. The idea spread widely. [s11]",
+       "shows": "Later work does not support it. Ian Hodder, who led the new excavation, wrote: “We are not witnessing a patriarchy or a matriarchy.” [s12] In one house, animal figures far outnumbered human ones, and many figures ended up in the trash. [s11] The dead were buried under the floors of homes, 62 of them in one building. [s12]",
+       "proof": "scholarship",
+       "figure": {
+        "src": "assets/photos/catalhoyuksoutharea-6c70d6.webp",
+        "alt": "Mud-brick rooms dug out of a mound, under a white roof",
+        "caption": "The excavation at Çatalhöyük.",
+        "credit": "Ziggurat via Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:CatalHoyukSouthArea.JPG",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "id": "oaxaca",
+       "name": "Seven thousand years of ritual in Oaxaca",
+       "es": "Siete mil años de ritual en Oaxaca",
+       "when": "Mexico, about 6650 BCE to the first centuries CE",
+       "text": "One valley shows the change step by step. First there was a cleared ground, probably for dancing, used when everyone was together. Then came small houses that only some men could enter, then temples, and by about 30 BCE a temple with a second room, thought to be for full-time priests. [s13]",
+       "shows": "Ritual narrowed from everyone to a few as society became unequal. The room’s purpose is read back from accounts written under Spanish rule, and the authors say that other regions must be compared first. [s13]",
+       "proof": "archaeology"
+      },
+      {
+       "id": "naram-sin",
+       "name": "The king who became a god",
+       "es": "El rey que se hizo dios",
+       "when": "Mesopotamia, about 2254 to 2218 BCE",
+       "text": "Naram-Sin of Akkad was the first king in Mesopotamia to call himself a god. [s14] On his victory stone he wears a horned helmet, the sign of a god, as he climbs over his dead enemies. [s16]",
+       "shows": "Belief could serve power. His rivals ruled in the name of their cities’ gods. By becoming a god he could stand above them. He said that the people of his city had asked for it. That is the king’s own account. [s14]",
+       "proof": "scholarship"
+      }
+     ]
+    },
+    {
+     "id": "creation",
+     "name": "How the world began",
+     "es": "Cómo empezó el mundo",
+     "text": [
+      "Almost every people has a story about the beginning. We tell these as the stories of the people they belong to, not as evidence about the physical world. A story that is still held sacred is told in the words of someone from that people where we could find them."
+     ],
+     "entries": [
+      {
+       "id": "enuma-elish",
+       "name": "Marduk and the sea",
+       "es": "Marduk y el mar",
+       "when": "Babylon, 1100s BCE",
+       "text": "The god Marduk kills Tiamat, the ocean, and makes the sky and the earth from her body. People are made from the blood of a defeated god, to do the gods’ hard work and to keep their temples supplied with food. [s17]",
+       "shows": "A creation story can also be a political one. This one was probably put together as Babylon won its independence, and it raises Babylon’s own god above the older chief god, Enlil. [s17]",
+       "proof": "teaching"
+      },
+      {
+       "id": "flood",
+       "name": "The flood before Noah",
+       "es": "El diluvio antes de Noé",
+       "when": "Mesopotamia",
+       "text": "In 1872 George Smith, at the British Museum, read a clay tablet from the 600s BCE that told of a god who warns a man to pull down his house and build a boat. [s18]",
+       "shows": "More than a dozen Mesopotamian tablets tell of the flood. The earliest are about a thousand years older than the earliest known biblical version. [s18] They show that the story was shared. They do not show that one flood covered the world.",
+       "proof": "testimony",
+       "figure": {
+        "src": "assets/photos/british-museum-flood-tablet-2d16b3.webp",
+        "alt": "Broken clay tablet covered with small wedge-shaped writing",
+        "caption": "The Flood Tablet, from the library of King Ashurbanipal.",
+        "credit": "BabelStone via Wikimedia Commons",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:British_Museum_Flood_Tablet.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "id": "sky-woman",
+       "name": "Sky Woman",
+       "es": "La Mujer del Cielo",
+       "when": "Haudenosaunee, a living tradition",
+       "text": "The Mohawk storyteller Kay Olan tells how a woman fell from the Sky World. Water birds caught her, a giant turtle offered his back, and an animal, some say the muskrat, dived for the earth that became the land. This is why some people call North America Turtle Island. [s19]",
+       "shows": "This is the account of the Haudenosaunee, in one teller’s version. Tellings differ, and it belongs to them.",
+       "proof": "teaching"
+      },
+      {
+       "id": "ngatyi",
+       "name": "The Ngatyi who made the river",
+       "es": "Los ngatyi que hicieron el río",
+       "when": "Barkandji, a living tradition",
+       "text": "Uncle Badger Bates, a Barkandji man from Wilcannia in Australia, says that the Ngatyi, the Rainbow Serpents, are “our creator, that created the land.” They made the Barka, which maps call the Darling River. “They give us everything, so we give something back.” [s20]",
+       "shows": "It is also about the present. The Barkandji won native title in 2015 but, he says, no rights to the water. [s20]",
+       "proof": "teaching",
+       "figure": {
+        "src": "assets/photos/menindee-lakes-in-nsw-from-16-000ft-2e164f.webp",
+        "alt": "A winding river between red plains and pale lakes, seen from the air",
+        "caption": "The Barka at the Menindee Lakes, Barkandji country.",
+        "credit": "Tim Keegan via Wikimedia Commons",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Menindee_Lakes_in_NSW_from_16,000ft.jpg",
+        "focus": "50% 50%"
+       }
+      }
+     ]
+    },
+    {
+     "id": "afterlife",
+     "name": "What comes after death",
+     "es": "Qué hay después de la muerte",
+     "text": [
+      "Egypt left the fullest early record of what people hoped for. It shows a promise that began with kings and slowly opened to others, if they could pay."
+     ],
+     "entries": [
+      {
+       "id": "pyramid-texts",
+       "name": "Prayers for a king",
+       "es": "Oraciones para un rey",
+       "when": "Egypt, about 2686 to 2181 BCE",
+       "text": "The oldest example is carved inside the pyramid of Unas. The words are meant to raise the king to the sky and to give him food and drink forever. [s15]",
+       "shows": "At first these words are found only with royalty. They later grew into texts for other people’s coffins. [s15]",
+       "proof": "testimony"
+      },
+      {
+       "id": "weighing-the-heart",
+       "name": "Weighing the heart",
+       "es": "El peso del corazón",
+       "when": "Egypt, from the 1600s BCE",
+       "text": "In the Book of the Dead, a dead person speaks before 42 judges. Then the heart is weighed against the feather of Maat, a sign of truth. A heart that is too heavy fails. [s21]",
+       "shows": "Right conduct now mattered after death. So did money. Some copies were made to order, and others were mass-produced with a blank space for the buyer’s name. [s21]",
+       "proof": "testimony",
+       "figure": {
+        "src": "assets/photos/bd-weighing-of-the-heart-cdf9a5.webp",
+        "alt": "Painted scroll with a jackal-headed god kneeling by a large pair of scales",
+        "caption": "The heart of Ani is weighed, from his Book of the Dead.",
+        "credit": "British Museum via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:BD_Weighing_of_the_Heart.jpg",
+        "focus": "55% 60%"
+       }
+      }
+     ]
+    },
+    {
+     "id": "nature",
+     "name": "When a river is an ancestor",
+     "es": "Cuando un río es un antepasado",
+     "text": [
+      "Books often file such beliefs under “nature worship.” Many people who hold them describe something else: a family tie, with duties on both sides. Each people has its own account, and this is one."
+     ],
+     "entries": [
+      {
+       "id": "whanganui",
+       "name": "The Whanganui River",
+       "es": "El río Whanganui",
+       "when": "New Zealand, a living tradition",
+       "text": "“I am the River, the River is me,” say the Māori of the Whanganui. Settlers blew up its rapids to make way for tourist steamers, dug out its gravel, and turned its headwaters into a power scheme. [s23]",
+       "shows": "Since March 20, 2017 the river has been a legal person, with “all the rights, powers, duties, and liabilities” of one. The Crown said that it wished to atone for its past wrongs. The law did not give the riverbed back to the tribes as owners. [s23]",
+       "proof": "testimony",
+       "figure": {
+        "src": "assets/photos/atene-athens-whanganui-river-by-burton-brothers-8e5e24.webp",
+        "alt": "A still river between steep forested hills, in black and white",
+        "caption": "The Whanganui River at Ātene, 1885.",
+        "credit": "Burton Brothers via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Atene_%28Athens%29,_Whanganui_River,_by_Burton_Brothers,_May_1885_%28Te_Papa_C.015058%29.jpg",
+        "focus": "50% 50%"
+       }
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "name": "Why do people believe?",
+     "es": "¿Por qué creen las personas?",
+     "text": [
+      "Believers have their own answer: because it is true, or because it was revealed. Researchers ask a narrower question, about how belief arose and spread among humans. These are their main ideas, with the weak points of each."
+     ],
+     "entries": [
+      {
+       "id": "by-product",
+       "name": "A side effect of how we think",
+       "es": "Un efecto secundario de cómo pensamos",
+       "when": "Psychology",
+       "text": "We are quick to sense that someone is behind an event, to read minds, and to look for purpose. On this view, gods come easily to minds built for other tasks. [s22]",
+       "shows": "It may explain why such ideas feel natural. It does not explain well why some of them become religions and others stay stories. Critics also question whether the mind has a special tool for sensing hidden beings. [s22]",
+       "proof": "contested"
+      },
+      {
+       "id": "cooperation",
+       "name": "A way to hold groups together",
+       "es": "Una forma de unir a los grupos",
+       "when": "Anthropology and economics",
+       "text": "Shared rites, costly rules and gods who watch may help people to trust one another. In one study, religious communes lasted longer than secular ones. [s22]",
+       "shows": "The commune study shows a link, not a cause. Some experiments on the fear of divine punishment gave a different result when they were repeated. [s22]",
+       "proof": "contested"
+      },
+      {
+       "id": "big-gods",
+       "name": "Big gods or big societies first?",
+       "es": "¿Primero grandes dioses o grandes sociedades?",
+       "when": "A study withdrawn in 2021",
+       "text": "In 2019 a paper in Nature said that gods who punish wrongdoing came after large societies. Other researchers checked how it had treated missing records. When this was corrected, the result turned around. The authors withdrew the paper. [s24]",
+       "shows": "Science corrected itself in public. Which came first is still debated. [s22]",
+       "proof": "contested"
+      },
+      {
+       "id": "animism",
+       "name": "A world full of spirits",
+       "es": "Un mundo lleno de espíritus",
+       "when": "A study of 33 societies, 2016",
+       "text": "Researchers compared 33 hunter-gatherer societies on a family tree built from genes and languages. The belief that animals, plants and places have spirits looked oldest. Gods who act in human affairs looked later. [s25]",
+       "shows": "It is a reconstruction, not a record. Several of its steps were uncertain, and the authors warn that people living today are not stand-ins for ancient ones. [s25]",
+       "proof": "scholarship"
+      },
+      {
+       "id": "death-and-grief",
+       "name": "Comfort in the face of death",
+       "es": "Consuelo ante la muerte",
+       "when": "Psychology",
+       "text": "It is often said that people believe because they fear death. [s22]",
+       "shows": "A review of about 100 studies found that the tie between fear of death and faith is weaker than the theory predicts. [s22]",
+       "proof": "contested"
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "name": "What we cannot say",
+     "es": "Lo que no podemos decir",
+     "text": [
+      "We cannot say when religion began. Speech, song, dance and prayer leave nothing in the ground.",
+      "We cannot say what the first graves meant to the people who dug them. “Ritual” in archaeology is often a careful guess.",
+      "We cannot say whether gods or spirits exist. The study of how belief began does not answer that question, and it was not made to. [s22]",
+      "This page rests mostly on places where archaeologists have worked and texts have survived. Much of Africa and most peoples’ own accounts are missing."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Qafzeh: Oldest Intentional Burial",
+     "publisher": "Smithsonian Human Origins Program",
+     "url": "https://humanorigins.si.edu/evidence/behavior/qafzeh-oldest-intentional-burial",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Oldest human burial in Africa",
+     "publisher": "Max Planck Society",
+     "url": "https://www.mpg.de/16809187/oldest-human-burial-in-africa",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Evidence for deliberate burial of the dead by Homo naledi: reviews",
+     "publisher": "eLife",
+     "url": "https://elifesciences.org/reviewed-preprints/89106/reviews",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "No scientific evidence that Homo naledi buried their dead and produced rock art",
+     "publisher": "University College London",
+     "url": "https://www.ucl.ac.uk/human-evolution/news/2023/nov/no-scientific-evidence-homo-naledi-buried-their-dead-and-produced-rock-art",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "Neanderthals did not bury dead with flowers",
+     "publisher": "Liverpool John Moores University",
+     "url": "https://www.ljmu.ac.uk/about-us/news/articles/2023/8/29/neanderthals",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Prehistoric Lion Man points towards earliest notions of religion",
+     "publisher": "The Art Newspaper",
+     "url": "https://www.theartnewspaper.com/2017/11/01/prehistoric-lion-man-points-towards-earliest-notions-of-religion-in-new-british-museum-show",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Narrative cave art in Indonesia by 51,200 years ago",
+     "publisher": "Nature (PubMed Central)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269172",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Is this Indonesian cave painting the earliest portrayal of a mythical story?",
+     "publisher": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/is-this-indonesian-cave-painting-the-earliest-portrayal-of-a-mythical-story/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "Mungo Lady",
+     "publisher": "National Museum of Australia",
+     "url": "https://nma.gov.au/defining-moments/resources/mungo-lady",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "Interview with Göbekli Tepe project coordinator Lee Clare",
+     "publisher": "The Tepe Telegrams, German Archaeological Institute",
+     "url": "https://www.dainst.blog/the-tepe-telegrams/?p=7397",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "What archaeologists got wrong about female statues, goddesses, and fertility",
+     "publisher": "Popular Science",
+     "url": "https://www.popsci.com/story/science/ancient-statues-misinterpreted-by-historians/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "Women and Men at Çatalhöyük, by Ian Hodder",
+     "publisher": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/women-and-men-at-atalhyk-2005-01/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "The coevolution of ritual and society: New 14C dates from ancient Mexico, by Joyce Marcus and Kent Flannery",
+     "publisher": "PNAS (PubMed Central)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC539816",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "The Birth of Kingship: note 4",
+     "publisher": "Biblical Archaeology Society",
+     "url": "https://library.biblicalarchaeology.org/article/the-birth-of-kingship/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "A pyramid text",
+     "publisher": "Petrie Museum, University College London",
+     "url": "https://www.ucl.ac.uk/engage/pyramid-text",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Victory Stele of Naram-Sin",
+     "publisher": "Smarthistory",
+     "url": "https://smarthistory.org/victory-stele-of-naram-sin",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Epic of Creation (Mesopotamia)",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/epic-of-creation-mesopotamia",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "The World’s Oldest Writing: Religion",
+     "publisher": "Archaeology magazine",
+     "url": "https://archaeology.org/issues/online/collection/cuneiform-religion",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "Creation story",
+     "publisher": "The Exchange, Niagara Falls",
+     "url": "https://nfexchange.ca/museum/discover-our-history/reclaiming-cultural-identity/creation-story",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "Save our Ngatyi (Rainbow Serpents), by Uncle Badger Bates",
+     "publisher": "Australian Museum",
+     "url": "https://australian.museum/learn/first-nations/barka/save-our-ngatyi/",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "The Book of the Dead was Egyptians’ inside guide to the underworld",
+     "publisher": "National Geographic",
+     "url": "https://www.nationalgeographic.com/history/history-magazine/article/egypt-book-of-the-dead",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Evolutionary Approaches to Religion",
+     "publisher": "Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/religion-evolutionary/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "This river in New Zealand is a legal person. How will it use its voice?",
+     "publisher": "National Geographic",
+     "url": "https://www.nationalgeographic.com/culture/article/maori-river-in-new-zealand-is-a-legal-person-article",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s24",
+     "title": "A fresh look at the origins of moralising religions",
+     "publisher": "London School of Economics",
+     "url": "https://www.lse.ac.uk/news/latest-news-from-lse/g-july-21/a-fresh-look-at-the-origins-of-moralising-religions",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s25",
+     "title": "Hunter-Gatherers and the Origins of Religion",
+     "publisher": "Human Nature (PubMed Central)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958132",
+     "tier": 1,
+     "checked": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "sacrifice",
+   "area": "sacrifice",
+   "name": "Sacrifice",
+   "es": "Sacrificio",
+   "title": "Sacrifice: When Humanity Offered Life to the Divine",
+   "lede": "People in many parts of the world have killed animals for their gods, and some states killed people. This page says who died, who decided, and how we know. It is history, with the disputes left in, and it gives no instructions.",
+   "status": "review",
+   "checked": "2026-12-26",
+   "find": "human sacrifice animal sacrifice ritual killing aztec mexica inca capacocha llullaillaco carthage tophet ur death pit shang yinxu oracle bones greek thysia theophrastus tzompantli retainers",
+   "panels": [
+    {
+     "label": "Animals",
+     "es": "Animales",
+     "src": "assets/photos/painted-wooden-plaque-procession-to-sacrifice-54-0e9991.webp",
+     "alt": "Painted wood panel of women, a boy and musicians leading a lamb to an altar",
+     "caption": "A Greek family leads a lamb to an altar, about 540 BCE.",
+     "credit": "Zde via Wikimedia Commons",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "link": "https://commons.wikimedia.org/wiki/File:Painted_wooden_plaque,_procession_to_sacrifice,_540-530_BC,_NAMA_16464,_191289.jpg",
+     "focus": "55% 50%"
+    },
+    {
+     "label": "People",
+     "es": "Personas",
+     "src": "assets/photos/llullaillaco-1-2bbe58.webp",
+     "alt": "A snow-streaked volcano above a dry plain",
+     "caption": "The volcano Llullaillaco, where three Inca children were left.",
+     "credit": "Lion Hirth via Wikimedia Commons",
+     "license": "public domain",
+     "license_url": "",
+     "link": "https://commons.wikimedia.org/wiki/File:Llullaillaco_1.jpg",
+     "focus": "50% 35%"
+    }
+   ],
+   "facts": [
+    [
+     "Animals",
+     "Animales",
+     "In ancient Greece the worshippers ate most of the animal. The gods got the smoke. [s1]"
+    ],
+    [
+     "When it was people",
+     "Cuando eran personas",
+     "In the cases here they were captives, slaves, servants and children, chosen by people with power. [s5] [s6] [s10] [s12]"
+    ],
+    [
+     "The largest estimate here",
+     "La mayor estimación aquí",
+     "More than 13,000 people over about 200 years at Yinxu, a capital of the Shang kings in China. [s6]"
+    ],
+    [
+     "The main problem",
+     "El problema principal",
+     "Many accounts come from enemies or conquerors, who had reasons to exaggerate. We say where digging confirms them."
+    ],
+    [
+     "Not covered here",
+     "No incluido",
+     "Norse sacrifice is on the page about paganism. Offerings of animals in living religions belong in their own profiles."
+    ]
+   ],
+   "parts": [
+    {
+     "id": "animals",
+     "name": "Animals, smoke and a shared meal",
+     "es": "Animales, humo y una comida compartida",
+     "text": [],
+     "entries": [
+      {
+       "id": "greek-sacrifice",
+       "name": "A Greek sacrifice",
+       "es": "Un sacrificio griego",
+       "when": "Greece",
+       "text": "A typical offering was a thigh bone wrapped in fat and burned on the altar. The worshippers ate the rest. What the gods received was mainly the smoke. [s1]",
+       "shows": "Sacrifice was also how a community ate meat together. The Greeks themselves noticed how small the gods’ share was. [s1]",
+       "proof": "scholarship"
+      },
+      {
+       "id": "theophrastus",
+       "name": "The philosopher who said stop",
+       "es": "El filósofo que dijo basta",
+       "when": "Greece, 300s BCE",
+       "text": "Theophrastus argued that animals have souls, that thanking the gods by doing harm is unjust, and that people offer the animals they like to eat. “Therefore, we should abstain from offering animals,” he concluded. [s2]",
+       "shows": "Objection to sacrifice is ancient too. His book is lost. We know it because Porphyry quoted it in the 200s CE, and he admits that he changed some of it. [s2]",
+       "proof": "testimony"
+      }
+     ]
+    },
+    {
+     "id": "people",
+     "name": "When people were the offering",
+     "es": "Cuando la ofrenda eran personas",
+     "text": [
+      "Each of these is about one state, in one period. None of them describes a whole people, then or now."
+     ],
+     "chapters": [
+      {
+       "when": "About 2600 BCE",
+       "title": "The attendants buried at Ur",
+       "text": [
+        "In the royal cemetery of Ur, in what is now Iraq, 74 people lay in one grave, most of them young women. Their excavator, Leonard Woolley, supposed that they had walked in and drunk poison. [s3]",
+        "In a later study, scans of two skulls showed that both people had been struck on the head with a sharp tool. The study concludes that the bodies were then heated, treated with mercury, dressed and laid out in rows. [s4] [s5]"
+       ],
+       "role": "both",
+       "why": "It served the dead of the royal tombs and showed how far their power reached. No text explains it, so this is a reading of the graves.",
+       "year": -2600,
+       "figure": {
+        "src": "assets/photos/penn-museum-ram-in-a-thicket-29f703.webp",
+        "alt": "Small gold and blue statue of a goat standing against a flowering plant",
+        "caption": "A goat of gold, shell and blue stone from the royal cemetery at Ur.",
+        "credit": "Benjamin82877 via Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Penn_Museum_-_%22Ram_in_a_Thicket%22_.jpg",
+        "focus": "50% 30%"
+       }
+      },
+      {
+       "when": "About 1250 to 1046 BCE",
+       "title": "The captives of the Shang kings",
+       "text": [
+        "At Yinxu, near modern Anyang in China, researchers estimate that more than 13,000 people were sacrificed in about 200 years. Most were males aged 15 to 35. At least 339 died in the largest single ritual found. [s6]",
+        "Writing cut into bones for the kings says that many were prisoners of war. [s7] Chemistry in the bones of 68 victims suggests that they came from elsewhere and had lived at Yinxu for some years first, perhaps as forced laborers. Other scholars dispute that last point. [s6]"
+       ],
+       "role": "both",
+       "why": "The kings put questions to the spirit world and made offerings, and the same rites displayed their victories in war.",
+       "year": -1150,
+       "figure": {
+        "src": "assets/photos/chinese-oracle-bone-16th-10th-c-bc-bl-or-7694-171c3e.webp",
+        "alt": "Flat piece of brown bone with rows of small burned pits",
+        "caption": "An oracle bone. Diviners read the cracks that heat made in it.",
+        "credit": "British Library via Wikimedia Commons",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "link": "https://commons.wikimedia.org/wiki/File:Chinese_oracle_bone_%2816th-10th_C_BC%29_-_BL_Or._7694.jpg",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "when": "About 800 to 146 BCE",
+       "title": "The infants of Carthage",
+       "text": [
+        "Outside Carthage, in what is now Tunisia, many urns hold the burned remains of young children and animals. Stones above them thank a god who “heard my voice and blessed me.” [s9]",
+        "Researchers disagree about what this was. Jeffrey Schwartz’s group studied 348 urns. Of 50 children whose teeth they checked, 26 had died before birth or within two weeks of it. They conclude that some children were sacrificed, but not as a regular custom. [s8] Josephine Quinn of Oxford and her colleagues call the evidence for sacrifice “overwhelming,” and say that a dead child would be a poor offering. [s9]",
+        "Greek and Roman writers accused Carthage of killing children. They were its enemies, and for decades scholars set their word aside for that reason. [s9]"
+       ],
+       "role": "motive",
+       "why": "If these were sacrifices, the stones say why: parents were keeping a promise to a god.",
+       "year": -500,
+       "figure": {
+        "src": "assets/photos/karthago-tophet-0a6c93.webp",
+        "alt": "Weathered standing stone carved with a simple human shape in a frame",
+        "caption": "A stone in the burial ground at Carthage.",
+        "credit": "BishkekRocks via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Karthago_Tophet.JPG",
+        "focus": "50% 50%"
+       }
+      },
+      {
+       "when": "The Inca Empire, before 1532",
+       "title": "The children of Llullaillaco",
+       "text": [
+        "Three children were left near the top of a volcano in what is now northwest Argentina: a girl of about 13, and a boy and a girl of 4 or 5. They were found in 1999. [s10]",
+        "The older girl’s hair recorded her last months. She was given far more coca from a year before her death, and much more alcohol in her last weeks. No clear sign of violence was found, and the cold alone could have killed them. The researchers say that her consent cannot be assumed. [s10]"
+       ],
+       "role": "both",
+       "why": "The Inca state chose the children. The researchers say that the rite spread fear and helped it to control lands that it had just taken.",
+       "year": 1500,
+       "records": [
+        "spanish-conquest-of-the-inca"
+       ]
+      },
+      {
+       "when": "1486 to 1502",
+       "title": "The skull tower of Tenochtitlan",
+       "text": [
+        "In Mexico City, archaeologists have uncovered part of a round tower built of human skulls next to the main temple of the Mexica, also called the Aztecs. They have counted more than 600, including women and at least three children. [s11]",
+        "The Spanish wrote of tens of thousands of victims. Their numbers are disputed, and they had a conquest to defend. The digging shows that the practice was real. It does not confirm their totals. [s11]"
+       ],
+       "role": "both",
+       "why": "The Mexica held that sacrifice kept the gods alive and the world from ending. The rulers who ordered it were also waging wars, and some of the dead were captives.",
+       "year": 1487,
+       "records": [
+        "aztec-templo-mayor-sacrifices"
+       ],
+       "figure": {
+        "src": "assets/photos/tzompantli-duran-39f295.webp",
+        "alt": "Drawing of a wooden frame holding rows of human skulls",
+        "caption": "A skull rack, drawn for the friar Diego Durán in the 1500s.",
+        "credit": "Diego Durán via Wikimedia Commons",
+        "license": "public domain",
+        "license_url": "",
+        "link": "https://commons.wikimedia.org/wiki/File:Tzompantli_Duran.jpeg",
+        "focus": "50% 50%"
+       }
+      }
+     ]
+    },
+    {
+     "id": "power",
+     "name": "Who gained from it?",
+     "es": "¿Quién se beneficiaba?",
+     "text": [],
+     "entries": [
+      {
+       "id": "hierarchy",
+       "name": "Sacrifice and rank",
+       "es": "Sacrificio y jerarquía",
+       "when": "A study of 93 cultures, 2016",
+       "text": "Researchers compared 93 traditional cultures of the Pacific and nearby Asia. Forty practiced human sacrifice: 5 of the 20 most equal, 17 of the 46 in between, and 18 of the 27 most unequal. Those killed were typically of low rank, such as slaves. Those who did it were usually priests and chiefs. [s12]",
+       "shows": "The authors argue that sacrifice helped the powerful to stay in power. [s12] It covers one family of cultures and works backward from later descriptions. An anthropologist who was not involved suspects that it measures approved killing in general, more than sacrifice. [s13]",
+       "proof": "scholarship"
+      }
+     ]
+    },
+    {
+     "id": "unknown",
+     "name": "What we cannot say",
+     "es": "Lo que no podemos decir",
+     "text": [
+      "For most victims we have no name and no words of their own. What they felt or agreed to is not recorded.",
+      "We cannot give a total for any of these states. The figures come from small excavations, or from writers with something to gain.",
+      "We cannot say how it ended in most places. In Mexico and Peru, Spain overthrew the states that practiced it, with mass killing of its own."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Smoke gets in your eyes: animal sacrifice and the Greek gods",
+     "publisher": "JSTOR Daily",
+     "url": "https://daily.jstor.org/smoke-gets-in-your-eyes-animal-sacrifice-and-the-greek-gods/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Theophrastos on piety and human sacrifice, translated",
+     "publisher": "Philip Harland, Ethnic Relations and Migration in the Ancient World",
+     "url": "https://www.philipharland.com/Blog/2026/07/egyptians-thracians-judeans-theophrastos-on-piety-and-human-sacrifice-and-eating-human-flesh-fourth-century-bce-on/",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Imaging Ur’s Sacrificial Dead",
+     "publisher": "Penn Museum, Expedition magazine",
+     "url": "https://www.penn.museum/sites/expedition?p=9303",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Human sacrifice and intentional corpse preservation in the Royal Cemetery of Ur",
+     "publisher": "Antiquity, Cambridge University Press",
+     "url": "https://www.cambridge.org/core/product/E44F1731C922EF9FF43E0B5D2DF67AC1",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "Life and Death in Ur",
+     "publisher": "The Pennsylvania Gazette",
+     "url": "https://thepenngazette.com/life-and-death-in-ur/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Ancient human sacrifice victims faced slavery before death",
+     "publisher": "Live Science",
+     "url": "https://www.livescience.com/59513-ancient-china-human-sacrifice-revealed.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "The Chinese History That Is Written in Bone, by Christina Cheung",
+     "publisher": "Sapiens",
+     "url": "https://www.sapiens.org/archaeology/chinese-oracle-bones-history/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Pitt-led study debunks millennia-old claims of systematic infant sacrifice in ancient Carthage",
+     "publisher": "University of Pittsburgh",
+     "url": "https://news.pitt.edu/node/19769",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "Ancient Carthaginians really did sacrifice their children",
+     "publisher": "University of Oxford",
+     "url": "https://www.ox.ac.uk/news/2014-01-23-ancient-carthaginians-really-did-sacrifice-their-children",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "Archaeological, radiological, and biological evidence offer insight into Inca child sacrifice",
+     "publisher": "PNAS (PubMed Central)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3746857",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "New find brings skulls discovered in Aztec tower to over 600",
+     "publisher": "Smithsonian magazine",
+     "url": "https://www.smithsonianmag.com/smart-news/new-find-brings-skulls-discovered-aztec-tower-over-600-180976543/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "The Dark Side of Religion",
+     "publisher": "Max Planck Institute for the Science of Human History",
+     "url": "https://www.shh.mpg.de/166222/humansacrifices",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "How human sacrifice propped up the social order",
+     "publisher": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/how-human-sacrifice-propped-up-the-social-order/",
      "tier": 2,
      "checked": "2026-12-26"
     }
