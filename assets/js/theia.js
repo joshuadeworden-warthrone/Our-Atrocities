@@ -81,6 +81,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
   var profiles = []; // Belief & Power profiles and their dark chapters, searched by profileHits
+  var earlier = {}; // states of the past under the country of today, as the Country Histories count them
+  var groups = []; // a people and the names of its nations: a record may say "Cheyenne" and never "Native American"
   var murders = []; // serial murder cases, searched by caseHits
   var entityIndex = {}, phraseKeys = [], usStates = [], surface = {};
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
@@ -91,6 +93,7 @@
       .replace(/u\.s\.a?\.?/g, 'us ').replace(/['\u2019]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   }
   function stem(w) {
+    if (w === 'starvation' || w === 'starve') return 'starv'; // as "starved" and "starving" already do
     if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
     if (w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
     if (w.length > 3 && /[^su]s$/.test(w)) return w.slice(0, -1);
@@ -137,6 +140,7 @@
     ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
+        earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; });
         usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
@@ -212,7 +216,8 @@
   /* ---------- Understanding the question ---------- */
   function parse(q) {
     var p = { raw: q, terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
-      good: false, verified: false, now: false, count: false, disputed: false, understood: [] };
+      good: false, nations: [], verified: false, now: false, count: false, disputed: false, understood: [] };
+    groups.forEach(function (g) { if ((' ' + norm(q) + ' ').indexOf(' ' + g[0] + ' ') !== -1) p.nations = g[1]; });
     var spent = {}; // words that set a date, an order or a kind of record, so they are not part of the subject
     var s = ' ' + expandAliases(norm(q)) + ' ';
     var take = function (re, fn) { s = s.replace(re, function (m) { tokens(m).forEach(function (t) { spent[t] = 1; }); fn.apply(null, arguments); return ' '; }); };
@@ -365,8 +370,8 @@
   }
   function entityMatch(e, name) {
     if (name === 'Korea') return countries(e).some(function (c) { return /Korea/.test(c); }) || parties(e).some(function (c) { return /Korea/.test(c); });
-    // A country also answers for a state that carried its name: "Germany" finds what Nazi Germany did.
-    return countries(e).indexOf(name) !== -1 || parties(e).some(function (c) { return c === name || (' ' + norm(c) + ' ').indexOf(' ' + norm(name) + ' ') !== -1; });
+    // A country also answers for its earlier states: "Germany" finds what Nazi Germany did, and "Russia" what the Soviet Union did.
+    return countries(e).indexOf(name) !== -1 || parties(e).some(function (c) { return c === name || earlier[c] === name || (' ' + norm(c) + ' ').indexOf(' ' + norm(name) + ' ') !== -1; });
   }
   // How well a title answers what was typed: 4 is the title itself, 3 starts with it, 2 has the phrase, 1 has every word, 0 does not.
   function titleMatch(d, words, phrase) {
@@ -414,7 +419,10 @@
       if (isPerson(e) && !whole) named = 0;
       if (named ? p.verified && e.status !== 'published' : !passes(e)) return;
       var title = (named ? 10 : 0) + Math.max(named, titleMatch(d, p.subject, p.core));
-      var score = bm25(d, terms.length ? terms : about);
+      var holds = function (t) { return Object.keys(FIELDS).some(function (f) { return d.tf[f][t]; }); };
+      // A repair or a good act needs the word itself: a satellite built in South Dakota is not about the Dakota.
+      var nation = !isPerson(e) && !isGood(e) && p.nations.some(holds);
+      var score = bm25(d, terms.length ? terms : about) + (nation ? bm25(d, p.nations) / 2 : 0);
       if (terms.length && !score && !title) return;
       // Phrase bonus: the whole question appears in the title.
       var qn = norm(p.raw);
@@ -426,15 +434,14 @@
       if (!terms.length && p.entities.length && !p.types.length && !isTheory(e)) { var k = e.scale && e.scale.killed; score *= 1 + Math.log((k && (k.low || k.high)) || 1) / Math.LN10 / 4; }
       // On a plain name search, the event itself leads and its apology or settlement follows as a connection.
       if (isGood(e) && !p.good && terms.length) score *= 0.85;
-      var holds = function (t) { return Object.keys(FIELDS).some(function (f) { return d.tf[f][t]; }); };
-      out.push({ e: e, score: score, title: title, whole: whole, all: !!terms.length && (terms.every(holds) || (own.length > 0 && own.every(holds))) });
+      out.push({ e: e, score: score, title: title, whole: whole, all: nation || !!terms.length && (terms.every(holds) || (own.length > 0 && own.every(holds))) });
     });
     // A claim record is not evidence about its subject. Unless claims were asked for, or are all there is to search, it follows the
     // documented records, and one that only shares a word or two is left out when a documented record has them all.
     if (!p.theories && out.some(function (r) { return !isTheory(r.e); })) {
       var answered = out.some(function (r) { return r.all && !isTheory(r.e) && !isPerson(r.e); });
       out = out.filter(function (r) { return !isTheory(r.e) || r.title || r.all || !answered; });
-      out.forEach(function (r) { if (isTheory(r.e) && !r.title) r.score *= 0.5; });
+      out.forEach(function (r) { if (isTheory(r.e) && !r.title) { r.score *= 0.5; r.last = !terms.length; } });
     }
     if (!hasFilters && !terms.length) out = out.filter(function (r) { return r.title; });
     var byYear = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0) || a.e.title.localeCompare(b.e.title); };
@@ -443,7 +450,7 @@
     // An order the reader asked for wins, unless the words are part of a title ("First Jewish-Roman War").
     if (p.sort) sortFn = function (a, b) { return b.whole - a.whole || (p.sort === 'newest' ? byYear(b, a) : byYear(a, b)); };
     // Otherwise titles with the typed words come first, then the records most about them.
-    else sortFn = function (a, b) { return b.title - a.title || (byType ? typeFirst(a) - typeFirst(b) : 0) || b.score - a.score || typeFirst(a) - typeFirst(b) || byYear(a, b); };
+    else sortFn = function (a, b) { return b.title - a.title || (a.last ? 1 : 0) - (b.last ? 1 : 0) || (byType ? typeFirst(a) - typeFirst(b) : 0) || b.score - a.score || typeFirst(a) - typeFirst(b) || byYear(a, b); };
     out.sort(sortFn);
     if (terms.length && !p.sort) {
       // Drop weak tail matches: keep results scoring at least a quarter of the best, and every title match.
@@ -456,7 +463,22 @@
     return out;
   }
 
+  function claimsOnly(p, r) { return r.length > 0 && !p.theories && r.every(function (x) { return isTheory(x.e) && !x.title; }); }
   // If a word Theia read as a filter (like "Japanese" or "war") rules everything out, read it as a plain search word instead.
+  // The same goes when all that is left is a claim record that happens to be placed there ("Austria").
+  function loosen(q, p, r) {
+    var claims = claimsOnly(p, r);
+    if ((r.length && !claims) || !(p.types.length || p.entities.length || p.regions.length || p.usstate)) return { p: p, r: r };
+    var steps = [function (x) { x.entities = []; x.regions = []; x.usstate = ''; }, function (x) { x.types = []; }];
+    var loose = parse(q); loose.verified = p.verified; loose.scopedIds = p.scopedIds;
+    for (var i = 0; i < steps.length; i++) {
+      steps[i](loose);
+      loose.terms = tokens(q).filter(function (t) { return !/^\d+s?$/.test(t); });
+      var r2 = search(loose, false);
+      if (claims ? r2.some(function (x) { return x.all && !isTheory(x.e); }) : r2.length) return { p: loose, r: r2 };
+    }
+    return { p: p, r: r };
+  }
   function answer(q, publishedOnly) {
     publishedOnly=!!publishedOnly||/\b(?:verified|published)(?: records)? only\b/i.test(q);
     // "My Lai vs Haditha", "compare Tulsa and Rosewood": answer each side, then show them together.
@@ -466,17 +488,7 @@
       if (a.r.length && b.r.length && a.r[0].e !== b.r[0].e) return { p: a.p, r: a.r, compare: [a, b] };
     }
     var p = parse(q);if(publishedOnly)p.verified=true;var r = search(p, isPartial(p.terms));
-    if (!r.length && (p.types.length || p.entities.length || p.regions.length || p.usstate)) {
-      var steps = [function (x) { x.entities = []; x.regions = []; x.usstate = ''; }, function (x) { x.types = []; }];
-      var loose = parse(q);if(publishedOnly)loose.verified=true;
-      for (var i = 0; i < steps.length && !r.length; i++) {
-        steps[i](loose);
-        loose.terms = tokens(q).filter(function (t) { return !/^\d+s?$/.test(t); });
-        var r2 = search(loose, false);
-        if (r2.length) { p = loose; r = r2; }
-      }
-    }
-    return { p: p, r: r };
+    return loosen(q, p, r);
   }
 
   /* ---------- What the globe shows ---------- */
@@ -653,7 +665,8 @@
       if (!String(q).trim()) return ids.slice();
       var p=parse(q);p.scopedIds=new Set(ids);
       if (/\b(?:verified|published)(?: records)? only\b/i.test(q))p.verified=true;
-      return search(p,false).map(function(r){return r.e.id;});
+      var r=search(p,false);if(claimsOnly(p,r))r=loosen(q,p,r).r;
+      return r.map(function(x){return x.e.id;});
     }); },
     matchText: function(q, text) { var words=tokens(q),hay=tokens(text);return !words.length||words.every(function(w){return hay.some(function(t){return t.indexOf(w)===0;});}); },
     mapIds: function (q) { return load().then(function () { return mapIdsFor(answer(q)); }); } };

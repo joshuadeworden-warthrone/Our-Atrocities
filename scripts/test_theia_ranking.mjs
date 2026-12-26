@@ -67,4 +67,14 @@ for(const q of ['Germany','Jews','Jewish']){const got=await search(q),at=got.fin
 assert.deepEqual(await search('who killed fred hampton'),['cointelpro']);
 assert.ok((await search('rothschild')).includes('rothschild-conspiracy-myth'),'a claim record is still found by name');
 assert.ok((await search('illuminati'))[0]==='illuminati');
+// 11. A country also answers for its earlier states, the way the Country Histories count them (STATES in scripts/country_records.py).
+await holds('Russia',['holodomor','great-terror','circassian-genocide','russia-ukraine-war']);await holds('Belgium',['congo-free-state']);
+await holds('Germany',['herero-nama-genocide']);await holds('Turkey',['armenian-genocide']);await holds('Britain',['black-war-tasmania']);
+// 12. One word in its other forms, and a people by the names of its nations.
+await holds('starvation',['holodomor','bengal-famine-1943']);assert.deepEqual(await search('starved'),await search('starvation'));
+for(const q of ['Native Americans','Native American','American Indians'])await holds(q,['sand-creek-massacre','washita-massacre','trail-of-tears','wounded-knee-massacre','pequot-war-mystic-massacre','dakota-1862-execution-expulsion']);
+// 13. When a country has only a claim record placed in it, documented records that name the country are found and come first.
+const austria=await search('Austria');assert.ok(austria.includes('nazi-forced-labor'));assert.ok(!theory(austria[0]),'a documented record leads for Austria');
+assert.equal((await search('Arctic Ocean'))[0],'hollow-earth','half of a place name is not enough');
+assert.equal((await search('Mongolia'))[0],'mongol-conquests');assert.ok(!(await search('Native Americans')).includes('landsat'));
 console.log(`Theia ranking passed: ${queries.length} searches and ${all.length} full titles.`);
