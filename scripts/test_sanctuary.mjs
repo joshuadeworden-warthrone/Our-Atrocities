@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {store,clean,ritual,settle,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
+import {moon,next} from '../assets/js/sanctuary/moon.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {SIGN} from '../assets/js/sanctuary/symbols.js';
 import {CARDS,shuffle,below,whole} from '../assets/js/sanctuary/deck.js';
@@ -32,6 +33,11 @@ const PARTS={
   // A file cannot bring in a step the page does not know, a practice that claims to be ours, or endless lists.
   const odd=clean({rituals:[{title:'T',kind:'documented',of:'<b>',steps:[{part:'eval',do:'fetch:x',title:7},...Array(90).fill({part:'quiet'})]}],draft:{steps:[],edits:9999},session:{ritual:{steps:[{part:'act'}]},at:99,quiet:7,left:-4,did:['x',0]},notes:[{text:5},3]});
   assert.deepEqual([odd.rituals[0].kind,odd.rituals[0].of,odd.rituals[0].steps.length,odd.rituals[0].steps[0].part,odd.rituals[0].steps[0].do],[undefined,'',MOST_STEPS,'act',undefined]);assert.equal(odd.draft.edits,null);assert.deepEqual([odd.session.at,odd.session.quiet,odd.session.paused,odd.session.did.length],[1,1,true,1]);assert.equal(odd.notes.length,1);assert.equal(clean({session:{ritual:{}}}).session,null);
+  // The altar of a practice keeps no written words, and a warning is only text of a fixed length.
+  const kept=ritual({steps:[{part:'act'}],altar:{cloth:'x',things:[{type:'note',text:'secret'},{type:'stone'}]},safety:'a\u202e'.repeat(900),from:{}});assert.deepEqual([kept.altar.things.map(o=>o.type),kept.altar.cloth,kept.safety.length,'from' in kept],[['stone'],'red',300,false]);
+  // Known new and full moons, in universal time, checked with the ephemeris library PyEphem, and the phase of a day.
+  for(const [goal,at] of [[0,'2024-04-08T18:21Z'],[180,'2025-03-14T06:55Z'],[0,'2026-08-12T17:37Z'],[180,'2028-12-31T16:48Z']]){const t=Date.parse(at);assert(Math.abs(next(t-5*864e5,goal)-t)<6*6e4,at);}
+  const noon=s=>new Date(s+'T12:00');assert.deepEqual(['2026-08-05','2026-08-12','2026-08-20','2026-08-28'].map(d=>moon(noon(d)).phase),['waning','new','waxing','full']);assert.equal(moon(noon('2026-08-20')).next.phase,'full');assert.equal(moon(noon('2026-08-28')).next.phase,'new');assert(moon(noon('2026-08-28')).lit>=99);
   assert.equal(clean({things:Array(500).fill({type:'stone'})}).things.length,MOST);
   const list=[];for(let i=0;i<MOST;i++){const type=Object.keys(TYPES)[i%Object.keys(TYPES).length],at=freeSpot(list,type);if(!at)break;list.push({id:'t'+i,type,...at});}
   assert(list.length>=20,'about two dozen things fit');for(let i=0;i<400;i++){const o=list[i%list.length],was={x:o.x,z:o.z};o.x=Math.random()*3-1.5;o.z=Math.random()*2-1;if(!settle(list,o))Object.assign(o,was);assert(Math.abs(o.x)<=TABLE.w/2&&Math.abs(o.z)<=TABLE.d/2);for(const b of list)if(b!==o)assert(Math.hypot(o.x-b.x,o.z-b.z)>=TYPES[o.type].r+TYPES[b.type].r-.002,'nothing ends up inside something else');}
@@ -87,6 +93,7 @@ const PARTS={
  async practice(){
   const P=JSON.parse(readFileSync(new URL('../data/sanctuary-practices.json',import.meta.url))),plain=l=>l.map(({id,made,...o})=>o),mine=[{type:'stone',x:.2,z:.1},{type:'name',x:-.2,z:0,text:'Rosa'}],half=Math.ceil(P.rituals.length/2);
   const all=async list=>{const {page,S,errors,away,context,panel}=await visit({state:{flat:true,cloth:'blue',things:mine}});await page.click('#s-enter-flat');const own=plain((await S()).things);
+   assert.deepEqual(P.traditions.filter(t=>t.closed).map(t=>t.id).filter(id=>P.rituals.some(r=>r.for===id)),[],'no practice where there should be none');
    for(const r of list){await panel('practice');if(r.for)await page.click(`.s-panel .s-things button:has-text("${P.traditions.find(t=>t.id===r.for).name}")`);await page.click(`.s-panel .s-things button:has-text("${r.title}")`);
     if(r.for){await page.click('.s-panel button:has-text("Where this comes from")');assert(await page.locator('#s-learn ol a').count()>=2,`${r.id} shows its sources`);await page.keyboard.press('Escape');}
     await page.click('.s-panel .s-act:has-text("Begin")');assert(await page.isHidden('.s-bar'),'nothing else competes with a practice');
@@ -122,7 +129,19 @@ const PARTS={
   await panel('practice');await page.click('.s-panel .s-things button:has-text("Dusk")');await page.click('.s-panel button:has-text("Delete")');assert.equal((await S()).rituals.length,1);
   // A changed copy of a documented practice says that it is the visitor's own.
   await page.click('.s-panel .s-things button:has-text("Buddhism")');await page.click('.s-panel .s-things button:has-text("Loving-kindness")');await page.click('button:has-text("Copy and change")');await page.click('.s-panel .s-act:has-text("Save")');assert.equal(await page.textContent('.s-panel .s-kind'),'Your own creation');assert.match(await page.textContent('.s-panel'),/Changed by you from “Loving-kindness”/);
-  await page.click('.s-back');await page.click('button:has-text("Gratitude")');assert.equal((await S()).draft.steps.length,5);assert(!await page.evaluate(()=>document.querySelector('.s-panel b b')),'written words stay words');assert.deepEqual(errors,[]);await context.close();
+  // A tradition that is only for reading says why, and offers nothing to begin.
+  await panel('practice');await page.click('.s-back');await page.click('.s-panel .s-things button:has-text("Lakota")');assert.match(await page.textContent('.s-care'),/not to copy/);assert.equal(await page.locator('.s-panel .s-things,.s-panel .s-act').count(),0);assert(await page.locator('.s-panel ol a').count()>=5);await page.click('.s-back');
+  // Built around an intention: words, light, act, objects, color and moon. Nothing is kept until asked for.
+  await page.click('button:has-text("Gratitude")');assert.equal((await S()).draft,null);await page.fill('.s-panel textarea','<i>Bread</i>');await page.check('[name=light][value=lamp]',{force:true});await page.check('[name=act][value="place:stone"]',{force:true});for(const o of ['stone','beads','book'])await page.check(`[name=set-${o}]`,{force:true});await page.uncheck('[name=set-book]',{force:true});await page.check('[name=idea-cloth][value=green]',{force:true});await page.check('[name=moon]');assert.match(await page.textContent('.s-moon'),/moon, \d+% lit up\. Next (new|full) moon: /);
+  assert.equal(await page.inputValue('.s-panel textarea'),'<i>Bread</i>');await page.click('button:has-text("What people make of the moon")');assert(await page.locator('#s-learn ol a').count()>=3);await page.keyboard.press('Escape');
+  const own=(await S()).things.length;await page.click('.s-panel .s-act:has-text("Begin")');let s=await S();assert.deepEqual([s.things.map(o=>o.type),s.cloth],[['lamp','beads'],'green']);assert.equal(await page.textContent('.s-now .s-say'),'<i>Bread</i>');assert(await page.isVisible('.s-now .s-moon'));await page.click('.s-next');assert.equal(await page.locator('.s-now .s-moon').count(),0);await page.click('.s-do');await page.click('.s-next');await page.click('.s-do');s=await S();assert(s.things.some(o=>o.type==='stone')&&s.things.find(o=>o.type==='lamp').on);await page.click('[aria-label="End now"]');assert.equal((await S()).things.length,own);
+  await panel('practice');await page.click('button:has-text("Gratitude")');await page.click('button:has-text("Keep this practice")');s=await S();assert.deepEqual([s.rituals[0].title,s.rituals[0].intention,s.rituals[0].altar.cloth,s.rituals[0].moon,s.v],['Gratitude','<i>Bread</i>','green',true,(await saved()).v]);
+  // Its own tradition, source, warning and altar. The tradition is one that has a practice, and it never gets the credit.
+  await page.click('.s-panel button:has-text("Edit")');const more=page.locator('.s-more-of');assert(!(await more.locator('select').first().textContent()).includes('Lakota'));await more.locator('select').first().selectOption('sikhism');await more.locator('textarea').nth(0).fill('My aunt');await more.locator('textarea').nth(1).fill('Mind the <b>step</b>');await more.locator('button:has-text("Use my altar")').click();await page.click('.s-panel .s-act:has-text("Save")');
+  assert.match(await page.textContent('.s-panel'),/Draws on: Sikhism\. These are your own words/);assert.equal(await page.textContent('.s-panel .s-care'),'Mind the <b>step</b>');assert.match(await page.textContent('.s-panel'),/My aunt/);assert.equal(await page.textContent('.s-panel .s-kind'),'Your own creation');assert.equal((await S()).rituals[0].altar.things.length,own);await saved();await page.reload();await page.waitForSelector('#s-app:not([hidden])');assert.equal((await S()).rituals[0].from,'My aunt');
+  // Without a guide: the visitor's own altar and a clock.
+  await panel('practice');await page.click('button:has-text("Practice without a guide")');await page.check('[name=quiet][value="5"]',{force:true});await page.click('.s-panel .s-act:has-text("Begin")');s=await S();assert.deepEqual([s.things.length,s.session.before,s.session.quiet],[own,null,5]);assert(await page.isVisible('.s-clock'));await page.click('.s-next');await page.click('.s-now .s-act');
+  await panel('practice');await page.click('button:has-text("Compassion")');await page.click('button:has-text("Change the steps")');assert.equal((await S()).draft.steps.length,5);assert(!await page.evaluate(()=>document.querySelector('.s-panel b b')),'written words stay words');assert.deepEqual(errors,[]);await context.close();
  },
  // Two tabs, and a tab with older code: nothing that one of them saved is lost, and what was erased stays erased.
  async tabs(){
@@ -137,11 +156,14 @@ const PARTS={
   start({rituals:[{title:'one'},{title:'two'}],draft:{title:'two!',steps:[],edits:1}});A.data.rituals.shift();A.data.draft.edits=0;A.save();B.data.draft.title='two!!';B.save();assert.deepEqual([on().draft.title,on().draft.edits],['two!!',null]);assert.deepEqual(on().rituals.map(r=>r.title),['two']);
   // Older code keeps what it does not know, and stands back from a later version.
   start({journal:[{text:'later'}]});A.data.notes.push(note('a'));A.save();assert.deepEqual(on().journal,[{text:'later'}]);
-  raw=JSON.stringify({...on(),v:3});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
+  raw=JSON.stringify({...on(),v:4});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
   // Things that version 1 would throw away make it stand back, wherever they are kept. Without them it can go on saving.
   const sign={type:'symbol',of:'om',x:0,z:0},v=()=>on().v;start({});A.data.notes.push(note('a'));A.save();assert.equal(v(),1);A.data.things.push(clean({things:[sign]}).things[0]);A.save();assert.equal(v(),2);B.data.notes.push(note('b'));B.save();assert.deepEqual([v(),on().things[0].of,B.data.things[0].of],[2,'om','om']);A.data.things=[];A.save();assert.equal(v(),1);
   start({saved:[{name:'x',things:[sign]}]});A.data.light=0;A.save();assert.equal(v(),2);assert.equal(clean({things:[],session:{ritual:{steps:[{part:'act'}]},before:{things:[sign]}}}).v,2);
-  for(const n of [1,2])assert.equal(A.import(JSON.stringify({v:n,things:[sign]})).things[0].of,'om');assert.throws(()=>A.import(JSON.stringify({v:3,things:[]})));A.data.things=[];assert.equal(JSON.parse(A.export()).v,1);
+  for(const n of [1,2,3])assert.equal(A.import(JSON.stringify({v:n,things:[sign]})).things[0].of,'om');assert.throws(()=>A.import(JSON.stringify({v:4,things:[]})));A.data.things=[];assert.equal(JSON.parse(A.export()).v,1);
+  // So do the newer parts of a practice, in a kept one, in the draft and in one under way.
+  const step=[{part:'act'}];for(const more of [{altar:{}},{safety:'x'},{from:'x'},{moon:true}]){start({rituals:[{steps:step,...more}]});A.data.light=0;A.save();assert.equal(v(),3,Object.keys(more)[0]);assert.equal(clean({things:[],draft:{steps:step,...more}}).v,3);}
+  assert.equal(clean({things:[],session:{ritual:{steps:step,moon:true}}}).v,3);assert.equal(clean({things:[],rituals:[{steps:step,safety:'',moon:1,altar:7}]}).v,1);
   assert.equal(clean({things:[{type:'symbol',of:'swastika'},{type:'artifact',of:'<b>'}]}).things.map(o=>o.of).join(),'ankh,cone');
   // Erased is erased, also when the other tab saves afterwards. A full browser loses nothing that was already there.
   start({notes:[note('secret')],candles:[{kind:'own',name:'Ana',at:0}]});A.erase();B.data.light=1;B.save();assert(!/secret|Ana/.test(raw));
@@ -159,7 +181,7 @@ const PARTS={
   // Erasing in one tab clears the other.
   await panel('keep');await a.click('button:has-text("Erase everything")');await a.click('button:has-text("Yes, erase everything")');await b.waitForFunction(()=>!Sanctuary.state.notes.length);await b.click('.s-mute');await b.waitForTimeout(400);assert(!/from b/.test(await b.evaluate(()=>localStorage.getItem('oa-sanctuary'))));
   // A later version saved from another tab.
-  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:3}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
+  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:4}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
   assert.deepEqual(errors,[]);await context.close();
  },
  // The cards: chance is fair, no card comes twice, the order stays as it was shuffled, and readings and spreads are kept, opened and thrown away.

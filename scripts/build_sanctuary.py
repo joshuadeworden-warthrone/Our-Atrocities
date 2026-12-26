@@ -9,14 +9,14 @@ from build_now import ROOT, e_, es, read
 from build_belief import LANGUAGE, shell
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "practice", "art", "tarot", "flame"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "practice", "art", "tarot", "flame"]
 
 CITE = r"\[(\d+)\]"
 
 def linked(who, links):
     for href, _ in links:
         path, _, anchor = href.partition("#")
-        if not (ROOT / path).exists() or (anchor and f'id="{anchor}"' not in (ROOT / path).read_text(encoding="utf-8")): raise SystemExit(f"{who} links to {href}, which does not exist")
+        if not (ROOT / path).exists() or (anchor and not re.search(rf'id="?{re.escape(anchor)}[\s">]', (ROOT / path).read_text(encoding="utf-8"))): raise SystemExit(f"{who} links to {href}, which does not exist")
 
 def cited(who, text, sources):
     found = set(map(int, re.findall(CITE, text)))
@@ -33,8 +33,8 @@ def check_practices(p, data):
     for t in p["traditions"]:
         who, own = f"sanctuary-practices.json: {t['id']}", [r for r in p["rituals"] if r["for"] == t["id"]]
         if list(t["text"]) != need or not all(t["text"].values()): raise SystemExit(f"{who} needs the parts {need}")
-        if not own: raise SystemExit(f"{who} has no practice")
-        cited(who, " ".join([*t["text"].values(), *(x for r in own for x in r["about"])]), t["sources"]); linked(who, t["links"])
+        if bool(own) == bool(t.get("closed")): raise SystemExit(f"{who} needs a practice, or else closed: the reason why there is none")
+        cited(who, " ".join([*t["text"].values(), t.get("closed", ""), *(x for r in own for x in r["about"])]), t["sources"]); linked(who, t["links"])
     for r in p["rituals"]:
         who = f"sanctuary-practices.json: {r['id']}"
         if r["kind"] not in data["kinds"] or (r["kind"] != "ours") != bool(r["for"]): raise SystemExit(f"{who}: only a practice of our own has no tradition")
@@ -114,14 +114,14 @@ def entry(l, kinds):
     text = "".join("<p>" + re.sub(CITE, lambda m: f'<sup><a href="#{l["id"]}-{m[1]}" aria-label="Source {m[1]}">{m[1]}</a></sup>', e_(p)) + "</p>" for p in l["text"])
     sources = "<ol>" + "".join(f'<li id="{l["id"]}-{i}"><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a>, {e_(b)}</li>' for i, (a, b, u) in enumerate(l["sources"], 1)) + "</ol>" if l["sources"] else ""
     more = '<p class="s-more">' + " ".join(f'<a href="{u}">{e_(n)}</a>' for u, n in l["links"]) + "</p>" if l["links"] else ""
-    kind = kinds[l["kind"]]
+    kind = {**kinds, "closed": ["To read, not to act out", "Para leer, no para representar"]}[l["kind"]]
     return f'<article id="about-{l["id"]}"><header><h3>{es(l["name"], l["es"])}</h3><p class="s-kind">{es(kind[0], kind[1])}</p></header><div>{text}<p class="s-here">{e_(l["here"])}</p></div><footer>{sources}{more}</footer></article>'
 
 def tradition(t, rituals, kinds):
     """A tradition as one more entry in the list, so that everything can be read without entering the room."""
     own = [r for r in rituals if r["for"] == t["id"]]
-    x = t["text"]; text = [x["background"], x["practice"], x["texts"], x["days"], *(p for r in own for p in r["about"])]
-    return entry({"id": t["id"], "name": t["name"], "es": t["es"], "kind": own[0]["kind"], "text": text, "here": " ".join([x["altar"], x["care"]]), "sources": t["sources"], "links": t["links"]}, kinds)
+    x = t["text"]; text = [x["background"], x["practice"], x["texts"], x["days"], *(p for r in own for p in r["about"]), *([t["closed"]] if "closed" in t else [])]
+    return entry({"id": t["id"], "name": t["name"], "es": t["es"], "kind": own[0]["kind"] if own else "closed", "text": text, "here": " ".join([x["altar"], x["care"]]), "sources": t["sources"], "links": t["links"]}, kinds)
 
 def write(header, seo, version):
     data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data); check_tarot(read("sanctuary-tarot.json"))
@@ -142,7 +142,7 @@ def write(header, seo, version):
 <div><h2 data-es="Es privado">It is private</h2><p>Your altar, your practices, your card readings, your candles and anything you write are saved in this browser only. We cannot see them. You can save a copy as a file, or erase everything, under Keep.</p></div>
 <div><h2 data-es="Es honesto">It is honest</h2><p>Every place and object is a drawing made for this site, apart from one historic tarot deck, which says who drew it. Nothing here predicts the future, heals, or takes the place of a doctor, a counselor or a religious community.</p></div></section>
 <section class="s-learn-list" id="objects" aria-labelledby="objects-h"><header><h2 id="objects-h" data-es="De dónde vienen estas cosas">Where these things come from</h2><p>What people have done with them, and which sources say so. This part is under review until a person has checked it line by line.</p></header>{"".join(entry(l, data["kinds"]) for l in data["learn"])}</section>
-<section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Las prácticas guiadas">The guided practices</h2><p>One from each of {["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][len(practices["traditions"])] if len(practices["traditions"]) < 11 else len(practices["traditions"])} traditions so far, in alphabetical order. Many are still missing, among them Sikhism, Shinto, Daoism and the religions of Africa and of Indigenous peoples. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
+<section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Tradiciones y prácticas">Traditions and practices</h2><p>{len(practices["traditions"])} traditions so far, in alphabetical order. {sum("closed" not in t for t in practices["traditions"])} have a guided practice. The others are only described, because their ceremonies belong to the people who keep them. Many traditions are still missing. A nation or a people here stands for itself, not for a whole continent. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>

@@ -1,7 +1,7 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 2;  // Version 2 knows the things in LATER. See needs().
+const KEY = 'oa-sanctuary', V = 3;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
   pillar: { r: .055, does: 'light' }, taper: { r: .055, does: 'light' }, lamp: { r: .065, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill' },
@@ -44,12 +44,15 @@ function step(s) {
   if (DOES.includes(s.do)) out.do = s.do; if (out.part === 'quiet') out.minutes = 1; if (s.optional === true) out.optional = true;
   if (s.quote) { out.quote = words(s.quote, 400); out.by = words(s.by, 120); } return out;
 }
+const EXTRA = ['altar', 'safety', 'from', 'moon'];  // What a practice may also have, and versions 1 and 2 would drop
+export const bare = a => { const out = altar(a); out.things = out.things.filter(o => !TYPES[o.type].text); return out; };  // An altar without the words written on it
 export function ritual(r) {  // of: the practice of ours it started from. An own practice always counts as the visitor's, whatever a file says.
-  r = r && typeof r === 'object' ? r : {};
-  return { id: newId(), title: words(r.title, 80), intention: words(r.intention, 300), for: ofOurs(r.for), of: ofOurs(r.of), steps: (Array.isArray(r.steps) ? r.steps : []).slice(0, MOST_STEPS).filter(s => s && typeof s === 'object').map(step) };
+  r = r && typeof r === 'object' ? r : {}; const more = {};  // altar: what is set out for it. safety and from: the visitor's own notes. moon: say where the moon stands.
+  if (r.altar && typeof r.altar === 'object') more.altar = bare(r.altar); for (const k of ['safety', 'from']) if (words(r[k], 300)) more[k] = words(r[k], 300); if (r.moon === true) more.moon = true;
+  return { id: newId(), title: words(r.title, 80), intention: words(r.intention, 300), for: ofOurs(r.for), of: ofOurs(r.of), steps: (Array.isArray(r.steps) ? r.steps : []).slice(0, MOST_STEPS).filter(s => s && typeof s === 'object').map(step), ...more };
 }
 function session(p) {
-  if (!p || typeof p !== 'object') return null; const r = ritual(p.ritual); if (!r.steps.length) return null;
+  if (!p || typeof p !== 'object') return null; const r = ritual(p.ritual); if (!r.steps.length) return null; for (const k of ['altar', 'safety', 'from']) delete r[k];  // These are for before it begins.
   const quiet = one(p.quiet, QUIET, 1), at = Math.round(num(p.at, 0, r.steps.length, 0));
   return { ritual: r, own: p.own === true, at, quiet, left: num(p.left, 0, quiet * 60, quiet * 60), paused: true, bell: p.bell === true, did: (Array.isArray(p.did) ? p.did : []).slice(0, MOST_STEPS).filter(n => Number.isInteger(n) && n >= 0 && n < MOST_STEPS), text: words(p.text, 4000), before: p.before && typeof p.before === 'object' ? altar(p.before) : null };
 }
@@ -88,8 +91,8 @@ export const FIRST = { cloth: 'red', things: [
   { type: 'book', x: -.2, z: .17, turn: 6 }, { type: 'bell', x: .28, z: .14 }, { type: 'stone', x: .5, z: .2 }] };
 
 // An open tab that still runs version 1 would drop the things in LATER as soon as it saves an altar. So what holds one of them is marked as version 2, which makes that tab stand back
-// and ask to be loaded again. Everything else stays version 1, so that such a tab can go on saving.
-const needs = s => [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+// and ask to be loaded again. The same goes for version 3 and a practice with something in EXTRA. Everything else stays version 1, so that such a tab can go on saving.
+const needs = s => [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
 
 export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
 function cleaned(s) {

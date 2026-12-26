@@ -6,66 +6,122 @@
    "Remembrance",
    "Recuerdo",
    "Who or what do you want to keep?",
-   "place:flowers"
+   "place:flowers",
+   "¿A quién o qué quieres conservar?"
   ],
   [
    "gratitude",
    "Gratitude",
    "Gratitud",
    "What are you thankful for?",
-   "fill"
+   "fill",
+   "¿Qué agradeces?"
   ],
   [
    "devotion",
    "Devotion",
    "Devoción",
    "To whom, or to what, do you give yourself?",
-   "light:incense"
+   "light:incense",
+   "¿A quién, o a qué, te entregas?"
   ],
   [
    "growth",
    "Personal growth",
    "Crecimiento personal",
    "What do you want to practice?",
-   "open"
+   "open",
+   "¿Qué quieres practicar?"
   ],
   [
    "confidence",
    "Confidence",
    "Confianza",
    "What have you already come through?",
-   "light:taper"
+   "light:taper",
+   "¿Qué has superado ya?"
   ],
   [
    "closure",
    "Emotional closure",
    "Cierre emocional",
    "What is over?",
-   "place:stone"
+   "place:stone",
+   "¿Qué ha terminado?"
   ],
   [
    "creativity",
    "Creativity",
    "Creatividad",
    "What do you want to make?",
-   "open"
+   "open",
+   "¿Qué quieres crear?"
   ],
   [
    "compassion",
    "Compassion",
    "Compasión",
    "Who needs kindness, you included?",
-   "light:lamp"
+   "light:lamp",
+   "¿Quién necesita bondad, tú también?"
   ],
   [
    "boundaries",
    "Setting boundaries",
    "Poner límites",
    "What will you say no to?",
-   "place:stone"
+   "place:stone",
+   "¿A qué dirás que no?"
   ]
  ],
  "traditions": [
+  {
+   "id": "bahai",
+   "name": "Bahá’í Faith",
+   "es": "Fe bahá’í",
+   "text": {
+    "background": "The Bahá’í Faith began in Iran in the middle of the 1800s. In 1844 the Báb said that he had come with a message from God. He was executed in 1850, and thousands of his followers were killed. Bahá’u’lláh, whom Bahá’ís see as the messenger the Báb had promised, spent the rest of his life in prison or exile.[1]",
+    "practice": "Bahá’ís pray, read scripture, meditate and reflect every day. There are no clergy, and each person answers for their own spiritual life.[2] They choose one of three obligatory prayers to say each day, and are asked to repeat God’s Greatest Name ninety-five times.[3]",
+    "texts": "The central book is the Kitáb-i-Aqdas, completed in 1874.[1] The Hidden Words is a book of short passages. The verse in our guided practice comes from it.[4]",
+    "days": "The Bahá’í calendar has nineteen months of nineteen days, and each day begins at sunset. The new year, Naw-Rúz, falls on the spring equinox, after a fast of nineteen days. The festival of Riḍván follows, from late April into May.[5]",
+    "altar": "We set out a book and nothing else. Nothing in the practice needs an altar.",
+    "care": "The obligatory prayers come with their own instructions, such as washing first, bowing and raising the hands.[3] We tell you about them and do not act them out."
+   },
+   "links": [
+    [
+     "belief.html#abrahamic",
+     "Abrahamic traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "The Báb and Bahá’u’lláh",
+     "Pluralism Project, Harvard University",
+     "https://hwpi.harvard.edu/files/pluralism/files/the_bab_and_bahaullah_1.pdf"
+    ],
+    [
+     "The Bahá’í Faith",
+     "Bahá’ís of the United States",
+     "https://www.bahai.us/beliefs/"
+    ],
+    [
+     "Prayer and Devotional Life, 2019",
+     "Bahá’í Reference Library",
+     "https://www.bahai.org/library/authoritative-texts/compilations/prayer-devotional-life/prayer-devotional-life.xhtml"
+    ],
+    [
+     "The Hidden Words, by Bahá’u’lláh, translated by Shoghi Effendi",
+     "Bahá’í Reference Library",
+     "https://www.bahai.org/library/authoritative-texts/bahaullah/hidden-words/hidden-words.xhtml"
+    ],
+    [
+     "The Bahá’í calendar",
+     "Bahá’í International Community",
+     "https://www.bahai.org/action/devotional-life/calendar"
+    ]
+   ]
+  },
   {
    "id": "buddhism",
    "name": "Buddhism",
@@ -80,8 +136,8 @@
    },
    "links": [
     [
-     "belief.html",
-     "Belief & Power"
+     "belief.html#dharmic",
+     "Dharmic traditions on this site"
     ]
    ],
    "page": false,
@@ -151,6 +207,95 @@
    ]
   },
   {
+   "id": "daoism",
+   "name": "Daoism",
+   "es": "Taoísmo",
+   "text": {
+    "background": "Daoists trace their tradition to Laozi and to the Daodejing, the book under his name. Most Western scholars think that no single Laozi existed and that the book was put together by about the third century BCE. An organized religion, the Way of the Celestial Masters, dates its own beginning to 142 CE.[1]",
+    "practice": "Priests hold two great rituals today: the Offering, which renews the bond between a community and its gods, and the Merit ritual for the dead.[1] At home, many Chinese families offer incense to gods and ancestors each morning and evening. That custom is not Daoist alone: the same altar may hold Buddhist figures and local gods.[2]",
+    "texts": "The Daodejing comes first, and the Zhuangzi stands next to it. The oldest part of the Zhuangzi goes back to a thinker who probably lived between 370 and 280 BCE.[1]",
+    "days": "Some households make larger offerings on the first and fifteenth days of the lunar month. New Year and the Mid-Autumn festival are kept almost everywhere, and other days differ from place to place.[2]",
+    "altar": "We clear the table. This practice is about sitting and letting go, and it asks for nothing to look at.",
+    "care": "Some parts of the great rituals take place behind closed doors, for priests and chosen members of the community.[1] We do not show those."
+   },
+   "links": [
+    [
+     "belief.html#east-asian",
+     "East Asian traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Religious Daoism, by Fabrizio Pregadio",
+     "Stanford Encyclopedia of Philosophy",
+     "https://plato.stanford.edu/entries/daoism-religion/"
+    ],
+    [
+     "Domestic observances: Chinese practices",
+     "Encyclopedia of Religion, on Encyclopedia.com",
+     "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/domestic-observances-chinese-practices"
+    ],
+    [
+     "Zhuangzi, chapter 6, translated by James Legge",
+     "Chinese Text Project",
+     "https://ctext.org/zhuangzi/great-and-most-honoured-master"
+    ]
+   ]
+  },
+  {
+   "id": "haudenosaunee",
+   "name": "Haudenosaunee traditions",
+   "es": "Tradiciones haudenosaunee",
+   "text": {
+    "background": "The Haudenosaunee are six nations: the Mohawk, Oneida, Onondaga, Cayuga, Seneca and Tuscarora. Others have called them the Iroquois. A leader known as the Peacemaker brought the first five together under the Great Law of Peace, which still guides them.[1]",
+    "practice": "Gatherings open and close with words of thanks to the people, the earth, the waters, the plants, the animals and on up to the Creator. The words are known in English as the Thanksgiving Address, and in Mohawk by a name that means “words spoken before all others.”[2] Community longhouses hold ceremonies, council meetings and social events.[1]",
+    "texts": "There is no holy book. The Address lives in speech. Many written versions exist, and a speaker rarely uses the same words twice.[3]",
+    "days": "The Confederacy lists thirteen ceremonies, one for each moon of the year. Among them are Midwinter, Maple, Strawberry, Green Corn and Harvest. Most of them are ways of giving thanks.[4]",
+    "altar": "We set nothing out, because nothing here is ours to arrange.",
+    "care": "In 1995 the Grand Council published a policy on its medicine masks. It says that they are not meant for everyone to see and that pictures of them should not be exhibited.[5] There are none on this site’s altar."
+   },
+   "closed": "There is no guided practice here, and that is on purpose. A speaker gives the Address for people who have come together, and it belongs to them. You can read a version that Haudenosaunee people chose to publish, at the second source below.[2]",
+   "links": [
+    [
+     "belief/origins.html#sky-woman",
+     "Sky Woman, a Haudenosaunee account of creation"
+    ],
+    [
+     "belief.html#indigenous",
+     "Indigenous traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Haudenosaunee guide for educators",
+     "National Museum of the American Indian, Smithsonian",
+     "https://americanindian.si.edu/sites/1/files/pdf/education/HaudenosauneeGuide.pdf"
+    ],
+    [
+     "“Words spoken before all others,” by the Six Nations Indian Museum and the Tracking Project",
+     "National Museum of the American Indian, in Smithsonian Magazine, 2018",
+     "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2018/11/22/haudenosaunee-thanksgiving-address/"
+    ],
+    [
+     "Ohèn:ton Karihwatéhkwen",
+     "Mohawks of the Bay of Quinte",
+     "https://mbq-tmt.org/ohenton-karihwatehkwen/"
+    ],
+    [
+     "Ceremonies",
+     "Haudenosaunee Confederacy",
+     "https://www.haudenosauneeconfederacy.com/ceremonies/"
+    ],
+    [
+     "Haudenosaunee Confederacy announces policy on false face masks",
+     "Akwesasne Notes, 1995, on NativeTech",
+     "http://www.nativetech.org/cornhusk/maskpoli.html"
+    ]
+   ]
+  },
+  {
    "id": "hinduism",
    "name": "Hinduism",
    "es": "Hinduismo",
@@ -164,8 +309,8 @@
    },
    "links": [
     [
-     "belief.html",
-     "Belief & Power"
+     "belief.html#dharmic",
+     "Dharmic traditions on this site"
     ]
    ],
    "page": false,
@@ -216,8 +361,8 @@
    },
    "links": [
     [
-     "belief.html#area-secular",
-     "Philosophical and secular worldviews"
+     "belief.html#nonreligious",
+     "Nonreligious worldviews on this site"
     ]
    ],
    "page": false,
@@ -277,6 +422,43 @@
    ]
   },
   {
+   "id": "jainism",
+   "name": "Jainism",
+   "es": "Jainismo",
+   "text": {
+    "background": "Jains follow the example of twenty-four teachers called tirthankaras, or ford-makers. The last of them, Mahavira, was born in the sixth century BCE. Every living being has a soul, they teach, so the first rule is ahimsa, to do no harm.[1]",
+    "practice": "Jains pray, meditate, sing and listen to monks and nuns at the temple. Some communities honor images of the tirthankaras with flowers, water and food, and others reject images. All agree that the tirthankaras do not receive the gifts. The giving changes the giver.[2]",
+    "texts": "During Paryushana, many Shvetambara Jains read from the Kalpa Sutra, which tells the lives of Mahavira and other tirthankaras.[3]",
+    "days": "Paryushana is the most important observance of the year. It lasts eight days for Shvetambara Jains and ten for Digambara Jains, in the rainy season in India. It ends with asking for forgiveness and giving it.[3]",
+    "altar": "We set out one lamp. There is no image of a tirthankara, because Jains themselves do not agree on images.",
+    "care": "The full rite of confession is said with a teacher and the community.[3] Some Jains fast for all eight or ten days. We do not guide anyone through a fast."
+   },
+   "links": [
+    [
+     "belief.html#dharmic",
+     "Dharmic traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Introduction to Jainism",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/introduction-to-jainism"
+    ],
+    [
+     "Temples and images",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/temples-and-images"
+    ],
+    [
+     "Paryushana and the festival of forgiveness",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/paryushana-and-the-festival-of-forgiveness"
+    ]
+   ]
+  },
+  {
    "id": "judaism",
    "name": "Judaism",
    "es": "Judaísmo",
@@ -314,6 +496,67 @@
      "How to light a yahrzeit candle",
      "The Forward",
      "https://forward.com/life/437907/how-to-light-a-yahrzeit-candle/?amp=1"
+    ]
+   ]
+  },
+  {
+   "id": "lakota",
+   "name": "Lakota traditions",
+   "es": "Tradiciones lakota",
+   "text": {
+    "background": "The Lakota are a people of the northern Great Plains. They hold that they came out of Wind Cave in the Black Hills, the place most sacred to them. White Buffalo Calf Woman gave them the sacred pipe and seven rites.[1]",
+    "practice": "The Sun Dance is the best known of the seven. Dancers go without food or water for four days,[6] and make a sacrifice so that their family and people may live well.[2] From 1883 the United States punished such dances with prison or by withholding food.[3] Some went on in secret.[2] The ban was lifted fifty years later, and in 1978 a law promised to protect Native religions.[3]",
+    "texts": "The rites are passed down through oral history.[6] In the book The Sacred Pipe, Joseph Brown recorded them in the words of the holy man Black Elk.[4]",
+    "days": "The Sun Dance is held in summer.[4]",
+    "altar": "We set nothing out. A pipe, a feather or a sweat lodge will never be an object on this altar.",
+    "care": "In 1993 a gathering of the Lakota, Dakota and Nakota nations condemned outsiders who imitate or sell their ceremonies.[5] Ten years later Arvol Looking Horse, keeper of the sacred pipe, asked people who are not Native to stay out of the sacred center of the seven rites.[6]"
+   },
+   "closed": "There is no guided practice here, and that is on purpose. Lakota leaders have asked others not to copy their ceremonies.[5][6] We think the right thing to do on this page is to read, and to know what was done to stop them.",
+   "links": [
+    [
+     "events/wounded-knee-massacre.html",
+     "The massacre at Wounded Knee"
+    ],
+    [
+     "events/federal-indian-boarding-schools.html",
+     "The federal Indian boarding schools"
+    ],
+    [
+     "belief.html#indigenous",
+     "Indigenous traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Sioux",
+     "Encyclopedia of the Great Plains, University of Nebraska",
+     "https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.107.html"
+    ],
+    [
+     "Sun Dance",
+     "Encyclopedia of the Great Plains, University of Nebraska",
+     "https://plainshumanities.unl.edu/encyclopedia/doc/egp.rel.046.html"
+    ],
+    [
+     "Native perspectives on the American Indian Religious Freedom Act, by Dennis Zotigh",
+     "National Museum of the American Indian, in Smithsonian Magazine, 2018",
+     "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2018/11/30/native-perspectives-american-indian-religious-freedom-act/"
+    ],
+    [
+     "Lakota religious traditions",
+     "Encyclopedia of Religion, on Encyclopedia.com",
+     "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/lakota-religious-traditions"
+    ],
+    [
+     "Declaration of War Against Exploiters of Lakota Spirituality, 1993",
+     "Creighton University, on the Internet Archive",
+     "https://web.archive.org/web/20020111195835/http:/puffin.creighton.edu/lakota/war.html"
+    ],
+    [
+     "Proclamation on the Protection of Ceremonies, by Arvol Looking Horse, 2003",
+     "ICT News",
+     "https://ictnews.org/archive/looking-horse-proclamation-on-the-protection-of-ceremonies/"
     ]
    ]
   },
@@ -367,9 +610,244 @@
      "https://circlesanctuary.org/teachings/Celebrating-Samhain"
     ]
    ]
+  },
+  {
+   "id": "shinto",
+   "name": "Shinto",
+   "es": "Sintoísmo",
+   "text": {
+    "background": "Shinto grew up in Japan and has no founder. It honors kami, a word sometimes translated as gods, though the idea is different. There are a great many of them.[1] Most people who practice Shinto in Japan would call themselves Buddhist, or say that they have no religion.[1]",
+    "practice": "People visit shrines to pray or give thanks. The usual form is to bow twice, clap twice, and bow once more.[2] As a rule for everyone it dates from after the Second World War, and shrines had many forms before it.[2] Some homes have a kamidana, a shelf that holds a paper or wooden token from a shrine.[3]",
+    "texts": "Shinto has no scripture. The Kojiki and the Nihon Shoki, both from the eighth century, tell its oldest stories.[1]",
+    "days": "About four in five people in Japan visit a shrine at New Year. Each shrine also has a festival of its own.[1]",
+    "altar": "We set out one bowl of water. There is no kamidana and no shrine token, because a token is received from a shrine and not drawn by us.",
+    "care": "From 1868 the Japanese state built on Shinto and used its myths to support nationalism and the power of the Emperor. It gave that up after the Second World War,[5] and the constitution now keeps religion and state apart.[1] The practice here is a household one."
+   },
+   "links": [
+    [
+     "belief.html#east-asian",
+     "East Asian traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Questions and answers",
+     "Jinja Honcho, the Association of Shinto Shrines",
+     "https://www.jinjahoncho.or.jp/en/faq/"
+    ],
+    [
+     "Sanpai sahō, how to worship at a shrine",
+     "Encyclopedia of Shinto, Kokugakuin University",
+     "https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9055"
+    ],
+    [
+     "Kamidana",
+     "Encyclopedia of Shinto, Kokugakuin University",
+     "https://d-museum.kokugakuin.ac.jp/eos/detail/id=9666"
+    ],
+    [
+     "The kamidana in daily life (in Japanese)",
+     "Jinja Honcho, the Association of Shinto Shrines",
+     "https://www.jinjahoncho.or.jp/assets/pdf/omatsuri/kamidana/kamidana.pdf"
+    ],
+    [
+     "Shinto timeline",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/shinto"
+    ]
+   ]
+  },
+  {
+   "id": "sikhism",
+   "name": "Sikhism",
+   "es": "Sijismo",
+   "text": {
+    "background": "Guru Nanak, who lived from 1469 to 1539, taught that there is one God. He spoke out against tyranny, injustice and empty ritual. Nine Gurus followed him.[1]",
+    "practice": "The Sikh code of conduct names three parts of a personal life: meditation on God’s Name and the scriptures, living by the Gurus’ teachings, and serving others.[2] Every gurdwara runs a langar, a free kitchen that is open to all.[1]",
+    "texts": "The Guru Granth Sahib is the scripture. The tenth Guru named no person to follow him and passed his authority to it and to the Sikh community, so Sikhs honor it as their living Guru.[1] It also holds hymns by people of other faiths.[1]",
+    "days": "Vaisakhi, a spring festival, marks the founding of the Khalsa, the community of initiated Sikhs, in 1699.[3]",
+    "altar": "Sikh practice has no altar with objects on it. We clear the table and do not show the Guru Granth Sahib, which is a presence and not a thing to arrange.",
+    "care": "Joining the Khalsa is a real commitment, given by five initiated Sikhs in the presence of the scripture.[3] We do not act it out. The Ardas, the prayer that closes the daily recitations, is also left to those who say it."
+   },
+   "links": [
+    [
+     "belief.html#dharmic",
+     "Dharmic traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Sikhism, a brochure",
+     "The Sikh Coalition",
+     "https://www.sikhcoalition.org/documents/pdf/sikhi_brochure.pdf"
+    ],
+    [
+     "Sikh Rehat Maryada, the code of conduct, section one",
+     "Shiromani Gurdwara Parbandhak Committee",
+     "https://old.sgpc.net/rehat_maryada/section_one.html"
+    ],
+    [
+     "Teaching about Sikhism, by Pritpal Kaur Ahluwalia and John Camardella",
+     "The Sikh Coalition",
+     "https://www.sikhcoalition.org/wp-content/uploads/2019/05/TeachingAboutReligion-Chapter-17.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "yoruba",
+   "name": "Yoruba religion",
+   "es": "Religión yoruba",
+   "text": {
+    "background": "The Yoruba live mostly in Nigeria and Benin. They speak of a supreme being, Olorun or Olodumare, whose life-energy shows itself through the ancestors and through deities called orisha.[1] Enslaved people carried the religion across the Atlantic. In Cuba it became Lukumí, also called Santería.[1]",
+    "practice": "People honor the orisha with offerings and ceremonies. In the Americas these take place in private homes, in communities led by initiated priests and priestesses.[1] For important decisions, some consult Ifá, a system of signs read by a trained priest called a babalawo.[2]",
+    "texts": "The Ifá verses are arranged in 256 parts and are chanted, not read out from a book. New verses are still being added.[2]",
+    "days": "Each year, for twelve days in July and August, a festival honors the river goddess Osun at her sacred grove in Osogbo, Nigeria.[3]",
+    "altar": "We set nothing out. On an initiate’s altar the orisha themselves are present in consecrated vessels.[1] A copy would be a false one.",
+    "care": "Colonial rule and pressure from other religions pushed these traditions aside, and intolerance of them is growing.[2] They are not magic for hire, and the practice of initiates is not ours to stage."
+   },
+   "closed": "There is no guided practice here, and that is on purpose. The heart of this religion is passed on through initiation and through teachers, in a community.[1][2] If it is part of your family or calls to you, a community is the place to learn it.",
+   "links": [
+    [
+     "events/atlantic-slave-trade-ouidah.html",
+     "The slave trade at Ouidah"
+    ],
+    [
+     "belief.html#african",
+     "African traditions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "“La Regla de Ocha-Ifá or Santería,” the Lukumí way",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/sites/g/files/omnuum10836/files/2025-09/The%20Lukumi%20Way.pdf"
+    ],
+    [
+     "Ifa divination system",
+     "UNESCO Intangible Cultural Heritage",
+     "https://ich.unesco.org/en/RL/ifa-divination-system-00146"
+    ],
+    [
+     "Osun-Osogbo Sacred Grove",
+     "UNESCO World Heritage Centre",
+     "https://whc.unesco.org/en/list/1118/"
+    ]
+   ]
+  },
+  {
+   "id": "zoroastrianism",
+   "name": "Zoroastrianism",
+   "es": "Zoroastrismo",
+   "text": {
+    "background": "Zoroastrians follow the prophet Zarathushtra, who taught in ancient Persia of one supreme God, Ahura Mazda. When he lived is still debated. Most of the old writings were lost through invasion and persecution.[1]",
+    "practice": "The faith is summed up in three phrases: good thoughts, good words, good deeds.[1] Zoroastrians pray facing a fire or another light. They do not worship the fire. It is a visible sign of God, who cannot be seen.[2]",
+    "texts": "The Avesta is the scripture. Its oldest and most sacred part is the Gathas, seventeen hymns by Zarathushtra himself.[1]",
+    "days": "Navroz is the new year. Zoroastrians use three calendars, so it is kept on three dates. One of them is the spring equinox.[3]",
+    "altar": "We set nothing out. The fire in a fire temple is kept burning and must never be put out.[2] A drawn flame with a switch is no picture of that.",
+    "care": "In India only Zoroastrians may enter a fire temple. In the United States, visitors are often welcome.[2] Whether someone born outside the faith can join it is argued over among Zoroastrians.[4]"
+   },
+   "closed": "There is no guided practice here, and that is on purpose. The daily prayers go with a sacred shirt and cord that a person receives at initiation.[4] They are for the people who wear them.",
+   "links": [
+    [
+     "belief.html#iranian",
+     "Iranian religions on this site"
+    ]
+   ],
+   "page": false,
+   "sources": [
+    [
+     "Ancient faith in the modern world",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/ancient-faith-in-the-modern-world"
+    ],
+    [
+     "A visit to a dar-e-mehr",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/a-visit-to-a-dar-e-mehr"
+    ],
+    [
+     "Navroz",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/navroz"
+    ],
+    [
+     "Initiation into the faith",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/initiation-into-the-faith"
+    ]
+   ]
   }
  ],
  "rituals": [
+  {
+   "id": "account",
+   "for": "bahai",
+   "kind": "documented",
+   "title": "Taking account of the day",
+   "es": "El balance del día",
+   "intention": "To look honestly at one day.",
+   "about": [
+    "One of the Hidden Words asks the reader to take stock of themselves every day.[4] Bahá’u’lláh also asked his followers to read from the scriptures each morning and evening, and preferred one verse read with joy to many read in weariness.[3]"
+   ],
+   "here": "The verse gives no method, so the steps around it are ours.",
+   "safety": "This is about one day, not your whole worth. If it turns harsh, stop.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "book",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "In the evening",
+     "text": "Sit down somewhere quiet, once the day is mostly over."
+    },
+    {
+     "part": "open",
+     "title": "Open the book",
+     "text": "If you are Bahá’í, read a verse you love. One is enough.",
+     "do": "open",
+     "optional": true
+    },
+    {
+     "part": "words",
+     "title": "The verse",
+     "text": "Read it slowly.",
+     "quote": "Bring thyself to account each day ere thou art summoned to a reckoning…",
+     "by": "Bahá’u’lláh, The Hidden Words, Arabic 31"
+    },
+    {
+     "part": "quiet",
+     "title": "What did you do today?",
+     "text": "Look at what you did, not only at what you meant to do.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Who did it touch?",
+     "text": "Someone you helped. Someone you passed by.",
+     "minutes": 1
+    },
+    {
+     "part": "act",
+     "title": "One thing for tomorrow",
+     "text": "Write it down if that helps.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "The account for today is finished."
+    }
+   ]
+  },
   {
    "id": "metta",
    "for": "buddhism",
@@ -520,6 +998,54 @@
      "part": "close",
      "title": "Look toward tomorrow",
      "text": "What will you need? Ask for it. Many people end with the Our Father."
+    }
+   ]
+  },
+  {
+   "id": "sitting",
+   "for": "daoism",
+   "kind": "documented",
+   "title": "Sitting and forgetting",
+   "es": "Sentarse y olvidar",
+   "intention": "To let go of one thing after another.",
+   "about": [
+    "In the Zhuangzi, a student named Yan Hui tells Confucius that he is making progress, because he is forgetting. First he forgets goodness and duty, then ceremonies and music. At last he forgets everything.[3]",
+    "Later Daoists used the name for a method of meditation. Scholars disagree about the story itself: it may describe a practice, or only a state of mind.[1]"
+   ],
+   "here": "The order is Yan Hui’s. The timed steps are ours, and no Daoist school teaches it this way.",
+   "safety": "If sitting like this makes you feel unreal or afraid, open your eyes, move your hands and stop.",
+   "cloth": "none",
+   "set": [],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Sit",
+     "text": "On a chair or on the floor. Breathe the way you always do."
+    },
+    {
+     "part": "quiet",
+     "title": "Forget right and wrong",
+     "text": "Put down what you should have done today, and what others should have done.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Forget the forms",
+     "text": "Your manners, your role, how you look while you sit here.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Forget the rest",
+     "text": "The body, the senses, what you know. Do not push. Only stop holding on.",
+     "minutes": 1,
+     "quote": "I sit and forget everything.",
+     "by": "Yan Hui, in the Zhuangzi, translated by James Legge"
+    },
+    {
+     "part": "close",
+     "title": "Come back",
+     "text": "Everything you put down is still there. Pick up what you need."
     }
    ]
   },
@@ -723,6 +1249,73 @@
    ]
   },
   {
+   "id": "forgive",
+   "for": "jainism",
+   "kind": "contemporary",
+   "title": "Asking and giving forgiveness",
+   "es": "Pedir y dar perdón",
+   "intention": "To make peace with every living being.",
+   "about": [
+    "On the last day of Paryushana, Shvetambara Jains confess the harm they have done, first to a teacher and then to family, friends and all living beings. They ask forgiveness and give it. The verse is one that they recite by heart.[3]"
+   ],
+   "here": "We show the verse and leave out the rest of the rite. The lamp and the pauses are ours.",
+   "safety": "Forgiving someone does not mean going back to them. Leave out anyone who has put you in danger.",
+   "cloth": "ivory",
+   "set": [
+    {
+     "type": "lamp",
+     "x": 0,
+     "z": -0.08
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Settle",
+     "text": "Sit down. You do not need anyone else for this part."
+    },
+    {
+     "part": "open",
+     "title": "Light the lamp",
+     "text": "",
+     "do": "light:lamp",
+     "optional": true
+    },
+    {
+     "part": "words",
+     "title": "The verse",
+     "text": "Aloud if you can.",
+     "quote": "I grant forgiveness to all living beings, May all living beings grant me forgiveness; My friendship is with all living beings, My enmity is totally non-existent.",
+     "by": "Recited at the end of Paryushana, as given by the Pluralism Project"
+    },
+    {
+     "part": "quiet",
+     "title": "Someone you have hurt",
+     "text": "On purpose or without knowing it. Animals and plants count too.",
+     "minutes": 1
+    },
+    {
+     "part": "quiet",
+     "title": "Someone who has hurt you",
+     "text": "Only if you are ready.",
+     "minutes": 1,
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Write to one of them",
+     "text": "For yourself. Nothing is sent.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "close",
+     "title": "Ask in person",
+     "text": "Is there someone you could ask today?"
+    }
+   ]
+  },
+  {
    "id": "yahrzeit",
    "for": "judaism",
    "kind": "contemporary",
@@ -856,6 +1449,115 @@
      "text": "Leave the altar as it is, or put out the light.",
      "do": "out",
      "optional": true
+    }
+   ]
+  },
+  {
+   "id": "morning",
+   "for": "shinto",
+   "kind": "contemporary",
+   "title": "Morning at a home shrine",
+   "es": "La mañana ante el altar doméstico",
+   "intention": "To give thanks at the start of the day.",
+   "about": [
+    "The Association of Shinto Shrines describes how families do this each morning. They wash their hands and mouth and offer fresh water, rice and salt. Then they bow twice, clap twice and bow once.[4]"
+   ],
+   "here": "Our bowl holds only water, and it is a drawing. If you have a kamidana at home, use that instead.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "bowl",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Wash your hands and mouth",
+     "text": "At a shrine there is a basin for this. At home the sink will do."
+    },
+    {
+     "part": "act",
+     "title": "Offer fresh water",
+     "text": "At home, rice and salt go with it. All three are changed every morning.",
+     "do": "fill"
+    },
+    {
+     "part": "act",
+     "title": "Bow twice",
+     "text": "Deeply, from the hips."
+    },
+    {
+     "part": "act",
+     "title": "Clap twice",
+     "text": "Then keep your hands together."
+    },
+    {
+     "part": "quiet",
+     "title": "Give thanks",
+     "text": "In your own words, without speaking.",
+     "minutes": 1
+    },
+    {
+     "part": "act",
+     "title": "Bow once more",
+     "text": ""
+    },
+    {
+     "part": "close",
+     "title": "Share what was offered",
+     "text": "Afterwards, the family eats and drinks it with thanks."
+    }
+   ]
+  },
+  {
+   "id": "simran",
+   "for": "sikhism",
+   "kind": "documented",
+   "title": "Remembering the Name",
+   "es": "Recordar el Nombre",
+   "intention": "To keep God in mind.",
+   "about": [
+    "The Sikh code of conduct asks Sikhs to wake before dawn, bathe, and repeat the name Waheguru while thinking of the One Immortal Being. Set scriptures follow, in the morning, after sunset and before sleep.[2]"
+   ],
+   "here": "We show only the first part. The scriptures are recited whole, and this page does not replace them.",
+   "safety": "",
+   "cloth": "none",
+   "set": [],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Before the day begins",
+     "text": "The code names the hours before dawn, after bathing. Come when you can."
+    },
+    {
+     "part": "open",
+     "title": "Turn to the One",
+     "text": "Bring your thoughts to one God, without a beginning or an end."
+    },
+    {
+     "part": "words",
+     "title": "Waheguru",
+     "text": "A name for God that expresses wonder. Say it aloud or in silence, again and again, in your own time."
+    },
+    {
+     "part": "quiet",
+     "title": "Go on",
+     "text": "When your mind leaves, come back to the Name.",
+     "minutes": 1
+    },
+    {
+     "part": "words",
+     "title": "The scriptures",
+     "text": "If you are Sikh, this is the place for the morning prayers.",
+     "optional": true
+    },
+    {
+     "part": "close",
+     "title": "Serve someone",
+     "text": "The same code asks for service to others. Who could use your help today?"
     }
    ]
   },
