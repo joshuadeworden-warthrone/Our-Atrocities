@@ -161,14 +161,17 @@
   var COLS = [['for', tr('Supports my claim', 'Apoya mi afirmación')], ['against', tr('Challenges my claim', 'Cuestiona mi afirmación')], ['context', tr('Background', 'Contexto')]];
   var SHORTCOL = { 'for': tr('Supports', 'Apoya'), against: tr('Challenges', 'Cuestiona'), context: tr('Background', 'Contexto') };
   var picked = '', query = '', lineQ = '', gone = null;
+  // The board this tab shows. Another tab may open a different one, so the last one opened anywhere is only where a new tab starts.
+  var openId = '';
   function boards() { return map(KEY.boards); }
+  function show(id) { openId = id; return R.write(KEY.active, id); }
   function current() {
-    var all = boards(), id = R.read(KEY.active, '');
+    var all = boards(), id = all[openId] ? openId : R.read(KEY.active, '');
     if (!all[id]) id = Object.keys(all).sort(function (a, b) { return (all[b].at || 0) - (all[a].at || 0); })[0];
-    if (!id) return { id: uid(), question: '', claim: '', cards: [], records: [] };
-    return all[id];
+    openId = id || openId || uid();
+    return all[openId] || { id: openId, question: '', claim: '', cards: [], records: [] };
   }
-  function store(b) { var all = boards(); b.at = Date.now(); all[b.id] = b; return keep(KEY.boards, all) && R.write(KEY.active, b.id); }
+  function store(b) { var all = boards(); b.at = Date.now(); all[b.id] = b; return keep(KEY.boards, all) && show(b.id); }
   function newBoard(question, records, work) { var b = { id: uid(), question: question || '', claim: '', cards: [], records: records || [], work: work || '' }; store(b); return b; }
   function sourceLine(card) {
     var e = byId[card.record]; if (!e) return '';
@@ -181,21 +184,24 @@
       '<label class="card-why">' + tr('Why it matters', 'Por qué importa') + '<textarea rows="2" data-why placeholder="' + tr('What does this prove, and what does it not prove?', '¿Qué demuestra y qué no?') + '">' + esc(c.why || '') + '</textarea></label>' +
       '<div class="card-tools"><label><span class="oa-sr">' + tr('Move to', 'Mover a') + '</span><select data-move>' + COLS.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === c.col ? ' selected' : '') + '>' + SHORTCOL[k[0]] + '</option>'; }).join('') + '</select></label><button type="button" class="room-link" data-up title="' + tr('Move this card up', 'Subir esta tarjeta') + '">' + tr('Up', 'Subir') + '</button><button type="button" class="room-link" data-drop-card>' + tr('Remove', 'Quitar') + '</button></div></article>';
   }
+  function boardNames(b) { var all = boards(); return Object.keys(all).map(function (id) { return '<option value="' + esc(id) + '"' + (id === b.id ? ' selected' : '') + '>' + esc((all[id].question || tr('Untitled board', 'Tablero sin título')).slice(0, 70)) + '</option>'; }).join(''); }
   function boardView(add) {
-    var b = current(), all = boards(), ids = Object.keys(all);
+    var b = current(), ids = Object.keys(boards()); boardView.id = b.id;
     if (add && byId[add]) { picked = add; query = ''; if (list(b.records).indexOf(add) < 0) { b.records = list(b.records).concat(add); store(b); } history.replaceState(null, '', location.href.split('#')[0] + '#board'); }
     head(tr('Evidence board', 'Tablero de evidencias'), tr('Pick sentences and quotes from the records, sort them, and turn them into an outline with citations.', 'Elija oraciones y citas de los registros, ordénelas y conviértalas en un esquema con citas.'));
-    root.innerHTML = '<div class="room-bar">' + (ids.length ? '<label>' + tr('Board', 'Tablero') + ' <select id="board-pick">' + ids.map(function (id) { return '<option value="' + esc(id) + '"' + (id === b.id ? ' selected' : '') + '>' + esc((all[id].question || tr('Untitled board', 'Tablero sin título')).slice(0, 70)) + '</option>'; }).join('') + '</select></label>' : '<span class="small">' + tr('Your board is saved in this browser as you work.', 'Su tablero se guarda en este navegador mientras trabaja.') + '</span>') +
+    root.innerHTML = '<div class="room-bar">' + (ids.length ? '<label>' + tr('Board', 'Tablero') + ' <select id="board-pick">' + boardNames(b) + '</select></label>' : '<span class="small">' + tr('Your board is saved in this browser as you work.', 'Su tablero se guarda en este navegador mientras trabaja.') + '</span>') +
       '<div class="desk-actions"><button type="button" class="btn" data-room="new-board">' + tr('New board', 'Nuevo tablero') + '</button>' + (ids.length ? '<button type="button" class="btn" data-room="drop-board">' + tr('Delete this board', 'Eliminar este tablero') + '</button>' : '') + '<a class="btn primary" href="workspace.html#print/outline">' + tr('Make my outline', 'Crear mi esquema') + '</a></div></div>' +
       '<section class="panel board-claim"><label>' + tr('My question', 'Mi pregunta') + '<input id="board-question" maxlength="' + LIMIT.line + '" value="' + esc(b.question) + '" placeholder="' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '"></label><label>' + tr('My claim', 'Mi afirmación') + '<textarea id="board-claim" rows="2" placeholder="' + tr('Your answer so far. You can change it as the evidence changes.', 'Su respuesta hasta ahora. Puede cambiarla con la evidencia.') + '">' + esc(b.claim) + '</textarea></label></section>' +
       '<div id="board-check"></div><div class="board-grid"><section class="panel board-find" aria-labelledby="find-h"><h2 id="find-h">' + tr('Find evidence', 'Buscar evidencia') + '</h2><div id="finder"></div></section><div class="board-cols" id="board-cols"></div></div>';
     finder(); columns();
     $('board-question').addEventListener('input', function () { var x = current(); x.question = this.value; store(x); checkBoard(); });
     $('board-claim').addEventListener('input', function () { var x = current(); x.claim = this.value; store(x); checkBoard(); });
-    if ($('board-pick')) $('board-pick').addEventListener('change', function () { R.write(KEY.active, this.value); picked = ''; boardView(); });
+    if ($('board-pick')) $('board-pick').addEventListener('change', function () { show(this.value); picked = ''; boardView(); });
   }
+  // The cards and where they stand, without the reasons written on them.
+  var layout = function (b) { return JSON.stringify(b.cards.map(function (c) { return [c.id, c.col, c.text]; })); };
   function columns() {
-    var b = current();
+    var b = current(); columns.is = layout(b);
     $('board-cols').innerHTML = COLS.map(function (k) {
       var cards = b.cards.filter(function (c) { return c.col === k[0]; });
       return '<section class="board-col is-' + k[0] + '" data-col="' + k[0] + '"><h2>' + k[1] + ' <small>' + cards.length + '</small></h2>' + (cards.map(cardHtml).join('') || '<p class="col-empty">' + (k[0] === 'against' ? tr('Strong arguments face the evidence against them. Look for at least one.', 'Un buen argumento enfrenta la evidencia en contra. Busque al menos una.') : tr('Nothing here yet.', 'Aún no hay nada.')) + '</p>') + '</section>';
@@ -261,8 +267,8 @@
     var a = decode(code);
     if (!a) { head(tr('Assignment', 'Tarea'), ''); root.innerHTML = '<p class="empty">' + tr('This assignment link is broken or incomplete. Ask for it again and open the whole link.', 'Este enlace está roto o incompleto. Pídalo de nuevo y abra el enlace completo.') + '</p>'; return; }
     var id = idOf(code), all = map(KEY.work), w = all[id] || { answers: {}, read: [], name: '' };
-    w.code = code; w.at = Date.now(); all[id] = w; keep(KEY.work, all);
-    var save = function (fn) { var m = map(KEY.work); fn(m[id] = m[id] || w); keep(KEY.work, m); count(); };
+    w.code = code; if (!all[id]) w.at = Date.now(); all[id] = w; keep(KEY.work, all);
+    var save = function (fn) { var m = map(KEY.work); fn(m[id] = m[id] || w); m[id].at = Date.now(); keep(KEY.work, m); count(); };
     head(a.t || tr('Assignment', 'Tarea'), [a.d && tr('Due: ', 'Entrega: ') + a.d, a.r.length + ' ' + (a.r.length === 1 ? tr('record', 'registro') : tr('records', 'registros')), a.q.length + ' ' + (a.q.length === 1 ? tr('question', 'pregunta') : tr('questions', 'preguntas'))].filter(Boolean).join(' · '));
     var step = 0, part = function (title, body) { return '<section class="panel work-part"><h2><span aria-hidden="true">' + (++step) + '</span>' + title + '</h2>' + body + '</section>'; };
     root.innerHTML = '<p class="room-notice">' + tr('The title, instructions and questions here were written by the person who made this link, not by Our Atrocities.', 'El título, las instrucciones y las preguntas son de quien creó este enlace, no de Our Atrocities.') + '</p>' +
@@ -281,7 +287,7 @@
       else if (t.id === 'work-name') save(function (x) { x.name = t.value; });
       else if (t.dataset.read) save(function (x) { x.read = list(x.read).filter(function (r) { return r !== t.dataset.read; }).concat(t.checked ? t.dataset.read : []); });
     };
-    openAssignment.now = { id: id, a: a };
+    openAssignment.now = { id: id, a: a, count: count };
   }
   function assignmentList() {
     var all = map(KEY.work), ids = Object.keys(all).sort(function (a, b) { return (all[b].at || 0) - (all[a].at || 0); });
@@ -549,10 +555,10 @@
     'new-board': function () { newBoard(); picked = ''; boardView(); $('board-question').focus(); },
     'drop-board': function (b) { confirmFirst(b, 'board', function () { drop(KEY.boards, current().id); picked = ''; boardView(); }); },
     'other-record': function () { picked = ''; finder(); $('find-q').focus(); },
-    'work-board': function () { var o = openAssignment.now, m = map(KEY.work), w = m[o.id]; if (w.board && boards()[w.board]) R.write(KEY.active, w.board); else { w.board = newBoard(o.a.q[0] || o.a.t, o.a.r, o.id).id; keep(KEY.work, m); } picked = ''; go('board'); },
+    'work-board': function () { var o = openAssignment.now, m = map(KEY.work), w = m[o.id]; if (w.board && boards()[w.board]) show(w.board); else { w.board = newBoard(o.a.q[0] || o.a.t, o.a.r, o.id).id; w.at = Date.now(); keep(KEY.work, m); } picked = ''; go('board'); },
     'copy-work': function (b) { var w = map(KEY.work)[b.dataset.id]; copied(C.copy(forDoc(workPaper(w, decode(w.code), R.read('oa-cite-style', 'mla'))))); },
     'drop-work': function (b) { confirmFirst(b, b.dataset.id, function () { drop(KEY.work, b.dataset.id); assignmentList(); }); },
-    'clear': function (b) { confirmFirst(b, 'clear', function () { [KEY.boards, KEY.work, KEY.active, K.key].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); picked = ''; assignmentList(); say(tr('Your school work was cleared from this browser.', 'Su trabajo escolar se borró de este navegador.')); }); },
+    'clear': function (b) { confirmFirst(b, 'clear', function () { [KEY.boards, KEY.work, KEY.active, K.key].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); picked = openId = ''; assignmentList(); say(tr('Your school work was cleared from this browser.', 'Su trabajo escolar se borró de este navegador.')); }); },
     'from-lesson': function (b) { var d = draft(); if (d.r.length || d.q.length || d.n || d.c) confirmLesson(b); else fromLesson(b.dataset.id); },
     'b-add-record': function (b) { change(function (d) { d.r.push(b.dataset.id); }); if ($('b-find')) $('b-find').focus(); },
     'b-drop-record': function (b) { change(function (d) { d.r = d.r.filter(function (x) { return x !== b.dataset.id; }); }); },
@@ -601,32 +607,60 @@
     Object.keys(w).forEach(function (id) { var a = decode(String(w[id].code || '')); if (!a) return; var n = a.q.filter(function (q, i) { return ((w[id].answers || {})[i] || '').trim(); }).length; if (a.q.length && n === a.q.length) return; out.push({ kind: tr('Assignment', 'Tarea'), title: a.t || tr('Assignment', 'Tarea'), line: (a.q.length ? n + ' ' + tr('of', 'de') + ' ' + a.q.length + ' ' + tr('answered', 'respondidas') : '') + (a.d ? (a.q.length ? '. ' : '') + tr('Due: ', 'Entrega: ') + a.d : ''), href: 'workspace.html#assignment=' + w[id].code, at: w[id].at || 0 }); });
     return out.sort(function (x, y) { return y.at - x.at; });
   }
-  function ask(question, records) { var all = boards(), id = Object.keys(all).find(function (x) { return all[x].question === question; }); if (id) R.write(KEY.active, id); else newBoard(question, records); picked = ''; go('board'); }
+  function ask(question, records) { var all = boards(), id = Object.keys(all).find(function (x) { return all[x].question === question; }); if (id) show(id); else newBoard(question, records); picked = ''; go('board'); }
   function refreshRooms() { if (!TEACH && shown && shown !== 'print') $('rooms').innerHTML = rooms(shown); }
+
+  /* ---------- The same page open in two tabs ---------- */
+  // Each tab shows what the other one saved, so neither writes old words over new ones. Nothing is written here.
+  function setTo(el, v) { if (el && el.value !== v) el.value = v; }
+  function syncBoard() {
+    var b = current(); if (b.id !== boardView.id) { picked = ''; boardView(); return; }
+    setTo($('board-question'), b.question); setTo($('board-claim'), b.claim); if ($('board-pick')) $('board-pick').innerHTML = boardNames(b);
+    if (columns.is !== layout(b)) { columns(); return; }
+    b.cards.forEach(function (c) { setTo(root.querySelector('[data-card="' + c.id + '"] [data-why]'), c.why || ''); }); checkBoard();
+  }
+  function syncWork() {
+    if (!$('work-name') && !root.querySelector('.work-part')) { if (!$('paste-url').value) assignmentList(); return; }
+    var x = map(KEY.work)[openAssignment.now.id]; if (!x) { go('assignments'); return; }
+    root.querySelectorAll('[data-answer]').forEach(function (t) { setTo(t, (x.answers || {})[t.dataset.answer] || ''); }); setTo($('work-name'), x.name || '');
+    root.querySelectorAll('[data-read]').forEach(function (t) { t.checked = list(x.read).indexOf(t.dataset.read) >= 0; }); openAssignment.now.count();
+  }
+  // With no key, everything may have changed: the storage was cleared, or the page came back from the browser's memory.
+  function sync(k) {
+    var is = function (x) { return !k || k === x; };
+    if (shown === 'board' && is(KEY.boards)) syncBoard();
+    else if (shown === 'assignments' && is(KEY.work)) syncWork();
+    else if (shown === 'cases' && is(K.key)) K.sync(location.hash.split('/')[1]);
+    else if (shown === 'build' && is(KEY.draft)) buildView();
+    else if (shown === 'build' && k === KEY.kept) keptBox();
+  }
 
   /* ---------- Backup, shared with "My research" ---------- */
   function backup() { return { boards: map(KEY.boards), work: map(KEY.work), cases: K.all(), kept: map(KEY.kept) }; }
+  // What to do with one thing from a backup: the newer of the two stays. n counts what happened, so the page can say so.
+  function take(mine, at, n) { var was = mine && +mine.at || 0; if (!mine || was < at) { n[mine ? 'updated' : 'added']++; return true; } if (was > at) n.kept++; return false; }
   function restore(d) {
-    if (!d || typeof d !== 'object') return true;
+    var n = { added: 0, updated: 0, kept: 0 }; if (!d || typeof d !== 'object') return n;
     var boardsIn = d.boards && typeof d.boards === 'object' ? d.boards : {}, workIn = d.work && typeof d.work === 'object' ? d.work : {}, b = map(KEY.boards), w = map(KEY.work);
     var ok = function (id) { return /^[a-z0-9]{4,30}$/.test(id); }, str = function (x, n) { return typeof x === 'string' ? x.slice(0, n) : ''; };
-    Object.keys(boardsIn).forEach(function (id) { var x = boardsIn[id]; if (!ok(id) || b[id] || !x || typeof x !== 'object') return;
+    Object.keys(boardsIn).forEach(function (id) { var x = boardsIn[id]; if (!ok(id) || !x || typeof x !== 'object' || !take(b[id], +x.at || 0, n)) return;
       b[id] = { id: id, question: str(x.question, LIMIT.line), claim: str(x.claim, 5000), at: +x.at || 0, work: str(x.work, 40), records: list(x.records).filter(function (r) { return byId[r]; }), cards: list(x.cards).filter(function (c) { return c && ok(c.id) && KIND[c.kind] && COLS.some(function (k) { return k[0] === c.col; }); }).map(function (c) { return { id: c.id, kind: c.kind, col: c.col, text: str(c.text, 3000), who: str(c.who, 300), why: str(c.why, 3000), record: str(c.record, 200), sources: list(c.sources).filter(function (s) { return typeof s === 'string'; }) }; }) }; });
-    Object.keys(workIn).forEach(function (id) { var x = workIn[id]; if (!ok(id) || w[id] || !x || !decode(str(x.code, 60001))) return; var a = {}; Object.keys(x.answers || {}).forEach(function (n) { if (/^\d+$/.test(n)) a[n] = str(x.answers[n], 20000); }); w[id] = { code: x.code, answers: a, read: list(x.read).filter(function (r) { return byId[r]; }), name: str(x.name, 80), at: +x.at || 0, board: ok(x.board) ? x.board : '' }; });
-    var kept = map(KEY.kept); Object.keys(d.kept && typeof d.kept === 'object' ? d.kept : {}).forEach(function (id) { var a = ok(id) && !kept[id] && d.kept[id] && clean(d.kept[id].a); if (a) kept[id] = { a: a, at: +d.kept[id].at || 0 }; });
-    return R.write(KEY.boards, b) && R.write(KEY.work, w) && R.write(KEY.kept, kept) && K.restore(d.cases);
+    Object.keys(workIn).forEach(function (id) { var x = workIn[id]; if (!ok(id) || !x || !decode(str(x.code, 60001)) || !take(w[id], +x.at || 0, n)) return; var a = {}; Object.keys(x.answers || {}).forEach(function (q) { if (/^\d+$/.test(q)) a[q] = str(x.answers[q], 20000); }); w[id] = { code: x.code, answers: a, read: list(x.read).filter(function (r) { return byId[r]; }), name: str(x.name, 80), at: +x.at || 0, board: ok(x.board) ? x.board : '' }; });
+    var kept = map(KEY.kept); Object.keys(d.kept && typeof d.kept === 'object' ? d.kept : {}).forEach(function (id) { var a = ok(id) && d.kept[id] && clean(d.kept[id].a); if (a && take(kept[id], +d.kept[id].at || 0, n)) kept[id] = { a: a, at: +d.kept[id].at || 0 }; });
+    return R.write(KEY.boards, b) && R.write(KEY.work, w) && R.write(KEY.kept, kept) && K.restore(d.cases, n) && n;
   }
 
   function start(c) {
     ctx = c; root = c.root; c.records.forEach(function (e) { byId[e.id] = e; });
     D.tours = c.tours || {}; D.learning = (c.learning || {}).events || {}; D.class = c.classroom || D.class;
     D.cases = (c.cases || {}).cases || {}; D.media = (c.media || {}).events || {}; D.slides = c.slides || {}; Object.keys(D.cases).forEach(function (id) { if (!byId[D.cases[id].record]) delete D.cases[id]; });
-    K = window.OACases.create({ tr: tr, esc: esc, $: $, root: root, list: list, map: map, keep: keep, write: R.write, say: say, go: go, head: head, src: src, lines: lines, nameRow: nameRow, confirm: confirmFirst, safeURL: R.safeURL, sourceURL: R.sourceURL, cases: function () { return D.cases; }, card: function (id) { var x = c.workspace && c.workspace.cards || {}; return x[id]; }, photo: function (id, i) { return list(D.media[id])[i]; }, record: function (id) { return byId[id]; },
+    K = window.OACases.create({ tr: tr, esc: esc, $: $, root: root, list: list, map: map, keep: keep, take: take, write: R.write, say: say, go: go, head: head, src: src, lines: lines, nameRow: nameRow, confirm: confirmFirst, safeURL: R.safeURL, sourceURL: R.sourceURL, cases: function () { return D.cases; }, card: function (id) { var x = c.workspace && c.workspace.cards || {}; return x[id]; }, photo: function (id, i) { return list(D.media[id])[i]; }, record: function (id) { return byId[id]; },
       board: function (question, claim, record, cards) { var b = newBoard(question, [record]); b.claim = claim; b.cards = cards.map(function (x) { return Object.assign({ id: uid(), col: 'for', record: record }, x); }); store(b); picked = record; go('board'); say(tr('Your evidence is on a new board. Sort each card into the right column.', 'Su evidencia está en un tablero nuevo. Ordene cada tarjeta en su columna.')); } });
     if (TEACH) T = window.OATeachers.create({ tr: tr, esc: esc, $: $, root: root, list: list, data: D, lang: R.lang(), go: go, head: head, safeURL: R.safeURL, records: ctx.records, record: function (id) { return byId[id]; }, recordLink: recordLink,
       lessonKeys: lessonKeys, coreOf: coreOf, gentle: gentle, mentions: mentions, mentionsOf: mentionsOf, minutes: minutes, grade: grade, chartData: chartData, families: function (fn) { return inFamilies(shownIn(Object.keys(D.class.standards)), fn); },
       papers: { guide: guidePaper, preview: previewPaper, quiz: quizPaper, home: homePaper, standards: lessonStandards, packet: packetPaper, said: saidPaper, source: SHEETS.source, organizer: SHEETS.organizer, letter: letterPaper, casefile: K.file, team: K.team } });
     K.listen(root); listen(); route();
+    window.addEventListener('storage', function (ev) { sync(ev.key); }); window.addEventListener('pageshow', function (ev) { if (ev.persisted) sync(); });
   }
-  window.OAClassroom = { start: start, shown: function () { return shown; }, backup: backup, restore: restore, sentences: sentences, passages: passages, encode: encode, recent: recent, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) R.write(KEY.active, id); picked = ''; go('board'); } };
+  window.OAClassroom = { start: start, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.active, K.key]; }, sentences: sentences, passages: passages, encode: encode, recent: recent, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
 })();

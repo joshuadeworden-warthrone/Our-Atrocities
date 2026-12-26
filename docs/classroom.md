@@ -32,4 +32,4 @@ Students and teachers have separate pages.
 - **Handouts** open as a white page at `#print/...` and print alone. Answer keys start on their own page.
 - **Cite this page** is `assets/js/cite.js`. A button needs `data-cite-title`, `data-cite-path` and `data-cite-date`. The date is the last entry in the record's change log, not the day it was last checked.
 
-Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs` and `node scripts/test_workspace.mjs`.
+Test: `python3 -m http.server 8765`, then `node scripts/test_classroom.mjs`, `node scripts/test_workspace.mjs` and `node scripts/test_workspace_saves.mjs`.
