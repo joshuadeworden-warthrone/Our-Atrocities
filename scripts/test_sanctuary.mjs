@@ -17,7 +17,7 @@ async function visit({state={},size=[1280,760],init,...more}={}){
  page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|blob:|data:)/.test(r.url())||r.method()!=='GET')away.push(r.url());});
  await page.addInitScript(s=>{if(!localStorage.getItem('oa-sanctuary'))localStorage.setItem('oa-sanctuary',s);},JSON.stringify({quality:'low',motion:'still',...state}));if(init)await page.addInitScript(init);
  await page.goto(base);await page.waitForSelector('#s-enter:enabled');
- return {page,errors,away,context,S:()=>page.evaluate(()=>JSON.parse(JSON.stringify(Sanctuary.state))),saved:async()=>{await page.waitForTimeout(280);return page.evaluate(()=>JSON.parse(localStorage.getItem('oa-sanctuary')));},
+ return {page,errors,away,context,S:()=>page.evaluate(()=>JSON.parse(JSON.stringify(Sanctuary.state))),saved:()=>page.evaluate(async()=>{await new Promise(r=>setTimeout(r,280));return JSON.parse(localStorage.getItem('oa-sanctuary'));}),
   enter:async()=>{await page.click('#s-enter');await page.waitForSelector('#s-stage.is-live:not(.is-changing)');},panel:async n=>{if(await page.getAttribute(`[data-panel=${n}]`,'aria-expanded')!=='true')await page.click(`[data-panel=${n}]`);}};
 }
 const PARTS={
