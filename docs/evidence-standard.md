@@ -361,3 +361,17 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - A new profile starts as `review`. It becomes `published` when every sentence has been checked against its source.
 - **Thematic collections** (`collections` in `data/belief.json`, pages such as `belief/paganism.html`) are for subjects that are not one tradition. They have their own parts, made of `chapters`, `pairs` (an old religion beside the modern one, who told us about it, and what really connects them), `entries` and `tests`. The same rules on sources apply. Being accused of witchcraft, practicing magic and claiming a hidden power are three different things and are never counted together. Harmful rites are told as history, never as instructions. A claim that can be tested gets its own record in the Claims Observatory, and the page links to it.
 - After adding a profile: `python3 scripts/build_photos.py`, `node scripts/build_og.js --belief`, then `python3 scripts/build_pages.py`. Test: `node scripts/test_belief.mjs`.
+
+## 19. The Sanctuary (Joshua, Dec 25 2026)
+
+`sanctuary.html` is written by `scripts/build_sanctuary.py` from `data/sanctuary.json`. The room is drawn by `assets/js/sanctuary/` with the copy of three.js that the Atlas already uses.
+
+- **Every thing on the altar has an entry in `learn`**: what people have done with it, with sources we opened, then `here`, which says what it is on this page. The build stops if a citation has no source or a `documented` entry has none. An object with no history to tell is called `ours`, and says so.
+- **Practices that belong to trained or initiated people are described, never imitated.** The bell is a plain hand bell for that reason.
+- **Places are imagined and say so.** A place that rebuilds a real building needs sources and its own label first.
+- **No promises.** Nothing predicts, heals or controls another person, and nothing takes the place of medical care.
+- **Private means private.** Everything a visitor makes stays in `localStorage` under `oa-sanctuary`. Saved data and imported files pass through `clean()` in `state.js`, and written words are only ever inserted as text. Theia never searches them. Before a visitor enters, the page shows our own altar, not theirs. Do not write that it is encrypted or synced.
+- **No scores, streaks, counts of candles or reminders to return.** Sound never starts by itself. Leaving is always one press.
+- **Everything works without 3D.** A new control must also work in the Altar list, with a keyboard, and in Spanish (`words.js`).
+- The stone, wood and bark are drawn by `scripts/make_sanctuary_textures.py`; shapes and sounds are made in code. If a place changes, take its picture (`assets/sanctuary/place-*.webp`) again, then run `node scripts/build_og.js --sanctuary`.
+- Test: `node scripts/test_sanctuary.mjs`.

@@ -1,0 +1,108 @@
+// The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places doors layout)
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {chromium} from 'playwright';
+import {clean,settle,freeSpot,TYPES,PLACES,TABLE,MOST,FIRST} from '../assets/js/sanctuary/state.js';
+const base=(process.env.OA_BASE||'http://127.0.0.1:8765/')+'sanctuary.html',want=process.argv.slice(2),TIME=45000;
+const text=readFileSync(new URL('../sanctuary.html',import.meta.url),'utf8');
+const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=user-gesture-required']});
+// Each part gets its own browser profile. Still and simple pictures, because a test machine has no graphics card.
+async function visit({state={},size=[1280,760],init,...more}={}){
+ const context=await browser.newContext({viewport:{width:size[0],height:size[1]},...more}),page=await context.newPage(),errors=[],away=[];page.setDefaultTimeout(TIME);
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
+ page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|blob:|data:)/.test(r.url())||r.method()!=='GET')away.push(r.url());});
+ await page.addInitScript(s=>{if(!localStorage.getItem('oa-sanctuary'))localStorage.setItem('oa-sanctuary',s);},JSON.stringify({quality:'low',motion:'still',...state}));if(init)await page.addInitScript(init);
+ await page.goto(base);await page.waitForSelector('#s-enter:enabled');
+ return {page,errors,away,context,S:()=>page.evaluate(()=>JSON.parse(JSON.stringify(Sanctuary.state))),saved:async()=>{await page.waitForTimeout(280);return page.evaluate(()=>JSON.parse(localStorage.getItem('oa-sanctuary')));},
+  enter:async()=>{await page.click('#s-enter');await page.waitForSelector('#s-stage.is-live:not(.is-changing)');},panel:async n=>{if(await page.getAttribute(`[data-panel=${n}]`,'aria-expanded')!=='true')await page.click(`[data-panel=${n}]`);}};
+}
+const PARTS={
+ async data(){
+  const first=clean(null);assert.equal(first.things.length,FIRST.things.length);
+  for(const a of first.things)for(const b of first.things)if(a!==b)assert(Math.hypot(a.x-b.x,a.z-b.z)>=TYPES[a.type].r+TYPES[b.type].r-.001,`${a.type} and ${b.type} do not touch on the first altar`);
+  const bad=clean({place:'../../x',light:9,volume:'loud',things:[{type:'__proto__'},{type:'constructor'},null,{type:'note',x:1e9,z:NaN,turn:Infinity,text:'a\u202eb\u0000c'.repeat(900)}],saved:[{name:{},things:'no'},7]});
+  assert.equal(bad.place,'chamber');assert.equal(bad.light,1);assert.equal(bad.volume,.5);assert.equal(bad.things.length,1);assert(bad.things[0].x<=TABLE.w/2&&bad.things[0].text.length===600&&!/[\u0000\u202e]/.test(bad.things[0].text));assert.equal(bad.saved.length,1);
+  assert.equal(clean({things:Array(500).fill({type:'stone'})}).things.length,MOST);
+  const list=[];for(let i=0;i<MOST;i++){const type=Object.keys(TYPES)[i%11],at=freeSpot(list,type);if(!at)break;list.push({id:'t'+i,type,...at});}
+  assert(list.length>=20,'about two dozen things fit');for(let i=0;i<400;i++){const o=list[i%list.length],was={x:o.x,z:o.z};o.x=Math.random()*3-1.5;o.z=Math.random()*2-1;if(!settle(list,o))Object.assign(o,was);assert(Math.abs(o.x)<=TABLE.w/2&&Math.abs(o.z)<=TABLE.d/2);for(const b of list)if(b!==o)assert(Math.hypot(o.x-b.x,o.z-b.z)>=TYPES[o.type].r+TYPES[b.type].r-.002,'nothing ends up inside something else');}
+ },
+ async altar(){
+  const {page,errors,away,S,saved,enter,panel,context}=await visit({state:{things:[]}});await enter();await panel('altar');
+  for(const [i,type] of Object.keys(TYPES).entries()){
+   await page.click(`.s-add button >> nth=${i}`);let o=(await S()).things.at(-1);assert.equal(o.type,type);assert.equal(await page.locator('.s-things>li').count(),i+1);
+   const act=page.locator('.s-things .is-on .s-act');
+   if(TYPES[type].does&&type!=='bell'){const before=await act.textContent();await act.click();assert.equal((await S()).things.at(-1).on,true);assert.notEqual(await act.textContent(),before);}
+   else if(type==='bell'){assert.equal(await page.evaluate(()=>Sanctuary.sound().running),'off','silent until asked');await act.click();assert.notEqual(await page.evaluate(()=>Sanctuary.sound().running),'off');}else assert.equal(await act.count(),0);
+   if(TYPES[type].colors){await page.locator('.s-things .is-on .s-choice input').nth(2).check();assert.equal((await S()).things.at(-1).color,'red');}
+   if(TYPES[type].text){await page.locator('.s-things .is-on').locator('input,textarea').fill('<img src=x onerror=alert(1)> Ana');assert.match((await S()).things.at(-1).text,/Ana$/);}
+   o=(await S()).things.at(-1);await page.click('.s-things .is-on [aria-label="Turn right"]');assert.equal((await S()).things.at(-1).turn,o.turn+15);assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Turn right','the button keeps its place');
+  }
+  const o=(await S()).things[0];await page.click('.s-thing-name >> nth=0');await page.click('.s-things .is-on [aria-label=Left]');assert((await S()).things[0].x<o.x,'moves left');
+  await page.click('.s-things .is-on button:has-text("Remove")');assert.equal((await S()).things.length,10);await page.click('.s-toast button');assert.equal((await S()).things[0].id,o.id,'Undo puts it back');
+  await page.click('button:has-text("every candle")');assert((await S()).things.filter(t=>TYPES[t.type].does==='light'&&t.type!=='incense').every(t=>!t.on),'puts out every candle');
+  await page.click('.s-cloths label:nth-child(5)');await page.click('.s-thing-name >> nth=0');await page.click('.s-things .is-on button:has-text("About this")');assert.equal(await page.textContent('#s-learn h2'),'Candles');assert(await page.locator('#s-learn ol a').count()>=1);await page.keyboard.press('Escape');
+  // What was set up is still there after the page is opened again.
+  const kept=await saved();await page.reload();await page.waitForSelector('#s-stage.is-live:not(.is-changing)');const again=await S();const plain=l=>l.map(({id,...o})=>o);assert.deepEqual(plain(again.things),plain(kept.things));assert.equal(again.cloth,'blue');
+  // By hand on the picture: a tap chooses, a second tap uses, a drag moves, arrows move, Delete removes.
+  await page.evaluate(()=>Sanctuary.room.view('above'));const at=id=>page.evaluate(id=>{const w=Sanctuary.room.where(id);return [w.x,w.y];},id),bowl=again.things.find(t=>t.type==='bowl');
+  let [x,y]=await at(bowl.id);await page.mouse.click(x,y);assert.equal(await page.textContent('.s-card h2'),'Offering bowl');await page.waitForTimeout(300);[x,y]=await at(bowl.id);await page.mouse.click(x,y);assert.equal((await S()).things.find(t=>t.id===bowl.id).on,false,'a second tap uses it');
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+60,y+30,{steps:4});await page.mouse.up();let now=(await S()).things.find(t=>t.id===bowl.id);assert(Math.hypot(now.x-bowl.x,now.z-bowl.z)>.03,'a drag moves it');
+  await page.focus('#s-canvas');await page.keyboard.press('Enter');assert.equal((await S()).things.find(t=>t.id===bowl.id).on,true);await page.keyboard.press('Delete');assert(!(await S()).things.some(t=>t.id===bowl.id));
+  assert(!await page.evaluate(()=>document.querySelector('img[src=x]')),'written words stay words');assert.deepEqual(errors,[]);assert.deepEqual(away,[],'nothing is sent anywhere');await context.close();
+ },
+ async places(){
+  const {page,errors,S,enter,panel,context}=await visit({state:{things:[{type:'taper',on:true}]}});await enter();await panel('place');const use=()=>page.evaluate(()=>({...Sanctuary.room.gl.info.memory}));let first;
+  for(const round of [0,1]){for(const p of PLACES){await page.check(`.s-places input[value=${p}]`,{force:true});await page.waitForFunction(p=>Sanctuary.room.at.name===p&&!document.querySelector('.is-changing'),p);assert.equal((await S()).place,p);assert.equal(await page.locator('[name=weather]').count(),['ruin','woodland','sky'].includes(p)?3:0);
+    if(!round&&p==='woodland')for(const w of ['rain','mist','clear']){await page.check(`[name=weather][value=${w}]`,{force:true});assert.equal(await page.evaluate(()=>!!Sanctuary.room.weather),w!=='clear');}}
+   if(!round)first=await use();}
+  const last=await use();assert(last.textures<=first.textures+1&&last.geometries<=first.geometries+2,`the last place is cleaned up: ${JSON.stringify([first,last])}`);
+  // A picture that does not arrive leaves the visitor where they were.
+  await page.route('**/bark*',r=>r.abort());await page.click('.s-places input[value=woodland]',{force:true});await page.waitForSelector('.s-toast:has-text("did not load")');assert.equal((await S()).place,'plain');
+  await panel('light');for(const s of ['fire','wind','rain','night','none']){await page.check(`[name=sound][value=${s}]`,{force:true});assert.equal(await page.evaluate(()=>Sanctuary.sound().kind),s);}
+  await page.locator('.s-range input').first().fill('100');assert.equal((await S()).light,1);for(const v of ['Close up','From above','From the left','In front'])await page.click(`.s-add button:has-text("${v}")`);
+  await page.click('.s-mute');assert.equal((await S()).mute,true);assert.deepEqual(errors.filter(e=>!/ERR_FAILED/.test(e)),[]);await context.close();
+ },
+ async doors(){
+  const jobs=[];
+  jobs.push((async()=>{ // Keep, open, export, import, erase
+   const {page,errors,S,saved,panel,context}=await visit({state:{flat:true,things:[{type:'name',text:'Rosa'}]}});assert(!(await page.innerText('body')).includes('Rosa'));await page.click('#s-enter-flat');await panel('keep');
+   await page.fill('[name=name]','<b>Mine</b>');await page.click('.s-save .s-act');assert.equal(await page.textContent('.s-saved b'),'<b>Mine</b>');
+   const [d]=await Promise.all([page.waitForEvent('download'),page.click('button:has-text("Save a copy")')]);const dir=mkdtempSync(join(tmpdir(),'oa-')),file=join(dir,'mine.json');await d.saveAs(file);assert.equal(JSON.parse(readFileSync(file)).things[0].text,'Rosa');
+   await panel('altar');await page.click('button:has-text("Clear the altar")');assert.equal((await S()).things.length,0);await panel('keep');await page.click('.s-saved button:has-text("Open")');assert.equal((await S()).things[0].text,'Rosa');
+   await page.click('.s-saved button:has-text("Delete")');assert.equal((await S()).saved.length,0);
+   writeFileSync(join(dir,'bad.json'),'{"v":1');await page.setInputFiles('.s-file input',join(dir,'bad.json'));await page.click('.s-ask .s-act');await page.waitForSelector('.s-toast:has-text("not a Sanctuary file")');assert.equal((await S()).things[0].text,'Rosa');
+   await page.setInputFiles('.s-file input',file);await page.click('.s-ask .s-act');assert.equal((await S()).saved.length,1,'the file brings everything back');
+   await page.click('button:has-text("Erase everything")');await page.click('.s-ask button:has-text("Keep it")');assert.equal((await S()).saved.length,1);await page.click('button:has-text("Erase everything")');await page.click('.s-ask .s-act');await page.waitForTimeout(400);assert(!/Rosa/.test(await page.evaluate(()=>localStorage.getItem('oa-sanctuary')||'')),'erased for good');
+   assert.deepEqual(errors.filter(e=>!/WebGL/.test(e)),[]);await context.close();})());
+  jobs.push((async()=>{ // No 3D on this device
+   const {page,S,context}=await visit({state:{},init:()=>{HTMLCanvasElement.prototype.getContext=new Proxy(HTMLCanvasElement.prototype.getContext,{apply:(f,t,a)=>/webgl/.test(a[0])?null:Reflect.apply(f,t,a)});}});
+   await page.click('#s-enter');await page.waitForSelector('.s-warn:has-text("could not open")');await page.click('.s-thing-name >> nth=0');await page.click('.s-things .is-on .s-act');assert.equal((await S()).things[0].on,false);await context.close();})());
+  jobs.push((async()=>{ // The back button, Escape, hidden controls, focus and Spanish
+   const {page,errors,enter,panel,context}=await visit({state:{},init:()=>localStorage.setItem('oa-research-language','"es"')});assert.equal(await page.textContent('h1'),'El Santuario');await enter();assert.equal(await page.textContent('.s-leave'),'Salir');
+   assert(await page.evaluate(()=>[...document.querySelectorAll('[data-out]')].every(e=>e.inert)),'the page behind cannot be reached');await panel('place');assert.match(await page.textContent('.s-panel'),/Bajo las estrellas/);await page.keyboard.press('Escape');assert(await page.isHidden('.s-panel'));
+   await page.click('.s-hide');assert(await page.isHidden('.s-bar'));assert(await page.isVisible('.s-leave'),'the way out always shows');await page.keyboard.press('Escape');assert(await page.isVisible('.s-bar'));await page.goBack();await page.waitForSelector('#s-app',{state:'hidden'});assert.equal(await page.evaluate(()=>document.activeElement.id),'s-enter');assert.deepEqual(errors,[]);await context.close();})());
+  jobs.push((async()=>{ // Someone else at the same computer does not see a name before they enter
+   const {page,context}=await visit({state:{motion:'moving',things:[{type:'name',text:'Rosa'}]}});await page.waitForSelector('#s-stage.is-live');assert(await page.evaluate(()=>[...Sanctuary.room.items.values()].every(g=>g.userData.o.type!=='name')));await context.close();})());
+  await Promise.all(jobs);
+ },
+ async layout(){
+  await Promise.all([[1440,900],[1024,768],[820,1180],[390,844],[320,600],[844,390]].map(async size=>{
+   const {page,errors,panel,context}=await visit({size,state:{flat:true}}),at=size.join('x');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`no sideways scrolling at ${at}`);
+   assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('main h1,main h2,main h3,main p')].filter(e=>e.offsetWidth>1&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.textContent.slice(0,40))),[],`no text is cut at ${at}`);
+   await page.click('#s-enter-flat');
+   for(const mode of ['is-flat','']){await page.evaluate(m=>{document.querySelector('#s-app').classList.toggle('is-flat',!!m);},mode);
+    for(const n of ['place','altar','keep','light']){await panel(n);const bad=await page.evaluate(()=>{const q=s=>document.querySelector('#s-app '+s),r=e=>e.getBoundingClientRect(),out=[],p=q('.s-panel'),hit=(a,b)=>{a=r(a);b=r(b);return a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;};
+      if(p.scrollWidth>p.clientWidth+1)out.push('panel scrolls sideways');for(const s of ['.s-leave','.s-bar']){const b=r(q(s));if(b.left<0||b.right>innerWidth||b.top<0||b.bottom>innerHeight)out.push(s+' is off the screen');}if(hit(q('.s-leave'),p)||hit(q('.s-top>div'),p))out.push('the panel covers the top buttons');
+      p.scrollTop=1e6;const last=[...p.querySelectorAll('button,input,p')].filter(e=>e.offsetHeight).at(-1),bar=q('.s-bar');if(last&&hit(last,bar))out.push('the bar covers the end of the panel');for(const e of p.querySelectorAll('button')){const b=r(e);if(b.height<43.5||b.width<30)out.push('small button: '+e.textContent);}return out;});assert.deepEqual(bad,[],`${n} at ${at} ${mode}`);}}
+   assert.deepEqual(errors,[]);await context.close();}));
+ }
+};
+try{
+ // The page itself: no unknown words, every statement has a source, and the whole history can be read without 3D or scripts.
+ const data=JSON.parse(readFileSync(new URL('../data/sanctuary.json',import.meta.url)));for(const l of data.learn)assert(text.includes(`id="about-${l.id}"`),l.id);assert.deepEqual(Object.keys(data.things),Object.keys(TYPES));assert.deepEqual(Object.keys(data.places),PLACES);
+ for(const n of want.length?want:Object.keys(PARTS)){const t=Date.now();await PARTS[n]();console.log(`${n} passed (${((Date.now()-t)/1000).toFixed(0)} s)`);}
+}finally{await browser.close();}
