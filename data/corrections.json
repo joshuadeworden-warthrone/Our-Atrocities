@@ -2,6 +2,21 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-26-sand-creek-massacre",
+      "date": "2026-12-26",
+      "record": "sand-creek-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 150 people killed, in a village of 500.",
+      "after": "It gives a range: 150 to 230 people killed, in a village of 500 to 750.",
+      "why": "The National Park Service now says 230 people died in a camp of about 750. Older sources say at least 150. The record now shows both, and why the counts differ.",
+      "sources": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-25-bahais-education",
       "date": "2026-12-25",
       "page": "belief/islam.html#bahais-persecuted-in-iran",
