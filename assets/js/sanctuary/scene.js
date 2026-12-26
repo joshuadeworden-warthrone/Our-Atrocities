@@ -44,7 +44,7 @@ export class Room {
   async setPlace(name, weather = 'clear') {  // Resolves true when shown, false when another choice overtook it. Rejects when a picture did not load.
     const turn = ++this.places, g = new T.Group(), old = this.place, had = new Set(this.textures.keys()), used = new Set();
     const tex = (n, more) => { used.add(n); used.add(n + '-n'); return this.tex(n, more); };
-    const p = await (name === 'hall' ? hall : PLACE[name])(g, tex, this.level !== 'low');
+    const p = await (name === 'hall' ? hall : PLACE[name] || (await import('./rooms.js')).ROOMS[name])(g, tex, this.level !== 'low');
     if (turn !== this.places) { drop(g); return false; }
     this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }

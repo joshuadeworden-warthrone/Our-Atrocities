@@ -1,14 +1,14 @@
-// The five places. Each builds a room around the same altar top, so what stands on the altar never moves when the place changes.
+// The first five places; rooms.js holds the others. Each builds a room around the same altar top, so what stands on the altar never moves when the place changes.
 // All are imagined. None copies a real building or site, and the page says so.
 import * as T from 'three';
 import { motes, beam } from './effects.js';
 export const TOP = .92;  // Height of the altar top
 
-const V = (x, y, z) => new T.Vector3(x, y, z), box = (a, b) => new T.Box3(V(...a), V(...b));
-const add = (g, geo, m, x = 0, y = 0, z = 0, cast = true) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; g.add(o); return o; };
+export const V = (x, y, z) => new T.Vector3(x, y, z), box = (a, b) => new T.Box3(V(...a), V(...b));
+export const add = (g, geo, m, x = 0, y = 0, z = 0, cast = true) => { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; g.add(o); return o; };
 
 // Stretch a texture by real size, so a stone is as large on a wall as it is on a step. per = meters for one repeat.
-function map(geo, per) {
+export function map(geo, per) {
   geo = geo.index ? geo.toNonIndexed() : geo; geo.computeVertexNormals();
   const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) {
@@ -17,19 +17,19 @@ function map(geo, per) {
   }
   geo.setAttribute('uv', new T.BufferAttribute(uv, 2)); return geo;
 }
-const block = (w, h, d, per, soft = .012) => {  // A block with worn edges
+export const block = (w, h, d, per, soft = .012) => {  // A block with worn edges
   const s = new T.Shape(), a = w / 2 - soft, b = h / 2 - soft; s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b);
   return map(new T.ExtrudeGeometry(s, { depth: d - soft * 2, bevelSize: soft, bevelThickness: soft, bevelSegments: 2 }).translate(0, 0, -d / 2 + soft), per);
 };
-function chip(geo, by, scale) {  // Uneven, weathered surface
+export function chip(geo, by, scale) {  // Uneven, weathered surface
   const p = geo.attributes.position, v = V(0, 0, 0);
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = by * (Math.sin(v.x * scale + v.y * 3) * Math.cos(v.z * scale * 1.2 + 1) + .5 * Math.sin(v.y * scale * 2.1 + v.x * 5)); p.setXYZ(i, v.x + k, v.y + k * .6, v.z + k * .8); }
   geo.computeVertexNormals(); return geo;
 }
-function altarBlock(g, m, per, top = m) {
+export function altarBlock(g, m, per, top = m) {
   add(g, block(2.06, .1, .94, per, .016), top, 0, TOP - .05, 0); add(g, block(1.78, .66, .72, per), m, 0, TOP - .43, -.02); add(g, block(2.0, .16, .9, per, .018), m, 0, .08, 0);
 }
-const sky = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, c: { value: new T.Color(glow) }, m: { value: at.clone().normalize() } },
+export const sky = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, c: { value: new T.Color(glow) }, m: { value: at.clone().normalize() } },
   vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `varying vec3 d;uniform vec3 a,b,c,m;void main(){vec3 n=normalize(d);float h=smoothstep(-.02,.42,n.y);float k=max(dot(n,m),0.);vec3 o=mix(b,a,h)+c*(pow(k,6.)*.35+pow(k,60.)*.6);gl_FragColor=vec4(o,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` }));
 
@@ -47,7 +47,7 @@ function stars(n) {
 }
 
 // Four lines of hills, one behind another, each closer to the color of the air
-function hills(g, near, air, y0, tall) {
+export function hills(g, near, air, y0, tall) {
   for (let k = 0; k < 4; k++) {
     const R = 17 + k * 8, n = 160, geo = new T.PlaneGeometry(1, 1, n, 1), pos = geo.attributes.position;
     for (let i = 0; i <= n; i++) { const a = Math.PI * 1.1 * (i / n) - Math.PI * .05, y = y0 + (k * .55 + (Math.sin(a * 5 + k * 2) + Math.sin(a * 11 + k) * .5 + Math.sin(a * 27 + k * 5) * .16 + Math.sin(a * 61) * .05) * (.34 + k * .24)) * tall; pos.setXYZ(i, -Math.cos(a) * R, y, -Math.sin(a) * R); pos.setXYZ(i + n + 1, -Math.cos(a) * R, -9, -Math.sin(a) * R); }

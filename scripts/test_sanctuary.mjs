@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
-import {store,clean,ritual,settle,freeSpot,TYPES,PLACES,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
+import {store,clean,ritual,settle,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {CARDS,shuffle,below,whole} from '../assets/js/sanctuary/deck.js';
 const base=(process.env.OA_BASE||'http://127.0.0.1:8765/')+'sanctuary.html',want=process.argv.slice(2),TIME=45000;
@@ -60,12 +60,14 @@ const PARTS={
  },
  async places(){
   const {page,errors,S,enter,panel,context}=await visit({state:{things:[{type:'taper',on:true}]}});await enter();await panel('place');const use=()=>page.evaluate(()=>({...Sanctuary.room.gl.info.memory}));let first;
-  for(const round of [0,1]){for(const p of PLACES){await page.check(`.s-places input[value=${p}]`,{force:true});await page.waitForFunction(p=>Sanctuary.room.at.name===p&&!document.querySelector('.is-changing'),p);assert.equal((await S()).place,p);assert.equal(await page.locator('[name=weather]').count(),['ruin','woodland','sky'].includes(p)?3:0);
+  for(const round of [0,1]){for(const p of PLACES){await page.check(`.s-places input[value=${p}]`,{force:true});await page.waitForFunction(p=>Sanctuary.room.at.name===p&&!document.querySelector('.is-changing'),p);assert.equal((await S()).place,p);assert.equal(await page.locator('[name=weather]').count(),OPEN.includes(p)?3:0);assert.equal(await page.locator('button:has-text("About this place")').count(),p==='newgrange'?1:0);
     if(!round&&p==='woodland')for(const w of ['rain','mist','clear']){await page.check(`[name=weather][value=${w}]`,{force:true});assert.equal(await page.evaluate(()=>!!Sanctuary.room.weather),w!=='clear');}}
    if(!round)first=await use();}
   const last=await use();assert(last.textures<=first.textures+1&&last.geometries<=first.geometries+2,`the last place is cleaned up: ${JSON.stringify([first,last])}`);
   // A picture that does not arrive leaves the visitor where they were.
-  await page.route('**/bark*',r=>r.abort());await page.click('.s-places input[value=woodland]',{force:true});await page.waitForSelector('.s-toast:has-text("did not load")');assert.equal((await S()).place,'plain');
+  await page.route('**/bark*',r=>r.abort());await page.click('.s-places input[value=woodland]',{force:true});await page.waitForSelector('.s-toast:has-text("did not load")');assert.equal((await S()).place,PLACES.at(-1));
+  // A reconstruction says that it is one, what is measured and what is a guess.
+  await page.unroute('**/bark*');await page.click('button:has-text("About this place")');assert.equal(await page.textContent('#s-learn .s-kind'),'Reconstruction');assert.match(await page.textContent('#s-learn'),/Our guess/);assert(await page.locator('#s-learn ol a').count()>=3);await page.keyboard.press('Escape');
   await panel('light');for(const s of ['fire','wind','rain','night','none']){await page.check(`[name=sound][value=${s}]`,{force:true});assert.equal(await page.evaluate(()=>Sanctuary.sound().kind),s);}
   await page.locator('.s-range input').first().fill('100');assert.equal((await S()).light,1);for(const v of ['Close up','From above','From the left','In front'])await page.click(`.s-add button:has-text("${v}")`);
   await page.click('.s-mute');assert.equal((await S()).mute,true);assert.deepEqual(errors.filter(e=>!/ERR_FAILED/.test(e)),[]);await context.close();
