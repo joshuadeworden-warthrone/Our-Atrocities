@@ -104,11 +104,13 @@
       },
       {
        "name": "Jainism",
-       "es": "Jainismo"
+       "es": "Jainismo",
+       "profile": "jainism"
       },
       {
        "name": "Sikhism",
-       "es": "Sijismo"
+       "es": "Sijismo",
+       "profile": "sikhism"
       }
      ]
     }
@@ -5402,6 +5404,1087 @@
      "effect": "positive",
      "scope": "Cambodia, from 1992",
      "what": "A monk led peace walks after a war that had killed most of the country's monks. [s11]",
+     "drivers": [
+      "religious"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sikhism",
+   "name": "Sikhism",
+   "es": "Sijismo",
+   "status": "review",
+   "checked": "2026-12-26",
+   "lede": "A faith founded in Punjab by Guru Nanak around 1500, with one God, one scripture and a free kitchen open to everyone. Its followers have been killed for their faith many times, and some have killed in its name.",
+   "why": "Sikhism is held to the same nine parts as every other tradition. Part five covers harm done in its name or by its institutions. What was done to Sikhs is told in part four.",
+   "find": "Sikh Sikhs Guru Nanak Gobind Singh Granth Sahib gurdwara gurdwaras Golden Temple Amritsar Khalsa Punjab langar turban kirpan Khalistan Akal Takht Sijismo sijes",
+   "photo": {
+    "src": "assets/photos/akal-takht-and-harmandir-sahib-amritsar-punjab-i-aaa008.webp",
+    "alt": "The Golden Temple and white buildings beside it, reflected in dark blue water",
+    "caption": "The Golden Temple and the Akal Takht in Amritsar, India.",
+    "credit": "Jasleen Kaur via Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Akal_Takht_and_Harmandir_Sahib,_Amritsar,_Punjab,_India.jpg",
+    "focus": "70% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Guru Nanak was born into a Hindu family in 1469. [s2] When he was about 30 he had an experience that he understood as a meeting with God. In the early 1500s he gathered disciples in Punjab, who came to be called Sikhs. [s1]",
+      "He taught that there is one God, who dwells in the human heart, and that people are equal across caste and religion. [s1] He is remembered for saying that there was “neither Muslim nor Hindu.” [s2]",
+      "Nine more gurus followed. In 1699 the tenth, Guru Gobind Singh, created the Khalsa, a community of initiated Sikhs. [s2] Men took the name Singh and women the name Kaur. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/17th-century-guru-granth-sahib-sikh-scripture-ma-de2684.webp",
+      "alt": "A manuscript page with a painted flower border above lines of black Gurmukhi script",
+      "caption": "A page of the Sikh scripture, copied in the 1600s.",
+      "credit": "Unknown scribe via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:17th_century_Guru_Granth_Sahib_Sikh_scripture_manuscript_page.jpg",
+      "focus": "50% 20%"
+     },
+     "blocks": [
+      "The scripture is called the Guru Granth Sahib. Guru Arjan, the fifth guru, gathered the hymns of the gurus before him, added his own, and included poems by Kabir and other holy men from outside the community. [s2]",
+      "In 1708 Guru Gobind Singh declared that the book itself would be the guru from then on. [s2] That is why Sikhs treat it as a living teacher and not only as a text.",
+      "Because the book is honored in this way, damage to it is felt as an attack. Part five shows what a claim of insult to it can lead to."
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Sikhs believe in one God. Three duties sum up the life they aim for: honest work, remembering God's name, and sharing with others. They also believe in karma and rebirth. [s2]",
+      "Members of the Khalsa wear five signs of faith: uncut hair, a comb, a steel bracelet, cotton undergarments and a small sword called the kirpan. The main symbol of the faith, the khanda, shows a double-edged sword, a circle and two curved swords. [s2]",
+      "The most sacred city is Amritsar, home of the Golden Temple and of the Akal Takht, the seat of Sikh authority. [s2] Every gurdwara, or house of worship, has a kitchen that feeds anyone who comes. [s18]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "The Mughal emperor Jahangir had Guru Arjan put to death in 1606. [s2] Guru Tegh Bahadur, the ninth guru, was beheaded in Delhi in 1675. Sikhs remember that he died defending the religious freedom of Hindus. Mughal records describe a political rival. [s5] Sikhs later ruled much of Punjab, until the British annexed it in 1849. [s1]",
+      "In June 1984 the Indian army stormed the Golden Temple, where the armed separatist Jarnail Singh Bhindranwale and his followers had barricaded themselves. Official figures put the dead at about 400. Sikh groups say thousands. [s6]",
+      "That October two Sikh bodyguards murdered Prime Minister Indira Gandhi in revenge. Mobs, often urged on by leaders of her Congress Party, then killed at least 2,733 Sikhs in Delhi in three days. Police stood by or helped. [s7] In 2018 the former member of parliament Sajjan Kumar was sentenced to life for his part. He died in 2026 while serving his sentence. [s8]",
+      "In 2012 a white supremacist shot ten people at a Sikh temple in Oak Creek, Wisconsin. Six died that day, and a seventh died of his wounds in 2020. [s21]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "August and September 1947",
+       "title": "Muslims driven from East Punjab",
+       "text": [
+        "As British India was divided, armed Sikh bands called jathas attacked Muslim villages and trains around Amritsar. The militias grew to nearly 20,000 men by the end of July. Sikh rulers and Hindu businessmen helped to pay for them. [s9]",
+        "In the Sikh-ruled state of Patiala, one Punjabi historian puts the number of Muslims killed at about 14,000. [s10] We give that figure with caution, because we have not been able to check how it was reached. Sikhs and Hindus were being killed and driven out in West Punjab at the same time."
+       ],
+       "role": "both",
+       "why": "Victims were picked by religion. The bands also acted from fear, revenge and the wish to control land.",
+       "against": "In Malerkotla, a town ruled by a Muslim family, no one died. Muslims, Hindus and Sikhs there shared devotion to the same Muslim saint. [s23]",
+       "records": [
+        "partition-of-india-violence"
+       ],
+       "year": 1947
+      },
+      {
+       "when": "1983 to 1991",
+       "title": "Militants in Punjab",
+       "text": [
+        "Groups fighting for a separate Sikh state killed Hindus and Sikhs. In November 1986 one group claimed the killing of 22 bus passengers near Hoshiarpur. On June 15, 1991, gunmen killed at least 75 people on two trains near Ludhiana. [s11]",
+        "They also killed Sikhs who disagreed with them, among them the political leader Harchand Singh Longowal in 1985 and the head priest of the Golden Temple in 1988. [s11] Indian security forces answered with torture, secret detention and staged killings. [s12]"
+       ],
+       "role": "both",
+       "why": "The aim was a political one, a state of their own. Militants also tried to force their version of the faith on other Sikhs. [s11]",
+       "year": 1983
+      },
+      {
+       "when": "June 23, 1985",
+       "title": "The Air India bombing",
+       "text": [
+        "A bomb destroyed Air India Flight 182 on its way from Canada and killed all 329 people aboard. The same day a second bomb killed two baggage handlers at an airport in Japan. The suspected leader was a Sikh separatist based in British Columbia. [s13]",
+        "Only one man was ever convicted, for building the bombs. Two others were tried and acquitted in 2005. A public inquiry found that “a cascading series of errors” by Canadian authorities had contributed to the failure to stop it. [s13]"
+       ],
+       "role": "both",
+       "why": "Separatists had called for revenge on the Indian government after the army stormed the Golden Temple. [s13]",
+       "against": "Tara Singh Hayer, a Sikh newspaper editor and former separatist, wrote against the suspects. He was shot and paralyzed in 1988, and later murdered. [s13]",
+       "year": 1985
+      },
+      {
+       "when": "Continuing",
+       "title": "Caste in the gurdwara",
+       "text": [
+        "The gurus rejected caste, but many villages in Punjab have separate gurdwaras and cremation grounds for Dalits. In some, Dalits may enter but are kept from taking part in ceremonies or touching the kitchen's dishes. [s14]",
+        "In 2018, after a Dalit family was reportedly refused dishes for a funeral, the head of the main gurdwara committee began a campaign for one gurdwara in each village. Several villages joined theirs. [s14]"
+       ],
+       "role": "institution",
+       "why": "This goes against the faith's own teaching. Local power and land kept it alive inside religious buildings.",
+       "year": 1990
+      },
+      {
+       "when": "October 15, 2021",
+       "title": "Killed over an accusation of insult",
+       "text": [
+        "Lakhbir Singh, a 35-year-old Dalit laborer, was killed and his body tied to a barricade at a farmers' protest near Delhi. He had been accused of insulting a holy book. A man from the Nihangs, an armed Sikh order, surrendered and claimed responsibility. [s16]",
+        "A Nihang leader defended the killing. [s17] The victim's family said that he had been lured there. [s16] We have not found the outcome of the trial."
+       ],
+       "role": "motive",
+       "why": "The stated reason was sacrilege. No accusation can justify a killing.",
+       "year": 2021
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "figure": {
+      "src": "assets/photos/diners-at-sikh-gurdwara-langar-manikaran-hp-indi-7809a6.webp",
+      "alt": "People sit in rows on the floor with steel plates while a man serves food from a bucket",
+      "caption": "A shared meal at the gurdwara in Manikaran, India, in 2004.",
+      "credit": "John Hill via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Diners_at_Sikh_Gurdwara_langar,_Manikaran,_HP,_India.jpg",
+      "focus": "50% 55%"
+     },
+     "blocks": [
+      "Food for everyone. The kitchen of the Golden Temple feeds between 50,000 and 100,000 people a day, whatever their religion, and most of the work is done by volunteers. [s18]",
+      "Equality as a teaching. Guru Nanak preached equality across caste and religion, [s1] and the scripture includes poets from outside the Sikh community. [s2] Part five shows how far practice can fall short.",
+      "Answering hatred. After the Oak Creek shooting, Pardeep Singh Kaleka, whose father was killed, began to work with a former white supremacist to teach young people. Sikhs also pressed the FBI to count hate crimes against them, and it began to in 2015. [s21]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Why do Sikhs carry a sword?",
+       "The kirpan is one of the five signs that members of the Khalsa wear. [s2] The first four gurus kept peace with the Mughals. Under the fifth and after, the community armed itself. [s1] Many Sikhs explain the kirpan as a duty to defend the weak. Part five shows that others have used the same tradition to justify attack."
+      ],
+      [
+       "What is Khalistan?",
+       "It is the name of a separate Sikh state that some want in Punjab. An armed revolt for it raged in the 1980s and 1990s. Others have argued for it peacefully. In 2023 Canada's prime minister said that India may have been involved in the killing of a separatist, Hardeep Singh Nijjar, in British Columbia. India called him a terrorist, a claim that Canada has not endorsed. [s22] Supporting a state is not the same as supporting violence."
+      ],
+      [
+       "Are women equal?",
+       "In teaching, yes. In practice, not fully. Only men sing hymns in the inner shrine of the Golden Temple. In 2019 Punjab's assembly voted unanimously to ask that women be allowed to, and said that the custom “violates the essence of Gurbani,” the words of the scripture. [s19]"
+      ],
+      [
+       "Did Sikh forces destroy the mosques of Sirhind?",
+       "This is disputed. In 1710 the Sikh leader Banda Singh Bahadur took the city whose governor had put two young sons of Guru Gobind Singh to death. Later writers say that he destroyed its mosques. The Sikh writer Inderjeet Singh answers that old Muslim buildings still stand there. [s20] We have not yet found a neutral study of how many people were killed."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "There are about 25 million Sikhs, by an estimate from 2012, and more than nine in ten live in India. [s3] Newer world totals do not count Sikhs separately. [s4]",
+      "Under a law from 1925, elected Sikhs manage the historic gurdwaras of Punjab. [s1] That makes a religious body also a political one.",
+      "Like other Indians, nearly all Sikhs there say that they belong to a caste. [s15] Few senior figures have been punished for the killings of 1984. About 30 people had been convicted by 2014, and no police officer. [s7]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The Human Rights Watch reports, and the Canadian trials and inquiry into the Air India bombing.",
+      "Weaker ground. Deaths in East Punjab in 1947, the number killed at the Golden Temple in 1984, and what happened at Sirhind in 1710. Accounts of the early gurus come mostly from tradition.",
+      "What is missing. This profile says little about Sikh women's lives, the kingdom of Ranjit Singh, Sikhs in the British army, or groups that orthodox Sikhs reject. We have not yet researched sexual abuse in Sikh institutions, so its absence here is not a finding that there is none. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Sikhism. The worst violence on this page came in 1947 and in the fight over a separate state, when religion, land and revenge ran together. Caste survives against the faith's own teaching. The same community feeds strangers every day. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Introduction to Sikhism",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/introduction-to-sikhism",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Sikhism",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/sikhism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Global Religious Landscape: Other Religions (2012)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-other/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Other religions population change (2025)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/markdown",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "The tale of Guru Tegh Bahadur and Aurangzeb embodies simplification of Sikh-Mughal history (2017)",
+     "publisher": "Haroon Khalid, Dawn",
+     "url": "https://www.dawn.com/news/1311274",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "40 years ago, a Sikh holy place in Punjab was the site of a bloody siege. The scars it left are still raw (2024)",
+     "publisher": "CBC News",
+     "url": "https://www.cbc.ca/lite/story/1.7228575",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "India: No Justice for 1984 Anti-Sikh Bloodshed (2014)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Sajjan Kumar Dies Serving Life Sentence: A Timeline Of His 1984 Anti-Sikh Riots Cases (2026)",
+     "publisher": "Outlook India",
+     "url": "https://outlookindia.com/national/sajjan-kumar-and-the-1984-anti-sikh-riots-what-were-the-charges-and-how-did-the-cases-unfold",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "Did Sikh squads participate in an organised attempt to cleanse East Punjab during Partition? (2015)",
+     "publisher": "Nisid Hajari, The Caravan",
+     "url": "https://caravanmagazine.in/vantage/did-sikhs-squads-participate-organised-attempt-cleanse-east-punjab-during-partition",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "Patiala and Kapurthala, August - September 1947",
+     "publisher": "Ramanjit Singh, The Punjab Partition Forum",
+     "url": "https://www.punjabpartition.com/single-post/2019/10/13/patiala-and-kapurthala-august-september-1947",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Punjab in Crisis (1991)",
+     "publisher": "Human Rights Watch",
+     "url": "https://hrw.org/reports/INDIA918.PDF",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "Punjab in Crisis: summary (1991)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/report/1991/08/01/punjab-crisis",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "Air India Flight 182 Bombing",
+     "publisher": "The Canadian Encyclopedia",
+     "url": "https://thecanadianencyclopedia.ca/en/article/air-india-flight-182-bombing",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "Prodded by Sikhs' high body, Punjab villages start tearing down caste walls (2018)",
+     "publisher": "Asia Times",
+     "url": "https://asiatimes.com/2018/04/prodded-sikhs-high-body-punjab-villages-start-tearing-caste-walls/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "Key findings about religion in India (2021)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/fact-tank/2021/06/29/key-findings-about-religion-in-india/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Who was Lakhbir Singh, the man brutally killed at Singhu? (2021)",
+     "publisher": "NewsBytes, on Yahoo News",
+     "url": "https://sg.news.yahoo.com/lakhbir-singh-man-brutally-killed-085917311.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Nihang Leader Justifies Gruesome Singhu Murder, Warns Farmers Leaders to Keep Off (2021)",
+     "publisher": "The Wire",
+     "url": "https://thewire.in/rights/punishment-for-blasphemy-nihang-leader-justifies-gruesome-singhu-execution",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "The 24/7 kitchen that feeds 100,000 people every day (2019)",
+     "publisher": "SBS Food",
+     "url": "https://www.sbs.com.au/food/article/the-24-7-kitchen-that-feeds-100-000-people-every-day/cyv65mxgd",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "Assembly adopts resolution to allow Sikh women perform Kirtan at Golden Temple (2019)",
+     "publisher": "PTI, in Business Standard",
+     "url": "https://www.business-standard.com/article/pti-stories/assembly-adopts-resolution-to-allow-sikh-women-perform-kirtan-at-golden-temple-119110700878_1.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "Revisiting Banda Singh Bahadur's sack of Sirhind in 1710 (2016)",
+     "publisher": "Inderjeet Singh, SikhNet",
+     "url": "https://sikhnet.com/node/66374",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "Remembering the Oak Creek killings, a harbinger of white supremacist violence (2022)",
+     "publisher": "NPR",
+     "url": "https://www.npr.org/2022/08/05/1115931555/remembering-the-oak-creek-killings-a-harbinger-of-white-supremacist-violence",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Why India's warnings about Sikh separatism don't get much traction in the West (2023)",
+     "publisher": "Michael Kugelman, NPR",
+     "url": "https://www.npr.org/2023/09/28/1201733505/india-sikh-separatism-khalistan-canada-crisis-analysis",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "No One Died in Malerkotla (2009)",
+     "publisher": "The Wilson Quarterly",
+     "url": "https://www.wilsonquarterly.com/quarterly/fall-2009-the-future-of-the-book/no-one-died-in-malerkotla",
+     "tier": 3,
+     "checked": "2026-12-26"
+    }
+   ],
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "Guru Nanak, born in 1469, followed by nine more gurus. [s2] [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Most Sikhs share one scripture and one code. The Khalsa are those who have been initiated. [s2]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Guru Granth Sahib, treated as a living guru since 1708. [s2]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The campaign for one gurdwara in each village, and the call for women to sing at the Golden Temple. [s14] [s19]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "Not counted separately. An estimate from 2012 is about 25 million. [s4] [s3]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 1469,
+     "when": "1469",
+     "title": "Guru Nanak is born",
+     "text": "He would found a community in Punjab open to all castes. [s2]",
+     "kind": "origins",
+     "evidence": "teaching",
+     "part": "origins"
+    },
+    {
+     "year": 1604,
+     "when": "Before 1606",
+     "title": "The hymns are gathered",
+     "text": "Guru Arjan put together the first version of the scripture. [s2]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 1675,
+     "when": "1675",
+     "title": "Guru Tegh Bahadur beheaded",
+     "text": "Sikh tradition and Mughal records disagree about why. [s5]",
+     "kind": "rights",
+     "evidence": "contested",
+     "part": "expansion"
+    },
+    {
+     "year": 1699,
+     "when": "1699",
+     "title": "The Khalsa",
+     "text": "Guru Gobind Singh created the community of initiated Sikhs. [s2]",
+     "kind": "origins",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 1708,
+     "when": "1708",
+     "title": "The book becomes the guru",
+     "text": "The line of human gurus ended. [s2]",
+     "kind": "text",
+     "evidence": "teaching",
+     "part": "scriptures"
+    },
+    {
+     "year": 1849,
+     "when": "1849",
+     "title": "Britain annexes Punjab",
+     "text": "Sikh rule there came to an end. [s1]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "expansion"
+    },
+    {
+     "year": 1925,
+     "when": "1925",
+     "title": "A law for the gurdwaras",
+     "text": "It placed the historic gurdwaras of Punjab under one central body. [s1]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "today"
+    },
+    {
+     "year": 2015,
+     "when": "2015",
+     "title": "Hate crimes are counted",
+     "text": "The FBI began to track crimes against Sikhs, after they had asked for it. [s21]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 2019,
+     "when": "November 7, 2019",
+     "title": "A vote for women's voices",
+     "text": "Punjab's assembly asked that women may sing in the Golden Temple. [s19]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "controversies"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "positive",
+     "scope": "Punjab, 1500s onward",
+     "what": "The scripture includes poets from outside the Sikh community. [s2]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "East Punjab, 1947",
+     "what": "Armed bands attacked Muslim villages and trains. [s9]",
+     "drivers": [
+      "religious",
+      "territorial",
+      "political"
+     ],
+     "chapter": "Muslims driven from East Punjab"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Air India Flight 182, 1985",
+     "what": "A bomb killed all 329 people aboard. [s13]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "The Air India bombing"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Punjab, 1983 to 1991",
+     "what": "Militants killed Hindus, and Sikhs who disagreed with them. [s11]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Militants in Punjab"
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have not yet opened a source on Sikh schools and colleges."
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have not yet researched this."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Amritsar, 2019",
+     "what": "The faith teaches equality, but only men sing in the inner shrine of its holiest temple. [s19]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Amritsar, every day",
+     "what": "One kitchen feeds between 50,000 and 100,000 people of any religion. [s18]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Sikh music, poetry and building deserve their own research. We have not yet done it."
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Oak Creek, after 2012",
+     "what": "A victim's son began to teach against hatred together with a former white supremacist. [s21]"
+    }
+   ]
+  },
+  {
+   "id": "jainism",
+   "name": "Jainism",
+   "es": "Jainismo",
+   "status": "review",
+   "checked": "2026-12-26",
+   "lede": "One of the world's oldest living religions, with several million followers, nearly all in India. Its first rule is to harm no living thing. This page also records where practice has fallen short of it.",
+   "why": "Jainism is held to the same nine parts as every other tradition. A small community leaves a smaller record, so a short list in part five is not a score. What was done to Jains is told in part four.",
+   "find": "Jain Jains Mahavira Parshva Tirthankara Digambara Svetambara Digambar Shvetambar ahimsa nonviolence santhara sallekhana diksha Ranakpur monks nuns Jainismo jainistas",
+   "photo": {
+    "src": "assets/photos/interior-of-ranakpur-jain-temple-rajasthan-015ad4.webp",
+    "alt": "Carved marble pillars around a stone elephant inside a Jain temple",
+    "caption": "Inside the Jain temple at Ranakpur, Rajasthan, India.",
+    "credit": "Brihaspati via Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Interior_of_Ranakpur_Jain_Temple,_Rajasthan.jpg",
+    "focus": "50% 45%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Jains say that their teaching has no beginning. In each age 24 teachers, called Tirthankaras, show the way again. The last of them was Mahavira, who lived in northern India around the time of the Buddha. One reference work gives his dates as about 540 to 468 BCE. [s1]",
+      "His followers traced their path to an earlier teacher, Parshva, some 250 years before him. [s1] Little can be proved about either life, because the texts were completed long afterward.",
+      "At Mathura archaeologists found the remains of a Jain stupa and two temples. The oldest inscription there is from the 100s BCE. Many gifts to the site came from ordinary people, among them a dyer's wife and a courtesan. [s5]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/kalpasutra-mahavira-nirvana-e60e41.webp",
+      "alt": "A manuscript leaf with black script on one side and a red, blue and gold painting of a seated figure on the other",
+      "caption": "Mahavira at his final liberation, from a Kalpasutra made in Gujarat around 1472.",
+      "credit": "Unknown artist via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Kalpasutra_Mahavira_Nirvana.jpg",
+      "focus": "75% 50%"
+     },
+     "blocks": [
+      "The oldest teachings, called the Purvas, are lost. The canon that survives was completed at a council in Valabhi in the 400s CE. [s1] Jains of the Digambara branch do not accept that canon and rely on other works.",
+      "Jains became great keepers of books. The Kalpasutra, which tells the lives of the Tirthankaras, was copied and painted again and again. The oldest known painted Jain manuscript on palm leaf is dated 1060. [s6]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Jains believe that the universe is eternal and full of souls. Karma is a kind of matter that sticks to the soul and weighs it down. The goal is to free the soul from it. [s1]",
+      "The way to do that is ahimsa, harming nothing. Monks and nuns take five vows: not to kill, steal or lie, to stay celibate, and to own nothing. Lay people keep them as far as they can. [s1] In India 92 percent of Jains are vegetarian, and 67 percent also avoid root vegetables. [s2]",
+      "Another teaching holds that no single view shows the whole truth. [s7] There are two main branches. Digambara monks go naked, as a sign that they own nothing. Svetambara monks and nuns wear white. [s1]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Jainism spread across India with the help of merchants and kings. In the 1100s King Kumarapala of Gujarat was said to have founded 21 monastery libraries in his capital. [s6]",
+      "Jains have been attacked for their faith. In Karnataka in the 1100s and 1200s, inscriptions by rival worshippers of Shiva boast that they “pounded and powdered the Jaina temples.” The boasts may be exaggerated. At Haveri, Jain carvings on a temple were erased. [s10]",
+      "A famous story says that 8,000 Jains were impaled at Madurai in the 600s. The first mention comes centuries later, and most historians doubt it. One called it “little more than an unpleasant legend.” [s11]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 600 to 1200",
+       "title": "Jain kings at war",
+       "text": [
+        "Several kingdoms of southern India had Jain rulers, generals and court poets, and they fought like their neighbors. King Marasimha II built Jain temples. His own court poet praised him for killing rival families and piling up the skulls of enemies. He died in 975 after a fast at his teacher's monastery. [s9]"
+       ],
+       "role": "context",
+       "why": "They did not fight to spread Jainism. The case shows that a teaching of nonviolence did not keep rulers from war.",
+       "against": "The Jain teacher Jinasena wrote that kings should avoid war, because “war is bad for the people.” [s9]",
+       "year": 975
+      },
+      {
+       "when": "1947 to 1958",
+       "title": "The fight to keep Dalits out of temples",
+       "text": [
+        "In 1947 a law in Bombay opened temples to people once called untouchable, and it counted Jain temples too. [s12] A revered Jain monk refused all grain in protest. A Jain account says that he kept it up for 1,105 days, until a court ruled in 1951 that Jain temples were not covered. [s13]",
+        "In 1958 a court in Madhya Pradesh also upheld the acquittal of a man accused under a similar law. The judges said that the law gave untouchables no new right to enter a Jain temple. [s14]"
+       ],
+       "role": "both",
+       "why": "Jains argued that they were a separate religion and not Hindus. The effect was to keep out people whom the law meant to protect.",
+       "year": 1948
+      },
+      {
+       "when": "Reported from 2016 to 2025",
+       "title": "Children and extreme vows",
+       "text": [
+        "In 2016 a 13-year-old girl in Hyderabad died two days after she finished a fast of 68 days. Advocates said that she had been pressed into it. Her family denied it. [s17] Police closed the case in 2017 and said that they had found no evidence of force. [s18]",
+        "Some families also let young children become monks or nuns for life. In 2023 an eight-year-old girl gave up her home and family in Gujarat. [s15] In December 2025 a court in Surat stopped, for the time being, the initiation of a girl of seven after her father objected. [s16]"
+       ],
+       "role": "institution",
+       "why": "The vows are religious, and communities honor children who take them. Child rights experts say that a child cannot consent to them. [s15]",
+       "year": 2016
+      },
+      {
+       "when": "Crime in 2017, convicted in 2025",
+       "title": "Sexual abuse and its concealment",
+       "text": [
+        "The monk Shantisagar raped a 19-year-old woman at a Jain guesthouse in Surat in October 2017. In April 2025 a court sentenced him to ten years in prison. The prosecutor said that “the position of a guru is higher than that of parents.” [s19]"
+       ],
+       "role": "institution",
+       "why": "He used a monk's authority over a young woman who trusted it. This is one case, and we have not found a study of how common such abuse is in Jain institutions.",
+       "year": 2017
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Nonviolence as a rule of life. Jains ask for care toward every living thing, even insects. Gandhi, a Hindu, was deeply impressed by it. [s21] He counted the Jain thinker Shrimad Rajchandra among the people who shaped him most. [s22]",
+      "Care for animals. Jains run a free hospital for birds in old Delhi. They also keep shelters for old and sick animals, and build hospitals for people. [s21]",
+      "Saving books. Jain monastery libraries kept manuscripts safe for many centuries. The one at Jaisalmer is “the greatest depository of early Jain manuscripts.” [s6]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is fasting to death suicide?",
+       "Some Jains, most of them old or very ill, end their lives by slowly giving up food. The vow is called santhara or sallekhana, and one estimate is about 200 people a year. In 2015 a court in Rajasthan ruled that it was suicide and a crime. After protests by Jains, India's Supreme Court put that ruling on hold. [s20] Supporters see a peaceful acceptance of death. Critics fear pressure on the old and the sick."
+      ],
+      [
+       "Can a woman reach liberation?",
+       "The two branches argued about this for some thousand years. Digambara texts said “there is moksa for men only, not for women,” because a woman could not go naked and so could not give up everything. Svetambara texts said that she could. [s8] Svetambara Jains also hold that one of the 24 Tirthankaras was a woman. [s7]"
+      ],
+      [
+       "Does Jainism reject caste?",
+       "Its goal is open to every soul, but caste is strong in practice. Only 20 percent of Jains say that they belong to a lower caste, compared with 68 percent of all Indians. In a survey 41 percent of Jains said that they would not accept a neighbor from the lowest castes, about twice the national share. [s2]"
+      ],
+      [
+       "Are Jains Hindus?",
+       "Jain leaders have argued that they are not, and part five shows court cases that turned on it. The two share festivals, customs and ideas such as karma. In a survey 66 percent of Jains said that they have a lot in common with Hindus. [s2] The question matters in law, because it decides which rules apply to Jain temples."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "India's census counted more than four million Jains in 2001, and some Jains say that was too few. Fewer than 250,000 live elsewhere, by one estimate. [s3] Newer world totals do not count Jains separately. [s4]",
+      "Jains are 0.4 percent of India's people, and they are among its richest and best educated. About 34 percent of adults have a college degree, compared with 9 percent of all Indians. [s2]",
+      "In a survey made in 2019 and 2020, 70 percent of Jains said that they felt closest to the BJP, the Hindu nationalist party. [s2] That tells us how people lean. It does not tell us what the religion teaches."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The Mathura inscriptions, the dated manuscripts, the 1958 court judgment and the Pew surveys.",
+      "Weaker ground. The life of Mahavira, the stories of violence in the medieval south, and the temple dispute of 1948 to 1951, which we know mostly from a Jain account. The Madurai story rests here on an encyclopedia's summary of the historians.",
+      "What is missing. This profile says little about Jain mathematics and philosophy, nuns, reform movements that reject images, Jains outside India, or the role of Jain merchants and moneylenders. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Jainism. We found no war fought to spread it. The harm on this page is mostly caste, and the power that religious authority has over the young and the trusting. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Jainism",
+     "publisher": "B. Griffiths, New Catholic Encyclopedia",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/jainism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "6 facts about Jains in India (2021)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/short-reads/2021/08/17/6-facts-about-jains-in-india/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Global Religious Landscape: Other Religions (2012)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-other/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Other religions population change (2025)",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/markdown",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "Kankali Tila: Mathura's Jain Connection (2020)",
+     "publisher": "Aditi Shah, Live History India",
+     "url": "https://livehistoryindia.com/story/monuments/kankali-tila-mathuras-jain-connection",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Jain Manuscript Painting (2012)",
+     "publisher": "John Guy, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/toah/hd/jaim/hd_jaim.htm",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Criticism of Jainism",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/criticism-jainism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Gender and Salvation: Jaina Debates on the Spiritual Liberation of Women",
+     "publisher": "Padmanabh S. Jaini, University of California Press",
+     "url": "https://publishing.cdlib.org/ucpressebooks/public/book/gender-and-salvation-jaina-debates-on-the-spiritual-liberation-of-women.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "How non-violent Jainism thrived in the warlike Deccan (2024)",
+     "publisher": "Anirudh Kanisetti, ThePrint",
+     "url": "https://theprint.in/opinion/how-non-violent-jainism-thrived-in-the-warlike-deccan/1974758",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "Shaivites wiped out Jain influence in medieval Karnataka—200 years before Delhi Sultans (2025)",
+     "publisher": "Anirudh Kanisetti, ThePrint",
+     "url": "https://theprint.in/opinion/shaivites-wiped-out-jain-influence-in-medieval-karnataka-200-years-before-delhi-sultans/2678436",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Impalement of the Jains in Madurai (with the historians it cites)",
+     "publisher": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Impalement_of_the_Jains_in_Madurai",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "Jainism in Danger? Temple entry and the rhetoric of religion and reform in post-colonial India (2020)",
+     "publisher": "Manisha Sethi, Modern Asian Studies",
+     "url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/jainism-in-danger-temple-entry-and-the-rhetoric-of-religion-and-reform-in-postcolonial-india/CF43F7C014682E5F8C5694156F432A48",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "A Jain account of the temple entry dispute, 1948 to 1951",
+     "publisher": "Encyclopedia of Jainism",
+     "url": "https://encyclopediaofjainism.com/?p=115133",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "State v. Puranchand (1958)",
+     "publisher": "Madhya Pradesh High Court",
+     "url": "https://www.casemine.com/judgement/in/5609781be4b0149711339bc4",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "Initiation of 8-Year-Old into Nunhood in India Triggers Concerns Over Child Rights (2023)",
+     "publisher": "Voice of America",
+     "url": "https://www.voanews.com/a/initiation-of-8-year-old-into-nunhood-in-india-triggers-concerns-over-child-rights/6941164.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Surat court stays 7-year-old Jain girl's 'diksha' after father moves plea (2025)",
+     "publisher": "National Herald",
+     "url": "https://www.nationalheraldindia.com/national/surat-court-stays-7-year-old-jain-girls-diksha-after-father-moves-plea",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Indian family hit with homicide charges after girl fasts unto death (2016)",
+     "publisher": "AFP, in Dawn",
+     "url": "https://www.dawn.com/news/1289179/indian-family-hit-with-homicide-charges-after-girl-fasts-unto-death",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "Police close case of Jain teen who died after 68-day fasting (2017)",
+     "publisher": "Hindustan Times",
+     "url": "https://www.pressreader.com/india/hindustan-times-gurugram/20170327/282097751537481",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "Gujarat: Digambar Jainmuni Shantisagar Maharaj sentenced to 10 years in jail for rape of 19-year-old (2025)",
+     "publisher": "India TV News",
+     "url": "https://www.indiatvnews.com/gujarat/gujarat-digambar-jainmuni-shantisagar-maharaj-sentenced-to-10-years-in-jail-for-rape-of-19-year-old-2025-04-05-984097",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "Santhara: Jains' Right to Exit with Dignity (2015)",
+     "publisher": "Kriti Sharma, Oxford Human Rights Hub",
+     "url": "https://ohrh.law.ox.ac.uk/santhara-jains-right-to-exit-with-dignity/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "A Hospital for Birds",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/a-hospital-for-birds",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Gandhi's words about Shrimad Rajchandra",
+     "publisher": "Shrimad Rajchandra Mission Dharampur",
+     "url": "https://www.srmd.org/shrimad-rajchandraji/shrimadji-gandhiji",
+     "tier": 3,
+     "checked": "2026-12-26"
+    }
+   ],
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "None, in Jain teaching. Mahavira is the last of 24 teachers. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Digambara and Svetambara. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "A canon completed in the 400s CE. [s1] The Digambara branch does not accept it."
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Not yet researched here. Part nine lists what is missing."
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "Not counted separately. India counted more than four million in 2001. [s4] [s3]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -500,
+     "when": "About 540 to 468 BCE",
+     "title": "Mahavira",
+     "text": "The dates are one estimate, and scholars differ. [s1]",
+     "kind": "origins",
+     "evidence": "contested",
+     "part": "origins"
+    },
+    {
+     "year": -150,
+     "when": "100s BCE",
+     "title": "Inscriptions at Mathura",
+     "text": "The oldest one shows Jains building and giving there. [s5]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": 450,
+     "when": "400s CE",
+     "title": "The canon at Valabhi",
+     "text": "A council completed the texts that Svetambara Jains use. [s1]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 850,
+     "when": "800s",
+     "title": "A defense of women",
+     "text": "Sakatayana argued that women can reach liberation. [s8]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "controversies"
+    },
+    {
+     "year": 1060,
+     "when": "1060",
+     "title": "A painted manuscript",
+     "text": "It is the oldest known painted Jain book on palm leaf. [s6]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1150,
+     "when": "1100s",
+     "title": "Libraries in Patan",
+     "text": "King Kumarapala was said to have founded 21 of them. [s6]",
+     "kind": "good",
+     "evidence": "scholarship",
+     "part": "contributions"
+    },
+    {
+     "year": 1891,
+     "when": "1891",
+     "title": "Gandhi meets Rajchandra",
+     "text": "A Jain thinker helped to shape Gandhi's ideas. [s22]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "insufficient",
+     "scope": "Jain teaching",
+     "what": "Jains teach that no one view holds the whole truth. We have not yet sourced what that did for the freedom of others. [s7]"
+    },
+    {
+     "area": "persecution",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no campaign by Jains to force others to convert. That is not proof that there was none."
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Southern India, 900s",
+     "what": "A king who built Jain temples was praised for the skulls of his enemies. [s9]",
+     "drivers": [
+      "political"
+     ],
+     "chapter": "Jain kings at war"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Bombay, 1947 to 1951",
+     "what": "Jain leaders fought a law that opened temples to Dalits. [s13]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "The fight to keep Dalits out of temples"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Western India, 1000s onward",
+     "what": "Monastery libraries kept books safe for centuries. [s6]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Jain mathematics deserves its own research. We have not yet done it."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, 800s onward",
+     "what": "One branch held that women can reach liberation, and the other that they cannot. [s8]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Delhi, today",
+     "what": "Jains run a free hospital for birds, and shelters for animals. [s21]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Gujarat and Rajasthan, 1060 onward",
+     "what": "Jains paid for painted books that are now treasured by museums. [s6]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "India, from 1891",
+     "what": "Jain ideas of nonviolence helped to shape Gandhi. [s21] [s22]",
      "drivers": [
       "religious"
      ]
