@@ -248,3 +248,30 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 
 .s-hush::before{content:"";position:absolute;z-index:-1;inset:-70px -30vw 0;background:linear-gradient(#0d0a0800,#0d0a08c9 46%,#0d0a08eb)}
 #s-app .in-hall .s-act+.s-hint,#s-app.in-hall .s-panel>.s-act+.s-hint{margin-top:16px}
+
+/* The other cards and signs. They use the same table as the tarot. */
+#s-app .o-piece{position:relative;flex:0 1 300px;min-width:0;aspect-ratio:100/172;padding:0;border:0;background:none;perspective:1100px}
+#s-app :is(.o-piece,.o-fig,.o-grid,.o-big,.o-hexes) svg{display:block;width:100%;height:100%;stroke-width:initial}
+#s-app :is(.o-piece.o-piece,.o-grid,.o-big) svg{stroke:none}
+.o-pieces{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);height:100%}#s-app .is-one>.o-piece{flex:none;height:min(100%,540px)}#s-app .is-runes>.o-piece{aspect-ratio:100/124}#s-app .is-runes.is-one>.o-piece{height:min(100%,380px)}.o-piece svg{overflow:hidden}
+.o-piece .s-in{border-radius:4.5%/2.6%}#s-app .is-runes .s-in{border-radius:0;box-shadow:none}#s-app .is-runes .is-on svg{filter:drop-shadow(0 0 5px #d8b06a)}
+.o-piece>i{position:absolute;left:50%;bottom:0;transform:translate(-50%,46%);min-width:28px;padding:0 6px;border:1px solid #d1ae7580;border-radius:14px;background:#170a0a;color:#f0d6a6;font:600 14px/26px var(--sans);text-align:center}
+.o-piece:hover .s-in,.o-fig:hover{box-shadow:0 0 0 2px #d1ae7580}.o-piece.is-on .s-in{box-shadow:0 0 0 3px var(--gold)}
+.o-hexes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;height:100%}
+.o-pair{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,36px);min-height:0;width:100%}.o-pair figure{display:grid;gap:10px;margin:0;flex:0 1 230px;min-width:0}.o-pair figcaption{font:500 18px/1.3 var(--serif);text-align:center;color:#f0d6a6}.o-to{flex:none;color:var(--gold)}#s-app .o-to svg{width:30px;height:30px}#s-app .o-sky text{stroke:none}.s-choice+.s-hint{margin-top:12px!important}
+.o-coins{display:flex;justify-content:center;gap:14px;min-height:74px}#s-app .o-coins svg{width:auto;height:74px}
+.o-chart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;direction:rtl;height:100%;max-width:820px;margin:auto}
+#s-app .o-fig{direction:ltr;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:0;padding:4px 2px;border:1px solid #d1ae7540;border-radius:6px;background:#0d0a0899}
+#s-app .o-fig svg{flex:1 1 0;height:0;min-height:0;max-height:92px;max-width:70px}.o-fig span{font:500 12px/1.25 var(--sans);color:#dccbb0;text-align:center}#s-app .o-fig.is-on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.o-fig:nth-child(n+9){grid-column-end:span 2}.o-fig:nth-child(n+13){grid-column-end:span 4}.o-fig:nth-child(15){grid-column:1/-1}
+.o-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0}.o-grid button{display:grid;place-items:center;width:100%;min-height:48px;padding:0;border:0;border-radius:5px;background:none}.o-grid button:hover{box-shadow:0 0 0 2px var(--gold)}.o-grid:is(.is-iching,.is-geomancy) button{padding:8px;background:#ffffff0a}
+.o-big{width:210px;margin-inline:auto}.o-big.is-iching{width:150px}.o-big.is-geomancy{width:110px}.o-big.is-runes{width:160px}
+#s-app .o-pendulum{display:block;width:auto;height:min(300px,40vh);max-width:100%;margin-inline:auto}#s-app .o-sky{display:block;width:100%;max-width:340px;height:auto;margin-inline:auto}
+#s-app .s-panel>.o-pendulum+.s-clock{margin-top:4px;font-size:21px;text-align:center}
+.o-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}.o-two dt{font-size:14px;color:var(--dim)}.o-two dd{margin:2px 0 0;font:500 23px/1.2 var(--serif);color:#f0d6a6}
+.o-letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.o-letters span{display:grid;justify-items:center;min-width:32px;padding:5px 6px;border-radius:4px;background:#ffffff12;font:500 18px/1.2 var(--serif)}.o-letters small{font:600 13px/1.4 var(--sans);color:var(--gold)}.o-sums section+section,.o-sums section+p{margin-top:22px}.o-sums .s-clock{font-size:24px}.o-sums h4{margin:0;font-weight:600;font-size:15px}
+#s-app .s-lines{margin:6px 0 0;padding-left:22px;font:400 16.5px/1.55 var(--serif);color:var(--pale)}.o-dots{padding-left:26px}.o-dots li{margin-bottom:2px;font-size:14px;color:var(--dim)}.o-dots span{color:var(--gold);letter-spacing:2px}
+.s-prose blockquote+h4{margin-top:20px}#s-app .s-panel>:is(.s-hint+.s-things,.s-view+.o-grid,.s-hint+.o-grid,.o-sky+.o-two,.o-two+.s-hint){margin-top:16px}.o-sums p{overflow-wrap:anywhere}
+@media(max-width:1000px) and (orientation:portrait),(max-width:640px){.o-chart{gap:5px}.o-fig span{font-size:11px;line-height:1.15}#s-app .o-coins svg{height:52px}.o-coins{min-height:52px}.o-hexes{gap:12px}.o-pair figure{flex-basis:min(170px,22vh)}.o-pair figcaption{font-size:16px}}
+@media(max-height:520px) and (orientation:landscape){.o-pair figure{flex-basis:110px}.o-coins{min-height:44px}#s-app .o-coins svg{height:44px}.o-hexes{gap:8px}.o-fig span{font-size:10.5px}.o-chart{gap:4px}}
+.s-read .s-old+.s-ending{padding-top:0;border-top:0}

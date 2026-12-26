@@ -49,7 +49,7 @@ export function tarot(ui) {
   function put(r) { const l = S().readings; if (l.length >= MOST_READINGS) { toast(t('You can keep 100 readings. Delete one first.')); return false; } const k = l.findIndex(x => x.when <= r.when); l.splice(k < 0 ? l.length : k, 0, { ...r, kept: undefined }); return true; }
   function away(keep) {
     const s = S(), r = s.table, before = [...s.readings]; if (keep && !put(r)) return; s.table = null; at = null; view = { at: 'home' }; save(); draw(); ui.home();
-    toast(t(keep ? 'Your reading is kept, under Cards.' : r.kept ? 'Reading deleted' : 'The cards are put away.'), () => { s.readings = before; s.table = r; save(); draw(); focus('h2'); }, t(keep || r.kept ? 'Undo' : 'Bring them back'));
+    toast(t(keep ? 'Your reading is kept, under Tarot cards.' : r.kept ? 'Reading deleted' : 'The cards are put away.'), () => { s.readings = before; s.table = r; save(); draw(); focus('h2'); }, t(keep || r.kept ? 'Undo' : 'Bring them back'));
   }
 
   // Where each card lies, in card widths, for the space there is.
@@ -126,7 +126,7 @@ export function tarot(ui) {
   const VIEW = {
     home: () => {
       const s = S(), T = s.tarot, mine = own != null && s.spreads[own]; if (!mine) own = null; const o = ours(T.spread) || D.spreads[0];
-      return [el('p', { class: 's-hint' }, t('Pictures to think with. Cards cannot tell the future, and these do not claim to.')), lang === 'es' && el('p', { class: 's-hint' }, t('What is written about each card is only in English for now.')),
+      return [...ui.hub(t('Tarot cards')), el('p', { class: 's-hint' }, t('Pictures to think with. Cards cannot tell the future, and these do not claim to.')), lang === 'es' && el('p', { class: 's-hint' }, t('What is written about each card is only in English for now.')),
         el('label', { class: 's-field' }, t('A question, if you have one'), el('textarea', { rows: 2, maxlength: 300, value: T.question, oninput: e => { T.question = e.target.value; save(); } }), el('small', {}, t('Questions that start with “what” or “how” work better than “will I”.'))),
         el('div', {}, choice(t('Spread'), 'spread', [...D.spreads.map(x => [x.id, say(x.name, x.es)]), ...s.spreads.map((x, i) => [String(i), x.name || t('My spread')])], mine ? String(own) : o.id, v => { if (/^\d+$/.test(v)) own = +v; else { own = null; T.spread = v; } save(); draw(); }), el('p', { class: 's-hint s-after' }, mine ? mine.places.map((p, i) => p.name || `${t('Place')} ${i + 1}`).join(', ') : say(o.about, o.aboutEs)),
           el('div', { class: 's-row' }, mine ? btn(t('Edit this spread'), () => go('spread', own), { class: 's-link' }) : btn(t('Make your own spread'), () => { if (s.spreads.length >= MOST_SPREADS) return toast(t('You can keep 20 spreads. Delete one first.')); s.spreads.push(spread({ name: '', places: [{ name: '' }, { name: '' }, { name: '' }] })); own = s.spreads.length - 1; save(); go('spread', own); }, { class: 's-link' }))),

@@ -74,6 +74,20 @@ function table(r) {  // The reading on the table: still in the pile, being chose
   return { ...out, stage: one(r.stage, ['pile', 'pick'], 'pile'), order: [...r.order], kept: false };
 }
 
+// The other ways of asking. got: what came, as numbers, in the order it came. Oracle cards and runes: which of the 24, and open says which are turned over.
+// I Ching: six lines from the bottom up, each 6 to 9. Geomancy: the dots in each of the sixteen lines. Everything else is worked out from these.
+export const CASTS = ['oracle', 'runes', 'iching', 'geomancy'], WAYS = ['coins', 'yarrow'], MOST_CASTS = 100;
+const every = (v, lo, hi) => Array.isArray(v) && v.length <= 16 && v.every(n => Number.isInteger(n) && n >= lo && n <= hi);
+export const done = c => c.kind === 'iching' ? c.got.length === 6 : c.kind === 'geomancy' || c.open.every(Boolean);
+export function cast(c) {
+  const kind = one(c?.kind, CASTS, null), g = c?.got; if (!kind) return null;
+  const out = { id: newId(), kind, when: day(c.when), question: words(c.question, 300), got: [], text: words(c.text, 4000), kept: c.kept === true };
+  if (kind === 'iching') { if (!every(g, 6, 9) || g.length > 6) return null; out.way = one(c.way, WAYS, 'coins'); }
+  else if (kind === 'geomancy') { if (!every(g, 9, 16) || g.length !== 16) return null; }
+  else { if (!every(g, 0, 23) || ![1, 3].includes(g.length) || new Set(g).size !== g.length) return null; out.open = g.map((_, i) => c.open?.[i] === true); }
+  out.got = [...g]; return out;
+}
+
 // The Eternal Flame. A candle is for someone in the archive (of: their id), or for someone only the visitor knows. at: where it stands in the hall.
 export const FOR = ['person', 'event', 'people', 'lost', 'own'], MOST_CANDLES = 200;
 function candles(v) {
@@ -105,13 +119,13 @@ function cleaned(s) {
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000) })),
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300) },
     spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
-    candles: candles(s.candles) };
+    candles: candles(s.candles), cast: cast(s.cast), casts: list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c)) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles'], SINGLE = ['draft', 'tarot', 'table'], ALTAR = ['things', 'cloth', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts'], SINGLE = ['draft', 'tarot', 'table', 'cast'], ALTAR = ['things', 'cloth', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
 const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
 function blend(base, mine, theirs) {  // Their list, without what this tab removed and with what it added. Something changed in both tabs is kept twice, never lost.
