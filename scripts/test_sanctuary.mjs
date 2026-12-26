@@ -62,7 +62,8 @@ const PARTS={
   const {page,errors,S,enter,panel,context}=await visit({state:{things:[{type:'taper',on:true}]}});await enter();await panel('place');
   // The weather comes before the places, and choosing a place does not move the list.
   const list=()=>page.evaluate(()=>{const p=document.querySelector('.s-panel');return document.querySelector('.s-places').getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop;}),top=await list();
-  const use=()=>page.evaluate(()=>({...Sanctuary.room.gl.info.memory}));let first;
+  // Draw first: a place's shapes only count once they are on the screen, and a slow machine may not have drawn them yet.
+  const use=()=>page.evaluate(()=>{Sanctuary.room.frame(.05);return {...Sanctuary.room.gl.info.memory};});let first;
   for(const round of [0,1]){for(const p of PLACES){await page.check(`.s-places input[value=${p}]`,{force:true});await page.waitForFunction(p=>Sanctuary.room.at.name===p&&!document.querySelector('.is-changing'),p);assert.equal((await S()).place,p);assert.equal(await page.locator('[name=weather]').count(),OPEN.includes(p)?3:0);assert.equal(await list(),top,`the list stays put at ${p}`);if(OPEN.includes(p))assert(await page.evaluate(()=>!!(document.querySelector('.s-weather').compareDocumentPosition(document.querySelector('.s-places'))&4)));assert.equal(await page.locator('button:has-text("About this place")').count(),p==='newgrange'?1:0);
     if(!round&&p==='woodland')for(const w of ['rain','mist','clear']){await page.check(`[name=weather][value=${w}]`,{force:true});assert.equal(await page.evaluate(()=>!!Sanctuary.room.weather),w!=='clear');}}
    if(!round)first=await use();}
