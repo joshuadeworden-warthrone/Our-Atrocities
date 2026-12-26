@@ -500,6 +500,8 @@
   "orphanage-trafficking": {"kind": "several", "areas": ["NPL", "KHM", "HTI"]},
   "missing-children-secret-network-claims": {"kind": "none"},
   "astrology-personality-claims": {"kind": "none"},
-  "spirit-rapping-claims": {"kind": "area"}
+  "spirit-rapping-claims": {"kind": "area"},
+  "european-witch-trials": {"kind": "several", "areas": ["DEU", "GBR", "CHE"]},
+  "witchcraft-accusation-attacks": {"kind": "several", "areas": ["PNG", "GHA", "IND"]}
  }
 }
