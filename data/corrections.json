@@ -2,6 +2,74 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-25-bahais-education",
+      "date": "2026-12-25",
+      "page": "belief/islam.html#bahais-persecuted-in-iran",
+      "title": "Belief & Power: Islam",
+      "kind": "fact",
+      "before": "Baháʼís in Iran had been “shut out of universities.”",
+      "after": "They have been held back from education.",
+      "why": "The report we cite describes restrictions on education, not a complete ban from universities.",
+      "sources": [
+        {
+          "title": "Human Rights Watch",
+          "url": "https://www.hrw.org/news/2024/04/01/iran-persecution-bahais"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-jews-arab-countries",
+      "date": "2026-12-25",
+      "page": "belief/judaism.html#expansion",
+      "title": "Belief & Power: Judaism",
+      "kind": "fact",
+      "before": "Almost one million Jews lived in the Arab world and Iran before 1948, and most left within a few decades.",
+      "after": "Almost one million lived in Arab countries. The page now gives the numbers who left Yemen, Iraq and Morocco.",
+      "why": "The source’s total does not include Iran, and it does not say how many left overall.",
+      "sources": [
+        {
+          "title": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2008/3/3/losing-the-jews-of-arabia"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-trans-saharan-estimates",
+      "date": "2026-12-25",
+      "page": "belief/islam.html#slavery-and-the-trade-across-the-sahara",
+      "title": "Belief & Power: Islam",
+      "kind": "number",
+      "before": "Historians estimate that 10 to 18 million Africans were taken.",
+      "after": "That is one common estimate. Others run from 8 million to 25 million.",
+      "why": "The page gave one range as if historians agreed on it.",
+      "sources": [
+        {
+          "title": "Lumen Learning",
+          "url": "https://human.libretexts.org/Courses/Lumen_Learning/Book%3A_History_of_World_Civilization_II-2_(Lumen)/04%3A_2%3A_African_Slave_Trade/04.2%3A_TransSaharan_Slave_Trade"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-25-einhorn-reply",
+      "date": "2026-12-25",
+      "page": "belief/those-who-said-no.html#david-einhorn",
+      "title": "Those who said no: Rabbi David Einhorn",
+      "kind": "fact",
+      "before": "He answered the sermon in his German-language journal.",
+      "after": "He answered it in print.",
+      "why": "The source lists his answer as a separate publication in New York.",
+      "sources": [
+        {
+          "title": "Jewish Virtual Library",
+          "url": "https://www.jewishvirtuallibrary.org/three-views-on-slavery-and-secession-judaic-treasures"
+        }
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-23-my-lai-massacre",
       "date": "2026-12-23",
       "record": "my-lai-massacre",

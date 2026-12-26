@@ -624,7 +624,7 @@
      "blocks": [
       "Jesus was a Jew who taught in Roman Judea. He left no writings. The Roman historian Tacitus, no friend of the movement, wrote about 116 that the founder of the name was put to death by Pontius Pilate while Tiberius was emperor. [s1]",
       "The oldest Christian writings we have are the letters of Paul. The four gospels came 20 or 30 years after them. [s2]",
-      "For its first centuries the movement had no public power. One of its few early buildings to survive is at Dura-Europos in Syria, built around 232. [s3] In 313 the emperors granted “to the Christians and others full authority to observe that religion which each preferred.” [s4] In 380 an imperial law took the other side of that freedom away: it favored “Catholic Christians” and threatened those it called heretics with punishment. [s5]",
+      "For its first centuries the movement had no public power. The only securely dated house church that we have is at Dura-Europos in Syria, built around 232. [s3] In 313 the emperors granted “to the Christians and others full authority to observe that religion which each preferred.” [s4] In 380 an imperial law took the other side of that freedom away: it favored “Catholic Christians” and threatened those it called heretics with punishment. [s5] [s66]",
       "The church also split, more than once. Many Christians in Egypt, Syria and Armenia rejected what the Council of Chalcedon said in 451 about how Christ is both divine and human. Today's Coptic, Ethiopian, Syriac and Armenian churches come from that refusal and have 60 to 70 million members. [s41]",
       "The churches of Rome and Constantinople drifted apart later, and in 1054 their leaders excommunicated each other. In 1965 a pope and a patriarch regretted the “offensive words” of that quarrel and withdrew the sentences. They added that this was “not sufficient” to end their differences. [s42] The two churches are still divided."
      ]
@@ -686,7 +686,7 @@
        "when": "1096 to 1229",
        "title": "Crusades",
        "text": [
-        "Crusaders set out for Jerusalem in 1096 and first killed Jews along the Rhine. A Jewish chronicle counts 1,100 dead in one day at Mainz. [s16] In 1099 they killed Jerusalem's Muslim and Jewish inhabitants, and from 1209 a crusade called by the pope was fought against Christians in southern France. In 1204 crusaders sacked Constantinople, the greatest city of Eastern Christianity. [s46]"
+        "Crusaders set out for Jerusalem in 1096 and first killed Jews along the Rhine. A Jewish chronicle counts 1,100 dead in one day at Mainz. [s16] In 1099 they slaughtered Jerusalem's Muslims, women and children included. [s67] A letter from the time tells of Jews killed there and others held for ransom. [s68] In 1208 Pope Innocent III called a crusade against the Cathars, Christians in southern France whom the church called heretics. [s67] In 1204 crusaders sacked Constantinople, the greatest city of Eastern Christianity. [s46]"
        ],
        "role": "motive",
        "why": "The wars were called and fought as religious acts. Land and power mattered too.",
@@ -740,7 +740,7 @@
        "when": "1400s to 1700s",
        "title": "Witch trials",
        "text": [
-        "About 45,000 people were executed as witches in Europe, by an estimate that most scholars broadly accept. About three in four of the accused were women. [s19] The total covers every kind of court, not only church courts. Claims of nine million dead have no support."
+        "About 45,000 people were executed as witches in Europe, by an estimate that most scholars broadly accept. About three in four of the accused were women. [s19] A claim of nine million dead, made in the 1970s, is far outside what historians accept. [s19]"
        ],
        "role": "both",
        "why": "Fear of the devil drove the accusations. Local quarrels and courts turned them into deaths.",
@@ -754,7 +754,7 @@
        "when": "1500s to 1800s",
        "title": "Slavery defended from the pulpit",
        "text": [
-        "Many churches in slaveholding countries accepted slavery, and some argued for it from the Bible. The Southern Baptist Convention said in 1995 that slavery played a role in its founding, that many of its forebears “defended the right to own slaves,” and that it apologized to African Americans. [s20]"
+        "Many churches in slaveholding countries accepted slavery, and some argued for it from the Bible. The Southern Baptist Convention said in 1995 that slavery played a role in its founding, that many of its forebears “defended the right to own slaves,” and that it apologized to African Americans for racism. [s20]"
        ],
        "role": "justification",
        "why": "The profit came from forced labor. Scripture was used to excuse it.",
@@ -1349,7 +1349,7 @@
      "id": "s48",
      "title": "Expulsion of the Muslims from Spain (2020)",
      "publisher": "Luis Fernando Bernabé-Pons, European History Online",
-     "url": "https://d-nb.info/1222749491/34",
+     "url": "https://ego-ploneui.uni-trier.de/en/threads/europe-on-the-road/forced-ethnic-migration/luis-fernando-bernabe-pons-expulsion-of-the-muslims-from-spain",
      "tier": 2,
      "checked": "2026-12-25"
     },
@@ -1487,7 +1487,31 @@
      "publisher": "International Association of Genocide Scholars, text at greek-genocide.net",
      "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
      "tier": 2,
-     "checked": "2026-12-17"
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s66",
+     "title": "Theodosius's edicts promote Christian orthodoxy",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/theodosiuss-edicts-promote-christian-orthodoxy",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s67",
+     "title": "The Crusades and Medieval Christianity",
+     "publisher": "Utah State University",
+     "url": "https://artsci.usu.edu/history-cultures-ideas/classics/course-resources/hist-1100/section-15.php",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s68",
+     "title": "Letter on the Capture of Jerusalem",
+     "publisher": "The Posen Library",
+     "url": "https://www.posenlibrary.com/node/12688",
+     "tier": 1,
+     "checked": "2026-12-25"
     }
    ],
    "find": "Christians Catholic Catholics Protestant Protestants Orthodox Coptic church churches Jesus Bible gospel pope Vatican Cristianismo",
@@ -1541,7 +1565,7 @@
      "year": 232,
      "when": "About 232",
      "title": "A house church at Dura-Europos",
-     "text": "One of the few early Christian buildings to survive, in today's Syria. [s3]",
+     "text": "The only securely dated house church that we have, in today's Syria. [s3]",
      "kind": "origins",
      "evidence": "archaeology",
      "part": "origins"
@@ -1836,7 +1860,7 @@
      "id": "expansion",
      "blocks": [
       "Within a century of Muhammad's death, Muslim armies had conquered lands from Spain to Central Asia. Ruling a country did not make its people Muslim, and in many places that took centuries.",
-      "Jews and Christians could usually keep their religion under Muslim rule, as protected but unequal subjects. A text called the Pact of Umar has Christians promise not to build new churches or show their crosses in public. [s8] Its date is uncertain, and rulers applied such rules strictly, loosely or not at all.",
+      "Jews and Christians could usually keep their religion under Muslim rule, as protected but unequal subjects. [s38] A text called the Pact of Umar has Christians promise not to build new churches or show their crosses in public. [s8] Its date is uncertain. Such rules were often ignored, and at other times enforced suddenly and harshly. [s38]",
       "In Southeast Asia, Islam came first with trade. Marco Polo noted Muslim towns in Sumatra in the late 1200s. Rulers often converted first, and Sufi teachers eased the way. Some later spread, above all in Java, came through war between kingdoms. [s9] Almost 62 percent of the world's Muslims lived in Asia and the Pacific in 2009, and about 20 percent in the Middle East and North Africa. [s7]"
      ]
     },
@@ -1847,8 +1871,8 @@
        "when": "627",
        "title": "The killing of the Banu Qurayza",
        "text": [
-        "After a siege of Medina, the Muslims accused the Banu Qurayza, a Jewish tribe of the town, of siding with the attackers. Muslim tradition says the tribe's men were executed and the women and children were enslaved. Its figures for the men range from 400 to 900. [s10]",
-        "The story comes from accounts written more than a century later. The scholar W. N. Arafat argued in 1976 that it was exaggerated or wrong, and noted that the Qur'an itself gives no numbers. [s10] Others find his case weak. We report it as a disputed event, not a settled one."
+        "During a siege of Medina the Banu Qurayza, a Jewish tribe of the town, probably stayed neutral but sold food to the attackers. Afterward the Muslims besieged the tribe until it surrendered. By the traditional account, hundreds of its men were beheaded, and its women and children were sold into slavery. [s39]",
+        "The Muslim literary accounts begin more than a century later. [s1] Scholars have argued over the story, among them W. N. Arafat in 1976. [s10] We report it as a disputed event, not a settled one."
        ],
        "role": "context",
        "why": "The accounts describe a wartime punishment for treason. The leader who ordered it was also a prophet, so later readers gave it religious weight.",
@@ -1870,7 +1894,7 @@
        "when": "About 650 to 1900",
        "title": "Slavery and the trade across the Sahara",
        "text": [
-        "Early Islam did not ban slavery. It set rules for it and praised freeing a slave. Muslim rulers and merchants went on to run a trade in enslaved people for more than a thousand years. Historians estimate that 10 to 18 million Africans were taken by the trades across the Sahara, the Red Sea and the Indian Ocean from 650 to 1900. The figure is uncertain, because few records survive. [s12]"
+        "Early Islam did not ban slavery. It set rules for it and praised freeing a slave. Muslim rulers and merchants went on to run a trade in enslaved people for more than a thousand years. One common estimate is that 10 to 18 million Africans were taken by the trades across the Sahara, the Red Sea and the Indian Ocean from 650 to 1900. Other historians have given figures from 8 million to 25 million, because few records survive. [s12]"
        ],
        "role": "justification",
        "why": "The trade was run for labor, soldiers and profit. Religion was not the main driver, though religious law was used to say who could be enslaved. [s12]",
@@ -1881,7 +1905,7 @@
        "when": "July 1860",
        "title": "Christians killed in Damascus",
        "text": [
-        "In July 1860 mobs attacked the Christian quarter of Damascus, after fighting between Druze and Christians in nearby Lebanon. Thousands of Christians were at risk. [s14]"
+        "In July 1860 mobs attacked the Christian quarter of Damascus, after fighting between Druze and Christians in nearby Lebanon. More than 5,000 Christians were killed in eight days. [s40]"
        ],
        "role": "both",
        "why": "The victims were chosen by religion. Anger over rank, taxes and foreign power also fed the violence.",
@@ -1919,7 +1943,7 @@
        "when": "Since 1979",
        "title": "Baháʼís persecuted in Iran",
        "text": [
-        "After the 1979 revolution, Iran's new Islamic government “executed or forcibly disappeared hundreds of Baha'is.” Baháʼís have since been jailed, shut out of universities and stripped of property. Human Rights Watch calls it the crime against humanity of persecution. [s19]"
+        "After the 1979 revolution, Iran's new Islamic government “executed or forcibly disappeared hundreds of Baha'is.” Baháʼís have since been jailed, held back from education and stripped of property. Human Rights Watch calls it the crime against humanity of persecution. [s19]"
        ],
        "role": "motive",
        "why": "The faith began in Iran after Islam, and the authorities treat it as a false religion.",
@@ -1992,7 +2016,7 @@
        "when": "Since 2021",
        "title": "Afghan women shut out by the Taliban",
        "text": [
-        "Since taking power again, the Taliban have barred girls from secondary school and women from universities and most jobs. In July 2025 the International Criminal Court issued warrants for two Taliban leaders for persecution on the ground of gender. [s28]"
+        "Since taking power again, the Taliban have barred girls from secondary school and women from universities and many jobs. [s42] In 2025 the International Criminal Court issued warrants for four senior Taliban figures for persecution, among them the supreme leader, Haibatullah Akhundzada. Two of the four were kept secret until October 2026. [s41]"
        ],
        "role": "motive",
        "why": "The Taliban say that their rules follow Islamic law.",
@@ -2011,7 +2035,7 @@
       "Free hospitals. A general hospital was running in Baghdad by 805. In Cairo, a hospital finished in 1284 promised to “keep all patients, men and women, until they are completely recovered,” whatever their wealth or origin. [s30]",
       "Mathematics. Al-Khwarizmi worked in Baghdad in the early 800s, at the House of Wisdom, where Greek science was translated into Arabic. The word algebra comes from the title of his book, and algorithm comes from his name. [s31]",
       "Learning. Tradition says that Fatima al-Fihri, a merchant's daughter, founded the Qarawiyyin mosque in Fez in 859. It grew into one of the world's oldest centers of higher learning. The main account of her was written more than 400 years later, so the details are uncertain. [s32]",
-      "Rescue. Albania, the only European country with a Muslim majority, had about 200 Jews before the Second World War. It had more at the end than at the beginning, because Albanians, Muslim and Christian, hid them. They called it besa, a code of honor that means keeping a promise. [s33]"
+      "Rescue. Albania, the only European country with a Muslim majority, had about 200 Jews before the Second World War. It had more at the end than at the beginning, because Albanians, Muslim and Christian, hid them. [s43] They called it besa, a code of honor that means keeping a promise. [s33]"
      ]
     },
     {
@@ -2271,14 +2295,6 @@
      "checked": "2026-12-25"
     },
     {
-     "id": "s28",
-     "title": "Situation in Afghanistan: arrest warrants for Haibatullah Akhundzada and Abdul Hakim Haqqani (2025)",
-     "publisher": "International Criminal Court",
-     "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada",
-     "tier": 1,
-     "checked": "2026-12-25"
-    },
-    {
      "id": "s29",
      "title": "Taliban ban on women's education contradicts Quranic teachings, says Al-Azhar's Grand Imam (2022)",
      "publisher": "KabulNow",
@@ -2347,6 +2363,54 @@
      "title": "Harassment of religious groups around the world in 2023",
      "publisher": "Pew Research Center",
      "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s38",
+     "title": "People of the Book",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/people-of-the-book/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s39",
+     "title": "Qurayẓa, Banū",
+     "publisher": "Encyclopedia.com",
+     "url": "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/qurayza-banu",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s40",
+     "title": "Rob, kill and burn: a review of The Damascus Events",
+     "publisher": "London Review of Books",
+     "url": "https://lrb.co.uk/the-paper/v47/n04/youssef-ben-ismail/rob-kill-and-burn",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s41",
+     "title": "Four arrest warrants for senior Taliban figures (October 2026)",
+     "publisher": "UN News",
+     "url": "https://news.un.org/en/story/2026/10/1168521",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s42",
+     "title": "ICC seeks arrest of Taliban supremo, Afghan chief justice over persecution of women (2025)",
+     "publisher": "Dawn",
+     "url": "https://www.dawn.com/news/1922848",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s43",
+     "title": "The Jews of Albania",
+     "publisher": "Yad Vashem",
+     "url": "https://yadvashem.org/articles/general/jews-in-albania",
      "tier": 2,
      "checked": "2026-12-25"
     }
@@ -2503,7 +2567,7 @@
      "area": "conscience",
      "effect": "mixed",
      "scope": "Many Muslim states before modern times",
-     "what": "Jews and Christians could usually keep their religion, as protected but unequal subjects. [s8]",
+     "what": "Jews and Christians could usually keep their religion, as protected but unequal subjects. [s8] [s38]",
      "drivers": [
       "religious",
       "political"
@@ -2567,7 +2631,7 @@
      "area": "education",
      "effect": "negative",
      "scope": "Afghanistan, since 2021",
-     "what": "Girls are barred from secondary school and women from universities. [s28]",
+     "what": "Girls are barred from secondary school and women from universities. [s42]",
      "drivers": [
       "religious",
       "political"
@@ -2655,7 +2719,7 @@
      "blocks": [
       "The Hebrew Bible traces the Jewish people to Abraham, to an escape from slavery in Egypt led by Moses, and to a covenant with one God. Archaeology cannot confirm those first stories. Part seven takes up the question.",
       "The earliest known mention of Israel outside the Bible is on an Egyptian stone from about 1208 BCE. It boasts: “Israel is laid waste, his seed is no more.” [s1]",
-      "Worship once centered on a Temple in Jerusalem, where priests offered sacrifices. Rome destroyed it in 70 CE. A center of study at Yavneh became “the hub for rabbinic Judaism,” in which prayer, study and law took the place of sacrifice. [s2]"
+      "Worship once centered on a Temple in Jerusalem, where priests offered sacrifices. Rome destroyed it in 70 CE, and prayer came to replace sacrifice. [s33] A center of study at Yavneh became “the hub for rabbinic Judaism,” [s2] a way of life built on Torah and law instead of Temple worship. [s34]"
      ]
     },
     {
@@ -2674,7 +2738,7 @@
       "The Hebrew Bible has three parts: the Torah, the Prophets and the Writings. Its books were written and edited by many hands over centuries.",
       "Two small silver scrolls from a tomb in Jerusalem, from the 500s BCE, carry a version of the blessing in Numbers 6. They are the oldest known copies of any biblical text. [s3]",
       "The Dead Sea Scrolls include about 230 biblical manuscripts, with at least part of every book except Esther. They are over a thousand years older than the Hebrew copies known before. Many closely match today's text, and others have additions and gaps, so more than one version was in use. [s4]",
-      "Rabbis gathered their legal teaching in the Mishnah around 200 CE. The Talmud, which records generations of argument about it, was compiled in Jerusalem around 400 and in Babylonia around 500. [s5] It often keeps the opinion that lost."
+      "Rabbis gathered their legal teaching in the Mishnah around 200 CE. The Talmud, which records generations of argument about it, was compiled in Jerusalem around 400 and in Babylonia around 500. [s5] The Mishnah keeps opinions that lost, so that a later court could still rely on them. [s35]"
      ]
     },
     {
@@ -2690,8 +2754,8 @@
      "blocks": [
       "Judaism has mostly spread by the movement of Jews, not by missions. Revolts, expulsions and trade carried communities from Judea to Babylonia, North Africa, Europe, Yemen and India.",
       "There were exceptions. In the late 300s the people of Himyar, in today's Yemen, took up Judaism, and a Jewish kingdom had formed by about 425. [s6]",
-      "In Christian Europe, Jews were accused again and again of killing children for ritual. The charge was false. It appeared in England in 1144, and the Nazis were still using it 800 years later. [s7] In the Holocaust, Nazi Germany and its helpers murdered six million Jews.",
-      "Almost one million Jews lived in the Arab world and Iran before 1948, some in communities thousands of years old. Most left within a few decades. Some were drawn by the new state of Israel, and others were driven out by attacks, lost jobs and hostile laws. [s8]"
+      "In Christian Europe, Jews were accused again and again of killing children for ritual. The charge was false. The first case in medieval Europe was in England in 1144, and a Nazi newspaper was still printing it in 1934. [s7] In the Holocaust, Nazi Germany and its helpers murdered six million Jews. [s38]",
+      "Almost one million Jews lived in Arab countries before 1948, some in communities thousands of years old. About 49,000 left Yemen in 1949 and 1950, 120,000 left Iraq in 1951, and about 200,000 had left Morocco by 1967. Some were drawn by the new state of Israel, and others were driven out by attacks, lost jobs and hostile laws. [s8]"
      ]
     },
     {
@@ -2723,7 +2787,7 @@
        "when": "1656",
        "title": "The ban on Baruch Spinoza",
        "text": [
-        "The leaders of the Portuguese Jewish community in Amsterdam expelled Spinoza, then 23, for “horrible heresies.” The writ says: “We order that nobody should communicate with him orally or in writing, or show him any favor.” Nobody was to read anything he wrote. [s11]",
+        "The leaders of the Portuguese Jewish community in Amsterdam expelled Spinoza, then 23. [s36] The writ condemns his “horrible heresies” and says: “We order that nobody should communicate with him orally or in writing, or show him any favor.” Nobody was to read anything he wrote. [s11]",
         "He went on to become one of the founders of modern philosophy."
        ],
        "role": "motive",
@@ -2782,7 +2846,7 @@
        ],
        "role": "institution",
        "why": "Loyalty to the community was put before children.",
-       "against": "In 2010 the Rabbinical Council of Victoria had ruled that the ban “did not apply to child sexual abuse,” and that reporting it was a duty under Jewish law. [s19]",
+       "against": "In 2010 the Rabbinical Council of Victoria had advised that the ban “did not apply to child sexual abuse,” and that reporting it was a duty under Jewish law. [s19]",
        "year": 2015
       }
      ]
@@ -2800,8 +2864,8 @@
       "focus": "60% 45%"
      },
      "blocks": [
-      "Charity as a duty. Jewish law treats giving to the poor as an obligation, not only a kindness. In the 1100s Maimonides ranked the ways to give. The highest was to help a person stand on their own, with a gift, a loan or a partnership. [s20]",
-      "Medicine and thought. Maimonides, who had fled religious persecution, was also a physician and wrote ten medical works. [s21] His books on law and philosophy are still studied by Jews and others.",
+      "Charity as a duty. Jewish tradition treats giving to the poor as a requirement, not only a kindness. [s37] In the 1100s Maimonides ranked the ways to give. The highest was to help a person stand on their own, with a gift, a loan or a partnership. [s20]",
+      "Medicine and thought. Maimonides, who had fled religious persecution, was also a physician and wrote ten medical works. [s21] His code of Jewish law is still a classic. [s21]",
       "Civil rights. Rabbi Abraham Joshua Heschel walked beside Martin Luther King Jr. at Selma in 1965, and said he felt that his “legs were praying.” [s22]",
       "Women as rabbis. In 1930 Regina Jonas wrote a thesis in Berlin on the question “May a woman hold rabbinic office?” Her answer was yes, and in 1935 she became the first woman ordained as a rabbi. She was deported to Auschwitz in October 1944 and murdered there. [s23]",
       "Defending others. Rabbis for Human Rights, an Israeli group, helps Palestinian farmers reach and harvest their olive trees. One of its rabbis said that this is “part of honoring the image of God in every human being.” [s24]"
@@ -2816,7 +2880,7 @@
       ],
       [
        "What about the commands to destroy the people of Canaan?",
-       "They are in the text. Deuteronomy 20 tells Israel to leave nothing alive in certain cities. [s27] Surveys on the ground point to a slow change in who lived there, not a sudden conquest. [s25] Rabbinic tradition limits the command to nations that no longer exist, and reads Maimonides as making it a last resort even then. [s28] The text can still trouble readers, and extremists can still quote it."
+       "They are in the text. Deuteronomy 20 tells Israel to leave nothing alive in certain cities. [s27] Surveys on the ground point to a slow change in who lived there, not a sudden conquest. [s25] One Orthodox commentary on Maimonides says that the command was completed in King David’s time, and that killing was a last resort even then. [s28] The text can still trouble readers, and extremists can still quote it."
       ],
       [
        "Is Judaism the same as Zionism or Israel?",
@@ -3102,13 +3166,61 @@
      "url": "https://www.pewresearch.org/religion/2026/06/15/harassment-of-religious-groups-around-the-world-in-2023/",
      "tier": 2,
      "checked": "2026-12-25"
+    },
+    {
+     "id": "s33",
+     "title": "Post-biblical religion",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/post-biblical-religion",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s34",
+     "title": "Judaism after the Temple",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/judaism-after-the-temple/",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s35",
+     "title": "Mishnah Eduyot 1:5",
+     "publisher": "Mishnah.org",
+     "url": "https://www.mishnah.org/learn/eduyos/1/5",
+     "tier": 1,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s36",
+     "title": "Why Spinoza Was Excommunicated",
+     "publisher": "National Endowment for the Humanities",
+     "url": "https://www.neh.gov/article/why-spinoza-was-excommunicated",
+     "tier": 2,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s37",
+     "title": "Tzedakah 101",
+     "publisher": "My Jewish Learning",
+     "url": "https://www.myjewishlearning.com/article/tzedakah-101/?PRET",
+     "tier": 3,
+     "checked": "2026-12-25"
+    },
+    {
+     "id": "s38",
+     "title": "Documenting Numbers of Victims of the Holocaust and Nazi Persecution",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
+     "tier": 2,
+     "checked": "2026-12-25"
     }
    ],
    "facts": [
     [
      "Founders",
      "Fundadores",
-     "Tradition names Abraham and Moses. Archaeology can confirm neither. [s25]"
+     "Tradition names Abraham and Moses. Archaeology can confirm neither. [s25] [s26]"
     ],
     [
      "Main branches",
@@ -3163,7 +3275,7 @@
      "year": 70,
      "when": "70",
      "title": "Rome destroys the Temple",
-     "text": "Study, prayer and law took the place of sacrifice. [s2]",
+     "text": "Prayer came to replace sacrifice, and Torah and law became the center of Jewish life. [s33] [s34]",
      "kind": "origins",
      "evidence": "testimony",
      "part": "origins"
@@ -3190,7 +3302,7 @@
      "year": 1180,
      "when": "1100s",
      "title": "Maimonides",
-     "text": "A physician and judge whose books on law and philosophy are still studied. [s21]",
+     "text": "A physician whose code of Jewish law is still a classic. [s21]",
      "kind": "good",
      "evidence": "testimony",
      "part": "contributions"
@@ -3313,7 +3425,7 @@
      "area": "culture",
      "effect": "insufficient",
      "scope": "Rabbinic learning, about 200 to 500",
-     "what": "The Talmud kept the opinions that lost beside those that won. We have not yet sourced what that did beyond Judaism. [s5]"
+     "what": "The Mishnah recorded opinions that lost, so that a later court could rely on them. We have not yet sourced what that did beyond Judaism. [s35]"
     },
     {
      "area": "peace",
@@ -3655,8 +3767,8 @@
     "who": "Muslim scholar and leader, Algeria and Damascus",
     "quote": "You will not touch a single Christian here. They are my brothers!",
     "quote_note": "Reported words to the crowd at his door",
-    "faced": "In July 1860 mobs attacked the Christian quarter of Damascus. Thousands of people were at risk.",
-    "did": "He warned the city's religious scholars beforehand. Then he went into the quarter with his men and sheltered thousands of Christians.",
+    "faced": "In July 1860 mobs attacked the Christian quarter of Damascus. More than 5,000 Christians were killed.",
+    "did": "He warned the city's religious scholars beforehand. Then he went into the quarter with his men, sheltered up to 4,000 Christians, and helped about 10,000 reach the citadel.",
     "cost": "A mob surrounded his house and demanded the Christians inside. He had already spent about four years as a prisoner of France, a mostly Christian country, where 25 of his family died.",
     "changed": "The people he sheltered lived. The Vatican gave him a medal, and Abraham Lincoln sent him two revolvers.",
     "link": "belief/islam.html#christians-killed-in-damascus",
@@ -3673,6 +3785,13 @@
       "publisher": "Majalla",
       "url": "https://en.majalla.com/node/317871/documents-memoirs/remembering-emir-abdelkader-tale-heroism-and-tolerance",
       "tier": 3,
+      "checked": "2026-12-25"
+     },
+     {
+      "title": "Rob, kill and burn: a review of The Damascus Events",
+      "publisher": "London Review of Books",
+      "url": "https://lrb.co.uk/the-paper/v47/n04/youssef-ben-ismail/rob-kill-and-burn",
+      "tier": 2,
       "checked": "2026-12-25"
      }
     ],
@@ -3696,7 +3815,7 @@
     "quote": "Such a shame and reproach the Jewish religious press is in duty bound to disown.",
     "quote_note": "On the claim that God had blessed slavery, 1861",
     "faced": "In January 1861 a leading New York rabbi preached that the Bible allows slavery. Einhorn's own city was in a slave state.",
-    "did": "He called the sermon a foul charge against Judaism, and answered it in his German-language journal.",
+    "did": "He called the sermon a foul charge against Judaism, and answered it in print.",
     "cost": "In April a mob attacked his press and threatened to tar and feather him. He fled Baltimore and gave up his post rather than keep silent.",
     "changed": "He went on preaching in Philadelphia. Slavery ended across the United States in 1865.",
     "link": "belief/judaism.html#a-sermon-for-slavery",
