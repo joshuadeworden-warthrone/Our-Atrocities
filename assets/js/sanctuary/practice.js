@@ -118,5 +118,5 @@ export function practices(ui) {
       btn(t('Begin'), () => begin(r), { class: 's-act' }),
       el('section', {}, el('h3', {}, t('What happens')), el('ol', { class: 's-prose' }, r.steps.map(s => el('li', {}, s.title || t(s.do ? DO[s.do] : PART[s.part]), s.optional && ` (${t('Optional').toLowerCase()})`))))];
   }
-  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, reset() { view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
+  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, reset() { view = { at: 'list' }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
 }

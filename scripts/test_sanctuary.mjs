@@ -1,11 +1,11 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot flame doors layout). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot flame tabs doors layout). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright';
-import {clean,ritual,settle,freeSpot,TYPES,PLACES,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
+import {store,clean,ritual,settle,freeSpot,TYPES,PLACES,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {CARDS,shuffle,below,whole} from '../assets/js/sanctuary/deck.js';
 const base=(process.env.OA_BASE||'http://127.0.0.1:8765/')+'sanctuary.html',want=process.argv.slice(2),TIME=45000;
@@ -111,6 +111,39 @@ const PARTS={
   await page.click('.s-panel .s-things button:has-text("Buddhism")');await page.click('.s-panel .s-things button:has-text("Loving-kindness")');await page.click('button:has-text("Copy and change")');await page.click('.s-panel .s-act:has-text("Save")');assert.equal(await page.textContent('.s-panel .s-kind'),'Your own creation');assert.match(await page.textContent('.s-panel'),/Changed by you from “Loving-kindness”/);
   await page.click('.s-back');await page.click('button:has-text("Gratitude")');assert.equal((await S()).draft.steps.length,5);assert(!await page.evaluate(()=>document.querySelector('.s-panel b b')),'written words stay words');assert.deepEqual(errors,[]);await context.close();
  },
+ // Two tabs, and a tab with older code: nothing that one of them saved is lost, and what was erased stays erased.
+ async tabs(){
+  let raw=null,full=false;globalThis.localStorage={getItem:()=>raw,setItem:(k,v)=>{if(full)throw new Error('full');raw=v;},removeItem:()=>{raw=null;}};
+  const A=store,B=(await import('../assets/js/sanctuary/state.js?second')).store,on=()=>JSON.parse(raw),note=text=>({title:'',when:'',text}),said=()=>on().notes.map(n=>n.text).sort(),start=s=>{raw=JSON.stringify({...clean(null),things:[],...s});for(const x of [A,B]){x.newer=false;x.kept=true;x.load();}};
+  // Neither tab has heard from the other when it saves.
+  start({notes:[note('old'),note('both')]});A.data.notes.unshift(note('a'));A.data.notes=A.data.notes.filter(n=>n.text!=='old');B.data.notes.unshift(note('b'));B.data.notes.find(n=>n.text==='both').text='both, by b';A.save();B.save();assert.deepEqual(said(),['a','b','both, by b']);A.sync();assert.deepEqual(A.data.notes.map(n=>n.text).sort(),said());
+  start({});A.data.things.push(clean({things:[{type:'pillar',x:0,z:0}]}).things[0]);B.data.things.push(clean({things:[{type:'bowl',x:0,z:0}]}).things[0]);B.data.cloth='blue';A.save();B.save();const [p,q]=on().things;assert.equal(on().things.length,2);assert.equal(on().cloth,'blue');assert(Math.hypot(p.x-q.x,p.z-q.z)>=TYPES.pillar.r+TYPES.bowl.r-.002,'and they do not stand in each other');
+  // A setting belongs to the tab where it was chosen; the last choice is the one that is saved.
+  start({});A.data.sound='rain';A.save();assert.deepEqual(B.sync(),[]);assert.equal(B.data.sound,'none');B.data.notes.push(note('b'));B.save();assert.equal(on().sound,'rain','a tab that did not touch the sound leaves it');
+  // A practice numbered in one tab is not overwritten by a draft from the other.
+  start({rituals:[{title:'one'},{title:'two'}],draft:{title:'two!',steps:[],edits:1}});A.data.rituals.shift();A.data.draft.edits=0;A.save();B.data.draft.title='two!!';B.save();assert.deepEqual([on().draft.title,on().draft.edits],['two!!',null]);assert.deepEqual(on().rituals.map(r=>r.title),['two']);
+  // Older code keeps what it does not know, and stands back from a later version.
+  start({journal:[{text:'later'}]});A.data.notes.push(note('a'));A.save();assert.deepEqual(on().journal,[{text:'later'}]);
+  raw=JSON.stringify({...on(),v:2});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
+  // Erased is erased, also when the other tab saves afterwards. A full browser loses nothing that was already there.
+  start({notes:[note('secret')],candles:[{kind:'own',name:'Ana',at:0}]});A.erase();B.data.light=1;B.save();assert(!/secret|Ana/.test(raw));
+  start({notes:[note('kept')]});full=true;A.data.notes.push(note('new'));assert.equal(A.save(),false);full=false;B.data.notes.push(note('b'));B.save();assert.equal(A.save(),true);assert.deepEqual(said(),['b','kept','new']);
+  start({notes:[note('kept')]});A.import(JSON.stringify({...clean(null),notes:[note('file')]}));B.data.light=0;B.save();assert.deepEqual(said(),['file'],'a file replaces everything');delete globalThis.localStorage;
+  // The same in two real tabs, where each shows what the other did.
+  const {page:a,context,errors,S,panel}=await visit({state:{flat:true,things:[]}});await a.click('#s-enter-flat');const b=await context.newPage();b.on('pageerror',e=>errors.push(e.message));await b.goto(base+'#inside');await b.waitForSelector('.s-add button');
+  await a.click('.s-add button >> nth=0');await b.waitForSelector('.s-things>li');await b.click('.s-add button >> nth=4');await a.waitForFunction(()=>document.querySelectorAll('.s-things>li').length===2);assert.deepEqual((await S()).things.map(o=>o.type),['pillar','bowl']);
+  // A practice under way: it goes on in its own tab while the other saves, and ends in both.
+  await panel('practice');await a.click('.s-panel button:has-text("Sitting still")');await a.click('.s-panel .s-act:has-text("Begin")');await b.waitForSelector('.s-now.is-paused');await a.click('.s-next');await a.click('.s-next');await b.evaluate(()=>{Sanctuary.state.notes.push({title:'',when:'',text:'from b'});});await b.click('.s-mute');await a.waitForFunction(()=>Sanctuary.state.notes.length===1);
+  assert.equal((await S()).session.paused,false);const left=(await S()).session.left;await a.waitForFunction(n=>Sanctuary.state.session.left<n,left);await b.waitForFunction(()=>Sanctuary.state.session.at===2);await b.click('.s-now button:has-text("End now")');await a.waitForFunction(()=>!Sanctuary.state.session&&!document.querySelector('.s-now'));assert.deepEqual((await S()).things.map(o=>o.type),['pillar','bowl'],'the own altar is back in both');
+  assert.equal(await b.evaluate(()=>Sanctuary.sound().running),'off');
+  // Cards that the other tab has put away or shuffled again, while one of them is being read here.
+  await panel('cards');await a.waitForSelector('.s-peek');await a.check('[name=spread][value=three]',{force:true});await a.click('button:has-text("Shuffle the cards")');await a.click('.s-read .s-act');await a.click('.s-tc >> nth=2');await b.waitForSelector('.is-laid>.s-tc');await b.click('.s-read button:has-text("Put away without keeping")');await a.waitForFunction(()=>!Sanctuary.state.table&&document.querySelector('.s-table').hidden);
+  // Erasing in one tab clears the other.
+  await panel('keep');await a.click('button:has-text("Erase everything")');await a.click('button:has-text("Yes, erase everything")');await b.waitForFunction(()=>!Sanctuary.state.notes.length);await b.click('.s-mute');await b.waitForTimeout(400);assert(!/from b/.test(await b.evaluate(()=>localStorage.getItem('oa-sanctuary'))));
+  // A later version saved from another tab.
+  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:2}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
+  assert.deepEqual(errors,[]);await context.close();
+ },
  // The cards: chance is fair, no card comes twice, the order stays as it was shuffled, and readings and spreads are kept, opened and thrown away.
  async tarot(){
   const T=JSON.parse(readFileSync(new URL('../data/sanctuary-tarot.json',import.meta.url)));assert.equal(new Set(CARDS).size,78);assert.deepEqual(T.cards.map(c=>c.id),CARDS);
@@ -187,7 +220,7 @@ const PARTS={
    await page.click('[data-panel=remember]');await page.fill('.s-panel [inputmode=search]','anne fr');assert.deepEqual(await page.locator('.s-found b').allTextContents(),['Anne Frank']);await page.click('.s-found button');
    assert.equal(await page.getAttribute('.s-panel a[href^="people/"]','href'),'people/anne-frank.html');await page.fill('.s-panel textarea','<img src=x onerror=alert(1)> She wrote.');await page.click('.s-light');
    assert.equal(await page.textContent('.s-card h2'),'Anne Frank');let c=(await S()).candles;assert.deepEqual([c.length,c[0].kind,c[0].of],[1,'person','anne-frank']);
-   assert(await page.evaluate(id=>{const w=Sanctuary.room.whereLight(id),b=document.querySelector('.s-card').getBoundingClientRect();return w.x>b.right&&w.x<innerWidth&&w.y>60&&w.y<innerHeight-90;},c[0].id),'the new candle is in sight, clear of its card');
+   await page.waitForFunction(id=>{const w=Sanctuary.room.whereLight(id),b=document.querySelector('.s-card').getBoundingClientRect();return w.x>b.right&&w.x<innerWidth&&w.y>60&&w.y<innerHeight-90;},c[0].id);  // The new candle comes into sight, clear of its card, when the next picture is drawn
    await page.click('.s-card button:has-text("Put out")');assert.equal((await S()).candles.length,0);await page.click('.s-toast button');assert.equal((await S()).candles[0].text,'<img src=x onerror=alert(1)> She wrote.','Undo lights it again');
    await lightOne(page,'event','Wounded Knee');assert.match(await page.getAttribute('.s-panel a[href^="events/"]','href'),/^events\/.+\.html$/);await page.click('.s-light');
    await lightOne(page,'people',D.peoples[0].name);await page.click('.s-light');await lightOne(page,'lost');await page.click('.s-light');await lightOne(page,'own');await page.fill('.s-panel input[type=text]','My grandmother');await page.click('.s-light');

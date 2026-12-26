@@ -34,8 +34,20 @@ const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 let toastTimer; function toast(text, undo, label = t('Undo')) {
   const box = $('.s-toast', app); clearTimeout(toastTimer); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); toastTimer = setTimeout(() => box.replaceChildren(), undo ? 9000 : 4200);
 }
-let saveTimer; function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { const was = store.kept; store.save(); if (was !== store.kept && panel === 'keep') draw(); }, 200); }
+let saveTimer; function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { meet(); const was = store.kept; store.save(); if (was !== store.kept && panel === 'keep') draw(); }, 200); }
 addEventListener('pagehide', () => store.data && inside && store.save());
+// Another tab has saved something: show it here too. A tab that was asleep looks when it wakes.
+const OLD = 'The Sanctuary has been updated in another tab. Reload this page to go on saving here.';
+function meet() {
+  const was = store.newer, got = store.sync(), has = (...k) => k.some(x => got.includes(x)); if (!inside) return;
+  if (store.newer && !was) { toast(t(OLD)); if (panel === 'keep') draw(); }
+  if (!got.length) return; const had = app.contains(document.activeElement);
+  clearTimeout(toastTimer); $('.s-toast', app).replaceChildren();  // An Undo from before would now undo the other tab's work.
+  if (has('things', 'cloth')) { room?.setCloth(S.cloth); room?.setThings(S.things); if (!find(chosen)) chosen = null; room?.choose(chosen); }
+  if (has('session')) { if (!hall.on()) $('.s-now', app)?.remove(); ritual.tick(); } if (has('rituals')) ritual.moved(); if (has('table', 'spreads')) cards.moved(); if (has('candles')) hall.paint(true);
+  draw(); if (had && !app.contains(document.activeElement)) (S.flat || !room ? $('.s-now h2, .s-read h2, .s-panel h2, .s-leave', app) : $('#s-canvas'))?.focus({ preventScroll: true });
+}
+addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === null) meet(); }); addEventListener('pageshow', e => { if (e.persisted) meet(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) meet(); });
 
 /* ---------- The altar ---------- */
 function change(o, how) { room?.sync(o, how); save(); if (how !== 'text') draw(); }
@@ -88,7 +100,7 @@ const PANELS = {
     el('section', {}, el('h3', {}, t('Saved altars')), S.saved.length ? el('ul', { class: 's-saved' }, S.saved.map(a => el('li', {}, el('div', {}, el('b', {}, a.name), el('span', {}, [say(...DATA.places[a.place]), a.when && new Date(a.when + 'T12:00').toLocaleDateString(lang, { dateStyle: 'medium' })].filter(Boolean).join(', '))),
       btn(t('Open'), () => { const was = { place: S.place, cloth: S.cloth, things: S.things }, c = clean(a); Object.assign(S, { place: c.place, cloth: c.cloth, things: c.things }); show(true); toast(`“${a.name}” ${t('opened')}`, () => { Object.assign(S, was); show(true); }); }, { class: 's-link', 'aria-label': `${t('Open')} ${a.name}` }),
       btn(t('Delete'), () => { const i = S.saved.indexOf(a); S.saved.splice(i, 1); save(); draw(); toast(`“${a.name}” ${t('deleted')}`, () => { S.saved.splice(i, 0, a); save(); draw(); }); }, { class: 's-link', 'aria-label': `${t('Delete')} ${a.name}` })))) : el('p', { class: 's-hint' }, t('None saved yet.'))),
-    el('p', { class: store.kept ? 's-hint' : 's-warn' }, t(store.kept ? 'Your altar is saved in this browser as you go. It is not sent to us, and it is not on your other devices. Clearing your browser data removes it, and so may a private window. Anyone who uses this browser could open it.' : 'This browser is not letting us save. Your altar will be gone when you close the page, unless you save a copy as a file.')),
+    el('p', { class: store.kept ? 's-hint' : 's-warn' }, t(store.newer ? OLD : store.kept ? 'Your altar is saved in this browser as you go. It is not sent to us, and it is not on your other devices. Clearing your browser data removes it, and so may a private window. Anyone who uses this browser could open it.' : 'This browser is not letting us save. Your altar will be gone when you close the page, unless you save a copy as a file.')),
     el('div', { class: 's-stack' }, btn(t('Save a copy as a file'), () => { const u = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })), a = el('a', { href: u, download: 'my-sanctuary.json' }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }),
       el('label', { class: 's-file' }, t('Open a saved file'), el('input', { type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (f) { asked = { file: f.size > 4e6 ? '' : await f.text() }; draw(); $('.s-ask .s-act', app)?.focus(); } } })),
       asked?.file != null && ask('This replaces the altar, saved altars, practices, readings, candles, reflections and settings you have now. Open it?', 'Open it', 'Cancel', () => { try { S = store.import(asked.file); asked = null; settings(); show(true); toast(t('Your file has been opened')); } catch (e) { asked = null; draw(); toast(t('That is not a Sanctuary file, so nothing was changed.')); } }),

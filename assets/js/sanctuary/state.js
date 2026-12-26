@@ -96,18 +96,54 @@ export function clean(s) {
     candles: candles(s.candles) };
 }
 
+// The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
+// memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
+// Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving.
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles'], SINGLE = ['draft', 'tarot', 'table'], ALTAR = ['things', 'cloth', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
+const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
+function blend(base, mine, theirs) {  // Their list, without what this tab removed and with what it added. Something changed in both tabs is kept twice, never lost.
+  const gone = base.map(plain), added = mine.filter(o => { const i = gone.indexOf(plain(o)); if (i >= 0) gone.splice(i, 1); return i < 0; });
+  const rest = theirs.filter(o => { const i = gone.indexOf(plain(o)); if (i >= 0) gone.splice(i, 1); return i < 0; });
+  return added.includes(mine[0]) ? [...added, ...rest] : [...rest, ...added];
+}
+
 export const store = {
-  data: null, kept: true,  // kept: false when the browser refuses to save
-  load() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} this.data = clean(s); return this.data; },
-  save() { try { localStorage.setItem(KEY, JSON.stringify(this.data)); this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
+  data: null, kept: true, newer: false,  // kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
+  seen: null, base: null,  // The saved text this tab read or wrote last, and what each part was then
+  read() { let raw = null, s = null; try { raw = localStorage.getItem(KEY); s = JSON.parse(raw); } catch (e) {} if (!s || typeof s !== 'object' || Array.isArray(s)) s = null; this.newer = s?.v > V; if (this.newer) this.kept = false; return [raw, s]; },
+  load() { const [raw, s] = this.read(); this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
+  sync() {  // Take in what another tab has saved since. Returns the names of the parts that changed here.
+    const [raw, s] = this.read(); if (raw === this.seen || this.newer) return []; this.seen = raw;
+    const D = this.data, B = this.base, theirs = clean(s), T = parts(theirs), M = parts(D), they = k => T[k] !== B[k], quiet = v => v.replace(/"left":[\d.]+,/, ''), me = k => quiet(M[k]) !== quiet(B[k]), old = k => JSON.parse(B[k]), got = [];
+    // A clock that runs on is not a change: a practice ended in another tab ends here too.
+    const take = (k, v) => { D[k] = v; if (plain(v) !== M[k]) got.push(k); };
+    for (const k of LISTS) if (they(k)) take(k, me(k) ? clean({ [k]: blend(old(k), D[k], theirs[k]) })[k] : theirs[k]);
+    for (const k of SINGLE) if (they(k) && !me(k)) take(k, theirs[k]);
+    if (they('rituals') && (me('rituals') || me('draft')) && D.draft) D.draft.edits = null;  // The numbers of the practices have moved, so the draft becomes a new one.
+    if (ALTAR.some(they)) {  // The altar and the practice under way belong together.
+      if (!ALTAR.some(me)) ALTAR.forEach(k => take(k, theirs[k]));
+      else if (!D.session && !theirs.session) { const all = blend(old('things'), D.things, theirs.things).slice(0, MOST); all.forEach(o => settle(all, o)); take('things', all); if (!me('cloth')) take('cloth', theirs.cloth); }
+    }
+    for (const k of [...LISTS, ...SINGLE, ...ALTAR]) B[k] = T[k];
+    return got;
+  },
+  write(s) { try { const text = JSON.stringify(s); localStorage.setItem(KEY, text); this.seen = text; this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
+  save() {
+    this.sync(); const [, s] = this.read(); if (this.newer) return false;
+    const now = parts(this.data), mine = Object.keys(now).filter(k => !s || !Object.hasOwn(s, k) || now[k] !== this.base[k]);
+    if (this.write({ ...s, ...Object.fromEntries(mine.map(k => [k, this.data[k]])) })) for (const k of mine) this.base[k] = now[k];
+    return this.kept;
+  },
   export() { return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, reflections, candles and settings.', ...this.data }, null, 1); },
   import(text) {  // Throws when the file is not ours, and then changes nothing.
     if (text.length > 4e6) throw new Error('too big');
     const s = JSON.parse(text);
     if (!s || s.v !== V || !Array.isArray(s.things)) throw new Error('not ours');
-    return this.data = clean(s);
+    this.data = clean(s); this.read(); if (!this.newer && this.write(this.data)) this.base = parts(this.data);  // A file replaces everything
+    return this.data;
   },
-  erase() { try { localStorage.removeItem(KEY); } catch (e) {} return this.data = clean(null); }
+  erase() { try { localStorage.removeItem(KEY); } catch (e) {} this.newer = false; this.kept = true; this.seen = null; this.data = clean(null); this.base = parts(this.data); return this.data; }
 };
 
 // Keep things on the table and out of each other: the one being moved gives way.
