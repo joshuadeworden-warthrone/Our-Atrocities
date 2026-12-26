@@ -94,11 +94,13 @@
      "traditions": [
       {
        "name": "Buddhism",
-       "es": "Budismo"
+       "es": "Budismo",
+       "profile": "buddhism"
       },
       {
        "name": "Hinduism",
-       "es": "Hinduismo"
+       "es": "Hinduismo",
+       "profile": "hinduism"
       },
       {
        "name": "Jainism",
@@ -4062,6 +4064,1344 @@
      "effect": "positive",
      "scope": "West Bank, reported in 2013",
      "what": "Rabbis go with Palestinian farmers to help them harvest their olives. [s24]",
+     "drivers": [
+      "religious"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hinduism",
+   "name": "Hinduism",
+   "es": "Hinduismo",
+   "status": "review",
+   "checked": "2026-12-26",
+   "lede": "A family of traditions more than 3,000 years old, with no single founder, creed or central authority, followed by nearly 1.2 billion people. It has been used to defend caste and to fight it, sometimes from the same scriptures.",
+   "why": "Hinduism is held to the same nine parts as every other tradition. Part five covers harm done in its name or by its institutions. Hindu nationalism is a modern political movement, so part seven explains how it differs from the religion.",
+   "find": "Hindu Hindus Vedas Veda Rigveda Brahman karma dharma Vishnu Shiva Krishna goddess temple temples caste Dalit Dalits untouchability Brahmin sati suttee Hindutva yoga bhakti Ganges Hinduismo hindúes",
+   "photo": {
+    "src": "assets/photos/kedarnath-temple-in-rainy-season-29bd34.webp",
+    "alt": "A gray stone temple with a tall tower and crowds at its door, below snow-covered mountains",
+    "caption": "The temple of Kedarnath in the Himalayas, India.",
+    "credit": "Shivam Kumar 766 via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Kedarnath_Temple_in_Rainy_season.jpg",
+    "focus": "50% 45%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "No one founded Hinduism. Harvard's summary says that “the precise origins of Hindu thought and practice remain unknown and are much debated in scholarship.” [s2]",
+      "Even the name came from outside. Greeks and then Persians used it for the people who lived beyond the Indus River. The word “Hinduism” came into common use only in the 1800s, under British rule. [s1] It gathers many traditions that had not always seen themselves as one. [s2]",
+      "The oldest part is the religion of the Vedas. Ancient DNA shows that herders from the northern grasslands added to the peoples of South Asia around 4,000 years ago, after the Indus cities declined. [s3] Part seven takes up what that can and cannot tell us."
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/rigveda-ms2097-647eab.webp",
+      "alt": "Two manuscript pages of handwritten Sanskrit in black ink with small red accent marks",
+      "caption": "A manuscript of the Rigveda from the early 1800s. The red marks show how to chant each word.",
+      "credit": "Unknown scribe via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Rigveda_MS2097.jpg",
+      "focus": "50% 50%"
+     },
+     "blocks": [
+      "The Rigveda is the oldest of the four Vedas. It holds 1,028 hymns, and UNESCO's record says that its oldest portions are perhaps three thousand years old. [s4]",
+      "For most of that time it lived in memory. Priests passed it on by voice, “with little change in its language and intonation.” The oldest of the 30 manuscripts in UNESCO's register was copied in 1464. [s4]",
+      "Law books such as the Laws of Manu set out duties by birth. Part five quotes what it says about people outside the four classes. [s5] Hindus have never agreed on how much weight those books carry. In 1927 B. R. Ambedkar burned a copy in public. [s11]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Many Hindus see the universe as filled with a divine reality, often called Brahman. [s1] Vishnu, Shiva and the great goddess are among the most widely worshipped forms of the divine. [s2]",
+      "Karma is the moral effect of what a person does. Dharma is duty and right order. [s2] What those duties are has been argued over for as long as there have been texts.",
+      "There is no creed that every Hindu must accept. The Pluralism Project at Harvard says of the many schools: “On the whole, none considers the other a heretic.” [s1] That openness toward ideas has often stood beside strict rules about birth."
+     ]
+    },
+    {
+     "id": "expansion",
+     "figure": {
+      "src": "assets/photos/angkor-wat-46cf26.webp",
+      "alt": "The five towers of Angkor Wat reflected in a pond with lilies",
+      "caption": "Angkor Wat, Cambodia. It was built for Vishnu and later became Buddhist.",
+      "credit": "Bjørn Christian Tørrissen via Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg",
+      "focus": "50% 45%"
+     },
+     "blocks": [
+      "Hindu worship was carried far beyond India. In Cambodia, King Suryavarman II built Angkor Wat for Vishnu in the 1100s. It later became a Buddhist temple. [s6]",
+      "Hindus have also been persecuted. The Portuguese rulers of Goa set up an Inquisition that tried people accused of keeping Hindu customs after baptism. [s34] The archive's record of the Partition of India covers the killing of Hindus, Muslims and Sikhs in 1947.",
+      "In the early 1990s about 100,000 Hindus, known as Pandits, left the Kashmir Valley during an armed revolt. The state counted 219 killed between 1990 and 2008. A Pandit group that stayed estimates 650 over 20 years. [s32]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "Ancient law to today",
+       "title": "Caste and untouchability",
+       "text": [
+        "The Laws of Manu say that the homes of certain groups “shall be outside the village,” that they shall wear “the garments of the dead,” and that they shall eat “from broken dishes.” [s5] For centuries people born into such groups were kept from wells, roads and temples.",
+        "India abolished untouchability in 1950. In 1999 Human Rights Watch still counted some 160 million people living with it, more than one in six Indians. Police recorded 98,349 crimes against them in 1994 to 1996, among them 1,660 murders and 2,814 rapes. [s9] The same report found girls, usually Dalits, dedicated to temples and forced into prostitution. [s10]"
+       ],
+       "role": "both",
+       "why": "Religious texts ranked people by birth, and the idea of karma was used to say that they had earned it. [s10] Land, labor and power also kept the system in place.",
+       "against": "Hindu poets such as Ravidas sang against caste. [s28] In 1927 Ambedkar led people to drink from a public tank that was closed to them. [s11] At Vaikom, from 1924 to 1925, upper-caste Hindus joined the protest to open the roads around a temple. [s12]",
+       "records": [
+        "india-untouchability-ban-1950"
+       ],
+       "year": -100
+      },
+      {
+       "when": "Recorded in the 1800s, and again in 1987",
+       "title": "The burning of widows",
+       "text": [
+        "In some Hindu families a widow was burned with her husband's body, a practice called sati. In fifteen districts, officials counted 335 deaths in 1824 and 433 in 1825. [s15] The British governor-general banned it on December 4, 1829. [s13]",
+        "In September 1987 Roop Kanwar, who was 18, died on her husband's pyre in Deorala, Rajasthan, before a large crowd. Forty-five people were accused and later acquitted. India passed a new law against sati that year. [s16]"
+       ],
+       "role": "both",
+       "why": "Defenders called it a holy act. The 1829 law answered that it is “nowhere enjoined by the religion of the Hindus as an imperative duty.” [s13]",
+       "against": "The Hindu reformer Rammohun Roy wrote against it from 1818, using Hindu scripture. [s14] In 1987 women's groups and the Hindu leader Swami Agnivesh protested. [s16]",
+       "year": 1829
+      },
+      {
+       "when": "January 30, 1948",
+       "title": "The murder of Gandhi",
+       "text": [
+        "Nathuram Godse shot Mohandas Gandhi, the Hindu leader who had led India's nonviolent struggle for independence. Godse had been involved with two Hindu nationalist groups, the RSS and the Hindu Mahasabha. He was executed, and his brother served a fifteen-year sentence. [s17]"
+       ],
+       "role": "both",
+       "why": "Godse saw himself as a defender of the “Hindu motherland” against Muslims. [s17] His cause was a nation defined by religion.",
+       "year": 1948
+      },
+      {
+       "when": "December 6, 1992",
+       "title": "The Babri mosque torn down",
+       "text": [
+        "A Hindu nationalist crowd destroyed a mosque in Ayodhya that had stood for more than 450 years. Many Hindus believe that the god Rama was born at the site.",
+        "In 2019 India's Supreme Court called the destruction “an egregious violation of the rule of law.” It gave the land to a trust to build a temple, and ordered five acres to be set aside for a mosque. [s18]"
+       ],
+       "role": "both",
+       "why": "The claim to the site was religious. The campaign was also political.",
+       "year": 1992
+      },
+      {
+       "when": "February and March 2002",
+       "title": "The killings in Gujarat",
+       "text": [
+        "On February 27, 2002, a Muslim mob attacked a train at Godhra, and 59 people died. Attacks on Muslims across the state followed, and nearly 2,000 people were killed. [s19] At Naroda Patia at least 65 were killed in one day. Witnesses named local leaders of the Hindu nationalist groups VHP and Bajrang Dal and of the ruling party, the BJP. [s20]",
+        "Courts have convicted people for the train attack and for some of the massacres. [s19] Human Rights Watch said that strong evidence linked the state government of Narendra Modi to the attacks. He denied any role. [s19] In 2022 the Supreme Court upheld the investigators who had cleared him and 63 others. [s21] It said that a failure of administration “is not the same as a State sponsored violence.” [s22]"
+       ],
+       "role": "both",
+       "why": "The victims were picked by religion. Politics and revenge for the train attack drove the violence too.",
+       "year": 2002
+      },
+      {
+       "when": "August 2008 onward",
+       "title": "Christians attacked in Kandhamal",
+       "text": [
+        "After gunmen killed the Hindu leader Swami Laxmanananda, mobs attacked Christians in the Kandhamal district of Odisha. The killing was attributed to Maoist rebels. [s23]",
+        "The state counted 39 dead. Those who brought the case said about 93. Some 4,822 houses were affected. In 2016 the Supreme Court called the low number of convictions “quite disturbing” and ordered more compensation. [s23]"
+       ],
+       "role": "both",
+       "why": "Christians were attacked for a murder attributed to others. We have not yet researched the older disputes over land and conversion in the district.",
+       "year": 2008
+      },
+      {
+       "when": "May 2015 to December 2018",
+       "title": "Killings in the name of the cow",
+       "text": [
+        "Many Hindus hold the cow sacred. Groups calling themselves cow protectors attacked people they accused of killing or trading cattle. Human Rights Watch counted at least 44 people killed, 36 of them Muslims, and said that police often stalled cases or took part. [s24]",
+        "In July 2018 the Supreme Court told the states to prevent and punish such attacks. Human Rights Watch reported that most had not complied. [s24]"
+       ],
+       "role": "both",
+       "why": "The stated reason was religious. Most of the dead belonged to one minority.",
+       "year": 2015
+      },
+      {
+       "when": "Crime in 2013, convicted in 2018",
+       "title": "Sexual abuse and its concealment",
+       "text": [
+        "Asaram, a guru with a large following, was sentenced to life in prison in 2018 for raping a 16-year-old girl at his retreat near Jodhpur. Two of his former aides who were key witnesses were murdered in 2014 and 2015. [s25]",
+        "In July 2026 the Rajasthan High Court upheld his rape conviction and life sentence. It dropped the charges of gang rape and conspiracy, and acquitted two people convicted with him. [s26]"
+       ],
+       "role": "institution",
+       "why": "He used the trust of a family who followed him. This is one case, and we have not found a study of how common such abuse is in Hindu institutions.",
+       "year": 2018
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "figure": {
+      "src": "assets/photos/portrait-of-raja-ram-mohun-roy-1833-2dbc5e.webp",
+      "alt": "A painted portrait of a man with a mustache in a red and gold turban and a dark blue coat",
+      "caption": "Rammohun Roy, painted by Rembrandt Peale in 1833.",
+      "credit": "Rembrandt Peale via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Portrait_of_Raja_Ram_Mohun_Roy,_1833.jpg",
+      "focus": "50% 30%"
+     },
+     "blocks": [
+      "Zero as a number. In 628 the Indian mathematician Brahmagupta wrote the first known text to treat zero as a number. A dot for zero appears in the Bakhshali manuscript, parts of which date from the 200s or 300s. A zero is also carved on a temple wall in Gwalior from the 800s. [s27]",
+      "Songs against caste. Ravidas, a poet of the 1500s, belonged to a movement of devotion that “leveled all caste distinctions.” His songs are also in Sikh scripture. [s28]",
+      "The case against sati. Rammohun Roy argued from Hindu texts that burning widows was forbidden, and that “the faults which you have imputed to women are not planted in their constitution by nature.” [s14]",
+      "Meals for children. The Akshaya Patra Foundation, which takes its name from Hindu mythology, was feeding 1.2 million Indian schoolchildren a day in 2011. [s29]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is caste part of Hinduism?",
+       "Hindus disagree, and so do the texts. The Laws of Manu rank people by birth. [s5] Human Rights Watch called caste “a defining feature of Hinduism.” [s10] Poets such as Ravidas rejected it from inside the tradition. [s28] Ambedkar left Hinduism and became a Buddhist in 1956, and many thousands of Dalits did so with him. [s35]"
+      ],
+      [
+       "Did the people of the Vedas come from outside India?",
+       "Partly, on the present evidence. A 2019 study of 523 ancient genomes found that people with ancestry from the northern grasslands arrived around 4,000 years ago. [s3] Many scholars connect them with the arrival of the language family that Sanskrit belongs to. DNA cannot show what anyone believed or spoke, and the religion as we know it grew in India over many centuries. The question is also political, because it touches on who can call themselves native."
+      ],
+      [
+       "Is Hindutva the same as Hinduism?",
+       "No. Hindutva is a political idea about who belongs to the Indian nation. V. D. Savarkar, who shaped it, wrote in 1923 that “Hindutva is not identical with what is vaguely indicated by the term Hinduism.” [s30] Its supporters use Hindu symbols, and some of the worst chapters on this page came from its groups. Many Hindus oppose it."
+      ],
+      [
+       "How many temples did Muslim rulers destroy?",
+       "Far fewer than some claim. The historian Richard Eaton found eighty cases “whose historicity appears reasonably certain,” against the 60,000 claimed by some Hindu nationalists. Hindu kings also destroyed the temples of rival kings. [s31] Eaton's count covers what the evidence can show, so it is not a complete total."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "There were nearly 1.2 billion Hindus in 2020, [s7] about 14.9 percent of the world. [s8] About 95 percent live in India. Hindus are 79 percent of India and 81 percent of Nepal, and about 3 million live in the United States. [s7]",
+      "India's constitution does not name a state religion, but religion shapes its politics. By 2023 twelve Indian states had laws restricting religious conversion. The U.S. Commission on International Religious Freedom called them “inconsistent with international human rights law.” [s33]",
+      "Caste discrimination has been illegal since 1950, and the archive has a record of that ban. The figures in part five show how far law and life can stand apart."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The Supreme Court judgments, the text of the 1829 law, Roy's own tracts and the translated Laws of Manu.",
+      "Weaker ground. The dates of the oldest texts, which were spoken long before they were written. Counts of the dead in Gujarat, Kandhamal and Kashmir also differ between governments and victims' groups. Several modern chapters rest on one human rights organization.",
+      "What is missing. This profile says little about village and regional worship, the great epics, Hindu philosophy, women's own religious lives, Nepal, Bali or the Caribbean. It has not yet covered violence between Hindus and Buddhists or Jains, or attacks on Hindus in Pakistan and Bangladesh. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Hinduism. The longest harm on this page is caste, which had support in religious texts and in everyday power. The modern killings came mostly from movements that turned a religion into a national identity. Hindus were also among the first to fight both. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "What Does “Hindu” Mean?",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/what-does-%E2%80%9Chindu%E2%80%9D-mean",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Hinduism",
+     "publisher": "Religion and Public Life, Harvard Divinity School",
+     "url": "https://rpl.hds.harvard.edu/resource/hinduism",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "The Formation of Human Populations in South and Central Asia (2019)",
+     "publisher": "Narasimhan and others, Science",
+     "url": "https://pure.psu.edu/en/publications/the-formation-of-human-populations-in-south-and-central-asia/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "Rigveda: nomination to the Memory of the World Register",
+     "publisher": "UNESCO",
+     "url": "https://media.unesco.org/sites/default/files/webform/mow001/india_rigveda.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "The Laws of Manu, chapter 10 (translated by Georg Bühler)",
+     "publisher": "Internet Sacred Text Archive",
+     "url": "https://sacred-texts.com/hin/manu/manu10.htm",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Angkor Wat",
+     "publisher": "World History Encyclopedia",
+     "url": "https://www.worldhistory.org/Angkor_Wat/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Hindu population change",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/hindu-population-change/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "Broken People: Caste Violence Against India's “Untouchables” (1999)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.refworld.org/reference/countryrep/hrw/1999/en/57470",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "Broken People: the context of caste violence",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/reports/1999/india/India994-04.htm",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Mahad Satyagraha",
+     "publisher": "Supreme Court of India",
+     "url": "https://main.sci.gov.in/AMB/mahadsatyagraha.php",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "100 years on, remembering Vaikom Satyagraha as an anti-caste civil rights movement (2023)",
+     "publisher": "The News Minute",
+     "url": "https://www.thenewsminute.com/kerala/100-years-remembering-vaikom-satyagraha-anti-caste-civil-rights-movement-175802",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "Sati Regulation XVII, A.D. 1829 of the Bengal Code, and Bentinck's letters",
+     "publisher": "Women in World History, George Mason University",
+     "url": "https://chnm.gmu.edu/wwh/p/103.html",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "Rammohun Roy's Conferences on the Practice of Burning Widows Alive (1818 and 1820)",
+     "publisher": "Women in World History, George Mason University",
+     "url": "https://chnm.gmu.edu/wwh/p/101.html",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "British Abolish Suttee in India",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://www.ebsco.com/research-starters/history/british-abolish-suttee-india",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Policing Sati (2023)",
+     "publisher": "Saumya Saxena, Cambridge University Press",
+     "url": "https://www.cambridge.org/core/product/BC5AB8CE00A4F2BB630C0294F0A2DB70/core-reader",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "Nathuram Godse, the RSS, and the Murder of Gandhi",
+     "publisher": "Vinay Lal, MANAS, UCLA",
+     "url": "https://southasia.ucla.edu/history-politics/hindu-rashtra/nathuram-godse-rss-murder-gandhi",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "Babri Masjid demolition was a serious violation of rule of law, says Supreme Court (2019)",
+     "publisher": "Scroll",
+     "url": "https://scroll.in/latest/943178/ayodhya-verdict-babri-masjid-demolition-was-a-serious-violation-of-rule-of-law-says-supreme-court",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "India: A Decade on, Gujarat Justice Incomplete (2012)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2012/02/24/india-decade-gujarat-justice-incomplete",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "Impunity for Attacks Against Muslims (Gujarat, 2003)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/reports/2003/india0703/Gujarat-03.htm",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "Supreme Court dismisses Zakia Jafri's plea against SIT clean chit to Narendra Modi in Gujarat riots case (2022)",
+     "publisher": "The Tribune",
+     "url": "https://www.tribuneindia.com/news/nation/sc-dismisses-zakia-jafris-plea-challenging-sits-clean-chit-to-64-people-including-then-cm-narendra-modi-in-2002-gujarat-riots-case-406574",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Zakia Jafri: Judgment Summary (2022)",
+     "publisher": "Supreme Court Observer",
+     "url": "https://www.scobserver.in/reports/zakia-jafri-judgment-summary/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "Judgment on the Kandhamal violence, August 2, 2016",
+     "publisher": "Supreme Court of India",
+     "url": "https://main.sci.gov.in/jonew/judis/43835.pdf",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s24",
+     "title": "India: Vigilante “Cow Protection” Groups Attack Minorities (2019)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2019/02/19/india-vigilante-cow-protection-groups-attack-minorities",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s25",
+     "title": "Indian court jails spiritual guru Asaram Bapu for life over devotee rape (2018)",
+     "publisher": "AFP, in Dawn",
+     "url": "https://www.dawn.com/news/1403788",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s26",
+     "title": "High Court Upholds Asaram's Life Sentence, Drops Gang Rape Charges (2026)",
+     "publisher": "Outlook India",
+     "url": "https://www.outlookindia.com/national/high-court-upholds-asaram-life-sentence-drops-gang-rape-charges",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s27",
+     "title": "Carbon dating finds Bakhshali manuscript contains oldest recorded origins of the symbol 'zero'",
+     "publisher": "University of Oxford",
+     "url": "https://www.glam.ox.ac.uk/node/218481",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s28",
+     "title": "Ravidas",
+     "publisher": "The Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/ravidas",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s29",
+     "title": "Foundation's lunches nourish Indian children (2011)",
+     "publisher": "Al Jazeera",
+     "url": "https://www.aljazeera.com/amp/features/2011/5/7/foundations-lunches-nourish-indian-children",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s30",
+     "title": "What is Hindutva? (2016)",
+     "publisher": "A. G. Noorani, Dawn",
+     "url": "https://www.dawn.com/news/1301496/what-is-hindutva",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s31",
+     "title": "Temple desecration in pre-modern India (2000)",
+     "publisher": "Richard Eaton, Frontline",
+     "url": "https://mail.franpritchett.com/00islamlinks/txt_eaton_temples1.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s32",
+     "title": "Kashmiri Pandits: Why we never fled Kashmir (2011)",
+     "publisher": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2011/8/2/kashmiri-pandits-why-we-never-fled-kashmir",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s33",
+     "title": "USCIRF Releases New Report on India's State-Level Anti-Conversion Laws (2023)",
+     "publisher": "U.S. Commission on International Religious Freedom",
+     "url": "https://uscirf.gov/release-statements/uscirf-releases-new-report-indias-state-level-anti-conversion-laws",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s34",
+     "title": "The Inquisition Tribunal in Goa: Why and for What Purpose? (2017)",
+     "publisher": "José Pedro Paiva, Journal of Early Modern History",
+     "url": "https://estudogeral.sib.uc.pt/bitstream/10316/45000/1/The%20Inquisition%20Tribunal.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s35",
+     "title": "Timeline of Ambedkar's life: the 1950s",
+     "publisher": "Frances Pritchett, Columbia University",
+     "url": "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/timeline_files/timeline_content08.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    }
+   ],
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "None. Its beginnings are unknown and debated. [s2]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Many. Large groups center on Vishnu, on Shiva or on the great goddess. [s2]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Vedas are the oldest. [s4] Epics, law books and devotional songs came later."
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Rammohun Roy against sati, and the temple road protest at Vaikom. [s14] [s12]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "Nearly 1.2 billion, about 14.9 percent of the world. [s7] [s8]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -1000,
+     "when": "Perhaps 3,000 years ago",
+     "title": "The hymns of the Rigveda",
+     "text": "The oldest hymns were composed and passed on by voice. The date is an estimate. [s4]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 628,
+     "when": "628",
+     "title": "Zero as a number",
+     "text": "Brahmagupta wrote the first known text to treat zero as a number. [s27]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1113,
+     "when": "1113 to 1150",
+     "title": "Angkor Wat",
+     "text": "King Suryavarman II, who built it for Vishnu, ruled Cambodia. [s6]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "expansion"
+    },
+    {
+     "year": 1464,
+     "when": "1464",
+     "title": "A copy that survives",
+     "text": "The oldest of the Rigveda manuscripts in UNESCO's register was written. [s4]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1500,
+     "when": "1500s",
+     "title": "Ravidas sings against caste",
+     "text": "His songs of devotion were later taken into Sikh scripture too. [s28]",
+     "kind": "reform",
+     "evidence": "scholarship",
+     "part": "contributions"
+    },
+    {
+     "year": 1818,
+     "when": "1818",
+     "title": "Roy's first tract",
+     "text": "Rammohun Roy argued from Hindu texts that burning widows was wrong. [s14]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1924,
+     "when": "March 30, 1924",
+     "title": "The protest at Vaikom begins",
+     "text": "It lasted 604 days and opened three of the four roads around a temple. [s12]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1927,
+     "when": "March 20, 1927",
+     "title": "Drinking from the tank at Mahad",
+     "text": "Ambedkar led people called untouchable to drink from a public tank. [s11]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1936,
+     "when": "1936",
+     "title": "Temples opened in Travancore",
+     "text": "A royal order let people of every Hindu caste enter the state's temples. [s12]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "dark"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "India, 2023",
+     "what": "Many schools live side by side, [s1] and twelve states have laws that restrict conversion. [s33]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Kandhamal, 2008",
+     "what": "Mobs attacked Christians after a murder attributed to Maoists. [s23]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Christians attacked in Kandhamal"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Gujarat, 2002",
+     "what": "Nearly 2,000 people were killed after 59 died in an attack on a train. [s19]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "The killings in Gujarat"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Ayodhya, December 1992",
+     "what": "A crowd destroyed a mosque that had stood for more than 450 years. [s18]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "The Babri mosque torn down"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "India, 2011",
+     "what": "A foundation with Hindu roots fed 1.2 million schoolchildren a day. [s29]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "India, 628",
+     "what": "Brahmagupta treated zero as a number. He worked in a Hindu society, but we cannot say that religion caused it. [s27]"
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, 1800s to 1987",
+     "what": "Widows were burned in the name of religion, and Hindu reformers used scripture against it. [s15] [s14]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "The burning of widows"
+    },
+    {
+     "area": "humanitarian",
+     "effect": "negative",
+     "scope": "India, 1990s",
+     "what": "Some 160 million people still lived with untouchability after it was banned. [s9]",
+     "drivers": [
+      "religious",
+      "economic"
+     ],
+     "chapter": "Caste and untouchability"
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Cambodia, 1100s",
+     "what": "Angkor Wat was built as a temple to Vishnu. [s6]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "peace",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Gandhi's nonviolence drew on Hindu ideas and on others. We have not yet opened sources that show how much came from each."
+    }
+   ]
+  },
+  {
+   "id": "buddhism",
+   "name": "Buddhism",
+   "es": "Budismo",
+   "status": "review",
+   "checked": "2026-12-26",
+   "lede": "A path that began in ancient India with the teacher called the Buddha and now has about 324 million followers. It is widely known for teaching nonviolence. Its history also holds armed monks, sermons for war and nationalism preached from temples.",
+   "why": "Buddhism is held to the same nine parts as every other tradition. Part five covers harm done in its name or by its institutions. What was done to Buddhists is told in part four.",
+   "find": "Buddhist Buddhists Buddha Siddhartha Gautama Zen Theravada Mahayana Vajrayana Tibetan Dalai Lama dharma nirvana monk monks nuns sangha sutra sutras stupa pagoda monastery monasteries Ashoka Budismo budistas",
+   "photo": {
+    "src": "assets/photos/borobudur-temple-park-indonesia-stupas-of-borobu-c2f76c.webp",
+    "alt": "Bell-shaped stone stupas on a terrace at Borobudur, with mist and mountains behind",
+    "caption": "Stupas at Borobudur, a Buddhist monument in Java, Indonesia.",
+    "credit": "CEphoto, Uwe Aranas via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-01.jpg",
+    "focus": "50% 45%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Buddhism goes back to Siddhartha Gautama, a teacher in northern India and Nepal who became known as the Buddha, or awakened one. Many books give his dates as about 563 to 483 BCE. [s1] Scholars still dispute them. [s2]",
+      "In 2013 archaeologists at Lumbini, Nepal, which tradition names as his birthplace, reported a wooden structure from the 500s BCE under a later temple. Until then, no evidence at the site was older than the 200s BCE. [s2] The find shows an early shrine. It does not prove who it was for.",
+      "In the 200s BCE the emperor Ashoka, who ruled most of India, supported the new religion and sent out missionaries. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "figure": {
+      "src": "assets/photos/jingangjing-ec08d1.webp",
+      "alt": "A woodblock print of the Buddha teaching, surrounded by followers, beside columns of Chinese text",
+      "caption": "The opening of the Diamond Sutra, printed in China in 868.",
+      "credit": "Unknown printer via Wikimedia Commons",
+      "license": "public domain",
+      "license_url": "",
+      "link": "https://commons.wikimedia.org/wiki/File:Jingangjing.jpg",
+      "focus": "50% 50%"
+     },
+     "blocks": [
+      "The Buddha left no writings that we know of. His followers passed on his words by memory. The Pali Canon is the scripture of Theravada Buddhists. Mahayana Buddhists add many later texts, called sutras. [s1]",
+      "The oldest Buddhist manuscripts known are from Gandhara, in today's Pakistan and Afghanistan. They were written on birch bark between the first century BCE and the 200s CE. [s3]",
+      "A copy of the Diamond Sutra is the oldest printed book that carries a date: May 11, 868. A note says that it was “reverently made for universal free distribution by Wang Jie on behalf of his two parents.” [s4]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "At the center are four truths: life involves suffering, suffering comes from craving, it can end, and there is a path that ends it. [s1]",
+      "There are three broad branches. Theravada is strongest in Sri Lanka and Southeast Asia, Mahayana in East Asia, and Vajrayana in Tibet and the Himalayas. [s1] Monks and nuns keep strict rules. Most other Buddhists give to them, honor the Buddha and try to act well.",
+      "Buddhists do not worship a creator god. Whether to call it a religion, a philosophy or both is an old question, and Buddhists answer it in different ways."
+     ]
+    },
+    {
+     "id": "expansion",
+     "figure": {
+      "src": "assets/photos/taller-buddha-of-bamiyan-before-and-after-destru-f16647.webp",
+      "alt": "Two views of the same cliff niche, one with a giant standing Buddha and one empty",
+      "caption": "The taller Buddha of Bamiyan, Afghanistan, before and after it was destroyed in 2001.",
+      "credit": "UNESCO, A. Lezine and others via Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "link": "https://commons.wikimedia.org/wiki/File:Taller_Buddha_of_Bamiyan_before_and_after_destruction.jpg",
+      "focus": "50% 30%"
+     },
+     "blocks": [
+      "Buddhism had reached China by the first century CE. [s1] At Nalanda, in India, monks taught and studied for centuries, and the site was in use from the 200s BCE to the 1200s CE. [s7]",
+      "Buddhists have been persecuted too. In 845 a Chinese emperor had temples destroyed across the whole empire and forced monks and nuns back to ordinary life. [s8] In 1960 the International Commission of Jurists found that “acts of genocide had been committed in Tibet in an attempt to destroy the Tibetans as a religious group.” [s9]",
+      "Under the Khmer Rouge in Cambodia, close to 62,000 of 65,000 monks died, by one account. [s11] In 2001 the rulers of Afghanistan blew up two giant Buddhas carved into the cliffs at Bamiyan, one 38 meters tall and the other 55. [s10]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "1532 to 1536",
+       "title": "Temples at war in Kyoto",
+       "text": [
+        "Buddhist schools in medieval Japan had their own armies. In 1532 followers of the Hokke school burned the Honganji, the main temple of a rival school.",
+        "In July 1536 warrior monks of the Tendai school and their allies destroyed all 21 Hokke temples in Kyoto. Tens of thousands of Hokke followers were killed or driven out. [s12]"
+       ],
+       "role": "both",
+       "why": "The schools disagreed on doctrine. They were also fighting for control of the city.",
+       "year": 1536
+      },
+      {
+       "when": "From early modern Japan to the 1980s",
+       "title": "Outcasts, even after death",
+       "text": [
+        "People known as burakumin were treated as outcasts in Japan. Some Soto Zen temples gave their dead insulting names that marked them forever, and karma was used to say that they deserved their place. [s14]",
+        "In 1979 a leader of the Soto school told a world conference that there was no such discrimination in Japan. He later apologized, and in 1984 the school pledged to end it. [s14]"
+       ],
+       "role": "both",
+       "why": "Teaching about karma gave prejudice a reason. The prejudice was older and wider than any one school.",
+       "year": 1600
+      },
+      {
+       "when": "1868 to 1945",
+       "title": "Zen in the service of war",
+       "text": [
+        "Leaders of Japanese Zen supported the country's wars. In 1939 the Zen teacher Harada Sogaku wrote: “If ordered to march: tramp, tramp or shoot: bang, bang.” He presented it as the highest wisdom. [s13]",
+        "In 1992 the Soto school admitted it: “Since the Meiji period, our sect has cooperated in waging war.” [s13]"
+       ],
+       "role": "justification",
+       "why": "The aims were those of the state. Zen teachers lent it their language of obedience and selflessness.",
+       "year": 1939
+      },
+      {
+       "when": "1989 to the early 1990s",
+       "title": "Bhutan drives out a minority",
+       "text": [
+        "Under the slogan “one nation, one people,” Bhutan's government pressed the culture of its Buddhist ruling group on everyone. In 1989 it ordered a dress code and dropped Nepali from schools. [s15]",
+        "From the end of 1990 tens of thousands of Nepali-speaking people, most of them Hindu, were evicted. By 2007 more than 106,000 refugees were living in camps in Nepal. [s15]"
+       ],
+       "role": "context",
+       "why": "This was mainly about language, ethnicity and power. Religion was part of the culture that the state imposed.",
+       "year": 1990
+      },
+      {
+       "when": "June 15, 2014",
+       "title": "Anti-Muslim riots in Sri Lanka",
+       "text": [
+        "In Aluthgama, crowds attacked Muslims after a rally by the Bodu Bala Sena, a Buddhist nationalist group. Its leader, the monk Gnanasara Thera, had led the rally. At least four Muslims were killed and 80 people were injured. [s16]"
+       ],
+       "role": "both",
+       "why": "A monk's authority was used to stir up fear of a religious minority.",
+       "year": 2014
+      },
+      {
+       "when": "2013 to 2017",
+       "title": "Monks and the Rohingya",
+       "text": [
+        "In Myanmar, the monk Wirathu preached against Muslims, once saying “you can't sleep next to a mad dog.” [s18] A monks' movement known as Ma Ba Tha pushed through four laws on race and religion in 2015 and spread hate speech. [s17]",
+        "The army's mass killing and expulsion of the Rohingya has its own record in this archive. The army carried it out. The preaching helped to make Muslims a target."
+       ],
+       "role": "justification",
+       "why": "Nationalist monks presented Muslims as a danger to Buddhism.",
+       "against": "The state committee of senior monks said that it had never endorsed Ma Ba Tha, [s19] and in 2017 it banned the group and stopped Wirathu from preaching for a year. [s18] The Dalai Lama said that the Buddha would have “definitely helped those poor Muslims.” [s20]",
+       "records": [
+        "rohingya-genocide"
+       ],
+       "own_record": true,
+       "year": 2015
+      },
+      {
+       "when": "Reported in 2017, official findings in 2020",
+       "title": "Sexual abuse and its concealment",
+       "text": [
+        "Sogyal Lakar, a famous Tibetan teacher, founded the group Rigpa. Britain's charity regulator found that students had been “subjected to serious physical, sexual and emotional abuse by him.” [s21]",
+        "It also found that trustees of the group in Britain knew of complaints, played them down and did not protect students. [s21]"
+       ],
+       "role": "institution",
+       "why": "Students were taught to trust a teacher completely. This is one group, and we have not found a study of how common such abuse is in Buddhist institutions.",
+       "year": 2017
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "A ruler's regret. After a war in which he says 100,000 people were killed and 150,000 deported, [s6] Ashoka had these words cut into rock: “Now Beloved-of-the-Gods feels deep remorse for having conquered the Kalingas.” [s5]",
+      "Respect for other faiths. Another of Ashoka's edicts warns that whoever praises his own religion and condemns others only harms his own. He also had healing herbs planted for people and animals. [s5]",
+      "Printing. The wish to spread Buddhist texts gave us the oldest dated printed book. [s4]",
+      "Dignity for Dalits. On October 14, 1956, B. R. Ambedkar became a Buddhist in Nagpur, India. He had fought all his life against caste. Many thousands of Dalits did so with him. [s24]",
+      "Walking for peace. In April 1992 the monk Maha Ghosananda led the first of many peace walks across Cambodia, after a war that had killed most of its monks. [s11]",
+      "Standing up to an army. In September 2007 monks in Myanmar led marches against military rule and turned their bowls over, refusing gifts from soldiers. Two years later about 240 monks were in jail. [s23]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is Buddhism always peaceful?",
+       "No. Its first rule for everyone is not to kill, and many Buddhists have paid a price for peace. But part five shows monks who fought, and teachers who blessed war. Like other traditions, it has been used for both."
+      ],
+      [
+       "Can women be ordained?",
+       "It depends on the place. In Thailand a 1928 order forbids monks to ordain women. By 2018 about 270 women had been ordained abroad. One of them, Dhammananda, said: “It's been 90 years and the social context has changed, but they still don't accept us.” [s22]"
+      ],
+      [
+       "Do people deserve their suffering because of karma?",
+       "Some Buddhist institutions taught that the poor and the outcast had earned their place, and Japan's Soto school later admitted the harm that it did. [s14]"
+      ],
+      [
+       "When did the Buddha live?",
+       "No one knows for certain. Many books say about 563 to 483 BCE. [s1] Others put his life later. The wooden shrine found at Lumbini supports an early date, but it does not settle the question. [s2]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "There were about 324 million Buddhists in 2020, just over 4 percent of the world. That is 5 percent fewer than in 2010. Buddhists were the only major religious group that shrank. [s26] Thailand has the most, about 68 million, and China has about 53 million. [s25]",
+      "Buddhists are a majority in Thailand, Cambodia, Myanmar, Bhutan, Sri Lanka, Laos and Mongolia. [s25] In Myanmar the state has jailed monks for their teaching. One was given 20 years in 2010. [s17]",
+      "Counting is hard. Many people in East Asia take part in Buddhist customs without calling themselves Buddhist."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Ashoka's own inscriptions, the dated Diamond Sutra, the British regulator's findings and the Soto school's admissions.",
+      "Weaker ground. The life of the Buddha, which was written down long after it. The Kyoto deaths rest on a reference work, and the count of monks killed in Cambodia rests on one article.",
+      "What is missing. This profile says little about Korea, Vietnam, Mongolia, Tibet's own society before 1950, wars between Buddhist kingdoms, nuns' lives or Buddhism in the West. We have not yet researched the part that monks played in Sri Lanka's civil war. We are still checking every sentence.",
+      "Our conclusion. The record does not support one verdict on Buddhism. The harm on this page came mostly when monks and teachers tied their religion to a state, an army or one ethnic group, or when a teacher could not be questioned. Buddhists also led some of the bravest nonviolent protests in the archive. That is our reading of the cases on this page, not a finding about the whole religion."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Buddhism",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://ebsco.com/research-starters/history/buddhism",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s2",
+     "title": "Archaeological discoveries confirm early date of Buddha's life (2013)",
+     "publisher": "ScienceDaily",
+     "url": "https://www.sciencedaily.com/releases/2013/11/131125121710.htm",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s3",
+     "title": "Early Buddhist Manuscripts (2019)",
+     "publisher": "National Endowment for the Humanities",
+     "url": "https://www.neh.gov/article/early-buddhist-manuscripts",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s4",
+     "title": "The world's earliest dated printed book: the Diamond Sutra",
+     "publisher": "Cabinet, University of Oxford",
+     "url": "https://www.cabinet.ox.ac.uk/worlds-earliest-dated-printed-book-diamond-sutra-868-ce",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s5",
+     "title": "The Edicts of King Ashoka (translated by Ven. S. Dhammika)",
+     "publisher": "Colorado State University",
+     "url": "https://www.cs.colostate.edu/%7emalaiya/ashoka.html",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s6",
+     "title": "Ashoka's Rock Edicts",
+     "publisher": "Livius",
+     "url": "https://www.livius.org/sources/content/ashoka-s-rock-edicts",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s7",
+     "title": "Archaeological Site of Nalanda Mahavihara",
+     "publisher": "UNESCO World Heritage Centre",
+     "url": "https://whc.unesco.org/en/list/1502",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s8",
+     "title": "Clash and Collapse: The Legal Interactions between Buddhist and Dynastic Laws in Tang Dynasty",
+     "publisher": "Conger Wang, Smith Historical Review",
+     "url": "https://sites.smith.edu/smithhistoricalreview/clash-and-collapse/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s9",
+     "title": "The Question of Tibet and the Rule of Law: Tibet and the Chinese People's Republic (1960)",
+     "publisher": "International Commission of Jurists",
+     "url": "https://www.icj.org/wp-content/uploads/1960/07/Tibet-China-thematic-report-1960-eng.pdf",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s10",
+     "title": "The Death of the Buddhas of Bamiyan",
+     "publisher": "Pierre Centlivres, Middle East Institute",
+     "url": "https://www.mei.edu/publications/death-buddhas-bamiyan",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s11",
+     "title": "Peace is possible: Remembering the Cambodian Gandhi (2009)",
+     "publisher": "Anna Brown, Waging Nonviolence",
+     "url": "https://wagingnonviolence.org/2009/06/peace-is-possible-remembering-the-cambodian-gandhi/",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s12",
+     "title": "Temmon Hokke Rebellion",
+     "publisher": "EBSCO Research Starters",
+     "url": "https://ebsco.com/research-starters/history/temmon-hokke-rebellion",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s13",
+     "title": "Zen Holy War?",
+     "publisher": "Josh Baran, Tricycle",
+     "url": "https://terebess.hu/english/holy.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s14",
+     "title": "Zen and the Art of Religious Prejudice: Efforts to Reform a Tradition of Social Discrimination (1996)",
+     "publisher": "William Bodiford, Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/915/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s15",
+     "title": "Last Hope: The Need for Durable Solutions for Bhutanese Refugees in Nepal and India (2007)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/reports/2007/bhutan0507/3.htm",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s16",
+     "title": "Sri Lanka: Justice Key to End Anti-Muslim Violence (2014)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2014/06/19/sri-lanka-justice-key-end-anti-muslim-violence",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s17",
+     "title": "2015 Report on International Religious Freedom: Burma",
+     "publisher": "U.S. Department of State",
+     "url": "https://www.refworld.org/node/111714",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s18",
+     "title": "Preachers of hate",
+     "publisher": "Arab News",
+     "url": "https://arabnews.com/node/1532011",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s19",
+     "title": "Myanmar Minister Asks Mainstream Buddhists to Stop Hate Speech by Controversial Monk Group (2016)",
+     "publisher": "Radio Free Asia",
+     "url": "https://www.rfa.org/english/news/myanmar/myanmar-minister-asks-mainstream-buddhists-to-stop-hate-speech-by-controversial-monk-group-07132016162445.html",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s20",
+     "title": "The Dalai Lama on the Rohingya in Myanmar (2017)",
+     "publisher": "CNN",
+     "url": "https://amp.cnn.com/cnn/2017/09/11/asia/rohingya-dalai-lama-myanmar",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s21",
+     "title": "Charity regulator criticises Buddhist charity for putting students at risk of harm (2020)",
+     "publisher": "UK Charity Commission",
+     "url": "https://www.gov.uk/government/news/charity-regulator-criticises-buddhist-charity-for-putting-students-at-risk-of-harm",
+     "tier": 1,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s22",
+     "title": "Thailand's rebel female Buddhist monks defy tradition (2018)",
+     "publisher": "Reuters, on NBC News",
+     "url": "https://www.nbcnews.com/news/world/women-defy-thailand-s-gendered-buddhist-tradition-becoming-monks-n954596",
+     "tier": 3,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s23",
+     "title": "Burma: End Repression of Buddhist Monks (2009)",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2009/09/22/burma-end-repression-buddhist-monks",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s24",
+     "title": "Timeline of Ambedkar's life: the 1950s",
+     "publisher": "Frances Pritchett, Columbia University",
+     "url": "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/timeline_files/timeline_content08.html",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s25",
+     "title": "Buddhist population change",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/buddhist-population-change/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    },
+    {
+     "id": "s26",
+     "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+     "tier": 2,
+     "checked": "2026-12-26"
+    }
+   ],
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "Siddhartha Gautama, the Buddha. His dates are disputed. [s1] [s2]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Theravada, Mahayana and Vajrayana. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Pali Canon, and the many sutras of the Mahayana. [s1]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The mass conversion of Dalits that Ambedkar led, and women seeking ordination in Thailand. [s24] [s22]"
+    ],
+    [
+     "Followers in 2020",
+     "Seguidores en 2020",
+     "About 324 million, just over 4 percent of the world. [s25]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -550,
+     "when": "500s BCE",
+     "title": "A wooden shrine at Lumbini",
+     "text": "Archaeologists found it under a later temple at the Buddha's traditional birthplace. [s2]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": -260,
+     "when": "200s BCE",
+     "title": "Ashoka's regret",
+     "text": "The emperor had his remorse for a war cut into rock. [s5]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": -50,
+     "when": "First century BCE",
+     "title": "The oldest manuscripts",
+     "text": "Texts on birch bark from Gandhara are the oldest Buddhist manuscripts known. [s3]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 50,
+     "when": "By the first century CE",
+     "title": "Buddhism in China",
+     "text": "The religion had reached China. [s1]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "expansion"
+    },
+    {
+     "year": 868,
+     "when": "May 11, 868",
+     "title": "A printed book with a date",
+     "text": "The Diamond Sutra was printed to be given away. [s4]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1956,
+     "when": "October 14, 1956",
+     "title": "Ambedkar becomes a Buddhist",
+     "text": "Many thousands of Dalits joined him at Nagpur. [s24]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1992,
+     "when": "April 12, 1992",
+     "title": "Cambodia's first peace walk",
+     "text": "Maha Ghosananda led it after years of war. [s11]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 2007,
+     "when": "September 2007",
+     "title": "Monks march in Myanmar",
+     "text": "They led protests against military rule. [s23]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "positive",
+     "scope": "India, 200s BCE",
+     "what": "A Buddhist emperor told his people to respect the religions of others. [s5]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Sri Lanka, June 2014",
+     "what": "Muslims were attacked after a rally led by a Buddhist monk. [s16]",
+     "drivers": [
+      "religious",
+      "ethnic"
+     ],
+     "chapter": "Anti-Muslim riots in Sri Lanka"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Kyoto, 1536",
+     "what": "Warrior monks destroyed all 21 temples of a rival school. [s12]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "Temples at war in Kyoto"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Myanmar, 2007 and 2015",
+     "what": "Monks led marches against military rule. [s23] Later, other monks pushed for laws against Muslims. [s17]",
+     "drivers": [
+      "religious",
+      "political",
+      "ethnic"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Nalanda, India",
+     "what": "Monks taught and studied there for centuries. [s7]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "China, 868",
+     "what": "A Buddhist text is the oldest dated printed book. [s4]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "gender",
+     "effect": "negative",
+     "scope": "Thailand, 1928 to 2018",
+     "what": "Monks are forbidden to ordain women. [s22]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "India, 200s BCE",
+     "what": "Ashoka had healing herbs grown for people and animals. [s5]",
+     "drivers": [
+      "religious",
+      "political"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "mixed",
+     "scope": "Japan, to the 1980s",
+     "what": "Some temples marked outcasts with insulting names after death. The school later pledged to end it. [s14]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Outcasts, even after death"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Cambodia, from 1992",
+     "what": "A monk led peace walks after a war that had killed most of the country's monks. [s11]",
      "drivers": [
       "religious"
      ]

@@ -302,7 +302,7 @@ def chapter(p, c, here, records, refusers):
     m = c.get("figure")
     return (f'<article class="bp-chapter" id="{slug(c["title"])}"><p class="bp-when">{e_(c["when"])}</p><h3>{e_(c["title"])}</h3>' + "".join(f"<p>{cited(p, t)}</p>" for t in c["text"])
             + (f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' if m else "")
-            + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{e_(c["why"])}</p></div>'
+            + f'<div class="bp-sides"><div class="bp-role is-{c["role"]}"><h4>{es(label, label_es)}</h4><p>{cited(p, c["why"])}</p></div>'
             + (f'<div class="bp-against"><h4>{es("Who stood against it", "Quién se opuso")}</h4><p>{cited(p, c["against"])}</p>{said_no(refusers, here, c)}</div>' if c.get("against") else "") + "</div>"
             + (f'<p class="bp-records">{es("In the archive:", "En el archivo:")} ' + ", ".join(f'<a href="events/{i}.html">{e_(records[i]["title"])}</a>{review(records[i])}' for i in c["records"]) + "</p>" if c.get("records") else "")
             + (f'<p class="bp-records">{es("Their stories:", "Sus historias:")} ' + ", ".join(f'<a href="people/{i}.html">{e_(PEOPLE[i])}</a>' for i in c["people"]) + "</p>" if c.get("people") else "") + "</article>")
