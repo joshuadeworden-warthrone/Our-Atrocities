@@ -90,6 +90,7 @@ def write(H):
         note = bool(p.get("content_warning"))
         changed = max([c.get("date", "") for c in p.get("changelog") or []] or [""])
         web = f'<a class="record-go" href="web.html#node={e_(pid)}">{es("View on the Historical Web", "Ver en la Red histórica")}</a>' if pid in near else ""
+        light = f'<a class="record-go" href="sanctuary.html#flame=person:{e_(pid)}">{es("Light a candle", "Encender una vela")}</a>' if pid in {w["id"] for w in cfg["wall"]} else ""
         body = "".join(f'<section class="pf-part" id="{s}" aria-labelledby="{s}-h"><h2 id="{s}-h">{es(t, sp)}</h2>{h}</section>' for s, t, sp, h in parts)
         title, desc = p["name"], H["describe"](p.get("summary") or p["story"][0])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "about": {"@type": "Person", "name": title}, "image": H["og_image"](base, pid)}
@@ -104,7 +105,7 @@ def write(H):
 <nav class="pf-crumbs" aria-label="Breadcrumb"><a id="pf-back" href="people/index.html">← <span data-es="Costo humano">Human Cost</span></a></nav>
 <article id="profile" class="{"is-noted" if note else ""}" data-person="{e_(pid)}">{"<script>window.OAProfileNote&&OAProfileNote()</script>" if note else ""}
 <header class="pf-head{"" if m else " no-face"}">{portrait if m else ""}<div><p class="pf-groups">{chips}</p><h1>{e_(title)}</h1><p class="pf-life">{e_(p.get("life", ""))}</p><p class="pf-role">{e_(p["role"])}</p>
-<div class="pf-go"><a class="record-go" href="atlas.html#person={e_(pid)}">{es("View on the Atlas", "Ver en el Atlas")}</a>{web}<button type="button" class="btn" data-cite-title="{e_(title)}" data-cite-path="{here}" data-cite-date="{e_(changed)}">{es("Cite this page", "Citar esta página")}</button></div>{"" if m else portrait}</div></header>
+<div class="pf-go"><a class="record-go" href="atlas.html#person={e_(pid)}">{es("View on the Atlas", "Ver en el Atlas")}</a>{web}{light}<button type="button" class="btn" data-cite-title="{e_(title)}" data-cite-path="{here}" data-cite-date="{e_(changed)}">{es("Cite this page", "Citar esta página")}</button></div>{"" if m else portrait}</div></header>
 {f'''<div class="pf-note"><p>{es("This story describes violence and loss.", "Esta historia describe violencia y pérdida.")}</p><button type="button" class="btn primary" id="ack">{es("Continue reading", "Seguir leyendo")}</button></div>''' if note else ""}
 <div class="pf-body"><nav class="pf-menu" aria-label="On this page"><ol>{menu}</ol></nav><div class="pf-text">{state}<p class="pf-summary">{e_(p.get("summary", ""))}</p>{body}
 <footer class="pf-end">{gap}<p>{"Last checked " + day(p["last_checked"]) + ". " if p.get("last_checked") else ""}<a href="report.html?page={here}">Report a mistake</a> <a href="methodology.html#people">How we tell people’s stories</a></p></footer></div></div>
@@ -134,7 +135,7 @@ def write(H):
 <main class="container" id="main"><header class="wall-head"><h1 data-es="Muro del recuerdo">Remembrance Wall</h1><p data-es="Quiénes fueron, antes de lo que les hicieron.">Who they were, before what was done to them.</p></header>
 <ol class="wall">{"".join(wall)}</ol>
 <section class="wall-unnamed"><h2 data-es="Y todos los que no podemos nombrar">And everyone we cannot name</h2><p>Most of the people in this archive left no name in the records we have. They belonged to families and places like these.</p><ul>{places}</ul></section>
-<section class="wall-how"><p>The names are in alphabetical order. Nobody is ranked, and the page counts no visits or reactions. Only people who have died are here, and each line comes from the story it opens.</p><p><a href="report.html">Ask us to change or remove a name</a> <a href="people/index.html">Back to Human Cost</a></p><details><summary>Photo credits</summary><ul>{credits}</ul></details></section>
+<section class="wall-how"><p>The names are in alphabetical order. Nobody is ranked, and the page counts no visits or reactions. Only people who have died are here, and each line comes from the story it opens.</p><p><a href="sanctuary.html#flame">Light a candle at the Eternal Flame</a> <a href="report.html">Ask us to change or remove a name</a> <a href="people/index.html">Back to Human Cost</a></p><details><summary>Photo credits</summary><ul>{credits}</ul></details></section>
 </main>{H["footer"]}<script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
     (ROOT / "remembrance.html").write_text(page, encoding="utf-8")

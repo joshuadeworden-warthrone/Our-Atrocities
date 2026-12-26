@@ -4,6 +4,7 @@ import * as sound from './sound.js';
 import { t, speak, lang } from './words.js';
 import { practices } from './practice.js';
 import { tarot } from './tarot.js';
+import { flame } from './flame.js';
 
 const $ = (s, r = document) => r.querySelector(s), DATA = JSON.parse($('#s-data').textContent), stage = $('#s-stage'), app = $('#s-app'), root = document.documentElement;
 const prefs = (() => { try { return JSON.parse(localStorage.getItem('oa-prefs')) || {}; } catch (e) { return {}; } })();
@@ -20,7 +21,7 @@ function el(tag, props = {}, ...kids) {  // Text always goes in as text, never a
   e.append(...kids.flat(9).filter(k => k != null && k !== false)); return e;
 }
 const btn = (label, onclick, more = {}) => el('button', { type: 'button', onclick, ...more }, label);
-const ICON = { cards: 'M9 4h9v14H9ZM9 7.500 4.500 9l3.700 11.500 6.300-2.100M13.500 8.500 15 11l-1.500 2.500L12 11Z', place: 'M3 20V11a9 9 0 0 1 18 0v9M8 20v-8a4 4 0 0 1 8 0v8M2 20h20', altar: 'M3 11h18M5 11v9h14v-9M12 11V7m0-1.2c1.4-1.2.9-2.4 0-3.8-.9 1.4-1.4 2.6 0 3.8Z', keep: 'M6 3h12v18l-6-4.5L6 21Z', light: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5V5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3 7 7m10 10 1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7', leave: 'M15 5l-7 7 7 7', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', hide: 'M3 3l18 18M10 5.5A10 10 0 0 1 21.5 12a13 13 0 0 1-2.5 3.3M6.5 7.2A13 13 0 0 0 2.5 12 10 10 0 0 0 15 17.6', practice: 'M4 6h10M4 12h16M4 18h7M18 4v5M15.5 6.500h5', pause: 'M9 6v12M15 6v12', show: 'M2.5 12a10.5 10.5 0 0 1 19 0 10.5 10.5 0 0 1-19 0ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', on: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', off: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5m0-5-5 5', close: 'M6 6l12 12M18 6 6 18', left: 'M14 6l-6 6 6 6', right: 'M10 6l6 6-6 6', back: 'M6 14l6-6 6 6', forward: 'M6 10l6 6 6-6', tl: 'M4 5v5h5M4.5 10a8 8 0 1 1-.4 4', tr: 'M20 5v5h-5M19.5 10a8 8 0 1 0 .4 4' };
+const ICON = { flame: 'M12 3c.6 3.200 5 5.200 5 10a5 5 0 0 1-10 0c0-2 1-3.300 2-4.300.3 1.300 1 2 1.700 2.200C10.300 8 10.800 5 12 3Z', candles: 'M7 11v9M7 20h10v-6h-4v6M7 12.500h6V14M10 9.800c1.300-1 .9-2.200 0-3.600-.9 1.400-1.300 2.600 0 3.600ZM15 11.500c1.200-1 .8-2 0-3.300-.8 1.300-1.200 2.300 0 3.300Z', silence: 'M12 4a8 8 0 1 0 8 8M12 8v4l3 2', days: 'M4 6h16v14H4ZM4 10.500h16M8 3.500V8m8-4.500V8', cards: 'M9 4h9v14H9ZM9 7.500 4.500 9l3.700 11.500 6.300-2.100M13.500 8.500 15 11l-1.500 2.500L12 11Z', place: 'M3 20V11a9 9 0 0 1 18 0v9M8 20v-8a4 4 0 0 1 8 0v8M2 20h20', altar: 'M3 11h18M5 11v9h14v-9M12 11V7m0-1.2c1.4-1.2.9-2.4 0-3.8-.9 1.4-1.4 2.6 0 3.8Z', keep: 'M6 3h12v18l-6-4.5L6 21Z', light: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5V5m0 14v2.5M2.5 12H5m14 0h2.5M5.3 5.3 7 7m10 10 1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7', leave: 'M15 5l-7 7 7 7', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', hide: 'M3 3l18 18M10 5.5A10 10 0 0 1 21.5 12a13 13 0 0 1-2.5 3.3M6.5 7.2A13 13 0 0 0 2.5 12 10 10 0 0 0 15 17.6', practice: 'M4 6h10M4 12h16M4 18h7M18 4v5M15.5 6.500h5', pause: 'M9 6v12M15 6v12', show: 'M2.5 12a10.5 10.5 0 0 1 19 0 10.5 10.5 0 0 1-19 0ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', on: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', off: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM16 9.5l5 5m0-5-5 5', close: 'M6 6l12 12M18 6 6 18', left: 'M14 6l-6 6 6 6', right: 'M10 6l6 6-6 6', back: 'M6 14l6-6 6 6', forward: 'M6 10l6 6 6-6', tl: 'M4 5v5h5M4.5 10a8 8 0 1 1-.4 4', tr: 'M20 5v5h-5M19.5 10a8 8 0 1 0 .4 4' };
 function icon(name) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICON[name]); s.append(p); return s; }
 const iconBtn = (name, label, onclick, more = {}) => el('button', { type: 'button', class: 's-icon', 'aria-label': label, title: label, onclick, ...more }, icon(name));
 const nameOf = type => say(DATA.things[type][0], DATA.things[type][1]);
@@ -48,7 +49,7 @@ function add(type) {
 }
 function remove(o) { const i = S.things.indexOf(o); S.things.splice(i, 1); room?.remove(o.id); chosen = null; save(); draw(); toast(`${nameOf(o.type)} ${t('removed')}`, () => { if (S.things.length >= MOST) return; S.things.splice(i, 0, o); settle(S.things, o); room?.add(o); save(); draw(); }); }
 function choose(id, focus) { chosen = id; room?.choose(id); draw(); if (id && focus) $(`[data-thing="${id}"] .s-thing-name, .s-card .s-act, .s-card textarea`, app)?.focus({ preventScroll: false }); }
-function show(a) { relay(); if (a) go(S.place); draw(); }
+function show(a) { relay(); if (hall.on()) hall.paint(true); if (a) go(where()); draw(); }
 const allLit = () => { const c = S.things.filter(o => TYPES[o.type].does === 'light' && o.type !== 'incense'); return c.length && c.every(o => o.on); };
 function every() { const on = !allLit(); S.things.forEach(o => { if (TYPES[o.type].does === 'light' && o.type !== 'incense' && o.on !== on) { o.on = on; room?.sync(o); } }); save(); draw(); }
 
@@ -90,40 +91,43 @@ const PANELS = {
     el('p', { class: store.kept ? 's-hint' : 's-warn' }, t(store.kept ? 'Your altar is saved in this browser as you go. It is not sent to us, and it is not on your other devices. Clearing your browser data removes it, and so may a private window. Anyone who uses this browser could open it.' : 'This browser is not letting us save. Your altar will be gone when you close the page, unless you save a copy as a file.')),
     el('div', { class: 's-stack' }, btn(t('Save a copy as a file'), () => { const u = URL.createObjectURL(new Blob([store.export()], { type: 'application/json' })), a = el('a', { href: u, download: 'my-sanctuary.json' }); a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); }),
       el('label', { class: 's-file' }, t('Open a saved file'), el('input', { type: 'file', accept: '.json,application/json', onchange: async e => { const f = e.target.files[0]; e.target.value = ''; if (f) { asked = { file: f.size > 4e6 ? '' : await f.text() }; draw(); $('.s-ask .s-act', app)?.focus(); } } })),
-      asked?.file != null && ask('This replaces the altar, saved altars, practices, readings, reflections and settings you have now. Open it?', 'Open it', 'Cancel', () => { try { S = store.import(asked.file); asked = null; settings(); show(true); toast(t('Your file has been opened')); } catch (e) { asked = null; draw(); toast(t('That is not a Sanctuary file, so nothing was changed.')); } }),
+      asked?.file != null && ask('This replaces the altar, saved altars, practices, readings, candles, reflections and settings you have now. Open it?', 'Open it', 'Cancel', () => { try { S = store.import(asked.file); asked = null; settings(); show(true); toast(t('Your file has been opened')); } catch (e) { asked = null; draw(); toast(t('That is not a Sanctuary file, so nothing was changed.')); } }),
       btn(t('Erase everything'), () => { asked = { erase: true }; draw(); $('.s-ask .s-act', app)?.focus(); }),
-      asked?.erase && ask('This removes your altar, saved altars, practices, readings, reflections, notes and settings from this browser. It cannot be undone.', 'Yes, erase everything', 'Keep it', () => { clearTimeout(saveTimer); S = store.erase(); asked = null; settings(); show(true); clearTimeout(saveTimer); toast(t('Everything has been erased')); }))]],
+      asked?.erase && ask('This removes your altar, saved altars, practices, readings, candles, reflections, notes and settings from this browser. It cannot be undone.', 'Yes, erase everything', 'Keep it', () => { clearTimeout(saveTimer); S = store.erase(); asked = null; settings(); show(true); clearTimeout(saveTimer); toast(t('Everything has been erased')); }))]],
   light: ['Light and sound', () => [
     !S.flat && range(t('Room light'), S.light, v => { S.light = v; room?.setLight(v); save(); }),
     choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')]], S.sound, v => { S.sound = v; sound.level(S.volume, S.mute); sound.play(v); save(); }),
     range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
-    !S.flat && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right']].map(([k, n]) => btn(t(n), () => room?.view(k))))),
+    !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right']].map(([k, n]) => btn(t(n), () => room?.view(k))))),
     !S.flat && choice(t('Movement'), 'motion', [['moving', t('Moving')], ['still', t('Still')]], still() ? 'still' : 'moving', v => { S.motion = v; save(); root.classList.toggle('s-still', still()); room?.setStill(still()); }),
-    !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(S.place); } }),
+    !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(where()); } }),
     el('div', { class: 's-stack' }, btn(t(S.flat ? 'Turn on 3D' : 'Turn off 3D'), () => flat(!S.flat)))]]
 };
+const hall = flame({ el, btn, icon, iconBtn, choice, DATA, app, save, toast: (...a) => toast(...a), draw: () => draw(), say, live: s => live(s), still, state: () => S, room: () => room, inside: () => inside, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, show: name => { panel = name; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) });
+Object.assign(PANELS, hall.PANELS);
+const where = () => hall.on() ? 'hall' : S.place, STILL = p => `assets/sanctuary/place-${p}.webp`;
 const ask = (q, yes, no, go) => el('div', { class: 's-ask', role: 'group' }, el('p', {}, t(q)), btn(t(yes), go, { class: 's-act' }), btn(t(no), () => { asked = null; draw(); }));
 function live(text) { const l = $('.s-live', app); l.textContent = ''; setTimeout(() => { l.textContent = text; }, 40); }
 
-function open(name) { panel = panel === name ? null : name; asked = null; draw(); const p = $('.s-panel', app); if (panel) { p.scrollTop = 0; $('h2', p)?.focus({ preventScroll: true }); } else $(`.s-bar [data-panel="${name}"]`, app)?.focus(); }
+function open(name) { panel = panel === name ? null : name; asked = null; draw(); const p = $('.s-panel', app); if (panel) { p.scrollTop = 0; $('h2', p)?.focus({ preventScroll: true }); } else $(`.s-bar:not([hidden]) [data-panel="${name}"]`, app)?.focus(); }
 let drawing; function draw() {
   if (!inside) return;
   // Redrawing a panel must not take the visitor's place away: keep the focused control and how far the panel is scrolled.
   const p = $('.s-panel', app), a = document.activeElement, all = 'button,input,textarea,select', path = a && app.contains(a) && a.closest('.s-panel,.s-card'), at = path ? [...path.querySelectorAll(all)].indexOf(a) : -1, key = path && [a.tagName, a.getAttribute('aria-label') || a.value || a.textContent, a.name || ''].join('|'), y = p.scrollTop;
-  const guide = ritual.card(), table = cards.sync(), wide = guide || table ? null : S.flat && !panel ? 'altar' : panel, o = !guide && !table && chosen && find(chosen), was = $('.s-now', app), y1 = was?.scrollTop;
+  const inHall = hall.on(), first = inHall ? 'remember' : 'altar', guide = inHall ? hall.card() : ritual.card(), table = !inHall && cards.sync(), wide = guide || table ? null : S.flat && !panel ? first : panel, o = !inHall && !guide && !table && chosen && find(chosen), held = inHall && !guide && !wide && hall.held(), was = $('.s-now', app), y1 = was?.scrollTop;
   // The guide is redrawn only when it says something new, so that what someone is typing or reading in it stays put.
   if (!guide || !was || guide.outerHTML !== was.outerHTML || !was.contains(a)) { const had = was?.contains(a) && [...was.querySelectorAll('button,input,textarea')].indexOf(a); was?.remove(); if (guide) { app.insertBefore(guide, $('.s-toast', app)); guide.scrollTop = y1 || 0; if (had !== false && had >= 0) $('.s-next', guide)?.focus({ preventScroll: true }); } }
-  app.classList.toggle('has-guide', !!guide); $('.s-bar', app).hidden = !!guide || table;
-  p.hidden = !wide; if (wide) { p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === 'altar') && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === 'altar' ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
-  const card = $('.s-card', app); card.hidden = !o || !!wide; card.replaceChildren(...(o && !wide ? [el('header', {}, el('h2', {}, nameOf(o.type)), el('span', {}, doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o)] : []));
+  app.classList.toggle('has-guide', !!guide); app.classList.toggle('in-hall', inHall); app.classList.toggle('is-hushed', inHall && !!guide); app.querySelectorAll('.s-bar').forEach(b => { b.hidden = !!guide || table || b.classList.contains('is-hall') !== inHall; }); const way = $('.s-way', app); way.hidden = !!guide || table; way.replaceChildren(icon(inHall ? 'altar' : 'flame'), el('span', {}, t(inHall ? 'Your altar' : 'The Eternal Flame'))); way.setAttribute('aria-label', t(inHall ? 'Your altar' : 'The Eternal Flame'));
+  p.hidden = !wide; if (wide) { p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === first) && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === first ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || (inHall && 'You are using the Eternal Flame without 3D. Everything works the same way.') || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
+  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, nameOf(o.type)), el('span', {}, doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o)] : []));
   app.querySelectorAll('.s-bar [data-panel]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.panel === wide)));
   const m = $('.s-mute', app); m.replaceChildren(icon(S.mute ? 'off' : 'on')); m.title = t(S.mute ? 'Unmute' : 'Mute'); m.setAttribute('aria-label', m.title);
-  app.classList.toggle('has-panel', !!wide); app.classList.toggle('has-card', !!o && !wide); aside(); if (room && !S.flat) table ? room.stop() : room.start();  // The table covers the room, so the room rests.
+  app.classList.toggle('has-panel', !!wide); app.classList.toggle('has-card', !!(o || held) && !wide); aside(); if (room && !S.flat) table ? room.stop() : room.start();  // The table covers the room, so the room rests.
   if (at >= 0) { const now = path.isConnected && !path.hidden ? path : null, list = now ? [...now.querySelectorAll(all)] : [], same = list.filter(e => [e.tagName, e.getAttribute('aria-label') || e.value || e.textContent, e.name || ''].join('|') === key), best = same.sort((q, r) => Math.abs(list.indexOf(q) - at) - Math.abs(list.indexOf(r) - at))[0] || list[Math.min(at, list.length - 1)]; best?.focus({ preventScroll: true }); }
 }
 function aside() {  // Move the altar into the part of the picture that a panel leaves free
   if (!room) return; const p = $('.s-panel', app), c = $('.s-card', app), side = !matchMedia('(max-width:1000px) and (orientation:portrait),(max-width:640px)').matches; let x = 0, y = 0;
-  if (inside && !app.classList.contains('is-quiet')) { if (!p.hidden) side ? x = p.offsetWidth / 2 : y = p.offsetHeight / 2; else if (!c.hidden) side ? x = 0 : y = c.offsetHeight / 2.2; const g = $('.s-now', app); if (g) y = g.offsetHeight / 2.3; }
+  if (inside && !app.classList.contains('is-quiet')) { if (!p.hidden) side ? x = p.offsetWidth / 2 : y = p.offsetHeight / 2; else if (!c.hidden) side ? x = hall.on() ? -c.offsetWidth / 2 : 0 : y = c.offsetHeight / 2.2; const g = $('.s-now', app); if (g) y = g.offsetHeight / 2.3; }
   room.leave(x, y);
 }
 
@@ -142,42 +146,46 @@ const cards = tarot({ el, btn, icon, iconBtn, choice, DATA, app, save, toast, dr
 
 /* ---------- The 3D room ---------- */
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
-function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setCloth(s.cloth); r.setThings(s.things); return r.setPlace(s.place, s.weather); }
+function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setCloth(s.cloth); r.setThings(s.things); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
 let opening; function openRoom() {
   if (room || S.flat) return Promise.resolve(!!room);
   return opening ??= (async () => {
     stage.classList.add('is-loading');
     try {
       const { Room } = await import('./scene.js'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/' });
-      r.events.addEventListener('lost', () => fail()); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (mine !== inside) await dress(r, inside);
+      r.events.addEventListener('lost', () => fail()); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
       stage.classList.add('is-live'); root.dataset.sanctuary = 'live'; if (inside ? !cards.on() : seen) r.start(); if (chosen) r.choose(chosen); aside(); return true;
     } catch (e) { console.warn('The 3D room could not open:', e.message); fail(); return false; } finally { stage.classList.remove('is-loading'); opening = null; }
   })();
 }
 function fail() { room?.stop(); room = null; stage.classList.remove('is-live'); root.dataset.sanctuary = 'flat'; if (!inside) return; trouble = 'The 3D room could not open on this device, so you are using the list instead. Everything on the altar still works.'; S.flat = true; app.classList.add('is-flat'); draw(); }
 async function go(p) {
-  $('#s-still').src = `assets/sanctuary/place-${p}.webp`; if (!room) return; stage.classList.add('is-changing');
-  try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at) { S.place = room.at.name; save(); draw(); } }
+  $('#s-still').src = STILL(p); if (!room) return; stage.classList.add('is-changing');
+  try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at && !hall.on() && room.at.name !== 'hall') { S.place = room.at.name; save(); draw(); } }
 }
-function flat(v) { S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); go(S.place); room.start(); } else openRoom(); } }
+function flat(v) { S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); } }
 function settings() { sound.level(S.volume, S.mute); sound.play(S.sound); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
 /* ---------- Coming in and leaving ---------- */
-let y0 = 0, from; function enter(noThree) {
-  if (inside) return; inside = true; from = document.activeElement; y0 = scrollY; if (noThree) S.flat = true; else if (noThree === false) S.flat = false;
+// Between the visitor's room and the hall. Each keeps its own things; nothing on the altar changes.
+function cross(to, what) { if (to === hall.on()) return; panel = null; asked = null; if (to) { choose(null); hall.enter(what); } else hall.leave(); if (location.hash !== (to ? '#flame' : '#inside')) history.replaceState(history.state, '', to ? '#flame' : '#inside'); $('#s-canvas').setAttribute('aria-label', t(to ? HALL : ALTAR)); go(where()); draw(); live(t(to ? 'You are in the hall of the Eternal Flame' : 'You are at your altar')); (S.flat ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }); }
+const ALTAR = 'Your altar. Drag to look around. Select a thing to use it. The Altar panel has the same controls as buttons.', HALL = 'The hall of the Eternal Flame. Drag to look around. Select a light to see who it is for. The panels have the same as lists.', IN = /^#(inside|flame)\b/;
+let y0 = 0, from; function enter(noThree, flameFor) {
+  if (inside) return; inside = true; if (flameFor != null) hall.enter(flameFor); $('#s-canvas').setAttribute('aria-label', t(hall.on() ? HALL : ALTAR)); from = document.activeElement; y0 = scrollY; if (noThree) S.flat = true; else if (noThree === false) S.flat = false;
   root.classList.add('s-inside'); app.hidden = false; app.classList.toggle('is-flat', S.flat); document.querySelectorAll('[data-out]').forEach(e => { e.inert = true; });
-  if (location.hash !== '#inside') history.pushState({ s: 1 }, '', '#inside'); if (S.sound !== 'none') { sound.level(S.volume, S.mute); sound.play(S.sound); }
-  $('#s-still').src = `assets/sanctuary/place-${S.place}.webp`; $('#s-canvas').tabIndex = 0; draw(); if (S.flat) $('.s-now h2, .s-table:not([hidden]) h2, .s-panel h2, .s-leave', app).focus(); else { if (room) { stage.classList.add('is-changing'); dress(room, true).catch(() => {}).finally(() => stage.classList.remove('is-changing')); if (!cards.on()) room.start(); } else openRoom(); (cards.on() ? $('.s-read h2', app) || $('.s-leave', app) : $('#s-canvas')).focus({ preventScroll: true }); if (!S.session && !cards.on()) toast(t('Drag to look around. Tap a thing on the altar to use or move it.')); }
+  if (!IN.test(location.hash)) history.pushState({ s: 1 }, '', hall.on() ? '#flame' : '#inside'); if (S.sound !== 'none') { sound.level(S.volume, S.mute); sound.play(S.sound); }
+  $('#s-still').src = STILL(where()); $('#s-canvas').tabIndex = 0; draw(); if (S.flat) $('.s-now h2, .s-table:not([hidden]) h2, .s-panel h2, .s-leave', app).focus(); else { if (room) { stage.classList.add('is-changing'); dress(room, true).catch(() => {}).finally(() => stage.classList.remove('is-changing')); if (!cards.on()) room.start(); } else openRoom(); (cards.on() ? $('.s-read h2', app) || $('.s-leave', app) : $('#s-canvas')).focus({ preventScroll: true }); if (hall.on()) toast(t('Every small light on the wall is for someone. Tap one to see who.')); else if (!S.session && !cards.on()) toast(t('Drag to look around. Tap a thing on the altar to use or move it.')); }
 }
-function leave() { if (!inside) return; ritual.rest(); ritual.reset(); cards.reset(); store.save(); inside = false; panel = chosen = null; room?.choose(null); sound.hush(); if (document.fullscreenElement) document.exitFullscreen(); quiet(false); root.classList.remove('s-inside'); app.hidden = true; app.classList.remove('has-panel', 'has-card'); document.querySelectorAll('[data-out]').forEach(e => { e.inert = false; }); $('#s-canvas').tabIndex = -1; $('#s-learn').open && $('#s-learn').close(); $('#s-still').src = 'assets/sanctuary/place-chamber.webp'; if (room) { room.leave(0, 0); room.view('front'); dress(room, false).catch(() => {}); stage.classList.toggle('is-live', !S.flat || seen); } scrollTo(0, y0); (from?.isConnected && from !== document.body ? from : $('#s-enter')).focus({ preventScroll: true }); if (room && !S.flat) seen ? room.start() : room.stop(); }
-addEventListener('popstate', () => { location.hash === '#inside' ? enter() : leave(); });
+function leave() { if (!inside) return; ritual.rest(); ritual.reset(); cards.reset(); hall.leave(); app.classList.remove('in-hall', 'is-hushed'); store.save(); inside = false; panel = chosen = null; room?.choose(null); sound.hush(); if (document.fullscreenElement) document.exitFullscreen(); quiet(false); root.classList.remove('s-inside'); app.hidden = true; app.classList.remove('has-panel', 'has-card'); document.querySelectorAll('[data-out]').forEach(e => { e.inert = false; }); $('#s-canvas').tabIndex = -1; $('#s-learn').open && $('#s-learn').close(); $('#s-still').src = 'assets/sanctuary/place-chamber.webp'; if (room) { room.leave(0, 0); room.view('front'); dress(room, false).catch(() => {}); stage.classList.toggle('is-live', !S.flat || seen); } scrollTo(0, y0); (from?.isConnected && from !== document.body ? from : $('#s-enter')).focus({ preventScroll: true }); if (room && !S.flat) seen ? room.start() : room.stop(); }
+addEventListener('popstate', () => { IN.test(location.hash) ? enter(undefined, wants()) : leave(); });
 const out = () => { if (history.state?.s) history.back(); else { history.replaceState(null, '', location.pathname + location.search); leave(); } };
-function quiet(v) { app.classList.toggle('is-quiet', v); const b = $('.s-hide', app); if (b) { b.replaceChildren(icon(v ? 'show' : 'hide')); b.title = t(v ? 'Show controls' : 'Hide controls'); b.setAttribute('aria-label', b.title); } for (const s of ['.s-bar', '.s-panel', '.s-card', '.s-now', '.s-table']) { const e = $(s, app); if (e) e.inert = v; } aside(); }
+function quiet(v) { app.classList.toggle('is-quiet', v); const b = $('.s-hide', app); if (b) { b.replaceChildren(icon(v ? 'show' : 'hide')); b.title = t(v ? 'Show controls' : 'Hide controls'); b.setAttribute('aria-label', b.title); } app.querySelectorAll('.s-bar,.s-panel,.s-card,.s-now,.s-table,.s-way').forEach(e => { e.inert = v; }); aside(); }
 const full = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.().catch(() => {});
 
-app.append(el('div', { class: 's-top' }, el('button', { type: 'button', class: 's-leave', onclick: out }, icon('leave'), t('Leave')), el('div', {}, iconBtn('on', t('Mute'), () => { S.mute = !S.mute; sound.level(S.volume, S.mute); save(); draw(); }, { class: 's-icon s-mute' }), document.fullscreenEnabled ? iconBtn('full', t('Full screen'), full, { class: 's-icon s-fullscreen' }) : '', iconBtn('hide', t('Hide controls'), () => quiet(!app.classList.contains('is-quiet')), { class: 's-icon s-hide' }))),
+app.append(el('div', { class: 's-top' }, el('button', { type: 'button', class: 's-leave', onclick: out }, icon('leave'), t('Leave')), el('button', { type: 'button', class: 's-leave s-way', onclick: () => cross(!hall.on()) }), el('div', {}, iconBtn('on', t('Mute'), () => { S.mute = !S.mute; sound.level(S.volume, S.mute); save(); draw(); }, { class: 's-icon s-mute' }), document.fullscreenEnabled ? iconBtn('full', t('Full screen'), full, { class: 's-icon s-fullscreen' }) : '', iconBtn('hide', t('Hide controls'), () => quiet(!app.classList.contains('is-quiet')), { class: 's-icon s-hide' }))),
   cards.box, el('section', { class: 's-panel', hidden: true }), el('section', { class: 's-card', hidden: true }),
   el('nav', { class: 's-bar', 'aria-label': t('Sanctuary controls') }, ['practice', 'cards', 'altar', 'place', 'light', 'keep'].map(k => el('button', { type: 'button', 'data-panel': k, 'aria-label': t(PANELS[k][0]), title: t(PANELS[k][0]), 'aria-expanded': 'false', onclick: () => open(k) }, icon(k), el('span', {}, t(PANELS[k][0]))))),
+  el('nav', { class: 's-bar is-hall', hidden: true, 'aria-label': t('Controls of the hall') }, [['remember', 'flame'], ['candles', 'candles'], ['silence', 'silence'], ['days', 'days'], ['light', 'light']].map(([k, i]) => el('button', { type: 'button', 'data-panel': k, 'aria-label': t(PANELS[k][0]), title: t(PANELS[k][0]), 'aria-expanded': 'false', onclick: () => open(k) }, icon(i), el('span', {}, t(k === 'candles' ? 'Candles' : PANELS[k][0]))))),
   el('div', { class: 's-toast', role: 'status' }), el('p', { class: 's-live', 'aria-live': 'polite' }));
 document.addEventListener('fullscreenchange', () => { const b = $('.s-fullscreen', app); if (b) { b.title = t(document.fullscreenElement ? 'Exit full screen' : 'Full screen'); b.setAttribute('aria-label', b.title); } });
 
@@ -187,10 +195,11 @@ const canvas = $('#s-canvas'), hands = new Map(); let hold = null;
 canvas.addEventListener('pointerdown', e => {
   if (!inside || !room) return; canvas.setPointerCapture(e.pointerId); hands.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (hands.size === 2) { const [a, b] = [...hands.values()]; hold = { pinch: Math.hypot(a.x - b.x, a.y - b.y), far: room.look.far }; return; }
+  if (hall.on()) { hold = { light: room.pickLight(e.clientX, e.clientY), x: e.clientX, y: e.clientY, turn: room.look.turn, up: room.look.up, moved: false }; return; }
   const id = room.pick(e.clientX, e.clientY), p = room.onTop(e.clientX, e.clientY), o = id && find(id); hold = { id, x: e.clientX, y: e.clientY, turn: room.look.turn, up: room.look.up, dx: o && p ? o.x - p.x : 0, dz: o && p ? o.z - p.z : 0, moved: false };
 });
 canvas.addEventListener('pointermove', e => {
-  if (!inside || !room) return; const was = hands.get(e.pointerId); room.stir(e.movementX, e.movementY); if (!was) { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = room.pick(e.clientX, e.clientY) ? 'pointer' : 'grab'; return; }
+  if (!inside || !room) return; const was = hands.get(e.pointerId); room.stir(e.movementX, e.movementY); if (!was) { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = (hall.on() ? room.pickLight(e.clientX, e.clientY) : room.pick(e.clientX, e.clientY)) ? 'pointer' : 'grab'; return; }
   was.x = e.clientX; was.y = e.clientY; if (!hold) return;
   if (hold.pinch) { if (hands.size === 2) { const [a, b] = [...hands.values()]; room.aim({ far: hold.far * hold.pinch / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }); } return; }
   if (!hold.moved && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 7) return; hold.moved = true; canvas.style.cursor = 'grabbing';
@@ -198,6 +207,7 @@ canvas.addEventListener('pointermove', e => {
   else room.aim({ turn: hold.turn - (e.clientX - hold.x) * .0032, up: hold.up - (e.clientY - hold.y) * .0026 });
 });
 const lift = e => { hands.delete(e.pointerId); if (!hold || !inside) return; const h = hold; if (h.pinch) { if (!hands.size) hold = null; return; } hold = null; canvas.style.cursor = ''; if (h.moved) { if (h.id) { save(); draw(); } return; } if (e.type === 'pointercancel') return;
+  if (hall.on()) { if (!hall.busy() && !app.classList.contains('is-quiet')) hall.touch(h.light); return; }
   const o = h.id && find(h.id); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
 canvas.addEventListener('wheel', e => { if (!inside || !room) return; e.preventDefault(); room.aim({ far: room.look.far * Math.exp(Math.sign(e.deltaY) * Math.min(80, Math.abs(e.deltaY)) * .0014) }); }, { passive: false });
@@ -208,16 +218,18 @@ canvas.addEventListener('keydown', e => {
   e.preventDefault();
 });
 app.addEventListener('keydown', esc); canvas.addEventListener('keydown', esc);
-function esc(e) { if (e.key !== 'Escape' || !inside) return; if (app.classList.contains('is-quiet')) quiet(false); else if (cards.esc()) return; else if (asked) { asked = null; draw(); } else if (panel) open(panel); else if (chosen) { choose(null); canvas.focus(); } }
+function esc(e) { if (e.key !== 'Escape' || !inside) return; if (app.classList.contains('is-quiet')) quiet(false); else if (cards.esc()) return; else if (asked) { asked = null; draw(); } else if (panel) open(panel); else if (hall.busy()) hall.end(); else if (hall.on() && hall.drop()) canvas.focus(); else if (chosen) { choose(null); canvas.focus(); } }
 addEventListener('resize', aside);
 
 /* ---------- The page before you enter ---------- */
 const pick = $('#now-language'); pick.value = lang; pick.addEventListener('change', () => { if (window.OAResearch.write(window.OAResearch.keys.lang, pick.value)) location.reload(); });
 if (lang === 'es') document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; });
-canvas.setAttribute('aria-label', t('Your altar. Drag to look around. Select a thing to use it. The Altar panel has the same controls as buttons.')); quiet(false); root.classList.toggle('s-still', still()); slowMotion.addEventListener('change', () => { root.classList.toggle('s-still', still()); room?.setStill(still()); });
-$('#s-enter').addEventListener('click', () => enter(false)); $('#s-enter-flat').addEventListener('click', () => enter(true)); $('#s-enter').disabled = $('#s-enter-flat').disabled = false;
+canvas.setAttribute('aria-label', t(ALTAR)); quiet(false); root.classList.toggle('s-still', still()); slowMotion.addEventListener('change', () => { root.classList.toggle('s-still', still()); room?.setStill(still()); });
+$('#s-enter').addEventListener('click', () => enter(false)); $('#s-enter-flat').addEventListener('click', () => enter(true)); $('#s-enter-flame').addEventListener('click', () => enter(undefined, '')); $('#s-enter').disabled = $('#s-enter-flat').disabled = $('#s-enter-flame').disabled = false;
+// #flame opens the hall, and #flame=person:anne-frank opens it at one person, so other pages can link there.
+const wants = () => { const m = /^#flame(?:=((?:person|event|people):[a-z0-9-]{1,80}))?$/.exec(location.hash); return m ? m[1] || '' : null; };
 let seen = true; new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (!inside && room && !S.flat) seen ? room.start() : room.stop(); }, { threshold: .05 }).observe(stage);
 // Someone passing by on a phone, a slow line or with movement turned off sees the picture. The room itself opens when they enter.
 const gentle = navigator.connection?.saveData || innerWidth < 800 || (navigator.deviceMemory || 8) <= 4 || still();
-if (location.hash === '#inside') enter(); else if (!gentle && !S.flat) (window.requestIdleCallback || setTimeout)(() => openRoom());
-window.Sanctuary = { get room() { return room; }, get state() { return S; }, sound: sound.state };  // For scripts/test_sanctuary.mjs
+if (IN.test(location.hash)) enter(undefined, wants()); else if (!gentle && !S.flat) (window.requestIdleCallback || setTimeout)(() => openRoom());
+window.Sanctuary = { get room() { return room; }, get state() { return S; }, hall, sound: sound.state };  // For scripts/test_sanctuary.mjs
