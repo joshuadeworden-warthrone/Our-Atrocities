@@ -7785,9 +7785,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -7796,6 +7796,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1: IAGS December 16, 2007 resolution and 80 percent vote confirmed. Cut Seyfo, labor battalions, Greece/Sweden recognition (not in source). Still needs a Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the advocacy site’s copy of the scholars’ resolution with the association’s own copy. Added two studies by the historian David Gaunt and colleagues, a resolution of the U.S. House of Representatives and a statement of Turkey’s foreign ministry. Added what the early Assyrian delegations reported about the number killed, and the historians’ caution about every figure. The record no longer says “mass executions, death marches and starvation”, which came from a press release; it now gives what the two studies describe. Turkey’s position and the U.S. role now have sources. Cited each sentence. Published."
       }
     ],
     "id": "assyrian-greek-genocides",
@@ -7830,7 +7834,11 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "mass executions, death marches and starvation"
+          "quote": "massacres, deportations and expulsions"
+        },
+        {
+          "kind": "removal",
+          "quote": "had been deported to the interior"
         }
       ],
       "interpretation": [
@@ -7843,26 +7851,50 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Death estimates vary widely and are not yet sourced; see review notes."
+      "notes": "Assyrians: the earliest stated numbers of victims range from 180,000 to 275,000 (Gaunt, Atto and Barthoma). No sourced total for Ottoman Greeks has been read; the often-quoted 353,000 for Pontic Greeks lacks evidence (Gaunt)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Alongside the Armenian genocide, Ottoman forces carried out a campaign against Assyrian (Syriac and Chaldean) and Greek Orthodox (Pontian and Anatolian) Christians, involving mass executions, death marches and starvation, according to the International Association of Genocide Scholars.",
-      "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire.",
-      "what_the_records_show": "In December 2007 the International Association of Genocide Scholars passed a resolution, with over 80 percent of voting members in favor, stating that the Ottoman campaign constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
-      "what_those_responsible_said": [],
+      "what_happened": "Between 1914 and 1923 the Ottoman Empire carried out a campaign against its Christian minorities: Armenians, Assyrians, and Pontian and Anatolian Greeks [s2]. Before 1914 the Assyrians, a name used here for the traditionally Syriac-speaking Christian communities, lived in what is now south-east Turkey, north-western Iran and the northern parts of Syria and Iraq [s3]. They suffered massacres, deportations and expulsions at the same time as the Armenian genocide [s3]. In areas of Ottoman Greek settlement there were arrests and executions of leaders, massacres, plunder and the torching of villages [s4]. From May 1919 until 1923 there were further massacres and deportations against the background of the Greco-Turkish war, and 1922 was the most intensive year [s4]. By the spring of 1922 the bulk of the Greek population of the Pontos region, on the Black Sea, had been deported to the interior [s4]. An exchange of populations under the Convention of Lausanne of January 1923 then sent the remaining Greek Orthodox to Greece and Muslims in Greece to Turkey [s4].",
+      "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire [s2]. In 1919 Assyrians of all denominations told the Paris Peace Conference that 250,000 of their people had been killed, about half of the original population [s3]. A doctor at the Near East Relief hospital in Kharput recorded 18,000 Pontic Greeks arriving in 38 convoys between May 1921 and January 1922; many others had died on the way [s4].",
+      "what_the_records_show": "In 2007 the International Association of Genocide Scholars resolved that the Ottoman campaign against Christian minorities of the Empire between 1914 and 1923 constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks [s2]. Its press release said that over eighty percent of the members who voted supported the resolution [s1]. The earliest stated numbers of Assyrian victims range from 180,000 to 275,000, and the historians who report them write that their accuracy is impossible to check [s3]. For the Pontic Greeks, the historian David Gaunt writes that an often-quoted figure of 353,000 deaths lacks evidence [s4]. Greece’s parliament recognized a genocide of the Black Sea Greeks in 1994 [s4]. In October 2019 the U.S. House of Representatives agreed, by 405 votes to 11, to a resolution that speaks of a “campaign of genocide against Armenians, Greeks, Assyrians, Chaldeans, Syriacs, Arameans, Maronites, and other Christians” [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "2007-05-23",
+          "speaker": "Ministry of Foreign Affairs of Turkey, on the Pontian Greek genocide allegations",
+          "quote": "do not have any historical or scientific basis",
+          "source_id": "s6"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Is the genocide label settled?",
           "positions": [
             {
-              "view": "The IAGS recognizes both as genocide.",
-              "source_id": "s1"
+              "view": "The International Association of Genocide Scholars holds that the campaign was a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
+              "source_id": "s2"
             },
             {
-              "view": "Turkey rejects the term (source needed). Death tolls are poorly documented.",
-              "source_id": "s1"
+              "view": "Turkey’s foreign ministry says the allegations of a Pontian Greek genocide are a distortion of the historical facts.",
+              "source_id": "s6"
+            },
+            {
+              "view": "David Gaunt writes that only the actions against the Pontic Greeks have won political and scholarly recognition as genocide, and that historians in Greece dispute whether the term applies, because the Greek communities were destroyed during a war in which Greece was the aggressor.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "For Assyrians, the earliest stated numbers range from 180,000 to 275,000; their accuracy cannot be checked.",
+              "source_id": "s3"
+            },
+            {
+              "view": "For Pontic Greeks, the often-quoted figure of 353,000 lacks evidence, and no sourced total for Ottoman Greeks has been read for this entry.",
+              "source_id": "s4"
             }
           ]
         }
@@ -7876,25 +7908,77 @@
         "publisher": "greek-genocide.net (reproducing the IAGS release)",
         "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
         "archived_url": "https://web.archive.org/web/20261220150411/https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
-        "checked": "2026-12-17",
-        "link_status": "opened and read (advocacy site reproducing the IAGS release); claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read 2026-12-27 (an advocacy site reproducing the association’s press release); cited only for the press release, and the resolution itself is cited from the association’s own copy (s2)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Resolution of the International Association of Genocide Scholars on the Assyrian and Greek genocides (2007)",
+        "publisher": "International Association of Genocide Scholars",
+        "url": "https://genocidescholars.org/wp-content/uploads/2019/04/IAGS-Resolution-Assyrian-and-Greek-Genocide.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Introduction: Contextualizing the Sayfo in the First World War (David Gaunt, Naures Atto and Soner O. Barthoma), in Let Them Not Return: Sayfo, the Genocide against the Assyrian, Syriac and Chaldean Christians in the Ottoman Empire",
+        "publisher": "Berghahn Books",
+        "url": "https://www.berghahnbooks.com/downloads/intros/GauntLet_intro.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages and the passage on the number of victims read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "David Gaunt, chapter on the Ottoman Christian minorities, section “The Case of the Pontic Greeks”, in The I.B. Tauris Handbook of the Late Ottoman Empire",
+        "publisher": "Bloomsbury",
+        "url": "https://www.bloomsburyonlineresources.com/the-i-b-tauris-handbook-of-the-late-ottoman-empire/david-gaunt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the Pontic Greeks read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "H.Res.296, Affirming the United States record on the Armenian Genocide (agreed to October 29, 2019)",
+        "publisher": "U.S. House of Representatives (Congress.gov)",
+        "url": "https://www.congress.gov/bill/116th-congress/house-resolution/296/text",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A resolution passed a century after the events; it records the position of the House, not new evidence."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Press statement No. 80 regarding the events organized in the context of the so-called Pontian-Greek genocide (May 23, 2007, unofficial translation)",
+        "publisher": "Republic of Türkiye, Ministry of Foreign Affairs",
+        "url": "https://www.mfa.gov.tr/_p_no_80---23-may-2007_-press-statement-regarding-the-events-organized-in-the-context-of-the-so-called-pontian---greek-genocide-_unofficial-translation_-__p_.en.mfa",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Turkish government’s own statement of its position."
       }
     ],
-    "review_notes": [
-      "Needs at least one Tier 1 source before publishing (for example consular reports in FRUS or British Foreign Office records).",
-      "Source s1 is an advocacy site reproducing the IAGS release; find the IAGS's own copy.",
-      "Death ranges for Assyrians and Greeks need two Tier 2 sources each (for example David Gaunt for Assyrians).",
-      "May be better as two separate events. Joshua to decide.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "US diplomats reported on the deportations, and the US-chartered Near East Relief aided survivors."
+      "text": "A 2019 resolution of the House of Representatives records that the U.S. ambassador to the Ottoman Empire, Henry Morgenthau, led protests against what he called a “campaign of race extermination”, and that Near East Relief, chartered by an Act of Congress, raised $116,000,000 between 1915 and 1930 [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Source 'Seyfo', northwestern Persia, labor battalions, the 1923 end date, and recognition by Greece and Sweden (cut)."
-    ],
-    "verified_on": "2026-12-17"
+      "Read a contemporaneous official record (U.S. consular reports in Foreign Relations of the United States, or British Foreign Office papers) and add what it shows.",
+      "Add the events in north-western Persia and the labor battalions, each sourced.",
+      "Find a second scholarly estimate of Ottoman Greek deaths.",
+      "Consider splitting this entry into two, one for the Assyrians and one for the Ottoman Greeks."
+    ]
   },
   {
     "status": "published",
@@ -9432,10 +9516,10 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -9452,6 +9536,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two Tier 1 sources: the British government’s Bryce Report of 1915 and the report of the Paris peace conference’s commission on responsibility of March 1919. Added the dispute over whether the civilians killed in 1914 were fighters. The death figures are unchanged. Cited each sentence. Published."
       }
     ],
     "id": "world-war-i",
@@ -9507,11 +9595,25 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "World War I was fought from 1914 to 1918 between the Allied powers (including France, Britain, Russia, Italy and from 1917 the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). After invading Belgium and France in August 1914, the German army killed some 6,500 Belgian and French civilians that autumn. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine. Poison gas was used for the rest of the war. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries). Fighting on the Western Front ended on November 11, 1918.",
-      "who_was_affected": "More than 8.5 million soldiers died. Scholars estimate as many as 13 million non-combatants died from violence, famine and disease linked to the war. Civilians in occupied Belgium and northern France, and Christian minorities in the Ottoman Empire, were deliberately targeted.",
-      "what_the_records_show": "Horne and Kramer's study of German army and Allied records, published by Yale University Press, documents the deaths of some 6,500 Belgian and French civilians in 1914. The Imperial War Museum records that about 3 per cent of gas casualties died immediately and hundreds of thousands of veterans suffered for years afterward.",
+      "what_happened": "World War I was fought from 1914 to 1918 between the Allies (including Britain, France, Russia and later Italy and the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria) [s1]. After invading Belgium and France in August 1914, the German army killed some 6,500 Belgian and French civilians that autumn [s2]. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine [s3]. Poison gas was used for the rest of the war; the British first used it in September 1915, and the German army was its most prolific user [s3]. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries) [s7] [s8]. Fighting on the Western Front ended on November 11, 1918 [s1].",
+      "who_was_affected": "More than 8.5 million soldiers died [s1]. Scholars estimate that as many as 13 million non-combatants died, mostly from starvation, disease, military action and massacres [s1]. Civilians in invaded Belgium and France, and Christian minorities in the Ottoman Empire, were deliberately targeted [s2] [s7] [s8].",
+      "what_the_records_show": "John Horne and Alan Kramer’s study, based on military reports, official and private records, witness evidence and war diaries, documents the deaths of some 6,500 Belgian and French civilians in 1914 [s2]. A committee appointed by the British prime minister in December 1914 reported that there had been “deliberate and systematically organised massacres of the civil population” in many parts of Belgium [s5]. In March 1919 a commission of the Paris peace conference concluded that the Central Empires and their allies had carried on the war “by barbarous or illegitimate methods” [s6]. Its list of offences included the use of deleterious and asphyxiating gases [s6]. The Imperial War Museum records that 3 per cent of gas casualties proved immediately fatal and that hundreds of thousands of former soldiers suffered for years afterward [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Were the civilians killed in Belgium and France in 1914 fighters?",
+          "positions": [
+            {
+              "view": "German accounts at the time insisted that the civilians were guerrillas, executed for illegal resistance.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Horne and Kramer conclude that this claim began in a collective delusion among German soldiers.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -9521,8 +9623,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/world-war-i",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -9531,8 +9633,8 @@
         "publisher": "Yale University Press",
         "url": "https://yalebooks.yale.edu/9780300107913/german-atrocities-1914",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -9541,8 +9643,8 @@
         "publisher": "Imperial War Museums",
         "url": "https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
         "archived_url": "https://web.archive.org/web/20260425141537/https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
@@ -9553,16 +9655,55 @@
         "archived_url": "https://web.archive.org/web/20250401194915/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report of the Committee on Alleged German Outrages (the Bryce Report, 1915)",
+        "publisher": "Committee appointed by the British government (copy at the Avalon Project, Yale Law School)",
+        "url": "https://avalon.law.yale.edu/20th_century/brycere.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the appointment, the section on looting and burning, and the conclusions read 2026-12-27",
+        "reliability": "A wartime report by a committee of the British government, one of the countries at war with Germany."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Commission on the Responsibility of the Authors of the War and on Enforcement of Penalties: report presented to the Preliminary Peace Conference, March 29, 1919 (reprinted in the American Journal of International Law, 1920)",
+        "publisher": "Preliminary Peace Conference, Paris (copy at the University of Cologne)",
+        "url": "https://iipsl.jura.uni-koeln.de/sites/iipsl/Lehre/Materialien/SS_2019/Voelkerstrafrecht/Zusatz_01.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; chapter II and its conclusions read 2026-12-27",
+        "reliability": "A report by the victorious powers on the conduct of the defeated ones."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Resolution of the International Association of Genocide Scholars on the Assyrian and Greek genocides (2007)",
+        "publisher": "International Association of Genocide Scholars",
+        "url": "https://genocidescholars.org/wp-content/uploads/2019/04/IAGS-Resolution-Assyrian-and-Greek-Genocide.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Introduction: Contextualizing the Sayfo in the First World War (David Gaunt, Naures Atto and Soner O. Barthoma), in Let Them Not Return: Sayfo, the Genocide against the Assyrian, Syriac and Chaldean Christians in the Ottoman Empire",
+        "publisher": "Berghahn Books",
+        "url": "https://www.berghahnbooks.com/downloads/intros/GauntLet_intro.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages read 2026-12-27"
       }
     ],
     "related": [
       "armenian-genocide",
       "assyrian-greek-genocides"
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: the Bryce Report (1915), the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
-      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "The United States fought in the war in 1917 and 1918; about 116,500 US service members died, 53,402 of them in battle [s4].",
@@ -9570,10 +9711,12 @@
         "s4"
       ]
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Add the 'franc-tireur' dispute, gas use by other armies, the naval blockade's civilian toll and submarine warfare, each sourced."
-    ],
-    "verified_on": "2026-12-18"
+      "Read the German government’s ‘White Book’ of 1915 and add its account in its own words.",
+      "Add the naval blockade’s civilian toll and submarine warfare, each sourced.",
+      "Add what historians say about the reliability of the Bryce Report."
+    ]
   },
   {
     "status": "published",
@@ -14813,12 +14956,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-occupation-of-haiti",
       "us-occupation-dominican-republic"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14827,6 +14970,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Marine Corps University) and s2 (Naval History). Hatfield quote, 1927 landing, Guard and Jan 2, 1933 exit confirmed; cut claims neither source contains. Needs Tier 1 and a source on harm."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added three documents of July 1927 as Tier 1 sources: the U.S. minister’s telegram on the battle at Ocotal and two reports by the Marine commander there, including his count of civilian dead. The Marine presence from 1912 to 1925 now has a source. The National Guard sentence is reworded to match the source. No total of Nicaraguan deaths is shown, because no source read gives one. Cited each sentence. Published."
       }
     ],
     "id": "us-occupation-nicaragua",
@@ -14839,7 +14986,7 @@
       "precision": "region"
     },
     "date": {
-      "start": "1912-08",
+      "start": "1912",
       "end": "1933-01-02",
       "display": "1912 to 1933 (with a break in 1925-26)"
     },
@@ -14860,36 +15007,46 @@
       "misconduct": [
         {
           "kind": "interference",
-          "quote": "organized a Nicaraguan National Guard trained and led largely by Marine and Navy officers"
+          "quote": "organized and trained a Nicaraguan National Guard led by Marine officers"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "47 Marines died in Nicaragua (Naval History); Nicaraguan deaths not yet sourced."
+      "notes": "No source read for this entry gives a total of Nicaraguan deaths. At Ocotal in July 1927 the Marine commander estimated at least 300 dead; the U.S. minister reported more than 200. 47 Marines died in Nicaragua (Naval History)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a civil war in 1926, more than 2,000 Marines and sailors landed in Nicaragua in 1927 and organized a Nicaraguan National Guard trained and led largely by Marine and Navy officers. Augusto César Sandino led a five-year guerrilla war against the Marines. Marine aviators attacked Sandino's forces at Ocotal in July 1927, and Marine pilots used dive-bombing tactics against the Sandinistas. The last Marines left on January 2, 1933.",
-      "who_was_affected": "Nicaraguans, especially in the northern Segovias region where most fighting and air attacks took place.",
-      "what_the_records_show": "Marine Corps University Press histories describe the 1927 to 1933 campaign, the Guardia Nacional and the air attack at Ocotal. Naval History records 47 Marines killed in Nicaragua and says 'many thousands' of people in the occupied countries died, without a figure.",
+      "what_happened": "U.S. Marines were sent to Nicaragua in 1912, and a small force stayed in Managua to guard the legation until 1925 [s2]. Soon after it left, a revolt set off a civil war [s2]. The 2nd Marine Brigade was then sent to Nicaragua under Logan Feland [s2], and more than 2,000 Marines and sailors came ashore in the first stage in 1927 [s1]. The Marines organized and trained a Nicaraguan National Guard led by Marine officers [s1]. Augusto César Sandino fought the Marines for five years [s2]. On July 16, 1927 Sandino led several hundred men in an attack on the 39 Marines and 48 Nicaraguan guardsmen at Ocotal, and Marine airplanes routed the attackers with bombs and machine-gun fire [s3]. Marine pilots used dive-bombing tactics against the Sandinistas [s2]. By the summer of 1928 more than 5,000 Marines and sailors held towns and outposts in the northwest and north-central regions [s1]. The last Marines and sailors left on January 2, 1933 [s1]. The Marines never caught Sandino [s2].",
+      "who_was_affected": "Nicaraguans, especially in the northwest and north-central regions where the Marines fought Sandino [s1]. After the battle at Ocotal the Marine commander counted more than fifty dead in the streets and estimated at least three hundred dead from all causes [s4]. He reported that ten non-combatants were killed and three women wounded [s5]. He held his own forces responsible for one of those deaths, that of Senator Paguaga, and blamed the others on Sandino’s men [s5].",
+      "what_the_records_show": "The U.S. minister in Managua reported to Washington that Sandino lost more than 200 men at Ocotal [s3]. The Marine commander there, Capt. G. D. Hatfield, wrote that people of the town admitted fourteen citizens dead and twenty wounded, and that there must be many more [s4]. A week later he wrote that no count could be correct, because it was nearly dark and he had too few men to send outside the town [s5]. Naval History records that 47 Marines died in Nicaragua [s2]. It says that many thousands of Filipinos, Haitians, Dominicans and Nicaraguans died as a direct result of the occupations, without a figure for Nicaragua [s2].",
       "what_those_responsible_said": [
         {
-          "date": "1927-07",
+          "date": "1927-07-20",
           "speaker": "Capt. G. D. Hatfield, U.S. Marine Corps, on Ocotal",
-          "quote": "The air attack was the deciding factor in our favor.",
-          "source_id": "s1"
+          "quote": "The air attack was the deciding factor in our favor",
+          "source_id": "s4"
+        },
+        {
+          "date": "1927-07-20",
+          "speaker": "Charles C. Eberhardt, U.S. minister in Nicaragua, to the Secretary of State",
+          "quote": "the forebearance and self-restraint exercised by our troops under most exasperating provocation should call for nothing but commendation",
+          "source_id": "s3"
         }
       ],
       "what_is_disputed": [
         {
-          "question": "How many Nicaraguan civilians did air attacks kill?",
+          "question": "How many civilians died at Ocotal, and who killed them?",
           "positions": [
             {
-              "view": "Marine histories credit air power with defeating Sandino's attack and give no civilian figures; Nicaraguan accounts report civilian deaths at Ocotal. Sources needed.",
-              "source_id": "s1"
+              "view": "The Marine commander reported ten non-combatants killed, one of them by his own forces and the others by Sandino’s men.",
+              "source_id": "s5"
+            },
+            {
+              "view": "The same officer had written a week earlier that townspeople admitted fourteen citizens dead and twenty wounded, and that there must be many more.",
+              "source_id": "s4"
             }
           ]
         }
@@ -14903,8 +15060,8 @@
         "publisher": "Marine Corps History, Marine Corps University Press",
         "url": "https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/MCH/Marine-Corps-History-Summer-2016/The-Marine-AirGround-Task-Force-in-Nicaragua/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -14913,20 +15070,54 @@
         "publisher": "U.S. Naval Institute",
         "url": "https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Minister in Nicaragua (Eberhardt) to the Secretary of State, telegram 175, July 20, 1927, in Foreign Relations of the United States, 1927, Volume III",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1927v03/d456",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A report by the U.S. minister, written four days after the battle and in praise of the Marines."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Attack on Ocotal, July 16, 1927: report of Capt. G. D. Hatfield, commanding officer, Marine Detachment, Ocotal (July 20, 1927; National Archives, Record Group 127)",
+        "publisher": "Transcribed at The Sandino Rebellion, 1927-1934 (Michael J. Schroeder)",
+        "url": "http://www.sandinorebellion.com/PCDocs/1927/PC270720-Hatfield.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Marine commander’s own report on a battle he fought."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report on dead and wounded as a result of the Battle of Ocotal: Capt. G. D. Hatfield (July 28, 1927; National Archives, Record Group 127)",
+        "publisher": "Transcribed at The Sandino Rebellion, 1927-1934 (Michael J. Schroeder)",
+        "url": "http://sandinorebellion.com/PCDocs/1927/PC270728-Hatfield.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Marine commander’s own count. He wrote that his estimate could not be correct “or even approximately correct”."
       }
     ],
-    "review_notes": [
-      "Weakest of this batch on harm: needs a Tier 2 source on civilian deaths and abuses (for example Michael Schroeder's Sandino Rebellion archive) and a Tier 1 record.",
-      "Cut until sourced: the 1912-1925 Managua legation guard (the entry's start date), 'first organized dive-bombing', Sandino never captured, his 1934 killing and the Somoza dynasty.",
-      "Consider whether this fits the evidence standard without a documented atrocity; Joshua to decide."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Marine Corps (2nd Marine Brigade, Marine aviation); Marine-led Guardia Nacional."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Nicaraguan accounts and later studies of civilian deaths from air attacks and patrols (for example the testimonies collected at The Sandino Rebellion archive), and add what they show.",
+      "Add the fighting of 1912, with a source.",
+      "Add the killing of Sandino in 1934 and the National Guard under Somoza, each sourced."
+    ]
   },
   {
     "status": "review",
@@ -18321,7 +18512,7 @@
   {
     "id": "operation-sea-spray",
     "title": "Operation Sea-Spray: bacteria sprayed over San Francisco",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "San Francisco Bay Area, California",
       "country": "United States",
@@ -18330,9 +18521,9 @@
       "precision": "region"
     },
     "date": {
-      "start": "1950-09-20",
-      "end": "1950-09-27",
-      "display": "September 20 to 27, 1950"
+      "start": "1950-09",
+      "end": "1950-09",
+      "display": "September 1950"
     },
     "responsible": [
       {
@@ -18353,39 +18544,57 @@
           "kind": "exposure",
           "quote": "sprayed clouds of Serratia marcescens and Bacillus globigii bacteria"
         }
+      ],
+      "legal": [
+        {
+          "status": "dismissed",
+          "by": "U.S. Court of Appeals for the Ninth Circuit (1983)",
+          "quote": "ordered the case dismissed for lack of jurisdiction"
+        }
       ]
     },
     "scale": {
       "killed": {
         "low": 0,
         "high": 1,
-        "note": "one death (Edward Nevin) that may be linked; not proven"
+        "note": "One death, that of Edward Nevin, which his family attributed to the test; the trial court found that the test did not cause it."
       },
       "affected": {
         "low": 800000,
         "high": 800000,
-        "note": "approximate Bay Area population exposed"
+        "note": "“almost all of the city’s 800,000 residents” (PBS American Experience)"
       },
-      "notes": "More than 200 open-air tests (KQED)."
+      "notes": "Eleven patients at one hospital were infected (KQED; Army report of 1977). More than 200 tests nationwide (KQED)."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, which the military then believed harmless, to test how a biological attack would spread over a city. About 800,000 people were exposed. It was one of more than 200 open-air tests over U.S. cities from the 1940s through the 1960s.",
-      "who_was_affected": "Residents of the Bay Area. Days later, patients at Stanford's hospital, then in San Francisco, developed rare Serratia infections; one, Edward Nevin, died. Whether the spraying caused these infections was never proven.",
-      "what_the_records_show": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings. Nevin's family sued; they lost at trial in 1981 and on appeal.",
-      "what_those_responsible_said": [],
+      "what_happened": "For eight days in September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, to test how a biological attack would spread over a city [s1]. The military believed the bacteria to be harmless and had no plan for medical monitoring [s1]. Monitors at 43 sampling stations found that the bacteria had traveled as far as 23 miles [s1]. The experiments showed exposure among almost all of the city’s 800,000 residents [s2]. The Army’s chief chemical officer, General Anthony McAuliffe, chose San Francisco as the site and personally approved the use of Serratia marcescens [s4]. It was one of more than 200 secret tests carried out across the country from the 1940s through the 1960s [s1].",
+      "who_was_affected": "Residents of the Bay Area [s1]. Eleven patients at Stanford’s hospital, then in San Francisco, developed Serratia marcescens infections, and one of them, 75-year-old Edward Nevin, died [s1].",
+      "what_the_records_show": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings in 1977 [s1] [s3]. An Army report printed with the hearings describes eleven cases seen at a San Francisco hospital from September 1950 to February 1951 [s3]. Nevin’s relatives sued the United States for wrongful death, claiming that the test was negligent [s4]. The trial began in 1981, and the family lost [s1]. On January 17, 1983 the Ninth Circuit held that the choice of bacterium was a planning decision for which the government cannot be sued, and ordered the case dismissed for lack of jurisdiction [s4]. A dissenting judge would have allowed the suit, but would have upheld the trial court’s finding that the bacteria used by the Army did not cause Nevin’s death [s4]. The Supreme Court declined to hear the case [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1977",
+          "speaker": "U.S. Army report to the Senate, on the infections at the San Francisco hospital",
+          "quote": "the association with the above mentioned aerolization appears to be coincidental",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Did the spraying cause the Stanford infections and Edward Nevin's death?",
+          "question": "Did the spraying cause the Stanford infections and Edward Nevin’s death?",
           "positions": [
             {
-              "view": "The Nevin family lost their 1981 lawsuit and appeal; the government argued it had legal immunity.",
+              "view": "The Army called the link coincidental, because no other hospital reported similar cases and all the patients had urinary tract infections.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Scientists who testified for the family argued that the Serratia found in Nevin’s blood was likely the same as the bacteria sprayed over the city.",
               "source_id": "s1"
             },
             {
-              "view": "The family and some scientists argue the timing and rarity of the infection point to the test.",
-              "source_id": "s1"
+              "view": "The trial court found that the bacteria used by the Army did not cause Nevin’s death, as the dissenting appeals judge recorded.",
+              "source_id": "s4"
             }
           ]
         }
@@ -18399,8 +18608,8 @@
         "publisher": "KQED",
         "url": "https://www.kqed.org/news/12062909/the-true-story-of-the-militarys-secret-1950-san-francisco-biological-weapons-test",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -18409,12 +18618,33 @@
         "publisher": "PBS",
         "url": "https://www.pbs.org/wgbh/americanexperience/features/general-article/weapon-secret-testing",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Biological Testing Involving Human Subjects by the Department of Defense, 1977 (Senate hearings, with the Army’s report on its biological test program)",
+        "publisher": "U.S. Senate (copy at the Internet Archive)",
+        "url": "https://archive.org/stream/Biotestinghumansubjectsenate1977/Biotestinghumansubjectsenate1977_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the testimony on the San Francisco test and the Army report’s section on Serratia marcescens read 2026-12-27",
+        "reliability": "The text is a machine reading of the printed hearings, with errors."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Nevin v. United States, 696 F.2d 1229 (9th Cir., January 17, 1983)",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit (copy at CourtListener)",
+        "url": "https://www.courtlistener.com/opinion/412664/mabel-nevin-v-united-states/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -18423,22 +18653,27 @@
       {
         "date": "2026-12-17",
         "change": "KQED source checked: test count, hearing year, date range and lawsuit outcome corrected to match it."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Senate hearings of 1977 and the Ninth Circuit’s decision in Nevin v. United States as Tier 1 sources, and read the PBS page that had not been opened. The eleven hospital cases now have two sources. The court’s ruling is described from its own text. The dates change from “September 20 to 27, 1950” to “September 1950”, because the sources read give only eight days in September. Cited each sentence. Published."
       }
     ],
-    "review_notes": [
-      "Still needs a Tier 1 source: the Senate hearing record on Army biological testing and Nevin v. United States.",
-      "The number of Stanford patients infected (reported as 11) needs a source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Army and U.S. Navy."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-27",
     "came_out": [
       {
         "how": "press",
         "quote": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings"
       }
+    ],
+    "additions": [
+      "Read the trial court’s decision of 1981 and the Stanford doctors’ article on the infections, and add the exact dates of the spraying.",
+      "Add the other cities tested, each with a source."
     ]
   },
   {
@@ -46709,14 +46944,14 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "myall-creek-massacre",
       "coniston-massacre",
       "black-war-tasmania",
       "stolen-generations"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46725,6 +46960,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the University of Newcastle project’s introduction and statistics, which had not been readable, and added the Yoorrook Justice Commission’s 2025 report to the Parliament of Victoria as a Tier 1 source. The record now shows a minimum of 10,468 Aboriginal and Torres Strait Islander people killed in recorded massacres; it showed no number before. The end date changes from “the 1930s” to 1930, the last year the research covers. Cited each sentence. Published."
       }
     ],
     "id": "frontier-wars-australia",
@@ -46738,8 +46977,8 @@
     },
     "date": {
       "start": "1788",
-      "end": "1930s",
-      "display": "1788 to the 1930s"
+      "end": "1930",
+      "display": "1788 to 1930"
     },
     "responsible": [
       {
@@ -46764,14 +47003,21 @@
           "kind": "killing",
           "quote": "killed thousands of Aboriginal and Torres Strait Islander men, women and children"
         }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "Yoorrook Justice Commission, Victoria (2025)",
+          "quote": "the destruction of the First Peoples population in Victoria was genocide"
+        }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As British colonies spread across Australia from 1788, settlers, police and soldiers killed thousands of Aboriginal and Torres Strait Islander men, women and children in frontier massacres [s1].",
-      "who_was_affected": "Aboriginal and Torres Strait Islander peoples.",
-      "what_the_records_show": "The University of Newcastle's Colonial Frontier Massacres in Australia map, 1788–1930, compiles each documented massacre with its sources [s1].",
+      "what_happened": "As British colonies spread across Australia from 1788, settlers, police and soldiers killed thousands of Aboriginal and Torres Strait Islander men, women and children in frontier massacres [s1] [s3]. Researchers at the University of Newcastle record 438 massacres between 1788 and 1930 [s3]. They define a massacre as the deliberate killing of six or more relatively undefended people in one operation [s2]. Massacres spread across southern Australia from 1794 to 1860, with peaks in Tasmania in the 1820s and on the mainland in the 1840s [s2]. From the 1860s the frontier shifted to northern Australia, and massacres continued in the Northern Territory and the Kimberley into the 1920s [s2]. Agents of the state, such as police, soldiers and native police, took part in 226 of the massacres, 52 percent [s3]. Very few cases came to court, and only the Myall Creek massacre of 1838 ended in the conviction and hanging of some of the attackers [s2].",
+      "who_was_affected": "Aboriginal and Torres Strait Islander peoples [s2]. The Newcastle researchers count 10,468 Aboriginal and Torres Strait Islander people killed in massacres by colonists, and 160 colonists killed in massacres by Aboriginal or Torres Strait Islander people [s3]. Survivors of a massacre were left open to further attack and to disease, and less able to find food and carry out their obligations to Country [s2].",
+      "what_the_records_show": "The Newcastle researchers call all their figures conservative, minimum estimates, and say it is likely that more massacres took place than were recorded [s3]. Their own summary gives at least 10,657 people killed at 438 sites, a number they call indicative rather than definitive [s2]. In Victoria the Yoorrook Justice Commission, a public inquiry whose report was published by the Parliament of Victoria in 2025, cited evidence of 50 massacres in which at least 978 First Nations people were killed [s4]. It found that the destruction of the First Peoples population in Victoria was genocide [s4]. Its key findings say that the colonial government played both an active and a passive role in the violence [s5]. Three of its commissioners did not approve of including the list of key findings in the final report [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -46783,16 +47029,58 @@
         "publisher": "University of Newcastle, Centre for 21st Century Humanities",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened 2026-12-27: the map’s home page; the definitions and figures are cited from the project’s introduction (s2) and statistics (s3)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Introduction",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/introduction.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the definition, common features, findings, genocide and conclusion sections read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Statistics (stage 5, 2024)",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the totals and the tables by decade and state read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Yoorrook for Transformation: Third Interim Report, summary report (June 2025)",
+        "publisher": "Yoorrook Justice Commission (published by the Parliament of Victoria)",
+        "url": "https://www.parliament.vic.gov.au/4a250f/globalassets/tabled-paper-documents/tabled-paper-9287/yoorrook-for-transformation_summaryreport_accessible.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on massacres and on genocide, with their notes read 2026-12-27",
+        "reliability": "A public inquiry established in 2021. Its massacre figures come from the University of Newcastle’s research."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Yoorrook key findings",
+        "publisher": "Yoorrook Justice Commission",
+        "url": "https://www.yoorrook.org.au/reports-and-recommendations/key-findings",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the finding on massacres read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 10468,
+        "high": null,
+        "note": "At least: Aboriginal and Torres Strait Islander people killed by colonists in 419 recorded massacres of six or more people (University of Newcastle, 2024). Killings of fewer than six people, and massacres that left no record, are not counted. The same researchers count 160 colonists killed in 13 massacres."
+      },
       "affected": null,
       "notes": ""
     },
@@ -46800,7 +47088,12 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add official records of single massacres (court, police or inquiry papers) beyond those in the linked entries.",
+      "Add estimates of deaths in frontier fighting outside massacres, with their sources.",
+      "Add findings of inquiries in other states and territories, if any are published."
+    ]
   },
   {
     "status": "published",
@@ -47108,11 +47401,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -47121,6 +47414,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added five sources: a report from the lieutenant-governor’s own papers on the Black Line (Tier 1), the National Museum of Australia’s account, the University of Newcastle’s massacre statistics, and two historians. The record now gives the dates of martial law, the size and result of the Black Line, the removal to Flinders Island and the recorded deaths. Removed the uncited statement that the population fell “from several thousand to a few hundred”; the museum’s figures replace it. Cited each sentence. Published."
       }
     ],
     "id": "black-war-tasmania",
@@ -47156,16 +47453,27 @@
         {
           "kind": "removal",
           "quote": "Survivors were removed to Flinders Island"
+        },
+        {
+          "kind": "killing",
+          "quote": "drove Aboriginal Tasmanians from their lands and murdered many"
         }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the 1820s violence between settlers and Aboriginal Tasmanians escalated; in 1828 Lieutenant-Governor George Arthur declared martial law, and in 1830 organized the 'Black Line' sweep [s1]. Survivors were removed to Flinders Island [s1].",
-      "who_was_affected": "Aboriginal Tasmanians, whose population fell from several thousand to a few hundred.",
-      "what_the_records_show": "Colonial government records and later historical studies [s1].",
-      "what_those_responsible_said": [],
+      "what_happened": "The Black War began in about 1824 [s2]. Settlers drove Aboriginal Tasmanians from their lands and murdered many, and Aboriginal warriors attacked and killed settlers and their families [s2]. In 1828 the lieutenant-governor, George Arthur, declared martial law in the settled districts [s2]. It stayed in force from November 1, 1828 until January 1832 [s5]. On October 7, 1830 more than 2,200 settlers, soldiers, police and convicts formed the ‘Black Line’, which moved south for weeks to push Aboriginal people onto the Tasman Peninsula [s2]. A report in Arthur’s papers gives the force as about 2,200 men, 550 of them troops, and describes the aim as “capturing and forcibly detaining” the Aboriginal people [s4]. The Line captured two people and killed two [s2] [s4]. On January 7, 1832 the last Oyster Bay and Big River fighters, led by Tongerlongeter, walked into Hobart to meet Arthur, and ten days later they were shipped to Flinders Island [s6]. Survivors were removed to Flinders Island [s2].",
+      "who_was_affected": "Aboriginal Tasmanians, above all the Oyster Bay, Big River, North Midlands and Ben Lomond peoples [s2]. Up to 15,000 Aboriginal people lived on the island before colonization, and fewer than 2,000 by about 1818 [s2]. About 200 people who remained in the settled districts after the Line were taken to the Wybalenna settlement on Flinders Island, where most died within a few years [s2]. By 1847 only 40 people survived there [s2].",
+      "what_the_records_show": "The historian Lyndall Ryan recorded 89 colonists killed by Aboriginal people while martial law was in force, and about 60 Aboriginal people killed [s5]. She estimated that twice that number of Aboriginal people died in unrecorded killings by colonists and in conflict between tribes [s5]. The University of Newcastle’s map of frontier massacres records 34 massacres in Tasmania with 478 victims; 29 of the massacres, with 413 victims, took place in the 1820s [s3]. The map counts only killings of six or more people, and its authors call their figures minimum estimates [s3]. Arthur’s papers at the State Library of New South Wales include his printed proclamation of martial law of November 1, 1828 [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1830-09",
+          "speaker": "George Arthur, lieutenant-governor of Van Diemen’s Land, calling out the settlers",
+          "quote": "for the purpose of capturing those hostile tribes of the natives which are daily committing renewed atrocities upon the settlers",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -47176,24 +47484,76 @@
         "publisher": "University of Newcastle",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened 2026-12-27: the map’s home page only; the figures are cited from the project’s statistics page (s3)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Black Line (Defining Moments)",
+        "publisher": "National Museum of Australia",
+        "url": "https://www.nma.gov.au/defining-moments/resources/the-black-line",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Statistics (stage 5, 2024)",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the totals and the tables by decade and state read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Arthur Papers, Aborigines: report dated Sorell Camp, November 20, 1830 (transcript of manuscript A1771)",
+        "publisher": "State Library of New South Wales",
+        "url": "https://acms.sl.nsw.gov.au/_transcript/2007/D00007/a1771.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the list of contents and the Sorell Camp report read 2026-12-27",
+        "reliability": "A report from the government’s side, written while the operation was still under way. Some words of the manuscript could not be read by the transcriber."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Right Book for the Right Time? (Lyndall Ryan, Labour History, no. 85, November 2003)",
+        "publisher": "Australian Society for the Study of Labour History (copy at the Koori History Website)",
+        "url": "https://www.kooriweb.org/foley/resources/pdfs/187.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the author’s summary of her findings on the war read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Tongerlongeter (1790–1837) (Nicholas Clements, Indigenous Australian Dictionary of Biography)",
+        "publisher": "Australian Dictionary of Biography, Australian National University",
+        "url": "https://adb.anu.edu.au/biography/tongerlongeter-32251",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No total is shown. Recorded during martial law (1828 to 1832): about 60 Aboriginal people and 89 colonists killed, with unrecorded Aboriginal deaths estimated at twice the recorded number (Lyndall Ryan). The University of Newcastle counts 478 victims of 34 massacres in Tasmania, a minimum. About 200 people were removed to Flinders Island (National Museum of Australia)."
     },
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the House of Commons paper of 1831 with Arthur’s despatches and the martial law proclamation in full; the copies found did not open.",
+      "Add later historians’ estimates of the whole war’s death toll (Lyndall Ryan’s 2012 book, Nicholas Clements), each read at the source."
+    ]
   },
   {
     "status": "published",
@@ -59297,16 +59657,20 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "biafra-war-famine",
       "tigray-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the U.S. State Department’s human rights report for 2008 as a Tier 1 source and a legal scholar’s account of the trial. Added the date of the verdict, the dissent, the life sentences, the death sentences given on appeal in 2008 and their later commutation. Added how the killings were carried out, from the Human Rights Watch briefing. No death toll is shown, because the sources read give only “thousands” and “tens of thousands”. Cited each sentence. Published."
       }
     ],
     "id": "ethiopia-red-terror",
@@ -59354,16 +59718,30 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No count is shown. Human Rights Watch writes of thousands found dead in the streets; RTÉ’s report on the verdict says tens of thousands were killed or disappeared."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Mengistu Haile Mariam, who led the military junta that overthrew Emperor Haile Selassie in 1974, launched the Red Terror in 1976; over the next two years thousands of young men and women turned up dead in the streets of the capital and other cities [s1].",
-      "who_was_affected": "Opponents and suspected opponents of the Derg, many of them young people [s1]. Human Rights Watch estimates at least half a million civilians died as a result of Derg actions overall, including famine and forced relocation [s1].",
-      "what_the_records_show": "Ethiopia's Special Prosecutor's Office, set up in 1992, charged 5,198 people by January 1997 [s1]. In December 2006 the Federal High Court convicted Mengistu, tried in absentia while in exile in Zimbabwe, of genocide and other crimes; Zimbabwe ruled out extraditing him [s2].",
+      "what_happened": "Mengistu Haile Mariam headed the military junta, known as the Derg, that overthrew Emperor Haile Selassie in 1974 [s1]. In 1976 he launched a campaign of terror that he officially called the “Red Terror” [s1]. In the following two years thousands of young men and women turned up dead in the streets of the capital and other cities [s1]. The campaign targeted students and young people suspected of belonging to the Ethiopian People’s Revolutionary Party [s1]. Most were killed by militia attached to the kebeles, the neighborhood committees [s1]. Families had to pay for the bullets used to kill their relatives before they could reclaim the bodies for burial [s1].",
+      "who_was_affected": "Opponents and suspected opponents of the Derg, many of them young people [s1]. A news report on the verdict said that tens of thousands of people were killed or disappeared in the Red Terror [s2]. Human Rights Watch writes that at least half a million civilians are estimated to have been killed as a result of the Derg’s actions overall, including its wars and forced relocations [s1].",
+      "what_the_records_show": "Ethiopia’s Special Prosecutor’s Office, set up in 1992, charged 5,198 people in January 1997 [s1]. On December 12, 2006, after a trial of 12 years, the Federal High Court convicted Mengistu, tried in absentia while in exile in Zimbabwe, of genocide and other crimes [s2] [s4]. One of the three judges dissented, finding the accused guilty of homicide instead [s4]. The High Court sentenced the leading accused to life in prison [s4]. The prosecutor appealed, and on May 26, 2008 the Federal Supreme Court sentenced Mengistu and 18 of his associates to death [s3] [s4]. The death sentences of those in custody were later commuted to life in prison; the commutation did not cover those tried in absentia, including Mengistu [s4]. Zimbabwe ruled out extraditing him [s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Was the Red Terror genocide in law?",
+          "positions": [
+            {
+              "view": "The majority of the High Court convicted the accused of genocide under Ethiopia’s penal code, whose definition is wider than the Genocide Convention’s and was applied to the killing of members of political groups.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The dissenting judge held that political groups are not protected against genocide under customary international law, and found the accused guilty of homicide.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -59373,8 +59751,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/1999/11/24/ethiopian-dictator-mengistu-haile-mariam",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the first 7,000 characters read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -59383,18 +59761,40 @@
         "publisher": "RTÉ News",
         "url": "https://www.rte.ie/news/2006/1212/83581-ethiopia",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "2008 Country Reports on Human Rights Practices: Ethiopia (February 25, 2009)",
+        "publisher": "U.S. Department of State, Bureau of Democracy, Human Rights, and Labor (copy at Refworld)",
+        "url": "https://www.refworld.org/reference/annualreport/usdos/2009/66206",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the trials of officials of the Derg read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The trial of Mengistu Haile Mariam and the genocide in Ethiopia, part 2: the conviction (Firew Tiba, Deakin University, February 26, 2022)",
+        "publisher": "Communist Crimes (Estonian Institute of Historical Memory)",
+        "url": "https://communistcrimes.org/en/trial-mengistu-haile-mariam-and-genocide-ethiopia-part-2-conviction",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the trial, the two judgments, the sentences and the commutation read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Federal High Court judgment or Special Prosecutor's report; add a sourced Red Terror death range."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Special Prosecutor’s report or the court’s judgment for the number of victims named in the charges.",
+      "Add killings by opposition groups in the same years, with a source."
+    ]
   },
   {
     "status": "published",

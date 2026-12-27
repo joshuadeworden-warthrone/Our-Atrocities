@@ -2,6 +2,34 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-operation-sea-spray",
+      "date": "2026-12-27",
+      "record": "operation-sea-spray",
+      "kind": "date",
+      "before": "September 20 to 27, 1950.",
+      "after": "September 1950.",
+      "why": "The sources read for this check say only that the spraying lasted eight days in September 1950. None gives the days.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-frontier-wars-australia",
+      "date": "2026-12-27",
+      "record": "frontier-wars-australia",
+      "kind": "number",
+      "before": "No number of deaths shown. Dated 1788 to the 1930s.",
+      "after": "At least 10,468 Aboriginal and Torres Strait Islander people killed in recorded massacres. Dated 1788 to 1930.",
+      "why": "The University of Newcastle project’s statistics page, which had not been readable before, gives this number as a minimum. The research covers the years 1788 to 1930, and its last recorded massacres are in the 1920s.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-us-occupation-of-haiti",
       "date": "2026-12-27",
       "record": "us-occupation-of-haiti",
