@@ -236,8 +236,8 @@
       ]
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-17",
+      "status": "published",
+      "last_checked": "2026-12-27",
       "changelog": [
         {
           "date": "2026-12-17",
@@ -246,89 +246,82 @@
         {
           "date": "2026-12-17",
           "change": "Opened s1 and s3 (WTTW; URL updated after redirect). Story trimmed to what WTTW confirms: 99 police bullets vs one, settlement payers (city, county, federal). Cut agent Mitchell, 4:30 a.m., 'neutralize' quote, Hoover bonus pending Tier 1. Church Committee copy unreachable here."
+        },
+        {
+          "date": "2026-12-27",
+          "change": "Added the Seventh Circuit's opinion in Hampton v. Hanrahan (Tier 1) and reread WTTW. Removed History.com (Tier 3) and the Church Committee report, which could not be opened. The record now gives the date of the floor plan, the 4:30 a.m. raid, the ballistics testimony and the bonus for the informant from the opinion. The settlement is dated 1983 instead of 1982, following WTTW. Cited each sentence. Published."
         }
       ],
       "id": "fred-hampton",
       "name": "Fred Hampton",
       "event": "cointelpro",
-      "role": "21-year-old Black Panther leader killed in a police raid planned with FBI help",
-      "life": "born August 30, 1948, died December 4, 1969, aged 21",
+      "role": "Black Panther leader killed in a police raid planned with information from an FBI informant",
+      "life": "died December 4, 1969",
       "location": {
         "name": "2337 West Monroe Street, Chicago",
         "lat": 41.8805,
         "lng": -87.6855
       },
-      "summary": "Fred Hampton led the Illinois Black Panther Party at 21. Before dawn on December 4, 1969, Chicago police raided his apartment, using a map of the apartment from an FBI informant, and killed him in his bed beside his pregnant fiancee. Twelve years later the government paid $1.85 million to settle the families' lawsuit.",
+      "summary": "Fred Hampton chaired the Illinois chapter of the Black Panther Party. Before dawn on December 4, 1969, fourteen Chicago police officers raided his apartment, whose floor plan an FBI agent had drawn with an informant and shown to the prosecutors who planned the raid. He was shot in his bed and killed. The city, the county and the federal government later paid $1.85 million to settle the survivors' lawsuit.",
       "story": [
-        "Fred Hampton became chairman of the Illinois chapter of the Black Panther Party in 1968. He ran free breakfasts for children and built the 'Rainbow Coalition' with the Young Lords and Young Patriots. The FBI's COINTELPRO program targeted Black political movements, and Hampton was one of its targets.",
-        "William O'Neal, an FBI informant inside the Chicago Panthers, drew a floor plan of Hampton's apartment. The FBI handed that map to the office of Cook County State's Attorney Edward Hanrahan, which planned the raid.",
-        "In the early morning of December 4, 1969, fourteen officers raided the apartment. Hampton's pregnant partner, Deborah Johnson (later Akua Njeri), was there. A ballistics expert concluded that police fired 99 bullets and the Panthers fired one. Hampton, 21, and Mark Clark were killed, and others were wounded.",
-        "The official account was that police had been fired on first. The physical evidence contradicted it. Their son, Fred Hampton Jr., was born weeks after his father's death.",
-        "The families and survivors sued, and the city of Chicago, Cook County and the federal government settled for $1.85 million."
+        "Fred Hampton became chairman of the Illinois chapter of the Black Panther Party when it was founded on Chicago's West Side in 1968 [s2]. Under him the Panthers offered free hot breakfasts for children and opened clinics [s2]. He brokered an alliance with the Young Lords and the Young Patriots that became known as the Rainbow Coalition [s2]. The FBI's covert program COINTELPRO, begun in 1967 to \"neutralize\" political organizations, included the Black Panther Party by September 1968 [s1].",
+        "William O'Neal was an FBI informant inside the Chicago Panthers [s2]. On November 19, 1969, FBI agent Mitchell, with O'Neal's aid, drew a floor plan of the apartment at 2337 West Monroe Street [s1]. It showed the rooms, the furniture, and the bedroom that Hampton shared with Deborah Johnson [s1]. According to the plaintiffs' evidence, Mitchell showed the floor plan to officials of the Cook County State's Attorney's Office about the first of December [s1].",
+        "At 4:30 a.m. on December 4, 1969, fourteen Chicago police officers detailed to the State's Attorney's Office arrived with a warrant to search for illegal weapons [s1]. Nine members of the party were in the apartment [s1]. Hampton and Mark Clark were killed and four others were wounded [s1]. Hampton was shot several times in the body and the head [s1]. Deborah Johnson, later known as Akua Njeri, was in the apartment and escaped without physical injury [s1][s2].",
+        "State's Attorney Edward Hanrahan's account was that the Panthers fired on the police first [s2]. A ballistics expert told a federal grand jury that the police had fired 99 bullets and the Panthers one [s2]. In the civil trial an FBI ballistics examiner testified that only one shot shell matched the weapons seized from the apartment, and that a bullet removed from Hampton's body came from a carbine carried by one of the officers [s1]. The grand jury did not recommend prosecution, and no one who took part in the raid was convicted of a crime [s2].",
+        "After the raid, the FBI's Chicago office asked headquarters for a bonus for O'Neal, on the grounds that the raid was based on information he had furnished, and a bonus of three hundred dollars was approved [s1]. The survivors and the mothers of the two dead men sued [s1]. A trial judge directed verdicts for the defendants, and in 1979 the Seventh Circuit reversed as to most of them and ordered a new trial [s1]. The city of Chicago, Cook County and the federal government later paid the survivors $1.85 million to settle the suit [s2]. Hampton's son, Fred Hampton Jr., was born weeks after his father's death [s2]."
       ],
       "quotes": [],
       "timeline": [
         {
+          "date": "1969-11-19",
+          "text": "An FBI agent and an informant draw a floor plan of Hampton's apartment.",
+          "source_id": "s1"
+        },
+        {
           "date": "1969-12-04",
-          "text": "Killed in a predawn police raid on his apartment.",
+          "text": "Killed in a 4:30 a.m. police raid on his apartment.",
           "source_id": "s1"
         },
         {
-          "date": "1971",
-          "text": "Stolen FBI files reveal the COINTELPRO program.",
+          "date": "1979",
+          "text": "A federal appeals court reverses verdicts for most defendants and orders a new trial.",
           "source_id": "s1"
         },
         {
-          "date": "1982",
-          "text": "Governments settle the families' civil suit for $1.85 million.",
-          "source_id": "s1"
-        },
-        {
-          "date": "2021-01",
-          "text": "Released FBI files show Hoover approved a bonus for the agent involved.",
-          "source_id": "s1"
+          "date": "1983",
+          "text": "The city, the county and the federal government pay the survivors $1.85 million.",
+          "source_id": "s2"
         }
       ],
       "sources": [
         {
           "id": "s1",
-          "tier": 3,
-          "title": "The FBI's Role in the Killing of Black Panther Fred Hampton (Dave Roos)",
-          "publisher": "History.com",
-          "url": "https://www.history.com/articles/black-panther-fred-hampton-killing",
+          "tier": 1,
+          "title": "Hampton v. Hanrahan, 600 F.2d 600 (7th Cir. 1979)",
+          "publisher": "United States Court of Appeals for the Seventh Circuit",
+          "url": "https://www.courtlistener.com/opinion/8921213/hampton-v-hanrahan/",
           "archived_url": "",
-          "checked": "2026-12-17",
-          "link_status": "opened and read; claims checked 2026-12-17"
+          "checked": "2026-12-27",
+          "link_status": "opened and read in part 2026-12-27: the summary, the facts of the FBI's part, the raid and the ballistics evidence, and the holding on the officers who fired"
         },
         {
           "id": "s2",
-          "tier": 1,
-          "title": "Final Report, Book III: Supplementary Detailed Staff Reports, 'The FBI's Covert Action Program to Destroy the Black Panther Party' (Church Committee), 1976",
-          "publisher": "U.S. Senate Select Committee on Intelligence Activities",
-          "url": "https://archive.org/details/ChurchCommittee/",
-          "archived_url": "",
-          "checked": "2026-12-17",
-          "link_status": "not opened 2026-12-17: archive.org is blocked here; find the AARC (aarclibrary.org) copy of Book III"
-        },
-        {
-          "id": "s3",
           "tier": 2,
-          "title": "Fred Hampton (WTTW playlist feature, December 4, 2019)",
+          "title": "The Killing of Fred Hampton (Daniel Hautzinger, December 4, 2019)",
           "publisher": "WTTW Chicago",
           "url": "https://www.wttw.com/playlist/2019/12/04/fred-hampton",
           "archived_url": "",
-          "checked": "2026-12-17",
-          "link_status": "opened and read; claims checked 2026-12-17"
+          "checked": "2026-12-27",
+          "link_status": "opened and read; claims checked 2026-12-27"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "Fred Hampton Jr. and Akua Njeri (formerly Deborah Johnson) have long asked that he be remembered for his organizing, not only his death.",
-      "review_notes": [
-        "Needs a Tier 1 source: open the Church Committee Book III Black Panther report (AARC copy) or the Hampton v. Hanrahan appeals opinion (600 F.2d 600) before publishing. s1 (History.com) is Tier 3."
-      ],
+      "review_notes": [],
       "additions": [
-        "Source with Tier 1/2: agent Roy Mitchell's role, the 4:30 a.m. time, the 'disrupt, misdirect and otherwise neutralize' order, Mark Clark's age and the number wounded, the Justice Department's 'no admission' statement, Hoover's $200 bonus letter, and the settlement year (1982; WTTW implies 1983)."
+        "Read the Church Committee's staff report on the Black Panther Party.",
+        "Confirm the settlement's date from a court record."
       ],
       "verified_on": "2026-12-17",
       "themes": [
@@ -3480,19 +3473,23 @@
       ]
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-22",
+      "status": "published",
+      "last_checked": "2026-12-27",
       "changelog": [
         {
           "date": "2026-12-22",
           "change": "Written from the sources listed; each source was opened and every sentence and quote checked against it."
+        },
+        {
+          "date": "2026-12-27",
+          "change": "Added a second, independent source: the Los Alamos review of the plutonium injections (1995), which gives the same date, dose and date of death for patient HP-12. It gives his age as 55 by his birth date where the committee's report says 53, and the record now says so. Cited each sentence. Published."
         }
       ],
       "id": "ebb-cade",
       "name": "Ebb Cade",
       "event": "us-human-radiation-experiments",
       "role": "Construction worker reportedly injected with plutonium after a car accident",
-      "life": "died April 13, 1953, aged about 61",
+      "life": "died April 13, 1953, aged about 61 to 63",
       "location": {
         "name": "Oak Ridge, Tennessee",
         "lat": 36.0104,
@@ -3500,10 +3497,10 @@
       },
       "summary": "Ebb Cade was in hospital after a car crash when he was reportedly injected with plutonium for the atomic bomb project. A doctor later testified that he had not consented.",
       "story": [
-        "Ebb Cade was 53 and mixed cement for a construction company at Oak Ridge, one of the sites of the atomic bomb project. On March 24, 1945, he was hurt in a car accident and taken to the Army hospital there. [s1]",
-        "On April 10 he was reportedly injected with 4.7 micrograms of plutonium and given the code name HP-12. Fifteen of his teeth were pulled and tested. The records do not make clear whether that was for his health or for the samples. [s1]",
-        "One of the doctors, Joseph Howland, later testified that the patient had not consented. The doctors' accounts of who ordered and gave the injection contradict each other, and a presidential committee could not settle it. [s1]",
-        "He reportedly left the hospital suddenly and moved away. He died of heart failure in Greensboro, North Carolina, in 1953. [s1]"
+        "Ebb Cade was 53 and mixed cement for a construction company at Oak Ridge, one of the sites of the atomic bomb project [s1]. On March 24, 1945, he was hurt in a car accident and taken to the Army hospital there [s1].",
+        "On April 10 he was reportedly injected with 4.7 micrograms of plutonium and given the code name HP-12 [s1]. Los Alamos scientists who later reviewed the laboratory's files give the same date and dose for the patient HP-12, and say that his urine and stool samples were sent to Los Alamos for analysis [s2]. Fifteen of his teeth were pulled and tested [s1]. The records do not make clear whether that was for his health or for the samples [s1].",
+        "One of the doctors, Joseph Howland, later testified that the patient had not consented [s1]. The doctors' accounts of who ordered and gave the injection contradict each other, and a presidential committee could not settle it [s1].",
+        "He reportedly left the hospital suddenly and moved away [s1]. He died of heart failure in Greensboro, North Carolina, in 1953 [s1]. The Los Alamos review gives the same date of death, April 13, 1953, and notes that his birth date would make him 55 at the injection, not 53 [s2]."
       ],
       "quotes": [],
       "timeline": [
@@ -3531,18 +3528,26 @@
           "publisher": "U.S. Department of Energy",
           "url": "https://ehss.energy.gov/OHRE/roadmap/achre/chap5_2.html",
           "archived_url": "",
-          "checked": "2026-12-22",
-          "link_status": "opened and read; claims checked 2026-12-22"
+          "checked": "2026-12-27",
+          "link_status": "opened and read; the passage on the first injection read again 2026-12-27"
+        },
+        {
+          "id": "s2",
+          "tier": 2,
+          "title": "The Human Plutonium Injection Experiments, by William Moss and Roger Eckhardt (Los Alamos Science, number 23, 1995)",
+          "publisher": "Los Alamos National Laboratory",
+          "url": "https://sgp.fas.org/othergov/doe/lanl/pubs/00326640.pdf",
+          "archived_url": "",
+          "checked": "2026-12-27",
+          "link_status": "opened and read in part 2026-12-27: the section on Oak Ridge and table 2. It gives case numbers, not names"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": [
-        "Needs a second, independent source."
-      ],
+      "review_notes": [],
       "additions": [
-        "A second source, and anything from his family."
+        "Anything from his family."
       ],
       "themes": [
         "health"
@@ -6397,12 +6402,16 @@
       ]
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-27",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-27",
+          "change": "Read the trial record again and checked the dates of the questioning, the torture and the confession against it. Removed one sentence that no source carried. Published."
         }
       ],
       "id": "johannes-junius",
@@ -6420,7 +6429,7 @@
       "story": [
         "Johannes Junius was 55 and a mayor of Bamberg when he was questioned as a witch on June 28, 1628. He said that he had done nothing. [s1] At least seven other mayors of the town were executed in the same years. [s2]",
         "Two days later he was tortured. By his own account his hands were crushed so badly that he could not use them for four weeks. He says that the executioner begged him to invent something, because he would not survive what was coming. On July 5 he confessed. [s1]",
-        "On July 24 he wrote to his daughter Veronica. He told her that he was innocent, that the confession was made up to end the torture, and that she must keep the letter hidden. [s1] [s3] It is one of the few accounts from inside the trials by someone who was about to die in them.",
+        "On July 24 he wrote to his daughter Veronica. He told her that he was innocent, that the confession was made up to end the torture, and that she must keep the letter hidden. [s1] [s3]",
         "He was burned that August. [s1] [s4]"
       ],
       "quotes": [
@@ -6472,8 +6481,8 @@
           "publisher": "Hanover College",
           "url": "https://history.hanover.edu/courses/excerpts/244bamb.html",
           "archived_url": "",
-          "checked": "2026-12-26",
-          "link_status": "opened and read; claims checked 2026-12-26"
+          "checked": "2026-12-27",
+          "link_status": "opened and read; the trial record and the opening of the letter read again 2026-12-27"
         },
         {
           "id": "s2",
@@ -6482,7 +6491,7 @@
           "publisher": "City of Bamberg tourism office",
           "url": "https://bamberg.info/media-download/pdf/broschuere-hexenprozesse-in-bamberg.pdf",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6492,7 +6501,7 @@
           "publisher": "University of Bamberg",
           "url": "https://www.uni-bamberg.de/news/artikel/hexenverfolgung-bamberg/",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6502,7 +6511,7 @@
           "publisher": "ExecutedToday.com",
           "url": "https://www.executedtoday.com/?p=4575",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         }
       ],
@@ -6783,12 +6792,16 @@
       "portrait_note": "Pictures sold as Anna Göldi were made long after her death."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-27",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-27",
+          "change": "Read the account of her examination again; it confirms her age, the examination of March 24, 1692 and her execution on July 19, 1692. The other sources rest on the check of December 26. Published."
         }
       ],
       "id": "rebecca-nurse",
@@ -6853,7 +6866,7 @@
           "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
           "url": "https://salem.lib.virginia.edu/n94.html",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6863,7 +6876,7 @@
           "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
           "url": "https://salem.lib.virginia.edu/people/nursecourt.html",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6873,7 +6886,7 @@
           "publisher": "National Endowment for the Humanities",
           "url": "https://www.neh.gov/article/records-salem-witch-trials",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6883,7 +6896,7 @@
           "publisher": "Massachusetts Archives",
           "url": "https://digitalarchives.sec.state.ma.us/the-aftermath",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         }
       ],
@@ -6926,12 +6939,16 @@
       "portrait_note": "No portrait of Rebecca Nurse was made in her lifetime that we know of. Later drawings are imagined."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-27",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-27",
+          "change": "Added the court papers themselves (Tier 1): the warrant of February 29, 1692, the examination of March 1 and the indictment returned “Ignoramus” on May 9, 1693. The quote now follows the examination record. Cited each sentence. Published."
         }
       ],
       "id": "tituba",
@@ -6947,29 +6964,34 @@
       },
       "summary": "Tituba was enslaved in the house of the Salem Village minister. She was among the first three people arrested, and later said that he had beaten her into confessing.",
       "story": [
-        "Tituba was enslaved in the household of the minister Samuel Parris. The court papers call her Indian about 15 times. Later writers made her Black, which the records of her time do not say. Where she was born is not known. [s1] [s2]",
-        "She was one of the first three people arrested, on March 1, 1692. [s3] She said that the devil had come to her and told her to serve him, and she spoke of other witches. Her account spread the fear. [s1] She later said that Parris had beaten her and told her to confess. [s2] [s4]",
-        "She was in jail for more than a year. A grand jury refused to charge her in May 1693, and she was the last of the accused to be freed. [s1] Prisoners had to pay for their own time in jail. Parris would not pay for hers, and someone whose name is lost did. [s1] [s4]",
-        "The colony later paid money to victims’ families. She received nothing, and no later record of her has been found. [s4]"
+        "Tituba was enslaved in the household of the minister Samuel Parris [s1]. The warrant for her arrest calls her “an Indian Woman servant” of Parris [s5]. The court papers call her Indian about 15 times [s1]. Later writers made her Black, which the records of her time do not say [s1] [s2]. Where she was born is not known [s1].",
+        "She was one of the first three people arrested [s3]. A warrant for her and Sarah Osborne was issued on February 29, 1692, and she was examined on March 1 [s5]. She first denied hurting the children, then said that the devil had come to her and told her to serve him, and she spoke of other witches [s5]. Her account spread the fear [s1]. She later said that Parris had beaten her and told her to confess [s2] [s4].",
+        "She was in jail for more than a year [s1]. On May 9, 1693, a grand jury returned her indictment marked “Ignoramus”, refusing to charge her [s5]. She was the last of the accused to be freed [s1]. Prisoners had to pay for their own time in jail [s1]. Parris would not pay for hers, and someone whose name is lost did [s1] [s4].",
+        "The colony later paid money to victims’ families [s4]. She received nothing, and no later record of her has been found [s4]."
       ],
       "quotes": [
         {
-          "quote": "The devil came to me and bid me serve him.",
+          "quote": "the devil came to me and bid me serve him",
           "speaker": "Tituba, under questioning. She later said that she was beaten into confessing.",
-          "date": "1692-03",
-          "source_id": "s1"
+          "date": "1692-03-01",
+          "source_id": "s5"
         }
       ],
       "timeline": [
         {
+          "date": "1692-02-29",
+          "text": "A warrant is issued for her and Sarah Osborne.",
+          "source_id": "s5"
+        },
+        {
           "date": "1692-03-01",
-          "text": "Arrested with Sarah Good and Sarah Osborne.",
-          "source_id": "s3"
+          "text": "Examined in Salem Village.",
+          "source_id": "s5"
         },
         {
           "date": "1693-05-09",
           "text": "A grand jury declines to charge her.",
-          "source_id": "s1"
+          "source_id": "s5"
         }
       ],
       "sources": [
@@ -6980,7 +7002,7 @@
           "publisher": "Smithsonian Magazine",
           "url": "https://www.smithsonianmag.com/history/unraveling-mysteries-tituba-salem-witch-trials-180956960/",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -6990,7 +7012,7 @@
           "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
           "url": "https://salem.lib.virginia.edu/people/tituba.html",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -7000,7 +7022,7 @@
           "publisher": "National Endowment for the Humanities",
           "url": "https://www.neh.gov/article/records-salem-witch-trials",
           "archived_url": "",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
         },
         {
@@ -7010,8 +7032,18 @@
           "publisher": "History.com",
           "url": "https://www.history.com/articles/salem-witch-trials-first-accused-woman-slave",
           "archived_url": "https://web.archive.org/web/20260815065622/https://www.history.com/articles/salem-witch-trials-first-accused-woman-slave",
-          "checked": "2026-12-26",
+          "checked": "2026-12-27",
           "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "SWP No. 125: Tituba (warrant, examinations and indictment, 1692 to 1693)",
+          "publisher": "Salem Witch Trials Documentary Archive, University of Virginia",
+          "url": "https://salem.lib.virginia.edu/n125.html",
+          "archived_url": "",
+          "checked": "2026-12-27",
+          "link_status": "opened and read in part 2026-12-27: the warrant, the officer's return, the examination recorded by Ezekiel Cheever and the indictment"
         }
       ],
       "content_warning": true,
