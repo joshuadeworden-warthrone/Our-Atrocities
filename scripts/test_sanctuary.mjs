@@ -307,6 +307,17 @@ const PARTS={
    const {page,errors,enter,panel,context}=await visit({state:{},init:()=>localStorage.setItem('oa-research-language','"es"')});assert.equal(await page.textContent('h1'),'El Santuario');await enter();assert.equal(await page.textContent('.s-leave'),'Salir');
    assert(await page.evaluate(()=>[...document.querySelectorAll('[data-out]')].every(e=>e.inert)),'the page behind cannot be reached');await panel('place');assert.match(await page.textContent('.s-panel'),/Bajo las estrellas/);await page.keyboard.press('Escape');assert(await page.isHidden('.s-panel'));
    await page.click('.s-hide');assert(await page.isHidden('.s-bar'));assert(await page.isVisible('.s-leave'),'the way out always shows');await page.keyboard.press('Escape');assert(await page.isVisible('.s-bar'));await page.goBack();await page.waitForSelector('#s-app',{state:'hidden'});assert.equal(await page.evaluate(()=>document.activeElement.id),'s-enter');assert.deepEqual(errors,[]);await context.close();})());
+  jobs.push((async()=>{ // Leaving with the journal or the cards open, then going to the Eternal Flame: nothing lies over the hall
+   const {page,errors,panel,context}=await visit({state:{flat:true}}),out=async()=>{await page.click('.s-leave');await page.waitForSelector('#s-app',{state:'hidden'});};await page.click('#s-enter-flat');
+   for(const what of ['journal','cards']){if(what==='journal')await page.click('[data-panel=journal]');else{await panel('cards');await toTarot(page);await page.click('button:has-text("Shuffle the cards")');}await page.waitForSelector(what==='journal'?'.is-book':'.s-table');await out();await page.click('#s-enter-flame');await page.waitForSelector('.s-found');
+    assert.equal(await page.locator('.is-book:visible,.s-table:visible').count(),0,`${what} is closed in the hall`);await page.click('.s-found >> nth=0');if(what==='journal')await page.click('.s-way');}
+   // The cards are still where they were, at the altar.
+   await page.click('.s-way');await page.waitForSelector('.s-table:visible');assert.deepEqual(errors,[]);await context.close();})());
+  jobs.push((async()=>{ // The keyboard keeps its place when something fetched arrives, after Undo, and when 3D is turned on
+   const {page,panel,context}=await visit({state:{flat:true}}),at=()=>page.evaluate(()=>{const a=document.activeElement;return a.tagName+(a.closest('.s-panel')?' in the panel':'');});let free;const held=new Promise(r=>{free=r;});await page.route('**/calendar.json*',async r=>{await held;await r.continue();});
+   await page.click('#s-enter-flat');await page.click('[data-panel=calendar]');assert.equal(await at(),'H2 in the panel');free();await page.waitForFunction(()=>!/Fetching/.test(document.querySelector('.s-panel').textContent));assert.equal(await at(),'H2 in the panel','the heading is still the place');
+   await panel('altar');await page.click('button:has-text("Clear the altar")');await page.click('.s-toast button');assert.equal(await at(),'H2 in the panel','after Undo');
+   await panel('light');await page.click('button:has-text("Turn on 3D")');assert.notEqual(await at(),'BODY','after turning on 3D');await context.close();})());
   jobs.push((async()=>{ // Someone else at the same computer does not see a name before they enter
    const {page,context}=await visit({state:{motion:'moving',things:[{type:'name',text:'Rosa'}]}});await page.waitForSelector('#s-stage.is-live');assert(await page.evaluate(()=>[...Sanctuary.room.items.values()].every(g=>g.userData.o.type!=='name')));await context.close();})());
   await Promise.all(jobs);
