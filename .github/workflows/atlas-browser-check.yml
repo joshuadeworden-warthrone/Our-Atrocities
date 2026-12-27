@@ -175,3 +175,22 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-more.log 2>&1 &
           sleep 1
           node scripts/test_sanctuary.mjs tarot signs flame research tabs doors devices spanish sit layout journal calendar
+  # The Virtual Museum plays its film with sound in a browser without a graphics card.
+  museum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check that the museum's data, voice and pages agree
+        run: |
+          python3 scripts/build_museum.py
+          git diff --exit-code --stat -- museum.html museum
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the Virtual Museum
+        run: node scripts/test_museum.mjs

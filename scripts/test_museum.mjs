@@ -56,6 +56,8 @@ const parts={
   const second=await page.evaluate(()=>oaMuseum.line.scenes[1].start);await page.evaluate(t=>oaMuseum.clock.seek(t-1.2),second);await v.until(t=>oaMuseum.clock.t>t+.6,second);assert.equal((await v.now()).scene,film.scenes[1].id,'the next scene follows');assert.ok((await v.now()).playing);
   await page.keyboard.press('k');const a=await v.now();await page.waitForTimeout(500);const b=await v.now();assert.equal(a.playing,false);assert.equal(a.t,b.t,'pause holds the moment');assert.equal(await page.getAttribute('#mu-play','aria-label'),'Play');
   await page.click('#mu-play');await v.until(t=>oaMuseum.clock.t>t+.5,b.t);
+  for(const [scene,at] of [['lion-man',3.4],['caves',1.2],['newgrange',2.6]]){await page.evaluate(([scene,at])=>oaMuseum.go({scene,at},true),[scene,at]);await page.waitForFunction(()=>!oaMuseum.clock.waiting&&!oaMuseum.clock.el.seeking&&oaMuseum.clock.el.readyState>2);await page.waitForTimeout(400);
+   const m=await page.evaluate(()=>oaMuseum.clock.tick(performance.now())&&({...oaMuseum.mark(),gap:Math.abs(oaMuseum.line.at(oaMuseum.clock.t).scene.start+oaMuseum.clock.el.currentTime-oaMuseum.clock.t)}));assert.equal(m.scene,scene);assert.ok(m.at>=at-.02&&m.at<at+.5,`a jump while playing lands on its line: ${m.at} for ${at}`);assert.ok(m.gap<.3,'and the voice is there too: '+m.gap);}
   await page.evaluate(()=>oaMuseum.clock.seek(oaMuseum.line.total-1));await page.waitForSelector('#mu-end:not([hidden])');assert.equal((await v.now()).playing,false,'the film ends');
   console.log('  worst gap between voice and picture',s.worst.toFixed(3)+' s over',s.n,'frames');await v.close();
  },
@@ -77,7 +79,7 @@ const parts={
  // Investigate and Explore keep the place in the film.
  async evidence(){
   const v=await visit(),{page}=v,s=film.scenes.find(s=>s.id==='shanidar'),c=s.claims[0];await page.evaluate(([scene,at])=>oaMuseum.go({scene,at}),[s.id,c.line+.6]);
-  assert.ok((await page.textContent('#mu-evidence')).startsWith('Evidence: '));await page.click('#mu-play');await page.waitForTimeout(300);await page.click('#mu-evidence');const at=await v.now();assert.equal(at.playing,false,'looking at evidence pauses the film');
+  await page.waitForFunction(()=>document.getElementById('mu-evidence').textContent.startsWith('Evidence: '));await page.click('#mu-play');await page.waitForTimeout(300);await page.click('#mu-evidence');const at=await v.now();assert.equal(at.playing,false,'looking at evidence pauses the film');
   const card=page.locator('.mu-claims article.is-now');assert.ok((await card.textContent()).includes(c.text.en));assert.ok((await card.locator('.mu-src a').count())===c.src.length);assert.ok(await card.isVisible());
   for(const f of film.scenes.flatMap(s=>s.claims.map((c,n)=>`claim-${s.id}-${n}`)))assert.equal(await page.locator('#'+f).count(),1,f);
   await page.click('[role=tab][data-mode=explore]');assert.ok(await page.isVisible('.mu-objects'));await page.click('[data-go="writing.0"]');assert.equal((await v.now()).scene,'writing');

@@ -424,3 +424,18 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **A thing on the altar does what it is.** The book opens the visitor's own journal. The beads count only when pressed, one at a time; the count lasts for the visit, is never saved, and the page suggests no words and no number of rounds.
 - **Addresses that other pages link to:** `sanctuary.html#practice=<tradition or practice>`, `#flame`, `#flame=event:<id>` and `#flame=person:<id>`. Do not change them.
 - Test: `node scripts/test_sanctuary.mjs`.
+
+## 20. The Virtual Museum (Joshua, Dec 27 2026)
+
+`museum.html` and `museum/<exhibition>.html` are written by `scripts/build_museum.py` from `data/museum/<exhibition>.json`. How the film works, and how to add one, is in [museum.md](museum.md). The rules for what an exhibition may say:
+
+- **Three things stay apart:** what was found, what people did, and what they may have believed. A sentence about belief says "may", "perhaps" or "some researchers think", unless the people themselves wrote it down.
+- **Every spoken line has a source** that someone has opened, or is marked `own` when it is our question or summary. The build stops without one or the other.
+- **A claim that people argue about gets a card:** how strong the evidence is (strong, good with some doubt, contested, unknown), what supports it, and what limits it or speaks against it. The last part is never empty.
+- **A picture says what it is.** Original object, photograph of a place, replica, map, our drawing or our reconstruction: the label is on the screen while the picture is. A replica is never called an original. A drawing of a grave shows a position, not a body, and says that it is not a measured plan.
+- **The voice is synthetic and the page says so.** It never speaks as a person from the past.
+- **Human remains** are shown only where the film needs them, with a line of warning, a way to skip and a way to hide the picture. The words tell the same story without it.
+- **Pictures** need a license that lets this site use them, with the maker, the license and a link in the credits.
+- **Living traditions are not evidence about the past.** People today are not shown as leftovers of an earlier age.
+- **What a visitor does stays with the visitor.** Place, bookmarks and settings are in `localStorage` under `oa-museum`, and no search reads them.
+- Test: `node scripts/test_museum.mjs`.
