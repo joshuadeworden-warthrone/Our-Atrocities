@@ -25,6 +25,7 @@ jobs:
           python scripts/build_web.py --check
           pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
+          python scripts/build_icons.py --check
           node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |
@@ -96,6 +97,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-7.log 2>&1 &
           sleep 1
           node scripts/test_menu.mjs
+      - name: Exercise the Control Center
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-cc.log 2>&1 &
+          sleep 1
+          node scripts/test_control_center.mjs
       - name: Check page width, headers, Theia bars and Atlas controls
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-10.log 2>&1 &

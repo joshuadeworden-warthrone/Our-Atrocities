@@ -2,6 +2,7 @@
 // scripts/build_pages.py runs this and adds the page around it. It prints JSON: {id: html}.
 import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 import {verifyPanel} from './verify_panel.mjs';
 const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
 const data = (name, none) => existsSync(new URL(`data/${name}.json`, root)) ? JSON.parse(read(`data/${name}.json`)) : none;
@@ -9,6 +10,10 @@ const page = vm.createContext({});
 page.window = page;
 for (const f of ['type-icons', 'atlas-ux', 'research-tools', 'accountability', 'classification', 'story']) vm.runInContext(read(`assets/js/${f}.js`), page, {filename: f});
 const {OAStory: Story, OAResearch: Research, OAClasses: Classes} = page, {esc} = Story;
+
+// A line icon from the site's one set (data/icons.json, docs/icons.md).
+const iconSet = createHash('sha1').update(readFileSync(new URL('data/icons.json', root))).digest('hex').slice(0, 8);
+const ico = name => `<svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=${iconSet}#${name}"/></svg>`;
 
 const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));
 const people = data('people', {people: []}).people, media = data('media', {}).events || {}, learning = data('learning', {}).events || {};
@@ -112,9 +117,9 @@ function render(e) {
     `<h1>${esc(e.title)}</h1>` +
     (parent ? `<p class="part-of">Part of <a href="events/${esc(parent.id)}.html">${esc(parent.title)}</a></p>` : '') +
     `<p class="record-when">${esc(e.date.display)} <span aria-hidden="true">·</span> ${esc(e.location.name)}</p>` +
-    `<div class="record-actions"><a class="record-go" href="atlas.html#event=${encodeURIComponent(e.id)}"><span class="record-ico ico-atlas" aria-hidden="true"></span><span>See it on the Atlas</span></a>` +
-    (webLink ? `<a class="record-go" href="${webLink}"><span class="record-ico ico-web" aria-hidden="true"></span><span>See it on the Historical Web</span></a>` : '') +
-    `<a class="record-go" href="${here}#verify" data-verify><span class="record-ico ico-verify" aria-hidden="true"></span><span>Verify this</span></a></div>` +
+    `<div class="record-actions"><a class="record-go" href="atlas.html#event=${encodeURIComponent(e.id)}">${ico('atlas')}<span>See it on the Atlas</span></a>` +
+    (webLink ? `<a class="record-go" href="${webLink}">${ico('web')}<span>See it on the Historical Web</span></a>` : '') +
+    `<a class="record-go" href="${here}#verify" data-verify>${ico('lens')}<span>Verify this</span></a></div>` +
     `<div class="record-tools">${Research.saveButton('record', e.id)}<button type="button" data-share="1">Share link</button><button type="button" data-card="1">Share card</button><button type="button" data-print="1">Print</button><button type="button" data-cite-title="${esc(e.title)}" data-cite-path="events/${esc(e.id)}.html" data-cite-date="${esc((e.changelog || []).map(c => c.date || '').sort().pop() || '')}">Cite this page</button><a class="record-board" href="workspace.html#board&add=${encodeURIComponent(e.id)}">Use as evidence</a></div></div>` +
     photo(e) + `</header>`;
   h += `<section class="record-facts" aria-label="Key facts"><dl>` +

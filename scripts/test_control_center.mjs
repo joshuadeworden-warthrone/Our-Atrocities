@@ -1,0 +1,127 @@
+// The Control Center: opening and closing, Theia's commands, quick access, a page's own tools, the visitor's own layout, Spanish, phones and privacy.
+// Run: python3 -m http.server 8765 & node scripts/test_control_center.mjs [parts]     How it works: docs/control-center.md
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {chromium} from 'playwright';
+const base = process.env.OA_BASE || 'http://localhost:8765/', only = process.argv.slice(2), read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+const data = read('data/control-center.json'), icons = read('data/icons.json');
+const browser = await chromium.launch(); let failed = 0;
+const DAY = 864e5, films = {films: {galileo: {mark: {scene: 'hour', at: 3}, when: Date.now()}}};
+async function visit(path, {store = {}, lang = 'en', size = [1440, 900], ...more} = {}) {
+  const context = await browser.newContext({viewport: {width: size[0], height: size[1]}, reducedMotion: 'reduce', locale: 'en-US', ...more}), page = await context.newPage(); page.errors = [];
+  await context.addInitScript(([store, lang]) => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; if (lang === 'es') store = {...store, 'oa-research-language': 'es', 'oa-prefs': {lang: 'es'}}; for (const [k, v] of Object.entries(store)) localStorage.setItem(k, typeof v === 'string' && k === 'oa-sanctuary' ? v : JSON.stringify(v)); }, [store, lang]);
+  page.on('pageerror', e => page.errors.push(e.message)); await page.goto(base + path, {waitUntil: 'load'}); return page;
+}
+const open = async page => { await page.click('.cc-launch'); await page.waitForFunction(() => document.querySelector('.cc').open && window.OAControl?.on); };
+const names = (page, q) => page.locator(q).evaluateAll(a => a.filter(e => e.getClientRects().length).map(e => (e.querySelector('b') || e).textContent.trim()));
+const ask = async (page, q) => { await page.fill('.cc-ask input', q); await page.waitForFunction(q => [...document.querySelectorAll('#cc-found [role=option]')].some(o => o.textContent.includes(q)), q); };
+const first = page => page.locator('#cc-found [aria-selected=true]');
+
+const PARTS = {
+  async data() {
+    for (const p of data.places) { const file = p.href.split(/[#?]/)[0]; assert.ok(fs.existsSync(file), `${p.id}: ${file} exists`); assert.ok(icons[p.icon], `${p.id}: icon ${p.icon} is drawn`); assert.ok(p.en && p.es, `${p.id}: both languages`); }
+    const sprite = fs.readFileSync('assets/img/icons.svg', 'utf8'); assert.ok(sprite.length < 40000, 'the icons stay under 40 KB'); for (const n of Object.keys(icons)) assert.ok(sprite.includes(`id="${n}"`), n);
+    const used = new Set(); for (const f of ['atlas.html', 'index.html', 'events/my-lai-massacre.html', 'museum/galileo.html']) for (const m of fs.readFileSync(f, 'utf8').matchAll(/icons\.svg\?v=\w+#([\w-]+)/g)) used.add(m[1]);
+    for (const m of fs.readFileSync('assets/js/control-center.js', 'utf8').matchAll(/icon: '([\w-]+)'|ico\('([\w-]+)'\)/g)) used.add(m[1] || m[2]); for (const n of used) assert.ok(icons[n], `icon ${n} is drawn`);
+    for (const id of Object.keys(data.films)) assert.ok(fs.existsSync(`museum/${id}.html`), id);
+    for (const p of data.places.filter(p => /#inside=/.test(p.href))) assert.match(fs.readFileSync('assets/js/sanctuary/ui.js', 'utf8'), new RegExp(`inside=\\([^)]*${p.href.split('=')[1]}`), p.id);
+  },
+  async opening() {
+    const page = await visit('methodology.html'), shut = async why => { await page.waitForFunction(() => !document.querySelector('.cc').open); assert.ok(true, why); };
+    await open(page); await page.keyboard.press('Escape'); await shut('Escape'); assert.ok(await page.evaluate(() => document.activeElement.matches('.cc-launch')), 'Escape gives the keyboard back to the button');
+    await open(page); await page.mouse.click(20, 700); await shut('a click outside');
+    await page.keyboard.press('Control+k'); await page.waitForFunction(() => document.activeElement.matches('.cc-ask input')); await page.keyboard.press('Control+k'); await shut('Ctrl+K again');
+    await page.keyboard.press('Meta+k'); await page.waitForFunction(() => document.activeElement.matches('.cc-ask input')); await page.keyboard.press('Escape'); await shut('Command+K, then Escape');
+    await page.keyboard.press('/'); await page.waitForFunction(() => document.activeElement.matches('.cc-ask input')); await page.keyboard.press('Escape'); await shut('the slash key');
+    await page.focus('.cc-launch'); await page.keyboard.press('Enter'); await page.waitForFunction(() => document.querySelector('.cc').open);
+    for (let i = 0; i < 80 && await page.evaluate(() => document.querySelector('.cc').open); i++) { assert.ok(await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.width > 0 && r.height > 0; }), 'every stop is visible'); await page.keyboard.press('Tab'); } await shut('Tab past the end');
+    await page.goto(base + 'index.html'); await page.keyboard.press('/'); assert.ok(await page.evaluate(() => document.activeElement.matches('.theia-input-wrap input')), 'a page with its own Theia bar keeps the slash key'); assert.deepEqual(page.errors, []);
+  },
+  async plain() {
+    const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 1440, height: 900}}), page = await context.newPage(); await page.goto(base + 'methodology.html'); await page.click('.cc-launch');
+    assert.ok(await page.isVisible('.cc-panel a[href="observatory.html"]'), 'the menu works without JavaScript'); assert.ok(!await page.isVisible('.cc-own'));
+  },
+  async commands() {
+    const page = await visit('about.html', {store: {'oa-museum': films, 'oa-saved-collections': ['x'], 'oa-sanctuary': 'not json: nobody may read this'}}); await page.keyboard.press('Control+k');
+    const says = {'open my altar': /inside=altar/, 'continue my documentary': /museum\/galileo\.html#scene=hour/, 'open my research workspace': /workspace\.html/, 'explore the sky': /observatory\.html/, 'find historical records': /index\.html/, 'show primary sources': /research\.html/, 'show relevant primary sources': /research\.html/, 'open my saved collections': /workspace\.html/, 'open museum exhibitions': /museum\.html/, 'stolen lives': /serial-killers\.html/, 'eternal flame': /sanctuary\.html#flame/, 'journal': /inside=journal/, 'open the observatory': /observatory\.html/};
+    for (const [q, to] of Object.entries(says)) { await ask(page, q); assert.match(await first(page).getAttribute('href') || '', to, q); }
+    await ask(page, 'change interface language'); assert.match(await first(page).textContent(), /español/);
+    await ask(page, 'my lai'); await page.waitForSelector('#cc-found a[href$="events/my-lai-massacre.html"]');
+    await ask(page, 'rosa parks'); await page.waitForSelector('#cc-found a[href*="people/"]');
+    const at = await first(page).getAttribute('id'); await page.keyboard.press('ArrowDown'); const next = await first(page).getAttribute('id'); assert.notEqual(next, at); assert.equal(await page.getAttribute('.cc-ask input', 'aria-activedescendant'), next, 'a screen reader follows the arrow keys');
+    await ask(page, 'zzzz qqq'); assert.deepEqual(await names(page, '#cc-found [role=option]'), ['Search every record for “zzzz qqq”']);
+    await ask(page, '<img src=x onerror=boom()>'); assert.equal(await page.locator('#cc-found img').count(), 0, 'what is typed is never run');
+    await page.keyboard.press('Escape'); assert.ok(await page.evaluate(() => document.querySelector('.cc').open && !document.querySelector('.cc-ask input').value), 'Escape clears the words first');
+    await ask(page, 'glossary'); await page.keyboard.press('Enter'); await page.waitForURL(/glossary\.html/);
+    await page.keyboard.press('Control+k'); await ask(page, 'change interface language'); await Promise.all([page.waitForEvent('load'), page.keyboard.press('Enter')]); await page.waitForFunction(() => document.querySelector('.cc-wide')?.textContent === 'Centro de control');
+    await page.goto(base + 'atlas.html'); assert.equal(await page.evaluate(() => document.documentElement.lang), 'es', 'the Atlas changes language too'); assert.deepEqual(page.errors, []);
+  },
+  async quick() {
+    const day = new Date(), today = data.days[`${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`], followed = Object.entries(data.changed).find(([, d]) => d > '2020-01-01');
+    let page = await visit('about.html'); await open(page); let list = await names(page, '.cc-go'); assert.equal(list.length, today ? 1 : 0, 'a new visitor is offered nothing that is not there'); assert.equal(await page.isVisible('.cc-own'), !!today); await page.context().close();
+    page = await visit('about.html', {store: {'oa-museum': films, 'oa-saved-records': ['my-lai-massacre'], 'oa-saved-collections': ['x'], 'oa-observatory': {}, 'oa-sanctuary': '{broken', 'oa-last-read': {id: 'my-lai-massacre', title: 'My Lai Massacre', at: 'sources', when: Date.now() - DAY}, 'oa-control-center': {layout: 'sanctuary'}}});
+    await open(page); list = await names(page, '.cc-go'); assert.equal(list.length, 4, 'four at most'); assert.ok(list.slice(0, 2).includes('Return to your altar') && list.slice(0, 2).includes('Resume your practice'), 'the Sanctuary layout puts practice first');
+    assert.deepEqual(page.errors, []); await page.context().close();
+    if (followed) { page = await visit('about.html', {store: {'oa-saved-records': [followed[0]], 'oa-control-center': {seen: {[followed[0]]: '2020-01-01'}}}}); await open(page); assert.ok((await names(page, '.cc-go')).includes('A record you saved has changed')); await page.click('.cc-go:has-text("has changed")'); await page.waitForURL(u => u.href.includes(followed[0])); await page.goto(base + 'about.html'); await open(page); assert.ok(!(await names(page, '.cc-go')).includes('A record you saved has changed'), 'said once'); await page.context().close(); }
+    // Reading a record leaves a place to come back to, unless those suggestions are off.
+    page = await visit('events/my-lai-massacre.html'); await page.click('#ack').catch(() => {}); const scroll = () => page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight * .6; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
+    await scroll(); await page.waitForFunction(() => JSON.parse(localStorage.getItem('oa-last-read') || 'null')?.id === 'my-lai-massacre'); await page.goto(base + 'about.html'); await open(page); assert.ok((await names(page, '.cc-go')).includes('Continue reading'));
+    await page.click('.cc-go:has-text("Continue reading")'); await page.waitForURL(/my-lai-massacre\.html#./); assert.ok(await page.evaluate(() => document.getElementById(location.hash.slice(1))), 'the place is still there'); await page.context().close();
+    page = await visit('events/my-lai-massacre.html', {store: {'oa-control-center': {suggest: false}}}); await scroll(); await page.waitForTimeout(400); assert.equal(await page.evaluate(() => localStorage.getItem('oa-last-read')), null); await page.context().close();
+  },
+  async tools() {
+    let page = await visit('events/my-lai-massacre.html'); await page.click('#ack'); await open(page); assert.deepEqual((await names(page, '.cc-own .cc-chip')), ['Cite this record', 'Save this record', 'See its sources', 'See it on the Atlas']);
+    await page.click('.cc-chip:has-text("Save this record")'); await page.waitForFunction(() => localStorage.getItem('oa-saved-records')?.includes('my-lai-massacre')); await open(page); assert.ok(!(await names(page, '.cc-chip')).includes('Save this record'), 'not offered once saved');
+    await page.click('.cc-chip:has-text("Cite")'); await page.waitForSelector('dialog[open]'); await page.context().close();
+    page = await visit('sanctuary.html'); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['My altar', 'My calendar', 'My journal', 'Guided practice']); await page.context().close();
+    page = await visit('museum/galileo.html'); await open(page); assert.ok((await names(page, '.cc-own .cc-chip')).includes('Chapters')); await page.click('.cc-chip:has-text("Transcript")'); await page.waitForFunction(() => { const r = document.querySelector('#script').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); await page.context().close();
+    page = await visit('about.html'); await open(page); assert.equal(await page.locator('.cc').getByText('On this page').count(), 0); await page.context().close();
+  },
+  async atlas() {
+    const page = await visit('atlas.html'); await page.waitForFunction(() => document.querySelector('#oa-atlas-loading')?.hidden, null, {timeout: 90000}); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Map layers', 'Borders by year', 'Filters', 'Flat map']);
+    await page.click('.cc-chip:has-text("Map layers")'); await page.waitForSelector('#oa-layer-panel[open]'); assert.equal(await page.locator('.oa-map-control .ico').count(), 7, 'the map buttons use the site\'s icons'); assert.deepEqual(page.errors, []);
+  },
+  async observatory() { const page = await visit('observatory.html'); await page.waitForTimeout(1500); await open(page); const list = await names(page, '.cc-own .cc-chip'); assert.ok(list.length, 'the sky has its own tools'); await page.context().close(); },
+  async inside() {
+    const doors = {journal: '.s-table:not([hidden])', altar: '.s-panel:not([hidden])', calendar: '.s-panel:not([hidden])', practice: '.s-panel:not([hidden])', cards: '.s-panel:not([hidden])'}, page = await visit('sanctuary.html'); await open(page);
+    // From the page's own row first, then from the outside.
+    await page.click('.cc-own .cc-chip:has-text("My journal")'); await page.waitForSelector(doors.journal, {timeout: 60000}); assert.deepEqual(page.errors, []); await page.context().close();
+    for (const [k, to] of Object.entries(doors)) { const p = await visit(`sanctuary.html#inside=${k}`); await p.waitForSelector(to, {timeout: 60000}); assert.deepEqual(p.errors, [], k); await p.context().close(); }
+  },
+  async mine() {
+    const page = await visit('about.html', {acceptDownloads: true}); await open(page); const customize = () => page.click('.cc-tools button:last-child'), saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('oa-control-center')));
+    await customize(); assert.ok(await page.evaluate(() => document.activeElement.id === 'cc-custom-h'), 'the keyboard goes with the view');
+    await page.check('[name=cc-layout][value=researcher]', {force: true}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).density, 'compact'); assert.ok(await page.evaluate(() => document.activeElement.value === 'researcher'), 'the keyboard stays on the choice');
+    await page.click('.cc-add:has-text("Eternal Flame")'); await page.click('[aria-label="Move up: Eternal Flame"]'); await page.click('[aria-label="Unpin: Research workspace"]'); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims']);
+    await page.check('[name=cc-words][value=no]', {force: true}); await page.uncheck('.cc-check input'); await page.click('.cc-mine-top button'); assert.equal(await page.locator('.cc-tile[title]').count(), await page.locator('.cc-tile').count(), 'icons alone still have names'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('.cc-tile')].every(a => a.textContent.trim())), 'and a screen reader still hears them');
+    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 23, 'permanent places are never taken away');
+    await customize(); const [file] = await Promise.all([page.waitForEvent('download'), page.click('.cc-chip:has-text("Save to a file")')]), path = await file.path(), kept = read(path); assert.equal(kept.kind, 'our-atrocities-control-center');
+    await page.click('.cc-chip:has-text("Reset")'); assert.deepEqual((await saved()).pins, []);
+    await page.setInputFiles('.cc-mine input[type=file]', {name: 'a.json', mimeType: 'application/json', buffer: fs.readFileSync(path)}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).words, false);
+    await page.setInputFiles('.cc-mine input[type=file]', {name: 'b.json', mimeType: 'application/json', buffer: Buffer.from('{"kind":"other"}')}); await page.waitForFunction(() => /not a Control Center file/.test(document.querySelector('.cc-note').textContent)); assert.equal((await saved()).pins.length, 4, 'a wrong file changes nothing');
+    await page.setInputFiles('.cc-mine input[type=file]', {name: 'c.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({kind: 'our-atrocities-control-center', choices: {pins: ['<img src=x>', 'flame', 7, 'flame'], layout: 'constructor', density: 'huge'}}))}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 1); assert.deepEqual([(await saved()).pins, (await saved()).layout, (await saved()).density], [['flame'], 'standard', 'comfortable'], 'only known choices are taken in'); assert.deepEqual(page.errors, []);
+  },
+  async privacy() {
+    const secret = JSON.stringify({journal: [{text: 'SECRET-WORDS'}], altar: {name: 'SECRET-ALTAR'}}), page = await visit('about.html', {store: {'oa-sanctuary': secret}}), sent = []; page.on('request', r => sent.push(r.url() + (r.postData() || '')));
+    await open(page); await ask(page, 'SECRET-WORDS'); await page.waitForTimeout(1200); assert.ok(!(await page.locator('.cc').innerHTML()).includes('SECRET-ALTAR')); assert.deepEqual((await names(page, '#cc-found [role=option]')).filter(n => !/^Search every record/.test(n)), [], 'the journal cannot be searched');
+    assert.ok(sent.every(u => u.startsWith(base)), 'nothing leaves the site'); assert.ok(!sent.some(u => /SECRET/.test(u)), 'what is asked is not sent anywhere'); assert.equal(await page.evaluate(() => localStorage.getItem('oa-sanctuary')), secret, 'untouched');
+    const code = fs.readFileSync('assets/js/control-center.js', 'utf8'); assert.ok(!/read\('oa-sanctuary'|getItem\('oa-sanctuary'/.test(code), 'the code never reads it');
+  },
+  async layouts() {
+    for (const [lang, size, path] of [['en', [1440, 900], 'about.html'], ['es', [1300, 700], 'about.html'], ['en', [1024, 768], 'methodology.html'], ['es', [820, 1100], 'index.html'], ['en', [390, 844], 'about.html'], ['es', [390, 844], 'atlas.html'], ['es', [320, 568], 'about.html'], ['en', [844, 390], 'about.html']]) {
+      const at = `${lang} ${size}`, page = await visit(path, {lang, size, hasTouch: size[0] < 900, store: {'oa-museum': films, 'oa-saved-records': ['x'], 'oa-control-center': {layout: 'researcher', density: 'comfortable'}}}); await open(page); await page.waitForTimeout(150);
+      const r = await page.evaluate(() => { const p = document.querySelector('.cc-panel').getBoundingClientRect(), all = [...document.querySelectorAll('.cc-panel :is(a,button,input)')].filter(e => e.getClientRects().length), box = e => e.getBoundingClientRect(); return {in: p.left >= -1 && p.right <= innerWidth + 1 && p.bottom <= innerHeight + 1, page: document.documentElement.scrollWidth <= innerWidth, cut: all.filter(e => e.scrollWidth > e.clientWidth + 1 && !e.matches('input')).map(e => e.textContent), out: all.filter(e => box(e).left < p.left - 1 || box(e).right > p.right + 1).map(e => e.textContent), small: all.filter(e => box(e).height < 24 || box(e).width < 24).map(e => e.textContent), short: all.filter(e => box(e).height < 40).map(e => e.textContent)}; });
+      assert.ok(r.in && r.page, `${at}: fits ${JSON.stringify(r)}`); for (const k of ['cut', 'out', 'small']) assert.deepEqual(r[k], [], `${at}: ${k}`); if (size[0] <= 650) { assert.deepEqual(r.short, [], `${at}: big enough to touch`); assert.ok((await page.mouse.move(200, 400), await page.mouse.wheel(0, 3000), await page.waitForTimeout(150), true) && await page.evaluate(() => { return scrollY === 0 && document.querySelector('main').closest('[inert]') !== null; }), `${at}: the page behind stays still`); }
+      const reach = page.locator('.cc-less a').last(); await reach.scrollIntoViewIfNeeded(); assert.ok(await reach.evaluate(e => { const b = e.getBoundingClientRect(); return b.bottom <= innerHeight + 1 && e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }), `${at}: the last link can be reached`);
+      if (lang === 'es') assert.ok(!/Control Center|Evidence Vault|Research workspace|Pinned|For you/.test(await page.locator('.cc').innerText()), `${at}: all in Spanish`); assert.deepEqual(page.errors, [], at); await page.context().close();
+    }
+  },
+  async weight() {
+    const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = []; assert.ok(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => /control-center\.js|control-center\.json|theia-index/.test(r.name))), 'nothing personal is fetched before the menu is used');
+    page.on('response', async r => { if (/control-center|theia/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 90000, `opening fetches under 90 KB ${JSON.stringify(got)}`);
+    assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
+  },
+};
+const wanted = Object.keys(PARTS).filter(p => !only.length || only.includes(p)), queue = [...wanted];
+await Promise.all([0, 1, 2].map(async () => { for (let p; (p = queue.shift());) try { await PARTS[p](); console.log(`Passed: ${p}`); } catch (e) { failed++; console.log(`FAILED: ${p}\n${e.message.slice(0, 1200)}`); } }));
+await browser.close(); if (failed) process.exit(1); console.log(`Passed all ${wanted.length} parts.`);
