@@ -1,11 +1,12 @@
 // The drawings. Each is made for a frame of 1600 x 900 and drawn from one number: where the film is between the lines of its scene (`at`, 2.5 = halfway through the third line).
+// A film can bring drawings of its own: its data names a file, `"drawn": "galileo"` for drawings-galileo.js, which exports DRAWINGS made with the helpers below.
 // Shapes are SVG. Words are HTML laid over it, so they wrap and stay readable on a phone. Every drawing is described in words in data/museum/<exhibition>.json.
 import { clamp } from './timeline.js';
 
-const NS = 'http://www.w3.org/2000/svg', GOLD = '#d1ae75', INK = '#f3f0e9', DIM = '#8f9aa8', EARTH = '#5b4736';
-const E = (tag, attrs = {}, ...kids) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); el.append(...kids); return el; };
-const line = (d, stroke = INK, width = 3, more = {}) => E('path', { d, fill: 'none', stroke, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...more });
-const rise = (at, from, span = .14) => clamp((at - from) / span), between = (at, from, to, span = .14) => Math.min(rise(at, from, span), clamp((to - at) / span));
+export const NS = 'http://www.w3.org/2000/svg', GOLD = '#d1ae75', INK = '#f3f0e9', DIM = '#8f9aa8', EARTH = '#5b4736';
+export const E = (tag, attrs = {}, ...kids) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); el.append(...kids); return el; };
+export const line = (d, stroke = INK, width = 3, more = {}) => E('path', { d, fill: 'none', stroke, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...more });
+export const rise = (at, from, span = .14) => clamp((at - from) / span), between = (at, from, to, span = .14) => Math.min(rise(at, from, span), clamp((to - at) / span));
 
 function sheet() {
   const el = document.createElement('div'), svg = E('svg', { viewBox: '0 0 1600 900', 'aria-hidden': 'true' }); el.className = 'mu-drawing'; el.append(svg);
@@ -20,7 +21,7 @@ function sheet() {
   };
 }
 const draw = (from, span) => (path => at => { path.length_ ||= path.getTotalLength(); path.style.strokeDasharray = path.length_; path.style.strokeDashoffset = path.length_ * (1 - rise(at, from, span)); return at > from ? 1 : 0; });
-const inked = (s, d, from, span, colour, width) => { const p = line(d, colour, width); return s.add(p, draw(from, span)(p)); };
+export const inked = (s, d, from, span, colour, width) => { const p = line(d, colour, width); return s.add(p, draw(from, span)(p)); };
 
 // One outline around several thick strokes that run into each other: a figure or a hand. Plain on purpose, a sketch of a position and not a picture of a body.
 const outline = (strokes, fill, width = 5) => { const layer = (colour, more) => strokes.map(([d, w]) => line(d, colour, w + more)); return E('g', {}, ...layer(INK, width * 2), ...layer(fill, 0)); };
@@ -138,6 +139,17 @@ const DRAWINGS = {
     s.words(X(9.5), 715, 600, tr('Passage, 19 meters', 'Pasadizo, 19 metros'), at => rise(at, 2.02)); s.words(X(21.5), 715, 360, tr('Chamber', 'Cámara'), at => rise(at, 2.02));
     s.words(800, 815, 1580, tr('Side view, from published measurements. Slopes simplified', 'Vista lateral, con medidas publicadas. Pendientes simplificadas'), at => rise(at, 2.02), 'is-small');
   },
+  'gobekli-plan'(s, tr) {
+    const M = 46, X = m => 640 + m * M, Y = m => 440 + m * M, stone = '#8a7a66';  // meters from the middle
+    s.add(E('ellipse', { cx: X(0), cy: Y(0), rx: 7.5 * M, ry: 7 * M, fill: '#2a2119', stroke: EARTH, 'stroke-width': 32 }), at => rise(at, 2.5));
+    for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * Math.PI * 2, x = X(Math.sin(a) * 6.9), y = Y(Math.cos(a) * 6.4); s.add(E('rect', { x: x - 7, y: y - 28, width: 14, height: 56, fill: stone, stroke: '#0a1018', 'stroke-width': 2, transform: `rotate(${-a * 180 / Math.PI} ${x} ${y})` }), at => rise(at, 2.55 + i * .015)); }
+    for (const k of [-1, 1]) s.add(E('rect', { x: X(k * 1.35) - 10, y: Y(-.65), width: 20, height: 1.3 * M, fill: GOLD }), at => rise(at, 2.7));
+    s.add(E('circle', { cx: X(3.1), cy: Y(1.6), r: 11, fill: INK }), at => rise(at, 2.85));
+    s.add(line(`M${X(-7)} ${Y(7.9)} H${X(7)} M${X(-7)} ${Y(7.65)} v23 M${X(7)} ${Y(7.65)} v23`, GOLD, 3), at => rise(at, 2.6));
+    s.words(X(0), 815, 1100, tr('About 14 meters. The white dot is a person', 'Unos 14 metros. El punto blanco es una persona'), at => rise(at, 2.6), 'is-gold');
+    s.words(1040, 150, 520, tr('Two pillars of 5.5 meters, with arms, hands and belts', 'Dos pilares de 5,5 metros, con brazos, manos y cinturones'), at => rise(at, 2.7), 'is-left is-gold');
+    s.words(1040, 470, 520, tr('A ring of smaller pillars. Eleven have been found', 'Un círculo de pilares menores. Se han hallado once'), at => rise(at, 2.8), 'is-left');
+  },
   theories(s, tr) {
     [[620, 350, tr('The mind', 'La mente'), tr('We sense someone there', 'Sentimos que hay alguien'), 1.05, 480, 235], [980, 350, tr('The group', 'El grupo'), tr('Rites build trust', 'Los ritos crean confianza'), 2.05, 1120, 235], [800, 610, tr('Order', 'El orden'), tr('Gods who watch', 'Dioses que vigilan'), 3.05, 800, 655]].forEach(([x, y, a, b, from, tx, ty]) => {
       s.add(E('circle', { cx: x, cy: y, r: 262, fill: '#d1ae750e', stroke: GOLD, 'stroke-width': 3 }), at => .25 + .75 * rise(at, from));
@@ -148,6 +160,6 @@ const DRAWINGS = {
 };
 
 export function diagram(shot, ctx) {
-  const s = sheet(), tr = (en, es) => ctx.lang() === 'es' ? es : en; DRAWINGS[shot.name](s, tr, ctx); s.el.classList.add('is-' + shot.name);
+  const s = sheet(), tr = (en, es) => ctx.lang() === 'es' ? es : en; (ctx.drawings?.[shot.name] || DRAWINGS[shot.name])(s, tr, ctx); s.el.classList.add('is-' + shot.name);
   return { el: s.el, ready: Promise.resolve(), render: m => s.render(m.at) };
 }

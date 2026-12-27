@@ -37,6 +37,15 @@
    "title": {
     "en": "The question",
     "es": "La pregunta"
+   },
+   "tone": {
+    "notes": [
+     73.42,
+     110,
+     146.83,
+     220
+    ],
+    "air": 0.5
    }
   },
   {
@@ -44,6 +53,14 @@
    "title": {
     "en": "The dead",
     "es": "Los muertos"
+   },
+   "tone": {
+    "notes": [
+     65.41,
+     98,
+     155.56
+    ],
+    "air": 0.7
    }
   },
   {
@@ -51,6 +68,15 @@
    "title": {
     "en": "Marks and images",
     "es": "Marcas e imágenes"
+   },
+   "tone": {
+    "notes": [
+     73.42,
+     110,
+     174.61,
+     220
+    ],
+    "air": 0.35
    }
   },
   {
@@ -58,6 +84,15 @@
    "title": {
     "en": "Places to gather",
     "es": "Lugares de reunión"
+   },
+   "tone": {
+    "notes": [
+     65.41,
+     98,
+     146.83,
+     196
+    ],
+    "air": 0.55
    }
   },
   {
@@ -65,6 +100,15 @@
    "title": {
     "en": "The first words",
     "es": "Las primeras palabras"
+   },
+   "tone": {
+    "notes": [
+     82.41,
+     123.47,
+     164.81,
+     246.94
+    ],
+    "air": 0.2
    }
   },
   {
@@ -72,6 +116,15 @@
    "title": {
     "en": "What we can know",
     "es": "Lo que podemos saber"
+   },
+   "tone": {
+    "notes": [
+     73.42,
+     110,
+     146.83,
+     185
+    ],
+    "air": 0.45
    }
   }
  ],
@@ -251,7 +304,8 @@
       0.52,
       0.3
      ],
-     "title": true
+     "title": true,
+     "turn": "dip"
     }
    ],
    "claims": [
@@ -273,7 +327,8 @@
      "src": [
       "sapiens",
       "writing"
-     ]
+     ],
+     "sort": "fact"
     }
    ],
    "plain": {
@@ -293,7 +348,20 @@
    ],
    "deeperSrc": [
     "manos"
-   ]
+   ],
+   "when": {
+    "from": 9300,
+    "to": 1300,
+    "text": {
+     "en": "About 9,300 to 1,300 years ago",
+     "es": "Hace unos 9.300 a 1.300 años"
+    },
+    "src": [
+     "manos"
+    ]
+   },
+   "region": "americas",
+   "theme": "images"
   },
   {
    "id": "ladder",
@@ -370,7 +438,8 @@
       "ladder",
       "ladder-jp",
       "ritual"
-     ]
+     ],
+     "sort": "reading"
     }
    ],
    "plain": {
@@ -391,7 +460,9 @@
    "deeperSrc": [
     "ladder",
     "ritual"
-   ]
+   ],
+   "theme": "method",
+   "thumb": "assets/museum/origins-of-belief/scene-ladder.webp"
   },
   {
    "id": "panga",
@@ -506,7 +577,8 @@
      "src": [
       "panga",
       "mpg"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 3,
@@ -525,7 +597,8 @@
      },
      "src": [
       "mpg"
-     ]
+     ],
+     "sort": "reading"
     }
    ],
    "plain": {
@@ -546,7 +619,21 @@
    "deeperSrc": [
     "panga",
     "mpg"
-   ]
+   ],
+   "when": {
+    "from": 78000,
+    "to": 78000,
+    "text": {
+     "en": "About 78,000 years ago",
+     "es": "Hace unos 78.000 años"
+    },
+    "src": [
+     "panga"
+    ]
+   },
+   "region": "africa",
+   "theme": "dead",
+   "thumb": "assets/museum/origins-of-belief/scene-panga.webp"
   },
   {
    "id": "qafzeh",
@@ -664,7 +751,8 @@
       "qafzeh11",
       "qafzeh-dig",
       "qafzeh-ochre"
-     ]
+     ],
+     "sort": "reading"
     }
    ],
    "plain": {
@@ -678,7 +766,22 @@
    "related": [],
    "deeperSrc": [
     "qafzeh-ochre"
-   ]
+   ],
+   "when": {
+    "from": 100000,
+    "to": 90000,
+    "text": {
+     "en": "About 100,000 to 90,000 years ago",
+     "es": "Hace unos 100.000 a 90.000 años"
+    },
+    "src": [
+     "qafzeh11",
+     "qafzeh-ochre"
+    ]
+   },
+   "region": "west-asia",
+   "theme": "dead",
+   "thumb": "assets/museum/origins-of-belief/scene-qafzeh.webp"
   },
   {
    "id": "shanidar",
@@ -817,7 +920,8 @@
      "src": [
       "shanidar",
       "ljmu"
-     ]
+     ],
+     "sort": "reading"
     },
     {
      "line": 5,
@@ -837,7 +941,8 @@
      "src": [
       "shanidar",
       "ljmu"
-     ]
+     ],
+     "sort": "reading"
     }
    ],
    "plain": {
@@ -858,7 +963,20 @@
    "deeperSrc": [
     "shanidar",
     "ljmu"
-   ]
+   ],
+   "when": {
+    "from": 70000,
+    "to": 60000,
+    "text": {
+     "en": "About 70,000 to 60,000 years ago, a first estimate",
+     "es": "Hace unos 70.000 a 60.000 años, primera estimación"
+    },
+    "src": [
+     "shanidar-2020"
+    ]
+   },
+   "region": "west-asia",
+   "theme": "dead"
   },
   {
    "id": "blombos",
@@ -965,7 +1083,8 @@
      "label": {
       "en": "Shell beads, Blombos Cave",
       "es": "Cuentas de concha, cueva de Blombos"
-     }
+     },
+     "turn": "push"
     },
     {
      "at": 3,
@@ -1006,7 +1125,8 @@
      "src": [
       "blombos-engraved",
       "blombos-reply"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -1020,7 +1140,20 @@
    "related": [],
    "deeperSrc": [
     "blombos-engraved"
-   ]
+   ],
+   "when": {
+    "from": 100000,
+    "to": 75000,
+    "text": {
+     "en": "About 100,000 to 75,000 years ago",
+     "es": "Hace unos 100.000 a 75.000 años"
+    },
+    "src": [
+     "blombos-engraved"
+    ]
+   },
+   "region": "africa",
+   "theme": "images"
   },
   {
    "id": "caves",
@@ -1150,7 +1283,8 @@
      "label": {
       "en": "A painted pig in a third Sulawesi cave, Leang Tedongnge",
       "es": "Un cerdo pintado en una tercera cueva de Célebes, Leang Tedongnge"
-     }
+     },
+     "turn": "push"
     },
     {
      "at": 2,
@@ -1169,6 +1303,19 @@
      "label": {
       "en": "Horses, Chauvet. This is the full-size replica",
       "es": "Caballos, Chauvet. Es la réplica a tamaño real"
+     },
+     "lamp": {
+      "from": [
+       0.3,
+       0.35,
+       0.2
+      ],
+      "to": [
+       0.55,
+       0.5,
+       0.437
+      ],
+      "dark": 0.86
      }
     },
     {
@@ -1188,6 +1335,19 @@
      "label": {
       "en": "Horses, Chauvet. This is the full-size replica",
       "es": "Caballos, Chauvet. Es la réplica a tamaño real"
+     },
+     "lamp": {
+      "from": [
+       0.62,
+       0.6,
+       0.24
+      ],
+      "to": [
+       0.42,
+       0.42,
+       0.184
+      ],
+      "dark": 0.86
      }
     }
    ],
@@ -1210,7 +1370,8 @@
      "src": [
       "sulawesi-2026",
       "sulawesi-2024"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 3,
@@ -1230,7 +1391,8 @@
      "src": [
       "trance-for",
       "trance-against"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -1251,7 +1413,22 @@
    "deeperSrc": [
     "sulawesi-2024",
     "chauvet"
-   ]
+   ],
+   "when": {
+    "from": 67800,
+    "to": 30000,
+    "text": {
+     "en": "At least 67,800 to 30,000 years ago",
+     "es": "Hace al menos 67.800 a 30.000 años"
+    },
+    "src": [
+     "sulawesi-2026",
+     "sulawesi-2024",
+     "chauvet"
+    ]
+   },
+   "region": "east-asia",
+   "theme": "images"
   },
   {
    "id": "lion-man",
@@ -1359,7 +1536,8 @@
        "at": 1.2,
        "side": "r"
       }
-     ]
+     ],
+     "turn": "push"
     },
     {
      "at": 2,
@@ -1424,7 +1602,8 @@
      "src": [
       "lion-bm",
       "lion-ulm"
-     ]
+     ],
+     "sort": "reading"
     },
     {
      "line": 4,
@@ -1443,7 +1622,8 @@
      },
      "src": [
       "lion-bm"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -1464,7 +1644,21 @@
    "deeperSrc": [
     "lion-ulm",
     "lion-bm"
-   ]
+   ],
+   "when": {
+    "from": 40000,
+    "to": 35000,
+    "text": {
+     "en": "About 40,000 years ago",
+     "es": "Hace unos 40.000 años"
+    },
+    "src": [
+     "lion-bm",
+     "lion-ulm"
+    ]
+   },
+   "region": "europe",
+   "theme": "images"
   },
   {
    "id": "sunghir",
@@ -1626,7 +1820,8 @@
      },
      "src": [
       "sunghir"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 3,
@@ -1645,7 +1840,8 @@
      },
      "src": [
       "sunghir"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -1659,7 +1855,21 @@
    "related": [],
    "deeperSrc": [
     "sunghir"
-   ]
+   ],
+   "when": {
+    "from": 34000,
+    "to": 34000,
+    "text": {
+     "en": "About 34,000 years ago",
+     "es": "Hace unos 34.000 años"
+    },
+    "src": [
+     "sunghir"
+    ]
+   },
+   "region": "europe",
+   "theme": "dead",
+   "thumb": "assets/museum/origins-of-belief/scene-sunghir.webp"
   },
   {
    "id": "gobekli",
@@ -1748,7 +1958,7 @@
      ]
     },
     {
-     "at": 0.5,
+     "at": 0.35,
      "type": "photo",
      "img": "gobekli-wide",
      "from": [
@@ -1764,10 +1974,11 @@
      "label": {
       "en": "Göbekli Tepe, Türkiye",
       "es": "Göbekli Tepe, Turquía"
-     }
+     },
+     "turn": "dip"
     },
     {
-     "at": 1.5,
+     "at": 1,
      "type": "photo",
      "img": "gobekli-ring",
      "from": [
@@ -1783,7 +1994,8 @@
      "label": {
       "en": "Stone enclosure, Göbekli Tepe",
       "es": "Recinto de piedra, Göbekli Tepe"
-     }
+     },
+     "turn": "push"
     },
     {
      "at": 2,
@@ -1813,12 +2025,19 @@
        },
        "at": 2.2,
        "side": "r",
-       "until": 3
+       "until": 2.5
       }
      ]
     },
     {
-     "at": 3,
+     "at": 2.5,
+     "type": "model",
+     "name": "gobekli",
+     "alt": "gobekli-plan",
+     "turn": "dip"
+    },
+    {
+     "at": 4,
      "type": "photo",
      "img": "gobekli-ring",
      "from": [
@@ -1834,7 +2053,8 @@
      "label": {
       "en": "Stone enclosure, Göbekli Tepe",
       "es": "Recinto de piedra, Göbekli Tepe"
-     }
+     },
+     "turn": "dip"
     },
     {
      "at": 5,
@@ -1875,7 +2095,8 @@
      "src": [
       "gobekli-unesco",
       "gobekli-faq"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 3,
@@ -1896,7 +2117,8 @@
       "banning",
       "gobekli-dai",
       "gobekli-faq"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -1917,7 +2139,20 @@
    "deeperSrc": [
     "gobekli-faq",
     "banning"
-   ]
+   ],
+   "when": {
+    "from": 11600,
+    "to": 10200,
+    "text": {
+     "en": "About 9600 to 8200 BCE",
+     "es": "Hacia 9600 a 8200 a. C."
+    },
+    "src": [
+     "gobekli-unesco"
+    ]
+   },
+   "region": "west-asia",
+   "theme": "places"
   },
   {
    "id": "faces",
@@ -2077,7 +2312,7 @@
    "claims": [
     {
      "line": 1,
-     "strength": "contested",
+     "strength": "weak",
      "text": {
       "en": "Plastered skulls were made to worship male ancestors.",
       "es": "Los cráneos modelados se hacían para venerar a antepasados varones."
@@ -2093,11 +2328,12 @@
      "src": [
       "skulls",
       "skulls-2006"
-     ]
+     ],
+     "sort": "unsupported"
     },
     {
      "line": 3,
-     "strength": "contested",
+     "strength": "weak",
      "text": {
       "en": "The people of Çatalhöyük worshipped a Mother Goddess.",
       "es": "La gente de Çatalhöyük adoraba a una Diosa Madre."
@@ -2113,7 +2349,8 @@
      "src": [
       "catal-goddess",
       "catal-figurines"
-     ]
+     ],
+     "sort": "unsupported"
     }
    ],
    "plain": {
@@ -2127,7 +2364,21 @@
    "related": [],
    "deeperSrc": [
     "catal-figurines"
-   ]
+   ],
+   "when": {
+    "from": 8500,
+    "to": 7500,
+    "text": {
+     "en": "About 6500 to 5500 BCE",
+     "es": "Hacia 6500 a 5500 a. C."
+    },
+    "src": [
+     "skulls",
+     "catal-goddess"
+    ]
+   },
+   "region": "west-asia",
+   "theme": "images"
   },
   {
    "id": "newgrange",
@@ -2242,7 +2493,8 @@
      "at": 2,
      "type": "model",
      "name": "newgrange",
-     "alt": "newgrange-section"
+     "alt": "newgrange-section",
+     "turn": "dip"
     },
     {
      "at": 3.55,
@@ -2261,7 +2513,8 @@
      "label": {
       "en": "The real light, December 2013",
       "es": "La luz real, diciembre de 2013"
-     }
+     },
+     "turn": "light"
     },
     {
      "at": 4.3,
@@ -2321,7 +2574,8 @@
      "src": [
       "newgrange-hi",
       "newgrange-rte"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 4,
@@ -2342,7 +2596,8 @@
       "newgrange-doubt",
       "newgrange-hi",
       "newgrange-rte"
-     ]
+     ],
+     "sort": "reading"
     }
    ],
    "plain": {
@@ -2357,7 +2612,20 @@
    "deeperSrc": [
     "newgrange-king",
     "newgrange-rte"
-   ]
+   ],
+   "when": {
+    "from": 5200,
+    "to": 5200,
+    "text": {
+     "en": "About 3200 BCE",
+     "es": "Hacia 3200 a. C."
+    },
+    "src": [
+     "newgrange-hi"
+    ]
+   },
+   "region": "europe",
+   "theme": "places"
   },
   {
    "id": "writing",
@@ -2556,7 +2824,8 @@
      "src": [
       "kesh-old",
       "kesh-walters"
-     ]
+     ],
+     "sort": "fact"
     },
     {
      "line": 3,
@@ -2576,7 +2845,8 @@
      "src": [
       "enheduanna-morgan",
       "enheduanna-author"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -2602,7 +2872,21 @@
    "deeperSrc": [
     "writing",
     "oracle-asian"
-   ]
+   ],
+   "when": {
+    "from": 4600,
+    "to": 3050,
+    "text": {
+     "en": "About 2600 to 1050 BCE",
+     "es": "Hacia 2600 a 1050 a. C."
+    },
+    "src": [
+     "kesh-old",
+     "oracle-asian"
+    ]
+   },
+   "region": "west-asia",
+   "theme": "words"
   },
   {
    "id": "living",
@@ -2739,7 +3023,8 @@
      },
      "src": [
       "mungo"
-     ]
+     ],
+     "sort": "fact"
     }
    ],
    "plain": {
@@ -2759,7 +3044,20 @@
    ],
    "deeperSrc": [
     "mungo"
-   ]
+   ],
+   "when": {
+    "from": 42000,
+    "to": 40000,
+    "text": {
+     "en": "About 42,000 years ago, and now",
+     "es": "Hace unos 42.000 años, y ahora"
+    },
+    "src": [
+     "mungo"
+    ]
+   },
+   "region": "oceania",
+   "theme": "dead"
   },
   {
    "id": "why",
@@ -2837,7 +3135,8 @@
      },
      "src": [
       "sep"
-     ]
+     ],
+     "sort": "contested"
     },
     {
      "line": 3,
@@ -2858,7 +3157,8 @@
       "gods-retraction",
       "gods-critique",
       "gods-retake"
-     ]
+     ],
+     "sort": "contested"
     }
    ],
    "plain": {
@@ -2883,7 +3183,9 @@
    ],
    "deeperSrc": [
     "hunters"
-   ]
+   ],
+   "theme": "method",
+   "thumb": "assets/museum/origins-of-belief/scene-why.webp"
   },
   {
    "id": "close",
@@ -3035,7 +3337,8 @@
      "label": {
       "en": "Cueva de las Manos, Argentina",
       "es": "Cueva de las Manos, Argentina"
-     }
+     },
+     "turn": "dip"
     }
    ],
    "claims": [],
@@ -3064,7 +3367,8 @@
      "La Llama Eterna"
     ]
    ],
-   "deeperSrc": []
+   "deeperSrc": [],
+   "theme": "method"
   }
  ],
  "drawings": {
@@ -3154,7 +3458,11 @@
    "alt": {
     "en": "From inside the dark passage, a thin band of golden light enters through the opening above the door, moves along the floor and reaches the chamber at the far end. Built from published measurements. The shapes of single stones are ours.",
     "es": "Desde dentro del oscuro pasadizo, una fina banda de luz dorada entra por la abertura sobre la puerta, avanza por el suelo y llega a la cámara del fondo. Hecha con medidas publicadas. La forma de cada piedra es nuestra."
-   }
+   },
+   "src": [
+    "newgrange-hi",
+    "newgrange-rte"
+   ]
   },
   "newgrange-section": {
    "kind": "diagram",
@@ -3177,6 +3485,35 @@
     "en": "Three circles that overlap: the mind, the group and order. The place where all three meet is left open.",
     "es": "Tres círculos que se superponen: la mente, el grupo y el orden. El lugar donde se cruzan los tres queda abierto."
    }
+  },
+  "gobekli": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Göbekli Tepe, building D",
+    "es": "Göbekli Tepe, edificio D"
+   },
+   "alt": {
+    "en": "A round building of rough stone, open to the evening sky. Twelve T-shaped pillars stand in its wall. In the middle two taller pillars, five and a half meters high, have carved arms, hands and belts. A small fire burns on the floor. It is our reconstruction: the sizes are published, while the place of each ring pillar, the shape of single stones, the fire and the light are ours. The animal carvings are left out. Whether there was a roof is not known.",
+    "es": "Un edificio redondo de piedra tosca, abierto al cielo del anochecer. Doce pilares en forma de T se alzan en su muro. En el centro, dos pilares más altos, de cinco metros y medio, tienen brazos, manos y cinturones tallados. Un pequeño fuego arde en el suelo. Es nuestra reconstrucción: las medidas están publicadas; el lugar de cada pilar del círculo, la forma de cada piedra, el fuego y la luz son nuestros. Faltan los animales tallados. No se sabe si hubo techo."
+   },
+   "src": [
+    "gobekli-plan",
+    "gobekli-faq"
+   ]
+  },
+  "gobekli-plan": {
+   "kind": "diagram",
+   "title": {
+    "en": "Building D, seen from above",
+    "es": "El edificio D, visto desde arriba"
+   },
+   "alt": {
+    "en": "A simple plan: an oval wall about 14 meters across, with pillars set in it like the marks of a clock, and two larger pillars side by side in the middle. A person is drawn beside them for size. The place of each ring pillar is simplified.",
+    "es": "Un plano sencillo: un muro ovalado de unos 14 metros de ancho, con pilares como las marcas de un reloj, y dos pilares mayores juntos en el centro. Una persona dibujada al lado da la escala. El lugar de cada pilar del círculo está simplificado."
+   },
+   "src": [
+    "gobekli-plan"
+   ]
   }
  },
  "pictures": {
@@ -4068,7 +4405,30 @@
    ],
    "size": {
     "h": 31.1
-   }
+   },
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "Otto Völzing’s team packed the splinters into boxes on 25 August 1939, as the dig was broken off because of the war. They knew that the pieces belonged to an ivory sculpture.",
+      "es": "El equipo de Otto Völzing guardó las astillas en cajas el 25 de agosto de 1939, cuando la guerra interrumpió la excavación. Sabían que los trozos pertenecían a una escultura de marfil."
+     },
+     "src": [
+      "lion-ulm"
+     ]
+    },
+    {
+     "k": "kept",
+     "v": {
+      "en": "Nobody put it together until 1969, from more than 200 fragments. It was restored in 1987 and 1988. New digs between 2009 and 2012 found several hundred more pieces, and in 2012 and 2013 the figure was taken apart and rebuilt with them.",
+      "es": "Nadie lo recompuso hasta 1969, con más de 200 fragmentos. Se restauró en 1987 y 1988. Nuevas excavaciones entre 2009 y 2012 hallaron varios cientos de piezas más, y en 2012 y 2013 se desmontó y se rehízo con ellas."
+     },
+     "src": [
+      "lion-ulm"
+     ]
+    }
+   ],
+   "scale": 18.03
   },
   {
    "id": "lion-man-face",
@@ -4264,7 +4624,19 @@
    "src": [
     "sunghir"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "From the excavations of O. N. Bader at Sunghir, between 1957 and 1977. The children’s grave was reached in 1969.",
+      "es": "De las excavaciones de O. N. Bader en Sunghir, entre 1957 y 1977. A la tumba de los niños se llegó en 1969."
+     },
+     "src": [
+      "sunghir"
+     ]
+    }
+   ]
   },
   {
    "id": "sunghir-horse",
@@ -4312,7 +4684,19 @@
    "src": [
     "sunghir"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "From the excavations of O. N. Bader at Sunghir, between 1957 and 1977. The children’s grave was reached in 1969.",
+      "es": "De las excavaciones de O. N. Bader en Sunghir, entre 1957 y 1977. A la tumba de los niños se llegó en 1969."
+     },
+     "src": [
+      "sunghir"
+     ]
+    }
+   ]
   },
   {
    "id": "sunghir-disc",
@@ -4360,7 +4744,19 @@
    "src": [
     "sunghir"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "From the excavations of O. N. Bader at Sunghir, between 1957 and 1977. The children’s grave was reached in 1969.",
+      "es": "De las excavaciones de O. N. Bader en Sunghir, entre 1957 y 1977. A la tumba de los niños se llegó en 1969."
+     },
+     "src": [
+      "sunghir"
+     ]
+    }
+   ]
   },
   {
    "id": "gobekli-vulture",
@@ -4441,6 +4837,28 @@
       "en": "A round shape. What it stands for is not known",
       "es": "Una forma redonda. No se sabe qué representa"
      }
+    }
+   ],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "Surveyors saw flint on this hill in the 1960s and missed the buildings. Klaus Schmidt recognized the tops of T-shaped pillars in 1994, and digging began the next year.",
+      "es": "En los años sesenta se vio sílex en esta colina, pero no los edificios. Klaus Schmidt reconoció la parte superior de los pilares en T en 1994 y las excavaciones empezaron al año siguiente."
+     },
+     "src": [
+      "gobekli-faq"
+     ]
+    },
+    {
+     "k": "kept",
+     "v": {
+      "en": "Only a small part of the mound has been dug. The excavators leave the rest in the ground on purpose, because digging also destroys.",
+      "es": "Solo se ha excavado una pequeña parte del montículo. El resto se deja bajo tierra a propósito, porque excavar también destruye."
+     },
+     "src": [
+      "gobekli-faq"
+     ]
     }
    ]
   },
@@ -4566,6 +4984,28 @@
       "es": "Cabeza de animal: original"
      }
     }
+   ],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "Found during James Mellaart’s excavations in the 1960s.",
+      "es": "Hallada en las excavaciones de James Mellaart en los años sesenta."
+     },
+     "src": [
+      "catal-goddess"
+     ]
+    },
+    {
+     "k": "kept",
+     "v": {
+      "en": "The missing parts, the head among them, were made anew in modern times.",
+      "es": "Las partes que faltaban, entre ellas la cabeza, se hicieron de nuevo en época moderna."
+     },
+     "src": [
+      "catal-goddess"
+     ]
+    }
    ]
   },
   {
@@ -4622,7 +5062,19 @@
     "kesh-walters",
     "kesh-old"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "kept",
+     "v": {
+      "en": "Bought by the museum in 1941. Without a record of the dig, nobody can say what lay beside it.",
+      "es": "Comprado por el museo en 1941. Sin registro de la excavación, nadie puede decir qué había a su lado."
+     },
+     "src": [
+      "kesh-walters"
+     ]
+    }
+   ]
   },
   {
    "id": "enheduanna-disk",
@@ -4695,6 +5147,28 @@
       "es": "Zona lisa: reparación moderna"
      }
     }
+   ],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "Excavated in 1926 at Ur, in the building where the high priestess lived.",
+      "es": "Excavado en 1926 en Ur, en el edificio donde vivía la suma sacerdotisa."
+     },
+     "src": [
+      "enheduanna-morgan"
+     ]
+    },
+    {
+     "k": "kept",
+     "v": {
+      "en": "The writing on the disk is broken. We can read all of it because somebody copied it onto a clay tablet centuries later.",
+      "es": "La inscripción del disco está rota. Podemos leerla entera porque alguien la copió en una tablilla siglos después."
+     },
+     "src": [
+      "enheduanna-morgan"
+     ]
+    }
    ]
   },
   {
@@ -4746,6 +5220,18 @@
       "es": "Columnas de escritura china antigua"
      }
     }
+   ],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "A vast store of such bones was found near the Shang capital at Anyang. More than 45,000 have been published. Where this one came from, we could not establish.",
+      "es": "Cerca de la capital Shang, en Anyang, se halló un enorme conjunto de estos huesos. Se han publicado más de 45.000. No pudimos establecer de dónde procede este."
+     },
+     "src": [
+      "oracle-asian"
+     ]
+    }
    ]
   },
   {
@@ -4794,7 +5280,19 @@
    "src": [
     "manos"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "kept",
+     "v": {
+      "en": "The paint is ground minerals: iron oxides for red and purple, kaolin for white, manganese oxide for black. It is still where it was put.",
+      "es": "La pintura son minerales molidos: óxidos de hierro para el rojo y el morado, caolín para el blanco y óxido de manganeso para el negro. Sigue donde se puso."
+     },
+     "src": [
+      "manos"
+     ]
+    }
+   ]
   },
   {
    "id": "chauvet-horses",
@@ -4835,7 +5333,29 @@
    "src": [
     "chauvet"
    ],
-   "spots": []
+   "spots": [],
+   "history": [
+    {
+     "k": "found",
+     "v": {
+      "en": "A rock fall closed the real cave about 20,000 years ago. It was found again in 1994.",
+      "es": "Un desprendimiento cerró la cueva real hace unos 20.000 años. Se volvió a encontrar en 1994."
+     },
+     "src": [
+      "chauvet"
+     ]
+    },
+    {
+     "k": "kept",
+     "v": {
+      "en": "The closed cave and its steady climate kept the drawings almost untouched.",
+      "es": "La cueva cerrada y su clima estable conservaron los dibujos casi intactos."
+     },
+     "src": [
+      "chauvet"
+     ]
+    }
+   ]
   },
   {
    "id": "newgrange-beam",
@@ -4887,7 +5407,8 @@
    "url": "https://www.nature.com/articles/s41586-021-03457-8",
    "kind": "Peer-reviewed study",
    "year": 2021,
-   "author": "María Martinón-Torres et al."
+   "author": "María Martinón-Torres et al.",
+   "primary": true
   },
   "mpg": {
    "title": "Oldest human burial in Africa",
@@ -4902,7 +5423,8 @@
    "url": "https://doi.org/10.1371/journal.pone.0102822",
    "kind": "Peer-reviewed study",
    "year": 2014,
-   "author": "Hélène Coqueugniot et al."
+   "author": "Hélène Coqueugniot et al.",
+   "primary": true
   },
   "qafzeh-dig": {
    "title": "The excavation of Qafzeh",
@@ -4910,7 +5432,8 @@
    "url": "https://journals.openedition.org/bcrfj/1192",
    "kind": "Peer-reviewed study",
    "year": 2008,
-   "author": "Bernard Vandermeersch"
+   "author": "Bernard Vandermeersch",
+   "primary": true
   },
   "qafzeh-ochre": {
    "title": "An Early Case of Color Symbolism: Ochre Use by Modern Humans in Qafzeh Cave",
@@ -4918,7 +5441,8 @@
    "url": "https://doi.org/10.1086/375869",
    "kind": "Peer-reviewed study",
    "year": 2003,
-   "author": "Erella Hovers et al."
+   "author": "Erella Hovers et al.",
+   "primary": true
   },
   "shanidar": {
    "title": "Shanidar et ses fleurs? Reflections on the palynology of the Neanderthal “Flower Burial” hypothesis",
@@ -4926,7 +5450,8 @@
    "url": "https://doi.org/10.1016/j.jas.2023.105822",
    "kind": "Peer-reviewed study",
    "year": 2023,
-   "author": "Chris O. Hunt et al."
+   "author": "Chris O. Hunt et al.",
+   "primary": true
   },
   "ljmu": {
    "title": "Neanderthals did not bury dead with flowers",
@@ -4941,7 +5466,8 @@
    "url": "https://pubmed.ncbi.nlm.nih.gov/19487016/",
    "kind": "Peer-reviewed study",
    "year": 2009,
-   "author": "Christopher S. Henshilwood, Francesco d'Errico and Ian Watts"
+   "author": "Christopher S. Henshilwood, Francesco d'Errico and Ian Watts",
+   "primary": true
   },
   "blombos-2002": {
    "title": "Emergence of Modern Human Behavior: Middle Stone Age Engravings from South Africa",
@@ -4949,7 +5475,8 @@
    "url": "https://www.science.org/doi/10.1126/science.1067575",
    "kind": "Peer-reviewed study",
    "year": 2002,
-   "author": "Christopher S. Henshilwood et al."
+   "author": "Christopher S. Henshilwood et al.",
+   "primary": true
   },
   "blombos-reply": {
    "title": "What processes sparked off symbolic representations? A reply to Hodgson and an alternative perspective",
@@ -4965,7 +5492,8 @@
    "url": "https://www.nature.com/articles/s41586-025-09968-y",
    "kind": "Peer-reviewed study",
    "year": 2026,
-   "author": "Adhi Agus Oktaviana et al."
+   "author": "Adhi Agus Oktaviana et al.",
+   "primary": true
   },
   "sulawesi-2024": {
    "title": "Narrative cave art in Indonesia by 51,200 years ago",
@@ -4973,7 +5501,8 @@
    "url": "https://www.nature.com/articles/s41586-024-07541-7",
    "kind": "Peer-reviewed study",
    "year": 2024,
-   "author": "Adhi Agus Oktaviana et al."
+   "author": "Adhi Agus Oktaviana et al.",
+   "primary": true
   },
   "chauvet": {
    "title": "Decorated Cave of Pont d’Arc, known as Grotte Chauvet-Pont d’Arc",
@@ -5015,7 +5544,8 @@
    "title": "Löwenmensch",
    "publisher": "Museum Ulm, museum-digital",
    "url": "https://bawue.museum-digital.de/object/2497?navlang=en",
-   "kind": "Museum, university or heritage body"
+   "kind": "Museum, university or heritage body",
+   "primary": true
   },
   "sunghir": {
    "title": "Diversity and differential disposal of the dead at Sunghir",
@@ -5023,7 +5553,8 @@
    "url": "https://www.cambridge.org/core/journals/antiquity/article/diversity-and-differential-disposal-of-the-dead-at-sunghir/B7672FB594E94A505A35E10C869F3808",
    "kind": "Peer-reviewed study",
    "year": 2018,
-   "author": "Erik Trinkaus and Alexandra P. Buzhilova"
+   "author": "Erik Trinkaus and Alexandra P. Buzhilova",
+   "primary": true
   },
   "gobekli-unesco": {
    "title": "Göbekli Tepe",
@@ -5035,13 +5566,15 @@
    "title": "Questions and answers",
    "publisher": "The Tepe Telegrams, German Archaeological Institute",
    "url": "https://www.dainst.blog/the-tepe-telegrams/faq/",
-   "kind": "Museum, university or heritage body"
+   "kind": "Museum, university or heritage body",
+   "primary": true
   },
   "gobekli-dai": {
    "title": "Göbekli Tepe research project",
    "publisher": "German Archaeological Institute",
    "url": "https://www.dainst.org/en/research/projects/noslug/5746",
-   "kind": "Museum, university or heritage body"
+   "kind": "Museum, university or heritage body",
+   "primary": true
   },
   "banning": {
    "title": "So Fair a House: Göbekli Tepe and the Identification of Temples in the Pre-Pottery Neolithic of the Near East",
@@ -5057,7 +5590,8 @@
    "url": "https://doi.org/10.2307/1357755",
    "kind": "Peer-reviewed study",
    "year": 2003,
-   "author": "Michelle Bonogofsky"
+   "author": "Michelle Bonogofsky",
+   "primary": true
   },
   "skulls-2006": {
    "title": "Complexity in Context: Plain, Painted and Modeled Skulls from the Neolithic Middle East",
@@ -5073,7 +5607,8 @@
    "url": "https://web.stanford.edu/group/figurines/cgi-bin/omeka/themes/figurines/pdfs/Meskell_CAJ_2008.pdf",
    "kind": "Peer-reviewed study",
    "year": 2008,
-   "author": "Lynn Meskell et al."
+   "author": "Lynn Meskell et al.",
+   "primary": true
   },
   "catal-goddess": {
    "title": "Was there a belief in the Mother Goddess at Çatalhöyük?",
@@ -5121,7 +5656,8 @@
    "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1971.61.2.193/html",
    "kind": "Peer-reviewed study",
    "year": 1971,
-   "author": "Robert D. Biggs"
+   "author": "Robert D. Biggs",
+   "primary": true
   },
   "kesh-walters": {
    "title": "Sumerian Temple Hymn, 48.1802",
@@ -5249,6 +5785,23 @@
    "kind": "Peer-reviewed study",
    "year": 2022,
    "author": "Harvey Whitehouse et al."
+  },
+  "shanidar-2020": {
+   "title": "New Neanderthal remains associated with the ‘flower burial’ at Shanidar Cave",
+   "publisher": "Antiquity",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/new-neanderthal-remains-associated-with-the-flower-burial-at-shanidar-cave/E7E94F650FF5488680829048FA72E32A",
+   "kind": "Peer-reviewed study",
+   "year": 2020,
+   "author": "Emma Pomeroy et al.",
+   "primary": true
+  },
+  "gobekli-plan": {
+   "title": "Geometry and Architectural Planning at Göbekli Tepe, Turkey",
+   "publisher": "Cambridge Archaeological Journal",
+   "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/geometry-and-architectural-planning-at-gobekli-tepe-turkey/2CBAF416E33AFE6496B73710A2F42FF9",
+   "kind": "Peer-reviewed study",
+   "year": 2020,
+   "author": "Gil Haklay and Avi Gopher"
   }
  },
  "guide": {
@@ -5374,5 +5927,275 @@
     }
    }
   ]
- }
+ },
+ "kind": "film",
+ "regions": {
+  "africa": {
+   "en": "Africa",
+   "es": "África"
+  },
+  "west-asia": {
+   "en": "Western Asia",
+   "es": "Asia occidental"
+  },
+  "east-asia": {
+   "en": "Southeast and East Asia",
+   "es": "Sudeste y este de Asia"
+  },
+  "europe": {
+   "en": "Europe",
+   "es": "Europa"
+  },
+  "americas": {
+   "en": "The Americas",
+   "es": "América"
+  },
+  "oceania": {
+   "en": "Australia",
+   "es": "Australia"
+  }
+ },
+ "themes": {
+  "method": {
+   "en": "How we know",
+   "es": "Cómo lo sabemos"
+  },
+  "dead": {
+   "en": "Caring for the dead",
+   "es": "El cuidado de los muertos"
+  },
+  "images": {
+   "en": "Marks, images and faces",
+   "es": "Marcas, imágenes y rostros"
+  },
+  "places": {
+   "en": "Places to gather",
+   "es": "Lugares de reunión"
+  },
+  "words": {
+   "en": "The first written prayers",
+   "es": "Las primeras oraciones escritas"
+  }
+ },
+ "checks": [
+  {
+   "chapter": "question",
+   "scene": "ladder",
+   "at": 4,
+   "q": {
+    "en": "The film keeps three things apart. Which of these is a find, and not a reading of it?",
+    "es": "La película separa tres cosas. ¿Cuál de estas es un hallazgo y no una interpretación?"
+   },
+   "options": [
+    {
+     "en": "Two antlers lay on a chest",
+     "es": "Dos astas yacían sobre un pecho"
+    },
+    {
+     "en": "The antlers were an offering",
+     "es": "Las astas eran una ofrenda"
+    },
+    {
+     "en": "The dead were thought to live on",
+     "es": "Se creía que los muertos seguían viviendo"
+    }
+   ],
+   "right": 0,
+   "why": {
+    "en": "The first can be seen and drawn. The second is worked out from it. The third goes further than the grave can take us.",
+    "es": "Lo primero se puede ver y dibujar. Lo segundo se deduce de ello. Lo tercero va más lejos de lo que la tumba permite."
+   }
+  },
+  {
+   "chapter": "dead",
+   "scene": "panga",
+   "at": 2,
+   "q": {
+    "en": "What shows that the child at Panga ya Saidi was buried on purpose?",
+    "es": "¿Qué muestra que la criatura de Panga ya Saidi fue enterrada a propósito?"
+   },
+   "options": [
+    {
+     "en": "Writing beside the grave",
+     "es": "Una inscripción junto a la tumba"
+    },
+    {
+     "en": "A pit cut through older layers and filled with different soil",
+     "es": "Una fosa que corta capas más antiguas, rellena con otra tierra"
+    },
+    {
+     "en": "Flowers laid on the body",
+     "es": "Flores puestas sobre el cuerpo"
+    }
+   ],
+   "right": 1,
+   "why": {
+    "en": "The cut of the pit, its filling and the joined bones show a grave. No belief can be read from them alone.",
+    "es": "El corte de la fosa, su relleno y los huesos articulados muestran una tumba. Por sí solos no dicen en qué se creía."
+   }
+  },
+  {
+   "chapter": "dead",
+   "scene": "shanidar",
+   "at": 3,
+   "q": {
+    "en": "What weakened the idea of a flower burial at Shanidar?",
+    "es": "¿Qué debilitó la idea de un entierro con flores en Shanidar?"
+   },
+   "options": [
+    {
+     "en": "The skeleton turned out to be modern",
+     "es": "El esqueleto resultó ser moderno"
+    },
+    {
+     "en": "No pollen was ever found",
+     "es": "Nunca se halló polen"
+    },
+    {
+     "en": "The plants flower at different times, and some clumps were mixed",
+     "es": "Las plantas florecen en épocas distintas y algunos grumos estaban mezclados"
+    }
+   ],
+   "right": 2,
+   "why": {
+    "en": "Bees explain both. The authors call a flower burial unlikely, not impossible, and they still think that the dead were placed here on purpose.",
+    "es": "Las abejas explican ambas cosas. Los autores consideran improbable, no imposible, un entierro con flores, y siguen pensando que los muertos fueron colocados aquí a propósito."
+   }
+  },
+  {
+   "chapter": "images",
+   "scene": "lion-man",
+   "at": 4,
+   "q": {
+    "en": "Why is it contested that the Lion Man shows religious belief?",
+    "es": "¿Por qué se discute que el Hombre León muestre una creencia religiosa?"
+   },
+   "options": [
+    {
+     "en": "The same facts also fit a story or a treasured carving",
+     "es": "Los mismos hechos encajan también con un relato o una talla apreciada"
+    },
+    {
+     "en": "It is known to be a fake",
+     "es": "Se sabe que es falso"
+    },
+    {
+     "en": "It was made for sale",
+     "es": "Se hizo para venderlo"
+    }
+   ],
+   "right": 0,
+   "why": {
+    "en": "The object is real and old. What it meant is the open part.",
+    "es": "El objeto es auténtico y antiguo. Lo que queda abierto es qué significaba."
+   }
+  },
+  {
+   "chapter": "building",
+   "scene": "faces",
+   "at": 3,
+   "q": {
+    "en": "What changed the story of the “Mother Goddess” of Çatalhöyük?",
+    "es": "¿Qué cambió la historia de la «Diosa Madre» de Çatalhöyük?"
+   },
+   "options": [
+    {
+     "en": "A text that names her",
+     "es": "Un texto que la nombra"
+    },
+    {
+     "en": "Counting all the figures, and where they were found",
+     "es": "Contar todas las figuras y ver dónde se hallaron"
+    },
+    {
+     "en": "A new statue with the same face",
+     "es": "Una nueva estatua con el mismo rostro"
+    }
+   ],
+   "right": 1,
+   "why": {
+    "en": "Most of the figures are animals, and most came from rubbish and fill. One famous figure had stood for all of them.",
+    "es": "La mayoría de las figuras son animales y casi todas salieron de basureros y rellenos. Una figura famosa había representado a todas."
+   }
+  },
+  {
+   "chapter": "words",
+   "scene": "writing",
+   "at": 5,
+   "q": {
+    "en": "What do the first religious texts not tell us?",
+    "es": "¿Qué no nos dicen los primeros textos religiosos?"
+   },
+   "options": [
+    {
+     "en": "The names of any gods",
+     "es": "El nombre de ningún dios"
+    },
+    {
+     "en": "That temples were praised",
+     "es": "Que se alababan los templos"
+    },
+    {
+     "en": "What most ordinary people believed",
+     "es": "En qué creía la mayoría de la gente corriente"
+    }
+   ],
+   "right": 2,
+   "why": {
+    "en": "They were written for kings and temples. Most people left no words.",
+    "es": "Se escribieron para reyes y templos. La mayoría de la gente no dejó palabras."
+   }
+  },
+  {
+   "chapter": "answer",
+   "scene": "why",
+   "at": 4,
+   "q": {
+    "en": "If we could explain how belief began, what would that show about whether it is true?",
+    "es": "Si pudiéramos explicar cómo empezó la creencia, ¿qué mostraría eso sobre si es verdadera?"
+   },
+   "options": [
+    {
+     "en": "That it is true",
+     "es": "Que es verdadera"
+    },
+    {
+     "en": "That it is false",
+     "es": "Que es falsa"
+    },
+    {
+     "en": "Nothing, by itself",
+     "es": "Nada, por sí solo"
+    }
+   ],
+   "right": 2,
+   "why": {
+    "en": "Where an idea comes from and whether it is true are two separate questions.",
+    "es": "De dónde viene una idea y si es verdadera son dos preguntas distintas."
+   }
+  }
+ ],
+ "close": {
+  "line": {
+   "en": "What was found. What people did. What they may have believed.",
+   "es": "Lo que se encontró. Lo que la gente hizo. Lo que quizá creía."
+  },
+  "links": [
+   [
+    "belief/origins.html",
+    "Read Origins of Belief",
+    "Leer Orígenes de la creencia"
+   ]
+  ]
+ },
+ "making": [
+  {
+   "en": "The drawings, the maps and the 3D scenes of Göbekli Tepe and Newgrange are ours. The 3D scenes follow published measurements. The shape of single stones, the light and the fire are our own, and the animal carvings of Göbekli Tepe are left out. Coastlines: Natural Earth.",
+   "es": "Los dibujos, los mapas y las escenas 3D de Göbekli Tepe y Newgrange son nuestros. Las escenas 3D siguen medidas publicadas. La forma de cada piedra, la luz y el fuego son nuestros, y faltan los animales tallados de Göbekli Tepe. Costas: Natural Earth."
+  },
+  {
+   "en": "Where light seems to move over a cave painting, the light is ours and the photograph is unchanged. The quiet sound under the voice is made by the page itself. Nobody knows what music these people had.",
+   "es": "Cuando una luz parece moverse sobre una pintura rupestre, la luz es nuestra y la fotografía no se ha modificado. El sonido suave bajo la voz lo genera la propia página. Nadie sabe qué música tenían estas personas."
+  }
+ ]
 }
