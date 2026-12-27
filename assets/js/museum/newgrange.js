@@ -2,30 +2,18 @@
 // Measured: the passage is 18.9 m long and climbs toward the chamber; the chamber is 5.2 m long, 6.5 m wide and 6 m high; the opening above the door is about 90 by 30 cm;
 // at its widest the light on the floor is a narrow band (sources: data/museum/origins-of-belief.json, "newgrange-hi" and "newgrange-rte"; data/sanctuary.json, "newgrange").
 // Ours: the shape, number and surface of single stones, the brightness of the light, and a passage drawn straight. The real one bends slightly.
-import * as THREE from '../../vendor/three/three.module.min.js';
 import { clamp } from './timeline.js';
+import { kit, soft, mix } from './solid.js';
 
-const LONG = 18.9, DEEP = 24.1, floorY = z => 2 * clamp(z / LONG), soft = p => p * p * (3 - 2 * p), mix = (a, b, p) => a + (b - a) * p;
+const LONG = 18.9, floorY = z => 2 * clamp(z / LONG);
 
 export async function build(ctx) {
-  const light = ctx.light(), loader = new THREE.TextureLoader(), bin = [];
-  const tex = async (file, colour) => { const t = await loader.loadAsync(ctx.base + 'assets/sanctuary/' + file); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (colour) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; bin.push(t); return t; };
-  const [rock, rockN, ground, groundN] = await Promise.all([tex('rock.webp', true), tex('rock-n.webp'), tex('ground.webp', true), tex('ground-n.webp')]);
-  const renderer = new THREE.WebGLRenderer({ antialias: !light, powerPreference: 'high-performance' }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#05060a'); scene.fog = new THREE.FogExp2('#0a0806', .016);
-  const camera = new THREE.PerspectiveCamera(58, 16 / 9, .05, 60);
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const keep = x => { bin.push(x); return x; };
+  const k = await kit(ctx, { files: { rock: 'assets/sanctuary/rock.webp', rockN: 'assets/sanctuary/rock-n.webp', ground: 'assets/sanctuary/ground.webp', groundN: 'assets/sanctuary/ground-n.webp' }, fog: ['#0a0806', .016], fov: 58 });
+  const { THREE, scene, camera, rnd, keep, tex: { rock, rockN, ground, groundN } } = k;
 
   // Standing stones: boxes pushed about by a few slow waves, so that no two sides are flat or alike
   const stone = keep(new THREE.MeshStandardMaterial({ map: rock, normalMap: rockN, normalScale: new THREE.Vector2(1.5, 1.5), roughness: .96, color: '#b7a48c' }));
-  const shapes = Array.from({ length: 5 }, () => {
-    const g = keep(new THREE.BoxGeometry(1, 1, 1, 5, 9, 3)), p = g.attributes.position, a = rnd() * 9, b = rnd() * 9, v = new THREE.Vector3();
-    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const top = v.y > .3 ? (v.y - .3) * .5 : 0; g.attributes.uv.setXY(i, g.attributes.uv.getX(i) * .55 + a, g.attributes.uv.getY(i) * 1.15 + b); p.setXYZ(i, v.x * (1 - top) + Math.sin(v.y * 5 + a) * .05 + Math.sin(v.z * 7 + b) * .03, v.y + Math.sin(v.x * 4 + b) * .03, v.z * (1 - top * .6) + Math.sin(v.y * 6 + b) * .1 + Math.cos(v.x * 5 + a) * .09); }
-    g.computeVertexNormals(); return g;
-  });
-  const put = shapes.map(() => []), at = new THREE.Object3D();
-  const slab = (x, y, z, sx, sy, sz, ry = 0, rx = 0, rz = 0) => { at.position.set(x, y, z); at.scale.set(sx, sy, sz); at.rotation.set(rx, ry, rz); at.updateMatrix(); put[Math.floor(rnd() * shapes.length)].push(at.matrix.clone()); };
+  const heap = k.heap(k.blocks(5), stone), slab = heap.slab;
 
   // The passage: about twenty uprights on each side, and roof slabs across them that step up toward the chamber
   for (let i = 0; i < 21; i++) for (const side of [-1, 1]) { const z = .5 + i * .9, tall = 1.75 + 1.5 * soft(clamp((z - 5) / 14)); slab(side * (.72 + rnd() * .1), floorY(z) + tall / 2 - .1, z, .45, tall + .3, .98 + rnd() * .1, (rnd() - .5) * .14, 0, side * (rnd() * .07)); }
@@ -37,7 +25,7 @@ export async function build(ctx) {
   for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, x = Math.sin(a), z = Math.cos(a); if (z < -.86 && Math.abs(x) < .42) continue; const recess = Math.max(0, Math.abs(x) - .8) * 3.2 + Math.max(0, z - .85) * 4, r = 2.05 + recess; slab(x * r * 1.12, 2 + 1.1, mid + z * r, .5, 2.7, .95 + recess * .3, a + Math.PI / 2 + (rnd() - .5) * .2, 0, 0); }
   for (let ring = 0; ring < 9; ring++) { const r = 2.5 * (1 - Math.pow(ring / 9.6, 1.5)), n = Math.max(6, 15 - ring); for (let i = 0; i < n; i++) { const a = (i + ring * .5) / n * Math.PI * 2; if (ring === 0 && Math.cos(a) < -.86) continue; slab(Math.sin(a) * (r + .55), 4.45 + ring * .42, mid + Math.cos(a) * (r + .55), 1.5, .4, 1.45, a, 0, 0); } }
   slab(0, 8.2, mid, 1.8, .4, 1.8);
-  shapes.forEach((g, i) => { const m = new THREE.InstancedMesh(g, stone, put[i].length); put[i].forEach((x, k) => m.setMatrixAt(k, x)); scene.add(m); bin.push(m); });
+  heap.done();
 
   // The earth floor
   const strip = keep(new THREE.PlaneGeometry(8, 28, 24, 90)); strip.rotateX(-Math.PI / 2); strip.translate(0, 0, 12);
@@ -61,21 +49,10 @@ export async function build(ctx) {
   const bounce = [13, 16, 19, 22].map(z => { const l = new THREE.PointLight('#ffbe78', 0, 9, 1.5); l.position.set(0, floorY(z) + .35, z); scene.add(l); return l; });
   const door = new THREE.PointLight('#ffd9a0', 0, 9, 1.6); door.position.set(0, 2.3, 1.1); scene.add(door); scene.add(new THREE.HemisphereLight('#8296b8', '#2a2018', .85));
 
-  let ratio = 1, slow = 0, last = 0, width = 1600, height = 900;
-  const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, light ? 1 : 1.75) * ratio); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
-  const stats = ctx.stats;
-  return {
-    canvas: renderer.domElement,
-    resize(w, h) { width = w; height = h; size(); },
-    render({ at, still }) {
-      const p = soft(clamp((at - 2) / 1.35)), q = still ? .72 : p, z = mix(9.5, 22.7, q);  // back along the passage, ahead of the light, into the chamber
-      camera.position.set(mix(.12, .34, q), floorY(z) + mix(1.32, 1.05, q), z); camera.lookAt(0, mix(2.2, 2.35, q), mix(0, 6, q));
-      reach.value = mix(11, 23.4, soft(clamp((at - 2.35) / 1.0))); power.value = clamp((at - 2.05) * 2.4); door.intensity = 9 * power.value; sky.material.color.set('#ffe7b0').multiplyScalar(.25 + .75 * power.value);
-      for (const l of bounce) l.intensity = 7.5 * clamp((reach.value - l.position.z + .8) / 1.5) * power.value;
-      const now = performance.now(), took = now - last; last = now; renderer.render(scene, camera);
-      if (took > 40 && took < 400) { if (++slow > 25 && ratio > .5) { ratio *= .8; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
-      if (stats) { stats.triangles = renderer.info.render.triangles; stats.ratio = ratio; }
-    },
-    dispose() { for (const x of bin) x.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
-  };
+  return k.finish(({ at, still }) => {
+    const p = soft(clamp((at - 2) / 1.35)), q = still ? .72 : p, z = mix(9.5, 22.7, q);  // back along the passage, ahead of the light, into the chamber
+    camera.position.set(mix(.12, .34, q), floorY(z) + mix(1.32, 1.05, q), z); camera.lookAt(0, mix(2.2, 2.35, q), mix(0, 6, q));
+    reach.value = mix(11, 23.4, soft(clamp((at - 2.35) / 1.0))); power.value = clamp((at - 2.05) * 2.4); door.intensity = 9 * power.value; sky.material.color.set('#ffe7b0').multiplyScalar(.25 + .75 * power.value);
+    for (const l of bounce) l.intensity = 7.5 * clamp((reach.value - l.position.z + .8) / 1.5) * power.value;
+  });
 }
