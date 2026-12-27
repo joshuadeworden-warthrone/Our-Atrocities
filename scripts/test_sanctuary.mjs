@@ -1,5 +1,5 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors devices layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors devices sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -410,6 +410,43 @@ const PARTS={
   jobs.push((async()=>{ // A phone on its side with a panel open: the buttons at the top do not touch.
    const {page,enter,panel,context}=await visit({size:[844,390]});await enter();await panel('practice');assert.deepEqual(await page.evaluate(()=>{const b=[...document.querySelectorAll('.s-top button')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);return b.slice(1).filter((x,i)=>x.left-b[i].right<6).length;}),0);await context.close();})());
   await Promise.all(jobs);
+ },
+ // Meditation: every choice can be left out, the breath keeps its pace, chimes come when asked for and never in silence, and one press ends it.
+ async sit(){
+  const jobs=[],start=async(sit,more={},init)=>{const v=await visit({state:{flat:true,things:[{type:'stone'}],sit,...more},init});await v.page.click('#s-enter-flat');await v.panel('practice');await v.page.click('.s-panel button:has-text("Sit for a while")');return v;};
+  // Counts what would be heard, and lets the test turn the clock.
+  const ears=()=>{globalThis.heard=[];const o=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...a){heard.push(Math.round(this.frequency.value));return o.apply(this,a);};let more=0;const now=performance.now.bind(performance);performance.now=()=>now()+more;globalThis.skip=s=>{more+=s*1000;};},chimes=p=>p.evaluate(()=>heard.filter(f=>f===523).length);
+  jobs.push((async()=>{ // The set-up says what it is, keeps the choices, and the session shows a breath, a clock and questions.
+   const {page,errors,away,S,saved,context}=await start();assert.match(await page.textContent('.s-panel .s-care'),/not medical or mental health care/);assert.equal(await page.locator('[name=sit-hue]').count(),0);
+   await page.check('[name=sit-minutes][value="3"]',{force:true});await page.check('[name=sit-pace][value="3-3"]',{force:true});await page.check('[name=sit-look][value=word]',{force:true});await page.fill('.s-panel .s-field input','<b>Paz</b>');await page.check('[name=sit-hue][value=blue]',{force:true});await page.check('[name=sit-guide][value=body]',{force:true});
+   assert.match(await page.textContent('.s-panel'),/never force your breath/);const kept=(await saved()).sit;assert.deepEqual([kept.minutes,kept.pace,kept.look,kept.word,kept.hue,kept.guide],[3,'3-3','word','<b>Paz</b>','blue','body']);
+   await page.click('.s-panel .s-act:has-text("Begin")');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Meditation');assert.equal(await page.textContent('.s-figure b'),'<b>Paz</b>');assert.match(await page.textContent('.s-ask-now'),/^Feel where/);assert(await page.isHidden('.s-bar'));
+   await page.waitForSelector('.s-sit[data-breath=in]');const t=await page.evaluate(()=>performance.now());assert.equal(await page.textContent('.s-breath'),'Breathe in');await page.waitForSelector('.s-sit[data-breath=out]');const took=await page.evaluate(t=>performance.now()-t,t);assert(took>2300&&took<4500,`in for three seconds: ${took}`);
+   await page.click('.s-now button:has-text("Stop following")');assert.equal(await page.textContent('.s-breath'),'');assert.equal(await page.locator('.s-sit.has-breath').count(),0);await page.click('.s-now button:has-text("Follow the breath again")');await page.waitForSelector('.s-sit[data-breath=in]');
+   await page.click('.s-now [aria-label=Pause]');assert.equal(await page.textContent('.s-breath'),'');assert.doesNotMatch(await page.textContent('.s-now'),/Step/);await page.click('.s-now .s-act');
+   // Words written afterwards go to the journal. The altar was never touched.
+   await page.click('.s-now button:has-text("Finish")');assert(await page.isHidden('.s-sit'));await page.fill('.s-now textarea','It was quiet.');await page.click('.s-now .s-act');const s=await S();assert.deepEqual([s.session,s.notes[0].title,s.notes[0].text,s.things.length],[null,'Meditation','It was quiet.',1]);
+   assert.deepEqual(errors,[]);assert.deepEqual(away,[]);await context.close();})());
+  jobs.push((async()=>{ // Chimes at both ends and along the way, questions one after another, and the time that is up holds nobody.
+   const {page,S,context}=await start({minutes:3,chime:1,guide:'day',sound:'wind'},{sound:'rain'},ears);await page.click('.s-panel .s-act:has-text("Begin")');assert.equal(await chimes(page),1);assert.equal(await page.evaluate(()=>Sanctuary.sound().kind),'wind');
+   await page.evaluate(()=>skip(61));await page.waitForFunction(()=>/hard/.test(document.querySelector('.s-ask-now').textContent));assert.equal(await chimes(page),2);await page.evaluate(()=>skip(60));await page.waitForFunction(()=>/leave here/.test(document.querySelector('.s-ask-now').textContent));assert.equal(await chimes(page),3);
+   await page.evaluate(()=>skip(70));await page.waitForSelector('.s-now:has-text("Stay as long as you like")');assert.equal(await chimes(page),4);await page.evaluate(()=>skip(1));await page.waitForTimeout(1300);assert.equal(await chimes(page),5-1,'it chimes once at the end');
+   await page.click('.s-now [aria-label="End now"]');assert.equal((await S()).session,null);assert(await page.isHidden('.s-sit'));assert.equal(await page.evaluate(()=>Sanctuary.sound().kind),'rain','the sound that was on before comes back');await context.close();})());
+  jobs.push((async()=>{ // Silence is silence, also with every other sound asked for before. Without a timer there is no clock.
+   const {page,context}=await start({minutes:0,chime:1,silent:true,tone:true,pace:'3-3',sound:'fire',look:'dark'},{sound:'none'},ears);assert.equal(await page.locator('[name=sit-sound],[name=sit-chime],[name=sit-tone]').count(),0);await page.click('.s-panel .s-act:has-text("Begin")');await page.waitForSelector('.s-sit[data-breath=out]');await page.evaluate(()=>skip(130));await page.waitForTimeout(1300);
+   assert.deepEqual(await page.evaluate(()=>heard),[]);assert.equal(await page.locator('.s-clock').count(),0);await context.close();})());
+  jobs.push((async()=>{ // In 3D the room rests while something else is shown, a reload waits for the visitor, and leaving ends the breath.
+   const {page,errors,enter,panel,context}=await visit({size:[700,460],state:{motion:'moving',sit:{look:'candle',pace:'4-6'}}});await enter();await panel('practice');await page.click('.s-panel button:has-text("Sit for a while")');await page.click('.s-panel .s-act:has-text("Begin")');await page.waitForSelector('.s-sit .s-lit');
+   assert.equal(await page.evaluate(()=>Sanctuary.room.running),false);assert.equal(await page.getAttribute('#s-canvas','aria-hidden'),'true');await page.waitForTimeout(300);await page.reload();await page.waitForSelector('.s-now.is-paused');assert.equal(await page.textContent('.s-breath'),'');await page.click('.s-now .s-act');await page.waitForSelector('.s-sit[data-breath=in]');
+   await page.click('.s-now [aria-label="End now"]');await page.waitForFunction(()=>Sanctuary.room?.running);assert.equal(await page.getAttribute('#s-canvas','aria-hidden'),null);assert.deepEqual(errors,[]);await context.close();})());
+  jobs.push((async()=>{ // The address from Theia, Spanish, and no movement for whoever asked for none.
+   const {page,context}=await visit({state:{flat:true,motion:'still',sit:{pace:'4-4',look:'candle'}},init:()=>localStorage.setItem('oa-research-language','"es"')});await page.goto(base+'#practice=meditation');await page.reload();await page.waitForSelector('.s-panel .s-care');
+   assert.doesNotMatch(await page.textContent('.s-panel'),/\b(the|your|breath|chime|out)\b/i);await page.click('.s-panel .s-act');await page.waitForSelector('.s-sit[data-breath=in]');assert.equal(await page.textContent('.s-breath'),'Toma aire');assert.doesNotMatch(await page.textContent('.s-now'),/\b(the|breath|Finish)\b/i);
+   assert.deepEqual(await page.evaluate(()=>[getComputedStyle(document.querySelector('.s-lit .is-flame')).animationName,getComputedStyle(document.querySelector('.s-ring')).scale]),['none','none']);await context.close();})());
+  await Promise.all(jobs);
+  // A file cannot bring in a choice that the page does not know.
+  const s=clean({sit:{minutes:1e9,pace:'0-99',look:'<b>',hue:'x',chime:-1,sound:'http://x',guide:'eval',word:'a'.repeat(900)},session:{ritual:{steps:[{part:'quiet'}]},quiet:45,left:9e9,sit:{past:-4,pace:'4-6'}}});
+  assert.deepEqual([s.sit.minutes,s.sit.pace,s.sit.look,s.sit.hue,s.sit.chime,s.sit.sound,s.sit.guide,s.sit.word.length],[5,'none','altar','gold',0,'none','none',60]);assert.deepEqual([s.session.quiet,s.session.left,s.session.sit.past,s.session.sit.pace,s.session.paused],[45,2700,0,'4-6',true]);
  },
  async layout(){
   await Promise.all([[1440,900],[1024,768],[820,1180],[390,844],[320,600],[844,390]].map(async size=>{

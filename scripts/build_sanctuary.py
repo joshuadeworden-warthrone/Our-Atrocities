@@ -9,7 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "research", "practice", "art", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
 
 ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen.
 
@@ -145,6 +145,7 @@ def search_index():
     plain = lambda s: re.sub(CITE, "", s); page = "sanctuary.html"; out = []
     def put(name, es_, where, note, note_es, find=""): out.append({"name": name, "es": es_, "url": page + where, "find": find, "note": note, "noteEs": note_es})
     put("The Sanctuary", "El Santuario", "", "A quiet place to remember, reflect and learn", "Un lugar tranquilo para recordar, reflexionar y aprender", "altar practice ritual meditation prayer spiritual sacred")
+    put("Meditation", "Meditación", "#practice=meditation", "A breath to follow, chimes or something to look at", "Una respiración que seguir, campanadas o algo que mirar", "meditate mindfulness breathing breath calm timer sit quiet chime")
     put("The Eternal Flame", "La llama eterna", "#flame", "Light a candle for someone in this archive, or keep silence", "Enciende una vela por alguien de este archivo, o guarda silencio", "memorial candle remembrance silence vigil mourning grief unnamed victims")
     put("Calendar of the moon and holy days", "Calendario de la luna y los días sagrados", "#days", "Moon, solstices and the days of the traditions", "Luna, solsticios y los días de las tradiciones", "lunar sacred calendar festivals full moon new moon solstice equinox")
     for t in p["traditions"]:
@@ -250,7 +251,7 @@ def entry(l, kinds):
     sources = "<ol>" + "".join(f'<li id="{l["id"]}-{i}"><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a>, {e_(b)}</li>' for i, (a, b, u) in enumerate(l["sources"], 1)) + "</ol>" if l["sources"] else ""
     more = '<p class="s-more">' + " ".join(f'<a href="{u}">{e_(n)}</a>' for u, n in l["links"]) + "</p>" if l["links"] else ""
     kind = {**kinds, "closed": ["To read, not to act out", "Para leer, no para representar"]}[l["kind"]]
-    if l["id"] in PRACTICED:
+    if l["id"] in PRACTICED or l["id"] == "meditation":
         inside = f'<a href="sanctuary.html#practice={l["id"]}">{es("Open it inside", "Abrirlo dentro")}</a>'; more = more.replace("</p>", f" {inside}</p>") or f'<p class="s-more">{inside}</p>'
     return f'<article id="about-{l["id"]}"><header><h3>{es(l["name"], l["es"])}</h3><p class="s-kind">{es(kind[0], kind[1])}</p></header><div>{text}<p class="s-here">{e_(l["here"])}</p></div><footer>{sources}{more}</footer></article>'
 
@@ -291,7 +292,7 @@ def write(header, seo, version):
 <section class="s-learn-list" id="days" aria-labelledby="days-h"><header><h2 id="days-h" data-es="Días y luna">Days and moon</h2><p>What the calendar inside shows, how each date is found, and which sources say so. Astronomy comes first and stands apart from what people have made of it. The other days are listed by tradition, in alphabetical order. No one from these communities has checked the list yet, so it is under review.</p></header>{holy_days(days, practices["traditions"], data["kinds"])}</section>
 <section class="s-learn-list" id="signs" aria-labelledby="signs-h"><header><h2 id="signs-h" data-es="Cartas y signos">Cards and signs</h2><p>Ways that people have asked questions, apart from the tarot. They come from different peoples and do not work alike. Four can be cast inside, by honest chance, and three can be tried to see how they work. The older and living ones after them are only described. None of them can tell the future, and nothing here claims that they can.</p></header>{"".join(entry({**x, "id": "sign-" + x["id"]}, data["kinds"]) for x in signs["systems"] + signs["history"])}</section>
 <section class="s-learn-list s-label-list" id="labels" aria-labelledby="labels-h"><header><h2 id="labels-h" data-es="Qué significan nuestras etiquetas">What our labels mean</h2><p>Every entry above has one. A guided practice or a casting has two: what it is in its tradition, and that on this page it is a simulation.</p></header><dl>{"".join(f"<div><dt>{es(k[0], k[1])}</dt><dd>{es(k[2], k[3])}</dd></div>" for k in data["kinds"].values())}</dl><p class="s-find">{es("Theia, the search on our front page, finds everything on this page. It never sees what you make inside.", "Theia, el buscador de nuestra portada, encuentra todo lo de esta página. Nunca ve lo que haces dentro.")} <a href="index.html">{es("Ask Theia", "Preguntar a Theia")}</a></p></section>
-<section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
+<section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún falta">Still missing</h2><p>What we know is not done.</p></header><ul>{later}</ul></section>
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
 <div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog><dialog id="s-research" aria-labelledby="s-research-h"></dialog>

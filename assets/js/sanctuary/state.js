@@ -18,6 +18,9 @@ export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['cle
 export const PARTS = ['prepare', 'open', 'words', 'act', 'quiet', 'close'], QUIET = [0, 1, 3, 5, 10, 20], MOST_RITUALS = 40, MOST_STEPS = 20, MOST_NOTES = 200;
 export const DOES = ['light:pillar', 'light:taper', 'light:lamp', 'light:incense', 'out', 'fill', 'ring', 'open', 'place:flowers', 'place:stone', 'place:crystal', 'place:beads', 'write', 'name'];
 
+// Meditation. The choices are kept for the next time. pace: seconds in and seconds out. chime: every so many minutes.
+export const SITS = [0, 1, 3, 5, 10, 15, 20, 30, 45, 60], PACES = ['none', '3-3', '4-4', '4-6', '5-5'], LOOKS = ['altar', 'circle', 'candle', 'word', 'dark'], HUES = ['gold', 'blue', 'green', 'rose'], CHIMES = [0, 1, 2, 5, 10], GUIDES = ['none', 'body', 'sounds', 'day', 'someone'];
+
 const one = (v, list, other) => list.includes(v) ? v : other;
 const num = (v, lo, hi, other) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : other;
 const words = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, n) : '';
@@ -56,10 +59,12 @@ export function ritual(r) {  // of: the practice of ours it started from. An own
   if (r.altar && typeof r.altar === 'object') more.altar = bare(r.altar); for (const k of ['safety', 'from']) if (words(r[k], 300)) more[k] = words(r[k], 300); if (r.moon === true) more.moon = true;
   return { id: newId(), title: words(r.title, 80), intention: words(r.intention, 300), for: ofOurs(r.for), of: ofOurs(r.of), steps: (Array.isArray(r.steps) ? r.steps : []).slice(0, MOST_STEPS).filter(s => s && typeof s === 'object').map(step), ...more, ...marks(r) };
 }
+const sit = v => ({ minutes: one(v?.minutes, SITS, 5), clock: v?.clock !== false, pace: one(v?.pace, PACES, 'none'), tone: v?.tone === true, look: one(v?.look, LOOKS, 'altar'), hue: one(v?.hue, HUES, 'gold'), word: words(v?.word, 60), silent: v?.silent === true, ends: v?.ends !== false, chime: one(v?.chime, CHIMES, 0), sound: one(v?.sound, SOUNDS, 'none'), guide: one(v?.guide, GUIDES, 'none') });
 function session(p) {
   if (!p || typeof p !== 'object') return null; const r = ritual(p.ritual); if (!r.steps.length) return null; for (const k of ['altar', 'safety', 'from', ...MARKS]) delete r[k];  // These are for before it begins.
-  const quiet = one(p.quiet, QUIET, 1), at = Math.round(num(p.at, 0, r.steps.length, 0));
-  return { ritual: r, own: p.own === true, at, quiet, left: num(p.left, 0, quiet * 60, quiet * 60), paused: true, bell: p.bell === true, did: (Array.isArray(p.did) ? p.did : []).slice(0, MOST_STEPS).filter(n => Number.isInteger(n) && n >= 0 && n < MOST_STEPS), text: words(p.text, 4000), before: p.before && typeof p.before === 'object' ? altar(p.before) : null };
+  const sits = p.sit && typeof p.sit === 'object' ? { sit: { past: num(p.sit.past, 0, 864e2, 0), off: p.sit.off === true, ...sit(p.sit) } } : {};
+  const quiet = sits.sit ? one(p.quiet, SITS, 5) : one(p.quiet, QUIET, 1), at = Math.round(num(p.at, 0, r.steps.length, 0));
+  return { ritual: r, own: p.own === true, at, quiet, left: num(p.left, 0, quiet * 60, quiet * 60), paused: true, bell: p.bell === true, did: (Array.isArray(p.did) ? p.did : []).slice(0, MOST_STEPS).filter(n => Number.isInteger(n) && n >= 0 && n < MOST_STEPS), text: words(p.text, 4000), before: p.before && typeof p.before === 'object' ? altar(p.before) : null, ...sits };
 }
 
 // Tarot. A spread is a list of places. A reading keeps the cards that were drawn, never a chance to draw them again.
@@ -138,7 +143,7 @@ function cleaned(s) {
     spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c)),
     entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean),
-    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied) };
+    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
@@ -164,7 +169,7 @@ export const store = {
   load() { const [raw, s] = this.read(); this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
   sync() {  // Take in what another tab has saved since. Returns the names of the parts that changed here.
     const [raw, s] = this.read(); if (raw === this.seen || this.newer) return []; this.seen = raw;
-    const D = this.data, B = this.base, theirs = clean(s), T = parts(theirs), M = parts(D), they = k => T[k] !== B[k], quiet = v => v.replace(/"left":[\d.]+,/, ''), me = k => quiet(M[k]) !== quiet(B[k]), old = k => JSON.parse(B[k]), got = [];
+    const D = this.data, B = this.base, theirs = clean(s), T = parts(theirs), M = parts(D), they = k => T[k] !== B[k], quiet = v => v.replace(/"(?:left|past)":[\d.]+,/g, ''), me = k => quiet(M[k]) !== quiet(B[k]), old = k => JSON.parse(B[k]), got = [];
     // A clock that runs on is not a change: a practice ended in another tab ends here too.
     const take = (k, v) => { D[k] = v; if (plain(v) !== M[k]) got.push(k); };
     for (const k of LISTS) if (they(k)) take(k, me(k) ? clean({ [k]: blend(old(k), D[k], theirs[k]) })[k] : theirs[k]);
