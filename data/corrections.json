@@ -2,6 +2,49 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-qibya-massacre",
+      "date": "2026-12-27",
+      "record": "qibya-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 69 people killed.",
+      "after": "It gives a range: 53 to 69.",
+      "why": "UN observers reported 53 dead two weeks after the attack. Later accounts say 69.",
+      "sources": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nika-riots-massacre",
+      "date": "2026-12-27",
+      "record": "nika-riots-massacre",
+      "kind": "number",
+      "before": "The record gave 30,000 people killed.",
+      "after": "It gives 30,000 to 35,000.",
+      "why": "Procopius wrote more than 30,000. Two later chronicles say 35,000.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-myall-creek-massacre",
+      "date": "2026-12-27",
+      "record": "myall-creek-massacre",
+      "kind": "number",
+      "before": "The record gave 28 people killed.",
+      "after": "It gives 28 to 30.",
+      "why": "At least 28 bodies were seen, and the judge who sentenced the killers said not less than thirty.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-ludlow-massacre",
       "date": "2026-12-27",
       "record": "ludlow-massacre",

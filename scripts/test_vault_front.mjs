@@ -59,6 +59,19 @@ try{
   await asked.waitForFunction(id=>document.querySelector('.record-card a[href*="events/"],.record-card a[href*="event="]')?.getAttribute('href').includes(id),q.finds,{timeout:15000}).catch(()=>{throw Error(`"${q.ask}" does not find ${q.finds} first`);});
  }
  await asked.close();
+ // Theia says how it read a search, answers a plain question from one record, shows people, and says when something is not here.
+ for(const width of [1280,390]){
+  const p=await browser.newPage({viewport:{width,height:844}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+  const go=async q=>{await p.goto('about:blank');await p.goto(base+'index.html?q='+encodeURIComponent(q));await p.waitForFunction(()=>/^\d+ /.test(document.querySelector('#library-count')?.textContent||''));};
+  await go('how many people died in the holocaust');assert.match(await p.locator('.theia-fact-a').textContent(),/^[\d,]+ to [\d,]+$/);assert.equal(await p.locator('.theia-fact-from a').getAttribute('href'),'events/holocaust.html');
+  await go('hugh thompson');assert.deepEqual(await p.locator('.record-passage mark').allTextContents(),['Hugh','Thompson']);
+  await go('holocuast');assert.match(await p.locator('.theia-read').textContent(),/Showing results for holocaust/);
+  await go('malcolm x');assert.equal(await p.locator('#library-people a').first().getAttribute('href'),'people/malcolm-x.html');
+  await go('chernobyl');assert.match(await p.locator('.theia-none').textContent(),/No record in this archive mentions chernobyl/);assert.equal(await p.locator('.theia-none a').count(),1);
+  await go('<img src=x onerror=window.bad=1>');assert.equal(await p.evaluate(()=>window.bad),undefined);
+  await p.click('.vault-home');await p.waitForSelector('.vault-begin',{state:'visible'});assert.equal(await p.locator('#theia-answer:visible').count(),0);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);await p.close();
+ }
  // Without scripts the page still shows a record, a lesson and a person.
  const plain=await browser.newPage({javaScriptEnabled:false});await plain.goto(base);
  assert.equal(await plain.locator('.vault-day:visible').count(),1);assert.equal(await plain.locator('.vault-side:visible').count(),2);await plain.close();
