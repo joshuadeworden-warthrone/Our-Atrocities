@@ -44614,13 +44614,13 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "yangzhou-massacre",
       "sichuan-massacres",
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44629,6 +44629,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the head-shaving edict of 1645 from the Qing court’s own records, read in Chinese, and four scholarly sources; nothing now rests on the encyclopedia article. Added the fall of Beijing and Nanjing with their dates, the edict’s terms, and the massacres at Jiading, Jiangyin, Kunshan and Songjiang. No death toll is shown."
       }
     ],
     "id": "qing-conquest-of-ming",
@@ -44662,33 +44666,33 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "Chinese civilians in cities that resisted"
+          "quote": "rose again and were massacred"
         },
         {
           "kind": "persecution",
-          "quote": "on pain of death"
+          "quote": "treated as rebels and punished heavily"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Population figures fell by tens of millions, but war, famine, epidemics and collapsed tax registers all play a part; a death toll cannot be read off them."
+      "notes": "No total is shown. The sources read for this entry give figures only for single cities, taken from unofficial histories that disagree widely."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Manchu state in the northeast, which took the dynasty name Qing in 1636, fought the Ming dynasty for decades. After rebels under Li Zicheng took Beijing in 1644 and the last Ming emperor killed himself, Qing armies entered China and conquered it region by region, ending with the surrender of the Zheng regime on Taiwan in 1683.",
-      "who_was_affected": "Chinese civilians in cities that resisted, such as Yangzhou and Jiangyin in 1645; men forced to adopt the Manchu queue hairstyle on pain of death.",
-      "what_the_records_show": "Records include Qing and Ming court documents and eyewitness accounts such as Wang Xiuchu's account of Yangzhou.",
+      "what_happened": "A Cambridge University Press history treats the Qing conquest of Ming China as a long process running from 1618 to 1683, not as a single event in 1644 [s6]. The rebel Li Zicheng took Beijing, and the Chongzhen emperor killed himself, on April 25, 1644 [s5]. Qing forces took Yangzhou and then Nanjing, which fell on June 7, 1645 [s5]. In the sixth month of that year by the Chinese calendar the court ordered every man to shave his head in the Manchu style within ten days of the order reaching his district [s2]. Several cities of Jiangnan, the region south of the lower Yangzi, that had seemed to accept the new rulers rose again and were massacred, among them Jiading, Jiangyin, Kunshan and Songjiang [s5]. Jiangyin held out for eighty days, and when it fell the killing lasted three days [s4].",
+      "who_was_affected": "The people of the cities and districts that resisted bore the killing [s5]. The Qing forces in the region were largely Chinese troops under Chinese generals [s5]. At Kunshan nearly half of the townspeople were reported killed [s4]. Men everywhere under Qing rule had to shave their heads in the Manchu style [s2].",
+      "what_the_records_show": "The Veritable Records of the Shunzhi emperor preserve the edict, which says that those who complied were subjects of the state and that those who hesitated would be treated as rebels and punished heavily [s2]. It adds that officials who petitioned to keep Ming customs would be killed without pardon [s2]. An order sent earlier that month to the commander Dodo said that anyone who refused would be dealt with under military law [s2]. Godley notes that the popular saying about losing one’s hair or one’s head is not the edict’s wording, which was comparatively restrained [s3]. The historian Huang Yi-long found that the early Qing official records say nothing of the siege of Jiangyin, which is known from unofficial local histories [s4]. Those histories put the dead at Jiangyin anywhere from ten thousand to several hundred thousand, and Huang estimates that the walled city held only some tens of thousands of people [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Popular lists give about 25 million; historians caution that recorded population fell for many reasons, not only killing.",
-              "source_id": "s1"
+              "view": "No source read for this entry gives a total for the conquest. Figures for single cities come from unofficial histories and vary widely; for Jiangyin they run from ten thousand to several hundred thousand.",
+              "source_id": "s4"
             }
           ]
         }
@@ -44702,21 +44706,66 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Qing-dynasty",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Veritable Records of the Shunzhi Emperor (Da Qing Shizu Zhang Huangdi shilu), chapter 17: the sixth month of 1645 (in Chinese)",
+        "publisher": "Shidian Guji, the classical texts platform of Peking University and ByteDance",
+        "url": "https://www.shidianguji.com/zh/book/LS0027/chapter/1kenrmfxd6o1e",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The End of the Queue: Hair as Symbol in Chinese History, Michael R. Godley, China Heritage Quarterly, no. 27",
+        "publisher": "China Heritage Project, Australian National University",
+        "url": "http://chinaheritagequarterly.org/features.php?issue=027&searchterm=027_queue.inc",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the Qing head-shaving orders read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Jiangyin siege of 1645 between official and unofficial history, Huang Yi-long (draft of October 2007; in Chinese)",
+        "publisher": "National Chi Nan University, Taiwan",
+        "url": "https://ming.cnhis.ncnu.edu.tw/wp-content/uploads/2007/10/Pt33.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese (the introduction and the sections on the head-shaving orders and on the dead); claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Fall of the Ming in the First Person: Jiangnan 1640-1650, second lecture, Pierre-Étienne Will (Fu Ssu-nien lectures, December 3, 2025)",
+        "publisher": "Institute of History and Philology, Academia Sinica",
+        "url": "https://www1.ihp.sinica.edu.tw/storage/attachment/2025%E5%82%85%E6%96%AF%E5%B9%B4%E8%AC%9B%E5%BA%A7_Will_%E7%AC%AC%E4%BA%8C%E8%AC%9B_20251203.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening outline of events read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Qing Unification, 1618–1683, chapter 8 of East Asia in the World, edited by Stephan Haggard and David C. Kang (2020)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/east-asia-in-the-world/qing-unification-16181683/5E6EAF9BE95F583FFA77C925B3AD5E4C",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "The 25 million figure in the doc comes from non-citable lists; left out until a Tier 2 source gives one.",
-      "Pre-modern: shows only when the timeline is moved back.",
-      "New party 'Qing dynasty'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -44852,11 +44901,11 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "qing-conquest-of-ming"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44865,6 +44914,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Ming History’s biography of Zhang Xianzhong, read in Chinese, two scholarly reviews of Kenneth Swope’s history and the publisher’s summary of it; nothing now rests on the encyclopedia article. Added the founding of the Great Western Kingdom in October 1644, the killing of the examination candidates, and Zhang’s death in 1647 (the entry had ended in 1646). The popular figure of up to 1 million dead is removed, because no opened source gives it."
       }
     ],
     "id": "sichuan-massacres",
@@ -44878,8 +44931,8 @@
     },
     "date": {
       "start": "1644",
-      "end": "1646",
-      "display": "1644 to 1646"
+      "end": "1647",
+      "display": "1644 to 1647"
     },
     "responsible": [
       {
@@ -44896,39 +44949,52 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "mass killings of officials, scholars, soldiers and ordinary people"
+          "quote": "killed them all"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "note the bias of these sources"
+          "by": "The reviewer Ting-Chih Wu, on Kenneth Swope’s history",
+          "quote": "outrageously exaggerated"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Sichuan lost most of its recorded population in these decades. Killings by Zhang's regime, Ming and Qing armies, famine, plague and tigers all appear in the sources; the share from Zhang's massacres is unknown. Popular lists give up to 1 million."
+      "notes": "No death toll is shown. The Ming History’s figure of more than 600 million is impossible. The claim that at least one-sixth of Sichuan’s people died in two years is reported as an allegation, and much of the province’s depopulation came after Zhang’s death."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "The rebel leader Zhang Xianzhong took Sichuan in 1644 and set up the Great Western Kingdom in Chengdu. Ming-era and Qing accounts describe mass killings of officials, scholars, soldiers and ordinary people until Zhang was killed by Qing forces in 1647.",
-      "who_was_affected": "People of Sichuan, especially in and around Chengdu.",
-      "what_the_records_show": "Most surviving accounts were written by his enemies and by Qing historians, who had reasons to blacken him.",
+      "what_happened": "The rebel leader Zhang Xianzhong carved out a base in Sichuan, and in October 1644 he proclaimed himself ruler of the Great Western Kingdom [s3]. The Ming History says that he took Chengdu, made the palace of the Ming prince his own and named the city his Western Capital [s2]. He set up a bureaucracy and a revenue system [s3]. Kenneth Swope’s history, as Xing Hang summarizes it, describes mass executions, rape, torture and the maiming of victims under his rule [s3]. By the account of the Ming History, in 1646 Zhang burned the palaces and houses of Chengdu and led his army north [s2]. The Manchu prince Haoge hunted him down and killed him in 1647 [s3].",
+      "who_was_affected": "The Ming History says that Zhang gathered examination candidates at a temple in Chengdu and killed them all [s2]. It says that the gentry of Sichuan whom he forced to take office were later killed as well [s2]. Famine and epidemics ravaged the province in the same years [s3]. Survivors hid for decades in forests and mountains [s3].",
+      "what_the_records_show": "The Ming History, compiled under the Qing dynasty, claims that Zhang’s men killed more than 600 million men and women [s2]. Ting-Chih Wu reports that Swope, like Chinese scholars, calls that figure outrageously exaggerated, and yet holds Zhang directly responsible for most of the indiscriminate killing and looting in Sichuan from 1644 to 1647 [s4]. Swope’s publisher writes that the terror allegedly killed at least one-sixth of the population of the province in two years [s5]. It adds that much of the destruction took place well after Zhang’s death and can be attributed to warlords, bandits, the Ming and Qing armies and natural disasters [s5]. Writers who lived through those years tended to blame Zhang alone, and the death and suffering went on for decades after him [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "How much is reliable?",
+          "question": "How many did Zhang’s regime kill?",
           "positions": [
             {
-              "view": "Qing-era histories attribute enormous killings to Zhang.",
-              "source_id": "s1"
+              "view": "The Ming History claims more than 600 million, a figure historians reject as impossible.",
+              "source_id": "s2"
             },
             {
-              "view": "Historians note the bias of these sources and the other causes of depopulation.",
-              "source_id": "s1"
+              "view": "Swope’s publisher reports the allegation that at least one-sixth of the province’s people died in two years.",
+              "source_id": "s5"
+            }
+          ]
+        },
+        {
+          "question": "How much of Sichuan’s depopulation was his doing?",
+          "positions": [
+            {
+              "view": "Swope holds Zhang directly responsible for most of the indiscriminate killing in Sichuan from 1644 to 1647.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Much of the destruction came after his death, from warlords, bandits, the Ming and Qing armies and natural disasters.",
+              "source_id": "s5"
             }
           ]
         }
@@ -44942,22 +45008,57 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Zhang-Xianzhong",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "History of the Ming (Mingshi), chapter 309: biography of Zhang Xianzhong (compiled under the Qing; in Chinese)",
+        "publisher": "Shidian Guji, the classical texts platform of Peking University and ByteDance",
+        "url": "https://www.shidianguji.com/zh/book/LS0024/chapter/LS0024_2228",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Review of Kenneth M. Swope, On the Trail of the Yellow Tiger, by Xing Hang, Michigan War Studies Review (May 15, 2019)",
+        "publisher": "Michigan War Studies Review",
+        "url": "https://www.miwsr.com/2019-041.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Review of Kenneth M. Swope, On the Trail of the Yellow Tiger, by Ting-Chih Wu, H-War (May 2021)",
+        "publisher": "H-Net Reviews",
+        "url": "https://www.h-net.org/reviews/showrev.php?id=55217",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "On the Trail of the Yellow Tiger: War, Trauma, and Social Dislocation in Southwest China during the Ming-Qing Transition, Kenneth M. Swope (2018)",
+        "publisher": "University of Nebraska Press",
+        "url": "https://www.nebraskapress.unl.edu/nebraska/9780803249950/on-the-trail-of-the-yellow-tiger/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened and its summary read; the book itself was not read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 history for any number.",
-      "Rebel regime: check against evidence standard 1.2.",
-      "Pre-modern."
-    ],
+    "review_notes": [],
     "parent": "qing-conquest-of-ming",
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -54901,9 +55002,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -54912,6 +55013,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened Andrew Stone’s article and added William of Tyre’s account as a Tier 1 source and a 2022 study by Dionysios Stathakopoulos. Dated the massacre to April 1182. Added who the victims were, the flight by ship, the killing of the papal envoy and William’s figure of more than 4,000 sold into slavery. Removed the unsourced remark about a figure of 60,000."
       }
     ],
     "id": "massacre-of-the-latins",
@@ -54924,14 +55029,14 @@
       "precision": "city"
     },
     "date": {
-      "start": "1182",
-      "end": "1182",
-      "display": "1182"
+      "start": "1182-04",
+      "end": "1182-04",
+      "display": "April 1182"
     },
     "responsible": [
       {
         "party": "Constantinople crowds",
-        "unit": "During Andronikos I Komnenos's seizure of power"
+        "unit": "City crowds and the troops of Andronikos Komnenos, during his seizure of power"
       }
     ],
     "type": {
@@ -54943,28 +55048,59 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "mobs in the city massacred the Latins"
+          "quote": "the Constantinopolitan mob massacred the Latins present in the capital"
+        },
+        {
+          "kind": "slavery",
+          "quote": "sold into slavery among the Turks"
+        }
+      ],
+      "interpretation": [
+        {
+          "by": "The historian Dionysios Stathakopoulos",
+          "quote": "a deadly ethnic riot"
         }
       ]
     },
     "scale": {
       "killed": null,
-      "affected": null,
-      "notes": "No reliable count. The figure of 60,000 often quoted is the estimated size of the Latin community, not the death toll."
+      "affected": {
+        "low": 4000,
+        "high": null,
+        "note": "More than 4,000 Latins sold into slavery, a figure William of Tyre gives as hearsay"
+      },
+      "notes": "No count of the dead survives in the sources read for this entry."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1182, as Andronikos Komnenos marched on Constantinople and the regent he opposed was overthrown, mobs in the city massacred the Latins (Western Catholic merchants and residents, mostly Italian), who had been favored by the old regime. [s1]",
-      "who_was_affected": "Genoese, Pisan and other Latin residents of Constantinople.",
-      "what_the_records_show": "Byzantine and Latin chronicles, including Eustathius of Thessalonica and William of Tyre. [s1]",
+      "what_happened": "After the emperor Manuel I died in September 1180, a regency headed by his widow Maria of Antioch governed for his young son Alexios II [s3]. The regency relied heavily on the Latins of Constantinople and favored them [s3]. Andronikos Komnenos marched on the capital in 1182 [s1]. The protosebastos Alexios, who governed with Maria, was blinded, and the Constantinopolitan mob massacred the Latins present in the capital [s1]. Stathakopoulos dates the attack to April 1182 and writes that Andronikos instigated it [s3]. The chronicler William of Tyre says that the troops of Andronikos entered the city and, aided by the citizens, rushed to the quarter where the Latins lived and put to the sword those who had not fled [s2]. Many Latins had already escaped on forty-four galleys and on other ships in the harbor [s2]. Those who fled by ship then plundered places and monasteries on the Sea of Marmara and killed some of the people they met [s3].",
+      "who_was_affected": "The victims were Western Christians living in Constantinople, mostly Pisan and Genoese merchants [s3]. The Venetians had been expelled by Manuel I in 1171 [s3]. William writes that women and children, the aged and the sick died when the quarter was burned [s2]. He names one victim, John, a subdeacon of the Roman church whom the pope had sent to the city, and says that he was beheaded [s2]. He adds that the sick in the hospital of Saint John were put to the sword [s2]. It is said, he writes, that more than four thousand Latins who had sought shelter were sold into slavery among the Turks and other peoples [s2].",
+      "what_the_records_show": "The main accounts are by William of Tyre and by Eustathios of Thessaloniki [s3]. William wrote soon afterwards from what survivors who fled to Syria told him [s3]. He died before Eustathios wrote, so the two accounts are independent and support each other [s3]. The enslavement is recorded only by William [s3]. Stathakopoulos writes that a large number of people were killed and gives no count [s3]. He classes the event as what scholars call “a deadly ethnic riot” [s3].",
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "No count survives; 60,000 is the community's estimated size.",
+              "view": "William of Tyre gives no count of the dead; his one figure, more than four thousand sold into slavery, he reports as hearsay.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Stathakopoulos writes only that a large number of people were killed.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Was it a spontaneous riot?",
+          "positions": [
+            {
+              "view": "Stone describes a massacre by the mob of Constantinople as Andronikos took power.",
               "source_id": "s1"
+            },
+            {
+              "view": "Stathakopoulos writes that Andronikos instigated the attack to punish supporters of the regency and secure the city, and that a mercenary force took part beside the crowd.",
+              "source_id": "s3"
             }
           ]
         }
@@ -54979,27 +55115,43 @@
         "publisher": "De Imperatoribus Romanis (online encyclopedia of Roman emperors)",
         "url": "https://roman-emperors.sites.luc.edu/andycomn.htm",
         "archived_url": "https://web.archive.org/web/20260906121636/http://roman-emperors.sites.luc.edu/andycomn.htm",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "A History of Deeds Done Beyond the Sea, William of Tyre, book 22, chapters 12 and 13 (written in the 1180s; translated by Emily Atwater Babcock and A. C. Krey, 1943)",
+        "publisher": "Columbia University Press; full text at the Internet Archive",
+        "url": "https://archive.org/stream/williamoftyrehistory/William_of_Tyre_History_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (book 22, chapters 12 and 13); claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Irrevocable Blood: Violence and Collective Identity Formation in the Late Twelfth Century, Dionysios Stathakopoulos (2022)",
+        "publisher": "Edinburgh University Press; open-access copy at De Gruyter Brill",
+        "url": "https://www.degruyterbrill.com/document/doi/10.1515/9781474493642-015/pdf?licenseType=open-access",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the outline of events and the comparison of the two main accounts read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Joshua's 60,000 killed figure is the community size, corrected. Needs William of Tyre / Eustathius (Tier 1)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "conquest-of-mexico"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -55012,6 +55164,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the National Geographic article and added two official Mexican reports on the excavation of the skull rack and Science’s 2018 account of it. Added the 655 skulls identified by 2023 and their make-up, the 130,000 skulls that conquistadors claimed, and the archaeologists’ estimate of several thousand displayed at a time. The Flower Wars are not named, because no opened source covers them."
       }
     ],
     "id": "aztec-templo-mayor-sacrifices",
@@ -55043,34 +55199,51 @@
       "misconduct": [
         {
           "kind": "prisoners",
-          "quote": "sacrificed captives, many taken in wars"
+          "quote": "captives brought back from wars"
         }
       ],
       "interpretation": [
         {
-          "by": "Scholars",
-          "quote": "the Spanish grossly overstated it"
+          "by": "Robert Draper, National Geographic",
+          "quote": "would have depopulated much of central Mexico"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Spanish-era accounts claimed 80,400 people were put to death at a single temple dedication. Scholars think the Spanish grossly overstated this; that many would have depopulated much of central Mexico. Chemical tests at the site confirm that human sacrifice took place."
+      "notes": "No count is established. The Spanish figure of 80,400 dead at the 1487 dedication is treated as a gross overstatement (National Geographic). Archaeologists have identified 655 skulls at the tower of skulls and estimate that several thousand were displayed at a time (INAH; Science)."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Aztec Empire sacrificed captives, many taken in wars with neighboring states, at temples in Tenochtitlan. The rededication of the Templo Mayor in 1487 became the most famous example, with victims 'slaughtered in vast numbers.' [s1]",
-      "who_was_affected": "War captives and others offered as sacrifices.",
-      "what_the_records_show": "The Spanish claimed '80,400 humans were put to death at a single temple dedication.' Chemical tests of surfaces at the site show blood traces, supporting that sacrifice took place. [s1]",
+      "what_happened": "The Mexica rulers of Tenochtitlan had people sacrificed at the Templo Mayor, a pyramid with two temples on top [s4]. A priest cut out the heart, and the skull was later displayed on the tzompantli, an enormous rack of skulls in front of the temple [s4]. Human sacrifice had been practiced in the city since its founding in 1325 [s4]. Ahuitzotl took the throne in 1486 [s1]. In 1487 he invaded the Huaxtec region and seized an immense number of captives [s1]. At the dedication of the Templo Mayor the captives were slaughtered in vast numbers by priests while the leaders of his adversaries watched [s1].",
+      "who_was_affected": "Spanish chronicles describe the victims as captives brought back from wars, and subject peoples were sometimes required to send people as tribute [s4]. Of the 655 skulls identified at the tower of skulls by February 2023, 60 percent were of men, 38 percent of women and 2 percent of infants [s2]. In 2020 the archaeologists reported skulls of men, of women and of at least three children in a newly found section [s3].",
+      "what_the_records_show": "The Spaniards claimed that 80,400 people were put to death at a single temple dedication [s1]. Robert Draper writes that the Spaniards grossly overstated the killing, and that such a toll “would have depopulated much of central Mexico” [s1]. The archaeologist López Luján told him that chemical tests have found traces of blood across the site, alongside sacrificial stones, knives and the bodies of 127 victims [s1]. Some conquistadors estimated that the rack alone held 130,000 skulls [s4]. Beginning in 2015, archaeologists of Mexico’s National Institute of Anthropology and History found the remains of the rack and of a tower of skulls beside it [s4]. They estimate that several thousand skulls were displayed at a time [s4]. The phases of the rack that they found were probably built between 1486 and 1502 [s4]. A section found in 2020 added 119 skulls to the 484 already identified [s3].",
       "what_is_disputed": [
         {
           "question": "How many were sacrificed in 1487?",
           "positions": [
             {
-              "view": "Spanish accounts give 80,400; scholars say the Spanish grossly overstated it and the true number is unknown.",
+              "view": "Spanish accounts give 80,400.",
               "source_id": "s1"
+            },
+            {
+              "view": "Draper writes that the Spaniards grossly overstated the number; no count is established.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was sacrifice practiced on a large scale?",
+          "positions": [
+            {
+              "view": "Draper reports that some groups today dismiss sacrifice as a European fiction, which López Luján rejects on the physical evidence.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Archaeologists who excavated the skull rack estimate that several thousand skulls were displayed at a time.",
+              "source_id": "s4"
             }
           ]
         }
@@ -55081,25 +55254,50 @@
       {
         "id": "s1",
         "tier": 2,
-        "title": "The Greatest Aztec (National Geographic magazine, 2010)",
+        "title": "Unburying the Aztec, Robert Draper (National Geographic magazine, November 2010)",
         "publisher": "National Geographic",
         "url": "https://www.nationalgeographic.com/magazine/article/greatest-aztec",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Cráneos de mujeres en el Huei Tzompantli de Tenochtitlan estarían asociados al mito de origen de Huitzilopochtli, Boletín 98 (February 25, 2023; in Spanish)",
+        "publisher": "Instituto Nacional de Antropología e Historia, Mexico",
+        "url": "https://www.inah.gob.mx/boletines/craneos-de-mujeres-en-el-huei-tzompantli-de-tenochtitlan-estarian-asociados-al-mito-de-origen-de-huitzilopochtli",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Spanish; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Arqueólogos localizan el costado este y la fachada externa de la torre de cráneos del Huei Tzompantli de Tenochtitlan (December 11, 2020; in Spanish)",
+        "publisher": "Secretaría de Cultura, Government of Mexico",
+        "url": "https://www.gob.mx/cultura/prensa/arqueologos-localizan-el-costado-este-y-la-fachada-externa-de-la-torre-de-craneos-del-huei-tzompantli-de-tenochtitlan?idiom=es-MX",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Spanish; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Feeding the gods: Hundreds of skulls reveal massive scale of human sacrifice in Aztec capital, Lizzie Wade (June 21, 2018)",
+        "publisher": "Science, American Association for the Advancement of Science",
+        "url": "https://www.science.org/content/article/feeding-gods-hundreds-skulls-reveal-massive-scale-human-sacrifice-aztec-capital",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "The Flower Wars (ritual wars against Tlaxcala and others) are named but not yet sourced.",
-      "Needs the chronicles of Durán and Tezozómoc (Tier 1) and recent Templo Mayor archaeology (tzompantli finds)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -55695,11 +55893,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -55712,6 +55910,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Enslavement and forced labor to War or military campaign, Massacre, Enslavement and forced labor."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two 2026 journal articles, a Korean study of the death toll and UNESCO’s record of Admiral Yi Sun-sin’s war diary; nothing now rests on the encyclopedia article. Korean dead changed from at least 125,000 to over 200,000, with a Korean estimate of at least 450,000 beside it. Captives taken to Japan changed from 60,000 to 70,000 to a range of 20,000 to 100,000. Added the nose receipts and the Ear Mound. Removed the exact days, which no opened source gives."
       }
     ],
     "id": "imjin-war",
@@ -55746,40 +55948,53 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "cut off the noses and ears of their victims"
+          "quote": "severed tens of thousands of body parts from combatants and non-combatants"
         },
         {
           "kind": "slavery",
-          "quote": "taken to Japan as prisoners"
+          "quote": "forcibly taken to Japan"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 125000,
+        "low": 200000,
         "high": null,
-        "note": "At least 125,000 Koreans died (World History Encyclopedia); popular totals of over 1 million are not yet sourced"
+        "note": "Over 200,000 Koreans (Rebekah Clements, Past & Present, 2026). A Korean study estimates at least 450,000 and calls its own method provisional (Ch’oe Ho-gyun, 2000)"
       },
       "affected": {
-        "low": 60000,
-        "high": 70000,
-        "note": "Koreans taken to Japan as prisoners"
+        "low": 20000,
+        "high": 100000,
+        "note": "Koreans forcibly taken to Japan. Low: Japanese scholars’ estimates of 20,000 to 30,000. High: Korean scholars’ estimates of about 100,000 (Yang Liu, 2026)"
       },
-      "notes": "Samurai cut off noses and ears of victims and sent them to Japan as proof of kills; they are buried in the Mimizuka mound in Kyoto."
+      "notes": "Surviving Japanese receipts count almost 30,000 noses cut from the dead and sent to Japan. Heads, ears and noses were buried in the Mimizuka mound in Kyoto."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Toyotomi Hideyoshi invaded Korea in 1592, taking Seoul on June 12, and invaded again in 1597. The campaigns ended after Hideyoshi died on September 18, 1598. Samurai often cut off the noses and ears of their victims and sent them to Japan as proof of their kills. [s1]",
-      "who_was_affected": "Korean civilians and soldiers, and the 60,000 to 70,000 Koreans taken to Japan as prisoners, including potters forced to work there. [s1]",
-      "what_the_records_show": "The wars caused the deaths of at least 125,000 Koreans. [s1]",
+      "what_happened": "Toyotomi Hideyoshi, the military ruler of Japan, invaded Korea in 1592, and the war between Japan, Korea and China lasted until his death from illness in 1598 [s2]. It drew in 120,000 Ming Chinese combatants and up to 100,000 Korean ones, among them civilian guerrillas [s2]. His troops severed tens of thousands of body parts from combatants and non-combatants and sent heads, ears and noses to Japan [s2]. The practice reached its peak in the second campaign, when noses were tallied, preserved in salt and sent back in bulk [s2]. The Korean historian Ch’oe Ho-gyun writes that in 1597 Hideyoshi told his soldiers to cut off noses instead of heads and to send them salted [s5]. Hideyoshi had the Mimizuka, the Ear Mound, built in Kyoto in 1597, and heads, ears and noses were buried there on his command [s2].",
+      "who_was_affected": "Korean soldiers and civilians were killed, mutilated or carried off [s2]. Between 20,000 and 100,000 Koreans were forcibly taken to Japan [s3]. Japanese scholars generally suggest 20,000 to 30,000, and Korean estimates often exceed 100,000 [s3]. Many more were captured during the war and left behind in Korea when the Japanese withdrew [s3]. Clements writes that captives were also sold to other parts of East and Southeast Asia [s2].",
+      "what_the_records_show": "Surviving Japanese receipts count almost 30,000 noses [s2]. One receipt refers to noses taken from the common people [s2]. Clements writes that the war claimed the lives of over 200,000 Koreans [s2]. Ch’oe, working from the nose receipts, the strength of the armies and population records, estimates at least 450,000 Korean dead [s5]. He cautions that his method is a first attempt, which treats uneven records as if they were uniform [s5]. The war diary of the Korean admiral Yi Sun-sin, kept from January 1592 to November 1598, is on the International Memory of the World Register [s4].",
       "what_is_disputed": [
         {
-          "question": "How many died?",
+          "question": "How many Koreans died?",
           "positions": [
             {
-              "view": "At least 125,000 per the source here; popular totals of over 1 million combine battle, famine and disease and are not yet sourced.",
-              "source_id": "s1"
+              "view": "Clements gives over 200,000.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Ch’oe Ho-gyun estimates at least 450,000, and calls his own method provisional.",
+              "source_id": "s5"
+            }
+          ]
+        },
+        {
+          "question": "How many Koreans were taken to Japan?",
+          "positions": [
+            {
+              "view": "Estimates run from 20,000 to 100,000; Japanese scholars tend toward 20,000 to 30,000 and Korean scholars toward 100,000 or more.",
+              "source_id": "s3"
             }
           ]
         }
@@ -55794,20 +56009,56 @@
         "publisher": "World History Encyclopedia",
         "url": "https://www.worldhistory.org/article/1398/the-japanese-invasion-of-korea-1592-8-ce/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Hegemony, Hunting and Human Trophies in the East Asian War of 1592–1598, Rebekah Clements, Past & Present, vol. 270 (February 2026)",
+        "publisher": "Oxford University Press",
+        "url": "https://academic.oup.com/past/article/270/1/66/7935489",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the section on the taking and display of body parts read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "From Natives to Captives: Transportation Routes and Destinies in the Imjin War, Yang Liu, Transactions of the Royal Historical Society (2026)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/from-natives-to-captives-transportation-routes-and-destinies-in-the-imjin-war/8F1CA82B1B62C99DB00F13EC830C3372",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the large-scale transport of captives and its notes read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Nanjung Ilgi: War Diary of Admiral Yi Sun-sin, nomination to the International Memory of the World Register (Republic of Korea, 2012)",
+        "publisher": "UNESCO",
+        "url": "https://media.unesco.org/sites/default/files/webform/mow001/republic_of_korea_nanjung_ilgi.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the description of the diary read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "A quantitative study of the loss of life in the Japanese invasions of 1592 and 1597, Ch’oe Ho-gyun, Kuksagwan nonch’ong, no. 89 (2000; in Korean)",
+        "publisher": "National Institute of Korean History",
+        "url": "https://db.history.go.kr/download.do?fileName=kn_089_0020.pdf&levelId=kn_089_0020",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Korean (the sections on the nose-taking orders and on captives, and the conclusions); claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Needs Korean sources (e.g. Yu Seong-ryong's Jingbirok) and a Tier 2 history (Hawley, The Imjin War)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -56460,11 +56711,11 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "herero-nama-genocide"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -56473,6 +56724,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened Mohamed Adhikari’s book and added his 2010 journal article and Colonel Collins’s report of 1809 as a Tier 1 source. Added the General Commando of 1774, the Council of Policy’s decision of June 1777, the forced labor of captured women and children, the official counts, and the massacres in Bushmanland in the 1850s and 1860s."
       }
     ],
     "id": "cape-san-genocide",
@@ -56507,11 +56762,11 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "the express purpose of destroying San bands"
+          "quote": "sanctioned the eradication of San wherever they were encountered"
         },
         {
           "kind": "land",
-          "quote": "they dispossessed its San inhabitants"
+          "quote": "dispossessed the San"
         }
       ],
       "interpretation": [
@@ -56524,15 +56779,29 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "No reliable count. Historian Mohamed Adhikari argues settler violence brought about the virtual extinction of the Cape San."
+      "notes": "No total is shown. Official records count at least 2,504 San killed by commandos in the last decade of Dutch rule alone, and are very incomplete. Mohamed Adhikari estimates conservatively that 300 to 400 were killed each year from about 1770 to 1798."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As Dutch-speaking pastoralists pushed into the interior of the Cape, they dispossessed its San inhabitants. In response to San resistance, colonists formed commandos, armed and mounted militia units created with the express purpose of destroying San bands. [s1]",
-      "who_was_affected": "The San (once called 'Bushmen') hunter-gatherer peoples of the Cape.",
-      "what_the_records_show": "Pervasive settler violence ensured the virtual extinction of the Cape San peoples. [s1]",
-      "what_is_disputed": [],
+      "what_happened": "During the eighteenth and nineteenth centuries San society in the Cape Colony was almost completely annihilated through land confiscation, massacre, forced labor and cultural suppression [s2]. Dutch-speaking pastoralists who moved into the Cape interior dispossessed the San [s1]. Commandos, armed expeditions of settlers backed by the colonial state, attacked San camps without provocation and killed people for no other reason than that they were San [s2]. The largest, the General Commando of 1774, reported 503 San killed and 239 taken prisoner, at the cost of one settler death [s2]. On June 5, 1777 the Council of Policy of the Dutch colonial government sanctioned the eradication of San wherever they were encountered [s2]. From 1798 the British administration made a concerted effort to end the violence on the frontier [s2]. In Bushmanland, on the northern frontier, farmers massacred San bands in the 1850s and 1860s, which brought independent San society there to an end [s1].",
+      "who_was_affected": "The victims were the San, foraging peoples whom the colonists called Bushmen [s2]. Captured women were taken as servants, and children were prized as herders and menial laborers [s2]. Many San also died after losing access to food and water [s2]. The magistrate Louis Anthing estimated in the early 1860s that no more than 500 San were left in the whole of Bushmanland [s1].",
+      "what_the_records_show": "Colonel Richard Collins toured the interior for the governor in 1808 and 1809 [s2]. He reported that one former commando leader told him that within six years his parties had “either killed or taken 3,200 of these unfortunate creatures” [s3]. Collins also wrote, as Adhikari quotes him, that the total extinction of the San was at one time “confidently hoped for” [s2]. Records of the Graaff-Reinet magistracy show that commandos killed at least 2,504 San and took 669 prisoner in the last decade of Dutch rule, figures that one historian calls very incomplete [s2]. Adhikari estimates conservatively that 300 to 400 San were killed each year from about 1770 to 1798 [s2]. In 1863 Anthing reported to the Cape government that farmers “were in the habit of going out to hunt and shoot any Bushmen they might find” [s1]. Nothing came of his proposals to protect the survivors [s1]. Adhikari titled his book “The Anatomy of a South African Genocide” [s1].",
+      "what_is_disputed": [
+        {
+          "question": "Did the colonial government intend extermination?",
+          "positions": [
+            {
+              "view": "Adhikari calls the Council of Policy’s decision of June 1777 a genocidal moment, which sanctioned what commandos were already doing.",
+              "source_id": "s2"
+            },
+            {
+              "view": "He also records that officials in Cape Town often urged restraint, and that a resolution of 1792 said San lives should be spared as much as possible.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ],
       "what_those_responsible_said": []
     },
     "sources": [
@@ -56543,20 +56812,36 @@
         "publisher": "UCT Press (open access)",
         "url": "https://openuctpress.uct.ac.za/uctpress/catalog/book/30",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the publisher’s summary and the chapters on the commandos under Dutch rule and on Bushmanland in the 1800s read 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "A total extinction confidently hoped for: the destruction of Cape San society under Dutch colonial rule, 1700–1795, Mohamed Adhikari, Journal of Genocide Research, vol. 12 (2010)",
+        "publisher": "Taylor & Francis; copy at South African History Online",
+        "url": "https://sahistory.org.za/sites/default/files/archive-files/genocide_mohammed_adhikari.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the sections on captives, the commandos and the Council of Policy read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of Colonel Richard Collins on the north-eastern frontier (1809), as printed in Humane Policy, Saxe Bannister (1830), page 172",
+        "publisher": "T. & G. Underwood, London; scan at Google Books",
+        "url": "https://books.google.com/books?id=MXFDAAAAIAAJ",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage is shown on the Google Books page and was read there 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Dates are approximate (the commando era peaked in the 1770s to 1790s; violence continued into the 1800s). Add forced labor of captured women and children from Adhikari's text."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -56837,12 +57122,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "colonization-of-the-americas",
       "conquest-of-mexico"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -56851,6 +57136,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the report of Pizarro’s secretary Francisco de Xerez as a Tier 1 source and John Hemming’s history; nothing now rests on the encyclopedia article. The dead at Cajamarca changed from about 7,000 to the eyewitnesses’ range of 2,000 to 8,000. Replaced the shares of people killed by smallpox with the estimates Hemming cites for the fall in population. The forced labor at Potosí is not covered, because no opened source was read for it."
       }
     ],
     "id": "spanish-conquest-of-the-inca",
@@ -56885,32 +57174,45 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "killing about 7,000 Inca with no Spanish losses"
+          "quote": "two thousand killed in the square and on the plain"
         },
         {
           "kind": "land",
-          "quote": "Cuzco fell on November 15, 1533"
+          "quote": "entered Cuzco on November 15, 1533"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "About 7,000 Inca were killed in the ambush at Cajamarca with no Spanish losses. Smallpox killed 65 to 90% of people in some places, and by 1570 about half of the Andean population had died."
+      "notes": "At Cajamarca eyewitnesses counted from 2,000 dead (Xerez) to 8,000 (others, as Hemming reports). No total for the conquest is shown. Modern estimates cited by Hemming put the fall in population over the next fifty years at two to one or four to one, with disease the most obvious cause."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Pizarro's small force arrived as the Inca Empire was weakened by a six-year civil war between Waskar and Atahualpa. On November 16, 1532 the Spaniards ambushed Atahualpa's men in the main square of Cajamarca, killing about 7,000 Inca with no Spanish losses. Atahualpa's ransom filled a room with gold and twice with silver, yet he was executed on July 26, 1533. Cuzco fell on November 15, 1533. Manco Inca rebelled and set up an enclave at Vilcabamba, which fell in 1572, when Viceroy Toledo had the last Inca ruler, Thupa Amaru, executed. [s1]",
-      "who_was_affected": "The peoples of the Inca Empire across the Andes.",
-      "what_the_records_show": "Smallpox killed 65 to 90% of the population in some places, and by 1570 about 50% of the pre-Columbian Andean population had died. [s1]",
+      "what_happened": "The expedition of Francisco Pizarro reached the Inca town of Cajamarca on Friday, November 15, 1532 [s2]. When the Inca ruler Atahualpa came into the town square with his attendants, the Spaniards attacked with guns, horses and swords and seized him [s2]. Francisco de Xerez, the secretary of Pizarro, wrote that during the whole time no Indian raised his arms against a Spaniard [s2]. Atahualpa offered a ransom of a room filled with gold and a hut filled twice over with silver [s3]. The Spaniards put him to death by garrotte in the square of Cajamarca on July 26, 1533 [s3]. The expedition entered Cuzco on November 15, 1533 [s3]. After the Spaniards occupied the Inca refuge of Vilcabamba in 1572, the viceroy Toledo had Tupac Amaru, the last Inca ruler, beheaded [s3].",
+      "who_was_affected": "Xerez wrote that the chiefs who carried the litter of Atahualpa were all killed, and that more than three thousand people were taken alive [s2]. Spanish officials and travelers recorded a steep fall in the native population in the decades that followed [s3]. One writer of the 1540s reported that two coastal provinces said to have held 40,000 people each had no more than 4,000 between them [s3].",
+      "what_the_records_show": "Xerez counted two thousand killed in the square and on the plain, besides the wounded [s2]. Other eyewitnesses gave 6,000 to 8,000, and Hemming notes that their numbers grew with time [s3]. Hemming allows that the estimates may be exaggerated and that many died from trampling or suffocation [s3]. For the fifty years after the conquest, John Rowe estimated that the population fell by four to one and George Kubler by two to one [s3]. The best estimates of the time put the population of Peru in the late sixteenth century at some 1,800,000 [s3]. Hemming calls disease the most obvious cause and notes that the sources are silent about any epidemic in the first decade after the conquest [s3]. He writes that smallpox may well have crossed the country just before Pizarro arrived [s3].",
       "what_is_disputed": [
         {
-          "question": "How many died?",
+          "question": "How many were killed at Cajamarca?",
           "positions": [
             {
-              "view": "About 7,000 at Cajamarca per Spanish accounts; most later deaths came from disease, war and forced labor, and totals are uncertain.",
-              "source_id": "s1"
+              "view": "Xerez, who was there, wrote of two thousand killed, besides the wounded.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Three other eyewitnesses gave 6,000 to 8,000; Hemming notes that the numbers grew as time passed.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How far did the population fall?",
+          "positions": [
+            {
+              "view": "Rowe estimated a fall of four to one in fifty years and Kubler of two to one.",
+              "source_id": "s3"
             }
           ]
         }
@@ -56925,20 +57227,36 @@
         "publisher": "World History Encyclopedia",
         "url": "https://www.worldhistory.org/article/915/pizarro--the-fall-of-the-inca-empire/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Report of Francisco de Xeres, Secretary to Francisco Pizarro (1534), in Reports on the Discovery of Peru, translated and edited by Clements R. Markham (1872)",
+        "publisher": "Hakluyt Society; full text at the Internet Archive",
+        "url": "https://archive.org/stream/reportsondiscove04mark/reportsondiscove04mark_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the arrival at Cajamarca and the capture of Atahualpa); claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Conquest of the Incas, John Hemming (1970)",
+        "publisher": "Macmillan; later editions from HarperCollins",
+        "url": "https://www.harpercollins.com/products/the-conquest-of-the-incas-john-hemming",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the chapters on Cajamarca, the ransom and execution of Atahualpa, the entry into Cuzco, the fall in population and the death of Tupac Amaru, with the chronology read in a full copy elsewhere 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Needs primary accounts (e.g. Xerez, Guaman Poma) and a Tier 2 history (Hemming, The Conquest of the Incas); add the mita forced labor at Potosí with its own source."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
