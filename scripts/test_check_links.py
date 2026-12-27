@@ -1,0 +1,40 @@
+"""Tests for scripts/check_links.py, against a small site of its own. No network needed.  python3 scripts/test_check_links.py"""
+import datetime, http.server, threading
+import check_links as c
+
+class Site(http.server.BaseHTTPRequestHandler):
+    def answer(self):
+        path = self.path
+        code = {"/good": 200, "/": 200, "/with%20space": 200, "/gone": 404, "/refused": 403, "/broken": 500, "/moved": 302, "/head-lies": 404 if self.command == "HEAD" else 200}.get(path, 404)
+        self.send_response(code)
+        if code == 302: self.send_header("Location", "/")
+        self.send_header("Content-Length", "0"); self.end_headers()
+    do_GET = do_HEAD = answer
+    def log_message(self, *a): pass
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+want = {"/good": 200, "/with space": 200, "/head-lies": 200, "/gone": 404, "/refused": 403, "/broken": 500, "/moved": "leads to the front page"}
+res = c.check([base + p for p in want])
+assert {u[len(base):]: r for u, r in res.items()} == want, res
+closed = "http://127.0.0.1:9/x"
+res[closed] = c.status(closed); assert res[closed].startswith("URLError"), res[closed]
+rows = [("entry", "s1", u, "") for u in res]
+text = "\n".join(c.report(rows, res, datetime.date(2026, 1, 1)))
+assert "Checked 8 links on 2026-01-01. 3 opened, 2 are gone, 2 did not open, and 1 are on sites that turn programs away." in text, text
+gone, unsure = text.index("### Gone"), text.index("### Did not open")
+assert gone < text.index("/gone") < unsure and gone < text.index("/moved") < unsure < text.index("/broken")
+
+# Every file is read, pictures and licenses are not taken for sources, and nothing that is not an address comes out.
+rows = list(c.entries()); seen = {r[0] for r in rows}
+for f in c.MORE: assert f.removesuffix(".json") in seen, f
+assert all(u.startswith("http") for _, _, u, _ in rows) and not any("creativecommons.org/licenses" in u for _, _, u, _ in rows)
+
+# A computer without a network must not write a report that calls every link dead.
+path = c.ROOT / "docs" / "link-report.md"; before = path.read_bytes()
+c.check, c.sys.argv = lambda urls: {u: "URLError: no network" for u in urls}, ["check_links.py"]
+try: c.main(); raise AssertionError("wrote a report without a network")
+except SystemExit as e: assert "network" in str(e)
+assert path.read_bytes() == before
+print("Passed")

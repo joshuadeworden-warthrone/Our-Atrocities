@@ -1,7 +1,13 @@
 """The source check: dead links and facts that may be out of date. Writes docs/link-report.md.
 
 Runs in GitHub Actions (.github/workflows/check-links.yml), where the network is open.
-A link is reported when it returns 4xx/5xx, fails to connect, or contains spaces.
+Each link is asked for twice if need be, one at a time for each site, and ends in one of four groups:
+  - it opens
+  - it is gone: 404, 410, or it now leads to the site's front page
+  - it did not open, but may still be there: a time-out, a failed connection, an error on the other side
+  - the site turns programs away (403, 429 and the like), so only a person can tell
+If most links fail to connect, the trouble is this computer's network and not the links. Then nothing is written.
+Picture credits are not sources and are left out.
 It also lists the points of the topic webs that a person should read again:
   - a point with a `recheck` date (a verdict, a trial, the end of a court seal) that is near or has passed
   - an accusation whose sources were last opened more than 60 days ago
@@ -9,10 +15,14 @@ It also lists the points of the topic webs that a person should read again:
 Run locally:  python3 scripts/check_links.py          everything
               python3 scripts/check_links.py --facts   only the points to read again, without the network
 """
-import json, pathlib, sys, urllib.request, urllib.error, concurrent.futures as cf, datetime
+import json, pathlib, sys, urllib.request, urllib.error, urllib.parse, collections, concurrent.futures as cf, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["events.json", "expansion.json", "good.json", "people.json"]
+# Pages that keep their sources in a shape of their own.
+MORE = ["belief.json", "borders/notes.json", "classroom.json", "corrections.json", "current-patches.json", "gaza-timeline.json", "glossary.json", "history.json", "people-tags.json", "progress-front.json",
+        "sanctuary.json", "sanctuary-calendar.json", "sanctuary-divination.json", "sanctuary-flame.json", "sanctuary-practices.json", "sanctuary-tarot.json", "serial-killers.json", "sources-front.json"]
+GONE, REFUSED = {404, 410, "leads to the front page"}, {401, 402, 403, 405, 406, 429, 999}
 UA = "Mozilla/5.0 (compatible; OurAtrocitiesLinkCheck/1.0)"
 
 def entries():
@@ -38,6 +48,22 @@ def entries():
     for person in json.loads((ROOT / "data" / "leaders.json").read_text(encoding="utf-8"))["leaders"]:
         for src in person["sources"]:
             if src.get("url"): yield person["id"], src.get("id", ""), src["url"], src.get("archived_url", "")
+    for f in MORE:
+        yield from more(json.loads((ROOT / "data" / f).read_text(encoding="utf-8")), f.removesuffix(".json"))
+
+def more(node, name, where=""):
+    """Every web address in one of the MORE files, with the nearest id or name above it."""
+    if isinstance(node, dict):
+        if "src" in node: return  # a picture and its credit
+        where = next((node[k] for k in ("id", "name", "term", "title") if isinstance(node.get(k), str)), where)
+        for key, value in node.items():
+            if key in ("license_url", "archived_url", "hero", "photo", "image"): continue
+            if isinstance(value, str) and value.startswith("http"): yield name, where or key, value, node.get("archived_url", "")
+            else: yield from more(value, name, key if where == "" else where)
+    elif isinstance(node, list):
+        for value in node:
+            if isinstance(value, str) and value.startswith("http"): yield name, where, value, ""
+            else: yield from more(value, name, where)
 
 def facts(data, today):
     """The points of the topic webs that a person should read again, as (web, point, why)."""
@@ -55,18 +81,48 @@ def facts(data, today):
             if age > limit: row(f"Its sources were last opened {age} days ago" + (", and it is an accusation that may have been decided since." if limit == 60 else "."))
     return out
 
+def ask(url, method, timeout):
+    """What the site answers: a number, or a few words when there was no answer."""
+    # A browser writes a space or an accent in an address as %20 and so on. Python does not.
+    address = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")
+    req = urllib.request.Request(address, method=method, headers={"User-Agent": UA, "Accept": "text/html,application/pdf,*/*;q=0.8", "Accept-Language": "en,*;q=0.5"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r: code, end = r.status, urllib.parse.urlsplit(r.url)
+    except urllib.error.HTTPError as e: return e.code
+    except Exception as e: return " ".join(f"{type(e).__name__}: {getattr(e, 'reason', e)}".split())[:90].replace("|", "/")
+    start = urllib.parse.urlsplit(address)
+    if start.path.strip("/") and not end.path.strip("/") and not end.query: return "leads to the front page"
+    return code
+
+def opens(result): return isinstance(result, int) and result < 400
+
 def status(url):
-    if " " in url: return "has spaces"
-    for method in ("HEAD", "GET"):
-        try:
-            req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=25) as r: return r.status
-        except urllib.error.HTTPError as e:
-            if method == "HEAD" and e.code in (403, 405, 429, 501): continue
-            return e.code
-        except Exception as e:
-            if method == "GET": return type(e).__name__
-    return "unknown"
+    result = ask(url, "HEAD", 25)
+    # Many sites answer HEAD wrongly, so only GET can say that a page is missing.
+    return result if opens(result) else ask(url, "GET", 40)
+
+def check(urls):
+    """Each site is asked one thing at a time; many sites are asked at once. What gave no answer is asked again at the end."""
+    sites = collections.defaultdict(list)
+    for u in urls: sites[urllib.parse.urlsplit(u).netloc].append(u)
+    with cf.ThreadPoolExecutor(32) as ex:
+        res = {u: r for part in ex.map(lambda us: [(u, status(u)) for u in us], sorted(sites.values(), key=len, reverse=True)) for u, r in part}
+        again = [u for u, r in res.items() if not opens(r) and r not in GONE and r not in REFUSED]
+        res.update(zip(again, ex.map(lambda u: ask(u, "GET", 60), again)))
+    return res
+
+def report(rows, res, today):
+    table = lambda some: ["| Entry | Source | Result | Link | Archived copy |", "|---|---|---|---|---|"] + [f"| {e} | {s} | {res[u]} | {u} | {a or 'none'} |" for e, s, u, a in sorted(some)]
+    bad = [r for r in dict.fromkeys(rows) if not opens(res[r[2]])]
+    gone = [r for r in bad if res[r[2]] in GONE]
+    refused = collections.Counter(urllib.parse.urlsplit(u).netloc for u, r in res.items() if r in REFUSED)
+    unsure = [r for r in bad if res[r[2]] not in GONE and res[r[2]] not in REFUSED]
+    count = lambda some: len({r[2] for r in some})
+    out = ["", "## Links", "", f"Checked {len(res)} links on {today}. {sum(map(opens, res.values()))} opened, {count(gone)} are gone, {count(unsure)} did not open, and {sum(refused.values())} are on sites that turn programs away."]
+    out += ["", "### Gone", ""] + (table(gone) if gone else ["None."])
+    out += ["", "### Did not open, but may still be there", ""] + (table(unsure) if unsure else ["None."])
+    out += ["", "### Sites that turn programs away", "", "Only a person with a browser can check these.", ""] + ([f"- {site}: {n}" for site, n in sorted(refused.items(), key=lambda x: (-x[1], x[0]))] or ["None."])
+    return out
 
 def main():
     today = datetime.date.today()
@@ -76,12 +132,11 @@ def main():
     if "--facts" in sys.argv:
         print("\n".join(out)); return
     rows = list(entries())
-    urls = sorted({r[2] for r in rows})
-    with cf.ThreadPoolExecutor(16) as ex: res = dict(zip(urls, ex.map(status, urls)))
-    bad = [r + (res[r[2]],) for r in rows if not (isinstance(res[r[2]], int) and res[r[2]] < 400) and res[r[2]] not in (403, 429)]
-    out += ["", "## Links that did not open", "", f"Checked {len(urls)} links on {today}. {len(bad)} need attention (403 and 429 are skipped: many sites block robots).", "",
-            "| Entry | Source | Result | Link | Archived copy |", "|---|---|---|---|---|"]
-    out += [f"| {e} | {s} | {r} | {u} | {a or 'none'} |" for e, s, u, a, r in sorted(bad, key=lambda b: (b[4] not in (404, 410), b[:4]))]
+    res = check(sorted({r[2] for r in rows}))
+    silent = sum(not isinstance(r, int) and r not in GONE for r in res.values())
+    if silent > len(res) / 2:
+        sys.exit(f"{silent} of {len(res)} links gave no answer at all, so this computer's network is the trouble. docs/link-report.md was left as it was.")
+    out += report(rows, res, today)
     (ROOT / "docs" / "link-report.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))
 
