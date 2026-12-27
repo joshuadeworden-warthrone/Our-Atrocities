@@ -4,6 +4,9 @@ import { Clock } from './clock.js';
 import { Stage } from './stage.js';
 import { store } from './store.js';
 import { viewer } from './viewer.js';
+import { Ambience } from './ambience.js';
+import { lens as makeLens, SORTS } from './lens.js';
+import { ruler } from './ruler.js';
 
 const R = window.OAResearch, $ = id => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)], root = $('mu-screen'), base = root.dataset.base;
 const lang = () => R.lang(), tr = R.tr, esc = R.esc, id = root.dataset.film, set = store.settings();
@@ -15,12 +18,16 @@ for (const at of ['label', 'placeholder', 'content']) all(`[data-es-${at}]`).for
 document.documentElement.lang = lang();
 
 const [film, timing] = await Promise.all([fetch(root.dataset.src).then(r => r.json()), fetch(root.dataset.timing).then(r => r.json())]);
-let line, mode = 'watch', dirty = true, looping = 0, left = null, shownScene = null, shownShot = null, shownCap = null, shownClaim = null, saved = store.get(id), journey = film.journeys.find(j => j.id === saved.journey) || film.journeys[0], began = false;
+let line, resume = false, mode = 'watch', dirty = true, looping = 0, left = null, shownScene = null, shownShot = null, shownCap = null, shownClaim = null, saved = store.get(id), journey = film.journeys.find(j => j.id === saved.journey) || film.journeys[0], began = false;
 const stats = { frames: 0, slow: 0, worst: 0, missing: [], drift: 0, enter: [] };  // read by scripts/test_museum.mjs
 const redraw = () => { dirty = true; if (!looping) looping = requestAnimationFrame(loop); };
-const ctx = { film, base, lang, still, light, stats, redraw, width: () => stage?.width || root.clientWidth || 1000, flat: () => set.flat || light(), missing: k => { stats.missing.push(k); } };
+const ctx = { film, base, lang, still, light, stats, redraw, width: () => stage?.width || root.clientWidth || 1000, flat: () => set.flat || document.documentElement.classList.contains('oa-lite'), missing: k => { stats.missing.push(k); }, playing: () => clock.playing && !clock.waiting, rate: () => set.rate,
+  drawings: film.drawn ? (await import(`./drawings-${film.drawn}.js`)).DRAWINGS : null };
 let stage = null; stage = new Stage($('mu-stage'), ctx);
 const clock = new Clock({ soundURL: s => `${base}assets/museum/${id}/${lang()}/${s.id}.mp3?v=${s.words}`, onchange, onnotice: why => { say(why === 'blocked' ? tr('The browser is holding back the sound. The subtitles go on. Press Voice to try again.', 'El navegador retiene el sonido. Los subtítulos siguen. Pulsa Voz para volver a intentarlo.') : tr('The voice could not be loaded. The film goes on with subtitles.', 'No se pudo cargar la voz. La película sigue con subtítulos.')); paint(); } });
+
+const music = new Ambience(); music.on = set.music; music.level = set.musicVolume;
+const sound = () => { const c = line && film.chapters.find(c => c.id === line.at(clock.t).scene.data.chapter); clock.playing ? music.play(c) : music.rest(); };
 
 /* ---------- One frame ---------- */
 function loop(now) {
@@ -30,24 +37,26 @@ function loop(now) {
 function frame() {
   const m = line.at(clock.t), { scene, local, at, i } = m;
   if (shownScene !== scene) enter(scene, i);
-  const now = stage.render(line, m, clock.playing);
+  const now = set.audio ? stage.shot(line, m) : stage.render(line, m, clock.playing);
   if (now && now !== shownShot) { shownShot = now; tag(now.shot); }
   const cap = line.caption(scene, local), text = cap ? cap[2] : '';
   if (text !== shownCap) { shownCap = text; $('mu-caption').firstElementChild.textContent = text; }
   const name = $('mu-name'), o = began && !now?.shot.title ? Math.min(clamp((local - .3) / .6), clamp((4.4 - local) / .7)) : 0; name.style.opacity = o; name.hidden = !o;
   $('mu-filmname').style.opacity = now?.shot.title && began ? clamp((at - now.shot.at) * 5) : 0;
   const claim = scene.data.claims.filter(c => c.line <= at).pop() || null; if (claim !== shownClaim) { shownClaim = claim; evidence(claim); }
+  looking.follow(m, claim, now?.shot);
   const bar = $('mu-time'); if (document.activeElement !== bar || clock.playing || +bar.value !== clock.t) bar.value = clock.t;
-  bar.style.setProperty('--p', clock.t / line.total * 100 + '%'); const said = clockText(clock.t) + ' / ' + clockText(line.total); if ($('mu-clock').textContent !== said) { $('mu-clock').textContent = said; bar.setAttribute('aria-valuetext', `${scene.data.title[lang()]}, ${clockText(clock.t)} ${tr('of', 'de')} ${clockText(line.total)}`); }
+  bar.style.setProperty('--p', clock.t / line.total * 100 + '%'); const said = clockText(clock.t) + ' / ' + clockText(line.total); if ($('mu-clock').textContent !== said) { $('mu-clock').textContent = $('mu-dock-time').textContent = said; place(); bar.setAttribute('aria-valuetext', `${scene.data.title[lang()]}, ${clockText(clock.t)} ${tr('of', 'de')} ${clockText(line.total)}`); }
   root.classList.toggle('is-waiting', clock.waiting);
   const n = Math.floor(at); all('.mu-line.is-now').forEach(l => { if (l.dataset.mark !== scene.id + '.' + n) l.classList.remove('is-now'); }); document.querySelector(`[data-mark="${scene.id}.${n}"]`)?.classList.add('is-now');
 }
 function enter(scene, i) {
-  const t0 = performance.now(), before = shownScene; shownScene = scene; shownShot = null; const next = line.scenes[i + 1], now = stage.set(scene);
-  stage.keep([scene, next]); now.ready.then(() => { stats.enter.push(Math.round(performance.now() - t0)); if (shownScene === scene) redraw(); });
-  setTimeout(() => { if (shownScene === scene && began && next) { stage.set(next); clock.prepare(next); } }, before ? 1500 : 3000);  // the next scene, once this one is running
+  const t0 = performance.now(), before = shownScene; shownScene = scene; shownShot = null; const next = line.scenes[i + 1], now = set.audio ? { ready: Promise.resolve() } : stage.set(scene);
+  stage.keep(set.audio ? [] : [scene, next]); if (clock.playing) sound(); now.ready.then(() => { stats.enter.push(Math.round(performance.now() - t0)); if (shownScene === scene) redraw(); });
+  setTimeout(() => { if (shownScene === scene && began && next) { if (!set.audio) stage.set(next); clock.prepare(next); } }, before ? 1500 : 3000);  // the next scene, once this one is running
   const d = scene.data, l = lang(), ch = film.chapters.find(c => c.id === d.chapter);
-  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>`;
+  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>${ruler(d.when, l, film.scenes.filter(s => s.when && s !== d).map(s => s.when))}`; $('mu-dock-name').textContent = d.title[l];
+  if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: d.title[l], artist: film.title[l], album: tr('The Virtual Museum', 'El Museo Virtual'), artwork: [{ src: base + thumb(d), type: 'image/webp' }] });
   $('mu-care').hidden = !d.care; if (d.care) { $('mu-care').firstElementChild.textContent = d.care[l]; $('mu-hide').hidden = !d.shots.some(s => s.sensitive); }
   $('mu-now').innerHTML = `<div><p class="mu-kind">${esc(ch.title[l])} · ${tr('scene', 'escena')} ${scene.n + 1} ${tr('of', 'de')} ${film.scenes.length}</p><h2>${esc(d.title[l])}</h2><p>${esc(d.purpose[l])}</p>${d.related.length ? `<p class="mu-row">${d.related.map(r => `<a href="${base + esc(r[0])}">${esc(r[l === 'es' ? 2 : 1])}</a>`).join(' ')}</p>` : ''}</div>
     <div><h3>${tr('In plain words', 'En palabras sencillas')}</h3><p>${esc(d.plain[l])}</p></div><div><h3>${tr('Go deeper', 'Para profundizar')}</h3><p>${esc(d.deeper[l])} ${cites(d.deeperSrc)}</p></div>`;
@@ -56,24 +65,34 @@ function enter(scene, i) {
   $('mu-noclaim').hidden = !!d.claims.length;
   if (began && !saved.seen.includes(d.id)) { saved.seen = [...saved.seen, d.id]; keep(); }
 }
+const thumb = d => { if (d.thumb) return d.thumb; const x = d.shots.find(s => s.type === 'photo' && !s.sensitive), p = film.pictures[x ? x.img : film.poster]; return (p.files.find(f => f[1] <= 480) || p.files[p.files.length - 1])[0]; };
 const cites = ids => (ids || []).map(k => `<a class="mu-cite" href="${esc(film.sources[k].url)}" target="_blank" rel="noopener" title="${esc(film.sources[k].title)}">${esc(film.sources[k].publisher)}</a>`).join(' ');
-const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Our reconstruction', 'Nuestra reconstrucción'), map: tr('Map', 'Mapa') };
+const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Our reconstruction', 'Nuestra reconstrucción'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
 function facts(shot) {  // what is on the screen, in words
   const l = lang();
   if (shot.type === 'photo') { const p = film.pictures[shot.img]; return { kind: p.kind, title: shot.label?.[l] || '', alt: p.alt[l], credit: `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}` }; }
+  if (shot.type === 'footage') { const c = film.clips[shot.clip]; return { kind: c.kind, title: shot.label?.[l] || '', alt: c.alt[l], credit: `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.credit)}</a>, ${esc(c.license)}` }; }
   if (shot.type === 'map') return { kind: 'map', title: shot.marks.map(m => m.text[l]).join(', '), alt: tr('A map that moves to ', 'Un mapa que se desplaza hasta ') + shot.marks.map(m => m.text[l]).join(tr(' and ', ' y ')) + '.', credit: 'Natural Earth' };
-  const solid = shot.type === 'model' && !ctx.flat(), d = film.drawings[shot.type === 'model' && !solid ? shot.alt : shot.name]; return { kind: d.kind, title: d.title[l], alt: d.alt[l], credit: tr('Our own work', 'Trabajo propio') };
+  const solid = ['model', 'sky'].includes(shot.type) && !ctx.flat(), d = film.drawings[['model', 'sky'].includes(shot.type) && !solid ? shot.alt : shot.name]; return { kind: d.kind, title: d.title[l], alt: d.alt[l], credit: tr('Our own work', 'Trabajo propio'), src: d.src };
 }
 function tag(shot) {
   const f = facts(shot), hard = shot.sensitive && !set.hard;
   $('mu-tag').innerHTML = `<b class="is-${f.kind}">${KINDS[f.kind]}</b> <span>${esc(f.title)}</span>`; $('mu-credit').innerHTML = `<b>${esc(f.title)}</b>${tr('Picture', 'Imagen')}: ${f.credit}`; $('mu-tell').textContent = f.alt; $('mu-hidden').hidden = !hard; if (hard) $('mu-hidden').textContent = tr('Picture hidden. It shows: ', 'Imagen oculta. Muestra: ') + f.alt;
 }
-const STRENGTH = { strong: tr('Strong evidence', 'Pruebas sólidas'), moderate: tr('Good evidence, some doubt', 'Buenas pruebas, alguna duda'), contested: tr('Contested', 'En disputa'), unknown: tr('Unknown', 'Se desconoce') };
-const SHORT = { strong: tr('strong', 'sólidas'), moderate: tr('good, some doubt', 'buenas, con dudas'), contested: tr('contested', 'en disputa'), unknown: tr('unknown', 'se desconoce') };
+const STRENGTH = { strong: tr('Strong evidence', 'Pruebas sólidas'), moderate: tr('Good evidence, some doubt', 'Buenas pruebas, alguna duda'), contested: tr('Contested', 'En disputa'), weak: tr('Weak evidence', 'Pruebas débiles'), unknown: tr('Unknown', 'Se desconoce') };
+const SHORT = { strong: tr('strong', 'sólidas'), moderate: tr('good, some doubt', 'buenas, con dudas'), contested: tr('contested', 'en disputa'), weak: tr('weak', 'débiles'), unknown: tr('unknown', 'se desconoce') };
 function evidence(c) {
   const b = $('mu-evidence'); b.hidden = !c; if (c) b.innerHTML = `<i class="is-${c.strength}"></i><span><span>${tr('Evidence', 'Pruebas')}: </span>${SHORT[c.strength]}</span>`;
   const n = c && film.scenes.find(s => s.claims.includes(c)).claims.indexOf(c); all('.mu-claims article').forEach(a => a.classList.toggle('is-now', !!c && a.classList.contains('is-here') && +a.dataset.n === n));
 }
+
+/* ---------- The Evidence Lens, and what is kept from it ---------- */
+const claimLink = (scene, n) => `museum/${id}.html#scene=${scene}&at=${film.scenes.find(s => s.id === scene).claims[n].line}&claim=${n}`, W = window.OAWebSave;
+const looking = makeLens($('mu-lens'), { film, base, lang, tr, esc, strength: STRENGTH, facts, kinds: KINDS, theia: c => `${base}index.html#ask=${encodeURIComponent(c.text[lang()])}`,
+  saved: (s, n) => !!W && W.has(claimLink(s, n)),
+  save: (s, n, c) => { const href = claimLink(s, n); if (!W) return say(tr('Saving is not available here.', 'Aquí no se puede guardar.')); if (W.has(href)) { W.drop(href); return say(tr('Taken out of your workspace.', 'Quitada de tu espacio.')); }
+    say(W.add({ href, title: c.text[lang()], line: `${SORTS[c.sort][lang() === 'es' ? 1 : 0]}. ${film.title[lang()]}` }) ? tr('Saved. You will find it in the Research Workspace, under investigations.', 'Guardada. La encontrarás en el Espacio de investigación, en investigaciones.') : tr('This browser does not keep it.', 'Este navegador no lo guarda.')); } });
+$('mu-lens').addEventListener('mu-redraw', () => redraw());
 
 /* ---------- Moving about ---------- */
 function onchange(what) {
@@ -82,6 +101,7 @@ function onchange(what) {
   if (what === 'scene-end') ask();
   if (what === 'pause' || what === 'scene') remember();
   if (what === 'seek' && line) $('mu-end').hidden = true;
+  if (['play', 'pause', 'end', 'scene-end'].includes(what)) sound(); if (what === 'play') { resume = false; awake(); }
   paint(); redraw();
 }
 const mark = () => line.mark(clock.t);
@@ -106,12 +126,14 @@ function ask() {  // after a scene, when the film is shown to a class
   $('mu-onward').onclick = () => { step(1); clock.play(); }; $('mu-onward').focus();
 }
 function show(to, stay) {
-  if (to !== mode && to !== 'watch') { left = mark(); if (clock.playing) clock.pause(); }
+  if (to !== mode && to !== 'watch') { if (mode === 'watch') { left = mark(); resume = clock.playing; } if (clock.playing) clock.pause(); }
+  const back = to === 'watch' && mode !== 'watch' && !stay && resume;
   if (to !== mode && to === 'watch' && left && !stay) { const d = Math.abs((line.time(left) ?? clock.t) - clock.t); $('mu-return').hidden = d < 2; $('mu-return').textContent = tr('Back to where you were watching, ', 'Volver a donde estabas, ') + clockText(line.time(left) ?? 0); } else $('mu-return').hidden = true;
-  mode = to; document.body.dataset.mode = to; all('[role=tab]').forEach(b => { const on = b.dataset.mode === to; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); redraw();
+  mode = to; document.body.dataset.mode = to; all('[role=tab]').forEach(b => { const on = b.dataset.mode === to; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); $('mu-lens').hidden = to !== 'investigate'; root.classList.toggle('has-lens', to === 'investigate'); stage.measure(); redraw();
+  if (back && $('mu-return').hidden) { resume = false; clock.play(); }  // on from the very same place
 }
 function paint() {
-  const p = clock.playing, b = $('mu-play'); b.setAttribute('aria-label', p ? tr('Pause', 'Pausar') : tr('Play', 'Reproducir')); b.classList.toggle('is-on', p); root.classList.toggle('is-playing', p);
+  const p = clock.playing, b = $('mu-play'); b.setAttribute('aria-label', p ? tr('Pause', 'Pausar') : tr('Play', 'Reproducir')); b.classList.toggle('is-on', p); root.classList.toggle('is-playing', p); const k = $('mu-dock-play'); k.classList.toggle('is-on', p); k.setAttribute('aria-label', b.getAttribute('aria-label')); $('mu-music').setAttribute('aria-pressed', String(set.music)); $('mu-audio').setAttribute('aria-pressed', String(set.audio)); root.classList.toggle('is-audio', set.audio); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
   $('mu-voice').setAttribute('aria-pressed', String(clock.speaks)); $('mu-cc').setAttribute('aria-pressed', String(set.captions)); $('mu-caption').hidden = !set.captions; $('mu-tell').hidden = !set.describe; $('mu-stage').classList.toggle('hide-hard', !set.hard);
 }
 let timer; function say(text) { $('mu-say').textContent = text; clearTimeout(timer); timer = setTimeout(() => { $('mu-say').textContent = ''; }, 6000); }
@@ -126,7 +148,10 @@ const full = () => document.fullscreenElement ? document.exitFullscreen() : root
 const click = {
   play: toggle, prev: () => step(-1), next: () => step(1), cc: () => { set.captions = !set.captions; save(); }, full, again: () => { clock.seek(0); clock.play(); },
   voice: () => { const on = !clock.speaks; set.voice = on; clock.setVoice(on); save(); },
-  evidence: () => { show('investigate'); $('panel-investigate').scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); document.querySelector('.mu-claims .is-now')?.focus({ preventScroll: false }); },
+  evidence: () => { show('investigate'); $('mu-lens').querySelector('.mu-lens-close').focus({ preventScroll: true }); }, unlens: () => { show('watch'); $('tab-watch').focus({ preventScroll: true }); },
+  music: () => { set.music = !set.music; music.turn(set.music); save(); }, 'dock-play': () => { $('mu-ask').hidden = true; clock.playing ? clock.pause() : clock.play(); }, 'dock-back': () => { root.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' }); $('mu-play').focus({ preventScroll: true }); },
+  audio: () => { set.audio = !set.audio; save(); shownScene = null; shownShot = null; stage.measure(); redraw(); say(set.audio ? tr('Sound only. The pictures are not loaded.', 'Solo sonido. Las imágenes no se cargan.') : tr('With pictures again.', 'De nuevo con imágenes.')); },
+  help: () => $('mu-keys').showModal(), 'keys-close': () => $('mu-keys').close(),
   return: () => { const l = left; left = null; $('mu-return').hidden = true; go(l); }, skip: () => step(1), hide: () => { set.hard = !set.hard; $('set-hard').checked = set.hard; save(); shownShot = null; $('mu-hide').textContent = set.hard ? tr('Hide the picture', 'Ocultar la imagen') : tr('Show the picture', 'Mostrar la imagen'); },
   bookmark: () => { const m = mark(); if (!saved.bookmarks.some(b => b.scene === m.scene && Math.abs(b.at - m.at) < .2)) saved.bookmarks = [...saved.bookmarks, m]; const ok = keep(); marks(); say(ok ? tr('Bookmarked in this browser.', 'Marcado en este navegador.') : tr('This browser does not keep bookmarks.', 'Este navegador no guarda marcadores.')); },
   link: () => { const u = share(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => say(tr('Link to this moment copied.', 'Enlace a este momento copiado.')), () => prompt(tr('Link to this moment', 'Enlace a este momento'), u)); },
@@ -134,7 +159,10 @@ const click = {
   class: () => { set.each = clock.stopEach = true; $('set-each').checked = true; root.classList.add('is-class'); full(); clock.play(); },
 };
 for (const k in click) $('mu-' + k)?.addEventListener('click', click[k]);
-$('mu-stage').addEventListener('click', e => { if (began && !e.target.closest('button,a,.mu-ask,.mu-end,.mu-poster')) toggle(); });
+let touch = null, swiped = 0;  // on a touch screen a stroke across the picture goes to the next or the last scene; up and down still moves the page
+$('mu-stage').addEventListener('touchstart', e => { touch = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+$('mu-stage').addEventListener('touchend', e => { if (!touch || !began) return; const x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1]; touch = null; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) { swiped = performance.now(); step(x < 0 ? 1 : -1); } }, { passive: true });
+$('mu-stage').addEventListener('click', e => { if (performance.now() - swiped < 500) return; if (began && !e.target.closest('button,a,.mu-ask,.mu-end,.mu-poster')) toggle(); });
 $('mu-time').addEventListener('input', e => { began = true; $('mu-poster').hidden = true; $('mu-ask').hidden = true; clock.seek(+e.target.value); });
 $('mu-time').addEventListener('change', remember);
 document.addEventListener('click', e => {
@@ -148,19 +176,60 @@ document.addEventListener('click', e => {
 const tabs = all('[role=tab]'); tabs.forEach((b, n) => { b.addEventListener('click', () => show(b.dataset.mode)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const t = tabs[(n + d + tabs.length) % tabs.length]; t.focus(); show(t.dataset.mode); e.preventDefault(); } }); });
 const bind = (name, get, put) => { const el = $('set-' + name), box = el.type === 'checkbox'; if (box) el.checked = get(); else el.value = get(); el.addEventListener('change', () => { put(box ? el.checked : el.value); save(); }); };
 bind('rate', () => set.rate, v => { set.rate = +v; clock.setRate(set.rate); }); bind('volume', () => set.volume, v => { set.volume = +v; clock.setVolume(set.volume); });
-bind('still', () => still(), v => { set.still = v; }); bind('flat', () => set.flat, v => { set.flat = v; const t = clock.t; stage.keep([]); shownScene = null; clock.seek(t); });
+bind('music', () => set.musicVolume, v => { set.musicVolume = +v; music.loud(+v); }); bind('still', () => still(), v => { set.still = v; }); bind('flat', () => set.flat, v => { set.flat = v; const t = clock.t; stage.keep([]); shownScene = null; clock.seek(t); });
 bind('hard', () => set.hard, v => { set.hard = v; shownShot = null; }); bind('each', () => set.each, v => { set.each = clock.stopEach = v; }); bind('describe', () => set.describe, v => { set.describe = v; });
 bind('journey', () => journey.id, v => { choose(v); keep(); }); $('set-lang').value = lang(); $('set-lang').addEventListener('change', e => { remember(); if (R.write(R.keys.lang, e.target.value)) location.reload(); });
-const keys = { ' ': toggle, k: toggle, j: () => clock.seek(clock.t - 10), l: () => clock.seek(clock.t + 10), n: click.next, p: click.prev, c: click.cc, m: click.voice, f: full, e: () => click.evidence(), b: click.bookmark };
+const keys = { ' ': toggle, k: toggle, j: () => clock.seek(clock.t - 10), l: () => clock.seek(clock.t + 10), n: click.next, p: click.prev, c: click.cc, m: click.voice, f: full, e: () => click.evidence(), b: click.bookmark, '?': click.help, a: click.audio, s: click.music };
+for (let n = 0; n < 10; n++) keys[n] = () => { const c = film.chapters[n - 1], s = c && line.scenes.find(x => x.data.chapter === c.id); if (s) { clock.seek(s.start + .001); remember(); } };  // 1 to 9: the chapters
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || look.box?.open || e.target.closest('input:not([type=range]),select,textarea,[contenteditable]')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || look.box?.open || $('mu-keys').open || e.target.closest('input:not([type=range]),select,textarea,[contenteditable]')) return;
   if (e.key === 'Escape' && root.classList.contains('is-full')) return root.classList.remove('is-full');
+  if (e.key === 'Escape') { const d = e.target.closest('details[open]') || $('mu-chapters'); if (d.open) { d.open = false; return d.querySelector('summary').focus(); } if (mode === 'investigate') return click.unlens(); }
   if (e.key === ' ' && e.target.closest('button,a,summary')) return;
   if (!root.contains(e.target) && e.target !== document.body) return;
   const f = keys[e.key.toLowerCase()]; if (f) { e.preventDefault(); began = true; $('mu-poster').hidden = true; f(); }
 });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) root.classList.remove('is-class'); stage.measure(); redraw(); });
 addEventListener('pagehide', remember); document.addEventListener('visibilitychange', () => { if (document.hidden) remember(); else redraw(); });
+
+/* ---------- The bar of time: what waits at the place under the pointer, and the chapters ---------- */
+const bar = $('mu-time'), peek = $('mu-peek'); let peeked = null;
+function look_(x) {  // x: along the bar, 0 to 1
+  const m = line.at(clamp(x) * line.total), d = m.scene.data; if (peeked !== d) { peeked = d; peek.innerHTML = `<img src="${base + thumb(d)}" alt=""><b>${esc(d.title[lang()])}</b><span></span>`; }
+  peek.lastChild.textContent = clockText(clamp(x) * line.total); peek.hidden = false; const w = bar.clientWidth, half = peek.offsetWidth / 2; peek.style.left = clamp(x * w, half, w - half) + 'px';
+}
+bar.addEventListener('pointermove', e => { const r = bar.getBoundingClientRect(); look_((e.clientX - r.left - 8) / (r.width - 16)); });
+for (const k of ['pointerleave', 'pointercancel', 'blur']) bar.addEventListener(k, () => { peek.hidden = true; }); bar.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') peek.hidden = true; });
+function chapters() {
+  $('mu-chapter-list').innerHTML = film.chapters.map(c => { const own = line.scenes.filter(s => s.data.chapter === c.id); return own.length ? `<li><b>${esc(c.title[lang()])}</b><ol>${own.map(s => `<li><button type="button" data-go="${esc(s.id)}.0"${shownScene === s ? ' aria-current="true"' : ''}><span>${esc(s.data.title[lang()])}</span><i>${clockText(s.start)}</i></button></li>`).join('')}</ol></li>` : ''; }).join('');
+}
+$('mu-chapters').addEventListener('toggle', () => { if ($('mu-chapters').open) { chapters(); $('mu-chapter-list').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); } });
+$('mu-chapter-list').addEventListener('click', e => { if (e.target.closest('[data-go]')) $('mu-chapters').open = false; });
+document.addEventListener('pointerdown', e => { for (const d of all('.mu-bar details[open]')) if (!d.contains(e.target)) d.open = false; });
+
+/* ---------- Cinema: in full screen the controls leave after three quiet seconds ---------- */
+let rest; const awake = () => { root.classList.remove('is-quiet'); clearTimeout(rest); rest = setTimeout(() => { if (clock.playing && (document.fullscreenElement === root || root.classList.contains('is-full')) && mode === 'watch' && !root.querySelector('.mu-bar details[open]') && !root.querySelector('.mu-bar :focus-visible')) root.classList.add('is-quiet'); }, 3000); };
+for (const k of ['pointermove', 'pointerdown', 'keydown', 'focusin']) root.addEventListener(k, awake);
+
+/* ---------- The small player, while the film itself is out of sight ---------- */
+new IntersectionObserver(([x]) => { $('mu-dock').hidden = !began || x.isIntersecting; }, { rootMargin: '-80px 0px 0px 0px' }).observe(root);
+
+/* ---------- The keys and the lock screen of a phone or computer ---------- */
+if ('mediaSession' in navigator) for (const [k, f] of [['play', () => clock.play()], ['pause', () => clock.pause()], ['previoustrack', () => step(-1)], ['nexttrack', () => step(1)], ['seekbackward', () => clock.seek(clock.t - 10)], ['seekforward', () => clock.seek(clock.t + 10)], ['seekto', e => clock.seek(e.seekTime)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch { /* a browser that does not know this one */ }
+function place() { try { navigator.mediaSession?.setPositionState?.({ duration: line.total, position: Math.min(clock.t, line.total), playbackRate: set.rate }); } catch { /* not every browser has it */ } }
+
+/* ---------- Check what you remember: optional, and nobody is told ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-answer]'); if (!b) return; const box = b.closest('.mu-check-one'), c = film.checks[+box.dataset.check], n = +b.dataset.answer, l = lang();
+  all('[data-answer]', box).forEach((x, i) => { x.classList.toggle('is-right', i === c.right); x.classList.toggle('is-wrong', i === n && n !== c.right); x.setAttribute('aria-pressed', String(i === n)); });
+  box.querySelector('.mu-why').innerHTML = `<b>${n === c.right ? tr('Yes.', 'Sí.') : tr('Not quite.', 'No del todo.')}</b> ${n === c.right ? '' : esc(tr('The answer: ', 'La respuesta: ') + c.options[c.right][l] + '. ')}${esc(c.why[l])} <button type="button" class="mu-link" data-go="${esc(c.scene)}.${c.at}">${tr('See that part of the film', 'Ver esa parte de la película')}</button>`;
+});
+
+/* ---------- Files to take away, written when they are asked for ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-take]'); if (!b) return;
+  try { const { takehome, hand } = await import('./takehome.js'); hand(takehome({ film, timing, lang, tr, esc, page: location.origin + location.pathname })[b.dataset.take](), id); say(tr('The file is ready.', 'El archivo está listo.')); } catch { say(tr('The file could not be made.', 'No se pudo crear el archivo.')); }
+});
 
 /* ---------- Search in the words of the film ---------- */
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -171,7 +240,7 @@ $('mu-find').addEventListener('input', e => {
 });
 
 /* ---------- Objects ---------- */
-const box = viewer({ film, base, lang, tr, esc, open: { film: o => go({ scene: o.scene, at: o.at }), object: o => look(o), closed: () => { if (/object=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); look.from?.focus(); look.from = null; } } });
+const box = viewer({ film, base, lang, tr, esc, open: { film: o => go({ scene: o.scene, at: o.at }), object: o => look(o), claim: (s, n) => { go({ scene: s, at: film.scenes.find(x => x.id === s).claims[n].line }); show('investigate'); frame(); looking.pick(s, n); root.scrollIntoView({ block: 'start' }); }, closed: () => { if (/object=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); look.from?.focus(); look.from = null; } } });
 function look(o, from) { if (from) look.from = from; if (box.show(o)) history.replaceState(null, '', '#object=' + o); }
 look.box = box;
 
@@ -181,6 +250,7 @@ function follow() {
   if (h.get('journey') && film.journeys.some(j => j.id === h.get('journey'))) choose(h.get('journey'));
   if (film.scenes.some(s => s.id === h.get('scene'))) { go({ scene: h.get('scene'), at: clamp(parseFloat(h.get('at')) || 0, 0, 99) }); done = true; }
   if (['watch', 'explore', 'investigate'].includes(h.get('mode'))) show(h.get('mode'));
+  if (h.get('claim') && done) { show('investigate'); frame(); looking.pick(h.get('scene'), +h.get('claim') || 0); }
   if (h.get('object')) look(h.get('object'));
   const part = location.hash.length > 1 ? $(location.hash.slice(1)) : null, fold = part?.closest('details') || part?.querySelector('details'); if (fold) { fold.open = true; part.scrollIntoView(); done = true; }  // #guide, #script, #source-…
   return done;
@@ -189,4 +259,4 @@ clock.voice = set.voice; clock.rate = set.rate; clock.setRate(set.rate); clock.s
 choose(journey.id, saved.mark || { scene: film.scenes[0].id, at: 0 }); marks(); paint(); show('watch', true);
 if (!follow() && saved.mark && clock.t > 5) { const b = $('mu-resume'); b.hidden = false; b.querySelector('span').textContent = clockText(clock.t); }
 addEventListener('hashchange', follow); document.body.dataset.ready = 'yes';
-window.oaMuseum = { clock, stage, stats, film, get line() { return line; }, mark, go, frame: () => frame(), show };
+window.oaMuseum = { music, looking, clock, stage, stats, film, get line() { return line; }, mark, go, frame: () => frame(), show };

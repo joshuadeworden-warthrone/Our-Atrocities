@@ -1,7 +1,7 @@
 // The Virtual Museum: the film keeps time with its voice, every way of moving about lands on the right moment, the evidence and objects open, a visit is remembered
 // only in the browser, and the exhibition still works without 3D, without sound, without pictures and without JavaScript.
 // It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
-// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys fail devices class memory theia)
+// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys lens more files lobby touch fail devices class memory theia)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
@@ -101,9 +101,9 @@ const parts={
  async keep(){
   const v=await visit(),{page}=v;await page.evaluate(()=>oaMuseum.go({scene:'caves',at:3.2}));await page.click('#mu-bookmark');assert.ok((await page.textContent('#mu-say')).includes('Bookmarked'));await page.click('#mu-cc');
   await page.reload();await page.waitForSelector('body[data-ready]');let n=await v.now();assert.equal(n.scene,'caves','the place is kept');near(n.at,3.2,.1,'to the line');assert.ok(await page.isVisible('#mu-resume'));assert.equal(await page.getAttribute('#mu-cc','aria-pressed'),'false');assert.ok((await page.textContent('#mu-marks')).includes(film.scenes.find(s=>s.id==='caves').title.en));
-  await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.click('#mu-play');await page.click('.mu-settings summary');await page.selectOption('#set-lang','es');await page.waitForSelector('html[lang=es] body[data-ready]');n=await v.now();assert.equal(n.scene,'caves','changing the language keeps the place');
+  await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.click('#mu-play');await page.click('#mu-settings summary');await page.selectOption('#set-lang','es');await page.waitForSelector('html[lang=es] body[data-ready]');n=await v.now();assert.equal(n.scene,'caves','changing the language keeps the place');
   const keys=await page.evaluate(()=>Object.keys(localStorage));assert.ok(keys.includes('oa-museum'));assert.ok(!read('data/theia-index.json').includes('oa-museum'));
-  await page.click('.mu-settings summary');await page.click('#mu-forget');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oa-museum')).films['origins-of-belief']),undefined,'and erased');await v.close();
+  await page.click('#mu-settings summary');await page.click('#mu-forget');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oa-museum')).films['origins-of-belief']),undefined,'and erased');await v.close();
  },
  // The keyboard alone, and names for everything a screen reader meets.
  async keys(){
@@ -115,6 +115,57 @@ const parts={
   const ids=await page.evaluate(()=>{const a=[...document.querySelectorAll('[id]')].map(e=>e.id);return a.filter((x,i)=>a.indexOf(x)!==i);});assert.deepEqual(ids,[],'no id twice');
   await page.focus('#mu-time');assert.notEqual(await page.locator('#mu-time').evaluate(e=>getComputedStyle(e).outlineStyle),'none','the focus shows');assert.ok((await page.getAttribute('#mu-time','aria-valuetext')).includes(' of '));await v.close();
  },
+ // The Evidence Lens: beside the film, following it, with every claim sorted; and a claim saved to the workspace is the same one there.
+ async lens(){
+  const v=await visit({hash:'#scene=faces&at=1.2'}),{page}=v,first=film.scenes.find(s=>s.id==='faces');await page.click('#mu-evidence');await page.waitForSelector('#mu-lens:not([hidden]) .mu-case');
+  assert.ok(await page.isVisible('#mu-stage'),'the film stays');near((await v.now()).at,1.2,.02,'at the same moment');assert.equal(await page.locator('#mu-lens [data-claim]').count(),first.claims.length);
+  for(const [n,c] of first.claims.entries()){await page.click(`#mu-lens [data-claim="${n}"]`);const t=await page.textContent('.mu-case');for(const x of [c.text.en,c.evidence.en,c.other.en])assert.ok(t.includes(x),x);assert.ok(await page.isVisible(`.mu-case .is-${c.sort}`));for(const k of c.src)assert.ok(await page.locator(`.mu-case a[href="${film.sources[k].url}"]`).count(),k);}
+  await page.evaluate(()=>oaMuseum.go({scene:'shanidar',at:.4}));await page.waitForFunction(t=>document.querySelector('#mu-lens h2')?.textContent===t,film.scenes.find(s=>s.id==='shanidar').title.en);
+  const said=await page.textContent('#mu-lens [data-said]');assert.ok(said.includes(film.scenes.find(s=>s.id==='shanidar').lines[0].en),'the sentence being spoken '+said);assert.ok((await page.textContent('#mu-lens [data-shown]')).length>20,'and what the picture is');
+  await page.click('#mu-lens [data-save]');assert.equal(await page.getAttribute('#mu-lens [data-save]','aria-pressed'),'true');const kept=await page.evaluate(()=>JSON.stringify(localStorage));assert.ok(kept.includes(`museum/${film.id}.html#`),'the workspace keeps the way back');
+  await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.body.dataset.mode),'watch');assert.ok(await page.isHidden('#mu-lens'));
+  await page.goto(base+PAGE+'#scene=faces&claim=1');await page.reload();await page.waitForSelector('body[data-ready]');assert.ok((await page.textContent('.mu-case h3')).includes(first.claims[1].text.en),'a link opens its claim');await v.close();
+  for(const f of FILMS)for(const s of f.scenes)for(const c of s.claims){assert.ok(['fact','reading','contested','unsupported'].includes(c.sort));if(c.sort==='fact')assert.equal(c.strength,'strong',c.text.en);if(c.sort==='unsupported')assert.equal(c.strength,'weak',c.text.en);}
+ },
+ // Chapters, the picture over the bar of time, listening only, the small player, the list of keys, and the questions at the end.
+ async more(){
+  const v=await visit(),{page}=v;await page.click('#mu-chapters summary');await page.waitForSelector('#mu-chapter-list button');assert.equal(await page.locator('#mu-chapter-list button').count(),film.scenes.length);await page.click('#mu-chapter-list [data-go^="lion-man"]');assert.equal((await v.now()).scene,'lion-man');assert.equal(await page.locator('#mu-chapters[open]').count(),0,'the list closes');
+  const b=await page.locator('#mu-time').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);assert.ok(await page.isVisible('#mu-peek'));assert.equal(await page.textContent('#mu-peek b'),await page.evaluate(()=>oaMuseum.line.at(oaMuseum.line.total/2).scene.data.title.en),'the picture over the bar is of that place');assert.ok(await page.locator('#mu-peek img').evaluate(i=>i.decode().then(()=>i.naturalWidth>0)));await page.mouse.move(5,5);assert.ok(await page.isHidden('#mu-peek'));
+  await page.focus('#mu-time');await page.keyboard.press('3');assert.equal((await v.now()).scene,film.scenes.find(s=>s.chapter===film.chapters[2].id).id,'3 is the third chapter');await page.keyboard.press('Shift+?');assert.ok(await page.isVisible('#mu-keys'));await page.keyboard.press('Escape');assert.ok(await page.isHidden('#mu-keys'));
+  await page.focus('#mu-time');await page.keyboard.press('a');await page.waitForTimeout(800);  // what was already on its way arrives
+  await page.evaluate(()=>{performance.clearResourceTimings();oaMuseum.go({scene:'why',at:.2});oaMuseum.clock.play();});const t=(await v.now()).t;await v.until(t=>oaMuseum.clock.t>t+.6,t);assert.deepEqual(await page.evaluate(()=>{const art=(navigator.mediaSession?.metadata?.artwork||[]).map(a=>a.src);return performance.getEntriesByType('resource').filter(r=>/\.(webp|jpg)|three/.test(r.name)&&!art.includes(r.name)).map(r=>r.name);}),[],'listening only fetches no pictures but the one for the lock screen');assert.ok((await page.textContent('#mu-caption')).length>5);
+  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));await page.waitForSelector('#mu-dock:not([hidden])');await page.click('#mu-dock-play');assert.equal((await v.now()).playing,false);await page.click('#mu-dock-back');await page.waitForSelector('#mu-dock',{state:'hidden'});await page.focus('#mu-time');await page.keyboard.press('a');
+  await page.evaluate(()=>{document.getElementById('checks').open=true;});for(const [n,q] of film.checks.entries()){const box=page.locator(`[data-check="${n}"]`),wrong=(q.right+1)%q.options.length;await box.locator(`[data-answer="${wrong}"]`).click();assert.ok((await box.locator('.mu-why').textContent()).includes(q.options[q.right].en));await box.locator(`[data-answer="${q.right}"]`).click();assert.ok((await box.locator('.mu-why').textContent()).startsWith('Yes.'));}
+  assert.ok(!JSON.stringify(await page.evaluate(()=>({...localStorage}))).includes('check'),'no score is kept');await v.close();
+ },
+ // Files to take away: complete, in the visitor's language, and made without asking anyone.
+ async files(){
+  await Promise.all(['en','es'].map(async lang=>{
+   const v=await visit({lang}),{page}=v,take=async k=>{const [d]=await Promise.all([page.waitForEvent('download'),page.locator(`[data-take=${k}]`).evaluate(b=>b.click())]);return [d.suggestedFilename(),readFileSync(await d.path(),'utf8')];};
+   const words=await take('transcript');assert.equal(words[0],film.id+'-transcript.txt');for(const s of film.scenes)for(const l of s.lines)assert.ok(words[1].includes(l[lang]),l[lang]);for(const s of Object.values(film.sources))assert.ok(words[1].includes(s.url));
+   const sub=(await take('subtitles'))[1],times=[...sub.matchAll(/^(\d\d):(\d\d):(\d\d\.\d{3}) --> (\d\d):(\d\d):(\d\d\.\d{3})$/gm)].map(m=>[m[1]*3600+m[2]*60+ +m[3],m[4]*3600+m[5]*60+ +m[6]]);assert.ok(sub.startsWith('WEBVTT'));assert.equal(times.length,film.scenes.reduce((n,s)=>n+timing[lang][s.id].captions.length,0));times.reduce((a,[b,c])=>{assert.ok(b>=a-.6&&c>b,'subtitles in order');return c;},0);
+   const ris=(await take('ris'))[1];assert.equal(ris.match(/^ER {2}- /gm).length,Object.keys(film.sources).length);assert.equal((await take('sources'))[1].match(/^\[\d+\]/gm).length,Object.keys(film.sources).length);
+   const sheet=(await take('sheet'))[1],two=await v.context.newPage();await two.setContent(sheet);assert.equal(await two.locator('.answers ol').first().locator('li').count(),film.scenes.flatMap(s=>s.claims).length);assert.ok(!/undefined|\[object/.test(sheet+ris+sub+words[1]));await two.close();await v.close();
+  }));
+ },
+ // The front page: find a scene by time, region and theme, and go on where you stopped.
+ async lobby(){
+  const v=await visit({path:'museum.html'}),{page}=v,seen=()=>page.locator('#mu-cards>li:visible').count(),all=FILMS.reduce((n,f)=>n+f.scenes.length,0);assert.equal(await seen(),all);
+  for(const k of ['era','region','theme'])for(const o of await page.locator(`[data-by=${k}] option`).evaluateAll(x=>x.map(o=>o.value).filter(Boolean))){await page.selectOption(`[data-by=${k}]`,o);const n=await seen();assert.ok(n>0,`${k} ${o} leads somewhere`);assert.ok((await page.textContent('#mu-count')).startsWith(n+' '));await page.selectOption(`[data-by=${k}]`,'');}
+  const theme=film.scenes[2].theme;await page.selectOption('[data-by=theme]',theme);assert.ok(page.url().includes('theme='));const n=await seen();await page.reload();await page.waitForSelector('body[data-ready]');assert.equal(await seen(),n,'the choice is in the address');
+  for(const i of await page.locator('main img').all())assert.ok(await i.evaluate(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0,()=>false);}),await i.getAttribute('src'));assert.equal(await page.locator('#mu-cards>li').filter({hasNot:page.locator('img')}).count(),0,'every scene has a picture');
+  assert.equal(await page.locator('.mu-hall').count(),FILMS.length,'only finished exhibitions are shown');assert.ok(await page.isHidden('[data-continue]'));await v.close();
+  for(const lang of ['en','es']){const n=await visit({path:'museum.html',lang,size:[320,640]});assert.equal(await n.page.evaluate(()=>document.documentElement.scrollWidth),320,'the narrowest phone, '+lang);await n.close();}
+  const w=await visit({path:'museum.html',state:{films:{[film.id]:{mark:{scene:'caves',at:2.2},bookmarks:[]}}}});await w.page.click('[data-continue]');await w.page.waitForSelector('#mu-stage');await w.page.waitForSelector('body[data-ready]');const at=await w.now();assert.equal(at.scene,'caves');near(at.at,2.2,.05,'to the line');await w.close();
+ },
+ // Phones: a stroke across the picture, the lens under the film, and full screen without the browser's own.
+ async touch(){
+  const v=await visit({size:[390,844],hasTouch:true,isMobile:true,hash:'#scene=caves&at=1',init:()=>{Element.prototype.requestFullscreen=undefined;Element.prototype.webkitRequestFullscreen=undefined;}}),{page}=v;await page.evaluate(()=>oaMuseum.clock.play());await v.until(()=>oaMuseum.clock.playing);await page.evaluate(()=>oaMuseum.clock.pause());
+  const swipe=(x0,x1,y0=100,y1=100)=>page.evaluate(([x0,x1,y0,y1])=>{const s=document.getElementById('mu-stage'),r=s.getBoundingClientRect(),t=(x,y)=>new Touch({identifier:1,target:s,clientX:x,clientY:r.top+y});s.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[t(x0,y0)],changedTouches:[t(x0,y0)]}));s.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[t(x1,y1)]}));},[x0,x1,y0,y1]);
+  const i=film.scenes.findIndex(s=>s.id==='caves');await swipe(300,80);assert.equal((await v.now()).scene,film.scenes[i+1].id,'to the next scene');await swipe(80,300);assert.equal((await v.now()).scene,'caves','and back');await swipe(100,130,10,200);assert.equal((await v.now()).scene,'caves','a stroke down only moves the page');
+  await page.click('#mu-full');assert.ok(await page.evaluate(()=>{const r=document.querySelector('.is-full')?.getBoundingClientRect();return r&&r.width===innerWidth&&r.height>=innerHeight-1;}),'the film fills the phone');await page.click('#mu-full');assert.equal(await page.locator('.is-full').count(),0,'and lets go');
+  await page.click('#mu-evidence');await page.waitForSelector('.mu-case');const r=await page.evaluate(()=>({wide:document.documentElement.scrollWidth-innerWidth,under:document.getElementById('mu-lens').getBoundingClientRect().top>=document.getElementById('mu-stage').getBoundingClientRect().bottom-1}));assert.ok(r.wide<=0&&r.under,JSON.stringify(r));await v.close();
+ },
  // What happens when something is missing.
  async fail(){
   await Promise.all([
@@ -123,6 +174,7 @@ const parts={
    (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9',init:()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:get.call(this,k,...a);};},fails:true});await v.page.waitForTimeout(1500);assert.ok(await v.page.isVisible('.is-model .mu-drawing'),'without WebGL the drawing stands in');await v.close();})(),
    (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9'});await v.page.waitForSelector('.is-model canvas');await v.page.evaluate(()=>{const c=[...document.querySelectorAll('.mu-model canvas')].find(c=>c.getContext('webgl2'));c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();});await v.page.waitForSelector('.is-model .mu-drawing:visible');await v.context.close();})(),
    (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9',state:{settings:{flat:true}}});await v.page.waitForTimeout(500);assert.ok(await v.page.isVisible('.is-model .mu-drawing'),'drawings instead of 3D');assert.ok(!(await v.page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/three/.test(r.name)))),'and three.js is not fetched');await v.close();})(),
+   (async()=>{const v=await visit({hash:'#scene=gobekli&at=2.8'});await v.page.waitForSelector('.is-model canvas');await v.page.evaluate(()=>{for(const c of document.querySelectorAll('.mu-model canvas'))c.getContext('webgl2')?.getExtension('WEBGL_lose_context').loseContext();});await v.page.waitForSelector('.is-model .mu-drawing:visible');await v.context.close();})(),
    (async()=>{const v=await visit({hash:'#scene=faces&at=.5',state:{settings:{hard:false}}});assert.ok(await v.page.isVisible('#mu-hidden'),'a hidden picture is told in words');await v.close();})(),
    (async()=>{const v=await visit({javaScriptEnabled:false}),body=await v.page.locator('main').innerText().catch(()=>''),html=await v.page.content();for(const s of film.scenes){for(const l of s.lines)assert.ok(html.includes(l.en.replace(/&/g,'&amp;').slice(0,30))||html.includes(l.en.slice(0,20)),s.id);}assert.ok(body.length>500);await v.context.close();})(),
    (async()=>{const v=await visit({reducedMotion:'reduce',hash:'#scene=lion-man&at=1.2'});const place=()=>v.page.locator('.mu-shot:visible .mu-pic').last().evaluate(e=>e.style.transform),a=await place();await v.page.evaluate(()=>oaMuseum.go({scene:'lion-man',at:1.8}));await v.page.waitForTimeout(200);assert.equal(await place(),a,'reduced motion keeps the camera still');await v.close();})(),
