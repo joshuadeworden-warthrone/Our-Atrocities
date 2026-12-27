@@ -116,3 +116,8 @@
  .is-paper .container{max-width:none;padding:0;margin:0}.is-paper .paper{max-width:none;padding:0;border:0;font-size:11.5pt}.is-paper .paper .p-chart tbody :is(th,td){padding-block:3px}.is-paper .paper .p-chart tbody th{width:50%;font-size:10pt}.is-paper .paper .p-chart tbody th small{display:inline;margin-left:7px}.is-paper .paper .p-chart .p-family th{padding-top:9px;font-size:12pt}.is-paper .p-break{border:0;padding:0;margin:0}.is-paper .paper h2{break-after:avoid}
  .is-paper .p-said{grid-template-columns:1fr 1fr;gap:28px}
 }
+
+/* The research document from the workspace shelf */
+#desk-content .paper .p-part{margin-top:34px;padding-top:12px;border-top:2px solid #a98b5b;font-size:22px}
+#desk-content .paper .p-item h3{margin:20px 0 4px;font:600 18px/1.35 "Source Serif 4",Georgia,serif;letter-spacing:0}
+.paper .p-item blockquote{white-space:normal;overflow-wrap:anywhere}
