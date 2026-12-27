@@ -1,0 +1,1181 @@
+[
+ {
+  "id": "shadow",
+  "year": {
+   "en": "240 BCE",
+   "es": "240 a. C."
+  },
+  "title": {
+   "en": "The shadow that measured the earth",
+   "es": "La sombra que midió la Tierra"
+  },
+  "sub": {
+   "en": "A pointer in a bowl",
+   "es": "Una varilla en un cuenco"
+  },
+  "place": {
+   "en": "Alexandria, Egypt",
+   "es": "Alejandría, Egipto"
+  },
+  "story": {
+   "en": "On the longest day of the year the noon sun stood straight over Syene, today’s Aswan, and pointers there had no shadow. In Alexandria, far to the north, they had one. Eratosthenes, who ran the library there, saw what that means: the ground itself is bent. The shadow shows how much of the earth’s circle lies between the two cities.",
+   "es": "El día más largo del año, el Sol de mediodía estaba justo encima de Siena, la actual Asuán, y allí las varillas no daban sombra. En Alejandría, muy al norte, sí la daban. Eratóstenes, que dirigía su biblioteca, vio lo que eso significa: el propio suelo es curvo. La sombra dice qué parte del círculo de la Tierra hay entre las dos ciudades."
+  },
+  "do": {
+   "en": "Run the day until the shadow is shortest. Then go to Syene and look at the same noon. The distance between the cities, 5,000 stadia, does the rest.",
+   "es": "Haz correr el día hasta que la sombra sea la más corta. Después ve a Siena y mira el mismo mediodía. La distancia entre las ciudades, 5000 estadios, hace el resto."
+  },
+  "found": {
+   "en": "Eratosthenes found one fiftieth of a circle, and so 250,000 stadia around the earth. The computed sun of that day gives one forty-eighth. With a pointer, a bowl and a known road, one person could measure the world without leaving Egypt.",
+   "es": "Eratóstenes halló una quincuagésima parte del círculo y, por tanto, 250 000 estadios alrededor de la Tierra. El Sol calculado de aquel día da una cuadragésima octava parte. Con una varilla, un cuenco y un camino conocido, una persona podía medir el mundo sin salir de Egipto."
+  },
+  "limit": {
+   "en": "Nobody knows how long his stadium was, so nobody can say how close he came. Syene is not exactly south of Alexandria, and its noon sun was a third of a degree off the top. His own book is lost; the story reaches us through Cleomedes, who wrote centuries later. That the earth is round was already known.",
+   "es": "Nadie sabe cuánto medía su estadio, así que nadie puede decir cuánto se acercó. Siena no está exactamente al sur de Alejandría, y su Sol de mediodía estaba a un tercio de grado del punto más alto. Su propio libro se perdió; la historia nos llega por Cleomedes, que escribió siglos después. Que la Tierra es redonda ya se sabía."
+  },
+  "price": {
+   "en": "The library was the work of kings who wanted the world’s books, and its scholars lived on their money.",
+   "es": "La biblioteca fue obra de reyes que querían los libros del mundo, y sus sabios vivían de su dinero."
+  },
+  "slide": {
+   "from": -240,
+   "to": 240,
+   "step": 1,
+   "at": -150,
+   "name": {
+    "en": "Minutes before and after noon",
+    "es": "Minutos antes y después del mediodía"
+   }
+  },
+  "choices": [
+   {
+    "id": "alexandria",
+    "name": {
+     "en": "Alexandria",
+     "es": "Alejandría"
+    }
+   },
+   {
+    "id": "syene",
+    "name": {
+     "en": "Syene",
+     "es": "Siena"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 0,
+    "key": "angle",
+    "is": 7.48,
+    "by": 0.03,
+    "choice": "alexandria"
+   },
+   {
+    "v": 0,
+    "key": "share",
+    "is": 48.1,
+    "by": 0.2,
+    "choice": "alexandria"
+   },
+   {
+    "v": 0,
+    "key": "angle",
+    "is": 0.37,
+    "by": 0.03,
+    "choice": "syene"
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "On the Orbits of the Heavenly Bodies I.10, translated by T. L. Heath",
+    "who": "Cleomedes, at Roger Pearse",
+    "url": "https://roger-pearse.com/weblog/2017/04/15/cleomedes-how-big-is-the-earth",
+    "for": {
+     "en": "the method, the bowl, one fiftieth and 5,000 stadia",
+     "es": "el método, el cuenco, la quincuagésima parte y los 5000 estadios"
+    }
+   },
+   {
+    "title": "Eratosthenes of Cyrene",
+    "who": "MacTutor, University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies//Eratosthenes/",
+    "for": {
+     "en": "the doubt about the stadium, and who else has weighed the result",
+     "es": "la duda sobre el estadio y quién más ha valorado el resultado"
+    }
+   }
+  ]
+ },
+ {
+  "id": "spica",
+  "year": {
+   "en": "128 BCE",
+   "es": "128 a. C."
+  },
+  "title": {
+   "en": "The sky that slides",
+   "es": "El cielo que se desliza"
+  },
+  "sub": {
+   "en": "An armillary sphere",
+   "es": "Una esfera armilar"
+  },
+  "place": {
+   "en": "Rhodes, Greece",
+   "es": "Rodas, Grecia"
+  },
+  "story": {
+   "en": "Rings of bronze, set like the circles of the sky, can give any star an address. Hipparchus measured the star Spica from the autumn point, where the sun crosses the equator, and found it 6 degrees away. About 160 years earlier Timocharis of Alexandria had found 8. Either the older man was wrong, or the whole sky had moved.",
+   "es": "Unos anillos de bronce, puestos como los círculos del cielo, pueden dar a cada estrella una dirección. Hiparco midió la estrella Espiga desde el punto de otoño, donde el Sol cruza el ecuador, y la halló a 6 grados. Unos 160 años antes, Timocaris de Alejandría había hallado 8. O el más antiguo se había equivocado, o el cielo entero se había movido."
+  },
+  "do": {
+   "en": "Move the slider from the time of Timocharis to that of Hipparchus, and then on to today. Spica stays; the rings slide.",
+   "es": "Mueve el control desde el tiempo de Timocaris hasta el de Hiparco, y luego hasta hoy. Espiga se queda; los anillos se deslizan."
+  },
+  "found": {
+   "en": "He trusted the old record and concluded that the points of the seasons creep along the stars by at least one degree in a hundred years. The true pace is one degree in 72. In the computed sky Spica stood 8.0 degrees from the point for Timocharis and 5.7 for Hipparchus. The cause, a slow sway of the earth’s axis, was first explained by Newton.",
+   "es": "Confió en el registro antiguo y concluyó que los puntos de las estaciones avanzan entre las estrellas al menos un grado cada cien años. El paso real es de un grado cada 72. En el cielo calculado, Espiga estaba a 8,0 grados del punto en tiempos de Timocaris y a 5,7 en los de Hiparco. La causa, un lento vaivén del eje de la Tierra, la explicó Newton por primera vez."
+  },
+  "limit": {
+   "en": "Whether Hipparchus used such rings is not certain: Ptolemy describes them as his own, and names only a sighting rod as Hipparchus’s. His treatise on this is lost. What we know of it comes from Ptolemy, about 270 years later.",
+   "es": "No es seguro que Hiparco usara estos anillos: Ptolomeo los describe como propios y solo atribuye a Hiparco una regla de mira. Su tratado sobre esto se perdió. Lo que sabemos de él viene de Ptolomeo, unos 270 años posterior."
+  },
+  "price": {
+   "en": "The discovery needed no new star, only somebody who had kept old numbers. Astrology still divides the year by the points of the seasons, so its signs no longer stand where the constellations of the same name are.",
+   "es": "El descubrimiento no necesitó una estrella nueva, solo que alguien hubiera guardado cifras antiguas. La astrología sigue dividiendo el año por los puntos de las estaciones, así que sus signos ya no están donde las constelaciones del mismo nombre."
+  },
+  "slide": {
+   "from": -293,
+   "to": 2027,
+   "step": 1,
+   "at": -293,
+   "name": {
+    "en": "Year",
+    "es": "Año"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": -293,
+    "key": "gap",
+    "is": -8.0,
+    "by": 0.05
+   },
+   {
+    "v": -127,
+    "key": "gap",
+    "is": -5.7,
+    "by": 0.05
+   },
+   {
+    "v": 2027,
+    "key": "gap",
+    "is": 24.2,
+    "by": 0.1
+   }
+  ],
+  "more": [
+   {
+    "url": "sky-through-time.html#giza",
+    "name": {
+     "en": "The pole star of each age",
+     "es": "La estrella polar de cada época"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hipparchus",
+    "who": "Dictionary of Scientific Biography, at MacTutor",
+    "url": "https://mathshistory.st-andrews.ac.uk/DSB/Hipparchus.pdf",
+    "for": {
+     "en": "the observations of 294 and 283 BCE, the pace of a hundredth of a degree a year, and the doubt about his instruments",
+     "es": "las observaciones del 294 y el 283 a. C., el paso de una centésima de grado al año y la duda sobre sus instrumentos"
+    }
+   },
+   {
+    "title": "A history of Greek mathematics, the page on Hipparchus and Spica",
+    "who": "TIB Hannover",
+    "url": "https://goobi.tib.eu/viewer/fulltext/1004724942/271",
+    "for": {
+     "en": "the 6 and the 8 degrees",
+     "es": "los 6 y los 8 grados"
+    }
+   },
+   {
+    "title": "Hipparchus of Rhodes",
+    "who": "Department of History and Philosophy of Science, Cambridge",
+    "url": "https://www.sites.hps.cam.ac.uk/starry/hipparchus.html",
+    "for": {
+     "en": "his years of observing, 147 to 127 BCE",
+     "es": "sus años de observación, del 147 al 127 a. C."
+    }
+   }
+  ]
+ },
+ {
+  "id": "gears",
+  "year": {
+   "en": "About 100 BCE",
+   "es": "Hacia el 100 a. C."
+  },
+  "title": {
+   "en": "The sky in a box",
+   "es": "El cielo en una caja"
+  },
+  "sub": {
+   "en": "The Antikythera mechanism",
+   "es": "El mecanismo de Anticitera"
+  },
+  "place": {
+   "en": "Greek world, found off Antikythera",
+   "es": "Mundo griego, hallado frente a Anticitera"
+  },
+  "story": {
+   "en": "Sponge divers found a shipwreck off a small Greek island in 1900. Among the statues lay a lump of bronze that turned out to hold gears: a machine that showed the sun, the moon and coming eclipses when somebody turned a crank. Thirty gears survive. Nothing as intricate is known from the thousand years after it.",
+   "es": "En 1900 unos buscadores de esponjas hallaron un naufragio frente a una pequeña isla griega. Entre las estatuas había una masa de bronce que resultó contener engranajes: una máquina que mostraba el Sol, la Luna y los próximos eclipses cuando alguien giraba una manivela. Se conservan treinta. No se conoce nada tan complejo de los mil años siguientes."
+  },
+  "do": {
+   "en": "Turn the crank and compare the bronze moon with the real one. Then take the pin out of its slot, and see what the makers had understood.",
+   "es": "Gira la manivela y compara la luna de bronce con la verdadera. Luego saca la clavija de su ranura y mira lo que sus autores habían comprendido."
+  },
+  "found": {
+   "en": "The teeth multiply to 254 turns of the moon in 19 years, as the sky has it. But the real moon runs now faster, now slower. A pin in a slot, on two gears set slightly off center, makes the bronze moon do the same: with it the pointer here stays within about 4 degrees through 19 years, without it the miss grows to more than 8.",
+   "es": "Los dientes dan 254 vueltas de la Luna en 19 años, como ocurre en el cielo. Pero la Luna real corre unas veces más y otras menos. Una clavija en una ranura, en dos ruedas algo descentradas, hace que la luna de bronce haga lo mismo: con ella la aguja se queda aquí a menos de unos 4 grados durante 19 años; sin ella, el error pasa de 8."
+  },
+  "limit": {
+   "en": "Who built it, and for whom, is unknown. The size of the pin’s push cannot be measured well in the corroded metal; we set it to 5 degrees. The starting day, 1 January 100 BCE, is ours. The pointers for the planets are lost, and their reconstruction is debated.",
+   "es": "No se sabe quién lo construyó ni para quién. El efecto de la clavija no se puede medir bien en el metal corroído; lo hemos fijado en 5 grados. El día inicial, el 1 de enero del 100 a. C., es nuestro. Las agujas de los planetas se perdieron y su reconstrucción se debate."
+  },
+  "price": {
+   "en": "We have it because a ship sank. Bronze was worth melting, so whatever stayed on land was melted down.",
+   "es": "Lo tenemos porque un barco se hundió. El bronce valía para fundirse, así que lo que quedó en tierra se fundió."
+  },
+  "slide": {
+   "from": 0,
+   "to": 6940,
+   "step": 1,
+   "at": 9,
+   "name": {
+    "en": "Days turned on the crank",
+    "es": "Días girados con la manivela"
+   }
+  },
+  "choices": [
+   {
+    "id": "pin",
+    "name": {
+     "en": "With the pin",
+     "es": "Con la clavija"
+    }
+   },
+   {
+    "id": "plain",
+    "name": {
+     "en": "Without it",
+     "es": "Sin ella"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 6939,
+    "key": "turns",
+    "is": 254,
+    "by": 0.1,
+    "choice": "pin"
+   },
+   {
+    "v": -1,
+    "key": "worst",
+    "is": 4.0,
+    "by": 0.15,
+    "choice": "pin"
+   },
+   {
+    "v": -1,
+    "key": "worst",
+    "is": 8.5,
+    "by": 0.15,
+    "choice": "plain"
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism",
+    "who": "T. Freeth and others, Nature 444 (2006)",
+    "url": "https://www.cse.buffalo.edu/faculty/rapaport/Papers/Papers.by.Others/ComprHist/freethetal06-antikythera.pdf",
+    "for": {
+     "en": "the date, the thirty gears, the 254 turns and the pin in its slot",
+     "es": "la fecha, los treinta engranajes, las 254 vueltas y la clavija en su ranura"
+    }
+   },
+   {
+    "title": "The Antikythera Mechanism I",
+    "who": "Bill Casselman, American Mathematical Society",
+    "url": "https://www.ams.org/publicoutreach/feature-column/kyth2.html",
+    "for": {
+     "en": "the teeth: 64 on 38, 48 on 24, 127 on 32",
+     "es": "los dientes: 64 con 38, 48 con 24, 127 con 32"
+    }
+   },
+   {
+    "title": "Decoding an Ancient Computer",
+    "who": "Tony Freeth, Scientific American",
+    "url": "https://www.scientificamerican.com/article/decoding-an-ancient-computer/",
+    "for": {
+     "en": "the wreck, the thousand years without anything like it, and the open question of who built it",
+     "es": "el naufragio, los mil años sin nada parecido y la pregunta abierta de quién lo construyó"
+    }
+   }
+  ]
+ },
+ {
+  "id": "astrolabe",
+  "year": {
+   "en": "927",
+   "es": "927"
+  },
+  "title": {
+   "en": "Night turned into an hour",
+   "es": "La noche hecha hora"
+  },
+  "sub": {
+   "en": "An astrolabe",
+   "es": "Un astrolabio"
+  },
+  "place": {
+   "en": "Baghdad, Iraq",
+   "es": "Bagdad, Irak"
+  },
+  "story": {
+   "en": "An astrolabe is the sky pressed flat into brass. A plate shows the heights and directions seen from one latitude. Over it turns a cut-out net of stars. Greek scholars had the idea; in Baghdad and Isfahan it became a tool for many tasks. The oldest one with a date was signed by Nastulus of Baghdad in the year 315 of the Hijra, 927 or 928.",
+   "es": "Un astrolabio es el cielo aplastado en latón. Una placa muestra las alturas y direcciones que se ven desde una latitud. Sobre ella gira una red calada de estrellas. La idea fue de sabios griegos; en Bagdad e Isfahán se convirtió en una herramienta para muchas tareas. El más antiguo con fecha lo firmó Nastulus de Bagdad en el año 315 de la Hégira, 927 o 928."
+  },
+  "do": {
+   "en": "Choose a star rising in the east and set the height at which you see it. The net turns until its pointer lies on that height, and the sun’s place on the ring points to the hour.",
+   "es": "Elige una estrella que sube por el este y fija la altura a la que la ves. La red gira hasta que su punta toca esa altura, y el lugar del Sol en el anillo señala la hora."
+  },
+  "found": {
+   "en": "One look at one star gives the time, with no clock and no sum. We compared the brass with the computed sky of 10 November 927: from Aldebaran, Rigel or Sirius the hour comes out right to within about a minute.",
+   "es": "Una sola mirada a una estrella da la hora, sin reloj y sin cuentas. Hemos comparado el latón con el cielo calculado del 10 de noviembre de 927: con Aldebarán, Rigel o Sirio, la hora sale con un error de alrededor de un minuto."
+  },
+  "limit": {
+   "en": "Our drawing is a plain one for the latitude of Baghdad, not a copy of the one by Nastulus. A real hand on a real ring would be off by several minutes. The answer is the sun’s own time, not that of a clock.",
+   "es": "Nuestro dibujo es uno sencillo para la latitud de Bagdad, no una copia del de Nastulus. Una mano real con un anillo real erraría en varios minutos. La respuesta es la hora del propio Sol, no la de un reloj."
+  },
+  "price": {
+   "en": "The same instrument served science, prayer and astrology: later makers engraved the hours of prayer and the way to Mecca, and tables for casting horoscopes. It came to Christian Europe by way of Muslim Spain.",
+   "es": "El mismo instrumento sirvió a la ciencia, a la oración y a la astrología: artesanos posteriores grabaron las horas de rezo, la dirección de La Meca y tablas para hacer horóscopos. Llegó a la Europa cristiana a través de la España musulmana."
+  },
+  "slide": {
+   "from": 3,
+   "to": 40,
+   "step": 0.5,
+   "at": 20,
+   "name": {
+    "en": "Height of the star",
+    "es": "Altura de la estrella"
+   }
+  },
+  "choices": [
+   {
+    "id": "aldebaran",
+    "name": {
+     "en": "Aldebaran",
+     "es": "Aldebarán"
+    }
+   },
+   {
+    "id": "rigel",
+    "name": {
+     "en": "Rigel",
+     "es": "Rigel"
+    }
+   },
+   {
+    "id": "sirius",
+    "name": {
+     "en": "Sirius",
+     "es": "Sirio"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 20,
+    "key": "hour",
+    "is": 19.21,
+    "by": 0.02,
+    "choice": "aldebaran"
+   },
+   {
+    "v": 20,
+    "key": "hour",
+    "is": 21.15,
+    "by": 0.02,
+    "choice": "rigel"
+   },
+   {
+    "v": 20,
+    "key": "hour",
+    "is": 23.09,
+    "by": 0.02,
+    "choice": "sirius"
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "Using an Astrolabe",
+    "who": "Emily Winterburn, Muslim Heritage",
+    "url": "https://muslimheritage.com/using-an-astrolabe/",
+    "for": {
+     "en": "how the hour is read from a star, and the way of the instrument to Europe",
+     "es": "cómo se lee la hora con una estrella y el camino del instrumento a Europa"
+    }
+   },
+   {
+    "title": "An Instrument of Mass Calculation made by Nastulus in Baghdad ca. 900",
+    "who": "David A. King",
+    "url": "https://core.ac.uk/download/39128982.pdf",
+    "for": {
+     "en": "who Nastulus was, and his signed work of 927 or 928",
+     "es": "quién fue Nastulus y su obra firmada de 927 o 928"
+    }
+   },
+   {
+    "title": "Starholder: history",
+    "who": "History of Science Museum, Oxford",
+    "url": "https://www.mhs.ox.ac.uk/students/03to04/Astrolabes/Starholder_history.html",
+    "for": {
+     "en": "its beginnings, its uses in prayer and astrology",
+     "es": "sus comienzos y sus usos en la oración y la astrología"
+    }
+   }
+  ]
+ },
+ {
+  "id": "arc",
+  "year": {
+   "en": "1437",
+   "es": "1437"
+  },
+  "title": {
+   "en": "A ruler as tall as a tower",
+   "es": "Una regla alta como una torre"
+  },
+  "sub": {
+   "en": "The great arc of Samarkand",
+   "es": "El gran arco de Samarcanda"
+  },
+  "place": {
+   "en": "Samarkand, Uzbekistan",
+   "es": "Samarcanda, Uzbekistán"
+  },
+  "story": {
+   "en": "The prince Ulugh Beg wanted better numbers than any book gave. From 1420 he built an observatory around an arc of stone with a radius of 40 meters, partly sunk into the rock. On an arc that size one degree is as long as an arm. Al-Kashi and Qadizada worked there, and Ali Qushji finished the tables.",
+   "es": "El príncipe Ulugh Beg quería cifras mejores que las de cualquier libro. Desde 1420 construyó un observatorio alrededor de un arco de piedra de 40 metros de radio, en parte hundido en la roca. En un arco así, un grado mide lo que un brazo. Allí trabajaron al-Kashi y Qadizada, y Ali Qushji terminó las tablas."
+  },
+  "do": {
+   "en": "Go through the year at noon and find the highest and the lowest sun. Half of the gap between them is the tilt of the earth’s axis.",
+   "es": "Recorre el año a mediodía y busca el Sol más alto y el más bajo. La mitad de la distancia entre ambos es la inclinación del eje de la Tierra."
+  },
+  "found": {
+   "en": "Samarkand found 23 degrees, 30 minutes and 17 seconds. The computed sun of 1437 gives a value within half a minute of that. The star tables made with it list 1,018 stars. Their places were measured anew, not copied from Ptolemy; for their brightness Samarkand used the work of al-Sufi, more than 400 years older.",
+   "es": "Samarcanda halló 23 grados, 30 minutos y 17 segundos. El Sol calculado de 1437 da un valor a menos de medio minuto de ese. Las tablas de estrellas hechas allí recogen 1018. Sus posiciones se midieron de nuevo, no se copiaron de Ptolomeo; para su brillo, Samarcanda usó la obra de al-Sufi, más de 400 años más antigua."
+  },
+  "limit": {
+   "en": "How the light fell on the arc is not fully agreed; we draw a small opening at its center. Our section shows the principle, not the building: little more than the buried part of the arc was found in 1908.",
+   "es": "No hay pleno acuerdo sobre cómo caía la luz en el arco; dibujamos una pequeña abertura en su centro. Nuestro corte muestra el principio, no el edificio: en 1908 se halló poco más que la parte enterrada del arco."
+  },
+  "price": {
+   "en": "In 1449 his own son Abd al-Latif had Ulugh Beg killed. The scholars scattered and the building fell to ruin; sources differ on when and by whose hand. Qushji went on to Tabriz and Istanbul; the tables were copied in Persian and Ottoman lands into the 1700s and printed in Oxford in 1665. A science that hangs on one ruler can end with one murder.",
+   "es": "En 1449 su propio hijo Abd al-Latif hizo matar a Ulugh Beg. Los sabios se dispersaron y el edificio quedó en ruinas; las fuentes difieren sobre cuándo y a manos de quién. Qushji siguió hacia Tabriz y Estambul; las tablas se copiaron en tierras persas y otomanas hasta el siglo XVIII y se imprimieron en Oxford en 1665. Una ciencia que depende de un solo gobernante puede acabar con un solo asesinato."
+  },
+  "slide": {
+   "from": 0,
+   "to": 364,
+   "step": 1,
+   "at": 40,
+   "name": {
+    "en": "Day of the year 1437",
+    "es": "Día del año 1437"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 163,
+    "key": "height",
+    "is": 73.83,
+    "by": 0.02
+   },
+   {
+    "v": -1,
+    "key": "tilt",
+    "is": 23.51,
+    "by": 0.003
+   },
+   {
+    "v": -1,
+    "key": "low",
+    "is": 26.81,
+    "by": 0.02
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "Ulugh Beg",
+    "who": "Biographical Encyclopedia of Astronomers, at McGill University",
+    "url": "https://islamsci.mcgill.ca/RASI/BEA/Ulugh_Beg_BEA.htm",
+    "for": {
+     "en": "the observatory, its people, the measured tilt, and the murder",
+     "es": "el observatorio, su gente, la inclinación medida y el asesinato"
+    }
+   },
+   {
+    "title": "Ulugh Beg",
+    "who": "Dictionary of Scientific Biography, at MacTutor",
+    "url": "https://mathshistory.st-andrews.ac.uk/DSB/Ulugh_Beg.pdf",
+    "for": {
+     "en": "the arc of 40.04 meters, the 1,018 stars and the ruin",
+     "es": "el arco de 40,04 metros, las 1018 estrellas y la ruina"
+    }
+   },
+   {
+    "title": "The star catalogues of Ptolemaios and Ulugh Beg",
+    "who": "F. Verbunt and R. H. van Gent, arXiv 1206.0628",
+    "url": "https://arxiv.org/abs/1206.0628",
+    "for": {
+     "en": "new places for the stars, brightness from al-Sufi",
+     "es": "posiciones nuevas para las estrellas, brillo de al-Sufi"
+    }
+   },
+   {
+    "title": "Practical Astronomy in the Islamicate World",
+    "who": "Stanford University",
+    "url": "https://web.stanford.edu/~fparviz/introduction.html",
+    "for": {
+     "en": "Qushji’s road and the later life of the tables",
+     "es": "el camino de Qushji y la vida posterior de las tablas"
+    }
+   },
+   {
+    "title": "Ulugh Beg, Prince of Stars",
+    "who": "Jean-Pierre Luminet, arXiv (2018)",
+    "url": "https://arxiv.org/pdf/1804.08352.pdf",
+    "for": {
+     "en": "the length of a degree on the arc, and a different account of the end",
+     "es": "la longitud de un grado en el arco y otro relato del final"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mars",
+  "year": {
+   "en": "1609",
+   "es": "1609"
+  },
+  "title": {
+   "en": "Eight minutes of Mars",
+   "es": "Ocho minutos de Marte"
+  },
+  "sub": {
+   "en": "Tycho’s numbers, Kepler’s pen",
+   "es": "Las cifras de Tycho, la pluma de Kepler"
+  },
+  "place": {
+   "en": "Prague, Bohemia",
+   "es": "Praga, Bohemia"
+  },
+  "story": {
+   "en": "Tycho Brahe measured Mars for decades, without a telescope, to about a minute of arc. After his death Johannes Kepler tried to fit those numbers to a circle, as everyone had for two thousand years. The best circle was wrong by 8 minutes, a quarter of the moon’s width. Others would have shrugged.",
+   "es": "Tycho Brahe midió Marte durante décadas, sin telescopio, con un error de cerca de un minuto de arco. Tras su muerte, Johannes Kepler intentó encajar esas cifras en un círculo, como todos durante dos mil años. El mejor círculo fallaba en 8 minutos, un cuarto del ancho de la Luna. Otros se habrían encogido de hombros."
+  },
+  "do": {
+   "en": "Send Mars around the sun and watch how far the circle’s prediction falls from the planet. Then change to the ellipse.",
+   "es": "Haz girar Marte alrededor del Sol y mira cuánto se aparta del planeta la predicción del círculo. Luego cambia a la elipse."
+  },
+  "found": {
+   "en": "“Those eight minutes pointed the road to a complete reformation in astronomy,” wrote Kepler. Here his circle misses the computed Mars of 1604 to 1606 by up to 9 minutes, far more than Tycho’s error. The ellipse stays within half a minute. Planets do not go in circles, and they hurry when they are near the sun.",
+   "es": "«Esos ocho minutos señalaron el camino a una reforma completa de la astronomía», escribió Kepler. Aquí su círculo se aparta del Marte calculado de 1604 a 1606 hasta 9 minutos, mucho más que el error de Tycho. La elipse no pasa de medio minuto. Los planetas no van en círculos, y se apresuran cuando están cerca del Sol."
+  },
+  "limit": {
+   "en": "Kepler needed years and many wrong turns that the bench leaves out: he first had to find the earth’s own path. He knew how planets move, not why. The pull behind it came with Newton. The marks on the drawing are far apart so that you can see them; the numbers are true.",
+   "es": "Kepler necesitó años y muchos caminos errados que esta mesa omite: antes tuvo que hallar el recorrido de la propia Tierra. Supo cómo se mueven los planetas, no por qué. La fuerza que hay detrás llegó con Newton. En el dibujo las marcas están muy separadas para que se vean; las cifras son las verdaderas."
+  },
+  "price": {
+   "en": "Tycho’s numbers rested on an island. The king gave him Hven for life, with its farms and the people on them, and his great work drew in all of them. By the 1590s, says his biographer, he treated them unreasonably. Their names are not on the instruments.",
+   "es": "Las cifras de Tycho descansaban sobre una isla. El rey le dio Hven de por vida, con sus granjas y su gente, y su gran obra los arrastró a todos. En la década de 1590, dice su biografía, los trataba de forma poco razonable. Sus nombres no están en los instrumentos."
+  },
+  "slide": {
+   "from": 0,
+   "to": 687,
+   "step": 1,
+   "at": 20,
+   "name": {
+    "en": "Days in the year of Mars",
+    "es": "Días del año de Marte"
+   }
+  },
+  "choices": [
+   {
+    "id": "circle",
+    "name": {
+     "en": "Circle",
+     "es": "Círculo"
+    }
+   },
+   {
+    "id": "ellipse",
+    "name": {
+     "en": "Ellipse",
+     "es": "Elipse"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 86,
+    "key": "gap",
+    "is": -8.7,
+    "by": 0.1,
+    "choice": "circle"
+   },
+   {
+    "v": -1,
+    "key": "worst",
+    "is": 9.3,
+    "by": 0.15,
+    "choice": "circle"
+   },
+   {
+    "v": -1,
+    "key": "worst",
+    "is": 0.47,
+    "by": 0.05,
+    "choice": "ellipse"
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "The great Martian catastrophe and how Kepler fixed it",
+    "who": "Owen Gingerich, Physics Today (2011)",
+    "url": "https://aip.brightspotcdn.com/PTO.v64.i9.50_1.online.pdf",
+    "for": {
+     "en": "the way from circle to ellipse, and the 8 minutes",
+     "es": "el camino del círculo a la elipse y los 8 minutos"
+    }
+   },
+   {
+    "title": "Kepler Applies the Scientific Method",
+    "who": "Case Western Reserve University",
+    "url": "https://astroweb.case.edu/ssm/gened/quothkepler.html",
+    "for": {
+     "en": "Kepler’s words about the eight minutes",
+     "es": "las palabras de Kepler sobre los ocho minutos"
+    }
+   },
+   {
+    "title": "Tycho Brahe",
+    "who": "MacTutor, University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Mathematicians/Brahe.html",
+    "for": {
+     "en": "how exact he was, and how he treated the people of Hven",
+     "es": "su exactitud y su trato a la gente de Hven"
+    }
+   },
+   {
+    "title": "Vicarious Hypothesis",
+    "who": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Vicarious_Hypothesis",
+    "for": {
+     "en": "the kind of circle that Kepler tried",
+     "es": "el tipo de círculo que probó Kepler"
+    }
+   }
+  ]
+ },
+ {
+  "id": "venus",
+  "year": {
+   "en": "1610",
+   "es": "1610"
+  },
+  "title": {
+   "en": "The planet with phases",
+   "es": "El planeta con fases"
+  },
+  "sub": {
+   "en": "A telescope",
+   "es": "Un telescopio"
+  },
+  "place": {
+   "en": "Florence, Italy",
+   "es": "Florencia, Italia"
+  },
+  "story": {
+   "en": "To the eye Venus is a bright point. In the autumn of 1610 Galileo’s telescope made it a small disk, and week by week the disk changed shape. That mattered. In Ptolemy’s order Venus always stays between us and the sun, so its lit side must face away from us. If Venus goes around the sun, it must show us every shape the moon does.",
+   "es": "Para el ojo, Venus es un punto brillante. En el otoño de 1610 el telescopio de Galileo lo convirtió en un pequeño disco, y semana a semana el disco cambiaba de forma. Eso importaba. En el orden de Ptolomeo, Venus está siempre entre nosotros y el Sol, así que su lado iluminado debe mirar hacia otra parte. Si Venus gira alrededor del Sol, debe mostrarnos todas las formas que muestra la Luna."
+  },
+  "do": {
+   "en": "Go through that winter. On one side is Venus as it was; on the other, what Ptolemy’s order allows on the same evening.",
+   "es": "Recorre aquel invierno. A un lado está Venus como fue; al otro, lo que permite el orden de Ptolomeo esa misma tarde."
+  },
+  "found": {
+   "en": "In early October Venus was 78% lit. In Ptolemy’s order it can never reach even one half. By the middle of December it was a half disk, and by the end of February a wide, thin sickle. One order of the world was finished.",
+   "es": "A comienzos de octubre Venus estaba iluminado en un 78 %. En el orden de Ptolomeo no puede llegar ni a la mitad. A mediados de diciembre era medio disco y a finales de febrero una hoz ancha y fina. Un orden del mundo se había acabado."
+  },
+  "limit": {
+   "en": "The phases do not prove that the earth moves. In Tycho’s order the planets circle the sun while the sun circles the earth, and Venus looks just the same. Galileo saw it far less sharply than this. For Ptolemy’s order we put the sun just beyond Venus’s farthest point; the farther away it stands, the thinner Venus gets.",
+   "es": "Las fases no prueban que la Tierra se mueva. En el orden de Tycho los planetas giran alrededor del Sol mientras el Sol gira alrededor de la Tierra, y Venus se ve igual. Galileo lo vio con mucha menos nitidez. Para el orden de Ptolomeo hemos puesto el Sol justo detrás del punto más lejano de Venus; cuanto más lejos está, más fino se ve Venus."
+  },
+  "price": {
+   "en": "Twenty-three years later the Inquisition made Galileo kneel and deny that the earth moves, and kept him under guard until he died.",
+   "es": "Veintitrés años después, la Inquisición obligó a Galileo a arrodillarse y negar que la Tierra se mueve, y lo mantuvo bajo vigilancia hasta su muerte."
+  },
+  "slide": {
+   "from": 0,
+   "to": 150,
+   "step": 1,
+   "at": 0,
+   "name": {
+    "en": "Days from 1 October 1610",
+    "es": "Días desde el 1 de octubre de 1610"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 0,
+    "key": "lit",
+    "is": 78,
+    "by": 1
+   },
+   {
+    "v": 0,
+    "key": "ptolemy",
+    "is": 40,
+    "by": 1
+   },
+   {
+    "v": 78,
+    "key": "lit",
+    "is": 50,
+    "by": 1
+   },
+   {
+    "v": 150,
+    "key": "lit",
+    "is": 1.3,
+    "by": 0.4
+   },
+   {
+    "v": -1,
+    "key": "worst",
+    "is": 39.9,
+    "by": 0.5
+   }
+  ],
+  "more": [
+   {
+    "url": "museum/galileo.html",
+    "name": {
+     "en": "The film: Galileo and the moving earth",
+     "es": "La película: Galileo y la Tierra que se mueve"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "The phases of Venus",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/indepth/PhasesVenus.html",
+    "for": {
+     "en": "what each order of the world predicts, and that Tycho’s fits as well",
+     "es": "lo que predice cada orden del mundo y que el de Tycho también encaja"
+    }
+   },
+   {
+    "title": "Galileo Galilei",
+    "who": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/galileo/",
+    "for": {
+     "en": "his life and the trial of 1633",
+     "es": "su vida y el juicio de 1633"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sextant",
+  "year": {
+   "en": "1781",
+   "es": "1781"
+  },
+  "title": {
+   "en": "What the sextant could not say",
+   "es": "Lo que el sextante no podía decir"
+  },
+  "sub": {
+   "en": "A sextant at sea",
+   "es": "Un sextante en el mar"
+  },
+  "place": {
+   "en": "Off Jamaica, the Caribbean",
+   "es": "Frente a Jamaica, el Caribe"
+  },
+  "story": {
+   "en": "Two small mirrors bring the sun down to the horizon, and an arm shows how far it was moved. At noon that height gives the latitude, even on a rolling deck. How far east or west one is, it does not say. For that a crew needed an exact clock, or the moon and long sums. This bench stands off Jamaica on 27 November 1781, because of what happened there.",
+   "es": "Dos espejos pequeños bajan el Sol hasta el horizonte, y un brazo muestra cuánto se ha movido. A mediodía esa altura da la latitud, incluso en una cubierta que se balancea. No dice cuánto se está al este o al oeste. Para eso la tripulación necesitaba un reloj exacto, o la Luna y largos cálculos. Esta mesa está frente a Jamaica el 27 de noviembre de 1781, por lo que ocurrió allí."
+  },
+  "do": {
+   "en": "Move the arm until the sun’s lower edge touches the sea. Read the latitude. Then go to Saint-Domingue, 400 kilometers away, and measure again.",
+   "es": "Mueve el brazo hasta que el borde inferior del Sol toque el mar. Lee la latitud. Luego ve a Saint-Domingue, a 400 kilómetros, y mide otra vez."
+  },
+  "found": {
+   "en": "Both islands give the same answer: 18 degrees north. On that day the crew of the British slave ship Zong took Jamaica for Saint-Domingue and sailed on past it. No instrument that measures only the noon sun could have told them apart.",
+   "es": "Las dos islas dan la misma respuesta: 18 grados norte. Aquel día la tripulación del barco negrero británico Zong tomó Jamaica por Saint-Domingue y pasó de largo. Ningún instrumento que mida solo el Sol de mediodía podría haberlas distinguido."
+  },
+  "limit": {
+   "en": "What was measured on board is not known; the ship’s log vanished. We do not say that a sextant was used. The mistake explains where the ship was. It does not explain what its men did next, and it excuses nothing.",
+   "es": "No se sabe qué se midió a bordo; el diario del barco desapareció. No afirmamos que se usara un sextante. El error explica dónde estaba el barco. No explica lo que sus hombres hicieron después, y no excusa nada."
+  },
+  "price": {
+   "en": "From 29 November the crew threw 132 living Africans into the sea in groups; some accounts count more. They said that water was short. The owners then claimed insurance for them, as for lost goods. The court argued over money, and nobody was tried for murder. Olaudah Equiano brought the news to Granville Sharp, and the outrage helped to build the movement against the trade. The same skill with the stars that filled the maps carried the ships of the slave trade and of empire.",
+   "es": "Desde el 29 de noviembre, la tripulación arrojó al mar en grupos a 132 africanos vivos; algunos relatos cuentan más. Dijeron que faltaba agua. Los dueños reclamaron después el seguro por ellos, como por mercancía perdida. El tribunal discutió sobre dinero y nadie fue juzgado por asesinato. Olaudah Equiano llevó la noticia a Granville Sharp, y la indignación ayudó a levantar el movimiento contra la trata. El mismo saber de las estrellas que llenó los mapas guio los barcos de la trata y del imperio."
+  },
+  "slide": {
+   "from": 30,
+   "to": 70,
+   "step": 0.02,
+   "at": 38,
+   "name": {
+    "en": "Angle on the sextant",
+    "es": "Ángulo en el sextante"
+   }
+  },
+  "choices": [
+   {
+    "id": "jamaica",
+    "name": {
+     "en": "Off Jamaica",
+     "es": "Frente a Jamaica"
+    }
+   },
+   {
+    "id": "hispaniola",
+    "name": {
+     "en": "Off Saint-Domingue",
+     "es": "Frente a Saint-Domingue"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 50.11,
+    "key": "latitude",
+    "is": 18.3,
+    "by": 0.04,
+    "choice": "jamaica"
+   },
+   {
+    "v": 50.11,
+    "key": "latitude",
+    "is": 18.3,
+    "by": 0.04,
+    "choice": "hispaniola"
+   }
+  ],
+  "more": [
+   {
+    "url": "events/atlantic-slave-trade-ouidah.html",
+    "name": {
+     "en": "The record of the Atlantic slave trade",
+     "es": "El registro de la trata atlántica"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Zong",
+    "who": "Understanding Slavery Initiative",
+    "url": "https://understandingslavery.com/casestudy/the-zong/",
+    "for": {
+     "en": "the mistaken island, the 132 people, the court, Equiano and Sharp",
+     "es": "la isla confundida, las 132 personas, el tribunal, Equiano y Sharp"
+    }
+   },
+   {
+    "title": "Horrific massacre that fueled drive to end slave trade",
+    "who": "Siddharth Kara, in the Harvard Gazette (2025)",
+    "url": "https://news.harvard.edu/gazette/story/2025/10/horrific-massacre-that-fueled-drive-to-end-slave-trade",
+    "for": {
+     "en": "27 November and the wrong reckoning of longitude",
+     "es": "el 27 de noviembre y el cálculo erróneo de la longitud"
+    }
+   },
+   {
+    "title": "Astronomy at Sea",
+    "who": "Whipple Museum, Cambridge",
+    "url": "https://www.whipplemuseum.cam.ac.uk/explore-whipple-collections/astronomy-and-empire/astronomy-sea",
+    "for": {
+     "en": "the sextant, longitude and empire",
+     "es": "el sextante, la longitud y el imperio"
+    }
+   },
+   {
+    "title": "Octant",
+    "who": "History of Science Museum, Oxford",
+    "url": "https://www.mhs.ox.ac.uk/animateit/octant/",
+    "for": {
+     "en": "how the mirrors work",
+     "es": "cómo funcionan los espejos"
+    }
+   }
+  ]
+ },
+ {
+  "id": "leavitt",
+  "year": {
+   "en": "1912",
+   "es": "1912"
+  },
+  "title": {
+   "en": "Stars that tell their distance",
+   "es": "Estrellas que dicen su distancia"
+  },
+  "sub": {
+   "en": "Glass plates and a magnifier",
+   "es": "Placas de vidrio y una lupa"
+  },
+  "place": {
+   "en": "Harvard, United States",
+   "es": "Harvard, Estados Unidos"
+  },
+  "story": {
+   "en": "Some stars swell and shrink, and grow bright and faint in a steady beat. Henrietta Swan Leavitt found them by comparing photographs on glass, plate by plate. In the Small Magellanic Cloud all stars are about equally far from us. For 25 of them she worked out the beat, and saw that the brighter ones beat more slowly.",
+   "es": "Algunas estrellas se hinchan y se encogen, y brillan más y menos con un pulso constante. Henrietta Swan Leavitt las halló comparando fotografías sobre vidrio, placa por placa. En la Pequeña Nube de Magallanes todas las estrellas están más o menos a la misma distancia de nosotros. De 25 de ellas calculó el pulso y vio que las más brillantes laten más despacio."
+  },
+  "do": {
+   "en": "The dots are nights on which a star was photographed. Try periods until they fall into one curve. Then see where that period puts the star among the 25.",
+   "es": "Los puntos son las noches en que se fotografió una estrella. Prueba periodos hasta que formen una sola curva. Luego mira dónde coloca ese periodo a la estrella entre las 25."
+  },
+  "found": {
+   "en": "The beat gives away the true brightness, and that gives the distance: of two stars with the same beat, one that looks a hundred times fainter is ten times farther away. With such stars Edwin Hubble showed in the 1920s that other galaxies lie far outside our own, and that the farther ones recede faster.",
+   "es": "El pulso delata el brillo verdadero, y este da la distancia: de dos estrellas con el mismo pulso, la que parece cien veces más débil está diez veces más lejos. Con estas estrellas, Edwin Hubble mostró en los años veinte que hay galaxias muy lejos de la nuestra, y que las más lejanas se alejan más deprisa."
+  },
+  "limit": {
+   "en": "Her 25 stars gave only relative distances; somebody had to measure one such star nearby. Ejnar Hertzsprung first tried in 1913. The periods here are hers. The brightnesses are modern ones, freed from the dimming of dust, and the nights and the curve are our own model.",
+   "es": "Sus 25 estrellas solo daban distancias relativas; alguien tenía que medir una de ellas cerca. Ejnar Hertzsprung lo intentó primero en 1913. Los periodos son los de ella. Los brillos son modernos, corregidos del polvo, y las noches y la curva son un modelo nuestro."
+  },
+  "price": {
+   "en": "The report was signed by the director, Edward Pickering; its first sentence says that it was prepared by Miss Leavitt. Women there were hired as “computers” for about 25 cents an hour, far less than the men, and were chosen, wrote Cecilia Payne later, to work and not to think.",
+   "es": "El informe lo firmó el director, Edward Pickering; su primera frase dice que lo preparó la señorita Leavitt. Allí se contrataba a mujeres como «computadoras» por unos 25 centavos la hora, mucho menos que a los hombres, y se las elegía, escribió después Cecilia Payne, para trabajar y no para pensar."
+  },
+  "slide": {
+   "from": 0.85,
+   "to": 1.15,
+   "step": 0.001,
+   "at": 0.9,
+   "name": {
+    "en": "Period to try",
+    "es": "Periodo que se prueba"
+   }
+  },
+  "choices": [
+   {
+    "id": "hv842",
+    "name": {
+     "en": "A quick star",
+     "es": "Una estrella rápida"
+    }
+   },
+   {
+    "id": "hv1365",
+    "name": {
+     "en": "A slower one",
+     "es": "Una más lenta"
+    }
+   },
+   {
+    "id": "hv823",
+    "name": {
+     "en": "A slow one",
+     "es": "Una lenta"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 1,
+    "key": "order",
+    "is": 100,
+    "by": 1,
+    "choice": "hv842"
+   },
+   {
+    "v": 1,
+    "key": "period",
+    "is": 4.289,
+    "by": 0.001,
+    "choice": "hv842"
+   },
+   {
+    "v": 1,
+    "key": "period",
+    "is": 12.417,
+    "by": 0.001,
+    "choice": "hv1365"
+   },
+   {
+    "v": 1,
+    "key": "period",
+    "is": 31.94,
+    "by": 0.001,
+    "choice": "hv823"
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "The Legacy of Henrietta Leavitt",
+    "who": "arXiv 2502.17438 (2025)",
+    "url": "https://arxiv.org/html/2502.17438v2",
+    "for": {
+     "en": "her 25 stars with her periods and today’s brightnesses, and Hubble’s use of them",
+     "es": "sus 25 estrellas con sus periodos y los brillos de hoy, y el uso que les dio Hubble"
+    }
+   },
+   {
+    "title": "Periods of 25 Variable Stars in the Small Magellanic Cloud",
+    "who": "H. S. Leavitt and E. C. Pickering, Harvard Circular 173 (1912), at ADS",
+    "url": "https://ui.adsabs.harvard.edu/abs/1912HarCi.173....1L/abstract",
+    "for": {
+     "en": "the report itself, which we know from the works listed here",
+     "es": "el propio informe, que conocemos por las obras citadas aquí"
+    }
+   },
+   {
+    "title": "Period-luminosity relation",
+    "who": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Period-luminosity_relation",
+    "for": {
+     "en": "who signed it, and Hertzsprung in 1913",
+     "es": "quién lo firmó, y Hertzsprung en 1913"
+    }
+   },
+   {
+    "title": "The labor and status of women computers",
+    "who": "American Institute of Physics",
+    "url": "https://www.aip.org/history/harvard-observatory/labor-status-women-computers",
+    "for": {
+     "en": "the pay, and Payne’s words",
+     "es": "la paga y las palabras de Payne"
+    }
+   }
+  ]
+ },
+ {
+  "id": "payne",
+  "year": {
+   "en": "1925",
+   "es": "1925"
+  },
+  "title": {
+   "en": "What the sun is made of",
+   "es": "De qué está hecho el Sol"
+  },
+  "sub": {
+   "en": "A spectroscope",
+   "es": "Un espectroscopio"
+  },
+  "place": {
+   "en": "Harvard, United States",
+   "es": "Harvard, Estados Unidos"
+  },
+  "story": {
+   "en": "Spread starlight into its colors and dark lines appear, the marks of the elements. The sun’s strongest lines come from calcium and iron, so people thought that the sun was made much like the earth. Cecilia Payne, then a doctoral student, asked another question: how many atoms are in a state to draw their line at all? The physicist Meghnad Saha of Calcutta had shown that heat decides it.",
+   "es": "Si se separa la luz de una estrella en sus colores, aparecen líneas oscuras, las marcas de los elementos. Las líneas más fuertes del Sol son del calcio y del hierro, así que se pensaba que estaba hecho más o menos como la Tierra. Cecilia Payne, entonces doctoranda, hizo otra pregunta: ¿cuántos átomos están en condiciones de dibujar su línea? El físico Meghnad Saha, de Calcuta, había mostrado que lo decide el calor."
+  },
+  "do": {
+   "en": "Heat the star and watch the lines come and go, though what it is made of never changes. Stop at 5,772 degrees kelvin, the heat of the sun.",
+   "es": "Calienta la estrella y mira cómo las líneas van y vienen, aunque está hecha siempre de lo mismo. Detente en 5772 grados kelvin, el calor del Sol."
+  },
+  "found": {
+   "en": "At the sun’s heat nearly every calcium atom can draw its violet line, but only about one hydrogen atom in 200 million can draw its red one. A weak hydrogen line therefore means a sea of hydrogen. Payne found it to be about a million times more common than the metals. The stars are made of hydrogen and helium.",
+   "es": "Con el calor del Sol, casi todos los átomos de calcio pueden dibujar su línea violeta, pero solo uno de cada 200 millones de átomos de hidrógeno puede dibujar la roja. Una línea débil de hidrógeno significa, pues, un mar de hidrógeno. Payne halló que era cerca de un millón de veces más común que los metales. Las estrellas están hechas de hidrógeno y helio."
+  },
+  "limit": {
+   "en": "We use one even pressure for all stars and draw the strength of the lines roughly; real air of stars is layered. The shares of ready atoms follow the laws of Saha and Boltzmann, and change somewhat with the pressure chosen.",
+   "es": "Usamos una misma presión para todas las estrellas y dibujamos la fuerza de las líneas de forma aproximada; la atmósfera real de una estrella tiene capas. Las proporciones de átomos listos siguen las leyes de Saha y Boltzmann, y cambian algo con la presión elegida."
+  },
+  "price": {
+   "en": "Henry Norris Russell, the leading voice in the field, called the result clearly impossible. So her thesis of 1925 says that the great amount of hydrogen is “almost certainly not real.” In 1929 Russell found the same by another way, and cited her. Harvard paid her as a technical assistant and left her courses out of its catalogue until 1945. In 1956 she became a professor.",
+   "es": "Henry Norris Russell, la voz principal en la materia, llamó al resultado claramente imposible. Por eso su tesis de 1925 dice que la gran cantidad de hidrógeno «casi con seguridad no es real». En 1929 Russell llegó a lo mismo por otro camino y la citó. Harvard le pagaba como ayudante técnica y no puso sus cursos en el catálogo hasta 1945. En 1956 fue nombrada profesora."
+  },
+  "slide": {
+   "from": 3500,
+   "to": 25000,
+   "step": 1,
+   "at": 9500,
+   "name": {
+    "en": "Heat of the star, in kelvin",
+    "es": "Calor de la estrella, en kelvin"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 5772,
+    "key": "oneIn",
+    "is": 200000000.0,
+    "by": 10000000.0
+   },
+   {
+    "v": 5772,
+    "key": "Ca",
+    "is": 0.99,
+    "by": 0.01
+   }
+  ],
+  "more": [],
+  "sources": [
+   {
+    "title": "Cecilia Payne and the Composition of the Stars",
+    "who": "American Museum of Natural History",
+    "url": "https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/cecilia-payne-profile",
+    "for": {
+     "en": "the finding, Russell’s verdict and her words, her title and 1956",
+     "es": "el hallazgo, el veredicto de Russell y las palabras de ella, su cargo y 1956"
+    }
+   },
+   {
+    "title": "A century ago, pioneering astrophysicist Cecilia Payne-Gaposchkin showed us what stars are made of",
+    "who": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/",
+    "for": {
+     "en": "a million times more hydrogen, Russell in 1929, and 1945",
+     "es": "un millón de veces más hidrógeno, Russell en 1929 y 1945"
+    }
+   },
+   {
+    "title": "How the Saha Ionization Equation Was Discovered",
+    "who": "A. R. Choudhuri, arXiv 1810.10898",
+    "url": "https://arxiv.org/pdf/1810.10898",
+    "for": {
+     "en": "Saha and his law",
+     "es": "Saha y su ley"
+    }
+   }
+  ]
+ }
+]
