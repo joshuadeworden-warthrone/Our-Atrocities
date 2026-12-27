@@ -3,7 +3,7 @@
 import { DECKS, MOST_PLACES, MOST_SPREADS, MOST_READINGS, reading, spread, newId } from './state.js';
 import { CARDS, shuffle, card } from './deck.js';
 import { face, back } from './art.js';
-import { t, lang, EN } from './words.js';
+import { t, lang, EN, local } from './words.js';
 
 const TALL = 1.72, today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
 
@@ -11,7 +11,7 @@ export function tarot(ui) {
   const { el, btn, icon, iconBtn, choice, DATA, app, state, save, toast, draw, learn, say, live } = ui, S = () => state();
   let D = null, wait = null, failed = false, view = { at: 'home' }, own = null, at = null, drawn = '', told = '';
   const box = el('section', { class: 's-table', hidden: true, 'aria-label': t('Cards') }), board = el('div', { class: 's-board' }), side = el('div', { class: 's-read' }); box.append(board, side);
-  function load() { wait ??= fetch(DATA.tarot).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = d; }).catch(() => { failed = true; wait = null; }).then(() => { if (ui.inside()) draw(); }); }
+  function load() { wait ??= fetch(DATA.tarot).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { D = local(d); }).catch(() => { failed = true; wait = null; }).then(() => { if (ui.inside()) draw(); }); }
   const waiting = () => failed ? [el('p', { class: 's-warn' }, t('The cards did not load. Check your connection and try again.')), btn(t('Try again'), () => { failed = false; draw(); }, { class: 's-act' })] : (load(), [el('p', { class: 's-hint' }, t('Fetching the cards'))]);
 
   /* ---------- Cards ---------- */
@@ -22,8 +22,8 @@ export function tarot(ui) {
   }
   const cite = s => s.split(/(\[\d+\])/).map(x => /^\[\d+\]$/.test(x) ? el('sup', {}, x) : x);
   function about(id, reversed) {  // What one card says. reversed: true or false for a card that was drawn, undefined when just looking.
-    const c = info(id), drawnCard = reversed !== undefined, W = c.waite, line = i => W[i] ? el('span', { lang: EN() }, `“${W[i]}”`) : t('The book gives no meaning for this card reversed.');
-    return [el('div', { class: 's-prose' }, el('h4', {}, t('In the picture')), el('p', { lang: EN() }, c.see), el('h4', {}, t('To think about')), drawnCard ? el('p', { lang: EN() }, c.think[+reversed]) : [el('p', {}, el('b', {}, t('Upright') + ': '), el('span', { lang: EN() }, c.think[0])), el('p', {}, el('b', {}, t('Reversed') + ': '), el('span', { lang: EN() }, c.think[1]))], el('p', { class: 's-asks', lang: EN() }, c.ask), el('p', { class: 's-hint' }, t('Written for this site, before any card was drawn. It is a suggestion, not a message.'))),
+    const c = info(id), drawnCard = reversed !== undefined, W = c.waite, line = i => W[i] ? el('span', { lang: EN(W[i]) }, `“${W[i]}”`) : t('The book gives no meaning for this card reversed.');
+    return [el('div', { class: 's-prose' }, el('h4', {}, t('In the picture')), el('p', { lang: EN(c.see) }, c.see), el('h4', {}, t('To think about')), drawnCard ? el('p', { lang: EN(c.think[+reversed]) }, c.think[+reversed]) : [el('p', {}, el('b', {}, t('Upright') + ': '), el('span', { lang: EN(c.think[0]) }, c.think[0])), el('p', {}, el('b', {}, t('Reversed') + ': '), el('span', { lang: EN(c.think[1]) }, c.think[1]))], el('p', { class: 's-asks', lang: EN(c.ask) }, c.ask), el('p', { class: 's-hint' }, t('Written for this site, before any card was drawn. It is a suggestion, not a message.'))),
       el('details', { class: 's-old' }, el('summary', {}, t('What Waite’s book said in 1911')), el('div', { class: 's-prose' }, drawnCard ? el('p', {}, line(+reversed)) : [el('p', {}, el('b', {}, t('Upright') + ': '), line(0)), el('p', {}, el('b', {}, t('Reversed') + ': '), line(1))], el('p', { class: 's-hint' }, t('A fortune-telling book of its time, quoted as it was printed. It speaks of illness, death, money and marriage as if cards could know. They cannot.')),
         c.old && el('p', { class: 's-hint' }, `${t('In the older Marseilles pattern')}: ${c.old}.`), el('p', { class: 's-hint' }, el('a', { href: D.sources[4][2], target: '_blank', rel: 'noopener' }, `${D.sources[4][0]}, ${D.sources[4][1]}`))))];
   }
@@ -129,16 +129,16 @@ export function tarot(ui) {
   const VIEW = {
     home: () => {
       const s = S(), T = s.tarot, mine = own != null && s.spreads[own]; if (!mine) own = null; const o = ours(T.spread) || D.spreads[0];
-      return [...ui.hub(t('Tarot cards')), el('p', { class: 's-hint' }, t('Pictures to think with. Cards cannot tell the future, and these do not claim to.')), lang === 'es' && el('p', { class: 's-hint' }, t('What is written about each card is only in English for now.')),
+      return [...ui.hub(t('Tarot cards')), el('p', { class: 's-hint' }, t('Pictures to think with. Cards cannot tell the future, and these do not claim to.')),
         el('label', { class: 's-field' }, t('A question, if you have one'), el('textarea', { rows: 2, maxlength: 300, value: T.question, oninput: e => { T.question = e.target.value; save(); } }), el('small', {}, t('Questions that start with “what” or “how” work better than “will I”.'))),
         el('div', {}, choice(t('Spread'), 'spread', [...D.spreads.map(x => [x.id, say(x.name, x.es)]), ...s.spreads.map((x, i) => [String(i), x.name || t('My spread')])], mine ? String(own) : o.id, v => { if (/^\d+$/.test(v)) own = +v; else { own = null; T.spread = v; } save(); draw(); }), el('p', { class: 's-hint s-after' }, mine ? mine.places.map((p, i) => p.name || `${t('Place')} ${i + 1}`).join(', ') : say(o.about, o.aboutEs)),
           el('div', { class: 's-row' }, mine ? btn(t('Edit this spread'), () => go('spread', own), { class: 's-link' }) : btn(t('Make your own spread'), () => { if (s.spreads.length >= MOST_SPREADS) return toast(t('You can keep 20 spreads. Delete one first.')); s.spreads.push(spread({ name: '', places: [{ name: '' }, { name: '' }, { name: '' }] })); own = s.spreads.length - 1; save(); go('spread', own); }, { class: 's-link' }))),
-        el('div', {}, decks(), el('div', { class: 's-peek', 'aria-hidden': 'true' }, ['m17', 'c02', 'm18', 'w13'].map(id => picture(id, T.deck, true))), el('p', { class: 's-hint' }, el('span', { lang: EN() }, cite(D.decks[T.deck].about)))),
+        el('div', {}, decks(), el('div', { class: 's-peek', 'aria-hidden': 'true' }, ['m17', 'c02', 'm18', 'w13'].map(id => picture(id, T.deck, true))), el('p', { class: 's-hint' }, el('span', { lang: EN(D.decks[T.deck].about) }, cite(D.decks[T.deck].about)))),
         el('label', { class: 's-tick' }, el('input', { type: 'checkbox', checked: T.reversed, onchange: e => { T.reversed = e.target.checked; save(); } }), t('Let cards come up reversed')),
         btn(t('Shuffle the cards'), begin, { class: 's-act' }),
         el('div', { class: 's-stack' }, btn(t('Look through all 78 cards'), () => go('cards')), s.readings.length > 0 && btn(`${t('Your readings')} (${s.readings.length})`, () => go('readings')), btn(t('How the draw works'), fair), btn(t('Where tarot comes from'), () => learn('tarot')))];
     },
-    cards: () => [home(), head(t('All 78 cards')), decks(), ...Object.entries(D.suits).map(([k, x]) => el('section', {}, el('h3', {}, say(x.name, x.es)), el('p', { class: 's-hint', lang: EN() }, cite(x.text)), el('ul', { class: 's-grid' }, CARDS.filter(c => c[0] === k).map(id => el('li', {}, el('button', { type: 'button', 'aria-label': name(id), title: name(id), onclick: () => go('card', id) }, picture(id, S().tarot.deck, true))))))), el('section', { class: 's-prose' }, el('h4', {}, t('Sources')), el('ol', {}, D.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))))],
+    cards: () => [home(), head(t('All 78 cards')), decks(), ...Object.entries(D.suits).map(([k, x]) => el('section', {}, el('h3', {}, say(x.name, x.es)), el('p', { class: 's-hint', lang: EN(x.text) }, cite(x.text)), el('ul', { class: 's-grid' }, CARDS.filter(c => c[0] === k).map(id => el('li', {}, el('button', { type: 'button', 'aria-label': name(id), title: name(id), onclick: () => go('card', id) }, picture(id, S().tarot.deck, true))))))), el('section', { class: 's-prose' }, el('h4', {}, t('Sources')), el('ol', {}, D.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))))],
     card: id => { const i = CARDS.indexOf(id), x = D.suits[id[0]]; return [el('div', { class: 's-back-row' }, home(t('All 78 cards'), 'cards'), el('span', {}), iconBtn('left', t('Previous card'), () => go('card', CARDS[i - 1]), { disabled: !i }), iconBtn('right', t('Next card'), () => go('card', CARDS[i + 1]), { disabled: i === 77 })), el('div', { class: 's-pic is-big' }, picture(id, S().tarot.deck)), el('div', {}, head(name(id)), el('p', { class: 's-kind' }, say(x.name, x.es))), ...about(id)]; },
     readings: () => { const s = S(); return [home(), head(t('Your readings')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Journal.')), el('ul', { class: 's-notes' }, s.readings.map(r => el('li', {}, el('b', {}, r.question || called(r)), el('span', {}, [when(r), r.question && called(r)].filter(Boolean).join(', ')), el('p', { class: 's-names' }, r.cards.map(c => name(card(c.c).id)).join(', ')), r.text && el('p', {}, r.text), el('div', { class: 's-row' },
       btn(t('Lay it out again'), () => relay(r), { class: 's-link', 'aria-label': `${t('Lay it out again')}: ${r.question || called(r)}` }),
