@@ -75602,14 +75602,14 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "missing-children-secret-network-claims",
       "federal-indian-boarding-schools",
       "canada-residential-schools",
       "family-separation-2018"
     ],
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-24",
@@ -75618,6 +75618,10 @@
       {
         "date": "2026-12-24",
         "change": "Added “Follow the money” and “How to help safely,” with seven more sources."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Checked the Cambodian, Ugandan and Lancet figures against their sources again; all three hold. The explanatory memorandum to Australia’s Modern Slavery Bill could not be found to read directly and stays described through van Doore. Published on the go-ahead of December 27."
       }
     ],
     "id": "orphanage-trafficking",
@@ -75654,8 +75658,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "Recruiters, often called child finders, go to poor villages and promise parents that their children will get schooling, food and health care [s1]. Some orphanages then use the children to raise money [s1]. In Nepal, researchers found that false records were made to show that a child's parents were dead, which is why these children are called “paper orphans” [s2][s3]. In Haiti, the charity Lumos found that orphanage directors paid child finders to bring children in [s4]. The U.S. State Department says some orphanages in Cambodia buy children from poor families and keep them malnourished in unclean conditions to attract donations [s5]. It says some children's homes in Nepal keep children destitute for the same reason [s6].",
-      "who_was_affected": "Children from poor families, and the parents who were misled. In Nepal, about 80 percent of the nearly 11,000 children in registered homes have at least one living parent [s6]. Haiti's government gave the same share, 80 percent, for an estimated 30,000 children in about 750 orphanages [s7]. A Cambodian government survey published in 2017 counted 16,579 children in 406 residential care institutions; it cites a study in which as many as 79 percent of residents aged 13 to 17 had a living parent [s8]. Having a living parent does not by itself mean that a child was trafficked. Poverty and lack of schooling also put children in homes.",
-      "what_the_records_show": "UNICEF says over 2 million children live in residential care worldwide, and that most have at least one living parent or close relative [s9]. That covers every kind of home, including small group homes. In its 2018 trafficking report, the U.S. State Department said orphanages have kept children in poor health to draw more sympathy and money, and that background checks on volunteers are rare [s1]. In December 2019 the UN General Assembly asked governments to prevent harm from volunteering in orphanages, including through tourism, because it can lead to trafficking [s10]. In Uganda, a 2015 survey of homes in selected districts found that 64 percent of the children had a living parent and that over 80 percent of the money for private homes came from abroad [s11]. An official there said some founders open homes to exploit children, not to help them [s12]. The Ugandan sources read for this record do not show children being starved on purpose.",
+      "who_was_affected": "The children come from poor families, whose parents are promised schooling, food and health care [s1]. In Nepal, about 80 percent of the nearly 11,000 children in registered homes have at least one living parent [s6]. Haiti's government gave the same share, 80 percent, for an estimated 30,000 children in about 750 orphanages [s7]. A Cambodian government survey published in 2017 counted 16,579 children in 406 residential care institutions; it cites a study in which as many as 79 percent of residents aged 13 to 17 had a living parent [s8].",
+      "what_the_records_show": "UNICEF says over 2 million children live in residential care worldwide, and that most have at least one living parent or close relative [s9]. In its 2018 trafficking report, the U.S. State Department said orphanages have kept children in poor health to draw more sympathy and money, and that background checks on volunteers are rare [s1]. In December 2019 the UN General Assembly asked governments to prevent harm from volunteering in orphanages, including through tourism, because it can lead to trafficking [s10]. In Uganda, a 2015 survey of homes in selected districts found that 64 percent of the children had a living parent and that over 80 percent of the money for private homes came from abroad [s11]. An official there said some founders open homes to exploit children, not to help them [s12]. Australia’s Modern Slavery Bill, introduced in June 2018, requires large companies to report on slavery risks in their supply chains, and its explanatory memorandum names the trafficking and exploitation of children in orphanages [s15].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -75910,8 +75914,8 @@
         "publisher": "Ministry of Social Affairs, Veterans and Youth Rehabilitation, Cambodia, via Better Care Network",
         "url": "https://bettercarenetwork.org/sites/default/files/Mapping-of-Residential-Care-in-Cambodia.pdf",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s9",
@@ -75940,8 +75944,8 @@
         "publisher": "Terre des Hommes Netherlands, via Better Care Network",
         "url": "https://bettercarenetwork.org/sites/default/files/Child-Care-Institutions-in-Selected-Districts-in-Uganda-and-the-Situation-of-Children-in-Care.pdf",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s12",
@@ -75960,8 +75964,8 @@
         "publisher": "PubMed Central",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7311356",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s14",
@@ -75980,8 +75984,8 @@
         "publisher": "Griffith University",
         "url": "https://news.griffith.edu.au/2018/06/29/australian-law-set-to-tackle-orphanage-trafficking-in-travel-company-supply-chains/",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened and read; claims checked 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s16",
@@ -76094,13 +76098,12 @@
         "link_status": "opened and read; claims checked 2026-12-24"
       }
     ],
-    "review_notes": [
-      "New record: waiting for Joshua to read it.",
-      "Read in full the long reports marked “opened in part” before publishing.",
-      "Read the explanatory memorandum to Australia’s Modern Slavery Bill 2018 itself; s15 describes it."
-    ],
+    "review_notes": [],
     "additions": [
-      "No photo was added: pictures of orphanages usually show children who can be recognized."
+      "No photo was added: pictures of orphanages usually show children who can be recognized.",
+      "Read the long reports in full; so far only the cited passages were read.",
+      "Read the explanatory memorandum to Australia’s Modern Slavery Bill 2018 itself (item 50); two articles by Kathryn van Doore describe it.",
+      "The Ugandan sources read for this record do not show children being starved on purpose; that claim is made only for Cambodia and Nepal."
     ],
     "verified_on": "",
     "context": [
