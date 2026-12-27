@@ -48955,6 +48955,10 @@
       {
         "date": "2026-12-27",
         "change": "Read the Truth and Reconciliation Commission’s report, which could not be opened before, and replaced an unopened article with the government’s account of the 1956 march and two Security Council resolutions. The deaths of 1976 change from “at least 176” to the official 575. The statement that the protests led to sanctions that ended apartheid is replaced by what the resolutions say. The dates now end in 1977, with the last event the record describes. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Made clear that the official count of 575 dead covers the whole country from June 1976 to February 1977, not Soweto alone, and added where the deaths were."
       }
     ],
     "id": "anti-apartheid-protests",
@@ -49008,7 +49012,7 @@
       "killed": {
         "low": 644,
         "high": null,
-        "note": "69 killed at Sharpeville in 1960, and 575 in the unrest of 1976 and early 1977 by the official count. The Truth and Reconciliation Commission wrote of more than 575."
+        "note": "69 killed at Sharpeville in 1960, and 575 across the whole country in the unrest of June 1976 to February 1977 by the official count, 390 of them in the Transvaal and 137 in the Western Cape. No source read gives a count for Soweto alone. The Truth and Reconciliation Commission wrote of more than 575."
       },
       "affected": null,
       "notes": ""
@@ -49018,7 +49022,7 @@
     "sections": {
       "what_happened": "On August 9, 1956, more than 20,000 women marched to the Union Buildings in Pretoria to protest against the extension of the pass laws to African women [s1] [s2]. Their leaders delivered petitions to the office of Prime Minister J. G. Strijdom [s2]. On March 21, 1960, police at Sharpeville opened fire on marchers protesting against the pass laws and killed 69 people [s1]. On June 16, 1976, students in Soweto marched against the order to teach in Afrikaans in Black schools [s1]. The Truth and Reconciliation Commission found that their march was peaceful until the police intervened with violence [s1]. After Sharpeville the UN Security Council called on South Africa to abandon apartheid [s3]. In November 1977 it decided that all states must stop supplying arms to South Africa [s4].",
       "who_was_affected": "Black South Africans and others who opposed apartheid [s1]. The commission found that many of the Sharpeville marchers were unarmed, many were women, and many belonged to no political party [s1]. Most of the victims of 1976 were under the age of 25, and many were schoolchildren [s1].",
-      "what_the_records_show": "The Truth and Reconciliation Commission found that the police at Sharpeville deliberately opened fire on an unarmed crowd, gave no order to disperse, and kept firing as the crowd fled, so that hundreds of people were shot in the back [s1]. It counted 69 people killed and more than 300 injured [s1]. For 1976 the government’s own inquiry, the Cillie Commission, found that 575 people died and 2,389 were injured; its inquiry covered June 16, 1976 to February 28, 1977 [s1]. The Truth and Reconciliation Commission found that in 1976 the police adopted a shoot-to-kill policy [s1]. It held the former state, the prime minister and the ministers of education and police accountable for gross human rights violations [s1].",
+      "what_the_records_show": "The Truth and Reconciliation Commission found that the police at Sharpeville deliberately opened fire on an unarmed crowd, gave no order to disperse, and kept firing as the crowd fled, so that hundreds of people were shot in the back [s1]. It counted 69 people killed and more than 300 injured [s1]. The government’s own inquiry, the Cillie Commission, covered June 16, 1976 to February 28, 1977, and found that 575 people died and 2,389 were injured [s1]. That count is for the whole country, where resistance spread after Soweto: 390 of the deaths were in the Transvaal and 137 in the Western Cape [s1]. The Truth and Reconciliation Commission found that in 1976 the police adopted a shoot-to-kill policy [s1]. It held the former state, the prime minister and the ministers of education and police accountable for gross human rights violations [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -49086,7 +49090,8 @@
     "verified_on": "2026-12-27",
     "additions": [
       "Add the later sanctions of the 1980s and the end of apartheid in 1994, with sources.",
-      "Read the Cillie Commission’s report itself."
+      "Read the Cillie Commission’s report itself.",
+      "Add a sourced count of the dead in Soweto itself in June 1976."
     ]
   },
   {
