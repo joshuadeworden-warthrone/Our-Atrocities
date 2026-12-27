@@ -35186,8 +35186,8 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -35201,6 +35201,10 @@
       {
         "date": "2026-12-17",
         "change": "HRW report re-checked; attribution and PA finding reworded to match it."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Reopened the Human Rights Watch report and added the Israel Security Agency’s data for 2004 as a Tier 1 source, and a 2005 review that gives the agency’s figures for the whole period. The death toll changes from 415, which counted civilians killed in all kinds of attack up to August 2002, to 525 people killed in suicide bombings from 2000 to 2005. Added the number of bombings each year and each group’s share. Cited each sentence. Published."
       }
     ],
     "id": "second-intifada-suicide-bombings",
@@ -35246,18 +35250,18 @@
     },
     "scale": {
       "killed": {
-        "low": 415,
-        "high": 415,
-        "note": "Israeli and other civilians killed by armed Palestinians, Sept 2000 to Aug 2002 (HRW); later total higher"
+        "low": 525,
+        "high": 525,
+        "note": "People killed in 147 suicide bombings from 2000 to 2005, civilians and members of the security forces together (Israel Security Agency figures, as published by the Intelligence and Terrorism Information Center)."
       },
       "affected": null,
-      "notes": ""
+      "notes": "Human Rights Watch counted more than 415 civilians killed in all attacks by armed Palestinians from September 30, 2000 to August 31, 2002."
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "During the Second Intifada, Palestinian armed groups sent suicide bombers into buses, restaurants, markets and other civilian places in Israel.",
-      "who_was_affected": "Israeli and other civilians. HRW counted more than 415 killed and over 2,000 injured by armed Palestinians from September 2000 to August 2002, most by suicide bombings, including 48 suicide bomb attacks on civilians in 2001 to mid-2002.",
-      "what_the_records_show": "Human Rights Watch concluded that the scale and systematic nature of these attacks met the definition of a crime against humanity. Hamas claimed 18 of the attacks, Islamic Jihad 12, the al-Aqsa Martyrs' Brigades 13 and the PFLP 3. HRW found no evidence that Arafat or the Palestinian Authority planned or ordered them, but said they bear 'significant political responsibility' for failing to prosecute those involved.",
+      "what_happened": "During the Second Intifada, Palestinian armed groups sent suicide bombers into buses, restaurants, markets and other civilian places in Israel [s1]. The bombers typically packed the explosives with nails and pieces of metal [s1]. At first only Hamas and Islamic Jihad carried out such bombings, and from early 2002 the al-Aqsa Martyrs’ Brigades and the Popular Front for the Liberation of Palestine did so too [s1]. Figures credited to the Israel Security Agency count 147 suicide bombings from 2000 to 2005: 4 in 2000, 35 in 2001, 60 in 2002, 26 in 2003, 15 in 2004 and 7 in 2005 [s3].",
+      "who_was_affected": "Human Rights Watch counted more than 415 Israeli and other civilians killed and more than 2,000 injured in attacks by armed Palestinians from September 30, 2000 to August 31, 2002, most of them in suicide bombings [s1]. In March 2002 alone, suicide bombings killed at least 80 Israeli civilians [s1]. Of 1,084 Israelis killed from 2000 to 2005, civilians and members of the security forces together, 525 died in suicide bombings [s3]. The Israel Security Agency reported that the 15 suicide attacks of 2004 were 0.4 percent of all attacks that year and caused 55 deaths, 48 percent of the total [s2].",
+      "what_the_records_show": "Human Rights Watch concluded that the scale and systematic nature of these attacks met the definition of a crime against humanity [s1]. Of the 48 suicide bombings of civilians that it examined, Hamas claimed 18, Islamic Jihad 12, the al-Aqsa Martyrs’ Brigades 13 and the Popular Front for the Liberation of Palestine 3 [s1]. It found no evidence that Yasir Arafat or the Palestinian Authority planned, ordered or carried out the attacks, but said that they bore “significant political responsibility” for the repeated deliberate killing of civilians [s1]. Over the whole period, about 40 percent of the suicide bombings were attributed to Hamas, about 27 percent to Islamic Jihad and about 23 percent to Fatah [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -35269,20 +35273,40 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/report/2002/10/15/erased-moment/suicide-bombing-attacks-against-israeli-civilians",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; all counts and conclusions confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the sections on the perpetrator groups and on crimes against humanity read 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "2004 Terrorism Data, published by the Israel Security Agency (communicated by the Government Press Office, January 5, 2005)",
+        "publisher": "Government of Israel",
+        "url": "https://www.gov.il/BlobFolder/generalpage/summary-of-terrorist-activity-2004/en/English_Terrorism_terrorsummary2004.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Palestinian Terrorism in 2005 (December 31, 2005)",
+        "publisher": "Intelligence and Terrorism Information Center at the Center for Special Studies; published on the Government of Israel’s website",
+        "url": "https://www.gov.il/BlobFolder/generalpage/2005-terrorism-review/en/English_SiteTransfer_DOCUMENTS_palestinian_terror_e.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections and charts on suicide bombing attacks and on victims read 2026-12-27",
+        "reliability": "The center is an Israeli research institute close to the intelligence community. Its figures here are credited to the Israel Security Agency."
       }
     ],
-    "review_notes": [
-      "Primary responsible party set to Hamas for filtering; the groups are listed in the unit field. Consider separate party entries.",
-      "Add a Tier 1 source (Israeli government or B'Tselem casualty data) and a total for 2000 to 2005.",
-      "Add statements by the groups claiming attacks."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add statements by the groups that claimed the attacks."
+    ]
   },
   {
     "id": "gaza-war-arms-and-funding",
@@ -46262,12 +46286,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "comfort-women-system"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46276,6 +46300,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Tokyo tribunal’s judgment as a Tier 1 source, three pages of Australia’s Department of Veterans’ Affairs, NIOD’s survey of the numbers and Shigeru Sato’s chapter on Java; nothing now rests on the encyclopedia article. The record now shows a range for the laborers who died on the railway, from at least 60,000 to about 225,000, and both counts of the prisoners who died. Added the 111 convictions in Singapore. The 1951 peace treaty is no longer mentioned, because no opened source covers it. Cited each sentence. Published."
       }
     ],
     "id": "romusha-forced-labor",
@@ -46309,40 +46337,83 @@
       "misconduct": [
         {
           "kind": "slavery",
-          "quote": "recruited or forced civilians, called rōmusha"
+          "quote": "recruited, sometimes on promises and at other times by force"
         },
         {
-          "kind": "torture",
-          "quote": "disease, starvation and beatings"
+          "kind": "prisoners",
+          "quote": "16,000 of 46,000 prisoners died in eighteen months"
         }
       ],
       "legal": [
         {
+          "status": "court",
+          "by": "International Military Tribunal for the Far East (1948)",
+          "quote": "a flagrant example of atrocities over an extended period in one area"
+        },
+        {
           "status": "convicted",
-          "by": "Postwar Allied trials",
-          "quote": "convicted Japanese and Korean guards and officers"
+          "by": "War crimes trials in Singapore (1946 to 1947)",
+          "quote": "111 Japanese and Korean soldiers were convicted in Singapore"
         }
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 60000,
+        "high": 225000,
+        "note": "Asian laborers who died on the Thailand–Burma Railway. Low: at least 60,000 (Tokyo tribunal, 1948). High: about 225,000, the top of the estimates NIOD reports. Australia’s Department of Veterans’ Affairs gives up to 90,000."
+      },
       "affected": null,
-      "notes": "On the Thailand–Burma Railway (1942 to 1943) about 12,000 of some 60,000 Allied prisoners and an estimated 80,000 to 100,000 Asian laborers died. Numbers for rōmusha across Southeast Asia (often given as millions recruited) are contested."
+      "notes": "More than 12,500 Allied prisoners of war also died on the railway (Australian Department of Veterans’ Affairs); the Tokyo tribunal found 16,000. Rōmusha elsewhere are not counted here: estimates for the Javanese sent overseas run from 160,000 to about 300,000, with death rates from 15 to 74 percent (NIOD)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In occupied Southeast Asia, Japan recruited or forced civilians, called rōmusha, to build railways, airfields and defenses. The best-known project is the Thailand–Burma Railway, built by Allied prisoners of war and Asian laborers under brutal conditions with disease, starvation and beatings.",
-      "who_was_affected": "Javanese, Malay, Tamil, Burmese and other Asian laborers; British, Australian, Dutch and American prisoners of war.",
-      "what_the_records_show": "Postwar Allied trials convicted Japanese and Korean guards and officers for crimes on the railway. Japan's 1951 San Francisco treaty and later agreements set compensation terms.",
+      "what_happened": "In occupied Southeast Asia the Japanese needed workers for a wide range of projects and mobilized large numbers of laborers, called rōmusha in Japanese [s7]. Nearly 300,000 Javanese rōmusha were sent to other parts of Southeast Asia and the Pacific, where they experienced harsh conditions and a brutal work regime [s7]. To link the railways of Thailand and Burma, Japanese Imperial General Headquarters decided to use prisoners of war [s2]. To supplement them, Burmese, Tamil, Javanese, Malayan and Chinese laborers were recruited, sometimes on promises and at other times by force [s2]. In Malaya men were drawn by the promise of pay and of three-month contracts, and in some places film showings were used to round up workers [s3]. Work on the line began in October 1942 [s4].",
+      "who_was_affected": "More than 60,000 Australian, British, Dutch and American prisoners of war worked on the railway [s4]. Australia’s Department of Veterans’ Affairs writes that approximately 200,000 Asian laborers were recruited for it in 1943, around 90,000 of them Burmese and around 75,000 from Malaya, including Malay, Tamil and Chinese people [s3]. More than 12,500 prisoners of war died on the railway, including some 2,800 Australians [s4]. The department writes that up to 90,000 rōmusha died there, and that their hardship was often far worse than that of the prisoners, who had military discipline and medical personnel [s3]. On Java, surviving Japanese statistics counted about 2.6 million rōmusha in November 1944 [s6]. The historian Shigeru Sato calculated that close to 10 million people on Java were mobilized for a time [s6].",
+      "what_the_records_show": "The International Military Tribunal for the Far East found that 16,000 of 46,000 prisoners died in eighteen months [s2]. It found that about 150,000 Asian laborers were employed and that at least 60,000 of them died during construction [s2]. It called the railway “a flagrant example of atrocities over an extended period in one area” [s2]. Between June 1946 and July 1947, 111 Japanese and Korean soldiers were convicted in Singapore for crimes committed on the railway, and 32 of them were sentenced to death [s5]. The Dutch institute NIOD writes that the Japanese kept very poor records and burned many of them after the capitulation [s6]. It reports estimates of 200,000 to 250,000 or more rōmusha on the railway, and of about 100,000 to about 225,000 dead [s6]. For the Javanese sent overseas, the most common estimate is about 300,000, while Sato puts the number between 160,000 and 200,000 [s6]. Estimates of how many of them died run from 15 to 40 percent, by Sato, to 74 percent, by Henk Hovinga [s6].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "How many rōmusha?",
+          "question": "How many Asian laborers died on the railway?",
           "positions": [
             {
-              "view": "Estimates of the number recruited and of deaths vary widely and are poorly documented.",
-              "source_id": "s1"
+              "view": "The Tokyo tribunal found in 1948 that at least 60,000 of about 150,000 died.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Australia’s Department of Veterans’ Affairs writes that up to 90,000 of approximately 200,000 died; one of its pages gives an estimate of 75,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "NIOD reports that researchers agree on a death rate of at least 50 percent, which gives estimates from about 100,000 to about 225,000.",
+              "source_id": "s6"
+            }
+          ]
+        },
+        {
+          "question": "How many prisoners of war died on the railway?",
+          "positions": [
+            {
+              "view": "The Tokyo tribunal found that 16,000 of 46,000 died.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Australia’s Department of Veterans’ Affairs gives more than 12,500 of more than 60,000.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many Javanese were sent overseas, and how many died?",
+          "positions": [
+            {
+              "view": "Sato’s 2005 chapter says nearly 300,000 were sent and more than half never made it back.",
+              "source_id": "s7"
+            },
+            {
+              "view": "NIOD reports that Sato elsewhere put the number at 160,000 to 200,000 and the survivors at about 135,000, and that Hovinga’s figure of 77,000 survivors counts only those who reached Dutch reception camps.",
+              "source_id": "s6"
             }
           ]
         }
@@ -46356,29 +46427,85 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Burma-Railway",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal for the Far East, Part B, Chapter VIII: Conventional War Crimes, section on the Burma-Siam Railway (1948)",
+        "publisher": "International Military Tribunal for the Far East; scan at the Library of Congress",
+        "url": "https://tile.loc.gov/storage-services/service/ll/llmlp/Judgment-IMTFE-Vol-II-PartB-Chapter-VIII/Judgment-IMTFE-Vol-II-PartB-Chapter-VIII.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the Burma-Siam Railway read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Prisoners and labourers on the Burma-Thailand Railway in World War II (updated December 12, 2025)",
+        "publisher": "Anzac Portal, Department of Veterans’ Affairs, Australian Government",
+        "url": "https://anzacportal.dva.gov.au/wars-and-missions/ww2/pows/burma-thailand-railway/prisoners",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Burma–Thailand Railway, media backgrounder (January 31, 2020)",
+        "publisher": "Department of Veterans’ Affairs, Australian Government",
+        "url": "https://www.dva.gov.au/media/media-backgrounders/burma-thailand-railway",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "War crimes trials for the Japanese after World War II (updated December 12, 2025)",
+        "publisher": "Anzac Portal, Department of Veterans’ Affairs, Australian Government",
+        "url": "https://anzacportal.dva.gov.au/wars-and-missions/ww2/pows/asia/war-crimes-trials",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on sentences and on the railway trials read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Japanese Occupation and Pacific War (in numbers)",
+        "publisher": "NIOD Institute for War, Holocaust and Genocide Studies, Amsterdam",
+        "url": "https://www.niod.nl/en/questions/the-japanese-occupation-and-pacific-war-in-numbers/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on rōmusha and on the Burma-Siam railway read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "“Economic Soldiers” in Java: Indonesian Laborers Mobilized for Agricultural Projects, Shigeru Sato, in Asian Labor in the Wartime Japanese Empire (2005)",
+        "publisher": "Routledge (Taylor & Francis)",
+        "url": "https://www.taylorfrancis.com/chapters/edit/10.4324/9781315706290-23/economic-soldiers-java-indonesian-laborers-mobilized-agricultural-projects-shigeru-sato",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening of the chapter, as shown on the publisher’s page, read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "The doc's '270,000 Javanese of 4 to 10 million' figures need Tier 2 sources before use.",
-      "Needs Tier 1 (war crimes trial records) and Tier 2 history."
-    ],
+    "review_notes": [],
     "parent": "japan-war-crimes-asia",
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "atlantic-slave-trade-ouidah",
       "congo-free-state"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46387,6 +46514,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the 1873 treaty with Zanzibar, the 1890 Brussels Act and UNESCO’s listing of Zanzibar as Tier 1 sources, and studies by John Wright, Ralph Austen and Nathan Nunn; nothing now rests on the encyclopedia article. The total of 11 to 17 million people is no longer shown, because no opened source gives a total for the whole period; the record gives the estimates by period. The clove plantations, the concubines and Mauritania’s abolition are no longer mentioned, because no opened source covers them. Cited each sentence. Published."
       }
     ],
     "id": "trans-saharan-indian-ocean-slave-trades",
@@ -46420,31 +46551,54 @@
           "kind": "slavery",
           "quote": "enslaved Africans were taken north across the Sahara"
         }
+      ],
+      "interpretation": [
+        {
+          "by": "The powers at the Brussels Conference (1890)",
+          "quote": "the crimes and devastations engendered by the traffic in African slaves"
+        }
       ]
     },
     "scale": {
       "killed": null,
-      "affected": {
-        "low": 11000000,
-        "high": 17000000,
-        "note": "People taken across the Sahara, Red Sea and Indian Ocean (estimates)"
-      },
-      "notes": "Mortality on Saharan crossings was high but is poorly recorded."
+      "affected": null,
+      "notes": "No total for the whole period is shown. Estimates for the Sahara up to 1500 run from about 3.5 million to nearly 6 million people (Wright). For the three trades together from 1400 to 1900, Nunn gives about 6 million from Austen’s data. The export figures leave out people killed in raids or on the way to the coast."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "For over a thousand years, enslaved Africans were taken north across the Sahara and east across the Red Sea and Indian Ocean to North Africa, the Middle East, Persia and South Asia. In the 1800s Zanzibar became a hub of the East African trade, supplying clove plantations and markets abroad. Britain forced the closure of Zanzibar's slave market in 1873.",
-      "who_was_affected": "Africans from West, Central and East Africa, including many women and children taken as domestic workers and concubines.",
-      "what_the_records_show": "Estimates rely on economic historians' reconstructions (for example Ralph Austen) because records are thin. Mauritania became the last country to abolish slavery, in 1981, and made it a crime in 2007.",
+      "what_happened": "From the seventh century up to the twentieth, enslaved Africans were taken north across the Sahara to the Maghreb and other Mediterranean destinations [s2]. In the Red Sea trade, people were taken from inland of the Red Sea and shipped to the Middle East and India [s3]. In the Indian Ocean trade, people were taken from Eastern Africa and shipped to the Middle East and India or to plantation islands in the Indian Ocean [s3]. Zanzibar was one of the main slave-trading ports in East Africa [s5]. By a treaty with Britain of June 5, 1873, the Sultan of Zanzibar, Barghash bin Said, agreed that the export of slaves from the mainland coast “shall entirely cease” and that all public markets for imported slaves in his dominions would be closed [s4]. The treaty says that the earlier treaties had “proved ineffectual” [s4]. In 1890 the powers that met at Brussels, the Sultan of Zanzibar among them, signed a General Act against “the crimes and devastations engendered by the traffic in African slaves” [s6].",
+      "who_was_affected": "The people enslaved came from south of the Sahara, from inland of the Red Sea and from Eastern Africa [s3]. Nathan Nunn notes that the export figures do not include those who were killed during the raids or who died on the journey to the coast [s3]. The Brussels Act required its signatories to punish the organizers of “man-hunts” and those who mutilated adults and male infants [s6].",
+      "what_the_records_show": "Estimates of the number taken alive across the Sahara up to the year 1500 range from about 3.5 million, by John Wright, and 4.32 million, by Ralph Austen, to nearly 6 million, by Mauny [s2]. Wright concludes that at its most active, probably in the mid-nineteenth century, the Saharan trade might have carried 8,000 people a year, against nearly 90,000 a year in the Atlantic trade of the 1780s [s2]. He bases this on the yearly reports that British consular officials in Libya and the Saharan oases compiled in the 1840s and 1850s [s8]. Using Austen’s data, the economist Nathan Nunn puts the three trades together at about 6 million people exported between 1400 and 1900, beside approximately 12 million in the Atlantic trade [s3]. Austen wrote of his own census that its results are far from precise [s7]. His 1992 revision lowered the earlier estimates for Libya, because they had treated the highest export years as normal [s7].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Scale",
+          "question": "How many people were taken?",
           "positions": [
             {
-              "view": "Estimates of 11 to 17 million people over twelve centuries are reconstructions with wide uncertainty.",
-              "source_id": "s1"
+              "view": "For the Sahara up to 1500, estimates run from about 3.5 million (Wright) to nearly 6 million (Mauny).",
+              "source_id": "s2"
+            },
+            {
+              "view": "For the Saharan, Red Sea and Indian Ocean trades together from 1400 to 1900, Nunn uses Austen’s data to give about 6 million.",
+              "source_id": "s3"
+            },
+            {
+              "view": "No total for the whole period is given in the sources read for this entry, and Austen calls his own figures far from precise.",
+              "source_id": "s7"
+            }
+          ]
+        },
+        {
+          "question": "How large was the Saharan trade at its height?",
+          "positions": [
+            {
+              "view": "Earlier estimates put it at 20,000 or more people a year.",
+              "source_id": "s8"
+            },
+            {
+              "view": "Wright, from the British consular reports, puts it at perhaps 8,000 a year at most.",
+              "source_id": "s8"
             }
           ]
         }
@@ -46458,21 +46612,86 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/slavery-sociology",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Trans-Saharan Slave Trade, John Wright (2007), chapter 20: Conclusions",
+        "publisher": "Routledge (Taylor & Francis)",
+        "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9780203962817-20/conclusions-john-wright",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening of the chapter, as shown on the publisher’s page, read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Long-Term Effects of Africa’s Slave Trades, Nathan Nunn, Working Paper 13367 (September 2007)",
+        "publisher": "National Bureau of Economic Research",
+        "url": "https://www.nber.org/system/files/working_papers/w13367/w13367.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the historical background and the description of the data read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Treaty between Her Majesty and the Sultan of Zanzibar for the suppression of the slave-trade, June 5, 1873, as printed in Foreign Relations of the United States, 1873",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1873p1v1/d196",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Stone Town of Zanzibar, World Heritage List",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/173/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the statement of Outstanding Universal Value read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "General Act of the Brussels Conference Relative to the African Slave Trade, July 2, 1890",
+        "publisher": "To Enter Africa from America, University of Nebraska–Lincoln",
+        "url": "https://africafromamerica.unl.edu/item/teaa.en.government.0002",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the preamble and articles V, XVI, XVII, XXVII and LXX read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The Mediterranean Islamic Slave Trade out of Africa: A Tentative Census, Ralph A. Austen, Slavery & Abolition 13:1 (1992), pages 214 to 248",
+        "publisher": "Frank Cass, London; copy hosted by the College of Wooster",
+        "url": "https://medpopculture.voices.wooster.edu/wp-content/uploads/sites/140/2018/01/austen_mediterranean-islamic-slave-trade.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the section and tables on the Maghrib read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "The Trans-Saharan Slave Trade, John Wright (2007), publisher’s preview",
+        "publisher": "Routledge",
+        "url": "https://api.pageplace.de/preview/DT0400.9781134179879_A24928320/preview-9781134179879_A24928320.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on the British consular reports read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 (Austen; Lovejoy, Transformations in Slavery, Cambridge UP) for the range.",
-      "Party 'Various' is new; consider splitting by era.",
-      "Marker at Zanzibar slave market."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -47425,12 +47644,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "yanomami-haximu-massacre",
       "brazil-truth-commission"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -47439,6 +47658,10 @@
       {
         "date": "2026-12-18",
         "change": "Source could not be opened here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the National Truth Commission’s chapter on Indigenous peoples, read in Portuguese, as a Tier 1 source; the newspaper article could not be opened and is no longer cited. The rediscovery of the report is now dated November 2012, not 2013. Added the report’s findings on disease, forced labor and land, the Massacre of the 11th Parallel, the commission’s estimate of at least 8,350 killed from 1946 to 1988, and the two accounts of how many officials were indicted. Cited each sentence. Published."
       }
     ],
     "id": "figueiredo-report-indigenous-abuses",
@@ -47472,25 +47695,49 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "killings, torture, enslavement, land theft and deliberate infection of Indigenous peoples"
+          "quote": "machine-gunned a group of Cinta Larga"
+        },
+        {
+          "kind": "torture",
+          "quote": "punished and tortured them"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
-          "by": "Prosecutor Jader de Figueiredo Correia (1967)",
-          "quote": "delivered a report of about 7,000 pages"
+          "by": "Investigation commission of the Ministry of the Interior, chaired by Jader de Figueiredo Correia (1967)",
+          "quote": "delivered a report of more than 7,000 pages in 30 volumes"
+        }
+      ],
+      "interpretation": [
+        {
+          "by": "Brazil’s National Truth Commission (2014)",
+          "quote": "recognized a genocide against Indigenous people"
         }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1967 prosecutor Jader de Figueiredo Correia delivered a report of about 7,000 pages documenting killings, torture, enslavement, land theft and deliberate infection of Indigenous peoples, much of it by officials of Brazil's Indian Protection Service (SPI) [s1]. The SPI was dissolved, but the report disappeared and was rediscovered in 2013 [s1].",
-      "who_was_affected": "Indigenous peoples across Brazil.",
-      "what_the_records_show": "The report was rediscovered in Brazil's Indian Museum archive in 2013 and examined by the National Truth Commission [s1].",
+      "what_happened": "In 1967 an investigation commission of Brazil’s Ministry of the Interior, chaired by the prosecutor Jader de Figueiredo Correia, delivered a report of more than 7,000 pages in 30 volumes [s2]. It documented torture, mistreatment, abusive imprisonment, the forced taking of Indigenous labor and the theft of the riches of Indigenous lands by officials at several levels of the Indian Protection Service (SPI), the agency founded in 1910 to protect Indigenous people [s2]. It denounced the deliberate introduction of smallpox, influenza, tuberculosis and measles among them [s2]. The National Indian Foundation (Funai) replaced the SPI in 1967 [s2]. The report was rediscovered in November 2012 [s2].",
+      "who_was_affected": "In the south of the old state of Mato Grosso, Guarani and Kaiowá people were forced onto small reserves, where the chiefs of the agency’s posts held them in illegal cells and punished and tortured them [s2]. For the seizure of Indigenous land there, the report attached a list of the people who received it and their ties to politicians, judges, military officers and public officials [s2]. Among the cases that Brazil’s National Truth Commission describes is the Massacre of the 11th Parallel of October 1963, in which gunmen in the pay of a rubber company machine-gunned a group of Cinta Larga [s2].",
+      "what_the_records_show": "The National Truth Commission wrote in 2014 that Figueiredo, in his official report, recognized a genocide against Indigenous people [s2]. The commission estimated that at least 8,350 Indigenous people were killed between 1946 and 1988 through the action or the omission of government agents, counting only the cases it studied, and said that the real number must be far greater [s2]. A list supplied by Funai in 1969 names 13 SPI employees who were dismissed and indicted as a result of the report, and the commission found no trace of trials or punishments after that [s2]. One account cited by the commission says that the investigation removed 200 SPI employees and indicted 134 [s2]. The SPI’s central archive burned in 1967, in a fire that the commission calls arson [s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many officials were held to account?",
+          "positions": [
+            {
+              "view": "A Funai list of 1969 names 13 employees dismissed and indicted, and the truth commission found no trace of trials or punishments afterwards.",
+              "source_id": "s2"
+            },
+            {
+              "view": "An account cited by the commission says that 200 employees were removed and 134 indicted.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -47500,23 +47747,31 @@
         "publisher": "The Guardian (needs a Tier 1 copy)",
         "url": "https://www.theguardian.com/world/2013/may/29/brazil-figueiredo-genocide-report",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: theguardian.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "could not be opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Relatório da Comissão Nacional da Verdade, volume II, text 5: Violações de direitos humanos dos povos indígenas (December 2014; in Portuguese)",
+        "publisher": "Comissão Nacional da Verdade; published by the Government of Brazil",
+        "url": "https://www.gov.br/mdh/pt-br/navegue-por-temas/memoria-e-verdade/recomendacoes-da-comissao-nacional-da-verdade/relatorio-final-da-cnv-volume-ii-pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the passages on the Figueiredo Report and the Cinta Larga read in Portuguese 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source (the report itself or the National Truth Commission's chapter on Indigenous peoples) and an opened Tier 2 source; the Guardian blocks this environment."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No count for the abuses in the report is shown. Brazil’s National Truth Commission estimated at least 8,350 Indigenous people killed between 1946 and 1988 in the cases it studied, a longer period than this record covers."
     },
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -50029,11 +50284,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "wu-hu-ran-min-jie-massacre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50046,6 +50301,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Famine to War or military campaign, Massacre, Famine."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Book of Jin’s population totals, read in Chinese, as a Tier 1 source, and Rafe de Crespigny’s two-part history of the period; nothing now rests on the encyclopedia article. Added the dates of the main events from 189 to 280 and the reasons the registers cannot be read as a death toll. Cao Cao’s killings in Xu province and the claim of 36 to 40 million deaths are no longer mentioned, because no opened source covers them. Cited each sentence. Published."
       }
     ],
     "id": "three-kingdoms-wars",
@@ -50075,7 +50334,6 @@
     "type": {
       "primary": "war",
       "secondary": [
-        "massacre",
         "famine"
       ]
     },
@@ -50083,40 +50341,40 @@
       "subject": "war",
       "misconduct": [
         {
-          "kind": "killing",
-          "quote": "Armies massacred cities"
+          "kind": "removal",
+          "quote": "driven from their homes by war and famine"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "the census collapse also reflects lost registration and flight"
+          "by": "The historian Rafe de Crespigny",
+          "quote": "the loss was certainly not so great as the figures would indicate"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Registered population fell from about 56 million (157 CE) to about 16 million (280 CE). Historians caution that much of the drop reflects people leaving the tax registers, not deaths, so a death toll of 36 to 40 million cannot be read from it."
+      "notes": "The registered population fell from 56,486,856 people in 157 to 16,163,863 in 280 (Book of Jin). Much of the drop reflects people leaving the tax registers, so no death toll can be read from it (de Crespigny)."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Yellow Turban rebellion of 184 CE began decades of war. Warlords fought over the collapsing Han dynasty, which formally ended in 220; China then split into the states of Wei, Shu and Wu until the Jin dynasty reunified it in 280. Armies massacred cities, such as Cao Cao's killings in Xu province in 193 to 194, and war brought famine and epidemics.",
-      "who_was_affected": "Chinese civilians, farmers and soldiers across the empire.",
-      "what_the_records_show": "The main record is Chen Shou's Records of the Three Kingdoms (3rd century) and the official census figures.",
+      "what_happened": "On September 24, 189 the general Dong Zhuo led his army into the capital, Luoyang, and the power of the Han imperial government ended [s3]. He was driven west in 191 and assassinated in 192, and the alliance against him broke up into what Rafe de Crespigny calls “an anarchy of warfare” across the whole of the plain [s3]. One of the contenders, Liu Bei, had first made his name in the Yellow Turban rebellion of 184 [s3]. Another, Cao Cao, took Emperor Xian under his protection and control in 196 [s3]. On December 11, 220 his son Cao Pi, the ruler of Wei, received the abdication of the last Han emperor [s3]. Liu Bei made a rival claim as emperor in Sichuan on May 15, 221, and Sun Quan took the imperial title in Wu on June 23, 229 [s3]. The conquest of Liu Bei’s state, Shu-Han, was complete by 264, and Sima Yan then founded the Jin dynasty [s3] [s4]. The last ruler of Wu, Sun Hao, surrendered on May 1, 280 [s4].",
+      "who_was_affected": "De Crespigny writes of great numbers of refugees, driven from their homes by war and famine [s3]. Near Cao Cao’s headquarters there was arable land that refugees had abandoned [s3]. The years of civil war took a toll in the heartland of China and brought a dramatic decline along the northern frontier [s4].",
+      "what_the_records_show": "The Book of Jin gives the registered population in 157 as 10,677,960 households and 56,486,856 people [s2]. It gives the total after the conquest of Wu in 280 as 2,459,840 households and 16,163,863 people [s2]. De Crespigny writes that the population may have declined, but that “the loss was certainly not so great as the figures would indicate” [s4]. He explains, following Bielenstein, that the Jin household figures are a taxation list and not a true census [s4]. People avoided the registers by keeping at a distance from government agencies or by sheltering under the protection of great families [s4]. He notes that the region south of the Yangzi was being colonized in the same years [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Popular lists use the census drop to claim 36 to 40 million deaths.",
-              "source_id": "s1"
+              "view": "Read at face value, the registers show a fall from about 56 million people in 157 to about 16 million in 280.",
+              "source_id": "s2"
             },
             {
-              "view": "Historians say the census collapse also reflects lost registration and flight, so the real toll is unknown.",
-              "source_id": "s1"
+              "view": "De Crespigny writes that the Jin figures count the people under the direct control of the administration, so the loss of life cannot be read from them.",
+              "source_id": "s4"
             }
           ]
         }
@@ -50130,28 +50388,53 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Three-Kingdoms",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Book of Jin (Jin shu), chapter 14: Treatise on Geography, part 1 (compiled under the Tang dynasty; in Chinese)",
+        "publisher": "Chinese Text Project",
+        "url": "https://ctext.org/wiki.pl?chapter=61235&if=gb&remap=gb",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Three Kingdoms and Western Jin: A History of China in the Third Century AD, part I, Rafe de Crespigny, East Asian History 1 (June 1991)",
+        "publisher": "Australian National University, Open Research Repository",
+        "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/665f1337-89af-4cf2-a785-3cc5639bda80/content",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the civil war and of the three states read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Three Kingdoms and Western Jin: A History of China in the Third Century AD, part II, Rafe de Crespigny, East Asian History 2 (December 1991)",
+        "publisher": "Australian National University, Open Research Repository",
+        "url": "https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/f0da2b74-9172-4412-a128-7fb821612951/content",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the unification of 265 to 280 and the discussion of the population records read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
-      "Joshua asked for this again Dec 17; added with the census caveat instead of a death range.",
-      "Needs Tier 2 (e.g. de Crespigny) and Tier 1 (Records of the Three Kingdoms)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "three-kingdoms-wars"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50160,6 +50443,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Book of Jin’s account, read in Chinese, as a Tier 1 source, and three scholarly sources; nothing now rests on the encyclopedia article. Added the reward for heads, the orders sent to other garrisons, and Ran Min’s defeat and death. Cited each sentence. Published."
       }
     ],
     "id": "wu-hu-ran-min-jie-massacre",
@@ -50193,7 +50480,13 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "ordered the killing of the Jie and other non-Han peoples"
+          "quote": "led the people of Zhao in person to kill the Hu and the Jie"
+        }
+      ],
+      "interpretation": [
+        {
+          "by": "The political scientist Victoria Tin-bor Hui",
+          "quote": "execution of the Jie and extermination of their kind"
         }
       ]
     },
@@ -50201,7 +50494,7 @@
       "killed": {
         "low": null,
         "high": 200000,
-        "note": "The Book of Jin says more than 200,000 died, including Han Chinese killed for looking like Jie"
+        "note": "The Book of Jin says that more than 200,000 died; the figure cannot be checked against any other record."
       },
       "affected": null,
       "notes": ""
@@ -50209,21 +50502,21 @@
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the Jin dynasty lost northern China in the early 300s, states founded by non-Han peoples (the 'Five Barbarians') fought each other and the Han population. In 350 CE Ran Min, who had taken power in the Jie-led Later Zhao state, ordered the killing of the Jie and other non-Han peoples in its capital; Han people with high noses or full beards were also killed.",
-      "who_was_affected": "The Jie and other non-Han peoples, and Han Chinese mistaken for them.",
-      "what_the_records_show": "The record is the Book of Jin (Jin Shu), an official history compiled about 300 years later in the Tang dynasty.",
+      "what_happened": "The Sixteen Kingdoms era in north China ran from 304 to 439 [s5]. In 349 turmoil broke out in the Later Zhao state, and Shi Min, an ethnic Chinese adopted into the ruling family, emerged victorious [s4]. He took back his original family name, Ran, and founded a state called Wei [s4]. The Book of Jin says that after a force of Jie soldiers tried to kill him, he opened the gates of the capital, and that the Hu and the Jie crowded out while people of Zhao from a hundred li around came in [s2]. Seeing that the Hu would not serve him, he announced that any person of Zhao who brought a Hu head to the Fengyang Gate would be promoted [s2]. The history says that tens of thousands of heads were taken in a single day [s2]. It says that Ran Min then led the people of Zhao in person to kill the Hu and the Jie, whatever their rank, sex or age [s2]. Commanders elsewhere killed those in their own garrisons on his written orders [s2]. Victoria Tin-bor Hui dates the killing to 350 [s3].",
+      "who_was_affected": "The victims were the Jie and others whom the history calls Hu [s2]. The Book of Jin says that of the people with high noses and full beards, as many as half were killed by mistake [s2]. It says that the bodies were left outside the city walls and eaten by wild dogs and wolves [s2].",
+      "what_the_records_show": "The account comes from the Book of Jin, an official history compiled under the Tang dynasty [s2]. It gives the dead as more than 200,000 [s2]. Hui lists the episode among the mass killings of Chinese history, under the phrase “execution of the Jie and extermination of their kind” [s3]. The state of Former Yan went to war against Ran Min in 350, captured him and put him to death, and then occupied his capital, Ye [s4]. That war lasted until the autumn of 352 [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How reliable is the account?",
           "positions": [
             {
-              "view": "The Book of Jin reports over 200,000 killed.",
-              "source_id": "s1"
+              "view": "The Book of Jin reports more than 200,000 dead.",
+              "source_id": "s2"
             },
             {
-              "view": "It was written three centuries later, and numbers cannot be checked.",
-              "source_id": "s1"
+              "view": "The history was compiled under the Tang dynasty, long after the events, and its number cannot be checked against any other record read for this entry.",
+              "source_id": "s2"
             }
           ]
         }
@@ -50237,21 +50530,56 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/Sixteen-Kingdoms",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Book of Jin (Jin shu), chapter 107: Chronicle of Shi Jilong, part 2, with the account of Ran Min (compiled under the Tang dynasty; in Chinese)",
+        "publisher": "Shidian Guji, the classical texts platform of Peking University and ByteDance",
+        "url": "https://www.shidianguji.com/book/LS0005/chapter/LS0005_1429",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Genocide, Extermination and Mass Killing in Chinese History, Victoria Tin-bor Hui, in The Cambridge World History of Genocide, volume 1 (2023)",
+        "publisher": "Cambridge University Press",
+        "url": "https://doi.org/10.1017/9781108655989.017",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the chapter read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "From Family Crisis to State Crisis, Mátyás Balogh, Távol-keleti Tanulmányok 13:1 (2021)",
+        "publisher": "Eötvös Loránd University, Budapest",
+        "url": "https://doi.org/10.38144/tkt.2021.1.9",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the fall of Later Zhao and the war with Ran Min read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Sixteen Kingdoms, Charles Holcombe, chapter 6 of The Cambridge History of China, volume 2: The Six Dynasties, 220–589 (2019)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/sixteen-kingdoms/EFA116423191EA9A0895B1BCEDD6B063",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the chapter read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
-      "Needs the Book of Jin passage (Tier 1) and Tier 2 history.",
-      "'Genocide' as secondary type: ancient source describes targeting by ethnicity; label needs a scholarly source."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -53947,11 +54275,11 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "an-lushan-rebellion"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -53964,6 +54292,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Abu Zayd al-Sirafi’s account in the 2017 translation as a Tier 1 source, John Chaffee’s 2018 study and two other scholarly sources; the earlier website is no longer cited. Dated the sack of Guangzhou to 879. Added al-Masʿudi’s figure of 200,000 and Chaffee’s judgment that both figures are almost surely exaggerations. Cited each sentence. Published."
       }
     ],
     "id": "huang-chao-guangzhou-massacre",
@@ -53978,7 +54310,7 @@
     "date": {
       "start": "0874",
       "end": "0884",
-      "display": "874 to 884 (Guangzhou taken about 878 to 879)"
+      "display": "874 to 884 (Guangzhou sacked in 879)"
     },
     "responsible": [
       {
@@ -53997,26 +54329,53 @@
           "kind": "killing",
           "quote": "put its people to the sword"
         }
+      ],
+      "interpretation": [
+        {
+          "by": "The historian John Chaffee",
+          "quote": "are almost surely exaggerations"
+        }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "The Arab writer Abu Zayd al-Sirafi reported 120,000 Muslims, Jews, Christians and Zoroastrians killed at Guangzhou, apart from Chinese residents, a figure he said came from tax records of foreign residents. It is one writer's number, not a count."
+      "notes": "No count is established. Abu Zayd al-Sirafi reports 120,000 Muslims, Jews, Christians and Zoroastrians killed, apart from the Chinese, and al-Masʿudi gives 200,000. John Chaffee calls both figures almost surely exaggerations."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "The rebellion led by Huang Chao spread across Tang China from 874 and helped bring the dynasty down. His army besieged Guangzhou, a great port with large communities of foreign merchants, took the city about 878 to 879 and, in Abu Zayd's words, 'put its people to the sword.' [s1]",
-      "who_was_affected": "Guangzhou's people, including Arab, Persian, Jewish, Christian and Zoroastrian merchant communities.",
-      "what_the_records_show": "Abu Zayd al-Sirafi wrote that 'experts on Chinese affairs' put the number of Muslims, Jews, Christians and Zoroastrians massacred at 120,000, 'quite apart from the native Chinese,' and that the figure came from tax records of non-Chinese residents. [s1]",
+      "what_happened": "The rebellions of Wang Xianzhi, from 874 to 878, and of Huang Chao, from 878 to 884, convulsed Tang China [s3]. Huang Chao and his troops approached Guangzhou in the fifth month of 879, at the end of a long flight south from stronger government forces [s3]. When the military governor, Li Tiao, refused to surrender, they stormed the city and sacked it [s3]. Abu Zayd al-Sirafi, whose account dates from about 914, writes that Huang Chao took the city, which he calls Khanfu, after a long siege and “put its people to the sword” [s2] [s3]. He writes that Huang Chao also cut down the mulberry trees, so that silk disappeared from Arab lands [s2]. The rebels later captured the Tang capital and held it for more than two years [s5]. Huang Chao died in 884 [s4].",
+      "who_was_affected": "Abu Zayd describes Khanfu as the destination of Arab merchants [s2]. The victims he counts were Muslims, Jews, Christians and Zoroastrians who had settled in the city as merchants, and he says that Chinese residents were killed as well [s2]. A second Arabic account, by al-Masʿudi, says that people were killed or drowned in their fear of the sword [s4].",
+      "what_the_records_show": "Abu Zayd writes that experts on Chinese affairs put the number of Muslims, Jews, Christians and Zoroastrians massacred at 120,000, “quite apart from the native Chinese” [s2]. He says that the number was known only because the Chinese had kept records of these communities [s2]. Al-Masʿudi gives 200,000 [s3]. The historian John Chaffee writes that both figures “are almost surely exaggerations” [s3]. He notes that the only Tang statistic for shipping into Guangzhou is 40 ships in a year, in the early 770s, and that so many westerners could not have found work in the city [s3]. He adds that there can be no doubt that a tragedy of major proportions took place [s3]. The Chinese official histories record the taking of the city plainly and give no number [s4].",
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Abu Zayd reported 120,000 foreign residents killed; no independent count exists.",
-              "source_id": "s1"
+              "view": "Abu Zayd reports 120,000 foreign residents killed, apart from the Chinese.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Al-Masʿudi, writing later, gives 200,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Chaffee writes that both figures are almost surely exaggerations, though a tragedy of major proportions did occur.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "When did the city fall?",
+          "positions": [
+            {
+              "view": "Abu Zayd dates the siege to the year 264 of the Islamic calendar, which is 877 to 878.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Chaffee, from the Chinese record, dates Huang Chao’s arrival to the fifth month of 879.",
+              "source_id": "s3"
             }
           ]
         }
@@ -54031,18 +54390,56 @@
         "publisher": "Chinese Jews (Sino-Judaic history site)",
         "url": "https://www.chinesejews.com/jews-massacred",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass; Tier 3 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Accounts of China and India, Abū Zayd al-Sīrāfī, section 2.2.1 (written about 914; translated by Tim Mackintosh-Smith, 2017)",
+        "publisher": "Library of Arabic Literature, NYU Press",
+        "url": "https://www.jstor.org/stable/j.ctt1287jn1",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; section 2.2.1 read in a preview copy and as quoted in full by Chaffee 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Muslim Merchants of Premodern China, John W. Chaffee (2018), chapter 1: Merchants of an Imperial Trade",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2736CF75BA700D965FAA934381F261EC/9781107012684c1_12-50.pdf/merchants_of_an_imperial_trade.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; pages 47 to 49, on the massacre of 879, read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Ending an Era: The Huang Chao Rebellion of the Late Tang, 874–884, Adam Fong, International Graduate Student Conference working paper 26",
+        "publisher": "East-West Center, Honolulu",
+        "url": "https://eastwestcenter.org/sites/default/files/private/IGSCwp026.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the section on Guangzhou read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The end of the T’ang, Robert M. Somers, chapter 10 of The Cambridge History of China, volume 3 (1979)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-china/end-of-the-tang/3A21B0C0C7FA0FD1BD045746073AE00C",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the chapter read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Only source is Tier 3. Add a Tier 1 source (primary text in translation) and Tier 2 scholarship, then check each claim."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
