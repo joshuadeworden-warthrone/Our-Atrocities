@@ -393,14 +393,14 @@
     },
     "pequot-war-mystic-massacre": {
       "question": {
-        "prompt": "According to English reports, when were most Pequot killed on May 26, 1637?",
+        "prompt": "What did the two English captains write about how many Pequot were in the fort?",
         "options": [
-          "While the fort was burning",
-          "During the English withdrawal afterward",
-          "In a sea battle"
+          "They gave the same number",
+          "One said about 400, the other 600 to 700",
+          "Neither gave a number"
         ],
         "answer": 1,
-        "explain": "Between 400 and 500 Pequot died in the campaign. The Pequot tribe's own museum has studied the battlefield and the withdrawal route."
+        "explain": "Underhill wrote about 400 and Mason six or seven hundred. The Pequot tribe's own museum gives 400 to 500 dead across the whole campaign."
       },
       "reflect": "The Mashantucket Pequot now lead research on this site. How might that change what gets asked?"
     },
