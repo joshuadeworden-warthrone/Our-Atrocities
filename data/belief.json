@@ -41,12 +41,7 @@
       {
        "name": "Baháʼí Faith",
        "es": "Fe bahá’í",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-bahai"
-        ]
-       ]
+       "profile": "bahai"
       },
       {
        "name": "Christianity",
@@ -111,22 +106,12 @@
       {
        "name": "Jainism",
        "es": "Jainismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-jainism"
-        ]
-       ]
+       "profile": "jainism"
       },
       {
        "name": "Sikhism",
        "es": "Sijismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-sikhism"
-        ]
-       ]
+       "profile": "sikhism"
       }
      ]
     }
@@ -171,22 +156,12 @@
       {
        "name": "Shinto",
        "es": "Sintoísmo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-shinto"
-        ]
-       ]
+       "profile": "shinto"
       },
       {
        "name": "Taoism",
        "es": "Taoísmo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-daoism"
-        ]
-       ]
+       "profile": "daoism"
       }
      ]
     }
@@ -408,12 +383,7 @@
       {
        "name": "Zoroastrianism",
        "es": "Zoroastrismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-zoroastrianism"
-        ]
-       ]
+       "profile": "zoroastrianism"
       }
      ]
     },
@@ -5930,6 +5900,3111 @@
      "what": "We have not yet researched humanists in peace movements."
     }
    ]
+  },
+  {
+   "id": "bahai",
+   "name": "Baháʼí Faith",
+   "es": "Fe bahá’í",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "A young religion, born in Iran in the 1800s, that teaches the unity of all people and of all religions. Its followers have been hunted in the country where it began, and still are.",
+   "why": "The Bahá’í Faith has never ruled a state, and far more harm has been done to its followers than by them. That does not excuse it from the same nine parts. Part four tells what was done to Bahá’ís. Part five tells what Bahá’ís and their institutions have done to others, and to their own members.",
+   "photo": {
+    "src": "assets/photos/israel-haifa-bahai-gardens-004-ee8d62.webp",
+    "alt": "Terraced gardens on a hillside above a city and the sea",
+    "caption": "The terraced gardens of the Shrine of the Báb in Haifa, Israel, in 2005.",
+    "credit": "EdoM via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Israel_-_Haifa_-_Bahai_Gardens_004.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "In 1844 Sayyid Ali Muhammad of Shiraz gathered followers in Iran and became known as the Báb, “the Gate.” [s2] In 1848 he declared himself the promised imam and said that the laws of Islam were ended. [s1] He was shot by a firing squad in Tabriz on July 8 or 9, 1850. [s1]",
+      "One of his followers was Mirza Husayn Ali Nuri, a nobleman later called Bahá’u’lláh. He was jailed in 1852 and then exiled to Baghdad, Istanbul, Edirne and at last Acre, in today's Israel. [s2] In the 1860s he told the Bábís that he was the messenger whom the Báb had foretold. Most of them followed him, and a minority stayed with his half-brother, called Subh-i Azal. [s3]",
+      "Bahá’u’lláh died in 1892. His son ‘Abdu’l-Bahá led the religion until 1921, and his great-grandson Shoghi Effendi until 1957. [s4] No successor could be named after that. Since 1963 an elected council of nine, the Universal House of Justice, has led the Bahá’ís from Haifa. [s4]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The central book of law is the Kitáb-i-Aqdas, written in Arabic in Acre around 1873. It was meant to take the place of both the Quran and the Báb's own book of laws. [s2] Bahá’ís also treat the writings of the Báb and ‘Abdu’l-Bahá as authoritative. [s4]",
+      "Because the religion is so young, many of its texts survive from the lifetime of their authors. That is rare. It does not settle arguments about what they mean. Bahá’ís hold that ‘Abdu’l-Bahá and Shoghi Effendi explained them without error, and that later councils cannot change what they settled. [s5]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Bahá’ís teach that there is one God, that the great religions come from him in turn, and that humanity is one. Bahá’u’lláh wrote: “The earth is but one country, and mankind its citizens.” [s4] ‘Abdu’l-Bahá listed the principles for audiences in the West: look for the truth yourself, let science and religion complete one another, give up prejudices of race and nation, educate women, and keep religion out of politics. [s4]",
+      "There are no priests. Each person says one of three daily prayers and reads scripture morning and evening. Communities meet every nineteen days, at the start of each month of their calendar. [s4] Members elect local and national councils by vote. [s6]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Under Bahá’u’lláh the religion reached Iraq, Turkey, Egypt, India and Burma. Under his son it reached North America, Europe, China, Japan, Brazil and Australia. From the late 1950s large numbers joined in Uganda, India and Bolivia. [s4] It spread by travel and persuasion. We have found no case in which it spread by force.",
+      "Bahá’ís have been persecuted from the start. Two or three thousand Bábís died in fighting with the shah's troops between 1848 and 1851. Their leaders had raised armed bands of their own. After a small group failed to kill the shah in August 1852, about fifty more were put to death. [s1]",
+      "After Iran's revolution of 1979, over 200 Bahá’ís were executed or made to disappear, by the count of the Bahá’í International Community. [s7] On June 18, 1983, ten women were hanged in Shiraz. The youngest was 17. They had been teaching religion to children. [s8] In 2024 Human Rights Watch found that Iran's treatment of Bahá’ís is the crime against humanity of persecution. [s9] Our page on Islam tells that history as a chapter of its own."
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "1872",
+       "title": "Three rivals killed in Acre",
+       "text": [
+        "When the Ottomans sent Bahá’u’lláh to Acre, they sent a few followers of his rival with him, and those men informed on the Bahá’ís. In 1872 seven Bahá’ís killed three of them. [s10] Bahá’u’lláh and his son were arrested and questioned. [s10]",
+        "Historians who have studied the case say that Bahá’u’lláh did not know of the plan. [s2] The minutes of the Ottoman court give another motive for the killings: a quarrel over money, and a fight that the victims began. [s10] The British scholar Edward Browne came to believe worse charges, that Bahá’u’lláh had ordered enemies killed. The historian Juan Cole calls the book that shaped his view a slander. [s11]"
+       ],
+       "role": "both",
+       "why": "The killers acted for their leader's honor and safety, in a feud about who spoke for God.",
+       "against": "Bahá’u’lláh condemned them. He wrote that prison could not harm him, and that what could was “the conduct of those who love Me.” In the same text he also called the deaths a punishment from God. [s10]",
+       "evidence": "contested",
+       "year": 1872
+      },
+      {
+       "when": "Since the 1900s",
+       "title": "Gay members told to change or lose their vote",
+       "text": [
+        "A letter written for Shoghi Effendi in 1950 says of love between two people of the same sex that “to let it find expression in sexual acts is wrong.” It calls it a burden that can be overcome with the help of doctors, effort and prayer. A letter of 1953 told Canada's council to take away the voting rights of a member who did not change. [s12]",
+        "In 1995 the House of Justice wrote that it “has no authority to change this clear teaching.” [s5] Losing these rights means that a person may not vote, hold office, give money or have a Bahá’í wedding. [s6]"
+       ],
+       "role": "motive",
+       "why": "The rule comes from scripture as the leadership reads it, and it is applied to members.",
+       "year": 1950
+      },
+      {
+       "when": "1996 to 2000",
+       "title": "Critics warned, shunned or struck off",
+       "text": [
+        "The gravest penalty is to be named a “covenant-breaker.” Other Bahá’ís, family among them, then may not speak to the person. [s6] Shoghi Effendi used it on his own relatives. [s4] A Bahá’í scholar writes that it has been used on “no more than a handful” of people in two decades. [s13]",
+        "In 1996 officials told several members of an email group on Bahá’í studies that their views were contrary to the teachings. One was warned in writing that he would come “into direct conflict with the Covenant” if he went on. The group closed, and several people left. [s6] Afterward the House of Justice dropped a few critics from membership without shunning them. [s14]",
+        "The leadership says that membership is voluntary and that it must protect the unity of the faith. [s14] Two of the accounts used here come from people on opposite sides: Juan Cole, who left in 1996, [s6] and Moojan Momen, who defends the institutions. [s13]"
+       ],
+       "role": "institution",
+       "why": "The faith teaches that each person must look for the truth. Its institutions limited what members could say in public.",
+       "against": "Members in New Zealand wrote letters of protest when a writer there was struck off. [s14]",
+       "year": 1996
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Schools for girls. Bahá’ís ran some of the first modern girls' schools in Iran. In 1933 their schools taught 4 percent of all the girls in Iran's accredited schools, and the one in Tehran was the largest girls' school in the country. [s15] More Muslim children than any others outside the faith sat in those classes. The government closed all Bahá’í schools in 1934. [s16]",
+      "Against segregation. In May 1921 Bahá’ís in Washington, D.C., held a convention for friendship between Black and white Americans. [s17] Louis Gregory, a Black lawyer, was one of its organizers. The leader of his faith had encouraged him to marry a white Englishwoman, in a segregated society. They stayed married for the rest of their lives. [s18]",
+      "A record of persecution. Bahá’ís have gathered thousands of documents about their treatment in Iran in a public archive, which Human Rights Watch used for its report. [s9]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Why can no woman sit on the highest council?",
+       "Bahá’ís teach the equality of women and men, and women serve on every other Bahá’í body. The Universal House of Justice is closed to them. In 1988 it said that this is fixed in scripture and cannot change, and that the reason will become clear one day. [s5] A study of the debate says that when the principle of equality met loyalty to authority, most members chose authority. [s19]"
+      ],
+      [
+       "How many Bahá’ís are there?",
+       "The Bahá’í World News Service says more than five million. [s20] Such figures count everyone who has joined, and inactive members stay on the rolls. We have not found an independent count that we can check, and the Pew Research Center does not count Bahá’ís on their own. [s21]"
+      ],
+      [
+       "Did the Bábís start the fighting?",
+       "Both sides fought. Armed Bábís marched under a black standard and built a fort in 1848, and local people and troops attacked them. The scholar Denis MacEoin writes that their movement was a direct threat to the political and religious order. [s1] Bahá’u’lláh turned the community away from arms and told his followers to obey their governments. [s4]"
+      ],
+      [
+       "Are Bahá’ís agents of Israel, as Iran says?",
+       "Iran's officials point to the Bahá’í center in Haifa. The Ottoman Empire sent Bahá’u’lláh there as a prisoner in 1868, eighty years before Israel existed. [s2] Human Rights Watch found that Bahá’ís are punished for belonging to their faith and not for anything they did. [s9]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "The Bahá’í Faith has communities in nearly every country, and says that they live in more than 100,000 places. [s20] In Iran they may not run their own institutions, and they are kept out of universities and many jobs. [s7] [s9]",
+      "Bahá’ís are told to stay out of party politics. [s6] Their influence comes through schools, local projects and an office at the United Nations, and not through governments."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The letters of Shoghi Effendi and the House of Justice, which the institutions publish themselves, and the Human Rights Watch report on Iran.",
+      "Weaker ground. The killings in Acre, where Bahá’í accounts and the Ottoman court differ. We read a summary of the court minutes and not the minutes themselves. The dispute of 1996 is known mostly from the people who took part.",
+      "What is missing. This profile says little about Bahá’ís in India, Africa and Latin America, where most of them live, or about how they have been treated in Egypt, Yemen and Qatar. No Bahá’í community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. Measured by lives lost, the Bahá’í story is one of people harmed for their belief. The harm on this page that Bahá’ís did themselves is of another kind: one crime in a feud, and an authority that cannot be questioned from inside without cost. That is our reading of these cases, not a finding about every Bahá’í."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Babism ii: Babi executions and uprisings, by Denis MacEoin",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/babism-index/babism-ii-babi-executions-and-uprisings/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Bahāʾ-Allāh, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/baha-allah/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Azali Babism, by Denis MacEoin",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/azali-babism/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Bahaism i: The Faith, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bahaism-index/bahaism-i/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Messages from the Universal House of Justice, 1986 to 2001: letters of May 31, 1988, and September 11, 1995",
+     "publisher": "Bahá’í Reference Library",
+     "url": "https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/muhj-1986-2001/muhj-1986-2001.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Juan R. I. Cole, The Baha’i Faith in America as Panopticon, 1963 to 1997, Journal for the Scientific Study of Religion, 1998",
+     "publisher": "University of Michigan",
+     "url": "https://public.websites.umich.edu/jrcole/bahai/1999/jssr/bhjssr.htm",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "“The Boot on My Neck”: Iranian Authorities' Crime of Persecution Against Baha’is in Iran, 2024",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/report/2024/04/01/boot-my-neck/iranian-authorities-crime-persecution-against-bahais-iran",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "In memory of 10 Baha’i women who were executed in Shiraz, by Soheila Vahdati, 2008, translated",
+     "publisher": "Archives of Baha’i Persecution in Iran",
+     "url": "https://iranbahaipersecution.bic.org/archive/iran-e-emrooz-memory-10-bahai-women-who-were-executed-shiraz",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Iran: Persecution of Baha’is, 2024",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2024/04/01/iran-persecution-bahais",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Necati Alkan, Bahá’u’lláh's Tablet of the Interrogation and the murder of three Azalís in Akka in 1872, summary, 2016",
+     "publisher": "Irfan Colloquia",
+     "url": "https://irfancolloquia.org/138/alkan_istintaq/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Browne on Babism and Bahaism, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/browne-edward-granville/browne-edward-granville-ii-browne-on-babism-and-bahaism/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Homosexuality: letters collected by the Research Department of the Universal House of Justice, 1993",
+     "publisher": "Bahá’í Library Online",
+     "url": "https://bahai-library.com/compilation_homosexuality_bwc",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Moojan Momen, Marginality and Apostasy in the Baha’i Community",
+     "publisher": "momen.org",
+     "url": "https://www.momen.org/relstud/apostasy.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Karen Bacquet, Enemies Within, Cultic Studies Journal, 2001, page 107",
+     "publisher": "International Cultic Studies Association",
+     "url": "https://library.internationalculticstudies.org/24n77ga/107",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Siyamak Zabihi-Moghaddam, Promoting the Advancement of Women: Baha’i Schools for Girls in Iran, 1909 to 1935 (abstract)",
+     "publisher": "Iranian Studies, Cambridge",
+     "url": "https://www.cambridge.org/core/journals/iranian-studies/article/abs/promoting-the-advancement-of-women-bahai-schools-for-girls-in-iran-190935/CDA6FAEAC8E69938846E40AF73A1AD4A",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Bahaism x: Bahai Schools, by Vahid Rafati",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bahaism-index/bahaism-x/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Louis G. Gregory, Convention for Amity Between the Colored and White Races, Star of the West, June 24, 1921",
+     "publisher": "bahai-education.org",
+     "url": "https://bahai-education.org/sifter-star-of-the-west/v12.6-p3",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "The First Race Amity Conference, 1921",
+     "publisher": "National Center for Race Amity",
+     "url": "https://raceamity.org/icons/cook-parsons-gregory/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Karen Bacquet, When Principle and Authority Collide, Nova Religio, 2006 (abstract)",
+     "publisher": "University of California Press",
+     "url": "https://online.ucpress.edu/nr/article-abstract/9/4/34/95521/When-Principle-and-Authority-Collide-Baha-i",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Statistics",
+     "publisher": "Bahá’í World News Service",
+     "url": "https://news.bahai.org/media-information/statistics",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Bahai Bahais Baha'i Baha'is Bahaism Babi Babis Bab Báb Bahaullah Baha'u'llah Abdul-Baha Shoghi Effendi Universal House of Justice Kitab-i-Aqdas Haifa Naw-Ruz Ridvan",
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "The Báb and Bahá’u’lláh. [s1] [s2]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Almost all follow the Universal House of Justice. A few small groups do not. [s4]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Kitáb-i-Aqdas and other writings of Bahá’u’lláh. [s4]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Some members have asked for women on the highest council. It says that this cannot change. [s5] [s19]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "More than five million, by the faith's own count. [s20]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 1848,
+     "when": "July 1848",
+     "title": "The Bábís break with Islam",
+     "text": "About eighty followers of the Báb announce a new age and the end of the old law. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1850,
+     "when": "July 8 or 9, 1850",
+     "title": "The Báb is executed",
+     "text": "A firing squad shoots him in Tabriz. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1873,
+     "when": "About 1873",
+     "title": "A new book of law",
+     "text": "Bahá’u’lláh sets down the Kitáb-i-Aqdas in Acre. [s2]",
+     "kind": "text",
+     "evidence": "testimony",
+     "part": "scriptures"
+    },
+    {
+     "year": 1911,
+     "when": "1911",
+     "title": "A girls' school in Tehran",
+     "text": "The Tarbíyat school for girls opens. Bahá’í schools are closed by the state in 1934. [s16]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1921,
+     "when": "May 19 to 21, 1921",
+     "title": "A convention against prejudice",
+     "text": "Bahá’ís in Washington, D.C., bring Black and white Americans together in one hall. [s17]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1963,
+     "when": "1963",
+     "title": "The Universal House of Justice",
+     "text": "The first one is elected. All nine members are men. [s4] [s5]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1983,
+     "when": "June 18, 1983",
+     "title": "Ten women hanged in Shiraz",
+     "text": "They had taught religion to Bahá’í children, and would not give up their faith. [s8]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2024,
+     "when": "April 1, 2024",
+     "title": "Persecution named a crime",
+     "text": "Human Rights Watch says that Iran's treatment of Bahá’ís is a crime against humanity. [s9]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Bahá’í institutions, 1996 to 2000",
+     "what": "Nobody is forced to join or stay. Members who criticized their institutions in public were warned or struck off. [s6] [s14]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Critics warned, shunned or struck off"
+    },
+    {
+     "area": "persecution",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no case of Bahá’ís persecuting another religion. They have been its victims. [s9]"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Acre, 1872",
+     "what": "Seven Bahá’ís killed three followers of a rival. [s10]",
+     "drivers": [
+      "religious",
+      "economic"
+     ],
+     "chapter": "Three rivals killed in Acre"
+    },
+    {
+     "area": "politics",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Bahá’ís have never held a state, and are told to keep out of party politics. [s6]"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Iran, 1897 to 1934",
+     "what": "Bahá’í schools taught children of every faith. [s15] [s16]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "The faith teaches that science and religion agree. We have not yet opened a source that measures what came of it."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Iran since 1911, and Haifa since 1963",
+     "what": "Bahá’ís opened schools to girls. Their highest council is closed to women. [s16] [s5]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Bahá’ís run many local projects. We have not yet opened an independent study of them."
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Washington, D.C., 1921",
+     "what": "A public convention for friendship between the races, in a segregated city. [s17]"
+    }
+   ]
+  },
+  {
+   "id": "jainism",
+   "name": "Jainism",
+   "es": "Jainismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "An Indian religion built on one rule above all: do no harm to anything that lives. It has few followers and no army. Even so, its record holds quarrels, pressure on the young and trust betrayed.",
+   "why": "No religion makes nonviolence more central. That raises the question that this page asks of every tradition: what have its followers and institutions done? The harm here is small beside that of larger religions, and we say so. We do not leave it out.",
+   "photo": {
+    "src": "assets/photos/gomateswara-shravanabelagola-bf18dd.webp",
+    "alt": "A woman pouring an offering over the giant stone feet of a statue",
+    "caption": "A Jain woman honors the great statue of Bahubali at Shravanabelagola, India, in 2016.",
+    "credit": "Dey.sandip via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Gomateswara%2C_Shravanabelagola.jpg",
+    "focus": "50% 72%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Jains hold that their religion has no beginning. In each age twenty-four teachers called Jinas, or tirthankaras, show the way again. The last two are Parshva and Mahavira. [s1]",
+      "Historians look for them in the Ganges plain. Early Buddhist writings confirm that Mahavira lived at the time of the Buddha, which now puts him at about 490 to 410 BCE. Jain tradition gives 599 to 527 BCE. The evidence for Parshva is weaker. [s1]",
+      "Jains split into two main groups. Digambara monks go naked, as a sign that they own nothing. Shvetambara monks and nuns wear white. The split seems to have come slowly, and was complete by about the 400s CE. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The Shvetambara scriptures, the Agamas, took their present form at a council in Valabhi in the 400s CE. Some parts may go back almost to the time of Mahavira. The Digambaras say that the original texts were lost, and do not accept this collection. [s1] Both groups accept one later work, the Tattvartha Sutra. [s1]",
+      "For centuries the teachings were spoken, not written. Later, copying a holy book became an act of merit, and Jain communities built libraries to keep them. [s2]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Every living thing has a soul, Jains teach, down to beings too small to see. Harm to any of them binds the soul to rebirth. Jains eat no meat, and monks and nuns sweep the ground before them or cover their mouths so as not to hurt insects. [s1]",
+      "Two more principles stand beside nonviolence: to own little, and to accept that truth has many sides, so that no single view holds all of it. [s1]",
+      "The tirthankaras do not answer prayers. Some Jains honor images of them, and others reject images. [s1] The greatest observance is Paryushana, when people fast and ask one another for forgiveness. [s3]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Jainism moved from the Ganges plain to the south and west of India. In the south, kings and warriors of several dynasties supported Digambara monks. From the 800s to the 1200s, movements devoted to the god Shiva turned kings and large numbers of people away from it. [s1]",
+      "In western India some Jains won the ear of Muslim rulers. The monk Hiravijaya persuaded the Mughal emperor Akbar at times to give up hunting. [s1]",
+      "Merchants and migrants later took the religion to Africa, Europe and North America. We have found no case in which it spread by conquest."
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 1160",
+       "title": "A king's law for insects",
+       "text": [
+        "Kumarapala ruled Gujarat and became a Jain under the monk Hemachandra. He forbade the killing of animals in his lands. According to Jain chroniclers, a merchant who crushed a louse was arrested and had to give up all his property to build a temple, called the Temple of the Louse. [s4] [s5]",
+        "The chroniclers told this with pride, and most wrote long after. One source says that the king paid butchers three years' income for their lost trade. [s5] The Indian historian M. A. Dhaky, who studied Jain temples, wrote that nonviolence had here “gone to the other extreme which involved very subtle violence.” He also tells how the next king turned on the Jains, and burned a leading monk to death. [s6]"
+       ],
+       "role": "motive",
+       "why": "The king punished people to enforce a religious rule of kindness.",
+       "evidence": "contested",
+       "year": 1160
+      },
+      {
+       "when": "1908 to 2023",
+       "title": "Fighting over a sacred image",
+       "text": [
+        "At Shirpur, in Maharashtra, both groups of Jains revere the same image of Parshva. By the Shvetambara account, they agreed in 1905 to share it. The Shvetambaras worship it with a covered waist and the Digambaras want it bare. The Shvetambaras told a court that Digambaras had mutilated the image in February 1908. The Digambaras denied their claims. [s7]",
+        "The temple was closed in 1981 because of the quarrel. In February 2023 India's Supreme Court let the Shvetambaras plaster the image, by an order that was not yet final, and the doors opened again. [s8] On March 18 the two sides fought outside. Four people were taken to hospital, two of them women. [s9]"
+       ],
+       "role": "motive",
+       "why": "The fight is about how a holy image must look, and about who owns it.",
+       "year": 1908
+      },
+      {
+       "when": "October 2016",
+       "title": "A child's fast of 68 days",
+       "text": [
+        "A 13-year-old girl in Hyderabad died early on October 4, 2016, two days after she ended a fast of 68 days. She had lived on boiled water. She had fasted for 8 days at the age of 11, and for 34 days the year after. Her family said that nobody forced her. [s10]",
+        "A child rights group said that she had been pushed into it. Police opened a case against her parents. [s11] We have not found how it ended.",
+        "Some community leaders defended the family and told others not to interfere. [s11] A local Jain association backed the parents and advised medical help for women and girls on long fasts. [s12]"
+       ],
+       "role": "institution",
+       "why": "Fasting is a chosen discipline for adults. Here a child was praised for it, and nobody stopped her.",
+       "against": "The head of the Rajasthani Jain association said: “Not only was she a minor but a human body cannot sustain for so long.” [s10]",
+       "year": 2016
+      },
+      {
+       "when": "2017 to 2025",
+       "title": "A monk's crime against a follower",
+       "text": [
+        "In October 2017 a Digambara monk raped a 19-year-old student at a temple building in Surat, where her family had come for his blessing. A court convicted him in April 2025 and sentenced him to ten years. [s13] He said in court that the charge was revenge. [s14]",
+        "Her parents had been afraid to go to the police, because he was their teacher and because of what the community would think. She went on her own. “What happened to me should not happen to any other woman,” she told the officers. [s14]"
+       ],
+       "role": "institution",
+       "why": "He used the trust that a monk is given. We have found no evidence that a Jain body hid the crime.",
+       "year": 2017
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Nonviolence as a public idea. Jain teaching and the Jain thinker Shrimad Rajchandra helped to shape Mohandas Gandhi, and through him movements far from India. [s2]",
+      "Care for animals. Jain communities run hospitals and shelters for sick and old animals in many Indian cities. [s15] One in Delhi treats about 15,000 birds a year. [s16]",
+      "Libraries. The library in the temple at Jaisalmer keeps manuscripts from the 1000s. Jain libraries also saved Buddhist and Hindu works that would have been lost. [s17]",
+      "Vows for everyone. In 1949, after the killings of partition, the monk Acharya Tulsi began a movement that asked people of any religion to take small vows for a more just and peaceful life. [s1]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is fasting to death a suicide?",
+       "In sallekhana, or santhara, a person near the end of life stops eating by vow. In August 2015 the High Court of Rajasthan called it suicide and ordered the state to stop it. [s18] Three weeks later the Supreme Court suspended that ruling, and Jains keep the practice. [s19] They say that it is the calm acceptance of a death that is already near. Critics ask how free an old or sick person is to refuse."
+      ],
+      [
+       "Can a woman reach liberation?",
+       "Shvetambaras say yes, and teach that one of the twenty-four was a woman. Digambaras say that she must first be reborn as a man. [s20] In the late 1990s there were 8,946 nuns and 2,572 monks. [s20] "
+      ],
+      [
+       "May a child become a monk or nun?",
+       "Some Shvetambara orders accept children. By one estimate about a fifth of today's monks and nuns took their vows before they were 18. Most orders refuse children under eight. Jains began to argue about the practice under British rule, and some orders now discourage it. [s21]"
+      ],
+      [
+       "Did Jain kings go to war?",
+       "Yes. Kings and generals of southern India supported Jainism and fought wars. The greatest Jain statue, at Shravanabelagola, was put up by a general in the 900s. It shows a prince who gave up fighting. [s1]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "India's census counted about 4.5 million Jains in 2011, 0.4 percent of the country. [s22] The Pew Research Center does not count Jains on their own. [s23] Many are merchants and professionals, and the community has more influence than its size suggests. [s1]",
+      "Jain groups campaign against slaughterhouses, and sometimes for a ban on the sale of meat during their festivals. Whether a rule kept by some should bind their neighbors is still argued over in India."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The court rulings of 2015 and 2023 and the reports of several newspapers on the cases since 2016.",
+      "Weaker ground. The story of Kumarapala, which rests on Jain chronicles. The dates of Mahavira depend on those of the Buddha. For the events of 1908 we rely on a summary of the claims made by one side in court.",
+      "What is missing. This profile says little about Jains in southern India today, about caste, or about Jain businesses and money. It rests on sources in English. No Jain community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. The rule against harm has held to a remarkable degree. We have found no Jain massacre, crusade or inquisition. The cases on this page show how a rule of kindness can still hurt people, when it is forced on others, when the young are praised for suffering, or when a teacher is trusted without question. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Jainism, by Paul Dundas and others",
+     "publisher": "Encyclopedia of Religion and other reference works, on Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/philosophy-and-religion/eastern-religions/buddhism/jainism",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Catalogue of the Jain Manuscripts of the British Library, by Nalini Balbir and others, 2006, volume one",
+     "publisher": "The British Library and the Institute of Jainology, on JAINpedia",
+     "url": "https://jainpedia.org/wp-content/uploads/2021/08/Voulume-1-Catalogue-of-the-Manuscripts-of-the-British-Library.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Paryushana and the festival of forgiveness",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/paryushana-and-the-festival-of-forgiveness",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Gulab Chandra Choudhary, Political History of Northern India, page 281",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/pagetext/Political_History_of_Northern_India/001744/311",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Chimanlal Bhailal Sheth, Jainism in Gujarat, page 70",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/pagetext/Jainism_in_Gujarat_AD_1100_to_1600/034896/87",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "M. A. Dhaky, Some Early Jaina Temples in Western India",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/booktext/Some_Early_Jaina_Temples_in_Western_India_Romanized/250310",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "The Shirpur case, in the Jaina Gazette, 1928",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/explore/034890/357",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Jain Community Sects Clash Over Temple Dispute In Maharashtra, 2023",
+     "publisher": "Press Trust of India, on NDTV",
+     "url": "https://www.ndtv.com/india-news/jain-community-sects-clash-over-temple-dispute-in-maharashtra-3875209",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "2 women among 4 hurt as 2 Jain sects clash in Washim, 2023",
+     "publisher": "The Times of India",
+     "url": "https://timesofindia.indiatimes.com/city/mumbai/2-women-among-4-hurt-as-2-jain-sects-clash-in-washim/articleshow/98765488.cms",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "With family blessing, girl fasts for 68 days, dies; Jains outraged, 2016",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/india/india-news-india/aradhana-samdhariya-13-year-old-with-family-blessing-girl-fasts-for-68-days-dies-jains-outraged-3073080/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "“Don't interfere”: Jain leaders tell activists as girl dies fasting for 68 days, 2016",
+     "publisher": "Hindustan Times",
+     "url": "https://www.hindustantimes.com/india-news/don-t-interfere-jain-leaders-tell-child-rights-activists-after-girl-s-death/story-9o5BfchczLKGGwKu5KgT7N.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Jain community expresses support for the girl's family, 2016",
+     "publisher": "The New Indian Express",
+     "url": "https://www.newindianexpress.com/cities/hyderabad/2016/oct/11/jain-community-expresses-support-for-aradhanas-kin-to-fight-for-its-rights-1526901.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "10-year imprisonment to monk for teen's rape in 2017, 2025",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/cities/ahmedabad/10-year-imprisonment-monk-teen-rape-2017-9927562/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "How a 19-year-old woman's lone battle led to conviction of a Jain monk, 2025",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/cities/ahmedabad/jain-monk-conviction-rape-seven-years-later-9942762/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Non-violence",
+     "publisher": "JAINpedia, Institute of Jainology",
+     "url": "https://jainpedia.org/article/themes/principles/jain-beliefs/non-violence/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Pankaj Jain, Jainism, Dharma, and Environmental Ethics, 2010",
+     "publisher": "Academic Commons, Columbia University",
+     "url": "https://academiccommons.columbia.edu/doi/10.7916/D8Q531B9/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Nalini Balbir, Jain treasures of the British Library, lecture, 2011",
+     "publisher": "Institute of Jainology",
+     "url": "https://www.jainology.org/wp-content/uploads/2011/03/Nalini-Balbir-Lecture-22_Mar_11.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Nikhil Soni v. Union of India, August 10, 2015",
+     "publisher": "High Court of Rajasthan, on Indian Kanoon",
+     "url": "https://indiankanoon.org/doc/173301527/",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Supreme Court stays Rajasthan HC ban on Santhara, August 31, 2015",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/supreme-court-stays-rajasthan-hc-ban-on-santhara",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Manisha Sethi, Chastity and desire: representing women in Jainism, 2009",
+     "publisher": "South Asian History and Culture",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/19472490903387209",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Liz Wilson, Child Ordination in South Asian Jainism, 2025",
+     "publisher": "Religion Compass",
+     "url": "https://doi.org/10.1111/rec3.70021",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Census 2011: population by religious communities",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=126326",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s23",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Jain Jains Jaina Mahavira Parshvanatha tirthankara Digambara Shvetambara ahimsa Paryushana sallekhana santhara Shikharji jainista jainistas",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "None, in Jain belief. Mahavira is the last of twenty-four teachers. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Digambara and Shvetambara. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Agamas, for Shvetambaras. Both groups accept the Tattvartha Sutra. [s1]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Groups that reject images, since the 1400s. The small vows movement, since 1949. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "About 4.5 million in India in 2011. [s22]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -450,
+     "when": "About 490 to 410 BCE",
+     "title": "Mahavira teaches",
+     "text": "These are scholars' dates. Jain tradition puts him about a century earlier. [s1]",
+     "kind": "origins",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 450,
+     "when": "The 400s CE",
+     "title": "A council fixes the scriptures",
+     "text": "Shvetambara monks agree on their texts at Valabhi. The Digambaras do not accept them. [s1]",
+     "kind": "split",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 951,
+     "when": "951",
+     "title": "The great statue at Shravanabelagola",
+     "text": "A general sets up an image of a prince who gave up war. It is 52 feet high. [s1]",
+     "kind": "spread",
+     "evidence": "archaeology",
+     "part": "controversies"
+    },
+    {
+     "year": 1201,
+     "when": "1201",
+     "title": "A manuscript on palm leaves",
+     "text": "It is the oldest Jain manuscript in the British Library. [s2]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1583,
+     "when": "The 1580s",
+     "title": "A monk at the emperor's court",
+     "text": "Hiravijaya persuades Akbar at times to give up hunting. [s1]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1726,
+     "when": "1726",
+     "title": "Bhikshu is born",
+     "text": "He later founds the Terapanthi order, which rejects images. [s1]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1949,
+     "when": "1949",
+     "title": "Small vows for everyone",
+     "text": "Acharya Tulsi starts a movement open to all religions. [s1]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 2015,
+     "when": "August 31, 2015",
+     "title": "The fast to death goes on",
+     "text": "India's Supreme Court suspends a ruling that had called it suicide. [s19]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "controversies"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "Gujarat, about 1160",
+     "what": "A Jain king punished people for killing animals. [s4] [s5]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "A king's law for insects"
+    },
+    {
+     "area": "persecution",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no case of Jains persecuting another religion. We have not looked in every period."
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Shirpur, Maharashtra, 2023",
+     "what": "Two groups of Jains fought outside a temple. [s8] [s9]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Fighting over a sacred image"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Southern India, before the 1200s",
+     "what": "Kings who supported Jainism built great monuments and also fought wars. [s1]",
+     "drivers": [
+      "political",
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Western India, since the 1000s",
+     "what": "Jain libraries saved books of several religions. [s17]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Jain scholars wrote on mathematics and astronomy. We have not yet opened a source on what came of it."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, late 1990s",
+     "what": "Nuns outnumbered monks more than three to one. One of the two main groups teaches that a woman cannot be liberated. [s20]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Delhi, since 1956",
+     "what": "A Jain hospital treats about 15,000 birds a year. [s16]"
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Shravanabelagola, since 951",
+     "what": "The great statue still stands. [s1]"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "India, since 1949",
+     "what": "The small vows movement asks people of any religion to live in peace. [s1]"
+    }
+   ]
+  },
+  {
+   "id": "sikhism",
+   "name": "Sikhism",
+   "es": "Sijismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "A religion of one God, honest work and shared bread, founded in Punjab about 1500. Its Gurus preached the equality of all people. Its followers have suffered massacres and, in some times and places, have carried them out.",
+   "why": "Sikhs are few beside the religions around them, and much of their history is one of persecution. Part four tells that history. Part five tells what was done by Sikhs, or in the name of their faith. Most of it belongs to two periods: the partition of 1947 and the fight for a separate state in the 1980s.",
+   "photo": {
+    "src": "assets/photos/shri-harmandir-sahib-golden-temple-amritsar-punj-21fa9a.webp",
+    "alt": "A golden temple standing in a wide pool at sunrise",
+    "caption": "The Golden Temple in Amritsar, India, at sunrise in 2015.",
+    "credit": "Maharajaking84 via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Shri_Harmandir_Sahib_%2C_Golden_Temple._Amritsar_%2C_Punjab_%2C_India.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Guru Nanak lived from 1469 to 1539 in Punjab, a region now split between India and Pakistan. The stories of his life were first written down about fifty years after his death, and the historian W. H. McLeod found very little in them that he could confirm. Other scholars disagree with him. [s1]",
+      "Nine more Gurus followed. The fifth, Arjan, was executed by order of the Mughal emperor in 1606, and the ninth, Tegh Bahadur, in 1675. In 1699 the tenth, Gobind Singh, founded the Khalsa, the community of initiated Sikhs. He named no human Guru to follow him. When he died in 1708 his authority passed to the scripture and to the community. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "Guru Arjan had the scripture compiled in 1604. Guru Gobind Singh added his father's hymns and closed it. [s1] Sikhs honor the book, the Guru Granth Sahib, as their living Guru. It also holds hymns by people of other faiths. [s2]",
+      "The Sikh code of conduct, the Rehat Maryada, is modern. A committee drafted it in 1932, and it was approved in 1936 and amended in 1945. [s3]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Sikhs believe in one God, who has no form. The code names three parts of a personal life: meditation on God's Name and the scriptures, living by the Gurus' teaching, and service to others. [s4]",
+      "Every gurdwara, the Sikh house of worship, runs a free kitchen called a langar. All who come sit and eat together. [s2] Initiated Sikhs wear five signs of faith, among them uncut hair and a small sword. Scholars disagree about when the five became a fixed set. [s1]",
+      "Not all Sikhs are initiated, and not all keep the five signs. What makes someone a Sikh has been argued over since the 1800s. [s1]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Sikhs ruled a kingdom of their own from 1799, when Ranjit Singh took Lahore, until Britain annexed it in 1849. Hindus, Muslims and Sikhs of different kinds lived under his rule. [s1] Most Sikhs still live in India. Migration later took others to Britain, Canada, the United States and beyond.",
+      "Sikhs have been the victims of mass killing. In March 1947 Muslim crowds massacred Sikhs and Hindus around Rawalpindi. [s5] In June 1984 the Indian army attacked armed Sikh militants inside the Golden Temple in Amritsar. The government counted 575 dead, and other reports say as many as 3,000, pilgrims among them. [s6]",
+      "That October two Sikh bodyguards killed Prime Minister Indira Gandhi. Mobs then murdered Sikhs across India: 2,733 in Delhi alone, by the official count. In 2018 the Delhi High Court called these killings crimes against humanity, “engineered by political actors with the assistance of the law enforcement agencies.” [s7]",
+      "On August 5, 2012, a gunman killed six worshipers at a gurdwara in Oak Creek, Wisconsin. [s8] A seventh, the priest Baba Punjab Singh, died of his wounds in 2020. [s25]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "August and September 1947",
+       "title": "Muslims driven out of East Punjab",
+       "text": [
+        "When British India was divided, the border cut through the land of the Sikhs. Armed Sikh bands called jathas attacked Muslim villages, trains and columns of refugees in East Punjab. Almost the whole Muslim population was killed or fled. Sikhs and Hindus were driven out of West Punjab in the same weeks. [s5]",
+        "The political scientist Paul Brass writes that Sikh leaders were not moved only by revenge for Rawalpindi. They wanted the Sikhs gathered in one area without Muslims. In July 1947 two of them told the British governor that a massacre of Muslims would be the way, if there was no agreed exchange of people. Some Sikh princes were reported to have given the bands arms and shelter, though this was never fully documented. [s5]"
+       ],
+       "role": "both",
+       "why": "The aim was land and safety for a community defined by its religion. The bands were tied to gurdwaras and to a Sikh party.",
+       "records": [
+        "partition-of-india-violence"
+       ],
+       "year": 1947
+      },
+      {
+       "when": "October 31, 1984",
+       "title": "The murder of Indira Gandhi",
+       "text": [
+        "Indira Gandhi, India's prime minister, had ordered the army into the Golden Temple. Four months later, two of her Sikh bodyguards shot her dead. [s9]",
+        "The men who took revenge for her chose Sikhs who had nothing to do with it. Part four tells what they did."
+       ],
+       "role": "both",
+       "why": "It was revenge for an attack on the holiest place of the Sikhs, in the middle of a political conflict.",
+       "year": 1984
+      },
+      {
+       "when": "June 23, 1985",
+       "title": "The bombing of Air India Flight 182",
+       "text": [
+        "A bomb in a suitcase blew up an Air India plane off Ireland and killed all 329 people on board. Another bomb, meant for a second flight, killed two baggage handlers in Tokyo. A Canadian inquiry found that both were planted by the same group of Sikh terrorists. It called this the largest mass murder in Canadian history. [s10]",
+        "The inquiry blamed the police and security services too, for “a cascading series of errors.” One man was convicted of manslaughter for his part in making the bombs. Two others were acquitted in 2005. [s10]"
+       ],
+       "role": "both",
+       "why": "The bombers wanted a separate Sikh state and revenge on India's government. They killed families on their way to visit relatives.",
+       "against": "Tara Singh Hayer, a Sikh editor in British Columbia, wrote against the men of violence. He was shot and paralyzed in 1988, and murdered in November 1998. [s11] [s12]",
+       "year": 1985
+      },
+      {
+       "when": "1980s to 1993",
+       "title": "Hindus taken off buses and shot",
+       "text": [
+        "Armed groups fought for a separate Sikh state, Khalistan. Again and again they stopped buses and trains, picked out the Hindus and shot them. In July 1987 they killed about forty people on a bus in Punjab, all of them Hindu pilgrims, and 34 more on two buses the next day. In June 1991 gunmen killed at least 75 people on two trains. On one they picked out the Hindus. On the other they shot at everyone, and many Sikhs died too. [s13] Part of the aim was to drive Hindus out of Punjab. [s15]",
+        "The same groups murdered Sikhs who disagreed with them, journalists, judges and the families of policemen. [s14] [s15] Human Rights Watch and Amnesty International also documented torture, disappearances and murder by the Indian police. [s13] [s14]"
+       ],
+       "role": "both",
+       "why": "The goal was a state. The victims were chosen by religion.",
+       "year": 1987
+      },
+      {
+       "when": "Into the present",
+       "title": "Caste in the gurdwara",
+       "text": [
+        "The Gurus rejected caste. It remains among Sikhs all the same. [s16] A survey of 116 villages in one part of Amritsar district found that Dalits, the people once called untouchable, had gurdwaras of their own in 68. [s17]",
+        "In the village of Talhan, landowning Jats kept Dalits off the committee of a popular shrine. The Dalits went to court. In January 2003 the Jats told the rest of the village to have no dealings with them, and barred them from the fields. In June the two sides agreed that two Dalits would join. They clashed again two days later. Violence spread to the city of Jalandhar, where one person was killed when police opened fire. [s18]"
+       ],
+       "role": "institution",
+       "why": "No Sikh teaching calls for it. Shrines and those who run them have let it live on.",
+       "against": "Sikh leaders and scholars have called for “a moral self-criticism.” [s16] Some Sikh organizations spoke up against the boycott at Talhan. [s18]",
+       "year": 2003
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Free food for anyone. The kitchen of the Golden Temple feeds more than 100,000 people a day on average, of any religion or none. [s19]",
+      "Breaking caste at the table. Sitting together to eat was a challenge to a society in which many would not eat with people of other castes. Part five shows how far practice still falls short.",
+      "Answering hate. After the murders at Oak Creek, a visiting official of the U.S. Justice Department wrote that the members of the gurdwara had reacted “with courage, compassion and strength.” [s20]",
+      "Reform from inside. In the late 1800s the Singh Sabha movement set out to renew Sikh life and teaching. [s1] In 2001 the Akal Takht, the highest Sikh authority, forbade the abortion of girls because they are girls, on pain of being cast out. The practice has gone on. [s21]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "May women sing at the Golden Temple?",
+       "The code says that any Sikh may sing hymns before a congregation. At the Golden Temple only men do. The committee that runs it voted for equality in 1940 and never carried it out. In November 2019 the Punjab assembly asked it to change. [s3]"
+      ],
+      [
+       "Was Guru Arjan killed for his faith?",
+       "The emperor Jahangir wrote in his memoirs that he had long wanted to end the Guru's “false trade” or bring him to Islam. He gave the order after hearing that the Guru had blessed a rebel prince. [s22] Sikhs remember a martyr. Scholars still argue about how much was religion and how much politics."
+      ],
+      [
+       "Should there be a separate Sikh state?",
+       "Asking for one in peace is a political opinion, and holding it is not a crime of the faith. The harm in part five was done by armed groups, and many of the people they killed were Sikhs. [s14] India's government has at times treated peaceful Sikhs as enemies, and part four shows where that led."
+      ],
+      [
+       "Does the sword mean that Sikhism is a warrior religion?",
+       "The sixth Guru took up arms after his father was executed, and the Khalsa fought Mughal and Afghan armies for most of its first century. [s1] Sikhs describe the sword as a duty to defend others. The record shows it used both ways."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "India's census counted 20.8 million Sikhs in 2011, 1.7 percent of the country. [s23] We have not found a reliable count for the world. The Pew Research Center does not count Sikhs on their own. [s24]",
+      "In the West, Sikh men who wear turbans have often been attacked by people who took them for Muslims, or who hated anyone foreign. In India, few people have answered for 1984. [s26] One former member of parliament was sentenced to life in prison in 2018, thirty-four years later. [s7]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The Canadian inquiry into Flight 182, the Delhi High Court's judgment of 2018, and the reports of Human Rights Watch and Amnesty International, which blame both sides in Punjab.",
+      "Weaker ground. The early life of Guru Nanak, and the numbers killed in 1947, which nobody counted. The account of the British governor's talks in July 1947 is his own.",
+      "What is missing. This profile says little about Sikhs in Pakistan, Britain and East Africa, about Sikh soldiers in British armies, or about recent killings of Sikh activists abroad, which are before the courts. No Sikh community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. Sikh teaching puts equality and service first, and the free kitchens keep that promise every day. The worst harm on this page came when leaders tied the survival of the faith to a territory, and treated their neighbors as an obstacle. That is our reading of these cases, not a finding about Sikhs as a whole."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "An Overview of Sikh History, in The Oxford Handbook of Sikh Studies, 2014, edited by Pashaura Singh and Louis Fenech",
+     "publisher": "Oxford University Press",
+     "url": "https://api.pageplace.de/preview/DT0400.9780191004117_A23539375/preview-9780191004117_A23539375.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Sikhism, a brochure",
+     "publisher": "The Sikh Coalition",
+     "url": "https://www.sikhcoalition.org/documents/pdf/sikhi_brochure.pdf",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Why, despite no rule, women are not allowed kirtan sewa at Golden Temple, 2019",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/explained/explained-why-despite-no-rule-women-not-allowed-kirtan-sewa-in-golden-temple-6120964/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Sikh Rehat Maryada, the code of conduct, section one",
+     "publisher": "Shiromani Gurdwara Parbandhak Committee",
+     "url": "https://old.sgpc.net/rehat_maryada/section_one.html",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Paul R. Brass, The partition of India and retributive genocide in the Punjab, 1946 to 1947, Journal of Genocide Research, 2003",
+     "publisher": "South Asia Citizens Web",
+     "url": "https://www.sacw.net/article2283.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Statement on the Indian Operation at Sri Harmandir Sahib in 1984, February 4, 2014",
+     "publisher": "Government of the United Kingdom",
+     "url": "https://www.gov.uk/government/speeches/statement-on-the-indian-operation-at-sri-harmandir-sahib-in-1984",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "1984 Anti-Sikh Riots Amount To Crimes Against Humanity, Observes Delhi HC, 2018",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/1984-anti-sikh-riots-amount-to-crimes-against-humanity-observes-delhi-hc",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Special Note: Responding to the Oak Creek Tragedy, 2012",
+     "publisher": "U.S. Department of Justice",
+     "url": "https://www.justice.gov/crt/special-note-responding-oak-creek-tragedy",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Ex-politician guilty of inciting anti-Sikh riots, 2018",
+     "publisher": "CNN",
+     "url": "https://www.cnn.com/2018/12/17/asia/sajjan-kumar-verdict-intl",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Air India Flight 182: A Canadian Tragedy, final report, volume one, 2010",
+     "publisher": "Commission of Inquiry, Public Safety Canada",
+     "url": "https://www.publicsafety.gc.ca/lbrr/archives/cn33719-1-eng.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Air India Flight 182: A Canadian Tragedy, reader's guide, 2010",
+     "publisher": "Commission of Inquiry, Public Safety Canada",
+     "url": "https://www.publicsafety.gc.ca/lbrr/archives/cn33719-rg-eng.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Sikh Editor Murdered, Maclean's, 1998",
+     "publisher": "The Canadian Encyclopedia",
+     "url": "https://thecanadianencyclopedia.ca/index.php/en/article/sikh-editor-murdered",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Arms and Abuses in Indian Punjab and Kashmir, 1994",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/reports/pdfs/i/india/india949.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "India: human rights violations in Punjab, 1991",
+     "publisher": "Amnesty International",
+     "url": "https://www.amnesty.org/en/wp-content/uploads/2021/06/asa200111991en.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Dead Silence: the Legacy of Human Rights Abuses in Punjab, 1994",
+     "publisher": "Human Rights Watch and Physicians for Human Rights",
+     "url": "https://www.hrw.org/reports/India0594.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Surinder S. Jodhka, Sikh Religion and Contentions around Caste, Religions, 2024",
+     "publisher": "MDPI",
+     "url": "https://www.mdpi.com/2077-1444/15/10/1219",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Ronki Ram, Ravidass, Dera Sachkhand Ballan and the Question of Dalit Identity in Punjab, 2009",
+     "publisher": "Journal of Punjab Studies",
+     "url": "https://www.punjab.global.ucsb.edu/sites/default/files/sitefiles/journals/volume16/no1/1-Ronki%20Ram16.1.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Surinder S. Jodhka and Prakash Louis, Caste Tensions in Punjab: Talhan and Beyond, Economic and Political Weekly, 2003",
+     "publisher": "ResearchGate",
+     "url": "https://www.researchgate.net/publication/262123518_Caste_Tensions_in_Punjab_Talhan_and_Beyond",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "“Concept of equality” pervades world's biggest community kitchen, 2018",
+     "publisher": "IANS, in Gulf News",
+     "url": "https://gulfnews.com/world/asia/india/concept-of-equality-pervades-worlds-biggest-community-kitchen-1.2209659",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "A Visit to Oak Creek, by Tom Perez, 2012",
+     "publisher": "U.S. Department of Justice",
+     "url": "https://www.justice.gov/archives/opa/blog/visit-oak-creek",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Swati Narayan, Religion and Female–Male Ratios in India, 2018",
+     "publisher": "Indian Journal of Human Development",
+     "url": "https://doi.org/10.1177/0973703018813799",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Pashaura Singh, Understanding the Martyrdom of Guru Arjan, 2005",
+     "publisher": "Journal of Punjab Studies",
+     "url": "https://www.punjab.global.ucsb.edu/sites/default/files/sitefiles/journals/volume12/no1/3_singh.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s23",
+     "title": "Census 2011: population by religious communities",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=126326",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s24",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s25",
+     "title": "Priest Paralyzed In 2012 Sikh Temple Shooting Dies, 2020",
+     "publisher": "Wisconsin Public Radio",
+     "url": "https://www.wpr.org/justice/priest-paralyzed-2012-sikh-temple-shooting-dies",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s26",
+     "title": "India: No Justice for 1984 Anti-Sikh Bloodshed, 2014",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Sikh Sikhs Sikhi Guru Nanak Guru Granth Sahib Khalsa Punjab gurdwara langar Golden Temple Amritsar Akal Takht Harmandir Sahib turban kirpan Waheguru sij sijs",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "Guru Nanak, 1469 to 1539. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Initiated Khalsa Sikhs and others who are not initiated. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Guru Granth Sahib. [s1]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The Singh Sabha, in the late 1800s. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "20.8 million in India in 2011. No firm count for the world. [s23]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 1500,
+     "when": "About 1500",
+     "title": "Guru Nanak begins to teach",
+     "text": "He was born in 1469. The stories of his life were written down later. [s1]",
+     "kind": "origins",
+     "evidence": "teaching",
+     "part": "origins"
+    },
+    {
+     "year": 1604,
+     "when": "1604",
+     "title": "The scripture is compiled",
+     "text": "Guru Arjan gathers the hymns. [s1]",
+     "kind": "text",
+     "evidence": "testimony",
+     "part": "scriptures"
+    },
+    {
+     "year": 1675,
+     "when": "1675",
+     "title": "The ninth Guru is executed",
+     "text": "The Mughal emperor Aurangzeb has Tegh Bahadur put to death in Delhi. [s1]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1699,
+     "when": "1699",
+     "title": "The Khalsa",
+     "text": "Guru Gobind Singh founds the community of initiated Sikhs. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1799,
+     "when": "1799",
+     "title": "A Sikh kingdom",
+     "text": "Ranjit Singh takes Lahore. Britain annexes the kingdom fifty years later. [s1]",
+     "kind": "spread",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1940,
+     "when": "March 9, 1940",
+     "title": "A vote for women",
+     "text": "A committee of the body that runs the Golden Temple says that women should have the same rights as men. It is not carried out. [s3]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "controversies"
+    },
+    {
+     "year": 1984,
+     "when": "November 1984",
+     "title": "Sikhs murdered in Delhi",
+     "text": "Mobs kill 2,733 people there, by the official count. [s7]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2012,
+     "when": "August 5, 2012",
+     "title": "The attack at Oak Creek",
+     "text": "A gunman kills six worshipers in Wisconsin. [s8]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "positive",
+     "scope": "Punjab, since 1604",
+     "what": "The Sikh scripture includes hymns by people of other faiths. [s2]"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "East Punjab, 1947",
+     "what": "Sikh bands drove out and killed Muslims because they were Muslims. [s5]",
+     "drivers": [
+      "religious",
+      "territorial",
+      "political"
+     ],
+     "chapter": "Muslims driven out of East Punjab"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Punjab, 1987 to 1991",
+     "what": "Militants took Hindus off buses and trains and shot them. [s13]",
+     "drivers": [
+      "religious",
+      "territorial"
+     ],
+     "chapter": "Hindus taken off buses and shot"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Punjab, 1799 to 1849",
+     "what": "Ranjit Singh, a Khalsa Sikh, ruled people of several religions and accepted different kinds of Sikhs. He ruled as a conqueror. [s1]",
+     "drivers": [
+      "political"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Sikhs have founded many schools. We have not yet opened a source that measures the effect."
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "The Golden Temple, 1940 to 2019",
+     "what": "The code treats women and men alike. Women still did not sing at the holiest shrine. [s3]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Amritsar, 2018",
+     "what": "The Golden Temple's kitchen fed more than 100,000 people a day. [s19]"
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "British Columbia, 1985 to 1998",
+     "what": "Tara Singh Hayer spoke out against Sikh violence and was killed. [s11] [s12]",
+     "chapter": "The bombing of Air India Flight 182"
+    }
+   ]
+  },
+  {
+   "id": "daoism",
+   "name": "Taoism",
+   "es": "Taoísmo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "China's own organized religion, also written Daoism. It teaches people to follow the Way and not to force things. Its priests have also served emperors, fought rivals and sold poison as a cure for death.",
+   "why": "Taoism is known for calm and for yielding. This page asks the question that we ask of every tradition: what have its followers and institutions done? Much of the harm here was done at court, where priests had the ear of an emperor. Taoists were also persecuted, and we tell that too.",
+   "photo": {
+    "src": "assets/photos/baiyun-guan-01-6f70ea.webp",
+    "alt": "A stone gateway opening onto a courtyard with two carved stone tablets and a temple hall beyond",
+    "caption": "The White Cloud Temple in Beijing, China, the seat of the country's Taoist association.",
+    "credit": "Leeluv via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Baiyun-guan_01.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Chinese tradition names Laozi as the first teacher, and says that he wrote the Daode jing, the Book of the Way and its Virtue. Western scholars doubt that he ever lived. The book was in circulation by the late 300s BCE. A second book, the Zhuangzi, is named for a man who lived at about that time. [s1]",
+      "Taoism as an organized religion begins later. In 142 CE, its followers say, Laozi appeared as a god to a man named Zhang Daoling in western China. Zhang's movement, the Way of the Celestial Masters, had priests, registers of members and rites to heal the sick, who had to confess their sins. His grandson ruled a small state on those lines. [s1]",
+      "Two main branches live today. The Celestial Masters, also called Zhengyi, have priests who marry and live among the people. Complete Perfection, or Quanzhen, was founded by Wang Zhe in the 1100s. Its monks and nuns do not marry. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The Daode jing is short. Taoists see it as the source of their whole tradition. The earliest known text of the Celestial Masters is a commentary on it. [s1]",
+      "New scriptures came by revelation. The Highest Clarity texts were received from 364 to 370, and the Numinous Treasure texts from 397 to 402. These took in ideas from Buddhism. [s1]",
+      "Emperors had the texts gathered into a canon. The one printed in 1445 is still the standard, and holds 1,476 works. [s1] [s13]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "The Dao, or Way, is the source of everything and the pattern that everything follows. A person does well to move with it and not against it. [s1]",
+      "Taoists honor a great many gods and immortals, with Laozi among the highest. Priests perform rites to renew a community's bond with them, to heal, and to care for the dead. [s1]",
+      "Many Taoists have sought a long life, or a life beyond death. Some did it by meditation and care of the body. Others made elixirs from minerals, which this page comes back to. [s1] [s8]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "The religion spread across China with the help of the state. The Tang emperors, who ruled from 618 to 907, claimed Laozi as their ancestor and had a canon compiled. [s1]",
+      "In 1222 the Quanzhen master Qiu Chuji met Chinggis Khan in Central Asia. The Khan freed his followers from taxes and labor, and the order grew fast across northern China. [s7]",
+      "Taoism reached Korea, Japan and Vietnam mainly as books and practices, and Chinese migrants took it overseas. We have found no case in which it spread by conquest.",
+      "Taoists have themselves been persecuted. In 1281 the Mongol emperor ordered all Taoist books burned except the Daode jing. [s6] During China's Cultural Revolution, from 1966, temples were destroyed, scriptures were burned, and monks and nuns were forced out, imprisoned or beaten. [s9]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "184",
+       "title": "The Yellow Turban rising",
+       "text": [
+        "Zhang Jue and his two brothers were healers in eastern China. They treated the sick by confession, as the Celestial Masters did in the west, and promised an age of Great Peace. By about 180 they had organized their followers, said to number hundreds of thousands, into 36 districts, each with a military command. [s2] [s3]",
+        "In 184 they rose against the Han emperor. The army crushed them in ten months, in a campaign that included mass executions. Bands that used their name fought on for some twenty years. [s2]",
+        "Almost all that we know comes from the officials who defeated them, and their figures cannot be trusted. Those records say that the brothers killed people as offerings to heaven. The historian Grégoire Espesset doubts it. [s2]"
+       ],
+       "role": "both",
+       "why": "A religious promise of a new age moved people to fight. Hunger, disease and bad government had made them ready to hear it.",
+       "evidence": "contested",
+       "year": 184
+      },
+      {
+       "when": "845",
+       "title": "A Taoist at court and the attack on Buddhism",
+       "text": [
+        "The Tang emperor Wuzong was a devoted Taoist. In 845 he ordered Buddhism cut down. According to the official count, 4,600 monasteries and 40,000 shrines were closed, and 260,500 monks and nuns were forced back into ordinary life. The Japanese monk Ennin was in China and wrote down what he saw. [s4]",
+        "Other foreign religions were hit as well. In 843 the court ordered Manichaean priests killed, and in 845 more than 3,000 Christian and Zoroastrian clergy were made to give up their calling. [s5]",
+        "The dynasty's history says that the Taoist priest Zhao Guizhen urged the emperor on. He was executed after the emperor died. A modern study warns that the chief minister had begun the restrictions, and that the Confucian historians may have made the Taoists' part larger than it was. [s4]"
+       ],
+       "role": "both",
+       "why": "The emperor's faith and a priest's advice were part of the cause. The state also had its own reasons.",
+       "against": "Four centuries earlier a ruler in northern China had ordered monks buried alive. The Taoist master at that court, Kou Qianzhi, is recorded as trying to stop him. [s4]",
+       "evidence": "contested",
+       "year": 845
+      },
+      {
+       "when": "The 1220s to 1281",
+       "title": "Temples taken from the Buddhists",
+       "text": [
+        "With the Khan's favor, the Quanzhen order grew rich and bold. By one count its members took over 482 Buddhist temples in northern China. They also spread a book claiming that Laozi had gone west and become the Buddha, so that Buddhism was only a lesser form of Taoism. [s6]",
+        "Buddhists complained to the Mongol court. Debates were held before the rulers in 1255 and 1258, and the Taoists lost. Seventeen Taoist leaders were made to become Buddhist monks, and temples were ordered returned. In 1281 came the order to burn Taoist books. [s6]"
+       ],
+       "role": "institution",
+       "why": "An order with power at court used it against a rival religion, and was then punished in the same way.",
+       "year": 1255
+      },
+      {
+       "when": "The 600s to the 800s",
+       "title": "Poison sold as a cure for death",
+       "text": [
+        "Alchemists promised that the right elixir would lift the body beyond death. Most of the writings on this art are Taoist. The chief ingredients were minerals: mercury, arsenic, sulfur and lead. [s8]",
+        "In 794 a 62-year-old general, Li Baozhen, swallowed thousands of pills from such a maker and fell unconscious. A Taoist adept purged him and he woke. The maker told him that he had almost succeeded, so he took three thousand more, and died. [s8]",
+        "Many people died this way under the Tang, among them five emperors. [s8] Alchemists knew of the danger, and their books are full of ways to tame the poison. [s8]"
+       ],
+       "role": "motive",
+       "why": "People took the elixirs because they believed the promise, and trusted the men who made it.",
+       "year": 794
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Medicine. In 2015 Tu Youyou won a Nobel Prize for a drug against malaria that has saved a great many lives. She wrote that a handbook by Ge Hong gave her the idea of how to extract it without heat. [s12] Ge Hong, who lived from 283 to 343, also wrote a survey of alchemy and the other arts of long life. [s1]",
+      "Chemistry. The alchemists' search led to real discoveries. A Taoist book, probably of the 800s, warns alchemists not to heat sulfur with saltpeter and honey, because some had scorched their hands and faces and burned down their houses. It is one of the first records anywhere of what became gunpowder. [s11]",
+      "Lives saved. After Qiu Chuji met the Khan, his order used its protected status to shelter people in war-torn northern China. The official history of the dynasty says that twenty to thirty thousand were saved. [s7]",
+      "Care for nature. An early code of 180 rules for Taoist priests forbids felling trees without need, throwing poison into lakes and rivers, and drying up marshes. [s13]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is Taoism a philosophy or a religion?",
+       "Western writers once split it in two: a pure philosophy of Laozi and Zhuangzi, and a later religion that they called a corruption. Scholars now mostly reject that split. The religion read those books as its own from the start. [s1]"
+      ],
+      [
+       "Did Laozi exist?",
+       "Probably not as tradition describes him. Western scholars generally treat the Daode jing as a work that grew over time and not as the book of one man. For believers he is a god who has appeared many times. [s1]"
+      ],
+      [
+       "How have women fared?",
+       "Taoist texts honor the feminine. One of the first seven Quanzhen masters was a woman, Sun Bu'er. [s1] Even so, Taoist women lived in a society ruled by men, and some practices aimed at long life used women for the benefit of men. [s14]"
+      ],
+      [
+       "Did the meeting with Chinggis Khan do any good?",
+       "The Khan asked for a medicine to prolong his life. Qiu Chuji answered that he had none, and asked him to give the ruined north three years without taxes. The Khan did not do that, but he protected Qiu's order, and the order saved many people. The historian Yao Tao-chung concluded that the meetings “did not really change the Khan's ways.” [s7]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "China had about 9,000 registered Taoist temples in 2018, and some 40,000 priests and nuns. Fewer than one in a hundred adults call themselves Taoist, but far more take part: 18 percent say that they believe in the immortals. [s10]",
+      "The state permits Taoism only inside an association that it controls, with its seat at the White Cloud Temple in Beijing. [s1] [s9] Taoism also lives on in Taiwan, in Hong Kong and among Chinese communities abroad."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The scriptures themselves, the Mongol-era edicts, and modern studies that go back to the Chinese records. The numbers for China today come from the Pew Research Center.",
+      "Weaker ground. The figures for 184 and 845 come from officials and court historians with reasons of their own. How much Taoist priests drove the attack on Buddhism is disputed. The count of 482 temples comes from one study that we read at second hand.",
+      "What is missing. This profile says little about Taiwan, about village religion, or about secret societies that used Taoist ideas. It rests on sources in English. No Taoist community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. We have found no Taoist holy war and no Taoist inquisition. The harm on this page came when Taoists held power at court, or promised what no one can give. The same alchemy that killed emperors also led, many centuries later, to a medicine that saves lives. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Religious Daoism, by Fabrizio Pregadio",
+     "publisher": "Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/daoism-religion/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Grégoire Espesset, Latter Han religious mass movements and the early Daoist church, in Early Chinese Religion, 2009",
+     "publisher": "Brill",
+     "url": "https://doi.org/10.1163/ej.9789004168350.i-1312.158",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Zhang Jue, in the Encyclopedia of Religion",
+     "publisher": "Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/zhang-jue",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Shi Longdu, Buddhism and the State in Medieval China, doctoral thesis, 2016",
+     "publisher": "SOAS, University of London",
+     "url": "https://soas-repository.worktribe.com/OutputFile/345615",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Iranian Religions in China, 2024",
+     "publisher": "Brill",
+     "url": "https://brill.com/display/book/9789004700833/BP000014.xml",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Bataa Mishig-Ish, The Mongol Khaans and Taoism, 2012",
+     "publisher": "International Journal of Buddhist Thought and Culture",
+     "url": "https://oak.go.kr/repository/journal/18957/NRF004_2012_v19n0_85.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "Yao Tao-chung, Ch'iu Ch'u-chi and Chinggis Khan, Harvard Journal of Asiatic Studies, 1986",
+     "publisher": "University of Hawaiʻi at Mānoa",
+     "url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/ef53501e-a736-4509-8b35-9654fb573dfb/content",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Yan Liu, Healing with Poisons: Potent Medicines in Medieval China, 2021",
+     "publisher": "University of Washington Press",
+     "url": "https://library.oapen.org/bitstream/handle/20.500.12657/75533/9780295749013.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "The Battle for China's Spirit: Chinese Buddhism and Taoism, 2017",
+     "publisher": "Freedom House",
+     "url": "https://freedomhouse.org/report/2017/battle-china-spirit-chinese-buddhism-taoism",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Measuring Religion in China, 2023",
+     "publisher": "Pew Research Center",
+     "url": "https://pewresearch.org/religion/wp-content/uploads/sites/7/2023/08/PF_2023.08.30_religion-china_REPORT.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Joseph Needham, lecture on the history of gunpowder and firearms in China, 1979",
+     "publisher": "University of London Press",
+     "url": "https://read.uolpress.co.uk/read/7f1523c7-5746-4bfc-8b6e-98dff23d79ad/section/9e1a027f-5c02-4d6a-9df6-3f687329092d",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Tu Youyou, Nobel Lecture, December 7, 2015",
+     "publisher": "The Nobel Foundation",
+     "url": "https://www.nobelprize.org/uploads/2018/06/tu-lecture.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Daoism: Sacred Texts",
+     "publisher": "Yale Forum on Religion and Ecology",
+     "url": "https://fore.yale.edu/World-Religions/Daoism/Misc/Sacred-Texts",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Catherine Despeux and Livia Kohn, Women in Daoism, 2003, introduction",
+     "publisher": "Three Pines Press",
+     "url": "https://threepinespress.com/wp-content/uploads/2020/07/WOMEN-Cont.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Taoism Taoist Taoists Daoism Daoist Daoists Dao Tao Laozi Lao Tzu Zhuangzi Daode jing Tao Te Ching Celestial Masters Quanzhen Zhengyi immortals elixir alchemy Yellow Turbans taoísta taoístas",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "By tradition Laozi, whom scholars doubt ever lived. The organized religion dates from Zhang Daoling in 142 CE. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "The Celestial Masters, or Zhengyi, and Complete Perfection, or Quanzhen. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Daode jing and the Zhuangzi, and a canon of 1,476 works printed in 1445. [s1] [s13]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Complete Perfection, founded in the 1100s, brought in monastic life. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "Under 1 percent of Chinese adults by name. 18 percent believe in the immortals. [s10]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -320,
+     "when": "The late 300s BCE",
+     "title": "The Daode jing is in circulation",
+     "text": "Scholars doubt that Laozi wrote it, or lived. [s1]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 142,
+     "when": "142 CE",
+     "title": "The Celestial Masters begin",
+     "text": "Followers say that Laozi appeared to Zhang Daoling. [s1]",
+     "kind": "origins",
+     "evidence": "teaching",
+     "part": "origins"
+    },
+    {
+     "year": 364,
+     "when": "364 to 370",
+     "title": "New scriptures by revelation",
+     "text": "The Highest Clarity texts are received. [s1]",
+     "kind": "text",
+     "evidence": "teaching",
+     "part": "scriptures"
+    },
+    {
+     "year": 1150,
+     "when": "The 1100s",
+     "title": "Complete Perfection is founded",
+     "text": "Wang Zhe starts an order of monks and nuns. [s1]",
+     "kind": "reform",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 1222,
+     "when": "1222",
+     "title": "A Taoist meets Chinggis Khan",
+     "text": "Qiu Chuji says that he has no medicine to prolong life. His order later shelters thousands. [s7]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1281,
+     "when": "1281",
+     "title": "Taoist books are burned",
+     "text": "The Mongol emperor spares only the Daode jing. [s6]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1445,
+     "when": "1445",
+     "title": "The canon is printed",
+     "text": "It holds 1,476 works and is still the standard. [s1] [s13]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1966,
+     "when": "From 1966",
+     "title": "The Cultural Revolution",
+     "text": "Temples are destroyed, and monks and nuns are forced out or beaten. [s9]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2015,
+     "when": "2015",
+     "title": "A Nobel Prize with a Taoist root",
+     "text": "Tu Youyou credits a handbook by Ge Hong. [s12]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "China, since the 300s BCE",
+     "what": "The first books teach people not to force others. The alchemists' promise cost believers their lives. [s1] [s8]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Poison sold as a cure for death"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "China, 845",
+     "what": "A Taoist emperor, urged on by a priest, closed thousands of Buddhist monasteries. How large the priests' part was is disputed. [s4]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "A Taoist at court and the attack on Buddhism"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Eastern China, 184",
+     "what": "A movement that promised Great Peace went to war. [s2]",
+     "drivers": [
+      "religious",
+      "economic"
+     ],
+     "chapter": "The Yellow Turban rising"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "China, 618 to 1281",
+     "what": "Emperors used Taoism to support their rule, and Taoists used emperors against their rivals. [s1] [s6]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Temples taken from the Buddhists"
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Taoist temples copied and kept books. We have not yet opened a source on how many people they taught."
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "China, the 800s to 2015",
+     "what": "Alchemy led to one of the first records of gunpowder, and an old Taoist handbook to a malaria drug. [s11] [s12]"
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "China",
+     "what": "Women have been priests and masters. Some practices used women for the benefit of men. [s1] [s14]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Northern China, the 1220s",
+     "what": "The Quanzhen order sheltered people from war. The dynasty's history says twenty to thirty thousand. [s7]"
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "China, since 1445",
+     "what": "A canon of 1,476 works survives. [s1] [s13]"
+    },
+    {
+     "area": "peace",
+     "effect": "mixed",
+     "scope": "Central Asia, 1222",
+     "what": "Qiu Chuji asked Chinggis Khan for relief for the ruined north. A historian found that the Khan's ways did not change. [s7]",
+     "drivers": [
+      "political"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shinto",
+   "name": "Shinto",
+   "es": "Sintoísmo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "The way of the kami, the gods and spirits of Japan. It has no founder and no single holy book. Its shrines mark births, harvests and the new year. From 1868 to 1945 the state also used them to make an emperor sacred and a war holy.",
+   "why": "Most Japanese visit shrines and few call it a religion. That makes Shinto easy to see as custom only. This page asks the question that we ask of every tradition: what have its followers and institutions done? Here the hardest part is to tell what priests and believers did from what a government did in their name.",
+   "photo": {
+    "src": "assets/photos/torii-path-with-lantern-at-fushimi-inari-taisha-6a429b.webp",
+    "alt": "A path through a tunnel of red wooden gates, with a lantern hanging overhead",
+    "caption": "The path of torii gates at the Fushimi Inari shrine in Kyoto, Japan, in 2019.",
+    "credit": "Basile Morin via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Shinto has no founder. The Association of Shinto Shrines, which speaks for most shrines, says that it grew up with Japanese life itself. [s1] There are signs of belief in kami from the Yayoi period, 300 BCE to 300 CE. [s4]",
+      "The word Shinto came into use after Buddhism arrived in the 500s, to name what was not Buddhist. For more than a thousand years after that the two were joined. Temples stood inside shrines, monks read sutras to the kami, and the kami were explained as forms taken by buddhas. [s3] [s4]",
+      "For this reason some historians reject the idea that Shinto is the unbroken native religion of Japan. The historian Kuroda Toshio challenged that picture in the 1980s, and many scholars have followed him. [s13] In 1868 the new Meiji government ordered kami and buddhas separated, and the Shinto of today dates in large part from then. [s3]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "Shinto has no scripture. Its most important texts are two histories written for the court, the Kojiki of 712 and the Nihon shoki of 720. They tell the myths of the kami and trace the emperors' descent from the sun goddess Amaterasu. [s1] [s2]",
+      "Scholars at Kokugakuin, a Shinto university, warn that both books give dates to legends and report them as fact. [s2]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Kami are many: gods and spirits of places and of nature. People visit a shrine to pray or to give thanks, and at turning points in life: a birth, a child's third, fifth and seventh years, a wedding. [s1]",
+      "Purity matters more than creed. In one rite a priest sweeps away impurity with a wand. In another, people wash in flowing water, often under a waterfall. [s4] Each shrine has its festival, the matsuri, and shrines are open to everyone. [s1]",
+      "There is no test of belief. Most people who practice Shinto would say that they have no religion, or that they are Buddhist. [s1]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Shinto did not seek converts. It spread in the modern age with Japan's empire. The state built shrines in its colonies, among them the great Chosen Shrine in Seoul in 1925, and required colonial subjects to bow at them. [s8]",
+      "When the empire fell in 1945 the shrines abroad closed. A few shrines have since been founded overseas by choice, such as one in California in 1986. [s4]",
+      "At home the state took over the shrines in 1868. It controlled their money and trained their priests until 1945. [s6] In 1946 most shrines joined a private body, the Association of Shinto Shrines. [s19]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "1868 to 1874",
+       "title": "The breaking of the buddhas",
+       "text": [
+        "On March 28, 1868, the new government ordered Buddhist monks out of the shrines. A second order banned Buddhist images and names for the kami. The office that wrote the orders was staffed almost wholly by men of National Learning, a school which taught that Japan must be cleansed of foreign things, Buddhism first. [s6]",
+        "In many places people took the orders as leave to destroy. Some 18,000 temples were destroyed from 1872 to 1874, and possibly as many again in the four years before. About 56,000 monks were forced into lay life. Statues and ritual objects were melted down for cannon. [s5] In the Satsuma domain alone some 4,500 temples were destroyed. [s6]",
+        "Who did it? The historian Helen Hardacre wrote of the “pent-up resentment of the Shinto priesthood.” John Breen and Mark Teeuwen answer that she gives little evidence that priests took part. [s5] Shinto scholars at Kokugakuin date the resentment to before 1868, when priests at some shrines had begun to oppose the Buddhist temples set over them. [s3]"
+       ],
+       "role": "both",
+       "why": "The belief that Japan's own gods had been buried under a foreign religion gave the cause. A new government that wanted one sacred center gave the orders.",
+       "against": "The government itself drew back, and the campaign ended in the 1870s. Kokugakuin calls it “ultimately abortive.” [s2]",
+       "evidence": "contested",
+       "year": 1868
+      },
+      {
+       "when": "The 1930s to 1945",
+       "title": "Shrine worship forced on Korea",
+       "text": [
+        "Japan ruled Korea from 1910. From the 1930s the colonial government required Koreans, and school pupils first of all, to bow at Shinto shrines. It said that the rites were patriotic and not religious. Many Christians could not accept that. [s8]",
+        "In 1938 the Presbyterian assembly met with senior police officers seated facing the delegates. No debate and no votes against were allowed, and it declared that shrine rites were not religious. [s8] Those who still refused were jailed. About 2,000 were arrested and some 200 churches were closed. [s8] Fifty Koreans are known to have died for their refusal. [s7]"
+       ],
+       "role": "justification",
+       "why": "A colonial state used the shrines as a test of loyalty. We have not found what part Shinto priests played in the arrests.",
+       "year": 1935
+      },
+      {
+       "when": "1868 to 1945",
+       "title": "The shrines and the emperor's wars",
+       "text": [
+        "After 1868 Japan's leaders made the emperor sacred, as a descendant of the sun goddess, and built obedience to him into school and shrine. [s6] The scholar Murakami Shigeyoshi called the years from 1931 to 1945 the time of a “fascist state religion,” when every religion in Japan was put to work for the war. [s14]",
+        "Yasukuni Shrine in Tokyo, founded in 1869, took in the spirits of soldiers who died for the emperor. It was paid for by the government until 1945. [s9] The records linked below tell what Japan's armies did in those years.",
+        "In December 1945 the occupying Allies cut the shrines off from the state. Their order spoke of “the perversion of Shinto theory and beliefs into militaristic and ultra-nationalistic propaganda designed to delude the Japanese people and lead them into wars of aggression.” [s12]"
+       ],
+       "role": "justification",
+       "why": "The state used Shinto to make the war sacred. Historians disagree about how far Shinto itself was changed or to blame, and the question is argued further down this page.",
+       "against": "The same order of 1945 let shrine Shinto continue as a religion, once separated from the state, if its followers wished. [s12]",
+       "evidence": "contested",
+       "records": [
+        "japan-war-crimes-asia",
+        "nanjing-massacre"
+       ],
+       "year": 1937
+      },
+      {
+       "when": "1978 to today",
+       "title": "War criminals honored at Yasukuni",
+       "text": [
+        "In 1978 Yasukuni Shrine added fourteen wartime leaders to the 2.5 million dead honored there. An Allied court had convicted them as “Class A” war criminals. It was done in secret and became known later. [s9]",
+        "The shrine also holds the names of Koreans and Taiwanese who died in Japan's forces. Their families were not told of the deaths or of the enshrinement. Some have sued the shrine to have the names removed. [s11]",
+        "Visits by Japanese prime ministers bring protests from China and from both Koreas. [s9] The shrine is private. Bills to make it a state body again failed in parliament six times from 1969 to 1974, against the opposition of Buddhists, Christians and others. [s15]"
+       ],
+       "role": "institution",
+       "why": "A religious body chose to honor men convicted of planning a war of aggression, and keeps the dead of the colonies against their families' will.",
+       "year": 1978
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Sacred forests. Tens of thousands of shrines stand in groves. A study of 35,899 shrine and temple forests found in 2025 that they lost trees at half the rate of other unprotected forests, and held up as well as strictly protected reserves. [s18] Not all are ancient: many were planted, as the forest of the Meiji Shrine in Tokyo was in the 1920s. [s17]",
+      "A shared calendar. About eight in ten Japanese visit a shrine at the new year, and local festivals bring neighbors together whatever they believe. [s1]",
+      "A shrine rebuilt for 1,300 years. The shrines of Ise are taken down and built again every twenty years. The custom is dated to 685, and lapsed only once, for 124 years. [s2]",
+      "Women in the priesthood. Women were shut out in 1871. In 1946 the new shrine association let them back in, and in 1948 let them head shrines. It gave two reasons: equality, and the widows of priests killed in the war. [s16]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is Shinto a religion?",
+       "Shinto bodies counted 83 million followers in 2023, about two thirds of Japan. [s20] In a national survey fewer than one person in a hundred named Shinto as their religion. [s21] Before 1945 the state said that shrine rites were a civic duty and not a religion, which let it require them of everyone. [s8] [s12] The answer still matters, because Japan's constitution keeps religion and state apart."
+      ],
+      [
+       "Was there a “State Shinto”?",
+       "The Allies used the term in 1945 for the shrines as run by the government. [s12] Some scholars use it broadly, for the whole system of emperor worship in schools, army and shrines. [s14] Helen Hardacre uses it narrowly, and notes that Japan had rejected the idea of a state religion. Others prefer to speak only of state management of shrines. [s13]"
+      ],
+      [
+       "Why are women kept out of some sacred places?",
+       "The island of Okinoshima became a World Heritage site in 2017. Its goddesses are female, and no woman may land. The shrine calls this an old tradition. The scholar Lindsey DeWitt found that the ban on women, unlike the island's other taboos, is hard to trace in the records. [s10] In 2023 women were 17.5 percent of the priests of the shrine association, and they still meet ideas of impurity tied to menstruation. [s16]"
+      ],
+      [
+       "Is Shinto political today?",
+       "The Association of Shinto Shrines founded a political arm in 1969. It works to revise the postwar constitution, to restore state support for Yasukuni and to strengthen the place of the emperor. By the end of 2018 it counted 295 members of parliament, over 40 percent of the total. [s19] We have found no count of how many priests agree with it."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "Japan had 80,569 Shinto shrines at the end of 2023. [s20] The shrine association has about 20,000 priests, so that many serve several shrines. [s1]",
+      "About eight in ten Japanese still visit a shrine at the new year. [s1] The argument over Yasukuni has not ended: the shrine remains a point of conflict between Japan, China and the two Koreas. [s9]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The orders of 1868 and of 1945, which survive, the Japanese government's own yearly count of religious bodies, and a doctoral study of the churches in Korea.",
+      "Weaker ground. The numbers of temples destroyed are estimates. How far Shinto priests took part in that destruction, and in what was done in Korea, is not established in the sources that we have opened. “State Shinto” is a term that scholars still dispute.",
+      "What is missing. This profile says little about the Shinto sects founded since the 1800s, about Okinawa and the Ainu, or about shrines in Taiwan and Manchuria. It rests on sources in English, and on one government table in Japanese. No Shinto community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. For most of its history Shinto had neither the doctrine nor the organization to persecute anyone. The harm on this page belongs to the years from 1868 to 1945, when a state made the shrines its own. That does not clear the shrines: priests served that state, and at Yasukuni a private shrine has chosen since 1978 to honor its worst men. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Questions and answers on Shinto",
+     "publisher": "Jinja Honcho, the Association of Shinto Shrines",
+     "url": "https://www.jinjahoncho.or.jp/en/faq/",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "A Brief Chronological Table of Shinto History, 2013",
+     "publisher": "Kokugakuin University",
+     "url": "https://jmapps.ne.jp/kokugakuin/files/6807/pdf_files/68995.pdf",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Shinto and Buddhism, in the Encyclopedia of Shinto",
+     "publisher": "Kokugakuin University",
+     "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/id=8945",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Shintō",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/shinto",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "John Breen and Mark Teeuwen, Ideologues, bureaucrats and priests, in Shinto in History, 2000",
+     "publisher": "Routledge",
+     "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781315027890-20/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Brian Victoria, Abolish Buddhism and Destroy Shakyamuni!, 2019",
+     "publisher": "Journal of the Oxford Centre for Buddhist Studies",
+     "url": "https://www.jocbs.org/index.php/jocbs/article/download/209/271",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "James Huntley Grayson, The Shintō Shrine Conflict and Protestant Martyrs in Korea, 1938–1945, 2001",
+     "publisher": "Missiology: An International Review",
+     "url": "https://doi.org/10.1177/009182960102900302",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read; the full article is behind a paywall."
+    },
+    {
+     "id": "s8",
+     "title": "Sung-Gun Kim, Korean Christianity and the Shinto Shrine Issue in the War Period, 1931–1945, doctoral thesis, 1989",
+     "publisher": "University of Hull",
+     "url": "https://hull-repository.worktribe.com/file/4210369/1/Thesis",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Japan's Yasukuni shrine a symbol of haunting wartime legacy, August 4, 2020",
+     "publisher": "Reuters",
+     "url": "https://www.reuters.com/article/uk-ww2-anniversary-yasukuni-explainer-idUKKCN25003Z/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Lindsey E. DeWitt, Okinoshima, Japan's newly minted UNESCO World Heritage site, 2017",
+     "publisher": "Ghent University Academic Bibliography",
+     "url": "https://hdl.handle.net/1854/LU-8636507",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Utsumi Aiko, Yasukuni Shrine Imposes Silence on Bereaved Families, 2006",
+     "publisher": "The Asia-Pacific Journal: Japan Focus",
+     "url": "https://doi.org/10.1017/s1557466006005407",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "SCAPIN-448, Abolition of Governmental Sponsorship, Support, Perpetuation, Control and Dissemination of State Shinto, December 15, 1945",
+     "publisher": "Supreme Commander for the Allied Powers, in a database of Nagoya University",
+     "url": "https://jahis.law.nagoya-u.ac.jp/scapindb/docs/scapin-448",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Okuyama Michiaki, Recent Research on “State Shinto”, 2018",
+     "publisher": "Nanzan Institute for Religion and Culture",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/3/article/152/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Shimazono Susumu, State Shinto in the Lives of the People, 2009",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1272/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Mark R. Mullins, The Neo-Nationalist Response to the Aum Crisis, 2012",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1346/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Dana Mirsalis, Blood and Logistics: Female Shinto Priests Negotiating Menstrual Pollution, 2024",
+     "publisher": "Japanese Religions",
+     "url": "https://www.jstage.jst.go.jp/article/jrxisjp/46/1/46_27/_pdf/-char/en",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Aike P. Rots, Sacred Forests, Sacred Nation, 2015",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1415/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Jonathan Peereman and others, Relative effects of sacred forests and protected areas on forest conservation and structure in Japan, 2025",
+     "publisher": "Conservation Biology",
+     "url": "https://doi.org/10.1111/cobi.70093",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read."
+    },
+    {
+     "id": "s19",
+     "title": "Mark R. Mullins, Abe and the Revival of Shinto Nationalism, in The Abe Legacy, 2022",
+     "publisher": "The Asia-Pacific Journal: Japan Focus",
+     "url": "https://apjjf.org/2022/16/mcneil",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Religious Yearbook, 2024 edition, in Japanese",
+     "publisher": "Agency for Cultural Affairs, Government of Japan",
+     "url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/pdf/r06nenkan.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Noriko Iwai, Measuring religion in Japan, 2017",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/7/2017/11/Religion20171117.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Shinto Shintoism Shintoist kami jinja shrine shrines torii matsuri Amaterasu Ise Yasukuni Kojiki Nihon shoki Jinja Honcho State Shinto haibutsu kishaku Okinoshima sintoísta santuario",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "None. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Shrine Shinto, to which most shrines belong, and smaller sects founded mostly since the 1800s. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "None. The Kojiki of 712 and the Nihon shoki of 720 tell the myths. [s1] [s2]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The separation from Buddhism in 1868, and from the state in 1945. [s3] [s12]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "83 million by the count of Shinto bodies. Under 1 percent of people name it as their religion. [s20] [s21]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -300,
+     "when": "300 BCE to 300 CE",
+     "title": "Signs of kami worship",
+     "text": "Archaeology of the Yayoi period shows belief in kami. [s4]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": 685,
+     "when": "685",
+     "title": "Ise is to be rebuilt every twenty years",
+     "text": "The date comes from tradition. The custom lapsed once, from 1462 to 1585. [s2]",
+     "kind": "good",
+     "evidence": "teaching",
+     "part": "contributions"
+    },
+    {
+     "year": 712,
+     "when": "712",
+     "title": "The Kojiki is presented to the court",
+     "text": "The Nihon shoki follows in 720. [s2]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 763,
+     "when": "The 700s",
+     "title": "Kami and buddhas are joined",
+     "text": "Temples are built at shrines, and sutras are read to the kami. [s3]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 1868,
+     "when": "March 28, 1868",
+     "title": "Kami and buddhas are separated",
+     "text": "The order sets off the destruction of temples. [s6]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1871,
+     "when": "1871",
+     "title": "Women are shut out of the priesthood",
+     "text": "They return in 1946. [s16]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1925,
+     "when": "1925",
+     "title": "A great shrine in colonial Seoul",
+     "text": "Koreans are later required to bow at shrines. [s8]",
+     "kind": "spread",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1945,
+     "when": "December 15, 1945",
+     "title": "Shrine and state are separated",
+     "text": "The Allied order ends public money for shrines. [s12]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1978,
+     "when": "1978",
+     "title": "War criminals are enshrined",
+     "text": "Yasukuni adds fourteen convicted leaders in secret. [s9]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 2017,
+     "when": "2017",
+     "title": "A World Heritage island closed to women",
+     "text": "Okinoshima is listed by UNESCO. [s10]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "controversies"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "Korea, the 1930s to 1945",
+     "what": "People were made to bow at shrines against their faith, and jailed if they refused. [s8]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Shrine worship forced on Korea"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Japan, 1868 to 1874",
+     "what": "Thousands of Buddhist temples were destroyed and about 56,000 monks forced into lay life. [s5]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "The breaking of the buddhas"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Asia, 1931 to 1945",
+     "what": "The state used shrines and myth to make its wars sacred. How far Shinto itself is to blame is disputed. [s12] [s14]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ],
+     "chapter": "The shrines and the emperor's wars"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Japan, since 1969",
+     "what": "The shrine association's political arm works to revise the postwar constitution and to return Yasukuni to the state. [s19]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Shrines and Shinto universities teach and publish. We have not yet opened a source that measures it."
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no clear effect, good or bad."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Japan, since 1871",
+     "what": "Women were shut out of the priesthood for 75 years and are 17.5 percent of priests now. Some sacred places are still closed to them. [s10] [s16]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Shrines take part in relief after disasters. We have not yet opened a source on it."
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Japan",
+     "what": "Festivals and the new year visit bring neighbors together, and shrine groves have kept forest standing. [s1] [s18]"
+    },
+    {
+     "area": "peace",
+     "effect": "negative",
+     "scope": "East Asia, since 1978",
+     "what": "Honors at Yasukuni for convicted war leaders keep the wounds of the war open between Japan and its neighbors. [s9]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ],
+     "chapter": "War criminals honored at Yasukuni"
+    }
+   ]
+  },
+  {
+   "id": "zoroastrianism",
+   "name": "Zoroastrianism",
+   "es": "Zoroastrismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "One of the oldest living religions, born among the ancient Iranians. It asks each person to choose good thoughts, good words and good deeds. It was once the faith of an empire and persecuted others. For most of the thirteen centuries since, in Iran, it has been the one persecuted.",
+   "why": "Few religions have been on both sides so plainly. This page asks the question that we ask of every tradition: what have its followers and institutions done? When its priests stood beside a throne, people of other faiths suffered. Today the community is small, and its hardest disputes are about whom it keeps out.",
+   "photo": {
+    "src": "assets/photos/zoroastrian-fire-temple-yazd-02-44da80.webp",
+    "alt": "A columned temple behind a round pool",
+    "caption": "The Zoroastrian fire temple in Yazd, Iran.",
+    "credit": "Bernard Gagnon via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple%2C_Yazd_02.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "The religion goes back to Zarathustra, whom the Greeks called Zoroaster. Nobody knows when he lived. Scholars have argued for dates from the 1200s BCE to the 500s BCE, and most now favor about 1000 BCE. They agree that he lived in the east of the Iranian world, not in Persia itself. [s1]",
+      "Whether the first Persian emperors, Cyrus and Darius, followed his teaching is not settled. They honored Ahura Mazda, but their inscriptions never name the prophet, and they left other peoples' religions alone. [s1]",
+      "The Sasanian kings, who ruled Iran from about 224 to 651 CE, were Zoroastrians without doubt. They joined throne and priesthood, and their state was, in the words of the historian William Malandra, “generally intolerant both of foreign, that is, non-Zoroastrian, religions and of internal deviations.” [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The scripture is the Avesta. Its oldest part is the Gathas, seventeen hymns that Zoroastrians hold to be the prophet's own words. [s3]",
+      "For many centuries the texts were known by heart and not written. Priests of the Sasanian period collected and edited them, long after they were composed. Only a part of what those priests gathered has survived. [s1]",
+      "Later books in Middle Persian, most from the 800s and 900s, explain the teaching and preserve much that would otherwise be lost. [s1]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "There is one supreme God, Ahura Mazda, the Lord of Wisdom. The world is the scene of a struggle between good and evil, and every person is free to choose a side and must answer for the choice. [s3]",
+      "The good life is summed up in three things: good thoughts, good words, good deeds. [s3] At the end of time the dead will rise and be judged. [s20]",
+      "Zoroastrians pray before a fire. They do not worship it: the fire stands for the light and purity of God. In the temple at Yazd, in Iran, the flame is said to have burned for 1,500 years. [s4]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Under the Sasanian kings the number of sacred fires and of priests grew across Iran. [s1] Then, in the 600s, Arab Muslim armies conquered the empire.",
+      "Most Iranians became Muslim slowly, over centuries, and seldom by the sword. [s1] People in the cities converted from the 700s to the 900s, and those in the country later. [s2] Zoroastrians were allowed to live as a protected community that paid a special tax, the jizya. [s2] By 1250 they were probably fewer than one in five of the people of Iran. [s10]",
+      "Worse followed. Under the Safavid shahs, from 1501, Zoroastrians were pressed to convert, and around 1700 a shah decreed forced conversion and the destruction of their temples, an order carried out only in places. When Afghan armies invaded in the 1720s, Zoroastrians at Kerman were killed for not being Muslims. Some Zoroastrians then joined the invaders and killed Muslims in their turn, and a later shah punished the community with forced conversion or death. [s2] By the mid-1800s about 7,000 remained in all Iran. [s10] [s11]",
+      "Some had left long before. According to the Parsis' own story, a group sailed from Iran to Gujarat, in India, in 716 or 936. Other evidence shows Zoroastrian traders in India even earlier. [s2] These are the Parsis, and they are now the larger part of the community. [s17]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 270 to 293",
+       "title": "A high priest's boast in stone",
+       "text": [
+        "Kartir was the leading Zoroastrian priest under several Sasanian kings. He had his deeds carved on rock in four places, at some time between about 276 and 293. He says that the rites of the gods were increased, and that Jews, Buddhists, Hindus, Nazarenes, Christians, another group that scholars cannot identify, and Manichaeans were “struck down” in the land. Idols were destroyed, and their shrines turned into seats of the gods. [s5]",
+        "How much violence stands behind the word is disputed. [s5] One case is known from the other side. Manichaean writings say that the magi accused their prophet Mani before Kartir, who took the charge up to the king. The king had Mani put in chains. [s5] He died a prisoner."
+       ],
+       "role": "both",
+       "why": "A priest with the power of the state behind him set out to clear the land of other religions, and recorded it as a pious act.",
+       "evidence": "contested",
+       "year": 290
+      },
+      {
+       "when": "339 to 379",
+       "title": "Christians killed under Shapur II",
+       "text": [
+        "After the Roman emperors became Christian, the Christians of Iran came under suspicion as friends of the enemy. Under King Shapur II the killing began in 339 and went on, in waves, for forty years. The clergy suffered most, and the accounts tell of groups of 40 or 120 people executed together. [s6] [s7]",
+        "The trials were often held by a senior Zoroastrian priest, who demanded that a convert return to “the Good Religion.” [s7] The practice of Christianity itself was never forbidden. [s7]",
+        "Nobody knows how many died. An ancient writer gave 16,000, a figure that the historian Christelle Jullien says must be qualified, and a modern scholar has suggested perhaps 35,000. [s6] [s7] The accounts were written by Christians, some of them long afterward, and mix history with legend. Recent studies argue that the violence was aimed at particular people and was smaller than once thought. [s8]"
+       ],
+       "role": "both",
+       "why": "The king feared treason in a war with Rome. The priests who judged the accused treated leaving the Zoroastrian religion as a crime.",
+       "evidence": "contested",
+       "year": 339
+      },
+      {
+       "when": "528",
+       "title": "The killing of Mazdak and his followers",
+       "text": [
+        "Mazdak was, it seems, a Zoroastrian priest. In a time of hardship he preached social justice, and by some accounts that property should be held in common. He won both common people and nobles. King Kawad took his side for a while. [s1] [s9]",
+        "In 528 the king's son Khosrow had Mazdak and his followers killed, by one account at a banquet. [s1] Afterward Khosrow called a council of priests and ruled that lay people should learn the prayers only, and should no longer be taught how to interpret the religion. [s9]",
+        "What we know of Mazdak comes from the side that won, which set out to blacken him. The charge that he wanted women held in common is probably false. [s9]"
+       ],
+       "role": "both",
+       "why": "Priests and nobles saw a threat to their order in a teaching that came from inside their own religion.",
+       "evidence": "contested",
+       "year": 528
+      },
+      {
+       "when": "1908 to today",
+       "title": "Born into the faith, then shut out",
+       "text": [
+        "In 1903 a Parsi of the Tata family married a French woman, and she was received into the religion in Bombay. Whether she could then use the community's temples and funeral grounds went to court. In 1908 the judges agreed that the religion itself allows converts. But they ruled that the community's trusts were meant only for Parsis by descent, and for the children of Parsi fathers. [s13]",
+        "The rule about fathers still holds in many places. A Parsi man who marries outside may bring up his children in the faith. A Parsi woman who does so is often treated as having left it. In Gujarat a temple trust barred such a woman from the funeral rites of her own parents. The High Court upheld the trust in 2012, saying that a wife is presumed to take her husband's religion. [s14] [s15]",
+        "She appealed. In December 2017, before India's Supreme Court, the trust agreed to let her and her sisters attend their parents' last rites, on compassionate grounds. The court left the wider question for a later hearing. [s14] We have not found a final ruling."
+       ],
+       "role": "institution",
+       "why": "Community bodies decide who belongs, and they have counted descent through fathers and not through mothers.",
+       "against": "In the United States, Zoroastrian temples are open to people of other religions. [s4]",
+       "year": 1908
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "An idea of choice. The teaching that every person must choose between good and evil, and will be judged, is very old in this religion. Many scholars think that Jewish, and through them Christian and Muslim, ideas of resurrection, heaven and hell owe much to it. Not all agree, because the fullest Zoroastrian texts are late. [s20]",
+      "Charity in Bombay. The Parsi merchant Jamsetjee Jejeebhoy paid for a hospital, an art school, causeways and bridges, and schools, for people of every community. It must be added that much of his fortune came from shipping opium to China. [s18]",
+      "Schools for girls. By 1875 the schools of the Parsi Benevolent Institution taught as many girls as boys. [s19]",
+      "A voice for India and for Iran. Dadabhai Naoroji, a Parsi, became the first Indian in the British Parliament in 1892, and helped to lead the Indian National Congress. [s19] Parsis also sent an envoy to Iran, Manekji Limji Hataria. After years of his work the shah ended the jizya in 1882, for Zoroastrians and for other minorities. [s10] [s11]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Did Zoroastrians marry their closest relatives?",
+       "The Middle Persian books praise marriage between father and daughter, mother and son, or brother and sister as one of the most pious acts. How common it was outside royal and noble families is not clear, though Jewish and Christian writers of the time cite real cases. Since at least the 1400s Zoroastrians have explained the word as marriage between cousins, and Parsis have long treated the closer kind as forbidden. [s12]"
+      ],
+      [
+       "One God or two powers?",
+       "Zoroastrians today describe their faith as belief in one God. [s3] In the Sasanian period the leading theology held that good and evil were two original spirits, or that both were sons of Time. [s1]"
+      ],
+      [
+       "Can a person become a Zoroastrian?",
+       "The judges of 1908 found that the religion calls for it. [s13] Most Parsi priests and trusts in India do not accept converts, and Indian temples are closed to outsiders. [s4] [s13] In the United States temples welcome visitors of other religions. [s4] The community in India is shrinking, which makes the question pressing. [s16]"
+      ],
+      [
+       "How much of the scripture is lost?",
+       "Most of it. One Zoroastrian account holds that about three quarters of the religious books of the Sasanian period were destroyed in the invasions and persecutions that followed. [s3] Malandra confirms that what survives is only a fraction of what the Sasanian priests collected. He adds that those priests worked long after the texts were composed, so that the age of any part is hard to tell. [s1]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "The whole world may hold about 110,000 to 120,000 Zoroastrians. That is the estimate of a survey by their North American federation in 2012, which warns that it is not a true census. [s17] India counted 57,264 Parsis in 2011, half the number of 1941, and the government pays for a program to help Parsi couples have children. [s16] [s17]",
+      "Iran has about 25,000 by its own count. The constitution recognizes them, with Jews and Christians, and gives them one seat in parliament. No non-Muslim may be a judge or hold high office. [s21] In 2017 a Zoroastrian elected to the city council of Yazd was suspended because he was not a Muslim. After a public outcry he was allowed back in 2018. [s22]",
+      "The priesthood is short of men. In Iran and North America lay assistants now help, and in North America some of them are women. [s2]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Kartir's own inscriptions, the Indian court records of 1908 and 2012, and the census of India.",
+      "Weaker ground. The persecutions of the 300s are told by the victims' side, in accounts that mix history and legend, and Mazdak's story by his enemies. The numbers of dead are guesses. The dates of Zarathustra are unknown.",
+      "What is missing. This profile says little about rules of purity, about the towers where the dead are laid out, or about Zoroastrians in Central Asia and China. It rests on sources in English. No Zoroastrian community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. With a state behind it, this religion's priesthood struck at other faiths and at dissent in its own. Without one, its people in Iran were taxed, humbled and at times forced to convert, for more than a thousand years. What is argued over now is small beside either: who may enter a temple and mourn there. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "William W. Malandra, Zoroastrianism i. Historical review up to the Arab conquest",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/zoroastrianism-i-historical-review/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Jamsheed K. Choksy, Zoroastrianism ii. Historical review: from the Arab conquest to modern times",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/zoroastrianism-02-arab-conquest-to-modern/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Ancient faith in the modern world",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/ancient-faith-in-the-modern-world",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "A visit to a dar-e-mehr",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/a-visit-to-a-dar-e-mehr",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Prods Oktor Skjærvø, Kartir",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/kartir/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Christelle Jullien, Martyrs, Christian",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/martyrs-christian/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "James R. Russell, Christianity i. In pre-Islamic Persia: literary sources",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/christianity-i/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Simcha Gross, Being Roman in the Sasanian Empire, 2021",
+     "publisher": "Studies in Late Antiquity",
+     "url": "https://doi.org/10.1525/sla.2021.5.3.361",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read."
+    },
+    {
+     "id": "s9",
+     "title": "Philip G. Kreyenbroek, Iran ix. Religions in Iran, pre-Islamic: an overview",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/iran-ix1-religions-in-iran/iran-ix-religions-in-iran-1-pre-islamic-1-1-overview/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Janet Kestenberg Amighi, Zoroastrians of 19th-century Yazd and Kerman",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/kerman-13-zoroastrians/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Hataria, Manekji Limji",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/hataria-manekji-limji/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Prods Oktor Skjærvø, Marriage ii. Next of kin marriage in Zoroastrianism",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/marriage-next-of-kin/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Parsi Panchayat Case, 1909: a summary of Petit v. Jijibhai",
+     "publisher": "Bombay High Court",
+     "url": "https://bombayhighcourt.gov.in/bhc/libweb/historicalcases/cases/Parsi_Panchayat_Case_-1909.html",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "SC permits Parsi woman married to Hindu man to participate in Zoroastrian funeral rites of parents, December 15, 2017",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/sc-permits-parsi-woman-married-hindu-man-participate-zoroastrian-funeral-rites-parents",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Judgment of the Gujarat High Court, March 23, 2012",
+     "publisher": "CourtKutchehry",
+     "url": "https://courtkutchehry.com/judgments/goolrokh-m-gupta-maiden-name-goolrokha-appellant-hash-burjor-pardiwala-president-and-others-resp",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Declining Parsi population in the country, March 21, 2022",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1807702&lang=2&reg=3",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Roshan Rivetna, The Zarathushti World: a demographic picture, 2012",
+     "publisher": "Federation of Zoroastrian Associations of North America",
+     "url": "https://www.fezana.org/files/Demographics/Zworld6Sep12.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Jesse S. Palsetia, Jejeebhoy, Jamsetjee",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/jejeebhoy-jamsetjee/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Bombay, the Zoroastrian community, by John R. Hinnells",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bombay/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Shaul Shaked, Eschatology i. In Zoroastrianism and Zoroastrian influence",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/eschatology-i/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "2023 Report on International Religious Freedom: Iran",
+     "publisher": "United States Department of State",
+     "url": "https://2021-2025.state.gov/reports/2023-report-on-international-religious-freedom/iran/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Iran lifts ban on non-Muslim city council member after outcry, July 21, 2018",
+     "publisher": "Reuters",
+     "url": "https://www.reuters.com/article/us-iran-religion-councilor/iran-lifts-ban-on-non-muslim-city-council-member-after-outcry-idUSKBN1KB0KA/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Zoroastrianism Zoroastrian Zoroastrians Zarathustra Zarathushtra Zoroaster Ahura Mazda Ohrmazd Avesta Gathas Parsi Parsis Parsee fire temple magi mobed Sasanian Kartir Mazdak Yazd navjote zoroastriano zoroastrianos parsis",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "Zarathustra. Most scholars favor about 1000 BCE, and the date is not known. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "The Zoroastrians of Iran, and the Parsis of India and their descendants abroad. [s2]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Avesta. Its oldest part is the Gathas. [s3]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Since the 1900s, arguments over converts and mixed marriages, and lay assistants to the priests. [s2] [s13]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "About 110,000 to 120,000 in the world in 2012, by an estimate that is not a census. [s17]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -1000,
+     "when": "About 1000 BCE",
+     "title": "Zarathustra teaches",
+     "text": "The date is the one most scholars favor. Proposals range over seven centuries. [s1]",
+     "kind": "origins",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 224,
+     "when": "About 224 CE",
+     "title": "The Sasanian kings take power",
+     "text": "They join throne and priesthood. [s1]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 290,
+     "when": "About 290",
+     "title": "Kartir's inscriptions",
+     "text": "A high priest records that other religions were struck down. [s5]",
+     "kind": "split",
+     "evidence": "archaeology",
+     "part": "dark"
+    },
+    {
+     "year": 550,
+     "when": "The 500s",
+     "title": "The Avesta is fixed in writing",
+     "text": "Priests settle the canon, most likely under Khosrow I. [s1]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 651,
+     "when": "651",
+     "title": "The last Sasanian king dies",
+     "text": "Iran is under Muslim rule. Conversion takes centuries. [s1] [s2]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 936,
+     "when": "716 or 936",
+     "title": "Parsis land in Gujarat",
+     "text": "The date comes from the Parsis' own story and can be read two ways. [s2]",
+     "kind": "spread",
+     "evidence": "teaching",
+     "part": "expansion"
+    },
+    {
+     "year": 1882,
+     "when": "August 1882",
+     "title": "The jizya ends in Iran",
+     "text": "The shah abolishes the tax after years of Parsi appeals. [s11]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1892,
+     "when": "1892",
+     "title": "A Parsi in the British Parliament",
+     "text": "Dadabhai Naoroji is the first Indian elected. [s19]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1908,
+     "when": "1908",
+     "title": "A court defines who is a Parsi",
+     "text": "Converts may join the religion but not use the community's trusts. [s13]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 2017,
+     "when": "December 2017",
+     "title": "A daughter may mourn her parents",
+     "text": "A temple trust gives way before India's Supreme Court. [s14]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "dark"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Since ancient times",
+     "what": "The teaching puts free choice at its center. Sasanian priests punished those who chose to leave. [s3] [s7]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Christians killed under Shapur II"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Iran, about 270 to 379",
+     "what": "A high priest recorded that seven other religions were struck down, and Christians were later tried by priests and killed. [s5] [s6]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "A high priest's boast in stone"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Iran, 528",
+     "what": "A reformer from inside the religion was killed with his followers. [s1] [s9]",
+     "drivers": [
+      "religious",
+      "political",
+      "economic"
+     ],
+     "chapter": "The killing of Mazdak and his followers"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Iran to 651, India since the 1800s",
+     "what": "The Sasanian state joined throne and priesthood. Parsis later helped to found Indian national politics. [s1] [s19]",
+     "drivers": [
+      "political",
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Bombay, from 1849",
+     "what": "Parsi charity founded schools for the poor, with as many girls as boys by 1875. [s18] [s19]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no clear effect, good or bad."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, since 1908",
+     "what": "Girls were schooled early. A woman who marries outside is often shut out, and a man is not. [s13] [s14] [s19]",
+     "drivers": [
+      "religious",
+      "ethnic"
+     ],
+     "chapter": "Born into the faith, then shut out"
+    },
+    {
+     "area": "humanitarian",
+     "effect": "mixed",
+     "scope": "Bombay, the 1800s",
+     "what": "A Parsi merchant paid for a hospital and relief for the poor of every community, with a fortune made partly from opium. [s18]",
+     "drivers": [
+      "economic"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "From ancient times",
+     "what": "Ideas of judgment, resurrection, heaven and hell in later religions may owe much to it. Scholars are not agreed. [s20]"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Iran, 1882",
+     "what": "Appeals by Parsis ended a tax on Zoroastrians and other minorities. [s10] [s11]"
+    }
+   ]
   }
  ],
  "areas": [
@@ -5938,8 +9013,12 @@
    "name": "World Religions",
    "es": "Religiones del mundo",
    "state": "open",
-   "text": "Every tradition in the same nine parts. Six profiles are written so far.",
+   "text": "Every tradition in the same nine parts. Twelve profiles are written so far.",
    "links": [
+    [
+     "Baháʼí Faith",
+     "belief/bahai.html"
+    ],
     [
      "Buddhism",
      "belief/buddhism.html"
@@ -5957,12 +9036,32 @@
      "belief/islam.html"
     ],
     [
+     "Jainism",
+     "belief/jainism.html"
+    ],
+    [
      "Judaism",
      "belief/judaism.html"
     ],
     [
      "Secular humanism",
      "belief/humanism.html"
+    ],
+    [
+     "Shinto",
+     "belief/shinto.html"
+    ],
+    [
+     "Sikhism",
+     "belief/sikhism.html"
+    ],
+    [
+     "Taoism",
+     "belief/daoism.html"
+    ],
+    [
+     "Zoroastrianism",
+     "belief/zoroastrianism.html"
     ],
     [
      "All the families",
