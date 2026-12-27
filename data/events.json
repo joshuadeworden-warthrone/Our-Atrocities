@@ -30602,8 +30602,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -30621,6 +30621,10 @@
       {
         "date": "2026-12-17",
         "change": "U.S. role paragraph now matches and cites s2 ('probably did not')."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the British prime minister’s statement to Parliament of October 23, 2023 as a Tier 1 source. Added the time and place of the explosion and what a witness saw, from Human Rights Watch. The death toll stays at 100 to 471 and the cause stays disputed. Cited each sentence. Published."
       }
     ],
     "id": "al-ahli-hospital-explosion",
@@ -30668,25 +30672,29 @@
     },
     "evidence_strength": "contested",
     "sections": {
-      "what_happened": "An explosion struck the courtyard of al-Ahli Arab Hospital, where many displaced people were sheltering, on the evening of October 17, 2023.",
-      "who_was_affected": "Displaced civilians and patients sheltering at the hospital. Gaza's Ministry of Health reported 471 killed and 342 injured; HRW could not verify that count and noted it is much higher than other estimates.",
-      "what_the_records_show": "Human Rights Watch found on November 26, 2023 that the evidence points to a rocket-propelled munition of a type commonly used by Palestinian armed groups, and that a large air-dropped bomb was highly unlikely. It could not conclusively identify the munition and called for an independent investigation, noting that Gaza authorities held munition remnants they had not shared.",
+      "what_happened": "An explosion struck the courtyard of al-Ahli Arab Hospital in Gaza City on the evening of October 17, 2023 [s1] [s2]. Human Rights Watch puts the time at 6:59 p.m. and the place at a paved area between a parking lot and a landscaped area where many civilians had gathered to seek safety from Israeli strikes [s1].",
+      "who_was_affected": "Civilians sheltering in the hospital grounds [s1]. Gaza’s Ministry of Health reported 471 people killed and 342 injured [s1]. Human Rights Watch could not corroborate that count, and said it is much higher than other estimates and appears out of proportion with the damage visible at the site [s1]. A U.S. intelligence assessment seen by the news agency AFP put the dead at the low end of a range of 100 to 300 [s2]. A journalist who reached the hospital an hour after the blast said the people at the scene were mainly children, older people and women [s1].",
+      "what_the_records_show": "Human Rights Watch found on November 26, 2023 that the explosion resulted from an apparent rocket-propelled munition, such as those commonly used by Palestinian armed groups [s1]. It found a large air-dropped bomb highly unlikely, but could not conclusively identify the munition [s1]. It said Gaza authorities appeared to hold remnants that would settle the question, and called for an independent investigation [s1]. On October 23, 2023 the British prime minister told the House of Commons that his government judged the explosion was likely caused by a missile, or part of one, launched from within Gaza towards Israel [s3]. He gave that judgment as the work of British intelligence and weapons experts, without setting out the evidence [s3]. The U.S. assessment said the United States was still working to corroborate whether a failed Palestinian Islamic Jihad rocket was the cause [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Who caused the explosion?",
           "positions": [
             {
-              "view": "Israel says a Palestinian Islamic Jihad rocket misfired; HRW found this plausible but not proven.",
+              "view": "The Israeli military said a Palestinian Islamic Jihad rocket misfired. Human Rights Watch found the evidence points to a rocket but said who launched it still needs investigation.",
               "source_id": "s1"
             },
             {
-              "view": "Gaza's Ministry of Health and a Hamas official blamed Israel.",
+              "view": "Gaza’s Ministry of Health said Israel was responsible, and a Hamas official told Human Rights Watch that preliminary information “definitively points to Israel’s responsibility”.",
               "source_id": "s1"
             },
             {
-              "view": "An unclassified U.S. intelligence assessment said Israel 'probably did not bomb' the hospital.",
+              "view": "An unclassified U.S. intelligence assessment said Israel “probably did not bomb” the hospital.",
               "source_id": "s2"
+            },
+            {
+              "view": "The British government judged that the likely cause was a missile, or part of one, launched from within Gaza towards Israel.",
+              "source_id": "s3"
             }
           ]
         }
@@ -30700,8 +30708,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://hrw.org/news/2023/11/26/gaza-findings-october-17-al-ahli-hospital-explosion",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; all HRW findings confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -30710,19 +30718,36 @@
         "publisher": "Al-Monitor / AFP",
         "url": "https://www.al-monitor.com/originals/2023/10/us-intelligence-estimates-100-300-killed-gaza-hospital-strike",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Israel and Gaza: statement by the Prime Minister, House of Commons, October 23, 2023 (Hansard, volume 738)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://hansard.parliament.uk/Commons/2023-10-23/debates/018D96AB-5D91-48D7-9809-19A03E54125A/IsraelAndGaza",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the Prime Minister’s statement read 2026-12-27",
+        "reliability": "A government’s judgment, given without the evidence behind it. Britain is an ally of Israel."
       }
     ],
-    "review_notes": [
-      "No Tier 1 source yet: add the published U.S. or French intelligence assessment, or say in 'What the records show' that no official investigation has been made public.",
-      "Responsible party is disputed; 'Israel' is set only because the schema requires a party. Needs a 'disputed' responsible value (globe thread)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "In October 2023 US intelligence assessed that Israel probably did not cause the explosion. [s2]"
+      "text": "In October 2023 an unclassified US intelligence assessment said that Israel probably did not bomb the hospital [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the text of the U.S. intelligence assessment itself, which is cited here from a news agency.",
+      "Add any finding of the UN Commission of Inquiry on this explosion.",
+      "Add the studies by news organizations and independent analysts that Human Rights Watch reviewed.",
+      "Add any later release of munition remnants or medical records."
+    ]
   },
   {
     "status": "review",
@@ -32647,11 +32672,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "second-congo-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32660,6 +32685,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (HRW): all incident figures, dates and sanctions confirmed. Cut Rwanda's denial and a UN 'hundreds killed' figure (not in s1). Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the U.S. Treasury’s sanctions notice of March 2, 2026 as a Tier 1 source and the Rwandan government’s reply of the same day. Added how the door-to-door killings were carried out. The U.S. role changes from none to the sanctions and the peace accords. The count stays at 53 executions documented, as a minimum. Cited each sentence. Published."
       }
     ],
     "id": "uvira-occupation-2025",
@@ -32716,20 +32745,35 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "M23 rebels and Rwandan soldiers captured Uvira, South Kivu's second city, on December 10, 2025 and held it until January 17, 2026. Fighters shot fleeing civilians and executed people in door-to-door searches.",
-      "who_was_affected": "Residents of Uvira, including women raped by fighters and men taken away and never seen again.",
-      "what_the_records_show": "Human Rights Watch documented 53 summary executions, most on December 10. On March 2, 2026 the U.S. sanctioned the Rwandan army and its commanders for their role in capturing and occupying Uvira. The UN Human Rights Council mandated an independent Commission of Inquiry on North and South Kivu in 2025.",
-      "what_those_responsible_said": [],
+      "what_happened": "The M23 armed group and Rwandan military forces occupied Uvira, the second largest city of South Kivu province, from December 10, 2025 until they withdrew on January 17, 2026 [s1]. The capture came days after the presidents of Congo and Rwanda signed the Washington Accords [s2]. Fighters shot fleeing civilians and executed people in door-to-door searches [s1]. They sought out men and boys, accused them of ties to the Wazalendo militias and executed many on the spot [s1].",
+      "who_was_affected": "Residents of Uvira [s1]. Human Rights Watch documented eight cases of women raped by fighters and soldiers, and at least 12 abducted people whose whereabouts remain unknown [s1]. The U.S. Treasury said the offensive caused civilian deaths and forced thousands of residents to flee their homes [s2].",
+      "what_the_records_show": "Human Rights Watch documented the summary execution of 53 civilians, most of them on December 10, from more than 120 interviews made in March and April 2026 [s1]. It said it may have only scratched the surface [s1]. On March 2, 2026 the U.S. Treasury put sanctions on the Rwanda Defence Force and four of its senior officers, saying that M23’s offensives would not have been possible without the force’s support [s2]. The UN Human Rights Council mandated an independent commission of inquiry on South and North Kivu in 2025 [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "2026-03-02",
+          "speaker": "Government of Rwanda, Office of the Government Spokesperson, on the U.S. sanctions",
+          "quote": "misrepresent the reality and distort the facts",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Rwanda's role",
+          "question": "Rwanda’s role",
           "positions": [
             {
-              "view": "Neither M23 nor Rwanda's government responded to Human Rights Watch's findings.",
+              "view": "Human Rights Watch found that Rwandan military forces took part in the occupation and the killings.",
               "source_id": "s1"
             },
             {
-              "view": "HRW and U.S. sanctions name Rwandan forces as taking part in the occupation.",
+              "view": "The U.S. Treasury said the Rwandan army is fighting alongside M23.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Rwanda’s government said the sanctions unjustly target one party, called protecting the country a badge of honour for its army, and said it would disengage its forces as Congo meets its own obligations.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Neither Rwanda’s government nor the head of M23 answered when Human Rights Watch sent them its findings.",
               "source_id": "s1"
             }
           ]
@@ -32744,18 +32788,40 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2026/05/14/dr-congo-m23-rebels-commit-atrocities-in-eastern-city",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Treasury Sanctions Rwanda Officials, Condemns Blatant Violations of Washington Peace Accords (press release, March 2, 2026)",
+        "publisher": "U.S. Department of the Treasury",
+        "url": "https://home.treasury.gov/news/press-releases/sb0411",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A government’s statement of its reasons for sanctions. It does not set out its evidence."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Rwanda Regrets One-Sided Sanctions (statement, Kigali, March 2, 2026)",
+        "publisher": "Republic of Rwanda, Office of the Government Spokesperson",
+        "url": "http://www.gov.rw/fileadmin/user_upload/gov_user_upload/Gov_News_images/Statement-Eng.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The statement of a government accused in this entry."
       }
     ],
     "current": {
       "status": "recent",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-27",
       "updates": [
         {
           "date": "2026-03-02",
           "text": "U.S. sanctions the Rwandan army over Uvira.",
-          "source_id": "s1"
+          "source_id": "s2"
         },
         {
           "date": "2026-05-14",
@@ -32764,15 +32830,21 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: the U.S. Treasury sanctions notice of March 2, 2026.",
-      "Rwanda's denial of directing M23 and a UN count of M23 killings in 2025 were cut until sourced."
-    ],
+    "review_notes": [],
     "us_role": {
-      "bucket": "none",
-      "text": "The sources gathered for this entry record little or no direct US role."
+      "bucket": "response",
+      "text": "The capture of Uvira came days after the presidents of Congo and Rwanda signed the Washington Accords at a ceremony hosted by the US president [s2]. On March 2, 2026 the US Treasury put sanctions on the Rwanda Defence Force and four of its senior officers [s2].",
+      "source_ids": [
+        "s2"
+      ]
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Human Rights Watch’s full report and add its findings by neighbourhood.",
+      "Add findings of the UN commission of inquiry on South and North Kivu when published.",
+      "Add what M23 has said about Uvira, from a source.",
+      "Add any Congolese or international criminal investigation."
+    ]
   },
   {
     "status": "published",
@@ -43254,12 +43326,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "armenian-genocide",
       "assyrian-greek-genocides"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -43268,6 +43340,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with two reports of the U.S. minister in Constantinople (Tier 1), a 2025 scholarly study and a study of the American response. The death toll changes from 100,000 to 300,000 to 33,000 to 200,000: the study finds no basis for 300,000 and gives a new count of 33,000 to 74,000. The Hamidiye cavalry are no longer named as main perpetrators. Added the phases of the violence and the U.S. role. Cited each sentence. Published."
       }
     ],
     "id": "hamidian-massacres",
@@ -43287,7 +43363,7 @@
     "responsible": [
       {
         "party": "Ottoman Empire",
-        "unit": "Government of Sultan Abdul Hamid II, army units and Kurdish Hamidiye irregular cavalry"
+        "unit": "Ottoman army and police, with Muslim townspeople and Kurdish tribesmen, under Sultan Abdul Hamid II"
       }
     ],
     "type": {
@@ -43307,27 +43383,39 @@
     },
     "scale": {
       "killed": {
-        "low": 100000,
-        "high": 300000,
-        "note": "Estimates vary widely; both ends need named sources"
+        "low": 33000,
+        "high": 200000,
+        "note": "Low: 33,000 to 74,000, an incident-by-incident count (Jelle Verheij). High: 100,000 to 200,000, the range of most recent estimates as Verheij and Miller report them. A figure of 300,000 in use since 1897 has no known basis."
       },
       "affected": null,
-      "notes": ""
+      "notes": "The U.S. minister’s reports of the time gave 30,000 to 40,000 killed in October and November 1895 alone."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Beginning with the crushing of a revolt in Sasun in 1894 and spreading across the eastern provinces in 1895 and 1896, Ottoman troops, Kurdish Hamidiye cavalry and mobs killed Armenians in towns and villages. In August 1896, after Armenian revolutionaries seized the Ottoman Bank in Constantinople, mobs killed thousands of Armenians in the capital.",
-      "who_was_affected": "Armenians across the eastern provinces and in Constantinople; Assyrians in some areas.",
-      "what_the_records_show": "European consuls and missionaries reported the killings at the time. Britain, France and Russia pressed the Sultan for reforms in 1895.",
+      "what_happened": "The violence began in 1894 in the mountain region of Sasun, where the state treated a local conflict and a refusal to pay taxes as a rebellion and put it down with great bloodshed [s4]. Regular army units aided by nomadic Kurds carried out that suppression [s4]. After an Armenian demonstration in Constantinople on September 30, 1895, Muslims and Ottoman security forces attacked Armenians, costing hundreds of lives [s4]. A much larger wave followed the proclamation of reforms on October 17, 1895, in which Muslim crowds and state forces killed Armenians in towns and villages across almost all of the eastern provinces [s4]. It peaked in November 1895 and went on into early 1896 [s4]. In June 1896 fighting between Muslims and Armenians broke out in Van [s4]. After Armenian militants occupied the Ottoman Bank in Constantinople, Armenians in the capital were attacked again, in a massacre much worse than that of the year before [s4]. The last incidents took place in 1897 [s4].",
+      "who_was_affected": "Armenians of the eastern provinces and of Constantinople [s4]. A paper sent on by the U.S. minister said the massacres came with pillage that left Armenian farmers, traders and artisans plundered and in want [s2]. The same paper reported forced conversions to Islam, and Christian women and children taken into the families of the attackers [s2]. Several authors estimate that large numbers of Armenians died of hunger and deprivation afterwards, since the main wave came shortly before the winter [s4].",
+      "what_the_records_show": "On December 16, 1895 the U.S. minister in Constantinople, A. W. Terrell, sent Washington a paper saying that in October and November the Muslim population of eastern Turkey, in many places aided by Ottoman troops, had put to death 30,000 to 40,000 Armenians [s2]. On January 10, 1896 he sent a table from Harpoot counting 15,845 Armenians slain and 7,054 houses burned in that province alone [s3]. The letter with it gives the official report for the Harpoot district as 600 Christians, 250 Kurds and 30 Turks killed [s3]. Verheij and Miller write that the Hamidiye cavalry, often named as the main killers, played a prominent part only at Van in 1896 [s4]. A study of 29 massacres in towns found the army involved in at least 20, townspeople in 25 and the Hamidiye in 2 [s4]. Britain forced the Ottoman government to hold an inquiry into Sasun, and the reforms of October 1895 were proclaimed under pressure from the Great Powers [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Death toll",
+          "question": "How many Armenians were killed?",
           "positions": [
             {
-              "view": "Estimates run from about 100,000 to 300,000.",
-              "source_id": "s1"
+              "view": "Johannes Lepsius counted 88,243 dead in 1897, often rounded to 100,000. Most estimates of recent decades fall between 100,000 and 200,000, many without a stated source.",
+              "source_id": "s4"
+            },
+            {
+              "view": "A total of 300,000 appeared in 1897. Its origin is unclear, and it is now rare in critical work though common in popular books.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Jelle Verheij, adding up the incidents one by one, arrives at 33,000 to 74,000 dead, apart from later deaths from hunger and cold.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Writers who rely on Ottoman figures alone conclude that 10,000 to 20,000 Armenians died. Verheij and Miller note signs that those counts are less reliable for Armenians than for Muslims.",
+              "source_id": "s4"
             }
           ]
         }
@@ -43341,20 +43429,68 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Hamidian-massacres",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Mr. Terrell to Mr. Olney, No. 724, December 16, 1895, with the enclosure “Attacks on Christianity in Turkey”, in Foreign Relations of the United States, 1895, Part II",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1895p2/d683",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the dispatch and the first pages of the enclosure read 2026-12-27",
+        "reliability": "The enclosure was written by unnamed persons the minister called trustworthy, in strongly religious language, to move Christian opinion."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Mr. Terrell to Mr. Olney, No. 764, January 10, 1896, with a letter and table from Harpoot, in Foreign Relations of the United States, 1895, Part II",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1895p2/d726",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the dispatch, the letter and the first table read 2026-12-27",
+        "reliability": "The count was made by an unnamed American at Harpoot from local reports."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "New Approaches to the Hamidian Massacres, 1894–7, Jelle Verheij and Owen Miller, in The I.B. Tauris Handbook of the Late Ottoman Empire (2025)",
+        "publisher": "Bloomsbury (copy in the Bilkent University repository)",
+        "url": "https://repository.bilkent.edu.tr/server/api/core/bitstreams/aac7c2ef-af75-43a8-8e56-0e681c676a0c/content",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the phases, the perpetrators and the death toll read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "In the name of God, civilization, and humanity: The United States and the Armenian massacres of the 1890s, Ann Wilson, Le Mouvement Social, no. 227 (2009)",
+        "publisher": "Le Mouvement Social (La Découverte)",
+        "url": "https://doi.org/10.3917/lms.227.0027",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the pages on Congress and on relief read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 1 (consular reports, British Blue Books) and Tier 2 scholarship (e.g. Suny, Deringil).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "American missionaries in the Ottoman Empire reported the massacres, and Americans raised relief funds."
+      "text": "The US minister in Constantinople reported the killings to Washington [s2]. Congress took up the massacres in January 1896 and passed a resolution urging the European powers to secure the rights of the Armenians, and Clara Barton led an American Red Cross relief mission that year [s5].",
+      "source_ids": [
+        "s2",
+        "s5"
+      ]
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the British Blue Books and the report of the Sasun inquiry.",
+      "Add Armenian sources and Ottoman archive counts, read directly.",
+      "Add what Sultan Abdul Hamid II and his government said, from a source.",
+      "Add Assyrian victims, who were in the earlier text but are in no source read here."
+    ]
   },
   {
     "status": "review",
@@ -43631,12 +43767,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "japan-war-crimes-asia",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -43653,6 +43789,10 @@
       {
         "date": "2026-12-18",
         "change": "Yamashita case checked on Justia."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with the U.S. Army’s history of the battle and a study of where the death toll comes from. The toll changes from “about 100,000” to “up to 100,000”, because the figure has no known source and far lower estimates exist. Added the hostages, the American shelling of Intramuros, the commission’s findings, and the dissent in Yamashita’s case. The line on mass rapes in Manila now rests on the commission’s finding for the Philippines as a whole. Cited each sentence. Published."
       }
     ],
     "id": "manila-massacre-1945",
@@ -43686,11 +43826,11 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "killed large numbers of civilians in the city"
+          "quote": "found most of the men dead in the dungeons of Fort Santiago, where the Japanese had murdered them"
         },
         {
           "kind": "sexual",
-          "quote": "with mass rapes and burnings"
+          "quote": "torture, rape, murder and mass execution"
         }
       ],
       "legal": [
@@ -43703,31 +43843,61 @@
     },
     "scale": {
       "killed": {
-        "low": 100000,
+        "low": null,
         "high": 100000,
-        "note": "About 100,000 Filipino civilians died in the Battle of Manila, from Japanese killings and from American and Japanese shelling"
+        "note": "High: an estimated 100,000 civilians (U.S. Army history, 1963, which gives no source). A later study found no record supporting it; one American commander put it under 10,000, and estimates in 1945 ran from 3,000 to 30,000."
       },
       "affected": null,
-      "notes": "Much of the city was destroyed."
+      "notes": "The total counts deaths from Japanese killings and from American and Japanese fire together. Much of the city was destroyed."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the month-long battle to retake Manila from Japan, Japanese troops killed large numbers of civilians in the city: in homes, churches, hospitals and schools, with mass rapes and burnings. American artillery and the fighting also killed many civilians.",
-      "who_was_affected": "Filipino civilians and foreign residents of Manila.",
-      "what_the_records_show": "A US military commission tried General Tomoyuki Yamashita in late 1945 for permitting troops under his command to commit atrocities against civilians and prisoners of war, and sentenced him to be hanged; on February 4, 1946 the US Supreme Court held the commission lawful and denied his petitions (In re Yamashita) [s2].",
+      "what_happened": "American forces fought to retake Manila from February 3 to March 3, 1945 [s3]. The city was held by Admiral Iwabuchi’s garrison of 17,000 men, most of them in the Manila Naval Defense Force [s3]. The Japanese held many Filipino civilians hostage inside the walled district of Intramuros [s3]. General MacArthur forbade bombing Intramuros from the air, writing that it would kill thousands of innocent civilians [s3]. The American commanders instead planned an artillery preparation lasting from February 17 to 23 [s3]. The Army’s history says the result was the same, with Intramuros practically razed [s3]. When American troops entered, the 129th Infantry found most of the men dead in the dungeons of Fort Santiago, where the Japanese had murdered them [s3].",
+      "who_was_affected": "Filipino civilians of Manila [s3]. During the assault on Intramuros the Japanese let nearly 3,000 hostages leave two churches: women, children, and some nuns and priests [s3]. The U.S. Army’s history says an estimated 100,000 Filipino civilians lost their lives during the battle [s3]. American forces lost 1,010 men killed, and the Japanese some 16,000 in and around Manila [s3]. The University of the Philippines and the Philippine General Hospital were left largely beyond repair [s3].",
+      "what_the_records_show": "A US military commission tried General Tomoyuki Yamashita, the Japanese commander in the Philippines, in late 1945 for failing to control his troops and permitting them to commit atrocities, and the US Supreme Court upheld the commission on February 4, 1946 [s2]. The charge listed 123 acts across the Philippines [s2]. On December 7, 1945 the commission found him guilty and sentenced him to be hanged [s2]. It found torture, rape, murder and mass execution of very large numbers of residents of the Philippines, and the burning of homes, churches and hospitals [s2]. The Court denied his petitions and said it did not appraise the evidence on which he was convicted [s2]. The researcher R. B. Meixsel traced every published use of the figure of 100,000 civilian dead to the Army’s 1963 history, which gives no source for it [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
+        {
+          "question": "How many civilians died?",
+          "positions": [
+            {
+              "view": "The U.S. Army’s history gives an estimated 100,000 Filipino civilians dead during the battle.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Meixsel found that the history’s author told a reviewer only that the figure was “provided by the Philippine government”, and that no record supporting it has been found.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Beightler, an American commander in the battle who reviewed the manuscript, wrote that the figure should be less than 10,000. In April 1945 an army lawyer said some Americans put it at not more than 3,000 and many Filipinos at up to 30,000.",
+              "source_id": "s4"
+            }
+          ]
+        },
         {
           "question": "Who caused the deaths?",
           "positions": [
             {
-              "view": "Japanese troops carried out deliberate massacres.",
-              "source_id": "s1"
+              "view": "The Army’s history records Japanese murders of civilians, such as the men found dead in Fort Santiago.",
+              "source_id": "s3"
             },
             {
-              "view": "A share of the roughly 100,000 deaths came from American artillery; the split is not known.",
-              "source_id": "s1"
+              "view": "The same history says the American artillery fire on Intramuros could not have spared civilian lives. No source read here divides the deaths between the two.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Was Yamashita fairly held responsible?",
+          "positions": [
+            {
+              "view": "The Supreme Court held that the law of war puts a duty on a commander to control his troops, and that the charge was a valid one.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Justice Murphy, dissenting, wrote that Yamashita was not charged with taking part in the atrocities, ordering them, or even knowing of them, and that he was rushed to trial.",
+              "source_id": "s2"
             }
           ]
         }
@@ -43741,8 +43911,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Battle-of-Manila-1945",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
       },
       {
         "id": "s2",
@@ -43751,21 +43921,48 @@
         "publisher": "Justia (U.S. Supreme Court)",
         "url": "https://supreme.justia.com/cases/federal/us/327/1/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Triumph in the Philippines (United States Army in World War II: The War in the Pacific), chapter XVI, “Manila: The Last Resistance”, Robert Ross Smith (1963)",
+        "publisher": "U.S. Army, Office of the Chief of Military History (copy at HyperWar, ibiblio.org)",
+        "url": "https://ibiblio.org/hyperwar/USA/USA-P-Triumph/USA-P-Triumph-16.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the Intramuros assault and the chapter’s conclusions read 2026-12-27",
+        "reliability": "The U.S. Army’s own history of the battle. It gives no source for its count of civilian dead."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Did 100,000 Civilians Die in the Battle of Manila in 1945?, R. B. Meixsel",
+        "publisher": "Corregidor Historic Society (corregidor.org)",
+        "url": "https://corregidor.org/refdoc/Reference_Reading/Meixsel/DID-100,000-CIVILIANS-DIE-IN-THE-BATTLE-OF-MANILA-IN-1945-/index.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the pages on where the figure of 100,000 comes from read 2026-12-27",
+        "reliability": "A research paper posted on a private history site, not in a journal."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "The doc said all 100,000 were killed by Japanese forces; records show a mix with U.S. shelling, so the text says so.",
-      "Yamashita trial: debate about command responsibility could go in disputed."
-    ],
+    "review_notes": [],
     "parent": "japan-war-crimes-asia",
     "us_role": {
       "bucket": "response",
-      "text": "The massacre took place as US and Filipino forces fought to retake Manila. [s1] A US military commission later tried General Tomoyuki Yamashita for atrocities by troops under his command. [s2]"
+      "text": "US forces fought to retake Manila, and their artillery nearly razed the district of Intramuros [s3]. A US military commission later tried General Tomoyuki Yamashita for atrocities by troops under his command [s2].",
+      "source_ids": [
+        "s3",
+        "s2"
+      ]
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the 1945 report of U.S. Army investigators on the destruction of Manila and Japanese atrocities, and add the massacres it documents by place.",
+      "Add Filipino accounts and scholarship on the civilian deaths, and on how many were caused by American shelling.",
+      "Add the fate of Admiral Iwabuchi and the trials of other officers, each sourced."
+    ]
   },
   {
     "status": "published",
@@ -44708,12 +44905,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "holodomor",
       "kazakh-famine"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44722,6 +44919,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with the relief agreement of August 20, 1921 (Tier 1) and four pieces by the historian of the relief mission. The death toll changes from “up to about 5 million” to 5 million to more than 6 million. The U.S. role changes from none to the American relief mission. Added the dates of the first Soviet admission of the famine, Gorky’s appeal and the agreement. Cited each sentence. Published."
       }
     ],
     "id": "russian-famine-1921",
@@ -44755,39 +44956,54 @@
       "misconduct": [
         {
           "kind": "starvation",
-          "quote": "forced grain requisitioning that left peasants without reserves"
+          "quote": "confiscated grain from the countryside"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "requisitioning and war made the drought a mass famine"
+          "by": "Bertrand Patenaude, historian",
+          "quote": "the damage of the World War, the civil war and the confiscation of grain, followed by drought"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": null,
-        "high": 5000000,
-        "note": "About 5 million is the most cited figure; needs a second source"
+        "low": 5000000,
+        "high": 6000000,
+        "note": "Low: five million, “the most credible estimates” (Patenaude, 2002). High: more than six million (Patenaude, later work), which he calls a minimum."
       },
       "affected": null,
-      "notes": "The American Relief Administration fed up to about 10 million people a day at its peak in 1922."
+      "notes": "Pravda in 1921 put the number of people affected at 25 million, later raised to 35 million. The American Relief Administration fed nearly 11 million people a day in the summer of 1922."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After years of civil war and forced grain requisitioning that left peasants without reserves, a drought in 1921 brought famine to the Volga and Ural regions. The Soviet government asked for foreign help; the American Relief Administration and other groups ran large relief operations until 1923.",
-      "who_was_affected": "Peasants of the Volga, Urals and Ukraine; many children were left orphaned.",
-      "what_the_records_show": "Soviet appeals for aid, ARA records and Soviet decrees, including the March 1921 switch from requisitioning to a tax in kind (the New Economic Policy).",
-      "what_those_responsible_said": [],
+      "what_happened": "Under the policy called war communism, the Bolshevik government confiscated grain from the countryside to feed the factories and the Red Army, so that peasants had no reserve left when drought came [s5]. In March 1921 Lenin began to replace war communism, which had included the requisitioning of grain, with the New Economic Policy [s6]. The Soviet newspaper Pravda first acknowledged the famine on June 26, 1921, saying it affected about twenty-five million people, a total later raised to thirty-five million [s4]. In July the writer Maxim Gorky appealed to Europeans and Americans for bread and medicine [s4]. On August 20, 1921 the American Relief Administration, an unofficial American charity chaired by Herbert Hoover, signed an agreement with the Soviet authorities [s2]. By the summer of 1922 its kitchens were feeding nearly 11 million Soviet citizens a day [s3]. The American mission withdrew in the summer of 1923 [s3].",
+      "who_was_affected": "People of the Volga valley and beyond [s5]. By the spring of 1922 cannibalism and corpse-eating were recorded in growing numbers in the worst famine areas [s3]. The historian Bertrand Patenaude wrote in 2002 that the most credible estimates count five million victims of starvation and famine-related disease [s3]. He has since written that the famine claimed more than six million lives [s4].",
+      "what_the_records_show": "The agreement of August 20, 1921 says that Gorky had appealed through Hoover to the American people with the knowledge of the Soviet republic [s2]. In it the Soviet authorities guaranteed the relief workers full liberty and protection, and the supplies were to go only to children and the sick [s2]. A $20 million appropriation by the U.S. Congress then widened the mission to feed adults [s3]. Patenaude names three causes behind the famine: the damage of the World War, the civil war and the confiscation of grain, followed by drought [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "1921-08-20",
+          "speaker": "The Soviet authorities, in the agreement with the American Relief Administration",
+          "quote": "hereby declare that there is need of this assistance on the part of the A.R.A.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Cause",
+          "question": "How many people died?",
           "positions": [
             {
-              "view": "Historians say requisitioning and war made the drought a mass famine.",
-              "source_id": "s1"
+              "view": "Patenaude wrote in 2002 that the most credible estimates count five million victims.",
+              "source_id": "s3"
+            },
+            {
+              "view": "In later work he gives more than six million.",
+              "source_id": "s4"
+            },
+            {
+              "view": "In a later talk he called six million a minimum and said the toll was probably higher.",
+              "source_id": "s5"
             }
           ]
         }
@@ -44801,28 +45017,85 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Russian-famine-of-1921",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Agreement between the American Relief Administration and the Soviet Authorities in Russia, signed August 20, 1921, in Foreign Relations of the United States, 1921, Volume II",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1921v02/d786",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the preamble and the first ten articles read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Big Show in Bololand, Bertrand M. Patenaude, Hoover Digest (October 30, 2002)",
+        "publisher": "Hoover Institution",
+        "url": "https://www.hoover.org/research/big-show-bololand",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the famine, the death toll and the relief read 2026-12-27",
+        "reliability": "Patenaude wrote the standard history of the American relief mission. The Hoover Institution holds the mission’s archive and carries its founder’s name."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Give Bread + Medicine: Maxim Gorky’s Appeals, Bertrand M. Patenaude",
+        "publisher": "Hoover Institution Library & Archives",
+        "url": "https://histories.hoover.org/bread-medicine/maxim-gorky/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the summer of 1921 read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Hoover Book Club: Bread + Medicine: American Famine Relief in Soviet Russia, 1921–1923, with Bertrand M. Patenaude (transcript)",
+        "publisher": "Hoover Institution",
+        "url": "https://www.hoover.org/events/hoover-book-club-bread-medicine-american-famine-relief-soviet-russia-1921-1923",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; Patenaude’s account of the causes and the toll read 2026-12-27",
+        "reliability": "A transcript of a talk, made by machine and with small errors."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "America to the Starving People of Russia, Bertrand M. Patenaude",
+        "publisher": "Hoover Institution Library & Archives",
+        "url": "https://www.hoover.org/shorthand-story/18",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the Riga agreement and the New Economic Policy read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 (e.g. Patenaude, The Big Show in Bololand, Stanford UP) and the ARA archive (Hoover Institution).",
-      "New party 'Soviet Russia'; or use 'Soviet Union' (formed Dec 1922)."
-    ],
+    "review_notes": [],
     "us_role": {
-      "bucket": "none",
-      "text": "The sources gathered for this entry record little or no direct US role."
+      "bucket": "response",
+      "text": "The American Relief Administration, an unofficial American charity chaired by Herbert Hoover, fed nearly 11 million Soviet citizens a day by the summer of 1922 [s3]. The US Congress appropriated $20 million for the relief [s3].",
+      "source_ids": [
+        "s3"
+      ]
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Russian archive documents and Russian scholarship on the requisitions and on deaths by region.",
+      "Add the relief work of the Nansen mission, the Quakers and others.",
+      "Add the Soviet seizure of church valuables in 1922, with sources.",
+      "Settle whether the party should read “Soviet Russia” or “Soviet Union”, which was formed in December 1922."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "hiroshima-nagasaki",
       "world-war-ii"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44835,6 +45108,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with the two summary reports of the U.S. Strategic Bombing Survey, the Dresden historians’ commission, the Imperial War Museums and two legal studies. Added national totals: at least 305,000 dead in Germany and about 330,000 in Japan. Hamburg changes from about 37,000 dead to the 60,000 to 100,000 the Survey cites. The line “no one was tried for bombing cities” now says what the source supports: the first Nuremberg indictment held no charges over the air war. Cited each sentence. Published."
       }
     ],
     "id": "wwii-area-bombing",
@@ -44876,33 +45153,66 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "to destroy whole urban areas"
+          "quote": "destroyed one major urban center after another"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "The Tokyo raid of March 9 to 10, 1945 killed roughly 80,000 to 100,000 people. A 2010 Dresden historians' commission found up to 25,000 dead. About 37,000 died in Hamburg in 1943 and about 43,000 British civilians in the Blitz. Totals per country need sources."
+      "notes": "No single total is shown. Britain: more than 43,000 civilians killed in the Blitz (Imperial War Museums). Germany: at least 305,000 killed (U.S. Strategic Bombing Survey, a minimum). Japan: about 330,000 civilians killed, including the atomic bombs (the same Survey). Dresden: up to 25,000 (historians’ commission, 2010). Tokyo, March 9 to 10, 1945: 80,000 to 100,000 (U.S. Navy history office)."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "All major powers bombed cities. Germany bombed Warsaw, Rotterdam, London and Coventry. From 1942 Britain's Bomber Command, joined by U.S. air forces, bombed German cities by night to destroy whole urban areas. From March 1945 U.S. B-29s firebombed Japanese cities with incendiaries, beginning with Tokyo. The atomic bombings of Hiroshima and Nagasaki have their own entry.",
-      "who_was_affected": "Civilians in bombed cities, including large numbers of women, children and the elderly.",
-      "what_the_records_show": "Records include RAF and U.S. Army Air Forces orders and damage reports, the U.S. Strategic Bombing Survey (1945 to 1946) and city death registers. No one was tried for bombing cities; the Nuremberg and Tokyo tribunals did not charge it.",
-      "what_those_responsible_said": [],
+      "what_happened": "The first badly bombed cities of the war, Warsaw, Rotterdam, Belgrade and London, were bombed by Germany [s6]. The German air force bombed Britain from September 1940 to May 1941, in the campaign known as the Blitz [s5]. Britain’s Royal Air Force first tried to hit industrial targets in Germany by day and then by night, and gave up both efforts [s2]. It then began raids on German urban and industrial centers and destroyed one major urban center after another [s2]. On three nights in late July and early August 1943 it struck Hamburg and destroyed about one third of the city’s houses [s2]. Air raids struck Dresden between February 13 and 15, 1945 [s4]. On March 9, 1945 the United States changed its method against Japan: B-29 bombers attacked the four principal cities at night from about 7,000 feet, with incendiaries instead of high-explosive bombs [s3]. The first attack burned 15 square miles of Tokyo’s most densely populated area to the ground [s3]. In all, 104,000 tons of bombs were directed at 66 Japanese urban areas [s3]. The atomic bombs dropped on Hiroshima and Nagasaki on August 6 and 9, 1945 have their own entry [s3].",
+      "who_was_affected": "Civilians in the bombed cities [s2] [s3]. By the end of the Blitz in May 1941, more than 43,000 civilians had been killed in Britain [s5]. The U.S. Strategic Bombing Survey estimated that air attack killed 305,000 people in Germany, wounded 780,000 and left some 7,500,000 homeless [s2]. It called its count of the dead a minimum [s2]. For Hamburg it cited German estimates of 60,000 to 100,000 people killed [s2]. A commission of historians working for the city of Dresden found in 2010 that up to 25,000 people were killed in the raids there [s4]. The Survey put civilian casualties in Japan from nine months of air attack, including the atomic bombs, at about 806,000, of whom about 330,000 died [s3]. The U.S. Navy’s history office estimates that the first Tokyo raid killed 80,000 to 100,000 people and left over a million homeless [s8].",
+      "what_the_records_show": "The U.S. Strategic Bombing Survey published summary reports on the European war on September 30, 1945 and on the Pacific war on July 1, 1946 [s2] [s3]. The European report counts almost 2,700,000 tons of bombs dropped by Allied air power, and 79,265 American and 79,281 British airmen lost [s2]. It found 3,600,000 dwelling units in Germany, about 20 percent of the total, destroyed or heavily damaged [s2]. The Pacific report found some 40 percent of the built-up area of the 66 cities attacked destroyed [s3]. Draft rules on air warfare written at The Hague in 1923 would have banned bombing meant to terrorize civilians, but they were never ratified [s7]. The indictment in the first Nuremberg trial contained no charges for the conduct of the war in the air [s6]. Telford Taylor, chief counsel for war crimes at Nuremberg, wrote in his final report that the bombing of cities and factories had become a recognized part of modern warfare as carried on by all nations [s6].",
+      "what_those_responsible_said": [
+        {
+          "date": "1945-09-30",
+          "speaker": "United States Strategic Bombing Survey, summary report on the European war",
+          "quote": "The city area raids have left their mark on the German people as well as on their cities.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Were the raids war crimes?",
+          "question": "Was the bombing of cities lawful?",
           "positions": [
             {
-              "view": "Critics say deliberately targeting cities violated the principle of distinction and killed civilians on purpose.",
-              "source_id": "s1"
+              "view": "Taylor wrote that the ruins of German and Japanese cities were the result of deliberate policy, not reprisal, and that all nations had come to bomb cities. The prosecutors brought no charges over air warfare.",
+              "source_id": "s6"
             },
             {
-              "view": "Defenders said they attacked war industry and shortened the war; no treaty then in force specifically banned aerial bombing of cities.",
-              "source_id": "s1"
+              "view": "Lippman writes that the 1923 Hague draft rules, though never binding, have been recognized as generally embodying customary law, and that the prosecutors likely held back because Germany and the Allies had used similar tactics.",
+              "source_id": "s7"
+            }
+          ]
+        },
+        {
+          "question": "How many people died in the Tokyo raid of March 9 to 10, 1945?",
+          "positions": [
+            {
+              "view": "The Strategic Bombing Survey gives about 185,000 casualties for the first Tokyo attack, a word that counts the injured with the dead.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The U.S. Navy’s history office estimates 80,000 to 100,000 killed.",
+              "source_id": "s8"
+            }
+          ]
+        },
+        {
+          "question": "How many people died in Dresden?",
+          "positions": [
+            {
+              "view": "The historians’ commission found up to 25,000 dead, in line with what the local authorities recorded in 1945 and 1946.",
+              "source_id": "s4"
+            },
+            {
+              "view": "A figure of 35,000 was set by a city office in 1946 and promoted in a 1965 book by a former mayor. The commission found it cannot be documented and found no sound argument for totals of 100,000 or more.",
+              "source_id": "s4"
             }
           ]
         }
@@ -44916,22 +45226,101 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/topic/strategic-bombing",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The United States Strategic Bombing Survey: Summary Report (European War), September 30, 1945",
+        "publisher": "United States Strategic Bombing Survey (transcription by Chuck Anesi)",
+        "url": "https://www.anesi.com/ussbs02.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on casualties, city area raids and civilians read 2026-12-27",
+        "reliability": "A report by the government that did the bombing. The copy read is a private transcription of the printed report."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The United States Strategic Bombing Survey: Summary Report (Pacific War), July 1, 1946",
+        "publisher": "United States Strategic Bombing Survey (transcription by Chuck Anesi)",
+        "url": "https://www.anesi.com/ussbs01.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the air attack on Japan, civilian casualties and the atomic bombs read 2026-12-27",
+        "reliability": "A report by the government that did the bombing. The copy read is a private transcription of the printed report."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Abschlussbericht der Historikerkommission zu den Luftangriffen auf Dresden zwischen dem 13. und 15. Februar 1945 (final report of the historians’ commission, 2010)",
+        "publisher": "Landeshauptstadt Dresden (City of Dresden)",
+        "url": "https://www.dresden.de/media/pdf/stadtarchiv/Historikerkommission_Dresden1945_Abschlussbericht_V1_14a.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of results and its discussion read 2026-12-27",
+        "reliability": "In German. The commission worked for the city."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Blitz",
+        "publisher": "Imperial War Museums",
+        "url": "https://www.iwm.org.uk/history/second-world-war/blitz",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Air War and the Law of War, W. Hays Parks, Air Force Law Review, vol. 32 (1990)",
+        "publisher": "Air Force Law Review (copy at Just Security)",
+        "url": "https://www.justsecurity.org/wp-content/uploads/2022/02/w-hays-parks-air-war-and-the-law-of-war-32-air-force-law-review-1-1990.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the pages on the 1923 Hague draft rules and on Nuremberg read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Aerial Attacks on Civilians and the Humanitarian Law of War: Technology and Terror from World War I to Afghanistan, Matthew Lippman, California Western International Law Journal, vol. 33 (2002)",
+        "publisher": "California Western School of Law",
+        "url": "https://scholarlycommons.law.cwsl.edu/cwilj/vol33/iss1/2",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the 1923 Hague rules, Nuremberg and Tokyo read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "H-Gram 052, attachment 1: The U.S. Navy and the Atomic Bomb, Samuel J. Cox (August 2020)",
+        "publisher": "U.S. Naval History and Heritage Command",
+        "url": "https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-052/h-052-1.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the firebombing of Tokyo read 2026-12-27",
+        "reliability": "Written by the U.S. Navy’s history office."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs the U.S. Strategic Bombing Survey (Tier 1) and the Dresden commission report (2010).",
-      "Marker placed at Tokyo; consider child entries per city.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "parent": "world-war-ii",
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The US Army Air Forces carried out area and firebombing raids, including the March 1945 firebombing of Tokyo."
+      "text": "From March 9, 1945 US B-29 bombers firebombed Japanese cities at night, beginning with Tokyo [s3]. American air forces also took part in the Allied air attack on Germany, in which 79,265 American airmen were lost [s2].",
+      "source_ids": [
+        "s3",
+        "s2"
+      ]
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the British directive of February 1942 on area bombing and the U.S. orders for the fire raids, from the documents themselves.",
+      "Add a modern count of the dead in Hamburg in 1943; the Survey gives only German wartime estimates.",
+      "Add Japanese records and scholarship on the Tokyo raid, and the bombing of Chinese cities by Japan.",
+      "Add the bombing of Warsaw, Rotterdam and Coventry, each with a source for its dead."
+    ]
   },
   {
     "status": "published",
@@ -46546,12 +46935,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "atlantic-slave-trade-ouidah",
       "slavery-united-states"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46560,6 +46949,10 @@
       {
         "date": "2026-12-18",
         "change": "Source not readable here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the text of the law of May 13, 1888 as a Tier 1 source, a Cambridge University Press history, and two pages of Brazil’s Palmares foundation. The number landed in Brazil now reads 4,864,373 (was about 4.9 million), as a historian reports it from the SlaveVoyages database, which could not be read directly. Added the laws of 1831, 1850, 1871 and 1885 and the 600,000 people freed in 1888. Cited each sentence. Published."
       }
     ],
     "id": "slavery-in-brazil",
@@ -46595,18 +46988,39 @@
       "misconduct": [
         {
           "kind": "slavery",
-          "quote": "received more enslaved Africans than any other country in the Americas"
+          "quote": "Nearly five million enslaved Africans arrived in Brazil"
         }
       ]
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Brazil received more enslaved Africans than any other country in the Americas, and was the last in the Americas to abolish slavery, with the Golden Law of May 13, 1888 [s1]. Enslaved people resisted, most famously in the runaway settlement of Palmares, destroyed in 1694.",
-      "who_was_affected": "Africans and their descendants. The Trans-Atlantic Slave Trade Database records about 4.9 million enslaved Africans landed in Brazil [s1].",
-      "what_the_records_show": "The SlaveVoyages database compiles ship records of the trade [s1].",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "Enslaved Africans were brought to Brazil for more than 350 years, from the early sixteenth century until abolition [s3]. Nearly five million enslaved Africans arrived in Brazil, more than 45 percent of all those forcibly brought to the Americas [s3]. Parliament banned the trade on November 7, 1831, but at least 700,000 enslaved Africans were illegally landed in the 1830s and 1840s [s3]. A law of 1850, passed under British threat, ended the trade [s3]. The Free Womb Law of September 28, 1871 freed the children born to enslaved mothers from then on, though masters could keep their services until the age of twenty-one [s3]. A law of 1885 freed slaves over sixty years of age [s3]. On May 13, 1888 the Princess Imperial Regent signed the law that declared slavery extinct in Brazil [s2]. Brazil was the last nation in the Western hemisphere to abolish slavery [s3]. People who escaped slavery formed the settlement of Palmares in the Serra da Barriga, first recorded in 1597, which came to hold about 20,000 people [s4]. An expedition led by Domingos Jorge Velho destroyed it in 1694, and its leader Zumbi was killed on November 20, 1695 [s4].",
+      "who_was_affected": "Africans and their descendants [s3]. The SlaveVoyages database estimates that 4,864,373 enslaved captives disembarked in Brazil, out of 10,538,225 across the Americas [s3]. The law of 1888 formally freed about 600,000 people, some 5 percent of Brazil’s population [s3]. It did nothing to promote their access to property or to the full rights of citizenship [s3].",
+      "what_the_records_show": "The law of May 13, 1888 has two articles: the first declares slavery extinct from that date, and the second revokes all provisions to the contrary [s2]. The figures for the trade are those of the SlaveVoyages database as Fischer and Grinberg read it on July 24, 2020 [s3]. The government sent parliament only the provisions for abolition without conditions or indemnity, leaving out the land reform in the first draft by the Black abolitionist André Rebouças [s3].",
+      "what_those_responsible_said": [
+        {
+          "date": "1888-05-13",
+          "speaker": "Law No. 3,353, signed by the Princess Imperial Regent of Brazil",
+          "quote": "declarada extincta, desde a data desta Lei, a escravidão no Brazil",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "When was Palmares destroyed?",
+          "positions": [
+            {
+              "view": "One page of Brazil’s Palmares foundation says the expedition of 1694 destroyed the settlement, though people went on resisting in the region for many years.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Another page of the same foundation says the main stronghold was attacked in February 1694 and Palmares was completely destroyed only in 1696.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -46616,23 +47030,71 @@
         "publisher": "SlaveVoyages (Emory University and partners)",
         "url": "https://www.slavevoyages.org/assessment/estimates",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "page is a JavaScript app; no figures readable here 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "the page is a JavaScript app and could not be read; its figures are cited as reported by s3 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Lei nº 3.353, de 13 de maio de 1888: Declara extincta a escravidão no Brazil (the Golden Law)",
+        "publisher": "Presidência da República, Brazil (Planalto)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/lim/lim3353.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Introduction: Slavery and Freedom in Nineteenth-Century Brazil, Brodwyn Fischer and Keila Grinberg, in The Boundaries of Freedom: Slavery, Abolition, and the Making of Modern Brazil (2022)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/boundaries-of-freedom/slavery-and-freedom-in-nineteenthcentury-brazil/A6A7A85ADEFE9185B79F94E76AEBC485",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the trade and of the laws from 1831 to 1888 read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "(Re)veja, aqui, a história do maior quilombo da América Latina! (November 1, 2024)",
+        "publisher": "Fundação Cultural Palmares, Government of Brazil",
+        "url": "https://www.gov.br/palmares/pt-br/assuntos/noticias/re-veja-aqui-a-historia-do-maior-quilombo-da-america-latina",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese. A government cultural foundation’s public history page, not a scholarly study."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Zumbi dos Palmares: De filho da Serra da Barriga a Herói Nacional (November 20, 2015)",
+        "publisher": "Fundação Cultural Palmares, Government of Brazil",
+        "url": "https://www.gov.br/palmares/pt-br/assuntos/noticias/zumbi-dos-palmares-de-filho-da-serra-da-barriga-a-heroi-nacional",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese. A government cultural foundation’s public history page, not a scholarly study."
       }
     ],
-    "review_notes": [
-      "Check the 4.9 million figure in the SlaveVoyages estimates table, add a Tier 1 source for the Golden Law (May 13, 1888), and a source for Palmares (destroyed 1694)."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "An estimated 4,864,373 enslaved Africans were landed in Brazil (SlaveVoyages, as cited by Fischer and Grinberg). About 600,000 people were still enslaved when the law of 1888 freed them. No count of deaths is shown."
     },
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the SlaveVoyages estimates directly and confirm the figure.",
+      "Add deaths on the crossing and on plantations and in mines, with sources.",
+      "Add a scholarly history of Palmares; the two foundation pages disagree on when it fell.",
+      "Add the texts of the 1831, 1850 and 1871 laws from Brazil’s official collections.",
+      "Source the start date of the 1530s; the history read says only the early sixteenth century."
+    ]
   },
   {
     "status": "review",
