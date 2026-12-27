@@ -44960,11 +44960,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44973,6 +44973,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia entry with H. R. Roemer’s chapter in the Cambridge History of Iran, the envoy Clavijo’s own account, two Encyclopaedia Iranica articles, an Oxford history of India and Beatrice Manz’s encyclopedia entry. Every sentence now has a source. Added the massacres at Isfahan and Baghdad with their dates, the deportations to Samarkand, the towers of skulls Clavijo saw and how historians judge the chroniclers’ numbers. The popular total of 15 to 20 million is removed because no source read supports or discusses it; no total is shown."
       }
     ],
     "id": "timur-conquests",
@@ -45006,39 +45010,47 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "often sacked and their people massacred"
+          "quote": "ordered a massacre from which not even women and children were exempt"
         },
         {
           "kind": "slavery",
-          "quote": "captives taken as slaves or craftsmen to Samarkand"
+          "quote": "sold as slaves and deported to Transoxiana"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "treat chronicle numbers as unreliable"
+          "by": "The historian H. R. Roemer",
+          "quote": "may not exceed the bounds of possibility"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Lists often give 15 to 20 million deaths; this rests on chroniclers' numbers and has no agreed scholarly basis. Chroniclers report towers of skulls at Isfahan (1387), Delhi (1398) and Baghdad (1401)."
+      "notes": "No total is shown. The sources read for this entry give figures only for single cities, such as 70,000 at Isfahan, and those come from chroniclers."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "From his capital at Samarkand, Timur led campaigns across Persia, the Caucasus, the Golden Horde, northern India, Syria and Anatolia. Cities that resisted were often sacked and their people massacred, as at Isfahan in 1387, Delhi in 1398 and Baghdad in 1401.",
-      "who_was_affected": "Townspeople and soldiers in conquered cities, and captives taken as slaves or craftsmen to Samarkand.",
-      "what_the_records_show": "Accounts come from court histories (Sharaf al-Din Ali Yazdi), opponents' chronicles and the Castilian envoy Ruy González de Clavijo.",
+      "what_happened": "Timur, a Turkic warlord, founded the Timurid dynasty in 1370 [s7]. He won power over Transoxiana by taking Balkh from his former ally Amir Husain [s2]. H. R. Roemer writes that the worst atrocities were reprisals, ordered when a city killed Timur’s officials, attacked his army during talks or rose up after it had surrendered [s2]. In such cases the punishment was the slaughter of the population [s2]. At Isfahan in 1387, Timur reportedly killed 70,000 people after a mob killed his tax collectors [s4]. His Indian campaign ended in the sack of Delhi in 1398 and brought slaughter, disease and famine [s2]. His armies captured Aleppo in the autumn of 1400 and pillaged Damascus for three days in March 1401 [s2]. When Baghdad was stormed on July 9, 1401, he ordered a massacre from which not even women and children were exempt [s2]. He defeated and captured the Ottoman sultan Bayezid near Ankara in July 1402 [s2]. He died on February 18, 1405 at Utrar, on the march to China [s2].",
+      "who_was_affected": "The people of conquered cities were treated as part of the booty, sold as slaves and deported to Transoxiana [s2]. Roemer writes that many of them, often one in two, died of exhaustion, starvation or disease on the way [s2]. Timur deported scholars, artisans and craftsmen in large numbers from Tabriz to Samarkand [s5]. Clavijo wrote that Timur had carried off the weavers, bow-makers, armourers and glass-workers of Damascus to Samarkand [s3]. He also describes people sent to the Samarkand country by force and not of their free will [s3]. He was told that the people gathered in Samarkand numbered 150,000 [s3]. Timur also moved nomads [s5]. Captives resettled from Anatolia rebelled at Damghan on the way and were killed in large numbers [s5]. Clavijo saw towers at Damghan built of skulls set in clay, and was told that more than 60,000 people of a deported tribe had been massacred [s3]. An older Oxford history of India, following the chroniclers, says that nearly 100,000 prisoners were killed in cold blood before Delhi was taken [s6].",
+      "what_the_records_show": "The historian Hafiz-i Abru walked half way round Isfahan after the reprisals and counted twenty-eight towers of about 1,500 heads each [s2]. Roemer concludes that the figure of 70,000 heads “may not exceed the bounds of possibility” [s2]. Other figures from the time are far too high: a soldier who fought at Ankara put the two armies at 1.6 million and 1.4 million men, where a modern historian allows at most 20,000 a side [s2]. Isfahan and its countryside were left largely depopulated [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Death toll",
+          "question": "Can the chroniclers’ numbers be trusted?",
           "positions": [
             {
-              "view": "Popular lists give 15 to 20 million; historians treat chronicle numbers as unreliable.",
-              "source_id": "s1"
+              "view": "Roemer holds that 70,000 dead at Isfahan is possible, because a reliable historian counted the towers of heads himself.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Hossein Kamaly reports the same figure with the word “reportedly”.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Roemer shows that an eyewitness figure for the armies at Ankara is many times larger than a modern estimate.",
+              "source_id": "s2"
             }
           ]
         }
@@ -45052,21 +45064,78 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Timur",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened in part (the opening summary only) 2026-12-27; Tier 3, nothing is cited to it"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Tīmūr in Iran, H. R. Roemer, in The Cambridge History of Iran, vol. 6 (1986)",
+        "publisher": "Cambridge University Press",
+        "url": "https://doi.org/10.1017/chol9780521200943.003",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "the chapter read in a full copy elsewhere 2026-12-27; the publisher’s page shows only the title"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Embassy to Tamerlane, 1403–1406, Ruy González de Clavijo, translated by Guy Le Strange",
+        "publisher": "Scan at the Internet Archive",
+        "url": "https://archive.org/stream/in.ernet.dli.2015.80306/2015.80306.Clavijo-Embrassy-To-Tamerlane-1403-1406_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the passages on Damghan and Samarkand read 2026-12-27",
+        "reliability": "Clavijo was the King of Castile’s envoy to Timur’s court. He reports what he saw and what he was told on the road."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Isfahan vi. Medieval period, Hossein Kamaly (2006)",
+        "publisher": "Encyclopaedia Iranica",
+        "url": "https://www.iranicaonline.org/articles/isfahan-vi-medieval-period/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the period after the Il-khans read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Deportations iii. In the Islamic period, John R. Perry (1994)",
+        "publisher": "Encyclopaedia Iranica",
+        "url": "https://www.iranicaonline.org/articles/deportations/deportations-iii-in-the-islamic-period/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on Timur’s deportations read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Oxford History of India, book IV, chapter 3",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Asia/India/_Texts/OXFHOI/4/3*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on the invasion of 1398 read 2026-12-27",
+        "reliability": "An older general history that follows the chroniclers’ numbers."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Tamerlane and the Timurids, Beatrice Forbes Manz, Oxford Research Encyclopedia of Asian History (2018)",
+        "publisher": "Oxford University Press",
+        "url": "https://oxfordre.com/asianhistory/display/10.1093/acrefore/9780190277727.001.0001/acrefore-9780190277727-e-10",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening of the summary, as shown in search results; the page itself refused this reader, read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "No death range until a Tier 2 source gives one.",
-      "Pre-modern.",
-      "New party 'Timurid Empire'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -50084,12 +50153,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "sacks-of-rome",
       "mongol-conquests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50098,6 +50167,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia entry with the eyewitness Priscus and the histories of J. B. Bury and E. A. Thompson. Every sentence now has a source. Added the towns taken in 441, the tribute in gold, the invasion of 447, the ransom of prisoners and what Priscus saw at Naissus. No death toll is shown, because none is recorded."
       }
     ],
     "id": "attila-conquests",
@@ -50132,25 +50205,29 @@
       "misconduct": [
         {
           "kind": "destruction",
-          "quote": "sacking cities such as Naissus"
+          "quote": "razed to the ground"
         },
         {
-          "kind": "slavery",
-          "quote": "many killed or carried off as captives"
+          "kind": "killing",
+          "quote": "full of the bones of men slain in war"
+        },
+        {
+          "kind": "hostages",
+          "quote": "every Roman prisoner who escaped from the Huns had to be ransomed"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Death tolls are not recorded. Contemporaries describe Naissus (Niš) still full of bones years after its sack."
+      "notes": "No death toll is shown. The sources read for this entry give no count of the dead, ancient or modern."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Attila's Huns raided the Eastern Roman Balkans in the 440s, sacking cities such as Naissus, and forced Constantinople to pay heavy tribute. In 451 they invaded Gaul and were checked at the Catalaunian Plains; in 452 they sacked Aquileia and other cities of northern Italy. Attila died in 453 and his empire broke up.",
-      "who_was_affected": "Townspeople of the Balkans, Gaul and northern Italy, many killed or carried off as captives.",
-      "what_the_records_show": "Accounts come from the envoy Priscus (who visited Attila's court), Jordanes and church writers.",
+      "what_happened": "In 441 Attila attacked the Balkan provinces of the Eastern Roman Empire while its armies were fighting the Vandals and the Persians [s3]. The Huns captured and plundered Ratiaria, overwhelmed Viminacium and Singidunum, and took Naissus with siege engines [s3]. After a Roman defeat the emperor Theodosius had to ask for terms [s4]. Under the treaty the Romans paid 6,000 pounds of gold at once and 2,100 pounds every year afterwards [s4]. The Huns invaded again in 447, and a contemporary wrote that more than a hundred towns were taken [s3]. In 451 Attila led a large army into Gaul, took Metz and many other cities and laid waste the land [s3]. An army of Romans and Visigoths fought him near Troyes in a battle with immense slaughter that neither side won [s3]. In 452 he invaded Italy, where Aquileia was razed to the ground and Verona and Vicentia were exposed to the violence of the invader [s3]. He died the year after the Italian campaign, and his empire broke up after his subjects defeated the Huns in 454 [s3].",
+      "who_was_affected": "The people affected were the townspeople of the Balkans, Gaul and northern Italy [s3]. The same contemporary wrote that monks and nuns in the monasteries near Constantinople were killed if they had not already fled [s3]. The Huns also held Roman prisoners, and under the treaty every Roman prisoner who escaped from the Huns had to be ransomed at twelve gold coins a head [s4]. A later peace left a strip of land south of the Danube, five days’ journey wide, empty of inhabitants [s3].",
+      "what_the_records_show": "The main witness is Priscus, who travelled to Attila’s court with a Roman embassy [s2]. He wrote that Naissus was deserted and that only a few sick persons lay in the churches [s2]. He wrote that the ground beside the river was “full of the bones of men slain in war” [s2]. Thompson notes that the account of Attila’s campaign in Gaul by the later writer Jordanes was taken from Priscus [s4]. Nothing is known of the precise course of the battle in Gaul [s4]. The destruction of Aquileia was long remembered, and in the sixth century it was hard even to trace where the city had stood [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -50162,21 +50239,47 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened in part (the opening summary only) 2026-12-27; Tier 3, nothing is cited to it"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Priscus at the court of Attila (fragment 8), translated by J. B. Bury",
+        "publisher": "Georgetown University faculty pages",
+        "url": "https://faculty.georgetown.edu/jod/texts/priscus.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Priscus was a Roman envoy who travelled to Attila’s court and wrote what he saw. He served the empire that Attila attacked."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "History of the Later Roman Empire, vol. 1, chapter IX, J. B. Bury",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/thayer/e/roman/texts/secondary/burlat/9*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "A History of Attila and the Huns, E. A. Thompson",
+        "publisher": "Scan at the Internet Archive",
+        "url": "https://archive.org/stream/in.ernet.dli.2015.529307/2015.529307.history-of_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the treaty of 443, the battle in Gaul and the siege of Aquileia read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
-      "Needs Priscus fragments (Tier 1) and Tier 2 history (e.g. Kelly, The End of Empire).",
-      "New party 'Hunnic Empire'."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -53590,12 +53693,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "three-kingdoms-wars",
       "huang-chao-guangzhou-massacre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -53608,6 +53711,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Famine to War or military campaign, Massacre, Famine."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the China Project column and added the Cambridge History of China, David Graff’s 2017 article and the Old Book of Tang’s biography of An Lushan, read in Chinese. Added the dates of the war, the sack of Luoyang by the Tang’s Uighur allies, the killing of foreign merchants at Yangzhou and what the official history records. The record still shows no death toll, and now gives the registered population before the war and the reason the census cannot be read as a count of the dead."
       }
     ],
     "id": "an-lushan-rebellion",
@@ -53645,39 +53752,43 @@
       "subject": "war",
       "misconduct": [
         {
-          "kind": "starvation",
-          "quote": "The fighting, sieges and famine devastated northern China"
+          "kind": "killing",
+          "quote": "had the government soldiers who had surrendered cut one another down"
+        },
+        {
+          "kind": "destruction",
+          "quote": "left devastated and depopulated"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "the census collapse also reflects flight and lost registration"
+          "by": "The Cambridge History of China",
+          "quote": "the loss and destruction of the census and tax records"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Popular lists give up to 36 million deaths, read from the drop in the Tang census. Historians consider that too high: the census records are misleading and incomplete, and the fall in registered taxpayers reflects death, migration and lost record-keeping together, so no death toll can be read from it."
+      "notes": "No death toll is shown. The fall in registered households after the rebellion measures lost records and lost state control as well as deaths, and the sources read for this entry give no count of the dead."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 755 the Tang general An Lushan rebelled and on February 5, 756 crowned himself emperor of a new Yan dynasty. He was killed by his own lieutenants in early 757, but the war went on under Shi Siming and others until 763. The fighting, sieges and famine devastated northern China and broke the Tang dynasty's power. [s1]",
-      "who_was_affected": "Civilians, farmers and soldiers across northern China.",
-      "what_the_records_show": "The Tang tax base shrank to about a third of its earlier size because of death, migration and inadequate record-keeping. Some writers place the death toll as high as 36 million, a figure generally considered too high. [s1]",
+      "what_happened": "An Lushan, a general who controlled three commands on the north-eastern frontier, rebelled against the Tang dynasty in 755 [s2]. He claimed that he held an imperial order to put down Yang Guozhong, whom he called a rebel [s2]. His army took the eastern capital, Luoyang, in the twelfth month of 755 [s2]. He declared himself emperor of a new Yan dynasty on February 5, 756 [s1]. After a Tang defeat at the Tong Pass in the summer of 756, the rebels took the capital, Chang’an, and the emperor fled to Sichuan [s1]. An Lushan was assassinated early in 757, and his son An Qingxu succeeded him [s2]. Tang forces helped by Uighur cavalry retook Chang’an in the autumn of 757 [s2]. Each later rebel leader took command by killing the one before him, and the last of them, Shi Chaoyi, was destroyed at the end of 762 [s2]. The Cambridge History of China dates the rebellion from December 755 to January 763 [s2].",
+      "who_was_affected": "Large areas of Hebei and Henan, the richest and most productive provinces in China, were left devastated and depopulated [s2]. Both rebel and loyalist armies rampaged across the populous core regions of northern China [s3]. Uighur troops fighting as allies of the Tang court sacked Luoyang in 762 [s3]. A nominally loyalist army pillaged Yangzhou in 760 and killed several thousand foreign merchants [s3].",
+      "what_the_records_show": "The Old Book of Tang, the dynasty’s official history, says that at Chenliu An Lushan had the government soldiers who had surrendered cut one another down, and that six to seven thousand died [s4]. It says that a commander he sent took Yingchuan in 756 and massacred it [s4]. It also says that for hundreds of li around Luoyang people ate one another and the prefectures and counties lay in ruins [s4]. The registered population of the empire was 48,909,800 in 742 [s3]. After the rebellion fewer than three million households were registered, a third of the number before it [s2]. The Cambridge History of China puts this fall down to the loss and destruction of the census and tax records and to the state’s loss of control over the population [s2]. David Graff adds that the registered population was always smaller than the real one, because registration was the basis of taxation [s3].",
       "what_is_disputed": [
         {
-          "question": "How many died?",
+          "question": "How many people died?",
           "positions": [
             {
-              "view": "Popular lists read up to 36 million deaths from the census drop.",
+              "view": "A column in The China Project reports that some writers read a death toll in the tens of millions from the fall in the census, and that this is generally considered too high.",
               "source_id": "s1"
             },
             {
-              "view": "Historians say the census collapse also reflects flight and lost registration, so the real toll is unknown.",
-              "source_id": "s1"
+              "view": "The Cambridge History of China treats the fall in registered households as a loss of records and of state control, not as a count of the dead.",
+              "source_id": "s2"
             }
           ]
         }
@@ -53692,18 +53803,47 @@
         "publisher": "The China Project",
         "url": "https://thechinaproject.com/2021/02/03/the-end-of-chinas-golden-age/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass; Tier 3 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read 2026-12-27; Tier 3, cited only for the date of the proclamation, the fall of the capital and the popular death toll it rejects"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Cambridge History of China, Volume 3: Sui and T’ang China, 589–906 AD, Part One, edited by Denis Twitchett (1979)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/cambridge-history-of-china/411C9876D063F2F730E0E0E35B3FE83B",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the introduction and the chapters on Xuanzong’s reign and on the rebellion read in a full copy elsewhere 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Reach of the Military: Tang, David A. Graff, Journal of Chinese History, vol. 1, no. 2 (2017)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/reach-of-the-military-tang/ECFE9C64AE6E73EC4319B165A606F88C",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the size of the population and on the damage done by civil wars read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Old Book of Tang (Jiu Tangshu), chapter 200A: biographies of An Lushan and Shi Siming (compiled in 945; in Chinese)",
+        "publisher": "Shidian Guji, the classical texts platform of Peking University and ByteDance",
+        "url": "https://www.shidianguji.com/zh/book/NGJ89241200000288715107/chapter/1lvx1oy08ej2z",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The dynasty’s official history, compiled from Tang court records about two centuries after the events by officials who treated An Lushan as a traitor. Read in Chinese; the wording here is the editors’ own translation."
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Only source is Tier 3. Add a Tier 1 source (primary text in translation) and Tier 2 scholarship, then check each claim."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -54048,9 +54188,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -54063,6 +54203,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Enslavement and forced labor to War or military campaign, Enslavement and forced labor."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the JSTOR Daily article again and added al-Tabari’s history in David Waines’s translation, Alexandre Popovic’s study and Adam Ali’s Oxford encyclopedia entry. The start of the revolt changes from 868 to 869. Added the work camps, the massacre at Basra in 871, the siege of the rebel capital, the slave-taking by the rebels and the fate of the survivors. The record still shows no death toll and now explains why the medieval figures cannot be used."
       }
     ],
     "id": "zanj-rebellion",
@@ -54100,33 +54244,52 @@
       "misconduct": [
         {
           "kind": "slavery",
-          "quote": "were forced to dig nitrous topsoil"
+          "quote": "worked in camps of 500 to 5,000 and were fed a few handfuls of flour, semolina and dates"
+        },
+        {
+          "kind": "killing",
+          "quote": "gathered in the city squares and were then killed"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "The rebellion led to the deaths of tens of thousands. Popular lists give 500,000 to 2.5 million; that range is not supported by the source here."
+      "notes": "No death toll is shown. Medieval totals of 500,000 to two and a half million cannot be verified (Popovic); modern writers speak of thousands or tens of thousands without a count."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "Enslaved Black laborers, mostly of Nubian and Ethiopian origin, who were forced to dig nitrous topsoil east of Basra, rose up under Ali bin Muhammad in 868. The revolt lasted about fifteen years until the Abbasid general al-Muwaffaq besieged the rebels' capital and Ali was killed in battle in 883. [s1]",
-      "who_was_affected": "Enslaved workers in southern Iraq and the towns and villages caught in the war.",
-      "what_the_records_show": "The rebellion led to the deaths of tens of thousands. [s1]",
+      "what_happened": "In 869 slaves, most of them of African origin, revolted in southern Iraq against their masters and against the Abbasid caliphate [s4]. Their leader, Ali ibn Muhammad, was neither a slave nor a native of the marshes where the revolt began [s4]. Al-Tabari dates his first move to September 9, 869, when he seized groups of about fifty, five hundred and one hundred fifty slaves at their work sites [s2]. He swore to the slaves that he would not betray them, and had their masters given five hundred lashes each [s2]. The rebels built a capital, al-Mukhtara, in the marshes and defeated several armies sent against them [s4]. In September 871 they captured Basra and massacred its inhabitants [s3]. The caliph’s brother al-Muwaffaq began the siege of al-Mukhtara in February 881 with 50,000 troops [s3]. The city fell in August 883 and Ali ibn Muhammad was killed [s3]. His officers were sent to Baghdad and beheaded two years later [s3].",
+      "who_was_affected": "The Zanj were mostly people from East Africa who had been captured, bought or taken as tribute [s3]. They cleared the crust of natron from the land east of Basra so that it could be farmed [s3]. Alexandre Popovic, following an earlier scholar, writes that they worked in camps of 500 to 5,000 and were fed a few handfuls of flour, semolina and dates [s3]. Mohammed Elnaiem notes that the origin of the rebels is still debated, and that peasants and other poor workers fought beside them [s1]. The people of the towns the rebels took also suffered [s4]. Al-Tabari reports that the people of Basra were promised protection, gathered in the city squares and were then killed, with rare exceptions [s2]. He adds that anyone with money was tortured for it and then killed, and that the poor were killed at once [s2]. The rebels themselves took slaves, and Ali ibn Muhammad promised his followers that they would enslave their former masters [s1]. After the defeat, the surviving Zanj were enrolled in the Abbasid army and were not returned to slavery [s3].",
+      "what_the_records_show": "The principal source is al-Tabari, who lived at the time of the revolt [s3]. His translator’s publisher notes that he was in Baghdad during those years and built his account from eyewitness reports [s2]. Medieval estimates of the dead run from 500,000 to two and a half million, and Popovic writes that it is impossible to make a definite statement [s3]. For Basra alone, al-Masudi gave 300,000 dead, which Popovic calls far in excess of what might be true, and other writers gave 10,000 to 20,000 [s3]. Adam Ali writes that thousands lost their lives and that villages were abandoned and irrigation works destroyed [s4]. Elnaiem writes that the rebellion led to the deaths of tens of thousands [s1].",
       "what_is_disputed": [
         {
-          "question": "How many died?",
+          "question": "How many people died?",
           "positions": [
             {
-              "view": "Tens of thousands, per the source here; larger popular figures (500,000 to 2.5 million) rest on al-Tabari's chronicle numbers.",
+              "view": "Medieval writers gave totals from 500,000 to two and a half million; Popovic says no definite statement can be made and quotes an earlier scholar who called the highest figure exaggerated.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Elnaiem writes of tens of thousands of deaths.",
               "source_id": "s1"
+            },
+            {
+              "view": "Adam Ali writes that thousands lost their lives.",
+              "source_id": "s4"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "869",
+          "speaker": "Ali ibn Muhammad to the slave owners he had captured, as reported by al-Tabari",
+          "quote": "I wanted to behead you all for the way you have treated these slaves, with arrogance and coercion",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -54136,18 +54299,47 @@
         "publisher": "JSTOR Daily",
         "url": "https://daily.jstor.org/what-was-the-zanj-rebellion",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The History of al-Tabari, Volume 36: The Revolt of the Zanj, translated by David Waines",
+        "publisher": "State University of New York Press",
+        "url": "https://sunypress.edu/Books/T/The-History-of-al-abari-Vol.-362",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the years 255 and 257 of the Islamic calendar read in a full copy elsewhere 2026-12-27",
+        "reliability": "Al-Tabari lived in Baghdad during the revolt and gathered eyewitness reports. He wrote from the Abbasid side and calls the rebel leader “the abominable one”."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Revolt of African Slaves in Iraq in the 3rd/9th Century, Alexandre Popovic",
+        "publisher": "Markus Wiener Publishers",
+        "url": "https://markuswiener.com/books/revolts-of-african-slaves-in-iraq-in-the-3rd9th-century/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the chapters on the work camps, the course of the war and its consequences read in a full copy elsewhere 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Zanj Revolt in the Abbasid Caliphate (Iraq), Adam Ali, Oxford Research Encyclopedia of African History (2022)",
+        "publisher": "Oxford University Press",
+        "url": "https://academic.oup.com/edited-volume/61663/chapter-abstract/553388422",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (for example al-Tabari's History) and a Tier 2 scholarly history."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -54910,12 +55102,12 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "qing-conquest-of-ming",
       "xinjiang-uyghur-detention"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -54924,6 +55116,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the Times Higher Education review and added Peter Perdue’s book and his encyclopedia entry, David Brophy’s chapter, Wei Yuan’s 1842 history and the Qing court’s own record for 1757, the last two read in Chinese. Added the emperor’s order to massacre, the shares of the population that died by the army, by smallpox and by flight, and the fate of the women and children. The popular figures of 500,000 to 800,000 dead and 80 percent are not adopted; the record gives the estimate in shares of a population of more than 600,000."
       }
     ],
     "id": "dzungar-genocide",
@@ -54957,43 +55153,85 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "tens if not hundreds of thousands of Zunghar lives had been lost"
+          "quote": "ordered the massacre of all Zunghar captives"
+        },
+        {
+          "kind": "slavery",
+          "quote": "sent as bondservants to other Mongol tribes and to Manchu bannermen"
         },
         {
           "kind": "land",
-          "quote": "their lands annexed"
+          "quote": "their territories annexed"
         }
       ],
       "interpretation": [
         {
-          "by": "Historian Peter Perdue",
-          "quote": "'the final solution' of the Zunghar problem"
+          "by": "The historian Peter Perdue",
+          "quote": "calls the policy ethnic genocide"
         }
       ]
     },
     "scale": {
       "killed": null,
-      "affected": null,
-      "notes": "The review here says 'tens, if not hundreds, of thousands' of Mongol lives were lost within two years. Popular lists give 500,000 to 800,000 dead, about 80% of the Dzungars, counting smallpox; those numbers need a scholarly source."
+      "affected": {
+        "low": 600000,
+        "high": null,
+        "note": "More than 600,000 Zunghars before the conquest, in Wei Yuan’s estimate of 1842."
+      },
+      "notes": "No count of the dead exists. The only estimate is in shares: Wei Yuan wrote that three tenths of the Zunghars were killed by the Qing army, four tenths died of smallpox and two tenths fled."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1755 Qing troops advanced deep into the steppe to finish the war that the Qianlong Emperor's father and grandfather had fought against the Zunghar (Dzungar) Mongols. Within two years, amid tribal infighting and a smallpox epidemic, tens if not hundreds of thousands of Zunghar lives had been lost and their lands annexed. Historian Peter Perdue calls the outcome 'the final solution' of the Zunghar problem. [s1]",
-      "who_was_affected": "The Zunghar (Dzungar) Oirat Mongols.",
-      "what_the_records_show": "Peter Perdue's China Marches West (2005) is the standard history; this entry draws on a review of it. [s1]",
+      "what_happened": "In 1755 Qing armies marched against the Zunghar ruler Dawaci in alliance with his rival Amursana, and won quickly [s3]. Amursana did not get the power he wanted and rebelled against the Qing, which sent a second expedition [s3]. In the winter of 1756 to 1757 the Qianlong emperor ordered the massacre of all Zunghar captives, sparing only the old and the weak [s2]. He repeated the order several times, rewarded generals who reported massacres and punished those who let people escape [s2]. The court’s own record for the fourth lunar month of 1757 says that the two armies were advancing in order to wipe out the Oirat rebel bands [s4]. Smallpox spread through Zungharia during the same campaign [s2]. Amursana fled to Russian territory and died there on September 21, 1757 [s3]. In 1759 the emperor declared the Zunghar campaigns at an end [s3]. L. J. Newby writes that within two years tens, if not hundreds, of thousands of Mongol lives had been lost and their territories annexed [s1].",
+      "who_was_affected": "The victims were the Zunghar Mongols, whose population Wei Yuan put at more than 600,000 [s5]. The emperor ordered young and strong men to be killed [s2]. Old men, women and children were to be spared and sent as bondservants to other Mongol tribes and to Manchu bannermen, without their tribal names or titles [s2]. Russian governors in Siberia heard that Manchu troops had massacred men, women and children and spared no one [s2]. The emptied steppe was resettled with Han Chinese peasants, Manchu bannermen, Turkestani oasis settlers and others [s2]. David Brophy writes that the Zunghars were not entirely wiped out, and that survivors were resettled [s6].",
+      "what_the_records_show": "Wei Yuan, writing in 1842, estimated that four tenths of the Zunghar households died of smallpox, two tenths fled to the Russians and the Kazakhs, and three tenths were killed by the Qing army [s5]. He wrote that for several thousand li there was not a single Zunghar tent [s5]. Peter Perdue relies on this estimate and calls the policy ethnic genocide, the first the Qing had attempted [s2]. He also calls it a “final solution” to the dynasty’s north-west frontier problem [s2]. Perdue notes that the emperor’s own published history of the campaigns passed over the extermination in near silence [s3]. Brophy describes the destruction of Zunghar society and the almost complete extermination of the Zunghars as a people [s6].",
       "what_is_disputed": [
         {
-          "question": "How many died?",
+          "question": "How many people died, and of what?",
           "positions": [
             {
-              "view": "Tens, if not hundreds, of thousands, per the review; higher totals of 500,000 to 800,000 are common online but not yet sourced here.",
+              "view": "Wei Yuan’s estimate, which Perdue follows: of more than 600,000 Zunghars, three tenths were killed by the army and four tenths died of smallpox.",
+              "source_id": "s5"
+            },
+            {
+              "view": "In a later summary Perdue reads the same estimate as up to 20 percent of the male population killed by the emperor’s forces.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Newby writes of tens, if not hundreds, of thousands of lives lost.",
               "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "Perdue calls it ethnic genocide.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Brophy asks the question in his title, describes an almost complete extermination and notes that some Zunghars survived.",
+              "source_id": "s6"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "Winter of 1756 to 1757",
+          "speaker": "The Qianlong emperor, in an edict translated by Peter Perdue",
+          "quote": "Show no mercy at all to these rebels. Only the old and weak should be saved.",
+          "source_id": "s2"
+        },
+        {
+          "date": "1757",
+          "speaker": "The Qianlong emperor, as quoted by Peter Perdue",
+          "quote": "It was only because they repeatedly submitted and then rebelled that we had to wipe them out.",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -55003,20 +55241,68 @@
         "publisher": "Times Higher Education",
         "url": "https://www.timeshighereducation.com/books/the-final-steppe-for-qianlong/207041.article",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "China Marches West: The Qing Conquest of Central Eurasia, Peter C. Perdue (2005)",
+        "publisher": "Belknap Press of Harvard University Press",
+        "url": "https://www.hup.harvard.edu/books/9780674057432",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the pages on the campaigns of 1755 to 1757 and on smallpox read in a full copy elsewhere 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Expansion of the Qing Dynasty of China and the Zunghar Mongol State, Peter Perdue, Oxford Research Encyclopedia of Asian History (2017)",
+        "publisher": "Oxford University Press",
+        "url": "https://academic.oup.com/edited-volume/61799/chapter/546312989",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the fall of the Zunghar state and on the sources read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Veritable Records of the Qianlong Emperor (Da Qing Gaozong Chun Huangdi shilu), chapter 537: edicts of the fourth month of the twenty-second year, 1757 (in Chinese)",
+        "publisher": "Zhonghua Diancang, an online library of Chinese classics",
+        "url": "https://www.diancang.xyz/lishizhuanji/daqinggaozongchunhuangdishilu/97518.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Qing court’s own daily record of the emperor’s orders. Read in Chinese; the wording here is the editors’ own translation."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Shengwuji (Record of Sacred Military Campaigns), chapter 4: the pacification of the Zunghars under Qianlong, Wei Yuan (1842; in Chinese)",
+        "publisher": "Shidian Guji, the classical texts platform of Peking University and ByteDance",
+        "url": "https://www.shidianguji.com/zh/book/NA03785/chapter/1ktbqduzf83s4",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Written by a Qing scholar eighty years after the events, in praise of the conquest. Read in Chinese."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Qing Extermination of the Zünghars: An Early Modern Genocide?, David Brophy, in The Cambridge World History of Genocide, vol. 2 (2023)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/qing-extermination-of-the-zunghars/6D038CADD0F808459451175C1CAD6DC5",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Joshua's figures (500,000 to 800,000; 80%; Qianlong's order to kill adult men) need Perdue's book or the Qing records themselves before they go in the text."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -55524,11 +55810,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "rhineland-and-black-death-pogroms"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -55541,6 +55827,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened Shaul Stampfer’s 2015 article and added his 2003 article, his YIVO encyclopedia entry, Nathan Hanover’s chronicle in translation and the Encyclopedia of Ukraine. The record now gives Stampfer’s estimate of up to 20,000 Jewish deaths from all causes, where it showed no number before. Added the dates of the war, the destroyed communities, the killing of Ukrainian civilians by Polish troops and the Tatar slave-taking. Removed a quotation from Stampfer that could not be found in the opened texts."
       }
     ],
     "id": "khmelnytsky-uprising-massacres",
@@ -55576,28 +55866,44 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "killed Jews, Polish nobles and Catholic clergy"
+          "quote": "often killed the Jews of the town together with Polish noblemen and Catholic priests"
+        },
+        {
+          "kind": "slavery",
+          "quote": "taken captive and sold in Turkey as slaves"
         }
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": null,
+        "high": 20000,
+        "note": "Jewish deaths from all causes: no more than 18,000 to 20,000 out of about 40,000, and possibly far fewer (Shaul Stampfer, 2003 and 2015). Disease, hunger and flight may account for as many of them as killing does."
+      },
       "affected": null,
-      "notes": "Traditional figures from Jewish chronicles such as Natan Hannover's Abyss of Despair run to 100,000 Jews or more. Historian Shaul Stampfer argues the losses were immense but far lower, that many deaths came from disease, hunger and Tatar raids, and that most Jews fled and survived."
+      "notes": "The figure covers Jews in the Ukrainian lands only. No count was found of the Polish nobles, Catholic clergy, Cossacks and peasants who were killed."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1648 Bohdan Khmelnytsky led a Cossack rebellion against Polish-Lithuanian rule in Ukraine. Rebels killed Jews, Polish nobles and Catholic clergy in towns across the region, and many more died of disease, hunger and Tatar raids. [s1]",
-      "who_was_affected": "Jews, Poles and Catholics in Ukraine, and Ukrainians caught in the war.",
-      "what_the_records_show": "Jewish chronicles, above all Natan Hannover's Abyss of Despair, describe a few massacres vividly and were written to provoke grief and repentance rather than to count. Stampfer concludes that 'the impression of destruction was greater than the destruction itself' and that the Jewish population recovered within a century. [s1]",
+      "what_happened": "The Cossack-Polish War began in January 1648, when Bohdan Khmelnytsky led a Cossack force against a Polish garrison and was elected hetman [s5]. He made a treaty with the Crimean khan and obtained a Tatar army [s5]. The rebels destroyed one Polish force at Zhovti Vody on May 16, 1648 and routed the main army near Korsun on May 26 [s5]. Fighting then flared up throughout Ukraine, and what had been a Cossack rebellion became a mass movement against the Polish nobility [s5]. When towns fell, the rebels often killed the Jews of the town together with Polish noblemen and Catholic priests [s4]. Among the Jewish communities destroyed in the first months were Nemyriv, on June 10, 1648, Tulchyn and Bar [s4]. Polish troops for their part killed all the Cossacks and peasants who fell into their hands, women, children and old people among them [s5]. Shaul Stampfer writes that all the fighting forces in the region killed civilians [s4]. The war ended with Khmelnytsky’s death on August 6, 1657 [s5].",
+      "who_was_affected": "About 40,000 Jews lived in the affected regions at the beginning of 1648 [s4]. Stampfer estimates that about 22,000 survived, among them some 8,000 refugees, about 1,000 who converted and about 3,000 who were taken captive and sold in Turkey as slaves [s2]. Many of the Jewish casualties were at the hands of the Cossacks’ Tatar allies [s4]. The chronicler Nathan Hanover wrote that the same cruelties were done to the Polish people, especially to priests and bishops [s3]. The Encyclopedia of Ukraine says that the population suffered terrible losses in the fighting of the summer of 1648 [s5].",
+      "what_the_records_show": "Stampfer concludes that no more than 18,000 to 20,000 Jews died, out of about 40,000 [s2]. He adds that many of them died of disease, hunger and the hardships of flight, and that this number could easily have equalled the number murdered [s2]. In 2015 he restated the estimate as probably fewer than 20,000 dead and wrote that it is unclear how many died by violence [s1]. The Jewish chronicles give much higher numbers [s2]. Hanover wrote that about six thousand people were killed or drowned at Nemyriv alone, after Cossacks got into the fortress by carrying flags like those of the Poles [s3]. Stampfer writes that recent scholarship has found Hanover’s descriptions often inaccurate and his casualty estimates highly exaggerated [s4]. He notes that there were no counts of the dead during the uprising [s1].",
       "what_is_disputed": [
         {
-          "question": "How many Jews were killed?",
+          "question": "How many Jews died?",
           "positions": [
             {
-              "view": "Chronicles give 100,000 or more; Stampfer's demographic estimate is far lower, though still immense.",
-              "source_id": "s1"
+              "view": "Stampfer’s demographic estimate is no more than 18,000 to 20,000, from all causes, and possibly far fewer.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Hanover’s chronicle gives about six thousand dead at Nemyriv alone.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Stampfer writes that Hanover’s casualty estimates were highly exaggerated.",
+              "source_id": "s4"
             }
           ]
         }
@@ -55612,20 +55918,57 @@
         "publisher": "Judaica Ukrainica (National University of Kyiv-Mohyla Academy)",
         "url": "https://judaicaukrainica.ukma.edu.ua/sites/default/files/files/JU_4_2015_Stampfer(1).pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "What Actually Happened to the Jews of Ukraine in 1648?, Shaul Stampfer, Jewish History, vol. 17 (2003)",
+        "publisher": "Springer; copy on a course page of the University of North Carolina at Greensboro",
+        "url": "https://home.uncg.edu/~jwjones/ukraine/jewish-victims-1648.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the abstract, the estimate of survivors and the conclusions read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Abyss of Despair (Yeven Metzulah), Nathan Hanover, translated by Abraham J. Mesch (1950), chapters IV and V",
+        "publisher": "Bloch Publishing Company; text at LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Ukraine/_Topics/history/_Texts/HANAOD/5*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A Jewish chronicle by a contemporary of the massacres. Historians find its descriptions often inaccurate and its numbers highly exaggerated."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Gzeyres Takh Vetat, Shaul Stampfer (2010)",
+        "publisher": "YIVO Encyclopedia of Jews in Eastern Europe",
+        "url": "https://encyclopedia.yivo.org/article/2021",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Cossack-Polish War",
+        "publisher": "Internet Encyclopedia of Ukraine, Canadian Institute of Ukrainian Studies",
+        "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CC%5CO%5CCossack6PolishWar.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Stampfer's exact numbers were not readable in the copy fetched; add them. Joshua's 40,000 to 100,000 range is not adopted yet. Add the Polish Catholic toll once sourced."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -75463,19 +75806,23 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-26",
-    "verified_on": "2026-12-26",
+    "status": "published",
+    "last_checked": "2026-12-27",
+    "verified_on": "2026-12-27",
     "content_warning": true,
     "changelog": [
       {
         "date": "2026-12-26",
         "change": "Created with the stories of people accused of witchcraft. All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Brian Levack’s standard history, so that the totals no longer rest on a student journal. The range of 45,000 to 60,000 dead stays, now sourced to Levack and to the University of Edinburgh survey. Added the estimated 90,000 prosecutions and Levack’s figures for Switzerland, Spain and Italy, the British Isles, France, Poland and the Nordic countries. The line that three in four of the accused were women now says only that most were, and the Scottish sentence figures now carry their source."
       }
     ],
     "id": "european-witch-trials",
     "title": "Witch trials in Europe",
-    "summary": "From the 1400s to the 1700s, courts across Europe tortured and killed people for a crime they could not have committed. About 45,000 were put to death.",
+    "summary": "From the 1400s to the 1700s, courts across Europe tortured and killed people for a crime they could not have committed. Historians estimate that 45,000 to 60,000 were put to death.",
     "related": [
       "salem-witch-trials",
       "witchcraft-accusation-attacks"
@@ -75521,24 +75868,32 @@
       "killed": {
         "low": 45000,
         "high": 60000,
-        "note": "About 45,000 in a 2019 review of the research [s3]. The city of Bamberg’s guide gives 50,000 to 60,000 [s5]."
+        "note": "Low: about 45,000 (Brian Levack, 2016). High: about 60,000 (Survey of Scottish Witchcraft, University of Edinburgh)."
       },
-      "affected": null,
-      "notes": "Every total is an estimate, because many court files are lost. A claim of nine million is far outside what historians accept [s3]."
+      "affected": {
+        "low": 90000,
+        "high": null,
+        "note": "About 90,000 people prosecuted (Levack)."
+      },
+      "notes": "Every total is an estimate, because many court files are lost. A claim of nine million is far outside what historians accept."
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Most of the killing took place between the 1400s and the 1700s [s3]. In Bamberg and Würzburg, towns ruled by Catholic prince-bishops, 900 to 1,200 people were executed, most of them around 1626 to 1630 [s2]. Torture was a lawful way of finding the truth, and a trial there could end only in acquittal or death [s2]. In Scotland at least 3,837 people were accused, and the most common torture was keeping them awake [s1]. In 1782 the Swiss state of Glarus beheaded a servant, Anna Göldi, after a child fell ill [s6].",
-      "who_was_affected": "About three in four of the accused were women [s3]. In Scotland the share was 84 percent [s1]. Children were among the dead in the region of Würzburg and Bamberg [s2]. Eight mayors were executed in Bamberg [s5].",
-      "what_the_records_show": "In Scotland sentences are known for only 305 of the accused, and 205 of those were to be executed. Researchers who studied every known Scottish case found no evidence of an organized witch cult [s1]. In Bamberg one prisoner, Johannes Junius, wrote to his daughter that he had confessed to things he had never done [s7].",
+      "what_happened": "Courts tried people for witchcraft from roughly 1450 to 1750, and the number of trials rose sharply in the late 1500s and early 1600s [s9]. About half of all prosecutions took place in the German lands of the Holy Roman Empire [s9]. In Bamberg and Würzburg, towns ruled by Catholic prince-bishops, 900 to 1,200 people were executed, most of them around 1626 to 1630 [s2]. Torture was a lawful way of finding the truth, and a trial there could end only in acquittal or death [s2]. In Scotland at least 3,837 people were accused, and the most common torture was keeping them awake [s1]. In 1782 the Swiss state of Glarus beheaded a servant, Anna Göldi, after a child fell ill [s6]. Brian Levack estimates at least 10,000 trials in Switzerland, about 10,000 in Spain and Italy and no more than 5,000 in the British Isles [s9]. He estimates no more than 3,000 each in France and in Poland, and about 3,000 in the Nordic countries [s9].",
+      "who_was_affected": "Most of the accused were women [s9]. In Scotland the share was 84 percent [s1]. Children were among the dead in the region of Würzburg and Bamberg [s2]. Eight mayors were executed in Bamberg [s5].",
+      "what_the_records_show": "Levack estimates about 90,000 prosecutions and about 45,000 executions across Europe [s9]. The Edinburgh researchers write that most scholars agree on about 60,000 executions [s1]. Both reject the old claim of nine million [s1] [s9]. In Scotland sentences are known for only 305 of the accused, and 205 of those were to be executed [s1]. Researchers who studied every known Scottish case found no evidence of an organized witch cult [s1]. In Bamberg one prisoner, Johannes Junius, wrote to his daughter that he had confessed to things he had never done [s7].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many people were killed?",
           "positions": [
             {
-              "view": "About 45,000, in a review of the research.",
-              "source_id": "s3"
+              "view": "About 45,000, in Brian Levack’s estimate; he reports other scholars’ figures from 30,000 to 52,738.",
+              "source_id": "s9"
+            },
+            {
+              "view": "About 60,000, which the Edinburgh researchers call the figure most scholars agree on.",
+              "source_id": "s1"
             },
             {
               "view": "50,000 to 60,000, in the city of Bamberg’s guide.",
@@ -75550,7 +75905,7 @@
     },
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened in Europe, almost all of it before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
     "timeline": [
       {
@@ -75592,12 +75947,12 @@
       {
         "id": "s1",
         "tier": 2,
-        "title": "Introduction to Scottish witchcraft",
+        "title": "Introduction to Scottish witchcraft (questions and answers)",
         "publisher": "Survey of Scottish Witchcraft, University of Edinburgh",
-        "url": "https://witches.hca.ed.ac.uk/about/",
+        "url": "https://witches.hca.ed.ac.uk/faq/",
         "archived_url": "",
-        "checked": "2026-12-26",
-        "link_status": "opened and read; claims checked 2026-12-26"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -75606,8 +75961,8 @@
         "publisher": "Historisches Lexikon Bayerns",
         "url": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN%3APersecution_of_witches",
         "archived_url": "",
-        "checked": "2026-12-26",
-        "link_status": "opened and read; claims checked 2026-12-26"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -75617,7 +75972,7 @@
         "url": "https://publications.essex.ac.uk/esj/article/id/12/",
         "archived_url": "",
         "checked": "2026-12-26",
-        "link_status": "opened and read; claims checked 2026-12-26"
+        "link_status": "opened and read 2026-12-26; Tier 3, nothing is cited to it 2026-12-27"
       },
       {
         "id": "s4",
@@ -75668,13 +76023,19 @@
         "archived_url": "",
         "checked": "2026-12-26",
         "link_status": "opened and read; claims checked 2026-12-26"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "The Witch-Hunt in Early Modern Europe, fourth edition, Brian P. Levack (2016)",
+        "publisher": "Routledge",
+        "url": "https://doi.org/10.4324/9781315685526",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction, in the publisher’s online copy, read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Covers Bamberg, Würzburg, Scotland and Glarus in detail. France, Denmark, Norway, Hungary, Poland and others are still to be added.",
-      "The marker stands at Bamberg only to represent the whole."
-    ],
-    "additions": []
+    "review_notes": []
   },
   {
     "status": "review",
