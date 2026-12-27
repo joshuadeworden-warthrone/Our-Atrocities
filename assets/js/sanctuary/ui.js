@@ -220,7 +220,7 @@ let opening, gone; function openRoom() {
   })();
 }
 function fail() { room?.stop(); room = null; stage.classList.remove('is-live'); root.dataset.sanctuary = 'flat'; if (!inside) return; trouble = 'The 3D room could not open on this device, so you are using the list instead. Everything on the altar still works.'; S.flat = true; store.pass('flat'); app.classList.add('is-flat'); draw(); }  // Only for this visit: next time the room is tried again
-function scenery(p) { const e = $('#s-still'); e.parentNode.querySelector('source')?.remove(); e.src = STILL(p); }  // The still picture behind the 3D room. The phone's own cut of the first place is only for the door.
+function scenery(p) { const e = $('#s-still'); if (p !== 'chamber') e.parentNode.querySelector('source')?.remove(); if (e.getAttribute('src') !== STILL(p)) e.src = STILL(p); }  // The still picture behind the 3D room. A phone has its own cut of the first place.
 async function go(p) {
   scenery(p); if (!room) return; stage.classList.add('is-changing');
   try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at && !hall.on() && room.at.name !== 'hall') { S.place = room.at.name; save(); draw(); } }
