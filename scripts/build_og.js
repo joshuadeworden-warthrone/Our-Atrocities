@@ -53,8 +53,9 @@ const server = http.createServer((req, res) => {
   const drawBelief = async () => {
     const page = await openPage(), belief = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'belief.json'), 'utf8')), ids = [...belief.profiles, ...belief.collections].map((p) => p.id).concat('those-who-said-no');
     for (const [url, name] of [['belief.html', 'belief'], ...ids.map((i) => [`belief/${i}.html`, 'belief-' + i])]) {
-      await page.goto(`http://localhost:${port}/${url}`);
-      await page.addStyleTag({ content: '.site-header,.main-row,.bp-caption,.bp-state,.bp-back{display:none!important}.now-page>.bp-hero,.now-page.bp-profile>header,.now-page.bp-gallery>header{min-height:630px!important}' });
+      const answer = await page.goto(`http://localhost:${port}/${url}`);
+      if (!answer.ok()) throw new Error(`${url} is not there yet. Run python3 scripts/build_pages.py first, or its preview would be blank.`);
+      await page.addStyleTag({ content: '.site-header,.main-row,.bp-bar,.bp-caption,.bp-state,.bp-back{display:none!important}.now-page>.bp-hero,.now-page.bp-profile>header,.now-page.bp-gallery>header{min-height:630px!important}' });
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 86 });
     }
