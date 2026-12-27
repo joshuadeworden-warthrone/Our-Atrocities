@@ -9,9 +9,9 @@ from build_now import ROOT, e_, es, read
 from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar"]
 
-ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen.
+ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen. pieces.js holds the later things and is fetched when an altar has one.
 
 CITE = r"\[(\d+)\]"
 PRACTICED = {t["id"] for t in read("sanctuary-practices.json")["traditions"]}
@@ -241,9 +241,16 @@ def holy_days(c, traditions, kinds):
     return "".join(out)
 
 def check(data):
-    kinds, ids = data["kinds"], {l["id"] for l in data["learn"]}
-    for key, (_, _, about) in data["things"].items():
+    kinds, ids = data["kinds"], {l["id"] for l in data["learn"]} | {f'sign:{x["id"]}' for x in read("sanctuary-divination.json")["systems"]}  # What is also a way of asking has its history there.
+    for key, (*words, about) in ((k, [v[0], v[1], v[3], v[4], v[2]]) for k, v in data["things"].items()):
         if about not in ids: raise SystemExit(f"sanctuary.json: {key} has no entry in learn")
+        if not all(words): raise SystemExit(f"sanctuary.json: {key} needs its name and a line on where it is known from, in English and Spanish")
+    shelved, every = [n for *_, names in data["shelves"] for n in names], [n for k in data["things"] for n in ([f"{k}:{x}" for x in data["which"][k]] if k in data["which"] else [k])]
+    if sorted(shelved) != sorted(every): raise SystemExit(f"sanctuary.json: every thing stands on one shelf of the catalogue: {sorted(set(shelved) ^ set(every))}")
+    types = set(re.findall(r"(\w+): \{ r: ", (ROOT / "assets/js/sanctuary/state.js").read_text(encoding="utf-8")))
+    if types != set(data["things"]): raise SystemExit(f"sanctuary.json and TYPES in state.js have different things: {sorted(types ^ set(data['things']))}")
+    for n in every:
+        if not (ROOT / f"assets/sanctuary/things/{n.replace(':', '-')}.webp").exists(): raise SystemExit(f"assets/sanctuary/things/{n.replace(':', '-')}.webp is missing. Run node scripts/draw_sanctuary_things.mjs")
     for kind, all_of in data["which"].items():
         names = [name for name, _, _ in all_of.values()]
         if names != sorted(names, key=str.lower): raise SystemExit(f"sanctuary.json: which.{kind} must stay in alphabetical order, so that no tradition is put first")
@@ -320,11 +327,11 @@ def write(header, seo, version):
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
     three = "assets/vendor/three/"
     room = [three + "three.core.min.js", three + "three.module.min.js", *(f"assets/js/sanctuary/{s}.js{v}" for s in ROOM)]
-    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "shelves", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     # The import map has to come before anything that is loaded with it. The files that the page's own script names one after another are asked for at once.
-    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms"])])
+    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces"])])
     later = "".join(f"<li><h3>{es(a, b)}</h3><p data-tx>{e_(c)}</p></li>" for a, b, c in data["later"])
     moving = f'<section class="s-moving"><p><b>{es(f"This site is moving to {e_(site['moving_to'])}.", f"Este sitio se muda a {site['moving_to']}.")}</b> {es("If you wrote or arranged anything in the Sanctuary, enter it, open your journal, choose Copies, and save a copy as a file. You can open that file at the new address. A browser does not take saved things along by itself.", "Si has escrito o dispuesto algo en el Santuario, entra, abre tu diario, elige Copias y guarda una copia en un archivo. Podrás abrir ese archivo en la nueva dirección. Un navegador no se lleva por sí solo lo guardado.")}</p></section>' if site.get("moving_to") else ""
     body = f"""{header}

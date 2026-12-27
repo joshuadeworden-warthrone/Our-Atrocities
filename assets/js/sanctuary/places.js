@@ -28,6 +28,8 @@ export function chip(geo, by, scale) {  // Uneven, weathered surface
 }
 export function altarBlock(g, m, per, top = m) {
   add(g, block(2.06, .1, .94, per, .016), top, 0, TOP - .05, 0); add(g, block(1.78, .66, .72, per), m, 0, TOP - .43, -.02); add(g, block(2.0, .16, .9, per, .018), m, 0, .08, 0);
+  // Cut stone is finished with mouldings: two rounded steps under the top, and one above the foot, each catching its own line of light and shadow.
+  add(g, block(1.96, .045, .86, per, .02), m, 0, TOP - .122, -.01); add(g, block(1.87, .04, .79, per, .018), m, 0, TOP - .164, -.015); add(g, block(1.9, .05, .82, per, .022), m, 0, .185, -.01);
 }
 export const sky = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, c: { value: new T.Color(glow) }, m: { value: at.clone().normalize() } },
   vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
