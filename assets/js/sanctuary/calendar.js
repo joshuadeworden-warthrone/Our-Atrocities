@@ -3,7 +3,7 @@
 import { reminder, EVERY, MOST_REMINDERS } from './state.js';
 import { angle, next, season, moon } from './moon.js';
 import { dayOf } from './flame.js';
-import { t, lang } from './words.js';
+import { t, lang, EN } from './words.js';
 
 const FIRST = 2000, LAST = 2050, two = n => String(n).padStart(2, '0'), key = d => [d.getFullYear(), two(d.getMonth() + 1), two(d.getDate())].join('-'), at = k => new Date(k + 'T12:00');
 const PHASE = [[0, 'New moon'], [90, 'First quarter'], [180, 'Full moon'], [270, 'Last quarter']], SEASON = [['March equinox', 'Day and night are about equally long everywhere. Spring begins in the northern half of the world and autumn in the southern.'], ['June solstice', 'The longest day in the northern half of the world and the shortest in the southern.'], ['September equinox', 'Day and night are about equally long everywhere. Autumn begins in the northern half of the world and spring in the southern.'], ['December solstice', 'The shortest day in the northern half of the world and the longest in the southern.']];
@@ -74,8 +74,8 @@ export function calendar(ui) {
     const write = btn(t('Write about this day'), () => ui.write({ when: e.day, title: e.name }), { class: 's-link' }), x = e.x;
     if (e.kind === 'page') return [btn(t('Open the page'), () => e.p.open(), { class: 's-link' })];
     if (e.kind === 'mine') return [e.r.text && el('p', { class: 's-prose s-pre' }, e.r.text), el('p', { class: 's-hint' }, t(OFTEN[e.r.every])), el('div', { class: 's-row' }, btn(t('Edit'), () => edit(e.r), { class: 's-link' }), btn(t('Delete'), () => { const l = S().reminders, i = l.indexOf(e.r); if (i < 0) return; l.splice(i, 1); open = null; save(); draw(); toast(t('Reminder deleted'), () => { S().reminders.splice(i, 0, e.r); save(); draw(); }); }, { class: 's-link' }), write)];
-    if (e.kind === 'memory') return [el('p', { class: 's-prose' }, x.text), el('div', { class: 's-row' }, x.event && el('a', { class: 's-link', href: `events/${x.event}.html`, target: '_blank' }, t('The full record, with every source')), el('a', { class: 's-link', href: x.source[2], target: '_blank', rel: 'noopener' }, `${t('Source')}: ${x.source[1]}`), write)];
-    return [(x?.text || e.text) && el('p', { class: 's-prose' }, x ? cite(x.text) : e.text), x?.eve && el('p', { class: 's-hint' }, `${t('It begins at sunset the evening before')}, ${date(key(new Date(+at(e.day) - 864e5)), { weekday: 'long', month: 'long', day: 'numeric' })}.`), el('div', { class: 's-row' }, D && btn(t('How the date is found, and sources'), () => found(e), { class: 's-link' }), write)];
+    if (e.kind === 'memory') return [el('p', { class: 's-prose', lang: EN() }, x.text), el('div', { class: 's-row' }, x.event && el('a', { class: 's-link', href: `events/${x.event}.html`, target: '_blank' }, t('The full record, with every source')), el('a', { class: 's-link', href: x.source[2], target: '_blank', rel: 'noopener' }, `${t('Source')}: ${x.source[1]}`), write)];
+    return [(x?.text || e.text) && el('p', { class: 's-prose', lang: x ? EN() : null }, x ? cite(x.text) : e.text), x?.eve && el('p', { class: 's-hint' }, `${t('It begins at sunset the evening before')}, ${date(key(new Date(+at(e.day) - 864e5)), { weekday: 'long', month: 'long', day: 'numeric' })}.`), el('div', { class: 's-row' }, D && btn(t('How the date is found, and sources'), () => found(e), { class: 's-link' }), write)];
   }
   function list(all) {
     const mine = day ? all.filter(e => e.day === day) : all, id = e => e.day + e.id;
@@ -109,7 +109,7 @@ export function calendar(ui) {
       return [back(), head(t('Choose what to show')), el('section', {}, el('h4', { class: 's-kind' }, t('The sky')), tick('moon', t('The moon')), tick('seasons', t('Solstices and equinoxes'))),
         D ? el('section', {}, el('h4', { class: 's-kind' }, t('Traditions')), some.map(x => tick(x.id, nameOf(x))), btn(t(full ? 'Show none of them' : 'Show all of them'), () => { const h = S().calendar.hide.filter(x => !ids.includes(x)); S().calendar.hide = full ? [...h, ...ids] : h; save(); draw(); }, { class: 's-link' })) : el('p', { class: 's-hint' }, t(failed ? 'The holy days did not load. The moon and your own days still work.' : 'Fetching the holy days')),
         el('section', {}, el('h4', { class: 's-kind' }, t('Other days')), tick('remember', t('Days of remembrance'), t('For people harmed in the events on this site')), tick('pages', t('Pages in your journal'))),
-        none.length > 0 && el('section', {}, el('h3', {}, t('Traditions without dates here')), none.map(x => [el('h4', { class: 's-kind' }, nameOf(x)), el('p', { class: 's-hint' }, D.faiths[x.id].none)])),
+        none.length > 0 && el('section', {}, el('h3', {}, t('Traditions without dates here')), none.map(x => [el('h4', { class: 's-kind' }, nameOf(x)), el('p', { class: 's-hint', lang: EN() }, D.faiths[x.id].none)])),
         el('p', { class: 's-hint' }, t('What you choose is kept in this browser. We do not see it. Every tradition here keeps more days than we list.'))];
     },
     remind: () => { if (!form) { view = 'month'; return VIEW.month(); } const F = form, set = k => e => { F[k] = e.target.value; };

@@ -11,6 +11,8 @@ from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
 SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "research", "practice", "art", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
 
+ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen.
+
 CITE = r"\[(\d+)\]"
 PRACTICED = {t["id"] for t in read("sanctuary-practices.json")["traditions"]}
 
@@ -266,9 +268,13 @@ def write(header, seo, version):
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
+    three = "assets/vendor/three/"
+    room = [three + "three.core.min.js", three + "three.module.min.js", *(f"assets/js/sanctuary/{s}.js{v}" for s in ROOM)]
+    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
+    # The import map has to come before anything that is loaded with it. The files that the page's own script names one after another are asked for at once.
+    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms"])])
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
     moving = f'<section class="s-moving"><p><b>This site is moving to {e_(site["moving_to"])}.</b> If you wrote or arranged anything in the Sanctuary, enter it, open your journal, choose Copies, and save a copy as a file. You can open that file at the new address. A browser does not take saved things along by itself.</p></section>' if site.get("moving_to") else ""
     body = f"""{header}
@@ -289,8 +295,8 @@ def write(header, seo, version):
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
 <div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog><dialog id="s-research" aria-labelledby="s-research-h"></dialog>
-<script type="application/json" id="s-data">{app}</script><script type="importmap">{maps}</script>"""
+<script type="application/json" id="s-data">{app}</script>"""
     page = shell(TITLE, DESC, header, seo(TITLE, DESC, "sanctuary.html"), version, body, ["research-tools", "shared-navigation"])
-    page = page.replace(f'<link rel="stylesheet" href="assets/css/belief.css?v={version}">', f'<link rel="stylesheet" href="assets/css/sanctuary.css{v}">').replace("scripts/build_belief.py from data/belief.json", "scripts/build_sanctuary.py from data/sanctuary.json").replace("</body>", f'<script type="module" src="assets/js/sanctuary/ui.js{v}"></script></body>').replace('<footer class="footer">', '<footer class="footer" data-out>')
+    page = page.replace(f'<link rel="stylesheet" href="assets/css/belief.css?v={version}">', f'<link rel="stylesheet" href="assets/css/sanctuary.css{v}">').replace("</head>", f'<script type="importmap">{maps}</script>{early}</head>', 1).replace("scripts/build_belief.py from data/belief.json", "scripts/build_sanctuary.py from data/sanctuary.json").replace("</body>", f'<script type="module" src="assets/js/sanctuary/ui.js{v}"></script></body>').replace('<footer class="footer">', '<footer class="footer" data-out>')
     (ROOT / "sanctuary.html").write_text(page, encoding="utf-8")
     return len(data["learn"]), len(practices["rituals"])

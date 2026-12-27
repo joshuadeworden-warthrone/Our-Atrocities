@@ -1,5 +1,5 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors devices layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -379,6 +379,37 @@ const PARTS={
    await page.goto(base.replace('sanctuary.html','index.html?q='+word));await page.waitForFunction(()=>/\d+ records?/.test(document.querySelector('#library-count').textContent));assert.equal(await page.locator('#library-sanctuary li').count(),0);assert.deepEqual(await page.evaluate(q=>Promise.all([Theia.sanctuary(q),Theia.search(q),Theia.profiles(q)]).then(l=>l.flat()),word),[]);
    for(const f of ['theia','research-ui','research-tools'])assert(!/oa-sanctuary/.test(readFileSync(new URL(`../assets/js/${f}.js`,import.meta.url),'utf8')),f+' never opens what a visitor saved');await context.close();
   }].map(f=>f()));
+ },
+ // What differs between devices: a phone that takes the graphics card away, a slow one, a fast screen, a small one, a screen at 400%, and a screen reader in Spanish.
+ async devices(){
+  const live='#s-stage.is-live:not(.is-changing)',jobs=[],drawn=p=>p.evaluate(()=>{const R=Sanctuary.room,gl=R.gl.getContext();R.frame(.02);const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(4*w*h);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);let s=0;for(let i=0;i<a.length;i+=4)s+=a[i]+a[i+1]+a[i+2];return s/(w*h);});
+  jobs.push((async()=>{ // The card is taken away and given back: the same picture returns. Gone for good: the list takes over for this visit, and the choice of 3D is kept.
+   const {page,errors,saved,enter,context}=await visit({size:[700,460]});await enter();const before=await drawn(page);assert(before>3,'there is a picture');
+   await page.evaluate(()=>{const x=Sanctuary.room.gl.getContext().getExtension('WEBGL_lose_context');globalThis.back=()=>x.restoreContext();x.loseContext();});await page.waitForFunction(()=>Sanctuary.room.gone);await page.waitForTimeout(300);await page.evaluate(()=>back());await page.waitForFunction(()=>!Sanctuary.room.gone);await page.waitForSelector(live);
+   await page.waitForTimeout(600);const after=await drawn(page);assert(Math.abs(after-before)<before*.1,`the picture comes back as it was: ${before}, ${after}`);assert.equal(await page.locator('#s-app.is-flat').count(),0);assert.equal(await page.getAttribute('#s-canvas','aria-hidden'),null);
+   await page.evaluate(()=>Sanctuary.room.gl.getContext().getExtension('WEBGL_lose_context').loseContext());await page.waitForSelector('#s-app.is-flat');await page.click('[data-panel=light]');await page.check('[name=sound][value=wind]',{force:true});
+   const s=await saved();assert.equal(s.sound,'wind');assert(!s.flat,'one bad moment does not turn 3D off for good');assert.deepEqual(await page.evaluate(()=>{const c=document.querySelector('#s-canvas');return [c.tabIndex,c.getAttribute('aria-hidden')];}),[-1,'true'],'a picture that is not there cannot be reached');
+   assert.deepEqual(errors.filter(e=>!/context lost/i.test(e)),[]);await context.close();})());
+  jobs.push((async()=>{ // A small screen fetches the small pictures, a large one the large. Low quality is small everywhere.
+   for(const [size,quality,half] of [[[390,844],'auto',true],[[1280,760],'auto',false],[[1280,760],'low',true]]){const {page,enter,context}=await visit({size,state:{quality}}),got=[];page.on('request',r=>/sanctuary\/(stone|floor|plaster|wood)(-n)?(-half)?\.webp/.test(r.url())&&got.push(r.url()));await enter();
+    assert(got.length>=2);assert.deepEqual(got.filter(u=>u.includes('-half')!==half),[],`${size} ${quality}`);await context.close();}})());
+  jobs.push((async()=>{ // Three pictures a second: the picture gets simpler by itself, and the fire keeps real time. The clock is stepped by hand, so that a busy test machine changes nothing.
+   const {page,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'}});await enter();const r=await page.evaluate(()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;};R.stop();R.still=false;let fire=0,cb;const was=grass();R.frame=dt=>{fire+=dt;};
+    window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();let t=performance.now();for(let i=0;i<60;i++){t+=330;cb(t);}return {fire,ratio:R.ratio,shadow:R.lamps[0].castShadow,less:grass()<was};});
+   assert(Math.abs(r.fire-60*.33)<.5,`real time: ${r.fire}`);assert.deepEqual([r.ratio,r.shadow,r.less],[.75,false,true]);await context.close();})());
+  jobs.push((async()=>{ // A fast screen does not make a phone work twice as hard, and a picture nobody touches slows down.
+   const {page,enter,context}=await visit({size:[500,400],state:{motion:'moving'}});await enter();const n=await page.evaluate(()=>{const R=Sanctuary.room;R.stop();let n=0,cb,t=performance.now();R.frame=()=>{n++;};window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();
+    const run=hz=>{n=0;for(let i=0;i<hz;i++){t+=1000/hz;cb(t);}return n;},out=[run(60),run(90),run(120)];R.touched=t-60000;return [...out,run(60)];});
+   for(const [i,want] of [60,90,60,30].entries())assert(Math.abs(n[i]-want)<=2,`pictures a second: ${n}`);await context.close();})());
+  jobs.push((async()=>{ // 1280 by 1024 at 400%: every panel can still be read and used.
+   const {page,panel,context}=await visit({size:[320,256],state:{flat:true}});await page.click('#s-enter-flat');for(const n of ['altar','place','light','practice','calendar']){await panel(n);
+    const p=await page.evaluate(()=>{const p=document.querySelector('.s-panel'),b=p.getBoundingClientRect();return [b.width,b.height,b.left,b.right,p.scrollWidth-p.clientWidth];});assert(p[0]>280&&p[1]>110&&p[2]>=0&&p[3]<=320&&p[4]<=1,`${n}: ${p}`);}await context.close();})());
+  jobs.push((async()=>{ // In Spanish, texts that exist only in English say so, so that a screen reader reads them in English.
+   const {page,panel,context}=await visit({state:{flat:true},init:()=>localStorage.setItem('oa-research-language','"es"')});await page.click('#s-enter-flat');assert.equal(await page.getAttribute('#s-app','lang'),'es');await panel('practice');await page.click('.s-panel .s-things button >> nth=0');
+   assert(await page.locator('.s-panel [lang=en]').count()>0);assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.s-panel h2,.s-panel button')].filter(e=>/^(Práctica|Volver|Empezar|Comenzar)/.test(e.textContent)&&e.closest('[lang]').lang!=='es').length),0,'Spanish words stay Spanish');await context.close();})());
+  jobs.push((async()=>{ // A phone on its side with a panel open: the buttons at the top do not touch.
+   const {page,enter,panel,context}=await visit({size:[844,390]});await enter();await panel('practice');assert.deepEqual(await page.evaluate(()=>{const b=[...document.querySelectorAll('.s-top button')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);return b.slice(1).filter((x,i)=>x.left-b[i].right<6).length;}),0);await context.close();})());
+  await Promise.all(jobs);
  },
  async layout(){
   await Promise.all([[1440,900],[1024,768],[820,1180],[390,844],[320,600],[844,390]].map(async size=>{
