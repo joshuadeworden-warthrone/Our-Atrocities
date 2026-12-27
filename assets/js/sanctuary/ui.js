@@ -10,6 +10,7 @@ import { journal } from './journal.js';
 import { calendar } from './calendar.js';
 import { altar } from './altar.js';
 import { almanac } from './almanac.js';
+import { library } from './library.js';
 import { SIGN, INNER, RING } from './symbols.js';
 
 const $ = (s, r = document) => r.querySelector(s), PAGE = JSON.parse($('#s-data').textContent), stage = $('#s-stage'), app = $('#s-app'), root = document.documentElement;
@@ -298,11 +299,12 @@ for (const id of ['#s-enter', '#s-enter-flame']) for (const what of ['pointerdow
 const pick = $('#now-language'); pick.value = lang; pick.addEventListener('change', () => { if (window.OAResearch.write(window.OAResearch.keys.lang, pick.value)) location.reload(); });
 if (lang === 'es') { document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; e.lang = 'es'; }); for (const e of [app, canvas, $('#s-learn'), $('#s-research')]) e.lang = 'es';
   for (const e of document.querySelectorAll('[data-tx]')) {  // The same long texts, as they stand in the page. The numbers of the sources are links, and they move along.
-    const notes = [...e.querySelectorAll('sup')], text = [...e.childNodes].map(n => n.nodeName === 'SUP' ? `[${n.textContent}]` : n.textContent).join(''), es = local(text); if (EN(es)) continue;
+    const notes = [...e.querySelectorAll('sup')], text = [...e.childNodes].map(n => n.nodeName === 'SUP' ? `[${n.textContent}]` : n.textContent).join(''), es = local(text); if (EN(es)) { if (text.trim()) e.classList.add('s-en'); continue; }
     e.replaceChildren(...es.split(/\[(\d+)\]/).map((x, i) => i % 2 ? notes.splice(notes.findIndex(n => n.textContent === x), 1)[0] ?? `[${x}]` : x)); e.lang = 'es';
     e.querySelectorAll('sup a').forEach(a => a.setAttribute('aria-label', `${t('Source')} ${a.textContent}`));
   }
 }  // What has no Spanish stays English, and so does the page
+library();  // the tabs of the library below the door, once its texts are in the visitor's language
 canvas.setAttribute('aria-label', t(ALTAR)); quiet(false); root.classList.toggle('s-still', still()); slowMotion.addEventListener('change', () => { root.classList.toggle('s-still', still()); room?.setStill(still()); });
 $('#s-enter').addEventListener('click', () => enter(false)); $('#s-enter-flat').addEventListener('click', () => enter(true)); $('#s-enter-flame').addEventListener('click', () => enter(undefined, '')); $('#s-enter').disabled = $('#s-enter-flat').disabled = $('#s-enter-flame').disabled = false;
 // #flame opens the hall, and #flame=person:anne-frank opens it at one person, so other pages can link there.

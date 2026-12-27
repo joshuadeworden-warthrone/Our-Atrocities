@@ -1,0 +1,228 @@
+"""Write the Virtual Museum: museum.html (what is open) and museum/<id>.html for each exhibition in data/museum/<id>.json.
+
+An exhibition is one data file: chapters, scenes, shots, claims, objects, sources and a study guide, in English and Spanish. The page this writes holds all of its
+words, claims, sources and picture credits as plain HTML, so it can be read without the film, without JavaScript and by a screen reader.
+assets/js/museum/player.js then plays the same data as a film. docs/museum.md explains the parts and how to add an exhibition.
+
+The build stops when something an exhibition promises is not there: a source, a picture, a translation, a voice that matches the words.
+scripts/build_pages.py runs this.
+"""
+import hashlib, json, re
+from html import escape
+from pathlib import Path
+from build_museum_audio import fingerprint
+
+ROOT = Path(__file__).resolve().parents[1]
+KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university or heritage body": "Museo, universidad u organismo de patrimonio", "Press report": "Noticia de prensa"}
+STRENGTH = {"strong": ("Strong evidence", "Pruebas sólidas"), "moderate": ("Good evidence, some doubt", "Buenas pruebas, alguna duda"), "contested": ("Contested", "En disputa"), "unknown": ("Unknown", "Se desconoce")}
+PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Our reconstruction", "Nuestra reconstrucción")}
+SCRIPTS = ["timeline", "clock", "stage", "photo", "map", "diagrams", "newgrange", "store", "viewer", "player"]
+e_ = lambda s: escape(str(s), quote=True)
+es = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
+two = lambda t: es(t["en"], t["es"])
+minutes = lambda s: max(1, round(s / 60))
+stamp = lambda *paths: hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
+
+def state(f):
+    """Whether the exhibition has been checked by someone besides us, in the words the Belief & Power pages use."""
+    y, m, d = map(int, f["checked"].split("-")); en = "January February March April May June July August September October November December".split()[m - 1]; sp = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()[m - 1]
+    under = "" if f["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '
+    return under + es(f"Sources opened {en} {d}, {y}.", f"Fuentes abiertas el {d} de {sp} de {y}.")
+
+def films():
+    found = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/museum").glob("*.json"))]
+    return [f | {"timing": json.loads((ROOT / "assets/museum" / f["id"] / "timing.json").read_text(encoding="utf-8"))} for f in found]
+
+def check(f):
+    who = f"data/museum/{f['id']}.json"
+    def stop(why): raise SystemExit(f"{who}: {why}")
+    def words(x, path):  # every text in both languages, and none empty
+        if isinstance(x, dict):
+            if "en" in x or "es" in x:
+                if path[-1:] != ["voice"] and not (str(x.get("en", "")).strip() and str(x.get("es", "")).strip()): stop(f"a text is missing in one language at {'/'.join(map(str, path))}")
+            for k, v in x.items(): words(v, path + [k])
+        elif isinstance(x, list):
+            for i, v in enumerate(x): words(v, path + [i])
+    words({k: v for k, v in f.items() if k != "timing"}, [])
+    chapters, scenes, cited = {c["id"] for c in f["chapters"]}, {s["id"] for s in f["scenes"]}, set()
+    def cite(ids, where):
+        for i in ids:
+            if i not in f["sources"]: stop(f"{where} names the source {i}, which is not in the list")
+            cited.add(i)
+    for k, p in f["pictures"].items():
+        if p["kind"] not in PICTURE or not (p.get("credit") and p.get("license") and p.get("link")): stop(f"the picture {k} needs a kind, a credit, a license and a link")
+        for file, _, _ in p["files"]:
+            if not (ROOT / file).exists(): stop(f"{file} is missing")
+    for s in f["scenes"]:
+        n = len(s["lines"])
+        if s["chapter"] not in chapters: stop(f"the scene {s['id']} is in no chapter")
+        for l in s["lines"]:
+            if not l["src"] and not l.get("own"): stop(f"a line in {s['id']} has no source and is not marked as our own words: {l['en'][:60]}")
+            cite(l["src"], s["id"])
+        cite(s["deeperSrc"], s["id"])
+        ats = [x["at"] for x in s["shots"]]
+        if ats[:1] != [0] or ats != sorted(ats) or ats[-1] >= n: stop(f"the shots of {s['id']} must start at 0, stay in order and end within its lines")
+        for x in s["shots"]:
+            if x["type"] == "photo" and x["img"] not in f["pictures"]: stop(f"{s['id']} shows {x['img']}, which is not in pictures")
+            if x["type"] in ("diagram", "model") and (x["name"] not in f["drawings"] or x["type"] == "model" and x["alt"] not in f["drawings"]): stop(f"{s['id']} shows a drawing without a description")
+        for c in s["claims"]:
+            if c["line"] >= n or c["strength"] not in STRENGTH or not c["src"]: stop(f"a claim in {s['id']} needs a line, a strength and a source")
+            cite(c["src"], s["id"])
+        for href, *_ in s["related"]:
+            if not (ROOT / href.split("#")[0]).exists(): stop(f"{s['id']} links to {href}, which does not exist")
+        for lang in ("en", "es"):
+            t = f["timing"].get(lang, {}).get(s["id"])
+            if not t or t["words"] != fingerprint(s, lang) or not (ROOT / "assets/museum" / f["id"] / lang / f"{s['id']}.mp3").exists():
+                stop(f"the {lang} voice of {s['id']} does not match its words. Run scripts/build_museum_audio.py {f['id']}")
+    for o in f["objects"]:
+        if o["scene"] not in scenes or o["img"] not in f["pictures"]: stop(f"the object {o['id']} needs a scene and a picture")
+        cite(o["src"], o["id"])
+    for j in f["journeys"]:
+        if set(j.get("scenes", [])) - scenes: stop(f"the journey {j['id']} names an unknown scene")
+    if set(f["sources"]) - cited: stop(f"these sources are cited nowhere: {', '.join(sorted(set(f['sources']) - cited))}")
+    standards = json.loads((ROOT / "data/classroom.json").read_text(encoding="utf-8"))["standards"]
+    if set(f["guide"]["standards"]) - set(standards): stop("the study guide names a standard that data/classroom.json does not have")
+    return standards
+
+def head(title, desc, seo, version, root, css, extra=""):
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
+{seo}
+<link rel="icon" href="{root}assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{root}assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{root}assets/css/research.css?v={version}"><link rel="stylesheet" href="{root}assets/css/museum.css?v={css}">{extra}</head>"""
+
+def foot(root, footer): return re.sub(r'href="(?!https?:)', f'href="{root}', footer)
+
+def seconds(f, journey, lang="en"): return sum(f["timing"][lang][s["id"]]["seconds"] for s in f["scenes"] if not journey.get("scenes") or s["id"] in journey["scenes"])
+
+def small(p, width=960): return next((x for x in p["files"] if x[1] <= width), p["files"][-1])
+
+def exhibition(f, header, seo, version, footer, standards):
+    root, S, numbers = "../", f["sources"], {k: i for i, k in enumerate(f["sources"], 1)}
+    ref = lambda ids: "".join(f' <sup><a href="#source-{i}" aria-label="Source {numbers[i]}">{numbers[i]}</a></sup>' for i in ids)
+    pic = lambda p, cls="": f'<img src="{root}{small(p, 480)[0]}" alt="{e_(p["alt"]["en"])}" loading="lazy"{cls}>'
+    # A scene's thumbnail is its first photograph; a scene made only of maps and drawings has a small sign instead
+    def thumb(s):
+        shot = next((x for x in s["shots"] if x["type"] == "photo" and not x.get("sensitive")), None)
+        return f'<img src="{root}{small(f["pictures"][shot["img"]], 480)[0]}" alt="" loading="lazy">' if shot else '<span class="mu-nopic" aria-hidden="true"></span>'
+    j = "".join(f'<button type="button" data-journey="{x["id"]}" aria-pressed="false"><b>{two(x["title"])}</b><span>{two(x["about"])}</span><i>{minutes(seconds(f, x))} min</i></button>' for x in f["journeys"])
+    scenes, claims, script = [], [], []
+    for c in f["chapters"]:
+        own = [s for s in f["scenes"] if s["chapter"] == c["id"]]
+        scenes.append(f'<li><h3>{two(c["title"])}</h3><ol>' + "".join(f'<li><button type="button" data-go="{s["id"]}.0">{thumb(s)}<b>{two(s["title"])}</b></button></li>' for s in own) + "</ol></li>")
+    for s in f["scenes"]:
+        for n, c in enumerate(s["claims"]):
+            claims.append(f'<article id="claim-{s["id"]}-{n}" data-scene="{s["id"]}" data-n="{n}" tabindex="-1"><p class="mu-strength is-{c["strength"]}">{es(*STRENGTH[c["strength"]])}</p><h3>{two(c["text"])}</h3><p class="mu-from"><button type="button" class="mu-link" data-go="{s["id"]}.{c["line"]}">{two(s["title"])}</button></p>'
+                          f'<dl><dt>{es("What supports it", "Qué la respalda")}</dt><dd>{two(c["evidence"])}</dd><dt>{es("What limits it, or speaks against it", "Qué la limita o la contradice")}</dt><dd>{two(c["other"])}</dd></dl><ul class="mu-src">' + "".join(f'<li><a href="{e_(S[i]["url"])}" target="_blank" rel="noopener">{e_(S[i]["title"])}</a> <span>{e_(S[i]["publisher"])}{", " + str(S[i]["year"]) if S[i].get("year") else ""}. {es(S[i]["kind"], KIND[S[i]["kind"]])}</span></li>' for i in c["src"]) + "</ul></article>")
+        shown = []
+        for x in s["shots"]:
+            d = f["pictures"][x["img"]] if x["type"] == "photo" else f["drawings"][x["name"]] if x["type"] in ("diagram", "model") else None
+            t = d["alt"] if d else {"en": "A map that shows " + ", ".join(m["text"]["en"] for m in x["marks"]) + ".", "es": "Un mapa que muestra " + ", ".join(m["text"]["es"] for m in x["marks"]) + "."}
+            if t not in shown: shown.append(t)
+        script.append(f'<section id="scene-{s["id"]}"><h3><button type="button" class="mu-link" data-go="{s["id"]}.0">{two(s["title"])}</button></h3>' + (f'<p class="mu-careful">{two(s["care"])}</p>' if s.get("care") else "")
+                      + "".join(f'<p class="mu-line" data-mark="{s["id"]}.{n}"><button type="button" class="mu-link" data-go="{s["id"]}.{n}" aria-label="Go to this line" data-es-label="Ir a esta línea">▸</button> {two(l)}{ref(l["src"])}</p>' for n, l in enumerate(s["lines"]))
+                      + f'<details><summary>{es("What the pictures show", "Qué muestran las imágenes")}</summary><ul>{"".join(f"<li>{two(t)}</li>" for t in shown)}</ul></details><p class="mu-line mu-deep"><b>{es("Go deeper:", "Para profundizar:")}</b> {two(s["deeper"])}{ref(s["deeperSrc"])}</p></section>')
+    objects = "".join(f'<li><button type="button" data-object="{o["id"]}"{" class=is-sensitive" if o.get("sensitive") else ""}>{pic(f["pictures"][o["img"]])}<b>{two(o["title"])}</b><span>{es(o["facts"][0]["v"]["en"], o["facts"][0]["v"]["es"])}</span><i>{es(*PICTURE[f["pictures"][o["img"]]["kind"]])}</i></button></li>' for o in f["objects"])
+    g = f["guide"]; items = lambda x: "<ul>" + "".join(f"<li>{two(t)}</li>" for t in x) + "</ul>"; name = {s["id"]: s for s in f["scenes"]}
+    guide = (f'<p>{two(g["time"])}</p><h3>{es("Students will", "El alumnado podrá")}</h3>{items(g["aims"])}<h3>{es("Before the film", "Antes de la película")}</h3>{items(g["before"])}<h3>{es("While watching", "Durante la película")}</h3><ul>'
+             + "".join(f'<li><button type="button" class="mu-link" data-go="{w["scene"]}.0">{two(name[w["scene"]]["title"])}</button>: {two(w["q"])}</li>' for w in g["watch"]) + f'</ul><h3>{es("Talk about it", "Para conversar")}</h3>{items(g["discuss"])}<h3>{es("Work with the evidence", "Trabajar con las pruebas")}</h3>'
+             + "".join(f'<h4>{two(t["title"])}</h4><p>{two(t["text"])}</p>' for t in g["tasks"]) + f'<h3>{es("Standards", "Estándares")}</h3><ul>' + "".join(f'<li><b>{e_(k)}</b> {e_(standards[k]["text"])}</li>' for k in g["standards"]) + f'</ul><p class="mu-row"><button type="button" class="btn primary" id="mu-class">{es("Show it to a class", "Mostrarla en clase")}</button> <button type="button" class="btn" onclick="print()">{es("Print this guide", "Imprimir esta guía")}</button> <a href="{root}teachers.html">{es("More lessons on Teach This History", "Más lecciones en Enseñar esta historia")}</a></p><p class="mu-small">{es("“Show it to a class” fills the screen and stops after every scene with a question.", "«Mostrarla en clase» llena la pantalla y se detiene tras cada escena con una pregunta.")}</p>')
+    sources = "".join(f'<li id="source-{k}">{e_(s["author"]) + ". " if s.get("author") else ""}<a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a>. {e_(s["publisher"])}{", " + str(s["year"]) if s.get("year") else ""}. <span class="mu-small">{es(s["kind"], KIND[s["kind"]])}</span></li>' for k, s in S.items())
+    credits = "".join(f'<li>{es(*PICTURE[p["kind"]])}. {two(p["alt"])} <a href="{e_(p["link"])}" target="_blank" rel="noopener">{e_(p["credit"])}</a>, {e_(p["license"])}.</li>' for p in f["pictures"].values())
+    poster, longest, best = f["pictures"][f["poster"]], minutes(seconds(f, f["journeys"][0])), minutes(seconds(f, f["journeys"][1]))
+    icon = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{d}</svg>'
+    button = lambda id_, en, sp, inner, more="": f'<button type="button" id="mu-{id_}" aria-label="{en}" data-es-label="{sp}" title="{en}"{more}>{inner}</button>'
+    v = "?v=" + stamp(*(ROOT / f"assets/js/museum/{s}.js" for s in SCRIPTS)); base = "./../assets/js/museum/"
+    maps = json.dumps({"imports": {f"{base}{s}.js": f"{base}{s}.js{v}" for s in SCRIPTS}})
+    option = lambda o: "".join(f'<option value="{k}">{t}</option>' for k, t in o)
+    tick = lambda id_, en, sp: f'<label class="mu-check"><input type="checkbox" id="set-{id_}"> {es(en, sp)}</label>'
+    data = [ROOT / "data/museum" / f"{f['id']}.json"]; t_ = ROOT / "assets/museum" / f["id"] / "timing.json"
+    return head(f["title"]["en"], f["summary"]["en"], seo, version, root, stamp(ROOT / "assets/css/museum.css"), f'<script type="importmap">{maps}</script><link rel="modulepreload" href="{root}assets/js/museum/player.js{v}">') + f"""
+<body class="museum-film" data-mode="watch"><!-- Written by scripts/build_museum.py from data/museum/{f["id"]}.json. Edit those files, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
+<main id="main" class="mu">
+<section class="mu-screen" id="mu-screen" aria-label="Film" data-es-label="Película" data-film="{f["id"]}" data-base="{root}" data-src="{root}data/museum/{f["id"]}.json?v={stamp(*data)}" data-timing="{root}assets/museum/{f["id"]}/timing.json?v={stamp(t_)}">
+<div class="mu-stage" id="mu-stage">
+<p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
+<p class="mu-hidden" id="mu-hidden" hidden></p>
+<p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button>
+<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}" fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
+<p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button></p></div></div>
+<div class="mu-ask" id="mu-ask" hidden></div>
+<div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{es("What was found. What people did. What they may have believed.", "Lo que se encontró. Lo que la gente hizo. Lo que quizá creía.")}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="{root}belief/origins.html">{es("Read Origins of Belief", "Leer Orígenes de la creencia")}</a></p></div></div>
+</div>
+<p class="mu-caption" id="mu-caption" aria-hidden="true"><span></span></p>
+<div class="mu-bar" role="group" aria-label="Film controls" data-es-label="Controles de la película">
+<div class="mu-line-of-time"><div class="mu-ticks" id="mu-ticks" aria-hidden="true"></div><input type="range" id="mu-time" min="0" max="1" step="0.1" value="0" aria-label="Place in the film" data-es-label="Lugar en la película"></div>
+{button("prev", "Previous scene", "Escena anterior", icon('<path d="M6 5h2v14H6zM19 5v14L9 12z"/>'))}{button("play", "Play", "Reproducir", icon('<path class="is-play" d="M7 4.5v15L20 12z"/><path class="is-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'))}{button("next", "Next scene", "Escena siguiente", icon('<path d="M16 5h2v14h-2zM5 5v14l10-7z"/>'))}
+<span class="mu-clock" id="mu-clock"></span><span class="mu-gap"></span>
+{button("bookmark", "Bookmark this moment", "Marcar este momento", icon('<path d="M6 3h12v18l-6-4.5L6 21zM8 5v12l4-3 4 3V5z"/>'))}{button("cc", "Subtitles", "Subtítulos", "<b>CC</b>", ' aria-pressed="true"')}{button("voice", "Voice", "Voz", icon('<path d="M4 9v6h4l5 4V5L8 9z"/><path class="is-wave" d="M15.5 8.5a5 5 0 0 1 0 7M17.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'), ' aria-pressed="true"')}
+<details class="mu-settings"><summary aria-label="Settings" data-es-label="Ajustes" title="Settings">{icon('<path d="M10 3h4l.6 2.6 1.7 1 2.6-.8 2 3.4-2 1.8v2l2 1.8-2 3.4-2.6-.8-1.7 1L14 21h-4l-.6-2.6-1.7-1-2.6.8-2-3.4 2-1.8v-2l-2-1.8 2-3.4 2.6.8 1.7-1zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>')}</summary><div>
+<label>{es("Journey", "Recorrido")}<select id="set-journey">{"".join(f'<option value="{x["id"]}" data-es="{e_(x["title"]["es"])}">{e_(x["title"]["en"])}</option>' for x in f["journeys"])}</select></label>
+<label>{es("Speed", "Velocidad")}<select id="set-rate">{option([("0.75", "0.75×"), ("1", "1×"), ("1.25", "1.25×"), ("1.5", "1.5×")])}</select></label><label>{es("Volume", "Volumen")}<input type="range" id="set-volume" min="0" max="1" step="0.05"></label>
+{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures in words", "Describir las imágenes con palabras")}{tick("each", "Stop after every scene", "Parar tras cada escena")}
+<label>Language / Idioma<select id="set-lang">{option([("en", "English"), ("es", "Español")])}</select></label><button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
+{button("full", "Full screen", "Pantalla completa", icon('<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>'))}
+</div>
+<p class="mu-tell" id="mu-tell" aria-live="polite" hidden></p>
+<div class="mu-care" id="mu-care" hidden><p></p><button type="button" class="mu-link" id="mu-hide">{es("Hide the picture", "Ocultar la imagen")}</button><button type="button" class="mu-link" id="mu-skip">{es("Skip this scene", "Saltar esta escena")}</button></div>
+</section>
+<p class="mu-under"><span id="mu-credit"></span><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
+<noscript><p class="mu-under">The film needs JavaScript. Everything it says is written below, with every source.</p></noscript>
+<div class="mu-modes" role="tablist" aria-label="Ways to look" data-es-label="Formas de mirar"><button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="true" data-mode="watch">{es("Watch", "Ver")}</button><button type="button" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" data-mode="explore">{es("Explore", "Explorar")}</button><button type="button" role="tab" id="tab-investigate" aria-controls="panel-investigate" aria-selected="false" data-mode="investigate">{es("Investigate", "Investigar")}</button></div>
+<button type="button" class="btn mu-return" id="mu-return" hidden></button>
+<section class="mu-panel" id="panel-watch" role="tabpanel" aria-labelledby="tab-watch"><div class="mu-now" id="mu-now"></div><h2>{es("Choose a journey", "Elige un recorrido")}</h2><div class="mu-journeys">{j}</div><h2>{es("Your bookmarks", "Tus marcadores")}</h2><ul class="mu-marks" id="mu-marks"></ul><p class="mu-small">{es("Your place and bookmarks stay in this browser. Nobody else can see or search them.", "Tu lugar y tus marcadores se quedan en este navegador. Nadie más puede verlos ni buscarlos.")}</p></section>
+<section class="mu-panel" id="panel-explore" role="tabpanel" aria-labelledby="tab-explore"><h2>{es("Objects and places, up close", "Objetos y lugares, de cerca")}</h2><ul class="mu-objects">{objects}</ul><h2>{es("Every scene", "Todas las escenas")}</h2><ol class="mu-scenes">{"".join(scenes)}</ol></section>
+<section class="mu-panel" id="panel-investigate" role="tabpanel" aria-labelledby="tab-investigate"><h2>{es("What stands behind each claim", "Qué hay detrás de cada afirmación")}</h2><p>{es("The claims of the scene on the screen come first. Each one says how strong its evidence is, what supports it and what speaks against it.", "Primero aparecen las afirmaciones de la escena en pantalla. Cada una dice qué solidez tienen sus pruebas, qué la respalda y qué la contradice.")}</p><p id="mu-noclaim" hidden>{es("This scene makes no claim of its own.", "Esta escena no hace afirmaciones propias.")}</p><div class="mu-claims">{"".join(claims)}</div></section>
+<section class="mu-text"><details id="script"><summary><h2>{es("The film in words", "La película en palabras")}</h2></summary><p class="mu-find"><label>{es("Search the words", "Buscar en las palabras")} <input type="search" id="mu-find" autocomplete="off"></label> <span id="mu-found" role="status"></span></p><p class="mu-small">{es("A small number leads to the source of that line. A line without one is our own question or comment.", "Un número pequeño lleva a la fuente de esa línea. Una línea sin número es una pregunta o un comentario nuestro.")}</p><div class="mu-script">{"".join(script)}</div></details>
+<details id="guide"><summary><h2>{es("Study guide", "Guía de estudio")}</h2></summary>{guide}</details>
+<details id="sources"><summary><h2>{es("Sources", "Fuentes")} <span class="mu-count">{len(S)}</span></h2></summary><ol class="mu-sources">{sources}</ol></details>
+<details id="credits"><summary><h2>{es("Pictures, drawings and voice", "Imágenes, dibujos y voz")}</h2></summary><p>{two(f["voice"]["note"])} {es("The voice model is Kokoro, which is open source.", "El modelo de voz es Kokoro, de código abierto.")}</p><p>{es("The drawings, maps and the 3D scene of Newgrange are ours. The 3D scene follows published measurements, and the shape of its single stones is our own. Coastlines: Natural Earth.", "Los dibujos, los mapas y la escena 3D de Newgrange son nuestros. La escena 3D sigue medidas publicadas y la forma de cada piedra es nuestra. Costas: Natural Earth.")}</p><p>{es("The Spanish text is our own translation.", "El texto en español es traducción nuestra.")}</p><ul>{credits}</ul></details>
+<p class="mu-small">{state(f)}</p>
+<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
+</main>{foot(root, footer)}
+<script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
+"""
+
+def lobby(all_films, header, seo, version, footer):
+    cards = []
+    for f in all_films:
+        p, j = f["pictures"][f["poster"]], f["journeys"]
+        cards.append(f'<article class="mu-hall"><a class="mu-hall-pic" href="museum/{f["id"]}.html" tabindex="-1" aria-hidden="true"><img src="{small(p)[0]}" srcset="{", ".join(f"{x[0]} {x[1]}w" for x in p["files"])}" sizes="100vw" alt="" fetchpriority="high"></a><div><h2><a href="museum/{f["id"]}.html">{two(f["title"])}</a></h2><p class="mu-big">{two(f["question"])}</p><p>{two(f["summary"])}</p><p class="mu-start"><a class="btn primary" href="museum/{f["id"]}.html">{es("Enter the exhibition", "Entrar en la exposición")}</a></p><p class="mu-small">{minutes(seconds(f, j[0]))} {es("minutes, or", "minutos, o")} {minutes(seconds(f, j[1]))} {es("for the highlights", "para lo esencial")} · {len(f["objects"])} {es("objects and places", "objetos y lugares")} · {len(f["sources"])} {es("sources", "fuentes")} · English, español</p></div></article>')
+    title, desc = "The Virtual Museum", "Documentary exhibitions you can watch, explore and question, with the evidence behind every claim."
+    ways = [("Watch", "Ver", "A film that moves by itself, with a voice and subtitles. Pause, skip or change its speed at any time.", "Una película que avanza sola, con voz y subtítulos. Puedes pausarla, saltar o cambiar la velocidad cuando quieras."), ("Explore", "Explorar", "Go straight to any scene. Look at real objects up close.", "Ve directo a cualquier escena. Mira objetos reales de cerca."), ("Investigate", "Investigar", "Stop at a claim and see what supports it, what speaks against it and where it comes from.", "Detente en una afirmación y mira qué la respalda, qué la contradice y de dónde viene.")]
+    return head(title, desc, seo, version, "", stamp(ROOT / "assets/css/museum.css")) + f"""
+<body class="museum-front"><!-- Written by scripts/build_museum.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
+<main id="main" class="mu mu-front"><header><h1>{es(title, "El Museo Virtual")}</h1><p>{es(desc, "Exposiciones documentales que puedes ver, explorar y cuestionar, con las pruebas detrás de cada afirmación.")}</p></header>
+{"".join(cards)}
+<section class="mu-ways"><h2>{es("Three ways to look", "Tres formas de mirar")}</h2><ul>{"".join(f"<li><h3>{es(a, b)}</h3><p>{es(c, d)}</p></li>" for a, b, c, d in ways)}</ul></section>
+<p class="mu-row"><a href="methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <a href="teachers.html">{es("Teach This History", "Enseñar esta historia")}</a> <label class="mu-lang">Language / Idioma <select id="mu-lang"><option value="en">English</option><option value="es">Español</option></select></label></p></main>{footer}
+<script defer src="assets/js/research-tools.js?v={version}"></script><script defer src="assets/js/shared-navigation.js?v={version}"></script>
+<script>addEventListener("DOMContentLoaded",function(){{var R=window.OAResearch,s=document.getElementById("mu-lang");if(R.lang()==="es"){{document.documentElement.lang="es";document.querySelectorAll("[data-es]").forEach(function(e){{e.textContent=e.dataset.es}})}}s.value=R.lang();s.addEventListener("change",function(){{if(R.write(R.keys.lang,s.value))location.reload()}})}})</script></body></html>
+"""
+
+def search_index():
+    """What Theia finds in the museum (Theia.museum): each exhibition, its scenes and its objects. Called by scripts/build_theia_index.py."""
+    out = []
+    def put(title, where, note, find=""): out.append({"name": title["en"], "es": title["es"], "url": where, "find": find, "note": note[0], "noteEs": note[1]})
+    for f in films():
+        page = f"museum/{f['id']}.html"; film = (f["title"]["en"], f["title"]["es"]); long = minutes(seconds(f, f["journeys"][0]))
+        put(f["title"], page, (f"A film of {long} minutes, with its evidence", f"Una película de {long} minutos, con sus pruebas"), "virtual museum documentary film exhibition museo virtual documental pelicula exposicion " + f["summary"]["en"])
+        for o in f["objects"]: put(o["title"], f"{page}#object={o['id']}", ("Up close, in the film " + film[0], "De cerca, en la película " + film[1]), " ".join(x["v"]["en"] for x in o["facts"]))
+        for s in f["scenes"]: put(s["title"], f"{page}#scene={s['id']}", ("A scene of the film " + film[0], "Una escena de la película " + film[1]), s["purpose"]["en"])
+    return out
+
+def door(home, scene=""):
+    """The way in from another page, for scripts/build_belief.py. home is the path back to the front of the site."""
+    f = films()[0]; at = f"#scene={scene}" if scene else ""
+    return f'<a href="{home}museum/{f["id"]}.html{at}">{es("Watch the film in the Virtual Museum: " + f["title"]["en"], "Ver la película en el Museo Virtual: " + f["title"]["es"])}</a>'
+
+def write(ctx):
+    """ctx: header(root), seo(title, description, path), version, footer. Returns the exhibitions written."""
+    done = films(); (ROOT / "museum").mkdir(exist_ok=True)
+    for f in done:
+        standards = check(f)
+        (ROOT / "museum" / f"{f['id']}.html").write_text(exhibition(f, ctx["header"]("../"), ctx["seo"](f["title"]["en"], f["summary"]["en"], f"museum/{f['id']}.html"), ctx["version"], ctx["footer"], standards), encoding="utf-8")
+    (ROOT / "museum.html").write_text(lobby(done, ctx["header"](""), ctx["seo"]("The Virtual Museum", "Documentary exhibitions you can watch, explore and question, with the evidence behind every claim.", "museum.html"), ctx["version"], ctx["footer"]), encoding="utf-8")
+    return done
+
+if __name__ == "__main__":  # just the museum, without the rest of the site
+    from build_pages import museum_context
+    print("Wrote museum.html and", ", ".join(f"museum/{f['id']}.html" for f in write(museum_context())))

@@ -99,7 +99,7 @@ Make Our Atrocities an exceptional, independent digital historical institution t
 
 **Goal:** exhibitions, timelines, reading guides, questions, glossary, reading rooms, comparisons, citation exports and downloads for students, teachers and researchers.
 
-- **Today:** 9 lesson collections, 16 exhibitions, 25 glossary terms, citation exports, worksheets, 9 country and 50 state histories.
+- **Today:** 9 lesson collections, 16 exhibitions, 25 glossary terms, citation exports, worksheets, 9 country and 50 state histories, and the Virtual Museum with its first film exhibition ([museum.md](museum.md)).
 - **Next:** a teacher guide for each lesson, and one comparative study with a downloadable source pack.
 - **Done when:** every lesson can be taught from its own page without outside preparation, at a stated reading level.
 

@@ -431,3 +431,25 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Rune stones on the altar** show only Fehu, Uruz, Raido, Gebo, Isa and Laguz, so that no thing on the altar bears a rune that hate groups use.
 - **Addresses that other pages link to:** `sanctuary.html#practice=<tradition or practice>`, `#flame`, `#flame=event:<id>` and `#flame=person:<id>`. Do not change them.
 - Test: `node scripts/test_sanctuary.mjs`.
+- **The library** (Dec 27 2026). Below the door the entries stand under seven tabs: Objects, Practices, Traditions, Divination, Sacred days, Environments, Sources (`TABS` in `build_sanctuary.py`, `library.js`). The page is still written whole, so it reads without scripts as one long list; `library.js` only shows one tab at a time and opens entries. An entry is written once and stands under one tab. Do not copy a text into a second entry: link to it.
+- **An entry's address never changes.** `#about-<id>` opens the entry's tab and the entry, `#<id>-<n>` one of its sources, and `#objects`, `#practices`, `#traditions`, `#signs`, `#days`, `#environments`, `#sources`, `#labels` and `#review` the parts. Other pages and Theia link to these. If an entry must be renamed, keep the old id.
+- **Filters choose, they do not search.** Each tab has a few filters that come from the data (the shelf of a thing, whether a tradition has a practice, whether a sign is cast by chance, only demonstrated, or only described). The only search is Theia, and the box in the library sends the question there. Do not add a second search.
+- **Related entries come from the data** (`related()`): a symbol and its tradition, a tradition and its days and practice, a practice and what it sets out. The few pairs written by hand are in that function.
+- **The list of sources is made, not written.** It holds every source that an entry cites, once, with the entries that cite it. The test compares it with the data.
+- **Review is recorded, never assumed** (`review` in `data/sanctuary.json`). Four steps: written from sources, checked line by line, read by a specialist, read by the community. Every entry shows how far it has come, and the page counts from `review.done`. Add a line there only when that review has happened, with who did it as they agreed to be named, and the day. On Dec 27 2026 the list is empty: no person has checked an entry line by line, and no specialist or community has read one. The wording of the four steps and of what we promise reviewers is a draft by Claude until Joshua confirms it.
+- **What is only in English says so.** On the Spanish page an entry with a text that has no Spanish carries a note, and the review part says that the Spanish is our own and unreviewed.
+
+## 20. The Virtual Museum (Joshua, Dec 27 2026)
+
+`museum.html` and `museum/<exhibition>.html` are written by `scripts/build_museum.py` from `data/museum/<exhibition>.json`. How the film works, and how to add one, is in [museum.md](museum.md). The rules for what an exhibition may say:
+
+- **Three things stay apart:** what was found, what people did, and what they may have believed. A sentence about belief says "may", "perhaps" or "some researchers think", unless the people themselves wrote it down.
+- **Every spoken line has a source** that someone has opened, or is marked `own` when it is our question or summary. The build stops without one or the other.
+- **A claim that people argue about gets a card:** how strong the evidence is (strong, good with some doubt, contested, unknown), what supports it, and what limits it or speaks against it. The last part is never empty.
+- **A picture says what it is.** Original object, photograph of a place, replica, map, our drawing or our reconstruction: the label is on the screen while the picture is. A replica is never called an original. A drawing of a grave shows a position, not a body, and says that it is not a measured plan.
+- **The voice is synthetic and the page says so.** It never speaks as a person from the past.
+- **Human remains** are shown only where the film needs them, with a line of warning, a way to skip and a way to hide the picture. The words tell the same story without it.
+- **Pictures** need a license that lets this site use them, with the maker, the license and a link in the credits.
+- **Living traditions are not evidence about the past.** People today are not shown as leftovers of an earlier age.
+- **What a visitor does stays with the visitor.** Place, bookmarks and settings are in `localStorage` under `oa-museum`, and no search reads them.
+- Test: `node scripts/test_museum.mjs`.
