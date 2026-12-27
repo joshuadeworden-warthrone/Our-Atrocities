@@ -89,11 +89,11 @@
    },
    "links": [
     [
-     "belief.html#abrahamic",
-     "Abrahamic traditions on this site"
+     "belief/bahai.html",
+     "Bahá’í Faith on this site"
     ]
    ],
-   "page": false,
+   "page": true,
    "sources": [
     [
      "The Báb and Bahá’u’lláh",
@@ -435,11 +435,11 @@
    },
    "links": [
     [
-     "belief.html#dharmic",
-     "Dharmic traditions on this site"
+     "belief/jainism.html",
+     "Jainism on this site"
     ]
    ],
-   "page": false,
+   "page": true,
    "sources": [
     [
      "Introduction to Jainism",
@@ -672,11 +672,11 @@
    },
    "links": [
     [
-     "belief.html#dharmic",
-     "Dharmic traditions on this site"
+     "belief/sikhism.html",
+     "Sikhism on this site"
     ]
    ],
-   "page": false,
+   "page": true,
    "sources": [
     [
      "Sikhism, a brochure",

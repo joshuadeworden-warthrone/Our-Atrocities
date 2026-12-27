@@ -41,12 +41,7 @@
       {
        "name": "Baháʼí Faith",
        "es": "Fe bahá’í",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-bahai"
-        ]
-       ]
+       "profile": "bahai"
       },
       {
        "name": "Christianity",
@@ -111,22 +106,12 @@
       {
        "name": "Jainism",
        "es": "Jainismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-jainism"
-        ]
-       ]
+       "profile": "jainism"
       },
       {
        "name": "Sikhism",
        "es": "Sijismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-sikhism"
-        ]
-       ]
+       "profile": "sikhism"
       }
      ]
     }
@@ -5930,6 +5915,1560 @@
      "what": "We have not yet researched humanists in peace movements."
     }
    ]
+  },
+  {
+   "id": "bahai",
+   "name": "Baháʼí Faith",
+   "es": "Fe bahá’í",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "A young religion, born in Iran in the 1800s, that teaches the unity of all people and of all religions. Its followers have been hunted in the country where it began, and still are.",
+   "why": "The Bahá’í Faith has never ruled a state, and far more harm has been done to its followers than by them. That does not excuse it from the same nine parts. Part four tells what was done to Bahá’ís. Part five tells what Bahá’ís and their institutions have done to others, and to their own members.",
+   "photo": {
+    "src": "assets/photos/israel-haifa-bahai-gardens-004-ee8d62.webp",
+    "alt": "Terraced gardens on a hillside above a city and the sea",
+    "caption": "The terraced gardens of the Shrine of the Báb in Haifa, Israel, in 2005.",
+    "credit": "EdoM via Wikimedia Commons",
+    "license": "public domain",
+    "license_url": "",
+    "link": "https://commons.wikimedia.org/wiki/File:Israel_-_Haifa_-_Bahai_Gardens_004.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "In 1844 Sayyid Ali Muhammad of Shiraz gathered followers in Iran and became known as the Báb, “the Gate.” [s2] In 1848 he declared himself the promised imam and said that the laws of Islam were ended. [s1] He was shot by a firing squad in Tabriz on July 8 or 9, 1850. [s1]",
+      "One of his followers was Mirza Husayn Ali Nuri, a nobleman later called Bahá’u’lláh. He was jailed in 1852 and then exiled to Baghdad, Istanbul, Edirne and at last Acre, in today's Israel. [s2] In the 1860s he told the Bábís that he was the messenger whom the Báb had foretold. Most of them followed him, and a minority stayed with his half-brother, called Subh-i Azal. [s3]",
+      "Bahá’u’lláh died in 1892. His son ‘Abdu’l-Bahá led the religion until 1921, and his great-grandson Shoghi Effendi until 1957. [s4] No successor could be named after that. Since 1963 an elected council of nine, the Universal House of Justice, has led the Bahá’ís from Haifa. [s4]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The central book of law is the Kitáb-i-Aqdas, written in Arabic in Acre around 1873. It was meant to take the place of both the Quran and the Báb's own book of laws. [s2] Bahá’ís also treat the writings of the Báb and ‘Abdu’l-Bahá as authoritative. [s4]",
+      "Because the religion is so young, many of its texts survive from the lifetime of their authors. That is rare. It does not settle arguments about what they mean. Bahá’ís hold that ‘Abdu’l-Bahá and Shoghi Effendi explained them without error, and that later councils cannot change what they settled. [s5]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Bahá’ís teach that there is one God, that the great religions come from him in turn, and that humanity is one. Bahá’u’lláh wrote: “The earth is but one country, and mankind its citizens.” [s4] ‘Abdu’l-Bahá listed the principles for audiences in the West: look for the truth yourself, let science and religion complete one another, give up prejudices of race and nation, educate women, and keep religion out of politics. [s4]",
+      "There are no priests. Each person says one of three daily prayers and reads scripture morning and evening. Communities meet every nineteen days, at the start of each month of their calendar. [s4] Members elect local and national councils by vote. [s6]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Under Bahá’u’lláh the religion reached Iraq, Turkey, Egypt, India and Burma. Under his son it reached North America, Europe, China, Japan, Brazil and Australia. From the late 1950s large numbers joined in Uganda, India and Bolivia. [s4] It spread by travel and persuasion. We have found no case in which it spread by force.",
+      "Bahá’ís have been persecuted from the start. Two or three thousand Bábís died in fighting with the shah's troops between 1848 and 1851. Their leaders had raised armed bands of their own. After a small group failed to kill the shah in August 1852, about fifty more were put to death. [s1]",
+      "After Iran's revolution of 1979, over 200 Bahá’ís were executed or made to disappear, by the count of the Bahá’í International Community. [s7] On June 18, 1983, ten women were hanged in Shiraz. The youngest was 17. They had been teaching religion to children. [s8] In 2024 Human Rights Watch found that Iran's treatment of Bahá’ís is the crime against humanity of persecution. [s9] Our page on Islam tells that history as a chapter of its own."
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "1872",
+       "title": "Three rivals killed in Acre",
+       "text": [
+        "When the Ottomans sent Bahá’u’lláh to Acre, they sent a few followers of his rival with him, and those men informed on the Bahá’ís. In 1872 seven Bahá’ís killed three of them. [s10] Bahá’u’lláh and his son were arrested and questioned. [s10]",
+        "Historians who have studied the case say that Bahá’u’lláh did not know of the plan. [s2] The minutes of the Ottoman court give another motive for the killings: a quarrel over money, and a fight that the victims began. [s10] The British scholar Edward Browne came to believe worse charges, that Bahá’u’lláh had ordered enemies killed. The historian Juan Cole calls the book that shaped his view a slander. [s11]"
+       ],
+       "role": "both",
+       "why": "The killers acted for their leader's honor and safety, in a feud about who spoke for God.",
+       "against": "Bahá’u’lláh condemned them. He wrote that prison could not harm him, and that what could was “the conduct of those who love Me.” In the same text he also called the deaths a punishment from God. [s10]",
+       "evidence": "contested",
+       "year": 1872
+      },
+      {
+       "when": "Since the 1900s",
+       "title": "Gay members told to change or lose their vote",
+       "text": [
+        "A letter written for Shoghi Effendi in 1950 says of love between two people of the same sex that “to let it find expression in sexual acts is wrong.” It calls it a burden that can be overcome with the help of doctors, effort and prayer. A letter of 1953 told Canada's council to take away the voting rights of a member who did not change. [s12]",
+        "In 1995 the House of Justice wrote that it “has no authority to change this clear teaching.” [s5] Losing these rights means that a person may not vote, hold office, give money or have a Bahá’í wedding. [s6]"
+       ],
+       "role": "motive",
+       "why": "The rule comes from scripture as the leadership reads it, and it is applied to members.",
+       "year": 1950
+      },
+      {
+       "when": "1996 to 2000",
+       "title": "Critics warned, shunned or struck off",
+       "text": [
+        "The gravest penalty is to be named a “covenant-breaker.” Other Bahá’ís, family among them, then may not speak to the person. [s6] Shoghi Effendi used it on his own relatives. [s4] A Bahá’í scholar writes that it has been used on “no more than a handful” of people in two decades. [s13]",
+        "In 1996 officials told several members of an email group on Bahá’í studies that their views were contrary to the teachings. One was warned in writing that he would come “into direct conflict with the Covenant” if he went on. The group closed, and several people left. [s6] Afterward the House of Justice dropped a few critics from membership without shunning them. [s14]",
+        "The leadership says that membership is voluntary and that it must protect the unity of the faith. [s14] Two of the accounts used here come from people on opposite sides: Juan Cole, who left in 1996, [s6] and Moojan Momen, who defends the institutions. [s13]"
+       ],
+       "role": "institution",
+       "why": "The faith teaches that each person must look for the truth. Its institutions limited what members could say in public.",
+       "against": "Members in New Zealand wrote letters of protest when a writer there was struck off. [s14]",
+       "year": 1996
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Schools for girls. Bahá’ís ran some of the first modern girls' schools in Iran. In 1933 their schools taught 4 percent of all the girls in Iran's accredited schools, and the one in Tehran was the largest girls' school in the country. [s15] More Muslim children than any others outside the faith sat in those classes. The government closed all Bahá’í schools in 1934. [s16]",
+      "Against segregation. In May 1921 Bahá’ís in Washington, D.C., held a convention for friendship between Black and white Americans. [s17] Louis Gregory, a Black lawyer, was one of its organizers. The leader of his faith had encouraged him to marry a white Englishwoman, in a segregated society. They stayed married for the rest of their lives. [s18]",
+      "A record of persecution. Bahá’ís have gathered thousands of documents about their treatment in Iran in a public archive, which Human Rights Watch used for its report. [s9]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Why can no woman sit on the highest council?",
+       "Bahá’ís teach the equality of women and men, and women serve on every other Bahá’í body. The Universal House of Justice is closed to them. In 1988 it said that this is fixed in scripture and cannot change, and that the reason will become clear one day. [s5] A study of the debate says that when the principle of equality met loyalty to authority, most members chose authority. [s19]"
+      ],
+      [
+       "How many Bahá’ís are there?",
+       "The Bahá’í World News Service says more than five million. [s20] Such figures count everyone who has joined, and inactive members stay on the rolls. We have not found an independent count that we can check, and the Pew Research Center does not count Bahá’ís on their own. [s21]"
+      ],
+      [
+       "Did the Bábís start the fighting?",
+       "Both sides fought. Armed Bábís marched under a black standard and built a fort in 1848, and local people and troops attacked them. The scholar Denis MacEoin writes that their movement was a direct threat to the political and religious order. [s1] Bahá’u’lláh turned the community away from arms and told his followers to obey their governments. [s4]"
+      ],
+      [
+       "Are Bahá’ís agents of Israel, as Iran says?",
+       "Iran's officials point to the Bahá’í center in Haifa. The Ottoman Empire sent Bahá’u’lláh there as a prisoner in 1868, eighty years before Israel existed. [s2] Human Rights Watch found that Bahá’ís are punished for belonging to their faith and not for anything they did. [s9]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "The Bahá’í Faith has communities in nearly every country, and says that they live in more than 100,000 places. [s20] In Iran they may not run their own institutions, and they are kept out of universities and many jobs. [s7] [s9]",
+      "Bahá’ís are told to stay out of party politics. [s6] Their influence comes through schools, local projects and an office at the United Nations, and not through governments."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The letters of Shoghi Effendi and the House of Justice, which the institutions publish themselves, and the Human Rights Watch report on Iran.",
+      "Weaker ground. The killings in Acre, where Bahá’í accounts and the Ottoman court differ. We read a summary of the court minutes and not the minutes themselves. The dispute of 1996 is known mostly from the people who took part.",
+      "What is missing. This profile says little about Bahá’ís in India, Africa and Latin America, where most of them live, or about how they have been treated in Egypt, Yemen and Qatar. No Bahá’í community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. Measured by lives lost, the Bahá’í story is one of people harmed for their belief. The harm on this page that Bahá’ís did themselves is of another kind: one crime in a feud, and an authority that cannot be questioned from inside without cost. That is our reading of these cases, not a finding about every Bahá’í."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Babism ii: Babi executions and uprisings, by Denis MacEoin",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/babism-index/babism-ii-babi-executions-and-uprisings/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Bahāʾ-Allāh, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/baha-allah/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Azali Babism, by Denis MacEoin",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/azali-babism/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Bahaism i: The Faith, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bahaism-index/bahaism-i/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Messages from the Universal House of Justice, 1986 to 2001: letters of May 31, 1988, and September 11, 1995",
+     "publisher": "Bahá’í Reference Library",
+     "url": "https://www.bahai.org/library/authoritative-texts/the-universal-house-of-justice/muhj-1986-2001/muhj-1986-2001.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Juan R. I. Cole, The Baha’i Faith in America as Panopticon, 1963 to 1997, Journal for the Scientific Study of Religion, 1998",
+     "publisher": "University of Michigan",
+     "url": "https://public.websites.umich.edu/jrcole/bahai/1999/jssr/bhjssr.htm",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "“The Boot on My Neck”: Iranian Authorities' Crime of Persecution Against Baha’is in Iran, 2024",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/report/2024/04/01/boot-my-neck/iranian-authorities-crime-persecution-against-bahais-iran",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "In memory of 10 Baha’i women who were executed in Shiraz, by Soheila Vahdati, 2008, translated",
+     "publisher": "Archives of Baha’i Persecution in Iran",
+     "url": "https://iranbahaipersecution.bic.org/archive/iran-e-emrooz-memory-10-bahai-women-who-were-executed-shiraz",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Iran: Persecution of Baha’is, 2024",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2024/04/01/iran-persecution-bahais",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Necati Alkan, Bahá’u’lláh's Tablet of the Interrogation and the murder of three Azalís in Akka in 1872, summary, 2016",
+     "publisher": "Irfan Colloquia",
+     "url": "https://irfancolloquia.org/138/alkan_istintaq/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Browne on Babism and Bahaism, by Juan R. I. Cole",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/browne-edward-granville/browne-edward-granville-ii-browne-on-babism-and-bahaism/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Homosexuality: letters collected by the Research Department of the Universal House of Justice, 1993",
+     "publisher": "Bahá’í Library Online",
+     "url": "https://bahai-library.com/compilation_homosexuality_bwc",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Moojan Momen, Marginality and Apostasy in the Baha’i Community",
+     "publisher": "momen.org",
+     "url": "https://www.momen.org/relstud/apostasy.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Karen Bacquet, Enemies Within, Cultic Studies Journal, 2001, page 107",
+     "publisher": "International Cultic Studies Association",
+     "url": "https://library.internationalculticstudies.org/24n77ga/107",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Siyamak Zabihi-Moghaddam, Promoting the Advancement of Women: Baha’i Schools for Girls in Iran, 1909 to 1935 (abstract)",
+     "publisher": "Iranian Studies, Cambridge",
+     "url": "https://www.cambridge.org/core/journals/iranian-studies/article/abs/promoting-the-advancement-of-women-bahai-schools-for-girls-in-iran-190935/CDA6FAEAC8E69938846E40AF73A1AD4A",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Bahaism x: Bahai Schools, by Vahid Rafati",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bahaism-index/bahaism-x/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Louis G. Gregory, Convention for Amity Between the Colored and White Races, Star of the West, June 24, 1921",
+     "publisher": "bahai-education.org",
+     "url": "https://bahai-education.org/sifter-star-of-the-west/v12.6-p3",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "The First Race Amity Conference, 1921",
+     "publisher": "National Center for Race Amity",
+     "url": "https://raceamity.org/icons/cook-parsons-gregory/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Karen Bacquet, When Principle and Authority Collide, Nova Religio, 2006 (abstract)",
+     "publisher": "University of California Press",
+     "url": "https://online.ucpress.edu/nr/article-abstract/9/4/34/95521/When-Principle-and-Authority-Collide-Baha-i",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Statistics",
+     "publisher": "Bahá’í World News Service",
+     "url": "https://news.bahai.org/media-information/statistics",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Bahai Bahais Baha'i Baha'is Bahaism Babi Babis Bab Báb Bahaullah Baha'u'llah Abdul-Baha Shoghi Effendi Universal House of Justice Kitab-i-Aqdas Haifa Naw-Ruz Ridvan",
+   "facts": [
+    [
+     "Founders",
+     "Fundadores",
+     "The Báb and Bahá’u’lláh. [s1] [s2]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Almost all follow the Universal House of Justice. A few small groups do not. [s4]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Kitáb-i-Aqdas and other writings of Bahá’u’lláh. [s4]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Some members have asked for women on the highest council. It says that this cannot change. [s5] [s19]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "More than five million, by the faith's own count. [s20]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 1848,
+     "when": "July 1848",
+     "title": "The Bábís break with Islam",
+     "text": "About eighty followers of the Báb announce a new age and the end of the old law. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1850,
+     "when": "July 8 or 9, 1850",
+     "title": "The Báb is executed",
+     "text": "A firing squad shoots him in Tabriz. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1873,
+     "when": "About 1873",
+     "title": "A new book of law",
+     "text": "Bahá’u’lláh sets down the Kitáb-i-Aqdas in Acre. [s2]",
+     "kind": "text",
+     "evidence": "testimony",
+     "part": "scriptures"
+    },
+    {
+     "year": 1911,
+     "when": "1911",
+     "title": "A girls' school in Tehran",
+     "text": "The Tarbíyat school for girls opens. Bahá’í schools are closed by the state in 1934. [s16]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1921,
+     "when": "May 19 to 21, 1921",
+     "title": "A convention against prejudice",
+     "text": "Bahá’ís in Washington, D.C., bring Black and white Americans together in one hall. [s17]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1963,
+     "when": "1963",
+     "title": "The Universal House of Justice",
+     "text": "The first one is elected. All nine members are men. [s4] [s5]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1983,
+     "when": "June 18, 1983",
+     "title": "Ten women hanged in Shiraz",
+     "text": "They had taught religion to Bahá’í children, and would not give up their faith. [s8]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2024,
+     "when": "April 1, 2024",
+     "title": "Persecution named a crime",
+     "text": "Human Rights Watch says that Iran's treatment of Bahá’ís is a crime against humanity. [s9]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Bahá’í institutions, 1996 to 2000",
+     "what": "Nobody is forced to join or stay. Members who criticized their institutions in public were warned or struck off. [s6] [s14]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Critics warned, shunned or struck off"
+    },
+    {
+     "area": "persecution",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no case of Bahá’ís persecuting another religion. They have been its victims. [s9]"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Acre, 1872",
+     "what": "Seven Bahá’ís killed three followers of a rival. [s10]",
+     "drivers": [
+      "religious",
+      "economic"
+     ],
+     "chapter": "Three rivals killed in Acre"
+    },
+    {
+     "area": "politics",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Bahá’ís have never held a state, and are told to keep out of party politics. [s6]"
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Iran, 1897 to 1934",
+     "what": "Bahá’í schools taught children of every faith. [s15] [s16]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "The faith teaches that science and religion agree. We have not yet opened a source that measures what came of it."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Iran since 1911, and Haifa since 1963",
+     "what": "Bahá’ís opened schools to girls. Their highest council is closed to women. [s16] [s5]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Bahá’ís run many local projects. We have not yet opened an independent study of them."
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Washington, D.C., 1921",
+     "what": "A public convention for friendship between the races, in a segregated city. [s17]"
+    }
+   ]
+  },
+  {
+   "id": "jainism",
+   "name": "Jainism",
+   "es": "Jainismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "An Indian religion built on one rule above all: do no harm to anything that lives. It has few followers and no army. Even so, its record holds quarrels, pressure on the young and trust betrayed.",
+   "why": "No religion makes nonviolence more central. That raises the question that this page asks of every tradition: what have its followers and institutions done? The harm here is small beside that of larger religions, and we say so. We do not leave it out.",
+   "photo": {
+    "src": "assets/photos/gomateswara-shravanabelagola-bf18dd.webp",
+    "alt": "A woman pouring an offering over the giant stone feet of a statue",
+    "caption": "A Jain woman honors the great statue of Bahubali at Shravanabelagola, India, in 2016.",
+    "credit": "Dey.sandip via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Gomateswara%2C_Shravanabelagola.jpg",
+    "focus": "50% 72%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Jains hold that their religion has no beginning. In each age twenty-four teachers called Jinas, or tirthankaras, show the way again. The last two are Parshva and Mahavira. [s1]",
+      "Historians look for them in the Ganges plain. Early Buddhist writings confirm that Mahavira lived at the time of the Buddha, which now puts him at about 490 to 410 BCE. Jain tradition gives 599 to 527 BCE. The evidence for Parshva is weaker. [s1]",
+      "Jains split into two main groups. Digambara monks go naked, as a sign that they own nothing. Shvetambara monks and nuns wear white. The split seems to have come slowly, and was complete by about the 400s CE. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The Shvetambara scriptures, the Agamas, took their present form at a council in Valabhi in the 400s CE. Some parts may go back almost to the time of Mahavira. The Digambaras say that the original texts were lost, and do not accept this collection. [s1] Both groups accept one later work, the Tattvartha Sutra. [s1]",
+      "For centuries the teachings were spoken, not written. Later, copying a holy book became an act of merit, and Jain communities built libraries to keep them. [s2]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Every living thing has a soul, Jains teach, down to beings too small to see. Harm to any of them binds the soul to rebirth. Jains eat no meat, and monks and nuns sweep the ground before them or cover their mouths so as not to hurt insects. [s1]",
+      "Two more principles stand beside nonviolence: to own little, and to accept that truth has many sides, so that no single view holds all of it. [s1]",
+      "The tirthankaras do not answer prayers. Some Jains honor images of them, and others reject images. [s1] The greatest observance is Paryushana, when people fast and ask one another for forgiveness. [s3]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Jainism moved from the Ganges plain to the south and west of India. In the south, kings and warriors of several dynasties supported Digambara monks. From the 800s to the 1200s, movements devoted to the god Shiva turned kings and large numbers of people away from it. [s1]",
+      "In western India some Jains won the ear of Muslim rulers. The monk Hiravijaya persuaded the Mughal emperor Akbar at times to give up hunting. [s1]",
+      "Merchants and migrants later took the religion to Africa, Europe and North America. We have found no case in which it spread by conquest."
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 1160",
+       "title": "A king's law for insects",
+       "text": [
+        "Kumarapala ruled Gujarat and became a Jain under the monk Hemachandra. He forbade the killing of animals in his lands. According to Jain chroniclers, a merchant who crushed a louse was arrested and had to give up all his property to build a temple, called the Temple of the Louse. [s4] [s5]",
+        "The chroniclers told this with pride, and most wrote long after. One source says that the king paid butchers three years' income for their lost trade. [s5] The Indian historian M. A. Dhaky, who studied Jain temples, wrote that nonviolence had here “gone to the other extreme which involved very subtle violence.” He also tells how the next king turned on the Jains, and burned a leading monk to death. [s6]"
+       ],
+       "role": "motive",
+       "why": "The king punished people to enforce a religious rule of kindness.",
+       "evidence": "contested",
+       "year": 1160
+      },
+      {
+       "when": "1908 to 2023",
+       "title": "Fighting over a sacred image",
+       "text": [
+        "At Shirpur, in Maharashtra, both groups of Jains revere the same image of Parshva. By the Shvetambara account, they agreed in 1905 to share it. The Shvetambaras worship it with a covered waist and the Digambaras want it bare. The Shvetambaras told a court that Digambaras had mutilated the image in February 1908. The Digambaras denied their claims. [s7]",
+        "The temple was closed in 1981 because of the quarrel. In February 2023 India's Supreme Court let the Shvetambaras plaster the image, by an order that was not yet final, and the doors opened again. [s8] On March 18 the two sides fought outside. Four people were taken to hospital, two of them women. [s9]"
+       ],
+       "role": "motive",
+       "why": "The fight is about how a holy image must look, and about who owns it.",
+       "year": 1908
+      },
+      {
+       "when": "October 2016",
+       "title": "A child's fast of 68 days",
+       "text": [
+        "A 13-year-old girl in Hyderabad died early on October 4, 2016, two days after she ended a fast of 68 days. She had lived on boiled water. She had fasted for 8 days at the age of 11, and for 34 days the year after. Her family said that nobody forced her. [s10]",
+        "A child rights group said that she had been pushed into it. Police opened a case against her parents. [s11] We have not found how it ended.",
+        "Some community leaders defended the family and told others not to interfere. [s11] A local Jain association backed the parents and advised medical help for women and girls on long fasts. [s12]"
+       ],
+       "role": "institution",
+       "why": "Fasting is a chosen discipline for adults. Here a child was praised for it, and nobody stopped her.",
+       "against": "The head of the Rajasthani Jain association said: “Not only was she a minor but a human body cannot sustain for so long.” [s10]",
+       "year": 2016
+      },
+      {
+       "when": "2017 to 2025",
+       "title": "A monk's crime against a follower",
+       "text": [
+        "In October 2017 a Digambara monk raped a 19-year-old student at a temple building in Surat, where her family had come for his blessing. A court convicted him in April 2025 and sentenced him to ten years. [s13] He said in court that the charge was revenge. [s14]",
+        "Her parents had been afraid to go to the police, because he was their teacher and because of what the community would think. She went on her own. “What happened to me should not happen to any other woman,” she told the officers. [s14]"
+       ],
+       "role": "institution",
+       "why": "He used the trust that a monk is given. We have found no evidence that a Jain body hid the crime.",
+       "year": 2017
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Nonviolence as a public idea. Jain teaching and the Jain thinker Shrimad Rajchandra helped to shape Mohandas Gandhi, and through him movements far from India. [s2]",
+      "Care for animals. Jain communities run hospitals and shelters for sick and old animals in many Indian cities. [s15] One in Delhi treats about 15,000 birds a year. [s16]",
+      "Libraries. The library in the temple at Jaisalmer keeps manuscripts from the 1000s. Jain libraries also saved Buddhist and Hindu works that would have been lost. [s17]",
+      "Vows for everyone. In 1949, after the killings of partition, the monk Acharya Tulsi began a movement that asked people of any religion to take small vows for a more just and peaceful life. [s1]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is fasting to death a suicide?",
+       "In sallekhana, or santhara, a person near the end of life stops eating by vow. In August 2015 the High Court of Rajasthan called it suicide and ordered the state to stop it. [s18] Three weeks later the Supreme Court suspended that ruling, and Jains keep the practice. [s19] They say that it is the calm acceptance of a death that is already near. Critics ask how free an old or sick person is to refuse."
+      ],
+      [
+       "Can a woman reach liberation?",
+       "Shvetambaras say yes, and teach that one of the twenty-four was a woman. Digambaras say that she must first be reborn as a man. [s20] In the late 1990s there were 8,946 nuns and 2,572 monks. [s20] "
+      ],
+      [
+       "May a child become a monk or nun?",
+       "Some Shvetambara orders accept children. By one estimate about a fifth of today's monks and nuns took their vows before they were 18. Most orders refuse children under eight. Jains began to argue about the practice under British rule, and some orders now discourage it. [s21]"
+      ],
+      [
+       "Did Jain kings go to war?",
+       "Yes. Kings and generals of southern India supported Jainism and fought wars. The greatest Jain statue, at Shravanabelagola, was put up by a general in the 900s. It shows a prince who gave up fighting. [s1]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "India's census counted about 4.5 million Jains in 2011, 0.4 percent of the country. [s22] The Pew Research Center does not count Jains on their own. [s23] Many are merchants and professionals, and the community has more influence than its size suggests. [s1]",
+      "Jain groups campaign against slaughterhouses, and sometimes for a ban on the sale of meat during their festivals. Whether a rule kept by some should bind their neighbors is still argued over in India."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The court rulings of 2015 and 2023 and the reports of several newspapers on the cases since 2016.",
+      "Weaker ground. The story of Kumarapala, which rests on Jain chronicles. The dates of Mahavira depend on those of the Buddha. For the events of 1908 we rely on a summary of the claims made by one side in court.",
+      "What is missing. This profile says little about Jains in southern India today, about caste, or about Jain businesses and money. It rests on sources in English. No Jain community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. The rule against harm has held to a remarkable degree. We have found no Jain massacre, crusade or inquisition. The cases on this page show how a rule of kindness can still hurt people, when it is forced on others, when the young are praised for suffering, or when a teacher is trusted without question. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Jainism, by Paul Dundas and others",
+     "publisher": "Encyclopedia of Religion and other reference works, on Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/philosophy-and-religion/eastern-religions/buddhism/jainism",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Catalogue of the Jain Manuscripts of the British Library, by Nalini Balbir and others, 2006, volume one",
+     "publisher": "The British Library and the Institute of Jainology, on JAINpedia",
+     "url": "https://jainpedia.org/wp-content/uploads/2021/08/Voulume-1-Catalogue-of-the-Manuscripts-of-the-British-Library.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Paryushana and the festival of forgiveness",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/paryushana-and-the-festival-of-forgiveness",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Gulab Chandra Choudhary, Political History of Northern India, page 281",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/pagetext/Political_History_of_Northern_India/001744/311",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Chimanlal Bhailal Sheth, Jainism in Gujarat, page 70",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/pagetext/Jainism_in_Gujarat_AD_1100_to_1600/034896/87",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "M. A. Dhaky, Some Early Jaina Temples in Western India",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/booktext/Some_Early_Jaina_Temples_in_Western_India_Romanized/250310",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "The Shirpur case, in the Jaina Gazette, 1928",
+     "publisher": "Jain Quantum",
+     "url": "https://jainqq.org/explore/034890/357",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Jain Community Sects Clash Over Temple Dispute In Maharashtra, 2023",
+     "publisher": "Press Trust of India, on NDTV",
+     "url": "https://www.ndtv.com/india-news/jain-community-sects-clash-over-temple-dispute-in-maharashtra-3875209",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "2 women among 4 hurt as 2 Jain sects clash in Washim, 2023",
+     "publisher": "The Times of India",
+     "url": "https://timesofindia.indiatimes.com/city/mumbai/2-women-among-4-hurt-as-2-jain-sects-clash-in-washim/articleshow/98765488.cms",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "With family blessing, girl fasts for 68 days, dies; Jains outraged, 2016",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/india/india-news-india/aradhana-samdhariya-13-year-old-with-family-blessing-girl-fasts-for-68-days-dies-jains-outraged-3073080/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "“Don't interfere”: Jain leaders tell activists as girl dies fasting for 68 days, 2016",
+     "publisher": "Hindustan Times",
+     "url": "https://www.hindustantimes.com/india-news/don-t-interfere-jain-leaders-tell-child-rights-activists-after-girl-s-death/story-9o5BfchczLKGGwKu5KgT7N.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Jain community expresses support for the girl's family, 2016",
+     "publisher": "The New Indian Express",
+     "url": "https://www.newindianexpress.com/cities/hyderabad/2016/oct/11/jain-community-expresses-support-for-aradhanas-kin-to-fight-for-its-rights-1526901.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "10-year imprisonment to monk for teen's rape in 2017, 2025",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/cities/ahmedabad/10-year-imprisonment-monk-teen-rape-2017-9927562/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "How a 19-year-old woman's lone battle led to conviction of a Jain monk, 2025",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/cities/ahmedabad/jain-monk-conviction-rape-seven-years-later-9942762/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Non-violence",
+     "publisher": "JAINpedia, Institute of Jainology",
+     "url": "https://jainpedia.org/article/themes/principles/jain-beliefs/non-violence/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Pankaj Jain, Jainism, Dharma, and Environmental Ethics, 2010",
+     "publisher": "Academic Commons, Columbia University",
+     "url": "https://academiccommons.columbia.edu/doi/10.7916/D8Q531B9/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Nalini Balbir, Jain treasures of the British Library, lecture, 2011",
+     "publisher": "Institute of Jainology",
+     "url": "https://www.jainology.org/wp-content/uploads/2011/03/Nalini-Balbir-Lecture-22_Mar_11.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Nikhil Soni v. Union of India, August 10, 2015",
+     "publisher": "High Court of Rajasthan, on Indian Kanoon",
+     "url": "https://indiankanoon.org/doc/173301527/",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Supreme Court stays Rajasthan HC ban on Santhara, August 31, 2015",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/supreme-court-stays-rajasthan-hc-ban-on-santhara",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Manisha Sethi, Chastity and desire: representing women in Jainism, 2009",
+     "publisher": "South Asian History and Culture",
+     "url": "https://www.tandfonline.com/doi/full/10.1080/19472490903387209",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Liz Wilson, Child Ordination in South Asian Jainism, 2025",
+     "publisher": "Religion Compass",
+     "url": "https://doi.org/10.1111/rec3.70021",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Census 2011: population by religious communities",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=126326",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s23",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Jain Jains Jaina Mahavira Parshvanatha tirthankara Digambara Shvetambara ahimsa Paryushana sallekhana santhara Shikharji jainista jainistas",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "None, in Jain belief. Mahavira is the last of twenty-four teachers. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Digambara and Shvetambara. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Agamas, for Shvetambaras. Both groups accept the Tattvartha Sutra. [s1]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Groups that reject images, since the 1400s. The small vows movement, since 1949. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "About 4.5 million in India in 2011. [s22]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -450,
+     "when": "About 490 to 410 BCE",
+     "title": "Mahavira teaches",
+     "text": "These are scholars' dates. Jain tradition puts him about a century earlier. [s1]",
+     "kind": "origins",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 450,
+     "when": "The 400s CE",
+     "title": "A council fixes the scriptures",
+     "text": "Shvetambara monks agree on their texts at Valabhi. The Digambaras do not accept them. [s1]",
+     "kind": "split",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 951,
+     "when": "951",
+     "title": "The great statue at Shravanabelagola",
+     "text": "A general sets up an image of a prince who gave up war. It is 52 feet high. [s1]",
+     "kind": "spread",
+     "evidence": "archaeology",
+     "part": "controversies"
+    },
+    {
+     "year": 1201,
+     "when": "1201",
+     "title": "A manuscript on palm leaves",
+     "text": "It is the oldest Jain manuscript in the British Library. [s2]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1583,
+     "when": "The 1580s",
+     "title": "A monk at the emperor's court",
+     "text": "Hiravijaya persuades Akbar at times to give up hunting. [s1]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1726,
+     "when": "1726",
+     "title": "Bhikshu is born",
+     "text": "He later founds the Terapanthi order, which rejects images. [s1]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1949,
+     "when": "1949",
+     "title": "Small vows for everyone",
+     "text": "Acharya Tulsi starts a movement open to all religions. [s1]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 2015,
+     "when": "August 31, 2015",
+     "title": "The fast to death goes on",
+     "text": "India's Supreme Court suspends a ruling that had called it suicide. [s19]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "controversies"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "Gujarat, about 1160",
+     "what": "A Jain king punished people for killing animals. [s4] [s5]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "A king's law for insects"
+    },
+    {
+     "area": "persecution",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no case of Jains persecuting another religion. We have not looked in every period."
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Shirpur, Maharashtra, 2023",
+     "what": "Two groups of Jains fought outside a temple. [s8] [s9]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Fighting over a sacred image"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Southern India, before the 1200s",
+     "what": "Kings who supported Jainism built great monuments and also fought wars. [s1]",
+     "drivers": [
+      "political",
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Western India, since the 1000s",
+     "what": "Jain libraries saved books of several religions. [s17]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Jain scholars wrote on mathematics and astronomy. We have not yet opened a source on what came of it."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, late 1990s",
+     "what": "Nuns outnumbered monks more than three to one. One of the two main groups teaches that a woman cannot be liberated. [s20]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Delhi, since 1956",
+     "what": "A Jain hospital treats about 15,000 birds a year. [s16]"
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Shravanabelagola, since 951",
+     "what": "The great statue still stands. [s1]"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "India, since 1949",
+     "what": "The small vows movement asks people of any religion to live in peace. [s1]"
+    }
+   ]
+  },
+  {
+   "id": "sikhism",
+   "name": "Sikhism",
+   "es": "Sijismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "A religion of one God, honest work and shared bread, founded in Punjab about 1500. Its Gurus preached the equality of all people. Its followers have suffered massacres and, in some times and places, have carried them out.",
+   "why": "Sikhs are few beside the religions around them, and much of their history is one of persecution. Part four tells that history. Part five tells what was done by Sikhs, or in the name of their faith. Most of it belongs to two periods: the partition of 1947 and the fight for a separate state in the 1980s.",
+   "photo": {
+    "src": "assets/photos/shri-harmandir-sahib-golden-temple-amritsar-punj-21fa9a.webp",
+    "alt": "A golden temple standing in a wide pool at sunrise",
+    "caption": "The Golden Temple in Amritsar, India, at sunrise in 2015.",
+    "credit": "Maharajaking84 via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Shri_Harmandir_Sahib_%2C_Golden_Temple._Amritsar_%2C_Punjab_%2C_India.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Guru Nanak lived from 1469 to 1539 in Punjab, a region now split between India and Pakistan. The stories of his life were first written down about fifty years after his death, and the historian W. H. McLeod found very little in them that he could confirm. Other scholars disagree with him. [s1]",
+      "Nine more Gurus followed. The fifth, Arjan, was executed by order of the Mughal emperor in 1606, and the ninth, Tegh Bahadur, in 1675. In 1699 the tenth, Gobind Singh, founded the Khalsa, the community of initiated Sikhs. He named no human Guru to follow him. When he died in 1708 his authority passed to the scripture and to the community. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "Guru Arjan had the scripture compiled in 1604. Guru Gobind Singh added his father's hymns and closed it. [s1] Sikhs honor the book, the Guru Granth Sahib, as their living Guru. It also holds hymns by people of other faiths. [s2]",
+      "The Sikh code of conduct, the Rehat Maryada, is modern. A committee drafted it in 1932, and it was approved in 1936 and amended in 1945. [s3]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Sikhs believe in one God, who has no form. The code names three parts of a personal life: meditation on God's Name and the scriptures, living by the Gurus' teaching, and service to others. [s4]",
+      "Every gurdwara, the Sikh house of worship, runs a free kitchen called a langar. All who come sit and eat together. [s2] Initiated Sikhs wear five signs of faith, among them uncut hair and a small sword. Scholars disagree about when the five became a fixed set. [s1]",
+      "Not all Sikhs are initiated, and not all keep the five signs. What makes someone a Sikh has been argued over since the 1800s. [s1]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Sikhs ruled a kingdom of their own from 1799, when Ranjit Singh took Lahore, until Britain annexed it in 1849. Hindus, Muslims and Sikhs of different kinds lived under his rule. [s1] Most Sikhs still live in India. Migration later took others to Britain, Canada, the United States and beyond.",
+      "Sikhs have been the victims of mass killing. In March 1947 Muslim crowds massacred Sikhs and Hindus around Rawalpindi. [s5] In June 1984 the Indian army attacked armed Sikh militants inside the Golden Temple in Amritsar. The government counted 575 dead, and other reports say as many as 3,000, pilgrims among them. [s6]",
+      "That October two Sikh bodyguards killed Prime Minister Indira Gandhi. Mobs then murdered Sikhs across India: 2,733 in Delhi alone, by the official count. In 2018 the Delhi High Court called these killings crimes against humanity, “engineered by political actors with the assistance of the law enforcement agencies.” [s7]",
+      "On August 5, 2012, a gunman killed six worshipers at a gurdwara in Oak Creek, Wisconsin. [s8] A seventh, the priest Baba Punjab Singh, died of his wounds in 2020. [s25]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "August and September 1947",
+       "title": "Muslims driven out of East Punjab",
+       "text": [
+        "When British India was divided, the border cut through the land of the Sikhs. Armed Sikh bands called jathas attacked Muslim villages, trains and columns of refugees in East Punjab. Almost the whole Muslim population was killed or fled. Sikhs and Hindus were driven out of West Punjab in the same weeks. [s5]",
+        "The political scientist Paul Brass writes that Sikh leaders were not moved only by revenge for Rawalpindi. They wanted the Sikhs gathered in one area without Muslims. In July 1947 two of them told the British governor that a massacre of Muslims would be the way, if there was no agreed exchange of people. Some Sikh princes were reported to have given the bands arms and shelter, though this was never fully documented. [s5]"
+       ],
+       "role": "both",
+       "why": "The aim was land and safety for a community defined by its religion. The bands were tied to gurdwaras and to a Sikh party.",
+       "records": [
+        "partition-of-india-violence"
+       ],
+       "year": 1947
+      },
+      {
+       "when": "October 31, 1984",
+       "title": "The murder of Indira Gandhi",
+       "text": [
+        "Indira Gandhi, India's prime minister, had ordered the army into the Golden Temple. Four months later, two of her Sikh bodyguards shot her dead. [s9]",
+        "The men who took revenge for her chose Sikhs who had nothing to do with it. Part four tells what they did."
+       ],
+       "role": "both",
+       "why": "It was revenge for an attack on the holiest place of the Sikhs, in the middle of a political conflict.",
+       "year": 1984
+      },
+      {
+       "when": "June 23, 1985",
+       "title": "The bombing of Air India Flight 182",
+       "text": [
+        "A bomb in a suitcase blew up an Air India plane off Ireland and killed all 329 people on board. Another bomb, meant for a second flight, killed two baggage handlers in Tokyo. A Canadian inquiry found that both were planted by the same group of Sikh terrorists. It called this the largest mass murder in Canadian history. [s10]",
+        "The inquiry blamed the police and security services too, for “a cascading series of errors.” One man was convicted of manslaughter for his part in making the bombs. Two others were acquitted in 2005. [s10]"
+       ],
+       "role": "both",
+       "why": "The bombers wanted a separate Sikh state and revenge on India's government. They killed families on their way to visit relatives.",
+       "against": "Tara Singh Hayer, a Sikh editor in British Columbia, wrote against the men of violence. He was shot and paralyzed in 1988, and murdered in November 1998. [s11] [s12]",
+       "year": 1985
+      },
+      {
+       "when": "1980s to 1993",
+       "title": "Hindus taken off buses and shot",
+       "text": [
+        "Armed groups fought for a separate Sikh state, Khalistan. Again and again they stopped buses and trains, picked out the Hindus and shot them. In July 1987 they killed about forty people on a bus in Punjab, all of them Hindu pilgrims, and 34 more on two buses the next day. In June 1991 gunmen killed at least 75 people on two trains. On one they picked out the Hindus. On the other they shot at everyone, and many Sikhs died too. [s13] Part of the aim was to drive Hindus out of Punjab. [s15]",
+        "The same groups murdered Sikhs who disagreed with them, journalists, judges and the families of policemen. [s14] [s15] Human Rights Watch and Amnesty International also documented torture, disappearances and murder by the Indian police. [s13] [s14]"
+       ],
+       "role": "both",
+       "why": "The goal was a state. The victims were chosen by religion.",
+       "year": 1987
+      },
+      {
+       "when": "Into the present",
+       "title": "Caste in the gurdwara",
+       "text": [
+        "The Gurus rejected caste. It remains among Sikhs all the same. [s16] A survey of 116 villages in one part of Amritsar district found that Dalits, the people once called untouchable, had gurdwaras of their own in 68. [s17]",
+        "In the village of Talhan, landowning Jats kept Dalits off the committee of a popular shrine. The Dalits went to court. In January 2003 the Jats told the rest of the village to have no dealings with them, and barred them from the fields. In June the two sides agreed that two Dalits would join. They clashed again two days later. Violence spread to the city of Jalandhar, where one person was killed when police opened fire. [s18]"
+       ],
+       "role": "institution",
+       "why": "No Sikh teaching calls for it. Shrines and those who run them have let it live on.",
+       "against": "Sikh leaders and scholars have called for “a moral self-criticism.” [s16] Some Sikh organizations spoke up against the boycott at Talhan. [s18]",
+       "year": 2003
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Free food for anyone. The kitchen of the Golden Temple feeds more than 100,000 people a day on average, of any religion or none. [s19]",
+      "Breaking caste at the table. Sitting together to eat was a challenge to a society in which many would not eat with people of other castes. Part five shows how far practice still falls short.",
+      "Answering hate. After the murders at Oak Creek, a visiting official of the U.S. Justice Department wrote that the members of the gurdwara had reacted “with courage, compassion and strength.” [s20]",
+      "Reform from inside. In the late 1800s the Singh Sabha movement set out to renew Sikh life and teaching. [s1] In 2001 the Akal Takht, the highest Sikh authority, forbade the abortion of girls because they are girls, on pain of being cast out. The practice has gone on. [s21]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "May women sing at the Golden Temple?",
+       "The code says that any Sikh may sing hymns before a congregation. At the Golden Temple only men do. The committee that runs it voted for equality in 1940 and never carried it out. In November 2019 the Punjab assembly asked it to change. [s3]"
+      ],
+      [
+       "Was Guru Arjan killed for his faith?",
+       "The emperor Jahangir wrote in his memoirs that he had long wanted to end the Guru's “false trade” or bring him to Islam. He gave the order after hearing that the Guru had blessed a rebel prince. [s22] Sikhs remember a martyr. Scholars still argue about how much was religion and how much politics."
+      ],
+      [
+       "Should there be a separate Sikh state?",
+       "Asking for one in peace is a political opinion, and holding it is not a crime of the faith. The harm in part five was done by armed groups, and many of the people they killed were Sikhs. [s14] India's government has at times treated peaceful Sikhs as enemies, and part four shows where that led."
+      ],
+      [
+       "Does the sword mean that Sikhism is a warrior religion?",
+       "The sixth Guru took up arms after his father was executed, and the Khalsa fought Mughal and Afghan armies for most of its first century. [s1] Sikhs describe the sword as a duty to defend others. The record shows it used both ways."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "India's census counted 20.8 million Sikhs in 2011, 1.7 percent of the country. [s23] We have not found a reliable count for the world. The Pew Research Center does not count Sikhs on their own. [s24]",
+      "In the West, Sikh men who wear turbans have often been attacked by people who took them for Muslims, or who hated anyone foreign. In India, few people have answered for 1984. [s26] One former member of parliament was sentenced to life in prison in 2018, thirty-four years later. [s7]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The Canadian inquiry into Flight 182, the Delhi High Court's judgment of 2018, and the reports of Human Rights Watch and Amnesty International, which blame both sides in Punjab.",
+      "Weaker ground. The early life of Guru Nanak, and the numbers killed in 1947, which nobody counted. The account of the British governor's talks in July 1947 is his own.",
+      "What is missing. This profile says little about Sikhs in Pakistan, Britain and East Africa, about Sikh soldiers in British armies, or about recent killings of Sikh activists abroad, which are before the courts. No Sikh community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. Sikh teaching puts equality and service first, and the free kitchens keep that promise every day. The worst harm on this page came when leaders tied the survival of the faith to a territory, and treated their neighbors as an obstacle. That is our reading of these cases, not a finding about Sikhs as a whole."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "An Overview of Sikh History, in The Oxford Handbook of Sikh Studies, 2014, edited by Pashaura Singh and Louis Fenech",
+     "publisher": "Oxford University Press",
+     "url": "https://api.pageplace.de/preview/DT0400.9780191004117_A23539375/preview-9780191004117_A23539375.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Sikhism, a brochure",
+     "publisher": "The Sikh Coalition",
+     "url": "https://www.sikhcoalition.org/documents/pdf/sikhi_brochure.pdf",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Why, despite no rule, women are not allowed kirtan sewa at Golden Temple, 2019",
+     "publisher": "The Indian Express",
+     "url": "https://indianexpress.com/article/explained/explained-why-despite-no-rule-women-not-allowed-kirtan-sewa-in-golden-temple-6120964/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Sikh Rehat Maryada, the code of conduct, section one",
+     "publisher": "Shiromani Gurdwara Parbandhak Committee",
+     "url": "https://old.sgpc.net/rehat_maryada/section_one.html",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Paul R. Brass, The partition of India and retributive genocide in the Punjab, 1946 to 1947, Journal of Genocide Research, 2003",
+     "publisher": "South Asia Citizens Web",
+     "url": "https://www.sacw.net/article2283.html",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Statement on the Indian Operation at Sri Harmandir Sahib in 1984, February 4, 2014",
+     "publisher": "Government of the United Kingdom",
+     "url": "https://www.gov.uk/government/speeches/statement-on-the-indian-operation-at-sri-harmandir-sahib-in-1984",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "1984 Anti-Sikh Riots Amount To Crimes Against Humanity, Observes Delhi HC, 2018",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/1984-anti-sikh-riots-amount-to-crimes-against-humanity-observes-delhi-hc",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Special Note: Responding to the Oak Creek Tragedy, 2012",
+     "publisher": "U.S. Department of Justice",
+     "url": "https://www.justice.gov/crt/special-note-responding-oak-creek-tragedy",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Ex-politician guilty of inciting anti-Sikh riots, 2018",
+     "publisher": "CNN",
+     "url": "https://www.cnn.com/2018/12/17/asia/sajjan-kumar-verdict-intl",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Air India Flight 182: A Canadian Tragedy, final report, volume one, 2010",
+     "publisher": "Commission of Inquiry, Public Safety Canada",
+     "url": "https://www.publicsafety.gc.ca/lbrr/archives/cn33719-1-eng.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Air India Flight 182: A Canadian Tragedy, reader's guide, 2010",
+     "publisher": "Commission of Inquiry, Public Safety Canada",
+     "url": "https://www.publicsafety.gc.ca/lbrr/archives/cn33719-rg-eng.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Sikh Editor Murdered, Maclean's, 1998",
+     "publisher": "The Canadian Encyclopedia",
+     "url": "https://thecanadianencyclopedia.ca/index.php/en/article/sikh-editor-murdered",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Arms and Abuses in Indian Punjab and Kashmir, 1994",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/reports/pdfs/i/india/india949.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "India: human rights violations in Punjab, 1991",
+     "publisher": "Amnesty International",
+     "url": "https://www.amnesty.org/en/wp-content/uploads/2021/06/asa200111991en.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Dead Silence: the Legacy of Human Rights Abuses in Punjab, 1994",
+     "publisher": "Human Rights Watch and Physicians for Human Rights",
+     "url": "https://www.hrw.org/reports/India0594.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Surinder S. Jodhka, Sikh Religion and Contentions around Caste, Religions, 2024",
+     "publisher": "MDPI",
+     "url": "https://www.mdpi.com/2077-1444/15/10/1219",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Ronki Ram, Ravidass, Dera Sachkhand Ballan and the Question of Dalit Identity in Punjab, 2009",
+     "publisher": "Journal of Punjab Studies",
+     "url": "https://www.punjab.global.ucsb.edu/sites/default/files/sitefiles/journals/volume16/no1/1-Ronki%20Ram16.1.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Surinder S. Jodhka and Prakash Louis, Caste Tensions in Punjab: Talhan and Beyond, Economic and Political Weekly, 2003",
+     "publisher": "ResearchGate",
+     "url": "https://www.researchgate.net/publication/262123518_Caste_Tensions_in_Punjab_Talhan_and_Beyond",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "“Concept of equality” pervades world's biggest community kitchen, 2018",
+     "publisher": "IANS, in Gulf News",
+     "url": "https://gulfnews.com/world/asia/india/concept-of-equality-pervades-worlds-biggest-community-kitchen-1.2209659",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "A Visit to Oak Creek, by Tom Perez, 2012",
+     "publisher": "U.S. Department of Justice",
+     "url": "https://www.justice.gov/archives/opa/blog/visit-oak-creek",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Swati Narayan, Religion and Female–Male Ratios in India, 2018",
+     "publisher": "Indian Journal of Human Development",
+     "url": "https://doi.org/10.1177/0973703018813799",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Pashaura Singh, Understanding the Martyrdom of Guru Arjan, 2005",
+     "publisher": "Journal of Punjab Studies",
+     "url": "https://www.punjab.global.ucsb.edu/sites/default/files/sitefiles/journals/volume12/no1/3_singh.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s23",
+     "title": "Census 2011: population by religious communities",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=126326",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s24",
+     "title": "Other religions: population change, 2010 to 2020",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/religion/2025/06/09/other-religions-population-change/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s25",
+     "title": "Priest Paralyzed In 2012 Sikh Temple Shooting Dies, 2020",
+     "publisher": "Wisconsin Public Radio",
+     "url": "https://www.wpr.org/justice/priest-paralyzed-2012-sikh-temple-shooting-dies",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s26",
+     "title": "India: No Justice for 1984 Anti-Sikh Bloodshed, 2014",
+     "publisher": "Human Rights Watch",
+     "url": "https://www.hrw.org/news/2014/10/29/india-no-justice-1984-anti-sikh-bloodshed",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Sikh Sikhs Sikhi Guru Nanak Guru Granth Sahib Khalsa Punjab gurdwara langar Golden Temple Amritsar Akal Takht Harmandir Sahib turban kirpan Waheguru sij sijs",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "Guru Nanak, 1469 to 1539. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Initiated Khalsa Sikhs and others who are not initiated. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Guru Granth Sahib. [s1]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The Singh Sabha, in the late 1800s. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "20.8 million in India in 2011. No firm count for the world. [s23]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": 1500,
+     "when": "About 1500",
+     "title": "Guru Nanak begins to teach",
+     "text": "He was born in 1469. The stories of his life were written down later. [s1]",
+     "kind": "origins",
+     "evidence": "teaching",
+     "part": "origins"
+    },
+    {
+     "year": 1604,
+     "when": "1604",
+     "title": "The scripture is compiled",
+     "text": "Guru Arjan gathers the hymns. [s1]",
+     "kind": "text",
+     "evidence": "testimony",
+     "part": "scriptures"
+    },
+    {
+     "year": 1675,
+     "when": "1675",
+     "title": "The ninth Guru is executed",
+     "text": "The Mughal emperor Aurangzeb has Tegh Bahadur put to death in Delhi. [s1]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1699,
+     "when": "1699",
+     "title": "The Khalsa",
+     "text": "Guru Gobind Singh founds the community of initiated Sikhs. [s1]",
+     "kind": "origins",
+     "evidence": "testimony",
+     "part": "origins"
+    },
+    {
+     "year": 1799,
+     "when": "1799",
+     "title": "A Sikh kingdom",
+     "text": "Ranjit Singh takes Lahore. Britain annexes the kingdom fifty years later. [s1]",
+     "kind": "spread",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1940,
+     "when": "March 9, 1940",
+     "title": "A vote for women",
+     "text": "A committee of the body that runs the Golden Temple says that women should have the same rights as men. It is not carried out. [s3]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "controversies"
+    },
+    {
+     "year": 1984,
+     "when": "November 1984",
+     "title": "Sikhs murdered in Delhi",
+     "text": "Mobs kill 2,733 people there, by the official count. [s7]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2012,
+     "when": "August 5, 2012",
+     "title": "The attack at Oak Creek",
+     "text": "A gunman kills six worshipers in Wisconsin. [s8]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "positive",
+     "scope": "Punjab, since 1604",
+     "what": "The Sikh scripture includes hymns by people of other faiths. [s2]"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "East Punjab, 1947",
+     "what": "Sikh bands drove out and killed Muslims because they were Muslims. [s5]",
+     "drivers": [
+      "religious",
+      "territorial",
+      "political"
+     ],
+     "chapter": "Muslims driven out of East Punjab"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Punjab, 1987 to 1991",
+     "what": "Militants took Hindus off buses and trains and shot them. [s13]",
+     "drivers": [
+      "religious",
+      "territorial"
+     ],
+     "chapter": "Hindus taken off buses and shot"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Punjab, 1799 to 1849",
+     "what": "Ranjit Singh, a Khalsa Sikh, ruled people of several religions and accepted different kinds of Sikhs. He ruled as a conqueror. [s1]",
+     "drivers": [
+      "political"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Sikhs have founded many schools. We have not yet opened a source that measures the effect."
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "The Golden Temple, 1940 to 2019",
+     "what": "The code treats women and men alike. Women still did not sing at the holiest shrine. [s3]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Amritsar, 2018",
+     "what": "The Golden Temple's kitchen fed more than 100,000 people a day. [s19]"
+    },
+    {
+     "area": "culture",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Not yet researched."
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "British Columbia, 1985 to 1998",
+     "what": "Tara Singh Hayer spoke out against Sikh violence and was killed. [s11] [s12]",
+     "chapter": "The bombing of Air India Flight 182"
+    }
+   ]
   }
  ],
  "areas": [
@@ -5938,8 +7477,12 @@
    "name": "World Religions",
    "es": "Religiones del mundo",
    "state": "open",
-   "text": "Every tradition in the same nine parts. Six profiles are written so far.",
+   "text": "Every tradition in the same nine parts. Nine profiles are written so far.",
    "links": [
+    [
+     "Baháʼí Faith",
+     "belief/bahai.html"
+    ],
     [
      "Buddhism",
      "belief/buddhism.html"
@@ -5957,12 +7500,20 @@
      "belief/islam.html"
     ],
     [
+     "Jainism",
+     "belief/jainism.html"
+    ],
+    [
      "Judaism",
      "belief/judaism.html"
     ],
     [
      "Secular humanism",
      "belief/humanism.html"
+    ],
+    [
+     "Sikhism",
+     "belief/sikhism.html"
     ],
     [
      "All the families",
