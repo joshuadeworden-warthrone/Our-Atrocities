@@ -15171,11 +15171,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "slavery-united-states"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -15188,6 +15188,10 @@
       {
         "date": "2026-12-17",
         "change": "Linked under the colonization-of-the-americas overview (parent)."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the three existing sources again and added Consuelo Varela’s book on the Bobadilla inquiry, Columbus’s 1494 memorial, three studies by Massimo Livi-Bacci, Erin Stone’s dissertation and Michele de Cuneo’s letter. The 1495 shipment now reads about 500 to 550 people with about 200 dead at sea, where it read 500 with 300 survivors; the record adds at least 1,500 people sent for sale by 1500, and population estimates for the Taíno. Each view is now cited to the source that holds it. Cited each sentence. Published."
       }
     ],
     "id": "columbus-hispaniola",
@@ -15221,7 +15225,7 @@
       "misconduct": [
         {
           "kind": "slavery",
-          "quote": "loaded his ships with about 500 enslaved Taíno for sale in Spain"
+          "quote": "chose about 500 of some 1,600 captives to send to Spain as slaves"
         }
       ],
       "legal": [
@@ -15233,32 +15237,38 @@
       ],
       "interpretation": [
         {
-          "by": "Historians using the Bobadilla report",
-          "quote": "describe his government as tyrannical"
+          "by": "The historian Consuelo Varela",
+          "quote": "Columbus' government was characterized by a form of tyranny"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": {
-        "low": 500,
-        "high": 500,
-        "note": "Taíno shipped to Spain as slaves in early 1495; about 300 survived the voyage (LDHI)"
+        "low": 1500,
+        "high": null,
+        "note": "At least 1,500 Indigenous people had been sent to Spain for sale by 1500 (Consuelo Varela). In the shipment of February 1495, about 500 to 550 people were embarked and about 200 died at sea."
       },
-      "notes": "The Taíno population of Hispaniola collapsed after 1492; the Library of Congress says many died of diseases brought by the Spaniards."
+      "notes": "Massimo Livi-Bacci estimates that 100,000 to 400,000 Taíno lived on Hispaniola in 1492, most likely 200,000 to 300,000; about 60,000 were left around 1508 and 26,000 in 1514."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Christopher Columbus, sailing for the Spanish Crown, crossed the Atlantic in 1492 and made four voyages to the Caribbean and Central America, beginning lasting contact between Europe and the Americas. As governor of Hispaniola from 1493 he ran the first Spanish colony there. The monarchs let colonists compel Taíno people to pay tribute, often in labor. In early 1495 Columbus loaded his ships with about 500 enslaved Taíno for sale in Spain; only about 300 survived the voyage. A royal investigator, Francisco de Bobadilla, removed Columbus as governor and sent him and his brothers back to Spain in chains. Columbus was set free but never recovered his titles.",
-      "who_was_affected": "The Taíno people of Hispaniola, and others in the colony punished under Columbus's rule.",
-      "what_the_records_show": "Bobadilla's 48-page report, with testimony from 23 people, lay undiscovered in a state archive in Valladolid, Spain, until 2005 and was studied by Spanish historians including Consuelo Varela. It records punishments such as cutting off a man's nose and ears for stealing corn before auctioning him as a slave. Varela summarized: 'Columbus' government was characterized by a form of tyranny.' The Spanish monarchs quickly cut short Columbus's slaving and in 1501 ordered Hispaniola's governor to return property taken from Taíno and pay them wages.",
+      "what_happened": "Christopher Columbus reached the Caribbean in 1492 [s1]. He returned at the end of 1493 with 17 ships and 1,200 men and founded the settlement of Isabela on the north coast of Hispaniola [s6]. Between 1494 and 1496 the Spaniards tried to subjugate the Taíno, imposed a tribute in gold and kind on them, and crushed their rebellions [s6]. Many Taíno abandoned their fields and fled to the mountains, which brought widespread famine and high mortality [s6]. On January 30, 1494 Columbus proposed to the monarchs that ships bringing cattle and supplies be paid with slaves taken from among the Caribs [s5]. The monarchs answered that the matter was suspended for the time being [s5]. In February 1495, after a campaign of retaliation, Columbus chose about 500 of some 1,600 captives to send to Spain as slaves [s9]. Michele de Cuneo, who sailed with them, wrote that 550 were embarked on February 17 and that about 200 died near Spain and were cast into the sea [s10]. Consuelo Varela writes that by 1500 at least 1,500 Indigenous people had been sent to be sold, most of them on the admiral’s account [s4]. Columbus left in 1496, and his brother Bartolomé governed in his place [s6]. Many colonists resented the family’s rule, and discontent turned into open rebellion [s6]. Francisco de Bobadilla, sent by the monarchs as judge and governor, reached Santo Domingo on August 23, 1500 [s4]. He removed Columbus as governor, and Columbus and his brothers were made to go back to Spain, Columbus in chains [s2]. Columbus was set free but never recovered his titles [s2].",
+      "who_was_affected": "The Taíno were the most numerous Indigenous people of the Caribbean when Columbus arrived [s1]. Massimo Livi-Bacci estimates that between 100,000 and 400,000 people lived on Hispaniola in 1492 [s6]. He thinks 200,000 to 300,000 most likely [s7]. About 60,000 were left around 1508, and a count in 1514 found 26,000 [s6]. A smallpox epidemic that broke out at the end of 1518 killed many of the survivors [s6]. Livi-Bacci argues that epidemics alone do not explain the collapse, and points to forced work in the gold mines, the moving of communities from master to master, lack of food and low fertility [s8]. Spanish colonists were punished as well: one man caught stealing corn had his nose and ears cut off and was auctioned as a slave [s2].",
+      "what_the_records_show": "Bobadilla’s inquiry gathered the testimony of 23 people in a 48-page document [s2]. It lay undiscovered in a Spanish state archive until 2005 [s2]. Varela and Isabel Aguirre published it in 2006 [s4]. Witnesses told the inquiry that Columbus would not allow Indians to be baptized, so that he could sell them as slaves [s4]. Varela told journalists that “Columbus' government was characterized by a form of tyranny” [s2]. She also writes that Columbus acted by a code that was usual at the time, one he had seen practised in Portugal, in Guinea and in Castile [s4]. Soon after the inquiry the monarchs ruled that the Indians of Hispaniola, as their vassals, could not be sold as slaves [s4]. On September 3, 1501 they replaced Bobadilla with Nicolás de Ovando [s4]. In 1501 they also ordered the governor to return property taken from the Taíno and to pay them wages for their labor [s3].",
       "what_those_responsible_said": [
         {
           "date": "1492",
           "speaker": "Christopher Columbus, letter on the first voyage",
           "quote": "very many islands, filled with innumerable people",
           "source_id": "s1"
+        },
+        {
+          "date": "1494-01-30",
+          "speaker": "Christopher Columbus, memorial to the King and Queen",
+          "quote": "the latter might be paid with slaves, taken from among the Caribbees",
+          "source_id": "s5"
         }
       ],
       "what_is_disputed": [
@@ -15266,12 +15276,16 @@
           "question": "How should Columbus be remembered?",
           "positions": [
             {
-              "view": "He is honored for the voyages that connected Europe and the Americas and for his skill as a navigator.",
+              "view": "His report of the first voyage made him famous throughout Europe and earned him the title of Admiral.",
               "source_id": "s1"
             },
             {
-              "view": "Historians using the Bobadilla report and Spanish records describe his government as tyrannical and say he began the enslavement of Native Americans for sale.",
+              "view": "Varela, from the Bobadilla inquiry, says that Columbus and his brothers come across as tyrants and that there were good reasons to remove him.",
               "source_id": "s2"
+            },
+            {
+              "view": "Varela also writes that in selling slaves Columbus followed a code that was usual at the time.",
+              "source_id": "s4"
             }
           ]
         },
@@ -15279,8 +15293,12 @@
           "question": "How many Taíno died, and why?",
           "positions": [
             {
-              "view": "By 1550 the Taíno were close to extinction, many killed by diseases brought by the Spaniards; the role of violence, forced labor and famine, and the 1492 population, still need Tier 2 sources here.",
+              "view": "The Library of Congress says that by 1550 the Taíno were close to extinction, many having died of diseases brought by the Spaniards.",
               "source_id": "s1"
+            },
+            {
+              "view": "Livi-Bacci finds no trace of a major epidemic before 1518, when fewer than 20,000 of a few hundred thousand Taíno were left, and gives weight to forced labor, dislocation, hunger and low fertility.",
+              "source_id": "s8"
             }
           ]
         }
@@ -15294,8 +15312,8 @@
         "publisher": "Library of Congress",
         "url": "https://loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -15304,8 +15322,8 @@
         "publisher": "The Guardian / Taipei Times",
         "url": "https://www.taipeitimes.com/News/world/archives/2006/08/08/2003322345",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -15314,20 +15332,88 @@
         "publisher": "Lowcountry Digital History Initiative, College of Charleston",
         "url": "https://ldhi.library.cofc.edu/exhibits/show/african_laborers_for_a_new_emp/the_spanish_and_new_world_slav",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "La caída de Cristóbal Colón: el juicio de Bobadilla, Consuelo Varela, with the transcription by Isabel Aguirre (2006)",
+        "publisher": "Marcial Pons Historia",
+        "url": "https://books.google.com/books?id=SwtMUtesSDEC",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "catalogue page opened; the chapters on the colony to 1500, the sale of slaves and the aftermath read in a full copy elsewhere 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Memorial of Christopher Columbus to the King and Queen, sent with Antonio de Torres, January 30, 1494, with the sovereigns’ replies, in Select Letters of Christopher Columbus, translated by R. H. Major (Hakluyt Society, 1870)",
+        "publisher": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/files/77820/77820-h/77820-h.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the memorial read 2026-12-27",
+        "reliability": "Columbus’s own proposal and the Crown’s answer."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Return to Hispaniola: Reassessing a Demographic Catastrophe, Massimo Livi-Bacci, Hispanic American Historical Review, vol. 83, no. 1 (2003), pages 3 to 51",
+        "publisher": "Duke University Press",
+        "url": "https://doi.org/10.1215/00182168-83-1-3",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Las múltiples causas de la catástrofe: consideraciones teóricas y empíricas, Massimo Livi Bacci, Revista de Indias, vol. 63, no. 227 (2003)",
+        "publisher": "Consejo Superior de Investigaciones Científicas",
+        "url": "https://doi.org/10.3989/revindias.2003.i227.550",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on the population of Hispaniola read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "The Depopulation of Hispanic America after the Conquest, Massimo Livi-Bacci, Population and Development Review (2006)",
+        "publisher": "University of Florence (author’s copy)",
+        "url": "https://labdisia.disia.unifi.it/livi/pubblicazioni/depopulation-of-hispanic-america.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on Hispaniola read 2026-12-27"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "Indian Harvest: The Rise of the Indigenous Slave Trade and Diaspora from Española to the Circum-Caribbean, 1492-1542, Erin Woodruff Stone (doctoral dissertation, 2014)",
+        "publisher": "Vanderbilt University",
+        "url": "https://irbe.library.vanderbilt.edu/server/api/core/bitstreams/413daca0-c453-448e-8653-4a674c3c6d04/content",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on the captives of February 1495 read 2026-12-27"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Michele de Cuneo, letter on Columbus’s second voyage (1495), translated by Samuel Eliot Morison, excerpted in Civilizations in Contact: The Caribbean",
+        "publisher": "Broadview Press (sample pages)",
+        "url": "https://broadviewpress.com/wp-content/uploads/2022/12/Civilizations-in-Context-The-Caribbean.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the excerpt from the letter read 2026-12-27",
+        "reliability": "An eyewitness who sailed with the captives and was a friend of Columbus."
       }
     ],
-    "review_notes": [
-      "Needs Tier 1 and Tier 2: Varela and Aguirre, La caída de Cristóbal Colón (2006), and Livi Bacci or Noble David Cook on Taíno population.",
-      "First disputed position (Columbus honored for his voyages and navigation) cites s1, which doesn't say it; add a Tier 2 source (Morison or Fernández-Armesto). 'Major feat of seamanship' and 'Genoese' were cut until sourced.",
-      "The year Bobadilla arrived (1500) and the 1495 figures (s3 only) need a second source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-27",
     "parent": "colonization-of-the-americas"
   },
   {
@@ -36587,12 +36673,12 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "great-famine-1876-1878",
       "bengal-famine-1943"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -36601,6 +36687,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 summary: mortality range, 'greatest calamities', absence of relief and refusal to lower revenue confirmed. Cut 1765 diwani, 1769 monsoon and Bihar (not in summary). Still needs a Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the East India Company officers’ 1772 letter, Vinita Damodaran’s article and Tim Dyson’s assessment as reported in a journal review. The record now shows a death toll: between 1 million and 10 million, with the source of each end, where it showed only a share of the population. Added the 1765 transfer of the revenue, the failed rains, the tax increase of 1770 and the small relief. Cited each sentence. Published."
       }
     ],
     "id": "bengal-famine-1770",
@@ -36637,29 +36727,61 @@
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "debate how much the Company's revenue collection and lack of relief made it worse"
+          "by": "The historian Vinita Damodaran",
+          "quote": "more concerned about the collection of revenue than about the famine-stricken people"
         }
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 1000000,
+        "high": 10000000,
+        "note": "Low: between 1 and 2 million in the worst-hit districts (Rajat Datta, as reported by Tim Dyson). High: ten million, W. W. Hunter’s reading of the 1772 report of “at least one-third” of the inhabitants; Dyson judges that the deaths have almost certainly been overstated."
+      },
       "affected": null,
-      "notes": "Historian John McLane writes that the famine 'carried off between one sixth and one third of the population' of Bengal. The size of that population is not reliably known."
+      "notes": "Nobody counted the population before or after the famine, so every figure is an estimate. John McLane gives between one sixth and one third of the population."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Famine struck Bengal in 1769–1771, after Maratha invasions and heavy revenue demands, in a region historically spared large-scale monsoon failures. With no relief, it killed between one sixth and one third of the population, and the East India Company refused to lower its revenue demands on the survivors.",
-      "who_was_affected": "Peasants and the rural poor of Bengal. Historian John McLane estimates that between one sixth and one third of the population died.",
-      "what_the_records_show": "McLane's study of eighteenth-century Bengal calls the famine one of the greatest calamities in Bengal's history.",
-      "what_those_responsible_said": [],
+      "what_happened": "In 1765 authority over the Mughal provinces of Bengal, Bihar and Orissa passed to the East India Company [s3]. Under a system of dual government the Company was formally responsible only for collecting the revenue [s3]. The monsoon partly failed in Bengal and Bihar in 1768, and by September 1769 the rice fields were dry [s3]. The famine devastated western and northern Bengal and Bihar, and people went on dying all through the summer of 1770 [s3]. In April 1770 the Company’s council added 10 percent to the land tax for the following year [s3]. Less than 5 percent of the land tax was remitted [s3]. The Company’s contribution to relief came to £4,000 over six months [s3]. John McLane writes that the East India Company refused to lower its revenue demands on the survivors [s1]. Warren Hastings and his council reported in 1772 that the net collections of 1771 exceeded even those of 1768 [s2]. They wrote that the revenue had not fallen because it was “violently kept up to its former Standard” [s2]. One tax, they explained, made the remaining inhabitants pay the rents of neighbours who had died or fled [s2].",
+      "who_was_affected": "The dead were the people of Bengal and Bihar, cultivators above all [s3]. The 1772 letter put the loss at “at least one-third of the Inhabitants of the Province” [s2]. W. W. Hunter, who printed the letter, concluded from it that ten million people had died [s2]. McLane writes that the famine carried off between one sixth and one third of the population [s1]. Tim Dyson judges that the number of deaths has almost certainly been overstated [s5]. He reasons that ten million deaths in a population of 30 million would mean a rise of at least 500 percent in the death rate [s4]. Rajat Datta’s research, as Dyson reports it, finds that western and north-eastern Bengal bore the brunt and puts the famine deaths in those districts at between 1 and 2 million [s4].",
+      "what_the_records_show": "The main record is the letter that the President and Council at Fort William sent to the Company’s directors on November 3, 1772 [s2]. The Company had little statistical information about its new territories, and precise figures for the dead cannot be established [s3]. In 1772 Hastings called for the Company to take on the government of Bengal openly, which ended the dual system [s3]. Vinita Damodaran concludes that the Bengal government was more concerned about the collection of revenue than about the famine-stricken people [s3]. McLane notes that there were few signs that people blamed human agency for the absence of relief [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1772-11-03",
+          "speaker": "The President and Council at Fort William (Warren Hastings), letter to the Court of Directors",
+          "quote": "notwithstanding the loss of at least one-third of the Inhabitants of the Province, and the consequent decrease of the Cultivation, the nett collections of the year 1771 exceeded even those of 1768",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "The Company’s officers wrote in 1772 of at least one third of the inhabitants, which Hunter read as ten million people.",
+              "source_id": "s2"
+            },
+            {
+              "view": "McLane gives between one sixth and one third of the population.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Dyson concludes that ten million is far too high; Datta’s estimate for the worst-hit districts is 1 to 2 million.",
+              "source_id": "s4"
+            }
+          ]
+        },
         {
           "question": "How far was the East India Company to blame?",
           "positions": [
             {
-              "view": "Drought caused the crop failure; historians debate how much the Company's revenue collection and lack of relief made it worse.",
+              "view": "Damodaran writes that the failure of the rains began the famine, and that the government’s tax collection, small relief and limits on moving grain made it worse.",
+              "source_id": "s3"
+            },
+            {
+              "view": "McLane sets the famine in the wake of the Maratha invasions and the revenue exactions of earlier rulers as well as of the Company.",
               "source_id": "s1"
             }
           ]
@@ -36674,22 +36796,57 @@
         "publisher": "Cambridge University Press",
         "url": "https://www.cambridge.org/core/books/abs/land-and-local-kingship-in-eighteenthcentury-bengal/famine-of-1770/932B785B5186FD79ADB4EC5FF5127F85",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read (chapter summary only); claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the chapter summary read 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Letter of the President and Council to the Court of Directors, Fort William, November 3, 1772 (“Bengal in 1772, portrayed by Warren Hastings”), printed as Appendix A of W. W. Hunter, The Annals of Rural Bengal, with Hunter’s chapter on the famine",
+        "publisher": "W. W. Hunter, The Annals of Rural Bengal (digitized copy of the printed book)",
+        "url": "https://library.bjp.org/jspui/bitstream/123456789/87/1/Annals%20of%20Rural%20Bengal%20-%20WW%20Hunter.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; Hunter’s pages on the death toll and the 1772 letter read 2026-12-27",
+        "reliability": "The East India Company’s own officers reporting to its directors."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Famine in Bengal: A Comparison of the 1770 Famine in Bengal and the 1897 Famine in Chotanagpur, Vinita Damodaran, The Medieval History Journal, vol. 10 (2007), pages 143 to 181",
+        "publisher": "SAGE Publications (copy on ResearchGate)",
+        "url": "https://www.researchgate.net/publication/240717250_Famine_in_Bengal_A_Comparison_of_the_1770_Famine_in_Bengal_and_the_1897_Famine_in_Chotanagpur",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on 1770 read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Review of Tim Dyson, A Population History of India, by Sonalde Desai, Population and Development Review, vol. 45, no. 1 (March 2019)",
+        "publisher": "Wiley",
+        "url": "https://doi.org/10.1111/padr.12242",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage that quotes Dyson on the 1769 to 1770 famine read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Mughal Decline to Early British Rule: c.1707 to c.1821, in Tim Dyson, A Population History of India (2018)",
+        "publisher": "Oxford University Press",
+        "url": "https://academic.oup.com/book/3581/chapter-abstract/144863710",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the chapter abstract read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Warren Hastings's 1772 report to the Court of Directors or other Company records.",
-      "Needs a second source for the mortality range and a Tier 2 source for the 'Company to blame' debate."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "additions": [
-      "Source the 1765 transfer of revenue collection (diwani) to the Company, the failed 1769 monsoon and the spread to Bihar (cut)."
-    ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -44562,11 +44719,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "qing-conquest-of-ming"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44579,6 +44736,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added a historian’s article that reports the work of Wakeman, Struve and Finnane, and the Chinese text of Wang Xiuchu’s account. The record no longer shows 800,000 as an upper figure for the dead: it now shows no number, and explains that historians reject the survivor’s figure. The end date is given as May 1645 because no opened source fixes the last day. Cited each sentence. Published."
       }
     ],
     "id": "yangzhou-massacre",
@@ -44592,8 +44753,8 @@
     },
     "date": {
       "start": "1645-05-20",
-      "end": "1645-05-29",
-      "display": "May 1645 (ten days)"
+      "end": "1645-05",
+      "display": "May 1645 (ten days in the survivor’s account)"
     },
     "responsible": [
       {
@@ -44615,38 +44776,34 @@
       ],
       "interpretation": [
         {
-          "by": "Modern historians",
-          "quote": "think the city could not have held that many people"
+          "by": "The historian Antonia Finnane",
+          "quote": "estimates that the city held no more than 175,000 people at the time"
         }
       ]
     },
     "scale": {
-      "killed": {
-        "low": null,
-        "high": 800000,
-        "note": "800,000 is the figure in Wang Xiuchu's eyewitness account; historians consider it far too high"
-      },
+      "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No reliable count exists. The survivor Wang Xiuchu wrote of more than 800,000 cremated bodies, a figure historians reject: Antonia Finnane estimates that the city held no more than 175,000 people at the time."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the Ming commander Shi Kefa refused to surrender Yangzhou, Qing forces took the city and killed its inhabitants over about ten days.",
-      "who_was_affected": "Residents of Yangzhou and refugees sheltering there.",
-      "what_the_records_show": "The main record is A Record of Ten Days in Yangzhou by survivor Wang Xiuchu, which was banned under the Qing and spread again in the late 1800s.",
+      "what_happened": "In May 1645 the Qing army under the Manchu commander Dodo besieged Yangzhou, where Shi Kefa, the Southern Ming minister of war, led the defense [s2]. For a week Dodo sought Shi Kefa’s surrender and was refused [s2]. The assault began on May 20 [s2]. Qing forces took the city and killed its inhabitants, and the slaughter went on for six days [s2]. The survivor Wang Xiuchu wrote that on the fifth day a Qing officer told him the prince would order the swords sheathed the next day [s3]. Wang dated what he lived through from the 25th day of the fourth month to the 5th day of the fifth month, ten days in all [s3].",
+      "who_was_affected": "The victims were residents of Yangzhou, along with soldiers and refugees who were in the city [s2]. Wang wrote that of eight members of his own family, only three were alive at the end [s3].",
+      "what_the_records_show": "The main record is the account of the survivor Wang Xiuchu [s2]. Wang wrote that the registers of cremated bodies listed more than 800,000, not counting people who drowned themselves, killed themselves behind closed doors or were carried off [s3]. Frederic Wakeman, as James Carter reports, viewed the number with skepticism, since estimates put the population of the whole prefecture at about one million [s2]. Antonia Finnane calls the figure “impossibly large” and estimates that the city held no more than 175,000 people at the time [s2]. The historian Zhang Defang guessed that only 20,000 to 30,000 residents were in the city when it was attacked, a figure others dispute as too low [s2]. Finnane also argues that the city recovered within a relatively short time [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Death toll",
+          "question": "How many people were killed?",
           "positions": [
             {
-              "view": "Wang Xiuchu wrote that more than 800,000 bodies were cremated.",
-              "source_id": "s1"
+              "view": "Wang Xiuchu wrote that the registers of cremated bodies listed more than 800,000.",
+              "source_id": "s3"
             },
             {
-              "view": "Modern historians think the city could not have held that many people.",
-              "source_id": "s1"
+              "view": "Finnane calls that figure impossibly large and estimates that the city held no more than 175,000 people; Zhang Defang guessed that 20,000 to 30,000 residents were present.",
+              "source_id": "s2"
             }
           ]
         }
@@ -44660,21 +44817,39 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/place/Yangzhou",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Yangzhou massacre of 1645, James Carter (May 18, 2022)",
+        "publisher": "The China Project",
+        "url": "https://thechinaproject.com/2022/05/18/the-yangzhou-massacre-of-1645/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A history professor’s article; it reports the work of Frederic Wakeman, Lynn Struve and Antonia Finnane."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Yangzhou shiri ji (揚州十日記), Wang Xiuchu’s account of the ten days (Chinese text)",
+        "publisher": "Chinese Text Project",
+        "url": "https://ctext.org/wiki.pl?chapter=684505&if=en&remap=gb",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read in Chinese; claims checked 2026-12-27",
+        "reliability": "A survivor’s account. The archive’s editors read it in Chinese; the summaries of it here are theirs."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 (e.g. Struve, Voices from the Ming-Qing Cataclysm, Yale UP) for the account and a modern estimate.",
-      "Pre-modern."
-    ],
+    "review_notes": [],
     "parent": "qing-conquest-of-ming",
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -47495,9 +47670,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -47510,6 +47685,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with four Brazilian and American sources: the Fundação Getulio Vargas atlas, the Museu da República’s chronology, Robert Levine’s study and Euclides da Cunha’s own book. Added the four expeditions with their dates and sizes, the surrender of October 2, the killing of prisoners and the survivors recorded in Salvador. The record shows no death toll, because the sources disagree widely; both views are given. Cited each sentence. Published."
       }
     ],
     "id": "canudos-war",
@@ -47543,22 +47722,36 @@
       "misconduct": [
         {
           "kind": "prisoners",
-          "quote": "many prisoners were executed"
+          "quote": "soldiers slit the throats of prisoners"
         },
         {
           "kind": "destruction",
-          "quote": "destroyed the settlement in October 1897"
+          "quote": "the army destroyed all 5,200 houses"
         }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 1896 and 1897 the young Brazilian republic sent four military expeditions against Canudos, a religious community of poor backlanders led by Antônio Conselheiro [s1]. The army destroyed the settlement in October 1897; many prisoners were executed [s1].",
-      "who_was_affected": "The people of Canudos, estimated in the tens of thousands.",
-      "what_the_records_show": "Journalist Euclides da Cunha's 'Os Sertões' (1902), based on his reporting with the army, is the classic account [s1].",
+      "what_happened": "In 1893 the wandering preacher Antônio Conselheiro and his followers settled at Canudos, an abandoned ranch in the backlands of Bahia, and founded the community of Belo Monte [s2]. It grew to more than five thousand huts [s4]. Between November 1896 and October 1897 the Brazilian republic sent four military expeditions against it [s3]. The first, of 113 men, was ambushed at Uauá in November 1896 and turned back [s3]. The second withdrew in January 1897 after two days of fighting [s3]. The third, of 1,300 soldiers, was beaten in March 1897, and its commander, Colonel Moreira César, died of his wounds [s3]. The defeat convinced many in the cities that Canudos was part of a plot to restore the monarchy [s2]. The fourth expedition began with 5,000 men and grew to between 8,000 and 10,000 [s3]. Conselheiro died of dysentery on September 22, 1897 [s4]. On October 2 one of his aides arranged the surrender of a group after a promise that their lives would be spared, and came out with hundreds of weak and wounded women, children and old men [s3]. Euclides da Cunha wrote that the able-bodied prisoners taken that day were not seen again after the morning of October 3 [s5]. The settlement fell on October 5, and the army destroyed all 5,200 houses [s4]. Robert Levine writes that soldiers slit the throats of prisoners in camps at Canudos and at Queimadas [s4].",
+      "who_was_affected": "The people of Canudos included freed slaves, people of mixed descent, rural peasants and townspeople [s4]. Levine puts the population nearer 15,000 or 20,000 than the often-cited 25,000 or 30,000 [s4]. The historical atlas of the Fundação Getulio Vargas says the war left more than 20,000 dead [s2]. Levine writes that many residents fled in the final months and that at most a few thousand died in the fighting [s4]. More than a thousand federal soldiers were killed [s4]. A citizens’ committee in Salvador recorded 146 survivors in its care, 16 of them women and the rest children [s4]. Its records note girls who had been raped or beaten by soldiers [s4].",
+      "what_the_records_show": "Euclides da Cunha’s Os Sertões, published in 1902, made the war famous [s2]. The Museu da República notes that his newspaper reports had left out the throat-cutting of prisoners and the violence against women and children that he witnessed [s3]. Two other reporters, Manoel Benício and Fávila Nunes, wrote at the time about the inhuman treatment of the women and children and the throat-cutting of prisoners [s3]. Priests who went to Canudos with the Salvador committee were kept away from the prisoner camps but learned of cruelties against the survivors [s4].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "The Fundação Getulio Vargas atlas gives more than 20,000 dead.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Levine argues that the settlement held 15,000 to 20,000 people, that many fled, and that at most a few thousand died in the fighting; he adds that nobody knows how many who escaped were later killed.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -47568,25 +47761,63 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/War-of-Canudos",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Guerra de Canudos, Eduardo Junqueira (Atlas Histórico do Brasil)",
+        "publisher": "Fundação Getulio Vargas, CPDOC",
+        "url": "https://atlas.fgv.br/verbetes/guerra-de-canudos",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Cronologia resumida da Guerra de Canudos, Carla Costa",
+        "publisher": "Museu da República, Instituto Brasileiro de Museus",
+        "url": "https://museudarepublica.museus.gov.br/wp-content/uploads/2017/10/CronoCanudos.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the entries for 1896 and 1897 read 2026-12-27",
+        "reliability": "A chronology by a federal museum, with passages from Euclides da Cunha."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "“Mud-Hut Jerusalem”: Canudos Revisited, Robert M. Levine, Hispanic American Historical Review, vol. 68, no. 3 (1988)",
+        "publisher": "Duke University Press",
+        "url": "https://read.dukeupress.edu/hahr/article/68/3/525/147622/Mud-Hut-Jerusalem-Canudos-Revisited",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the settlement, the conflict and the survivors read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Os Sertões, Euclides da Cunha (1902)",
+        "publisher": "Fundação Darcy Ribeiro (digital edition)",
+        "url": "https://fundar.org.br/wp-content/uploads/2021/06/os-sertoes.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the closing pages read 2026-12-27",
+        "reliability": "The account of a journalist who was with the army; read in Portuguese."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "New entry: open every source and check each claim before publishing.",
-      "Only a Tier 3 source so far; add Tier 1 or 2 and a death-toll range."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No agreed death toll exists. The Fundação Getulio Vargas atlas gives more than 20,000 dead; the historian Robert Levine holds that at most a few thousand died in the fighting, and counts more than a thousand federal soldiers killed."
     },
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -49948,11 +50179,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "attila-conquests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -49961,6 +50192,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Jerome’s letter, Orosius and Procopius in translation, Ralph Mathisen’s account of 455 and three scholars’ introduction to the sack of 410. The date of the second sack now reads 455 without a month, because the opened account dates the Vandals’ entry to late May and none gives June. Removed the line that the United States did not yet exist. Cited each sentence. Published."
       }
     ],
     "id": "sacks-of-rome",
@@ -49974,8 +50209,8 @@
     },
     "date": {
       "start": "0410-08-24",
-      "end": "0455-06",
-      "display": "August 410 (Visigoths) and June 455 (Vandals)"
+      "end": "0455",
+      "display": "August 410 (Visigoths) and 455 (Vandals)"
     },
     "responsible": [
       {
@@ -50009,26 +50244,34 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Thousands of Romans were carried off as captives, especially in 455."
+      "notes": "No count of the dead survives for either sack. A chronicler says the Vandals took many thousands of captives in 455."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In 410 the Visigoths under Alaric took Rome after three sieges and looted it for three days, the first fall of the city to a foreign enemy in 800 years. In 455 the Vandals under Gaiseric sailed from North Africa and plundered Rome for two weeks, carrying off thousands of captives, including the empress and her daughters.",
-      "who_was_affected": "Residents of Rome.",
-      "what_the_records_show": "Contemporary reactions include Augustine's City of God and Jerome's letters; Procopius and others describe 455.",
+      "what_happened": "On August 24, 410 Rome was captured and sacked for the first time in 800 years [s6]. Troops led by the Visigothic king Alaric took the city and looted it for three days, after besieging it twice in earlier years [s6]. Orosius says that Alaric first ordered that anyone who fled to the holy places, above all the basilicas of the apostles Peter and Paul, be left unharmed, and that his men refrain from bloodshed as far as possible [s3]. Jerome wrote that famine had come before the sword and that few citizens were left to be made captives [s2]. In 455 the Vandal king Gaiseric sailed for Italy with a great fleet and went up to Rome with no one in his way [s4]. The emperor Petronius Maximus was killed as he tried to flee [s5]. The Vandals stripped the city for fourteen days, carrying off thousands of captives [s5]. Gaiseric took the empress Eudoxia and her daughters Eudocia and Placidia captive and sailed to Carthage with a great amount of gold and other imperial treasure [s4]. He also tore off half of the gilded bronze roof of the temple of Jupiter Capitolinus [s4].",
+      "who_was_affected": "The people of Rome were robbed, and some were beaten, killed or carried off [s2]. Jerome tells of soldiers who scourged the widow Marcella and beat her with cudgels when she had no gold to give them [s2]. Contemporary accounts of 410 describe Christian ascetics raped and murdered [s6]. In 455 the captives included senators and their wives [s5].",
+      "what_the_records_show": "The sack of 410 is known from writers of the time such as Jerome, Orosius and Augustine [s6]. Orosius and Augustine minimized its scale [s6]. Physical traces are hard to pin down, because dating and identifying layers of destruction is difficult [s6]. For 455 the chronicler Victor of Tunnuna says that the intercession of Pope Leo restrained Gaiseric from arson, torture and murder [s5]. Ralph Mathisen calls it a leisurely fourteen-day sack that removed much of value that the Visigoths had missed in 410 [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How violent were the sacks?",
           "positions": [
             {
-              "view": "Ancient Christian writers stress that Alaric spared churches and those sheltering in them.",
-              "source_id": "s1"
+              "view": "Orosius stresses that Alaric spared the churches and those sheltering in them.",
+              "source_id": "s3"
             },
             {
-              "view": "Other accounts describe killing, rape and enslavement.",
-              "source_id": "s1"
+              "view": "Jerome writes of bodies lying in the streets and houses, and of a woman beaten in her home.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Lipps, Machado and von Rummel write that church writers shaped their accounts by their own interests, and that scholars no longer take them at face value.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Mathisen notes that even the chroniclers say the Vandals held back from arson, torture and murder in 455.",
+              "source_id": "s5"
             }
           ]
         }
@@ -50042,21 +50285,69 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/biography/Alaric-I",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Jerome, Letter 127, to Principia (412), translated in Nicene and Post-Nicene Fathers, series 2, vol. 6",
+        "publisher": "Christian Classics Ethereal Library",
+        "url": "https://ccel.org/ccel/schaff/npnf206/npnf206.v.CXXVII.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; sections 12 and 13 read 2026-12-27",
+        "reliability": "A contemporary’s letter, written far from Rome from what he had heard."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Orosius, Seven Books of History against the Pagans 7.39, translated by A. T. Fear (record E02100)",
+        "publisher": "The Cult of Saints in Late Antiquity, University of Oxford",
+        "url": "http://csla.history.ox.ac.uk/record.php?recid=E02100",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A Christian writer of about 416 to 418 who wished to show the sack as mild."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Procopius, History of the Wars, book 3, chapters 3 to 7, translated by H. B. Dewing (Loeb Classical Library)",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/3B*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; chapters 4 and 5 read 2026-12-27",
+        "reliability": "Written in the sixth century, about a hundred years after the sack of 455."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Petronius Maximus (17 March 455 to 22 May 455), Ralph W. Mathisen",
+        "publisher": "De Imperatoribus Romanis: An Online Encyclopedia of Roman Emperors",
+        "url": "https://www.roman-emperors.sites.luc.edu/petmax.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on his death and the Vandal sack, with the chroniclers quoted there read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Sack of Rome in 410 AD: An Introduction, Johannes Lipps, Carlos Machado and Philipp von Rummel",
+        "publisher": "Dr. Ludwig Reichert Verlag",
+        "url": "https://reichert-verlag.de/media/pdf/9783895009440_sample.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Ancient-era entry from Joshua's list (Dec 17 2026). Sources not yet opened. Ancient numbers come from writers who were not neutral and often rounded or inflated; keep them labeled as the ancient writer's claim.",
-      "Needs Tier 1 (Jerome, Letter 127; Procopius) and Tier 2.",
-      "Placed under the Ancient band; ends just before the Medieval band (500)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -55438,11 +55729,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "hamidian-massacres"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -55451,6 +55742,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the Smithsonian article and added Walter Richmond’s history, the Georgian Parliament’s 2011 resolution and Maja Catic’s article. The death toll changes from about 600,000 to a range from about 333,000 to at least 625,000. Added the plan’s approval in 1862, the numbers deported, Georgia’s recognition and Russia’s denial. Removed the line that the United States did not yet exist. Cited each sentence. Published."
       }
     ],
     "id": "circassian-genocide",
@@ -55494,38 +55789,82 @@
       ],
       "interpretation": [
         {
-          "by": "The record's own note",
-          "quote": "Whether to call it genocide is debated"
+          "by": "The Parliament of Georgia, 2011",
+          "quote": "as an act of genocide"
+        },
+        {
+          "by": "The historian Walter Richmond",
+          "quote": "was genocide under the United Nations convention"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 600000,
-        "high": 600000,
-        "note": "Smithsonian figure for deaths from starvation, exposure, drowning and massacres; popular estimates of 1 to 1.5 million are not yet sourced"
+        "low": 333000,
+        "high": 625000,
+        "note": "Low: estimates generally fall between one third and one half of a million (Maja Catic, 2015). High: at least 625,000, which Walter Richmond (2013) treats as a minimum. Carolyn Harris gives 600,000."
       },
-      "affected": null,
-      "notes": "Hundreds of thousands of Circassians were deported to the Ottoman Empire, many dying of disease and drowning on overcrowded boats across the Black Sea."
+      "affected": {
+        "low": 470000,
+        "high": 750000,
+        "note": "People deported: about 470,000 by an early estimate that its author thought too low; 600,000 to 750,000 shipped during 1864 by Richmond’s estimate."
+      },
+      "notes": "The deaths came on the way to the coast, on the shore, at sea and in the Ottoman ports where the deported landed."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "At the end of Russia's long war in the northwest Caucasus, Alexander II expelled the Circassian people in 1864. War Minister Milyutin had argued from 1857 that removal would 'cleanse the land of hostile elements.' Hundreds of thousands were sent across the Black Sea to the Ottoman Empire on overcrowded boats, and about 600,000 died from starvation, exposure, drowning and massacres. The final events took place near Sochi. [s1]",
-      "who_was_affected": "The Circassian (Adyghe) people and neighboring peoples of the northwest Caucasus.",
-      "what_the_records_show": "About 600,000 people died from starvation, exposure, drowning and massacres. [s1]",
+      "what_happened": "The Russian Empire expelled the Circassian people in 1864, at the end of decades of war in the Caucasus [s1]. Dmitry Milyutin, who became Minister of War in 1861, carried out an 1857 proposal to expel the Circassians to the Ottoman Empire [s1]. According to Milyutin, their removal would open farmland for Christian settlers and “cleanse the land of hostile elements” [s1]. Under Evdokimov’s plan, troops would burn villages and food stores and seize livestock, and all the native people would be deported either to the lowlands north of the Kuban River or to Turkey [s2]. A commission in St. Petersburg objected that the plan would lead to the extermination of the mountain people and not to their submission [s2]. Alexander II approved the plan on May 10, 1862 [s2]. The Circassians and their Abkhaz allies made their last stand in May 1864 in a canyon about twenty-five miles from Sochi [s2]. After their surrender on May 21 by the old Russian calendar, the Russians held a victory parade there [s2]. The Circassians were driven to Sochi, where they died by the thousands as they waited for ships to take them to the Ottoman Empire [s2].",
+      "who_was_affected": "The victims were the Circassians, who are also called the Adyghe [s3]. An early estimate by Adolph Berzhe put the deportees at about 470,000 and added that the real number was probably significantly greater [s2]. Walter Richmond estimates that between 600,000 and 750,000 people were put on ships to Turkey during 1864 [s2]. A report of June 22 said that of 247,000 people who had reached Trabzon and its surroundings, 19,000 had died [s2]. Maja Catic writes that estimates of the losses generally fall between one third and one half of a million [s4]. Carolyn Harris writes that 600,000 people died from starvation, exposure, drowning and massacres [s1]. Richmond concludes that at least 625,000 Circassians died during the operations [s2].",
+      "what_the_records_show": "On May 20, 2011 the Parliament of Georgia recognized the mass killing of Circassians during the Russo-Caucasian War and their expulsion from their homeland as an act of genocide [s3]. The resolution says that more than 90 percent of the Circassian population was killed or driven from its homeland [s3]. It also recognizes the Circassians deported during and after the war as refugees [s3]. The vote was unanimous [s2]. Richmond reports that Russian organizations speaking for the Kremlin denied that there had ever been a genocide [s2]. Before the vote, a roundtable held in Moscow on February 14, 2011 had concluded that the Russo-Caucasus War was a “clash” and not a war [s2]. Richmond argues that the campaign was genocide under the United Nations convention, although there was no coordinated effort to slaughter the majority of the Circassians [s2].",
       "what_is_disputed": [
         {
-          "question": "How many died, and is it genocide?",
+          "question": "How many people died?",
           "positions": [
             {
-              "view": "About 600,000 per the source here; Circassian groups and some historians give 1 to 1.5 million. Whether to call it genocide is debated.",
+              "view": "Catic writes that estimates of the losses generally fall between one third and one half of a million.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Harris gives 600,000 dead.",
               "source_id": "s1"
+            },
+            {
+              "view": "Richmond calculates at least 625,000 dead, from an assumed population of 1.25 to 1.5 million in 1860; he says that only rough estimates can be made.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was it genocide?",
+          "positions": [
+            {
+              "view": "The Parliament of Georgia recognized it as genocide in 2011.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Richmond argues that it meets the United Nations definition, while noting that Russia gave tens of thousands of Circassians the option of settling in Russia.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Richmond reports that organizations speaking for the Russian government deny that there was a genocide.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Catic describes the campaign for recognition as an identity-driven project that grows out of a fear of extinction.",
+              "source_id": "s4"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1863",
+          "speaker": "Dmitry Milyutin, Minister of War, in a document quoted by Walter Richmond",
+          "quote": "if it is not possible to civilize the mountaineers, then they have to be exterminated",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -55533,30 +55872,56 @@
         "tier": 2,
         "title": "150 Years Ago, Sochi Was the Site of a Horrific Ethnic Cleansing (Carolyn Harris, February 7, 2014)",
         "publisher": "Smithsonian Magazine",
-        "url": "https://www.smithsonianmag.com/history/150-years-ago-Sochi-was-the-site-horrific-ethnic-cleansing-180949675/",
+        "url": "https://www.smithsonianmag.com/history/sochi-olympics-circassian-genocide-180949675/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Circassian Genocide, Walter Richmond (2013)",
+        "publisher": "Rutgers University Press",
+        "url": "https://www.rutgersuniversitypress.org/the-circassian-genocide/9780813560694",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "publisher’s page opened; the chapters on 1860 to 1864 and on recognition read in a full copy elsewhere 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Resolution of the Parliament of Georgia on the recognition of the genocide of the Circassians by the Russian Empire, No. 4701-I, May 20, 2011 (in Georgian)",
+        "publisher": "Legislative Herald of Georgia",
+        "url": "https://matsne.gov.ge/ka/document/view/1333945/0",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The act of one state’s parliament about another state’s history."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Circassians and the Politics of Genocide Recognition, Maja Catic, Europe-Asia Studies, vol. 67, no. 10 (2015), pages 1685 to 1708",
+        "publisher": "Taylor & Francis",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/09668136.2015.1102202",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the abstract and the notes read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Joshua's 1 to 1.5 million is in the dispute, not adopted. Recognition status (Georgia 2011; Russia's position) needs a source.",
-      "Needs a Tier 2 history (e.g. Richmond, The Circassian Genocide, 2013)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "congo-free-state"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -55565,6 +55930,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened both existing sources and added two texts by Alain Ruscio, William Gallois’s study of the Dahra and Tocqueville’s 1841 text. The death toll stays at 400,000 to 500,000 for 1830 to 1852, now with the other historians’ figures beside it. Added the order, the dates and the count of the dead at the Dahra, and the 1845 debate in the Chamber of Peers. Removed the line that the United States did not yet exist. Cited each sentence. Published."
       }
     ],
     "id": "french-conquest-of-algeria",
@@ -55603,7 +55972,7 @@
         },
         {
           "kind": "destruction",
-          "quote": "destroyed villages, crops and herds"
+          "quote": "the burning of villages and the destruction of crops"
         }
       ],
       "interpretation": [
@@ -55617,29 +55986,65 @@
       "killed": {
         "low": 400000,
         "high": 500000,
-        "note": "Historian Alain Ruscio's estimate for 1830 to 1852, based on demographer Kamel Kateb; Kateb counts about 825,000 deaths from 1830 to 1872"
+        "note": "Alain Ruscio’s estimate for 1830 to 1852, built on the demographer Kamel Kateb, who counts about 825,000 deaths from 1830 to 1872. Other historians’ figures run from 250,000 to one million."
       },
       "affected": null,
-      "notes": "Most deaths came from razzias (raids that seized or destroyed crops and herds), famine and epidemics, including cholera."
+      "notes": "Most deaths came from razzias (raids that seized or destroyed food and herds), famine and epidemics, including cholera."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "France invaded Algeria in 1830 and spent decades conquering it. Raids called razzias destroyed villages, crops and herds; in June 1845 French troops smoked hundreds of people to death in the caves of the Dahra. Rural Algerians died of famine and epidemics, including cholera, previously unknown there. [s1] Historian William Gallois describes 'the organised system of massacres perpetrated in Algeria' and the 'slow violence' that destroyed communities and identities. [s2]",
-      "who_was_affected": "Algerian Arab and Berber (Amazigh) communities.",
-      "what_the_records_show": "Alain Ruscio estimates 400,000 to 500,000 Algerian deaths between 1830 and 1852; demographer Kamel Kateb counts about 825,000 deaths from 1830 to 1872. [s1]",
+      "what_happened": "France took Algiers in June 1830, and the war of conquest that Alain Ruscio studies lasted until 1852 [s1]. The French army made general use of the razzia, a raid that plundered the wealth of a village or a tribe [s1]. Raids, the burning of villages and the destruction of crops had been the usual practice since 1830 [s4]. Stripped of their means of living, rural Algerians died of famine and of epidemics, among them cholera, which had been unknown there before [s1]. Ruscio says that the razzias, far more than the cave killings or the fighting, caused the rise in deaths [s1]. In 1841 Alexis de Tocqueville wrote that the law of war allowed France to ravage the country, by destroying harvests and by the fast raids called razzias, whose aim was to seize people or herds [s5]. On June 11, 1845 Bugeaud, the governor general, ordered Colonel Pélissier to “smoke them out like foxes” if the people he was pursuing withdrew into their caves [s6]. In June 1845 French troops smoked hundreds of people to death in the caves of the Dahra [s1]. Over three days, from June 18 to 20, Pélissier’s column of 2,254 soldiers kept a fire burning at the mouth of caves where insurgents had taken refuge with the population [s4]. William Gallois writes that six hundred bodies were dragged from the caves, of which fifty to a hundred showed signs of life [s6]. Ruscio cites a later study that puts the dead between 700 and 1,200, and he settles on about a thousand men, women, children and old people [s4].",
+      "who_was_affected": "The dead were in very large majority civilians and not fighters [s1]. Ruscio estimates that 400,000 to 500,000 Algerians died between 1830 and 1852, about 10 to 12.5 percent of a population estimated at 4 million [s1]. The demographer Kamel Kateb counts about 825,000 deaths from 1830 to 1872 [s1]. Other historians give other figures: Daniel Lefeuvre proposed 250,000 to 300,000 dead for the conquest, Jacques Frémeaux 400,000 for 1830 to 1856, and Djilali Sari one million [s3]. Ruscio writes that the number of people living in Algeria in 1830 will never be known [s3]. He counts close to 100,000 French soldiers dead in the same period, many of them from fevers and exhaustion [s1].",
+      "what_the_records_show": "The violence was reported in the French press at the time and debated in both chambers of parliament [s1]. Pélissier described the Dahra operation in a report to Bugeaud dated June 22, 1845 [s4]. On July 11 a speaker in the Chamber of Peers called it murder with premeditation, and Marshal Soult, the head of the government, was obliged to deplore it [s4]. On July 14 Bugeaud declared that he took full responsibility for the act [s6]. Pélissier later became a marshal of France and governed Algeria twice [s4]. Gallois writes that Lemkin’s diagnostics of genocide seem to map onto the organised system of massacres perpetrated in Algeria [s2].",
       "what_is_disputed": [
         {
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "Gallois notes that the question has been deeply contentious in Western scholarship, while Algerian accounts tend to take it as given; his 2023 chapter is titled 'The Genocidal French Conquest of Algeria'.",
+              "view": "Gallois notes that the question has been deeply contentious in Western scholarship, while many Algerian accounts take it as given; his 2023 chapter is titled “The Genocidal French Conquest of Algeria”.",
               "source_id": "s2"
+            },
+            {
+              "view": "Ruscio says there was a will to annihilate the population, but that it would be wrong to speak of genocide or of genocidal intent.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "How many Algerians died?",
+          "positions": [
+            {
+              "view": "Ruscio: 400,000 to 500,000 between 1830 and 1852, following Kateb’s 825,000 for 1830 to 1872.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Ruscio reports lower and higher estimates by other historians: 250,000 to 300,000 (Lefeuvre), 400,000 for 1830 to 1856 (Frémeaux) and one million (Sari).",
+              "source_id": "s3"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1845-06-11",
+          "speaker": "Bugeaud, governor general, order to Colonel Pélissier, as translated by William Gallois",
+          "quote": "If those rogues retreat to their caverns, you should imitate what Cavaignac did to the Sbéahs and smoke them out like foxes",
+          "source_id": "s6"
+        },
+        {
+          "date": "1845-06-22",
+          "speaker": "Colonel Pélissier, report to Bugeaud (translated from the French)",
+          "quote": "These are operations, Marshal, that one undertakes when one is forced to, but that one prays God never to have to begin again.",
+          "source_id": "s4"
+        },
+        {
+          "date": "1841",
+          "speaker": "Alexis de Tocqueville, Travail sur l’Algérie (translated from the French)",
+          "quote": "I believe that the law of war authorizes us to ravage the country",
+          "source_id": "s5"
+        }
+      ]
     },
     "sources": [
       {
@@ -55649,8 +56054,8 @@
         "publisher": "RetroNews (Bibliothèque nationale de France)",
         "url": "https://www.retronews.fr/colonies/interview/2025/01/28/premiere-guerre-dalgerie-1830-1852",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -55659,20 +56064,57 @@
         "publisher": "Cambridge University Press",
         "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history-of-genocide/genocidal-french-conquest-of-algeria-18301847/1ABDDCF0B6095E529D93760938B40101",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the chapter summary read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Une histoire de la conquête de l’Algérie et de la résistance des Algériens, Alain Ruscio (extract from La première guerre d’Algérie, La Découverte, 2024)",
+        "publisher": "Histoire coloniale et postcoloniale",
+        "url": "https://histoirecoloniale.net/une-histoire-de-la-conquete-de-lalgerie-et-de-la-resistance-des-algeriens-par-alain-ruscio/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the human toll read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "L’enfumade du Dahra, un paroxysme de la violence de la conquête en Algérie (juin 1845), Alain Ruscio (June 25, 2022)",
+        "publisher": "Histoire coloniale et postcoloniale",
+        "url": "https://histoirecoloniale.net/des-enfumades-de-bugeaud-lors-de-la-conquete-de-l-algerie-au-gazage-des-grottes/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; Ruscio’s article on the Dahra read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Travail sur l’Algérie, Alexis de Tocqueville (1841)",
+        "publisher": "Les Classiques des sciences sociales, Université du Québec à Chicoutimi",
+        "url": "https://classiques.uqam.ca/classiques/De_tocqueville_alexis/de_la_colonie_algerie/travail_sur_algerie/travail_sur_algerie.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on ravaging the country read 2026-12-27",
+        "reliability": "A primary text by a French politician who supported the conquest."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Dahra and the History of Violence in Early Colonial Algeria, William Gallois, in The French Colonial Mind, edited by Martin Thomas (University of Nebraska Press, 2012)",
+        "publisher": "Author’s proof on Academia.edu",
+        "url": "https://www.academia.edu/3657137/Dahra_and_the_History_of_Violence_in_early_Colonial_Algeria",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the Dahra and of Bugeaud’s letters read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "s1 is in French. Only the Cambridge abstract was read."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
