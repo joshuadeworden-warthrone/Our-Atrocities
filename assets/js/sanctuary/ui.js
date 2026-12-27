@@ -1,7 +1,7 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
 import { store, clean, settle, freeSpot, newId, TYPES, PLACES, OPEN, CLOTHS, SOUNDS, WEATHER, MOST, MOST_SAVED, BIGGEST } from './state.js';
 import * as sound from './sound.js';
-import { t, speak, lang } from './words.js';
+import { t, speak, lang, EN } from './words.js';
 import { practices } from './practice.js';
 import { research } from './research.js';
 import { oracles } from './oracles.js';
@@ -37,7 +37,7 @@ const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [fait
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 let toastTimer; function toast(text, undo, label = t('Undo')) {
-  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); toastTimer = setTimeout(() => box.replaceChildren(), undo ? 9000 : 4200);
+  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); const away = () => { toastTimer = setTimeout(() => box.matches(':hover') || box.contains(document.activeElement) ? away() : box.replaceChildren(), undo ? 9000 : 4200); }; away();  // It stays while someone is on it
 }
 let saveTimer; function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { meet(); const was = store.kept; store.save(); if (was !== store.kept && (panel === 'keep' || book.on())) draw(); }, 200); }
 addEventListener('pagehide', () => store.data && inside && store.save());
@@ -162,10 +162,11 @@ let drawing; function draw() {
   // The guide is redrawn only when it says something new, so that what someone is typing or reading in it stays put.
   if (!guide || !was || guide.outerHTML !== was.outerHTML || !was.contains(a)) { const had = was?.contains(a) && [...was.querySelectorAll('button,input,textarea')].indexOf(a); was?.remove(); if (guide) { app.insertBefore(guide, $('.s-toast', app)); guide.scrollTop = y1 || 0; if (had !== false && had >= 0) $('.s-next', guide)?.focus({ preventScroll: true }); } }
   app.classList.toggle('has-guide', !!guide); app.classList.toggle('in-hall', inHall); app.classList.toggle('is-hushed', inHall && !!guide); app.querySelectorAll('.s-bar').forEach(b => { b.hidden = !!guide || table || b.classList.contains('is-hall') !== inHall; }); const way = $('.s-way', app); way.hidden = !!guide || table; way.replaceChildren(icon(inHall ? 'altar' : 'flame'), el('span', {}, t(inHall ? 'Your altar' : 'The Eternal Flame'))); way.setAttribute('aria-label', t(inHall ? 'Your altar' : 'The Eternal Flame'));
-  p.hidden = !wide; if (wide) { p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === first) && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === first ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || (inHall && 'You are using the Eternal Flame without 3D. Everything works the same way.') || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
-  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, called(o)), el('span', {}, faith(o) || doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o), which(o) && mixed() || ''] : []));
+  p.hidden = !wide; if (wide) { p.setAttribute('aria-label', t(PANELS[wide][0])); p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === first) && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === first ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || (inHall && 'You are using the Eternal Flame without 3D. Everything works the same way.') || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
+  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.setAttribute('aria-label', o ? called(o) : t('Your candles')); card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, called(o)), el('span', {}, faith(o) || doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...controls(o), which(o) && mixed() || ''] : []));
   app.querySelectorAll('.s-bar [data-panel]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.panel === wide || b.dataset.panel === 'journal' && wide === 'keep')));
   const m = $('.s-mute', app); m.replaceChildren(icon(S.mute ? 'off' : 'on')); m.title = t(S.mute ? 'Unmute' : 'Mute'); m.setAttribute('aria-label', m.title);
+  const seen3 = !S.flat && !table; canvas.tabIndex = seen3 ? 0 : -1; seen3 ? canvas.removeAttribute('aria-hidden') : canvas.setAttribute('aria-hidden', 'true'); awake();  // A picture that is covered or turned off is no stop for the keyboard
   app.classList.toggle('has-panel', !!wide); app.classList.toggle('has-card', !!(o || held) && !wide); aside(); if (room && !S.flat) table ? room.stop() : room.start();  // The table covers the room, so the room rests.
   if (at >= 0) { const now = path.isConnected && !path.hidden ? path : null, list = now ? [...now.querySelectorAll(all)] : [], same = list.filter(e => [e.tagName, e.getAttribute('aria-label') || e.value || e.textContent, e.name || ''].join('|') === key), best = same.sort((q, r) => Math.abs(list.indexOf(q) - at) - Math.abs(list.indexOf(r) - at))[0] || list[Math.min(at, list.length - 1)]; best?.focus({ preventScroll: true }); }
 }
@@ -177,7 +178,7 @@ function aside() {  // Move the altar into the part of the picture that a panel 
 
 function learn(id) {  // The history of a thing, by its id, or of a practice, as the same kind of record
   const l = typeof id === 'string' ? DATA.learn.find(x => x.id === id) : id, d = $('#s-learn'), kind = DATA.kinds[l.kind], cite = s => s.split(/(\[\d+\])/).map(x => /^\[\d+\]$/.test(x) ? el('sup', {}, x) : x);
-  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', {}, cite(x))), el('h3', {}, l.heading || t(l.kind === 'rebuilt' ? 'How we rebuilt it' : 'On this altar')), el('p', {}, l.here),
+  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', { lang: EN() }, cite(x))), el('h3', {}, l.heading || t(l.kind === 'rebuilt' ? 'How we rebuilt it' : 'On this altar')), el('p', { lang: typeof id === 'string' ? EN() : null }, l.here),
     l.sources.length ? el('h3', {}, t('Sources')) : '', l.sources.length ? el('ol', {}, l.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))) : '', l.links.length ? el('h3', {}, t('More on this site')) : '', l.links.length ? el('ul', {}, l.links.map(([u, n]) => el('li', {}, el('a', { href: u, target: '_blank' }, n)))) : '');
   d.showModal(); $('h2', d).focus();
 }
@@ -195,25 +196,28 @@ const days = calendar({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, le
 Object.assign(PANELS, days.PANELS);
 
 /* ---------- The 3D room ---------- */
+const saving = !!navigator.connection?.saveData, modest = saving || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 2;
+// The files of the room name each other one after another. Asking for all of them at once saves a phone several trips.
+function ahead() { for (const u of ahead.done ? [] : DATA.room) document.head.append(el('link', { rel: 'modulepreload', href: u })); ahead.done = true; }
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
 function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setCloth(s.cloth); r.setThings(s.things); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
-let opening; function openRoom() {
+let opening, gone; function openRoom() {
   if (room || S.flat) return Promise.resolve(!!room);
   return opening ??= (async () => {
-    stage.classList.add('is-loading');
+    stage.classList.add('is-loading'); ahead();
     try {
-      const { Room } = await import('./scene.js'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/' });
-      r.events.addEventListener('lost', () => fail()); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
+      const { Room } = await import('./scene.js'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/', small: saving || Math.min(innerWidth, innerHeight) < 600, modest });
+      r.events.addEventListener('lost', () => { stage.classList.remove('is-live'); clearTimeout(gone); if (!document.hidden) gone = setTimeout(fail, 8000); }); r.events.addEventListener('back', () => { clearTimeout(gone); if (room === r && !S.flat) stage.classList.add('is-live'); }); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
       stage.classList.add('is-live'); root.dataset.sanctuary = 'live'; if (inside ? !cards.on() : seen) r.start(); if (chosen) r.choose(chosen); aside(); return true;
     } catch (e) { console.warn('The 3D room could not open:', e.message); fail(); return false; } finally { stage.classList.remove('is-loading'); opening = null; }
   })();
 }
-function fail() { room?.stop(); room = null; stage.classList.remove('is-live'); root.dataset.sanctuary = 'flat'; if (!inside) return; trouble = 'The 3D room could not open on this device, so you are using the list instead. Everything on the altar still works.'; S.flat = true; app.classList.add('is-flat'); draw(); }
+function fail() { room?.stop(); room = null; stage.classList.remove('is-live'); root.dataset.sanctuary = 'flat'; if (!inside) return; trouble = 'The 3D room could not open on this device, so you are using the list instead. Everything on the altar still works.'; S.flat = true; store.pass('flat'); app.classList.add('is-flat'); draw(); }  // Only for this visit: next time the room is tried again
 async function go(p) {
   $('#s-still').src = STILL(p); if (!room) return; stage.classList.add('is-changing');
   try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at && !hall.on() && room.at.name !== 'hall') { S.place = room.at.name; save(); draw(); } }
 }
-function flat(v) { S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); } }
+function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); } }
 function settings() { sound.level(S.volume, S.mute); sound.play(S.sound); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
 /* ---------- Coming in and leaving ---------- */
@@ -224,10 +228,10 @@ let y0 = 0, from; function enter(noThree, flameFor) {
   if (inside) return; inside = true; if (flameFor != null) hall.enter(flameFor); $('#s-canvas').setAttribute('aria-label', t(hall.on() ? HALL : ALTAR)); from = document.activeElement; y0 = scrollY; if (noThree) S.flat = true; else if (noThree === false) S.flat = false;
   root.classList.add('s-inside'); app.hidden = false; app.classList.toggle('is-flat', S.flat); document.querySelectorAll('[data-out]').forEach(e => { e.inert = true; });
   if (!IN.test(location.hash)) history.pushState({ s: 1 }, '', hall.on() ? '#flame' : '#inside'); if (S.sound !== 'none') { sound.level(S.volume, S.mute); sound.play(S.sound); }
-  $('#s-still').src = STILL(where()); $('#s-canvas').tabIndex = 0; const asks = practiceAsked(); if (asks && !S.session && ritual.find(asks)) panel = 'practice'; draw(); if (S.flat) (panel && !S.session && $('.s-panel h2', app) || $('.s-now h2, .s-table:not([hidden]) h2, .s-panel h2, .s-leave', app)).focus(); else { if (room) { stage.classList.add('is-changing'); dress(room, true).catch(() => {}).finally(() => stage.classList.remove('is-changing')); if (!cards.on()) room.start(); } else openRoom(); (cards.on() ? $('.s-read h2', app) || $('.s-leave', app) : panel ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }); if (hall.on()) toast(t('Every small light on the wall is for someone. Tap one to see who.')); else if (!S.session && !cards.on() && !panel) toast(t('Drag to look around. Tap a thing on the altar to use or move it.')); }
+  $('#s-still').src = STILL(where()); const asks = practiceAsked(); if (asks && !S.session && ritual.find(asks)) panel = 'practice'; draw(); if (S.flat) (panel && !S.session && $('.s-panel h2', app) || $('.s-now h2, .s-table:not([hidden]) h2, .s-panel h2, .s-leave', app)).focus(); else { if (room) { stage.classList.add('is-changing'); dress(room, true).catch(() => {}).finally(() => stage.classList.remove('is-changing')); if (!cards.on()) room.start(); } else openRoom(); (cards.on() ? $('.s-read h2', app) || $('.s-leave', app) : panel ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }); if (hall.on()) toast(t('Every small light on the wall is for someone. Tap one to see who.')); else if (!S.session && !cards.on() && !panel) toast(t('Drag to look around. Tap a thing on the altar to use or move it.')); }
   const due = hall.on() || S.session || cards.on() ? [] : days.due(); if (due.length) toast(`${t('Today')}: ${due.map(r => r.title).join(', ')}`, () => { days.today(); panel = null; open('calendar'); }, t('Open the calendar'));
 }
-function leave() { if (!inside) return; ritual.rest(); ritual.reset(); cards.reset(); book.reset(); days.reset(); hall.leave(); app.classList.remove('in-hall', 'is-hushed'); store.save(); inside = false; panel = chosen = null; room?.choose(null); sound.hush(); if (document.fullscreenElement) document.exitFullscreen(); quiet(false); root.classList.remove('s-inside'); app.hidden = true; app.classList.remove('has-panel', 'has-card'); document.querySelectorAll('[data-out]').forEach(e => { e.inert = false; }); $('#s-canvas').tabIndex = -1; document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('#s-still').src = 'assets/sanctuary/place-chamber.webp'; if (room) { room.leave(0, 0); room.view('front'); dress(room, false).catch(() => {}); stage.classList.toggle('is-live', !S.flat || seen); } scrollTo(0, y0); (from?.isConnected && from !== document.body ? from : $('#s-enter')).focus({ preventScroll: true }); if (room && !S.flat) seen ? room.start() : room.stop(); }
+function leave() { if (!inside) return; ritual.rest(); ritual.reset(); cards.reset(); book.reset(); days.reset(); hall.leave(); app.classList.remove('in-hall', 'is-hushed'); store.save(); inside = false; panel = chosen = null; room?.choose(null); sound.hush(); if (document.fullscreenElement) document.exitFullscreen(); quiet(false); root.classList.remove('s-inside'); app.hidden = true; app.classList.remove('has-panel', 'has-card'); document.querySelectorAll('[data-out]').forEach(e => { e.inert = false; }); canvas.tabIndex = -1; canvas.removeAttribute('aria-hidden'); awake(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); $('#s-still').src = 'assets/sanctuary/place-chamber.webp'; if (room) { room.leave(0, 0); room.view('front'); dress(room, false).catch(() => {}); stage.classList.toggle('is-live', !S.flat || seen); } scrollTo(0, y0); (from?.isConnected && from !== document.body ? from : $('#s-enter')).focus({ preventScroll: true }); if (room && !S.flat) seen ? room.start() : room.stop(); }
 addEventListener('popstate', () => { IN.test(location.hash) ? enter(undefined, wants()) : leave(); });
 const out = () => { if (history.state?.s) history.back(); else { history.replaceState(null, '', location.pathname + location.search); leave(); } };
 function quiet(v) { app.classList.toggle('is-quiet', v); const b = $('.s-hide', app); if (b) { b.replaceChildren(icon(v ? 'show' : 'hide')); b.title = t(v ? 'Show controls' : 'Hide controls'); b.setAttribute('aria-label', b.title); } app.querySelectorAll('.s-bar,.s-panel,.s-card,.s-now,.s-table,.s-way').forEach(e => { e.inert = v; }); aside(); }
@@ -272,9 +276,18 @@ app.addEventListener('keydown', esc); canvas.addEventListener('keydown', esc);
 function esc(e) { if (e.key !== 'Escape' || !inside) return; if (app.classList.contains('is-quiet')) quiet(false); else if (cards.esc() || book.esc()) return; else if (asked) { asked = null; draw(); } else if (panel === 'calendar' && days.esc()) return; else if (panel) open(panel); else if (hall.busy()) hall.end(); else if (hall.on() && hall.drop()) canvas.focus(); else if (chosen) { choose(null); canvas.focus(); } }
 addEventListener('resize', aside);
 
+// During a timed quiet the screen stays on where the browser allows it, or a phone would lock itself and never ring the bell.
+let light = null, asking = false; async function awake() {
+  const want = inside && !document.hidden && (ritual.timing() || hall.timing()); if (!want) { light?.release().catch(() => {}); light = null; return; }
+  if (light && !light.released || asking || !navigator.wakeLock) return; asking = true; try { light = await navigator.wakeLock.request('screen'); } catch (e) { light = null; } finally { asking = false; } if (light && !(inside && (ritual.timing() || hall.timing()))) awake();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(gone); return; } if (inside) { awake(); sound.back(); } if (room?.gone && !S.flat) { clearTimeout(gone); gone = setTimeout(fail, 8000); } });
+// On a phone the files of the room are asked for as soon as a finger touches the button.
+for (const id of ['#s-enter', '#s-enter-flame']) for (const what of ['pointerdown', 'pointerenter', 'focus']) $(id).addEventListener(what, () => { if (!S.flat && !saving) ahead(); }, { once: true, passive: true });
+
 /* ---------- The page before you enter ---------- */
 const pick = $('#now-language'); pick.value = lang; pick.addEventListener('change', () => { if (window.OAResearch.write(window.OAResearch.keys.lang, pick.value)) location.reload(); });
-if (lang === 'es') document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; });
+if (lang === 'es') { document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; e.lang = 'es'; }); for (const e of [app, canvas, $('#s-learn'), $('#s-research')]) e.lang = 'es'; }  // The long texts of the page stay English, and so does the page
 canvas.setAttribute('aria-label', t(ALTAR)); quiet(false); root.classList.toggle('s-still', still()); slowMotion.addEventListener('change', () => { root.classList.toggle('s-still', still()); room?.setStill(still()); });
 $('#s-enter').addEventListener('click', () => enter(false)); $('#s-enter-flat').addEventListener('click', () => enter(true)); $('#s-enter-flame').addEventListener('click', () => enter(undefined, '')); $('#s-enter').disabled = $('#s-enter-flat').disabled = $('#s-enter-flame').disabled = false;
 // #flame opens the hall, and #flame=person:anne-frank opens it at one person, so other pages can link there.
@@ -282,6 +295,6 @@ const practiceAsked = () => /^#practice=([a-z0-9-]{1,40})$/.exec(location.hash)?
 const wants = () => { const m = /^#flame(?:=((?:person|event|people):[a-z0-9-]{1,80}))?$/.exec(location.hash); return m ? m[1] || '' : null; };
 let seen = true; new IntersectionObserver(([x]) => { seen = x.isIntersecting; if (!inside && room && !S.flat) seen ? room.start() : room.stop(); }, { threshold: .05 }).observe(stage);
 // Someone passing by on a phone, a slow line or with movement turned off sees the picture. The room itself opens when they enter.
-const gentle = navigator.connection?.saveData || innerWidth < 800 || (navigator.deviceMemory || 8) <= 4 || still();
+const gentle = saving || innerWidth < 800 || modest || still();
 if (IN.test(location.hash)) enter(undefined, wants()); else if (!gentle && !S.flat) (window.requestIdleCallback || setTimeout)(() => openRoom());
 window.Sanctuary = { get room() { return room; }, get state() { return S; }, hall, sound: sound.state };  // For scripts/test_sanctuary.mjs

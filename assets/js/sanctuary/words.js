@@ -88,4 +88,5 @@ const ES = {
 };
 export let lang = 'en';
 export const speak = l => { lang = l === 'es' ? 'es' : 'en'; };
+export const EN = () => lang === 'es' ? 'en' : null;  // For the lang of a text that we have only in English, so that a screen reader reads it with an English voice
 export const t = s => lang === 'es' && ES[s] || s;

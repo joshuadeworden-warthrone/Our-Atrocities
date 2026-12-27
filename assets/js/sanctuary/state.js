@@ -157,6 +157,8 @@ function blend(base, mine, theirs) {  // Their list, without what this tab remov
 
 export const store = {
   data: null, kept: true, newer: false,  // kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
+  passing: new Set(),  // Settings that are only for this visit
+  pass(k, on = true) { on ? this.passing.add(k) : this.passing.delete(k); },
   seen: null, base: null,  // The saved text this tab read or wrote last, and what each part was then
   read() { let raw = null, s = null; try { raw = localStorage.getItem(KEY); s = JSON.parse(raw); } catch (e) {} if (!s || typeof s !== 'object' || Array.isArray(s)) s = null; this.newer = s?.v > V; if (this.newer) this.kept = false; return [raw, s]; },
   load() { const [raw, s] = this.read(); this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
@@ -178,7 +180,7 @@ export const store = {
   write(s) { try { const text = JSON.stringify(s); localStorage.setItem(KEY, text); this.seen = text; this.kept = true; } catch (e) { this.kept = false; } return this.kept; },
   save() {
     this.sync(); const [, s] = this.read(); if (this.newer) return false;
-    const now = parts(this.data), mine = Object.keys(now).filter(k => !s || !Object.hasOwn(s, k) || now[k] !== this.base[k]);
+    const now = parts(this.data), mine = Object.keys(now).filter(k => !this.passing.has(k) && (!s || !Object.hasOwn(s, k) || now[k] !== this.base[k]));
     this.data.v = needs(this.data);
     if (this.write({ ...s, ...Object.fromEntries(mine.map(k => [k, this.data[k]])), v: this.data.v })) for (const k of mine) this.base[k] = now[k];
     return this.kept;

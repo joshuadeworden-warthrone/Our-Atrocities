@@ -1,6 +1,6 @@
 // Quiet sounds, made here from filtered noise and sine waves. No recordings are used and nothing plays until the visitor asks.
 let ctx, out, now = null, volume = .5, mute = false;
-const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); level(volume, mute); };
+const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); level(volume, mute); };
 export function level(v, m) { volume = v; mute = m; if (ctx) out.gain.setTargetAtTime(m ? 0 : v * v, ctx.currentTime, .12); }
 
 function hiss(kind) {  // Eight seconds of noise, joined at the ends so that the loop cannot be heard
@@ -31,5 +31,6 @@ export function play(kind) {  // 'none' stops
   now = { kind, gain: gain(0), parts: [], timers: {} }; now.gain.connect(out); MAKE[kind](now.gain, now.parts, now.timers); now.gain.gain.setTargetAtTime(1, ctx.currentTime, .9);
 }
 export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+export const back = () => { if (now && ctx.state !== 'running') ctx.resume().catch(() => {}); };  // A phone stops the sound for a call or a locked screen, and does not start it again by itself
 export const hush = () => { play('none'); };
 export const state = () => ({ kind: now?.kind || 'none', running: ctx?.state || 'off' });

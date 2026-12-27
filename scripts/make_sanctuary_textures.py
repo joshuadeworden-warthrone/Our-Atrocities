@@ -1,4 +1,7 @@
-"""Draw the stone, wood, bark and ground that the Sanctuary's rooms are made of: assets/sanctuary/*.webp. Each has a color picture and a "-n" picture that tells the light which way the surface faces. All are our own work and repeat without a seam. Needs numpy and Pillow. Run by hand."""
+"""Draw the stone, wood, bark and ground that the Sanctuary's rooms are made of: assets/sanctuary/*.webp. Each has a color picture and a "-n" picture that tells the light which way the surface faces. All are our own work and repeat without a seam. Needs numpy and Pillow. Run by hand.
+
+The pictures of 1024 pixels also come in half the size ("-half"), for phones and slow lines. With the word half, the script makes only those, from the pictures that are there."""
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -7,6 +10,17 @@ OUT, N = Path(__file__).resolve().parent.parent / "assets" / "sanctuary", 1024
 f = np.fft.fftfreq(N) * N
 FX, FY = np.meshgrid(f, f)
 yy, xx = np.mgrid[0:N, 0:N] / N
+
+HALF = ("stone", "floor", "plaster", "wood")  # the same list is in assets/js/sanctuary/scene.js
+def half(name):
+    for suffix, quality in (("", 80), ("-n", 84)):
+        path = OUT / f"{name}{suffix}-half.webp"
+        with Image.open(OUT / f"{name}{suffix}.webp") as im: im.convert("RGB").resize((N // 2, N // 2), Image.LANCZOS).save(path, quality=quality, method=6)
+        print(path.name, path.stat().st_size // 1024, "KB")
+
+if "half" in sys.argv[1:]:
+    for name in HALF: half(name)
+    raise SystemExit
 
 def noise(seed, slope=1.8, low=1, high=N, sx=1.0, sy=1.0):
     """Cloudy noise that repeats at the edges. A higher slope is smoother; sx and sy stretch it."""
@@ -82,3 +96,4 @@ save("bark", tint(.16 + ridge * .34 + grain * .05, (.05, .042, .035), (.36, .31,
 leaf = noise(81, 1.0, 14, 300); moss = smooth(-.4, 1.1, noise(82, 1.9, 2, 60))
 soil = tint(.4 + leaf * .16, (.045, .036, .025), (.27, .2, .125)) * (1 - moss[..., None]) + tint(.42 + leaf * .16, (.03, .045, .02), (.2, .26, .11)) * moss[..., None]
 save("ground", soil, leaf * 2.2 + grain * .8, .6)
+for name in HALF: half(name)

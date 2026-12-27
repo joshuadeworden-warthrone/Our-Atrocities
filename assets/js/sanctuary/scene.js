@@ -6,10 +6,14 @@ import { PLACE, TOP } from './places.js';
 import { build, drop, cloth } from './things.js';
 import { hall } from './hall.js';
 
+const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
+
+const MOST_PIXELS = 6e6, REST = 45e3;  // On its own setting: the most pixels to draw at once, and how long after the last touch the picture slows down to save the battery
 const LIGHTS = 4;  // A fixed number of lamps shared by all candles: lighting one never makes the graphics card start over.
 
 export class Room {
-  constructor(canvas, { still, quality, assets }) {
+  constructor(canvas, { still, quality, assets, small, modest }) {
+    this.small = small; this.modest = modest;  // small: a small screen or a slow line gets pictures of half the size. modest: a device with little memory gets a simpler room.
     this.canvas = canvas; this.assets = assets; this.still = still; this.items = new Map(); this.level = quality; this.places = 0; this.events = new EventTarget();
     const r = this.gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
@@ -21,7 +25,9 @@ export class Room {
     this.ring = new T.Mesh(new T.RingGeometry(.97, 1, 72).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xf0cf94, transparent: true, opacity: .85, depthWrite: false, side: T.DoubleSide })); this.ring.visible = false; this.ring.position.y = .006; this.altar.add(this.ring);
     this.ray = new T.Raycaster(); this.top = new T.Plane(new T.Vector3(0, 1, 0), -TOP); this.wind = new T.Vector2(); this.push = new T.Vector2();
     this.reflections(); this.textures = new Map(); this.dim = .5; this.setQuality(quality);
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.stop(); this.events.dispatchEvent(new Event('lost')); });
+    // A phone takes the graphics card away from pages it has put aside, and gives it back later. three.js then loads everything again, except what was drawn on the card itself.
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.gone = true; this.pause(); this.events.dispatchEvent(new Event('lost')); });
+    canvas.addEventListener('webglcontextrestored', () => { this.gone = false; this.reflections(); this.changed(true); if (this.running) { this.running = false; this.start(); } this.events.dispatchEvent(new Event('back')); });
     this.onSize = () => this.size(); this.sizer = new ResizeObserver(this.onSize); this.sizer.observe(canvas); this.size();
   }
 
@@ -34,8 +40,8 @@ export class Room {
 
   async tex(name, more) {
     const one = async (file, color) => {
-      const key = file; if (this.textures.has(key)) return this.textures.get(key);
-      const t = await new T.TextureLoader().loadAsync(`${this.assets}${file}.webp`); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, this.gl.capabilities.getMaxAnisotropy()); if (color) t.colorSpace = T.SRGBColorSpace; this.textures.set(key, t); return t;
+      const key = file; if (this.textures.has(key)) return this.textures.get(key); const half = (this.small || this.level === 'low') && HALF.includes(name) ? '-half' : '';
+      const t = await new T.TextureLoader().loadAsync(`${this.assets}${file}${half}.webp`); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, this.gl.capabilities.getMaxAnisotropy()); if (color) t.colorSpace = T.SRGBColorSpace; this.textures.set(key, t); return t;
     };
     const [map, normalMap] = await Promise.all([one(name, true), one(name + '-n')]);
     return new T.MeshStandardMaterial({ map, normalMap, ...more });
@@ -44,8 +50,9 @@ export class Room {
   async setPlace(name, weather = 'clear') {  // Resolves true when shown, false when another choice overtook it. Rejects when a picture did not load.
     const turn = ++this.places, g = new T.Group(), old = this.place, had = new Set(this.textures.keys()), used = new Set();
     const tex = (n, more) => { used.add(n); used.add(n + '-n'); return this.tex(n, more); };
-    const p = await (name === 'hall' ? hall : PLACE[name] || (await import('./rooms.js')).ROOMS[name])(g, tex, this.level !== 'low');
+    const p = await (name === 'hall' ? hall : PLACE[name] || (await import('./rooms.js')).ROOMS[name])(g, tex, this.rich());
     if (turn !== this.places) { drop(g); return false; }
+    this.scene.fog ||= new T.FogExp2(0, .01); await this.ready(g); if (turn !== this.places) { drop(g); return false; }
     this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
@@ -53,23 +60,28 @@ export class Room {
     this.fill.color.setHex(p.fill[0]); this.fill.groundColor.setHex(p.fill[1]); this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
-    this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.changed(true);
+    this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
     return true;
+  }
+  rich() { return this.level === 'high' || this.level === 'auto' && !this.modest; }
+  async ready(g) {  // Let the graphics card prepare the new place beside the old one, so that the page does not stand still meanwhile. It never waits longer than a few seconds.
+    if (this.gone || !this.gl.getContext().getExtension('KHR_parallel_shader_compile')) return; let late; const all = [this.gl.compileAsync(g, this.cam, this.scene), !this.place && this.gl.compileAsync(this.altar, this.cam, this.scene)];
+    await Promise.race([Promise.all(all).catch(() => {}), new Promise(r => { late = setTimeout(r, 6000); })]); clearTimeout(late);
   }
   setWeather(kind) {
     if (this.weather) { drop(this.weather); this.weather = null; }
     if (!this.at?.open) kind = 'clear';
     const [c, thick] = this.at.fog, f = kind === 'mist' ? 1.45 : kind === 'rain' ? 1.5 : 1;
     this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c);
-    if (kind === 'rain') this.weather = rainfall(this.level === 'low' ? 350 : 900);
-    if (kind === 'mist') this.weather = motes(this.level === 'low' ? 14 : 34, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
+    if (kind === 'rain') this.weather = rainfall(this.rich() ? 900 : 350);
+    if (kind === 'mist') this.weather = motes(this.rich() ? 34 : 14, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
     if (this.weather) this.scene.add(this.weather);
     this.setLight(this.dim); this.changed();
   }
   setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.sun.intensity = this.sun.userData.power * k; this.fill.intensity = p.fill[2] * k; this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
   setQuality(q) {
-    this.level = q; const low = q === 'low'; this.ratio = low ? 1 : 2; this.fixed = q !== 'auto';
-    this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, this.ratio)); this.lamps[0].castShadow = !low; this.changed(true); this.size?.();
+    this.level = q; const low = q === 'low'; this.ratio = low ? 1 : q === 'auto' && this.modest ? 1.5 : 2; this.fixed = q !== 'auto';
+    this.gl.setPixelRatio(this.sharp()); this.lamps[0].castShadow = !low; this.changed(true); this.size?.();
   }
   setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.lift = this.cloth ? .0045 : 0; for (const g of this.items.values()) g.position.y = this.lift; this.changed(true); }
 
@@ -107,8 +119,9 @@ export class Room {
   where(id) { const g = this.items.get(id); if (!g) return null; const b = new T.Box3().setFromObject(g), v = new T.Vector3(g.position.x, TOP + .1, g.position.z).project(this.cam), r = this.canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, b }; }
   stir(dx, dy) { if (!this.still) { this.push.x += T.MathUtils.clamp(dx * .0016, -.16, .16); this.push.y += T.MathUtils.clamp(dy * .0008, -.08, .08); } }
 
-  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
-  changed(shadows) { if (shadows) this.gl.shadowMap.needsUpdate = true; this.dirty = 3; if (this.still && this.running && !this.asked) { this.asked = true; requestAnimationFrame(() => { this.asked = false; this.frame(.05); }); } }
+  sharp() { const most = this.fixed ? Infinity : Math.sqrt(MOST_PIXELS / Math.max(1, this.canvas.clientWidth * this.canvas.clientHeight)); return Math.min(devicePixelRatio || 1, this.ratio, most); }
+  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(this.sharp()); if (this.at?.stars) this.at.stars.material.uniforms.uPx.value = this.gl.getPixelRatio(); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
+  changed(shadows) { this.touched = performance.now(); if (shadows) this.gl.shadowMap.needsUpdate = true; this.dirty = 3; if (this.still && this.running && !this.asked) { this.asked = true; requestAnimationFrame(() => { this.asked = false; if (!this.gone) this.frame(.05); }); } }
 
   frame(dt) {
     air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
@@ -132,12 +145,24 @@ export class Room {
     this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (i === 0 && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
   }
 
-  start() { if (this.running) return; this.running = true; if (this.still) return this.changed(true); let last = performance.now(), sum = 0, n = 0;
-    const loop = now => { if (!this.running) return; this.raf = requestAnimationFrame(loop); const ms = now - last; last = now; if (document.hidden) return; this.frame(Math.min(.05, ms / 1000));
-      // On its own setting, the picture gets simpler when the device cannot keep up.
-      if (!this.fixed && ms < 400) { sum += ms; if (++n === 70) { const avg = sum / n; sum = n = 0; if (avg > 27 && this.ratio > .75) { this.ratio = this.ratio > 1.5 ? 1.5 : this.ratio > 1 ? 1 : .75; this.gl.setPixelRatio(Math.min(devicePixelRatio || 1, this.ratio)); this.size(); if (this.ratio <= 1) { this.lamps[0].castShadow = false; if (this.at?.air) this.at.air.visible = false; } } } } };
-    this.raf = requestAnimationFrame(loop); }
-  stop() { this.running = false; cancelAnimationFrame(this.raf); }
+  start() {
+    if (this.running) return; this.running = true; if (this.gone) return; if (this.still) return this.changed(true); this.touched = performance.now(); let last = this.touched, sum = 0, n = 0;
+    const loop = now => {
+      if (!this.running || this.gone) return; this.raf = requestAnimationFrame(loop); const ms = now - last, rest = now - this.touched > REST;
+      if (ms < (rest ? 30 : 10)) return;  // A screen that asks for 120 pictures a second gets 60, and half of that when nobody has touched anything for a while
+      last = now; if (document.hidden) return; const slept = ms > 1500; this.frame(slept ? .05 : ms / 1000);  // Real time, so that a slow device shows fewer pictures and not a slower fire
+      // On its own setting, the picture gets simpler when the device cannot keep up: after 70 pictures, or 3 seconds when they come slowly.
+      if (this.fixed || rest || slept) { sum = n = 0; return; } sum += ms; if (++n < 70 && (sum < 3000 || n < 4)) return; if (sum / n > 27) this.simpler(sum / n > 80); sum = n = 0;
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  simpler(much) {  // First fewer pixels, then no moving shadows and no dust, then half of the grass and leaves. much: go straight to the last.
+    if (this.ratio > .75) { this.ratio = much ? .75 : this.ratio > 1.5 ? 1.5 : this.ratio > 1 ? 1 : .75; this.size(); }
+    if (this.ratio > 1) return; const was = this.lamps[0].castShadow; this.lamps[0].castShadow = false; this.plainer = this.ratio <= .75; if (this.thin() || was) this.gl.shadowMap.needsUpdate = true;
+  }
+  thin() { let less = false; if (this.ratio > 1 || this.fixed) return less; if (this.at?.air) this.at.air.visible = false; if (this.plainer) this.place?.traverse(o => { if (o.isInstancedMesh && o.count > 2000) { o.count = Math.max(2000, o.count >> 1); less = true; } }); return less; }
+  pause() { cancelAnimationFrame(this.raf); }
+  stop() { this.running = false; this.pause(); }
   setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (was) this.start(); }
   place_(o, list, x, z) { o.x = x; o.z = z; settle(list, o); this.sync(o); }
 }

@@ -6,7 +6,7 @@ import { mix, line as throwLine, dots } from './deck.js';
 import { oracle, rune, blank, hexagram, coins, chart, figure, whole, lines, turned, make, line, ring } from './signs.js';
 import { back } from './art.js';
 import { sun } from './moon.js';
-import { t, lang } from './words.js';
+import { t, lang, EN } from './words.js';
 
 const pad = n => String(n).padStart(2, '0'), day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(pad).join('-');
 const ROLE = ['Mother', 'Mother', 'Mother', 'Mother', 'Daughter', 'Daughter', 'Daughter', 'Daughter', 'Niece', 'Niece', 'Niece', 'Niece', 'Right Witness', 'Left Witness', 'Judge'];
@@ -56,12 +56,12 @@ export function oracles(ui) {
   function about(kind, i, changing) {  // changing: the lines that change, for a figure of the I Ching that was cast
     const x = list(kind)[i];
     if (kind === 'oracle') return el('div', { class: 's-prose' }, el('h4', {}, t('To think about')), el('p', {}, say(x.think, x.thinkEs)), el('p', { class: 's-asks' }, say(x.ask, x.askEs)), suggest());
-    if (kind === 'runes') return el('div', { class: 's-prose' }, el('p', {}, `${t('The letter')} ${x.sound}.`), x.name[0] === '*' && el('p', { class: 's-hint' }, t('An asterisk marks a name that scholars have worked out from later ones.')), el('h4', {}, t('In the Old English poem')), el('blockquote', {}, el('p', {}, x.verse), el('cite', {}, t('Translated by Bruce Dickins, 1915'))), el('h4', {}, t('To think about')), el('p', { class: 's-asks' }, x.ask), suggest(), x.note && [el('h4', {}, t('Misuse')), el('p', {}, x.note[0]), el('p', { class: 's-hint' }, link(x.note))]);
+    if (kind === 'runes') return el('div', { class: 's-prose' }, el('p', {}, `${t('The letter')} ${x.sound}.`), x.name[0] === '*' && el('p', { class: 's-hint' }, t('An asterisk marks a name that scholars have worked out from later ones.')), el('h4', {}, t('In the Old English poem')), el('blockquote', {}, el('p', { lang: EN() }, x.verse), el('cite', {}, t('Translated by Bruce Dickins, 1915'))), el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN() }, x.ask), suggest(), x.note && [el('h4', {}, t('Misuse')), el('p', { lang: EN() }, x.note[0]), el('p', { class: 's-hint' }, link(x.note))]);
     if (kind === 'geomancy') return el('div', { class: 's-prose' }, el('p', {}, `${t('In the book of 1655 it goes with')}: ${say(x.planet, x.planetEs)}.`), el('p', { class: 's-hint' }, t('We name the figure and leave it there. The old books turn it into forecasts of illness, money and marriage, and it cannot know any of them.')));
-    const say1 = k => el('li', { value: k + 1 }, x.text[k]);
-    return el('div', { class: 's-prose' }, el('p', { class: 's-hint' }, `${x.zh}, ${x.py}. ${t('Legge writes')} ${x.legge}.`), el('h4', {}, t('The text of the figure')), el('blockquote', {}, el('p', {}, x.judgment), el('cite', {}, t('Translated by James Legge, 1882'))),
+    const say1 = k => el('li', { value: k + 1, lang: EN() }, x.text[k]);
+    return el('div', { class: 's-prose' }, el('p', { class: 's-hint' }, `${x.zh}, ${x.py}. ${t('Legge writes')} ${x.legge}.`), el('h4', {}, t('The text of the figure')), el('blockquote', {}, el('p', { lang: EN() }, x.judgment), el('cite', {}, t('Translated by James Legge, 1882'))),
       changing ? changing.length > 0 && [el('h4', {}, t(changing.length === 1 ? 'The line that changes' : 'The lines that change')), el('ol', { class: 's-lines' }, changing.map(say1))] : [el('h4', {}, t('The six lines, from the bottom up')), el('ol', { class: 's-lines' }, x.text.map((_, k) => say1(k)))],
-      el('h4', {}, t('To think about')), el('p', { class: 's-asks' }, x.ask), suggest());
+      el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN() }, x.ask), suggest());
   }
 
   /* ---------- What is on the table ---------- */
@@ -147,7 +147,7 @@ export function oracles(ui) {
     const svg = make('svg', { viewBox: '-104 -104 208 208', class: 'o-sky', role: 'img', 'aria-label': t('Two rings: outside the twelve signs, inside the thirteen constellations, and a line to the sun') }, ...D.signs.map((_, i) => slice(i * 30, i * 30 + 30, 76, 100, i === b.sign)), ...D.stars.map((_, i) => slice(start(i), start(i + 1), 46, 72, i === b.stars)), ...D.signs.map((s, i) => text(i * 30 + 15, 88, say(...s).slice(0, 3))), ...D.stars.map((s, i) => text(mid(i), 59, say(s[0], s[1]).slice(0, 3))), make('path', { d: `M0 0L${P(b.at, 102)}`, stroke: '#f3d58f', 'stroke-width': 1.2 }), make('circle', { r: 5, fill: '#5d7f95' }), make('circle', { r: 4.4, fill: '#f3d58f', cx: P(b.at, 38).split(' ')[0], cy: P(b.at, 38).split(' ')[1] }));
     const days = () => { const y = d.getFullYear(), out = []; let was = behind(+new Date(y, 0, 0, 12), D.stars).stars; for (let i = 1; i <= 366; i++) { const x = new Date(y, 0, i, 12); if (x.getFullYear() !== y) break; const k = behind(+x, D.stars).stars; if (k !== was) out.push([k, x]); was = k; } return out; };
     return [el('label', { class: 's-field' }, t('A day'), el('input', { type: 'date', min: '1900-01-01', max: '2100-12-31', value: date, onchange: e => { if (e.target.value >= '1900-01-01' && e.target.value <= '2100-12-31') { date = e.target.value; draw(); } } }), el('small', {}, t('From 1900 to 2100. It is not saved.'))), svg,
-      el('dl', { class: 'o-two', role: 'status' }, el('div', {}, el('dt', {}, t('The sign in astrology')), el('dd', {}, say(...D.signs[b.sign]))), el('div', {}, el('dt', {}, t('The stars behind the sun')), el('dd', {}, say(D.stars[b.stars][0], D.stars[b.stars][1])))),
+      el('div', { class: 'o-found', role: 'status' }, el('dl', { class: 'o-two' }, el('div', {}, el('dt', {}, t('The sign in astrology')), el('dd', {}, say(...D.signs[b.sign]))), el('div', {}, el('dt', {}, t('The stars behind the sun')), el('dd', {}, say(D.stars[b.stars][0], D.stars[b.stars][1]))))),
       el('p', { class: 's-hint' }, t('At noon where you are. The outer ring is the twelve signs, all the same size. The inner ring is the thirteen constellations that the sun passes. The small circle in the middle is the Earth.')),
       el('details', { class: 's-old' }, el('summary', {}, `${t('When the sun enters each constellation in')} ${d.getFullYear()}`), el('ul', { class: 's-prose' }, days().map(([k, x]) => el('li', {}, `${say(D.stars[k][0], D.stars[k][1])}: ${x.toLocaleDateString(lang, { day: 'numeric', month: 'long' })}`))), el('p', { class: 's-hint' }, t('Give or take a day.')))];
   }

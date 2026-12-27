@@ -76,7 +76,7 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .s-add button,.s-stack button,.s-file,.s-ask button,.s-toast button{min-height:44px;padding:0 14px;border:1px solid #ffffff2e;border-radius:5px;background:#ffffff0a}
 .s-add button:hover,.s-stack button:hover,.s-file:hover,.s-ask button:hover{border-color:var(--gold)}
 #s-app .s-act{min-height:46px;padding:0 20px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#1b120a;font-weight:600}#s-app .s-act:hover{background:#e6c891}
-.s-link{min-height:44px;padding:0;border:0;background:none;color:#e6c891!important;text-decoration:underline;text-decoration-color:#d1ae7566;text-underline-offset:4px}.s-link:hover{text-decoration-color:currentColor}
+.s-link{min-height:44px;min-width:24px;padding:0;border:0;background:none;color:#e6c891!important;text-decoration:underline;text-decoration-color:#d1ae7566;text-underline-offset:4px}.s-link:hover{text-decoration-color:currentColor}
 .s-row{display:flex;flex-wrap:wrap;gap:0 22px}
 .s-panel>.s-things+.s-row,.s-panel>section+.s-row{margin-top:6px}#s-app .s-panel>.s-range+.s-hint{margin-top:8px}
 
@@ -121,7 +121,7 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .has-panel .s-toast{left:calc(50% - 190px)}
 .s-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .is-quiet .s-bar,.is-quiet .s-panel,.is-quiet .s-card,.is-quiet .s-mute,.is-quiet .s-fullscreen{display:none}
-.is-quiet .s-top{right:16px}.is-quiet .s-leave,.is-quiet .s-hide{opacity:.6;background:#0d0a0880}.is-quiet .s-leave:is(:hover,:focus-visible),.is-quiet .s-hide:is(:hover,:focus-visible){opacity:1}
+.is-quiet .s-top{right:16px}.is-quiet .s-leave,.is-quiet .s-hide{opacity:.8;background:#0d0a0880}.is-quiet .s-leave:is(:hover,:focus-visible),.is-quiet .s-hide:is(:hover,:focus-visible){opacity:1}
 
 /* A practice under way: the words stand on the picture, and everything else steps back. */
 .s-now{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(680px,100%);max-height:62%;overflow-y:auto;padding:16px 28px max(22px,env(safe-area-inset-bottom));border:1px solid var(--edge-line);border-bottom:0;border-radius:10px 10px 0 0;background:#100c0ae8;scrollbar-width:thin;scrollbar-color:#ffffff30 #0000}
@@ -238,7 +238,7 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .s-days li b{margin-top:2px;font:500 20px/1.3 var(--serif)}.s-from{display:inline-flex;align-items:center;min-height:44px;color:var(--dim);font-size:14px}
 .s-card header h2{min-width:0;overflow-wrap:anywhere}
 .s-now.s-hush{width:min(900px,100%);padding:0 24px max(26px,env(safe-area-inset-bottom));border:0;background:none;text-align:center;overflow:visible;isolation:isolate;text-shadow:0 1px 14px #000,0 0 3px #000}
-.is-hushed .s-top :is(.s-icon,.s-leave){opacity:.45;transition:opacity .4s}.is-hushed .s-top :is(.s-icon,.s-leave):is(:hover,:focus-visible){opacity:1}
+.is-hushed .s-top :is(.s-icon,.s-leave){opacity:.75;transition:opacity .4s}.is-hushed .s-top :is(.s-icon,.s-leave):is(:hover,:focus-visible){opacity:1}
 .s-called{min-height:112px;animation:s-name 8s both}.s-called b{display:block;font:500 clamp(30px,4.6vw,58px)/1.12 var(--serif);color:var(--pale);text-wrap:balance}.s-called span{display:block;margin-top:8px;font:400 17px/1.4 var(--serif);color:#dccbb0}
 @keyframes s-name{0%{opacity:0}16%,86%{opacity:1}100%{opacity:0}}.s-still .s-called{animation:none}@media(prefers-reduced-motion:reduce){.s-called{animation:none}}
 .s-hush .s-link,.s-hush .s-act{margin-top:12px}
@@ -271,7 +271,7 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .o-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}.o-two dt{font-size:14px;color:var(--dim)}.o-two dd{margin:2px 0 0;font:500 23px/1.2 var(--serif);color:#f0d6a6}
 .o-letters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}.o-letters span{display:grid;justify-items:center;min-width:32px;padding:5px 6px;border-radius:4px;background:#ffffff12;font:500 18px/1.2 var(--serif)}.o-letters small{font:600 13px/1.4 var(--sans);color:var(--gold)}.o-sums section+section,.o-sums section+p{margin-top:22px}.o-sums .s-clock{font-size:24px}.o-sums h4{margin:0;font-weight:600;font-size:15px}
 #s-app .s-lines{margin:6px 0 0;padding-left:22px;font:400 16.5px/1.55 var(--serif);color:var(--pale)}.o-dots{padding-left:26px}.o-dots li{margin-bottom:2px;font-size:14px;color:var(--dim)}.o-dots span{color:var(--gold);letter-spacing:2px}
-.s-prose blockquote+h4{margin-top:20px}#s-app .s-panel>:is(.s-hint+.s-things,.s-view+.o-grid,.s-hint+.o-grid,.o-sky+.o-two,.o-two+.s-hint){margin-top:16px}.o-sums p{overflow-wrap:anywhere}
+.s-prose blockquote+h4{margin-top:20px}#s-app .s-panel>:is(.s-hint+.s-things,.s-view+.o-grid,.s-hint+.o-grid,.o-sky+.o-found,.o-found+.s-hint){margin-top:16px}.o-sums p{overflow-wrap:anywhere}
 @media(max-width:1000px) and (orientation:portrait),(max-width:640px){.o-chart{gap:5px}.o-fig span{font-size:11px;line-height:1.15}#s-app .o-coins svg{height:52px}.o-coins{min-height:52px}.o-hexes{gap:12px}.o-pair figure{flex-basis:min(170px,22vh)}.o-pair figcaption{font-size:16px}}
 @media(max-height:520px) and (orientation:landscape){.o-pair figure{flex-basis:110px}.o-coins{min-height:44px}#s-app .o-coins svg{height:44px}.o-hexes{gap:8px}.o-fig span{font-size:10.5px}.o-chart{gap:4px}}
 .s-read .s-old+.s-ending{padding-top:0;border-top:0}
@@ -337,3 +337,17 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .s-rite .s-choice{margin-top:10px}.s-rite .s-choice legend{font:600 14px/1.4 var(--sans)}.s-rite .s-called{min-height:0;padding:14px 0 6px;text-align:center}.s-rite .s-called b{font-size:clamp(26px,3.6vw,40px)}.s-rite .s-prose{margin:6px 0 0}.s-rite .s-field{margin-top:12px}
 @media(prefers-contrast:more){#s-research{--dim:#e8dfd2;--edge-line:#ffffff80}}
 #s-research .s-cites,#s-research .s-prose ol,#s-research .s-prose ul{padding-left:26px;font:14.5px/1.5 var(--sans);color:var(--dim)}#s-research .s-cites{margin:10px 0 0;padding-bottom:18px;border-bottom:1px solid var(--edge-line)}#s-research a,.s-labels a{color:#e6c891}#s-research sup{font:600 11px/0 var(--sans);color:var(--gold)}.s-rite .s-hint{margin-top:10px}
+
+/* A very small window, as when a page is enlarged to 400%: the words get the room, and the picture gives way. */
+@media(max-width:640px) and (max-height:480px){
+ .s-panel{height:calc(100% - 62px);padding-bottom:70px}.has-panel .s-top{z-index:0}
+ #s-app.is-flat .s-panel{left:8px;right:8px;top:62px;bottom:64px;width:auto;transform:none;padding:0 16px 20px}#s-app.is-flat .s-panel>header{margin:0 -16px 8px;padding:8px 10px 6px 16px}
+ .s-bar{bottom:max(6px,env(safe-area-inset-bottom))}.s-bar button{min-height:44px}.s-bar span{display:none}
+ .s-now{width:100%;max-height:calc(100% - 62px)}.s-card{bottom:66px;max-height:calc(100% - 130px)}
+}
+@media(max-width:640px) and (max-height:300px){.s-top{top:8px}#s-app .s-panel>header h2{font-size:22px}#s-app.is-flat .s-panel{top:58px;bottom:60px}}
+@media(max-width:700px) and (max-height:480px) and (orientation:landscape){.s-now{width:100%}}
+@media(prefers-reduced-transparency:reduce){.s-panel,.s-card,.s-bar,.s-now,.s-toast:not(:empty),.s-leave,.s-icon,.s-read{background-color:#100c0a}.is-quiet .s-leave,.is-quiet .s-hide,.is-hushed .s-top :is(.s-icon,.s-leave){opacity:1;background:#100c0a}}
+@media(prefers-contrast:more){.is-quiet .s-leave,.is-quiet .s-hide,.is-hushed .s-top :is(.s-icon,.s-leave){opacity:1}}
+/* A phone on its side with a panel open: the way to the flame keeps its sign and drops its words, which a screen reader still says. */
+@media(max-width:1000px){.has-panel .s-top>.s-way{padding:0 11px}.has-panel .s-way span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
