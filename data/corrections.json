@@ -35,11 +35,12 @@
       "record": "us-occupation-of-haiti",
       "kind": "number",
       "before": "An estimated 2,000 Haitians killed in the revolt of 1918 to 1920.",
-      "after": "Between about 1,500 and 2,000 Haitians killed in the revolt.",
-      "why": "The Senate select committee’s report of 1922, read for this check, called about 1,500 a fair estimate. The Library of Congress study gives 2,000.",
+      "after": "Between about 1,500 and 15,000 Haitians killed; the true total is unknown.",
+      "why": "The Senate select committee’s report of 1922 called about 1,500 a fair estimate for the revolt, and the Library of Congress study gives 2,000. Those are American official figures. The Haitian historian Roger Gaillard put the dead, civilians and fighters together, at 15,000.",
       "sources": [
         "s2",
-        "s3"
+        "s3",
+        "s5"
       ],
       "found_by": "editors"
     },
@@ -91,11 +92,11 @@
       "record": "holodomor",
       "kind": "number",
       "before": "The record gave 3.9 million dead as a single number.",
-      "after": "It gives a range of 3.5 to 7 million, and names 3.9 million as the most detailed study.",
-      "why": "The standard asks for a range with the source of each end. The University of Minnesota’s center gives the range of scholarly estimates; the Law Library of Congress wrote of approximately five million.",
+      "after": "It gives a range of 2.6 to 5 million, and names 3.9 million as the most detailed study.",
+      "why": "The standard asks for a range with the source of each end. The 2015 demographic study says estimates drawn from demographic data vary between 2.6 and 5 million; one of its authors traced the figure of 7 million to a misread 1942 article.",
       "sources": [
-        "s4",
         "s1",
+        "s7",
         "s6"
       ],
       "found_by": "editors"
@@ -136,8 +137,8 @@
       "record": "anti-apartheid-protests",
       "kind": "number",
       "before": "The record gave at least 176 dead in the Soweto uprising of 1976.",
-      "after": "It gives 575, the count of the government’s own inquiry for June 1976 to February 1977.",
-      "why": "The Truth and Reconciliation Commission’s report was read. It gives the Cillie Commission’s figure of 575 dead and itself writes of more than 575.",
+      "after": "It gives 575, the government inquiry’s count for the whole country from June 1976 to February 1977. No count for Soweto alone is shown.",
+      "why": "The Truth and Reconciliation Commission’s report was read. It gives the Cillie Commission’s figure of 575 dead nationwide, 390 of them in the Transvaal, and itself writes of more than 575. No opened source supported the earlier 176 for Soweto.",
       "sources": [
         "s1"
       ],
