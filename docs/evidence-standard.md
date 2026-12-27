@@ -458,3 +458,18 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **Living traditions are not evidence about the past.** People today are not shown as leftovers of an earlier age.
 - **What a visitor does stays with the visitor.** Place, bookmarks and settings are in `localStorage` under `oa-museum`, and no search reads them.
 - Test: `node scripts/test_museum.mjs`.
+
+## 21. The Celestial Observatory (Joshua, Dec 27 2026)
+
+`observatory.html` is written by `scripts/build_observatory.py`. How the sky is worked out, and how right it is, is in [observatory.md](observatory.md). Its films follow section 20 as well. The rules:
+
+- **Nothing in the sky is placed by hand or by chance.** Every star is in a catalogue, and every body stands where a published theory of its orbit puts it. What is only drawn (twilight, the corona, the glow of the air) is named as drawn.
+- **The limits are on the page,** in numbers that `scripts/check_sky.mjs` holds the engine to. If the engine changes, both change together. An old date shows how unsure its clock is.
+- **Four things stay apart:** what can be observed, what the records say, what people believed, and what scientists still only suppose. The words say which.
+- **Astrology and signs from the sky are told as belief.** The page says that no test has shown that the stars shape our lives.
+- **No belief is given to an ancient people without a source,** and no modern reading is passed off as theirs. A building's alignment is not proof of what its builders thought.
+- **Constellation lines are one tradition's.** The page says that they are the Western ones. Other peoples' skies are added only from published work by, or agreed with, those peoples, and knowledge that a community keeps to itself stays out, even when it has been printed.
+- **A calculated picture of the past says so on the screen,** and says when it shows more than people could see at the time.
+- **Science is not the hero of every story.** A film tells what an observation did not prove, who else held a careful view, and what power did on each side.
+- **A place is the visitor's own business.** The browser is asked only when the visitor presses the button, the answer is rounded to about ten kilometers, and it stays in `localStorage` under `oa-observatory`.
+- Tests: `node scripts/check_sky.mjs` and `node scripts/test_observatory.mjs`.

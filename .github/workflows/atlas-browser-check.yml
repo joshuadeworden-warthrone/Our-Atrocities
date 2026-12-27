@@ -211,3 +211,23 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise the Virtual Museum
         run: node scripts/test_museum.mjs
+  observatory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Hold the sky against places that other programs computed
+        run: node scripts/check_sky.mjs
+      - name: Check that the page and its data agree
+        run: |
+          python3 scripts/build_observatory.py
+          git diff --exit-code --stat -- observatory.html
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the Celestial Observatory
+        run: node scripts/test_observatory.mjs

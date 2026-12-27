@@ -46,6 +46,10 @@ export async function build(ctx) {
     const g = scene.pen, k = Math.max(.62, W / 1600), l = ctx.lang(), c = calendar(d + local); g.save(); g.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
     if (shot.eyepiece) { const r = H * .47, f = g.createRadialGradient(W / 2, H / 2, r * .985, W / 2, H / 2, r * 1.004); f.addColorStop(0, 'rgba(2,3,4,0)'); f.addColorStop(1, 'rgba(2,3,4,1)'); g.fillStyle = f; g.fillRect(0, 0, W, H); g.lineWidth = 1.5; g.strokeStyle = 'rgba(165,130,76,.55)'; g.beginPath(); g.arc(W / 2, H / 2, r * 1.006, 0, 7); g.stroke(); }
     const lines = [shot.clock === false ? '' : date(c, l) + (shot.clock === 'date' ? '' : ', ' + clock(c)), shot.say?.[l] || ''].filter(Boolean); g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(2,4,9,.95)'; g.shadowBlur = 6;
+    if (W < 640) {  // on a phone the date and the label each take a corner, in short lines
+      const corner = (t, font, color, right, wide, step) => { g.font = font; g.fillStyle = color; g.textAlign = right ? 'right' : 'left'; const rows = ['']; for (const w of t.split(' ')) { const more = (rows.at(-1) + ' ' + w).trim(); if (rows.at(-1) && g.measureText(more).width > wide) rows.push(w); else rows[rows.length - 1] = more; } rows.reverse().forEach((r, n) => g.fillText(r, right ? W - 10 : 10, H - 10 - n * step)); };
+      if (shot.clock !== false) corner(lines.shift(), '500 13px "Source Serif 4",Georgia,serif', '#f0dcb4', !lines.length && !shot.eyepiece, W * (shot.eyepiece ? .26 : .9), 16); if (lines.length) corner(lines[0], '400 11px Inter,system-ui,sans-serif', '#b9c2ce', true, W * .27, 13.5); g.restore(); return;
+    }
     lines.reverse().forEach((t, i) => { const n = lines.length > 1 && !i ? 1 : 0; g.textAlign = 'right'; const px = Math.max(n ? 11 : 13, (n ? 25 : 34) * k); g.font = n ? `400 ${px}px Inter,system-ui,sans-serif` : `500 ${px}px "Source Serif 4",Georgia,serif`; g.fillStyle = n ? '#b9c2ce' : '#f0dcb4'; g.fillText(t, W - 40 * k, H - 40 * k - i * Math.max(18, 42 * k)); });
     g.restore();
   }

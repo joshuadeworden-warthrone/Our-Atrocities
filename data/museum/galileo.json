@@ -1575,7 +1575,7 @@
     },
     {
      "line": 3,
-     "strength": "strong",
+     "strength": "weak",
      "text": {
       "en": "“Jupiter’s moons proved that the Earth goes around the Sun.”",
       "es": "«Las lunas de Júpiter demostraron que la Tierra gira alrededor del Sol»."
@@ -2259,7 +2259,7 @@
     },
     {
      "line": 4,
-     "strength": "strong",
+     "strength": "weak",
      "text": {
       "en": "“The tides prove that the Earth moves.”",
       "es": "«Las mareas demuestran que la Tierra se mueve»."
@@ -2471,7 +2471,7 @@
    "claims": [
     {
      "line": 1,
-     "strength": "moderate",
+     "strength": "weak",
      "text": {
       "en": "“And yet it moves,” Galileo muttered after the sentence.",
       "es": "«Y sin embargo se mueve», murmuró Galileo tras la sentencia."

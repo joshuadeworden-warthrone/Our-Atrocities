@@ -297,3 +297,5 @@ body:not([data-mode=watch]) .mu-evidence{display:none}
 @media(max-width:345px){.mu-clock{display:none}}
 .oa-contrast .mu-tag,.oa-contrast .mu-name{background:#000c}
 @media print{.mu-dock,#checks,.mu-screen,.mu-under,.mu-modes,.mu-panel,.site-header,.main-row,.footer,.cite-row,#script,#credits,.mu-return,#guide .mu-row,#guide .mu-small{display:none!important}.mu,.mu a,.mu button{color:#000!important;background:#fff!important}}
+/* On a phone the voice says it, and the drawing keeps its room */
+@media(max-width:640px){.mu-words.is-spare{display:none}}
