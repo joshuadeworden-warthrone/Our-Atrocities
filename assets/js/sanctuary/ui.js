@@ -1,7 +1,7 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
 import { store, clean, settle, freeSpot, newId, TYPES, PLACES, OPEN, CLOTHS, SOUNDS, WEATHER, MOST, MOST_SAVED, BIGGEST } from './state.js';
 import * as sound from './sound.js';
-import { t, speak, lang, EN } from './words.js';
+import { t, speak, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
 import { research } from './research.js';
 import { oracles } from './oracles.js';
@@ -10,10 +10,12 @@ import { journal } from './journal.js';
 import { calendar } from './calendar.js';
 import { SIGN, INNER, RING } from './symbols.js';
 
-const $ = (s, r = document) => r.querySelector(s), DATA = JSON.parse($('#s-data').textContent), stage = $('#s-stage'), app = $('#s-app'), root = document.documentElement;
+const $ = (s, r = document) => r.querySelector(s), PAGE = JSON.parse($('#s-data').textContent), stage = $('#s-stage'), app = $('#s-app'), root = document.documentElement;
 const prefs = (() => { try { return JSON.parse(localStorage.getItem('oa-prefs')) || {}; } catch (e) { return {}; } })();
 const say = (en, es) => lang === 'es' ? es : en;
 speak(window.OAResearch.lang());
+if (lang === 'es') await fetch(PAGE.spanish, { signal: AbortSignal.timeout?.(9000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(spanish).catch(() => {});  // Without it the long texts are in English, and say so
+const DATA = local(PAGE);
 let S = store.load(), room = null, inside = false, chosen = null, panel = null, asked = null, trouble = '';
 const slowMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => S.motion === 'still' || (S.motion !== 'moving' && (slowMotion.matches || prefs.motion === 'reduced'));
@@ -182,7 +184,7 @@ function aside() {  // Move the altar into the part of the picture that a panel 
 
 function learn(id) {  // The history of a thing, by its id, or of a practice, as the same kind of record
   const l = typeof id === 'string' ? DATA.learn.find(x => x.id === id) : id, d = $('#s-learn'), kind = DATA.kinds[l.kind], cite = s => s.split(/(\[\d+\])/).map(x => /^\[\d+\]$/.test(x) ? el('sup', {}, x) : x);
-  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', { lang: EN() }, cite(x))), el('h3', {}, l.heading && t(l.heading) || t(l.kind === 'rebuilt' ? 'How we rebuilt it' : 'On this altar')), el('p', { lang: typeof id === 'string' ? EN() : null }, l.here),
+  d.replaceChildren(el('header', {}, el('h2', { tabindex: -1, id: 's-learn-h' }, say(l.name, l.es)), iconBtn('close', t('Close'), () => d.close())), el('p', { class: 's-kind' }, say(kind[0], kind[1])), ...l.text.map(x => el('p', { lang: EN(x) }, cite(x))), el('h3', {}, l.heading && t(l.heading) || t(l.kind === 'rebuilt' ? 'How we rebuilt it' : 'On this altar')), el('p', { lang: typeof id === 'string' ? EN(l.here) : null }, l.here),
     l.sources.length ? el('h3', {}, t('Sources')) : '', l.sources.length ? el('ol', {}, l.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))) : '', l.links.length ? el('h3', {}, t('More on this site')) : '', l.links.length ? el('ul', {}, l.links.map(([u, n]) => el('li', {}, el('a', { href: u, target: '_blank' }, n)))) : '');
   d.showModal(); $('h2', d).focus();
 }
@@ -291,7 +293,13 @@ for (const id of ['#s-enter', '#s-enter-flame']) for (const what of ['pointerdow
 
 /* ---------- The page before you enter ---------- */
 const pick = $('#now-language'); pick.value = lang; pick.addEventListener('change', () => { if (window.OAResearch.write(window.OAResearch.keys.lang, pick.value)) location.reload(); });
-if (lang === 'es') { document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; e.lang = 'es'; }); for (const e of [app, canvas, $('#s-learn'), $('#s-research')]) e.lang = 'es'; }  // The long texts of the page stay English, and so does the page
+if (lang === 'es') { document.querySelectorAll('[data-es]').forEach(e => { e.textContent = e.dataset.es; e.lang = 'es'; }); for (const e of [app, canvas, $('#s-learn'), $('#s-research')]) e.lang = 'es';
+  for (const e of document.querySelectorAll('[data-tx]')) {  // The same long texts, as they stand in the page. The numbers of the sources are links, and they move along.
+    const notes = [...e.querySelectorAll('sup')], text = [...e.childNodes].map(n => n.nodeName === 'SUP' ? `[${n.textContent}]` : n.textContent).join(''), es = local(text); if (EN(es)) continue;
+    e.replaceChildren(...es.split(/\[(\d+)\]/).map((x, i) => i % 2 ? notes.splice(notes.findIndex(n => n.textContent === x), 1)[0] ?? `[${x}]` : x)); e.lang = 'es';
+    e.querySelectorAll('sup a').forEach(a => a.setAttribute('aria-label', `${t('Source')} ${a.textContent}`));
+  }
+}  // What has no Spanish stays English, and so does the page
 canvas.setAttribute('aria-label', t(ALTAR)); quiet(false); root.classList.toggle('s-still', still()); slowMotion.addEventListener('change', () => { root.classList.toggle('s-still', still()); room?.setStill(still()); });
 $('#s-enter').addEventListener('click', () => enter(false)); $('#s-enter-flat').addEventListener('click', () => enter(true)); $('#s-enter-flame').addEventListener('click', () => enter(undefined, '')); $('#s-enter').disabled = $('#s-enter-flat').disabled = $('#s-enter-flame').disabled = false;
 // #flame opens the hall, and #flame=person:anne-frank opens it at one person, so other pages can link there.
