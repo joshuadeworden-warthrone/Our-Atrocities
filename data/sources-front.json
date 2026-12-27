@@ -18,7 +18,7 @@
    "careful": "Look at who set the inquiry up, and what it says it was not allowed to see.",
    "places": [
     {"name": "govinfo", "url": "https://www.govinfo.gov/app/collection/chrg", "text": "U.S. congressional hearings, mostly from 1995 on. Reports and laws are here too."},
-    {"name": "Truth Commission Digital Collection", "url": "https://www.usip.org/publications/2011/03/truth-commission-digital-collection", "text": "Truth commissions from around the world, with their final reports."},
+    {"name": "Truth Commission Digital Collection", "url": "https://web.archive.org/web/20240927205349/https://www.usip.org/publications/2011/03/truth-commission-digital-collection", "text": "Truth commissions from around the world, with their final reports."},
     {"name": "Hansard", "url": "https://hansard.parliament.uk/", "text": "What was said in the UK Parliament, by date and speaker."}]},
   {"name": "A court file", "es": "Un expediente judicial", "record": "operation-snow-white", "doc": "Grand jury charges, Washington, 1978",
    "shows": "What was charged, what each side argued and what the court decided.",
