@@ -16,7 +16,7 @@ It also lists the points of the topic webs that a person should read again:
 Run locally:  python3 scripts/check_links.py          everything
               python3 scripts/check_links.py --facts   only the points to read again, without the network
 """
-import json, pathlib, sys, urllib.request, urllib.error, urllib.parse, collections, concurrent.futures as cf, datetime
+import json, pathlib, sys, urllib.request, urllib.error, urllib.parse, collections, concurrent.futures as cf, datetime, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILES = ["events.json", "expansion.json", "good.json", "people.json"]
@@ -106,14 +106,15 @@ def status(url):
     # Many sites answer HEAD wrongly, so only GET can say that a page is missing.
     return result if opens(result) else ask(url, "GET", 40)
 
-QUIET = "the site stopped answering"
+QUIET, SLOW = "the site stopped answering", "not asked: the site is slow"
 
-def visit(urls, ask_one):
-    """Ask one site for its pages, one at a time. After five in a row with no answer the rest are left, or one slow site holds up the whole check."""
-    out, silent = {}, 0
+def visit(urls, ask_one, limit=180):
+    """Ask one site for its pages, one at a time. After five in a row with no answer, or after `limit` seconds, the rest are left, or one site holds up the whole check."""
+    out, silent, start = {}, 0, time.monotonic()
     for u in urls:
-        out[u] = ask_one(u) if silent < 5 else QUIET
+        out[u] = QUIET if silent >= 5 else SLOW if time.monotonic() - start > limit else ask_one(u)
         silent = 0 if isinstance(out[u], int) or out[u] in GONE else silent + 1
+    if time.monotonic() - start > 60: print(f"{time.monotonic() - start:.0f} seconds for {len(urls)} links on {urllib.parse.urlsplit(urls[0]).netloc}", file=sys.stderr)
     return out
 
 def check(urls):

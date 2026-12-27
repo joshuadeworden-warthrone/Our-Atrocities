@@ -35,6 +35,7 @@ asked = []
 def silent(u): asked.append(u); return 200 if u == 3 else "URLError: timed out"
 out = c.visit(range(20), silent)
 assert asked == list(range(9)) and out[8].startswith("URLError") and out[9] == out[19] == c.QUIET, (asked, out)
+assert c.visit(["a", "b"], lambda u: 200, limit=-1) == {"a": c.SLOW, "b": c.SLOW}
 
 # Every file is read, pictures and licenses are not taken for sources, and nothing that is not an address comes out.
 rows = list(c.entries()); seen = {r[0] for r in rows}
