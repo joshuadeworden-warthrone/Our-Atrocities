@@ -1,0 +1,21 @@
+// The words on the sky: compass points, planets, stars and constellations. A name gives way to a more important one, so that no two overlap.
+import { rad, place } from './frames.js';
+import { BODIES } from './bodies.js';
+import { star } from './catalog.js';
+import { BODY, FIGURE } from './words.js';
+
+const POINTS = { en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'] };
+export function labels(s) {
+  const g = s.pen, { look, layers, lang, all } = s, D = s.dpr, m = look.axes(), took = [], small = s.w < 600, K = small ? .92 : 1; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, s.w, s.h); g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const free = (x, y, w, h) => { if (x < 2 || y < 2 || x + w > s.w - 2 || y + h > s.h - 2) return false; for (const t of took) if (x < t[0] + t[2] && x + w > t[0] && y < t[1] + t[3] && y + h > t[1]) return false; took.push([x, y, w, h]); return true; };
+  const word = (text, x, y, font, color, side = 'r', gap = 9, must) => { g.font = font; const w = g.measureText(text).width, h = parseFloat(font.match(/([\d.]+)px/)[1]) * 1.25, X = side === 'r' ? x + gap : side === 'l' ? x - gap - w : x - w / 2, Y = side === 'b' ? y + gap : y - h / 2; if (!free(X - 2, Y, w + 4, h) && !must) return false; g.shadowColor = 'rgba(2,4,9,.9)'; g.shadowBlur = 5; g.fillStyle = color; g.fillText(text, X, Y + h / 2); g.shadowBlur = 0; return true; };
+  const spot = v => { const u = s.seen(v); if (layers.ground && u[2] < -.004) return null; const p = look.project(u, m); return p && p[0] > -40 && p[1] > -40 && p[0] < s.w + 40 && p[1] < s.h + 40 ? p : null; };
+  if (s.quiet) return;
+  if (layers.ground && layers.compass !== false) POINTS[lang === 'es' ? 'es' : 'en'].forEach((t, i) => { const main = i % 2 === 0, p = look.project(place((90 - i * 45) * rad, -2.15 * rad), m); if (!p || look.fov < 3) return; const px = Math.max(main ? 13 : 10.5, Math.min(main ? 21 : 15, look.pixels * (main ? 2.1 : 1.5))); g.save(); g.font = `600 ${px}px "Source Serif 4",Georgia,serif`; const w = g.measureText(t).width; if (p[0] > 8 && p[0] < s.w - 8) { g.fillStyle = main ? '#e6c88f' : '#a98f64'; g.shadowColor = '#000'; g.shadowBlur = 4; const y = p[1] + (look.pixels * 1.9 < px ? px * .8 : 0); g.fillText(t, p[0] - w / 2, y); took.push([p[0] - w / 2, y - px / 2, w, px]); } g.restore(); });
+  if (s.picked) { const v = s.spot(s.picked), p = v && spot(v); if (p) { const b = s.picked.type === 'body' ? all[s.picked.id] : null, r = Math.max(15, (b ? b.size * look.scale : 0) + 10); if (s.picked.type !== 'figure' && r < Math.min(s.w, s.h) * .45) { g.strokeStyle = '#e6c88f'; g.lineWidth = 1.5; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(p[0], p[1], r, k * Math.PI / 2 + .35, (k + 1) * Math.PI / 2 - .35); g.stroke(); } } } }
+  if (!layers.names) return;
+  for (const n of BODIES) { const b = all[n], p = spot(b.at); if (!p || layers.air && b.mag > s.faint + 1.2 && n !== 'moon' && n !== 'sun') continue; if (n === 'moon' && b.lit < .004 && s.sunAlt > -6 && !s.eclipse) continue; const r = b.size * look.scale; if (r > Math.min(s.w, s.h) * .4) continue; word(BODY[n][lang], p[0], p[1], `500 ${14.5 * K}px "Source Serif 4",Georgia,serif`, '#f0dcb4', 'r', Math.max(s.picked?.id === n ? 21 : 10, r * (n === 'saturn' ? 2.3 : 1) + (s.picked?.id === n ? 16 : 8))); }
+  const more = Math.log2(70 / look.fov), lim = Math.min(s.faint - 1.6, 1.3 + Math.max(0, more) * 1.35 - (small ? .5 : 0)), chosen = s.picked?.type === 'figure' ? s.picked.id : null;
+  if (layers.figures && s.faint > 2.5) for (const f of s.data.figs) { if (look.fov > 100 && f.pairs.length < 12) continue; const p = spot(f.at); if (p) word(look.fov < 100 || !small ? FIGURE(f, lang) : f.id, p[0], p[1], `italic ${(f.id === chosen ? 17 : 14) * K}px "Source Serif 4",Georgia,serif`, f.id === chosen ? '#f3cf8c' : '#8fa9c9', 'm'); }
+  for (const x of s.data.names) { if (x.mag > lim && !(chosen && x.con === chosen && x.mag < 3.6)) { if (x.mag > lim && !chosen) break; continue; } const t = x.name || (look.fov < 24 ? x.letter : ''); if (!t) continue; const p = spot(star(s.data.set, x.i, s.sky.tt)); if (p) word(t, p[0], p[1], `${12.5 * K}px Inter,system-ui,sans-serif`, '#c4cad6', 'r', 9); }
+}

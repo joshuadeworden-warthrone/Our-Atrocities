@@ -1,0 +1,344 @@
+[
+ {
+  "id": "pyramid-star",
+  "at": [
+   -2599,
+   3,
+   21,
+   20,
+   30
+  ],
+  "place": {
+   "en": "Giza, Egypt",
+   "es": "Guiza, Egipto",
+   "lat": 29.98,
+   "lon": 31.13
+  },
+  "look": {
+   "az": 0,
+   "alt": 30,
+   "fov": 62
+  },
+  "see": {
+   "star": "Thuban"
+  },
+  "layers": {
+   "equator": true
+  },
+  "play": "day",
+  "title": {
+   "en": "When the pole star was Thuban",
+   "es": "Cuando la estrella polar era Thuban"
+  },
+  "text": {
+   "en": "About 4,600 years ago the sky did not turn around Polaris. It turned around Thuban, a fainter star in Draco. The axis of the earth sways once in about 26,000 years, so every age has its own pole star, or none.",
+   "es": "Hace unos 4600 años el cielo no giraba alrededor de la Polar. Giraba alrededor de Thuban, una estrella más débil de Draco. El eje de la Tierra se balancea una vez cada 26 000 años, más o menos, así que cada época tiene su propia estrella polar, o ninguna."
+  },
+  "note": {
+   "en": "Let the night run and watch which star stays still.",
+   "es": "Deja correr la noche y mira qué estrella se queda quieta."
+  },
+  "sources": [
+   {
+    "who": "NASA",
+    "title": "Surprise! TESS Shows Ancient North Star Undergoes Eclipses",
+    "url": "https://www.nasa.gov/universe/surprise-tess-shows-ancient-north-star-undergoes-eclipses/",
+    "for": {
+     "en": "Thuban as the old pole star, and the 26,000-year sway",
+     "es": "Thuban como antigua estrella polar y el balanceo de 26 000 años"
+    }
+   }
+  ]
+ },
+ {
+  "id": "babylon-eclipse",
+  "at": [
+   -135,
+   4,
+   15,
+   5,
+   25
+  ],
+  "place": {
+   "en": "Babylon, Iraq",
+   "es": "Babilonia, Irak",
+   "lat": 32.54,
+   "lon": 44.42
+  },
+  "look": {
+   "fov": 62
+  },
+  "aim": "sun",
+  "title": {
+   "en": "Babylon writes down a total eclipse",
+   "es": "Babilonia anota un eclipse total"
+  },
+  "text": {
+   "en": "On 15 April 136 BCE the sun went dark over Babylon. Observers pressed what they saw into clay: the eclipse began some time after sunrise and became entirely total, and Venus, Mercury, Jupiter and Mars came out. All four planets stand above the horizon in this sky too.",
+   "es": "El 15 de abril del 136 a. C. el Sol se oscureció sobre Babilonia. Los observadores grabaron en arcilla lo que vieron: el eclipse empezó un tiempo después del amanecer y llegó a ser total, y salieron Venus, Mercurio, Júpiter y Marte. Los cuatro planetas también están sobre el horizonte en este cielo."
+  },
+  "note": {
+   "en": "The tablets put the start 24 degrees of time, or 96 minutes, after sunrise. This model puts it at 106 minutes. Records like these are how we know that the earth’s turning has slowed.",
+   "es": "Las tablillas sitúan el comienzo 24 grados de tiempo, o 96 minutos, después del amanecer. Este modelo lo sitúa a los 106 minutos. Por registros como estos sabemos que el giro de la Tierra se ha frenado."
+  },
+  "sources": [
+   {
+    "who": "M. Zawilski, Journal for Occultation Astronomy 2023-2",
+    "title": "Ancient Reports of Eclipses and Occultations",
+    "url": "https://www.iota-es.de/JOA/JOA2023_2.pdf",
+    "for": {
+     "en": "The date and the words of the tablets",
+     "es": "La fecha y las palabras de las tablillas"
+    }
+   },
+   {
+    "who": "F. Espenak, EclipseWise",
+    "title": "Total Solar Eclipse of −135 April 15",
+    "url": "https://eclipsewise.com/solar/SEprime/-0199--0100/SE-0135Apr15Tprime.html",
+    "for": {
+     "en": "The eclipse and the slowing of the earth, computed independently",
+     "es": "El eclipse y el frenado de la Tierra, calculados por otra vía"
+    }
+   }
+  ]
+ },
+ {
+  "id": "columbus-eclipse",
+  "at": [
+   1504,
+   3,
+   1,
+   0,
+   2
+  ],
+  "place": {
+   "en": "North coast of Jamaica",
+   "es": "Costa norte de Jamaica",
+   "lat": 18.4,
+   "lon": -77.2
+  },
+  "look": {
+   "fov": 28
+  },
+  "aim": "moon",
+  "title": {
+   "en": "An eclipse used as a threat",
+   "es": "Un eclipse usado como amenaza"
+  },
+  "text": {
+   "en": "In 1504 Columbus was stranded on Jamaica. The people of the island, whom his men had robbed and killed, stopped bringing food. From an almanac he knew that the moon would darken, and he told them that it was his god’s anger. The food came back. Knowing the sky was power, and here it was used to deceive.",
+   "es": "En 1504 Colón quedó varado en Jamaica. La gente de la isla, a la que sus hombres habían robado y matado, dejó de llevarles comida. Por un almanaque sabía que la Luna se oscurecería, y les dijo que era la ira de su dios. La comida volvió. Conocer el cielo era poder, y aquí se usó para engañar."
+  },
+  "note": {
+   "en": "The story was written down by Columbus’s own son. No account from the people of Jamaica survives here to answer it.",
+   "es": "La historia la escribió el propio hijo de Colón. Aquí no tenemos ningún relato de la gente de Jamaica que le responda."
+  },
+  "sources": [
+   {
+    "who": "J. Rao, Space.com",
+    "title": "How a Total Lunar Eclipse Saved Christopher Columbus",
+    "url": "https://www.space.com/27412-christopher-columbus-lunar-eclipse.html",
+    "for": {
+     "en": "The robbery, the threat and who wrote it down",
+     "es": "El robo, la amenaza y quién lo escribió"
+    }
+   },
+   {
+    "who": "European Space Agency",
+    "title": "The Eclipse that saved Columbus",
+    "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Lessons_online/The_Eclipse_that_saved_Columbus",
+    "for": {
+     "en": "The almanac of Regiomontanus",
+     "es": "El almanaque de Regiomontano"
+    }
+   }
+  ]
+ },
+ {
+  "id": "galileo-first-night",
+  "at": [
+   1610,
+   1,
+   7,
+   16,
+   45
+  ],
+  "place": {
+   "en": "Padua, Italy",
+   "es": "Padua, Italia",
+   "lat": 45.41,
+   "lon": 11.88
+  },
+  "look": {
+   "fov": 0.42
+  },
+  "aim": "jupiter",
+  "layers": {
+   "figures": false
+  },
+  "title": {
+   "en": "Galileo’s first night with Jupiter",
+   "es": "La primera noche de Galileo con Júpiter"
+  },
+  "text": {
+   "en": "On 7 January 1610, in the first hour of the night, Galileo saw three little stars beside Jupiter: two to the east, one to the west. This is that hour. Two of the four moons, Io and Europa, stood so close together that he took them for one.",
+   "es": "El 7 de enero de 1610, en la primera hora de la noche, Galileo vio tres estrellitas junto a Júpiter: dos al este y una al oeste. Esta es esa hora. Dos de las cuatro lunas, Ío y Europa, estaban tan juntas que las tomó por una sola."
+  },
+  "note": {
+   "en": "North is up here, so east is on the left. Step on a day at a time and watch them change places, as he did.",
+   "es": "Aquí el norte está arriba, así que el este queda a la izquierda. Avanza día a día y mira cómo cambian de sitio, como hizo él."
+  },
+  "sources": [
+   {
+    "who": "Galileo Galilei, 1610; translated by E. S. Carlos, 1880",
+    "title": "The Sidereal Messenger",
+    "url": "https://gutenberg.org/files/46036/old/46036-h/46036-h.htm",
+    "for": {
+     "en": "What he saw, night by night",
+     "es": "Lo que vio, noche a noche"
+    }
+   },
+   {
+    "who": "arXiv 2503.12543",
+    "title": "A modern analysis of Galileo’s 64 sketches of Jupiter’s moons",
+    "url": "https://arxiv.org/html/2503.12543v2",
+    "for": {
+     "en": "Which moon was which",
+     "es": "Qué luna era cada una"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eclipse-1919",
+  "at": [
+   1919,
+   5,
+   29,
+   14,
+   16
+  ],
+  "place": {
+   "en": "Príncipe, Gulf of Guinea",
+   "es": "Príncipe, golfo de Guinea",
+   "lat": 1.62,
+   "lon": 7.4
+  },
+  "look": {
+   "fov": 14
+  },
+  "aim": "sun",
+  "title": {
+   "en": "The eclipse that weighed light",
+   "es": "El eclipse que pesó la luz"
+  },
+  "text": {
+   "en": "On 29 May 1919 the darkened sun stood in front of the Hyades, a cluster of bright stars. Arthur Eddington here and a second team in Sobral, Brazil, photographed the stars beside it to see if the sun bends their light. The best plates gave 1.61 and 1.98 seconds of arc. Einstein had predicted 1.75, Newton’s gravity half of that.",
+   "es": "El 29 de mayo de 1919 el Sol oscurecido estaba delante de las Híades, un cúmulo de estrellas brillantes. Arthur Eddington aquí y un segundo equipo en Sobral, Brasil, fotografiaron las estrellas de al lado para ver si el Sol desvía su luz. Las mejores placas dieron 1,61 y 1,98 segundos de arco. Einstein había predicho 1,75, y la gravedad de Newton, la mitad."
+  },
+  "note": {
+   "en": "The bending is far too small to see, and this sky does not draw it. Clouds spoiled most plates here.",
+   "es": "El desvío es demasiado pequeño para verse, y este cielo no lo dibuja. Las nubes echaron a perder aquí la mayoría de las placas."
+  },
+  "sources": [
+   {
+    "who": "J. P. S. Lemos, arXiv 1912.05587",
+    "title": "Shadow of the Moon and general relativity: Einstein, Dyson, Eddington and the 1919 light deflection",
+    "url": "https://arxiv.org/abs/1912.05587",
+    "for": {
+     "en": "The plates, the clouds and the numbers",
+     "es": "Las placas, las nubes y las cifras"
+    }
+   }
+  ]
+ },
+ {
+  "id": "moon-landing",
+  "at": [
+   1969,
+   7,
+   21,
+   2,
+   56
+  ],
+  "place": {
+   "en": "Houston, Texas",
+   "es": "Houston, Texas",
+   "lat": 29.76,
+   "lon": -95.37
+  },
+  "look": {
+   "fov": 46
+  },
+  "aim": "moon",
+  "title": {
+   "en": "The night people walked on the moon",
+   "es": "La noche en que alguien caminó por la Luna"
+  },
+  "text": {
+   "en": "Late in the evening of 20 July 1969, Neil Armstrong stepped onto the moon. Over Houston, where the flight was guided, it hung in the west as a fat crescent, beside Jupiter.",
+   "es": "A última hora de la tarde del 20 de julio de 1969, Neil Armstrong pisó la Luna. Sobre Houston, desde donde se guiaba el vuelo, colgaba al oeste en un creciente grueso, junto a Júpiter."
+  },
+  "note": {
+   "en": "Go closer. They stood near the middle of the moon’s right half, in the Sea of Tranquility, where the sun had just risen.",
+   "es": "Acércate. Estaban cerca del centro de la mitad derecha de la Luna, en el mar de la Tranquilidad, donde el Sol acababa de salir."
+  },
+  "sources": [
+   {
+    "who": "Smithsonian National Air and Space Museum",
+    "title": "Apollo 11 Timeline",
+    "url": "https://airandspace.si.edu/apollo-11-timeline",
+    "for": {
+     "en": "The time of the first step",
+     "es": "La hora del primer paso"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eclipse-2024",
+  "at": [
+   2024,
+   4,
+   8,
+   18,
+   42
+  ],
+  "place": {
+   "en": "Dallas, Texas",
+   "es": "Dallas, Texas",
+   "lat": 32.78,
+   "lon": -96.8
+  },
+  "look": {
+   "fov": 5
+  },
+  "aim": "sun",
+  "layers": {
+   "figures": false
+  },
+  "title": {
+   "en": "Darkness at 1:40 in the afternoon",
+   "es": "Oscuridad a la 1:40 de la tarde"
+  },
+  "text": {
+   "en": "On 8 April 2024 the moon covered the sun over Dallas for almost four minutes. The moon is four hundred times smaller than the sun and four hundred times nearer, so the two look the same size.",
+   "es": "El 8 de abril de 2024 la Luna cubrió el Sol sobre Dallas durante casi cuatro minutos. La Luna es cuatrocientas veces más pequeña que el Sol y está cuatrocientas veces más cerca, así que los dos parecen del mismo tamaño."
+  },
+  "note": {
+   "en": "The rays are our drawing. The corona has a new shape at every eclipse, and no model gives it exactly.",
+   "es": "Los rayos son un dibujo nuestro. La corona tiene una forma nueva en cada eclipse, y ningún modelo la da con exactitud."
+  },
+  "sources": [
+   {
+    "who": "Live Science",
+    "title": "April 8 solar eclipse: What time does totality start in every state?",
+    "url": "https://www.livescience.com/space/the-sun/april-8-solar-eclipse-what-time-does-totality-start-in-every-state",
+    "for": {
+     "en": "The times in Dallas",
+     "es": "Las horas en Dallas"
+    }
+   }
+  ]
+ }
+]
