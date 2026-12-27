@@ -5,6 +5,16 @@ The site runs on any domain. Only two things name the address:
 1. `data/site.json` → `base_url`. Share links, preview images, the sitemap and search tags use it.
 2. A file named `CNAME` in the repository root holding the bare domain, for example `ouratrocities.org`.
 
+## Before the move: what visitors have saved
+
+A browser keeps saved things for one address only. Sanctuary journals, altars and candles, and the Research Workspace, do not follow the site to a new domain. GitHub also redirects the old address at once, and after that a visitor can no longer reach what they saved there. So start weeks before:
+
+1. Put the new address in `moving_to` in `data/site.json` and run `python3 scripts/build_pages.py`. The Sanctuary then asks visitors to save a copy as a file. Publish this and leave it up for at least a month.
+2. Tell people in other places too, because someone who does not visit in that time will not see it.
+3. After the move, empty `moving_to` again. Visitors open their file under Journal, "Copies, saved altars and erasing", "Open a saved file", "Add it to what is here".
+
+The Research Workspace has a backup file of its own. The notice does not cover it yet.
+
 ## Steps
 
 1. Buy the domain.

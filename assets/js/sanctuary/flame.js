@@ -68,7 +68,7 @@ export function flame(ui) {
     remember: ['Remember', () => D ? VIEW[view.at](view.id) : bad ? failed() : [el('p', { class: 's-hint' }, t('Opening the names'))]],
     candles: ['Your candles', () => [
       all().length ? el('ul', { class: 's-things' }, [...all()].reverse().map(c => el('li', { class: c.id === held ? 'is-on' : '' }, el('button', { type: 'button', class: 's-thing-name', 'aria-expanded': String(c.id === held), onclick: () => { held = c.id === held ? null : c.id; room()?.regard(held); draw(); } }, el('b', {}, forWhom(c)), el('span', {}, c.when && date(c.when))), c.id === held && el('div', { class: 's-controls' }, tend(c))))) : [el('p', { class: 's-lead' }, t('You have not lit one yet.')), btn(t('Light a candle'), () => ui.show('remember'), { class: 's-act' })],
-      el('p', { class: 's-hint' }, t('A candle here is a drawing on your own screen. No real flame is lit, nobody else sees it, and we do not know about it. It burns until you put it out or clear your browser data. A copy goes into the file you can save under Keep, at your altar.'))]],
+      el('p', { class: 's-hint' }, t('A candle here is a drawing on your own screen. No real flame is lit, nobody else sees it, and we do not know about it. It burns until you put it out or clear your browser data. A copy goes into the file you can save under Journal, at your altar.'))]],
     silence: ['Silence', () => [
       el('p', { class: 's-lead' }, t('The hall grows darker and everything else steps back. You can stop at any moment.')),
       choice(t('How long'), 'silence', [1, 3, 5, 10, 0].map(n => [String(n), n ? `${n} min` : t('No timer')]), String(way.min), v => { way.min = +v; draw(); }),
