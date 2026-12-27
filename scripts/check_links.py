@@ -1,10 +1,11 @@
 """The source check: dead links and facts that may be out of date. Writes docs/link-report.md.
 
 Runs in GitHub Actions (.github/workflows/check-links.yml), where the network is open.
-Each link is asked for twice if need be, one at a time for each site, and ends in one of four groups:
+Each link is asked for twice if need be, one at a time for each site, and ends in one of five groups:
   - it opens
   - it is gone: 404, 410, or it now leads to the site's front page
   - it did not open, but may still be there: a time-out, a failed connection, an error on the other side
+  - the site leaves a part out of its security certificate. Browsers fill it in, so readers rarely notice; a program cannot
   - the site turns programs away (403, 429 and the like), so only a person can tell
 If most links fail to connect, the trouble is this computer's network and not the links. Then nothing is written.
 Picture credits are not sources and are left out.
@@ -22,7 +23,8 @@ FILES = ["events.json", "expansion.json", "good.json", "people.json"]
 # Pages that keep their sources in a shape of their own.
 MORE = ["belief.json", "borders/notes.json", "classroom.json", "corrections.json", "current-patches.json", "gaza-timeline.json", "glossary.json", "history.json", "people-tags.json", "progress-front.json",
         "sanctuary.json", "sanctuary-calendar.json", "sanctuary-divination.json", "sanctuary-flame.json", "sanctuary-practices.json", "sanctuary-tarot.json", "serial-killers.json", "sources-front.json"]
-GONE, REFUSED = {404, 410, "leads to the front page"}, {401, 402, 403, 405, 406, 429, 999}
+GONE, REFUSED = {404, 410, "leads to the front page"}, {401, 402, 403, 405, 406, 418, 429, 999}
+PART = "unable to get local"
 UA = "Mozilla/5.0 (compatible; OurAtrocitiesLinkCheck/1.0)"
 
 def entries():
@@ -91,7 +93,10 @@ def ask(url, method, timeout):
     except urllib.error.HTTPError as e: return e.code
     except Exception as e: return " ".join(f"{type(e).__name__}: {getattr(e, 'reason', e)}".split())[:90].replace("|", "/")
     start = urllib.parse.urlsplit(address)
-    if start.path.strip("/") and not end.path.strip("/") and not end.query: return "leads to the front page"
+    if start.path.strip("/") and not end.path.strip("/") and not end.query:
+        same = lambda a, b: a.removeprefix("www.") == b.removeprefix("www.")
+        # Another site's front page is often a "prove you are a person" page, so it does not show that anything is gone.
+        return "leads to the front page" if same(start.netloc, end.netloc) else f"leads to {end.netloc}"
     return code
 
 def opens(result): return isinstance(result, int) and result < 400
@@ -114,13 +119,17 @@ def check(urls):
 def report(rows, res, today):
     table = lambda some: ["| Entry | Source | Result | Link | Archived copy |", "|---|---|---|---|---|"] + [f"| {e} | {s} | {res[u]} | {u} | {a or 'none'} |" for e, s, u, a in sorted(some)]
     bad = [r for r in dict.fromkeys(rows) if not opens(res[r[2]])]
-    gone = [r for r in bad if res[r[2]] in GONE]
+    gone = [r for r in bad if res[r[2]] in GONE and not r[3]]
+    kept = [r for r in bad if res[r[2]] in GONE and r[3]]
+    part = [r for r in bad if PART in str(res[r[2]])]
     refused = collections.Counter(urllib.parse.urlsplit(u).netloc for u, r in res.items() if r in REFUSED)
-    unsure = [r for r in bad if res[r[2]] not in GONE and res[r[2]] not in REFUSED]
+    unsure = [r for r in bad if res[r[2]] not in GONE and res[r[2]] not in REFUSED and r not in part]
     count = lambda some: len({r[2] for r in some})
-    out = ["", "## Links", "", f"Checked {len(res)} links on {today}. {sum(map(opens, res.values()))} opened, {count(gone)} are gone, {count(unsure)} did not open, and {sum(refused.values())} are on sites that turn programs away."]
+    out = ["", "## Links", "", f"Checked {len(res)} links on {today}. {sum(map(opens, res.values()))} opened, {count(gone)} are gone, {count(kept)} are gone but have an archived copy beside them, {count(unsure)} did not open, {count(part)} have an incomplete certificate, and {sum(refused.values())} are on sites that turn programs away."]
     out += ["", "### Gone", ""] + (table(gone) if gone else ["None."])
     out += ["", "### Did not open, but may still be there", ""] + (table(unsure) if unsure else ["None."])
+    out += ["", "### Gone, with an archived copy beside the link", ""] + (table(kept) if kept else ["None."])
+    out += ["", "### Incomplete certificate", "", "These usually open in a browser.", ""] + ([f"- {u}" for u in sorted({r[2] for r in part})] or ["None."])
     out += ["", "### Sites that turn programs away", "", "Only a person with a browser can check these.", ""] + ([f"- {site}: {n}" for site, n in sorted(refused.items(), key=lambda x: (-x[1], x[0]))] or ["None."])
     return out
 

@@ -22,9 +22,13 @@ closed = "http://127.0.0.1:9/x"
 res[closed] = c.status(closed); assert res[closed].startswith("URLError"), res[closed]
 rows = [("entry", "s1", u, "") for u in res]
 text = "\n".join(c.report(rows, res, datetime.date(2026, 1, 1)))
-assert "Checked 8 links on 2026-01-01. 3 opened, 2 are gone, 2 did not open, and 1 are on sites that turn programs away." in text, text
+assert "Checked 8 links on 2026-01-01. 3 opened, 2 are gone, 0 are gone but have an archived copy beside them, 2 did not open, 0 have an incomplete certificate, and 1 are on sites that turn programs away." in text, text
 gone, unsure = text.index("### Gone"), text.index("### Did not open")
 assert gone < text.index("/gone") < unsure and gone < text.index("/moved") < unsure < text.index("/broken")
+
+kept = "\n".join(c.report([(e, s, u, "https://web.archive.org/x") for e, s, u, _ in rows], res, datetime.date(2026, 1, 1)))
+assert "0 are gone, 2 are gone but have an archived copy" in kept, kept
+assert c.report([("e", "s1", "https://a.example/x", "")], {"https://a.example/x": "URLError: certificate verify failed: unable to get local issuer"}, datetime.date(2026, 1, 1))[3].count("1 have an incomplete certificate")
 
 # Every file is read, pictures and licenses are not taken for sources, and nothing that is not an address comes out.
 rows = list(c.entries()); seen = {r[0] for r in rows}
