@@ -1,0 +1,3587 @@
+{
+ "id": "galileo",
+ "order": 2,
+ "status": "review",
+ "checked": "2026-12-27",
+ "kind": "film",
+ "drawn": "galileo",
+ "title": {
+  "en": "Galileo and the Moving Earth",
+  "es": "Galileo y la Tierra en movimiento"
+ },
+ "question": {
+  "en": "How do you find out that the ground beneath you is moving, and who may forbid you to say so?",
+  "es": "¿Cómo se descubre que el suelo bajo tus pies se mueve, y quién puede prohibirte decirlo?"
+ },
+ "summary": {
+  "en": "The sky over Padua in January 1610, calculated night by night, and what a small telescope did and did not prove. Then the trial, and the people who found the proof long after.",
+  "es": "El cielo sobre Padua en enero de 1610, calculado noche a noche, y lo que un pequeño telescopio demostró y lo que no. Después, el juicio y quienes hallaron la prueba mucho más tarde."
+ },
+ "poster": "galileo",
+ "posterAt": "50% 16%",
+ "subjects": [
+  "science",
+  "belief"
+ ],
+ "period": {
+  "en": "141 CE to 1992",
+  "es": "Del año 141 a 1992"
+ },
+ "ruler": {
+  "from": 2000,
+  "to": 0,
+  "now": 2027,
+  "marks": [
+   500,
+   1000,
+   1500,
+   2000
+  ]
+ },
+ "voice": {
+  "en": "af_heart",
+  "es": "ef_dora",
+  "note": {
+   "en": "The narration is read by a computer voice from our own script. No real person’s voice is copied.",
+   "es": "La narración la lee una voz de ordenador a partir de nuestro propio guion. No se copia la voz de ninguna persona real."
+  }
+ },
+ "chapters": [
+  {
+   "id": "question",
+   "title": {
+    "en": "The old sky",
+    "es": "El cielo antiguo"
+   },
+   "tone": {
+    "notes": [
+     73.42,
+     110,
+     146.83,
+     220
+    ],
+    "air": 0.5
+   }
+  },
+  {
+   "id": "telescope",
+   "title": {
+    "en": "The telescope",
+    "es": "El telescopio"
+   },
+   "tone": {
+    "notes": [
+     82.41,
+     123.47,
+     164.81,
+     246.94
+    ],
+    "air": 0.3
+   }
+  },
+  {
+   "id": "power",
+   "title": {
+    "en": "The judges",
+    "es": "Los jueces"
+   },
+   "tone": {
+    "notes": [
+     65.41,
+     98,
+     155.56
+    ],
+    "air": 0.7
+   }
+  },
+  {
+   "id": "answer",
+   "title": {
+    "en": "The answer",
+    "es": "La respuesta"
+   },
+   "tone": {
+    "notes": [
+     73.42,
+     110,
+     146.83,
+     185
+    ],
+    "air": 0.45
+   }
+  }
+ ],
+ "journeys": [
+  {
+   "id": "full",
+   "title": {
+    "en": "The full film",
+    "es": "La película completa"
+   },
+   "about": {
+    "en": "All twelve scenes in order.",
+    "es": "Las doce escenas en orden."
+   }
+  },
+  {
+   "id": "highlights",
+   "title": {
+    "en": "Highlights",
+    "es": "Lo esencial"
+   },
+   "about": {
+    "en": "The first night, what it proved, the trial and the ending.",
+    "es": "La primera noche, lo que probó, el juicio y el final."
+   },
+   "scenes": [
+    "one-night",
+    "three-stars",
+    "wandering",
+    "center",
+    "venus",
+    "trial",
+    "who-decides"
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": {
+    "en": "What the telescope showed",
+    "es": "Lo que mostró el telescopio"
+   },
+   "about": {
+    "en": "The Moon, Jupiter, Venus, and the later proofs.",
+    "es": "La Luna, Júpiter, Venus y las pruebas posteriores."
+   },
+   "scenes": [
+    "telescope",
+    "three-stars",
+    "wandering",
+    "center",
+    "venus",
+    "proof"
+   ]
+  },
+  {
+   "id": "power",
+   "title": {
+    "en": "Knowledge and power",
+    "es": "Conocimiento y poder"
+   },
+   "about": {
+    "en": "From Copernicus’s preface to the pope’s speech of 1992.",
+    "es": "Del prólogo de Copérnico al discurso del papa en 1992."
+   },
+   "scenes": [
+    "copernicus",
+    "decree",
+    "trial",
+    "who-decides"
+   ]
+  }
+ ],
+ "regions": {
+  "europe": {
+   "en": "Europe",
+   "es": "Europa"
+  }
+ },
+ "themes": {
+  "sky": {
+   "en": "Picturing the heavens",
+   "es": "Imaginar los cielos"
+  },
+  "evidence": {
+   "en": "Seeing and proving",
+   "es": "Ver y demostrar"
+  },
+  "power": {
+   "en": "Who may decide",
+   "es": "Quién puede decidir"
+  }
+ },
+ "scenes": [
+  {
+   "id": "one-night",
+   "chapter": "question",
+   "title": {
+    "en": "An hour outside",
+    "es": "Una hora al aire libre"
+   },
+   "purpose": {
+    "en": "Show why a resting Earth was the sensible answer.",
+    "es": "Mostrar por qué una Tierra en reposo era la respuesta sensata."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "Go outside on a clear night and wait an hour.",
+     "es": "Sal una noche despejada y espera una hora.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "The stars have moved. Everything you can see tells you that the sky is turning, and that you are standing still.",
+     "es": "Las estrellas se han movido. Todo lo que ves te dice que el cielo gira y que tú estás quieto.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "For most of history, that was the sensible answer. Nearly every astronomer in Europe gave it.",
+     "es": "Durante casi toda la historia, esa fue la respuesta sensata. Casi todos los astrónomos de Europa la daban.",
+     "src": [
+      "ptolemy",
+      "sep-copernicus"
+     ]
+    },
+    {
+     "en": "This is the sky over Padua, in Italy, on the night of January 7, 1610, as we calculate it today.",
+     "es": "Este es el cielo sobre Padua, en Italia, la noche del 7 de enero de 1610, según nuestro cálculo de hoy.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "That evening a professor of mathematics pointed a small telescope at one of the brightest lights in it.",
+     "es": "Aquella noche, un profesor de matemáticas apuntó un pequeño telescopio a una de sus luces más brillantes.",
+     "src": [
+      "messenger",
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "What he saw did not prove that the Earth moves. It showed that the old answer could not be the whole truth.",
+     "es": "Lo que vio no demostró que la Tierra se mueve. Mostró que la vieja respuesta no podía ser toda la verdad.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "padua",
+     "alt": "night-turns",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        30
+       ],
+       "az": 120,
+       "alt": 32,
+       "fov": 78
+      },
+      {
+       "at": 2.9,
+       "t": [
+        1610,
+        1,
+        7,
+        21,
+        30
+       ],
+       "az": 165,
+       "alt": 36,
+       "fov": 84
+      },
+      {
+       "at": 4,
+       "t": [
+        1610,
+        1,
+        7,
+        21,
+        45
+       ],
+       "see": "jupiter",
+       "fov": 50
+      },
+      {
+       "at": 4.95,
+       "t": [
+        1610,
+        1,
+        7,
+        21,
+        50
+       ],
+       "see": "jupiter",
+       "fov": 7
+      }
+     ],
+     "place": [
+      45.41,
+      11.88
+     ],
+     "quiet": 0.55,
+     "layers": {
+      "figures": true
+     }
+    },
+    {
+     "at": 5,
+     "type": "photo",
+     "img": "starry-page",
+     "from": [
+      0.5,
+      0.5,
+      1.1
+     ],
+     "to": [
+      0.46,
+      0.3,
+      0.8
+     ],
+     "title": true,
+     "turn": "dip"
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "Before 1600, most European astronomers put the Earth at rest.",
+      "es": "Antes de 1600, la mayoría de los astrónomos europeos situaba la Tierra en reposo."
+     },
+     "evidence": {
+      "en": "Ptolemy’s system was the working method of European astronomy for nearly 1,500 years. Copernicus’s book of 1543 won few full supporters in its first decades.",
+      "es": "El sistema de Ptolomeo fue el método de trabajo de la astronomía europea durante casi 1.500 años. El libro de Copérnico de 1543 tuvo pocos partidarios plenos en sus primeras décadas."
+     },
+     "other": {
+      "en": "There were exceptions, from Aristarchus in antiquity to a small number of astronomers after 1543.",
+      "es": "Hubo excepciones, desde Aristarco en la Antigüedad hasta unos pocos astrónomos después de 1543."
+     },
+     "src": [
+      "ptolemy",
+      "sep-copernicus"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "If you stand outside at night, the stars seem to turn around you. You do not feel the Earth move. So people thought it did not.",
+    "es": "Si sales de noche, las estrellas parecen girar a tu alrededor. No sientes que la Tierra se mueva. Por eso la gente pensaba que no se movía."
+   },
+   "deeper": {
+    "en": "The sky in this film comes from the Observatory’s own engine. It places the planets and the Moon by published theories of their motion, and we compared it with positions from NASA’s Jet Propulsion Laboratory. For 1610 the planets agree to well under a hundredth of a degree. The Moon was nearly full and close to Jupiter that night, which is why so few faint stars show.",
+    "es": "El cielo de esta película procede del motor del propio Observatorio. Sitúa los planetas y la Luna según teorías publicadas de su movimiento, y lo comparamos con posiciones del Laboratorio de Propulsión a Reacción de la NASA. Para 1610, los planetas coinciden en mucho menos de una centésima de grado. Aquella noche la Luna estaba casi llena y cerca de Júpiter; por eso se ven tan pocas estrellas débiles."
+   },
+   "deeperSrc": [
+    "messenger"
+   ],
+   "related": [
+    [
+     "observatory.html#moment=galileo-first-night",
+     "Stand under this sky yourself",
+     "Ponte bajo este cielo"
+    ]
+   ],
+   "theme": "sky",
+   "when": {
+    "from": 417,
+    "to": 417,
+    "text": {
+     "en": "January 7, 1610",
+     "es": "7 de enero de 1610"
+    },
+    "src": [
+     "messenger"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-one-night.webp"
+  },
+  {
+   "id": "old-sky",
+   "chapter": "question",
+   "title": {
+    "en": "The answer that worked",
+    "es": "La respuesta que funcionaba"
+   },
+   "purpose": {
+    "en": "Present Ptolemy’s system as serious science and not as a mistake to laugh at.",
+    "es": "Presentar el sistema de Ptolomeo como ciencia seria y no como un error risible."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "The old answer was not a foolish one. Around the year 141, Claudius Ptolemy set it down in numbers.",
+     "es": "La vieja respuesta no era una tontería. Hacia el año 141, Claudio Ptolomeo la puso en números.",
+     "src": [
+      "ptolemy"
+     ]
+    },
+    {
+     "en": "The hard part was the planets. Watch Mars against the stars. It moves along, slows down, turns back, and then goes on again.",
+     "es": "Lo difícil eran los planetas. Observa a Marte entre las estrellas. Avanza, se frena, retrocede y luego sigue adelante.",
+     "src": [
+      "psu-geo"
+     ]
+    },
+    {
+     "en": "Ptolemy put the Earth at rest, near the middle. Mars rode on a small circle, and the small circle rode on a large one.",
+     "es": "Ptolomeo dejó la Tierra en reposo, cerca del centro. Marte iba sobre un círculo pequeño, y ese círculo, sobre uno grande.",
+     "src": [
+      "ptolemy",
+      "psu-geo"
+     ]
+    },
+    {
+     "en": "It worked. With it, people could work out where a planet would stand on a night still to come.",
+     "es": "Funcionaba. Con él se podía calcular dónde estaría un planeta en una noche futura.",
+     "src": [
+      "ptolemy"
+     ]
+    },
+    {
+     "en": "Astronomers used it, checked it and improved it for nearly fifteen hundred years. Some of the best of them worked in Iran and Syria.",
+     "es": "Los astrónomos lo usaron, lo comprobaron y lo mejoraron durante casi mil quinientos años. Algunos de los mejores trabajaron en Irán y Siria.",
+     "src": [
+      "ptolemy",
+      "sep-copernicus"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "mars-loop",
+     "alt": "mars-path",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        7,
+        1,
+        0,
+        0
+       ],
+       "radec": [
+        30,
+        9
+       ],
+       "fov": 30,
+       "even": true
+      },
+      {
+       "at": 0.9,
+       "t": [
+        1610,
+        7,
+        10,
+        0,
+        0
+       ],
+       "radec": [
+        30,
+        10
+       ],
+       "fov": 28,
+       "even": true
+      },
+      {
+       "at": 1.98,
+       "t": [
+        1611,
+        2,
+        15,
+        0,
+        0
+       ],
+       "radec": [
+        31,
+        11
+       ],
+       "fov": 26
+      }
+     ],
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "track": "mars",
+     "clock": "date",
+     "layers": {
+      "way": false
+     }
+    },
+    {
+     "at": 2,
+     "type": "diagram",
+     "name": "epicycle",
+     "turn": "dip"
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "Ptolemy explained the backward loops of the planets with circles that ride on circles.",
+      "es": "Ptolomeo explicó los retrocesos de los planetas con círculos que van sobre círculos."
+     },
+     "evidence": {
+      "en": "His Almagest survives and sets out the method, with tables for working out positions.",
+      "es": "Su Almagesto se conserva y expone el método, con tablas para calcular posiciones."
+     },
+     "other": {
+      "en": "Our drawing leaves out two refinements: the Earth stood a little off the middle, and the speed was even only as seen from a third point.",
+      "es": "Nuestro dibujo omite dos refinamientos: la Tierra estaba algo apartada del centro y la velocidad solo era uniforme vista desde un tercer punto."
+     },
+     "src": [
+      "ptolemy",
+      "psu-geo"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "Planets sometimes seem to go backward. Ptolemy explained this with a circle on a circle. It gave useful answers, so people kept it for a very long time.",
+    "es": "A veces los planetas parecen ir hacia atrás. Ptolomeo lo explicó con un círculo sobre otro. Daba respuestas útiles, y por eso se mantuvo muchísimo tiempo."
+   },
+   "deeper": {
+    "en": "A model can predict well and still be wrong about how things are. That is one reason why the argument lasted so long: for a working astronomer, the tables were what counted. Nasir al-Din Tusi and other astronomers connected with the observatory of Maragha, in Iran, objected to parts of Ptolemy’s geometry and built better devices. Copernicus used devices of the same kind.",
+    "es": "Un modelo puede predecir bien y aun así equivocarse sobre cómo son las cosas. Es una de las razones de que la discusión durara tanto: para un astrónomo en activo, lo que contaba eran las tablas. Nasir al-Din Tusi y otros astrónomos vinculados al observatorio de Maraga, en Irán, objetaron partes de la geometría de Ptolomeo y crearon mejores recursos. Copérnico usó recursos del mismo tipo."
+   },
+   "deeperSrc": [
+    "ptolemy",
+    "sep-copernicus"
+   ],
+   "related": [
+    [
+     "observatory.html",
+     "The Living Sky, over any place and date",
+     "El Cielo Vivo, en cualquier lugar y fecha"
+    ]
+   ],
+   "theme": "sky",
+   "when": {
+    "from": 1886,
+    "to": 1886,
+    "text": {
+     "en": "Around 141 CE",
+     "es": "Hacia el año 141"
+    },
+    "src": [
+     "ptolemy"
+    ]
+   },
+   "thumb": "assets/museum/galileo/scene-old-sky.webp"
+  },
+  {
+   "id": "copernicus",
+   "chapter": "question",
+   "title": {
+    "en": "The Earth becomes a planet",
+    "es": "La Tierra se vuelve un planeta"
+   },
+   "purpose": {
+    "en": "Show what the new arrangement explained, and what it left open in 1543.",
+    "es": "Mostrar qué explicaba la nueva disposición y qué dejaba sin resolver en 1543."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "In 1543 a church canon named Nicolaus Copernicus published another arrangement. The Sun stood still near the middle, and the Earth was one of the planets.",
+     "es": "En 1543, un canónigo llamado Nicolás Copérnico publicó otra disposición. El Sol estaba quieto cerca del centro, y la Tierra era uno de los planetas.",
+     "src": [
+      "sep-copernicus"
+     ]
+    },
+    {
+     "en": "Now the loops of Mars need no small circle. The Earth is faster. It overtakes Mars, and seen from the moving Earth, Mars seems to fall back.",
+     "es": "Ahora los lazos de Marte no necesitan un círculo pequeño. La Tierra es más rápida. Adelanta a Marte y, visto desde la Tierra en movimiento, Marte parece quedarse atrás.",
+     "src": [
+      "psu-helio"
+     ]
+    },
+    {
+     "en": "The idea was old. Archimedes wrote that Aristarchus of Samos had proposed it, some eighteen hundred years earlier.",
+     "es": "La idea era antigua. Arquímedes escribió que Aristarco de Samos la había propuesto, unos mil ochocientos años antes.",
+     "src": [
+      "sep-copernicus"
+     ]
+    },
+    {
+     "en": "But the new tables were hardly better than the old ones, and nobody could feel the Earth move.",
+     "es": "Pero las nuevas tablas apenas eran mejores que las viejas, y nadie podía sentir que la Tierra se moviera.",
+     "src": [
+      "psu-helio"
+     ]
+    },
+    {
+     "en": "Someone added a preface without a name. It told readers that the idea need not be true, only useful. The author was not Copernicus.",
+     "es": "Alguien añadió un prólogo sin firma. Decía a los lectores que la idea no tenía por qué ser verdadera, solo útil. Su autor no era Copérnico.",
+     "src": [
+      "sep-copernicus"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "copernicus-page",
+     "from": [
+      0.5,
+      0.42,
+      2.4
+     ],
+     "to": [
+      0.52,
+      0.38,
+      1.75
+     ],
+     "label": {
+      "en": "The page in Copernicus’s own hand",
+      "es": "La página, de puño y letra de Copérnico"
+     }
+    },
+    {
+     "at": 1,
+     "type": "diagram",
+     "name": "overtaking"
+    },
+    {
+     "at": 2.9,
+     "type": "photo",
+     "img": "copernicus-page",
+     "from": [
+      0.5,
+      0.41,
+      1.9
+     ],
+     "to": [
+      0.52,
+      0.41,
+      1.5
+     ],
+     "notes": [
+      {
+       "x": 0.52,
+       "y": 0.408,
+       "text": {
+        "en": "Sol, the Sun",
+        "es": "El Sol"
+       },
+       "at": 3.2
+      }
+     ],
+     "label": {
+      "en": "In the middle: Sol, the Sun",
+      "es": "En el centro: Sol"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "A moving Earth explains why planets seem to turn back, with no extra circle for it.",
+      "es": "Una Tierra en movimiento explica por qué los planetas parecen retroceder, sin un círculo añadido para ello."
+     },
+     "evidence": {
+      "en": "The backward motion happens when the Earth passes an outer planet, which is just when that planet stands opposite the Sun. The new arrangement makes this follow by itself.",
+      "es": "El retroceso ocurre cuando la Tierra adelanta a un planeta exterior, justo cuando ese planeta está opuesto al Sol. En la nueva disposición, eso se deduce por sí solo."
+     },
+     "other": {
+      "en": "Copernicus kept circular motion, so he still needed smaller circles for other corrections, and his predictions were not much better than Ptolemy’s.",
+      "es": "Copérnico conservó el movimiento circular, así que siguió necesitando círculos menores para otras correcciones, y sus predicciones no eran mucho mejores que las de Ptolomeo."
+     },
+     "src": [
+      "psu-helio",
+      "sep-copernicus"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 4,
+     "strength": "strong",
+     "text": {
+      "en": "The preface that calls the idea only a way to calculate was not written by Copernicus.",
+      "es": "El prólogo que presenta la idea solo como un modo de calcular no lo escribió Copérnico."
+     },
+     "evidence": {
+      "en": "It was added by Andreas Osiander, who saw the book through the press. It contradicts the text that follows it, and Copernicus’s pupil Rheticus crossed it out in his copy.",
+      "es": "Lo añadió Andreas Osiander, que se ocupó de la impresión. Contradice el texto que lo sigue, y Rheticus, discípulo de Copérnico, lo tachó en su ejemplar."
+     },
+     "other": {
+      "en": "Most early readers could not know this, because the preface carries no name.",
+      "es": "La mayoría de los primeros lectores no podía saberlo, porque el prólogo no lleva firma."
+     },
+     "src": [
+      "sep-copernicus"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "Copernicus said the Earth goes around the Sun. This explained why Mars seems to go backward. But he could not yet prove it.",
+    "es": "Copérnico dijo que la Tierra gira alrededor del Sol. Eso explicaba por qué Marte parece ir hacia atrás. Pero aún no podía demostrarlo."
+   },
+   "deeper": {
+    "en": "Historians Noel Swerdlow and Otto Neugebauer found that Copernicus used geometrical devices developed by the astronomers of Maragha and by Ibn al-Shatir. How they reached him is not settled.",
+    "es": "Los historiadores Noel Swerdlow y Otto Neugebauer hallaron que Copérnico usó recursos geométricos desarrollados por los astrónomos de Maraga y por Ibn al-Shatir. No está resuelto cómo llegaron hasta él."
+   },
+   "deeperSrc": [
+    "sep-copernicus"
+   ],
+   "related": [
+    [
+     "observatory.html",
+     "The Living Sky, over any place and date",
+     "El Cielo Vivo, en cualquier lugar y fecha"
+    ]
+   ],
+   "theme": "sky",
+   "when": {
+    "from": 484,
+    "to": 484,
+    "text": {
+     "en": "1543",
+     "es": "1543"
+    },
+    "src": [
+     "sep-copernicus"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-copernicus.webp"
+  },
+  {
+   "id": "telescope",
+   "chapter": "telescope",
+   "title": {
+    "en": "Mountains on the Moon",
+    "es": "Montañas en la Luna"
+   },
+   "purpose": {
+    "en": "Show how a new instrument turned an argument about ideas into one about things seen.",
+    "es": "Mostrar cómo un instrumento nuevo convirtió una discusión de ideas en otra sobre cosas vistas."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "In 1609 Galileo Galilei, who taught mathematics at Padua, heard of a new Dutch tube that made far things look near. He built better ones.",
+     "es": "En 1609, Galileo Galilei, profesor de matemáticas en Padua, oyó hablar de un nuevo tubo holandés que acercaba lo lejano. Construyó otros mejores.",
+     "src": [
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "These two are kept in Florence. The longer one, of wood and paper, makes things look fourteen times nearer.",
+     "es": "Estos dos se conservan en Florencia. El más largo, de madera y papel, acerca las cosas catorce veces.",
+     "src": [
+      "telescope"
+     ]
+    },
+    {
+     "en": "Late that autumn he looked at the Moon. A heavenly body was supposed to be smooth. But the edge of the light was ragged.",
+     "es": "A finales de aquel otoño miró la Luna. Un cuerpo celeste debía ser liso. Pero el borde de la luz era irregular.",
+     "src": [
+      "sep-galileo",
+      "messenger"
+     ]
+    },
+    {
+     "en": "In the dark part stood bright points. They grew, and joined the light. On Earth, he wrote, sunrise does the same: it lights the mountain tops before the valleys.",
+     "es": "En la parte oscura había puntos brillantes. Crecían y se unían a la luz. En la Tierra, escribió, el amanecer hace lo mismo: ilumina las cumbres antes que los valles.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "If he was right, the Moon was not a perfect light in the sky. It was a place, with ground on it.",
+     "es": "Si tenía razón, la Luna no era una luz perfecta en el cielo. Era un lugar, con suelo.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "galileo",
+     "from": [
+      0.5,
+      0.25,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.24,
+      0.9
+     ],
+     "label": {
+      "en": "Galileo, painted late in his life",
+      "es": "Galileo, pintado en sus últimos años"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "telescopes",
+     "from": [
+      0.42,
+      0.45,
+      1
+     ],
+     "to": [
+      0.45,
+      0.3,
+      0.72
+     ],
+     "label": {
+      "en": "Museo Galileo, Florence",
+      "es": "Museo Galileo, Florencia"
+     }
+    },
+    {
+     "at": 2,
+     "type": "sky",
+     "name": "moon-1609",
+     "alt": "moon-light",
+     "keys": [
+      {
+       "at": 2,
+       "t": [
+        1609,
+        12,
+        2,
+        16,
+        30
+       ],
+       "see": "moon",
+       "fov": 2.4
+      },
+      {
+       "at": 2.95,
+       "t": [
+        1609,
+        12,
+        2,
+        17,
+        0
+       ],
+       "see": "moon",
+       "fov": 0.62
+      }
+     ],
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "eyepiece": true,
+     "say": {
+      "en": "The Moon on that date, with a modern map of its surface",
+      "es": "La Luna en esa fecha, con un mapa moderno de su superficie"
+     },
+     "clock": "date",
+     "layers": {
+      "names": false
+     }
+    },
+    {
+     "at": 3,
+     "type": "diagram",
+     "name": "moon-light"
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "moon-drawings",
+     "from": [
+      0.27,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.72,
+      0.5,
+      0.75
+     ],
+     "label": {
+      "en": "His drawings, printed in 1610",
+      "es": "Sus dibujos, impresos en 1610"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 3,
+     "strength": "strong",
+     "text": {
+      "en": "Galileo read the bright points beyond the edge of the light as sunlit mountain tops, and he was right.",
+      "es": "Galileo interpretó los puntos brillantes más allá del borde de la luz como cumbres iluminadas por el Sol, y tenía razón."
+     },
+     "evidence": {
+      "en": "He watched the points grow and merge with the lit part, as peaks do at sunrise. The Moon’s mountains have since been mapped and walked among.",
+      "es": "Vio cómo los puntos crecían y se unían a la parte iluminada, como hacen las cumbres al amanecer. Desde entonces, las montañas de la Luna se han cartografiado y recorrido."
+     },
+     "other": {
+      "en": "Not everyone was convinced at once. In 1611 the Jesuit Christoph Clavius accepted what was seen but hesitated about whether the surface was truly uneven.",
+      "es": "No todos se convencieron enseguida. En 1611, el jesuita Christoph Clavius aceptó lo observado, pero dudó de que la superficie fuera realmente desigual."
+     },
+     "src": [
+      "messenger",
+      "jesuits"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "Galileo looked at the Moon with a telescope. He saw shadows and bright peaks. The Moon has mountains, so it is a place, not just a light.",
+    "es": "Galileo miró la Luna con un telescopio. Vio sombras y cumbres brillantes. La Luna tiene montañas: es un lugar, no solo una luz."
+   },
+   "deeper": {
+    "en": "The date of the Moon shown here, December 2, 1609, is our choice of an evening with a good crescent in the season when he observed. His book does not date the drawings. The printed drawings are not a map: one round hollow is shown far larger than anything on the real edge of the light.",
+    "es": "La fecha de la Luna que se muestra, el 2 de diciembre de 1609, la elegimos nosotros: una tarde con buena Luna creciente en la temporada en que observó. Su libro no fecha los dibujos. Los dibujos impresos no son un mapa: una cavidad redonda aparece mucho mayor que nada de lo que hay en el borde real de la luz."
+   },
+   "deeperSrc": [
+    "messenger",
+    "sep-galileo"
+   ],
+   "related": [
+    [
+     "observatory.html",
+     "The Living Sky, over any place and date",
+     "El Cielo Vivo, en cualquier lugar y fecha"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 418,
+    "to": 417,
+    "text": {
+     "en": "1609 to 1610",
+     "es": "1609 a 1610"
+    },
+    "src": [
+     "sep-galileo"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-telescope.webp"
+  },
+  {
+   "id": "three-stars",
+   "chapter": "telescope",
+   "title": {
+    "en": "Three small stars",
+    "es": "Tres estrellitas"
+   },
+   "purpose": {
+    "en": "Let the visitor see the first night as he saw it, and what he missed.",
+    "es": "Dejar que el visitante vea la primera noche como él la vio, y lo que se le escapó."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "On January 7, in the first hour of the night, he turned to Jupiter. Three small stars stood beside it in a line, two to the east and one to the west.",
+     "es": "El 7 de enero, a la primera hora de la noche, se volvió hacia Júpiter. Tres estrellitas estaban a su lado en línea, dos al este y una al oeste.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "He took them for ordinary stars, far behind the planet.",
+     "es": "Las tomó por estrellas corrientes, muy lejos detrás del planeta.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "Today we can work out what was there. One of his two eastern stars was really two moons, Io and Europa, too close together for his telescope to part.",
+     "es": "Hoy podemos calcular qué había allí. Una de sus dos estrellas del este eran en realidad dos lunas, Ío y Europa, demasiado juntas para que su telescopio las separara.",
+     "src": [
+      "moons"
+     ]
+    },
+    {
+     "en": "Farther out was Callisto. On the other side was Ganymede. All four were in his field of view on the first night, and he counted three.",
+     "es": "Más lejos estaba Calisto. Al otro lado, Ganimedes. Las cuatro estaban en su campo de visión la primera noche, y él contó tres.",
+     "src": [
+      "moons"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "jupiter-first",
+     "alt": "notes",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        1,
+        7,
+        16,
+        45
+       ],
+       "see": "jupiter",
+       "fov": 9
+      },
+      {
+       "at": 0.7,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      },
+      {
+       "at": 2,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      },
+      {
+       "at": 2.6,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.16
+      },
+      {
+       "at": 3.1,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      }
+     ],
+     "grow": 1.7,
+     "quiet": 0.35,
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "eyepiece": true,
+     "say": {
+      "en": "Calculated sky. His telescope showed far less",
+      "es": "Cielo calculado. Su telescopio mostraba mucho menos"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "On January 7, Io and Europa stood so close together that Galileo saw them as one star.",
+      "es": "El 7 de enero, Ío y Europa estaban tan juntas que Galileo las vio como una sola estrella."
+     },
+     "evidence": {
+      "en": "Calculated positions put them less than a fifth of an arcminute apart, east of Jupiter, where he drew a single star. Callisto and Ganymede stand where he drew the others.",
+      "es": "Las posiciones calculadas las sitúan a menos de un quinto de minuto de arco una de otra, al este de Júpiter, donde él dibujó una sola estrella. Calisto y Ganimedes están donde dibujó las otras."
+     },
+     "other": {
+      "en": "This is worked out four centuries later. He himself could not have known it, and he does not say so.",
+      "es": "Esto se ha calculado cuatro siglos después. Él no pudo saberlo, ni lo dice."
+     },
+     "src": [
+      "moons",
+      "messenger"
+     ],
+     "sort": "reading"
+    }
+   ],
+   "plain": {
+    "en": "Galileo saw three little stars next to Jupiter. They were really four moons. Two were so close together that they looked like one.",
+    "es": "Galileo vio tres estrellitas junto a Júpiter. En realidad eran cuatro lunas. Dos estaban tan juntas que parecían una."
+   },
+   "deeper": {
+    "en": "The view in the round field is calculated for about 17:00 at Greenwich and drawn far sharper than his telescope could show. A study published in 2025 compared 64 of his sketches with modern positions. Read as measurements, they give the moons’ periods to within a few tenths of a percent.",
+    "es": "La vista del campo redondo está calculada para las 17:00 de Greenwich, aproximadamente, y se dibuja mucho más nítida de lo que su telescopio podía mostrar. Un estudio publicado en 2025 comparó 64 de sus bocetos con posiciones modernas. Leídos como mediciones, dan los períodos de las lunas con un error de unas décimas de punto porcentual."
+   },
+   "deeperSrc": [
+    "moons"
+   ],
+   "related": [
+    [
+     "observatory.html#moment=galileo-first-night",
+     "See this night in the Living Sky",
+     "Ver esta noche en el Cielo Vivo"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 417,
+    "to": 417,
+    "text": {
+     "en": "January 7, 1610",
+     "es": "7 de enero de 1610"
+    },
+    "src": [
+     "messenger"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-three-stars.webp"
+  },
+  {
+   "id": "wandering",
+   "chapter": "telescope",
+   "title": {
+    "en": "The stars that moved",
+    "es": "Las estrellas que se movían"
+   },
+   "purpose": {
+    "en": "Follow the reasoning from one night to the next.",
+    "es": "Seguir el razonamiento de una noche a la siguiente."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "The next night, all three were to the west.",
+     "es": "La noche siguiente, las tres estaban al oeste.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "On January 10 there were two, both to the east. On the 11th, two again. Ordinary stars do not do that.",
+     "es": "El 10 de enero había dos, ambas al este. El 11, otra vez dos. Las estrellas corrientes no hacen eso.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "He decided that they were moving around Jupiter, as Venus and Mercury move around the Sun. On the 13th he saw a fourth.",
+     "es": "Decidió que se movían alrededor de Júpiter, como Venus y Mercurio alrededor del Sol. El día 13 vio una cuarta.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "Here are his notes for six nights, beside the sky as we calculate it. Where he saw a star, there was a moon.",
+     "es": "Estas son sus notas de seis noches, junto al cielo según nuestro cálculo. Donde vio una estrella, había una luna.",
+     "src": [
+      "messenger",
+      "moons"
+     ]
+    },
+    {
+     "en": "He did miss some. On January 8 Callisto stood alone, far to the east, and he did not record it.",
+     "es": "Alguna se le escapó. El 8 de enero, Calisto estaba sola, lejos al este, y no la anotó.",
+     "src": [
+      "messenger",
+      "moons"
+     ]
+    },
+    {
+     "en": "In March he published it all in a small book. He named the moons after the Medici, the rulers of Florence, and got the post he hoped for.",
+     "es": "En marzo lo publicó todo en un librito. Dio a las lunas el nombre de los Médici, gobernantes de Florencia, y obtuvo el puesto que esperaba.",
+     "src": [
+      "sep-galileo",
+      "messenger"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "jupiter-nights",
+     "alt": "notes",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        1,
+        7,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42,
+       "even": true
+      },
+      {
+       "at": 0.45,
+       "t": [
+        1610,
+        1,
+        8,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      },
+      {
+       "at": 1,
+       "t": [
+        1610,
+        1,
+        8,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42,
+       "even": true
+      },
+      {
+       "at": 1.35,
+       "t": [
+        1610,
+        1,
+        10,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      },
+      {
+       "at": 1.55,
+       "t": [
+        1610,
+        1,
+        11,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42,
+       "even": true
+      },
+      {
+       "at": 2.9,
+       "t": [
+        1610,
+        1,
+        13,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.42
+      }
+     ],
+     "grow": 1.7,
+     "quiet": 0.35,
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "eyepiece": true,
+     "say": {
+      "en": "Calculated sky. His telescope showed far less",
+      "es": "Cielo calculado. Su telescopio mostraba mucho menos"
+     }
+    },
+    {
+     "at": 3,
+     "type": "diagram",
+     "name": "notes"
+    },
+    {
+     "at": 5,
+     "type": "photo",
+     "img": "starry-page",
+     "from": [
+      0.5,
+      0.35,
+      1.2
+     ],
+     "to": [
+      0.48,
+      0.3,
+      0.75
+     ],
+     "label": {
+      "en": "The Starry Messenger, March 1610",
+      "es": "El mensajero sideral, marzo de 1610"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "The small stars circle Jupiter.",
+      "es": "Las estrellitas giran alrededor de Júpiter."
+     },
+     "evidence": {
+      "en": "They change sides from night to night, stay in one line, and travel along with the planet. Other astronomers soon saw them too.",
+      "es": "Cambian de lado de una noche a otra, permanecen en una línea y viajan con el planeta. Otros astrónomos pronto las vieron también."
+     },
+     "other": {
+      "en": "None today. In 1610 some doubted the instrument itself, which was new and hard to use.",
+      "es": "Hoy, nada. En 1610 algunos dudaban del propio instrumento, nuevo y difícil de usar."
+     },
+     "src": [
+      "messenger",
+      "moons",
+      "jesuits"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 3,
+     "strength": "strong",
+     "text": {
+      "en": "A single manuscript sheet long shown as his first notes of the moons is a forgery.",
+      "es": "Una hoja manuscrita que se mostró durante años como sus primeras notas de las lunas es una falsificación."
+     },
+     "evidence": {
+      "en": "In 2022 the University of Michigan accepted the finding of the historian Nick Wilding. The papermaker’s mark of its sheet is not known before the late 1700s.",
+      "es": "En 2022, la Universidad de Míchigan aceptó el hallazgo del historiador Nick Wilding. La marca de papel de la hoja no se conoce antes de finales del siglo XVIII."
+     },
+     "other": {
+      "en": "The printed book of 1610 is genuine, and this film uses only that.",
+      "es": "El libro impreso de 1610 es auténtico, y esta película solo usa ese."
+     },
+     "src": [
+      "forgery"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "The little stars changed places every night but stayed near Jupiter. So they had to be moons going around it.",
+    "es": "Las estrellitas cambiaban de sitio cada noche, pero seguían cerca de Júpiter. Tenían que ser lunas que giran a su alrededor."
+   },
+   "deeper": {
+    "en": "Why did he miss Callisto on January 8? We do not know. It stood ten arcminutes from Jupiter, near the edge of what such a telescope shows at once. Galileo’s book is also a request for support: it opens with a dedication to Cosimo de’ Medici.",
+    "es": "¿Por qué se le escapó Calisto el 8 de enero? No lo sabemos. Estaba a diez minutos de arco de Júpiter, cerca del borde de lo que un telescopio así muestra de una vez. El libro de Galileo es también una petición de apoyo: se abre con una dedicatoria a Cosme de Médici."
+   },
+   "deeperSrc": [
+    "messenger",
+    "moons"
+   ],
+   "related": [
+    [
+     "observatory.html#moment=galileo-first-night",
+     "Run these nights yourself",
+     "Recorre tú estas noches"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 417,
+    "to": 417,
+    "text": {
+     "en": "January to March 1610",
+     "es": "Enero a marzo de 1610"
+    },
+    "src": [
+     "messenger"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-wandering.webp"
+  },
+  {
+   "id": "center",
+   "chapter": "telescope",
+   "title": {
+    "en": "What it proved, and what it did not",
+    "es": "Lo que probó y lo que no"
+   },
+   "purpose": {
+    "en": "Separate the evidence from what people wanted it to mean.",
+    "es": "Separar las pruebas de lo que la gente quería que significaran."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "What did this prove? Less than people often say, and still a great deal.",
+     "es": "¿Qué demostró esto? Menos de lo que se suele decir, y aun así mucho.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "It proved that not everything in the sky circles the Earth. Four things circle Jupiter.",
+     "es": "Demostró que no todo en el cielo gira alrededor de la Tierra. Cuatro cosas giran alrededor de Júpiter.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "It answered an objection. If the Earth moved, people asked, how could it keep its Moon? But Jupiter moves, and keeps four.",
+     "es": "Respondió a una objeción. Si la Tierra se moviera, preguntaban, ¿cómo conservaría su Luna? Pero Júpiter se mueve y conserva cuatro.",
+     "src": [
+      "messenger"
+     ]
+    },
+    {
+     "en": "It did not prove that the Earth goes around the Sun. Jupiter could have moons either way.",
+     "es": "No demostró que la Tierra gire alrededor del Sol. Júpiter podría tener lunas en ambos casos.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "In Rome, Jesuit astronomers checked his report with their own telescopes. They confirmed it, and in 1611 they honored him.",
+     "es": "En Roma, astrónomos jesuitas comprobaron su informe con sus propios telescopios. Lo confirmaron y, en 1611, le rindieron homenaje.",
+     "src": [
+      "jesuits",
+      "sep-galileo"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "jupiter-system",
+     "alt": "notes",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        1,
+        14,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.4,
+       "even": true
+      },
+      {
+       "at": 4,
+       "t": [
+        1610,
+        1,
+        24,
+        17,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.36
+      }
+     ],
+     "grow": 1.7,
+     "quiet": 0.35,
+     "eyepiece": true,
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "clock": "date",
+     "say": {
+      "en": "Ten days in under a minute",
+      "es": "Diez días en menos de un minuto"
+     }
+    },
+    {
+     "at": 4,
+     "type": "map",
+     "from": [
+      12,
+      43.6,
+      30
+     ],
+     "to": [
+      12.2,
+      43.6,
+      20
+     ],
+     "marks": [
+      {
+       "lon": 11.88,
+       "lat": 45.41,
+       "text": {
+        "en": "Padua",
+        "es": "Padua"
+       },
+       "at": 4.05
+      },
+      {
+       "lon": 11.26,
+       "lat": 43.77,
+       "text": {
+        "en": "Florence",
+        "es": "Florencia"
+       },
+       "at": 4.05
+      },
+      {
+       "lon": 12.48,
+       "lat": 41.9,
+       "text": {
+        "en": "Rome",
+        "es": "Roma"
+       },
+       "at": 4.1,
+       "main": true
+      }
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "Something in the sky circles a body other than the Earth.",
+      "es": "Algo en el cielo gira alrededor de un cuerpo que no es la Tierra."
+     },
+     "evidence": {
+      "en": "Anyone with a telescope could follow the four moons for a few weeks. The mathematicians of the Jesuit college in Rome did, and confirmed it.",
+      "es": "Cualquiera con un telescopio podía seguir las cuatro lunas durante unas semanas. Los matemáticos del colegio jesuita de Roma lo hicieron y lo confirmaron."
+     },
+     "other": {
+      "en": "It removes one argument for a resting Earth. It is not a proof that the Earth moves.",
+      "es": "Elimina un argumento a favor de una Tierra en reposo. No es una prueba de que la Tierra se mueva."
+     },
+     "src": [
+      "messenger",
+      "jesuits"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 3,
+     "strength": "weak",
+     "text": {
+      "en": "“Jupiter’s moons proved that the Earth goes around the Sun.”",
+      "es": "«Las lunas de Júpiter demostraron que la Tierra gira alrededor del Sol»."
+     },
+     "evidence": {
+      "en": "This is often repeated because the discovery came first and made him famous.",
+      "es": "Se repite a menudo porque el descubrimiento fue lo primero y lo hizo famoso."
+     },
+     "other": {
+      "en": "Jupiter would have the same moons whether the Sun or the Earth stood still. Galileo himself used them to answer an objection, not as a proof.",
+      "es": "Júpiter tendría las mismas lunas, estuviera quieto el Sol o la Tierra. El propio Galileo las usó para responder a una objeción, no como prueba."
+     },
+     "src": [
+      "messenger",
+      "sep-galileo"
+     ],
+     "sort": "unsupported"
+    }
+   ],
+   "plain": {
+    "en": "Jupiter has moons of its own. So not everything goes around the Earth. But this alone does not show that the Earth moves.",
+    "es": "Júpiter tiene sus propias lunas. Así que no todo gira alrededor de la Tierra. Pero eso solo no demuestra que la Tierra se mueva."
+   },
+   "deeper": {
+    "en": "At the Roman College, Christoph Clavius, Christoph Grienberger and Odo van Maelcote confirmed the observations. Only on one point did Clavius hesitate: whether the Moon’s surface is truly uneven. Confirming what someone saw is not the same as accepting what they conclude from it, and the Jesuits kept the two apart.",
+    "es": "En el Colegio Romano, Christoph Clavius, Christoph Grienberger y Odo van Maelcote confirmaron las observaciones. Solo en un punto dudó Clavius: si la superficie de la Luna es realmente desigual. Confirmar lo que alguien vio no es lo mismo que aceptar lo que concluye, y los jesuitas separaron ambas cosas."
+   },
+   "deeperSrc": [
+    "jesuits"
+   ],
+   "related": [
+    [
+     "methodology.html",
+     "How we weigh evidence",
+     "Cómo evaluamos las pruebas"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 417,
+    "to": 416,
+    "text": {
+     "en": "1610 to 1611",
+     "es": "1610 a 1611"
+    },
+    "src": [
+     "jesuits"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-center.webp"
+  },
+  {
+   "id": "venus",
+   "chapter": "telescope",
+   "title": {
+    "en": "Venus changes shape",
+    "es": "Venus cambia de forma"
+   },
+   "purpose": {
+    "en": "Show evidence that rules out one answer and leaves two.",
+    "es": "Mostrar una prueba que descarta una respuesta y deja dos."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "Later in 1610 he followed Venus. It began as a small round disc. Month by month it shrank to a half, and then to a large, thin crescent.",
+     "es": "Más tarde, en 1610, siguió a Venus. Empezó como un pequeño disco redondo. Mes a mes se redujo a la mitad y después a un creciente grande y fino.",
+     "src": [
+      "venus",
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "In Ptolemy’s arrangement Venus always stays between us and the Sun. It could never look nearly full. That system was now in deep trouble.",
+     "es": "En la disposición de Ptolomeo, Venus está siempre entre nosotros y el Sol. Nunca podría verse casi llena. Ese sistema tenía ahora un grave problema.",
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "en": "But there was a third answer. The Danish astronomer Tycho Brahe let the planets circle the Sun, while the Sun circled a resting Earth. That gives exactly the same phases.",
+     "es": "Pero había una tercera respuesta. El astrónomo danés Tycho Brahe hacía girar los planetas alrededor del Sol, y el Sol alrededor de una Tierra en reposo. Eso da exactamente las mismas fases.",
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "en": "So the telescope had ruled out one system and left two. A careful person could still say: the Earth may be standing still.",
+     "es": "Así, el telescopio había descartado un sistema y dejaba dos. Una persona cuidadosa aún podía decir: quizá la Tierra esté quieta.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "sky",
+     "name": "venus-months",
+     "alt": "venus-phases",
+     "keys": [
+      {
+       "at": 0,
+       "t": [
+        1610,
+        8,
+        15,
+        17,
+        0
+       ],
+       "see": "venus",
+       "fov": 0.021,
+       "even": true
+      },
+      {
+       "at": 0.98,
+       "t": [
+        1611,
+        2,
+        14,
+        17,
+        0
+       ],
+       "see": "venus",
+       "fov": 0.021
+      }
+     ],
+     "stars": true,
+     "place": [
+      45.41,
+      11.88
+     ],
+     "eyepiece": true,
+     "clock": "date",
+     "say": {
+      "en": "Calculated, half a year in a few seconds",
+      "es": "Calculado, medio año en unos segundos"
+     },
+     "layers": {
+      "names": false
+     }
+    },
+    {
+     "at": 1,
+     "type": "diagram",
+     "name": "systems"
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "The phases of Venus do not fit Ptolemy’s order of the planets.",
+      "es": "Las fases de Venus no encajan con el orden de los planetas de Ptolomeo."
+     },
+     "evidence": {
+      "en": "A nearly full Venus must stand beyond the Sun as seen from us. If it always stayed on our side of the Sun, it would never show more than a crescent.",
+      "es": "Una Venus casi llena debe estar más allá del Sol, vista desde aquí. Si siempre estuviera a este lado del Sol, nunca mostraría más que un creciente."
+     },
+     "other": {
+      "en": "They fit Tycho Brahe’s system, with a resting Earth, just as well as Copernicus’s.",
+      "es": "Encajan con el sistema de Tycho Brahe, con la Tierra en reposo, igual de bien que con el de Copérnico."
+     },
+     "src": [
+      "venus"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 3,
+     "strength": "strong",
+     "text": {
+      "en": "In 1611 the evidence did not yet decide between Tycho Brahe and Copernicus.",
+      "es": "En 1611, las pruebas aún no decidían entre Tycho Brahe y Copérnico."
+     },
+     "evidence": {
+      "en": "Both arrangements put the planets around the Sun, so both predict the same moons and the same phases.",
+      "es": "Ambas disposiciones ponen los planetas alrededor del Sol, así que ambas predicen las mismas lunas y las mismas fases."
+     },
+     "other": {
+      "en": "Galileo thought that the simpler and more natural system was Copernicus’s, and he said so. That was a reason, but not a test.",
+      "es": "Galileo pensaba que el sistema más sencillo y natural era el de Copérnico, y lo decía. Era una razón, pero no una prueba."
+     },
+     "src": [
+      "venus",
+      "sep-galileo"
+     ],
+     "sort": "reading"
+    }
+   ],
+   "plain": {
+    "en": "Venus has phases, like the Moon. This showed that Ptolemy was wrong. But two other ideas still fit what people saw.",
+    "es": "Venus tiene fases, como la Luna. Eso mostró que Ptolomeo se equivocaba. Pero otras dos ideas seguían encajando con lo que se veía."
+   },
+   "deeper": {
+    "en": "The disc of Venus in this film is calculated for every day from August 1610 to February 1611. In that time it grew from about 11 to about 57 arcseconds across and went from nine tenths lit to one twentieth.",
+    "es": "El disco de Venus de esta película está calculado para cada día de agosto de 1610 a febrero de 1611. En ese tiempo creció de unos 11 a unos 57 segundos de arco y pasó de nueve décimas partes iluminadas a una vigésima."
+   },
+   "deeperSrc": [
+    "venus"
+   ],
+   "related": [
+    [
+     "observatory.html#see=venus",
+     "See Venus as it is tonight",
+     "Ver Venus como está esta noche"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 417,
+    "to": 416,
+    "text": {
+     "en": "1610 to 1611",
+     "es": "1610 a 1611"
+    },
+    "src": [
+     "venus"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-venus.webp"
+  },
+  {
+   "id": "decree",
+   "chapter": "power",
+   "title": {
+    "en": "Who may say so?",
+    "es": "¿Quién puede decirlo?"
+   },
+   "purpose": {
+    "en": "Show when a question about planets became a question about authority.",
+    "es": "Mostrar cuándo una pregunta sobre planetas se volvió una pregunta sobre autoridad."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "By now the argument was not only about planets. Passages in the Bible speak of the Sun moving. Who had the right to say what they meant?",
+     "es": "Para entonces, la discusión no era solo sobre planetas. Hay pasajes de la Biblia que hablan del Sol en movimiento. ¿Quién tenía derecho a decir qué significaban?",
+     "src": [
+      "fantoli"
+     ]
+    },
+    {
+     "en": "In February 1616 advisers to the Roman Inquisition gave their answer. A Sun at rest was foolish and absurd in philosophy, and formally heretical.",
+     "es": "En febrero de 1616, los asesores de la Inquisición romana dieron su respuesta. Un Sol en reposo era necio y absurdo en filosofía, y formalmente herético.",
+     "src": [
+      "fantoli"
+     ]
+    },
+    {
+     "en": "Galileo was told to give the idea up. In March the book of Copernicus was suspended until it was corrected. The decree does not name Galileo.",
+     "es": "A Galileo se le dijo que abandonara la idea. En marzo, el libro de Copérnico quedó suspendido hasta que se corrigiera. El decreto no nombra a Galileo.",
+     "src": [
+      "fantoli",
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "What exactly he was ordered is still disputed. One paper in the file forbids him to teach it in any way at all. It is not signed.",
+     "es": "Qué se le ordenó exactamente aún se discute. Un papel del expediente le prohíbe enseñarla de cualquier modo. No está firmado.",
+     "src": [
+      "fantoli"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "galileo",
+     "from": [
+      0.5,
+      0.2,
+      0.8
+     ],
+     "to": [
+      0.5,
+      0.22,
+      1.1
+     ],
+     "label": {
+      "en": "Galileo, painted late in his life",
+      "es": "Galileo, pintado en sus últimos años"
+     }
+    },
+    {
+     "at": 1.5,
+     "type": "photo",
+     "img": "copernicus-page",
+     "from": [
+      0.5,
+      0.4,
+      0.9
+     ],
+     "to": [
+      0.5,
+      0.4,
+      1.5
+     ],
+     "turn": "dip",
+     "label": {
+      "en": "Copernicus’s page",
+      "es": "La página de Copérnico"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "In 1616 the Inquisition’s advisers called a Sun at rest heretical, and the book of Copernicus was suspended.",
+      "es": "En 1616, los asesores de la Inquisición llamaron herético a un Sol en reposo, y el libro de Copérnico quedó suspendido."
+     },
+     "evidence": {
+      "en": "The opinion of February 24 and the decree of March 5 both survive.",
+      "es": "Se conservan tanto el dictamen del 24 de febrero como el decreto del 5 de marzo."
+     },
+     "other": {
+      "en": "The public decree called the idea false and contrary to Scripture. It did not use the word heresy, which appears only in the advisers’ private opinion.",
+      "es": "El decreto público llamó a la idea falsa y contraria a la Escritura. No usó la palabra herejía, que solo aparece en el dictamen privado de los asesores."
+     },
+     "src": [
+      "fantoli"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "In 1616 Galileo was forbidden to teach the moving Earth in any way.",
+      "es": "En 1616 se prohibió a Galileo enseñar de cualquier modo que la Tierra se mueve."
+     },
+     "evidence": {
+      "en": "A paper in the file says so, dated February 26, 1616. The sentence of 1633 holds it against him.",
+      "es": "Un papel del expediente lo dice, con fecha del 26 de febrero de 1616. La sentencia de 1633 se lo reprocha."
+     },
+     "other": {
+      "en": "The paper is unsigned. In May 1616 Cardinal Bellarmine gave Galileo a certificate that he had not been made to renounce anything. Some historians thought the paper was made up later; Annibale Fantoli argues that it does go back to 1616.",
+      "es": "El papel no está firmado. En mayo de 1616, el cardenal Belarmino certificó que Galileo no había sido obligado a abjurar de nada. Algunos historiadores creyeron que el papel se fabricó después; Annibale Fantoli sostiene que sí se remonta a 1616."
+     },
+     "src": [
+      "fantoli",
+      "sep-galileo",
+      "sentence"
+     ],
+     "sort": "contested"
+    }
+   ],
+   "plain": {
+    "en": "Church officials decided that nobody should teach that the Earth moves. They used their power, not new evidence.",
+    "es": "Las autoridades de la Iglesia decidieron que nadie debía enseñar que la Tierra se mueve. Usaron su poder, no pruebas nuevas."
+   },
+   "deeper": {
+    "en": "The same decree banned outright a book by Paolo Antonio Foscarini, a Carmelite friar who had argued that the moving Earth and the Bible agree. The ban fell on a believer who tried to join the two.",
+    "es": "El mismo decreto prohibió por completo un libro de Paolo Antonio Foscarini, fraile carmelita que sostenía que la Tierra en movimiento y la Biblia concuerdan. La prohibición cayó sobre un creyente que intentó unir ambas cosas."
+   },
+   "deeperSrc": [
+    "fantoli"
+   ],
+   "related": [
+    [
+     "belief/christianity.html",
+     "Christianity",
+     "Cristianismo"
+    ],
+    [
+     "methodology.html",
+     "How we weigh evidence",
+     "Cómo evaluamos las pruebas"
+    ]
+   ],
+   "theme": "power",
+   "when": {
+    "from": 411,
+    "to": 411,
+    "text": {
+     "en": "1616",
+     "es": "1616"
+    },
+    "src": [
+     "fantoli"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-decree.webp"
+  },
+  {
+   "id": "trial",
+   "chapter": "power",
+   "title": {
+    "en": "The trial",
+    "es": "El juicio"
+   },
+   "purpose": {
+    "en": "Tell the trial from its own papers, and mark what later centuries added.",
+    "es": "Contar el juicio a partir de sus propios papeles y señalar lo que añadieron los siglos posteriores."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "In 1632 he published a conversation about the two great systems of the world. The defender of the old one was called Simplicio, and he lost every round.",
+     "es": "En 1632 publicó una conversación sobre los dos grandes sistemas del mundo. El defensor del antiguo se llamaba Simplicio, y perdía en cada asalto.",
+     "src": [
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "The pope, Urban the Eighth, had been his friend and supporter. Now the Inquisition called him to Rome.",
+     "es": "El papa, Urbano Octavo, había sido su amigo y protector. Ahora la Inquisición lo llamó a Roma.",
+     "src": [
+      "sep-galileo",
+      "sentence"
+     ]
+    },
+    {
+     "en": "On June 22, 1633, it found him vehemently suspected of heresy. He was sixty-nine. The book was banned, and he had to reject the moving Earth aloud.",
+     "es": "El 22 de junio de 1633 lo declaró vehementemente sospechoso de herejía. Tenía sesenta y nueve años. El libro fue prohibido, y tuvo que rechazar en voz alta que la Tierra se mueve.",
+     "src": [
+      "sentence",
+      "sep-galileo"
+     ]
+    },
+    {
+     "en": "Ten cardinals were named as judges. Seven signed the sentence.",
+     "es": "Diez cardenales figuraban como jueces. Siete firmaron la sentencia.",
+     "src": [
+      "sentence"
+     ]
+    },
+    {
+     "en": "He lived out his days under house arrest, and died in January 1642.",
+     "es": "Vivió el resto de sus días bajo arresto domiciliario y murió en enero de 1642.",
+     "src": [
+      "sep-galileo"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "dialogue",
+     "from": [
+      0.25,
+      0.55,
+      0.5
+     ],
+     "to": [
+      0.3,
+      0.5,
+      0.95
+     ],
+     "label": {
+      "en": "The Dialogue, 1632",
+      "es": "El Diálogo, 1632"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "banti",
+     "from": [
+      0.55,
+      0.5,
+      1
+     ],
+     "to": [
+      0.76,
+      0.4,
+      0.5
+     ],
+     "turn": "dip",
+     "label": {
+      "en": "Imagined by a painter in 1857",
+      "es": "Imaginado por un pintor en 1857"
+     }
+    },
+    {
+     "at": 3,
+     "type": "diagram",
+     "name": "signed"
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "galileo",
+     "from": [
+      0.5,
+      0.25,
+      0.9
+     ],
+     "to": [
+      0.5,
+      0.3,
+      1.5
+     ],
+     "turn": "dip",
+     "label": {
+      "en": "Galileo, painted late in his life",
+      "es": "Galileo, pintado en sus últimos años"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "In 1633 the Inquisition found Galileo “vehemently suspected of heresy” and banned his book.",
+      "es": "En 1633, la Inquisición declaró a Galileo «vehementemente sospechoso de herejía» y prohibió su libro."
+     },
+     "evidence": {
+      "en": "The text of the sentence survives. It names the reason: he had held that the Sun is the center of the world and that the Earth moves, after this had been declared contrary to Scripture.",
+      "es": "El texto de la sentencia se conserva. Da el motivo: había sostenido que el Sol es el centro del mundo y que la Tierra se mueve, después de que eso se declarara contrario a la Escritura."
+     },
+     "other": {
+      "en": "“Vehement suspicion” was a legal degree below heresy itself. There is no record that he was tortured; the sentence speaks of a “rigorous examination,” and what that meant has been debated.",
+      "es": "La «sospecha vehemente» era un grado jurídico inferior a la herejía misma. No consta que lo torturaran; la sentencia habla de un «examen riguroso», y se ha debatido qué significaba."
+     },
+     "src": [
+      "sentence",
+      "sep-galileo"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 3,
+     "strength": "strong",
+     "text": {
+      "en": "Three of the ten judges did not sign.",
+      "es": "Tres de los diez jueces no firmaron."
+     },
+     "evidence": {
+      "en": "The sentence opens with ten names and closes with seven signatures. Missing are Francesco Barberini, Gaspar Borgia and Laudivio Zacchia.",
+      "es": "La sentencia se abre con diez nombres y se cierra con siete firmas. Faltan Francesco Barberini, Gaspar Borgia y Laudivio Zacchia."
+     },
+     "other": {
+      "en": "It does not say why. They may have disagreed, or may only have been absent.",
+      "es": "No dice por qué. Pudieron estar en desacuerdo, o simplemente no estar presentes."
+     },
+     "src": [
+      "sentence"
+     ],
+     "sort": "fact"
+    }
+   ],
+   "plain": {
+    "en": "Galileo was old when the Inquisition put him on trial. He was made to say that the Earth does not move, and he had to stay in his house until he died.",
+    "es": "Galileo era anciano cuando la Inquisición lo juzgó. Lo obligaron a decir que la Tierra no se mueve, y tuvo que quedarse en su casa hasta que murió."
+   },
+   "deeper": {
+    "en": "The painting is by Cristiano Banti, 224 years after the trial. It shows how the nineteenth century wanted to see Galileo: upright and unbowed. It is evidence for 1857 and not for 1633. The sentence itself gives his age as seventy; he was born on February 15, 1564, so he was sixty-nine.",
+    "es": "La pintura es de Cristiano Banti, 224 años posterior al juicio. Muestra cómo quería ver a Galileo el siglo XIX: erguido y sin doblegarse. Es una prueba sobre 1857, no sobre 1633. La sentencia le atribuye setenta años; nació el 15 de febrero de 1564, así que tenía sesenta y nueve."
+   },
+   "deeperSrc": [
+    "sentence",
+    "sep-galileo"
+   ],
+   "related": [
+    [
+     "belief/christianity.html",
+     "Christianity",
+     "Cristianismo"
+    ]
+   ],
+   "theme": "power",
+   "when": {
+    "from": 395,
+    "to": 385,
+    "text": {
+     "en": "1632 to 1642",
+     "es": "1632 a 1642"
+    },
+    "src": [
+     "sentence",
+     "sep-galileo"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-trial.webp"
+  },
+  {
+   "id": "proof",
+   "chapter": "answer",
+   "title": {
+    "en": "The proof came later",
+    "es": "La prueba llegó después"
+   },
+   "purpose": {
+    "en": "Give the credit for the proof to the people who found it.",
+    "es": "Dar el mérito de la prueba a quienes la hallaron."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "The proof came slowly, and from other people.",
+     "es": "La prueba llegó despacio, y de otras personas.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "In 1729 James Bradley’s report was read in London. Every star traces a tiny loop each year, as it must if the Earth is moving.",
+     "es": "En 1729 se leyó en Londres el informe de James Bradley. Cada estrella traza un lazo diminuto cada año, como debe ser si la Tierra se mueve.",
+     "src": [
+      "bradley"
+     ]
+    },
+    {
+     "en": "In 1838 Friedrich Bessel measured how a near star shifts when it is seen from the two sides of the Earth’s path.",
+     "es": "En 1838, Friedrich Bessel midió cuánto se desplaza una estrella cercana vista desde los dos lados del camino de la Tierra.",
+     "src": [
+      "bessel"
+     ]
+    },
+    {
+     "en": "And in 1851 Léon Foucault hung a heavy weight on a long wire. As it swung, the floor turned slowly beneath it.",
+     "es": "Y en 1851, Léon Foucault colgó un gran peso de un largo alambre. Mientras oscilaba, el suelo giraba despacio debajo.",
+     "src": [
+      "foucault"
+     ]
+    },
+    {
+     "en": "Galileo’s own favorite proof, from the tides of the sea, was wrong. He was right about the Earth, and wrong about why.",
+     "es": "La prueba favorita de Galileo, la de las mareas del mar, era errónea. Tenía razón sobre la Tierra, y se equivocaba en el porqué.",
+     "src": [
+      "sep-galileo"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "diagram",
+     "name": "proofs"
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "dialogue",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.27,
+      0.55,
+      0.6
+     ],
+     "label": {
+      "en": "The Dialogue ends with his argument from the tides",
+      "es": "El Diálogo termina con su argumento de las mareas"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "Bradley’s small yearly loops were the first direct sign, seen in the sky, that the Earth moves around the Sun.",
+      "es": "Los pequeños lazos anuales de Bradley fueron la primera señal directa, vista en el cielo, de que la Tierra gira alrededor del Sol."
+     },
+     "evidence": {
+      "en": "Starlight seems to come a little from ahead, as rain does when you run. All stars shift by the same small amount over a year.",
+      "es": "La luz de las estrellas parece llegar un poco desde delante, como la lluvia cuando corres. Todas las estrellas se desplazan lo mismo a lo largo del año."
+     },
+     "other": {
+      "en": "Bradley had been looking for something else: the yearly shift of near stars. He did not find it, because it is far smaller. Bessel measured it 109 years later.",
+      "es": "Bradley buscaba otra cosa: el desplazamiento anual de las estrellas cercanas. No lo halló, porque es mucho menor. Bessel lo midió 109 años después."
+     },
+     "src": [
+      "bradley",
+      "bessel"
+     ],
+     "sort": "fact"
+    },
+    {
+     "line": 4,
+     "strength": "weak",
+     "text": {
+      "en": "“The tides prove that the Earth moves.”",
+      "es": "«Las mareas demuestran que la Tierra se mueve»."
+     },
+     "evidence": {
+      "en": "Galileo thought that the Earth’s double motion makes the seas slosh, and he closed his Dialogue with this argument.",
+      "es": "Galileo pensaba que el doble movimiento de la Tierra agita los mares, y cerró su Diálogo con este argumento."
+     },
+     "other": {
+      "en": "It does not fit the tides that people observe. They are caused by the pull of the Moon and the Sun.",
+      "es": "No encaja con las mareas que se observan. Las causa la atracción de la Luna y el Sol."
+     },
+     "src": [
+      "sep-galileo"
+     ],
+     "sort": "unsupported"
+    }
+   ],
+   "plain": {
+    "en": "Many years later, other people measured things that can only happen if the Earth moves. Then there was real proof.",
+    "es": "Muchos años después, otras personas midieron cosas que solo pueden ocurrir si la Tierra se mueve. Entonces hubo una prueba de verdad."
+   },
+   "deeper": {
+    "en": "The Observatory’s engine uses Bradley’s discovery on every frame: each star you see there is moved by up to 20 arcseconds, because the Earth is moving. The shifts in our drawing are enlarged thousands of times.",
+    "es": "El motor del Observatorio usa el descubrimiento de Bradley en cada imagen: cada estrella que ves allí se desplaza hasta 20 segundos de arco, porque la Tierra se mueve. En nuestro dibujo, los desplazamientos están ampliados miles de veces."
+   },
+   "deeperSrc": [
+    "bradley",
+    "bessel"
+   ],
+   "related": [
+    [
+     "observatory.html",
+     "The Living Sky, over any place and date",
+     "El Cielo Vivo, en cualquier lugar y fecha"
+    ]
+   ],
+   "theme": "evidence",
+   "when": {
+    "from": 298,
+    "to": 176,
+    "text": {
+     "en": "1729 to 1851",
+     "es": "1729 a 1851"
+    },
+    "src": [
+     "bradley",
+     "foucault"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-proof.webp"
+  },
+  {
+   "id": "who-decides",
+   "chapter": "answer",
+   "title": {
+    "en": "And yet",
+    "es": "Y sin embargo"
+   },
+   "purpose": {
+    "en": "End with the question of who may decide what is true.",
+    "es": "Terminar con la pregunta de quién puede decidir qué es verdad."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "In 1820 a decree in Rome found no obstacle to teaching that the Earth moves. In 1992 Pope John Paul the Second said that the theologians who judged Galileo had been wrong.",
+     "es": "En 1820, un decreto de Roma no halló obstáculo para enseñar que la Tierra se mueve. En 1992, el papa Juan Pablo Segundo dijo que los teólogos que juzgaron a Galileo se habían equivocado.",
+     "src": [
+      "settele",
+      "pope"
+     ]
+    },
+    {
+     "en": "People love to tell how he muttered: and yet it moves. The first known printing of that story is from 1757, more than a century after the trial.",
+     "es": "A la gente le encanta contar que murmuró: y sin embargo se mueve. La primera versión impresa conocida es de 1757, más de un siglo después del juicio.",
+     "src": [
+      "legend"
+     ]
+    },
+    {
+     "en": "Nor is this simply faith against science. Churchmen checked his work and confirmed it. Other churchmen had the power to forbid it.",
+     "es": "Tampoco es simplemente la fe contra la ciencia. Hubo religiosos que comprobaron su trabajo y lo confirmaron. Otros tenían el poder de prohibirlo.",
+     "src": [
+      "jesuits",
+      "sentence"
+     ]
+    },
+    {
+     "en": "The question is what happens when an office decides which answers may be printed.",
+     "es": "La pregunta es qué ocurre cuando una oficina decide qué respuestas se pueden imprimir.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "The moons are still there. Ordinary binoculars will show you one or two of them. Look, write down what you see, and look again tomorrow.",
+     "es": "Las lunas siguen ahí. Unos prismáticos corrientes te mostrarán una o dos. Mira, anota lo que ves y vuelve a mirar mañana.",
+     "src": [
+      "nasa"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "dialogue",
+     "from": [
+      0.72,
+      0.5,
+      0.62
+     ],
+     "to": [
+      0.72,
+      0.5,
+      0.8
+     ],
+     "label": {
+      "en": "Banned in 1633",
+      "es": "Prohibido en 1633"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "banti",
+     "from": [
+      0.76,
+      0.36,
+      0.4
+     ],
+     "to": [
+      0.7,
+      0.42,
+      0.7
+     ],
+     "label": {
+      "en": "The Galileo of 1857",
+      "es": "El Galileo de 1857"
+     }
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "moon-drawings",
+     "from": [
+      0.72,
+      0.5,
+      0.9
+     ],
+     "to": [
+      0.4,
+      0.5,
+      1.2
+     ]
+    },
+    {
+     "at": 3,
+     "type": "sky",
+     "name": "way-out",
+     "alt": "night-turns",
+     "keys": [
+      {
+       "at": 3,
+       "t": [
+        1610,
+        1,
+        7,
+        20,
+        0
+       ],
+       "see": "jupiter",
+       "fov": 0.4
+      },
+      {
+       "at": 4.2,
+       "t": [
+        1610,
+        1,
+        7,
+        20,
+        30
+       ],
+       "see": "jupiter",
+       "fov": 9
+      },
+      {
+       "at": 4.98,
+       "t": [
+        1610,
+        1,
+        7,
+        21,
+        30
+       ],
+       "az": 175,
+       "alt": 38,
+       "fov": 88
+      }
+     ],
+     "place": [
+      45.41,
+      11.88
+     ],
+     "clock": "date"
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "weak",
+     "text": {
+      "en": "“And yet it moves,” Galileo muttered after the sentence.",
+      "es": "«Y sin embargo se mueve», murmuró Galileo tras la sentencia."
+     },
+     "evidence": {
+      "en": "The words appear in print in 1757, in a book by Giuseppe Baretti. A painting said to be from the 1640s was judged at auction in 2007 to be of the nineteenth century.",
+      "es": "Las palabras aparecen impresas en 1757, en un libro de Giuseppe Baretti. Una pintura atribuida a la década de 1640 fue fechada en el siglo XIX al subastarse en 2007."
+     },
+     "other": {
+      "en": "No letter, record or report from his own time has them. That he thought so is another matter, and very likely.",
+      "es": "Ninguna carta, acta o informe de su época las recoge. Que lo pensara es otra cosa, y muy probable."
+     },
+     "src": [
+      "legend"
+     ],
+     "sort": "unsupported"
+    },
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "The case was about who had authority as much as about the planets.",
+      "es": "El caso trataba de quién tenía autoridad tanto como de los planetas."
+     },
+     "evidence": {
+      "en": "Jesuit astronomers had confirmed what he saw. The sentence does not discuss the observations. It says that he defended an opinion after it had been declared contrary to Scripture.",
+      "es": "Astrónomos jesuitas habían confirmado lo que vio. La sentencia no discute las observaciones. Dice que defendió una opinión después de que se declarara contraria a la Escritura."
+     },
+     "other": {
+      "en": "Historians weigh the causes differently: the meaning of the Bible, the pope’s sense of betrayal, court politics, Galileo’s sharp pen, and the lack of a proof.",
+      "es": "Los historiadores ponderan de forma distinta las causas: el sentido de la Biblia, el sentimiento de traición del papa, la política de la corte, la pluma afilada de Galileo y la falta de una prueba."
+     },
+     "src": [
+      "sentence",
+      "jesuits",
+      "sep-galileo"
+     ],
+     "sort": "reading"
+    }
+   ],
+   "plain": {
+    "en": "It took the Church a very long time to say it had been wrong. Anyone can check the sky. That is why nobody should be able to forbid the answer.",
+    "es": "La Iglesia tardó muchísimo en decir que se había equivocado. Cualquiera puede comprobar el cielo. Por eso nadie debería poder prohibir la respuesta."
+   },
+   "deeper": {
+    "en": "The decree of August 16, 1820 concerned a textbook by Giuseppe Settele, a priest and professor in Rome, who had been refused permission to print a book that took the moving Earth as a fact, and appealed to the pope. The film’s picture of the way out is the sky of January 7, 1610 once more.",
+    "es": "El decreto del 16 de agosto de 1820 trataba de un manual de Giuseppe Settele, sacerdote y profesor en Roma, a quien se había negado el permiso para imprimir un libro que daba por hecho que la Tierra se mueve, y que apeló al papa. La imagen final de la película es otra vez el cielo del 7 de enero de 1610."
+   },
+   "deeperSrc": [
+    "settele",
+    "pope"
+   ],
+   "related": [
+    [
+     "observatory.html#see=jupiter",
+     "Find Jupiter over your own home",
+     "Encuentra Júpiter sobre tu casa"
+    ],
+    [
+     "methodology.html",
+     "How we weigh evidence",
+     "Cómo evaluamos las pruebas"
+    ]
+   ],
+   "theme": "power",
+   "when": {
+    "from": 207,
+    "to": 35,
+    "text": {
+     "en": "1820 to 1992",
+     "es": "1820 a 1992"
+    },
+    "src": [
+     "settele",
+     "pope"
+    ]
+   },
+   "region": "europe",
+   "thumb": "assets/museum/galileo/scene-who-decides.webp"
+  }
+ ],
+ "drawings": {
+  "padua": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "The sky over Padua, January 7, 1610, calculated",
+    "es": "El cielo sobre Padua, 7 de enero de 1610, calculado"
+   },
+   "alt": {
+    "en": "Stars and constellations turn over a dark horizon through one night. The nearly full Moon stands close to Jupiter, and the view closes in on the planet.",
+    "es": "Estrellas y constelaciones giran sobre un horizonte oscuro durante una noche. La Luna, casi llena, está cerca de Júpiter, y la vista se acerca al planeta."
+   },
+   "src": [
+    "messenger"
+   ]
+  },
+  "mars-loop": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "The path of Mars, July 1610 to February 1611, calculated",
+    "es": "El camino de Marte, de julio de 1610 a febrero de 1611, calculado"
+   },
+   "alt": {
+    "en": "Mars moves left among the stars, stops, goes back to the right for some weeks, and then moves left again. Its path is drawn as a line with a loop in it.",
+    "es": "Marte avanza hacia la izquierda entre las estrellas, se detiene, retrocede hacia la derecha unas semanas y vuelve a avanzar. Su camino se dibuja como una línea con un lazo."
+   },
+   "src": [
+    "psu-geo"
+   ]
+  },
+  "moon-1609": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "The Moon on December 2, 1609, calculated",
+    "es": "La Luna el 2 de diciembre de 1609, calculada"
+   },
+   "alt": {
+    "en": "The crescent Moon in a round field of view, a third of it lit, with craters along the edge of the light.",
+    "es": "La Luna creciente en un campo de visión redondo, con un tercio iluminado y cráteres a lo largo del borde de la luz."
+   },
+   "src": [
+    "sep-galileo"
+   ]
+  },
+  "jupiter-first": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Jupiter and its moons, January 7, 1610, calculated",
+    "es": "Júpiter y sus lunas, 7 de enero de 1610, calculado"
+   },
+   "alt": {
+    "en": "Jupiter in a round field of view with four points of light in a line: Callisto, Europa and Io to the left, which is east, and Ganymede to the right.",
+    "es": "Júpiter en un campo de visión redondo con cuatro puntos de luz en línea: Calisto, Europa e Ío a la izquierda, que es el este, y Ganimedes a la derecha."
+   },
+   "src": [
+    "moons",
+    "messenger"
+   ]
+  },
+  "jupiter-nights": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Jupiter and its moons, January 7 to 13, 1610, calculated",
+    "es": "Júpiter y sus lunas, 7 a 13 de enero de 1610, calculado"
+   },
+   "alt": {
+    "en": "The four moons swing from one side of Jupiter to the other as the days pass.",
+    "es": "Las cuatro lunas pasan de un lado a otro de Júpiter a medida que corren los días."
+   },
+   "src": [
+    "moons",
+    "messenger"
+   ]
+  },
+  "jupiter-system": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Ten days of Jupiter’s moons, calculated",
+    "es": "Diez días de las lunas de Júpiter, calculados"
+   },
+   "alt": {
+    "en": "Four small lights swing back and forth beside Jupiter, the inner ones quickly and the outer ones slowly.",
+    "es": "Cuatro lucecitas oscilan a ambos lados de Júpiter, rápido las interiores y despacio las exteriores."
+   },
+   "src": [
+    "moons"
+   ]
+  },
+  "venus-months": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Venus, August 1610 to February 1611, calculated",
+    "es": "Venus, de agosto de 1610 a febrero de 1611, calculado"
+   },
+   "alt": {
+    "en": "The disc of Venus grows larger while its lit part shrinks from nearly full to a thin crescent.",
+    "es": "El disco de Venus crece mientras su parte iluminada se reduce de casi llena a un fino creciente."
+   },
+   "src": [
+    "venus"
+   ]
+  },
+  "way-out": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "The same sky once more",
+    "es": "El mismo cielo una vez más"
+   },
+   "alt": {
+    "en": "The view draws back from Jupiter and its moons until the whole night sky over Padua is seen.",
+    "es": "La vista se aleja de Júpiter y sus lunas hasta mostrar todo el cielo nocturno sobre Padua."
+   },
+   "src": [
+    "messenger"
+   ]
+  },
+  "night-turns": {
+   "kind": "diagram",
+   "title": {
+    "en": "Which one turns?",
+    "es": "¿Cuál de los dos gira?"
+   },
+   "alt": {
+    "en": "Two drawings side by side. On the left the stars turn around a still Earth. On the right the Earth turns under still stars. From the ground they look the same.",
+    "es": "Dos dibujos uno junto al otro. A la izquierda, las estrellas giran alrededor de una Tierra quieta. A la derecha, la Tierra gira bajo estrellas quietas. Desde el suelo se ven igual."
+   }
+  },
+  "mars-path": {
+   "kind": "diagram",
+   "title": {
+    "en": "The path of Mars",
+    "es": "El camino de Marte"
+   },
+   "alt": {
+    "en": "A line that runs to the left, turns back in a flat loop and goes on: the path of Mars among the stars from July 1610 to February 1611.",
+    "es": "Una línea que avanza hacia la izquierda, retrocede en un lazo plano y continúa: el camino de Marte entre las estrellas de julio de 1610 a febrero de 1611."
+   }
+  },
+  "epicycle": {
+   "kind": "diagram",
+   "title": {
+    "en": "A circle on a circle",
+    "es": "Un círculo sobre otro"
+   },
+   "alt": {
+    "en": "The Earth rests in the middle of a large circle. A small circle travels along it and carries Mars, whose path makes loops.",
+    "es": "La Tierra reposa en el centro de un gran círculo. Un círculo pequeño lo recorre y lleva a Marte, cuyo camino forma lazos."
+   }
+  },
+  "overtaking": {
+   "kind": "diagram",
+   "title": {
+    "en": "The Earth overtakes Mars",
+    "es": "La Tierra adelanta a Marte"
+   },
+   "alt": {
+    "en": "The Earth and Mars circle the Sun. A line of sight from the Earth through Mars reaches the far stars. While the Earth passes Mars, the point it reaches moves backward.",
+    "es": "La Tierra y Marte giran alrededor del Sol. Una línea de visión desde la Tierra a través de Marte llega a las estrellas lejanas. Mientras la Tierra adelanta a Marte, el punto al que llega retrocede."
+   }
+  },
+  "moon-light": {
+   "kind": "diagram",
+   "title": {
+    "en": "Sunrise on the Moon",
+    "es": "Amanece en la Luna"
+   },
+   "alt": {
+    "en": "Mountains seen from the side. The light comes in low from the left and reaches the peaks first, while the valleys stay dark.",
+    "es": "Montañas vistas de perfil. La luz llega baja desde la izquierda y alcanza primero las cumbres, mientras los valles siguen a oscuras."
+   }
+  },
+  "notes": {
+   "kind": "diagram",
+   "title": {
+    "en": "His notes beside the calculated sky",
+    "es": "Sus notas junto al cielo calculado"
+   },
+   "alt": {
+    "en": "Six rows for the nights of January 7, 8, 10, 11, 12 and 13. On the left the stars that Galileo recorded: two east and one west; three west; two east; two east; two east and one west; one east and three west. On the right the four moons at their calculated distances.",
+    "es": "Seis filas para las noches del 7, 8, 10, 11, 12 y 13 de enero. A la izquierda, las estrellas que anotó Galileo: dos al este y una al oeste; tres al oeste; dos al este; dos al este; dos al este y una al oeste; una al este y tres al oeste. A la derecha, las cuatro lunas a sus distancias calculadas."
+   },
+   "src": [
+    "messenger",
+    "moons"
+   ]
+  },
+  "venus-phases": {
+   "kind": "diagram",
+   "title": {
+    "en": "Venus from August to February",
+    "es": "Venus de agosto a febrero"
+   },
+   "alt": {
+    "en": "Five discs in a row. Each is larger than the last and less of it is lit.",
+    "es": "Cinco discos en fila. Cada uno es mayor que el anterior y tiene menos parte iluminada."
+   }
+  },
+  "systems": {
+   "kind": "diagram",
+   "title": {
+    "en": "Three arrangements",
+    "es": "Tres disposiciones"
+   },
+   "alt": {
+    "en": "Three small moving systems. In Ptolemy’s, Venus stays between the Earth and the Sun. In Tycho Brahe’s, Venus circles the Sun and the Sun circles the Earth. In Copernicus’s, Venus and the Earth circle the Sun.",
+    "es": "Tres pequeños sistemas en movimiento. En el de Ptolomeo, Venus está siempre entre la Tierra y el Sol. En el de Tycho Brahe, Venus gira alrededor del Sol, y el Sol, alrededor de la Tierra. En el de Copérnico, Venus y la Tierra giran alrededor del Sol."
+   }
+  },
+  "signed": {
+   "kind": "diagram",
+   "title": {
+    "en": "Seven of ten",
+    "es": "Siete de diez"
+   },
+   "alt": {
+    "en": "Ten round seals. Seven are filled in red, three are only outlines.",
+    "es": "Diez sellos redondos. Siete están rellenos de rojo; tres son solo contornos."
+   }
+  },
+  "proofs": {
+   "kind": "diagram",
+   "title": {
+    "en": "Three later proofs",
+    "es": "Tres pruebas posteriores"
+   },
+   "alt": {
+    "en": "Three moving drawings: a star that traces a small loop, a near star that shifts against far ones as the Earth circles the Sun, and a pendulum over a floor that slowly turns.",
+    "es": "Tres dibujos en movimiento: una estrella que traza un pequeño lazo, una estrella cercana que se desplaza ante las lejanas mientras la Tierra gira alrededor del Sol, y un péndulo sobre un suelo que gira despacio."
+   }
+  }
+ },
+ "pictures": {
+  "moon-drawings": {
+   "file": "moon-drawings",
+   "kind": "object",
+   "alt": {
+    "en": "Five drawings of the Moon from The Starry Messenger, with a ragged edge between the light and the dark.",
+    "es": "Cinco dibujos de la Luna del Mensajero sideral, con un borde irregular entre la luz y la sombra."
+   },
+   "credit": "Galileo Galilei, 1610",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Galileo%27s_sketches_of_the_moon.png",
+   "files": [
+    [
+     "assets/museum/galileo/moon-drawings-1920.webp",
+     1280,
+     1775
+    ],
+    [
+     "assets/museum/galileo/moon-drawings-960.webp",
+     960,
+     1331
+    ],
+    [
+     "assets/museum/galileo/moon-drawings-320.webp",
+     320,
+     444
+    ]
+   ]
+  },
+  "starry-page": {
+   "file": "starry-page",
+   "kind": "object",
+   "alt": {
+    "en": "A printed page with a small circle for Jupiter and stars beside it, one line for each night.",
+    "es": "Una página impresa con un pequeño círculo para Júpiter y estrellas a los lados, una línea por noche."
+   },
+   "credit": "Galileo Galilei, 1610. Scan: History of Science Collections, University of Oklahoma Libraries",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Sidereus_Nuncius_Medicean_Stars.jpg",
+   "files": [
+    [
+     "assets/museum/galileo/starry-page-1920.webp",
+     1280,
+     1916
+    ],
+    [
+     "assets/museum/galileo/starry-page-960.webp",
+     960,
+     1437
+    ],
+    [
+     "assets/museum/galileo/starry-page-320.webp",
+     320,
+     479
+    ]
+   ]
+  },
+  "copernicus-page": {
+   "file": "copernicus-page",
+   "kind": "object",
+   "alt": {
+    "en": "A handwritten page with circles inside one another and the word Sol, the Sun, in the middle.",
+    "es": "Una página manuscrita con círculos concéntricos y la palabra Sol en el centro."
+   },
+   "credit": "Nicolaus Copernicus. Jagiellonian Library, Kraków",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:De_Revolutionibus_manuscript_p9b.jpg",
+   "files": [
+    [
+     "assets/museum/galileo/copernicus-page-1920.webp",
+     1600,
+     2336
+    ],
+    [
+     "assets/museum/galileo/copernicus-page-960.webp",
+     960,
+     1402
+    ],
+    [
+     "assets/museum/galileo/copernicus-page-320.webp",
+     320,
+     467
+    ]
+   ]
+  },
+  "telescopes": {
+   "file": "telescopes",
+   "kind": "object",
+   "alt": {
+    "en": "Two long, thin tubes of wood and paper on a museum wall.",
+    "es": "Dos tubos largos y delgados de madera y papel en la pared de un museo."
+   },
+   "credit": "Zde",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Galilei_telescopes,_Museo_Galileo,_Florence,_Inv._242,_2428,_224088.jpg",
+   "files": [
+    [
+     "assets/museum/galileo/telescopes-1920.webp",
+     1920,
+     1277
+    ],
+    [
+     "assets/museum/galileo/telescopes-960.webp",
+     960,
+     638
+    ],
+    [
+     "assets/museum/galileo/telescopes-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "galileo": {
+   "file": "galileo",
+   "kind": "object",
+   "alt": {
+    "en": "An oil portrait of Galileo as an old man with a white beard, holding a telescope.",
+    "es": "Un retrato al óleo de Galileo anciano, con barba blanca y un telescopio en la mano."
+   },
+   "credit": "Justus Sustermans. National Maritime Museum, Greenwich",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg",
+   "files": [
+    [
+     "assets/museum/galileo/galileo-1920.webp",
+     1600,
+     2032
+    ],
+    [
+     "assets/museum/galileo/galileo-960.webp",
+     960,
+     1220
+    ],
+    [
+     "assets/museum/galileo/galileo-320.webp",
+     320,
+     406
+    ]
+   ]
+  },
+  "dialogue": {
+   "file": "dialogue",
+   "kind": "object",
+   "alt": {
+    "en": "The opening pages of the Dialogue of 1632: an engraving of three robed men talking, and the title page.",
+    "es": "Las páginas iniciales del Diálogo de 1632: un grabado de tres hombres con túnica que conversan y la portada."
+   },
+   "credit": "Galileo Galilei, printed by Giovanni Battista Landini, 1632",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Galileos_Dialogue_Title_Page.png",
+   "files": [
+    [
+     "assets/museum/galileo/dialogue-1920.webp",
+     1280,
+     933
+    ],
+    [
+     "assets/museum/galileo/dialogue-960.webp",
+     960,
+     700
+    ],
+    [
+     "assets/museum/galileo/dialogue-320.webp",
+     320,
+     233
+    ]
+   ]
+  },
+  "banti": {
+   "file": "banti",
+   "kind": "reconstruction",
+   "alt": {
+    "en": "A painting of 1857: Galileo stands upright before three churchmen at a table. The painter imagined the scene.",
+    "es": "Una pintura de 1857: Galileo, de pie ante tres religiosos sentados a una mesa. El pintor imaginó la escena."
+   },
+   "credit": "Cristiano Banti, 1857",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Galileo_facing_the_Roman_Inquisition.jpg",
+   "files": [
+    [
+     "assets/museum/galileo/banti-1920.webp",
+     1920,
+     1469
+    ],
+    [
+     "assets/museum/galileo/banti-960.webp",
+     960,
+     734
+    ],
+    [
+     "assets/museum/galileo/banti-320.webp",
+     320,
+     245
+    ]
+   ]
+  }
+ },
+ "objects": [
+  {
+   "id": "telescope",
+   "img": "telescopes",
+   "scene": "telescope",
+   "at": 1,
+   "title": {
+    "en": "Galileo’s telescopes",
+    "es": "Los telescopios de Galileo"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 1610",
+      "es": "Hacia 1610"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Wood, paper and copper",
+      "es": "Madera, papel y cobre"
+     }
+    },
+    {
+     "k": "size",
+     "v": {
+      "en": "1,273 mm long",
+      "es": "1273 mm de largo"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Museo Galileo, Florence",
+      "es": "Museo Galileo, Florencia"
+     }
+    }
+   ],
+   "text": {
+    "en": "The facts are for the longer tube, number 2427, which makes things look fourteen times nearer. The view through it is small and dim, which is why seeing the moons took patience.",
+    "es": "Los datos corresponden al tubo más largo, el número 2427, que acerca las cosas catorce veces. La vista es pequeña y tenue; por eso ver las lunas exigía paciencia."
+   },
+   "src": [
+    "telescope"
+   ]
+  },
+  {
+   "id": "moon-drawings",
+   "img": "moon-drawings",
+   "scene": "telescope",
+   "at": 4,
+   "title": {
+    "en": "The Moon, drawn at the telescope",
+    "es": "La Luna, dibujada al telescopio"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "1610",
+      "es": "1610"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Printed in The Starry Messenger",
+      "es": "Impresos en El mensajero sideral"
+     }
+    }
+   ],
+   "text": {
+    "en": "Look at the edge between light and dark. Bright points lie beyond it, in the shadow. Those are the peaks that Galileo saw catch the sunrise.",
+    "es": "Mira el borde entre la luz y la sombra. Hay puntos brillantes más allá, en la oscuridad. Son las cumbres que Galileo vio iluminarse al amanecer."
+   },
+   "src": [
+    "messenger"
+   ],
+   "spots": [
+    {
+     "x": 0.27,
+     "y": 0.55,
+     "text": {
+      "en": "The large round hollow is drawn bigger than anything there in reality",
+      "es": "La gran cavidad redonda está dibujada mayor que nada de lo que hay allí en realidad"
+     }
+    }
+   ]
+  },
+  {
+   "id": "starry-page",
+   "img": "starry-page",
+   "scene": "wandering",
+   "at": 5,
+   "title": {
+    "en": "A page of nights",
+    "es": "Una página de noches"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "March 1610",
+      "es": "Marzo de 1610"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Printed book, in Latin",
+      "es": "Libro impreso, en latín"
+     }
+    }
+   ],
+   "text": {
+    "en": "Each line is one observation. The circle is Jupiter and the stars are its moons. Ori. means east and Occ. means west.",
+    "es": "Cada línea es una observación. El círculo es Júpiter y las estrellas son sus lunas. Ori. significa este y Occ., oeste."
+   },
+   "src": [
+    "messenger"
+   ]
+  },
+  {
+   "id": "copernicus-page",
+   "img": "copernicus-page",
+   "scene": "copernicus",
+   "at": 0,
+   "title": {
+    "en": "The Sun in the middle",
+    "es": "El Sol en el centro"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "Before 1543",
+      "es": "Antes de 1543"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Ink on paper, by Copernicus himself",
+      "es": "Tinta sobre papel, por el propio Copérnico"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Jagiellonian Library, Kraków, Poland",
+      "es": "Biblioteca Jaguelónica, Cracovia, Polonia"
+     }
+    }
+   ],
+   "text": {
+    "en": "The rings carry the planets in their order. The outermost is the sphere of the fixed stars, which does not move.",
+    "es": "Los anillos llevan los planetas en su orden. El exterior es la esfera de las estrellas fijas, que no se mueve."
+   },
+   "src": [
+    "sep-copernicus"
+   ]
+  },
+  {
+   "id": "dialogue",
+   "img": "dialogue",
+   "scene": "trial",
+   "at": 0,
+   "title": {
+    "en": "The banned book",
+    "es": "El libro prohibido"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "1632",
+      "es": "1632"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Printed in Florence, in Italian and not in Latin",
+      "es": "Impreso en Florencia, en italiano y no en latín"
+     }
+    }
+   ],
+   "text": {
+    "en": "Under the title it says that both systems are discussed without deciding. The judges did not believe it. At the foot stands “con licenza de’ superiori”: printed with permission.",
+    "es": "Bajo el título dice que se discuten ambos sistemas sin decidir. Los jueces no lo creyeron. Al pie se lee «con licenza de’ superiori»: impreso con permiso."
+   },
+   "src": [
+    "sentence",
+    "sep-galileo"
+   ]
+  },
+  {
+   "id": "banti",
+   "img": "banti",
+   "scene": "trial",
+   "at": 1,
+   "title": {
+    "en": "How 1857 pictured the trial",
+    "es": "Cómo imaginó el juicio 1857"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "1857",
+      "es": "1857"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Oil painting by Cristiano Banti",
+      "es": "Pintura al óleo de Cristiano Banti"
+     }
+    }
+   ],
+   "text": {
+    "en": "A painter’s idea, made 224 years later. It tells us what Galileo meant to people then, and nothing about the room in 1633.",
+    "es": "Una idea de pintor, 224 años posterior. Nos dice qué significaba Galileo para la gente de entonces, y nada sobre la sala de 1633."
+   },
+   "src": [
+    "sentence"
+   ]
+  }
+ ],
+ "sources": {
+  "messenger": {
+   "title": "The Sidereal Messenger, translated by E. S. Carlos",
+   "publisher": "Project Gutenberg",
+   "url": "https://gutenberg.org/files/46036/old/46036-h/46036-h.htm",
+   "kind": "Primary source",
+   "year": 1610,
+   "author": "Galileo Galilei",
+   "primary": true
+  },
+  "moons": {
+   "title": "Galileo’s sketches of Jupiter’s moons, 1610, compared with modern positions",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/html/2503.12543v2",
+   "kind": "Preprint",
+   "year": 2025,
+   "primary": true
+  },
+  "sep-galileo": {
+   "title": "Galileo Galilei",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/galileo/",
+   "kind": "Museum, university or heritage body"
+  },
+  "sep-copernicus": {
+   "title": "Nicolaus Copernicus",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/copernicus/",
+   "kind": "Museum, university or heritage body"
+  },
+  "ptolemy": {
+   "title": "Summary of Ptolemaic Astronomy",
+   "publisher": "University of Florida",
+   "url": "https://people.clas.ufl.edu/ufhatch/2022/07/28/summary-of-ptolemaic-astronomy",
+   "kind": "Museum, university or heritage body",
+   "year": 2022,
+   "author": "Robert A. Hatch"
+  },
+  "psu-geo": {
+   "title": "The geocentric model",
+   "publisher": "Pennsylvania State University",
+   "url": "https://courses.ems.psu.edu/astro801/print/l2_p3.html",
+   "kind": "Museum, university or heritage body"
+  },
+  "psu-helio": {
+   "title": "The heliocentric model",
+   "publisher": "Pennsylvania State University",
+   "url": "https://courses.ems.psu.edu/astro801/print/l2_p4.html",
+   "kind": "Museum, university or heritage body"
+  },
+  "telescope": {
+   "title": "Galileo’s telescope, inventory number 2427",
+   "publisher": "Museo Galileo, Florence",
+   "url": "https://catalogue.museogalileo.it/object/GalileosTelescope.html",
+   "kind": "Museum, university or heritage body"
+  },
+  "venus": {
+   "title": "The phases of Venus",
+   "publisher": "Museo Galileo, Florence",
+   "url": "https://catalogue.museogalileo.it/indepth/PhasesVenus.html",
+   "kind": "Museum, university or heritage body"
+  },
+  "jesuits": {
+   "title": "Jesuits and Galileo",
+   "publisher": "Vatican Observatory",
+   "url": "https://www.vaticanobservatory.org/wp-content/uploads/2017/01/Jesuits-and-Galileo.pdf",
+   "kind": "Museum, university or heritage body"
+  },
+  "fantoli": {
+   "title": "Galileo Galilei",
+   "publisher": "Interdisciplinary Encyclopedia of Religion and Science",
+   "url": "https://inters.pusc.it/node/1405",
+   "kind": "Museum, university or heritage body",
+   "author": "Annibale Fantoli"
+  },
+  "sentence": {
+   "title": "The sentence of the Inquisition, June 22, 1633, in the translation of Giorgio de Santillana",
+   "publisher": "Famous Trials, University of Missouri–Kansas City",
+   "url": "https://famous-trials.com/galileotrial/1012-condemnation",
+   "kind": "Primary source",
+   "year": 1633,
+   "primary": true
+  },
+  "bradley": {
+   "title": "James Bradley",
+   "publisher": "MacTutor, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bradley/",
+   "kind": "Museum, university or heritage body"
+  },
+  "bessel": {
+   "title": "When did we realize that the Earth orbits the Sun?",
+   "publisher": "Astronomy",
+   "url": "https://www.astronomy.com/science/when-did-we-realize-that-the-earth-orbits-the-sun/",
+   "kind": "Press report"
+  },
+  "foucault": {
+   "title": "Foucault pendulum",
+   "publisher": "Smithsonian Institution",
+   "url": "https://www.si.edu/es/spotlight/foucault-pendulum",
+   "kind": "Museum, university or heritage body"
+  },
+  "settele": {
+   "title": "Decree of 1820 on the astronomy of Giuseppe Settele",
+   "publisher": "Vatican Observatory",
+   "url": "https://www.vaticanobservatory.org/resources/galileo/decree-approval-work-elements-astronomy-giuseppe-settele-support-heliocentric-system-1820",
+   "kind": "Primary source",
+   "year": 1820,
+   "primary": true
+  },
+  "pope": {
+   "title": "Pope proclaims church’s errors in condemning Galileo",
+   "publisher": "The Seattle Times",
+   "url": "https://archive.seattletimes.com/archive/19921101/1522002/pope-proclaims-churchs-errors-in-condemning-galileo",
+   "kind": "Press report",
+   "year": 1992
+  },
+  "legend": {
+   "title": "Did Galileo truly say, “And yet it moves”?",
+   "publisher": "Scientific American",
+   "url": "https://www.scientificamerican.com/blog/observations/did-galileo-truly-say-and-yet-it-moves-a-modern-detective-story/",
+   "kind": "Press report",
+   "author": "Mario Livio"
+  },
+  "forgery": {
+   "title": "Galileo manuscript",
+   "publisher": "University of Michigan Library",
+   "url": "https://www.lib.umich.edu/collections/collecting-areas/special-collections-and-archives/history-astronomy-and-mathematics/galileo-manuscript",
+   "kind": "Museum, university or heritage body"
+  },
+  "nasa": {
+   "title": "Spot the King of Planets: Observe Jupiter",
+   "publisher": "NASA Science",
+   "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/spot-the-king-of-planets-observe-jupiter/?rand=772114",
+   "kind": "Museum, university or heritage body"
+  }
+ },
+ "checks": [
+  {
+   "chapter": "question",
+   "scene": "old-sky",
+   "at": 3,
+   "q": {
+    "en": "Why did astronomers keep Ptolemy’s system for so long?",
+    "es": "¿Por qué los astrónomos conservaron tanto tiempo el sistema de Ptolomeo?"
+   },
+   "options": [
+    {
+     "en": "Nobody was allowed to question it",
+     "es": "Nadie podía ponerlo en duda"
+    },
+    {
+     "en": "It gave useful predictions",
+     "es": "Daba predicciones útiles"
+    },
+    {
+     "en": "They had never watched Mars",
+     "es": "Nunca habían observado Marte"
+    }
+   ],
+   "right": 1,
+   "why": {
+    "en": "Its tables told people where the planets would stand. Astronomers did question parts of it, for example at Maragha.",
+    "es": "Sus tablas decían dónde estarían los planetas. Los astrónomos sí cuestionaron partes de él, por ejemplo en Maraga."
+   }
+  },
+  {
+   "chapter": "telescope",
+   "scene": "center",
+   "at": 3,
+   "q": {
+    "en": "What did the four moons of Jupiter prove?",
+    "es": "¿Qué demostraron las cuatro lunas de Júpiter?"
+   },
+   "options": [
+    {
+     "en": "The Earth goes around the Sun",
+     "es": "La Tierra gira alrededor del Sol"
+    },
+    {
+     "en": "The Bible is wrong",
+     "es": "La Biblia se equivoca"
+    },
+    {
+     "en": "Not everything circles the Earth",
+     "es": "No todo gira alrededor de la Tierra"
+    }
+   ],
+   "right": 2,
+   "why": {
+    "en": "The moons circle Jupiter. They would do so whether or not the Earth moved.",
+    "es": "Las lunas giran alrededor de Júpiter. Lo harían se moviera o no la Tierra."
+   }
+  },
+  {
+   "chapter": "telescope",
+   "scene": "venus",
+   "at": 3,
+   "q": {
+    "en": "Which arrangement could not explain the phases of Venus?",
+    "es": "¿Qué disposición no podía explicar las fases de Venus?"
+   },
+   "options": [
+    {
+     "en": "Ptolemy’s",
+     "es": "La de Ptolomeo"
+    },
+    {
+     "en": "Tycho Brahe’s",
+     "es": "La de Tycho Brahe"
+    },
+    {
+     "en": "Copernicus’s",
+     "es": "La de Copérnico"
+    }
+   ],
+   "right": 0,
+   "why": {
+    "en": "In the other two, Venus circles the Sun, so we can see it nearly full on the far side.",
+    "es": "En las otras dos, Venus gira alrededor del Sol, así que podemos verla casi llena al otro lado."
+   }
+  },
+  {
+   "chapter": "power",
+   "scene": "trial",
+   "at": 4,
+   "q": {
+    "en": "What does the painting of 1857 tell us about?",
+    "es": "¿Sobre qué nos informa la pintura de 1857?"
+   },
+   "options": [
+    {
+     "en": "How the courtroom looked in 1633",
+     "es": "Cómo era la sala en 1633"
+    },
+    {
+     "en": "What Galileo meant to people in 1857",
+     "es": "Qué significaba Galileo en 1857"
+    },
+    {
+     "en": "Which cardinals signed",
+     "es": "Qué cardenales firmaron"
+    }
+   ],
+   "right": 1,
+   "why": {
+    "en": "The painter was born long after everyone in the room had died. The signatures are known from the sentence itself.",
+    "es": "El pintor nació mucho después de que murieran todos los presentes. Las firmas se conocen por la propia sentencia."
+   }
+  }
+ ],
+ "guide": {
+  "aims": [
+   {
+    "en": "Say what an observation proves, and what it leaves open.",
+    "es": "Decir qué demuestra una observación y qué deja abierto."
+   },
+   {
+    "en": "Explain why several systems could fit the same sky.",
+    "es": "Explicar por qué varios sistemas podían encajar con el mismo cielo."
+   },
+   {
+    "en": "Tell the documents of the trial from later pictures and legends.",
+    "es": "Distinguir los documentos del juicio de las imágenes y leyendas posteriores."
+   }
+  ],
+  "standards": [
+   "D2.His.4.9-12",
+   "D2.His.10.9-12",
+   "D2.His.11.9-12",
+   "D2.His.16.9-12"
+  ],
+  "time": {
+   "en": "One class of 45 to 50 minutes with the full film.",
+   "es": "Una clase de 45 a 50 minutos con la película completa."
+  },
+  "before": [
+   {
+    "en": "How do you know that the Earth moves? Did you see it, work it out, or trust someone?",
+    "es": "¿Cómo sabes que la Tierra se mueve? ¿Lo viste, lo dedujiste o confiaste en alguien?"
+   }
+  ],
+  "watch": [
+   {
+    "scene": "wandering",
+    "q": {
+     "en": "Which observation made Galileo change his mind about the small stars?",
+     "es": "¿Qué observación hizo que Galileo cambiara de idea sobre las estrellitas?"
+    }
+   },
+   {
+    "scene": "center",
+    "q": {
+     "en": "Write one thing that the moons proved and one that they did not.",
+     "es": "Escribe una cosa que las lunas demostraron y otra que no."
+    }
+   },
+   {
+    "scene": "venus",
+    "q": {
+     "en": "Which system was ruled out? Which two were left?",
+     "es": "¿Qué sistema quedó descartado? ¿Qué dos quedaron?"
+    }
+   },
+   {
+    "scene": "decree",
+    "q": {
+     "en": "Which document is disputed, and why?",
+     "es": "¿Qué documento se discute y por qué?"
+    }
+   }
+  ],
+  "discuss": [
+   {
+    "en": "In 1616 there was no proof that the Earth moves. Does that make the ban more reasonable? Why, or why not?",
+    "es": "En 1616 no había prueba de que la Tierra se mueva. ¿Hace eso más razonable la prohibición? ¿Por qué?"
+   },
+   {
+    "en": "Why do people like the legend “And yet it moves”? What does it do that the documents do not?",
+    "es": "¿Por qué gusta la leyenda «Y sin embargo se mueve»? ¿Qué hace que no hagan los documentos?"
+   },
+   {
+    "en": "Who decides today which results may be published or taught?",
+    "es": "¿Quién decide hoy qué resultados se pueden publicar o enseñar?"
+   }
+  ],
+  "tasks": [
+   {
+    "title": {
+     "en": "Be Galileo for a week",
+     "es": "Sé Galileo por una semana"
+    },
+    "text": {
+     "en": "Open the Living Sky, choose Jupiter and draw its moons on five nights in a row. Trade drawings with someone and try to work out from theirs which moon is which.",
+     "es": "Abre el Cielo Vivo, elige Júpiter y dibuja sus lunas cinco noches seguidas. Intercambia los dibujos con alguien e intenta deducir de los suyos qué luna es cuál."
+    }
+   },
+   {
+    "title": {
+     "en": "Read the sentence yourself",
+     "es": "Lee tú la sentencia"
+    },
+    "text": {
+     "en": "Follow the link to the sentence of 1633. Find what he is charged with, what he must do, and who signed. Does it discuss what he saw through the telescope?",
+     "es": "Sigue el enlace a la sentencia de 1633. Busca de qué se le acusa, qué debe hacer y quién firmó. ¿Trata de lo que vio por el telescopio?"
+    }
+   }
+  ]
+ },
+ "close": {
+  "line": {
+   "en": "What he saw. What it proved. Who was allowed to say so.",
+   "es": "Lo que vio. Lo que demostró. Quién podía decirlo."
+  },
+  "links": [
+   [
+    "observatory.html",
+    "Enter the Living Sky",
+    "Entrar en el Cielo Vivo"
+   ]
+  ]
+ },
+ "making": [
+  {
+   "en": "The skies are calculated by the Celestial Observatory for the date shown, not painted. They are far sharper than Galileo’s view. Planet maps: Solar System Scope. Milky Way: ESO/S. Brunier. Both CC BY 4.0. The drawings are ours, and orbits in them are plain circles.",
+   "es": "Los cielos los calcula el Observatorio Celeste para la fecha que se muestra; no están pintados. Son mucho más nítidos que lo que veía Galileo. Mapas de los planetas: Solar System Scope. Vía Láctea: ESO/S. Brunier. Ambos CC BY 4.0. Los dibujos son nuestros, y sus órbitas son simples círculos."
+  },
+  {
+   "en": "The quiet sound under the voice is made by the page itself. An astronomer or a historian has not yet checked this film.",
+   "es": "El sonido suave bajo la voz lo genera la propia página. Ningún especialista en astronomía o historia ha revisado aún esta película."
+  }
+ ]
+}

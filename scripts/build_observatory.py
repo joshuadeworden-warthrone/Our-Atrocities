@@ -1,0 +1,104 @@
+"""Write the Celestial Observatory's page: observatory.html, the Living Sky.
+
+The words on the page, the moments and their sources stand in the page as plain HTML, so they can be read without JavaScript. assets/js/observatory/app.js brings the sky.
+docs/observatory.md explains the parts. scripts/build_pages.py runs this.
+"""
+import hashlib, json
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+e_ = lambda s: escape(str(s), quote=True)
+es = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
+two = lambda t: es(t["en"], t["es"])
+label = lambda en, sp: f'aria-label="{e_(en)}" data-es-label="{e_(sp)}" title="{e_(en)}"'
+SCRIPTS = sorted((ROOT / "assets/js/observatory").glob("*.js"))
+DATA = ["orbits.json", "stars-1.bin", "stars-2.bin", "stars.json", "moments.json"]
+ICON = {
+    "find": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', "layers": '<path d="m12 4 8.5 4.5L12 13 3.5 8.5zM4 12.6l8 4.2 8-4.2M4 16.4l8 4.2 8-4.2"/>',
+    "full": '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', "play": '<path class="ob-i-play" d="M7 4.5v15l12.5-7.5z"/><path class="ob-i-stop" d="M8 5v14M16 5v14"/>', "back": '<path d="M18 5.5v13L8.5 12zM6 5.5v13"/>', "fwd": '<path d="M6 5.5v13l9.5-6.5zM18 5.5v13"/>',
+    "in": '<path d="M12 5v14M5 12h14"/>', "out": '<path d="M5 12h14"/>', "shut": '<path d="m6 6 12 12M18 6 6 18"/>'}
+icon = lambda n: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[n]}</svg>'
+LAYERS = [("figures", "Constellation lines", "Líneas de las constelaciones"), ("names", "Names", "Nombres"), ("way", "Milky Way", "Vía Láctea"), ("ground", "Horizon and ground", "Horizonte y suelo"), ("day", "See the stars through daylight and air", "Ver las estrellas a través del día y del aire"),
+          ("ecliptic", "Path of the sun and planets", "Camino del Sol y los planetas"), ("grid", "Height and direction", "Altura y dirección"), ("equator", "Turning of the sky", "Giro del cielo"), ("flat", "Draw without 3D", "Dibujar sin 3D")]
+SOURCES = [
+    ("Stars", "Estrellas", "HYG Database 4.1, D. Nash", "https://codeberg.org/astronexus/hyg", "41,485 stars with place, motion, brightness and color, from the Hipparcos, Yale Bright Star and Gliese catalogues. CC BY-SA 4.0; our packed copy is under the same license.", "41 485 estrellas con lugar, movimiento, brillo y color, de los catálogos Hipparcos, Yale Bright Star y Gliese. CC BY-SA 4.0; nuestra copia compacta lleva la misma licencia."),
+    ("Constellation lines", "Líneas de las constelaciones", "Stellarium, modern sky culture (IAU)", "https://github.com/Stellarium/stellarium-skycultures", "The figures of the International Astronomical Union and Sky & Telescope. CC BY-SA 4.0.", "Las figuras de la Unión Astronómica Internacional y Sky & Telescope. CC BY-SA 4.0."),
+    ("Sun, moon and planets", "Sol, Luna y planetas", "VSOP87 and ELP/MPP02, by way of the astronomia library", "https://github.com/commenthol/astronomia", "The theories of P. Bretagnon and G. Francou, and of J. Chapront and G. Francou, shortened by us. MIT license.", "Las teorías de P. Bretagnon y G. Francou, y de J. Chapront y G. Francou, abreviadas por nosotros. Licencia MIT."),
+    ("How the earth slows", "Cómo se frena la Tierra", "F. Espenak, NASA: Uncertainty in Delta T", "https://eclipse.gsfc.nasa.gov/LEcat5/uncertainty.html", "How unsure the clock is for distant centuries.", "Cuánta duda hay en el reloj de los siglos lejanos."),
+    ("Milky Way", "Vía Láctea", "ESO/S. Brunier", "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg", "A photograph of the whole sky. We took out the bright stars, which the catalogue draws, and turned the picture to fit them. CC BY 4.0.", "Una fotografía de todo el cielo. Quitamos las estrellas brillantes, que dibuja el catálogo, y giramos la imagen para que encajen. CC BY 4.0."),
+    ("Faces of the moon and planets", "Caras de la Luna y los planetas", "Solar System Scope", "https://commons.wikimedia.org/wiki/Category:Solar_System_Scope", "Maps made from NASA pictures, with somewhat stronger colors, and with small gaps filled in by their maker. CC BY 4.0.", "Mapas hechos con imágenes de la NASA, con colores algo más fuertes y pequeños huecos rellenados por su autor. CC BY 4.0."),
+]
+TRUST = [
+    ("Real", "Real", "Every star is a star in a catalogue, at its measured place, with its brightness, its color and its own slow motion. The sun, moon and planets stand where the theories of their orbits put them. None of it is placed by hand or by chance.", "Cada estrella está en un catálogo, en el lugar medido, con su brillo, su color y su lento movimiento propio. El Sol, la Luna y los planetas están donde los ponen las teorías de sus órbitas. Nada se coloca a mano ni al azar."),
+    ("Checked", "Comprobado", "We compared 708 dates with NASA’s DE422 positions. Between 1500 and 2500 the planets are right to within half a minute of arc, a sixtieth of the moon’s width. Back to 2000 BCE the worst is about a minute and a half; before that, Saturn is off by up to five and a half.", "Comparamos 708 fechas con las posiciones DE422 de la NASA. Entre 1500 y 2500 los planetas tienen un error menor de medio minuto de arco, una sexagésima parte del ancho de la Luna. Hasta el 2000 a. C. el peor error es de un minuto y medio; antes de esa fecha, Saturno se desvía hasta cinco y medio."),
+    ("Uncertain", "Incierto", "The earth’s turning slows unevenly. For ancient dates nobody knows the clock exactly, so the hour of an eclipse in 1000 BCE may be off by ten minutes and in 3000 BCE by two and a half hours. The sky says so beside the date.", "El giro de la Tierra se frena de forma desigual. Para fechas antiguas nadie conoce el reloj con exactitud, así que la hora de un eclipse en el 1000 a. C. puede errar en diez minutos y en el 3000 a. C. en dos horas y media. El cielo lo indica junto a la fecha."),
+    ("Drawn", "Dibujado", "Twilight, the glow of the air and the rays of the corona are our drawing of what an eye would see, not a measurement. The horizon is flat: hills, houses and city lights are left out.", "El crepúsculo, el resplandor del aire y los rayos de la corona son nuestro dibujo de lo que vería un ojo, no una medición. El horizonte es llano: faltan montes, casas y luces de ciudad."),
+]
+
+def moments():
+    found = json.loads((ROOT / "data/observatory/moments.json").read_text(encoding="utf-8"))
+    for m in found:
+        for t in [m["title"], m["text"], m["note"], m["place"]] + [s["for"] for s in m["sources"]]:
+            if not (t.get("en") and t.get("es")): raise SystemExit(f"data/observatory/moments.json: {m['id']} lacks a text in one language")
+        if not m["sources"] or not all(s["url"].startswith("https://") for s in m["sources"]): raise SystemExit(f"data/observatory/moments.json: {m['id']} has no source")
+    return found
+
+def years(m):
+    y = m["at"][0]; return es(str(y), str(y)) if y > 0 else es(f"{1 - y} BCE", f"{1 - y} a. C.")
+
+def stamp(paths): return hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
+
+def journey():
+    """The way into the first guided journey, a film on the museum's engine (data/museum/galileo.json)."""
+    from build_museum import poster; f, long, _ = poster("galileo")
+    return f'''<section class="ob-journey" id="journey"><a href="museum/galileo.html"><img src="assets/museum/galileo/scene-three-stars.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{two(f["title"])}</h2><p>{two(f["summary"])}</p>
+<p class="mu-row"><a class="ob-go" href="museum/galileo.html">{es(f"Watch the film, {long} minutes", f"Ver la película, {long} minutos")}</a></p></div></section>'''
+
+VERSION_OF = lambda: SCRIPTS + [ROOT / "data/observatory" / n for n in DATA]
+
+def page(ctx, found):
+    version = stamp(VERSION_OF()); css = stamp([ROOT / "assets/css/observatory.css"])
+    files = json.dumps({"imports": {f"./assets/js/observatory/{p.name}": f"./assets/js/observatory/{p.name}?v={version}" for p in SCRIPTS}})
+    layers = "".join(f'<li><label><input type="checkbox" data-layer="{k}"> {es(en, sp)}</label></li>' for k, en, sp in LAYERS)
+    cards = "".join(f'<li><a href="#moment={m["id"]}" data-moment="{m["id"]}"><span class="ob-year">{years(m)}</span><b>{two(m["title"])}</b><span>{two(m["place"])}</span></a><details><summary>{es("The story and its sources", "La historia y sus fuentes")}</summary><p>{two(m["text"])}</p><p>{two(m["note"])}</p><ul>' + "".join(f'<li><a href="{e_(s["url"])}" rel="noopener" lang="en">{e_(s["title"])}</a>, {e_(s["who"])}. {two(s["for"])}.</li>' for s in m["sources"]) + "</ul></details></li>" for m in found)
+    shut = f'<button type="button" class="ob-x" data-shut {label("Close", "Cerrar")}>{icon("shut")}</button>'
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Celestial Observatory | Our Atrocities</title>{ctx["seo"]("The Celestial Observatory", "The real sky over any place, from 3000 BCE to the year 3000, with the stories of the people who watched it.", "observatory.html")}<link rel="stylesheet" href="assets/css/research.css?v={ctx["version"]}"><link rel="stylesheet" href="assets/css/observatory.css?v={css}"><script type="importmap">{files}</script></head>
+<body class="observatory"><!-- Written by scripts/build_observatory.py. Edit that file, not this one. --><a class="skip" href="#main">Skip to content</a>{ctx["header"]("")}
+<main id="main" class="ob"><section class="ob-stage" id="ob-stage" aria-label="The Living Sky" data-es-label="El Cielo Vivo">
+<div class="ob-view" id="ob-view" tabindex="0" role="application" aria-describedby="ob-help" aria-label="The sky" data-es-label="El cielo"></div>
+<div class="ob-head"><h1>{es("The Celestial Observatory", "El Observatorio Celeste")}</h1><button type="button" id="ob-when" aria-expanded="false" aria-controls="ob-sheet-when"><span id="ob-at">{es("The Living Sky", "El Cielo Vivo")}</span><span id="ob-date"></span><small id="ob-doubt" hidden></small></button></div>
+<div class="ob-tools"><button type="button" id="ob-find" aria-expanded="false" aria-controls="ob-sheet-find" {label("Find something in the sky", "Buscar algo en el cielo")}>{icon("find")}</button><button type="button" id="ob-layers" aria-expanded="false" aria-controls="ob-sheet-layers" {label("What to show", "Qué mostrar")}>{icon("layers")}</button><button type="button" id="ob-full" {label("Fill the screen", "Pantalla completa")}>{icon("full")}</button></div>
+<div class="ob-zoom"><button type="button" id="ob-in" {label("Closer", "Más cerca")}>{icon("in")}</button><button type="button" id="ob-out" {label("Wider", "Más lejos")}>{icon("out")}</button></div>
+<div class="ob-time" role="group" aria-label="Time" data-es-label="Tiempo"><button type="button" id="ob-back" {label("One step back", "Un paso atrás")}>{icon("back")}</button><button type="button" id="ob-play" {label("Let time run", "Dejar correr el tiempo")}>{icon("play")}</button><button type="button" id="ob-fwd" {label("One step on", "Un paso adelante")}>{icon("fwd")}</button><select id="ob-speed" aria-label="How fast time runs" data-es-label="A qué velocidad corre el tiempo"></select><button type="button" id="ob-now" class="ob-word" hidden>{es("Now", "Ahora")}</button></div>
+<aside class="ob-card" id="ob-card" hidden aria-labelledby="ob-name"><button type="button" class="ob-x" id="ob-shut" {label("Close", "Cerrar")}>{icon("shut")}</button><p id="ob-kind"></p><h2 id="ob-name"></h2><p id="ob-where"></p><p class="ob-acts"><button type="button" id="ob-closer"></button><button type="button" id="ob-follow" aria-pressed="false">{es("Follow", "Seguir")}</button></p><dl id="ob-facts"></dl><div id="ob-more"></div></aside>
+<aside class="ob-card ob-caption" id="ob-caption" hidden aria-labelledby="ob-cap-title"><button type="button" class="ob-x" id="ob-cap-shut" {label("Close", "Cerrar")}>{icon("shut")}</button><h2 id="ob-cap-title"></h2><p id="ob-cap-text"></p><p id="ob-cap-note"></p><details><summary>{es("Sources", "Fuentes")}</summary><ul id="ob-cap-src"></ul></details></aside>
+<div class="ob-sheet" id="ob-sheet-when" role="dialog" aria-label="Place and time" data-es-label="Lugar y hora" hidden tabindex="-1">{shut}<form id="ob-form" novalidate><h2>{es("Where and when", "Dónde y cuándo")}</h2>
+<label>{es("Place", "Lugar")}<select id="ob-f-place" data-first></select></label><div class="ob-pair"><label>{es("Latitude", "Latitud")}<input id="ob-f-lat" type="number" min="-90" max="90" step="any" inputmode="text"></label><label>{es("Longitude", "Longitud")}<input id="ob-f-lon" type="number" min="-180" max="180" step="any" inputmode="text"></label></div><button type="button" id="ob-f-here" class="ob-link">{es("Use my location", "Usar mi ubicación")}</button>
+<div class="ob-date"><label>{es("Day", "Día")}<input id="ob-f-day" type="number" min="1" max="31" inputmode="numeric"></label><label>{es("Month", "Mes")}<select id="ob-f-month"></select></label><label>{es("Year", "Año")}<input id="ob-f-year" type="number" min="1" max="3000" inputmode="numeric"></label><label>{es("Era", "Era")}<select id="ob-f-era"><option value="ce" data-es="d. C.">CE</option><option value="bce" data-es="a. C.">BCE</option></select></label><label>{es("Time", "Hora")}<input id="ob-f-time" type="time"></label></div>
+<p id="ob-f-clock" class="ob-small"></p><p class="ob-small">{es("Dates before 15 October 1582 are in the Julian calendar, as in the old records.", "Las fechas anteriores al 15 de octubre de 1582 están en el calendario juliano, como en los registros antiguos.")}</p><p id="ob-f-say" role="status"></p><button class="btn primary">{es("Show this sky", "Mostrar este cielo")}</button></form></div>
+<div class="ob-sheet" id="ob-sheet-find" role="dialog" aria-label="Find" data-es-label="Buscar" hidden tabindex="-1">{shut}<h2><label for="ob-q">{es("Find in the sky", "Buscar en el cielo")}</label></h2><input id="ob-q" data-first type="text" role="combobox" aria-expanded="true" aria-controls="ob-hits" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="search"><ul id="ob-hits" role="listbox" aria-label="Results" data-es-label="Resultados"></ul><p id="ob-nohit" hidden>{es("Nothing by that name. Try a planet, a constellation or a bright star.", "No hay nada con ese nombre. Prueba con un planeta, una constelación o una estrella brillante.")}</p></div>
+<div class="ob-sheet" id="ob-sheet-layers" role="dialog" aria-label="What to show" data-es-label="Qué mostrar" hidden tabindex="-1">{shut}<h2>{es("What to show", "Qué mostrar")}</h2><ul class="ob-checks">{layers}</ul></div>
+<p class="ob-status" id="ob-status" role="status" hidden></p><p class="ob-sr" id="ob-tell" aria-live="polite"></p><noscript><p class="ob-status">The moving sky needs JavaScript. The stories, sources and explanations below can be read without it.</p></noscript>
+</section>
+<div class="ob-below"><section class="ob-intro"><p>{es("This is the real sky. Drag it, come closer, and choose any place and any night from 3000 BCE to the year 3000. People have watched this same sky for thousands of years: to pray, to plant, to find their way, to rule others, and to learn what is true.", "Este es el cielo real. Arrástralo, acércate y elige cualquier lugar y cualquier noche desde el 3000 a. C. hasta el año 3000. La gente lleva miles de años mirando este mismo cielo: para rezar, para sembrar, para orientarse, para mandar sobre otros y para saber qué es verdad.")}</p></section>
+<section aria-labelledby="ob-h-mom"><h2 id="ob-h-mom">{es("Nights that people wrote down", "Noches que alguien dejó escritas")}</h2><p>{es("Go to the place and the hour. The sky is computed from the orbits, not arranged to fit the story, so you can check the story against it.", "Ve al lugar y a la hora. El cielo se calcula a partir de las órbitas, no se arregla para que encaje con la historia, así que puedes comprobar la historia con él.")}</p><ol class="ob-moments">{cards}</ol></section>
+{journey()}
+<section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
+<section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
+<section aria-labelledby="ob-h-keys"><h2 id="ob-h-keys">{es("Moving around", "Cómo moverse")}</h2><p id="ob-help">{es("Drag to look around, pinch or scroll to come closer, and press anything to learn what it is. With a keyboard: arrows to turn, plus and minus to zoom, space to let time run, comma and period for a step, C to name what stands in the middle, slash to search, D for the date, L for layers, F for the full screen, N for now.", "Arrastra para mirar alrededor, pellizca o usa la rueda para acercarte, y pulsa cualquier cosa para saber qué es. Con el teclado: flechas para girar, más y menos para acercar, espacio para dejar correr el tiempo, coma y punto para un paso, C para nombrar lo que está en el centro, barra para buscar, D para la fecha, L para las capas, F para la pantalla completa, N para ahora.")}</p></section>
+<section aria-labelledby="ob-h-src"><h2 id="ob-h-src">{es("Data and credits", "Datos y créditos")}</h2><dl class="ob-credits">{"".join(f'<div><dt>{es(a, b)}</dt><dd><a href="{u}" rel="noopener">{e_(w)}</a>. {es(c, d)}</dd></div>' for a, b, w, u, c, d in SOURCES)}</dl></section>
+<p class="ob-foot"><a href="museum.html">{es("Virtual Museum", "Museo Virtual")}</a> <a href="sanctuary.html">{es("The Sanctuary", "El Santuario")}</a> <a href="methodology.html">{es("How we weigh evidence", "Cómo evaluamos las pruebas")}</a> <label>Language / Idioma <select id="ob-lang"><option value="en">English</option><option value="es">Español</option></select></label></p></div></main>{ctx["footer"]}
+<script defer src="assets/js/research-tools.js?v={ctx["version"]}"></script><script defer src="assets/js/shared-navigation.js?v={ctx["version"]}"></script><script type="module" src="assets/js/observatory/app.js?v={version}"></script></body></html>'''
+
+def search_index():
+    """For Theia: the page and its moments."""
+    out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()]
+
+def write(ctx):
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); return found
+
+if __name__ == "__main__":
+    from build_pages import observatory_context
+    print("Wrote observatory.html with", len(write(observatory_context())), "moments")

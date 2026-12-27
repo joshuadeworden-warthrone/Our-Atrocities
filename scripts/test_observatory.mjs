@@ -1,0 +1,135 @@
+// The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
+// works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
+// Whether the sky is right is another question: scripts/check_sky.mjs.
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary)
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFileSync,existsSync,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {extname,join,normalize} from 'node:path';
+import {chromium} from 'playwright';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8'),want=process.argv.slice(2),TIME=+process.env.OA_TIMEOUT||30000;
+const KINDS={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'},home=fileURLToPath(root);
+const server=createServer((q,r)=>{const file=join(home,normalize(decodeURIComponent(q.url.split('?')[0])));if(!file.startsWith(home)||!existsSync(file)||!statSync(file).isFile()){r.writeHead(404);return r.end();}
+ const data=readFileSync(file),head={'Content-Type':KINDS[extname(file)]||'application/octet-stream','Accept-Ranges':'bytes'},m=/^bytes=(\d+)-(\d*)$/.exec(q.headers.range||'');if(!m){r.writeHead(200,{...head,'Content-Length':data.length});return r.end(data);}
+ const a=+m[1],b=Math.min(m[2]?+m[2]:Infinity,data.length-1);r.writeHead(206,{...head,'Content-Length':b-a+1,'Content-Range':`bytes ${a}-${b}/${data.length}`});r.end(data.subarray(a,b+1));});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/`;
+const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+async function visit({hash='',lang='en',size=[1000,700],init,routes,path='observatory.html',kept,fails=false,...more}={}){
+ const context=await browser.newContext({viewport:{width:size[0],height:size[1]},timezoneId:'Europe/Rome',...more}),page=await context.newPage(),errors=[],away=[];page.setDefaultTimeout(TIME);
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
+ page.on('request',r=>{if(!r.url().startsWith(base)&&!/^(blob|data):/.test(r.url())||r.method()!=='GET')away.push(r.url());});
+ await page.addInitScript(([l,k])=>{if(!localStorage.getItem('oa-research-language'))localStorage.setItem('oa-research-language',JSON.stringify(l));if(k&&!localStorage.getItem('oa-observatory'))localStorage.setItem('oa-observatory',JSON.stringify(k));},[lang,kept]);
+ if(init)await page.addInitScript(init);if(routes)await routes(page);
+ await page.goto(base+path+hash);if(path==='observatory.html'&&!fails&&more.javaScriptEnabled!==false){await page.waitForSelector('body[data-ready]');await page.evaluate(async()=>{const s=document.querySelector('script[type=module][src*="observatory/app.js"]').src;globalThis.sky=await import(s);});}
+ return {page,context,errors,away,look:()=>page.evaluate(()=>({az:sky.scene.look.az,alt:sky.scene.look.alt,fov:sky.scene.look.fov})),d:()=>page.evaluate(()=>sky.S.d),card:()=>page.evaluate(()=>sky.S.card&&sky.S.card.type+':'+sky.S.card.id),
+  // the eye has come to rest: the same view four times in a row, so that a glide which has not begun yet is not taken for rest
+  still:async()=>{await page.evaluate(()=>{globalThis.__was=null;globalThis.__same=0;});await page.waitForFunction(()=>{const k=sky.scene.look,now=[k.az,k.alt,k.fov],was=globalThis.__was;globalThis.__was=now;globalThis.__same=was&&now.every((x,i)=>Math.abs(x-was[i])<.002)?globalThis.__same+1:0;return globalThis.__same>=3;},null,{polling:200});},
+  // words that change with the next picture
+  says:(id,re)=>page.waitForFunction(([id,re])=>new RegExp(re).test(document.getElementById(id).textContent),[id,re.source]).catch(async()=>assert.match(await page.textContent('#'+id),re)),
+  until:(f,a)=>page.waitForFunction(f,a),close:async()=>{if(!fails)assert.deepEqual(errors,[],'no errors on the page');assert.deepEqual(away,[],'nothing is sent or fetched outside this site');await context.close();}};
+}
+const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),turn=(a,b)=>Math.abs((a-b+540)%360-180);
+// How bright the picture is, read from a screenshot, because a WebGL canvas is empty when it is asked later
+const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
+
+const parts={
+ // Mouse: dragging turns the sky under the hand, the wheel zooms on what lies under it, and the page itself never grows or scrolls
+ async move(){
+  const v=await visit(),{page}=v,box=await page.locator('#ob-view').boundingBox(),x=box.x+box.width/2,y=box.y+box.height*.45;
+  const l=await light(page,'#ob-view');assert.ok(l.dots>150&&l.mean<90,'a dark sky with stars in it '+JSON.stringify(l));
+  const a=await v.look();await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+90,y,{steps:4});await page.mouse.move(x+180,y,{steps:4});await page.waitForTimeout(200);await page.mouse.up();await v.still();const b=await v.look();
+  assert.ok(turn(a.az,b.az)>8,'a drag turns the sky');assert.ok(((a.az-b.az)%360+360)%360<180,'and the sky follows the hand');assert.equal(await v.card(),null,'a drag chooses nothing');
+  const at=()=>page.evaluate(([x,y])=>{const r=document.getElementById('ob-view').getBoundingClientRect();return sky.scene.look.unproject(x-r.left,y-r.top);},[x+150,y+40]),before=await at();
+  await page.mouse.move(x+150,y+40);for(let i=0;i<4;i++)await page.mouse.wheel(0,-120);await v.still();const after=await at(),c=await v.look();assert.ok(c.fov<b.fov*.7,'the wheel comes closer');assert.ok(Math.hypot(...before.map((q,i)=>q-after[i]))<.02,'what lies under the pointer stays there');
+  await page.keyboard.down('Control');await page.mouse.wheel(0,-100);await page.keyboard.up('Control');await v.still();assert.ok((await v.look()).fov<c.fov,'and so does a pinch on a trackpad');assert.deepEqual(await page.evaluate(()=>[scrollY,visualViewport.scale]),[0,1],'the page itself stayed as it was');
+  for(let i=0;i<60;i++)await page.mouse.wheel(0,600);await v.still();assert.ok((await v.look()).fov<=200,'it stops when all is in view');
+  await page.evaluate(()=>sky.choose({type:'body',id:'moon'}));await page.click('#ob-closer');await page.waitForFunction(()=>sky.scene.look.fov<3);await v.still();assert.equal(await page.getAttribute('#ob-follow','aria-pressed'),'true');
+  await page.evaluate(()=>sky.scene.look.fov);assert.match(await page.textContent('#ob-facts'),/km/);await page.click('#ob-shut');assert.equal(await v.card(),null);await v.close();
+ },
+ // Everything that a mouse can do, with keys
+ async keys(){
+  const v=await visit(),{page}=v;await page.focus('#ob-view');const a=await v.look();
+  await page.keyboard.press('ArrowRight');await v.still();const b=await v.look();assert.ok(((b.az-a.az)%360+360)%360<90&&b.az!==a.az);await page.keyboard.press('ArrowUp');assert.ok((await v.look()).alt>b.alt);await page.keyboard.press('+');assert.ok((await v.look()).fov<a.fov);
+  await v.until(()=>/^Looking /.test(document.getElementById('ob-tell').textContent));
+  const d=await v.d();await page.keyboard.press('.');near(await v.d()-d,1/24,1e-3,'a step is an hour');await page.keyboard.press(',');near(await v.d(),d,1e-4,'and back');
+  await page.keyboard.press(' ');await v.until(d=>sky.S.d>d+5e-6,d);assert.equal(await page.getAttribute('#ob-play','aria-label'),'Stop time');await page.keyboard.press(' ');const e=await v.d();await page.waitForTimeout(400);assert.equal(await v.d(),e,'space stops time');
+  await page.keyboard.press('/');assert.ok(await page.isVisible('#ob-sheet-find'));await page.keyboard.press('Escape');assert.ok(!await page.isVisible('#ob-sheet-find'));assert.equal(await page.evaluate(()=>document.activeElement.id),'ob-find','Escape goes back to the button');
+  await page.focus('#ob-view');await page.keyboard.press('d');assert.ok(await page.isVisible('#ob-sheet-when'));await page.keyboard.press('Escape');await page.focus('#ob-view');await page.keyboard.press('l');assert.ok(await page.isVisible('#ob-sheet-layers'));await page.keyboard.press('Escape');
+  await page.evaluate(()=>{const w={type:'star',id:0},s=sky.scene.seen(sky.scene.spot(w));sky.scene.look.az=Math.atan2(s[0],s[1])*180/Math.PI;sky.scene.look.alt=Math.asin(s[2])*180/Math.PI;sky.scene.layers.ground=false;sky.scene.look.fov=20;});await page.focus('#ob-view');await page.keyboard.press('c');assert.equal(await v.card(),'star:0','C names what stands in the middle');assert.equal(await page.textContent('#ob-name'),'Sirius');
+  await page.keyboard.press('Escape');assert.equal(await v.card(),null);await page.keyboard.press('n');near(await v.d(),await page.evaluate(()=>Date.now()/864e5-10957.5),1e-3,'N is now');await v.close();
+ },
+ // Fingers on a phone: one turns, two zoom, a tap names. Nothing hangs over the edge, and buttons are large enough
+ async touch(){
+  const v=await visit({size:[390,780],hasTouch:true,isMobile:true,deviceScaleFactor:2}),{page}=v,cdp=await v.context.newCDPSession(page),t=(type,...p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p.map(([x,y],id)=>({x,y,id}))});
+  const a=await v.look();await t('touchStart',[250,300]);for(const x of [220,190,150])await t('touchMove',[x,300]);await page.waitForTimeout(150);await t('touchEnd');await v.still();const b=await v.look();assert.ok(turn(a.az,b.az)>5,'one finger turns');near(b.fov,a.fov,.01,'and does not zoom');
+  await t('touchStart',[170,300],[220,300]);for(const w of [40,70,110])await t('touchMove',[195-w,300],[195+w,300]);await t('touchEnd');await v.still();const c=await v.look();assert.ok(c.fov<b.fov*.5,'two fingers zoom '+c.fov);assert.equal(await page.evaluate(()=>visualViewport.scale),1,'the page does not');
+  const p=await page.evaluate(()=>{const s=sky.scene;sky.choose(null);s.layers.ground=false;const v=s.seen(s.spot({type:'star',id:0}));s.look.az=Math.atan2(v[0],v[1])*180/Math.PI+4;s.look.alt=Math.asin(v[2])*180/Math.PI;s.look.fov=30;s.look.clean();const q=s.look.project(v,s.look.axes()),r=document.getElementById('ob-view').getBoundingClientRect();return [q[0]+r.left,q[1]+r.top];});
+  await t('touchStart',[p[0]+6,p[1]+5]);await t('touchEnd');await v.until(()=>sky.S.card?.id===0);assert.equal(await page.textContent('#ob-name'),'Sirius');
+  for(const w of [320,390]){await page.setViewportSize({width:w,height:700});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' px: nothing hangs over the edge');}
+  const small=await page.evaluate(()=>[...document.querySelectorAll('#ob-stage button')].filter(b=>b.offsetParent&&(b.offsetWidth<40||b.offsetHeight<36)).map(b=>b.id||b.textContent+' '+b.offsetWidth+'x'+b.offsetHeight));assert.deepEqual(small,[],'large enough for a finger');await v.close();
+ },
+ async find(){
+  const v=await visit(),{page}=v;await page.click('#ob-find');await page.fill('#ob-q','jup');assert.equal(await page.textContent('#ob-hits li:first-child b'),'Jupiter');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');assert.equal(await v.card(),'body:jupiter');await v.still();
+  await page.click('#ob-find');await page.fill('#ob-q','betelgeuse');await page.click('#ob-hits li:first-child');await v.still();assert.equal(await page.textContent('#ob-name'),'Betelgeuse');
+  const off=await page.evaluate(()=>{const s=sky.scene,q=s.look.project(s.seen(s.spot(sky.S.card)),s.look.axes());return q&&Math.abs(q[0]/s.w-.5);});assert.ok(off<.2,'what was found stands in the middle '+off);
+  await page.click('#ob-find');await page.fill('#ob-q','xyzzy');assert.ok(await page.isVisible('#ob-nohit'));await page.keyboard.press('Escape');await v.close();
+  const w=await visit({hash:'#see=saturn'});assert.equal(await w.card(),'body:saturn','a link can point at a planet');await w.close();
+ },
+ // A place and a date by hand: old calendars, days that never were, nonsense, a shared place, and a visit that is remembered
+ async when(){
+  const v=await visit(),{page}=v,put=async o=>{for(const [k,x] of Object.entries(o)){const e=page.locator('#ob-f-'+k);if(await e.evaluate(e=>e.tagName)==='SELECT')await e.selectOption(x);else await e.fill(x);}await page.click('#ob-form button:not([type=button])');};
+  await page.click('#ob-when');await put({place:'Athens',day:'15',month:'3',year:'44',era:'bce',time:'06:00'});assert.ok(!await page.isVisible('#ob-sheet-when'));await v.says('ob-date',/44 BCE/);await v.says('ob-at',/Athens/);
+  await page.click('#ob-when');await put({day:'10',month:'10',year:'1582',era:'ce'});assert.match(await page.textContent('#ob-f-say'),/do not exist/);await put({day:'31',month:'2',year:'2000'});assert.match(await page.textContent('#ob-f-say'),/no such day/);await put({day:'1',year:'9999'});assert.match(await page.textContent('#ob-f-say'),/3000/);
+  await put({year:'2700',era:'bce',day:'1'});await page.waitForSelector('#ob-doubt');
+  await page.click('#ob-when');await put({lat:'95'});assert.match(await page.textContent('#ob-f-say'),/Latitude/);await put({lat:'-33.9',lon:'18.4',year:'2030',era:'ce'});await v.says('ob-at',/33.90° S/);
+  await page.reload();await page.waitForSelector('body[data-ready]');await v.says('ob-at',/33.90° S/);assert.deepEqual(await page.evaluate(()=>[Object.keys(localStorage).filter(k=>/observ/.test(k)),document.cookie]),[['oa-observatory'],''],'in this browser alone');await v.close();
+  const g=await visit({geolocation:{latitude:40.7128,longitude:-74.006},permissions:['geolocation']});await g.page.click('#ob-when');await g.page.click('#ob-f-here');await g.until(()=>document.getElementById('ob-f-lat').value==='40.70');await g.page.click('#ob-form button:not([type=button])');assert.deepEqual((await g.page.evaluate(()=>[sky.S.place.lat,sky.S.place.lon])),[40.7,-74],'only as exact as a town');await g.close();
+  const n=await visit();await n.page.click('#ob-when');await n.page.click('#ob-f-here');await n.until(()=>/did not share/.test(document.getElementById('ob-f-say').textContent));await n.close();
+ },
+ async time(){
+  const v=await visit(),{page}=v,d=await v.d();for(const [i,least,most] of [[1,.0002,.2],[3,.99,60],[4,365,9000]]){await page.evaluate(d=>sky.setTime(d),d);await page.selectOption('#ob-speed',String(i));await page.click('#ob-play');await v.until(([d,l])=>sky.S.d>d+l,[d,least]);await page.click('#ob-play');const gone=await v.d()-d;assert.ok(gone<most,`speed ${i}: ${gone} days`);if(i>2)near(gone,Math.round(gone),1e-6,'whole days, so that night stays night');}
+  await page.click('#ob-fwd');await page.click('#ob-back');await page.evaluate(()=>sky.setTime(1e9));await v.says('ob-date',/300[01]/);
+  await page.click('#ob-now');near(await v.d(),await page.evaluate(()=>Date.now()/864e5-10957.5),1e-3,'back to now');await page.waitForSelector('#ob-now',{state:'hidden'});await v.close();
+ },
+ async layers(){
+  const v=await visit({kept:{place:{en:'Rome',lat:41.9,lon:12.5,zone:'Europe/Rome'}}}),{page}=v;await page.click('#ob-layers');for(const k of await page.$$eval('[data-layer]',x=>x.map(e=>e.dataset.layer).filter(k=>k!=='flat'))){const was=await page.isChecked(`[data-layer="${k}"]`);await page.setChecked(`[data-layer="${k}"]`,!was);await page.waitForTimeout(60);await page.setChecked(`[data-layer="${k}"]`,was);}
+  await page.setChecked('[data-layer="flat"]',true);await v.until(()=>sky.scene.flat);await page.keyboard.press('Escape');await page.waitForTimeout(400);const l=await light(page,'#ob-view');assert.ok(l.dots>80,'the sky without 3D has stars too '+JSON.stringify(l));await page.reload();await page.waitForSelector('body[data-ready]');assert.ok((await light(page,'#ob-view')).dots>80,'and is remembered');await v.close();
+ },
+ // Each moment that people wrote down opens from its link with its sources, and shows what it says
+ async moments(){
+  const all=JSON.parse(read('data/observatory/moments.json')),v=await visit({hash:'#moment='+all[0].id}),{page}=v;for(const m of all){await page.evaluate(id=>{location.hash='moment='+id;},m.id);await page.waitForFunction(t=>document.getElementById('ob-cap-title').textContent===t,m.title.en);assert.equal(await page.locator('#ob-cap-src a').count(),m.sources.length);await v.still();
+   if(/^eclipse-/.test(m.id)){const dark=await page.evaluate(()=>{const s=sky.scene;return s.sunAlt>5&&s.all.sun.at.map((x,i)=>x/s.all.sun.dist).reduce((t,x,i)=>t+x*s.all.moon.at[i]/s.all.moon.dist,0);});assert.ok(Math.acos(dark)<.0012,m.id+': the moon covers the sun');}}
+  await page.click('#ob-cap-shut');assert.ok(!await page.isVisible('#ob-caption'));await v.close();
+ },
+ // Said without a picture: a name for everything, the sky in words, no motion for those who asked for none
+ async trust(){
+  const v=await visit({reducedMotion:'reduce'}),{page}=v;assert.ok((await page.textContent('#ob-words')).length>80,'the sky in words');const bare=await page.evaluate(()=>[...document.querySelectorAll('#ob-stage button,#ob-stage input,#ob-stage select,#ob-view')].filter(e=>!e.closest('[hidden]')&&!(e.getAttribute('aria-label')||e.textContent.trim()||e.labels?.length)).map(e=>e.outerHTML.slice(0,80)));assert.deepEqual(bare,[],'everything has a name');
+  await page.click('#ob-find');await page.fill('#ob-q','orion');await page.keyboard.press('Enter');const a=await v.look();await page.waitForTimeout(250);assert.deepEqual(await v.look(),a,'no glide when motion is not wanted');await v.close();
+ },
+ async fail(){
+  const none=await visit({init:()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:g.call(this,k,...a);};}});assert.ok(await none.page.evaluate(()=>sky.scene.flat),'no graphics card: drawn without 3D');assert.ok((await light(none.page,'#ob-view')).dots>80);await none.close();
+  const lost=await visit();await lost.page.evaluate(()=>{const c=[...document.querySelectorAll('#ob-view canvas,canvas#ob-view')].map(c=>c.getContext('webgl2')).find(Boolean);c.getExtension('WEBGL_lose_context').loseContext();});await lost.until(()=>sky.scene.flat);await lost.page.waitForTimeout(400);assert.ok((await light(lost.page,'#ob-view')).dots>80,'the graphics card stopped: the sky goes on');await lost.close();
+  const net=await visit({fails:true,routes:p=>p.route('**/data/observatory/stars-1.bin*',r=>r.abort())});await net.page.waitForSelector('#ob-status:not([hidden])');assert.match(await net.page.textContent('#ob-status'),/could not be fetched/);await net.close();
+  const far=await visit({fails:true,routes:p=>p.route('**/data/observatory/stars-2.bin*',r=>r.abort())});await far.page.waitForSelector('body[data-ready]');assert.ok((await light(far.page,'#ob-view')).dots>80,'without the faint stars the bright ones stay');await far.close();
+  const js=await visit({javaScriptEnabled:false});const text=await js.page.innerText('main');assert.match(text,/Thuban/);assert.match(text,/JavaScript/i);await js.context.close();
+ },
+ async spanish(){
+  const v=await visit({lang:'es',hash:'#moment=galileo-first-night'}),{page}=v;assert.equal(await page.getAttribute('html','lang'),'es');await v.says('ob-date',/enero/);const left=await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length);assert.equal(left,0);await page.click('#ob-find');await page.fill('#ob-q','osa mayor');assert.ok(await page.locator('#ob-hits li').count()>0,'found by its Spanish name');await page.keyboard.press('Escape');await page.selectOption('#ob-lang','en');await page.waitForSelector('html[lang=en] body[data-ready]');await v.close();
+ },
+ // The film on the museum's stage: its skies are drawn, the same moment gives the same sky, and without a graphics card a drawing stands in
+ async film(){
+  const film=JSON.parse(read('data/museum/galileo.json')),skies=film.scenes.flatMap(s=>s.shots.map((x,i)=>[s,x,i]).filter(q=>q[1].type==='sky'));assert.ok(skies.length>=4);
+  const go=async(v,s,at)=>{await v.page.evaluate(([scene,at])=>oaMuseum.go({scene,at},false),[s.id,at]);await v.page.waitForTimeout(900);};
+  const v=await visit({path:'museum/galileo.html',size:[1100,760]});await v.page.waitForSelector('body[data-ready]');
+  for(const [s,x] of skies){await go(v,s,x.at+.3);await v.page.waitForSelector('.mu-sky canvas');const l=await light(v.page,'#mu-stage');assert.ok(l.most>120&&l.dots>25,`${s.id} at ${x.at}: something to see `+JSON.stringify(l));}await v.close();
+  const n=await visit({path:'museum/galileo.html',size:[390,780],init:()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:g.call(this,k,...a);};}});await n.page.waitForSelector('body[data-ready]');for(const [s,x] of skies.slice(0,3)){await go(n,s,x.at+.3);assert.equal(await n.page.locator('.mu-sky canvas').count(),0);const l=await light(n.page,'#mu-stage');assert.ok(l.dots>60,s.id+': a drawing instead '+JSON.stringify(l));}
+  assert.ok(await n.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await n.close();
+ },
+ // The Sanctuary's open sky holds the same stars, and only asks for them when that place is opened
+ async sanctuary(){
+  for(const place of ['sky','chamber']){const seen=[],v=await visit({path:'sanctuary.html',init:`localStorage.getItem('oa-sanctuary')||localStorage.setItem('oa-sanctuary',${JSON.stringify(JSON.stringify({quality:'low',motion:'still',place}))})`});v.page.on('request',r=>/observatory\//.test(r.url())&&seen.push(r.url()));await v.page.click('button:has-text("Enter")');await v.page.waitForSelector('[data-panel=place]');if(place==='sky'){for(let i=0;i<60&&!seen.some(u=>/stars-1/.test(u));i++)await v.page.waitForTimeout(250);assert.ok(seen.some(u=>/stars-1/.test(u)),'the real stars are fetched');}else{await v.page.waitForTimeout(2500);assert.deepEqual(seen,[],'and not for a room with a roof');}await v.close();}
+ },
+};
+let bad=0;for(const [name,run] of Object.entries(parts)){if(want.length&&!want.includes(name))continue;const from=Date.now();try{await run();console.log(`ok   ${name} (${((Date.now()-from)/1000).toFixed(1)} s)`);}catch(e){bad++;console.log(`FAIL ${name}: ${e.stack?.split('\n').slice(0,6).join('\n')}`);}}
+await browser.close();server.close();process.exit(bad?1:0);

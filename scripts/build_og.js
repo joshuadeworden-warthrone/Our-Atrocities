@@ -1,7 +1,7 @@
 // Generate social preview images (assets/og/<id>.jpg, 1200x630) for every event and person,
 // plus assets/og/site.jpg for the home page. Needs Playwright with Chromium.
 // Run from the repository root:  node scripts/build_og.js   (add --cards-only to leave site.jpg alone,
-// --belief for only Belief & Power and its profiles, --killers for only the serial murder cases, --sanctuary for only the Sanctuary, --museum for only the Virtual Museum, or --site for only site.jpg;
+// --belief for only Belief & Power and its profiles, --killers for only the serial murder cases, --sanctuary for only the Sanctuary, --museum for only the Virtual Museum, --observatory for only the Observatory, or --site for only site.jpg;
 // then python3 scripts/build_pages.py)
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -73,19 +73,30 @@ const server = http.createServer((req, res) => {
   }
   // The Virtual Museum: the front page and each exhibition, its title over its opening picture.
   if (process.argv.includes('--museum')) {
-    const page = await openPage(), films = fs.readdirSync(path.join(ROOT, 'data', 'museum')).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'museum', f), 'utf8')));
+    const page = await openPage(), films = fs.readdirSync(path.join(ROOT, 'data', 'museum')).map((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'museum', f), 'utf8'))).sort((a, b) => (a.order || 1) - (b.order || 1));
     for (const [name, f, title, line] of [['museum', films[0], 'The Virtual Museum', 'Documentary exhibitions, with the evidence behind every claim.'], ...films.map((f) => ['museum-' + f.id, f, f.title.en, f.question.en])]) {
       await page.goto(`http://localhost:${port}/museum.html`);
-      await page.evaluate(async ([src, title, line]) => {
+      await page.evaluate(async ([src, title, line, at]) => {
         document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;color:#f3ead9;background:#05070b}.og img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.og::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070bf7 5%,#05070ba6 48%,#05070b1a)}
           .og div{position:absolute;z-index:1;left:64px;right:64px;bottom:54px}.og b{display:block;font:500 88px/1.02 "Source Serif 4",serif;letter-spacing:-.035em;text-wrap:balance}.og span{display:block;margin:20px 0 30px;font:500 32px/1.3 "Source Serif 4",serif}.og i{font:600 21px/1 "OA Wordmark",serif;letter-spacing:.13em;text-transform:uppercase}</style>
           <div class="og"><img alt=""><div><b></b><span></span><i>Our Atrocities</i></div></div>`;
-        document.querySelector('b').textContent = title; document.querySelector('span').textContent = line; const img = document.querySelector('img'); img.src = src;
+        document.querySelector('b').textContent = title; document.querySelector('span').textContent = line; const img = document.querySelector('img'); img.src = src; if (at) img.style.objectPosition = at;
         await Promise.all([document.fonts.load('500 88px "Source Serif 4"'), document.fonts.load('600 21px "OA Wordmark"'), img.decode()]);
-      }, [f.pictures[f.poster].files[0][0], title, line]);
+      }, [f.pictures[f.poster].files[0][0], title, line, f.posterAt]);
       await page.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 86 });
     }
     await b.close(); server.close(); return;
+  }
+  // The Celestial Observatory: its own sky, the winter stars over Giza, drawn by the page itself.
+  if (process.argv.includes('--observatory')) {
+    const page = await openPage(); await page.setViewportSize({ width: 1200, height: 630 }); await page.goto(`http://localhost:${port}/observatory.html#moment=pyramid-star`); await page.waitForSelector('body[data-ready]'); await page.waitForTimeout(6000);
+    await page.addStyleTag({ content: '#ob-view~*,#ob-stage>:not(#ob-view){visibility:hidden!important}' }); const seen = 'data:image/png;base64,' + (await page.locator('#ob-view').screenshot()).toString('base64');
+    await page.evaluate(async (src) => {
+      document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;color:#f3ead9;background:#04060b}.og img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.og::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04060bf2 4%,#04060b99 40%,#04060b00 70%)}.og div{position:absolute;z-index:1;left:64px;right:64px;bottom:54px}.og b{display:block;font:500 88px/1.02 "Source Serif 4",serif;letter-spacing:-.035em}.og span{display:block;margin:20px 0 30px;font:500 32px/1.3 "Source Serif 4",serif}.og i{font:600 21px/1 "OA Wordmark",serif;letter-spacing:.13em;text-transform:uppercase}</style>
+        <div class="og"><img alt=""><div><b>The Celestial Observatory</b><span>The real sky over any place, from 3000 BCE to the year 3000.</span><i>Our Atrocities</i></div></div>`;
+      const img = document.querySelector('.og img'); img.src = src; await Promise.all([document.fonts.load('500 88px "Source Serif 4"'), document.fonts.load('600 21px "OA Wordmark"'), img.decode()]);
+    }, seen);
+    await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, 'observatory.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
   }
   if (process.argv.includes('--belief')) { await drawBelief(); await b.close(); server.close(); return; }
   if (process.argv.includes('--site')) { const page = await openPage(); await drawSite(page, port); await page.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return; }

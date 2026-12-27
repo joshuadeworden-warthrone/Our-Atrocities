@@ -55,7 +55,7 @@ function enter(scene, i) {
   stage.keep(set.audio ? [] : [scene, next]); if (clock.playing) sound(); now.ready.then(() => { stats.enter.push(Math.round(performance.now() - t0)); if (shownScene === scene) redraw(); });
   setTimeout(() => { if (shownScene === scene && began && next) { if (!set.audio) stage.set(next); clock.prepare(next); } }, before ? 1500 : 3000);  // the next scene, once this one is running
   const d = scene.data, l = lang(), ch = film.chapters.find(c => c.id === d.chapter);
-  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>${ruler(d.when, l, film.scenes.filter(s => s.when && s !== d).map(s => s.when))}`; $('mu-dock-name').textContent = d.title[l];
+  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>${ruler(d.when, l, film.scenes.filter(s => s.when && s !== d).map(s => s.when), film.ruler)}`; $('mu-dock-name').textContent = d.title[l];
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: d.title[l], artist: film.title[l], album: tr('The Virtual Museum', 'El Museo Virtual'), artwork: [{ src: base + thumb(d), type: 'image/webp' }] });
   $('mu-care').hidden = !d.care; if (d.care) { $('mu-care').firstElementChild.textContent = d.care[l]; $('mu-hide').hidden = !d.shots.some(s => s.sensitive); }
   $('mu-now').innerHTML = `<div><p class="mu-kind">${esc(ch.title[l])} · ${tr('scene', 'escena')} ${scene.n + 1} ${tr('of', 'de')} ${film.scenes.length}</p><h2>${esc(d.title[l])}</h2><p>${esc(d.purpose[l])}</p>${d.related.length ? `<p class="mu-row">${d.related.map(r => `<a href="${base + esc(r[0])}">${esc(r[l === 'es' ? 2 : 1])}</a>`).join(' ')}</p>` : ''}</div>

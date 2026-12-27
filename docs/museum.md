@@ -38,7 +38,7 @@ The scripts are in `assets/js/museum/`.
 - `diagram`: a drawing in `diagrams.js`, by `name`.
 - `model`: a 3D scene in its own file with a `build()`, and `alt`, the drawing that stands in when 3D is off, missing or lost.
 - `footage`: a moving picture. `clip` names an entry in the film's `clips` (`files`, `still`, `kind`, `alt`, `credit`, `license`, `link`, and `changes` if it was cut), and `in` is the second to begin at. It is always silent and follows the film's clock. The first film has none yet; see "Left for later".
-- `sky`: the Celestial Observatory's sky, from `assets/js/observatory/shot.js`. It works once that file exists.
+- `sky`: the Celestial Observatory's sky, from `assets/js/observatory/shot.js`. How to write one is in [observatory.md](observatory.md).
 
 Any shot may have `turn`, the way it takes over from the last one: `cross` (the usual), `dip` (through black), `light` (through a warm wash) or `push`. A photograph may have `lamp`: a light that moves over it and darkens the rest. A lamp shows only what the photograph holds; it never adds a line or a color.
 
@@ -48,7 +48,7 @@ A film with drawings of its own puts them in `drawings-<name>.js`, says `"drawn"
 
 ## What the data must also say
 
-- **Film:** `regions` and `themes` (names in both languages), `close` (the last card) and `making` (how pictures, sound and reconstructions were made). `checks`, the questions at the end, are optional.
+- **Film:** `regions` and `themes` (names in both languages), `close` (the last card) and `making` (how pictures, sound and reconstructions were made). `checks`, the questions at the end, are optional, and so are `order` (the place on the front page), `ruler` (`{ "from", "to", "now", "marks" }` for an even scale of years instead of the long one) and `posterAt` (which part of a tall poster shows in a wide frame).
 - **Scene:** `theme`, and `when` and `region` if it has a date and a place. `when` is `{ "from", "to", "text" }`, in years, negative before the common era. `thumb` is a picture for the lists when the scene has no photograph.
 - **Chapter:** `tone`, optional, for the sound under it.
 - **Claim:** `strength`, and `sort`, which the lens shows: `fact`, `reading`, `contested` or `unsupported`. The build refuses a sort that its strength does not carry.

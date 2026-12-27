@@ -1,0 +1,48 @@
+// Is the Observatory's sky right? Its positions are held against places that other programs computed (scripts/sky_reference.json), and its events against what
+// observatories publish and what people wrote down. The limits below are what docs/observatory.md promises to visitors. No browser and no network.
+// Run: node scripts/check_sky.mjs
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {load,fromEarth,earth} from '../assets/js/observatory/orbits.js';
+import {moment,calendar,deltaT,unsure} from '../assets/js/observatory/time.js';
+import {sky,standing,mul,apart,rad,horizon,place,ahead} from '../assets/js/observatory/frames.js';
+import {bodies,moonsOfJupiter} from '../assets/js/observatory/bodies.js';
+import {moonEclipse,sunEclipse,phase,passes} from '../assets/js/observatory/events.js';
+import {unpack,star} from '../assets/js/observatory/catalog.js';
+const file=p=>readFileSync(new URL('../'+p,import.meta.url)),json=p=>JSON.parse(file(p)),ref=json('scripts/sky_reference.json');load(json('data/observatory/orbits.json'));
+const minutes=(a,b)=>Math.abs(a-b)*1440,near=(a,b,by,what)=>assert.ok(minutes(a,b)<=by,`${what}: ${minutes(a,b).toFixed(1)} minutes apart`),worst={};
+const note=(when,n,v)=>{const w=worst[when]??={};w[n]=Math.max(w[n]||0,v);};
+
+// 1. Directions of the sun, moon and planets, against JPL DE422
+for(const p of ref.places){const year=2000+p.tt/365.25,when=year<-2000?'before 2000 BCE':year<1500?'2000 BCE to 1500':'1500 to 3000';for(const n of Object.keys(p))if(n!=='tt')note(when,n,apart(fromEarth(n,p.tt),p[n])/rad*3600);}
+for(const [when,most] of [['1500 to 3000',60],['2000 BCE to 1500',110],['before 2000 BCE',360]])for(const [n,v] of Object.entries(worst[when]))assert.ok(v<=most,`${n}, ${when}: ${v.toFixed(0)} arcseconds from JPL's place`);
+
+// 2. Where they stand over a place: sidereal time, the sway of the axis, the nearness of the moon and the speed of the earth all have to be right
+for(const r of ref.standing){const s=sky(r.d,r.lat,r.lon),all=bodies(s.tt,standing(s)),a=earth(s.tt-.5),way=earth(s.tt+.5).map((v,i)=>v-a[i]);for(const n of ['sun','moon','mercury','venus','mars','jupiter','saturn']){const h=horizon(mul(s.turn,ahead(all[n].at,way)));note('over a place',n,apart(place(h.az*rad,h.alt*rad),place(r[n][0]*rad,r[n][1]*rad))/rad*3600);}}
+for(const [n,v] of Object.entries(worst['over a place']))assert.ok(v<=90,`${n} stands ${v.toFixed(0)} arcseconds from where it should`);
+
+// 3. Calendars: Julian until 4 October 1582, Gregorian from 15 October, and there and back again
+assert.equal(moment(2000,1,1,12),0);assert.equal(moment(1582,10,15)-moment(1582,10,4),1);assert.equal(moment(-4712,1,1,12)+2451545,0);
+for(const [y,m,d] of [[-2999,1,1],[-135,4,15],[1,1,1],[1000,2,29],[1582,10,4],[1582,10,15],[1610,1,7],[2000,2,29],[3000,12,31]]){const c=calendar(moment(y,m,d,3,4));assert.deepEqual([c.year,c.month,c.day],[y,m,d]);}
+assert.ok(Math.abs(deltaT(2000)-63.8)<1&&Math.abs(deltaT(1000)-1574)<60&&Math.abs(deltaT(-500)-17190)<400);assert.ok(unsure(-2500)>unsure(1000)&&unsure(1000)>unsure(1900),'the older the date, the less sure the clock');
+
+// 4. Eclipses and phases, against NASA's published times and against those who were there
+const M=(...a)=>moment(...a);
+{const e=moonEclipse(M(2025,3,1));assert.equal(e.kind,'total');near(e.top,M(2025,3,14,6,58,47),1.5,'moon eclipse of March 2025');near(e.full[0],M(2025,3,14,6,26),2,'totality begins');near(e.full[1],M(2025,3,14,7,31),2,'totality ends');}
+{const e=moonEclipse(M(1504,2,20));assert.equal(e.kind,'total','Columbus on Jamaica');near(e.top,M(1504,3,1,0,47),6,'the eclipse that Columbus used');}
+{const e=sunEclipse(M(2024,3,1),32.78,-96.8,1,2);assert.equal(e.kind,'total','Dallas');near(e.top,M(2024,4,8,18,42,30),1.5,'Dallas, 2024');}
+{const e=sunEclipse(M(1919,5,1),1.62,7.4,1,1);assert.equal(e.kind,'total','Príncipe');near(e.top,M(1919,5,29,14,15),3,'Príncipe, 1919');}
+{const e=sunEclipse(M(-135,4,1),32.54,44.42,1,1);assert.equal(e.kind,'total','Babylon wrote down a total eclipse on 15 April 136 BCE');}
+near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');near(phase(M(1969,7,10),0),M(1969,7,14,14,12),3,'new moon before the moon landing');
+{const p=passes('sun',M(2024,6,20,0),51.4779,0);near(p.rise,M(2024,6,20,3,43),2,'sunrise in Greenwich');near(p.set,M(2024,6,20,20,21),2,'sunset in Greenwich');}
+
+// 5. What Galileo drew. 7 January 1610: two moons east of Jupiter, one west. 8 January: all three that he saw to the west. 11 January: two, both east. 13 January: four, one east and three west.
+{const side=(day,h)=>{const s=sky(M(1610,1,day,h),45.41,11.88),j=fromEarth('jupiter',s.tt),r=Math.hypot(...j),east=(([x,y])=>{const n=Math.hypot(x,y);return [-y/n,x/n,0];})(j),R=71492/149597870.7;return moonsOfJupiter(s.tt).map(m=>(m[0]*east[0]+m[1]*east[1])/R).sort((a,b)=>a-b).map(v=>+v.toFixed(1));};
+ const n=side(7,17),e=side(8,17),t=side(13,18);assert.ok(n.filter(v=>v>1).length>=2&&n.filter(v=>v<-1).length===1,'7 January '+n);assert.ok(e.filter(v=>v<-1).length===3,'8 January '+e);assert.ok(t.filter(v=>v>1).length===1&&t.filter(v=>v<-1).length===3,'13 January '+t);}
+
+// 6. The stars: Hipparcos places, and the pole star of each age
+{const buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),data=json('data/observatory/stars.json'),i=n=>data.names.find(s=>s[1]===n)[0];
+ const at=(n,ra,dec,by)=>assert.ok(apart(star(set,i(n),0),place(ra*rad,dec*rad))/rad*3600<by,n+' is not in its place');at('Sirius',101.28716,-16.71612,15);at('Vega',279.23474,38.78369,15);at('Betelgeuse',88.79294,7.40706,15);at('Polaris',37.95456,89.26411,15);
+ const pole=(n,year)=>{const s=sky(M(year,6,1),0,0);return 90-Math.asin(mul(s.date,star(set,i(n),s.tt))[2]/Math.hypot(...star(set,i(n),s.tt)))/rad;};assert.ok(pole('Polaris',2024)<.8,'Polaris now');assert.ok(pole('Polaris',-2599)>20,'Polaris was no pole star then');assert.ok(pole('Thuban',-2599)<2.5,'Thuban was: '+pole('Thuban',-2599));}
+
+console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));

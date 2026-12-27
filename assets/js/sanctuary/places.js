@@ -35,17 +35,21 @@ export const sky = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 4
   vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `varying vec3 d;uniform vec3 a,b,c,m;void main(){vec3 n=normalize(d);float h=smoothstep(-.02,.42,n.y);float k=max(dot(n,m),0.);vec3 o=mix(b,a,h)+c*(pow(k,6.)*.35+pow(k,60.)*.6);gl_FragColor=vec4(o,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` }));
 
-function stars(n) {
-  const p = [], c = [], s = [], band = V(.35, .22, -.9).normalize(), side = V(.9, .75, .5).cross(band).normalize(), rnd = () => Math.random();
-  for (let i = 0; i < n; i++) {
-    let v = V(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize();
-    if (i % 5 < 3) { const a = rnd() * Math.PI * 2, w = (rnd() + rnd() + rnd() - 1.5) * .34; v = band.clone().multiplyScalar(Math.cos(a)).add(V(0, 0, 0).crossVectors(side, band).multiplyScalar(Math.sin(a))).add(side.clone().multiplyScalar(w)).normalize(); }
-    if (v.y < -.05) v.y *= -1;
-    p.push(...v.multiplyScalar(55)); const t = rnd(), b = i % 5 < 3 ? .16 + rnd() ** 6 * .6 : .24 + rnd() ** 9 * 1.6; c.push(b * (t < .2 ? .75 : 1), b * .92, b * (t > .75 ? .72 : 1)); s.push(1.1 + rnd() ** 14 * 2.6);
-  }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setAttribute('size', new T.Float32BufferAttribute(s, 1));
-  return new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uPx: { value: 1 } }, vertexShader: 'attribute float size;attribute vec3 color;uniform float uPx;varying vec3 k;void main(){k=color*smoothstep(-.02,.16,normalize(position).y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=size*uPx*1.5;}',
-    fragmentShader: 'varying vec3 k;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(k*pow(max(1.-d,0.),1.2)*3.4,1.);\n#include <colorspace_fragment>\n}' }));
+// The stars themselves: the catalogue of the Observatory, as they stand at this hour over the place whose clocks run like the visitor's own. Brightness, color and place are real; by day they are there too, hidden by the light.
+// The view is to the south, or to the north below the equator, where the stars pass highest. Without a network the place opens without them.
+async function stars(most) {
+  try {
+    const [{ unpack, tint }, { sky: turned, mul }, { now }, { guess }] = await Promise.all(['catalog', 'frames', 'time', 'places'].map(f => import(`../observatory/${f}.js`))), here = guess(), up = turned(now(), here.lat, here.lon), way = here.lat < 0 ? 1 : -1;
+    const r = await fetch(new URL('../../../data/observatory/stars-1.bin', import.meta.url)); if (!r.ok) throw new Error(r.status);
+    const set = unpack(await r.arrayBuffer()), n = Math.min(most, set.n), p = new Float32Array(n * 3), c = new Float32Array(n * 3), s = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const v = mul(up.turn, set.at.subarray(i * 3, i * 3 + 3)), m = set.mag[i], b = Math.min(1.5, .1 + .8 * 10 ** (-.17 * m)); p.set([v[0] * way * 55, v[2] * 55, -v[1] * way * 55], i * 3);
+      c.set(tint(set.color[i]).map(k => k * b), i * 3); s[i] = Math.max(1.15, 3.9 - .5 * m);
+    }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('size', new T.BufferAttribute(s, 1));
+    return new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { uPx: { value: 1 } }, vertexShader: 'attribute float size;attribute vec3 color;uniform float uPx;varying vec3 k;void main(){k=color*smoothstep(-.02,.16,normalize(position).y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=size*uPx*1.5;}',
+      fragmentShader: 'varying vec3 k;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(k*pow(max(1.-d,0.),1.2)*3.4,1.);\n#include <colorspace_fragment>\n}' }));
+  } catch (e) { console.info('Sanctuary: the stars could not be fetched.', e.message); return null; }
 }
 
 // Four lines of hills, one behind another, each closer to the color of the air
@@ -130,8 +134,8 @@ export const PLACE = {
   },
 
   async sky(g, tex, q) {
-    const [rock] = await Promise.all([tex('rock', { roughness: .95 })]), dark = rock.clone(); dark.color.set(0xa4a8b4);
-    g.add(sky(0x03050c, 0x1b2740, 0x101a2e, V(0, -.1, -1))); const st = stars(q ? 9000 : 4000); g.add(st);
+    const [rock, st] = await Promise.all([tex('rock', { roughness: .95 }), stars(q ? 9000 : 5000)]), dark = rock.clone(); dark.color.set(0xa4a8b4); if (st) g.add(st);
+    g.add(sky(0x03050c, 0x1b2740, 0x101a2e, V(0, -.1, -1))); 
     add(g, chip(map(new T.CylinderGeometry(3.6, 3.9, .5, 72, 4), 2.2), .01, 4), dark, 0, -.25, 0);
     for (let i = 0; i < 11; i++) { const a = Math.PI * (i / 10) + Math.PI, h = .34 + (i * 7 % 5) * .07; const s = add(g, chip(block(.5, h, .34, 1.2, .05), .02, 7), dark, Math.cos(a) * 3.2, h / 2 - .02, Math.sin(a) * 3.2); s.rotation.y = -a + Math.PI / 2; }
     // Hills below, one behind another

@@ -13,11 +13,12 @@ from pathlib import Path
 from build_museum_audio import fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
-KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university or heritage body": "Museo, universidad u organismo de patrimonio", "Press report": "Noticia de prensa"}
+KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university or heritage body": "Museo, universidad u organismo de patrimonio", "Press report": "Noticia de prensa", "Primary source": "Fuente primaria", "Preprint": "Estudio aún sin revisión por pares"}
 STRENGTH = {"strong": ("Strong evidence", "Pruebas sólidas"), "moderate": ("Good evidence, some doubt", "Buenas pruebas, alguna duda"), "contested": ("Contested", "En disputa"), "weak": ("Weak evidence", "Pruebas débiles"), "unknown": ("Unknown", "Se desconoce")}
 SORTS = {"fact": ("Established", "Establecido"), "reading": ("Interpretation", "Interpretación"), "contested": ("Contested", "En disputa"), "unsupported": ("Not supported", "Sin respaldo")}  # the same four are explained in assets/js/museum/lens.js
 TURNS = {"cross", "dip", "light", "push"}  # assets/js/museum/stage.js
 PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Our reconstruction", "Nuestra reconstrucción"), "footage": ("Film footage", "Imágenes filmadas")}
+SKY = sorted((ROOT / "assets/js/observatory").glob("*.js"))  # the Observatory, for films with a sky
 SCRIPTS = ["timeline", "clock", "stage", "photo", "footage", "map", "diagrams", "solid", "newgrange", "gobekli", "ambience", "lens", "ruler", "takehome", "store", "viewer", "player"]
 PERIODS = [("deep", 50000, 1e9, ("Before 50,000 years ago", "Hace más de 50.000 años")), ("ice", 12000, 50000, ("The Ice Age, 50,000 to 12,000 years ago", "La Edad de Hielo, hace 50.000 a 12.000 años")), ("stone", 5300, 12000, ("The first builders and farmers", "Los primeros constructores y agricultores")), ("written", 0, 5300, ("Since writing began", "Desde que existe la escritura"))]
 e_ = lambda s: escape(str(s), quote=True)
@@ -25,6 +26,12 @@ es = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
 two = lambda t: es(t["en"], t["es"])
 minutes = lambda s: max(1, round(s / 60))
 stamp = lambda *paths: hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
+
+def at_(f): return f' style="object-position:{f["posterAt"]}"' if f.get("posterAt") else ""  # which part of a tall poster shows in a wide frame
+
+def sky_version():
+    """The one version of the Observatory's scripts and star data, the same on its own page (build_observatory.py) and in the films."""
+    from build_observatory import VERSION_OF; return stamp(*VERSION_OF())
 
 def state(f):
     """Whether the exhibition has been checked by someone besides us, in the words the Belief & Power pages use."""
@@ -34,6 +41,7 @@ def state(f):
 
 def films():
     found = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/museum").glob("*.json"))]
+    found.sort(key=lambda f: (f.get("order", 1), f["id"]))  # the flagship first
     return [f | {"timing": json.loads((ROOT / "assets/museum" / f["id"] / "timing.json").read_text(encoding="utf-8"))} for f in found]
 
 def check(f):
@@ -155,8 +163,10 @@ def exhibition(f, header, seo, version, footer, standards):
     poster, longest, best = f["pictures"][f["poster"]], minutes(seconds(f, f["journeys"][0])), minutes(seconds(f, f["journeys"][1]))
     icon = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{d}</svg>'
     button = lambda id_, en, sp, inner, more="": f'<button type="button" id="mu-{id_}" aria-label="{en}" data-es-label="{sp}" title="{en}"{more}>{inner}</button>'
-    v = "?v=" + stamp(*(ROOT / f"assets/js/museum/{s}.js" for s in SCRIPTS)); base = "./../assets/js/museum/"
-    maps = json.dumps({"imports": {f"{base}{s}.js": f"{base}{s}.js{v}" for s in SCRIPTS}})
+    drawn = [f"drawings-{f['drawn']}"] if f.get("drawn") else []; names = SCRIPTS + drawn; v = "?v=" + stamp(*(ROOT / f"assets/js/museum/{s}.js" for s in names)); base = "./../assets/js/museum/"
+    maps = {f"{base}{s}.js": f"{base}{s}.js{v}" for s in names}
+    if any(x["type"] == "sky" for s in f["scenes"] for x in s["shots"]): o = sky_version(); maps |= {f"./../assets/js/observatory/{p.name}": f"./../assets/js/observatory/{p.name}?v={o}" for p in SKY}
+    maps = json.dumps({"imports": maps})
     option = lambda o: "".join(f'<option value="{k}">{t}</option>' for k, t in o)
     tick = lambda id_, en, sp: f'<label class="mu-check"><input type="checkbox" id="set-{id_}"> {es(en, sp)}</label>'
     data = [ROOT / "data/museum" / f"{f['id']}.json"]; t_ = ROOT / "assets/museum" / f["id"] / "timing.json"
@@ -168,7 +178,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
 <p class="mu-hidden" id="mu-hidden" hidden></p>
 <p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button>
-<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}" fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
+<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
 <p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button></p></div></div>
 <div class="mu-ask" id="mu-ask" hidden></div>
 <div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p></div></div>
@@ -218,7 +228,7 @@ def lobby(all_films, header, seo, version, footer):
     status = lambda f: es("Open", "Abierta") + (" · " + es("under review", "en revisión") if f["status"] != "published" else "")
     for f in all_films:
         p, j = f["pictures"][f["poster"]], f["journeys"]; page = f"museum/{f['id']}.html"
-        hall.append(f'<article class="mu-hall" data-film="{f["id"]}"><a class="mu-hall-pic" href="{page}" tabindex="-1" aria-hidden="true"><img src="{small(p)[0]}" srcset="{", ".join(f"{x[0]} {x[1]}w" for x in p["files"])}" sizes="100vw" alt="" {"fetchpriority=high" if f is all_films[0] else "loading=lazy"}></a><div><p class="mu-state">{status(f)}</p><h2><a href="{page}">{two(f["title"])}</a></h2><p class="mu-big">{two(f["question"])}</p><p>{two(f["summary"])}</p><p class="mu-start"><a class="btn primary" data-enter href="{page}">{es("Enter the exhibition", "Entrar en la exposición")}</a><a class="btn" data-continue href="{page}" hidden></a></p><p class="mu-small">{minutes(seconds(f, j[0]))} {es("minutes, or", "minutos, o")} {minutes(seconds(f, j[1]))} {es("for the highlights", "para lo esencial")} · {two(f["period"])} · {len(f["objects"])} {es("objects and places", "objetos y lugares")} · {len(f["sources"])} {es("sources", "fuentes")} · English, español</p></div></article>')
+        hall.append(f'<article class="mu-hall" data-film="{f["id"]}"><a class="mu-hall-pic" href="{page}" tabindex="-1" aria-hidden="true"><img src="{small(p)[0]}" srcset="{", ".join(f"{x[0]} {x[1]}w" for x in p["files"])}" sizes="100vw" alt=""{at_(f)} {"fetchpriority=high" if f is all_films[0] else "loading=lazy"}></a><div><p class="mu-state">{status(f)}</p><h2><a href="{page}">{two(f["title"])}</a></h2><p class="mu-big">{two(f["question"])}</p><p>{two(f["summary"])}</p><p class="mu-start"><a class="btn primary" data-enter href="{page}">{es("Enter the exhibition", "Entrar en la exposición")}</a><a class="btn" data-continue href="{page}" hidden></a></p><p class="mu-small">{minutes(seconds(f, j[0]))} {es("minutes, or", "minutos, o")} {minutes(seconds(f, j[1]))} {es("for the highlights", "para lo esencial")} · {two(f["period"])} · {len(f["objects"])} {es("objects and places", "objetos y lugares")} · {len(f["sources"])} {es("sources", "fuentes")} · English, español</p></div></article>')
         for s in f["scenes"]:
             when = s.get("when"); era = next((k for k, lo, hi, _ in PERIODS if when and lo <= when["from"] < hi), ""); region = s.get("region", ""); theme = s["theme"]
             if era and era not in eras: eras.append(era)
@@ -257,6 +267,10 @@ def door(home, scene=""):
     """The way in from another page, for scripts/build_belief.py. home is the path back to the front of the site."""
     done = films(); f = next((x for x in done if scene and any(s["id"] == scene for s in x["scenes"])), done[0]); at = f"#scene={scene}" if scene else ""
     return f'<a href="{home}museum/{f["id"]}.html{at}">{es("Watch the film in the Virtual Museum: " + f["title"]["en"], "Ver la película en el Museo Virtual: " + f["title"]["es"])}</a>'
+
+def poster(id_):
+    """What another page needs to invite a visitor to one film: its data, its length in minutes and its poster. For scripts/build_observatory.py."""
+    f = next(x for x in films() if x["id"] == id_); return f, minutes(seconds(f, f["journeys"][0])), f["pictures"][f["poster"]]
 
 def write(ctx):
     """ctx: header(root), seo(title, description, path), version, footer. Returns the exhibitions written."""
