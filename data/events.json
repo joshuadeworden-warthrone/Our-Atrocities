@@ -6924,6 +6924,10 @@
       {
         "date": "2026-12-27",
         "change": "Read the 1988 report of the US Commission on the Ukraine Famine in a scanned copy, and a Law Library of Congress report on the Soviet directives, among them the directive of January 22, 1933 that stopped farmers from leaving. The death toll is now a range of 3.5 to 7 million, with 3.9 million as the most detailed study; it was shown as 3.9 million only. Added the Commission’s finding that the American government knew and did nothing. Cited each sentence. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Narrowed the death toll to 2.6 to 5 million, the range demographers give, in place of 3.5 to 7 million. The figure of 7 million stays in the text as one that demographers do not support."
       }
     ],
     "id": "holodomor",
@@ -6982,9 +6986,9 @@
     },
     "scale": {
       "killed": {
-        "low": 3500000,
-        "high": 7000000,
-        "note": "Most scholarly estimates range from about 3.5 to 7 million (University of Minnesota). The most detailed demographic study gives 3.9 million excess deaths in Ukraine (Rudnytskyi and others, 2015). The Law Library of Congress wrote of approximately five million."
+        "low": 2600000,
+        "high": 5000000,
+        "note": "Estimates drawn from demographic data vary between 2.6 and 5 million; the most detailed study gives 3.9 million excess deaths in Ukraine (Rudnytskyi and others, 2015). The Law Library of Congress wrote of approximately five million. Figures of 7 million or more are not supported by demographers (Wolowyna)."
       },
       "affected": null,
       "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
@@ -6993,7 +6997,7 @@
     "content_warning": true,
     "sections": {
       "what_happened": "During the forced collectivization of agriculture, Stalin set unrealistically high grain procurement quotas for Ukraine [s4]. The Soviet state took 4.27 million tons of grain from Ukraine in 1932, and brigades searched homes for hidden food [s4]. More than a third of Ukraine’s villages were put on “blacklists” for missing their quotas and cut off from supplies [s4]. A directive of January 22, 1933 stopped farmers from leaving Ukraine and the North Caucasus: it banned the sale of train tickets to them and set up police and military units to catch those who tried to leave [s6]. Millions starved [s2] [s4].",
-      "who_was_affected": "Ukrainian farmers and villagers above all, who made up roughly 80 percent of Ukraine’s population [s4]. A 2015 demographic study estimates 3.9 million excess deaths in Ukraine from 1932 to 1934, and 0.6 million lost births [s1]. Most scholarly estimates range from about 3.5 million to 7 million deaths [s4]. Mass starvation also struck Kazakhstan and the North Caucasus in the same years [s6].",
+      "who_was_affected": "Ukrainian farmers and villagers above all, who made up roughly 80 percent of Ukraine’s population [s4]. A 2015 demographic study estimates 3.9 million excess deaths in Ukraine from 1932 to 1934, and 0.6 million lost births [s1]. The same study says that estimates drawn from demographic data vary between 2.6 and 5 million, and that estimates as high as 10 million rest on anecdotal evidence and are questionable [s1]. A University of Minnesota overview gives a wider range of about 3.5 million to 7 million deaths [s4]. One of the study’s authors, Oleh Wolowyna, traced the figure of 7 million to a 1942 article that put direct famine deaths at 4.8 million and counted other population losses on top [s7]. Mass starvation also struck Kazakhstan and the North Caucasus in the same years [s6].",
       "what_the_records_show": "The US Commission on the Ukraine Famine reported to Congress in 1988 that the famine was man-made and caused by the seizure of the 1932 crop, and that its victims numbered in the millions [s2]. The Law Library of Congress wrote in 2008 that no formal act of the Soviet authorities proves an organized campaign to destroy the Ukrainian people, but that directives of 1932 and 1933 are generally recognized as the legal background for the actions that led to mass death [s6]. On November 28, 2006, Ukraine's parliament defined the Holodomor as a deliberate act of genocide [s4].",
       "what_those_responsible_said": [
         {
@@ -7023,6 +7027,23 @@
             {
               "view": "Former Soviet and most Russian historians hold that the deaths were unintended consequences of radical economic reforms.",
               "source_id": "s6"
+            }
+          ]
+        },
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "Demographers put excess deaths in Ukraine between 2.6 and 5 million, and the most detailed study gives 3.9 million.",
+              "source_id": "s1"
+            },
+            {
+              "view": "A University of Minnesota overview says most scholarly estimates range from about 3.5 to 7 million.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Wolowyna says virtually all scholarly estimates fall between 2.6 and 5.0 million, and that 7 million or more comes from adding other population losses to the deaths.",
+              "source_id": "s7"
             }
           ]
         }
@@ -7089,6 +7110,17 @@
         "checked": "2026-12-27",
         "link_status": "opened and read; claims checked 2026-12-27",
         "reliability": "A research report. It says that it is not the official opinion of the United States government."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Oleh Wolowyna: Measuring Mortality in the Holodomor (March 16, 2018)",
+        "publisher": "Canadian Institute of Ukrainian Studies, University of Alberta",
+        "url": "https://www.ualberta.ca/en/canadian-institute-of-ukrainian-studies/news-and-events/news-at-the-cius/2018/march/oleh-wolowyna-measuring-mortality-in-the-holodomor.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the estimates read 2026-12-27",
+        "reliability": "A report of a lecture by one of the authors of the 2015 study."
       }
     ],
     "review_notes": [],

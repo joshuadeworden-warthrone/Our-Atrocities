@@ -21,11 +21,11 @@
       "record": "holodomor",
       "kind": "number",
       "before": "The record gave 3.9 million dead as a single number.",
-      "after": "It gives a range of 3.5 to 7 million, and names 3.9 million as the most detailed study.",
-      "why": "The standard asks for a range with the source of each end. The University of Minnesota’s center gives the range of scholarly estimates; the Law Library of Congress wrote of approximately five million.",
+      "after": "It gives a range of 2.6 to 5 million, and names 3.9 million as the most detailed study.",
+      "why": "The standard asks for a range with the source of each end. The 2015 demographic study says estimates drawn from demographic data vary between 2.6 and 5 million; one of its authors traced the figure of 7 million to a misread 1942 article.",
       "sources": [
-        "s4",
         "s1",
+        "s7",
         "s6"
       ],
       "found_by": "editors"
