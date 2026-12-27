@@ -595,7 +595,7 @@
         "title": "Struggle over Slavery: The “Gag” Rule (Treasures of Congress)",
         "publisher": "National Archives",
         "url": "https://www.archives.gov/exhibits/treasures_of_congress/text/page10_text.html",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260906004915/https://www.archives.gov/exhibits/treasures_of_congress/text/page10_text.html",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -1150,7 +1150,7 @@
         "title": "Army press release on the My Lai operation, 11th Brigade Public Information Office, 1968",
         "publisher": "HERB, American Social History Project (CUNY)",
         "url": "https://herb.ashp.cuny.edu/items/show/805",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20200928194546/https://herb.ashp.cuny.edu/items/show/805",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -2730,9 +2730,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -2745,6 +2745,10 @@
       {
         "date": "2026-12-24",
         "change": "Added the Holocaust Memorial Museum's own words calling these crimes genocide (s2, read again)."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Auschwitz-Birkenau State Museum, the German Federal Archives’ dates for Himmler’s order and a 2022 speech in the Bundesrat on West Germany’s recognition of the genocide in 1982. Numbers for Auschwitz are now given. The paragraph on a US role had no source and is replaced by the plain statement that the sources record none. The overall death toll is unchanged. Published."
       }
     ],
     "id": "roma-sinti-genocide",
@@ -2779,14 +2783,22 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "thousands were murdered at Auschwitz-Birkenau"
+          "quote": "died or were murdered in the gas chambers"
         },
         {
           "kind": "persecution",
           "quote": "classified Roma and Sinti as racially inferior"
+        },
+        {
+          "kind": "removal",
+          "quote": "deported to a concentration camp"
         }
       ],
       "interpretation": [
+        {
+          "by": "Government of West Germany, 1982",
+          "quote": "recognised the crimes against the Sinti and Roma as genocide"
+        },
         {
           "by": "United States Holocaust Memorial Museum",
           "quote": "documenting the persecution and genocide of Roma"
@@ -2797,7 +2809,7 @@
       "killed": {
         "low": 250000,
         "high": 500000,
-        "note": "USHMM: at least 250,000 and possibly as many as 500,000"
+        "note": "United States Holocaust Memorial Museum: at least 250,000, but possibly as high as 500,000"
       },
       "affected": null,
       "notes": ""
@@ -2805,17 +2817,38 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Nazi Germany classified Roma and Sinti as racially inferior. Roma from the Greater German Reich died in ghettos and killing centers in occupied Poland, Roma were hunted down and massacred in occupied Soviet territory, and thousands were murdered at Auschwitz-Birkenau, where the 'Gypsy family camp' was liquidated in a single night in August 1944.",
-      "who_was_affected": "Roma and Sinti across German-occupied and allied Europe. Estimates of the dead run from at least 250,000 to as many as 500,000.",
-      "what_the_records_show": "Nazi race-registration files, deportation orders and camp records document the persecution. The USHMM bases its range on surviving German records and postwar studies. The museum says it hopes its archives will support efforts at \"documenting the persecution and genocide of Roma.\" [s2]",
+      "what_happened": "Nazi Germany classified Roma and Sinti as racially inferior [s2] [s3]. Thousands of Roma from the Greater German Reich died in the ghettos and killing centers of occupied Poland, and after the invasion of the Soviet Union in June 1941 Roma were hunted down and massacred across occupied Soviet territory [s2]. On December 16, 1942, Heinrich Himmler ordered the Sinti and Roma who remained deported to a concentration camp, and an order of January 29, 1943 named Auschwitz [s3] [s5]. About 23,000 men, women and children were sent to the “Gypsy family camp” at Auschwitz-Birkenau, and some 21,000 of them died or were murdered in the gas chambers [s3]. In a single night, on August 2, 1944, the people still in the camp were gassed [s2] [s3]. Romanian authorities deported some 25,000 Roma to occupied Ukraine, where over half of them died [s2].",
+      "who_was_affected": "Roma and Sinti across German-occupied and allied Europe [s2]. Those sent to Auschwitz came mainly from Germany, Austria and Poland [s3]. The United States Holocaust Memorial Museum estimates that at least 250,000 were murdered, and possibly as many as 500,000 [s1].",
+      "what_the_records_show": "The camp’s register of Roma and Sinti prisoners, saved by Polish prisoners, holds the names of about 21,000 people [s3]. The German Federal Archives date Himmler’s order to December 16, 1942, the order that carried it out to January 29, 1943, and the end of the camp to August 2 and 3, 1944 [s5]. West Germany’s compensation law of 1956 at first largely shut out Sinti and Roma [s4]. In March 1982 Chancellor Helmut Schmidt declared that his government recognised the crimes against the Sinti and Roma as genocide [s4]. The Holocaust Memorial Museum says it hopes its archives will support efforts at “documenting the persecution and genocide of Roma” [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "USHMM's victim-numbers page gives at least 250,000 and possibly as many as 500,000; its 2019 press release says 'up to a quarter million'.",
+              "view": "The US Holocaust Memorial Museum’s table of victims gives at least 250,000, but possibly as high as 500,000.",
               "source_id": "s1"
+            },
+            {
+              "view": "The same museum’s press release of 2019 says that historians estimate up to a quarter million.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The president of Germany’s Bundesrat said in 2022 that half a million Sinti and Roma in Europe fell victim to the crimes.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many died at Auschwitz-Birkenau?",
+          "positions": [
+            {
+              "view": "The Auschwitz-Birkenau State Museum writes that some 21,000 of about 23,000 died or were murdered.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The US Holocaust Memorial Museum writes that at least 19,000 perished there.",
+              "source_id": "s2"
             }
           ]
         }
@@ -2829,8 +2862,8 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
         "archived_url": "https://web.archive.org/web/20261218013713/https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -2839,20 +2872,52 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://www.ushmm.org/information/press/press-releases/museum-marks-75th-anniversary-of-liquidation-of-roma-camp-at-auschwitz",
         "archived_url": "https://web.archive.org/web/20260406030742/https://www.ushmm.org/information/press/press-releases/museum-marks-75th-anniversary-of-liquidation-of-roma-camp-at-auschwitz",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Sinti and Roma in Auschwitz",
+        "publisher": "Auschwitz-Birkenau State Museum",
+        "url": "https://www.auschwitz.org/en/history/categories-of-prisoners/sinti-and-roma-in-auschwitz/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the history of the camp up to the account of the medical experiments, and the account of August 2, 1944, read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Rede von Bundesratspräsident Peter Tschentscher zum Gedenken an die Opfer von Sinti, Roma und der Gruppe der Jenischen (December 16, 2022)",
+        "publisher": "Bundesrat, Federal Republic of Germany",
+        "url": "https://www.bundesrat.de/SharedDocs/reden/DE/tschentscher-2022-23/20221216-gedenkrede-sinti-roma-tschentscher.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A speech by the president of Germany’s upper house of parliament. In German."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Verfolgung von Roma, Sinti, Jenischen und anderen als „Zigeuner“ definierten Menschen durch das nationalsozialistische Regime: Wichtige Daten",
+        "publisher": "Bundesarchiv (German Federal Archives)",
+        "url": "https://www.bundesarchiv.de/assets/bundesarchiv/de/Downloads/Recherche-Hilfe_Bestandslisten/Bundesarchiv_Verfolgung-Sinti-Roma-Jenische_Wichtige_Daten.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the entries for 1942 to 1944 read 2026-12-27",
+        "reliability": "A list of dates drawn up by the archive that keeps the orders. In German."
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source (e.g. Himmler's December 16, 1942 Auschwitz order).",
-      "Cut until sourced: sterilization, Einsatzgruppen shootings in Serbia, why records are thinner, and West Germany's 1982 recognition (with the postwar non-recognition dispute).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
-      "bucket": "response",
-      "text": "The United States fought Nazi Germany and took part in the postwar Nuremberg trials. Roma and Sinti victims received little recognition for decades after the war."
+      "bucket": "none",
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the text of Himmler’s order of December 16, 1942 itself.",
+      "Add the forced sterilisations and the shootings in Serbia, with sources."
+    ]
   },
   {
     "status": "published",
@@ -6442,7 +6507,7 @@
         "title": "Report of the UN High Commissioner for Human Rights on the Occupied Palestinian Territory (A/HRC/61/26, 16 February 2026), paragraph 46",
         "publisher": "UN Human Rights Office (via UNISPAL)",
         "url": "https://www.un.org/unispal/wp-content/uploads/2026/02/a-hrc-61-26-auv-en.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260802112843/https://www.un.org/unispal/wp-content/uploads/2026/02/a-hrc-61-26-auv-en.pdf",
         "checked": "2026-12-23",
         "link_status": "opened and read; journalist figures and wording checked 2026-12-23"
       },
@@ -6692,7 +6757,7 @@
         "title": "Western allies condemn Israeli finance minister's suggestion that starving Gaza might be justified (8 August 2024)",
         "publisher": "ABC News (AP)",
         "url": "https://abcnews.go.com/International/wireStory/western-allies-condemn-israeli-finance-ministers-suggestion-starving-112671391",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240812035412/https://abcnews.go.com/International/wireStory/western-allies-condemn-israeli-finance-ministers-suggestion-starving-112671391",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
       },
@@ -8167,7 +8232,7 @@
         "title": "Korean War (Mass Atrocity Endings)",
         "publisher": "World Peace Foundation, Tufts University",
         "url": "https://sites.tufts.edu/atrocityendings/?p=79",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240725093340/https://sites.tufts.edu/atrocityendings/2015/08/07/korea-the-korean-war/",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -8587,7 +8652,7 @@
         "title": "Vietnam: 1965–1975 (Mass Atrocity Endings)",
         "publisher": "World Peace Foundation, Tufts University",
         "url": "https://sites.tufts.edu/atrocityendings/page/14",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20181206085833/http://sites.tufts.edu:80/atrocityendings/2015/08/07/vietnam-vietnam-war/",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -9814,10 +9879,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "related": [],
     "changelog": [
       {
@@ -9831,6 +9896,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the UN Mapping Report itself and Rwanda’s reply to it. The course of the war is now taken from the report, and Rwanda’s rejection is restored with its source. The wording on genocide now follows the report: it concerns the attacks of 1996 and 1997, and the report also gives reasons a court might not find genocide. The death toll is unchanged. Published."
       }
     ],
     "id": "second-congo-war",
@@ -9844,8 +9913,8 @@
     },
     "date": {
       "start": "1998-08-02",
-      "end": "2003-07-18",
-      "display": "1998 to 2003 (UN mapping covers 1993 to 2003; fighting in the east continues)"
+      "end": "2003-06-30",
+      "display": "1998 to 2003 (the UN report covers 1993 to 2003)"
     },
     "responsible": [
       {
@@ -9872,22 +9941,22 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "massacres of civilians"
+          "quote": "massive violence against civilians who took no part in the fighting"
         },
         {
           "kind": "sexual",
-          "quote": "apparently systematic rape by all combatant forces"
+          "quote": "systematic use of rape and sexual assault"
         },
         {
           "kind": "slavery",
-          "quote": "recruitment of at least 30,000 children"
+          "quote": "at least 30,000 children recruited or used by armed forces and groups"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
           "by": "UN Mapping Report",
-          "quote": "may have committed acts which could constitute crimes of genocide"
+          "quote": "if proven before a competent court, could be characterized as crimes of genocide"
         }
       ]
     },
@@ -9895,36 +9964,55 @@
       "killed": {
         "low": 2700000,
         "high": 5400000,
-        "note": "Excess deaths, mostly from disease and hunger. The International Rescue Committee estimated 5.4 million since 1998 (range 3 to 7.6 million); the Human Security Report argued proper methods would cut that roughly in half."
+        "note": "Deaths above the normal rate, mostly from disease and hunger. The International Rescue Committee estimated 5.4 million since 1998 (it gave a range of 3 to 7.6 million); the Human Security Report Project argued that proper methods would cut that in half. One scholar estimated 1 to 2 million."
       },
       "affected": null,
       "notes": "At least 30,000 children were recruited or used by armed forces and groups (UN Mapping Report)."
     },
     "sections": {
-      "what_happened": "In 1998, Rwanda and Uganda backed a rebellion against Congo's president Laurent-Désiré Kabila, and Angola, Zimbabwe and Namibia sent troops to defend him. Armies of several states and dozens of Congolese armed groups fought over territory and mineral wealth, mostly in eastern Congo. The UN found massacres of civilians, apparently systematic rape by all combatant forces, and the recruitment of at least 30,000 children. A transitional government formed in 2003, but fighting in the east has continued.",
-      "who_was_affected": "Congolese civilians, especially in the eastern provinces; Rwandan Hutu refugees who fled to Congo after 1994; children recruited as fighters; women and girls subjected to sexual violence.",
-      "what_the_records_show": "The UN's 2010 Mapping Report documented 617 of the most serious violations of human rights and humanitarian law between 1993 and 2003, by at least 21 Congolese armed groups and the forces of eight other states. It said some attacks by Rwanda's army and allies on Hutu refugees 'may have committed acts which could constitute crimes of genocide', a question it said only a competent court could decide.",
-      "what_those_responsible_said": [],
+      "what_happened": "On August 2, 1998, Tutsi soldiers of the Congolese army mutinied and, with the help of the armies of Rwanda, Uganda and Burundi, began a rebellion to overthrow President Laurent-Désiré Kabila [s3]. Angola and Zimbabwe sent troops that stopped the rebels’ advance on Kinshasa, and Namibia, Chad and Sudan also backed Kabila [s3]. At least eight national armies and 21 irregular armed groups took part in the fighting [s3]. Many of the attacks involved massive violence against civilians who took no part in the fighting, mostly women and children [s1]. During this war the exploitation of natural resources became a driving force of the fighting [s3]. In June 2000 the Rwandan and Ugandan armies fought each other in the city of Kisangani and killed between 244 and 760 civilians, according to some sources [s3]. Foreign troops began to withdraw in September 2002, and the institutions of a transition were put in place on June 30, 2003 [s3].",
+      "who_was_affected": "Civilians throughout the country, particularly in Orientale Province, North Kivu, South Kivu, Maniema and Kasai Oriental [s3]. The UN report found an apparently systematic use of rape and sexual assault, allegedly by all combatant forces [s3]. Child protection agencies counted at least 30,000 children recruited or used by armed forces and groups [s3].",
+      "what_the_records_show": "The UN’s Mapping Report of 2010 lists 617 violent incidents between March 1993 and June 2003 [s3]. Each had to be confirmed by a second, independent source, and its teams interviewed more than 1,280 witnesses [s1] [s3]. On the attacks on Rwandan Hutu refugees in 1996 and 1997, before this war, the report said that the incidents, “if proven before a competent court, could be characterized as crimes of genocide” [s3]. It also set out reasons why a court might find that the intent to destroy the group was lacking [s3]. Rwanda’s government called the draft report unacceptable [s4]. The report did not count the dead: it said that this was not its task, and it noted that the methods behind the International Rescue Committee’s estimate of 3.8 million deaths from August 1998 to April 2004 have been disputed [s3].",
+      "what_those_responsible_said": [
+        {
+          "date": "2010-09-30",
+          "speaker": "Government of Rwanda, comments on the draft UN report",
+          "quote": "The Government of Rwanda categorically rejects this report.",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "How many people died?",
           "positions": [
             {
-              "view": "The International Rescue Committee estimated 5.4 million excess deaths since 1998, possibly between 3 and 7.6 million.",
+              "view": "The International Rescue Committee estimated 5.4 million deaths since 1998, most from disease, hunger and lack of medicine. It said the real figure could be as low as 3 million or as high as 7.6 million.",
               "source_id": "s2"
             },
             {
-              "view": "The Human Security Report project argued that better survey methods would cut the figure roughly in half.",
+              "view": "The Human Security Report Project argued that proper survey methods would cut the number in half.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Joshua Goldstein of American University estimated that 1 million to 2 million Congolese died as a result of the conflict.",
               "source_id": "s2"
             }
           ]
         },
         {
-          "question": "Did Rwanda's army commit genocide against Hutu refugees?",
+          "question": "Did Rwanda’s army commit genocide against Hutu refugees?",
           "positions": [
             {
-              "view": "The UN Mapping Report said Rwandan forces and their local allies may have committed acts which could constitute genocide, a question only a competent court can decide.",
+              "view": "The UN report said that the attacks of 1996 and 1997 show elements that could be characterized as crimes of genocide if proven before a competent court, and that a court could also find that the intent was lacking.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The UN High Commissioner for Human Rights said that the question can only be addressed by a competent court.",
               "source_id": "s1"
+            },
+            {
+              "view": "Rwanda’s government rejected the report and said that it rested on a flawed method and the lowest standard of evidence.",
+              "source_id": "s4"
             }
           ]
         }
@@ -9938,8 +10026,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2010/10/354522",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -9948,22 +10036,42 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/id/wbna34958903",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of the Mapping Exercise documenting the most serious violations of human rights and international humanitarian law committed within the territory of the Democratic Republic of the Congo between March 1993 and June 2003 (August 2010)",
+        "publisher": "UN Office of the High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/Documents/Countries/CD/DRC_MAPPING_REPORT_FINAL_EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the parts on the second war, sexual violence, children, natural resources and the question of genocide read 2026-12-27",
+        "reliability": "The report lists incidents that at least two sources confirm. It says that it is not a judicial finding."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Official Government of Rwanda Comments on the Draft UN Mapping Report on the DRC (September 30, 2010)",
+        "publisher": "Government of Rwanda; published by the UN Office of the High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/Documents/Countries/CD/DRC_Report_Comments_Rwanda.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the executive summary read 2026-12-27",
+        "reliability": "The reply of a government that the report names."
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: the UN Mapping Report itself (digitallibrary.un.org record 709895) or the ICJ's DRC v. Uganda judgment (2005).",
-      "'Rwanda rejected the report' was cut (not in s1); restore with Rwanda's 2010 response if wanted."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
-    ],
-    "verified_on": "2026-12-17"
+      "Add the International Court of Justice’s 2005 judgment in the case of the Congo against Uganda.",
+      "Read the International Rescue Committee’s mortality surveys and the Human Security Report directly."
+    ]
   },
   {
     "status": "review",
@@ -12976,11 +13084,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iraq-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12989,6 +13097,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (NPR) and s2 (Frontline). Quote confirmed; outcome reworded to the sources (13 charges reduced to one, demoted to private); cut background details neither source contains; residents' position now sourced to s2."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Defense Department’s report of the Marine Corps’ 2006 statement. The roadside bomb, the unit, the first false press release and the charges are restored with their source. The death toll is unchanged. Published."
       }
     ],
     "id": "haditha-killings",
@@ -13023,6 +13135,17 @@
         {
           "kind": "killing",
           "quote": "killed 24 unarmed Iraqi civilians"
+        },
+        {
+          "kind": "hiding",
+          "quote": "said in a press release that 15 civilians had been killed by the bomb"
+        }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "US Marine Corps court-martial",
+          "quote": "one count of negligent dereliction of duty"
         }
       ]
     },
@@ -13030,7 +13153,7 @@
       "killed": {
         "low": 24,
         "high": 24,
-        "note": "24 unarmed Iraqi civilians (NPR)"
+        "note": "24 Iraqi men, women and children (US Marine Corps statement of 2006)"
       },
       "affected": null,
       "notes": ""
@@ -13038,10 +13161,16 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In Haditha, Iraq, U.S. Marines in a squad led by Staff Sgt. Frank Wuterich killed 24 unarmed Iraqi civilians. A military investigation lasting about six years followed.",
-      "who_was_affected": "24 Iraqi civilians from Haditha.",
-      "what_the_records_show": "Wuterich was charged with 13 counts; under a January 2012 plea deal those were dropped for one count of dereliction of duty. He was demoted to private and served no time in confinement. None of the accused Marines served prison time.",
+      "what_happened": "On November 19, 2005, a convoy of four vehicles from Kilo Company, 3rd Battalion, 1st Marine Regiment, was hit by a roadside bomb and small arms fire in Haditha, Iraq [s3]. One Marine was killed and two were wounded [s3]. Over the next several hours 24 Iraqi men, women and children died near the place of the explosion [s3]. The squad was led by Staff Sgt. Frank Wuterich, and its Marines killed 24 unarmed Iraqi civilians [s1] [s2]. The next day the 2nd Marine Division said in a press release that 15 civilians had been killed by the bomb and eight insurgents in a firefight [s3].",
+      "who_was_affected": "24 Iraqi men, women and children from Haditha [s3].",
+      "what_the_records_show": "In December 2006 the Marine Corps said that the press release was incorrect and that none of the civilians had been killed by the bomb [s3]. An Army inquiry under Maj. Gen. Eldon Bargewell had concluded in June 2006 that the reporting of the incident up the chain of command was inaccurate and untimely [s3]. Four Marines were charged over the deaths, and four officers over failures to report or investigate them [s3]. Wuterich faced 13 charges; under a January 2012 plea deal those were dropped in exchange for one count of negligent dereliction of duty [s2]. He was demoted to private and served no time in confinement [s2]. None of the accused Marines served prison time [s2].",
       "what_those_responsible_said": [
+        {
+          "date": "2006-12-21",
+          "speaker": "Col. Stewart Navarre, chief of staff of Marine Corps Installations West",
+          "quote": "We now know with certainty the press release was incorrect, and that none of the civilians were killed by the IED explosion",
+          "source_id": "s3"
+        },
         {
           "date": "2012-01-24",
           "speaker": "Staff Sgt. Frank Wuterich, at sentencing",
@@ -13073,8 +13202,8 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/sections/thetwo-way/2012/01/25/145829900/marine-accused-in-killing-of-24-iraqis-in-haditha-will-serve-no-jail-time",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -13083,19 +13212,31 @@
         "publisher": "PBS Frontline",
         "url": "https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case",
         "archived_url": "https://web.archive.org/web/20260926202321/https://www.pbs.org/wgbh/frontline/article/marine-to-serve-no-time-in-haditha-war-crimes-case/",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Marines Charge Eight in Connection With Haditha Deaths (American Forces Press Service, December 2006)",
+        "publisher": "US Department of Defense, Defense Visual Information Distribution Service",
+        "url": "https://www.dvidshub.net/news/540605/marines-charge-eight-connection-with-haditha-deaths",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Defense Department’s own news service, reporting the Marine Corps’ statement."
       }
     ],
-    "review_notes": [
-      "Add Tier 1: the Bargewell investigation report or court-martial record.",
-      "Cut until sourced (neither source contains them): the roadside bomb that killed a Marine, Kilo Company, the initial Marine Corps account, Time's 2006 report, and the victims' ages and sexes."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Kilo Company, 3rd Battalion, 1st Marine Regiment."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Maj. Gen. Bargewell’s report itself from an official copy.",
+      "Time magazine’s report of March 2006 first made the killings public; add it with its source."
+    ]
   },
   {
     "status": "published",
@@ -20071,7 +20212,7 @@
         "title": "False: Video shows man exposing astronaut Neil Armstrong for the fake moon landing",
         "publisher": "Logically Facts",
         "url": "https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240724070235/https://www.logicallyfacts.com/en/fact-check/false-video-shows-man-exposing-astronaut-neil-armstrong-for-the-fake-moon-landing",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -22713,7 +22854,7 @@
         "title": "Nathan Rothschild and the Battle of Waterloo",
         "publisher": "The Rothschild Archive",
         "url": "https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20261013143215/https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -22723,7 +22864,7 @@
         "title": "Rothschild timeline",
         "publisher": "The Rothschild Archive",
         "url": "https://www.rothschildarchive.org/exhibitions/timeline",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260615133605/https://www.rothschildarchive.org/exhibitions/timeline/",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -24873,7 +25014,7 @@
         "title": "The Smoking Gun tape, June 23, 1972",
         "publisher": "University of Virginia, Miller Center",
         "url": "https://millercenter.org/the-presidency/secret-white-house-tapes/smoking-gun",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20250516050550/https://millercenter.org/the-presidency/secret-white-house-tapes/smoking-gun",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -25898,7 +26039,7 @@
         "title": "As Trump squeezes the International Criminal Court, more countries are leaving",
         "publisher": "Associated Press via ABC News",
         "url": "https://abcnews.com/International/wireStory/trump-squeezes-international-criminal-court-countries-leaving-136357417",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260913143944/https://abcnews.com/International/wireStory/trump-squeezes-international-criminal-court-countries-leaving-136357417",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -28515,7 +28656,7 @@
         "title": "Secret documents show Hamas tried to persuade Iran to join Oct. 7 attack on Israel (12 October 2024)",
         "publisher": "The New York Times, published by The Spokesman-Review",
         "url": "https://spokesman.com/stories/2024/oct/12/captured-documents-reveal-hamas-broader-ambition-t",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20250918060710/https://www.spokesman.com/stories/2024/oct/12/captured-documents-reveal-hamas-broader-ambition-t/",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
       },
@@ -28854,7 +28995,7 @@
         "title": "Commission of Inquiry: Massacre at the Tomb of the Patriarchs in Hebron (26 June 1994)",
         "publisher": "Israel Ministry of Foreign Affairs",
         "url": "https://embassies.gov.il/MFA/AboutIsrael/state/Law/Pages/COMMISSION%20OF%20INQUIRY-%20MASSACRE%20AT%20THE%20TOMB%20OF%20THE.aspx",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240725120520/https://embassies.gov.il/MFA/AboutIsrael/state/Law/Pages/COMMISSION%20OF%20INQUIRY-%20MASSACRE%20AT%20THE%20TOMB%20OF%20THE.aspx",
         "checked": "2026-12-23",
         "link_status": "opened and read; claims checked 2026-12-23"
       },
@@ -32312,8 +32453,8 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -32327,6 +32468,10 @@
       {
         "date": "2026-12-17",
         "change": "Al Jazeera source re-checked; dispute wording matched to it. Morris claims still need page citations."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added three records of April 1948 (the British report to the United Nations, the Red Cross delegate’s report and a United States consular cable) and a study by Benny Morris. Corrected what the Red Cross delegate saw. The lowest number changes from 100 to 107. Added two disputes. Published."
       }
     ],
     "id": "deir-yassin-massacre",
@@ -32372,25 +32517,70 @@
     },
     "scale": {
       "killed": {
-        "low": 100,
+        "low": 107,
         "high": 250,
-        "note": "At least 107 by later counts; a 1948 British report to the UN said about 250"
+        "note": "At least 107 by later counts (Al Jazeera); some 250 in the British report to the United Nations in 1948"
       },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "Irgun and Lehi (the 'Stern Gang') fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people, five weeks before Israel declared independence.",
-      "who_was_affected": "Palestinian villagers of Deir Yassin. Estimates of the dead range from about 100 to 250; later counts put it at at least 107.",
-      "what_the_records_show": "A Red Cross representative who entered on April 11 reported about 150 bodies in one cave and about 50 elsewhere. Israeli historian Benny Morris, working from Israeli archives, documents looting, burning of bodies and reports of mutilation and rape, and writes that the massacre was followed by mass flight of Arabs from their towns and villages.",
-      "what_those_responsible_said": [],
+      "what_happened": "On April 9, 1948, Irgun and Lehi (the 'Stern Gang') fighters attacked the Palestinian village of Deir Yassin west of Jerusalem and killed many of its residents, including women, children and older people [s1] [s2]. This was five weeks before Israel declared independence [s1]. The British government reported that the attack was made with the knowledge of the Haganah, the main Jewish force, which gave covering fire [s2].",
+      "who_was_affected": "Palestinian villagers of Deir Yassin, where about 700 people lived, most of them quarry workers and stone cutters [s1]. Estimates of the dead range from about 100 to 250 [s1].",
+      "what_the_records_show": "The Red Cross delegate Jacques de Reynier reached the village on April 11 [s3]. The Irgun commander told him that the dead seemed to number about 200 and that 150 bodies had already been taken away; de Reynier himself saw about 50 bodies in the village and about 20 between the lines [s3]. He protested to the Jewish Agency, which said that it regretted what had happened and had no control over the Irgun [s3]. On April 20 the British delegation told the United Nations that “some 250 Arabs, men, women and children” had died “in circumstances of great savagery” [s2]. The United States consul in Jerusalem reported 250 killed, of whom half, “by their own admission to American correspondents”, were women and children [s4]. Doctors and others who went to the village between April 10 and 12 found the bodies of whole families inside houses [s5]. A study by Bir Zeit University in the 1980s found that about 110 villagers had been killed [s5]. The Israeli historian Benny Morris wrote that the massacre “was followed by mass flight of Arabs from their locales” [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1948-04-11",
+          "speaker": "The Irgun commander at Deir Yassin, as the Red Cross delegate reported",
+          "summary": "He said that women and children had been told by loudspeaker to surrender and that their lives would be spared, and that all who refused were treated as fighters.",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "A 1948 British delegation report to the UN referred to 'some 250' killed; later counts put it at at least 107, and estimates range from 100 to 250.",
+              "view": "The British report of 1948 gave some 250, and so did the United States consul.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The Bir Zeit University study found about 110.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Al Jazeera, in 2023, gives at least 107.",
+              "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Were the villagers warned?",
+          "positions": [
+            {
+              "view": "The Irgun commander said that a loudspeaker had told women and children to surrender.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Yitzhak Levy, head of the Haganah’s intelligence service in Jerusalem, maintained that they were not told to leave.",
+              "source_id": "s5"
+            }
+          ]
+        },
+        {
+          "question": "Were prisoners lined up and shot, and were women raped?",
+          "positions": [
+            {
+              "view": "The British report said that women and children were “stripped, lined up, photographed, and then slaughtered by automatic firing”.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Benny Morris found nothing in any other document to support that description, and thought the reports of rape more likely false.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Morris is also quoted as writing that the attackers stole from survivors and burned bodies, and that “even dismemberment and rape occurred”.",
               "source_id": "s1"
             }
           ]
@@ -32405,30 +32595,62 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2023/4/9/the-deir-yassin-massacre-why-it-still-matters-75-years-later",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; toll range, British report, Red Cross findings confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
-        "tier": 2,
-        "title": "The Birth of the Palestinian Refugee Problem Revisited (Benny Morris, 2004)",
-        "publisher": "Cambridge University Press",
-        "url": "https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97",
+        "tier": 1,
+        "title": "United Nations Palestine Commission: communication from the United Kingdom delegation concerning the attack on Deir Yassin (A/AC.21/UK/113, April 20, 1948)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/en/document/auto-insert-211346",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "book; publisher page only, content not checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The British government’s report, from its own police and intelligence. It had not been able to enter the village."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Rapport de M. Jacques de Reynier sur les combats de Deir Yassin (April 13, 1948)",
+        "publisher": "International Committee of the Red Cross",
+        "url": "https://www.icrc.org/sites/default/files/external/doc/fr/assets/files/2013/deir-yassin-rapport-cicr-1948.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Red Cross delegate went into the village on April 11. In French."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "The Consul at Jerusalem (Wasson) to the Secretary of State, April 13, 1948 (Foreign Relations of the United States, 1948, volume V, part 2, document 145)",
+        "publisher": "Office of the Historian, U.S. Department of State",
+        "url": "https://history.state.gov/historicaldocuments/frus1948v05p2/d145",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Historiography of Deir Yassin (Benny Morris, 2005)",
+        "publisher": "Journal of Israeli History 24, Taylor & Francis",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/13531040500040305",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the notes read 2026-12-27",
+        "reliability": "Based on Israeli and British records of 1948. The body of the article is behind a paywall."
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: the ICRC delegate Jacques de Reynier's report, or the 1948 British report to the UN.",
-      "Morris's 100 to 110 figure is from memory; cite the book's page.",
-      "Irgun and Lehi are non-state militias; see the open question on evidence standard section 1.2."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the body of Morris’s article and the Bir Zeit University study itself."
+    ]
   },
   {
     "status": "review",
@@ -33659,7 +33881,7 @@
         "title": "Israel's response to UNHRC Commission of Inquiry report (21 March 2019)",
         "publisher": "Israel Ministry of Foreign Affairs",
         "url": "https://embassies.gov.il/MFA/InternatlOrgs/Issues/Pages/Israel-s-response-to-UNHRC-Commission-of-Inquiry-report-21-March-2019.aspx",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20231214230301/https://mfa.gov.il/MFA/InternatlOrgs/Issues/Pages/Israel-s-response-to-UNHRC-Commission-of-Inquiry-report-21-March-2019.aspx",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -34844,7 +35066,7 @@
         "title": "Names of 3,607 members of Imperial Japanese Army’s Unit 731 released (April 16, 2018)",
         "publisher": "The Japan Times",
         "url": "https://japantimes.co.jp/news/2018/04/16/national/history/names-3607-members-imperial-japanese-armys-unit-731-released",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240917150947/https://www.japantimes.co.jp/news/2018/04/16/national/history/names-3607-members-imperial-japanese-armys-unit-731-released/",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -35095,7 +35317,7 @@
         "title": "Details of Exchanges Between Japan and the Republic of Korea Regarding the Comfort Women Issue (2014), including the text of the Kono Statement of Aug 4, 1993",
         "publisher": "Ministry of Foreign Affairs of Japan",
         "url": "https://www.mofa.go.jp/files/100002846.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20250915103607/https://www.mofa.go.jp/files/100002846.pdf",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
       },
@@ -35853,7 +36075,7 @@
         "title": "The 'Great Dying' of 1492 led to lower CO2 and a cooler planet (Feb 8, 2019)",
         "publisher": "University College London, Department of Geography",
         "url": "https://www.ucl.ac.uk/geography/news/2019/feb/great-dying-1492-led-lower-co2-and-cooler-planet",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240922122749/https://www.ucl.ac.uk/geography/news/2019/feb/great-dying-1492-led-lower-co2-and-cooler-planet",
         "checked": "2026-12-17",
         "link_status": "Tier 3 context only; carries no numbers 2026-12-17"
       },
@@ -37724,7 +37946,7 @@
         "title": "Sugar Land 95: executive summary",
         "publisher": "Fort Bend Independent School District",
         "url": "https://www.fortbendisd.com/cms/lib/TX01917858/Centricity/Domain/18553/FBISD%20Sugar%20Land%2095%20Executive%20Summary.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240225074355/https://www.fortbendisd.com/cms/lib/TX01917858/Centricity/Domain/18553/FBISD%20Sugar%20Land%2095%20Executive%20Summary.pdf",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -38817,7 +39039,7 @@
         "title": "Indiana's 1907 Eugenics Law (state historical marker 49.2007.1, with annotations)",
         "publisher": "Indiana Historical Bureau, State of Indiana",
         "url": "https://www.in.gov/history/markers/524.htm",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20210111120903/https://www.in.gov/history/markers/524.htm",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -39637,7 +39859,7 @@
         "title": "Boumediene v. Bush, 553 U.S. 723 (2008)",
         "publisher": "Supreme Court of the United States",
         "url": "https://www.supremecourt.gov/opinions/07pdf/06-1195.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20250912213823/https://www.supremecourt.gov/opinions/07pdf/06-1195.pdf",
         "checked": "2026-12-18",
         "link_status": "supremecourt.gov fails from here; holding checked on the LII copy (s2) 2026-12-18"
       },
@@ -40023,8 +40245,8 @@
         "id": "s1",
         "tier": 1,
         "title": "From Madness to Hope: the 12-year war in El Salvador (Report of the Commission on the Truth for El Salvador, 1993)",
-        "publisher": "United States Institute of Peace (copy)",
-        "url": "https://www.usip.org/sites/default/files/file/ElSalvador-Report.pdf",
+        "publisher": "United Nations",
+        "url": "https://documents.un.org/doc/undoc/gen/n93/209/27/pdf/n9320927.pdf",
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; read to chapter IV (fetch cut off) 2026-12-18"
@@ -40147,8 +40369,8 @@
         "id": "s1",
         "tier": 1,
         "title": "From Madness to Hope (Report of the Commission on the Truth for El Salvador, 1993), section on El Mozote",
-        "publisher": "United States Institute of Peace (copy)",
-        "url": "https://www.usip.org/sites/default/files/file/ElSalvador-Report.pdf",
+        "publisher": "United Nations",
+        "url": "https://documents.un.org/doc/undoc/gen/n93/209/27/pdf/n9320927.pdf",
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened; the El Mozote case section was past the part the fetch could read 2026-12-18"
@@ -41653,7 +41875,7 @@
         "title": "Nigeria: Biafra (Mass Atrocity Endings case study)",
         "publisher": "Tufts University, World Peace Foundation",
         "url": "https://sites.tufts.edu/atrocityendings/?p=30",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240529210555/https://sites.tufts.edu/atrocityendings/2015/08/07/nigeria-civil-war/",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -41669,9 +41891,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -41680,6 +41902,10 @@
       {
         "date": "2026-12-18",
         "change": "UN report PDF could not be opened; toll and government response checked via Al Jazeera. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the UN Panel of Experts report, which could not be opened before. The death toll is now a range, 7,721 to 40,000, with the source of each end. The record no longer says “human shields”: the panel found that the LTTE held civilians as hostages and as a buffer, which in law is not the same. Published."
       }
     ],
     "id": "sri-lanka-war-end-2009",
@@ -41721,15 +41947,15 @@
         },
         {
           "kind": "hostages",
-          "quote": "held civilians as human shields"
+          "quote": "used them as a human buffer"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 40000,
+        "low": 7721,
         "high": 40000,
-        "note": "The UN Secretary-General's Panel of Experts cited credible estimates of up to 40,000 civilian deaths"
+        "note": "7,721 in an internal UN count up to May 13, 2009, which the UN panel thought too low; as many as 40,000 according to sources the panel found credible"
       },
       "affected": null,
       "notes": ""
@@ -41737,16 +41963,24 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the final months of Sri Lanka's civil war, government forces trapped hundreds of thousands of Tamil civilians in a shrinking zone in the northeast and shelled areas including declared no-fire zones and hospitals [s1]. The Tamil Tigers held civilians as human shields and shot those who tried to flee [s1]. The war ended in May 2009.",
-      "who_was_affected": "Tamil civilians of the Vanni region.",
-      "what_the_records_show": "The UN Secretary-General's Panel of Experts on Accountability in Sri Lanka reported in March 2011 [s1].",
+      "what_happened": "Between September 2008 and May 2009 the Sri Lanka Army advanced into the Vanni region with large-scale shelling [s1]. About 330,000 civilians were trapped in an ever smaller area [s1]. A UN panel found credible allegations that government forces shelled areas including declared no-fire zones and hospitals [s1]. It found that the Tamil Tigers (LTTE) refused to let civilians leave and used them as a human buffer, and that from February 2009 they shot civilians who tried to escape [s1]. The fighting ended on May 18, 2009 [s1].",
+      "who_was_affected": "Tamil civilians of the Vanni region [s1].",
+      "what_the_records_show": "The UN Secretary-General’s Panel of Experts on Accountability in Sri Lanka reported on March 31, 2011 [s1]. It was not a court and did not investigate; it judged which allegations were credible [s1]. It said that the credible allegations, if proven, would mean that both the government and the LTTE committed war crimes and crimes against humanity [s1]. It found that most civilian casualties in the last phase were caused by government shelling [s1]. The government said that it had carried out a “humanitarian rescue operation” with a policy of “zero civilian casualties” [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many civilians died?",
           "positions": [
             {
-              "view": "The UN panel estimated that some 40,000 civilians were killed and said deaths in the final offensive 'may amount to war crimes'; the Sri Lankan government denies any war crimes.",
+              "view": "An internal UN count that was never published gave 7,721 killed from August 2008 to May 13, 2009. The panel thought this likely too low.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The panel wrote that credible sources estimated as many as 40,000 civilian deaths, and that there was still no reliable figure.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The Sri Lankan government denies any war crimes.",
               "source_id": "s2"
             }
           ]
@@ -41757,12 +41991,12 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Report of the Secretary-General's Panel of Experts on Accountability in Sri Lanka (March 31, 2011)",
-        "publisher": "United Nations",
-        "url": "https://www.un.org/News/dh/infocus/Sri_Lanka/POE_Report_Full.pdf",
-        "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "un.org PDF fails here 2026-12-18"
+        "title": "Report of the Secretary-General’s Panel of Experts on Accountability in Sri Lanka (March 31, 2011)",
+        "publisher": "United Nations (copy on ReliefWeb, UN Office for the Coordination of Humanitarian Affairs)",
+        "url": "https://reliefweb.int/sites/reliefweb.int/files/resources/POE_Report_Full.pdf",
+        "archived_url": "https://web.archive.org/web/20190810201052/https://www.un.org/News/dh/infocus/Sri_Lanka/POE_Report_Full.pdf",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the executive summary and paragraphs 132 to 137 and 237); claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -41771,7 +42005,7 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2011/4/25/un-sri-lanka-mass-deaths-may-be-war-crimes",
         "archived_url": "",
-        "checked": "2026-12-18",
+        "checked": "2026-12-27",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
     ],
@@ -41779,10 +42013,11 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Open the Panel of Experts report and check the shelling of no-fire zones and hospitals, the LTTE's use of civilians as human shields and shootings of those fleeing, and the exact 40,000 wording."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the report of Sri Lanka’s own commission (LLRC, 2011) and the UN human rights office’s investigation of 2015."
+    ]
   },
   {
     "status": "published",
@@ -42652,9 +42887,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -42663,6 +42898,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced an encyclopedia that could not be opened with de Thou’s account and four works of history. The highest death toll changes from 30,000 to about 14,000, the most that the opened sources support. Added the king’s own claim of responsibility and the celebrations in Rome. Published."
       }
     ],
     "id": "st-bartholomews-day-massacre",
@@ -42702,15 +42941,15 @@
       "interpretation": [
         {
           "by": "Most historians",
-          "quote": "think the court ordered a targeted strike on leaders that then spread out of control"
+          "quote": "argue that Charles IX did not intend to kill more than the Huguenot noble leaders"
         }
       ]
     },
     "scale": {
       "killed": {
         "low": 5000,
-        "high": 30000,
-        "note": "About 2,000 to 3,000 in Paris; total in France 5,000 to 30,000"
+        "high": 14000,
+        "note": "2,000 to 4,000 in Paris and 3,000 to at least 10,000 in the provinces (University of Strasbourg; Musée protestant)"
       },
       "affected": null,
       "notes": ""
@@ -42718,17 +42957,41 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Days after the wedding of the Protestant Henry of Navarre to the king's sister, the royal court ordered the killing of Huguenot (French Protestant) leaders gathered in Paris, starting with Admiral Gaspard de Coligny on August 24, 1572. Catholic mobs and militia then killed Protestants across the city, and killings spread to Lyon, Rouen, Toulouse, Bordeaux and other towns.",
-      "who_was_affected": "French Protestants (Huguenots), from nobles to artisans.",
-      "what_the_records_show": "Charles IX told the Parlement of Paris that he had ordered the killings to stop a Huguenot plot. Pope Gregory XIII celebrated the news with a Te Deum and a commemorative medal.",
-      "what_those_responsible_said": [],
+      "what_happened": "In August 1572 the Protestant Henry of Navarre married the king’s sister Marguerite in Paris [s5]. On August 22 someone tried to kill the Protestant leader Admiral Gaspard de Coligny [s5]. In the night of August 23 to 24 the royal council decided to have Coligny and other Huguenot (French Protestant) leaders killed [s2]. Coligny was killed in his lodging and thrown from the window [s1] [s2]. For three days Catholic crowds then killed Protestants across the city, beyond the king’s control [s2]. Until early October the killings spread to Orléans, Bourges, Angers, Lyon, Bordeaux, Toulouse and other towns [s3].",
+      "who_was_affected": "French Protestants (Huguenots). The first to die were noblemen lodged at the Louvre and in the city; then Protestant families were attacked in their houses, district by district [s2] [s3].",
+      "what_the_records_show": "On August 26 Charles IX went before the Parlement of Paris and took responsibility for the killing [s2]. He told foreign courts that he had acted to stop a plot by Coligny against himself and his family [s4]. Jacques-Auguste de Thou, who saw the events as a young man, wrote that the duke of Guise told the captains it was the will of the king [s1]. In Rome Pope Gregory XIII ordered bonfires, processions and a jubilee, and a medal was struck that shows an angel striking down the Huguenots [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1572-08-24",
+          "speaker": "The Chevalier d’Angoulême, at Coligny’s house, as de Thou reports",
+          "quote": "Let us do thoroughly that which we have begun. The king commands it.",
+          "source_id": "s1"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Was it planned in advance?",
+          "question": "Who decided it, and how far was it meant to go?",
           "positions": [
             {
-              "view": "Most historians think the court ordered a targeted strike on leaders that then spread out of control.",
+              "view": "De Thou wrote that “it was determined to exterminate all the Protestants and the plan was approved by the queen”, Catherine de’ Medici.",
               "source_id": "s1"
+            },
+            {
+              "view": "Arlette Jouanna lays the decision on the king’s council as a whole, which feared a Huguenot attack. Most historians argue that Charles IX did not intend to kill more than the Huguenot noble leaders.",
+              "source_id": "s5"
+            }
+          ]
+        },
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Historians at the University of Strasbourg give 2,000 to 3,000 dead in Paris and 3,000 to 10,000 in the provinces.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The Musée protestant gives about 4,000 in Paris and at least 10,000 in the provinces.",
+              "source_id": "s2"
             }
           ]
         }
@@ -42737,25 +43000,69 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Massacre of Saint Bartholomew's Day",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day",
+        "tier": 1,
+        "title": "Jacques-Auguste de Thou, account of the Massacre of St. Bartholomew’s Day (from his History of His Own Time)",
+        "publisher": "Internet Modern History Sourcebook, Fordham University",
+        "url": "https://sourcebooks.web.fordham.edu/mod/1572stbarts.asp",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "De Thou saw the events in Paris as a young man and wrote his history decades later."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "La Saint-Barthélemy (24 août 1572)",
+        "publisher": "Musée protestant",
+        "url": "https://museeprotestant.org/notice/la-saint-barthelemy-24-aout-1572/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the killings in Paris and the provinces read 2026-12-27",
+        "reliability": "The museum of French Protestant history. In French."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Il y a 450 ans, le massacre de la Saint-Barthélémy (September 28, 2022)",
+        "publisher": "Université de Strasbourg",
+        "url": "https://savoirs.unistra.fr/eclairage/il-y-a-450-ans-la-saint-barthelemy",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the two massacres and on the provinces read 2026-12-27",
+        "reliability": "An interview with a theologian and a historian of the university. In French."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Saint Bartholomew’s Day Massacre Seen from the Rest of Europe (Nicolas Breton)",
+        "publisher": "Encyclopédie d’histoire numérique de l’Europe (Sorbonne Université)",
+        "url": "https://ehne.fr/en/encyclopedia/themes/humanism-enlightenment/europe-wars-religion/saint-bartholomew%27s-day-massacre-seen-rest-europe",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on England and Rome read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Review of Arlette Jouanna, The Saint Bartholomew’s Day Massacre: The Mysteries of a Crime of State (Sara Beam, 2014)",
+        "publisher": "French History, Oxford University Press",
+        "url": "https://doi.org/10.1093/fh/cru103",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening of the review read 2026-12-27",
+        "reliability": "Sets out Jouanna’s argument and where most historians differ."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 history (e.g. Holt, The French Wars of Religion, Cambridge UP).",
-      "Party 'France' is shared with modern France; consider 'Kingdom of France'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Arlette Jouanna’s book and Barbara Diefendorf’s collection of documents in full.",
+      "The older figure of 30,000 goes back to writers of the time; add it with its source."
+    ]
   },
   {
     "status": "review",
@@ -44528,13 +44835,13 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "gaza-war-2014",
       "gaza-blockade",
       "gaza-genocide-allegation"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44551,6 +44858,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the Goldstone report itself, which could not be opened before, and added the 2011 statement of its three other members. Dates and numbers are confirmed against the report. The highest death toll changes from 1,417 to 1,444, the Gaza authorities’ number. Statements that the opened sources did not carry were replaced by what the report found. Published."
       }
     ],
     "id": "gaza-war-2008-2009",
@@ -44588,11 +44899,11 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "Homes, schools, a UN compound and government buildings were hit"
+          "quote": "A UN compound, two hospitals and a mosque were hit"
         },
         {
           "kind": "weapons",
-          "quote": "white phosphorus was used in populated areas"
+          "quote": "white phosphorus shells struck a UN compound and a hospital"
         }
       ],
       "legal": [
@@ -44606,8 +44917,8 @@
     "scale": {
       "killed": {
         "low": 1166,
-        "high": 1417,
-        "note": "Palestinians killed: 1,166 (Israeli military) to 1,417 (Palestinian Centre for Human Rights); 13 Israelis were killed, 3 of them civilians"
+        "high": 1444,
+        "note": "Palestinians killed: 1,166 (government of Israel) to 1,444 (Gaza authorities); human rights groups counted 1,387 to 1,417. 13 Israelis were killed, 3 of them civilians."
       },
       "affected": null,
       "notes": ""
@@ -44615,20 +44926,37 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Israel launched a 22-day air and ground offensive in Gaza, saying it aimed to stop rocket fire from Hamas and other groups. Homes, schools, a UN compound and government buildings were hit; white phosphorus was used in populated areas.",
-      "who_was_affected": "Palestinians in Gaza, a majority of them civilians by most counts; Israeli civilians hit by rockets.",
-      "what_the_records_show": "The UN Fact-Finding Mission led by Richard Goldstone (report A/HRC/12/48, September 2009) found evidence that both Israeli forces and Palestinian armed groups committed serious war crimes, which may amount to crimes against humanity [s4]. In April 2011 Goldstone wrote that later Israeli investigations showed civilians were not intentionally targeted as policy; the other three mission members stood by the report.",
+      "what_happened": "From December 27, 2008 to January 18, 2009 Israel carried out an air and ground offensive in Gaza, which it called Operation Cast Lead [s1]. Palestinian armed groups had fired about 8,000 rockets and mortars into southern Israel since 2001 [s1]. A UN compound, two hospitals and a mosque were hit [s1] [s4]. On January 15, white phosphorus shells struck a UN compound and a hospital in Gaza City; between 600 and 700 civilians were sheltering in the compound [s1].",
+      "who_was_affected": "Palestinians in Gaza: human rights groups counted between 1,387 and 1,417 dead, the Gaza authorities 1,444 and the government of Israel 1,166 [s1]. The Israeli group B’Tselem found that 773 of the dead took no part in the fighting, 320 of them children [s1]. In Israel three civilians and one soldier were killed by rockets and mortars, and nine soldiers died in Gaza, four of them by fire from their own side [s1].",
+      "what_the_records_show": "The UN Fact-Finding Mission led by Richard Goldstone (report A/HRC/12/48, September 2009) found evidence that both Israeli forces and Palestinian armed groups committed serious war crimes, which may amount to crimes against humanity [s4]. It found that rockets fired into civilian areas were a deliberate attack on civilians [s1]. It found that Israeli forces kept shelling the UN compound for hours after they had been warned of the danger [s1]. In April 2011 Goldstone wrote: “If I had known then what I know now, the Goldstone Report would have been a different document” [s6]. The other three members of the mission answered that nothing of substance had appeared that would change the findings, and that they stood by them [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Did Israel target civilians as policy?",
           "positions": [
             {
-              "view": "The 2009 report found deliberate attacks on civilians in some incidents.",
+              "view": "The 2009 report found that Israeli forces directly and intentionally attacked al-Quds hospital, and it said that the share of civilians among the dead raised very serious concerns about how Israel fought.",
               "source_id": "s1"
             },
             {
-              "view": "Goldstone's 2011 op-ed retreated from this; his co-authors did not.",
+              "view": "Goldstone wrote in 2011 that the report would have been a different document if he had known then what he knew later.",
+              "source_id": "s6"
+            },
+            {
+              "view": "The other three members replied that Israel had opened about 400 command inquiries and 52 criminal investigations, but none into those who planned and ordered the operation.",
+              "source_id": "s5"
+            }
+          ]
+        },
+        {
+          "question": "How many Palestinians were killed?",
+          "positions": [
+            {
+              "view": "The government of Israel gave 1,166.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Human rights groups gave 1,387 (B’Tselem) to 1,417 (Palestinian Centre for Human Rights); the Gaza authorities gave 1,444.",
               "source_id": "s1"
             }
           ]
@@ -44639,12 +44967,12 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Report of the United Nations Fact-Finding Mission on the Gaza Conflict (A/HRC/12/48)",
-        "publisher": "UN Human Rights Council",
-        "url": "https://undocs.org/A/HRC/12/48",
+        "title": "Report of the United Nations Fact-Finding Mission on the Gaza Conflict (A/HRC/12/48, September 25, 2009)",
+        "publisher": "United Nations Human Rights Council",
+        "url": "https://www.un.org/unispal/sites/default/files/2009/09/A.HRC_.12.48_250909.pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "undocs.org fails here; findings checked via UN News (s4) 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the executive summary and the sections on casualties, on the UN compound and on rocket fire); claims checked 2026-12-27"
       },
       {
         "tier": 2,
@@ -44652,8 +44980,8 @@
         "publisher": "SIPRI",
         "url": "https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
         "archived_url": "https://web.archive.org/web/20261217003926/https://www.sipri.org/commentary/topical-backgrounder/2025/how-top-arms-exporters-have-responded-war-gaza-2025-update",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
         "id": "s2"
       },
       {
@@ -44662,8 +44990,8 @@
         "publisher": "Congressional Research Service",
         "url": "https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
         "archived_url": "https://web.archive.org/web/20261112051545/https://www.everycrsreport.com/files/2026-06-04_IN12695_87f8e7141912b29328d8d245218578a04925aef5.html",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
         "id": "s3"
       },
       {
@@ -44673,20 +45001,39 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/node/312502",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Goldstone report: Statement issued by members of UN mission on Gaza war (Hina Jilani, Christine Chinkin and Desmond Travers, April 14, 2011)",
+        "publisher": "The Guardian (copy kept by the United Nations)",
+        "url": "https://www.un.org/unispal/document/auto-insert-203553/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Reconsidering the Goldstone Report on Israel and war crimes (Richard Goldstone, April 1, 2011)",
+        "publisher": "The Washington Post (copy kept by Al Mezan Center for Human Rights)",
+        "url": "https://www.mezan.org/public/en/post/38942/The-Washington-Post::-Reconsidering-the-Goldstone-Report-on-Israel-and-war-crimes",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; only the opening lines could be read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Check the dates, casualty figures (1,166 to 1,417; 13 Israelis), white phosphorus use and strike on the UN compound against the Goldstone report text.",
-      "Source Goldstone's April 2011 op-ed and the other members' response.",
-      "s2 and s3 (arms and aid, 2025–26) were added for the U.S. role paragraph; open them and add a source for that paragraph."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons. [s2] [s3]"
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Goldstone’s 2011 article in full; only its opening lines could be opened."
+    ]
   },
   {
     "status": "published",
@@ -44798,13 +45145,13 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "brazil-coup-1964",
       "brazil-truth-commission",
       "operation-condor"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44813,6 +45160,10 @@
       {
         "date": "2026-12-18",
         "change": "Source site blocked by a bot check. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the National Truth Commission’s own summary, its chapter on Indigenous peoples, its recommendations and the Supreme Federal Court’s amnesty ruling. The 434 dead and disappeared are confirmed. Added the 377 agents named, the estimate of at least 8,350 Indigenous deaths and the dispute over the amnesty. Published."
       }
     ],
     "id": "brazil-dictatorship-repression",
@@ -44865,27 +45216,84 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Brazil's military governments arrested, tortured, killed and disappeared political opponents, especially after the 1968 decree AI-5 suspended civil liberties [s1]. A 1979 amnesty law shielded the perpetrators [s1].",
-      "who_was_affected": "Political opponents, students, union members and others. The National Truth Commission recognized 434 people killed or disappeared [s1]; it also found that Indigenous peoples suffered many more deaths.",
-      "what_the_records_show": "Brazil's National Truth Commission (Comissão Nacional da Verdade) delivered its final report in December 2014 [s1].",
+      "what_happened": "From 1964 to 1985 Brazil’s military governments arrested, tortured, killed and disappeared political opponents [s1] [s3]. The National Truth Commission found that this was systematic and had become state policy [s1] [s5]. After Institutional Act No. 5 of December 13, 1968, Congress was closed for almost a year [s2]. A 1979 amnesty law shielded the perpetrators: in 2010 the Supreme Federal Court held that the amnesty also covers crimes by agents of the repression [s4].",
+      "who_was_affected": "Political opponents and, as the report sets out, soldiers, organized workers, peasants, churches, Indigenous peoples, gay people and universities [s5]. The National Truth Commission recognized 434 people killed or disappeared [s1]. That is 73 more names than the state’s last count, of 2007 [s5]. The commission also estimated that at least 8,350 Indigenous people died between 1946 and 1988 through the acts or the neglect of government agents, and said that the real number must be far higher [s2].",
+      "what_the_records_show": "Brazil’s National Truth Commission (Comissão Nacional da Verdade) delivered its final report on December 10, 2014 [s1]. It named 377 public agents as responsible [s5]. It concluded that the violations were crimes against humanity [s3]. It recommended that the armed forces admit their responsibility, and that those responsible be tried without the protection of the amnesty [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Does the 1979 amnesty protect agents of the state?",
+          "positions": [
+            {
+              "view": "The Supreme Federal Court ruled in 2010 that the amnesty was two-sided and general, and that only Congress could change it.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The National Truth Commission recommended that the amnesty not be applied to public agents who caused grave violations of human rights.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Relatório final da Comissão Nacional da Verdade (2014)",
-        "publisher": "Comissão Nacional da Verdade, Government of Brazil",
-        "url": "http://cnv.memoriasreveladas.gov.br/",
+        "title": "Conheça e acesse o relatório final da CNV (December 10, 2014)",
+        "publisher": "Comissão Nacional da Verdade, Brazil",
+        "url": "https://cnv.memoriasreveladas.gov.br/index.php/outros-destaques/574-conheca-e-acesse-o-relatorio-final-da-cnv",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "site shows a bot check; report not readable here 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The commission’s own summary of its final report. In Portuguese."
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Relatório da Comissão Nacional da Verdade, volume II, text 5: Violações de direitos humanos dos povos indígenas (December 2014)",
+        "publisher": "Comissão Nacional da Verdade, Brazil (copy published by G1)",
+        "url": "https://estaticog1.globo.com/2014/12/10/Relatorio_Final_CNV_Volume_II.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the chapter on Indigenous peoples and its notes read 2026-12-27",
+        "reliability": "In Portuguese."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Recomendações da Comissão Nacional da Verdade",
+        "publisher": "Ministério dos Direitos Humanos e da Cidadania, Brazil",
+        "url": "https://www.gov.br/mdh/pt-br/navegue-por-temas/memoria-e-verdade/recomendacoes-da-comissao-nacional-da-verdade",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "ADPF 153: Lei da Anistia (summary of the ruling of April 29, 2010)",
+        "publisher": "Supremo Tribunal Federal, Brazil",
+        "url": "https://www.stf.jus.br/arquivo/cms/publicacaoBOInternet/anexo/link_download/casos_relevantes/pt/ADPF_153.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Comissão da Verdade responsabiliza 377 pessoas por repressão na ditadura (December 10, 2014)",
+        "publisher": "Agência Câmara de Notícias, Chamber of Deputies of Brazil",
+        "url": "https://www.camara.leg.br/noticias/447150-comissao-da-verdade-responsabiliza-377-pessoas-por-repressao-na-ditadura/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Portuguese."
       }
     ],
-    "review_notes": [
-      "Open the National Truth Commission final report (December 2014) and check: 434 killed or disappeared, AI-5 (1968), the 1979 amnesty, and its finding on Indigenous deaths. The CNV site shows a bot check to this environment."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": {
         "low": 434,
@@ -44893,13 +45301,17 @@
         "note": "434 killed or disappeared recognized by the National Truth Commission (2014)"
       },
       "affected": null,
-      "notes": ""
+      "notes": "The commission also estimated at least 8,350 Indigenous deaths between 1946 and 1988. That count covers a longer period and is not added to the 434."
     },
     "us_role": {
       "bucket": "backed",
       "text": "The United States supported the military government, especially in its early years; see the 1964 coup entry."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add a source to the paragraph on the United States’ role.",
+      "Read volume I of the report on torture and on the chain of command."
+    ]
   },
   {
     "status": "review",
@@ -44973,9 +45385,9 @@
       {
         "id": "s1",
         "tier": 2,
-        "title": "Brazil's lost report on Indigenous genocide resurfaces (2013)",
+        "title": "Brazil's 'lost report' into genocide surfaces after 40 years (2013)",
         "publisher": "The Guardian (needs a Tier 1 copy)",
-        "url": "https://www.theguardian.com/world/2013/may/29/brazil-figueiredo-report-indigenous",
+        "url": "https://www.theguardian.com/world/2013/may/29/brazil-figueiredo-genocide-report",
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "not opened: theguardian.com blocks this fetcher 2026-12-18"
@@ -45409,7 +45821,7 @@
         "title": "Report No. 34/00, Case 11.291, Carandiru (Brazil), April 13, 2000",
         "publisher": "Inter-American Commission on Human Rights",
         "url": "https://www.cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240928192547/https://cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -48526,11 +48938,11 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "south-africa-trc"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -48539,6 +48951,14 @@
       {
         "date": "2026-12-18",
         "change": "TRC site unreachable here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the Truth and Reconciliation Commission’s report, which could not be opened before, and replaced an unopened article with the government’s account of the 1956 march and two Security Council resolutions. The deaths of 1976 change from “at least 176” to the official 575. The statement that the protests led to sanctions that ended apartheid is replaced by what the resolutions say. The dates now end in 1977, with the last event the record describes. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Made clear that the official count of 575 dead covers the whole country from June 1976 to February 1977, not Soweto alone, and added where the deaths were."
       }
     ],
     "id": "anti-apartheid-protests",
@@ -48552,8 +48972,8 @@
     },
     "date": {
       "start": "1956-08-09",
-      "end": "1994",
-      "display": "1956 to 1994"
+      "end": "1977-11-04",
+      "display": "1956 to 1977"
     },
     "responsible": [
       {
@@ -48573,19 +48993,26 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "shot dead 69 people protesting the pass laws"
+          "quote": "opened fire on marchers protesting against the pass laws and killed 69 people"
         },
         {
           "kind": "suppression",
-          "quote": "police opened fire on schoolchildren in Soweto"
+          "quote": "the police adopted a shoot-to-kill policy"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "Truth and Reconciliation Commission of South Africa",
+          "quote": "accountable for gross human rights violations"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 69,
+        "low": 644,
         "high": null,
-        "note": "69 killed at Sharpeville in 1960; at least 176 in the 1976 Soweto uprising by official count, with higher estimates"
+        "note": "69 killed at Sharpeville in 1960, and 575 across the whole country in the unrest of June 1976 to February 1977 by the official count, 390 of them in the Transvaal and 137 in the Western Cape. No source read gives a count for Soweto alone. The Truth and Reconciliation Commission wrote of more than 575."
       },
       "affected": null,
       "notes": ""
@@ -48593,42 +49020,79 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On August 9, 1956, about 20,000 women marched to Pretoria's Union Buildings against the pass laws. In 1960 police at Sharpeville shot dead 69 people protesting the pass laws, and in 1976 police opened fire on schoolchildren in Soweto protesting Afrikaans-language teaching. These protests drew world attention and led to sanctions that helped end apartheid.",
-      "who_was_affected": "Black South Africans and other opponents of apartheid.",
-      "what_the_records_show": "The Truth and Reconciliation Commission's report.",
+      "what_happened": "On August 9, 1956, more than 20,000 women marched to the Union Buildings in Pretoria to protest against the extension of the pass laws to African women [s1] [s2]. Their leaders delivered petitions to the office of Prime Minister J. G. Strijdom [s2]. On March 21, 1960, police at Sharpeville opened fire on marchers protesting against the pass laws and killed 69 people [s1]. On June 16, 1976, students in Soweto marched against the order to teach in Afrikaans in Black schools [s1]. The Truth and Reconciliation Commission found that their march was peaceful until the police intervened with violence [s1]. After Sharpeville the UN Security Council called on South Africa to abandon apartheid [s3]. In November 1977 it decided that all states must stop supplying arms to South Africa [s4].",
+      "who_was_affected": "Black South Africans and others who opposed apartheid [s1]. The commission found that many of the Sharpeville marchers were unarmed, many were women, and many belonged to no political party [s1]. Most of the victims of 1976 were under the age of 25, and many were schoolchildren [s1].",
+      "what_the_records_show": "The Truth and Reconciliation Commission found that the police at Sharpeville deliberately opened fire on an unarmed crowd, gave no order to disperse, and kept firing as the crowd fled, so that hundreds of people were shot in the back [s1]. It counted 69 people killed and more than 300 injured [s1]. The government’s own inquiry, the Cillie Commission, covered June 16, 1976 to February 28, 1977, and found that 575 people died and 2,389 were injured [s1]. That count is for the whole country, where resistance spread after Soweto: 390 of the deaths were in the Transvaal and 137 in the Western Cape [s1]. The Truth and Reconciliation Commission found that in 1976 the police adopted a shoot-to-kill policy [s1]. It held the former state, the prime minister and the ministers of education and police accountable for gross human rights violations [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Who was to blame for the deaths of 1976?",
+          "positions": [
+            {
+              "view": "The Cillie Commission, appointed by the government of the time, said that the police had acquitted themselves well, and it held the students’ council mainly responsible for the unrest lasting as long as it did.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The Truth and Reconciliation Commission found that excessive force by the police led to the death of more than 575 people, and that the Cillie Commission had failed to take account of the evidence.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Truth and Reconciliation Commission of South Africa Report",
+        "title": "Truth and Reconciliation Commission of South Africa Report, Volume 3 (1998)",
         "publisher": "Department of Justice, South Africa",
-        "url": "https://www.justice.gov.za/trc/report/",
+        "url": "https://justice.gov.za/trc/report/finalreport/Volume%203.pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "justice.gov.za unreachable here 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the chronology and the parts on Sharpeville and on the Soweto uprising, with the commission’s findings, read 2026-12-27"
       },
       {
         "id": "s2",
-        "tier": 2,
-        "title": "Movements for social change",
-        "publisher": "Global Citizen",
-        "url": "https://www.globalcitizen.org/en/content/movements-social-change-apartheid-civil-rights-suf/",
+        "tier": 1,
+        "title": "Women’s Month",
+        "publisher": "Government of South Africa",
+        "url": "https://www.gov.za/womens-month",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened; Tier 2 listicle 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Security Council resolution 134 (1960), April 1, 1960",
+        "publisher": "United Nations Digital Library",
+        "url": "https://digitallibrary.un.org/record/112105?ln=en",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the UN library’s record and summary of the resolution read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Security Council resolution 418 (1977), November 4, 1977",
+        "publisher": "United Nations Digital Library",
+        "url": "https://digitallibrary.un.org/record/66633",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the UN library’s record; the text of the resolution was read in the UN Mandate Registry, read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Open the TRC report (justice.gov.za fails here) and check Sharpeville (69 killed) and Soweto (176+); add a source for the August 9, 1956 women's march and for sanctions."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the later sanctions of the 1980s and the end of apartheid in 1994, with sources.",
+      "Read the Cillie Commission’s report itself.",
+      "Add a sourced count of the dead in Soweto itself in June 1976."
+    ]
   },
   {
     "status": "published",
@@ -49651,8 +50115,8 @@
         "id": "s1",
         "tier": 1,
         "title": "Investigation of the City of Minneapolis and the Minneapolis Police Department",
-        "publisher": "US Department of Justice",
-        "url": "https://www.justice.gov/crt/case-document/file/1587661/dl",
+        "publisher": "US Department of Justice (copy at the Civil Rights Litigation Clearinghouse)",
+        "url": "https://clearinghouse.net/doc/139017/",
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "not opened this pass 2026-12-18"
@@ -50148,7 +50612,7 @@
         "title": "Historical Highlights of the IRS",
         "publisher": "Internal Revenue Service",
         "url": "https://www.irs.gov/node/2697",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240224184218/https://www.irs.gov/newsroom/historical-highlights-of-the-irs",
         "checked": "2026-12-18",
         "link_status": "second read; claims checked 2026-12-18"
       },
@@ -50158,7 +50622,7 @@
         "title": "Nathan Rothschild and the Battle of Waterloo",
         "publisher": "The Rothschild Archive",
         "url": "https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20261013143215/https://www.rothschildarchive.org/materials/nathan_and_waterloo.pdf",
         "checked": "2026-12-18",
         "link_status": "second read; claims checked 2026-12-18"
       },
@@ -51651,9 +52115,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -51666,6 +52130,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime, Repression to Massacre, Repression."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced a magazine article with the Royal Frankish Annals themselves and two studies. The 4,500 is now shown as the most, not as a fixed number, because historians widely doubt it. Corrected the statement that only one source reports the event. Published."
       }
     ],
     "id": "massacre-of-verden",
@@ -51704,33 +52172,41 @@
       ],
       "interpretation": [
         {
-          "by": "Some historians",
-          "quote": "question whether it happened or think the chronicler exaggerated"
+          "by": "Many historians",
+          "quote": "is widely considered an exaggeration"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 4500,
+        "low": null,
         "high": 4500,
-        "note": "Royal Frankish Annals, the only source; some historians doubt it"
+        "note": "4,500 in the Royal Frankish Annals; historians widely think the number is exaggerated"
       },
       "affected": null,
-      "notes": "4,500 is the Royal Frankish Annals' number, the only source for the event."
+      "notes": "4,500 is the number in the Royal Frankish Annals. Many historians think it means only “a great many”."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "During Charlemagne's wars against the pagan Saxons, the Royal Frankish Annals record that after a Saxon revolt in 782 the Saxon leaders surrendered those responsible and Charlemagne had them executed, 'four thousand five hundred of them.' [s1]",
-      "who_was_affected": "Saxon prisoners.",
-      "what_the_records_show": "The Royal Frankish Annals are the only source for the event. [s1]",
+      "what_happened": "In 782, during Charlemagne’s wars against the Saxons, Saxon rebels destroyed a Frankish force at the Süntel mountains and killed several of the king’s leading men [s1] [s2]. Charlemagne marched to the place where the river Aller flows into the Weser [s1]. The Royal Frankish Annals say that the Saxons “surrendered the evildoers who were chiefly responsible for this revolt to be put to death”, “four thousand five hundred of them” [s1]. By this account Charlemagne had them executed [s1] [s2]. The rebel leader Widukind had fled [s1].",
+      "who_was_affected": "Saxons accused of the revolt, who were handed over by other Saxons [s1] [s2].",
+      "what_the_records_show": "The number comes from the Royal Frankish Annals, a history tied to the Carolingian court [s2]. Other Frankish annals of the time also wrote about the killing at Verden, and they tell the year in different ways [s2]. For these writers it was not a stain on the king: in their eyes it restored what the defeat had lost [s2].",
       "what_is_disputed": [
         {
           "question": "Did it happen as recorded?",
           "positions": [
             {
-              "view": "Some historians question whether it happened or think the chronicler exaggerated; others find 4,500 plausible given the size of armies then.",
-              "source_id": "s1"
+              "view": "In 1936 Karl Bauer argued that nobody was executed and that a copyist had turned the word for “relocate” into the word for “behead”. His reading has not found wide acceptance.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The round figure of 4,500 is widely considered an exaggeration, a forceful way of saying “a great many”.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Ingrid Rembold counts “the 4,500 slain in judgment at Verden” among the things that set the Saxon wars apart from other Carolingian wars.",
+              "source_id": "s3"
             }
           ]
         }
@@ -51740,25 +52216,45 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Was Charlemagne a mass murderer?",
-        "publisher": "Medievalists.net",
-        "url": "https://www.medievalists.net/2014/02/was-charlemagne-a-mass-murderer/",
+        "tier": 1,
+        "title": "Royal Frankish Annals, entry for 782, in Carolingian Chronicles (translated by Bernhard Walter Scholz with Barbara Rogers, 1970)",
+        "publisher": "University of Michigan Press; HathiTrust",
+        "url": "https://babel.hathitrust.org/cgi/pt?id=mdp.39015015186805&seq=73",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the entry for 782); claims checked 2026-12-27",
+        "reliability": "Written close to Charlemagne’s court."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Hoc anno rex plures interfecit: The Year 782 in the Major and Minor Annals (Robert Flierman, 2021)",
+        "publisher": "The Medieval Chronicle 14, Brill; Utrecht University",
+        "url": "https://research-portal.uu.nl/ws/files/232199756/9789004498785-BP000008.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction, the account of the annals’ entry and the conclusion read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Quasi una gens: Saxony and the Frankish world, c. 772–888 (Ingrid Rembold, 2017)",
+        "publisher": "History Compass; University of Oxford",
+        "url": "https://ora.ox.ac.uk/objects/uuid:237ac3f9-8eeb-4c52-a7bc-f228e0f7c8a8/files/m0fb97fbe562d28d4e683a84cf31eca52",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the Saxon wars read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Medieval entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Needs the Royal Frankish Annals text (Tier 1)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Rembold’s book Conquest and Christianization (2017), pages 50 to 53, on the number."
+    ]
   },
   {
     "status": "published",
@@ -51934,7 +52430,7 @@
         "title": "Andronicus I Comnenus (A.D. 1183-1185), by Andrew Stone",
         "publisher": "De Imperatoribus Romanis (online encyclopedia of Roman emperors)",
         "url": "https://roman-emperors.sites.luc.edu/andycomn.htm",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260906121636/http://roman-emperors.sites.luc.edu/andycomn.htm",
         "checked": "2026-12-18",
         "link_status": "not opened this pass 2026-12-18"
       }
@@ -52287,11 +52783,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "timur-conquests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -52300,6 +52796,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced a newspaper column that had not been opened with an eyewitness account from Delhi and three works of history. The day is now given: March 22, 1739. The statement that around 30,000 had been killed is replaced by the range of 20,000 to 30,000 with its sources. Published."
       }
     ],
     "id": "nader-shah-sack-of-delhi",
@@ -52312,9 +52812,9 @@
       "precision": "city"
     },
     "date": {
-      "start": "1739-03",
-      "end": "1739-03",
-      "display": "March 1739"
+      "start": "1739-03-22",
+      "end": "1739-03-22",
+      "display": "March 22, 1739"
     },
     "responsible": [
       {
@@ -52337,7 +52837,7 @@
         },
         {
           "kind": "destruction",
-          "quote": "carried off the treasure of the Mughal capital"
+          "quote": "were set on fire and reduced to ashes"
         }
       ]
     },
@@ -52345,24 +52845,28 @@
       "killed": {
         "low": 20000,
         "high": 30000,
-        "note": "Common estimate; the source here says around 30,000 had been killed when Nader ordered a halt"
+        "note": "The estimate of Delhi’s police chief at the time, which Michael Axworthy accepts; Encyclopaedia Iranica gives approximately 20,000"
       },
       "affected": null,
-      "notes": "Most of the treasure later in the Iranian crown jewels, including gems from the Peacock Throne, was looted from Delhi in 1739."
+      "notes": "Nader took the Peacock Throne and the Koh-i-Noor diamond (Encyclopaedia Iranica)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After defeating the Mughal army at Karnal, Nader Shah of Persia entered Delhi in 1739. When townspeople and nobles rose against his troops, he ordered a massacre in parts of the city; around 30,000 people had been killed by the time he ordered it to stop. His army carried off the treasure of the Mughal capital, including the Peacock Throne's gems. [s1]",
-      "who_was_affected": "The people of Delhi.",
-      "what_the_records_show": "Persian and Mughal chronicles and European reports. [s1]",
+      "what_happened": "In February 1739 Nader Shah of Persia defeated the Mughal army at Karnal, and on March 20 he led his army into Delhi [s2] [s4]. On the evening of March 21 a rumour spread that he had been killed, and crowds attacked and killed Persian soldiers in the streets [s3] [s4]. On the morning of March 22 he ordered a massacre in parts of the city, the districts where his soldiers had been killed [s2] [s4]. The killing went on from nine in the morning until three in the afternoon, when he ordered it to stop [s2] [s4]. Nader took from the Mughal emperor a large part of his riches, including the Peacock Throne and the Koh-i-Noor diamond [s3].",
+      "who_was_affected": "The people of the districts around the Chandni Chowk [s1] [s4]. Michael Axworthy writes that the young men who had begun the rioting got away, and that the killing fell on householders, artisans and tradespeople [s4].",
+      "what_the_records_show": "Anand Ram Mukhlis, who watched from his house outside the city walls, wrote that the Chandni Chowk, the fruit market, the Dariba bazaar and the buildings around the Friday mosque were set on fire and reduced to ashes [s1]. He wrote: “Here and there some opposition was offered, but in most places people were butchered unresistingly” [s1]. Axworthy judges that the estimate of the city’s police chief, 20,000 to 30,000 dead, was reasonably accurate [s4]. He writes that the number of Persians killed in the rioting is uncertain and may have been as low as a few hundred [s4].",
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Around 30,000 in the source here; estimates range from 20,000 upward.",
-              "source_id": "s1"
+              "view": "Encyclopaedia Iranica gives approximately 20,000.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Axworthy writes that estimates vary widely and accepts the police chief’s 20,000 to 30,000.",
+              "source_id": "s4"
             }
           ]
         }
@@ -52372,25 +52876,56 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "The scourge of Delhi (Irfan Husain, January 24, 2009)",
-        "publisher": "Dawn",
-        "url": "https://www.dawn.com/news/440760",
+        "tier": 1,
+        "title": "Tazkira of Anand Ram Mukhlis, in The History of India, as Told by Its Own Historians, volume 8 (H. M. Elliot and John Dowson, 1877)",
+        "publisher": "Trübner and Co.; Internet Archive",
+        "url": "https://archive.org/stream/in.ernet.dli.2015.177300/2015.177300.The-History-Of-India--Vol-viii_djvu.txt",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the days in Delhi read 2026-12-27",
+        "reliability": "The author lived in Delhi, watched from his house and lost money to Nader’s demands. The translation is not complete."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "India vii. Relations: the Afsharid and Zand periods (Mansour Bonakdarian, 2004)",
+        "publisher": "Encyclopaedia Iranica",
+        "url": "https://www.iranicaonline.org/articles/india-vii-relations-the-afsharid-and-zand-periods/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the part on Nader’s invasion of India read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Nāder Shah (Ernest Tucker, 2006)",
+        "publisher": "Encyclopaedia Iranica",
+        "url": "https://www.iranicaonline.org/articles/nader-shah/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the part on the invasion of India read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Sword of Persia: Nader Shah, from Tribal Warrior to Conquering Tyrant (Michael Axworthy, 2006)",
+        "publisher": "I.B. Tauris; publisher’s preview",
+        "url": "https://api.pageplace.de/preview/DT0400.9780857724168_A23726743/preview-9780857724168_A23726743.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the prologue, in the publisher’s preview, read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Needs a Tier 2 history (e.g. Axworthy, The Sword of Persia) and a contemporary account."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the rest of Axworthy’s book and James Fraser’s History of Nadir Shah (1742).",
+      "Other chronicles in the same volume give other numbers; add them with their authors."
+    ]
   },
   {
     "status": "review",
@@ -52697,7 +53232,7 @@
         "title": "The Cromwellian Conquest",
         "publisher": "Down Survey of Ireland, Trinity College Dublin",
         "url": "https://downsurvey.tchpc.tcd.ie/history.html",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20251108194418/https://downsurvey.tchpc.tcd.ie/history.html",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -53151,11 +53686,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "war-in-the-vendee"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -53164,6 +53699,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced an encyclopedia that had not been opened with the text of the Law of Suspects and four works by historians. The lowest death toll changes from 30,000 to about 40,000, and the number arrested from 300,000 to 500,000 to the 200,000 to 300,000 detained that Carla Hesse gives. Details that no opened source carries were cut: the committee’s twelve members, the 21 executed with Robespierre and 10,000 deaths in prison. Published."
       }
     ],
     "id": "reign-of-terror",
@@ -53197,40 +53736,61 @@
       "misconduct": [
         {
           "kind": "detention",
-          "quote": "the arrest of between 300,000 and half a million citizens"
+          "quote": "all suspects still at large be placed in custody"
+        },
+        {
+          "kind": "execution",
+          "quote": "executed without trial in regions of civil war"
         },
         {
           "kind": "persecution",
-          "quote": "a campaign of terror against suspected enemies"
+          "quote": "partisans of tyranny or federalism and enemies of liberty"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 30000,
+        "low": 40000,
         "high": 50000,
-        "note": "Total estimate including deaths in prison and summary killings; 16,594 were formally executed after a trial (World History Encyclopedia)"
+        "note": "Around 40,000 (Marisa Linton, from Donald Greer’s figures); some historians estimate as many as 50,000. 16,594 of them were sentenced to death by a court."
       },
       "affected": {
-        "low": 300000,
-        "high": 500000,
-        "note": "People arrestable under the Law of Suspects"
+        "low": 200000,
+        "high": 300000,
+        "note": "People detained as suspects between 1789 and 1795 (Carla Hesse)"
       },
-      "notes": "16,594 formal executions after trial; around 10,000 died in prison."
+      "notes": "16,594 death sentences between March 1793 and August 1794 (Donald Greer)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the radical phase of the French Revolution, the twelve-man Committee of Public Safety, set up on April 6, 1793, organized a campaign of terror against suspected enemies of the Revolution from September 1793. The Law of Suspects of September 17, 1793 allowed the arrest of between 300,000 and half a million citizens. The Terror ended when Maximilien Robespierre was arrested on 9 Thermidor (July 27, 1794) and guillotined the next day with 21 supporters. [s1]",
-      "who_was_affected": "People accused of opposing the Revolution: nobles, clergy, rival revolutionaries and many ordinary citizens.",
-      "what_the_records_show": "16,594 people were formally executed after a trial, and around 10,000 died in prison. Estimates of the total toll range from 30,000 to 50,000. [s1]",
+      "what_happened": "In 1793 power in the French Republic became concentrated in two committees of the National Convention, above all the Committee of Public Safety, created in April [s5]. A Revolutionary Tribunal was set up in Paris in March 1793 to hear the cases of people accused of counter-revolutionary crimes [s2]. The Law of Suspects of September 17, 1793 ordered that all suspects still at large be placed in custody [s1]. The law of 22 Prairial (June 10, 1794) took away the right to a defence counsel before the Revolutionary Tribunal [s5]. On July 28, 1794, Maximilien Robespierre was sentenced to death and executed [s4].",
+      "who_was_affected": "The law counted as suspects “those who, by their conduct, associations, comments, or writings have shown themselves partisans of tyranny or federalism and enemies of liberty” [s1]. It also named former nobles and their families who had not constantly shown their devotion to the Revolution [s1]. The large majority of those who died were not nobles [s2].",
+      "what_the_records_show": "The historian Donald Greer counted 16,594 death sentences between March 1793 and August 1794; around three quarters fell on people who had taken up arms against the Revolution [s2]. Around 20,000 more people were executed without trial in regions of civil war [s2]. Others died of illness in crowded prisons, in numbers that are uncertain [s2]. Marisa Linton puts the total at around 40,000 and notes that some historians estimate as many as 50,000 [s2]. Carla Hesse writes that approximately 200,000 to 300,000 people were detained as suspects between 1789 and 1795 [s3].",
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "16,594 formal executions are documented; totals of 30,000 to 50,000 include deaths in prison and summary killings.",
-              "source_id": "s1"
+              "view": "Linton, from Greer’s figures: 16,594 death sentences, around 20,000 executions without trial and an uncertain number of deaths in prison, around 40,000 in all.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Some historians estimate as many as 50,000.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "When did the Terror begin, and was it ever declared?",
+          "positions": [
+            {
+              "view": "Guillaume Ansart writes that the Convention declared terror “the order of the day” on September 5, 1793.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Marisa Linton writes that the Convention never did so, that laws enabling terror were passed over many months, and that historians disagree on when it began and ended.",
+              "source_id": "s2"
             }
           ]
         }
@@ -53240,25 +53800,66 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Reign of Terror (Harrison W. Mark, 2022)",
-        "publisher": "World History Encyclopedia",
-        "url": "https://www.worldhistory.org/Reign_of_Terror",
+        "tier": 1,
+        "title": "The Law of Suspects (September 17, 1793), in English translation",
+        "publisher": "Liberty, Equality, Fraternity: Exploring the French Revolution (George Mason University)",
+        "url": "https://revolution.chnm.org/d/417/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The first two articles of the law, translated from the official collection of French laws."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Rethinking the French Revolutionary Terror: Introduction (Marisa Linton, 2019)",
+        "publisher": "H-France Salon, volume 11",
+        "url": "https://h-france.net/Salon/SalonVol11no16.1.Introduction.Linton.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on the dates of the Terror, the Revolutionary Tribunal and the number of deaths read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Law, suspicion and social hermeneutics at the inception of the Terror, April 1793 (Carla Hesse, 2024)",
+        "publisher": "French History, Oxford University Press",
+        "url": "https://academic.oup.com/fh/article/38/1/83/7585712",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the parts on the Law of Suspects and the law of March 19, 1793 read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Habitual Terror and the Legislative Body in the Revolution (Mette Harder, 2019)",
+        "publisher": "H-France Salon, volume 11",
+        "url": "https://h-france.net/Salon/SalonVol11no16.4.Harder.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Invention of Modern State Terrorism during the French Revolution (Guillaume Ansart)",
+        "publisher": "Purdue University e-Pubs",
+        "url": "https://docs.lib.purdue.edu/cgi/viewcontent.cgi?article=1031&context=revisioning",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the part on the institutions of the Terror read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Needs a Tier 2 source (e.g. Donald Greer's 1935 statistical study of the Terror)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Donald Greer’s 1935 study directly.",
+      "Add the deaths in the Vendée, which historians count apart, with a link to that record."
+    ]
   },
   {
     "status": "review",
@@ -54341,7 +54942,7 @@
         "title": "OxyContin maker Purdue Pharma set to dissolve after judge approves its criminal sentence (April 28, 2026)",
         "publisher": "Oregon Public Broadcasting",
         "url": "https://www.opb.org/article/2026/04/28/oxycontin-maker-purdue-pharma-set-to-dissolve-after-judge-approves-its-criminal-sentence/",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260430125921/https://www.opb.org/article/2026/04/28/oxycontin-maker-purdue-pharma-set-to-dissolve-after-judge-approves-its-criminal-sentence/",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -55453,7 +56054,7 @@
         "title": "Clouds of Injustice: Bhopal disaster 20 years on (2004)",
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.ch/fr/themes/economie-et-droits-humains/exemples/justice-pour-bhopal/Clouds_of_injustice_Bericht_2004.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240328145052/https://www.amnesty.ch/fr/themes/economie-et-droits-humains/exemples/justice-pour-bhopal/Clouds_of_injustice_Bericht_2004.pdf",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -55503,7 +56104,7 @@
         "title": "Union of India v. Union Carbide Corporation, Curative Petition (C) Nos. 345–347 of 2010, order of March 14, 2023",
         "publisher": "Supreme Court of India",
         "url": "https://main.sci.gov.in/supremecourt/2010/60172/60172_2010_2_1501_42809_Judgement_14-Mar-2023.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240905181954/https://main.sci.gov.in/supremecourt/2010/60172/60172_2010_2_1501_42809_Judgement_14-Mar-2023.pdf",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -56418,7 +57019,7 @@
         "title": "Treaty of Nanjing (Nanking), 1842 (text)",
         "publisher": "USC U.S.-China Institute, University of Southern California",
         "url": "https://china.usc.edu/node/2127",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240729100401/https://china.usc.edu/node/2127",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       }
@@ -56635,7 +57236,7 @@
         "title": "Truth Commission: National Commission on the Disappeared (Argentina)",
         "publisher": "United States Institute of Peace",
         "url": "https://usip.org/node/80736",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20210317031354/https://www.usip.org/node/80736",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       },
@@ -56665,7 +57266,7 @@
         "title": "Final Document of the Military Junta on the War against Subversion and Terrorism (April 1983), in Spanish",
         "publisher": "Military Junta of Argentina, via Wikisource",
         "url": "https://es.wikisource.org/wiki/Documento_Final_de_la_Junta_Militar_sobre_la_guerra_contra_la_subversi%C3%B3n_y_el_terrorismo",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260618175941/https://es.wikisource.org/wiki/Documento_Final_de_la_Junta_Militar_sobre_la_guerra_contra_la_subversi%C3%B3n_y_el_terrorismo",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
       },
@@ -56832,16 +57433,20 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "kent-state-shootings",
       "tiananmen-square-protests"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added a resolution of the Mexican government’s victims’ commission (Tier 1), the National Security Archive’s count of the dead and a news report. The record now gives a range of deaths, 26 to 400, with the source of each number. Published."
       }
     ],
     "id": "tlatelolco-massacre",
@@ -56881,9 +57486,9 @@
     },
     "scale": {
       "killed": {
-        "low": null,
-        "high": null,
-        "note": "Hundreds dead or wounded (National Security Archive); no official toll"
+        "low": 26,
+        "high": 400,
+        "note": "26 in the government’s report of 1968; 44 confirmed in government archives; 325 reported by a British journalist; up to 400 according to relatives and activists"
       },
       "affected": null,
       "notes": ""
@@ -56891,9 +57496,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On October 2, 1968, ten days before the Mexico City Olympics, a student demonstration in the Plaza de las Tres Culturas at Tlatelolco 'ended in a storm of bullets'; afterward army and police seized surviving protesters [s1].",
-      "who_was_affected": "Student protesters and bystanders; hundreds lay dead or wounded [s1].",
-      "what_the_records_show": "Declassified US records published by the National Security Archive show the CIA found domestic conditions behind the unrest, with foreign involvement 'essentially negligible' [s1]. Eyewitnesses blamed the president's security forces, who entered the plaza backed by armored vehicles [s1].",
+      "what_happened": "On October 2, 1968, ten days before the Mexico City Olympics, a student demonstration in the Plaza de las Tres Culturas at Tlatelolco 'ended in a storm of bullets'; afterward army and police seized surviving protesters [s1]. About ten thousand people had come to hear the student speakers [s2]. Men of the army’s Olympia Battalion, in civilian clothes, sealed the building from which the speakers spoke, in an action coordinated with the army [s2].",
+      "who_was_affected": "Students, residents of the housing blocks and passers-by [s3]. The dead found in government files include students, soldiers, workers, a teacher, a housewife and a 15-year-old house servant [s3]. The government reported 1,043 people detained [s2].",
+      "what_the_records_show": "Declassified US records published by the National Security Archive show the CIA found domestic conditions behind the unrest, with foreign involvement 'essentially negligible' [s1]. Eyewitnesses blamed the president's security forces, who entered the plaza backed by armored vehicles [s1]. In 2006 researchers in Mexico’s opened archives found records that confirm the deaths of 44 people, 34 of them by name [s3]. A special prosecutor’s report of the same year counted 32 deaths in police, military and intelligence files and said that no final list could be made [s3]. In September 2018 a Mexican government body, the Executive Commission for Attention to Victims, ruled that human rights had been violated and ordered collective measures of remembrance [s2]. Its head said that the use of snipers to create chaos and terror was a crime of state [s4].",
       "what_those_responsible_said": [
         {
           "date": "1968-10",
@@ -56915,6 +57520,27 @@
               "source_id": "s1"
             }
           ]
+        },
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Hours after the shooting the federal government reported 26 dead.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Records in the government’s own archives confirm 44 deaths.",
+              "source_id": "s3"
+            },
+            {
+              "view": "John Rodda of the Guardian, who was there, reported 325 dead.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Relatives and activists say that there could have been 400.",
+              "source_id": "s4"
+            }
+          ]
         }
       ]
     },
@@ -56926,29 +57552,66 @@
         "publisher": "National Security Archive (George Washington University)",
         "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB10/intro.htm",
         "archived_url": "",
-        "checked": "2026-12-18",
+        "checked": "2026-12-27",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Resolución CEAV/CIE/0171/2018: collective measures for the victims of October 2, 1968",
+        "publisher": "Comisión Ejecutiva de Atención a Víctimas, Government of Mexico",
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/393074/CEAV-CIE-171-2018-ilovepdf-compressed.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the events, the section on the number of victims and the ruling read 2026-12-27",
+        "reliability": "A resolution of a Mexican government body. In Spanish; the copy is a scan."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Dead of Tlatelolco: Using the archives to exhume the past (Kate Doyle, October 1, 2006)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB201/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "CEAV reconoce que masacre de Tlatelolco de 1968 fue crimen de estado (September 25, 2018)",
+        "publisher": "El Economista (Agence France-Presse)",
+        "url": "https://www.eleconomista.com.mx/politica/CEAV-reconoce-que-masacre-de-Tlatelolco-de-1968-fue-crimen-de-estado-20180925-0064.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Spanish."
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "US agencies reported on the events at the time; their records found little foreign involvement [s1]."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add Mexico's special prosecutor (FEMOSPP) report or a Mexican government acknowledgment; add a sourced death toll range."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the special prosecutor’s report of 2006 itself."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "syrian-civil-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Swiss charges of 2024 against Rifaat al-Assad and the closing of the case after his death in 2026. The death toll changes from “up to 25,000” to the range of 3,000 to 60,000 that the Swiss prosecutors cite. Read Amnesty International’s account again. Published."
       }
     ],
     "id": "hama-massacre-1982",
@@ -56968,7 +57631,7 @@
     "responsible": [
       {
         "party": "Syria",
-        "unit": "Syrian army under the government of Hafez al-Assad"
+        "unit": "Syrian army and the Defence Brigades, under the government of Hafez al-Assad"
       }
     ],
     "type": {
@@ -56988,13 +57651,20 @@
           "kind": "detention",
           "quote": "mass arrests"
         }
+      ],
+      "legal": [
+        {
+          "status": "dismissed",
+          "by": "Swiss Federal Criminal Court (case closed after the accused died)",
+          "quote": "the Swiss Federal Criminal Court closed the case"
+        }
       ]
     },
     "scale": {
       "killed": {
-        "low": null,
-        "high": 25000,
-        "note": "May have reached 25,000 from both sides (Amnesty International)"
+        "low": 3000,
+        "high": 60000,
+        "note": "Estimates cited in the Swiss indictment of 2024. Amnesty International wrote that the toll may have reached 25,000, from both sides."
       },
       "affected": null,
       "notes": ""
@@ -57002,11 +57672,25 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the night of February 2, 1982, after a Muslim Brotherhood ambush of soldiers, Syrian troops began a 27-day assault on the city of Hama [s1]. It was followed by mass arrests and two weeks of house-to-house searches [s1].",
-      "who_was_affected": "Residents of Hama. The death toll may have reached 25,000, from both sides [s1].",
-      "what_the_records_show": "Amnesty International gathered survivor accounts on the 30th anniversary in 2012 [s1].",
+      "what_happened": "During the night of February 2, 1982, after a Muslim Brotherhood ambush of soldiers, Syrian troops began a 27-day assault on the city of Hama [s1]. Some 6,000 to 8,000 soldiers were sent, and old parts of the city were bombed from the air and shelled [s1]. On February 15 the defence minister announced that the uprising had been put down [s1]. It was followed by mass arrests and two weeks of house-to-house searches [s1]. Swiss prosecutors wrote that the Defence Brigades were the main force, and that several thousand civilians were allegedly executed on the spot or detained and tortured [s2].",
+      "who_was_affected": "Residents of Hama [s1]. Amnesty International wrote that the death toll may have reached 25,000, from both sides [s1]. Swiss prosecutors cited estimates of between 3,000 and 60,000 deaths and wrote that a majority were civilians [s2].",
+      "what_the_records_show": "Amnesty International gathered survivor accounts on the 30th anniversary in 2012 [s1]. It wrote that the reports of the time conflicted, and that some of them concerned killings by opposition groups [s1]. In March 2024 the Office of the Attorney General of Switzerland charged Rifaat al-Assad, who commanded the Defence Brigades and the operation in Hama, with war crimes and crimes against humanity [s2]. He died in January 2026 without facing trial, and on March 31, 2026 the Swiss Federal Criminal Court closed the case [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "Amnesty International wrote that the final death toll may have reached 25,000, from both sides.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The Swiss indictment cited estimates of between 3,000 and 60,000 deaths in the city.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -57016,18 +57700,42 @@
         "publisher": "Amnesty International",
         "url": "https://amnesty.org/en/latest/news/2012/02/syria-years-hama-survivors-recount-horror",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "International Criminal Law: Rifaat Al Assad to stand trial before the Federal Criminal Court (March 12, 2024)",
+        "publisher": "Office of the Attorney General of Switzerland",
+        "url": "https://www.admin.ch/en/nsb?id=100363",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A prosecutor’s statement of charges. No court ruled on them."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Rifaat al-Assad (case page)",
+        "publisher": "TRIAL International",
+        "url": "https://trialinternational.org/case/rifaat-al-assad/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the entries of 2026 on the closing of the case read 2026-12-27",
+        "reliability": "The organisation filed the complaint that began the Swiss case."
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Candidates: declassified US DIA report on Hama (1982); add Rifaat al-Assad's command role with a source."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the US Defense Intelligence Agency’s report of May 1982 from an official copy; it estimated about 2,000 dead.",
+      "Read the Swiss court’s decision of March 31, 2026 itself."
+    ]
   },
   {
     "status": "published",
@@ -57402,7 +58110,7 @@
         "tier": 1,
         "title": "Late lessons from early warnings, chapter 5: Minamata disease (2013)",
         "publisher": "European Environment Agency",
-        "url": "https://www.eea.europa.eu/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-5",
+        "url": "https://www.eea.europa.eu/en/analysis/publications/late-lessons-2/late-lessons-chapters/late-lessons-ii-chapter-5/",
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
@@ -59291,7 +59999,7 @@
         "title": "Haag, C., \"Double Check: Operation Highjump\" (Apr. 26, 2023)",
         "publisher": "Logically Facts",
         "url": "https://www.logicallyfacts.com/en/analysis/double-check-operation-highjump",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240525044752/https://www.logicallyfacts.com/en/analysis/double-check-operation-highjump",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       },
@@ -61390,7 +62098,7 @@
         "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
         "publisher": "Associated Press (via OPB)",
         "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260509071157/https://www.opb.org/article/2026/05/08/pentagon-ufo-files/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       },
@@ -61410,7 +62118,7 @@
         "title": "UAP Records Research (KONA BLUE)",
         "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
         "url": "https://www.aaro.mil/UAP-Records-Research/",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240529223305/https://www.aaro.mil/UAP-Records-Research/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -61609,7 +62317,7 @@
         "title": "UAP Records Research (KONA BLUE)",
         "publisher": "All-domain Anomaly Resolution Office, U.S. Department of Defense",
         "url": "https://www.aaro.mil/UAP-Records-Research/",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20240529223305/https://www.aaro.mil/UAP-Records-Research/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       },
@@ -61639,7 +62347,7 @@
         "title": "Binkley, C. and Kim, S. M., \"Pentagon begins releasing new files on UFOs and says the public can draw its own conclusions\" (May 8, 2026)",
         "publisher": "Associated Press (via OPB)",
         "url": "https://opb.org/article/2026/05/08/pentagon-ufo-files",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260509071157/https://www.opb.org/article/2026/05/08/pentagon-ufo-files/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -62571,7 +63279,7 @@
         "title": "Jacobs, F., \"Hollow Earth, with Holes at the Poles\" (Strange Maps, 2007)",
         "publisher": "UC Santa Barbara Department of Geography (reposted)",
         "url": "https://legacy.geog.ucsb.edu/hollow-earth-with-holes-at-the-poles/",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20241206091312/https://legacy.geog.ucsb.edu/hollow-earth-with-holes-at-the-poles/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -62967,7 +63675,7 @@
         "title": "The safety of the LHC",
         "publisher": "CERN",
         "url": "https://public-archive.web.cern.ch/en/LHC/Safety-en.html",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20250322182056/https://public-archive.web.cern.ch/en/LHC/Safety-en.html",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       }
@@ -65509,7 +66217,7 @@
         "title": "State Council of the PRC, \"Planning Outline for the Construction of a Social Credit System (2014-2020)\" (GF No. (2014)21, June 14, 2014; trans. R. Creemers)",
         "publisher": "DigiChina, Stanford University",
         "url": "https://digichina.stanford.edu/work/planning-outline-for-the-construction-of-a-social-credit-system-2014-2020",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20261012071604/https://digichina.stanford.edu/work/planning-outline-for-the-construction-of-a-social-credit-system-2014-2020/",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
       },
@@ -68076,7 +68784,7 @@
         "title": "Finneran, N. and Welch, C., \"Barbadian Gothic: The Moving Coffins of the Chase Vault in Socio-Cultural Context,\" Folklore 131(1), 2020, pp. 55-75",
         "publisher": "University of Winchester repository",
         "url": "https://cris.winchester.ac.uk/ws/portalfiles/portal/3301458/2497266_Finneran_BarbadianGothic_withstatement.pdf",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20241213075348/https://cris.winchester.ac.uk/ws/portalfiles/portal/3301458/2497266_Finneran_BarbadianGothic_withstatement.pdf",
         "checked": "2026-12-21",
         "link_status": "opened and read; claims checked 2026-12-21"
       },
@@ -71479,7 +72187,7 @@
         "title": "Disappearance of migrant children in the EU (May 22, 2025)",
         "publisher": "European Parliamentary Research Service",
         "url": "https://epthinktank.eu/2025/05/22/disappearance-of-migrant-children-in-the-eu-2/",
-        "archived_url": "",
+        "archived_url": "https://web.archive.org/web/20260306003445/https://epthinktank.eu/2025/05/22/disappearance-of-migrant-children-in-the-eu-2/",
         "checked": "2026-12-24",
         "link_status": "opened and read; claims checked 2026-12-24"
       }

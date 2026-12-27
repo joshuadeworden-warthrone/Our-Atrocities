@@ -2,6 +2,156 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-anti-apartheid-protests",
+      "date": "2026-12-27",
+      "record": "anti-apartheid-protests",
+      "kind": "number",
+      "before": "The record gave at least 176 dead in the Soweto uprising of 1976.",
+      "after": "It gives 575, the government inquiry’s count for the whole country from June 1976 to February 1977. No count for Soweto alone is shown.",
+      "why": "The Truth and Reconciliation Commission’s report was read. It gives the Cillie Commission’s figure of 575 dead nationwide, 390 of them in the Transvaal, and itself writes of more than 575. No opened source supported the earlier 176 for Soweto.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-hama-massacre-1982",
+      "date": "2026-12-27",
+      "record": "hama-massacre-1982",
+      "kind": "number",
+      "before": "The record gave up to 25,000 dead.",
+      "after": "It gives 3,000 to 60,000.",
+      "why": "Swiss prosecutors, in their indictment of 2024, cite estimates of between 3,000 and 60,000 deaths. Amnesty International’s figure of up to 25,000 stays in the record.",
+      "sources": [
+        "s2",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-reign-of-terror",
+      "date": "2026-12-27",
+      "record": "reign-of-terror",
+      "kind": "number",
+      "before": "The record gave 30,000 to 50,000 dead and 300,000 to 500,000 people who could be arrested.",
+      "after": "It gives about 40,000 to 50,000 dead and 200,000 to 300,000 people detained.",
+      "why": "The old numbers came from an encyclopedia that was not opened. Marisa Linton gives around 40,000 dead, with some historians as high as 50,000. Carla Hesse gives 200,000 to 300,000 detained between 1789 and 1795.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-second-congo-war",
+      "date": "2026-12-27",
+      "record": "second-congo-war",
+      "kind": "fact",
+      "before": "The record said that the UN report found that Rwanda’s army “may have committed acts which could constitute crimes of genocide” in this war.",
+      "after": "It says that the report’s words on genocide concern attacks on Hutu refugees in 1996 and 1997, before this war, and that the report also gives reasons a court might not find genocide.",
+      "why": "The UN Mapping Report itself was read. The earlier words came from a UN news article.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nader-shah-sack-of-delhi",
+      "date": "2026-12-27",
+      "record": "nader-shah-sack-of-delhi",
+      "kind": "date",
+      "before": "The record gave March 1739 and said that around 30,000 people had been killed.",
+      "after": "It gives March 22, 1739, and 20,000 to 30,000 killed.",
+      "why": "Encyclopaedia Iranica and Michael Axworthy both give the day and the hours. The number is the police chief’s estimate of 20,000 to 30,000.",
+      "sources": [
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-st-bartholomews-day-massacre",
+      "date": "2026-12-27",
+      "record": "st-bartholomews-day-massacre",
+      "kind": "number",
+      "before": "The record gave 5,000 to 30,000 dead in all of France.",
+      "after": "It gives 5,000 to about 14,000.",
+      "why": "The old numbers came from an encyclopedia that could not be opened. The histories that were read give 2,000 to 4,000 dead in Paris and 3,000 to at least 10,000 in the provinces.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sri-lanka-war-end-2009",
+      "date": "2026-12-27",
+      "record": "sri-lanka-war-end-2009",
+      "kind": "number",
+      "before": "The record gave 40,000 civilian deaths and said that the Tamil Tigers used civilians as human shields.",
+      "after": "It gives 7,721 to 40,000, and says that the Tamil Tigers held civilians as hostages and as a human buffer.",
+      "why": "The UN panel wrote that there could have been as many as 40,000 deaths and that no figure is reliable. It found that holding civilians back was hostage-taking and not, in law, the use of human shields.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-massacre-of-verden",
+      "date": "2026-12-27",
+      "record": "massacre-of-verden",
+      "kind": "fact",
+      "before": "The record said that the Royal Frankish Annals are the only source for the event and gave 4,500 dead as a fixed number.",
+      "after": "It says that other annals of the time also report the killing, and gives 4,500 as the most.",
+      "why": "A 2021 study compares the different annals for 782 and reports that the number is widely considered an exaggeration.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-deir-yassin-massacre",
+      "date": "2026-12-27",
+      "record": "deir-yassin-massacre",
+      "kind": "fact",
+      "before": "The record said that the Red Cross delegate reported about 150 bodies in a cave and about 50 elsewhere.",
+      "after": "It says what his own report says: the Irgun commander told him of about 200 dead, and he saw about 50 bodies in the village and about 20 between the lines.",
+      "why": "The earlier wording came from a British report of what the delegate “is said to have stated”. His own report is now read.",
+      "sources": [
+        "s3",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-tlatelolco-massacre",
+      "date": "2026-12-27",
+      "record": "tlatelolco-massacre",
+      "kind": "number",
+      "before": "The record gave no number of dead.",
+      "after": "It gives 26 to 400.",
+      "why": "The government reported 26 dead in 1968. Its own archives confirm 44. A British journalist reported 325, and relatives and activists say up to 400.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-gaza-war-2008-2009",
+      "date": "2026-12-27",
+      "record": "gaza-war-2008-2009",
+      "kind": "number",
+      "before": "The record gave 1,166 to 1,417 Palestinians killed.",
+      "after": "It gives 1,166 to 1,444.",
+      "why": "The Goldstone report also gives the Gaza authorities’ count of 1,444, which is the highest.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-kafr-qasim-massacre",
       "date": "2026-12-27",
       "record": "kafr-qasim-massacre",
