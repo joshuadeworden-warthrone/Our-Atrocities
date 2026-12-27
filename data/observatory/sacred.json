@@ -1,0 +1,2161 @@
+[
+ {
+  "id": "pleiades",
+  "title": {
+   "en": "The Pleiades",
+   "es": "Las Pléyades"
+  },
+  "sub": {
+   "en": "Seven stars that keep the year",
+   "es": "Siete estrellas que miden el año"
+  },
+  "what": {
+   "en": "A young cluster of more than a thousand stars, about 440 light years away. The eye sees six or seven. Each spring the sun passes near them and hides them for weeks. Their return before dawn, or their rising at dusk, comes at the same time every year, so peoples far apart have set their calendars by them.",
+   "es": "Un cúmulo joven de más de mil estrellas, a unos 440 años luz. A simple vista se ven seis o siete. Cada primavera del norte el Sol pasa cerca de ellas y las oculta durante semanas. Su regreso antes del alba, o su salida al anochecer, llega siempre en la misma época, y por eso pueblos muy alejados entre sí han fijado con ellas su calendario."
+  },
+  "voices": [
+   {
+    "id": "matariki",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Māori",
+     "es": "Maoríes"
+    },
+    "when": {
+     "en": "Today, from old knowledge",
+     "es": "Hoy, con saber antiguo"
+    },
+    "title": {
+     "en": "Matariki remembers the dead",
+     "es": "Matariki recuerda a los muertos"
+    },
+    "text": {
+     "en": "When the cluster returns to the dawn sky in midwinter, the new year begins. Nine stars are named, each with its own care: food from the soil, fresh water, the sea, the rain, the winds. Pōhutukawa is tied to those who have died, and Hiwa-i-te-Rangi to hopes for the year ahead. Some peoples of the west and north look to Puanga, the star Rigel, instead.",
+     "es": "Cuando el cúmulo vuelve al cielo del alba en pleno invierno, empieza el año nuevo. Se nombran nueve estrellas, cada una con su cuidado: el alimento de la tierra, el agua dulce, el mar, la lluvia, los vientos. Pōhutukawa está unida a quienes han muerto, y Hiwa-i-te-Rangi a las esperanzas del año que empieza. Algunos pueblos del oeste y del norte miran en cambio a Puanga, la estrella Rigel."
+    },
+    "see": {
+     "en": "Late June, an hour and a half before sunrise: Matariki stands low in the northeast. Up is down here for a visitor from the north, and Orion lies on its side.",
+     "es": "Finales de junio, hora y media antes de salir el Sol: Matariki está baja en el noreste. Para quien viene del norte, aquí todo está al revés, y Orión aparece tumbado."
+    },
+    "place": {
+     "en": "Wellington, Aotearoa New Zealand",
+     "es": "Wellington, Aotearoa Nueva Zelanda",
+     "lat": -41.29,
+     "lon": 174.78
+    },
+    "at": [
+     2027,
+     6,
+     25,
+     6,
+     0
+    ],
+    "aim": "Alcyone",
+    "fov": 46,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 75
+    },
+    "expect": {
+     "height_Alcyone": 7.3,
+     "height_sun": -15.6
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "Matariki",
+      "es": "Matariki"
+     },
+     {
+      "at": "Rigel",
+      "en": "Puanga",
+      "es": "Puanga"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The stars of Matariki",
+      "who": "Rangi Mātāmua, Te Papa Tongarewa",
+      "url": "https://tepapa.govt.nz/digital-museum/explore-digital-museum/matariki-maori-new-year/what-and-who-matariki/stars-matariki",
+      "for": {
+       "en": "the nine stars and what each is tied to",
+       "es": "las nueve estrellas y a qué está unida cada una"
+      }
+     },
+     {
+      "title": "Why some iwi acknowledge Puanga instead of Matariki",
+      "who": "University of Auckland, 2025",
+      "url": "https://www.auckland.ac.nz/en/news/2025/06/16/tkmp-puanga-2025.html",
+      "for": {
+       "en": "Puanga",
+       "es": "Puanga"
+      }
+     }
+    ]
+   },
+   {
+    "id": "makahiki",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Hawaiians",
+     "es": "Hawaianos"
+    },
+    "when": {
+     "en": "Kept today, from before 1778",
+     "es": "Se celebra hoy, desde antes de 1778"
+    },
+    "title": {
+     "en": "Makaliʻi rises, and war stops",
+     "es": "Sale Makaliʻi y cesa la guerra"
+    },
+    "text": {
+     "en": "When Makaliʻi rises as the sun goes down, the season of Makahiki begins. For four months war was forbidden. People rested, feasted and competed, and brought offerings to Lono, the god of rain, growth and peace. Chiefs collected those offerings, and under Kamehameha I they also served as a tax.",
+     "es": "Cuando Makaliʻi sale al ponerse el Sol, empieza la temporada de Makahiki. Durante cuatro meses la guerra estaba prohibida. La gente descansaba, festejaba, competía y llevaba ofrendas a Lono, dios de la lluvia, el crecimiento y la paz. Los jefes recogían esas ofrendas, y con Kamehameha I sirvieron también de impuesto."
+    },
+    "see": {
+     "en": "In mid November the sun sets at 17:22 by the sun’s own time, and Makaliʻi clears the opposite horizon four minutes later.",
+     "es": "A mediados de noviembre el Sol se pone a las 17:22, hora solar, y Makaliʻi asoma por el horizonte opuesto cuatro minutos después."
+    },
+    "place": {
+     "en": "Hawaiʻi Island",
+     "es": "Isla de Hawái",
+     "lat": 19.7,
+     "lon": -155.9
+    },
+    "at": [
+     2027,
+     11,
+     17,
+     18,
+     40
+    ],
+    "aim": "Alcyone",
+    "fov": 52,
+    "slide": {
+     "unit": "minute",
+     "from": -85,
+     "to": 150
+    },
+    "expect": {
+     "height_Alcyone": 16,
+     "height_sun": -18.5
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "Makaliʻi",
+      "es": "Makaliʻi"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Makahiki",
+      "who": "US National Park Service, Haleakalā",
+      "url": "https://www.nps.gov/hale/learn/historyculture/makahiki.htm",
+      "for": {
+       "en": "the rising at sunset, Lono, the ban on war, the offerings",
+       "es": "la salida al anochecer, Lono, la prohibición de la guerra, las ofrendas"
+      }
+     },
+     {
+      "title": "The rise of Makaliʻi marks a Hawaiian new year",
+      "who": "Kamehameha Schools",
+      "url": "https://kaiwakiloumoku.ksbe.edu/article/essays-makahiki-the-rise-of-makalii-marks-a-hawaiian-new-year",
+      "for": {
+       "en": "the season as Hawaiians teach it",
+       "es": "la temporada tal como la enseñan los hawaianos"
+      }
+     }
+    ]
+   },
+   {
+    "id": "andes",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Farmers of the high Andes",
+     "es": "Campesinos de los Andes altos"
+    },
+    "when": {
+     "en": "For at least 400 years",
+     "es": "Desde hace al menos 400 años"
+    },
+    "title": {
+     "en": "Dim stars, late rain",
+     "es": "Estrellas apagadas, lluvia tardía"
+    },
+    "text": {
+     "en": "Around 24 June, before dawn, farmers judge how bright and large the cluster looks. Clear stars promise early rain and a good potato harvest. Dim ones mean waiting to plant. In 2000 three scientists showed why it works: in El Niño years thin high cloud veils the stars in June, and little rain follows months later.",
+     "es": "Hacia el 24 de junio, antes del alba, los campesinos juzgan lo brillante y grande que se ve el cúmulo. Estrellas claras prometen lluvia temprana y buena cosecha de papa. Si se ven apagadas, conviene sembrar más tarde. En 2000 tres científicos explicaron por qué funciona: en los años de El Niño una nube alta y fina vela las estrellas en junio, y meses después llueve poco."
+    },
+    "see": {
+     "en": "The cluster before dawn on 24 June. The model has no clouds, so it always shows the good year.",
+     "es": "El cúmulo antes del alba del 24 de junio. El modelo no tiene nubes, así que siempre muestra el año bueno."
+    },
+    "place": {
+     "en": "Cusco region, Peru",
+     "es": "Región de Cusco, Perú",
+     "lat": -13.52,
+     "lon": -71.97
+    },
+    "at": [
+     2027,
+     6,
+     24,
+     5,
+     0
+    ],
+    "aim": "Alcyone",
+    "fov": 30,
+    "slide": {
+     "unit": "minute",
+     "from": -45,
+     "to": 80
+    },
+    "expect": {
+     "height_Alcyone": 12,
+     "height_sun": -19.4
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "Pleiades",
+      "es": "Pléyades"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Forecasting Andean rainfall and crop yield from the influence of El Niño on Pleiades visibility",
+      "who": "B. Orlove, J. Chiang and M. Cane, Nature 403 (2000)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10638752",
+      "for": {
+       "en": "the study. We read the university’s account of it, not the full paper",
+       "es": "el estudio. Leímos el resumen de la universidad, no el artículo completo"
+      }
+     },
+     {
+      "title": "Andean farmers and the Pleiades",
+      "who": "Columbia University, 2000",
+      "url": "https://www.columbia.edu/cu/pr/00/01/pleiades.html",
+      "for": {
+       "en": "what the farmers do, and why it works",
+       "es": "qué hacen los campesinos y por qué funciona"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Here a practice was tested, and it holds. That tells us about cloud and rain, not about a power in the stars.",
+     "es": "Aquí se puso a prueba una práctica, y se sostiene. Eso nos habla de nubes y lluvia, no de un poder de las estrellas."
+    }
+   },
+   {
+    "id": "hesiod",
+    "kind": "text",
+    "living": false,
+    "people": {
+     "en": "Greek farmers",
+     "es": "Campesinos griegos"
+    },
+    "when": {
+     "en": "About 700 BCE",
+     "es": "Hacia el 700 a. C."
+    },
+    "title": {
+     "en": "Forty nights in hiding",
+     "es": "Cuarenta noches escondidas"
+    },
+    "text": {
+     "en": "The poet Hesiod tells his brother to harvest when the daughters of Atlas rise and to plough when they set. In myth they were seven sisters set among the stars. In the poem they are a farmer’s clock.",
+     "es": "El poeta Hesíodo dice a su hermano que siegue cuando salen las hijas de Atlas y que are cuando se ponen. En el mito eran siete hermanas colocadas entre las estrellas. En el poema son el reloj del campesino."
+    },
+    "see": {
+     "en": "In our model they sink into the dusk about 5 April and return at dawn about 17 May: 42 nights. Hesiod says forty.",
+     "es": "En nuestro modelo se hunden en el crepúsculo hacia el 5 de abril y vuelven al alba hacia el 17 de mayo: 42 noches. Hesíodo dice cuarenta."
+    },
+    "place": {
+     "en": "Askra, Boeotia, Greece",
+     "es": "Ascra, Beocia, Grecia",
+     "lat": 38.33,
+     "lon": 23.08
+    },
+    "at": [
+     -699,
+     5,
+     30,
+     3,
+     25
+    ],
+    "aim": "Alcyone",
+    "fov": 40,
+    "slide": {
+     "unit": "day",
+     "from": -60,
+     "to": 60
+    },
+    "expect": {
+     "height_Alcyone": 9.1,
+     "height_sun": -12.8
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "daughters of Atlas",
+      "es": "hijas de Atlas"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Works and Days, lines 383 to 387",
+      "who": "Hesiod, translated by H. G. Evelyn-White, 1914",
+      "url": "https://cts.perseids.org/read/greekLit/tlg0020/tlg002/perseus-eng2/360-440",
+      "for": {
+       "en": "the words quoted here",
+       "es": "las palabras citadas aquí"
+      }
+     }
+    ],
+    "quote": {
+     "en": "Forty nights and days they are hidden and appear again as the year moves round.",
+     "es": "Cuarenta noches y días están ocultas, y aparecen de nuevo cuando el año da la vuelta."
+    }
+   },
+   {
+    "id": "krittika",
+    "kind": "text",
+    "living": true,
+    "people": {
+     "en": "Priests of Vedic India",
+     "es": "Sacerdotes de la India védica"
+    },
+    "when": {
+     "en": "First millennium BCE",
+     "es": "Primer milenio a. C."
+    },
+    "title": {
+     "en": "The Kṛttikās, wives of the Seven Sages",
+     "es": "Las Kṛttikās, esposas de los Siete Sabios"
+    },
+    "text": {
+     "en": "A priestly text discusses under which stars to light the sacred fires. The Kṛttikās belong to Agni, the fire, and it says that they never leave the east. An objection follows: they were once wives of the seven Rishis, the stars of the Dipper, and now live apart from them. Hindu calendars still count Kṛttikā among the stations of the moon.",
+     "es": "Un texto sacerdotal discute bajo qué estrellas encender los fuegos sagrados. Las Kṛttikās pertenecen a Agni, el fuego, y dice que nunca abandonan el este. Sigue una objeción: fueron esposas de los siete Rishis, las estrellas del Carro, y ahora viven separadas de ellos. Los calendarios hindúes aún cuentan a Kṛttikā entre las estaciones de la Luna."
+    },
+    "see": {
+     "en": "In 800 BCE they rose about 13 degrees north of due east. They rose exactly in the east around 2900 BCE.",
+     "es": "En el 800 a. C. salían unos 13 grados al norte del este. Salían justo por el este hacia el 2900 a. C."
+    },
+    "place": {
+     "en": "Kurukshetra, India",
+     "es": "Kurukshetra, India",
+     "lat": 29.97,
+     "lon": 76.88
+    },
+    "at": [
+     -799,
+     9,
+     30,
+     19,
+     20
+    ],
+    "aim": "Alcyone",
+    "fov": 46,
+    "slide": {
+     "unit": "minute",
+     "from": -40,
+     "to": 240
+    },
+    "expect": {
+     "bearing_Alcyone": 81,
+     "height_Alcyone": 8.4
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "Kṛttikās",
+      "es": "Kṛttikās"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Satapatha Brahmana 2.1.2",
+      "who": "translated by J. Eggeling, 1882",
+      "url": "https://sacred-texts.com/hin/sbr/sbe12/sbe1241.htm",
+      "for": {
+       "en": "the Kṛttikās, the east and the seven Rishis",
+       "es": "las Kṛttikās, el este y los siete Rishis"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Some take the line about the east as an observation and date the text to the third millennium BCE. It may as well be a ritual saying or an old memory. One sentence cannot date a book.",
+     "es": "Algunos toman la frase del este como una observación y fechan el texto en el tercer milenio a. C. También puede ser una fórmula ritual o un recuerdo antiguo. Una sola frase no puede fechar un libro."
+    },
+    "quote": {
+     "en": "They do not move away from the eastern quarter.",
+     "es": "No se apartan de la región oriental."
+    }
+   }
+  ]
+ },
+ {
+  "id": "orion",
+  "title": {
+   "en": "Orion",
+   "es": "Orión"
+  },
+  "sub": {
+   "en": "One figure, three powers",
+   "es": "Una figura, tres poderes"
+  },
+  "what": {
+   "en": "The three stars of the belt are giants, between about 1,000 and 2,000 light years away. They only look like neighbors. They stand almost over the equator, so every people on earth can see them.",
+   "es": "Las tres estrellas del cinturón son gigantes, a entre 1000 y 2000 años luz, más o menos. Solo parecen vecinas. Están casi sobre el ecuador, así que todos los pueblos de la Tierra pueden verlas."
+  },
+  "voices": [
+   {
+    "id": "sah",
+    "kind": "belief",
+    "living": false,
+    "people": {
+     "en": "Ancient Egyptians",
+     "es": "Antiguos egipcios"
+    },
+    "when": {
+     "en": "About 2300 BCE",
+     "es": "Hacia el 2300 a. C."
+    },
+    "title": {
+     "en": "Osiris is come as Sah",
+     "es": "Osiris ha venido como Sah"
+    },
+    "text": {
+     "en": "Texts carved inside royal pyramids send the dead king to the sky. There he rises and sets with Sah, the stars of our Orion, in whom Osiris returns. Sopdet, our Sirius, leads them both. Osiris had died and lived again, and the king was to do the same.",
+     "es": "Los textos grabados dentro de las pirámides reales envían al rey muerto al cielo. Allí sale y se pone con Sah, las estrellas de nuestro Orión, en quien regresa Osiris. Sopdet, nuestra Sirio, los guía a los dos. Osiris había muerto y vivía de nuevo, y el rey debía hacer lo mismo."
+    },
+    "see": {
+     "en": "Before dawn in August, Sah climbs in the southeast and Sopdet follows, as the text says.",
+     "es": "Antes del alba, en agosto, Sah sube por el sureste y Sopdet lo sigue, como dice el texto."
+    },
+    "place": {
+     "en": "Saqqara, Egypt",
+     "es": "Saqqara, Egipto",
+     "lat": 29.87,
+     "lon": 31.22
+    },
+    "at": [
+     -2299,
+     8,
+     10,
+     3,
+     30
+    ],
+    "aim": "Alnilam",
+    "fov": 66,
+    "slide": {
+     "unit": "minute",
+     "from": -100,
+     "to": 60
+    },
+    "expect": {
+     "height_Alnilam": 31,
+     "height_Sirius": 11.6
+    },
+    "names": [
+     {
+      "at": "Alnilam",
+      "en": "Sah",
+      "es": "Sah"
+     },
+     {
+      "at": "Sirius",
+      "en": "Sopdet",
+      "es": "Sopdet"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The Pyramid Texts, utterance 442",
+      "who": "translated by S. A. B. Mercer, 1952",
+      "url": "https://sacred-texts.com/egy/pyt/pyt23.htm",
+      "for": {
+       "en": "Osiris as Sah, and Sothis as the leader. It is an old translation",
+       "es": "Osiris como Sah, y Sothis como guía. Es una traducción antigua"
+      }
+     }
+    ],
+    "limit": {
+     "en": "How the Egyptians drew Sah among these stars is not known for certain, so we draw no figure. The popular idea that the pyramids of Giza copy the belt is not in any Egyptian text.",
+     "es": "No se sabe con certeza cómo dibujaban los egipcios a Sah entre estas estrellas, así que no trazamos ninguna figura. La idea popular de que las pirámides de Guiza copian el cinturón no está en ningún texto egipcio."
+    },
+    "quote": {
+     "en": "Thou ascendest with Sah on the eastern side of the sky.",
+     "es": "Asciendes con Sah por el lado oriental del cielo."
+    }
+   },
+   {
+    "id": "shepherd",
+    "kind": "text",
+    "living": false,
+    "people": {
+     "en": "Babylonians",
+     "es": "Babilonios"
+    },
+    "when": {
+     "en": "Around 1000 BCE",
+     "es": "Hacia el 1000 a. C."
+    },
+    "title": {
+     "en": "The True Shepherd of Anu",
+     "es": "El Verdadero Pastor de Anu"
+    },
+    "text": {
+     "en": "The star list Mul-Apin gives nearly every star to a god. These stars are the True Shepherd of Anu, the god of heaven, and stand for Papsukkal, minister of Anu and Ishtar. The same list notes which stars rise as others set, so it is worship and measurement on one tablet.",
+     "es": "La lista de estrellas Mul-Apin asigna casi cada estrella a un dios. Estas son el Verdadero Pastor de Anu, el dios del cielo, y representan a Papsukkal, ministro de Anu e Ishtar. La misma lista anota qué estrellas salen cuando otras se ponen, así que en una sola tablilla hay culto y medida."
+    },
+    "see": {
+     "en": "The Shepherd at his highest in January. The seven bright dots ahead of him are the Stars, which the same list calls the seven great gods.",
+     "es": "El Pastor en lo más alto, en enero. Los puntos brillantes que lo preceden son las Estrellas, que la misma lista llama los siete grandes dioses."
+    },
+    "place": {
+     "en": "Babylon, Iraq",
+     "es": "Babilonia, Irak",
+     "lat": 32.54,
+     "lon": 44.42
+    },
+    "at": [
+     -999,
+     1,
+     15,
+     20,
+     0
+    ],
+    "aim": "Alnilam",
+    "fov": 64,
+    "slide": {
+     "unit": "minute",
+     "from": -120,
+     "to": 260
+    },
+    "expect": {
+     "height_Alnilam": 49.3,
+     "height_Alcyone": 55
+    },
+    "names": [
+     {
+      "at": "Alnilam",
+      "en": "True Shepherd of Anu",
+      "es": "Verdadero Pastor de Anu"
+     },
+     {
+      "at": "Alcyone",
+      "en": "The Seven",
+      "es": "Los Siete"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Mul-Apin, tablet 1",
+      "who": "Open Richly Annotated Cuneiform Corpus",
+      "url": "https://oracc.museum.upenn.edu/cams/gkab/Q002715/html",
+      "for": {
+       "en": "the Shepherd in line 44, the Seven in line 42",
+       "es": "el Pastor en la línea 44, los Siete en la línea 42"
+      }
+     }
+    ]
+   },
+   {
+    "id": "job",
+    "kind": "text",
+    "living": true,
+    "people": {
+     "en": "The Hebrew Bible",
+     "es": "La Biblia hebrea"
+    },
+    "when": {
+     "en": "Middle of the first millennium BCE",
+     "es": "Mediados del primer milenio a. C."
+    },
+    "title": {
+     "en": "Who can loose the bands of Orion?",
+     "es": "¿Quién puede desatar las cuerdas de Orión?"
+    },
+    "text": {
+     "en": "God answers Job from the storm with questions. Can a man tie or untie the stars? Here the stars are not gods. They are things made, and they show how small the one who asks is. The Hebrew word is Kesil, which also means fool.",
+     "es": "Dios responde a Job desde la tormenta con preguntas. ¿Puede un hombre atar o desatar las estrellas? Aquí las estrellas no son dioses. Son cosas creadas, y muestran lo pequeño que es quien pregunta. La palabra hebrea es Kesil, que también significa necio."
+    },
+    "see": {
+     "en": "Kesil and Kimah over Jerusalem in January.",
+     "es": "Kesil y Kimah sobre Jerusalén, en enero."
+    },
+    "place": {
+     "en": "Jerusalem",
+     "es": "Jerusalén",
+     "lat": 31.78,
+     "lon": 35.23
+    },
+    "at": [
+     -499,
+     1,
+     15,
+     21,
+     0
+    ],
+    "aim": "Alnilam",
+    "fov": 66,
+    "slide": {
+     "unit": "minute",
+     "from": -150,
+     "to": 240
+    },
+    "expect": {
+     "height_Alnilam": 50,
+     "height_Alcyone": 47.5
+    },
+    "names": [
+     {
+      "at": "Alnilam",
+      "en": "Kesil",
+      "es": "Kesil"
+     },
+     {
+      "at": "Alcyone",
+      "en": "Kimah?",
+      "es": "¿Kimah?"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Job 38:31, King James Version",
+      "who": "Bible Hub",
+      "url": "https://biblehub.com/kjv/job/38-31.htm",
+      "for": {
+       "en": "the words quoted here",
+       "es": "las palabras citadas aquí"
+      }
+     },
+     {
+      "title": "Constellations",
+      "who": "The Jewish Encyclopedia, 1906",
+      "url": "https://jewishencyclopedia.com/articles/4626-constellations",
+      "for": {
+       "en": "which stars Kesil and Kimah are, and the doubts",
+       "es": "qué estrellas son Kesil y Kimah, y las dudas"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Kesil is almost surely Orion. Kimah is usually read as the Pleiades, but some scholars have argued for Sirius or another star.",
+     "es": "Kesil es casi con seguridad Orión. Kimah suele leerse como las Pléyades, pero algunos estudiosos han defendido Sirio u otra estrella."
+    },
+    "quote": {
+     "en": "Canst thou bind the sweet influences of Pleiades, or loose the bands of Orion?",
+     "es": "¿Puedes atar las dulces influencias de las Pléyades o desatar las cuerdas de Orión?"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dipper",
+  "title": {
+   "en": "The Dipper",
+   "es": "El Carro"
+  },
+  "sub": {
+   "en": "A carriage, a bear, a way out",
+   "es": "Un carruaje, una osa, una salida"
+  },
+  "what": {
+   "en": "Seven stars that circle the still point of the northern sky. Five of them travel through space together. Because they turn all night and all year, they serve as a clock, a calendar and a pointer to the north.",
+   "es": "Siete estrellas que giran alrededor del punto quieto del cielo del norte. Cinco de ellas viajan juntas por el espacio. Como giran toda la noche y todo el año, sirven de reloj, de calendario y de flecha hacia el norte."
+  },
+  "voices": [
+   {
+    "id": "carriage",
+    "kind": "text",
+    "living": false,
+    "people": {
+     "en": "Han China",
+     "es": "La China de los Han"
+    },
+    "when": {
+     "en": "About 100 BCE",
+     "es": "Hacia el 100 a. C."
+    },
+    "title": {
+     "en": "The carriage of the Lord of Heaven",
+     "es": "El carruaje del Señor del Cielo"
+    },
+    "text": {
+     "en": "The court historian Sima Qian calls the Dipper the carriage of Di, the lord at the center of the sky. It drives around the pole, governs the four quarters, parts yin from yang and sets the seasons. The order above was the model for the order below: an emperor at the center, unmoving, with all else in its course. So the picture also served power.",
+     "es": "El historiador de la corte Sima Qian llama al Carro el carruaje de Di, el señor del centro del cielo. Rodea el polo, gobierna las cuatro regiones, separa el yin del yang y fija las estaciones. El orden de arriba era el modelo del de abajo: un emperador en el centro, inmóvil, y todo lo demás en su curso. Así que la imagen también servía al poder."
+    },
+    "see": {
+     "en": "Over the Han capital the Dipper never set. Its lowest star stayed almost five degrees up. Today three of the seven dip below that same horizon, because the earth’s axis has swayed.",
+     "es": "Sobre la capital de los Han el Carro nunca se ponía. Su estrella más baja se quedaba a casi cinco grados de altura. Hoy tres de las siete se hunden bajo ese mismo horizonte, porque el eje de la Tierra se ha inclinado hacia otro lado."
+    },
+    "place": {
+     "en": "Chang’an, now Xi’an, China",
+     "es": "Chang’an, hoy Xi’an, China",
+     "lat": 34.31,
+     "lon": 108.9
+    },
+    "at": [
+     -99,
+     4,
+     15,
+     21,
+     0
+    ],
+    "aim": "north",
+    "fov": 88,
+    "slide": {
+     "unit": "minute",
+     "from": -170,
+     "to": 540
+    },
+    "expect": {
+     "height_Megrez": 55.8,
+     "low_Alkaid": 4.8
+    },
+    "names": [
+     {
+      "at": "Megrez",
+      "en": "Carriage of Di",
+      "es": "Carruaje de Di"
+     }
+    ],
+    "lines": [
+     [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Dubhe"
+     ],
+     [
+      "Megrez",
+      "Alioth",
+      "Mizar",
+      "Alkaid"
+     ]
+    ],
+    "sources": [
+     {
+      "title": "A short history of Beiji",
+      "who": "David W. Pankenier, 2004",
+      "url": "https://www.lehigh.edu/~dwp0/Assets/images/Pankenier_ECS_Beiji-di_paper_20040327.pdf",
+      "for": {
+       "en": "Sima Qian’s passage and the meaning of the pole",
+       "es": "el pasaje de Sima Qian y el sentido del polo"
+      }
+     }
+    ],
+    "layers": {
+     "equator": false
+    }
+   },
+   {
+    "id": "muin",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Mi’kmaq",
+     "es": "Mi’kmaq"
+    },
+    "when": {
+     "en": "Told today, written down in 1900",
+     "es": "Se cuenta hoy, se escribió en 1900"
+    },
+    "title": {
+     "en": "Muin and the seven bird hunters",
+     "es": "Muin y los siete pájaros cazadores"
+    },
+    "text": {
+     "en": "The four stars of the bowl are Muin, the bear. She leaves her den in spring, and seven birds hunt her through the summer. The smaller ones tire and drop below the horizon. In autumn Robin reaches her. In winter her bones lie on their back in the sky, while her spirit sleeps in another bear, and in spring it begins again. Elders Lillian and Murdena Marshall published the story for all to read.",
+     "es": "Las cuatro estrellas de la caja son Muin, la osa. En primavera sale de su cueva, y siete pájaros la persiguen todo el verano. Los más pequeños se cansan y caen bajo el horizonte. En otoño el Petirrojo la alcanza. En invierno sus huesos yacen de espaldas en el cielo, mientras su espíritu duerme en otra osa, y en primavera todo vuelve a empezar. Las ancianas Lillian y Murdena Marshall publicaron la historia para que todos puedan leerla."
+    },
+    "see": {
+     "en": "The same hour through a whole year. Move the slider: the bear comes down toward the ground in autumn, as in the story.",
+     "es": "La misma hora a lo largo de un año. Mueve el control: en otoño la osa baja hacia el suelo, como en el relato."
+    },
+    "place": {
+     "en": "Unamaʼki, Cape Breton, Canada",
+     "es": "Unamaʼki, Cabo Bretón, Canadá",
+     "lat": 46.1,
+     "lon": -60.8
+    },
+    "at": [
+     2027,
+     5,
+     1,
+     21,
+     30
+    ],
+    "aim": "north",
+    "fov": 108,
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 365
+    },
+    "expect": {
+     "height_Megrez": 80
+    },
+    "names": [
+     {
+      "at": "Megrez",
+      "en": "Muin",
+      "es": "Muin"
+     },
+     {
+      "at": "Alphecca",
+      "en": "her den",
+      "es": "su cueva"
+     }
+    ],
+    "lines": [
+     [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Dubhe"
+     ],
+     [
+      "θ CrB",
+      "β CrB",
+      "Alphecca",
+      "γ CrB",
+      "δ CrB",
+      "ε CrB"
+     ]
+    ],
+    "sources": [
+     {
+      "title": "Muin and the Seven Bird Hunters",
+      "who": "L. Marshall, M. Marshall, P. Harris and C. Bartlett, 2010",
+      "url": "https://mikmawarchives.ca/node/233",
+      "for": {
+       "en": "the book and who tells it",
+       "es": "el libro y quién lo cuenta"
+      }
+     },
+     {
+      "title": "Review of the book",
+      "who": "CM Magazine, 2011",
+      "url": "https://www.cmreviews.ca/cm/vol17/no23/muinandthesevenbirdhunters.html",
+      "for": {
+       "en": "the stars, the den and the seasons",
+       "es": "las estrellas, la cueva y las estaciones"
+      }
+     }
+    ],
+    "limit": {
+     "en": "This is our short retelling. We name only the stars that our sources name.",
+     "es": "Esta es nuestra versión breve. Solo nombramos las estrellas que nombran nuestras fuentes."
+    }
+   },
+   {
+    "id": "gourd",
+    "kind": "claim",
+    "living": false,
+    "people": {
+     "en": "A song about slavery’s refugees",
+     "es": "Una canción sobre quienes huían de la esclavitud"
+    },
+    "when": {
+     "en": "Printed in 1928",
+     "es": "Impresa en 1928"
+    },
+    "title": {
+     "en": "Follow the drinking gourd",
+     "es": "Sigue la calabaza de beber"
+    },
+    "text": {
+     "en": "The song is said to have been a secret map: follow the Dipper, the gourd, north to freedom. People did escape by night and by the North Star, and they said so themselves. But the song has no known trace before the Civil War. It was first printed in 1928, and its collector’s account of a one-legged sailor who taught it has not been confirmed.",
+     "es": "Se dice que la canción era un mapa secreto: seguir el Carro, la calabaza, hacia el norte y la libertad. Hubo personas que escaparon de noche guiadas por la Estrella Polar, y lo contaron ellas mismas. Pero de la canción no se conoce rastro anterior a la guerra civil. Se imprimió por primera vez en 1928, y nadie ha confirmado el relato de su recopilador sobre un marinero con una sola pierna que la enseñaba."
+    },
+    "see": {
+     "en": "Alabama in March 1850. The two stars at the end of the bowl point to Polaris, 32 degrees up.",
+     "es": "Alabama en marzo de 1850. Las dos estrellas del borde de la caja apuntan a la Polar, a 32 grados de altura."
+    },
+    "place": {
+     "en": "Mobile River, Alabama, USA",
+     "es": "Río Mobile, Alabama, Estados Unidos",
+     "lat": 31.5,
+     "lon": -88.0
+    },
+    "at": [
+     1850,
+     3,
+     15,
+     21,
+     0
+    ],
+    "aim": "north",
+    "fov": 88,
+    "slide": {
+     "unit": "minute",
+     "from": -120,
+     "to": 420
+    },
+    "expect": {
+     "height_Polaris": 31
+    },
+    "names": [
+     {
+      "at": "Megrez",
+      "en": "the gourd",
+      "es": "la calabaza"
+     },
+     {
+      "at": "Polaris",
+      "en": "Polaris",
+      "es": "Polar"
+     }
+    ],
+    "lines": [
+     [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Dubhe"
+     ],
+     [
+      "Megrez",
+      "Alioth",
+      "Mizar",
+      "Alkaid"
+     ],
+     [
+      "Merak",
+      "Dubhe",
+      "Polaris"
+     ]
+    ],
+    "sources": [
+     {
+      "title": "Follow the Drinking Gourd: a cultural history",
+      "who": "Joel Bresler",
+      "url": "https://followthedrinkinggourd.org/Collection_Story.htm",
+      "for": {
+       "en": "the search for evidence, and what is missing",
+       "es": "la búsqueda de pruebas y lo que falta"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The courage was real and is well recorded. The map in the song is a later story until someone finds an older source.",
+     "es": "El valor fue real y está bien documentado. El mapa de la canción es un relato posterior, mientras no aparezca una fuente más antigua."
+    }
+   }
+  ]
+ },
+ {
+  "id": "milky-way",
+  "title": {
+   "en": "The Milky Way",
+   "es": "La Vía Láctea"
+  },
+  "sub": {
+   "en": "A river, an emu, a goddess",
+   "es": "Un río, un emú, una diosa"
+  },
+  "what": {
+   "en": "Our own galaxy, seen from inside: the light of billions of stars too faint to tell apart. The dark lanes in it are not gaps. They are clouds of dust that hide the stars behind them.",
+   "es": "Nuestra propia galaxia, vista desde dentro: la luz de miles de millones de estrellas demasiado débiles para distinguirlas. Sus franjas oscuras no son huecos. Son nubes de polvo que tapan las estrellas de detrás."
+  },
+  "voices": [
+   {
+    "id": "emu",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Kamilaroi and Euahlayi",
+     "es": "Kamilaroi y euahlayi"
+    },
+    "when": {
+     "en": "Told today",
+     "es": "Se cuenta hoy"
+    },
+    "title": {
+     "en": "The emu made of darkness",
+     "es": "El emú hecho de oscuridad"
+    },
+    "text": {
+     "en": "The picture is in the dark, not in the stars. The emu’s head is the Coalsack, beside the Southern Cross, and its body lies along the dust lanes. In autumn it seems to run, and people know that emus are laying. In winter it sits on the nest. Later the neck fades, and the time for taking eggs is over.",
+     "es": "La figura está en lo oscuro, no en las estrellas. La cabeza del emú es el Saco de Carbón, junto a la Cruz del Sur, y su cuerpo sigue las franjas de polvo. En otoño parece correr, y la gente sabe que los emúes están poniendo. En invierno se sienta en el nido. Después el cuello se borra, y ya no es tiempo de recoger huevos."
+    },
+    "see": {
+     "en": "Nine in the evening, from April on. Move the slider through the seasons and watch the emu rise, stand high and sink.",
+     "es": "Las nueve de la noche, desde abril. Mueve el control por las estaciones y mira cómo el emú sube, se queda en lo alto y baja."
+    },
+    "place": {
+     "en": "Goodooga, New South Wales, Australia",
+     "es": "Goodooga, Nueva Gales del Sur, Australia",
+     "lat": -29.1,
+     "lon": 147.45
+    },
+    "at": [
+     2027,
+     5,
+     10,
+     21,
+     0
+    ],
+    "aim": [
+     230,
+     -52
+    ],
+    "fov": 104,
+    "slide": {
+     "unit": "day",
+     "from": -30,
+     "to": 190
+    },
+    "expect": {
+     "height_coalsack": 56,
+     "height_sun": -48
+    },
+    "names": [
+     {
+      "at": [
+       192.9,
+       -63.0
+      ],
+      "en": "head",
+      "es": "cabeza"
+     },
+     {
+      "at": [
+       248,
+       -46
+      ],
+      "en": "body",
+      "es": "cuerpo"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The Emu Sky Knowledge of the Kamilaroi and Euahlayi Peoples",
+      "who": "R. Fuller, M. Anderson, R. Norris and M. Trudgett, 2014",
+      "url": "https://arxiv.org/abs/1403.0304",
+      "for": {
+       "en": "the emu and the seasons. Michael Anderson is a Euahlayi and Kamilaroi knowledge holder",
+       "es": "el emú y las estaciones. Michael Anderson es depositario del saber euahlayi y kamilaroi"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The authors say that the emu has deeper meanings that are secret, and that they leave them out. So do we.",
+     "es": "Los autores dicen que el emú tiene sentidos más hondos que son secretos y que los omiten. Nosotros también."
+    }
+   },
+   {
+    "id": "mayu",
+    "kind": "belief",
+    "living": true,
+    "people": {
+     "en": "Inka and Quechua peoples",
+     "es": "Incas y pueblos quechuas"
+    },
+    "when": {
+     "en": "Inka times to today",
+     "es": "De los incas a hoy"
+    },
+    "title": {
+     "en": "Mayu, the river of the sky",
+     "es": "Mayu, el río del cielo"
+    },
+    "text": {
+     "en": "The Milky Way is Mayu, a river from which all water on earth comes. In its dark patches, the yana phuyu or dark clouds, people saw living things: a toad, a serpent, a partridge, a shepherd, a fox, and above all a llama with her young. Two bright stars are her eyes.",
+     "es": "La Vía Láctea es Mayu, un río del que viene toda el agua de la Tierra. En sus manchas oscuras, las yana phuyu o nubes oscuras, la gente veía seres vivos: un sapo, una serpiente, una perdiz, un pastor, un zorro y, sobre todo, una llama con su cría. Dos estrellas brillantes son sus ojos."
+    },
+    "see": {
+     "en": "The river overhead in July. The llama’s eyes are usually taken to be Alpha and Beta Centauri.",
+     "es": "El río en lo alto, en julio. Los ojos de la llama suelen identificarse con Alfa y Beta Centauri."
+    },
+    "place": {
+     "en": "Cusco, Peru",
+     "es": "Cusco, Perú",
+     "lat": -13.52,
+     "lon": -71.97
+    },
+    "at": [
+     2027,
+     7,
+     6,
+     21,
+     0
+    ],
+    "aim": [
+     235,
+     -48
+    ],
+    "fov": 108,
+    "slide": {
+     "unit": "minute",
+     "from": -150,
+     "to": 300
+    },
+    "expect": {
+     "height_Rigil Kentaurus": 41,
+     "height_sun": -46
+    },
+    "names": [
+     {
+      "at": "Rigil Kentaurus",
+      "en": "the llama’s eyes",
+      "es": "los ojos de la llama"
+     },
+     {
+      "at": [
+       266.4,
+       -29
+      ],
+      "en": "Mayu",
+      "es": "Mayu"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Ancestors of the Inka: the Milky Way",
+      "who": "Smithsonian National Museum of the American Indian",
+      "url": "https://b.asp.si.edu/inkaroad/ancestors/creationstories/milky-way.html",
+      "for": {
+       "en": "Mayu and the dark clouds",
+       "es": "Mayu y las nubes oscuras"
+      }
+     },
+     {
+      "title": "At the Crossroads of the Earth and the Sky",
+      "who": "Gary Urton, 1981",
+      "url": "https://dc2.philarchive.org/rec/URTATC",
+      "for": {
+       "en": "the study of a Quechua village on which most later accounts rest. We did not read the book itself",
+       "es": "el estudio de un pueblo quechua en el que se apoyan casi todos los relatos posteriores. No leímos el libro"
+      }
+     }
+    ]
+   },
+   {
+    "id": "qixi",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Chinese families",
+     "es": "Familias chinas"
+    },
+    "when": {
+     "en": "Told for some two thousand years",
+     "es": "Se cuenta desde hace unos dos mil años"
+    },
+    "title": {
+     "en": "Two lovers and a river of stars",
+     "es": "Dos amantes y un río de estrellas"
+    },
+    "text": {
+     "en": "The Weaver Girl is Vega and the Cowherd is Altair. Heaven parted them with a river, the Milky Way. On the seventh night of the seventh month magpies form a bridge, and they meet. The feast is called Qixi. Young women used to pray that night for skilled hands and a good marriage.",
+     "es": "La Tejedora es Vega y el Boyero es Altair. El cielo los separó con un río, la Vía Láctea. La séptima noche del séptimo mes las urracas forman un puente y ellos se encuentran. La fiesta se llama Qixi. Las jóvenes pedían esa noche manos hábiles y un buen matrimonio."
+    },
+    "see": {
+     "en": "The seventh night of the seventh month in 2027. The half moon is already low, and the river runs between the two stars.",
+     "es": "La séptima noche del séptimo mes de 2027. La media luna está ya baja, y el río corre entre las dos estrellas."
+    },
+    "place": {
+     "en": "Hong Kong",
+     "es": "Hong Kong",
+     "lat": 22.3,
+     "lon": 114.17
+    },
+    "at": [
+     2027,
+     8,
+     8,
+     21,
+     0
+    ],
+    "aim": [
+     294,
+     24
+    ],
+    "fov": 72,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 300
+    },
+    "expect": {
+     "height_Vega": 72.3,
+     "height_Altair": 61.7
+    },
+    "names": [
+     {
+      "at": "Vega",
+      "en": "Weaver Girl",
+      "es": "Tejedora"
+     },
+     {
+      "at": "Altair",
+      "en": "Cowherd",
+      "es": "Boyero"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Qixi, the Seven Sisters Festival",
+      "who": "Government of Hong Kong, 2011",
+      "url": "https://www.info.gov.hk/gia/general/201108/05/P201108050213.htm",
+      "for": {
+       "en": "the feast, and the two stars",
+       "es": "la fiesta y las dos estrellas"
+      }
+     },
+     {
+      "title": "The Cowherd and the Weaving Maid",
+      "who": "David K. Jordan, University of California San Diego",
+      "url": "https://pages.ucsd.edu/~dkjordan/chin/chtales/story211.html",
+      "for": {
+       "en": "the river and the bridge",
+       "es": "el río y el puente"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Vega and Altair are about 15 light years apart. No bridge of any kind will bring them together, and the story never needed it to.",
+     "es": "Vega y Altair están a unos 15 años luz una de otra. Ningún puente las unirá, y el relato nunca lo necesitó."
+    }
+   },
+   {
+    "id": "nut",
+    "kind": "claim",
+    "living": false,
+    "people": {
+     "en": "Ancient Egyptians, read today",
+     "es": "Antiguos egipcios, leídos hoy"
+    },
+    "when": {
+     "en": "Coffins of about 1000 BCE",
+     "es": "Ataúdes de hacia el 1000 a. C."
+    },
+    "title": {
+     "en": "Was the goddess Nut the Milky Way?",
+     "es": "¿Era la diosa Nut la Vía Láctea?"
+    },
+    "text": {
+     "en": "Nut arches over the earth, swallows the sun each evening and bears it each morning. Many books say that she was the Milky Way. An astronomer went through 555 painted coffin parts to test it. On one he found a dark waving curve along her body that looks like the dust lane. His answer is careful.",
+     "es": "Nut se arquea sobre la Tierra, traga el Sol cada tarde y lo da a luz cada mañana. Muchos libros dicen que era la Vía Láctea. Un astrónomo revisó 555 piezas pintadas de ataúdes para comprobarlo. En una halló una curva oscura y ondulada sobre su cuerpo que se parece a la franja de polvo. Su respuesta es prudente."
+    },
+    "see": {
+     "en": "The summer Milky Way over Thebes, with the dark lane that he compares to the painted curve.",
+     "es": "La Vía Láctea de verano sobre Tebas, con la franja oscura que él compara con la curva pintada."
+    },
+    "place": {
+     "en": "Thebes, now Luxor, Egypt",
+     "es": "Tebas, hoy Luxor, Egipto",
+     "lat": 25.7,
+     "lon": 32.6
+    },
+    "at": [
+     -999,
+     7,
+     1,
+     23,
+     0
+    ],
+    "aim": [
+     290,
+     8
+    ],
+    "fov": 100,
+    "slide": {
+     "unit": "minute",
+     "from": -150,
+     "to": 260
+    },
+    "expect": {
+     "height_Deneb": 62,
+     "height_sun": -39
+    },
+    "names": [
+     {
+      "at": [
+       288,
+       10
+      ],
+      "en": "the dark lane",
+      "es": "la franja oscura"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The Ancient Egyptian Cosmological Vignette",
+      "who": "Or Graur, Journal of Astronomical History and Heritage, 2025",
+      "url": "https://arxiv.org/pdf/2409.10265",
+      "for": {
+       "en": "the survey of the coffins and its conclusion",
+       "es": "el estudio de los ataúdes y su conclusión"
+      }
+     },
+     {
+      "title": "Depictions of the Milky Way found in ancient Egyptian imagery",
+      "who": "University of Portsmouth, 2025",
+      "url": "https://www.port.ac.uk/news-events-and-blogs/news/depictions-of-the-milky-way-found-in-ancient-egyptian-imagery",
+      "for": {
+       "en": "the author’s own summary",
+       "es": "el resumen del propio autor"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Nut is the sky itself. The Milky Way is one of the things that adorn her.",
+     "es": "Nut es el cielo mismo. La Vía Láctea es una de las cosas que lo adornan."
+    },
+    "quote": {
+     "en": "Nut and the Milky Way are linked, but they are not synonymous.",
+     "es": "Nut y la Vía Láctea están unidas, pero no son lo mismo."
+    }
+   }
+  ]
+ },
+ {
+  "id": "venus",
+  "title": {
+   "en": "Venus",
+   "es": "Venus"
+  },
+  "sub": {
+   "en": "Love, war and a fallen star",
+   "es": "Amor, guerra y una estrella caída"
+  },
+  "what": {
+   "en": "The brightest thing in the night after the moon, a world of our own size under burning clouds. It moves inside our path, so we see it only near the sun: for months in the evening, then gone, then for months at dawn. The round takes 584 days, and five rounds make eight years almost to the day.",
+   "es": "Lo más brillante de la noche después de la Luna: un mundo del tamaño del nuestro bajo nubes abrasadoras. Se mueve por dentro de nuestra órbita, así que solo lo vemos cerca del Sol: meses al anochecer, luego desaparece y luego meses al alba. La vuelta dura 584 días, y cinco vueltas hacen ocho años casi exactos."
+  },
+  "voices": [
+   {
+    "id": "inana",
+    "kind": "belief",
+    "living": false,
+    "people": {
+     "en": "Sumer and Babylon",
+     "es": "Sumer y Babilonia"
+    },
+    "when": {
+     "en": "Third to first millennium BCE",
+     "es": "Del tercer al primer milenio a. C."
+    },
+    "title": {
+     "en": "Inana, morning and evening star",
+     "es": "Inana, estrella del alba y de la tarde"
+    },
+    "text": {
+     "en": "Inana, later Ishtar, ruled both desire and battle. Her sign was a star with eight points, and in the sky she was this planet. It vanishes and comes back, and some scholars see that path in the journeys of her myths.",
+     "es": "Inana, más tarde Ishtar, gobernaba el deseo y la batalla. Su signo era una estrella de ocho puntas, y en el cielo era este planeta. Desaparece y vuelve, y algunos estudiosos ven ese camino en los viajes de sus mitos."
+    },
+    "see": {
+     "en": "Venus as evening star over her city Uruk, brighter than all the stars together near it. By August of the same year it stands in the dawn.",
+     "es": "Venus como estrella de la tarde sobre su ciudad, Uruk, más brillante que todas las estrellas de su alrededor. En agosto del mismo año está ya en el alba."
+    },
+    "place": {
+     "en": "Uruk, Iraq",
+     "es": "Uruk, Irak",
+     "lat": 31.32,
+     "lon": 45.64
+    },
+    "at": [
+     -1999,
+     2,
+     10,
+     18,
+     40
+    ],
+    "aim": "venus",
+    "fov": 62,
+    "slide": {
+     "unit": "minute",
+     "from": -50,
+     "to": 130
+    },
+    "expect": {
+     "height_venus": 31,
+     "height_sun": -14
+    },
+    "names": [
+     {
+      "at": "venus",
+      "en": "Inana",
+      "es": "Inana"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Inana/Ištar",
+      "who": "Yaǧmur Heffron, Ancient Mesopotamian Gods and Goddesses",
+      "url": "https://oracc.museum.upenn.edu/amgg/listofdeities/inanaitar/",
+      "for": {
+       "en": "the goddess, her star and her journeys",
+       "es": "la diosa, su estrella y sus viajes"
+      }
+     }
+    ]
+   },
+   {
+    "id": "maya",
+    "kind": "text",
+    "living": false,
+    "people": {
+     "en": "Maya astronomers",
+     "es": "Astrónomos mayas"
+    },
+    "when": {
+     "en": "About 800 to 1500",
+     "es": "Entre 800 y 1500, más o menos"
+    },
+    "title": {
+     "en": "The Great Star returns",
+     "es": "La Gran Estrella regresa"
+    },
+    "text": {
+     "en": "Five pages of the Dresden Codex follow Venus: 236 days at dawn, 90 hidden, 250 in the evening, 8 hidden, and again. That makes 584, and a correction keeps the count true over centuries. The pictures show its first return as a danger, with a god who throws spears, and priests read omens from it.",
+     "es": "Cinco páginas del Códice de Dresde siguen a Venus: 236 días al alba, 90 oculta, 250 por la tarde, 8 oculta, y vuelta a empezar. Son 584, y una corrección mantiene exacta la cuenta durante siglos. Las imágenes muestran su primer regreso como un peligro, con un dios que lanza dardos, y los sacerdotes leían en él presagios."
+    },
+    "see": {
+     "en": "Dawn at Chichén Itzá in September 907. Venus comes back a few days after it passed the sun. Exactly eight years earlier it did the same, within three days.",
+     "es": "El alba en Chichén Itzá, en septiembre de 907. Venus vuelve pocos días después de pasar junto al Sol. Justo ocho años antes hizo lo mismo, con tres días de diferencia."
+    },
+    "place": {
+     "en": "Chichén Itzá, Mexico",
+     "es": "Chichén Itzá, México",
+     "lat": 20.68,
+     "lon": -88.57
+    },
+    "at": [
+     907,
+     9,
+     22,
+     5,
+     25
+    ],
+    "aim": "venus",
+    "fov": 54,
+    "slide": {
+     "unit": "day",
+     "from": -14,
+     "to": 230
+    },
+    "expect": {
+     "height_venus": 11.3,
+     "height_sun": -7
+    },
+    "names": [
+     {
+      "at": "venus",
+      "en": "Great Star",
+      "es": "Gran Estrella"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Maya Calendar and Mesoamerican Astronomy",
+      "who": "Gerardo Aldana, Encyclopedia of the History of Science, 2022",
+      "url": "https://ethos.lps.library.cmu.edu/article/id/520",
+      "for": {
+       "en": "the table, its numbers and its pictures",
+       "es": "la tabla, sus números y sus imágenes"
+      }
+     },
+     {
+      "title": "On the correction in the Venus Table",
+      "who": "University of California, Santa Barbara, 2016",
+      "url": "https://news.ucsb.edu/print/pdf/node/17062",
+      "for": {
+       "en": "the count as a record of observations",
+       "es": "la cuenta como registro de observaciones"
+      }
+     }
+    ],
+    "limit": {
+     "en": "It is often said that Maya kings timed their wars by Venus. Tested against the inscriptions, the idea has not held up.",
+     "es": "Se repite que los reyes mayas fijaban sus guerras por Venus. Comparada con las inscripciones, la idea no se ha sostenido."
+    }
+   },
+   {
+    "id": "lucifer",
+    "kind": "text",
+    "living": true,
+    "people": {
+     "en": "The Bible and its translators",
+     "es": "La Biblia y sus traductores"
+    },
+    "when": {
+     "en": "From the first millennium BCE to 1611",
+     "es": "Del primer milenio a. C. a 1611"
+    },
+    "title": {
+     "en": "How the morning star became the devil",
+     "es": "Cómo el lucero del alba acabó siendo el diablo"
+    },
+    "text": {
+     "en": "Isaiah mocks a fallen king of Babylon: how you have fallen, shining one, son of the dawn. The Greek translators wrote the name of the morning star. In Latin that star is called Lucifer, the light bearer. The English Bible of 1611 kept the Latin word as if it were a name, and readers took it for Satan’s. Jewish readers do not.",
+     "es": "Isaías se burla de un rey de Babilonia caído: cómo has caído, brillante, hijo de la aurora. Los traductores griegos pusieron el nombre del lucero del alba. En latín esa estrella se llama Lucifer, la que trae la luz. La Biblia inglesa de 1611 dejó la palabra latina como si fuera un nombre, y los lectores la tomaron por el de Satanás. Los lectores judíos no lo hacen."
+    },
+    "see": {
+     "en": "Venus high before sunrise in the last years of Babylon. As the sun comes, it fades: the brightest of all, and the first to be outshone.",
+     "es": "Venus en lo alto antes de salir el Sol, en los últimos años de Babilonia. Cuando llega el Sol se apaga: la más brillante de todas, y vencida por la luz."
+    },
+    "place": {
+     "en": "Babylon, Iraq",
+     "es": "Babilonia, Irak",
+     "lat": 32.54,
+     "lon": 44.42
+    },
+    "at": [
+     -549,
+     8,
+     14,
+     4,
+     20
+    ],
+    "aim": "venus",
+    "fov": 60,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 80
+    },
+    "expect": {
+     "height_venus": 26,
+     "height_sun": -11
+    },
+    "names": [
+     {
+      "at": "venus",
+      "en": "son of the dawn",
+      "es": "hijo de la aurora"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Isaiah 14, King James Version",
+      "who": "Blue Letter Bible",
+      "url": "https://www.blueletterbible.org/kjv/isa/14/1/ss1",
+      "for": {
+       "en": "the king of Babylon in verse 4, the morning star in verse 12",
+       "es": "el rey de Babilonia en el versículo 4, el lucero en el versículo 12"
+      }
+     },
+     {
+      "title": "The Hebrews, Satan, and the Invention of Lucifer",
+      "who": "University of Idaho",
+      "url": "https://www.webpages.uidaho.edu/engl257/bible/satan.htm",
+      "for": {
+       "en": "the translations, one after another",
+       "es": "las traducciones, una tras otra"
+      }
+     }
+    ],
+    "quote": {
+     "en": "How art thou fallen from heaven, O Lucifer, son of the morning!",
+     "es": "¡Cómo caíste del cielo, oh Lucifer, hijo de la mañana!"
+    }
+   }
+  ]
+ },
+ {
+  "id": "moon",
+  "title": {
+   "en": "The moon",
+   "es": "La Luna"
+  },
+  "sub": {
+   "en": "The month begins with a look",
+   "es": "El mes empieza con una mirada"
+  },
+  "what": {
+   "en": "The moon has no light of its own. We see as much of its sunlit half as faces us, from new to full and back in 29 and a half days. That does not fit evenly into days or into a year, so every calendar of the moon needs either watchers or rules.",
+   "es": "La Luna no tiene luz propia. Vemos la parte iluminada que mira hacia nosotros, de nueva a llena y vuelta a empezar en 29 días y medio. Eso no cabe justo ni en días ni en un año, así que todo calendario lunar necesita vigilantes o reglas."
+  },
+  "voices": [
+   {
+    "id": "hilal",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Muslims",
+     "es": "Musulmanes"
+    },
+    "when": {
+     "en": "Since the seventh century",
+     "es": "Desde el siglo VII"
+    },
+    "title": {
+     "en": "Looking for the crescent of Ramadan",
+     "es": "En busca del creciente de Ramadán"
+    },
+    "text": {
+     "en": "A month begins when the first thin crescent is seen after sunset. On the 29th evening people go out to look. If nobody sees it, the month has thirty days. Some communities rely on their own sight, some on that of another country, some on calculation, so Ramadan can begin on different days.",
+     "es": "Un mes empieza cuando se ve el primer creciente fino tras la puesta del Sol. La tarde del día 29 la gente sale a buscarlo. Si nadie lo ve, el mes tiene treinta días. Unas comunidades confían en su propia vista, otras en la de otro país y otras en el cálculo, así que Ramadán puede empezar en días distintos."
+    },
+    "see": {
+     "en": "Mecca, 7 February 2027, half an hour after sunset. The crescent is less than one percent lit, ten degrees from the sun and almost down, so faint that you must search for it here too. Move the slider: the evening before it had already set, and the evening after it is easy to see.",
+     "es": "La Meca, 7 de febrero de 2027, media hora tras la puesta del Sol. El creciente tiene menos del uno por ciento iluminado, está a diez grados del Sol y casi se ha puesto, tan débil que también aquí hay que buscarlo. Mueve el control: la tarde anterior se había puesto ya, y la siguiente se ve con facilidad."
+    },
+    "place": {
+     "en": "Mecca, Saudi Arabia",
+     "es": "La Meca, Arabia Saudí",
+     "lat": 21.42,
+     "lon": 39.83
+    },
+    "at": [
+     2027,
+     2,
+     7,
+     18,
+     18
+    ],
+    "aim": "moon",
+    "fov": 9,
+    "slide": {
+     "unit": "day",
+     "from": -1,
+     "to": 3
+    },
+    "expect": {
+     "height_moon": 3.7,
+     "apart_moon_sun": 10.0
+    },
+    "names": [
+     {
+      "at": "moon",
+      "en": "hilal",
+      "es": "hilal"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "How to sight the new crescent moon",
+      "who": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/how-sight-new-crescent-moon",
+      "for": {
+       "en": "the rule of the 29th evening and the differences",
+       "es": "la regla de la tarde del 29 y las diferencias"
+      }
+     },
+     {
+      "title": "Quran 41:37",
+      "who": "translated by Mustafa Khattab, The Clear Quran",
+      "url": "https://quran.com/41:37",
+      "for": {
+       "en": "the words quoted here",
+       "es": "las palabras citadas aquí"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The model shows where the moon stands, not whether anyone could see it. Haze and eyesight decide that, and the start of Ramadan is for each community to say.",
+     "es": "El modelo muestra dónde está la Luna, no si alguien podría verla. Eso lo deciden la bruma y la vista, y el inicio de Ramadán lo dice cada comunidad."
+    },
+    "quote": {
+     "en": "Do not prostrate to the sun or the moon.",
+     "es": "No os postréis ante el Sol ni ante la Luna."
+    }
+   },
+   {
+    "id": "vesak",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Buddhists",
+     "es": "Budistas"
+    },
+    "when": {
+     "en": "Kept today",
+     "es": "Se celebra hoy"
+    },
+    "title": {
+     "en": "Vesak, the full moon of May",
+     "es": "Vesak, la luna llena de mayo"
+    },
+    "text": {
+     "en": "Many Buddhists hold that the Buddha was born, awakened and died on a day of the full moon in this month. They mark it with lamps, gifts to monks and to the poor, and kindness to animals. In 1999 the United Nations recognized the day. Traditions differ: in East Asia the birth is kept on another date.",
+     "es": "Muchos budistas creen que el Buda nació, despertó y murió un día de luna llena de este mes. Lo celebran con lámparas, donativos a los monjes y a los pobres, y bondad con los animales. En 1999 las Naciones Unidas reconocieron el día. Las tradiciones varían: en Asia oriental el nacimiento se celebra en otra fecha."
+    },
+    "see": {
+     "en": "The full moon of 20 May 2027 rises over Lumbini as the last light goes.",
+     "es": "La luna llena del 20 de mayo de 2027 sale sobre Lumbini cuando se va la última luz."
+    },
+    "place": {
+     "en": "Lumbini, Nepal",
+     "es": "Lumbini, Nepal",
+     "lat": 27.47,
+     "lon": 83.28
+    },
+    "at": [
+     2027,
+     5,
+     20,
+     19,
+     50
+    ],
+    "aim": "moon",
+    "fov": 48,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 150
+    },
+    "expect": {
+     "height_moon": 9,
+     "lit_moon": 99.8
+    },
+    "names": [
+     {
+      "at": "moon",
+      "en": "Vesak moon",
+      "es": "luna de Vesak"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Resolution 54/115",
+      "who": "United Nations General Assembly, 1999",
+      "url": "https://digitallibrary.un.org/record/404546/files/A_RES_54_115-EN.pdf",
+      "for": {
+       "en": "the recognition of the day",
+       "es": "el reconocimiento del día"
+      }
+     },
+     {
+      "title": "Vesak Day",
+      "who": "United Nations",
+      "url": "https://www.un.org/observances/vesak-day",
+      "for": {
+       "en": "what the day marks",
+       "es": "qué recuerda el día"
+      }
+     }
+    ],
+    "quote": {
+     "en": "The Day of the Full Moon in the month of May each year is the day most sacred to Buddhists.",
+     "es": "El día de la luna llena del mes de mayo es cada año el más sagrado para los budistas."
+    }
+   }
+  ]
+ },
+ {
+  "id": "sun",
+  "title": {
+   "en": "The sun",
+   "es": "El Sol"
+  },
+  "sub": {
+   "en": "The day it turns back",
+   "es": "El día en que da la vuelta"
+  },
+  "what": {
+   "en": "An ordinary star of middle age, 150 million kilometers away. The earth’s axis leans, so the place of sunrise wanders along the horizon, stops at the solstices and turns back. Anyone with a fixed place to stand can see it.",
+   "es": "Una estrella corriente de mediana edad, a 150 millones de kilómetros. El eje de la Tierra está inclinado, así que el punto por donde sale el Sol se desplaza por el horizonte, se detiene en los solsticios y vuelve. Cualquiera que mire siempre desde el mismo sitio puede verlo."
+  },
+  "voices": [
+   {
+    "id": "newgrange",
+    "kind": "belief",
+    "living": false,
+    "people": {
+     "en": "Neolithic farmers of Ireland",
+     "es": "Agricultores neolíticos de Irlanda"
+    },
+    "when": {
+     "en": "About 3200 BCE",
+     "es": "Hacia el 3200 a. C."
+    },
+    "title": {
+     "en": "Light for the dead at midwinter",
+     "es": "Luz para los muertos en pleno invierno"
+    },
+    "text": {
+     "en": "Around the shortest day the rising sun shines through an opening above the door of the tomb and down the passage to the chamber. The builders placed that opening with care. They left no writing. Archaeologists can show that the light was meant. Why it was meant, they can only guess.",
+     "es": "Alrededor del día más corto, el Sol naciente entra por una abertura sobre la puerta de la tumba y recorre el pasillo hasta la cámara. Quienes la construyeron colocaron esa abertura con cuidado. No dejaron nada escrito. Los arqueólogos pueden mostrar que la luz era intencionada. El porqué solo pueden suponerlo."
+    },
+    "see": {
+     "en": "Midwinter sunrise in 3200 BCE, southeast. In that age it fell in January of the Julian calendar.",
+     "es": "La salida del Sol en pleno invierno del 3200 a. C., por el sureste. En esa época caía en enero del calendario juliano."
+    },
+    "place": {
+     "en": "Newgrange, Ireland",
+     "es": "Newgrange, Irlanda",
+     "lat": 53.69,
+     "lon": -6.48
+    },
+    "at": [
+     -3199,
+     1,
+     12,
+     8,
+     48
+    ],
+    "aim": "sun",
+    "fov": 44,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 60
+    },
+    "expect": {
+     "bearing_sun": 135,
+     "height_sun": 0.9
+    },
+    "names": [],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The winter solstice at Newgrange",
+      "who": "National Museum of Ireland",
+      "url": "https://museum.ie/en-IE/Collections-Research/Irish-Antiquities-Division-Collections/Irish-Antiquities-Articles/The-Winter-solstice-at-Newgrange",
+      "for": {
+       "en": "the date, the opening and what is not known",
+       "es": "la fecha, la abertura y lo que no se sabe"
+      }
+     },
+     {
+      "title": "The winter solstice phenomenon at Newgrange: accident or design?",
+      "who": "T. P. Ray, Nature 337 (1989)",
+      "url": "https://ui.adsabs.harvard.edu/abs/1989Natur.337..343R/abstract",
+      "for": {
+       "en": "the test of whether it is chance. We did not read the full paper",
+       "es": "la comprobación de si es casualidad. No leímos el artículo completo"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Nobody knows what these people believed. Whoever tells you the name of their sun god has made it up.",
+     "es": "Nadie sabe en qué creía esta gente. Quien te diga el nombre de su dios del Sol se lo ha inventado."
+    }
+   },
+   {
+    "id": "aten",
+    "kind": "belief",
+    "living": false,
+    "people": {
+     "en": "Egypt under Akhenaten",
+     "es": "Egipto bajo Akenatón"
+    },
+    "when": {
+     "en": "About 1340 BCE",
+     "es": "Hacia el 1340 a. C."
+    },
+    "title": {
+     "en": "One king, one sun, no other gods",
+     "es": "Un rey, un Sol y ningún otro dios"
+    },
+    "text": {
+     "en": "King Akhenaten worshipped only the sun’s disk, the Aten, and moved his court to a new city built for it. A long hymn in the tomb of the courtier Ay praises the light that wakes people, beasts and birds. It names no other god. It also says who stands between the sun and everyone else: the king. After his death the old gods returned.",
+     "es": "El rey Akenatón solo adoraba el disco del Sol, el Atón, y llevó su corte a una ciudad nueva construida para él. Un largo himno en la tumba del cortesano Ay alaba la luz que despierta a las personas, las bestias y los pájaros. No nombra a ningún otro dios. También dice quién está entre el Sol y los demás: el rey. Tras su muerte volvieron los dioses antiguos."
+    },
+    "see": {
+     "en": "Sunrise on the side of Amarna’s eastern cliffs, in spring. The model has no cliffs.",
+     "es": "La salida del Sol por el lado de los riscos orientales de Amarna, en primavera. El modelo no tiene riscos."
+    },
+    "place": {
+     "en": "Amarna, Egypt",
+     "es": "Amarna, Egipto",
+     "lat": 27.65,
+     "lon": 30.9
+    },
+    "at": [
+     -1339,
+     3,
+     1,
+     7,
+     0
+    ],
+    "aim": "sun",
+    "fov": 46,
+    "slide": {
+     "unit": "minute",
+     "from": -70,
+     "to": 80
+    },
+    "expect": {
+     "height_sun": 3.5,
+     "bearing_sun": 105.5
+    },
+    "names": [
+     {
+      "at": "sun",
+      "en": "Aten",
+      "es": "Atón"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Amarna: belief",
+      "who": "Digital Egypt, University College London",
+      "url": "https://www.ucl.ac.uk/museums-static/digitalegypt//amarna/belief.html",
+      "for": {
+       "en": "the hymn, the tomb of Ay and the exclusion of other gods",
+       "es": "el himno, la tumba de Ay y la exclusión de otros dioses"
+      }
+     }
+    ]
+   },
+   {
+    "id": "inti",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Cusco, Inka and today",
+     "es": "Cusco, incas y hoy"
+    },
+    "when": {
+     "en": "Fifteenth century, banned 1572, revived 1944",
+     "es": "Siglo XV, prohibida en 1572, recuperada en 1944"
+    },
+    "title": {
+     "en": "Inti Raymi, forbidden and brought back",
+     "es": "Inti Raymi, prohibida y recuperada"
+    },
+    "text": {
+     "en": "At the June solstice, midwinter in the south, the Inka honored Inti, the sun, and asked for the new farming year. The viceroy Toledo banned the feast in 1572 as pagan. In 1944 people in Cusco brought it back as a great play in Quechua, and hundreds act in it each 24 June.",
+     "es": "En el solsticio de junio, pleno invierno en el sur, los incas honraban a Inti, el Sol, y pedían por el nuevo año agrícola. El virrey Toledo prohibió la fiesta en 1572 por pagana. En 1944 la gente de Cusco la recuperó como una gran representación en quechua, y cientos de personas actúan en ella cada 24 de junio."
+    },
+    "see": {
+     "en": "24 June: the sun rises in the northeast. At noon it stands 53 degrees up, its lowest of the year.",
+     "es": "24 de junio: el Sol sale por el noreste. Al mediodía está a 53 grados, su altura más baja del año."
+    },
+    "place": {
+     "en": "Cusco, Peru",
+     "es": "Cusco, Perú",
+     "lat": -13.52,
+     "lon": -71.97
+    },
+    "at": [
+     2027,
+     6,
+     24,
+     6,
+     45
+    ],
+    "aim": "sun",
+    "fov": 48,
+    "slide": {
+     "unit": "minute",
+     "from": -50,
+     "to": 315
+    },
+    "expect": {
+     "height_sun": 3.5,
+     "bearing_sun": 65
+    },
+    "names": [
+     {
+      "at": "sun",
+      "en": "Inti",
+      "es": "Inti"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Peru’s Inti Raymi: how this festival shapes Cusco’s identity",
+      "who": "Andina, the Peruvian news agency",
+      "url": "https://andina.pe/ingles/noticia-perus-inti-raymi-how-this-festival-shapes-cuscos-identity-and-inspires-pride-1080933.aspx",
+      "for": {
+       "en": "the ban, the revival and the feast today",
+       "es": "la prohibición, la recuperación y la fiesta de hoy"
+      }
+     }
+    ],
+    "limit": {
+     "en": "What we know of the Inka feast comes from writers after the conquest. The modern one was written in 1944, and is a living tradition of its own.",
+     "es": "Lo que sabemos de la fiesta inca viene de autores posteriores a la conquista. La moderna se escribió en 1944 y es ya una tradición viva por sí misma."
+    }
+   }
+  ]
+ },
+ {
+  "id": "bethlehem",
+  "title": {
+   "en": "The star of Bethlehem",
+   "es": "La estrella de Belén"
+  },
+  "sub": {
+   "en": "A story in search of a star",
+   "es": "Un relato en busca de una estrella"
+  },
+  "what": {
+   "en": "One gospel, Matthew, tells of a star that led wise men to a child. No other source of the time mentions it. For four hundred years astronomers have looked for it with ever better calculations. You can check their two favorite planets here.",
+   "es": "Un solo evangelio, el de Mateo, habla de una estrella que guio a unos sabios hasta un niño. Ninguna otra fuente de la época la menciona. Desde hace cuatrocientos años los astrónomos la buscan con cálculos cada vez mejores. Aquí puedes comprobar sus dos encuentros de planetas favoritos."
+  },
+  "voices": [
+   {
+    "id": "kepler",
+    "kind": "claim",
+    "living": false,
+    "people": {
+     "en": "Astronomers since Kepler",
+     "es": "Astrónomos desde Kepler"
+    },
+    "when": {
+     "en": "Sky of 7 BCE",
+     "es": "Cielo del 7 a. C."
+    },
+    "title": {
+     "en": "Jupiter meets Saturn three times",
+     "es": "Júpiter se encuentra tres veces con Saturno"
+    },
+    "text": {
+     "en": "In 7 BCE the two slow planets drew together in May, October and December. That happens rarely. It fits the years of King Herod, and it is the best known explanation.",
+     "es": "En el 7 a. C. los dos planetas lentos se acercaron en mayo, en octubre y en diciembre. Ocurre pocas veces. Encaja con los años del rey Herodes, y es la explicación más conocida."
+    },
+    "see": {
+     "en": "The second meeting, 1 October. They stay a whole degree apart, two widths of the moon. Nobody could take them for one star.",
+     "es": "El segundo encuentro, el 1 de octubre. Quedan a un grado entero, dos anchos de la Luna. Nadie podía tomarlos por una sola estrella."
+    },
+    "place": {
+     "en": "Bethlehem",
+     "es": "Belén",
+     "lat": 31.7,
+     "lon": 35.2
+    },
+    "at": [
+     -6,
+     10,
+     1,
+     20,
+     0
+    ],
+    "aim": "jupiter",
+    "fov": 34,
+    "slide": {
+     "unit": "day",
+     "from": -150,
+     "to": 90
+    },
+    "expect": {
+     "apart_jupiter_saturn": 0.98,
+     "height_jupiter": 35
+    },
+    "names": [],
+    "lines": [],
+    "sources": [
+     {
+      "title": "What was the Christmas Star?",
+      "who": "J. Horner and D. Hamacher, The Conversation, 2025",
+      "url": "https://theconversation.com/what-was-the-christmas-star-astronomy-might-hold-the-answer-270358",
+      "for": {
+       "en": "the proposals and their weak points",
+       "es": "las propuestas y sus puntos débiles"
+      }
+     },
+     {
+      "title": "Matthew 2, King James Version",
+      "who": "The Church of Jesus Christ of Latter-day Saints",
+      "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/matt/2?lang=eng",
+      "for": {
+       "en": "the story itself",
+       "es": "el relato"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Matthew’s star goes ahead of the travelers and stops over a house. No planet does that.",
+     "es": "La estrella de Mateo va delante de los viajeros y se detiene sobre una casa. Ningún planeta hace eso."
+    },
+    "quote": {
+     "en": "The star, which they saw in the east, went before them, till it came and stood over where the young child was.",
+     "es": "La estrella que vieron en el oriente iba delante de ellos, hasta que llegó y se detuvo sobre donde estaba el niño."
+    }
+   },
+   {
+    "id": "close",
+    "kind": "claim",
+    "living": false,
+    "people": {
+     "en": "Astronomers today",
+     "es": "Astrónomos de hoy"
+    },
+    "when": {
+     "en": "Sky of 2 BCE",
+     "es": "Cielo del 2 a. C."
+    },
+    "title": {
+     "en": "Jupiter and Venus touch",
+     "es": "Júpiter y Venus se tocan"
+    },
+    "text": {
+     "en": "On 17 June of 2 BCE the two brightest planets came so close that the eye saw one light. It must have been a splendid evening star. Yet most historians put Herod’s death in 4 BCE, two years too early for it.",
+     "es": "El 17 de junio del 2 a. C. los dos planetas más brillantes se acercaron tanto que el ojo veía una sola luz. Debió de ser un lucero espléndido. Pero la mayoría de los historiadores sitúa la muerte de Herodes en el 4 a. C., dos años antes."
+    },
+    "see": {
+     "en": "Eight in the evening: less than one minute of arc apart. Look closer to part them. They stand in the west, and set within hours.",
+     "es": "Las ocho de la tarde: menos de un minuto de arco los separa. Acércate para distinguirlos. Están en el oeste y se ponen en unas horas."
+    },
+    "place": {
+     "en": "Bethlehem",
+     "es": "Belén",
+     "lat": 31.7,
+     "lon": 35.2
+    },
+    "at": [
+     -1,
+     6,
+     17,
+     20,
+     0
+    ],
+    "aim": "jupiter",
+    "fov": 40,
+    "slide": {
+     "unit": "minute",
+     "from": -55,
+     "to": 110
+    },
+    "expect": {
+     "apart_jupiter_venus": 0.012,
+     "height_jupiter": 24.8
+    },
+    "names": [],
+    "lines": [],
+    "sources": [
+     {
+      "title": "What was the Christmas Star?",
+      "who": "J. Horner and D. Hamacher, The Conversation, 2025",
+      "url": "https://theconversation.com/what-was-the-christmas-star-astronomy-might-hold-the-answer-270358",
+      "for": {
+       "en": "why this meeting is a poor match",
+       "es": "por qué este encuentro encaja mal"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Others propose a comet or a new star that Chinese observers noted in those years. Nothing fits every line of the story. It may be told for its meaning and not as a report, and then there is no star to find.",
+     "es": "Otros proponen un cometa o una estrella nueva que anotaron observadores chinos en esos años. Nada encaja con cada línea del relato. Quizá se cuenta por su sentido y no como un informe, y entonces no hay estrella que buscar."
+    }
+   }
+  ]
+ }
+]

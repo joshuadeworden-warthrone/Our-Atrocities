@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -47,6 +47,21 @@ const parts={
   v=await open({hash:'#crucifixion/noon',lang:'es',size:[390,780],hasTouch:true});await v.says('tt-numbers',/Sol cubierto\s*0%/);await v.says('tt-numbers',/bajo el horizonte/);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nothing sticks out on a phone');await v.page.locator('[data-reading=evening]:visible').scrollIntoViewIfNeeded();assert.ok((await v.page.locator('#tt-view').boundingBox()).y>=-1,'on a phone the sky stays in view beside the readings');assert.equal(await v.page.locator('.tt-case:visible h2').textContent(),'La oscuridad en la crucifixión');await v.close();
   v=await open({fails:true,routes:p=>p.route('**/records.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),11,'without the sky every record is there to read');await v.close();
   v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),11);assert.ok(await v.page.isVisible('.tt-verdict >> nth=10'));await v.context.close();
+ },
+ // The Sacred Sky: a thing is chosen, then a people; the sky takes their place, hour, lines and names; the address leads back; and it can be read when nothing moves
+ async sacred(){
+  const path='sacred-sky.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({thing:sacredSky.S.thing.id,voice:sacredSky.S.voice.id,d:sacredSky.S.d,held:sacredSky.S.held,lat:sacredSky.scene.at.lat,drawn:sacredSky.scene.drawn?.length??null}));
+  let v=await open(),{page}=v;assert.equal((await S(page)).voice,'matariki');await v.says('tt-place',/Wellington/);await v.says('tt-numbers',/Matariki\s*7° up/);assert.equal(await page.locator('.ss-voice:visible').count(),1,'one people speaks at a time');
+  await page.click('[data-voice=hesiod]');await v.says('tt-at',/700 BCE/);await v.says('tt-numbers',/Daughters of Atlas/);assert.match(page.url(),/#pleiades\/hesiod$/);assert.equal(await page.getAttribute('[data-voice=hesiod]','aria-expanded'),'true');assert.equal(await page.getAttribute('[data-voice=matariki]','aria-expanded'),'false');
+  const a=await S(page);await page.focus('#tt-slide');await page.keyboard.press('Home');await v.says('tt-numbers',/Daughters of Atlas\s*\d+° (up|below)/);assert.equal(Math.round(a.d-(await S(page)).d),60,'this slider goes through the year, always at the same hour');
+  await page.click('[data-case=dipper]');await page.click('[data-voice=muin]');assert.equal((await S(page)).drawn,2,'the lines are those of the people who speak');await page.click('#ss-west');assert.equal((await S(page)).drawn,null);assert.equal(await page.getAttribute('#ss-west','aria-pressed'),'true');await page.click('[data-voice=carriage]');assert.equal((await S(page)).drawn,2,'and come back with the next people');
+  await page.click('#tt-play');await page.waitForFunction(d=>sacredSky.S.d>d+.002,(await S(page)).d);await page.click('#tt-play');const box=await page.locator('#tt-view').boundingBox(),x=box.x+box.width/2,y=box.y+box.height*.45;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+120,y,{steps:4});await page.mouse.up();assert.equal((await S(page)).held,false);await page.click('#tt-back');assert.equal((await S(page)).held,true);
+  // Every voice opens, stands where its text says, and shows its numbers
+  for(const [t,id,lat] of await page.evaluate(()=>sacredSky.list.flatMap(t=>t.voices.map(v=>[t.id,v.id,v.place.lat])))){if((await S(page)).thing!==t)await page.click(`[data-case=${t}]`);if((await S(page)).voice!==id)await page.click(`[data-voice=${id}]`);await page.waitForFunction(lat=>sacredSky.scene.at.lat===lat,lat);assert.ok(await page.isVisible(`#voice-${id}`));await page.waitForFunction(()=>[...document.querySelectorAll('#tt-numbers dd')].every(e=>e.textContent));}
+  await v.close();
+  v=await open({hash:'#milky-way/mayu',lang:'es',size:[390,780],hasTouch:true});await v.says('tt-numbers',/Los ojos de la llama/);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nothing sticks out on a phone');assert.equal(await v.page.locator('.tt-case:visible h2').textContent(),'La Vía Láctea');await v.close();
+  v=await open({fails:true,routes:p=>p.route('**/sacred.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.ss-voice:visible').count(),25,'without the sky every people can be read');await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.ss-voice:visible').count(),25);await v.context.close();
  },
  // Mouse: dragging turns the sky under the hand, the wheel zooms on what lies under it, and the page itself never grows or scrolls
  async move(){

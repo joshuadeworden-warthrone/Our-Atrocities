@@ -54,6 +54,16 @@ What it does not know, and says on the page:
 - Times are counted from the place's own noon. A clock that is unsure by a minute or more says so.
 - To add a record: open its sources, compute its sky first, write the text from the numbers, and say what the sky cannot tell. A record with only one possible reading belongs in the Living Sky's moments instead.
 
+
+## The Sacred Sky
+
+`sacred-sky.html` takes one thing in the sky (the Pleiades, Orion, the Dipper, the Milky Way, Venus, the moon, the sun, the star of Bethlehem) and lets different peoples speak of it. `data/observatory/sacred.json` holds eight things and 25 voices; `scripts/build_sacred.py` writes them all into the page as plain HTML and stops when a text, a language or a source is missing. `assets/js/observatory/sacred.js` moves the sky; `voices.js` holds the parts that need no page, so `check_sky.mjs` measures every number in the texts with the same code.
+
+A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of an old text; `claim`, a later idea that is tested), `living`, `people`, `when`, `title`, `text`, `see` (what the computed sky shows), `limit` (what to keep in mind), `quote`, `place`, `at` (year, month, day, hour, minute by the sun of the place; -699 is 700 BCE), `aim` (a star, a body, `north`, or right ascension and declination), `fov`, `slide` (`minute` runs through the night, `day` through the year at one hour), `expect` (the numbers shown, with the values the text relies on), `names` and `lines` (stars by name, or letter and constellation).
+
+- Lines are drawn only where a source tells which stars belong together. For Sah, the True Shepherd and Kesil no source does, so there is a name and no figure.
+- The rules for living peoples are in `docs/evidence-standard.md`, section 21.
+- `node scripts/build_og.js --sacred` draws the pictures.
 ## A sky in a film
 
 ```json
@@ -82,5 +92,5 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 
 ## Left for later
 
-- Six experiences are planned. Living Sky, the first film and Sky Through Time are done. The Sacred Sky, more of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
+- Six experiences are planned. Living Sky, the first film, Sky Through Time and The Sacred Sky are done. More of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.
