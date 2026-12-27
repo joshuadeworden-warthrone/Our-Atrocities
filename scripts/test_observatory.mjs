@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -34,6 +34,20 @@ const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),tu
 const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
 
 const parts={
+ // Sky Through Time: a record is chosen, tested, run and turned; its address leads back to it; and it can be read when nothing moves
+ async through(){
+  const path='sky-through-time.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({record:skyThroughTime.S.record.id,reading:skyThroughTime.S.reading.id,d:skyThroughTime.S.d,held:skyThroughTime.S.held,k:[skyThroughTime.scene.look.az,skyThroughTime.scene.look.fov]}));
+  let v=await open(),{page}=v;assert.equal((await S(page)).record,'assyria');await v.says('tt-at',/^June 15, 763 BCE, 10:37$/);await v.says('tt-numbers',/Sun covered\s*96%/);assert.ok(await page.isVisible('#tt-doubt'),'an old clock is called unsure');assert.equal(await page.locator('.tt-case:visible').count(),1);
+  await page.click('[data-reading=other]');await v.says('tt-numbers',/6\d%/);await v.says('tt-at',/809 BCE/);assert.match(page.url(),/#assyria\/other$/);assert.equal(await page.locator('.tt-case:visible .tt-readings p:visible').count(),1,'only the reading that is tried is explained');
+  await page.focus('#tt-slide');await page.keyboard.press('Home');await v.says('tt-numbers',/[0-9]%/);const early=await S(page);await page.click('#tt-play');await page.waitForFunction(d=>skyThroughTime.S.d>d+.002,early.d);await page.click('#tt-play');const stop=(await S(page)).d;await page.waitForTimeout(300);assert.equal((await S(page)).d,stop,'and stops again');
+  await page.click('#tt-near');await page.waitForFunction(()=>skyThroughTime.scene.look.fov<3);const box=await page.locator('#tt-view').boundingBox(),x=box.x+box.width/2,y=box.y+box.height*.45;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+120,y,{steps:4});await page.mouse.up();assert.equal((await S(page)).held,false);const k=(await S(page)).k;await page.mouse.wheel(0,400);assert.ok((await S(page)).k[1]>k[1]);assert.deepEqual(await page.evaluate(()=>[scrollY,visualViewport.scale]),[0,1],'the page itself stays');await page.click('#tt-back');assert.equal((await S(page)).held,true);assert.ok(!await page.isVisible('#tt-back'));
+  // Every record opens, and shows the numbers that its text is built on
+  for(const id of await page.evaluate(()=>skyThroughTime.list.map(r=>r.id))){await page.click(`[data-case=${id}]`);assert.equal((await S(page)).record,id);assert.ok(await page.isVisible(`#tt-h-${id}`));await page.waitForFunction(()=>[...document.querySelectorAll('#tt-numbers dd')].every(e=>e.textContent));}
+  await page.click('[data-case=caesar]');await v.says('tt-at',/^44 BCE$/);await v.says('tt-numbers',/12\.0°/);await page.click('[data-reading=giza]:visible');await v.says('tt-numbers',/0\.1°/);await v.close();
+  v=await open({hash:'#crucifixion/noon',lang:'es',size:[390,780],hasTouch:true});await v.says('tt-numbers',/Sol cubierto\s*0%/);await v.says('tt-numbers',/bajo el horizonte/);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nothing sticks out on a phone');await v.page.locator('[data-reading=evening]:visible').scrollIntoViewIfNeeded();assert.ok((await v.page.locator('#tt-view').boundingBox()).y>=-1,'on a phone the sky stays in view beside the readings');assert.equal(await v.page.locator('.tt-case:visible h2').textContent(),'La oscuridad en la crucifixión');await v.close();
+  v=await open({fails:true,routes:p=>p.route('**/records.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),11,'without the sky every record is there to read');await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),11);assert.ok(await v.page.isVisible('.tt-verdict >> nth=10'));await v.context.close();
+ },
  // Mouse: dragging turns the sky under the hand, the wheel zooms on what lies under it, and the page itself never grows or scrolls
  async move(){
   const v=await visit(),{page}=v,box=await page.locator('#ob-view').boundingBox(),x=box.x+box.width/2,y=box.y+box.height*.45;
