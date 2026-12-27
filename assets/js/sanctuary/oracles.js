@@ -159,6 +159,9 @@ export function oracles(ui) {
   const TRY = { pendulum, astrology: sky, numerology: count };
 
   /* ---------- The panel ---------- */
+  const names = c => c.kind === 'iching' ? [hexName(hex(c.got)), c.got.some(v => v === 6 || v === 9) && hexName(hex(turned(c.got)))].filter(Boolean).join(' → ') : c.kind === 'geomancy' ? `${t('Judge')}: ${fig(chart(c.got)[14]).name}` : c.got.map(g => c.kind === 'oracle' ? nameOf(D.oracle[g]) : D.runes[g].name).join(', ');
+  function relay(c) { const s = S(); s.casts.splice(s.casts.indexOf(c), 1); s.cast = { ...c, id: newId(), kept: true }; at = null; save(); toast(''); ui.close(); draw(); focus('h2'); }
+  const tell = c => needs(c.kind) ? { name: nameOf(sys(c.kind)), lines: [[names(c), '']] } : null;  // For the journal. Null until the words have arrived.
   const VIEW = {
     hub: () => { const s = S(), ok = needs(); return [el('p', { class: 's-hint' }, t('Ways that people have asked questions, each with its own history. Nothing here can tell the future or claims to.')),
       el('ul', { class: 's-things' }, entry({ name: 'Tarot cards', es: 'Cartas del tarot', line: 'All 78 cards, two decks, and spreads of your own', lineEs: 'Las 78 cartas, dos barajas y tus propias tiradas' }, () => go('tarot')), ok && D.systems.map(x => entry(x, () => go('system', x.id)))),
@@ -176,13 +179,12 @@ export function oracles(ui) {
     one: ([id, i]) => { if (!needs(id)) return [home(), ...waiting()]; const x = list(id)[i]; return [el('div', { class: 's-back-row' }, home(t('All of them'), 'all', id), el('span', {}), iconBtn('left', t('Previous'), () => go('one', [id, i - 1]), { disabled: !i }), iconBtn('right', t('Next'), () => go('one', [id, i + 1]), { disabled: i === list(id).length - 1 })), el('div', { class: 'o-big is-' + id }, pic(id, i)), el('div', {}, head(id === 'runes' ? x.name : id === 'geomancy' ? x.name : title(id, i)), el('p', { class: 's-kind' }, id === 'oracle' ? say(x.see, x.seeEs) : id === 'iching' ? '' : say(x.sense, x.es))), id !== 'oracle' && english(), about(id, i)]; },
     history: () => needs() ? [home(), head(t('Older and living ways')), el('p', { class: 's-hint' }, t('Only described here. Some belong to people who train for years, or to a faith that is alive today.')), el('ul', { class: 's-things' }, D.history.map(x => entry(x, () => learn({ ...x, heading: t('On this page') }))))] : [home(), ...waiting()],
     kept: () => { const s = S(); if (!needs(s.casts.some(c => c.kind === 'iching') ? 'iching' : '')) return [home(), ...waiting()];
-      const names = c => c.kind === 'iching' ? [hexName(hex(c.got)), c.got.some(v => v === 6 || v === 9) && hexName(hex(turned(c.got)))].filter(Boolean).join(' → ') : c.kind === 'geomancy' ? `${t('Judge')}: ${fig(chart(c.got)[14]).name}` : c.got.map(g => c.kind === 'oracle' ? nameOf(D.oracle[g]) : D.runes[g].name).join(', ');
-      return [home(), head(t('What you kept')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Keep.')), el('ul', { class: 's-notes' }, s.casts.map(c => { const label = c.question || nameOf(sys(c.kind)); return el('li', {}, el('b', {}, label), el('span', {}, [when(c), c.question && nameOf(sys(c.kind))].filter(Boolean).join(', ')), el('p', { class: 's-names' }, names(c)), c.text && el('p', {}, c.text), el('div', { class: 's-row' },
-        btn(t('Open it again'), () => { s.casts.splice(s.casts.indexOf(c), 1); s.cast = { ...c, id: newId(), kept: true }; at = null; save(); toast(''); ui.close(); draw(); focus('h2'); }, { class: 's-link', 'aria-label': `${t('Open it again')}: ${label}` }),
+      return [home(), head(t('What you kept')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Journal.')), el('ul', { class: 's-notes' }, s.casts.map(c => { const label = c.question || nameOf(sys(c.kind)); return el('li', {}, el('b', {}, label), el('span', {}, [when(c), c.question && nameOf(sys(c.kind))].filter(Boolean).join(', ')), el('p', { class: 's-names' }, names(c)), c.text && el('p', {}, c.text), el('div', { class: 's-row' },
+        btn(t('Open it again'), () => relay(c), { class: 's-link', 'aria-label': `${t('Open it again')}: ${label}` }),
         btn(t('Delete'), () => { const i = s.casts.indexOf(c); s.casts.splice(i, 1); save(); s.casts.length ? draw() : go('hub'); toast(t('Deleted'), () => { s.casts.splice(i, 0, c); save(); draw(); }); }, { class: 's-link', 'aria-label': `${t('Delete')}: ${label}` }))); }))]; },
     tarot: () => T.panel()
   };
   const start = () => { view = { at: 'hub' }; at = null; };
-  return { boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), tarot() { T.reset(); view = { at: 'tarot' }; },
+  return { relay, tell, reading: T.relay, tellReading: T.tell, boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), tarot() { T.reset(); view = { at: 'tarot' }; },
     reset() { T.reset(); start(); question = word = date = ''; how = 'hold'; }, moved() { T.moved(); at = null; told = ''; if (view.at === 'kept' && !S().casts.length) view = { at: 'hub' }; }, esc() { if (T.esc()) return true; if (!on()) return false; if (at != null && !(pieces(R()) && R().got.length === 1)) { at = null; draw(); focus('h2'); } return true; } };
 }

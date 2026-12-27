@@ -25,3 +25,12 @@ export function moon(date = new Date()) {  // On the calendar day of a new or fu
   const today = [['new', 0], ['full', 180]].find(([, g]) => next(start - 1, g) < end), coming = [['new', next(end - 1, 0)], ['full', next(end - 1, 180)]].sort((x, y) => x[1] - y[1])[0];
   return { phase: today ? today[0] : a < 180 ? 'waxing' : 'waning', lit: Math.round((1 - Math.cos(a * rad)) * 50), next: { phase: coming[0], on: new Date(coming[1]) } };
 }
+
+// The moment of an equinox or solstice, to within about two minutes from 2000 to 2050 (the same book, chapter 27). k: 0 March, 1 June, 2 September, 3 December
+const MEAN = [[2451623.80984, 365242.37404, .05169, -.00411, -.00057], [2451716.56767, 365241.62603, .00325, .00888, -.0003], [2451810.21715, 365242.01767, -.11575, .00337, .00078], [2451900.05952, 365242.74049, -.06223, -.00823, .00032]];
+const PULL = [[485, 324.96, 1934.136], [203, 337.23, 32964.467], [199, 342.08, 20.186], [182, 27.85, 445267.112], [156, 73.14, 45036.886], [136, 171.52, 22518.443], [77, 222.54, 65928.934], [74, 296.72, 3034.906], [70, 243.58, 9037.513], [58, 119.81, 33718.147], [52, 297.17, 150.678], [50, 21.02, 2281.226],
+  [45, 247.54, 29929.562], [44, 325.15, 31555.956], [29, 60.93, 4443.417], [18, 155.12, 67555.328], [17, 288.79, 4562.452], [16, 198.04, 62894.029], [14, 199.76, 31436.921], [12, 95.39, 14577.848], [12, 287.11, 31931.756], [12, 320.81, 34777.259], [9, 227.73, 1222.114], [8, 15.45, 16859.074]];
+export function season(year, k) {
+  const y = (year - 2000) / 1000, day = MEAN[k].reduce((s, c, i) => s + c * y ** i, 0), T = (day - 2451545) / 36525, W = (35999.373 * T - 2.47) * rad;
+  return (day + 1e-5 * PULL.reduce((s, [a, b, c]) => s + a * Math.cos((b + c * T) * rad), 0) / (1 + .0334 * Math.cos(W) + .0007 * Math.cos(2 * W)) - 2440587.5) * DAY - 72e3;
+}

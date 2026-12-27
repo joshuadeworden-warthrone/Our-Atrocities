@@ -1,6 +1,6 @@
 // Guided practices: one engine for the practices we wrote, for those of a tradition, and for the visitor's own. A practice is a list of steps (state.js);
 // this file shows them one at a time, lets each step do something on the altar, and keeps the visitor's place. ui.js lends it the altar, the panels and the buttons.
-import { TYPES, PARTS, QUIET, DOES, MOST, MOST_RITUALS, MOST_STEPS, MOST_NOTES, CLOTHS, clean, bare, ritual, freeSpot } from './state.js';
+import { MARKS, TYPES, PARTS, QUIET, DOES, MOST, MOST_RITUALS, MOST_STEPS, MOST_NOTES, CLOTHS, clean, bare, ritual, freeSpot } from './state.js';
 import { t, lang } from './words.js';
 import { moon } from './moon.js';
 
@@ -32,7 +32,7 @@ export function practices(ui) {
   const now = () => state().session, S = () => state(), step = () => now().ritual.steps[now().at], timed = () => !!now() && now().quiet > 0 && step()?.part === 'quiet';
   function begin(r) {
     const s = S(), plain = ritual(ours(r.id) ? { ...r, title: title(r), of: r.id } : r), set = setOf(r), before = way.own || !set ? null : { cloth: s.cloth, things: s.things };
-    for (const k of ['altar', 'safety', 'from']) delete plain[k];
+    for (const k of ['altar', 'safety', 'from', ...MARKS]) delete plain[k];
     s.session = { ritual: plain, own: !ours(r.id), at: 0, quiet: way.quiet, left: way.quiet * 60, paused: false, bell: way.bell, did: [], text: '', before };
     if (before) { const c = clean({ cloth: set.cloth, things: set.things.map(o => ({ ...o, made: true })) }); s.cloth = c.cloth; s.things = c.things; }
     relay(); ui.close(); arrive();
@@ -114,7 +114,7 @@ export function practices(ui) {
       return [back(t('All practices'), 'list'), ...offer(r), r.of && ours(r.of) && el('p', { class: 's-hint' }, `${t('Changed by you from')} “${title(ours(r.of))}”.`), el('div', { class: 's-row' }, btn(t('Edit'), () => start(r, i), { class: 's-link' }),
         btn(t('Duplicate'), () => { if (full()) return; s.rituals.splice(i + 1, 0, ritual({ ...r, title: `${title(r)} (${t('copy')})`.slice(0, 80) })); if (s.draft?.edits > i) s.draft.edits++; save(); go('mine', i + 1); toast(t('Copied')); }, { class: 's-link' }),
         btn(t('Delete'), () => { const e = s.draft?.edits; s.rituals.splice(i, 1); if (s.draft) s.draft.edits = e === i ? null : e > i ? e - 1 : e; save(); go('list'); toast(`“${title(r)}” ${t('deleted')}`, () => { s.rituals.splice(i, 0, r); if (s.draft) s.draft.edits = e; save(); draw(); }); }, { class: 's-link' }))]; },
-    notes: () => [back(t('All practices'), 'list'), head(t('Your reflections')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Keep.')), el('ul', { class: 's-notes' }, S().notes.map(n => el('li', {}, el('b', {}, n.title || t('Without a name')), el('span', {}, n.when && new Date(n.when + 'T12:00').toLocaleDateString(lang, { dateStyle: 'medium' })), el('p', {}, n.text), btn(t('Delete'), () => { const s = S(), i = s.notes.indexOf(n); s.notes.splice(i, 1); save(); s.notes.length ? draw() : go('list'); toast(t('Reflection deleted'), () => { s.notes.splice(i, 0, n); save(); draw(); }); }, { class: 's-link', 'aria-label': `${t('Delete')} ${n.title}` }))))],
+    notes: () => [back(t('All practices'), 'list'), head(t('Your reflections')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Journal.')), el('ul', { class: 's-notes' }, S().notes.map(n => el('li', {}, el('b', {}, n.title || t('Without a name')), el('span', {}, n.when && new Date(n.when + 'T12:00').toLocaleDateString(lang, { dateStyle: 'medium' })), el('p', {}, n.text), btn(t('Delete'), () => { const s = S(), i = s.notes.indexOf(n); s.notes.splice(i, 1); save(); s.notes.length ? draw() : go('list'); toast(t('Reflection deleted'), () => { s.notes.splice(i, 0, n); save(); draw(); }); }, { class: 's-link', 'aria-label': `${t('Delete')} ${n.title}` }))))],
     edit: () => { const s = S(), d = s.draft; if (!d) { view = { at: 'list' }; return VIEW.list(); } const steps = d.steps, put = (i, n) => { steps.splice(n, 0, ...steps.splice(i, 1)); save(); draw(); }, old = d.edits != null && s.rituals[d.edits];
       return [back(t('All practices'), 'list'), head(t(old ? 'Edit your practice' : 'Make your own')), el('p', { class: 's-hint' }, t('This draft is kept as you write.')), line(t('Name'), d, 'title', 80), line(t('Intention'), d, 'intention', 300, true),
         el('ol', { class: 's-edit' }, steps.map((x, i) => el('li', {}, el('header', {}, el('h4', {}, `${t('Step')} ${i + 1}`), iconBtn('back', `${t('Move up')}, ${t('step')} ${i + 1}`, () => put(i, i - 1), { disabled: !i }), iconBtn('forward', `${t('Move down')}, ${t('step')} ${i + 1}`, () => put(i, i + 1), { disabled: i === steps.length - 1 }), iconBtn('close', `${t('Remove')}, ${t('step')} ${i + 1}`, () => { steps.splice(i, 1); save(); draw(); toast(t('Step removed'), () => { steps.splice(i, 0, x); save(); draw(); }); })),
@@ -149,5 +149,5 @@ export function practices(ui) {
       btn(t('Begin'), () => begin(r), { class: 's-act' }),
       el('section', {}, el('h3', {}, t('What happens')), el('ol', { class: 's-prose' }, r.steps.map(s => el('li', {}, s.title || t(s.do ? DO[s.do] : PART[s.part]), s.optional && ` (${t('Optional').toLowerCase()})`))))];
   }
-  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, reset() { view = { at: 'list' }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
+  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
 }
