@@ -2,6 +2,74 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-anti-apartheid-protests",
+      "date": "2026-12-27",
+      "record": "anti-apartheid-protests",
+      "kind": "number",
+      "before": "The record gave at least 176 dead in the Soweto uprising of 1976.",
+      "after": "It gives 575, the government inquiry’s count for the whole country from June 1976 to February 1977. No count for Soweto alone is shown.",
+      "why": "The Truth and Reconciliation Commission’s report was read. It gives the Cillie Commission’s figure of 575 dead nationwide, 390 of them in the Transvaal, and itself writes of more than 575. No opened source supported the earlier 176 for Soweto.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-hama-massacre-1982",
+      "date": "2026-12-27",
+      "record": "hama-massacre-1982",
+      "kind": "number",
+      "before": "The record gave up to 25,000 dead.",
+      "after": "It gives 3,000 to 60,000.",
+      "why": "Swiss prosecutors, in their indictment of 2024, cite estimates of between 3,000 and 60,000 deaths. Amnesty International’s figure of up to 25,000 stays in the record.",
+      "sources": [
+        "s2",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-reign-of-terror",
+      "date": "2026-12-27",
+      "record": "reign-of-terror",
+      "kind": "number",
+      "before": "The record gave 30,000 to 50,000 dead and 300,000 to 500,000 people who could be arrested.",
+      "after": "It gives about 40,000 to 50,000 dead and 200,000 to 300,000 people detained.",
+      "why": "The old numbers came from an encyclopedia that was not opened. Marisa Linton gives around 40,000 dead, with some historians as high as 50,000. Carla Hesse gives 200,000 to 300,000 detained between 1789 and 1795.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-second-congo-war",
+      "date": "2026-12-27",
+      "record": "second-congo-war",
+      "kind": "fact",
+      "before": "The record said that the UN report found that Rwanda’s army “may have committed acts which could constitute crimes of genocide” in this war.",
+      "after": "It says that the report’s words on genocide concern attacks on Hutu refugees in 1996 and 1997, before this war, and that the report also gives reasons a court might not find genocide.",
+      "why": "The UN Mapping Report itself was read. The earlier words came from a UN news article.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nader-shah-sack-of-delhi",
+      "date": "2026-12-27",
+      "record": "nader-shah-sack-of-delhi",
+      "kind": "date",
+      "before": "The record gave March 1739 and said that around 30,000 people had been killed.",
+      "after": "It gives March 22, 1739, and 20,000 to 30,000 killed.",
+      "why": "Encyclopaedia Iranica and Michael Axworthy both give the day and the hours. The number is the police chief’s estimate of 20,000 to 30,000.",
+      "sources": [
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-st-bartholomews-day-massacre",
       "date": "2026-12-27",
       "record": "st-bartholomews-day-massacre",
