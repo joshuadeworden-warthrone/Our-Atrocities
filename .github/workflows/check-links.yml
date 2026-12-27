@@ -13,11 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [0, 1, 2, 3, 4, 5, 6, 7]
+        n: [0, 1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: if [ ${{ matrix.n }} = 7 ]; then python3 scripts/cand.py; fi
-      - run: python3 scripts/probe.py ${{ matrix.n }} 8
+      - run: if [ ${{ matrix.n }} = 6 ]; then python3 scripts/cand.py; else python3 scripts/way2.py ${{ matrix.n }}; fi

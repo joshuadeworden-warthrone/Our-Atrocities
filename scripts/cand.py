@@ -11,5 +11,6 @@ def title(b, ct):
 def one(u):
     try: f, b, ct = get(u, 40); return u, "OK", f, title(b, ct)
     except Exception as e: return u, "BAD", str(e)[:80], ""
-with cf.ThreadPoolExecutor(12) as ex:
+if __name__ == "__main__":
+  with cf.ThreadPoolExecutor(12) as ex:
     for r in ex.map(one, pathlib.Path("scripts/cand.txt").read_text().split()): print("##", " | ".join(r))
