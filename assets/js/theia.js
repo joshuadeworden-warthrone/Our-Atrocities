@@ -30,7 +30,7 @@
     'protest-resistance': ['protest', 'protests', 'uprising', 'uprisings', 'resistance', 'rebellion', 'general strike'],
     'covert-program': ['covert program', 'covert programs', 'secret program', 'secret programs', 'mind control'],
     'human-experimentation': ['experiment', 'experiments', 'experimentation', 'human experiment', 'human experiments', 'medical experiments'],
-    'conquest-occupation': ['conquest', 'conquests', 'occupation', 'occupations', 'invasion', 'invasions', 'colonization', 'colonial', 'colonialism', 'annexation'],
+    'conquest-occupation': ['conquest', 'conquests', 'occupation', 'occupations', 'invasion', 'invasions', 'annexation'],
     'rights-law': ['civil rights', 'rights law', 'voting rights'],
     'humanitarian-aid': ['humanitarian aid', 'foreign aid', 'relief'],
     'redress-apology': ['apology', 'apologies', 'reparations', 'redress', 'compensation'],
@@ -47,7 +47,7 @@
     'chinese': 'China', 'japanese': 'Japan', 'spanish': 'Spain', 'french': 'France', 'turkish': 'Turkey', 'ottoman': 'Ottoman Empire', 'ottomans': 'Ottoman Empire',
     'isis': 'Islamic State', 'isil': 'Islamic State', 'khmer rouge': 'Democratic Kampuchea (Khmer Rouge)', 'rsf': 'Rapid Support Forces (Sudan)',
     'congo': 'Democratic Republic of the Congo', 'drc': 'Democratic Republic of the Congo', 'bosnia': 'Bosnia and Herzegovina',
-    'korea': 'Korea', 'vietnamese': 'Vietnam', 'iraqi': 'Iraq', 'afghan': 'Afghanistan', 'mexican': 'Mexico', 'filipino': 'Philippines'
+    'british empire': 'United Kingdom', 'korea': 'Korea', 'vietnamese': 'Vietnam', 'iraqi': 'Iraq', 'afghan': 'Afghanistan', 'mexican': 'Mexico', 'filipino': 'Philippines'
   };
   // Regions match app.js REGIONS (the "Region" filter). A continent word can cover two of them.
   var REGION_WORDS = {
@@ -75,7 +75,8 @@
     'is are was were be been being do does did done has have had i me my we our you your it its this that these those there their they them ' +
     'show tell list find give find search all any some every much many more most people person anything everything something happen happened ' +
     'please can could would should will know want see look ever kind kinds sort type types thing things time times year years entry entries event events ' +
-    'record records document documented documents commit committed carried carry out against responsible').split(' ');
+    'record records document documented documents commit committed carried carry out against responsible ' +
+    'country countries real true long exposed exposes expose start started starts begin began cause caused causes reason reasons explain mean means exactly really ever number').split(' ');
   var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
 
   var $ = function (id) { return document.getElementById(id); };
@@ -86,6 +87,11 @@
   var groups = []; // a people and the names of its nations: a record may say "Cheyenne" and never "Native American"
   var murders = []; // serial murder cases, searched by caseHits
   var entityIndex = {}, phraseKeys = [], usStates = [], surface = {};
+  // Words that say nothing more once a country or a region is named: "British Empire crimes" is a question about Britain.
+  var SOFT = {}; 'crime atrocity abuse history empire government army military soldier victim killing'.split(' ').forEach(function (w) { SOFT[w] = 1; });
+  var synonyms = []; // a subject and the words records use for it: a record may say "Stonewall" and never "LGBT"
+  var spanish = [], spanishSmall = {}; // Spanish words for what the records call by an English name
+  var strong = {}; // words that stand in a title, a place, a kind or a responsible party. A bold guess at a typo may only land on one of these.
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
 
   /* ---------- Text helpers ---------- */
@@ -95,6 +101,9 @@
   }
   function stem(w) {
     if (w === 'starvation' || w === 'starve') return 'starv'; // as "starved" and "starving" already do
+    if (w === 'aids') return w; // the illness, not help
+    if (/^deportations?$/.test(w)) return 'deport';
+    if (w.length > 7 && /utions?$/.test(w)) return w.replace(/ions?$/, ''); // "persecution" and "persecuted"
     if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
     if (w.length > 4 && /(ss|x|ch|sh)es$/.test(w)) return w.slice(0, -2);
     if (w.length > 3 && /[^su]s$/.test(w)) return w.slice(0, -1);
@@ -134,6 +143,12 @@
       evidence_strength: 'established', status: l.status, role: l.kind === 'president' ? 'President of the United States' + (l.party ? ' · ' + l.party : '') : (l.office || ''),
       events: recs, sections: { what_happened: l.summary || '', who_was_affected: 'Good: ' + (l.good || []).map(line).join(' ') + ' Bad: ' + (l.bad || []).map(line).join(' ') + ((l.faults || []).length ? ' Criticism and faults: ' + l.faults.map(line).join(' ') : '') }, sources: l.sources || [] };
   }
+  function byLength(a, b) { return b[0].length - a[0].length; }
+  function otherWords(x) {
+    synonyms = Object.keys(x.synonyms || {}).map(function (k) { return [norm(k), x.synonyms[k].map(norm).map(stem)]; }).sort(byLength);
+    spanish = Object.keys(x.spanish || {}).map(function (k) { return [norm(k), x.spanish[k]]; }).sort(byLength);
+    spanishSmall = {}; (x.spanish_small || []).forEach(function (w) { spanishSmall[norm(w)] = 1; });
+  }
   function load() {
     if (ready) return ready;
     var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
@@ -141,12 +156,13 @@
     ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
-        earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; });
+        earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; }); otherWords(ix);
         usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || []; sanctuary = ix.sanctuary || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
       }
       return Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json'), get('data/people.json'), get('data/leaders.json')]).then(function (res) {
+        otherWords(res[4] || {});
         if (res[4] && res[4].aliases) Object.keys(res[4].aliases).forEach(function (k) { userAliases.push([norm(k), norm(res[4].aliases[k])]); });
         var all = (res[0] || []).concat(extra), seen = {};
         all.forEach(function (e) { seen[e.id] = 1; });
@@ -168,7 +184,7 @@
   }
 
   function build(list) {
-    events = list; byId = {}; docs = []; df = {};
+    events = list; byId = {}; docs = []; df = {}; strong = {}; fuzzCache = {};
     var sums = {};
     Object.keys(FIELDS).forEach(function (f) { sums[f] = 0; });
     list.forEach(function (e) {
@@ -191,9 +207,10 @@
         norm(raw[f]).split(' ').forEach(function (w) { var st = stem(w); if (w && (!surface[st] || w.length < surface[st].length)) surface[st] = w; });
         var ts = tokens(raw[f]); var tf = {};
         ts.forEach(function (t) { tf[t] = (tf[t] || 0) + 1; seenTerm[t] = 1; });
+        if (f !== 'body') ts.forEach(function (t) { strong[t] = 1; });
         d.tf[f] = tf; d.len[f] = ts.length; sums[f] += ts.length;
       });
-      d.titleNorm = norm(e.title);
+      d.titleNorm = norm(e.title).replace(/^the (?=.)/, ''); d.said = ' ' + norm([raw.place, raw.who, raw.body].join(' ')) + ' ';
       Object.keys(seenTerm).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
       docs.push(d);
     });
@@ -215,12 +232,22 @@
   }
 
   /* ---------- Understanding the question ---------- */
-  function parse(q) {
-    var p = { raw: q, terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
+  // One way of writing for things written several ways, and English for the Spanish words Theia knows.
+  function canon(q) {
+    var s = ' ' + norm(q) + ' ', was = s, es = false;
+    s = s.replace(/ (?:world war|ww) ?(?:2|two) /g, ' world war ii ').replace(/ (?:world war|ww) ?(?:1|one) /g, ' world war i ').replace(/ second world war /g, ' world war ii ').replace(/ first world war /g, ' world war i ');
+    spanish.forEach(function (w) { if (s.indexOf(' ' + w[0] + ' ') !== -1) { s = s.split(' ' + w[0] + ' ').join(' ' + w[1] + ' '); es = true; } });
+    if (es) s = ' ' + s.trim().split(' ').filter(function (w) { return !spanishSmall[w]; }).join(' ') + ' ';
+    return s === was ? q : s.trim();
+  }
+  function parse(asked) {
+    var q = canon(asked);
+    var p = { raw: asked, q: q, swaps: [], terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
       good: false, nations: [], verified: false, now: false, count: false, disputed: false, understood: [] };
     groups.forEach(function (g) { if ((' ' + norm(q) + ' ').indexOf(' ' + g[0] + ' ') !== -1) p.nations = g[1]; });
+    synonyms.forEach(function (g) { if ((' ' + norm(q) + ' ').indexOf(' ' + g[0] + ' ') !== -1 && !p.swaps.some(function (x) { return x.words.join(' ').indexOf(g[0]) !== -1; })) p.swaps.push({ words: tokens(g[0]), alts: g[1] }); });
     var spent = {}; // words that set a date, an order or a kind of record, so they are not part of the subject
-    var s = ' ' + expandAliases(norm(q)) + ' ';
+    var other = expandAliases(norm(q)), s = ' ' + other + ' ';
     var take = function (re, fn) { s = s.replace(re, function (m) { tokens(m).forEach(function (t) { spent[t] = 1; }); fn.apply(null, arguments); return ' '; }); };
     var thisYear = new Date().getFullYear();
     take(/ (?:verified only|verified records only|published only|published records only|only verified|only published)(?= )/g,function(){p.verified=true;});
@@ -260,12 +287,15 @@
     p.typed = tokens(p.phrase);
     p.subject = p.typed.filter(function (t) { return !spent[t]; });
     p.core = p.phrase.split(' ').filter(function (w) { return w && !STOPSET[w] && !spent[stem(w)]; }).join(' ');
+    // The same thing under its other name ("Japanese internment" is the incarceration of Japanese Americans), so its own title counts as well.
+    p.other = other === norm(q) ? null : { phrase: other, words: tokens(other).filter(function (t) { return !spent[t]; }) };
     // Phrase matching for types, places, parties and U.S. states (longest first).
+    p.eaten = {};
     var padded = ' ' + s.replace(/\s+/g, ' ').trim() + ' ';
     phraseKeys.forEach(function (k) {
       var needle = ' ' + k.key + ' ';
       if (padded.indexOf(needle) === -1) return;
-      padded = padded.split(needle).join(' ');
+      padded = padded.split(needle).join(' '); tokens(k.key).forEach(function (t) { p.eaten[t] = 1; });
       if (k.info.kind === 'type') { if (p.types.indexOf(k.info.value) === -1) p.types.push(k.info.value); }
       else if (k.info.kind === 'usstate') p.usstate = k.info.value;
       else if (k.info.kind === 'region') k.info.value.forEach(function (r) { if (p.regions.indexOf(r) === -1) p.regions.push(r); });
@@ -273,6 +303,7 @@
     });
     if (p.types.indexOf('covert-intervention') !== -1 || /\bcia\b/.test(norm(q))) { /* CIA stays a search word too */ }
     p.terms = tokens(padded);
+    if (p.entities.length || p.regions.length || p.usstate) p.terms = p.terms.filter(function (t) { return !SOFT[t]; });
     return p;
   }
 
@@ -330,20 +361,42 @@
     return prev[b.length];
   }
   var fuzzCache = {};
-  function fuzzTerms(terms, p) {
-    var out = [];
-    terms.forEach(function (t) {
-      if (df[t] || t.length < 4 || /^\d+$/.test(t)) { out.push(t); return; }
+  // Each word asked becomes a list of the words that answer it: itself, or what a typo was read as.
+  function conceptsOf(terms, p) {
+    return terms.map(function (t) {
+      if (Array.isArray(t)) return t;
+      if (df[t] || t.length < 5 || /^\d+$/.test(t)) return [t];
       if (!fuzzCache[t]) {
         var max = t.length >= 7 ? 2 : 1, hits = [];
-        Object.keys(df).forEach(function (k) { var d = editDistance(t, k, max); if (d <= max) hits.push([d, -df[k], k]); });
+        // A guess keeps the first letter. A short word, or one two edits away, must be a word the records are named by,
+        // so that "Boko Haram" is not read as "book harm" and answered with something else.
+        Object.keys(df).forEach(function (k) { if (k[0] !== t[0]) return; var d = editDistance(t, k, max); if (d <= max && (strong[k] || (d === 1 && t.length > 5))) hits.push([d, -df[k], k]); });
         hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-        fuzzCache[t] = hits.slice(0, 3).map(function (h) { return h[2]; });
+        fuzzCache[t] = hits.filter(function (h) { return h[0] === hits[0][0]; }).slice(0, 3).map(function (h) { return h[2]; });
       }
-      if (fuzzCache[t].length) { out = out.concat(fuzzCache[t]); if (p) { p.fixed = (p.fixed || []).concat([fuzzCache[t][0]]); p.fixedPairs = (p.fixedPairs || []).concat([[t, fuzzCache[t][0]]]); } }
-      else out.push(t);
+      if (!fuzzCache[t].length) { if (p) (p.missing = p.missing || []).push(t); return [t]; }
+      if (p) p.fixedPairs = (p.fixedPairs || []).concat([[t, fuzzCache[t][0]]]);
+      return fuzzCache[t];
     });
-    return out;
+  }
+  function idf(n) { return Math.log(1 + (docs.length - n + 0.5) / (n + 0.5)); }
+  // Whether the words asked stand near each other in the text. A word in the title, the place or the responsible party is near all of it.
+  function near(d, concepts) {
+    var rest = concepts.filter(function (c) { return !c.some(function (t) { return d.tf.title[t] || d.tf.place[t] || d.tf.who[t] || d.tf.types[t]; }) && c.some(function (t) { return d.tf.body[t]; }); });
+    if (rest.length < 2) return true;
+    if (!d.seq) d.seq = tokens(d.said);
+    var last = rest.map(function () { return -1e9; }), need = Math.max(2, Math.ceil(rest.length * 0.7));
+    for (var i = 0; i < d.seq.length; i++) {
+      var hit = false; rest.forEach(function (c, j) { if (c.indexOf(d.seq[i]) !== -1) { last[j] = i; hit = true; } });
+      if (hit && last.filter(function (at) { return i - at < 18; }).length >= need) return true;
+    }
+    return false;
+  }
+  // How much of what was asked a record holds, with rare words counting for more.
+  function coverage(holds, concepts) {
+    var got = 0, all = 0;
+    concepts.forEach(function (c) { var w = idf(c.reduce(function (m, t) { return Math.max(m, df[t] || 0); }, 0)); all += w; if (c.some(holds)) got += w; });
+    return all ? got / all : 0;
   }
   function bm25(d, terms) {
     var score = 0, k1 = 1.2, b = 0.75, N = docs.length;
@@ -362,7 +415,7 @@
     if (!terms.length) return terms;
     var last = terms[terms.length - 1]; if (last.length < 3 || df[last]) return terms;
     var ext = Object.keys(df).filter(function (t) { return t.indexOf(last) === 0; }).slice(0, 8);
-    return terms.slice(0, -1).concat(ext.length ? ext : [last]);
+    return terms.slice(0, -1).concat([ext.length ? ext : [last]]);
   }
   // The last word is the start of a word in the archive ("tuske"), so it is unfinished rather than misspelled.
   function isPartial(terms) {
@@ -380,15 +433,29 @@
     var title = ' ' + d.titleNorm + ' ', at = title.indexOf(' ' + phrase + ' ');
     return title === ' ' + phrase + ' ' ? 4 : at === 0 ? 3 : at > 0 ? 2 : 1;
   }
+  // The middle of the recorded range, for "deadliest". Records without a count are left out of that order.
+  function toll(e) { var k = (e.scale || {}).killed || {}; return k.low || k.high ? ((k.low || k.high) + (k.high || k.low)) / 2 : 0; }
+  // The one person whose name was typed in full, or whose name holds two or more of the words typed.
+  function personNamed(p) {
+    if (p.typed.length < 2 || p.types.length) return null;
+    var hits = docs.filter(function (d) { return isPerson(d.e) && p.typed.every(function (t) { return d.tf.title[t]; }); });
+    return hits.length === 1 ? hits[0].e : null;
+  }
   function search(p, live) {
-    var terms = fuzzTerms(live ? prefixTerms(p.terms) : p.terms, live ? null : p);
+    var asked = p.terms, swapped = [];
+    p.swaps.forEach(function (x) { var held = x.words.filter(function (w) { return asked.indexOf(w) !== -1; }); if (!held.length) return; swapped.push({ words: held, alts: x.words.length === 1 ? held.concat(x.alts) : x.alts }); });
+    // A word with known synonyms is answered by any of them; the rest are looked up one by one.
+    var plain = asked.filter(function (t) { return !swapped.some(function (x) { return x.words.indexOf(t) !== -1; }); });
+    var concepts = conceptsOf(live ? prefixTerms(plain) : plain, live ? null : p).concat(swapped.map(function (x) { return x.alts; }));
+    var terms = [].concat.apply([], concepts); p.concepts = concepts;
     var hasFilters = p.types.length || p.entities.length || p.regions.length || p.usrole || p.usstate || p.from != null || p.to != null || p.now || p.good || p.theories || p.disputed || p.verified;
     var regionOf = window.OurAtrocities && window.OurAtrocities.region || indexedRegion;
     var out = [];
     // With nothing left to look up but filters, results are still ordered by how much they are about what was typed.
     var about = p.subject.concat(tokens(p.entities.join(' ')).filter(function (t) { return p.subject.indexOf(t) === -1; }));
     // The reader's own words, without the extra ones an alias adds or those already read as a country or a kind of event.
-    var own = p.subject.filter(function (w) { return p.terms.indexOf(w) !== -1; });
+    var own = conceptsOf(p.subject.filter(function (w) { return !p.eaten[w] && !SOFT[w] && !swapped.some(function (x) { return x.words.indexOf(w) !== -1; }); })).concat(swapped.map(function (x) { return x.alts; }));
+    var named1 = personNamed(p);
     function passes(e) {
       // Personal stories match by name and text only; filters are about events.
       if (isPerson(e) && ((!terms.length)||p.types.length||p.entities.length||p.regions.length||p.usrole||p.usstate||p.from!=null||p.to!=null||p.now||p.good||p.theories||p.disputed)) return false;
@@ -418,15 +485,30 @@
       // A title with every typed word is always a result, even where a word also reads as a filter ("Opium Wars", "Chinese Exclusion Act").
       var named = titleMatch(d, p.typed, p.phrase), whole = p.typed.length > 1 && named > 1 ? named : 0;
       if (isPerson(e) && !whole) named = 0;
+      // The record's whole title stands in the question ("Is the Holocaust real"), or is all that is left of it ("Holocaust hoax"):
+      // the documented record always answers, and first.
+      var inside = !isPerson(e) && !isTheory(e) && d.titleNorm.length > 5 && (' ' + p.phrase + ' ').indexOf(' ' + d.titleNorm + ' ') !== -1;
+      if (inside) named = Math.max(named, 2);
+      if (!named && p.other && !isPerson(e)) named = Math.min(3, titleMatch(d, p.other.words, p.other.phrase));
       if (named ? p.verified && e.status !== 'published' : !passes(e)) return;
-      var title = (named ? 10 : 0) + Math.max(named, titleMatch(d, p.subject, p.core));
+      var title = (named ? 10 : 0) + Math.max(named, titleMatch(d, p.subject, p.core), inside ? 4 : 0);
       var holds = function (t) { return Object.keys(FIELDS).some(function (f) { return d.tf[f][t]; }); };
       // A repair or a good act needs the word itself: a satellite built in South Dakota is not about the Dakota.
       var nation = !isPerson(e) && !isGood(e) && p.nations.some(holds);
       var score = bm25(d, terms.length ? terms : about) + (nation ? bm25(d, p.nations) / 2 : 0);
       if (terms.length && !score && !title) return;
+      var share = !terms.length ? 1 : nation ? 1 : Math.max(own.length ? coverage(holds, own) : 0, coverage(holds, concepts));
+      // Words that stand in different parts of a long record do not answer a question about both ("death penalty").
+      if (inside) share = 1;
+      if (share && !nation && !title && !near(d, concepts)) share *= 0.55;
+      score *= share * share;
+      // The words side by side, as they were typed, say more than the same words far apart.
+      var together = p.typed.length > 1 && p.core.indexOf(' ') !== -1 && (d.titleNorm.indexOf(p.core) !== -1 || d.said.indexOf(' ' + p.core + ' ') !== -1);
+      if (together) score *= 1.6;
+      // "Andrew Jackson" is not a record that names an Andrew and a Jackson.
+      if (named1 && !title && !together && !isPerson(e)) return;
       // Phrase bonus: the whole question appears in the title.
-      var qn = norm(p.raw);
+      var qn = norm(p.q);
       if (qn.length > 3 && d.titleNorm.indexOf(qn) !== -1) score += 25;
       if (terms.length && terms.every(function (t) { return d.tf.title[t]; })) score += 8;
       // The whole question names the place ("Jekyll Island").
@@ -435,24 +517,39 @@
       if (!terms.length && p.entities.length && !p.types.length && !isTheory(e)) { var k = e.scale && e.scale.killed; score *= 1 + Math.log((k && (k.low || k.high)) || 1) / Math.LN10 / 4; }
       // On a plain name search, the event itself leads and its apology or settlement follows as a connection.
       if (isGood(e) && !p.good && terms.length) score *= 0.85;
-      out.push({ e: e, score: score, title: title, whole: whole, all: nation || !!terms.length && (terms.every(holds) || (own.length > 0 && own.every(holds))) });
+      out.push({ e: e, score: score, title: title, whole: whole, share: share, all: nation || !!terms.length && share > 0.999 });
     });
+    // The records a person's page is built on belong to a search for that person, also where they use another form of the name.
+    if (named1) {
+      var lead = out.reduce(function (m, r) { return Math.max(m, r.score); }, 1), there = {}; out.forEach(function (r) { there[r.e.id] = 1; });
+      (named1.events || []).forEach(function (id, i) { var e = byId[id]; if (e && !there[id] && !isTheory(e) && (!p.scopedIds || p.scopedIds.has(id)) && !(p.verified && e.status !== 'published')) out.push({ e: e, score: lead * (0.5 - i / 1000), title: 0, whole: 0, share: 1, all: true }); });
+    }
     // A claim record is not evidence about its subject. Unless claims were asked for, or are all there is to search, it follows the
     // documented records, and one that only shares a word or two is left out when a documented record has them all.
     if (!p.theories && out.some(function (r) { return !isTheory(r.e); })) {
       var answered = out.some(function (r) { return r.all && !isTheory(r.e) && !isPerson(r.e); });
       out = out.filter(function (r) { return !isTheory(r.e) || r.title || r.all || !answered; });
-      out.forEach(function (r) { if (isTheory(r.e) && !r.title) { r.score *= 0.5; r.last = !terms.length; } });
+      // A claim whose title says the words follows the documented records whose titles say them: "9/11" opens with the attacks.
+      var titled = out.some(function (r) { return r.title && !isTheory(r.e) && !isPerson(r.e); });
+      out.forEach(function (r) {
+        if (!isTheory(r.e)) return;
+        if (r.title && r.title < 14 && titled) r.title = 0.5;
+        else if (r.title && r.title < 14 && named1) { r.title = 0; r.last = true; }
+        else if (!r.title) { r.score *= 0.5; r.last = !terms.length; }
+      });
     }
     if (!hasFilters && !terms.length) out = out.filter(function (r) { return r.title; });
     var byYear = function (a, b) { return (startYear(a.e) || 0) - (startYear(b.e) || 0) || a.e.title.localeCompare(b.e.title); };
     var typeFirst = function (r) { return p.types.length && !terms.length && p.types.indexOf(r.e.type.primary) === -1 ? 1 : 0; };
     var byType = !p.entities.length && !p.regions.length && !p.usstate, sortFn;
     // An order the reader asked for wins, unless the words are part of a title ("First Jewish-Roman War").
-    if (p.sort) sortFn = function (a, b) { return b.whole - a.whole || (p.sort === 'newest' ? byYear(b, a) : byYear(a, b)); };
+    if (p.sort) sortFn = function (a, b) { return b.whole - a.whole || (p.sort === 'deadliest' ? toll(b.e) - toll(a.e) || byYear(a, b) : p.sort === 'newest' ? byYear(b, a) : byYear(a, b)); };
     // Otherwise titles with the typed words come first, then the records most about them.
     else sortFn = function (a, b) { return b.title - a.title || (a.last ? 1 : 0) - (b.last ? 1 : 0) || (byType ? typeFirst(a) - typeFirst(b) : 0) || b.score - a.score || typeFirst(a) - typeFirst(b) || byYear(a, b); };
     out.sort(sortFn);
+    if (p.sort === 'deadliest') out = out.filter(function (r) { return toll(r.e) || r.whole; });
+    // A record that holds only a little of what was asked is not an answer, even when nothing better exists.
+    if (terms.length) out = out.filter(function (r) { return r.title || r.share >= 0.6; });
     if (terms.length && !p.sort) {
       // Drop weak tail matches: keep results scoring at least a quarter of the best, and every title match.
       // A title counts for so much that it would hide every record that says the word only in its text ("famine" and the Holodomor),
@@ -471,19 +568,30 @@
     var claims = claimsOnly(p, r);
     if ((r.length && !claims) || !(p.types.length || p.entities.length || p.regions.length || p.usstate)) return { p: p, r: r };
     var steps = [function (x) { x.entities = []; x.regions = []; x.usstate = ''; }, function (x) { x.types = []; }];
+    // "Sudan war" when no record on Sudan is filed as a war: what is recorded about Sudan is nearer than every other war.
+    if (!claims && p.types.length && (p.entities.length || p.regions.length || p.usstate)) {
+      var near = parse(q); near.verified = p.verified; near.scopedIds = p.scopedIds; near.types = [];
+      var rn = search(near, false); if (rn.length) return { p: near, r: rn };
+    }
     var loose = parse(q); loose.verified = p.verified; loose.scopedIds = p.scopedIds;
     for (var i = 0; i < steps.length; i++) {
-      steps[i](loose);
-      loose.terms = tokens(q).filter(function (t) { return !/^\d+s?$/.test(t); });
+      steps[i](loose); loose.eaten = {}; // read as plain words now, so a record has to hold them
+      loose.terms = tokens(loose.q).filter(function (t) { return !/^\d+s?$/.test(t); });
       var r2 = search(loose, false);
       if (claims ? r2.some(function (x) { return x.all && !isTheory(x.e); }) : r2.length) return { p: loose, r: r2 };
     }
+    // A country or a party with a word no record on it holds ("How were the Nazis punished"): what is recorded about it, and the word is named.
+    if (!r.length && p.entities.length && p.terms.length) {
+      var only = parse(q); only.verified = p.verified; only.scopedIds = p.scopedIds; only.dropped = only.terms.slice(); only.terms = []; only.types = [];
+      var re = search(only, false); if (re.length) { only.missing = only.dropped; return { p: only, r: re }; }
+    }
     return { p: p, r: r };
   }
+  function sides(q) { return String(q).match(/^\s*(?:compare\s+)?(.+?)\s+(?:vs\.?|versus|compared (?:to|with))\s+(.+?)\s*\??$/i) || String(q).match(/^\s*compare\s+(.+?)\s+(?:and|with|to)\s+(.+?)\s*\??$/i); }
   function answer(q, publishedOnly) {
     publishedOnly=!!publishedOnly||/\b(?:verified|published)(?: records)? only\b/i.test(q);
     // "My Lai vs Haditha", "compare Tulsa and Rosewood": answer each side, then show them together.
-    var cm = String(q).match(/^\s*(?:compare\s+)?(.+?)\s+(?:vs\.?|versus|compared (?:to|with))\s+(.+?)\s*\??$/i) || String(q).match(/^\s*compare\s+(.+?)\s+(?:and|with|to)\s+(.+?)\s*\??$/i);
+    var cm = sides(q);
     if (cm) {
       var a = answer(cm[1],publishedOnly), b = answer(cm[2],publishedOnly);
       if (a.r.length && b.r.length && a.r[0].e !== b.r[0].e) return { p: a.p, r: a.r, compare: [a, b] };
@@ -668,7 +776,95 @@
     else { var was = select.value; select.remove(0); if (was === 'match') select.selectedIndex = 0; }
   }
 
+  function scoped(q, ids) {
+    var p = parse(q); p.scopedIds = new Set(ids);
+    if (/\b(?:verified|published)(?: records)? only\b/i.test(q)) p.verified = true;
+    return loosen(q, p, search(p, false));
+  }
+
+  /* ---------- Saying how a question was read, and answering the plain ones ---------- */
+  // People whose name was typed, and people whose story holds everything asked. One everyday word ("Young") is not a search for a person.
+  // The people of the event that was named come with it: "My Lai" brings the man who survived it.
+  function peopleHits(q, first) {
+    var p = parse(q); if (!p.typed.length) return [];
+    var forms = [p.typed].concat(p.other && p.other.words.length > 1 ? [p.other.words] : []);
+    var byName = docs.filter(function (d) {
+      if (!isPerson(d.e)) return false;
+      var last = tokens(d.titleNorm.replace(/ (?:jr|sr|ii|iii|iv)$/, '')).pop();
+      if (p.typed.length === 1) return (d.titleNorm === p.phrase || last === p.typed[0]) && !entityIndex[p.phrase] && (d.e.leader || !(df[p.typed[0]] > 12));
+      return forms.some(function (f) { return f.every(function (t) { return d.tf.title[t]; }); });
+    });
+    var rows = byName.map(function (d) { return d.e; });
+    if (!rows.length && p.terms.length) search(p, false).forEach(function (r) {
+      if (!isPerson(r.e) || !r.all || (p.typed.length === 1 && df[p.typed[0]] > 25)) return;
+      // The person's own summary has to say it, not a passing mention in their story.
+      var has = {}; tokens(r.e.title + ' ' + r.e.role + ' ' + r.e.sections.what_happened).forEach(function (t) { has[t] = 1; });
+      if (coverage(function (t) { return has[t]; }, p.concepts) > 0.99) rows.push(r.e);
+    });
+    if (first && first.title && !p.sort && !byName.length) events.forEach(function (e) { if (isPerson(e) && !e.leader && e.event === first.e.id && rows.indexOf(e) === -1) rows.push(e); });
+    // Those it happened to come before those in power, unless a leader is who was asked for.
+    if (!byName.length) rows.sort(function (a, b) { return (a.leader ? 1 : 0) - (b.leader ? 1 : 0); });
+    return rows.map(function (e) { return { id: e.personId, leader: !!e.leader, name: e.title, url: 'people/' + encodeURIComponent(e.personId) + '.html', role: e.role, life: e.date.display, status: e.status }; });
+  }
+  // What Theia took the words to mean, for the line above the results.
+  function reading(p) {
+    var out = p.types.map(function (t) { return TYPE_LABELS[t]; }).concat(p.entities, p.regions, p.usstate || []);
+    if (p.from != null || p.to != null) out.push(p.from === p.to ? String(p.from) : p.from == null ? 'before ' + p.to : p.to == null ? 'since ' + p.from : p.from + ' to ' + p.to);
+    if (p.usrole) out.push({ perpetrated: 'carried out by the United States', backed: 'backed by the United States', response: 'U.S. response', none: 'no U.S. role' }[p.usrole]);
+    if (p.now) out.push('ongoing or in court'); if (p.disputed) out.push('with something in dispute'); if (p.theories) out.push('claims and theories'); if (p.good) out.push('acts of humanity'); if (p.verified) out.push('published records only');
+    return out;
+  }
+  // The sentence that answers, for a record found by its text. Nothing is shown when the title already says it.
+  function sentencesOf(e) {
+    var s = e.sections || {}, text = [s.what_happened, s.who_was_affected, s.what_the_records_show].map(function (v) { return typeof v === 'string' ? uncite(v) : ''; });
+    return [].concat.apply([], text.map(function (t) { return t.replace(/([.!?]["\u201d]?)\s+(?=[A-Z"\u201c])/g, '$1\n').split('\n').reduce(function (all, part) {
+      // "U.S. Army", "Gen. Smith" and "J. Edgar" are not ends of sentences.
+      if (all.length && /(?:\b[A-Z]|\b(?:Mr|Mrs|Ms|Dr|Gen|Lt|Col|Sgt|Capt|Maj|Rev|Sen|Rep|Gov|St|No|Jr|Sr|vs|approx|Jan|Feb|Aug|Sept|Oct|Nov|Dec))\.$/.test(all[all.length - 1])) all[all.length - 1] += ' ' + part; else all.push(part); return all; }, []); })).filter(function (x) { return x.length > 20; });
+  }
+  function passage(p, e) {
+    var d = docs.find(function (x) { return x.e === e; }), cs = p.concepts || []; if (!d || !cs.length || cs.every(function (c) { return c.some(function (t) { return d.tf.title[t]; }); })) return null;
+    var best = null, top = 0;
+    sentencesOf(e).forEach(function (line) { var has = {}; tokens(line).forEach(function (t) { has[t] = 1; }); var n = coverage(function (t) { return has[t]; }, cs); if (n > top + 1e-9) { top = n; best = line; } });
+    if (!best || top < 0.3) return null;
+    var on = {}; cs.forEach(function (c) { c.forEach(function (t) { on[t] = 1; }); });
+    var parts = best.split(/([A-Za-z0-9\u00c0-\u024f]+)/).map(function (w) { return { text: w, hit: !!w && !!on[stem(norm(w))] }; }), first = parts.findIndex(function (x) { return x.hit; });
+    // A long sentence is cut to the part around the first word found.
+    var from = 0, len = 0, i; for (i = first; i > 0 && len < 90; i--) len += parts[i].text.length; from = best.length > 240 ? i : 0;
+    for (len = 0, i = from; i < parts.length && (best.length <= 240 || len < 230); i++) len += parts[i].text.length;
+    return { parts: parts.slice(from, i), cut: from > 0, more: i < parts.length };
+  }
+  // A plain question about one named event is answered from that record's own fields, never from anywhere else.
+  function fact(p, r) {
+    var q = ' ' + norm(p.q) + ' ', top = r[0]; if (!top || !top.title || isPerson(top.e) || isTheory(top.e) || p.theories || p.sort) return null;
+    // Two records that the words name equally well ("massacre") leave open which one is meant.
+    if (r[1] && r[1].title === top.title && top.title < 13) return null;
+    var e = top.e, kind = / (?:how many|death toll|body count|number of (?:deaths|people|victims)) /.test(q) ? 'killed' : /^ (?:when|what year|what date) /.test(q) ? 'when' : /^ where /.test(q) ? 'where' : /^ who (?:was responsible|were responsible|is responsible|did|committed|carried out|ordered|caused|perpetrated) /.test(q) ? 'who' : /^ what (?:is|are|was|were|happened|did) /.test(q) ? 'what' : '';
+    if (!kind) return null;
+    var out = { kind: kind, id: e.id, title: e.title, status: e.status, strength: e.evidence_strength }, k = (e.scale || {}).killed;
+    if (kind === 'killed') { if (!k || k.low == null) return null; out.low = k.low; out.high = k.high; out.note = uncite(k.note || ''); }
+    if (kind === 'when') out.text = (e.date || {}).display || '';
+    if (kind === 'where') out.text = [(e.location || {}).name, (e.location || {}).country].filter(function (t, i, l) { return t && l.indexOf(t) === i && !(i && norm(l[0]).indexOf(norm(t)) !== -1); }).join(', ');
+    if (kind === 'who') out.text = (e.responsible || []).filter(function (x) { return x.party; }).map(function (x) { return x.party + (x.unit ? ' (' + x.unit + ')' : ''); }).join('; ');
+    if (kind === 'what') out.text = sentencesOf(e).slice(0, 2).join(' ');
+    return kind === 'killed' || out.text ? out : null;
+  }
+  function askIn(q, ids) {
+    var two = sides(q);
+    if (two) {
+      var x = scoped(two[1], ids), y = scoped(two[2], ids), first = x.r[0] && x.r[0].e.id, second = y.r[0] && y.r[0].e.id;
+      if (first && second && first !== second) return { ids: [first, second], people: [], reading: [], order: '', fact: null, corrected: '', missing: [], compare: true, passage: function () { return null; } };
+    }
+    var a = scoped(q, ids), p = a.p, words = String(q).split(/\s+/);
+    return { ids: a.r.map(function (r) { return r.e.id; }), people: peopleHits(q, a.r[0]), reading: reading(p), order: p.sort, fact: fact(p, a.r),
+      corrected: p.fixedPairs && a.r.length ? correctedQuery(p) : '',
+      missing: (p.missing || []).map(function (t) { return words.find(function (w) { return stem(norm(w)) === t; }); }).filter(Boolean).map(function (w) { return w.replace(/^[^\w\u00c0-\u024f]+|[^\w\u00c0-\u024f]+$/g, ''); }),
+      passage: function (id) { return byId[id] ? passage(p, byId[id]) : null; } };
+  }
+
   window.Theia = { rankList: rankList,
+    // Everything the Evidence Vault and the workspace show for a search: the records, the people, and how the words were read.
+    ask: function (q, ids) { return load().then(function () { return askIn(q, ids || events.filter(function (e) { return !isPerson(e); }).map(function (e) { return e.id; })); }); },
+    people: function (q) { return load().then(function () { return peopleHits(q); }); },
     cases: function (q) { return load().then(function () { return caseHits(q); }); },
     profiles: function (q) { return load().then(function () { return profileHits(q); }); },
     sanctuary: function (q) { return load().then(function () { return sanctuaryHits(q); }); },
@@ -680,10 +876,7 @@
     // Run the same parser and index ranking inside the visible result set, not a separate keyword engine.
     searchScoped: function(q, ids) { return load().then(function(){
       if (!String(q).trim()) return ids.slice();
-      var p=parse(q);p.scopedIds=new Set(ids);
-      if (/\b(?:verified|published)(?: records)? only\b/i.test(q))p.verified=true;
-      var r=search(p,false);if(claimsOnly(p,r))r=loosen(q,p,r).r;
-      return r.map(function(x){return x.e.id;});
+      return scoped(q,ids).r.map(function(x){return x.e.id;});
     }); },
     matchText: function(q, text) { var words=tokens(q),hay=tokens(text);return !words.length||words.every(function(w){return hay.some(function(t){return t.indexOf(w)===0;});}); },
     mapIds: function (q) { return load().then(function () { return mapIdsFor(answer(q)); }); } };
