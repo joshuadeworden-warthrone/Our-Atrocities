@@ -5,7 +5,7 @@ import { rad, wrap } from './frames.js';
 export class Look {
   constructor() { this.az = 180; this.alt = 25; this.fov = 70; this.w = 1; this.h = 1; }  // degrees; fov is measured down the shorter side
   size(w, h) { this.w = w; this.h = h; }
-  clean() { this.az = wrap(this.az, 360); this.alt = Math.max(-20, Math.min(90, this.alt)); this.fov = Math.max(.08, Math.min(this.widest || 130, this.fov)); }
+  clean() { this.az = wrap(this.az, 360); this.alt = Math.max(this.lowest ?? -20, Math.min(90, this.alt)); this.fov = Math.max(.08, Math.min(this.widest || 130, this.fov)); }
   get scale() { return Math.min(this.w, this.h) / 2 / (2 * Math.tan(this.fov * rad / 4)); }  // pixels for one unit of the flat picture
   axes() {  // rows: right, up, back; for a sky with x east, y north, z up
     const a = this.az * rad, h = this.alt * rad, s = Math.sin(a), c = Math.cos(a), S = Math.sin(h), C = Math.cos(h);

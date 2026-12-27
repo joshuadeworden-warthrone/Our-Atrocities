@@ -49,8 +49,16 @@ def years(m):
 
 def stamp(paths): return hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
 
+def journey():
+    """The way into the first guided journey, a film on the museum's engine (data/museum/galileo.json)."""
+    from build_museum import poster; f, long, _ = poster("galileo")
+    return f'''<section class="ob-journey" id="journey"><a href="museum/galileo.html"><img src="assets/museum/galileo/scene-three-stars.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{two(f["title"])}</h2><p>{two(f["summary"])}</p>
+<p class="mu-row"><a class="ob-go" href="museum/galileo.html">{es(f"Watch the film, {long} minutes", f"Ver la película, {long} minutos")}</a></p></div></section>'''
+
+VERSION_OF = lambda: SCRIPTS + [ROOT / "data/observatory" / n for n in DATA]
+
 def page(ctx, found):
-    version = stamp(SCRIPTS + [ROOT / "data/observatory" / n for n in DATA]); css = stamp([ROOT / "assets/css/observatory.css"])
+    version = stamp(VERSION_OF()); css = stamp([ROOT / "assets/css/observatory.css"])
     files = json.dumps({"imports": {f"./assets/js/observatory/{p.name}": f"./assets/js/observatory/{p.name}?v={version}" for p in SCRIPTS}})
     layers = "".join(f'<li><label><input type="checkbox" data-layer="{k}"> {es(en, sp)}</label></li>' for k, en, sp in LAYERS)
     cards = "".join(f'<li><a href="#moment={m["id"]}" data-moment="{m["id"]}"><span class="ob-year">{years(m)}</span><b>{two(m["title"])}</b><span>{two(m["place"])}</span></a><details><summary>{es("The story and its sources", "La historia y sus fuentes")}</summary><p>{two(m["text"])}</p><p>{two(m["note"])}</p><ul>' + "".join(f'<li><a href="{e_(s["url"])}" rel="noopener" lang="en">{e_(s["title"])}</a>, {e_(s["who"])}. {two(s["for"])}.</li>' for s in m["sources"]) + "</ul></details></li>" for m in found)
@@ -75,7 +83,7 @@ def page(ctx, found):
 </section>
 <div class="ob-below"><section class="ob-intro"><p>{es("This is the real sky. Drag it, come closer, and choose any place and any night from 3000 BCE to the year 3000. People have watched this same sky for thousands of years: to pray, to plant, to find their way, to rule others, and to learn what is true.", "Este es el cielo real. Arrástralo, acércate y elige cualquier lugar y cualquier noche desde el 3000 a. C. hasta el año 3000. La gente lleva miles de años mirando este mismo cielo: para rezar, para sembrar, para orientarse, para mandar sobre otros y para saber qué es verdad.")}</p></section>
 <section aria-labelledby="ob-h-mom"><h2 id="ob-h-mom">{es("Nights that people wrote down", "Noches que alguien dejó escritas")}</h2><p>{es("Go to the place and the hour. The sky is computed from the orbits, not arranged to fit the story, so you can check the story against it.", "Ve al lugar y a la hora. El cielo se calcula a partir de las órbitas, no se arregla para que encaje con la historia, así que puedes comprobar la historia con él.")}</p><ol class="ob-moments">{cards}</ol></section>
-{ctx.get("journey", "")}
+{journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
 <section aria-labelledby="ob-h-keys"><h2 id="ob-h-keys">{es("Moving around", "Cómo moverse")}</h2><p id="ob-help">{es("Drag to look around, pinch or scroll to come closer, and press anything to learn what it is. With a keyboard: arrows to turn, plus and minus to zoom, space to let time run, comma and period for a step, C to name what stands in the middle, slash to search, D for the date, L for layers, F for the full screen, N for now.", "Arrastra para mirar alrededor, pellizca o usa la rueda para acercarte, y pulsa cualquier cosa para saber qué es. Con el teclado: flechas para girar, más y menos para acercar, espacio para dejar correr el tiempo, coma y punto para un paso, C para nombrar lo que está en el centro, barra para buscar, D para la fecha, L para las capas, F para la pantalla completa, N para ahora.")}</p></section>

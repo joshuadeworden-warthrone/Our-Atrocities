@@ -1,8 +1,8 @@
 // The words on the sky: compass points, planets, stars and constellations. A name gives way to a more important one, so that no two overlap.
-import { rad, place } from './frames.js';
-import { BODIES } from './bodies.js';
+import { rad, place, cross, unit } from './frames.js';
+import { BODIES, MOONS, moonsOfJupiter } from './bodies.js';
 import { star } from './catalog.js';
-import { BODY, FIGURE } from './words.js';
+import { BODY, FIGURE, MOON } from './words.js';
 
 const POINTS = { en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'], es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'] };
 export function labels(s) {
@@ -15,6 +15,7 @@ export function labels(s) {
   if (s.picked) { const v = s.spot(s.picked), p = v && spot(v); if (p) { const b = s.picked.type === 'body' ? all[s.picked.id] : null, r = Math.max(15, (b ? b.size * look.scale : 0) + 10); if (s.picked.type !== 'figure' && r < Math.min(s.w, s.h) * .45) { g.strokeStyle = '#e6c88f'; g.lineWidth = 1.5; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(p[0], p[1], r, k * Math.PI / 2 + .35, (k + 1) * Math.PI / 2 - .35); g.stroke(); } } } }
   if (!layers.names) return;
   for (const n of BODIES) { const b = all[n], p = spot(b.at); if (!p || layers.air && b.mag > s.faint + 1.2 && n !== 'moon' && n !== 'sun') continue; if (n === 'moon' && b.lit < .004 && s.sunAlt > -6 && !s.eclipse) continue; const r = b.size * look.scale; if (r > Math.min(s.w, s.h) * .4) continue; word(BODY[n][lang], p[0], p[1], `500 ${14.5 * K}px "Source Serif 4",Georgia,serif`, '#f0dcb4', 'r', Math.max(s.picked?.id === n ? 21 : 10, r * (n === 'saturn' ? 2.3 : 1) + (s.picked?.id === n ? 16 : 8))); }
+  if (look.fov < 1.4) { const j = all.jupiter, R = 71492 / 149597870.7; moonsOfJupiter(s.sky.tt - j.dist / 173.14).forEach((m, i) => { const gap = Math.hypot(...cross(m, unit(j.at))); if (gap < R * 1.1) return; const p = spot(j.at.map((v, k) => v + m[k])); if (p) word(MOON[MOONS[i][0]][lang], p[0], p[1], `500 ${13.5 * K}px Inter,system-ui,sans-serif`, '#d8dde6', 'b', 9); }); }
   const more = Math.log2(70 / look.fov), lim = Math.min(s.faint - 1.6, 1.3 + Math.max(0, more) * 1.35 - (small ? .5 : 0)), chosen = s.picked?.type === 'figure' ? s.picked.id : null;
   if (layers.figures && s.faint > 2.5) for (const f of s.data.figs) { if (look.fov > 100 && f.pairs.length < 12) continue; const p = spot(f.at); if (p) word(look.fov < 100 || !small ? FIGURE(f, lang) : f.id, p[0], p[1], `italic ${(f.id === chosen ? 17 : 14) * K}px "Source Serif 4",Georgia,serif`, f.id === chosen ? '#f3cf8c' : '#8fa9c9', 'm'); }
   for (const x of s.data.names) { if (x.mag > lim && !(chosen && x.con === chosen && x.mag < 3.6)) { if (x.mag > lim && !chosen) break; continue; } const t = x.name || (look.fov < 24 ? x.letter : ''); if (!t) continue; const p = spot(star(s.data.set, x.i, s.sky.tt)); if (p) word(t, p[0], p[1], `${12.5 * K}px Inter,system-ui,sans-serif`, '#c4cad6', 'r', 9); }
