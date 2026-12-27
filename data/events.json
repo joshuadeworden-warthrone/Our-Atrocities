@@ -17815,7 +17815,7 @@
   {
     "id": "operation-paperclip",
     "title": "Operation Paperclip: recruiting Nazi German scientists",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Redstone Arsenal, Huntsville, Alabama (one of several destinations)",
       "country": "United States",
@@ -17825,8 +17825,8 @@
     },
     "date": {
       "start": "1945",
-      "end": "1959",
-      "display": "1945 to 1959"
+      "end": "1962",
+      "display": "1945 to 1962"
     },
     "responsible": [
       {
@@ -17843,7 +17843,7 @@
       "misconduct": [
         {
           "kind": "hiding",
-          "quote": "the public records of many recruits were whitewashed from the start"
+          "quote": "the public history of many of the famous names was whitewashed from the start"
         }
       ]
     },
@@ -17851,29 +17851,40 @@
       "killed": null,
       "affected": {
         "low": 1500,
-        "high": 1600,
-        "note": "National Archives: dossiers on over 1,500; National Geographic: 1,500 brought to the U.S."
+        "high": null,
+        "note": "The National Archives holds dossiers on over 1,500 people brought in under Paperclip and similar programs; National Geographic gives 1,500."
       },
-      "notes": ""
+      "notes": "At least 20,000 of about 60,000 prisoners died in the Mittelbau-Dora camps, where the V-2 was built before the program began (Mittelbau-Dora Memorial)."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After World War II the United States brought about 1,500 German and Austrian scientists, engineers and technicians to work on rockets, aviation, chemical weapons and medicine, so their knowledge would not go to the Soviet Union. Historians say the public records of many recruits were whitewashed from the start. Arthur Rudolph, who ran V-2 production at the Mittelwerk factory, later helped develop the Saturn V rocket.",
-      "who_was_affected": "The program's main victims are indirect: prisoners forced to build V-2 rockets in the underground Mittelwerk factory under notoriously brutal conditions. Some Paperclip recruits had worked there.",
-      "what_the_records_show": "Paperclip records were declassified under the Nazi War Crimes Disclosure Act of 1998. In 1984 Arthur Rudolph renounced his U.S. citizenship and left the country after the Justice Department discovered his role in the persecution of prisoners at the Nordhausen (Mittelwerk) factory.",
-      "what_those_responsible_said": [],
+      "what_happened": "After World War II the United States brought German and Austrian engineers, scientists and technicians to work for its armed forces and civilian agencies [s4]. The program was first code-named Overcast and then Paperclip, and the Joint Intelligence Objectives Agency ran it [s1]. The National Archives holds dossiers on over 1,500 people brought in under Paperclip and similar programs [s1]. On September 3, 1946 President Truman approved a policy to expand the program to between 800 and 1,000 specialists [s3]. The policy said that no one found to have been a Nazi Party member and more than a nominal participant in its activities, or an active supporter of Nazism or militarism, was to be brought to the United States [s3]. Roughly half of the early specialists had been members of the Nazi Party, and a minority had significant party records or had joined the SS or the SA [s4]. A reporter who obtained the program’s files found that in late 1947 the agency asked for the security reports on 14 specialists to be reviewed, and that all 14 reports were then changed [s7]. The historian Brian Crim says the public history of many of the famous names was whitewashed from the start [s2]. The Army brought Wernher von Braun and about 125 colleagues to Fort Bliss, Texas, and moved the group to Redstone Arsenal in Huntsville, Alabama, in 1950 [s4]. The Huntsville group went on to lead the development of the Saturn rockets that put Americans on the Moon in 1969 [s4].",
+      "who_was_affected": "The program’s victims are indirect: concentration camp prisoners who had been forced to build the V-2 rocket in tunnels near Nordhausen [s5]. About 60,000 people were deported to the Mittelbau-Dora camps between August 1943 and March 1945, and by a conservative estimate at least 20,000 of them did not survive [s6]. Von Braun had been an SS officer and was at least tangentially involved in the exploitation of concentration camp prisoners in missile production, as were several associates [s4]. Arthur Rudolph had been production manager for the Mittelwerk factory there [s5]. Georg Rickhey, a former official at the factory, arrived in 1946 and left in 1947 to be tried for war crimes by a U.S. military tribunal, which acquitted him [s1]. Walter Schreiber, who had been instrumental in medical experiments on camp inmates, fled the United States for Argentina in 1952 after a newspaper column about him [s1].",
+      "what_the_records_show": "Paperclip records were released under the Nazi War Crimes Disclosure Act [s1]. Arthur Rudolph left the United States in 1984 after the Justice Department discovered his role in the persecution of prisoners at the Nordhausen factory [s1]. He left rather than fight a denaturalization hearing [s5]. Von Braun’s security report of September 18, 1947 called him a potential security threat, and a new report five months later said he might not be one [s7]. The agency was disbanded in 1962 [s1]. Neufeld writes that the facts came out only in the 1980s, when the files were declassified [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1947",
+          "speaker": "Bosquet Wev, director of the Joint Intelligence Objectives Agency, in a memo quoted by Linda Hunt",
+          "quote": "presents a far greater security threat to this country than any former Nazi affiliations which they may have had",
+          "source_id": "s7"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Did the scientific benefits justify bringing in people tied to Nazi crimes?",
           "positions": [
             {
-              "view": "Supporters cite U.S. gains in rocketry and the space program.",
-              "source_id": "s2"
+              "view": "Neufeld judges that the project greatly benefited American science, technology and national security, but that a better filter was needed to screen out some of the worst offenders.",
+              "source_id": "s4"
             },
             {
-              "view": "Critics note that the public history of many recruits was whitewashed.",
-              "source_id": "s2"
+              "view": "Neufeld also names a moral cost: the coverup of the Nazi records of many specialists, and in a small number of cases the hosting of people who should have faced war crimes trials.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Hunt concludes that evidence of Nazi activism and war crimes was suppressed so that many of the specialists could immigrate.",
+              "source_id": "s7"
             }
           ]
         }
@@ -17887,8 +17898,8 @@
         "publisher": "U.S. National Archives",
         "url": "https://www.archives.gov/iwg/declassified-records/rg-330-defense-secretary",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; over 1,500 dossiers, Disclosure Act release and Rudolph 1984 confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -17897,12 +17908,63 @@
         "publisher": "National Geographic",
         "url": "https://www.nationalgeographic.com/history/article/operation-paperclip",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 1,500 scientists, whitewashing and Rudolph confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Memorandum by the Acting Secretary of State to President Truman, August 30, 1946, with the policy “Interim Exploitation of German and Austrian Specialists Under Project ‘Paperclip’” (Foreign Relations of the United States, 1946, volume V, document 448)",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1946v05/d448",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Project Paperclip and American Rocketry after World War II, Michael Neufeld (March 31, 2023)",
+        "publisher": "Smithsonian National Air and Space Museum",
+        "url": "https://www.airandspace.si.edu/stories/editorial/project-paperclip-and-american-rocketry-after-world-war-ii",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Mittelbau (Dora) / Main Camp (Holocaust Encyclopedia)",
+        "publisher": "United States Holocaust Memorial Museum",
+        "url": "https://encyclopedia.ushmm.org/content/en/article/mittelbau-main-camp-in-depth",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the camp’s history, the evacuations, the death toll and the trials read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Final Tally (history of the Mittelbau-Dora concentration camp)",
+        "publisher": "Mittelbau-Dora Concentration Camp Memorial (Buchenwald and Mittelbau-Dora Memorials Foundation)",
+        "url": "https://www.dora.de/en/geschichte/chronologie/konzentrationslager/bilanz",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "U.S. coverup of Nazi scientists, Linda Hunt, Bulletin of the Atomic Scientists, vol. 41, no. 4 (April 1985), pages 16 to 24",
+        "publisher": "Bulletin of the Atomic Scientists (Taylor & Francis)",
+        "url": "https://www.tandfonline.com/doi/abs/10.1080/00963402.1985.11455944",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "abstract opened at the publisher; pages 16 to 18 read in a scanned copy elsewhere 2026-12-27",
+        "reliability": "Investigative journalism based on files obtained under the Freedom of Information Act."
       }
     ],
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -17911,46 +17973,42 @@
       {
         "date": "2026-12-17",
         "change": "Both sources checked: count corrected to about 1,500; unsourced claims (file rewriting, presidential order, camp death toll, von Braun/Saturn V) cut or flagged."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the State Department’s printed record of the policy President Truman approved, the Smithsonian historian’s account, the Holocaust Memorial Museum and the Mittelbau-Dora Memorial on the camp, and the 1985 investigation of the changed security reports. The camp’s death toll returns with a source (at least 20,000 of about 60,000). The end date changes from 1959 to 1962. The line on whitewashing now follows the historian’s own words. Cited each sentence. Published."
       }
     ],
-    "review_notes": [
-      "Mittelbau-Dora death toll needs a USHMM or memorial source before it returns.",
-      "The 'ardent Nazis' order and file-cleaning claims need a Tier 2 history (Jacobsen 2014 or Hunt 1991)."
-    ],
+    "review_notes": [],
     "timeline": [
       {
-        "date": "1945-05",
-        "event": "Germany surrenders; U.S. teams race Soviet forces to capture German scientists and V-2 rockets.",
+        "date": "1945",
+        "event": "The Joint Intelligence Objectives Agency is set up and given charge of the foreign scientist program, first code-named Overcast.",
         "source_id": "s1"
       },
       {
-        "date": "1945-09",
-        "event": "President Truman approves bringing German scientists to the U.S.; ardent Nazis are supposed to be excluded.",
-        "source_id": "s1"
+        "date": "1946-09-03",
+        "event": "President Truman approves a policy expanding Paperclip; people with more than nominal Nazi records are supposed to be excluded.",
+        "source_id": "s3"
       },
       {
-        "date": "1946",
-        "event": "Joint Intelligence Objectives Agency runs the program; files are rewritten to remove Nazi records for some recruits.",
-        "source_id": "s1"
+        "date": "1947-12",
+        "event": "The agency asks for the security reports on 14 specialists, von Braun among them, to be reviewed; all 14 are later changed.",
+        "source_id": "s7"
       },
       {
         "date": "1950",
-        "event": "Von Braun's rocket team moves to Redstone Arsenal, Huntsville, Alabama.",
-        "source_id": "s1"
+        "event": "Von Braun’s rocket group moves to Redstone Arsenal, Huntsville, Alabama.",
+        "source_id": "s4"
       },
       {
-        "date": "1969-07",
-        "event": "The Saturn V rocket, built by a team led by von Braun, carries Apollo 11 to the Moon.",
-        "source_id": "s2"
+        "date": "1969",
+        "event": "Saturn rockets developed under the Huntsville group put Americans on the Moon.",
+        "source_id": "s4"
       },
       {
         "date": "1984",
-        "event": "Arthur Rudolph leaves the U.S. and gives up citizenship rather than face Justice Department proceedings over forced labor.",
-        "source_id": "s1"
-      },
-      {
-        "date": "1998",
-        "event": "Nazi War Crimes Disclosure Act leads to release of Paperclip records.",
+        "event": "Arthur Rudolph leaves the U.S. after the Justice Department discovers his role in the persecution of prisoners at the Nordhausen factory.",
         "source_id": "s1"
       }
     ],
@@ -17960,14 +18018,22 @@
     ],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: Joint Intelligence Objectives Agency; U.S. Army; War and State Departments."
+      "text": "The United States ran the program through the Joint Intelligence Objectives Agency, which worked under the Joint Chiefs of Staff [s1]. President Truman approved its policy on September 3, 1946 [s3].",
+      "source_ids": [
+        "s1",
+        "s3"
+      ]
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-27",
     "came_out": [
       {
         "how": "declassified",
-        "quote": "Paperclip records were declassified under the Nazi War Crimes Disclosure Act of 1998"
+        "quote": "Paperclip records were released under the Nazi War Crimes Disclosure Act"
       }
+    ],
+    "additions": [
+      "Read a full history of the program (for example Brian Crim, Our Germans, or Linda Hunt, Secret Agenda) and add the chemical weapons and aviation medicine cases.",
+      "Add the Justice Department’s own account of the Rudolph case."
     ]
   },
   {
@@ -25125,7 +25191,7 @@
   {
     "id": "lincoln-assassination",
     "title": "Lincoln assassination: a proven conspiracy, and the theories beyond it",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "Ford's Theatre, Washington, D.C.",
       "country": "United States",
@@ -25165,8 +25231,8 @@
       ],
       "interpretation": [
         {
-          "by": "Historians on the military trial",
-          "quote": "has led many historians to question the commission's legitimacy"
+          "by": "Authors on the military trial",
+          "quote": "Many authors have argued from that ruling that the defendants were unjustly tried"
         }
       ]
     },
@@ -25182,21 +25248,25 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "On the night of April 14, 1865, five days after Robert E. Lee's surrender, actor and Confederate sympathizer John Wilkes Booth shot President Abraham Lincoln in the head at Ford's Theatre. Lincoln died the next morning. The same night, Lewis Powell stabbed Secretary of State William Seward at his home, and George Atzerodt, assigned to kill Vice President Andrew Johnson, lost his nerve. Booth had first organized a plot in 1864 to kidnap Lincoln and take him to Richmond as a bargaining chip; a kidnapping attempt failed around March 17, 1865, and on April 14 Booth turned the plan to murder. Booth fled into Maryland and Virginia with David Herold and was shot dead at the Garrett farm in Virginia on April 26.",
-      "who_was_affected": "President Lincoln; Secretary Seward, his sons Frederick and Augustus and others in the Seward house, who were wounded; and the four people hanged and four imprisoned, at least one of whose guilt is still debated.",
-      "what_the_records_show": "The conspiracy is proven. A military commission tried eight people over about seven weeks in May and June 1865, hearing 366 witnesses. All were convicted. Mary Surratt, Lewis Powell, David Herold and George Atzerodt were hanged on July 7, 1865; Mary Surratt was the first woman executed by the federal government, and five commission members asked for clemency for her, which President Johnson denied. Samuel Mudd, Samuel Arnold and Michael O'Laughlen received life sentences and Edman Spangler six years; O'Laughlen died in prison in 1867 and Johnson pardoned the others in 1869. John Surratt fled abroad, was caught in Egypt in 1866 and tried in a civilian court in 1867; the jury could not agree and he went free. In 1866 the Supreme Court ruled in Ex parte Milligan that civilians may not be tried by military courts where civil courts are open, which has led many historians to question the commission's legitimacy.",
+      "what_happened": "On the night of April 14, 1865, five days after Robert E. Lee’s surrender, the actor John Wilkes Booth shot President Abraham Lincoln in the head at Ford’s Theatre [s1] [s6]. Lincoln died at 7:22 the next morning in the Petersen House across the street [s6]. The same night Lewis Powell stabbed Secretary of State William Seward at his home [s1] [s6]. George Atzerodt, assigned to kill Vice President Andrew Johnson, lost his nerve [s1]. Booth had begun recruiting in 1864 for a plot to kidnap Lincoln and take him to Richmond, to be traded for Confederate prisoners of war [s1] [s6]. An attempt to seize Lincoln on March 17, 1865 failed when he did not appear [s6]. Booth fled into Maryland and Virginia with David Herold and was shot at the Garrett farm in Virginia on April 26 [s1] [s3].",
+      "who_was_affected": "President Lincoln was killed [s1]. Powell wounded Secretary Seward, his sons Frederick and Augustus, the Army medic George Robinson and the messenger Emerick Hansell, all of whom recovered [s6]. Four people were hanged and four imprisoned [s1]. The National Park Service says the guilt of Mary Surratt, and whether her death sentence was appropriate, has been much debated by historians [s1].",
+      "what_the_records_show": "A military commission tried eight people from May 10 to June 30, 1865 [s1] [s6]. It heard 366 witnesses [s1]. All eight were convicted [s1] [s6]. Mary Surratt, Lewis Powell, David Herold and George Atzerodt were hanged on July 7, 1865 [s1]. Mary Surratt was the first woman executed by the federal government, and five members of the commission asked for clemency for her, which President Johnson denied [s1]. Samuel Mudd, Samuel Arnold and Michael O’Laughlen received life sentences and Edman Spangler six years [s1]. O’Laughlen died in prison in 1867 and Johnson pardoned the others in 1869 [s1]. John Surratt fled abroad, was caught in Egypt in 1866 and was tried in a civilian court in 1867, where the jury could not agree and he went free [s1]. In 1866 the Supreme Court ruled in Ex parte Milligan that military commissions had no power to try a citizen in civil life in a state where the courts were open [s7]. Many authors have argued from that ruling that the defendants were unjustly tried [s8]. The historian Edward Steers argues that the commission was legal, because the ruling was narrower than that [s8].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was Mary Surratt part of the plot?",
           "positions": [
             {
-              "view": "The commission found she helped the conspirators, citing testimony that she delivered items and messages used in Booth's escape.",
+              "view": "She was sentenced to death mainly on the testimony of her tenant John Lloyd, who said she told him to have the “shooting irons” ready on the day of the assassination.",
               "source_id": "s1"
             },
             {
-              "view": "Some historians argue the evidence against her was thin and came from witnesses facing charges themselves.",
-              "source_id": "s1"
+              "view": "Steers presents a strong case that she was more fully involved than her defenders believed, citing a statement by Atzerodt that confirms Lloyd’s testimony.",
+              "source_id": "s8"
+            },
+            {
+              "view": "The reviewer adds that this shows involvement in the capture plot, and does not necessarily show involvement in the murder.",
+              "source_id": "s8"
             }
           ]
         },
@@ -25204,21 +25274,33 @@
           "question": "Was the Confederate government behind it?",
           "positions": [
             {
-              "view": "Whether Confederate leaders were involved remains debated; a source for each side still needs to be added (see review notes).",
-              "source_id": "s1"
+              "view": "The charge at the trial said that Jefferson Davis “incited and encouraged” the conspirators, though Davis was not a defendant.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Tidwell, Hall and Gaddy argued in 1988 that the Confederate government organized Booth’s plan to capture Lincoln, and that Booth turned to killing after a Confederate plan to blow up the White House failed.",
+              "source_id": "s8"
+            },
+            {
+              "view": "Critics have answered that this case is circumstantial and far from clearly proven.",
+              "source_id": "s8"
+            },
+            {
+              "view": "The Army’s historians write that little evidence has been found that the Confederacy was fully aware of Booth’s plans to kidnap or kill Lincoln.",
+              "source_id": "s6"
             }
           ]
         },
         {
-          "question": "Was Samuel Mudd a conspirator or only a doctor who set Booth's leg?",
+          "question": "Was Samuel Mudd a conspirator or only a doctor who set Booth’s leg?",
           "positions": [
             {
-              "view": "He was convicted, and evidence showed he had met Booth before the assassination.",
+              "view": "Mudd insisted that he did not recognize Booth and did not know Lincoln had been killed. He had met Booth several times in late 1864 and early 1865, and was convicted.",
               "source_id": "s1"
             },
             {
-              "view": "His descendants campaigned for decades to clear his name, arguing he was a doctor doing his duty.",
-              "source_id": "s1"
+              "view": "Steers believes Mudd lied about his meetings with Booth, knew who he was and helped him flee.",
+              "source_id": "s8"
             }
           ]
         }
@@ -25232,8 +25314,8 @@
         "publisher": "National Park Service, Ford's Theatre National Historic Site",
         "url": "https://home.nps.gov/foth/learn/historyculture/the-lincoln-conspirators.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; trial, sentences, pardons, Surratt, clemency request, kidnapping attempt confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -25242,8 +25324,8 @@
         "publisher": "American Historical Association",
         "url": "https://www.historians.org/perspectives-article/fact-or-fiction-january-2004/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; McPherson critiques other theories, does not address the Confederate government question 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -25252,8 +25334,8 @@
         "publisher": "National Park Service, Ford's Theatre National Historic Site",
         "url": "https://www.nps.gov/foth/learn/historyculture/the-assassin-s-escape.htm",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
@@ -25262,8 +25344,8 @@
         "publisher": "Internet Archive",
         "url": "https://archive.org/details/conspiracytrialf01poor/page/226/mode/2up",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
       },
       {
         "id": "s5",
@@ -25272,14 +25354,45 @@
         "publisher": "University of Illinois Press",
         "url": "https://www.press.uillinois.edu/books/?id=p013614",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-27",
+        "link_status": "not opened; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Lincoln Assassination (Staff Ride Guide, CMH Pub 35-4-1), Joseph A. Beard and Shane D. Makowicki (2020)",
+        "publisher": "U.S. Army Center of Military History",
+        "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo174906/pdf/GOVPUB-D114-PURL-gpo174906.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the plot, the attack on Seward, the trial, the Surratt trial and the chronology read 2026-12-27",
+        "reliability": "A history by the U.S. Army’s own historians."
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Ex parte Milligan, 71 U.S. (4 Wall.) 2 (1866)",
+        "publisher": "Supreme Court of the United States (text at Justia)",
+        "url": "https://supreme.justia.com/cases/federal/us/71/2/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the syllabus and the opinion on military commissions read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Southern Patriot, Not Southern Madman: review of Edward Steers, Jr., Blood on the Moon, by Thomas R. Turner (H-Pol, May 2002)",
+        "publisher": "H-Net Reviews",
+        "url": "https://www.h-net.org/reviews/showrev.php?id=6319",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "related": [
       "jfk-assassination-conspiracy"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -25296,6 +25409,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Covert program to Criminal case."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the U.S. Army Center of Military History’s study, the Supreme Court’s ruling in Ex parte Milligan and a historian’s review of the debate. The question of Confederate involvement now gives each side with a source, as do the questions about Mary Surratt and Samuel Mudd. Two unopened sources are no longer cited. Cited each sentence. Published."
       }
     ],
     "theory": {
@@ -25308,23 +25425,23 @@
           ]
         },
         {
-          "text": "Some historians argue Confederate agents were connected to the earlier kidnapping plot.",
+          "text": "Some historians argue that the Confederate government organized the earlier plan to capture Lincoln. Critics call that case circumstantial.",
           "sources_for": [
-            "s2"
+            "s8"
           ]
         }
       ],
       "what_is_not_supported": [
         {
-          "text": "That Stanton arranged the killing. The theory began in Otto Eisenschiml's 1937 book and historians have found no evidence for it.",
+          "text": "That Stanton arranged the killing. The theory was first advanced in Otto Eisenschiml’s 1937 book. James McPherson writes that William Hanchett’s 1983 study demolished every one of the elaborate conspiracy theories.",
           "sources_for": [
             "s2"
           ]
         },
         {
-          "text": "That Jesuits or the Catholic Church were behind it, or that Booth escaped. William Hanchett's 1983 study took these apart.",
+          "text": "That Jesuits were behind it, or that Booth escaped and another man was killed in his place. McPherson lists both among the theories Hanchett’s study demolished.",
           "sources_for": [
-            "s5"
+            "s2"
           ]
         },
         {
@@ -25338,20 +25455,20 @@
     "declassified": [
       {
         "date": "1865",
-        "what": "Trial testimony published (Pitman and Poore editions)",
-        "source_id": "s4"
+        "what": "The trial record was published.",
+        "source_id": "s1"
       }
     ],
     "timeline": [
       {
         "date": "1864-08",
-        "event": "Booth begins recruiting a group to kidnap Lincoln.",
-        "source_id": "s1"
+        "event": "Booth begins recruiting a group to capture Lincoln.",
+        "source_id": "s6"
       },
       {
         "date": "1865-03-17",
-        "event": "Kidnapping attempt fails when Lincoln changes his plans.",
-        "source_id": "s1"
+        "event": "An attempt to seize Lincoln fails when he does not appear.",
+        "source_id": "s6"
       },
       {
         "date": "1865-04-14",
@@ -25361,17 +25478,17 @@
       {
         "date": "1865-04-15",
         "event": "Lincoln dies at 7:22 a.m. in the Petersen House across the street.",
-        "source_id": "s3"
+        "source_id": "s6"
       },
       {
         "date": "1865-04-26",
-        "event": "Booth is shot and killed at the Garrett farm, Virginia; Herold surrenders.",
+        "event": "Booth is shot at the Garrett farm, Virginia, and dies that morning; Herold surrenders.",
         "source_id": "s3"
       },
       {
         "date": "1865-05",
-        "event": "Military commission trial of eight defendants begins.",
-        "source_id": "s1"
+        "event": "The military commission’s trial of eight defendants begins on May 10.",
+        "source_id": "s6"
       },
       {
         "date": "1865-07-07",
@@ -25393,16 +25510,19 @@
       "The Lincoln conspiracy was real. Why might that make people more open to bigger theories about it?",
       "Was it fair to try civilians in a military court in 1865? What did the Supreme Court say a year later?"
     ],
-    "review_notes": [
-      "Confederate-involvement positions were pointed at McPherson's essay, which does not discuss them; add Tidwell et al. (1988) and Steers (2001).",
-      "Add Ex parte Milligan (1866) as a source for the legitimacy argument.",
-      "Mudd and Surratt historian positions need their own sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The victim was the US president; a military tribunal tried the eight remaining conspirators. [s1]"
+      "text": "The victim was the US president; a military commission tried the eight remaining conspirators [s1].",
+      "source_ids": [
+        "s1"
+      ]
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Open the published trial record and cite the charge and the testimony directly.",
+      "Read Tidwell, Hall and Gaddy’s book and Hanchett’s book themselves."
+    ]
   },
   {
     "id": "prism-section-702",
@@ -31632,8 +31752,8 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -31651,6 +31771,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Israeli military’s statement in its own words, as carried by The Times of Israel, and UNESCO’s and the UN’s statements as Tier 1 sources. CPJ’s count is now the one it gave with this strike: 192 journalists killed in the war, at least 184 of them Palestinians killed by Israel (the record said 187). Added the injured, the warnings before the strike and each side’s position. Cited each sentence. Published."
       }
     ],
     "id": "al-jazeera-journalists-strike",
@@ -31690,22 +31814,28 @@
       "killed": {
         "low": 6,
         "high": 6,
-        "note": "journalists (CPJ)"
+        "note": "Six journalists (CPJ, UNESCO). A hospital official also told AFP that two other people were killed; no opened source names them."
       },
       "affected": null,
-      "notes": ""
+      "notes": "Two other journalists were injured (CPJ)."
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "An Israeli strike hit a tent used by journalists outside al-Shifa hospital, killing Al Jazeera correspondent Anas al-Sharif and five other journalists. The Israeli military said it targeted al-Sharif.",
-      "who_was_affected": "Anas al-Sharif and Mohammed Qreiqeh (correspondents), Ibrahim Zaher and Mohammed Noufal (camera operators), and freelancers Moamen Aliwa and Mohammad al-Khaldi. CPJ counts 187 Palestinian journalists killed in Gaza during the war.",
-      "what_the_records_show": "In July 2025 CPJ had called for al-Sharif's protection after an IDF spokesperson accused him of Hamas membership. CPJ said Israel had accused journalists of terrorism without credible proof.",
+      "what_happened": "On August 10, 2025 an Israeli strike hit a tent used by journalists outside al-Shifa hospital in Gaza City [s1] [s6]. It killed the Al Jazeera correspondent Anas al-Sharif and five other journalists [s1] [s6]. The Israeli military confirmed the strike the same day and said it had killed al-Sharif, whom it called a “terrorist operating under the guise of a journalist” [s5]. Two other journalists nearby were injured [s1].",
+      "who_was_affected": "The dead were the Al Jazeera correspondents Anas al-Sharif and Mohammed Qreiqeh, the camera operators Ibrahim Zaher and Mohammed Noufal, and the freelancers Moamen Aliwa and Mohammad al-Khaldi [s1]. Aliwa was working for Al Jazeera as an assistant camera operator, and al-Khaldi was in a nearby tent [s1]. Al-Sharif was 28 [s5]. A hospital official said two other people were also killed [s5]. With these six, CPJ counted 192 journalists killed since the war began, at least 184 of them Palestinians killed by Israel [s1].",
+      "what_the_records_show": "In a video of July 24, 2025 an Israeli military spokesperson accused al-Sharif of belonging to the military wing of Hamas since 2013 [s1]. On July 31 the UN’s independent expert on freedom of expression denounced the spokesperson’s “repeated threats” and “unfounded accusations” against him [s7]. CPJ had called for his protection that month [s1]. After the strike the military pointed to documents seized in Gaza, which it had published the previous October and which it said confirmed his “military affiliation with Hamas” [s5]. CPJ said Israel has a pattern of accusing journalists of being terrorists without credible proof, and that it made no such claim about the other five [s1]. UNESCO’s Director-General condemned the killings and called for a thorough and transparent investigation [s6]. The UN human rights office called them a grave breach of international humanitarian law [s5].",
       "what_those_responsible_said": [
         {
           "date": "2025-08-10",
-          "speaker": "Israel Defense Forces (as reported by CPJ)",
-          "quote": "advancing rocket attacks against Israeli civilians and [Israeli] troops",
-          "source_id": "s1"
+          "speaker": "Israel Defense Forces statement (as quoted by The Times of Israel)",
+          "quote": "The terrorist Anas al-Sharif served as a cell leader in the Hamas terror organization and advanced plans for rocket fire against Israeli civilians and IDF forces",
+          "source_id": "s5"
+        },
+        {
+          "date": "2025-08-11",
+          "speaker": "Israel’s Foreign Ministry, on X (as quoted by The Times of Israel)",
+          "quote": "journalists are not a target. But jihadi terrorists with cameras are not journalists.",
+          "source_id": "s5"
         }
       ],
       "what_is_disputed": [
@@ -31713,12 +31843,20 @@
           "question": "Was al-Sharif a combatant?",
           "positions": [
             {
-              "view": "Israel says he headed a Hamas cell.",
+              "view": "The Israeli military says he led a Hamas cell and advanced plans for rocket fire, and that documents seized in Gaza prove it.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Al Jazeera strongly denies it and called the strike an assassination and a premeditated attack on press freedom.",
+              "source_id": "s7"
+            },
+            {
+              "view": "CPJ says Israel accuses journalists of being terrorists “without providing any credible proof”; its regional director called the strike murder.",
               "source_id": "s1"
             },
             {
-              "view": "CPJ says Israel has accused journalists of terrorism 'without providing any credible proof'; its regional director called the strike 'murder.'",
-              "source_id": "s1"
+              "view": "Two UN special rapporteurs said the army first ran a campaign to smear him as Hamas and then killed him and his colleagues.",
+              "source_id": "s7"
             }
           ]
         }
@@ -31732,8 +31870,8 @@
         "publisher": "Committee to Protect Journalists",
         "url": "https://cpj.org/2025/08/israel-kills-al-jazeera-journalists-in-targeted-gaza-city-airstrike/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; names, IDF quote, CPJ statements confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -31764,16 +31902,49 @@
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17",
         "id": "s4"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "International outcry after Israel kills Al Jazeera reporter it says was Hamas terrorist (AFP and staff, August 11, 2025)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/international-outcry-after-israel-kills-al-jazeera-reporter-it-says-was-hamas-member/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Carries the Israeli military’s statement in its own words."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "UNESCO Director-General condemns the killing of journalists Anas Al-Sharif, Mohammed Qreiqeh, Ibrahim Zaher, Mohammed Noufal, Moamen Aliwa, and Mohammed Al-Khaldi in Palestine (press release, August 11, 2025)",
+        "publisher": "UNESCO",
+        "url": "https://articles.unesco.org/sites/default/files/medias/fichiers/2025/08/PR_UNESCO_Director-General_condemns_the_killing_of_journalists_Anas_Al-Sharif%2C_Mohammed_Qreiqeh%2C_Ibrahim_Zaher%2C_Mohammed_Noufal%2C_Moamen_Aliwa%2C_and_Mohammed_Al-Khaldi_in_Palestine_en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Gaza: UNESCO condemns ‘unacceptable’ killing of journalists (August 12, 2025)",
+        "publisher": "UN News",
+        "url": "https://news.un.org/en/story/2025/08/1165633",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Add the IDF statement itself as a Tier 1 source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s3] [s4]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the Israeli military’s own published statement and documents if they can be opened directly.",
+      "Add the outcome of any investigation."
+    ]
   },
   {
     "status": "review",
@@ -43544,11 +43715,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "bengal-famine-1943"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -43557,6 +43728,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with the UK National Archives, two census studies, a Stanford guide, a 2025 journal article and the 1949 Act. The number displaced changes from 10 to 20 million to 14.5 to 17.9 million. The death range stays at 200,000 to 2 million, now with the source of each end and with the census studies that point higher. The number of abducted women is now the official estimate of 1950. Cited each sentence. Published."
       }
     ],
     "id": "partition-of-india-violence",
@@ -43571,12 +43746,12 @@
     "date": {
       "start": "1946-08",
       "end": "1948",
-      "display": "August 1946 (Calcutta) to early 1948; peak August to October 1947"
+      "display": "August 1946 (Calcutta) to 1948; peak in the months around August 1947"
     },
     "responsible": [
       {
         "party": "No state party",
-        "unit": "Hindu, Muslim and Sikh militias and mobs; some princely state forces; British authorities criticized for the speed of withdrawal"
+        "unit": "Militias connected to political parties, and crowds, among Hindus, Muslims and Sikhs"
       }
     ],
     "type": {
@@ -43590,17 +43765,17 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "Trains of refugees were attacked"
+          "quote": "trains laden with the dead"
         },
         {
           "kind": "sexual",
-          "quote": "women abducted and assaulted"
+          "quote": "50,000 Muslim women in India and 33,000 Hindu and Sikh women in Pakistan"
         }
       ],
       "interpretation": [
         {
-          "by": "Historians",
-          "quote": "debate how far British decisions, political leaders and local organizations caused"
+          "by": "The National Archives (UK)",
+          "quote": "not random but orchestrated by militias connected to various political parties"
         }
       ]
     },
@@ -43608,29 +43783,41 @@
       "killed": {
         "low": 200000,
         "high": 2000000,
-        "note": "Estimates range from about 200,000 to 2 million"
+        "note": "Low: the contemporary British claim of 200,000, which historians reject as too low. High: up to two million (Stanford University Libraries). Census studies find 2.2 to 3.4 million people unaccounted for, a number that includes deaths and unrecorded migration."
       },
       "affected": {
-        "low": 10000000,
-        "high": 20000000,
-        "note": "People displaced across the new borders"
+        "low": 14500000,
+        "high": 17900000,
+        "note": "People displaced. Low: 14.5 million counted as arrived by 1951. High: 17.9 million estimated to have left (Bharadwaj, Khwaja and Mian). The UK National Archives says over 15 million."
       },
-      "notes": "Tens of thousands of women were abducted."
+      "notes": "In 1950 the official estimate of abducted women was 50,000 Muslim women in India and 33,000 Hindu and Sikh women in Pakistan."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As British rule ended and India and Pakistan were divided in August 1947, sectarian violence in Punjab and Bengal killed huge numbers of people. Trains of refugees were attacked, villages destroyed, and women abducted and assaulted. Some 10 to 20 million people crossed the new borders.",
-      "who_was_affected": "Muslims fleeing to Pakistan and Hindus and Sikhs fleeing to India, especially in Punjab.",
-      "what_the_records_show": "India and Pakistan ran a joint program from December 1947 to recover abducted women. Official death figures were never compiled.",
+      "what_happened": "Rioting between Hindus and Muslims broke out in Calcutta on the morning of August 16, 1946, and most of the casualties came between midnight and seven the next morning [s8]. On June 3, 1947 Lord Mountbatten announced that Britain would hand power to two governments, of India and of Pakistan [s2]. Officials were given nine weeks to work out how British India would be divided [s2]. Independence was declared on August 14 and 15, 1947, and the borders, which ran through Punjab and Bengal, were announced two days later [s2]. In Punjab in particular the migration that followed was accompanied by brutal violence [s2]. A Stanford University guide describes trains laden with the dead, decapitated bodies, and rape and pillaging [s5]. The UK National Archives says much of the violence was not random but orchestrated by militias connected to various political parties [s2].",
+      "who_was_affected": "About seven million Hindus and Sikhs and seven million Muslims found themselves in the wrong country [s5]. The UK National Archives says over 15 million people are thought to have migrated across the new borders [s2]. A study of the censuses found that 14.5 million people had arrived as migrants by 1951, and estimated that 17.9 million had left [s3]. In 1950 the official estimate of abducted women stood at 50,000 Muslim women in India and 33,000 Hindu and Sikh women in Pakistan [s6].",
+      "what_the_records_show": "The prime ministers of India and Pakistan took up the recovery of abducted women when they met in Lahore in September 1947 [s6]. India’s Abducted Persons (Recovery and Restoration) Act of 1949 let police take into custody, without a warrant, anyone they believed to be an abducted person and deliver her to a camp [s7]. In four years 30,000 women were recovered [s6]. Members of the Constituent Assembly objected to the sweeping powers given to the police [s6]. British officials at the time gave figures from 200,000 to 800,000 dead [s3]. Two studies of the censuses instead measure people who are unaccounted for [s3] [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Death toll",
           "positions": [
             {
-              "view": "Estimates range from 200,000 to 2 million.",
-              "source_id": "s1"
+              "view": "Mountbatten and his supporters claimed that only 200,000 were killed. The historian Lawrence James calls that nonsense, citing the governor of West Punjab’s estimate of 500,000 Muslim dead and the British high commissioner’s total of 800,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Stanford University’s guide says up to two million people lost their lives.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Bharadwaj, Khwaja and Mian find 3.4 million people “missing” between those who left and those who arrived, about 2.2 million of them along the Punjab border, and judge that the greater part is likely to reflect deaths. They urge caution with these numbers.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Hill and colleagues conclude that Punjab’s population losses from deaths or unrecorded migration were in the range of 2.3 to 3.2 million.",
+              "source_id": "s4"
             }
           ]
         },
@@ -43638,8 +43825,12 @@
           "question": "Responsibility",
           "positions": [
             {
-              "view": "Historians debate how far British decisions, political leaders and local organizations caused or failed to stop the violence.",
-              "source_id": "s1"
+              "view": "The UK National Archives stresses that much of the violence was organized by militias connected to political parties that wanted the best outcome after the British left.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The same account notes that officials had only nine weeks to divide the country, and that people celebrated independence without knowing where the border would run.",
+              "source_id": "s2"
             }
           ]
         }
@@ -43653,20 +43844,92 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Partition-of-India",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Partition of British India (lesson with original documents)",
+        "publisher": "The National Archives (UK)",
+        "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/partition-of-british-india/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the background information read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Big March: Migratory Flows after the Partition of India, Prashant Bharadwaj, Asim Khwaja and Atif Mian, Economic and Political Weekly, August 30, 2008",
+        "publisher": "Economic and Political Weekly (author’s copy at the University of California, San Diego)",
+        "url": "https://econweb.ucsd.edu/~prbharadwaj/index/Papers_files/Bharadwaj_Migration_EPW.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the sections on overall flows and missing persons read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The demographic impact of Partition in the Punjab in 1947, K. Hill, W. Seltzer, J. Leaning, S. J. Malik and S. S. Russell, Population Studies, vol. 62, no. 2 (2008)",
+        "publisher": "Population Studies (Taylor & Francis)",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/00324720801955206",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "abstract opened and read; the article itself was not read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The 1947 Partition of South Asia: Introduction (research guide), C. Ryan Perkins",
+        "publisher": "Stanford University Libraries",
+        "url": "https://guides.library.stanford.edu/1947Partition",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Archives of Sexual Violence: Some Testimonies from the Partition of India, Sucheta Mahajan, Law and History Review, vol. 43, no. 2 (May 2025)",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/journals/law-and-history-review/article/archives-of-sexual-violence-some-testimonies-from-the-partition-of-india/D28A8CE435F180EF96DB21A7A84DB3AF",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the recovery of abducted women read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Abducted Persons (Recovery and Restoration) Act, 1949 (Act 65 of 1949)",
+        "publisher": "Parliament of India (copy at the Bombay High Court library)",
+        "url": "https://bombayhighcourt.gov.in/bhc/libweb/legislation/actc/1949.65.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Calcutta riots, part one (typed British report on the riots of August 16 and 17, 1946, with transcript)",
+        "publisher": "The National Archives (UK)",
+        "url": "https://www.nationalarchives.gov.uk/image/eaebc6da-d017-4e9d-a57f-dbe1504bb04c/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A British official’s report written during the riots. The page read does not name its author."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Non-state violence: check against evidence standard 1.2.",
-      "Needs Tier 2 history (e.g. Yasmin Khan, The Great Partition, Yale UP) for both ends of the death range."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Yasmin Khan’s The Great Partition and Urvashi Butalia’s The Other Side of Silence in library copies and add their estimates.",
+      "Add the death toll of the Calcutta killings of August 1946 from a source that can be opened.",
+      "Add Bengal, Delhi and the princely states, each sourced."
+    ]
   },
   {
     "status": "published",
@@ -44631,9 +44894,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44646,6 +44909,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with Peter Wilson’s lecture, an eyewitness chronicle of the sack of Magdeburg and the peace treaties. The death toll changes from 4.5 to 8 million to at least 5 million in the Empire, the current scholarly figure; no opened source supports 8 million. Removed unsourced lines on famine and disease. Cited each sentence. Published."
       }
     ],
     "id": "thirty-years-war",
@@ -44687,33 +44954,50 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "looting, burning and killing civilians"
+          "quote": "murder, burning, plundering, torture, and beatings"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 4500000,
-        "high": 8000000,
-        "note": "Range in the doc (from list sources); needs Tier 2 confirmation"
+        "low": 5000000,
+        "high": null,
+        "note": "At least 5 million in the Holy Roman Empire, about a fifth of its population (Peter Wilson, 2018); he notes that some estimates are much higher."
       },
       "affected": null,
-      "notes": "Parts of Germany lost a third or more of their population to war, hunger and disease. About 20,000 of Magdeburg's 25,000 to 30,000 people died in the sack of May 1631."
+      "notes": "Some 20,000 people died in the sack of Magdeburg in May 1631 (Guericke); the city had 25,000 to 30,000 inhabitants."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "A conflict that began as a Protestant revolt in Bohemia in 1618 became a European war fought mostly on German soil. Armies lived off the land, looting, burning and killing civilians; the sack of Magdeburg by imperial and Catholic League troops in 1631 became its best-known atrocity. The Peace of Westphalia ended it in 1648.",
-      "who_was_affected": "Civilians across the Holy Roman Empire, through violence, famine and epidemics spread by armies.",
-      "what_the_records_show": "Records include parish registers, city chronicles and the Peace of Westphalia treaties (1648).",
+      "what_happened": "The war began on May 23, 1618, when Bohemian aristocrats threw three Habsburg officials out of a window of Prague Castle [s2]. It was a struggle over the political and religious balance in the Holy Roman Empire [s2]. Spain, France, Denmark, Sweden and Transylvania each intervened directly at least once [s2]. On May 20, 1631 troops of the Emperor and the Catholic League stormed Magdeburg [s3]. Otto Guericke, who lived through it, wrote that the city was given over to “murder, burning, plundering, torture, and beatings” [s3]. Fire spread on the wind, and by that night the city lay in ashes [s3]. Two treaties signed at Osnabrück and Münster on October 24, 1648 ended the war [s4].",
+      "who_was_affected": "At least 5 million people died in the Empire, about a fifth of its population [s2]. The population of 1618 was reached again only around 1713 [s2]. At Magdeburg, Guericke reckoned that some 20,000 people, old and young, lost their lives [s3]. The historian Peter Wilson writes that only about a fifth of the city’s 25,000 inhabitants survived [s5].",
+      "what_the_records_show": "Guericke’s chronicle describes soldiers demanding booty house by house and then killing men, women and children [s3]. He records that the commander Tilly had bodies gathered from the streets and dumped into the Elbe, and that more dead were found in cellars for up to a year [s3]. The two treaties of 1648 extended religious toleration to a third confession, the Reformed faith, beside Catholicism and Lutheranism [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Death toll",
           "positions": [
             {
-              "view": "Older estimates of up to 8 million are now often lowered to about 4.5 to 5 million.",
-              "source_id": "s1"
+              "view": "Wilson gives at least 5 million dead in the Empire, about a fifth of its people, and notes that some estimates put the losses much higher.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How many died at Magdeburg?",
+          "positions": [
+            {
+              "view": "Guericke wrote that the number cannot be known with certainty, and reckoned some 20,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The editors of the German Historical Institute’s collection write that perhaps two-thirds of 30,000 inhabitants were killed or later died of starvation and exposure.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Wilson gives 25,000 inhabitants, of whom only about a fifth survived.",
+              "source_id": "s5"
             }
           ]
         }
@@ -44727,20 +45011,61 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Thirty-Years-War",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The 30 Years’ War (1618-48) and the Second Defenestration of Prague, Peter Wilson (lecture transcript, May 23, 2018)",
+        "publisher": "Gresham College",
+        "url": "https://www.gresham.ac.uk/sites/default/files/2018-05-23_PeterWilson_ThirtyYearsWar-T.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the sections on significance, the spread of the war and the peace read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "A Local Apocalypse: The Sack of Magdeburg (1631), from the chronicle of Otto Guericke, with an editors’ abstract",
+        "publisher": "German History in Documents and Images (German Historical Institute, Washington)",
+        "url": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/a-local-apocalypse-the-sack-of-magdeburg-1631",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Guericke was an eyewitness and a mayor of Magdeburg."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Peace Treaties of Westphalia (October 14/24, 1648), with an editors’ abstract",
+        "publisher": "German History in Documents and Images (German Historical Institute, Washington)",
+        "url": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/peace-treaties-of-westphalia-october-14-24-1648",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the abstract and the notes on the two treaties read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The destruction of Magdeburg, 1631, Peter H. Wilson (chapter in The Thirty Years War: A Sourcebook, 2010)",
+        "publisher": "Palgrave Macmillan (Springer)",
+        "url": "https://doi.org/10.1007/978-1-137-06977-1_11",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "abstract opened and read; the chapter itself was not read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 (e.g. Peter H. Wilson, Europe's Tragedy, Harvard UP) for the death range and Magdeburg numbers.",
-      "Pre-1900: shows when the timeline is moved back."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Peter Wilson’s Europe’s Tragedy and add the causes of death (disease, hunger, violence) with figures.",
+      "Add accounts from other regions and from soldiers and villagers."
+    ]
   },
   {
     "status": "review",
@@ -50377,11 +50702,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "partition-of-india-violence"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50390,6 +50715,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked for publishability: no Tier 1 source, so it stays in review; sources not opened this pass."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the two unread sources with the report read to Parliament, Webb Miller’s dispatch, two Government of India accounts and a university course text. The march is now 241 miles, not 240. The number jailed changes from about 60,000 to between about 60,000 and 75,000. Removed “millions joined” and the claim that the march led to independence, which no opened source supports. Cited each sentence. Published."
       }
     ],
     "id": "salt-march",
@@ -50424,22 +50753,64 @@
         {
           "kind": "suppression",
           "quote": "police beat nonviolent protesters at the Dharasana salt works"
+        },
+        {
+          "kind": "detention",
+          "quote": "had imprisoned 75,000 people"
         }
       ]
     },
     "scale": {
       "killed": null,
-      "affected": null,
-      "notes": "About 60,000 people were jailed in the civil disobedience campaign that followed."
+      "affected": {
+        "low": 60000,
+        "high": 75000,
+        "note": "People jailed in the civil disobedience campaign of 1930 to 1931. Low: a little under 61,551 convictions (Government of India history). High: 75,000 imprisoned (Congress Working Committee estimate, January 1931)."
+      },
+      "notes": "At Dharasana on May 21, 1930 the injured numbered 170 by an estimate the Bombay Government reported and 260 by Webb Miller’s count."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Mohandas Gandhi led a 240-mile march to the sea at Dandi and made salt, breaking the British salt monopoly. Millions joined the civil disobedience campaign that followed, and police beat nonviolent protesters at the Dharasana salt works. It weakened British rule and helped lead to independence in 1947.",
-      "who_was_affected": "Indian marchers and protesters, tens of thousands of them jailed.",
-      "what_the_records_show": "Colonial records; press reports, including Webb Miller's account of Dharasana.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "On March 12, 1930 Gandhi left his ashram at Sabarmati on foot with fewer than 80 chosen followers [s6] [s7]. They walked 241 miles to Dandi on the Arabian Sea [s5] [s6]. On the morning of April 6 he picked up salt on the shore and so broke the salt law [s6] [s7]. The salt tax was light but hit the poorest in the land [s5]. The Congress extended the campaign to breaking salt and forest laws, refusing taxes and boycotting foreign cloth [s5]. Gandhi was arrested in early May, just after planning a raid on the salt depots at Dharasana [s5]. On May 21, 1930 police beat nonviolent protesters at the Dharasana salt works [s3] [s4]. The American reporter Webb Miller reported about 2,500 demonstrators and 400 police, and wrote that the volunteers did not raise their arms to ward off the blows [s4]. The campaign ended with the Gandhi-Irwin Pact of March 5, 1931 [s7].",
+      "who_was_affected": "Miller reported that 260 demonstrators were injured at Dharasana on May 21 [s4]. The Bombay Government told London that Congress sources estimated 170 wounded, only three or four seriously [s3]. A Government of India history puts convictions for civil disobedience in 1930 to 1931 at a little under 61,551, its figure for 1932 [s5]. In January 1931 the Congress Working Committee estimated that the government had imprisoned 75,000 people [s7]. A press ordinance of April 1930 closed 67 newspapers and 55 printing presses [s7].",
+      "what_the_records_show": "The Bombay Government’s report on Dharasana was circulated to the House of Commons on May 26, 1930 [s3]. It says the volunteers bore no arms but carried ropes and wire cutters, that police beat them off with lathis, and that fewer than 400 police were present [s3]. It also records that Sarojini Naidu and 200 volunteers were arrested on May 16, and that 225 more arrests followed [s3]. Miller’s dispatch was delayed by censorship in India [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1930-05-26",
+          "speaker": "Bombay Government report on Dharasana, circulated to the House of Commons by the Secretary of State for India",
+          "quote": "Not a single round fired; no weapon except lathis used.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many were hurt at Dharasana, and how badly?",
+          "positions": [
+            {
+              "view": "The Bombay Government reported an estimate from Congress sources of 170 wounded, three or four seriously, and “few contusions and scratches” among the police.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Miller reported 260 injured, counted more than 200 in one shack with more arriving, and saw men lying unconscious.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many people were jailed in the campaign?",
+          "positions": [
+            {
+              "view": "The Government of India’s history gives a little under 61,551 convictions in 1930 to 1931.",
+              "source_id": "s5"
+            },
+            {
+              "view": "The Congress Working Committee estimated 75,000 imprisoned by January 1931.",
+              "source_id": "s7"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -50449,8 +50820,8 @@
         "publisher": "Encyclopaedia Britannica",
         "url": "https://www.britannica.com/event/Salt-March",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (the site blocks this reader); nothing is cited to it 2026-12-27"
       },
       {
         "id": "s2",
@@ -50459,18 +50830,73 @@
         "publisher": "Time",
         "url": "https://time.com/3741458/influential-protests/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (not tried in this pass); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Dharasana Salt Depot, House of Commons, May 26, 1930 (Hansard, vol. 239, columns 789 to 791)",
+        "publisher": "UK Parliament, Hansard",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1930/may/26/dharasana-salt-depot",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The account of the government whose police did the beating, as reported by the Bombay Government."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Natives beaten down by police in India salt bed raid, Webb Miller, United Press, May 21, 1930",
+        "publisher": "UPI Archives",
+        "url": "https://www.upi.com/Archives/1930/05/21/Natives-beaten-down-by-police-in-India-salt-bed-raid/5882104113261/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "An eyewitness news dispatch, delayed by censorship in India."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Civil Disobedience Movement, 1930-31 (Gandhi timeline)",
+        "publisher": "Government of India, Publications Division",
+        "url": "https://www.publicationsdivision.nic.in/catalog/view/theme/default/images/new_ngm_final/timeline/pages/page14.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of 1930 and 1931 read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Dandi March and India’s Freedom Struggle, Prahlad Singh Patel (2021)",
+        "publisher": "Government of India, Press Information Bureau",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/mar/doc202131601.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the march read 2026-12-27",
+        "reliability": "An article by a government minister for the march’s anniversary."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Salt Satyagraha and Civil Disobedience Movement, D. Subramanyam Reddy (Outlines of Indian History, e-PG Pathshala)",
+        "publisher": "INFLIBNET Centre, University Grants Commission of India",
+        "url": "https://ebooks.inflibnet.ac.in/icp01/chapter/salt-satyagraha-and-civil-disobedience-movement/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the march and the government’s response read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 2/3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Gandhi’s letters to the Viceroy from the Collected Works.",
+      "Add a scholarly history (for example Dennis Dalton or Judith Brown) on what the campaign achieved."
+    ]
   },
   {
     "status": "published",
@@ -54302,9 +54728,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -54317,6 +54743,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime, Repression to War or military campaign, Massacre, Repression."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the unread encyclopedia source with seven French sources: the 2018 bill, Jean-Clément Martin’s reply with the Convention’s decrees, the Nantes city history, the departmental archives and two historians’ notes. The death toll changes from 170,000 to a range of 170,000 to 200,000. The drowned at Nantes change from 1,100 to 4,000 to 1,000 to 4,800. Removed the figure of 50,000 killed by the columns, the Machecoul massacre and the quotation “all will be put to the sword”, which no opened source supports; Turreau’s own letter replaces it. The U.S. role line no longer says the United States did not yet exist. Cited each sentence. Published."
       }
     ],
     "id": "war-in-the-vendee",
@@ -54329,18 +54759,18 @@
       "precision": "regional"
     },
     "date": {
-      "start": "1793-03-11",
-      "end": "1796-03-29",
-      "display": "March 1793 to March 1796"
+      "start": "1793-03",
+      "end": "1796",
+      "display": "March 1793 to 1796"
     },
     "responsible": [
       {
         "party": "French First Republic",
-        "unit": "Republican armies, the 'infernal columns' under General Louis-Marie Turreau, and representative Jean-Baptiste Carrier at Nantes"
+        "unit": "Republican armies, the “infernal columns” under General Turreau, and the Convention’s envoy Carrier at Nantes"
       },
       {
         "party": "Vendéan royalist and Catholic rebels",
-        "unit": "Catholic and Royal Army (Machecoul massacre, March 1793)"
+        "unit": "Catholic and royalist army"
       }
     ],
     "type": {
@@ -54355,47 +54785,91 @@
       "misconduct": [
         {
           "kind": "prisoners",
-          "quote": "drowning thousands of Vendéan prisoners in the Loire"
+          "quote": "prisoners were drowned in the Loire"
         },
         {
           "kind": "killing",
-          "quote": "all will be put to the sword"
+          "quote": "the massacres, looting, rapes and destruction are fully established"
+        },
+        {
+          "kind": "destruction",
+          "quote": "forests be cut down, rebel hideouts destroyed, crops cut and livestock seized"
         }
       ],
       "interpretation": [
         {
-          "by": "Some historians, debated",
-          "quote": "one of the first modern genocides"
+          "by": "Two French deputies, in a 2018 bill",
+          "quote": "would today be called genocide"
+        },
+        {
+          "by": "The historian Jean-Clément Martin",
+          "quote": "should be called war crimes"
         }
       ]
     },
     "scale": {
       "killed": {
         "low": 170000,
-        "high": 170000,
-        "note": "At least 170,000 Vendée inhabitants killed, about 20% of the population (World History Encyclopedia)"
+        "high": 200000,
+        "note": "Low: some 170,000 (Jacques Hussenet’s 2007 study). High: about 200,000 on both sides (Jean-Clément Martin; the 2018 bill). Reynald Secher argues for about 120,000."
       },
       "affected": null,
-      "notes": "About 50,000 were killed by the infernal columns. Under Carrier, 1,100 to 4,000 prisoners were drowned in the Loire at Nantes."
+      "notes": "At Nantes, between 1,000 and 4,800 prisoners were drowned in the Loire and about 3,600 were shot."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "A royalist and Catholic uprising in the Vendée began with the Machecoul massacre on March 11, 1793. In January 1794 twelve Republican columns of 2,000 to 3,000 men entered the region under General Turreau, who told his officers that 'all will be put to the sword.' At Nantes, Republicans under Carrier spent the winter of 1793 to 1794 drowning thousands of Vendéan prisoners in the Loire. The war ended with the execution of the rebel leader Charette on March 29, 1796. [s1]",
-      "who_was_affected": "Vendéan civilians and rebels, and Republican supporters killed by the rebels.",
-      "what_the_records_show": "At least 170,000 Vendée inhabitants were killed, about 20% of the population, including about 50,000 by the infernal columns. [s1]",
+      "what_happened": "Revolts broke out south of the Loire in February and March 1793, and from March the Convention sent troops against what its members named the war of the Vendée [s3]. On August 1, 1793 the Convention decreed that forests be cut down, rebel hideouts destroyed, crops cut and livestock seized, and that women, children and old people be taken to the interior with all the regard due to humanity [s3]. On October 1 it promised honours to the armies that would have exterminated the brigands of the interior [s3]. The Catholic and royalist army was crushed in December 1793 [s3]. From January to May 1794 the columns known as infernal crossed the region under General Turreau [s2] [s3]. Turreau wrote to the Committee of Public Safety on January 24, 1794 that within fifteen days the Vendée would hold neither houses, nor food, nor arms, nor inhabitants, except those who escaped the closest searches [s2]. At Nantes, between November 1793 and February 1794, prisoners were drowned in the Loire while the Convention’s envoy Carrier held full powers [s4]. Rebel chiefs signed peace treaties with the Republic between January and May 1795, fighting resumed, and the main chiefs were executed [s3].",
+      "who_was_affected": "The people of the insurgent region and the soldiers sent against them [s2] [s6]. Jacques Hussenet’s 2007 study counts some 170,000 dead [s6] [s7]. The historian Jean-Clément Martin writes that the massacres, looting, rapes and destruction are fully established and well documented [s3]. He adds that villages that had shown their attachment to the Republic were devastated too [s3]. The departmental archives have put online the names of more than 29,000 people whose death in prison, in combat or by execution is documented [s6]. Of the 19,000 whose date of death is known, 14,000 were killed between November 1793 and April 1794 [s6].",
+      "what_the_records_show": "Military commissions tried rebels summarily, and one of them, the Bignon commission, sentenced 3,564 people of both sexes and all ages to death [s6]. At Nantes about 3,600 prisoners were shot [s5]. Martin puts the drowned at more than 1,000 and probably fewer than 4,000, and says orders, accounts and body counts have never been brought together to settle the figure [s4]. Anne Rolland-Boulestreau gives between 1,800 and 4,800 drowned [s8]. Carrier was recalled to Paris in early February 1794, tried after the fall of Robespierre and executed on December 16, 1794 [s5]. In the summer of 1794 some officers of the columns were prosecuted and tried by the Republic’s courts [s3]. In 2018 two deputies tabled a bill saying that the violence of the infernal columns would today be called genocide [s2]. Martin answered that the acts should be called war crimes [s3].",
       "what_is_disputed": [
+        {
+          "question": "How many died?",
+          "positions": [
+            {
+              "view": "Hussenet’s study gives some 170,000 dead. A reviewer in L’Histoire describes that figure as counting both sides together.",
+              "source_id": "s7"
+            },
+            {
+              "view": "The 2018 bill gives about 200,000: 170,000 inhabitants of the Vendée and 30,000 among the forces sent against them.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Martin writes that there were probably 200,000 victims in all, a figure on which a kind of consensus has formed, and that Reynald Secher still argues for 120,000.",
+              "source_id": "s3"
+            }
+          ]
+        },
         {
           "question": "Was it genocide?",
           "positions": [
             {
-              "view": "Some historians call it one of the first modern genocides; the label is still hotly debated. The government meant to kill the rebels, not the whole population, but guerrilla war blurred those lines.",
-              "source_id": "s1"
+              "view": "The 2018 bill says the infernal columns set out to destroy the Vendéans as a group, and cites Turreau’s letter.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Martin writes that Secher maintains it was a genocide.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Martin answers that the destruction was never aimed at a population for what it was, that it was incoherent and depended on particular generals, and that no plan or doctrine of extermination is found in the archives.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Martin reports Hussenet’s judgment that the word genocide adds nothing to understanding what happened.",
+              "source_id": "s3"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1794-01-24",
+          "speaker": "General Turreau, letter to the Committee of Public Safety, as quoted in the 2018 bill (in French)",
+          "quote": "il n’existera plus dans la Vendée sous quinze jours ni maisons, ni subsistances, ni armes, ni habitants que ceux qui auront échappé aux plus scrupuleuses perquisitions",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -54405,21 +54879,98 @@
         "publisher": "World History Encyclopedia",
         "url": "https://www.worldhistory.org/War_in_the_Vendee",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "not opened (not tried in this pass); nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Proposition de loi n° 646 visant à la reconnaissance des crimes commis contre la population vendéenne en 1793-1796 (tabled February 7, 2018)",
+        "publisher": "Assemblée nationale (France)",
+        "url": "https://www.assemblee-nationale.fr/dyn/15/textes/l15b0646_proposition-loi",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "title page opened; the text was read as reproduced in full in the annex to s3 2026-12-27",
+        "reliability": "In French. A bill by two deputies arguing one side of the debate; it quotes Turreau’s letter of January 24, 1794."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Sur la guerre de Vendée et le “concept de génocide”: une mise au point historique, Jean-Clément Martin (Historiens & Géographes, March 7, 2018)",
+        "publisher": "Association des Professeurs d’Histoire et de Géographie (copy read on a University of Trieste course site)",
+        "url": "https://moodle2.units.it/pluginfile.php/588440/mod_resource/content/1/Jean-Cl%C3%A9ment%20Martin%20%20Sur%20la%20guerre%20de%20Vend%C3%A9e%20et%20le%20concept%20de%20g%C3%A9nocide%202018..pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French. Gives the Convention’s decrees of August 1 and October 1, 1793 in full."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Noyades, Jean-Clément Martin (from the Dictionnaire de Nantes, 2018)",
+        "publisher": "Nantes Patrimonia (City of Nantes)",
+        "url": "https://patrimonia.nantes.fr/home/decouvrir/themes-et-quartiers/noyades.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Carrier, Samuel Guicheteau (from the Dictionnaire de Nantes, 2018)",
+        "publisher": "Nantes Patrimonia (City of Nantes)",
+        "url": "https://patrimonia.nantes.fr/home/decouvrir/themes-et-quartiers/carrier.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Reconstituer des vies : les victimes de la guerre de Vendée et le travail de mémoire (June 12, 2024)",
+        "publisher": "Archives départementales de la Vendée",
+        "url": "https://archives.vendee.fr/decouvrir/actualites/reconstituer-des-vies-les-victimes-de-la-guerre-de-vendee-et-le-travail-de-memoire",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Review of Jacques Hussenet (ed.), « Détruisez la Vendée ! » (L’Histoire, no. 327, January 2008)",
+        "publisher": "L’Histoire",
+        "url": "https://www.lhistoire.fr/%C2%AB-d%C3%A9truisez-la-vend%C3%A9e-%C2%BB-regards-crois%C3%A9s-sur-les-victimes-et-destructions-de-la-guerre-de-vend%C3%A9e",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French."
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Le bilan des noyades de Nantes en 1793, Anne Rolland-Boulestreau (November 2016)",
+        "publisher": "Bécédia (Bretagne Culture Diversité)",
+        "url": "https://bcd.bzh/becedia/fr/le-bilan-des-noyades-de-nantes-en-1793",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In French."
       }
     ],
     "us_role": {
       "bucket": "none",
-      "text": "No U.S. role: this happened long before the United States existed."
+      "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Sources are Tier 3 only. Add a Tier 1 source (a primary record or contemporary account in translation), then open every source and check each claim and figure before publishing.",
-      "Entry from Joshua's list (Dec 17 2026). Medieval numbers come from chroniclers who were not neutral and often rounded or inflated; keep them labeled as the chronicler's claim.",
-      "Joshua also asked for the Reign of Terror (about 17,000 official executions); add as its own entry or here once sourced.",
-      "Needs a Tier 2 source (e.g. the Cambridge World History of Genocide chapter 'Vicious civil war in the French Revolution') and Secher's and his critics' positions."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Hussenet’s study and Secher’s book themselves.",
+      "Add the killings of Republicans by the rebels, including Machecoul in March 1793, from a source.",
+      "Read the decrees in the Archives parlementaires and Turreau’s letter in an archive edition."
+    ]
   },
   {
     "status": "published",
