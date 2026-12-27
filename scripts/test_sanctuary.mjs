@@ -23,6 +23,8 @@ async function visit({state={},size=[1280,760],init,...more}={}){
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
  page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1|blob:|data:)/.test(r.url())||r.method()!=='GET')away.push(r.url());});
  await page.addInitScript(s=>{if(!localStorage.getItem('oa-sanctuary'))localStorage.setItem('oa-sanctuary',s);},JSON.stringify({quality:'low',motion:'still',...state}));if(init)await page.addInitScript(init);
+ // An Undo message goes away after 9 seconds. A test machine without a graphics card can take longer than that to press it, and then waits for a button that never returns.
+ await page.addInitScript(()=>{const wait=window.setTimeout;window.setTimeout=(f,ms,...a)=>wait(f,ms===9000?30000:ms,...a);});
  await page.goto(base);await page.waitForSelector('#s-enter:enabled');
  return {page,errors,away,context,S:()=>page.evaluate(()=>JSON.parse(JSON.stringify(Sanctuary.state))),saved:()=>page.evaluate(async()=>{await new Promise(r=>setTimeout(r,280));return JSON.parse(localStorage.getItem('oa-sanctuary'));}),
   enter:async()=>{await page.click('#s-enter');await page.waitForSelector('#s-stage.is-live:not(.is-changing)');},panel:async n=>{if(n==='keep'){if(await page.locator('.s-panel .s-save').count())return;await page.click('[data-panel=journal]');return page.click('.b-foot button:has-text("Copies, saved")');}if(await page.getAttribute(`[data-panel=${n}]`,'aria-expanded')!=='true')await page.click(`[data-panel=${n}]`);}};
