@@ -200,6 +200,9 @@ function library(){
  function showSanctuary(found){
   showBeside('library-sanctuary',tr('In the Sanctuary','En el Santuario'),found.map(function(s){return {url:s.url,name:tr(s.name,s.es),note:tr(s.note,s.noteEs)};}),'sanctuary.html',tr('About the Sanctuary','Sobre el Santuario'));
  }
+ function showMuseum(found){
+  showBeside('library-museum',tr('In the Virtual Museum','En el Museo Virtual'),found.map(function(s){return {url:s.url,name:tr(s.name,s.es),note:tr(s.note,s.noteEs)};}),'museum.html',tr('Open the Virtual Museum','Abrir el Museo Virtual'));
+ }
  async function render(reset){
   var version=++renderVersion;
   if(reset)currentPage=1;
@@ -241,8 +244,9 @@ function library(){
   var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
   var belief=q&&!killers&&window.Theia&&Theia.profiles?await Theia.profiles($('library-query').value).catch(function(){return [];}):[];
   var sacred=q&&!killers&&window.Theia&&Theia.sanctuary?await Theia.sanctuary($('library-query').value).catch(function(){return [];}):[];
+  var museum=q&&!killers&&window.Theia&&Theia.museum?await Theia.museum($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
-  showAnswer(read);showPeopleFound(read?read.people:[]);showCases(found);showProfiles(belief);showSanctuary(sacred);
+  showAnswer(read);showPeopleFound(read?read.people:[]);showCases(found);showProfiles(belief);showSanctuary(sacred);showMuseum(museum);
   $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
