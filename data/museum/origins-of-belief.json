@@ -1,0 +1,5370 @@
+{
+ "id": "origins-of-belief",
+ "status": "review",
+ "checked": "2026-12-27",
+ "title": {
+  "en": "Humanity: The Origins of Belief",
+  "es": "La humanidad: los orígenes de la creencia"
+ },
+ "question": {
+  "en": "How can we know what people believed before anyone wrote it down?",
+  "es": "¿Cómo podemos saber en qué creía la gente antes de que alguien lo escribiera?"
+ },
+ "summary": {
+  "en": "A documentary in sixteen scenes, from a child’s grave in Kenya to the first written hymns. It keeps what was found apart from what people did and what they may have believed.",
+  "es": "Un documental en dieciséis escenas, desde la tumba de una criatura en Kenia hasta los primeros himnos escritos. Separa lo que se encontró de lo que la gente hizo y de lo que quizá creía."
+ },
+ "poster": "cueva-manos",
+ "subjects": [
+  "belief",
+  "archaeology"
+ ],
+ "period": {
+  "en": "300,000 years ago to 1050 BCE",
+  "es": "De hace 300.000 años a 1050 a. C."
+ },
+ "voice": {
+  "en": "af_heart",
+  "es": "ef_dora",
+  "note": {
+   "en": "The narration is read by a computer voice from our own script. No real person’s voice is copied.",
+   "es": "La narración la lee una voz de ordenador a partir de nuestro propio guion. No se copia la voz de ninguna persona real."
+  }
+ },
+ "chapters": [
+  {
+   "id": "question",
+   "title": {
+    "en": "The question",
+    "es": "La pregunta"
+   }
+  },
+  {
+   "id": "dead",
+   "title": {
+    "en": "The dead",
+    "es": "Los muertos"
+   }
+  },
+  {
+   "id": "images",
+   "title": {
+    "en": "Marks and images",
+    "es": "Marcas e imágenes"
+   }
+  },
+  {
+   "id": "building",
+   "title": {
+    "en": "Places to gather",
+    "es": "Lugares de reunión"
+   }
+  },
+  {
+   "id": "words",
+   "title": {
+    "en": "The first words",
+    "es": "Las primeras palabras"
+   }
+  },
+  {
+   "id": "answer",
+   "title": {
+    "en": "What we can know",
+    "es": "Lo que podemos saber"
+   }
+  }
+ ],
+ "journeys": [
+  {
+   "id": "full",
+   "title": {
+    "en": "The full film",
+    "es": "La película completa"
+   },
+   "about": {
+    "en": "All sixteen scenes in order.",
+    "es": "Las dieciséis escenas en orden."
+   }
+  },
+  {
+   "id": "highlights",
+   "title": {
+    "en": "Highlights",
+    "es": "Lo esencial"
+   },
+   "about": {
+    "en": "The question, six finds and the answer.",
+    "es": "La pregunta, seis hallazgos y la respuesta."
+   },
+   "scenes": [
+    "hands",
+    "panga",
+    "shanidar",
+    "lion-man",
+    "gobekli",
+    "newgrange",
+    "writing",
+    "close"
+   ]
+  },
+  {
+   "id": "graves",
+   "title": {
+    "en": "How they treated the dead",
+    "es": "Cómo trataban a los muertos"
+   },
+   "about": {
+    "en": "Five scenes about graves and care.",
+    "es": "Cinco escenas sobre tumbas y cuidado."
+   },
+   "scenes": [
+    "panga",
+    "qafzeh",
+    "shanidar",
+    "sunghir",
+    "living"
+   ]
+  },
+  {
+   "id": "images",
+   "title": {
+    "en": "Marks, images and symbols",
+    "es": "Marcas, imágenes y símbolos"
+   },
+   "about": {
+    "en": "Hands, ochre, painted animals and carved beings.",
+    "es": "Manos, ocre, animales pintados y seres tallados."
+   },
+   "scenes": [
+    "hands",
+    "blombos",
+    "caves",
+    "lion-man",
+    "faces"
+   ]
+  },
+  {
+   "id": "places",
+   "title": {
+    "en": "From gathering places to scripture",
+    "es": "De los lugares de reunión a la escritura sagrada"
+   },
+   "about": {
+    "en": "What people built, and the first prayers we can read.",
+    "es": "Lo que la gente construyó y las primeras oraciones que podemos leer."
+   },
+   "scenes": [
+    "gobekli",
+    "faces",
+    "newgrange",
+    "writing"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hands",
+   "chapter": "question",
+   "title": {
+    "en": "A hand on the wall",
+    "es": "Una mano en la pared"
+   },
+   "purpose": {
+    "en": "Set the question of the whole film, and show how much of human time has no writing.",
+    "es": "Plantear la pregunta de toda la película y mostrar cuánto tiempo humano carece de escritura."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "People pressed their hands to this rock in Patagonia, and blew paint around them.",
+     "es": "Hubo gente que apoyó las manos en esta roca de la Patagonia y sopló pintura a su alrededor.",
+     "src": [
+      "manos"
+     ]
+    },
+    {
+     "en": "We can study the paint. We can estimate its age. We cannot ask what it meant.",
+     "es": "Podemos estudiar la pintura. Podemos calcular su edad. No podemos preguntar qué significaba.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "Our species is about 300,000 years old. Writing is a little over 5,000.",
+     "es": "Nuestra especie tiene unos 300.000 años. La escritura, poco más de 5.000.",
+     "src": [
+      "sapiens",
+      "writing"
+     ]
+    },
+    {
+     "en": "So for almost all of human time, nobody wrote down what they believed.",
+     "es": "Durante casi todo el tiempo humano, nadie escribió en qué creía.",
+     "src": [
+      "sapiens",
+      "writing"
+     ]
+    },
+    {
+     "en": "This film asks one question. How can we know what people believed, before anyone wrote it down?",
+     "es": "Esta película hace una sola pregunta. ¿Cómo podemos saber en qué creía la gente antes de que alguien lo escribiera?",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "cueva-manos",
+     "from": [
+      0.5,
+      0.62,
+      0.55
+     ],
+     "to": [
+      0.5,
+      0.55,
+      0.95
+     ],
+     "label": {
+      "en": "Cueva de las Manos, Argentina",
+      "es": "Cueva de las Manos, Argentina"
+     }
+    },
+    {
+     "at": 2,
+     "type": "diagram",
+     "name": "timespan"
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "cueva-manos",
+     "from": [
+      0.62,
+      0.55,
+      0.42
+     ],
+     "to": [
+      0.6,
+      0.52,
+      0.3
+     ],
+     "title": true
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "For most of the time our species has existed, nobody wrote.",
+      "es": "Durante la mayor parte de la existencia de nuestra especie, nadie escribió."
+     },
+     "evidence": {
+      "en": "Fossils of Homo sapiens go back about 300,000 years. The earliest known clay tablets with writing come from Mesopotamia, from about 3300 to 3200 BCE, and they record goods, not beliefs.",
+      "es": "Los fósiles de Homo sapiens se remontan a unos 300.000 años. Las tablillas de arcilla con escritura más antiguas que se conocen son de Mesopotamia, de alrededor del 3300 al 3200 a. C., y registran bienes, no creencias."
+     },
+     "other": {
+      "en": "New finds could move either date. They would not close the gap between them.",
+      "es": "Nuevos hallazgos podrían mover cualquiera de las dos fechas. No cerrarían la distancia entre ambas."
+     },
+     "src": [
+      "sapiens",
+      "writing"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Writing is very new. Before it, people left things but no words. We have to work out what they believed from the things.",
+    "es": "La escritura es muy reciente. Antes, la gente dejó cosas, pero no palabras. Tenemos que deducir sus creencias a partir de esas cosas."
+   },
+   "deeper": {
+    "en": "UNESCO dates the art at Cueva de las Manos to between about 9,300 and 1,300 years ago, with the earliest style beginning by the tenth millennium before the present. The hands you see were made over a long time and by many people, perhaps ancestors of the Tehuelche.",
+    "es": "La UNESCO fecha el arte de la Cueva de las Manos entre hace unos 9.300 y 1.300 años, y sitúa el inicio del primer estilo en el décimo milenio antes del presente. Las manos que se ven se hicieron a lo largo de mucho tiempo y por muchas personas, quizá antepasados de los tehuelches."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "manos"
+   ]
+  },
+  {
+   "id": "ladder",
+   "chapter": "question",
+   "title": {
+    "en": "The ladder",
+    "es": "La escalera"
+   },
+   "purpose": {
+    "en": "Give the visitor the tool used in every later scene: keep the find, the act and the belief apart.",
+    "es": "Dar al visitante la herramienta de todas las escenas siguientes: separar el hallazgo, el acto y la creencia."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "In 1954 the archaeologist Christopher Hawkes compared the problem to a ladder.",
+     "es": "En 1954 el arqueólogo Christopher Hawkes comparó el problema con una escalera.",
+     "src": [
+      "ladder"
+     ]
+    },
+    {
+     "en": "How a thing was made is easiest to work out. How people fed themselves is harder. How they organized their society is harder still.",
+     "es": "Cómo se hizo un objeto es lo más fácil de averiguar. Cómo se alimentaba la gente es más difícil. Cómo organizaba su sociedad, más aún.",
+     "src": [
+      "ladder-jp"
+     ]
+    },
+    {
+     "en": "On the top rung, hardest of all to reach, he put religion and spiritual life.",
+     "es": "En el peldaño más alto, el más difícil de alcanzar, puso la religión y la vida espiritual.",
+     "src": [
+      "ladder"
+     ]
+    },
+    {
+     "en": "Many archaeologists now think he gave up too soon. Ritual is something people do, and doing leaves traces.",
+     "es": "Muchos arqueólogos creen hoy que se rindió demasiado pronto. El ritual es algo que la gente hace, y hacer deja huellas.",
+     "src": [
+      "ritual"
+     ]
+    },
+    {
+     "en": "So at every stop we will keep three things apart. What was found. What people did. And what they may have believed.",
+     "es": "Por eso, en cada parada separaremos tres cosas. Lo que se encontró. Lo que la gente hizo. Y lo que quizá creía.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "diagram",
+     "name": "ladder"
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "moderate",
+     "text": {
+      "en": "Belief is the hardest thing for archaeology to reach.",
+      "es": "La creencia es lo más difícil de alcanzar para la arqueología."
+     },
+     "evidence": {
+      "en": "Hawkes’s ladder of 1954 put “religious institutions and spiritual life” on the highest and most difficult rung.",
+      "es": "La escalera de Hawkes, de 1954, situó «las instituciones religiosas y la vida espiritual» en el peldaño más alto y difícil."
+     },
+     "other": {
+      "en": "Since the 1980s many archaeologists have studied ritual as a kind of action, which does leave traces. They dispute that religion is out of reach, though not that belief must be inferred.",
+      "es": "Desde la década de 1980 muchos arqueólogos estudian el ritual como una forma de acción, que sí deja huellas. Discuten que la religión sea inalcanzable, aunque no que la creencia deba inferirse."
+     },
+     "src": [
+      "ladder",
+      "ladder-jp",
+      "ritual"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Think of a ladder. Low rungs are easy: how was this made? The top rung is hard: what did they believe? We will always say which rung we are on.",
+    "es": "Imagina una escalera. Los peldaños bajos son fáciles: ¿cómo se hizo esto? El más alto es difícil: ¿en qué creían? Siempre diremos en qué peldaño estamos."
+   },
+   "deeper": {
+    "en": "Colin Renfrew’s work on a sanctuary at Phylakopi in Greece, published in 1985, gave archaeologists a list of things to look for: places set apart, signs of a boundary with another world, offerings, and people taking part. Later writers warn that daily life and ritual were often not separate at all.",
+    "es": "El trabajo de Colin Renfrew sobre un santuario en Filacopí, Grecia, publicado en 1985, dio a los arqueólogos una lista de indicios: lugares apartados, señales de un límite con otro mundo, ofrendas y personas que participan. Autores posteriores advierten que la vida diaria y el ritual a menudo no estaban separados."
+   },
+   "related": [
+    [
+     "methodology.html",
+     "How this site weighs evidence",
+     "Cómo evalúa las pruebas este sitio"
+    ]
+   ],
+   "deeperSrc": [
+    "ladder",
+    "ritual"
+   ]
+  },
+  {
+   "id": "panga",
+   "chapter": "dead",
+   "title": {
+    "en": "A child in Kenya",
+    "es": "Una criatura en Kenia"
+   },
+   "purpose": {
+    "en": "Show how careful excavation can prove an act of burial, and where the proof ends.",
+    "es": "Mostrar cómo una excavación cuidadosa puede probar un entierro y dónde termina la prueba."
+   },
+   "highlight": true,
+   "care": {
+    "en": "This scene is about a child’s grave. It shows a drawing, not remains.",
+    "es": "Esta escena trata de la tumba de una criatura. Muestra un dibujo, no restos humanos."
+   },
+   "lines": [
+    {
+     "en": "About 78,000 years ago, at Panga ya Saidi in what is now Kenya, somebody dug a small pit.",
+     "es": "Hace unos 78.000 años, en Panga ya Saidi, en la actual Kenia, alguien cavó una pequeña fosa.",
+     "src": [
+      "panga"
+     ]
+    },
+    {
+     "en": "In it they laid a child of two and a half or three, on the right side, with the knees drawn up.",
+     "es": "En ella acostaron a una criatura de dos años y medio o tres, sobre el lado derecho, con las rodillas recogidas.",
+     "src": [
+      "panga",
+      "mpg"
+     ]
+    },
+    {
+     "en": "The soil shows that the pit was dug on purpose, and that the body was covered soon after death.",
+     "es": "La tierra muestra que la fosa se cavó a propósito y que el cuerpo se cubrió poco después de la muerte.",
+     "src": [
+      "panga",
+      "mpg"
+     ]
+    },
+    {
+     "en": "The way the head had moved suggests that it once rested on something soft that has rotted away. Perhaps a pillow.",
+     "es": "La forma en que se movió la cabeza sugiere que descansaba sobre algo blando que ya se pudrió. Quizá una almohada.",
+     "src": [
+      "mpg"
+     ]
+    },
+    {
+     "en": "It is the oldest human burial yet found in Africa.",
+     "es": "Es el entierro humano más antiguo hallado hasta ahora en África.",
+     "src": [
+      "panga"
+     ]
+    },
+    {
+     "en": "It shows care. It does not tell us where anyone thought the child had gone.",
+     "es": "Muestra cuidado. No nos dice adónde creían que había ido.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "map",
+     "from": [
+      25,
+      12,
+      150
+     ],
+     "to": [
+      39.7,
+      -3.7,
+      34
+     ],
+     "marks": [
+      {
+       "lon": 39.7,
+       "lat": -3.7,
+       "text": {
+        "en": "Panga ya Saidi",
+        "es": "Panga ya Saidi"
+       },
+       "at": 0.4,
+       "main": true
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "type": "diagram",
+     "name": "grave-panga"
+    }
+   ],
+   "claims": [
+    {
+     "line": 2,
+     "strength": "strong",
+     "text": {
+      "en": "The child was buried on purpose.",
+      "es": "La criatura fue enterrada a propósito."
+     },
+     "evidence": {
+      "en": "The pit cut through older layers and was filled with different soil. The bones were still joined in place, which means that the body decomposed where it lay, in earth.",
+      "es": "La fosa cortaba capas más antiguas y se rellenó con tierra distinta. Los huesos seguían unidos, lo que indica que el cuerpo se descompuso allí mismo, bajo tierra."
+     },
+     "other": {
+      "en": "No serious alternative has been published for this grave. What is open is why so few graves this old are known in Africa.",
+      "es": "No se ha publicado una alternativa seria para esta tumba. Lo que sigue abierto es por qué se conocen tan pocas tumbas tan antiguas en África."
+     },
+     "src": [
+      "panga",
+      "mpg"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "moderate",
+     "text": {
+      "en": "The group may have held some kind of funeral.",
+      "es": "Es posible que el grupo celebrara algún tipo de funeral."
+     },
+     "evidence": {
+      "en": "The head had collapsed as if a support beneath it had rotted, and the body seems to have been tightly wrapped. The researchers write that the community “may have undertaken some form of funerary rite.”",
+      "es": "La cabeza se hundió como si un soporte se hubiera podrido debajo, y el cuerpo parece haber estado bien envuelto. Los investigadores escriben que la comunidad «pudo haber realizado algún tipo de rito funerario»."
+     },
+     "other": {
+      "en": "The pillow itself was not found. It is inferred from the position of the skull.",
+      "es": "La almohada no se encontró. Se deduce de la posición del cráneo."
+     },
+     "src": [
+      "mpg"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "A small child died. Someone dug a grave, laid the child down gently and covered it. That tells us they cared. It does not tell us what they thought happens after death.",
+    "es": "Murió una criatura pequeña. Alguien cavó una tumba, la acostó con cuidado y la cubrió. Eso nos dice que les importaba. No nos dice qué creían que pasa después de la muerte."
+   },
+   "deeper": {
+    "en": "The date is 78,300 years, give or take about 4,100. The researchers named the child Mtoto, “child” in Swahili. Older burials are known outside Africa, and the team notes that far less of Africa has been excavated.",
+    "es": "La fecha es de 78.300 años, con un margen de unos 4.100. Los investigadores llamaron a la criatura Mtoto, «niño» en suajili. Se conocen entierros más antiguos fuera de África, y el equipo señala que en África se ha excavado mucho menos."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "panga",
+    "mpg"
+   ]
+  },
+  {
+   "id": "qafzeh",
+   "chapter": "dead",
+   "title": {
+    "en": "Antlers in the grave",
+    "es": "Astas en la tumba"
+   },
+   "purpose": {
+    "en": "Introduce the first strong candidate for a gift to the dead, and ask what a gift proves.",
+    "es": "Presentar el primer candidato sólido a ofrenda a un muerto y preguntar qué prueba una ofrenda."
+   },
+   "highlight": false,
+   "care": {
+    "en": "This scene is about a young person’s grave. It shows a drawing, not remains.",
+    "es": "Esta escena trata de la tumba de una persona joven. Muestra un dibujo, no restos humanos."
+   },
+   "lines": [
+    {
+     "en": "There are older graves to the north. At Qafzeh, in Israel, people of our own species were buried between about 100,000 and 90,000 years ago.",
+     "es": "Al norte hay tumbas más antiguas. En Qafzeh, en Israel, se enterró a personas de nuestra especie hace entre unos 100.000 y 90.000 años.",
+     "src": [
+      "qafzeh11",
+      "qafzeh-ochre"
+     ]
+    },
+    {
+     "en": "One was a young person of twelve or thirteen, who had lived for years after a severe head injury.",
+     "es": "Una de ellas tenía doce o trece años y había vivido años después de una grave herida en la cabeza.",
+     "src": [
+      "qafzeh11"
+     ]
+    },
+    {
+     "en": "Two deer antlers lay on the chest, touching the hands.",
+     "es": "Sobre el pecho había dos astas de ciervo que tocaban las manos.",
+     "src": [
+      "qafzeh11"
+     ]
+    },
+    {
+     "en": "Those who studied the grave are sure that this was no accident. They call it an offering.",
+     "es": "Quienes estudiaron la tumba están seguros de que no fue casualidad. Lo llaman una ofrenda.",
+     "src": [
+      "qafzeh11",
+      "qafzeh-dig"
+     ]
+    },
+    {
+     "en": "But an offering to whom? The young person? A spirit? The grief of those who stayed? The grave does not say.",
+     "es": "Pero ¿una ofrenda para quién? ¿Para esa persona joven? ¿Para un espíritu? ¿Para el dolor de quienes quedaron? La tumba no lo dice.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "map",
+     "from": [
+      39.7,
+      -3.7,
+      34
+     ],
+     "to": [
+      35.3,
+      32.7,
+      16
+     ],
+     "marks": [
+      {
+       "lon": 39.7,
+       "lat": -3.7,
+       "text": {
+        "en": "Panga ya Saidi",
+        "es": "Panga ya Saidi"
+       },
+       "at": 0
+      },
+      {
+       "lon": 35.3,
+       "lat": 32.7,
+       "text": {
+        "en": "Qafzeh",
+        "es": "Qafzeh"
+       },
+       "at": 0.35,
+       "main": true
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "type": "diagram",
+     "name": "grave-qafzeh"
+    }
+   ],
+   "claims": [
+    {
+     "line": 3,
+     "strength": "moderate",
+     "text": {
+      "en": "The antlers were placed in the grave as an offering.",
+      "es": "Las astas se colocaron en la tumba como ofrenda."
+     },
+     "evidence": {
+      "en": "They lay against the palms of the hands, in a grave dug for one person, with no sign that animals or later digging had moved them.",
+      "es": "Estaban contra las palmas de las manos, en una tumba cavada para una sola persona, sin señales de que animales o excavaciones posteriores las movieran."
+     },
+     "other": {
+      "en": "Some archaeologists have doubted grave goods, and even burials, from this period in general. For this grave most now accept that the antlers were put there. Their meaning is a separate question.",
+      "es": "Algunos arqueólogos han dudado en general de las ofrendas, e incluso de los entierros, de este periodo. En esta tumba la mayoría acepta hoy que las astas se pusieron allí. Su significado es otra cuestión."
+     },
+     "src": [
+      "qafzeh11",
+      "qafzeh-dig",
+      "qafzeh-ochre"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "A young person was buried holding deer antlers. Someone put them there. We do not know what they meant by it.",
+    "es": "Enterraron a una persona joven con astas de ciervo en las manos. Alguien las puso allí. No sabemos qué quería decir con ello."
+   },
+   "deeper": {
+    "en": "The lower layers at Qafzeh also held 71 pieces of red ochre, some scraped, and sea shells carried about 35 kilometers from the coast. Researchers disagree over how far color, shells and graves belonged together in the minds of the people who used them.",
+    "es": "Las capas inferiores de Qafzeh también contenían 71 trozos de ocre rojo, algunos raspados, y conchas marinas traídas desde la costa, a unos 35 kilómetros. Los investigadores no se ponen de acuerdo en hasta qué punto el color, las conchas y las tumbas iban unidos en la mente de quienes los usaban."
+   },
+   "related": [],
+   "deeperSrc": [
+    "qafzeh-ochre"
+   ]
+  },
+  {
+   "id": "shanidar",
+   "chapter": "dead",
+   "title": {
+    "en": "The flowers of Shanidar",
+    "es": "Las flores de Shanidar"
+   },
+   "purpose": {
+    "en": "Follow one famous claim about belief from discovery to correction.",
+    "es": "Seguir una afirmación famosa sobre la creencia desde el hallazgo hasta la corrección."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "This is Shanidar Cave, in the Kurdistan region of Iraq.",
+     "es": "Esta es la cueva de Shanidar, en el Kurdistán iraquí.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "Digging here between 1951 and 1960, Ralph Solecki’s team found a Neanderthal skeleton. In the soil around it were clumps of pollen.",
+     "es": "Entre 1951 y 1960 el equipo de Ralph Solecki encontró aquí el esqueleto de un neandertal. En la tierra de alrededor había grumos de polen.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "Flowers, they concluded, laid on a grave. The idea changed how the world saw Neanderthals.",
+     "es": "Flores, concluyeron, puestas en una tumba. La idea cambió la forma en que el mundo veía a los neandertales.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "In 2023 another team looked again. Those plants do not all flower at the same time of year. And some clumps mixed the pollen of different plants, as bees do.",
+     "es": "En 2023 otro equipo volvió a mirar. Esas plantas no florecen todas en la misma época. Y algunos grumos mezclaban polen de plantas distintas, como hacen las abejas.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "Ground-nesting bees probably carried much of it in.",
+     "es": "Es probable que buena parte la llevaran abejas que anidan en el suelo.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "Yet the cave still matters. Several Neanderthals were placed here, close together, and on purpose.",
+     "es": "Aun así, la cueva sigue siendo importante. Varios neandertales fueron colocados aquí, muy juntos y a propósito.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "A beautiful story gave way to a better reading. That is not a failure. That is how this works.",
+     "es": "Una historia hermosa cedió ante una lectura mejor. No es un fracaso. Así funciona esto.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "shanidar-cave",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.72
+     ],
+     "label": {
+      "en": "Shanidar Cave, Iraq",
+      "es": "Cueva de Shanidar, Irak"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "shanidar-dig",
+     "from": [
+      0.55,
+      0.6,
+      0.9
+     ],
+     "to": [
+      0.62,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "at": 3,
+     "type": "diagram",
+     "name": "pollen"
+    },
+    {
+     "at": 5,
+     "type": "photo",
+     "img": "shanidar-cave",
+     "from": [
+      0.5,
+      0.55,
+      0.72
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1
+     ]
+    }
+   ],
+   "claims": [
+    {
+     "line": 3,
+     "strength": "moderate",
+     "text": {
+      "en": "Bees, not mourners, brought in most of the pollen.",
+      "es": "Las abejas, y no los dolientes, llevaron la mayor parte del polen."
+     },
+     "evidence": {
+      "en": "The plants found do not all flower together near the cave today. About 23 percent of the clumps held more than one kind of pollen, which whole flowers would not leave but bees do.",
+      "es": "Las plantas halladas no florecen todas a la vez cerca de la cueva hoy. Cerca del 23 por ciento de los grumos tenía más de un tipo de polen, algo que las flores enteras no dejarían, pero las abejas sí."
+     },
+     "other": {
+      "en": "The authors add that other causes may have played a part, and that plants could still have been placed with a body. They call the flower burial “unlikely,” not impossible.",
+      "es": "Los autores añaden que otras causas pudieron influir y que aún es posible que se colocaran plantas junto a un cuerpo. Dicen que el entierro con flores es «improbable», no imposible."
+     },
+     "src": [
+      "shanidar",
+      "ljmu"
+     ]
+    },
+    {
+     "line": 5,
+     "strength": "moderate",
+     "text": {
+      "en": "Neanderthals came back to this cave with their dead.",
+      "es": "Los neandertales volvían a esta cueva con sus muertos."
+     },
+     "evidence": {
+      "en": "The skeletons form a tight cluster and, in the words of the 2023 study, were “deliberately emplaced.”",
+      "es": "Los esqueletos forman un grupo muy compacto y, según el estudio de 2023, fueron «colocados deliberadamente»."
+     },
+     "other": {
+      "en": "Whether this was a ritual, a habit or a practical choice cannot be told from the bones alone.",
+      "es": "No se puede saber solo por los huesos si fue un ritual, una costumbre o una decisión práctica."
+     },
+     "src": [
+      "shanidar",
+      "ljmu"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "People once thought that Neanderthals put flowers on a grave here. Scientists checked again. Bees probably brought the pollen. Good science changes its mind when the evidence changes.",
+    "es": "Antes se pensaba que los neandertales pusieron flores en una tumba aquí. Los científicos volvieron a comprobarlo. Es probable que el polen lo llevaran las abejas. La buena ciencia cambia de opinión cuando cambian las pruebas."
+   },
+   "deeper": {
+    "en": "The pollen was studied by Arlette Leroi-Gourhan, who published it in 1975. She identified six kinds, among them star-thistle, groundsel and grape hyacinth, and thought some clumps had the shape of the parts of a flower that hold pollen. The 2023 team compared her list with the months in which these plants flower near the cave today.",
+    "es": "El polen fue estudiado por Arlette Leroi-Gourhan, que lo publicó en 1975. Identificó seis tipos, entre ellos centaurea, senecio y muscari, y creyó que algunos grumos tenían la forma de las partes de la flor que guardan el polen. El equipo de 2023 comparó su lista con los meses en que esas plantas florecen hoy cerca de la cueva."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "shanidar",
+    "ljmu"
+   ]
+  },
+  {
+   "id": "blombos",
+   "chapter": "images",
+   "title": {
+    "en": "Lines in red ochre",
+    "es": "Líneas en ocre rojo"
+   },
+   "purpose": {
+    "en": "Ask when a mark becomes a symbol, and why symbols matter to the history of belief.",
+    "es": "Preguntar cuándo una marca se vuelve símbolo y por qué los símbolos importan para la historia de la creencia."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "This piece of red ochre was scratched about 75,000 years ago, in Blombos Cave in South Africa.",
+     "es": "Este trozo de ocre rojo fue rayado hace unos 75.000 años en la cueva de Blombos, en Sudáfrica.",
+     "src": [
+      "blombos-2002",
+      "blombos-engraved"
+     ]
+    },
+    {
+     "en": "The lines cross, and cross again. Drawn out below, the pattern is plain. Others from the cave are about 100,000 years old.",
+     "es": "Las líneas se cruzan una y otra vez. En el dibujo de abajo, el patrón se ve claro. Otras piezas de la cueva tienen unos 100.000 años.",
+     "src": [
+      "blombos-engraved"
+     ]
+    },
+    {
+     "en": "The same people pierced small sea shells and wore them. The edges are rubbed smooth.",
+     "es": "Esa misma gente perforó pequeñas conchas marinas y las llevó puestas. Los bordes están pulidos por el uso.",
+     "src": [
+      "blombos-engraved"
+     ]
+    },
+    {
+     "en": "Those who found the ochre believe that the marks were symbols. They also say that they cannot tell how they were used.",
+     "es": "Quienes hallaron el ocre creen que las marcas eran símbolos. También dicen que no pueden saber cómo se usaban.",
+     "src": [
+      "blombos-engraved"
+     ]
+    },
+    {
+     "en": "A symbol is not yet a god. But it takes a mind that lets one thing stand for another.",
+     "es": "Un símbolo todavía no es un dios. Pero exige una mente capaz de dejar que una cosa represente a otra.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "blombos-ochre",
+     "from": [
+      0.5,
+      0.5,
+      3.6
+     ],
+     "to": [
+      0.5,
+      0.5,
+      2.9
+     ],
+     "label": {
+      "en": "Engraved ochre, Blombos Cave",
+      "es": "Ocre grabado, cueva de Blombos"
+     }
+    },
+    {
+     "at": 1.35,
+     "type": "photo",
+     "img": "blombos-ochre",
+     "from": [
+      0.5,
+      0.72,
+      2.1
+     ],
+     "to": [
+      0.5,
+      0.74,
+      1.8
+     ],
+     "label": {
+      "en": "The same lines, drawn",
+      "es": "Las mismas líneas, dibujadas"
+     }
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "blombos-beads",
+     "from": [
+      0.5,
+      0.5,
+      2.1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.7
+     ],
+     "label": {
+      "en": "Shell beads, Blombos Cave",
+      "es": "Cuentas de concha, cueva de Blombos"
+     }
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "blombos-cave",
+     "from": [
+      0.5,
+      0.42,
+      1
+     ],
+     "to": [
+      0.55,
+      0.42,
+      0.85
+     ],
+     "label": {
+      "en": "Blombos Cave, South Africa",
+      "es": "Cueva de Blombos, Sudáfrica"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "The engraved patterns were symbols.",
+      "es": "Los patrones grabados eran símbolos."
+     },
+     "evidence": {
+      "en": "Patterns repeat across thousands of years and different layers, they were made with care, and they had no practical use that anyone has found. The excavators conclude that they “functioned as artefacts within a society where behaviour was mediated by symbols.”",
+      "es": "Los patrones se repiten a lo largo de miles de años y en capas distintas, se hicieron con cuidado y no se les ha encontrado un uso práctico. Los excavadores concluyen que «funcionaban como artefactos dentro de una sociedad cuya conducta estaba mediada por símbolos»."
+     },
+     "other": {
+      "en": "Another researcher, Derek Hodgson, argues that simple geometric marks may have appealed to the eye before they meant anything. Even the defenders of the symbolic reading say that it is not finally proved.",
+      "es": "Otro investigador, Derek Hodgson, sostiene que las marcas geométricas simples pudieron atraer a la vista antes de significar algo. Incluso los defensores de la lectura simbólica dicen que no está probada de forma definitiva."
+     },
+     "src": [
+      "blombos-engraved",
+      "blombos-reply"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Someone scratched a neat pattern into a red stone a very long time ago. It may have meant something. We do not know what.",
+    "es": "Alguien rayó un patrón ordenado en una piedra roja hace muchísimo tiempo. Puede que significara algo. No sabemos qué."
+   },
+   "deeper": {
+    "en": "The 2009 study described thirteen more engraved pieces, from layers about 75,000 to 100,000 years old. The authors found four kinds of pattern: crossed lines, branching lines, parallel lines and right angles. They judged at least eight pieces to be certain and called others ambiguous.",
+    "es": "El estudio de 2009 describió otras trece piezas grabadas, de capas de entre unos 75.000 y 100.000 años. Los autores encontraron cuatro tipos de patrón: líneas cruzadas, ramificadas, paralelas y en ángulo recto. Consideraron seguras al menos ocho piezas y ambiguas otras."
+   },
+   "related": [],
+   "deeperSrc": [
+    "blombos-engraved"
+   ]
+  },
+  {
+   "id": "caves",
+   "chapter": "images",
+   "title": {
+    "en": "Pictures in the dark",
+    "es": "Imágenes en la oscuridad"
+   },
+   "purpose": {
+    "en": "Compare the oldest known pictures across the world, and test one famous explanation of them.",
+    "es": "Comparar las imágenes más antiguas conocidas en el mundo y poner a prueba una explicación famosa."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "On the Indonesian island of Muna, off Sulawesi, a hand outlined in paint is at least 67,800 years old.",
+     "es": "En la isla indonesia de Muna, junto a Célebes, una mano contorneada con pintura tiene al menos 67.800 años.",
+     "src": [
+      "sulawesi-2026"
+     ]
+    },
+    {
+     "en": "In a cave on Sulawesi, three humanlike figures gather around a painted pig. That scene is at least 51,200 years old.",
+     "es": "En una cueva de Célebes, tres figuras de aspecto humano rodean a un cerdo pintado. Esa escena tiene al menos 51.200 años.",
+     "src": [
+      "sulawesi-2024"
+     ]
+    },
+    {
+     "en": "In France, more than 30,000 years ago, people drew horses, lions and rhinoceroses on the walls of Chauvet Cave.",
+     "es": "En Francia, hace más de 30.000 años, la gente dibujó caballos, leones y rinocerontes en las paredes de la cueva de Chauvet.",
+     "src": [
+      "chauvet"
+     ]
+    },
+    {
+     "en": "Some scholars think that shamans went into the dark to seek visions, and that the paintings record a world of spirits.",
+     "es": "Algunos estudiosos creen que los chamanes entraban en la oscuridad en busca de visiones y que las pinturas recogen un mundo de espíritus.",
+     "src": [
+      "trance-for"
+     ]
+    },
+    {
+     "en": "Others tested that theory and found it wanting.",
+     "es": "Otros pusieron a prueba esa teoría y la encontraron insuficiente.",
+     "src": [
+      "trance-against"
+     ]
+    },
+    {
+     "en": "The horses are real. So was the lamplight that they were drawn by. The reason is still ours to look for.",
+     "es": "Los caballos son reales. También lo fue la luz con que se dibujaron. El motivo aún nos toca buscarlo.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "map",
+     "from": [
+      35.3,
+      32.7,
+      60
+     ],
+     "to": [
+      122.4,
+      -4.8,
+      26
+     ],
+     "marks": [
+      {
+       "lon": 122.65,
+       "lat": -4.9,
+       "text": {
+        "en": "Muna",
+        "es": "Muna"
+       },
+       "at": 0.3,
+       "main": true
+      },
+      {
+       "lon": 119.6,
+       "lat": -4.9,
+       "text": {
+        "en": "Maros-Pangkep",
+        "es": "Maros-Pangkep"
+       },
+       "at": 0.6,
+       "side": "l"
+      }
+     ]
+    },
+    {
+     "at": 0.8,
+     "type": "photo",
+     "img": "sulawesi-hands",
+     "from": [
+      0.55,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.42,
+      0.9
+     ],
+     "label": {
+      "en": "Hand stencils in another Sulawesi cave, Pettakere",
+      "es": "Manos en otra cueva de Célebes, Pettakere"
+     }
+    },
+    {
+     "at": 1.35,
+     "type": "photo",
+     "img": "assets/photos/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5.webp",
+     "from": [
+      0.45,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.28,
+      0.57,
+      0.45
+     ],
+     "label": {
+      "en": "A painted pig in a third Sulawesi cave, Leang Tedongnge",
+      "es": "Un cerdo pintado en una tercera cueva de Célebes, Leang Tedongnge"
+     }
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "chauvet-horses",
+     "from": [
+      0.3,
+      0.35,
+      0.5
+     ],
+     "to": [
+      0.55,
+      0.5,
+      0.95
+     ],
+     "label": {
+      "en": "Horses, Chauvet. This is the full-size replica",
+      "es": "Caballos, Chauvet. Es la réplica a tamaño real"
+     }
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "chauvet-horses",
+     "from": [
+      0.62,
+      0.6,
+      0.6
+     ],
+     "to": [
+      0.42,
+      0.42,
+      0.4
+     ],
+     "label": {
+      "en": "Horses, Chauvet. This is the full-size replica",
+      "es": "Caballos, Chauvet. Es la réplica a tamaño real"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 0,
+     "strength": "strong",
+     "text": {
+      "en": "People were painting on Muna and Sulawesi more than 50,000 years ago.",
+      "es": "En Muna y Célebes se pintaba hace más de 50.000 años."
+     },
+     "evidence": {
+      "en": "A mineral crust grew over the paint, and the crust can be dated by the decay of uranium. The paint underneath must be older, so each date is a minimum.",
+      "es": "Sobre la pintura creció una costra mineral, que puede fecharse por la desintegración del uranio. La pintura de debajo tiene que ser más antigua, así que cada fecha es un mínimo."
+     },
+     "other": {
+      "en": "The method is fairly new for rock art. Critics warn that uranium can wash out of a crust and make it look too old. The teams say that they checked for this.",
+      "es": "El método es bastante nuevo para el arte rupestre. Los críticos advierten que el uranio puede perderse y hacer que la costra parezca demasiado antigua. Los equipos dicen que lo comprobaron."
+     },
+     "src": [
+      "sulawesi-2026",
+      "sulawesi-2024"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "Cave paintings record the visions of shamans.",
+      "es": "Las pinturas rupestres recogen visiones de chamanes."
+     },
+     "evidence": {
+      "en": "Jean Clottes and David Lewis-Williams argued that people in trance see similar shapes everywhere, that some paintings show them, and that deep caves were felt to be a world of spirits.",
+      "es": "Jean Clottes y David Lewis-Williams sostuvieron que las personas en trance ven formas parecidas en todas partes, que algunas pinturas las muestran y que las cuevas profundas se sentían como un mundo de espíritus."
+     },
+     "other": {
+      "en": "Patricia Helvenston and Paul Bahn tested the “three stages of trance” against medical evidence and rejected it as an explanation of the art.",
+      "es": "Patricia Helvenston y Paul Bahn contrastaron las «tres fases del trance» con pruebas médicas y las rechazaron como explicación del arte."
+     },
+     "src": [
+      "trance-for",
+      "trance-against"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "People made pictures deep in caves tens of thousands of years ago. Some experts think they show visions of spirits. Other experts disagree.",
+    "es": "La gente hizo imágenes en lo profundo de las cuevas hace decenas de miles de años. Algunos expertos creen que muestran visiones de espíritus. Otros no están de acuerdo."
+   },
+   "deeper": {
+    "en": "At another cave, Leang Bulu’ Sipong 4, small figures that hunt wild pigs and buffalo seem to have a tail or a beak. Some read them as beings part human and part animal, the earliest hint of a myth. In 2024 that scene was dated to at least 48,000 years ago. The real Chauvet cave is closed to protect it, which is why the film shows its replica.",
+    "es": "En otra cueva, Leang Bulu’ Sipong 4, unas figuras pequeñas que cazan cerdos y búfalos parecen tener cola o pico. Algunos las leen como seres mitad humanos y mitad animales, el primer indicio de un mito. En 2024 esa escena se fechó en al menos 48.000 años. La cueva real de Chauvet está cerrada para protegerla; por eso la película muestra su réplica."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "sulawesi-2024",
+    "chauvet"
+   ]
+  },
+  {
+   "id": "lion-man",
+   "chapter": "images",
+   "title": {
+    "en": "The Lion Man",
+    "es": "El Hombre León"
+   },
+   "purpose": {
+    "en": "Look closely at one object that many call the oldest evidence of religious belief, and judge that claim.",
+    "es": "Mirar de cerca un objeto que muchos llaman la prueba más antigua de creencia religiosa y juzgar esa afirmación."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "This figure was carved from the tusk of a mammoth, about 40,000 years ago.",
+     "es": "Esta figura se talló en un colmillo de mamut hace unos 40.000 años.",
+     "src": [
+      "lion-bm",
+      "lion-ulm"
+     ]
+    },
+    {
+     "en": "It has the head of a cave lion, on a body that is partly human. Nothing like it ever lived.",
+     "es": "Tiene cabeza de león de las cavernas y un cuerpo en parte humano. Nunca existió nada igual.",
+     "src": [
+      "lion-bm"
+     ]
+    },
+    {
+     "en": "It stands 31 centimeters tall. A carver who copied it with Ice Age tools needed more than 400 hours.",
+     "es": "Mide 31 centímetros. Un tallador que lo copió con herramientas de la Edad de Hielo necesitó más de 400 horas.",
+     "src": [
+      "lion-bm",
+      "lion-ulm"
+     ]
+    },
+    {
+     "en": "The body is worn, as if it had been passed from hand to hand.",
+     "es": "El cuerpo está gastado, como si hubiera pasado de mano en mano.",
+     "src": [
+      "lion-bm"
+     ]
+    },
+    {
+     "en": "Jill Cook, of the British Museum, calls it the oldest known evidence of religious belief. She also says that its story is impossible to know.",
+     "es": "Jill Cook, del Museo Británico, lo llama la prueba más antigua conocida de creencia religiosa. También dice que es imposible conocer su historia.",
+     "src": [
+      "lion-bm"
+     ]
+    },
+    {
+     "en": "A god. A spirit. A masked dancer. A hero in a tale. The ivory fits them all.",
+     "es": "Un dios. Un espíritu. Un danzante con máscara. Un héroe de cuento. El marfil encaja con todos.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "lion-man",
+     "from": [
+      0.5,
+      0.18,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      3.15
+     ],
+     "label": {
+      "en": "The Lion Man, Museum Ulm",
+      "es": "El Hombre León, Museo de Ulm"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "lion-man-face",
+     "from": [
+      0.45,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.43,
+      0.43,
+      0.55
+     ],
+     "label": {
+      "en": "The Lion Man, Museum Ulm",
+      "es": "El Hombre León, Museo de Ulm"
+     },
+     "notes": [
+      {
+       "x": 0.55,
+       "y": 0.42,
+       "text": {
+        "en": "The face of a cave lion",
+        "es": "El rostro de un león de las cavernas"
+       },
+       "at": 1.2,
+       "side": "r"
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "type": "diagram",
+     "name": "scale-lion"
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "lion-man",
+     "from": [
+      0.5,
+      0.38,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.62,
+      1.05
+     ],
+     "label": {
+      "en": "The Lion Man, Museum Ulm",
+      "es": "El Hombre León, Museo de Ulm"
+     }
+    },
+    {
+     "at": 4.6,
+     "type": "photo",
+     "img": "lion-man-face",
+     "from": [
+      0.43,
+      0.43,
+      0.6
+     ],
+     "to": [
+      0.45,
+      0.5,
+      1.05
+     ],
+     "label": {
+      "en": "The Lion Man, Museum Ulm",
+      "es": "El Hombre León, Museo de Ulm"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "Someone imagined a being that does not exist.",
+      "es": "Alguien imaginó un ser que no existe."
+     },
+     "evidence": {
+      "en": "The head is that of a lion and the stance is human. No animal looks like this, so the carver had it in mind and not in sight.",
+      "es": "La cabeza es de león y la postura es humana. Ningún animal es así, de modo que quien lo talló lo tenía en la mente y no a la vista."
+     },
+     "other": {
+      "en": "It could show a person who wears a lion’s head or skin. That too would be a way of becoming something else.",
+      "es": "Podría mostrar a una persona con cabeza o piel de león. También eso sería una forma de convertirse en otra cosa."
+     },
+     "src": [
+      "lion-bm",
+      "lion-ulm"
+     ]
+    },
+    {
+     "line": 4,
+     "strength": "contested",
+     "text": {
+      "en": "It is the oldest known evidence of religious belief.",
+      "es": "Es la prueba más antigua conocida de creencia religiosa."
+     },
+     "evidence": {
+      "en": "It took great effort, had no practical use, was handled, and lay in a dark inner chamber of a cold cave with few signs of daily life, near pierced fox teeth and a store of antlers.",
+      "es": "Exigió un gran esfuerzo, no tenía uso práctico, se manipuló y estaba en una cámara interior oscura de una cueva fría con pocas señales de vida diaria, cerca de dientes de zorro perforados y un depósito de astas."
+     },
+     "other": {
+      "en": "Each of these facts also fits a story, a teaching object or a treasured carving. The claim depends on what we choose to count as religion.",
+      "es": "Cada uno de esos hechos encaja también con un cuento, un objeto para enseñar o una talla muy querida. La afirmación depende de lo que decidamos llamar religión."
+     },
+     "src": [
+      "lion-bm"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Long ago someone carved a small person with a lion’s head. It took weeks of work. It must have mattered. We do not know what story it belonged to.",
+    "es": "Hace mucho alguien talló una pequeña persona con cabeza de león. Le llevó semanas de trabajo. Debió de ser importante. No sabemos a qué historia pertenecía."
+   },
+   "deeper": {
+    "en": "It was found in pieces on 25 August 1939, in the last days before the Second World War stopped the dig, and lay in boxes until 1969. New digging between 2009 and 2012 found hundreds more fragments, and in 2013 the figure was rebuilt with them. The muzzle, a shoulder and a paw came back that way.",
+    "es": "Se halló en pedazos el 25 de agosto de 1939, en los últimos días antes de que la Segunda Guerra Mundial detuviera la excavación, y quedó en cajas hasta 1969. Nuevas excavaciones entre 2009 y 2012 dieron cientos de fragmentos más, y en 2013 se recompuso la figura con ellos. Así volvieron el hocico, un hombro y una zarpa."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "lion-ulm",
+    "lion-bm"
+   ]
+  },
+  {
+   "id": "sunghir",
+   "chapter": "images",
+   "title": {
+    "en": "Ten thousand beads",
+    "es": "Diez mil cuentas"
+   },
+   "purpose": {
+    "en": "Make visible the labour that went into one grave, and ask what it can prove.",
+    "es": "Hacer visible el trabajo que exigió una sola tumba y preguntar qué puede probar."
+   },
+   "highlight": false,
+   "care": {
+    "en": "This scene is about the grave of two children. It does not show remains.",
+    "es": "Esta escena trata de la tumba de dos niños. No muestra restos humanos."
+   },
+   "lines": [
+    {
+     "en": "About 34,000 years ago, at Sunghir in Russia, two children of about ten and twelve were buried in one long grave, head to head.",
+     "es": "Hace unos 34.000 años, en Sunghir, Rusia, dos niños de unos diez y doce años fueron enterrados en una misma tumba alargada, cabeza con cabeza.",
+     "src": [
+      "sunghir"
+     ]
+    },
+    {
+     "en": "Sewn to their clothes were more than 10,000 beads of mammoth ivory. Each point of light here is one bead.",
+     "es": "Cosidas a su ropa había más de 10.000 cuentas de marfil de mamut. Cada punto de luz es aquí una cuenta.",
+     "src": [
+      "sunghir"
+     ]
+    },
+    {
+     "en": "Beside them lay sixteen ivory spears. The longest is almost two and a half meters.",
+     "es": "Junto a ellos había dieciséis lanzas de marfil. La más larga mide casi dos metros y medio.",
+     "src": [
+      "sunghir"
+     ]
+    },
+    {
+     "en": "At that age they can hardly have earned such a burial. The researchers think that their standing was given to them.",
+     "es": "A esa edad, difícilmente pudieron ganarse un entierro así. Los investigadores creen que su posición les fue dada.",
+     "src": [
+      "sunghir"
+     ]
+    },
+    {
+     "en": "For an afterlife? For honor? For love? The labor can be counted. The reason cannot.",
+     "es": "¿Para otra vida? ¿Por honor? ¿Por amor? El trabajo se puede contar. El motivo, no.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "map",
+     "from": [
+      60,
+      30,
+      90
+     ],
+     "to": [
+      40.5,
+      56.2,
+      34
+     ],
+     "marks": [
+      {
+       "lon": 40.5,
+       "lat": 56.18,
+       "text": {
+        "en": "Sunghir",
+        "es": "Sunghir"
+       },
+       "at": 0.3,
+       "main": true
+      }
+     ]
+    },
+    {
+     "at": 1,
+     "type": "diagram",
+     "name": "beads"
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "sunghir-spears",
+     "from": [
+      0.7,
+      0.5,
+      0.9
+     ],
+     "to": [
+      0.35,
+      0.5,
+      0.8
+     ],
+     "label": {
+      "en": "Ivory spears from Sunghir",
+      "es": "Lanzas de marfil de Sunghir"
+     }
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "sunghir-horse",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.52,
+      0.45,
+      0.75
+     ],
+     "label": {
+      "en": "Ivory animal from Sunghir, a horse or an antelope",
+      "es": "Animal de marfil de Sunghir, caballo o antílope"
+     }
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "sunghir-disc",
+     "from": [
+      0.5,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.49,
+      0.55,
+      0.6
+     ],
+     "label": {
+      "en": "Ivory disc from Sunghir",
+      "es": "Disco de marfil de Sunghir"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "More than 10,000 beads covered the two children.",
+      "es": "Más de 10.000 cuentas cubrían a los dos niños."
+     },
+     "evidence": {
+      "en": "The study counts about 5,000 with one child and about 5,400 with the other, in rows that follow the lines of clothing.",
+      "es": "El estudio cuenta unas 5.000 con uno y unas 5.400 con el otro, en hileras que siguen las líneas de la ropa."
+     },
+     "other": {
+      "en": "The figures are approximate. They come from excavations between 1957 and 1977.",
+      "es": "Las cifras son aproximadas. Proceden de excavaciones de 1957 a 1977."
+     },
+     "src": [
+      "sunghir"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "These children held a high rank from birth.",
+      "es": "Estos niños tenían un rango alto desde su nacimiento."
+     },
+     "evidence": {
+      "en": "They were too young to have earned it, and their grave is the most elaborate known from its time.",
+      "es": "Eran demasiado jóvenes para habérselo ganado, y su tumba es la más elaborada que se conoce de su época."
+     },
+     "other": {
+      "en": "Both children were physically unusual, and one had short, strongly bowed thigh bones. That, rather than rank, may be what set them apart.",
+      "es": "Ambos eran físicamente poco comunes, y uno tenía los fémures cortos y muy curvados. Quizá fue eso, y no el rango, lo que los distinguió."
+     },
+     "src": [
+      "sunghir"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Two children were buried in clothes covered with thousands of tiny beads. Making them took a very long time. Someone wanted to honor them.",
+    "es": "Enterraron a dos niños con ropa cubierta de miles de cuentas diminutas. Hacerlas llevó muchísimo tiempo. Alguien quiso honrarlos."
+   },
+   "deeper": {
+    "en": "An adult man in a separate grave at Sunghir also wore beads, larger than those of the children. The researchers think that the beads were part of his clothes in life. That is a caution: rich dress in a grave may tell us how people lived, and not what they thought about death.",
+    "es": "Un hombre adulto, en otra tumba de Sunghir, también llevaba cuentas, más grandes que las de los niños. Los investigadores creen que formaban parte de su ropa en vida. Es una advertencia: el vestido rico de una tumba puede decirnos cómo vivía la gente, y no qué pensaba de la muerte."
+   },
+   "related": [],
+   "deeperSrc": [
+    "sunghir"
+   ]
+  },
+  {
+   "id": "gobekli",
+   "chapter": "building",
+   "title": {
+    "en": "Pillars before farming",
+    "es": "Pilares antes de la agricultura"
+   },
+   "purpose": {
+    "en": "Show that hunter-gatherers built monuments, and follow a live argument about whether they were temples.",
+    "es": "Mostrar que cazadores-recolectores levantaron monumentos y seguir un debate abierto sobre si eran templos."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "More than 11,000 years ago, on a hill in what is now Türkiye, people raised pillars of stone up to five and a half meters tall.",
+     "es": "Hace más de 11.000 años, en una colina de la actual Turquía, la gente levantó pilares de piedra de hasta cinco metros y medio.",
+     "src": [
+      "gobekli-unesco"
+     ]
+    },
+    {
+     "en": "They hunted and gathered. As far as we can tell, they did not yet farm.",
+     "es": "Cazaban y recolectaban. Hasta donde sabemos, aún no cultivaban la tierra.",
+     "src": [
+      "gobekli-unesco",
+      "gobekli-faq"
+     ]
+    },
+    {
+     "en": "On the stone are vultures, scorpions, foxes and snakes. Some pillars have arms and hands, as if they were beings themselves.",
+     "es": "En la piedra hay buitres, escorpiones, zorros y serpientes. Algunos pilares tienen brazos y manos, como si fueran seres.",
+     "src": [
+      "gobekli-unesco",
+      "gobekli-faq"
+     ]
+    },
+    {
+     "en": "Klaus Schmidt, who led the first excavations, saw the world’s first temples.",
+     "es": "Klaus Schmidt, que dirigió las primeras excavaciones, vio en ellos los primeros templos del mundo.",
+     "src": [
+      "gobekli-faq",
+      "banning"
+     ]
+    },
+    {
+     "en": "Since then, others have found signs of daily life here. One archaeologist asks whether these were great houses, full of meaning, where people also lived.",
+     "es": "Desde entonces se han hallado aquí señales de vida diaria. Un arqueólogo se pregunta si eran grandes casas, llenas de significado, donde la gente también vivía.",
+     "src": [
+      "gobekli-dai",
+      "banning"
+     ]
+    },
+    {
+     "en": "Perhaps temple or house is our question, and was never theirs.",
+     "es": "Quizá la pregunta «templo o casa» sea nuestra y nunca fue suya.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "map",
+     "from": [
+      40.5,
+      56.2,
+      60
+     ],
+     "to": [
+      38.9,
+      37.2,
+      20
+     ],
+     "marks": [
+      {
+       "lon": 38.92,
+       "lat": 37.22,
+       "text": {
+        "en": "Göbekli Tepe",
+        "es": "Göbekli Tepe"
+       },
+       "at": 0.2,
+       "main": true
+      }
+     ]
+    },
+    {
+     "at": 0.5,
+     "type": "photo",
+     "img": "gobekli-wide",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.45,
+      0.55,
+      0.7
+     ],
+     "label": {
+      "en": "Göbekli Tepe, Türkiye",
+      "es": "Göbekli Tepe, Turquía"
+     }
+    },
+    {
+     "at": 1.5,
+     "type": "photo",
+     "img": "gobekli-ring",
+     "from": [
+      0.5,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.55,
+      0.5,
+      0.65
+     ],
+     "label": {
+      "en": "Stone enclosure, Göbekli Tepe",
+      "es": "Recinto de piedra, Göbekli Tepe"
+     }
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "gobekli-vulture",
+     "from": [
+      0.45,
+      0.5,
+      1
+     ],
+     "to": [
+      0.36,
+      0.6,
+      0.6
+     ],
+     "label": {
+      "en": "Pillar 43, Göbekli Tepe",
+      "es": "Pilar 43, Göbekli Tepe"
+     },
+     "notes": [
+      {
+       "x": 0.26,
+       "y": 0.55,
+       "text": {
+        "en": "A vulture",
+        "es": "Un buitre"
+       },
+       "at": 2.2,
+       "side": "r",
+       "until": 3
+      }
+     ]
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "gobekli-ring",
+     "from": [
+      0.4,
+      0.5,
+      0.55
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.95
+     ],
+     "label": {
+      "en": "Stone enclosure, Göbekli Tepe",
+      "es": "Recinto de piedra, Göbekli Tepe"
+     }
+    },
+    {
+     "at": 5,
+     "type": "photo",
+     "img": "gobekli-vulture",
+     "from": [
+      0.36,
+      0.5,
+      0.45
+     ],
+     "to": [
+      0.42,
+      0.5,
+      1
+     ],
+     "label": {
+      "en": "Pillar 43, Göbekli Tepe",
+      "es": "Pilar 43, Göbekli Tepe"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "The builders lived by hunting and gathering.",
+      "es": "Quienes lo construyeron vivían de la caza y la recolección."
+     },
+     "evidence": {
+      "en": "The animal bones and plants found at the site are of wild kinds. UNESCO describes the builders as hunter-gatherers of the Pre-Pottery Neolithic, between 9600 and 8200 BCE.",
+      "es": "Los huesos de animales y las plantas hallados en el lugar son de especies silvestres. La UNESCO describe a sus constructores como cazadores-recolectores del Neolítico precerámico, entre 9600 y 8200 a. C."
+     },
+     "other": {
+      "en": "They lived at the time when farming was beginning in this region, and they used wild cereals. The line between gathering and farming was not sharp.",
+      "es": "Vivieron cuando la agricultura empezaba en esta región y usaban cereales silvestres. La línea entre recolectar y cultivar no era nítida."
+     },
+     "src": [
+      "gobekli-unesco",
+      "gobekli-faq"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "Göbekli Tepe was a temple.",
+      "es": "Göbekli Tepe era un templo."
+     },
+     "evidence": {
+      "en": "The great size, the carved beings and the shared work suggest that people gathered here for more than shelter.",
+      "es": "El gran tamaño, los seres tallados y el trabajo compartido sugieren que la gente se reunía aquí para algo más que refugiarse."
+     },
+     "other": {
+      "en": "E. B. Banning argues that the buildings may have been large houses, and that a line between sacred and everyday did not exist for their builders. Newer work at the site has also found evidence of settlement, and the excavators no longer describe it only as a place of worship.",
+      "es": "E. B. Banning sostiene que los edificios pudieron ser grandes casas y que para sus constructores no existía una línea entre lo sagrado y lo cotidiano. Trabajos más recientes también han hallado pruebas de un asentamiento, y los excavadores ya no lo describen solo como lugar de culto."
+     },
+     "src": [
+      "banning",
+      "gobekli-dai",
+      "gobekli-faq"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "People who hunted for their food built huge stone circles. Maybe they came to worship. Maybe they also lived there. Experts still argue.",
+    "es": "Gente que cazaba para comer construyó enormes círculos de piedra. Quizá venían a rendir culto. Quizá también vivían allí. Los expertos aún lo discuten."
+   },
+   "deeper": {
+    "en": "It was long believed that farming came first, then towns, then temples. Göbekli Tepe made many people ask whether gathering for ritual came before farming and even led to it. That idea is attractive and not proved.",
+    "es": "Durante mucho tiempo se creyó que primero vino la agricultura, luego las ciudades y después los templos. Göbekli Tepe hizo que muchos se preguntaran si reunirse para el ritual fue anterior a la agricultura e incluso la impulsó. La idea es atractiva y no está probada."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ]
+   ],
+   "deeperSrc": [
+    "gobekli-faq",
+    "banning"
+   ]
+  },
+  {
+   "id": "faces",
+   "chapter": "building",
+   "title": {
+    "en": "Faces and figures",
+    "es": "Rostros y figuras"
+   },
+   "purpose": {
+    "en": "Take apart two famous readings, ancestor worship and the Mother Goddess, by looking at who and what was actually found.",
+    "es": "Desmontar dos lecturas famosas, el culto a los antepasados y la Diosa Madre, mirando a quién y qué se encontró de verdad."
+   },
+   "highlight": false,
+   "care": {
+    "en": "This scene shows one human skull that was given a plaster face about 8,500 years ago. You can hide the picture and keep the narration.",
+    "es": "Esta escena muestra un cráneo humano al que se le dio un rostro de yeso hace unos 8.500 años. Puedes ocultar la imagen y seguir oyendo la narración."
+   },
+   "lines": [
+    {
+     "en": "At Ain Ghazal, in Jordan, people took the skull of someone who had died and gave it a new face in plaster.",
+     "es": "En Ain Ghazal, en Jordania, la gente tomó el cráneo de alguien que había muerto y le dio un rostro nuevo de yeso.",
+     "src": [
+      "skulls"
+     ]
+    },
+    {
+     "en": "For decades these were called the heads of honored forefathers. Then the bones were examined with care. There were men, women and children.",
+     "es": "Durante décadas se los llamó cabezas de antepasados varones venerados. Luego se examinaron los huesos con cuidado. Había hombres, mujeres y niños.",
+     "src": [
+      "skulls",
+      "skulls-2006"
+     ]
+    },
+    {
+     "en": "At Çatalhöyük, in Türkiye, a clay figure of a seated woman became famous as the Mother Goddess.",
+     "es": "En Çatalhöyük, en Turquía, una figura de barro de una mujer sentada se hizo famosa como la Diosa Madre.",
+     "src": [
+      "catal-goddess"
+     ]
+    },
+    {
+     "en": "Her head is a modern restoration. And most of the figures found there are not women at all. They are animals, often thrown out with the rubbish.",
+     "es": "Su cabeza es una restauración moderna. Y la mayoría de las figuras halladas allí no son mujeres. Son animales, a menudo tirados con la basura.",
+     "src": [
+      "catal-goddess",
+      "catal-figurines"
+     ]
+    },
+    {
+     "en": "Neither object has changed. What changed is how honestly we look.",
+     "es": "Ninguno de los dos objetos ha cambiado. Lo que cambió es la honestidad con que miramos.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "ain-ghazal",
+     "from": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.48,
+      0.95
+     ],
+     "label": {
+      "en": "Plastered skull from Ain Ghazal",
+      "es": "Cráneo modelado de Ain Ghazal"
+     },
+     "sensitive": true
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "seated-woman",
+     "from": [
+      0.5,
+      0.45,
+      1.7
+     ],
+     "to": [
+      0.5,
+      0.42,
+      1.25
+     ],
+     "label": {
+      "en": "Seated Woman of Çatalhöyük",
+      "es": "Mujer sentada de Çatalhöyük"
+     },
+     "notes": [
+      {
+       "x": 0.52,
+       "y": 0.17,
+       "text": {
+        "en": "Head: modern restoration",
+        "es": "Cabeza: restauración moderna"
+       },
+       "at": 3,
+       "side": "r"
+      },
+      {
+       "x": 0.8,
+       "y": 0.53,
+       "text": {
+        "en": "This animal head: also restored",
+        "es": "Esta cabeza de animal: también restaurada"
+       },
+       "at": 3.35,
+       "side": "r"
+      }
+     ]
+    },
+    {
+     "at": 3.6,
+     "type": "photo",
+     "img": "assets/photos/catalhoyuksoutharea-6c70d6.webp",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.55,
+      0.55,
+      0.75
+     ],
+     "label": {
+      "en": "Houses at Çatalhöyük",
+      "es": "Casas de Çatalhöyük"
+     }
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "seated-woman",
+     "from": [
+      0.5,
+      0.45,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.7
+     ],
+     "label": {
+      "en": "Seated Woman of Çatalhöyük",
+      "es": "Mujer sentada de Çatalhöyük"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "contested",
+     "text": {
+      "en": "Plastered skulls were made to worship male ancestors.",
+      "es": "Los cráneos modelados se hacían para venerar a antepasados varones."
+     },
+     "evidence": {
+      "en": "The skulls were taken from graves, given faces and later buried again, which shows that some dead people went on mattering to the living.",
+      "es": "Los cráneos se sacaban de las tumbas, se les daba un rostro y luego se enterraban de nuevo, lo que muestra que algunos muertos seguían importando a los vivos."
+     },
+     "other": {
+      "en": "Michelle Bonogofsky’s study of the bones found women and children among them. A child who died young left no descendants, so the old reading cannot explain them all.",
+      "es": "El estudio de los huesos de Michelle Bonogofsky encontró mujeres y niños entre ellos. Un niño que murió pequeño no dejó descendientes, así que la lectura antigua no puede explicarlos a todos."
+     },
+     "src": [
+      "skulls",
+      "skulls-2006"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "The people of Çatalhöyük worshipped a Mother Goddess.",
+      "es": "La gente de Çatalhöyük adoraba a una Diosa Madre."
+     },
+     "evidence": {
+      "en": "James Mellaart, who dug here in the 1960s, read this figure and others as a goddess. She sits between two large cats, which suggests power.",
+      "es": "James Mellaart, que excavó aquí en la década de 1960, leyó esta y otras figuras como una diosa. Está sentada entre dos grandes felinos, lo que sugiere poder."
+     },
+     "other": {
+      "en": "Later teams counted all the figurines. Animals are far more common than women, and most pieces came from rubbish heaps and fill, not from shrines.",
+      "es": "Equipos posteriores contaron todas las figurillas. Los animales son mucho más comunes que las mujeres, y la mayoría de las piezas salió de basureros y rellenos, no de santuarios."
+     },
+     "src": [
+      "catal-goddess",
+      "catal-figurines"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Old ideas said these heads were great men and this figure was a goddess. New study showed that the heads were also of women and children, and that most figures were animals.",
+    "es": "Las ideas antiguas decían que estas cabezas eran de grandes hombres y que esta figura era una diosa. Estudios nuevos mostraron que las cabezas eran también de mujeres y niños, y que la mayoría de las figuras eran animales."
+   },
+   "deeper": {
+    "en": "It is possible to go wrong in the other direction too. A figure found in the rubbish may have been used in a rite first and thrown away when its work was done. The team at Çatalhöyük writes about figurines as things that were made, handled and passed around in daily life, and not as statues to be looked at.",
+    "es": "También es posible equivocarse en sentido contrario. Una figura hallada en la basura pudo usarse antes en un rito y desecharse al terminar. El equipo de Çatalhöyük habla de las figurillas como cosas que se hacían, se manejaban y circulaban en la vida diaria, y no como estatuas para contemplar."
+   },
+   "related": [],
+   "deeperSrc": [
+    "catal-figurines"
+   ]
+  },
+  {
+   "id": "newgrange",
+   "chapter": "building",
+   "title": {
+    "en": "Seventeen minutes of light",
+    "es": "Diecisiete minutos de luz"
+   },
+   "purpose": {
+    "en": "Show how design can prove intention, and weigh the doubt that has been raised about it.",
+    "es": "Mostrar cómo un diseño puede probar una intención y sopesar la duda que se ha planteado."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "This is Newgrange, in Ireland. It was built around 3200 BCE.",
+     "es": "Esto es Newgrange, en Irlanda. Se construyó hacia el 3200 a. C.",
+     "src": [
+      "newgrange-hi"
+     ]
+    },
+    {
+     "en": "A passage nineteen meters long leads into the dark. Above the door is a narrow opening.",
+     "es": "Un pasadizo de diecinueve metros entra en la oscuridad. Sobre la puerta hay una abertura estrecha.",
+     "src": [
+      "newgrange-hi",
+      "newgrange-rte"
+     ]
+    },
+    {
+     "en": "On the shortest days of the year, just after sunrise, the light comes in through that opening.",
+     "es": "En los días más cortos del año, justo después del amanecer, la luz entra por esa abertura.",
+     "src": [
+      "newgrange-hi"
+     ]
+    },
+    {
+     "en": "It crosses the floor and reaches the chamber where the dead were laid. For seventeen minutes, the room is lit.",
+     "es": "Cruza el suelo y llega a la cámara donde se depositaba a los muertos. Durante diecisiete minutos, la sala se ilumina.",
+     "src": [
+      "newgrange-hi",
+      "newgrange-rte"
+     ]
+    },
+    {
+     "en": "The opening was rebuilt in the twentieth century, and one archaeologist has doubted it. Others who studied the stones say that the light was planned.",
+     "es": "La abertura se reconstruyó en el siglo veinte, y un arqueólogo la ha puesto en duda. Otros que estudiaron las piedras dicen que la luz fue planeada.",
+     "src": [
+      "newgrange-doubt",
+      "newgrange-hi"
+     ]
+    },
+    {
+     "en": "So people joined the dead to the return of the sun. They knew when it would come. What they hoped it would bring, they did not write.",
+     "es": "Así que unieron a los muertos con el regreso del sol. Sabían cuándo llegaría. Lo que esperaban que trajera, no lo escribieron.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "newgrange-field",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.48,
+      0.7
+     ],
+     "label": {
+      "en": "Newgrange, Ireland",
+      "es": "Newgrange, Irlanda"
+     }
+    },
+    {
+     "at": 1,
+     "type": "photo",
+     "img": "newgrange-front",
+     "from": [
+      0.5,
+      0.5,
+      1.05
+     ],
+     "to": [
+      0.5,
+      0.55,
+      0.6
+     ],
+     "label": {
+      "en": "Newgrange, Ireland",
+      "es": "Newgrange, Irlanda"
+     },
+     "notes": [
+      {
+       "x": 0.5,
+       "y": 0.5,
+       "text": {
+        "en": "The entrance",
+        "es": "La entrada"
+       },
+       "at": 1.2,
+       "side": "r"
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "type": "model",
+     "name": "newgrange",
+     "alt": "newgrange-section"
+    },
+    {
+     "at": 3.55,
+     "type": "photo",
+     "img": "newgrange-beam",
+     "from": [
+      0.5,
+      0.55,
+      1.3
+     ],
+     "to": [
+      0.5,
+      0.6,
+      1.05
+     ],
+     "label": {
+      "en": "The real light, December 2013",
+      "es": "La luz real, diciembre de 2013"
+     }
+    },
+    {
+     "at": 4.3,
+     "type": "photo",
+     "img": "newgrange-roof",
+     "from": [
+      0.5,
+      0.5,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "label": {
+      "en": "The chamber roof, Newgrange",
+      "es": "El techo de la cámara, Newgrange"
+     }
+    },
+    {
+     "at": 5,
+     "type": "photo",
+     "img": "newgrange-spiral",
+     "from": [
+      0.5,
+      0.5,
+      0.95
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.65
+     ],
+     "label": {
+      "en": "Spirals inside the chamber, Newgrange",
+      "es": "Espirales dentro de la cámara, Newgrange"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 3,
+     "strength": "strong",
+     "text": {
+      "en": "The sun lights the chamber at midwinter.",
+      "es": "El sol ilumina la cámara en pleno invierno."
+     },
+     "evidence": {
+      "en": "It can be seen every clear December, and was measured after Michael J. O’Kelly first saw it in 1967. Because the Earth’s tilt has shifted, the light now arrives about four and a half minutes after sunrise. When it was built, it would have come at sunrise itself.",
+      "es": "Se ve cada diciembre despejado y se midió después de que Michael J. O’Kelly lo observara por primera vez en 1967. Como la inclinación de la Tierra ha variado, la luz llega hoy unos cuatro minutos y medio después del amanecer. Cuando se construyó, habría llegado con el amanecer mismo."
+     },
+     "other": {
+      "en": "That the light enters is not in doubt. Why the builders wanted it is.",
+      "es": "No se duda de que la luz entre. Sí de por qué lo querían sus constructores."
+     },
+     "src": [
+      "newgrange-hi",
+      "newgrange-rte"
+     ]
+    },
+    {
+     "line": 4,
+     "strength": "moderate",
+     "text": {
+      "en": "The builders planned it.",
+      "es": "Los constructores lo planearon."
+     },
+     "evidence": {
+      "en": "The passage rises toward the chamber, so light through the door alone would not reach the back. It needs the opening above, which lines up with the midwinter sunrise.",
+      "es": "El pasadizo asciende hacia la cámara, de modo que la luz de la puerta no bastaría para llegar al fondo. Necesita la abertura superior, alineada con el amanecer del solsticio."
+     },
+     "other": {
+      "en": "In 2016 Michael Gibbons argued that the opening is a modern invention of the restoration of the 1960s and 1970s. Robert Hensey and others replied that its stones and the records of the dig show it to be original.",
+      "es": "En 2016 Michael Gibbons sostuvo que la abertura es un invento moderno de la restauración de las décadas de 1960 y 1970. Robert Hensey y otros respondieron que sus piedras y los registros de la excavación muestran que es original."
+     },
+     "src": [
+      "newgrange-doubt",
+      "newgrange-hi",
+      "newgrange-rte"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "People built a stone passage so that the sun would shine into a tomb on the shortest days of the year. That was on purpose. We can guess that the sun and the dead mattered to them. We do not know the story they told.",
+    "es": "La gente construyó un pasadizo de piedra para que el sol entrara en una tumba en los días más cortos del año. Fue a propósito. Podemos suponer que el sol y los muertos les importaban. No sabemos qué historia contaban."
+   },
+   "deeper": {
+    "en": "Remains of at least five people were found inside. In 2020 a study of ancient DNA suggested that one man buried here belonged to a ruling family like that of a god-king. A paper in 2025 argued that one bone fragment, in a tomb disturbed many times, cannot carry that much. The white front wall that visitors see is also a modern reconstruction, and it too is debated.",
+    "es": "Dentro se hallaron restos de al menos cinco personas. En 2020 un estudio de ADN antiguo sugirió que un hombre enterrado aquí pertenecía a una familia gobernante, como la de un rey divino. Un artículo de 2025 sostuvo que un solo fragmento de hueso, en una tumba alterada muchas veces, no puede probar tanto. El muro blanco de la fachada que ven los visitantes también es una reconstrucción moderna, y también se discute."
+   },
+   "related": [],
+   "deeperSrc": [
+    "newgrange-king",
+    "newgrange-rte"
+   ]
+  },
+  {
+   "id": "writing",
+   "chapter": "words",
+   "title": {
+    "en": "The first words",
+    "es": "Las primeras palabras"
+   },
+   "purpose": {
+    "en": "Mark the moment when belief begins to speak for itself, and show whose voices it leaves out.",
+    "es": "Marcar el momento en que la creencia empieza a hablar por sí misma y mostrar qué voces deja fuera."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "Then, for the first time, somebody wrote.",
+     "es": "Entonces, por primera vez, alguien escribió.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "This clay carries a Sumerian hymn in praise of the temple at Kesh. Versions of it were already being copied around 2500 BCE.",
+     "es": "Este barro lleva un himno sumerio en alabanza del templo de Kesh. Ya se copiaban versiones hacia el 2500 a. C.",
+     "src": [
+      "kesh-old",
+      "kesh-walters"
+     ]
+    },
+    {
+     "en": "In Egypt, before 2300 BCE, the walls around King Unas were covered with words to carry him into the sky.",
+     "es": "En Egipto, antes del 2300 a. C., los muros que rodeaban al rey Unas se cubrieron de palabras para llevarlo al cielo.",
+     "src": [
+      "unas",
+      "pyramid-texts"
+     ]
+    },
+    {
+     "en": "And here is Enheduanna, high priestess at Ur. Hymns to the goddess Inanna carry her name. Scholars still debate how much of them she wrote.",
+     "es": "Y aquí está Enheduanna, suma sacerdotisa de Ur. Hay himnos a la diosa Inanna que llevan su nombre. Aún se discute cuánto de ellos escribió.",
+     "src": [
+      "enheduanna-morgan",
+      "enheduanna-author"
+     ]
+    },
+    {
+     "en": "In China, by about 1300 BCE, kings had their questions to ancestors and spirits cut into bone.",
+     "es": "En China, hacia el 1300 a. C., los reyes hacían grabar en hueso sus preguntas a antepasados y espíritus.",
+     "src": [
+      "oracle-asian",
+      "oracle-cam"
+     ]
+    },
+    {
+     "en": "At last we can read what people said they believed. But these are mostly the voices of kings and temples. Everyone else is still silent.",
+     "es": "Por fin podemos leer en qué decía creer la gente. Pero son sobre todo las voces de reyes y templos. Los demás siguen en silencio.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "kesh-hymn",
+     "from": [
+      0.5,
+      0.5,
+      0.35
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "label": {
+      "en": "Kesh temple hymn, a copy of about 1800 to 1600 BCE",
+      "es": "Himno del templo de Kesh, copia de hacia 1800 a 1600 a. C."
+     }
+    },
+    {
+     "at": 1.2,
+     "type": "photo",
+     "img": "kesh-hymn",
+     "from": [
+      0.5,
+      0.5,
+      1.7
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1.3
+     ],
+     "label": {
+      "en": "Kesh temple hymn, a copy of about 1800 to 1600 BCE",
+      "es": "Himno del templo de Kesh, copia de hacia 1800 a 1600 a. C."
+     }
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
+     "from": [
+      0.5,
+      0.35,
+      1
+     ],
+     "to": [
+      0.5,
+      0.55,
+      0.8
+     ],
+     "label": {
+      "en": "Burial chamber of King Unas, Saqqara",
+      "es": "Cámara funeraria del rey Unas, Saqqara"
+     }
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "enheduanna-disk",
+     "from": [
+      0.5,
+      0.5,
+      1.7
+     ],
+     "to": [
+      0.55,
+      0.48,
+      0.95
+     ],
+     "label": {
+      "en": "Disk of Enheduanna, Ur",
+      "es": "Disco de Enheduanna, Ur"
+     },
+     "notes": [
+      {
+       "x": 0.6,
+       "y": 0.36,
+       "text": {
+        "en": "Enheduanna",
+        "es": "Enheduanna"
+       },
+       "at": 3.2,
+       "side": "r",
+       "until": 3.6
+      },
+      {
+       "x": 0.3,
+       "y": 0.8,
+       "text": {
+        "en": "Smooth areas are modern repair",
+        "es": "Las zonas lisas son reparación moderna"
+       },
+       "at": 3.6,
+       "side": "r"
+      }
+     ]
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "oracle-bone",
+     "from": [
+      0.5,
+      0.5,
+      1.9
+     ],
+     "to": [
+      0.45,
+      0.42,
+      0.9
+     ],
+     "label": {
+      "en": "Inscribed oracle bone, Shang China",
+      "es": "Hueso oracular inscrito, China Shang"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "The Kesh hymn is among the oldest religious literature we can read.",
+      "es": "El himno de Kesh está entre la literatura religiosa más antigua que podemos leer."
+     },
+     "evidence": {
+      "en": "Pieces of an early version were found at Abu Salabikh in Iraq and are dated to about 2600 to 2500 BCE. The clay shown here is a copy made some 800 years later.",
+      "es": "Se hallaron fragmentos de una versión temprana en Abu Salabij, Irak, fechados hacia 2600 a 2500 a. C. La pieza que se muestra es una copia hecha unos 800 años después."
+     },
+     "other": {
+      "en": "Older tablets name gods and list offerings. Whether to call those lists literature is a matter of definition.",
+      "es": "Hay tablillas más antiguas que nombran dioses y enumeran ofrendas. Llamar literatura a esas listas es cuestión de definición."
+     },
+     "src": [
+      "kesh-old",
+      "kesh-walters"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "Enheduanna wrote the hymns that carry her name.",
+      "es": "Enheduanna escribió los himnos que llevan su nombre."
+     },
+     "evidence": {
+      "en": "She was a real person. This disk, made around 2300 BCE, names her and shows her at a rite. Later scribes named her as the author.",
+      "es": "Fue una persona real. Este disco, hecho hacia el 2300 a. C., la nombra y la muestra en un rito. Escribas posteriores la citaron como autora."
+     },
+     "other": {
+      "en": "The copies of the hymns we have were written centuries after her death, and their language is later than her time. Some scholars think that others wrote in her name.",
+      "es": "Las copias de los himnos que tenemos se escribieron siglos después de su muerte, y su lengua es posterior a su época. Algunos estudiosos creen que otros escribieron en su nombre."
+     },
+     "src": [
+      "enheduanna-morgan",
+      "enheduanna-author"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Writing lets us read prayers and hymns for the first time. But few people could write. Most of what we have comes from kings and priests.",
+    "es": "La escritura nos permite leer oraciones e himnos por primera vez. Pero pocos sabían escribir. Casi todo lo que tenemos viene de reyes y sacerdotes."
+   },
+   "deeper": {
+    "en": "The first writing was used to count sheep, grain and beer. Prayer came later. On the oracle bones a crack made by heat was read as an answer, and the question, sometimes the answer and even the outcome were cut beside it. That is rare: a record of a belief being put to use.",
+    "es": "La primera escritura servía para contar ovejas, grano y cerveza. La oración vino después. En los huesos oraculares, una grieta hecha con calor se leía como respuesta, y al lado se grababan la pregunta, a veces la respuesta e incluso lo que ocurrió. Es algo raro: el registro de una creencia en uso."
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ],
+    [
+     "power.html",
+     "Belief & Power",
+     "Creencia y poder"
+    ]
+   ],
+   "deeperSrc": [
+    "writing",
+    "oracle-asian"
+   ]
+  },
+  {
+   "id": "living",
+   "chapter": "words",
+   "title": {
+    "en": "Memory without writing",
+    "es": "Memoria sin escritura"
+   },
+   "purpose": {
+    "en": "Correct the idea that a people without writing has no history, and show who has a say over the dead.",
+    "es": "Corregir la idea de que un pueblo sin escritura no tiene historia y mostrar quién tiene voz sobre los muertos."
+   },
+   "highlight": false,
+   "care": {
+    "en": "This scene speaks about Aboriginal ancestors who have died. It shows their country and no remains.",
+    "es": "Esta escena habla de antepasados aborígenes fallecidos. Muestra su tierra y ningún resto."
+   },
+   "lines": [
+    {
+     "en": "Writing is not the only way to remember.",
+     "es": "Escribir no es la única forma de recordar.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "At Lake Mungo in Australia, about 42,000 years ago, a woman was cremated and a man was laid in the ground with red ochre.",
+     "es": "En el lago Mungo, en Australia, hace unos 42.000 años, una mujer fue incinerada y un hombre fue enterrado con ocre rojo.",
+     "src": [
+      "mungo"
+     ]
+    },
+    {
+     "en": "This is the country of the Paakantji, the Mutthi Mutthi and the Ngyimpaa. For them these are not specimens. They are ancestors.",
+     "es": "Esta es la tierra de los paakantji, los mutthi mutthi y los ngyimpaa. Para ellos no son muestras. Son antepasados.",
+     "src": [
+      "mungo"
+     ]
+    },
+    {
+     "en": "Scientists took the two away. Mungo Lady came home in 1992. Mungo Man came home in 2017.",
+     "es": "Los científicos se los llevaron. La Mujer de Mungo volvió a casa en 1992. El Hombre de Mungo, en 2017.",
+     "src": [
+      "mungo"
+     ]
+    },
+    {
+     "en": "Living peoples are not windows onto the Stone Age. Their traditions have a history too, as long as anyone’s. If we want to know what those mean, we can do what we cannot do with the painted hand. We can ask.",
+     "es": "Los pueblos vivos no son ventanas a la Edad de Piedra. Sus tradiciones también tienen historia, tan larga como la de cualquiera. Si queremos saber qué significan, podemos hacer lo que no podemos con la mano pintada. Podemos preguntar.",
+     "src": [],
+     "own": true
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "assets/photos/lake-mungo-lunette-bcf350.webp",
+     "from": [
+      0.5,
+      0.55,
+      1
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.8
+     ],
+     "label": {
+      "en": "Lake Mungo, Australia",
+      "es": "Lago Mungo, Australia"
+     }
+    },
+    {
+     "at": 1,
+     "type": "map",
+     "from": [
+      122,
+      -5,
+      70
+     ],
+     "to": [
+      143.05,
+      -33.7,
+      26
+     ],
+     "marks": [
+      {
+       "lon": 143.05,
+       "lat": -33.73,
+       "text": {
+        "en": "Lake Mungo",
+        "es": "Lago Mungo"
+       },
+       "at": 1.25,
+       "main": true
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "type": "photo",
+     "img": "assets/photos/lake-mungo-lunette-bcf350.webp",
+     "from": [
+      0.35,
+      0.6,
+      0.6
+     ],
+     "to": [
+      0.6,
+      0.5,
+      0.95
+     ],
+     "label": {
+      "en": "Lake Mungo, Australia",
+      "es": "Lago Mungo, Australia"
+     }
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "strong",
+     "text": {
+      "en": "People at Lake Mungo cared for their dead more than 40,000 years ago.",
+      "es": "En el lago Mungo se cuidaba de los muertos hace más de 40.000 años."
+     },
+     "evidence": {
+      "en": "Mungo Lady was cremated. Mungo Man was laid on his back with his hands crossed, and his body was sprinkled with red ochre. Both are among the earliest evidence known for these practices.",
+      "es": "La Mujer de Mungo fue incinerada. Al Hombre de Mungo lo tendieron boca arriba, con las manos cruzadas, y espolvorearon su cuerpo con ocre rojo. Ambas son de las pruebas más antiguas que se conocen de estas prácticas."
+     },
+     "other": {
+      "en": "Their exact age was argued over for years. Most now accept about 40,000 to 42,000 years.",
+      "es": "Su edad exacta se discutió durante años. Hoy se acepta en general de unos 40.000 a 42.000 años."
+     },
+     "src": [
+      "mungo"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Many peoples keep their beliefs by telling, singing and doing, not by writing. If we want to understand living traditions, we should ask the people who keep them.",
+    "es": "Muchos pueblos guardan sus creencias contando, cantando y haciendo, no escribiendo. Si queremos entender tradiciones vivas, debemos preguntar a quienes las mantienen."
+   },
+   "deeper": {
+    "en": "The remains were found by the geologist Jim Bowler, Mungo Lady in 1968 and Mungo Man in 1974. This film shows the lake shore and no remains, and does not retell stories that belong to the peoples of the lake.",
+    "es": "Los restos fueron hallados por el geólogo Jim Bowler: la Mujer de Mungo en 1968 y el Hombre de Mungo en 1974. Esta película muestra la orilla del lago y ningún resto, y no repite relatos que pertenecen a los pueblos del lago."
+   },
+   "related": [
+    [
+     "progress.html",
+     "Acts of Humanity",
+     "Actos de humanidad"
+    ]
+   ],
+   "deeperSrc": [
+    "mungo"
+   ]
+  },
+  {
+   "id": "why",
+   "chapter": "answer",
+   "title": {
+    "en": "Why believe at all?",
+    "es": "¿Por qué creer?"
+   },
+   "purpose": {
+    "en": "Set out the main explanations of why belief arises, with their limits, and take none as proved.",
+    "es": "Exponer las principales explicaciones de por qué surge la creencia, con sus límites, sin dar ninguna por probada."
+   },
+   "highlight": false,
+   "lines": [
+    {
+     "en": "Why do people believe at all? Three kinds of answer keep returning.",
+     "es": "¿Por qué cree la gente? Tres tipos de respuesta vuelven una y otra vez.",
+     "src": [
+      "sep"
+     ]
+    },
+    {
+     "en": "One looks to the mind. We are quick to sense that somebody is there, in a rustle of grass or a clap of thunder.",
+     "es": "Una mira a la mente. Enseguida sentimos que hay alguien ahí, en un roce de la hierba o en un trueno.",
+     "src": [
+      "sep"
+     ]
+    },
+    {
+     "en": "One looks to the group. People who sing, fast and mourn together come to trust one another.",
+     "es": "Otra mira al grupo. Quienes cantan, ayunan y lloran juntos aprenden a confiar unos en otros.",
+     "src": [
+      "sep"
+     ]
+    },
+    {
+     "en": "One looks to order. Perhaps gods who watch and judge helped strangers to live together. A famous study of that idea was withdrawn in 2021 over how it handled missing data, and the argument goes on.",
+     "es": "Otra mira al orden. Quizá unos dioses que vigilan y juzgan ayudaron a convivir a los desconocidos. Un estudio famoso sobre esa idea se retiró en 2021 por su forma de tratar los datos que faltaban, y el debate continúa.",
+     "src": [
+      "gods-retraction",
+      "gods-critique",
+      "gods-retake"
+     ]
+    },
+    {
+     "en": "None of this tells us whether any belief is true. To explain how people came to believe is not to explain it away.",
+     "es": "Nada de esto nos dice si una creencia es verdadera. Explicar cómo llegó la gente a creer no es negarla.",
+     "src": [
+      "sep"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "diagram",
+     "name": "theories"
+    }
+   ],
+   "claims": [
+    {
+     "line": 1,
+     "strength": "contested",
+     "text": {
+      "en": "Belief in spirits grows out of the way our minds work.",
+      "es": "La creencia en espíritus surge de cómo funciona nuestra mente."
+     },
+     "evidence": {
+      "en": "People everywhere tend to see intention behind events. Some researchers think that it was safer to imagine somebody who was not there than to miss somebody who was.",
+      "es": "En todas partes la gente tiende a ver intención detrás de lo que ocurre. Algunos investigadores creen que era más seguro imaginar a alguien que no estaba que pasar por alto a alguien que sí."
+     },
+     "other": {
+      "en": "Tests of this idea have had mixed results, and it does not explain why people believe in these spirits and not in others.",
+      "es": "Las pruebas de esta idea han dado resultados desiguales, y no explica por qué la gente cree en unos espíritus y no en otros."
+     },
+     "src": [
+      "sep"
+     ]
+    },
+    {
+     "line": 3,
+     "strength": "contested",
+     "text": {
+      "en": "Watching gods made large societies possible.",
+      "es": "Los dioses que vigilan hicieron posibles las grandes sociedades."
+     },
+     "evidence": {
+      "en": "Large societies often have gods who care how people treat each other.",
+      "es": "Las grandes sociedades suelen tener dioses a quienes les importa cómo se tratan las personas."
+     },
+     "other": {
+      "en": "A 2019 study found that such gods came after large societies, not before. It was withdrawn in 2021 because it had counted missing information as absence, and critics found the opposite when that was changed. The authors published a new analysis in 2022 that defends their first conclusion.",
+      "es": "Un estudio de 2019 halló que esos dioses llegaron después de las grandes sociedades, no antes. Se retiró en 2021 porque había contado la falta de información como ausencia, y sus críticos obtuvieron lo contrario al cambiarlo. Los autores publicaron en 2022 un nuevo análisis que defiende su primera conclusión."
+     },
+     "src": [
+      "gods-retraction",
+      "gods-critique",
+      "gods-retake"
+     ]
+    }
+   ],
+   "plain": {
+    "en": "Some say our minds look for someone behind events. Some say belief brings groups together. Some say it helps keep order. All may be partly right. None can prove a belief true or false.",
+    "es": "Unos dicen que la mente busca a alguien detrás de lo que ocurre. Otros, que creer une a los grupos. Otros, que ayuda a mantener el orden. Puede que todos tengan algo de razón. Nada de esto prueba que una creencia sea verdadera o falsa."
+   },
+   "deeper": {
+    "en": "A 2016 study compared 33 hunter-gatherer societies and a tree of how their languages are related. It suggests that animism, the sense that other beings and things have a spirit, is the oldest trait, and that belief in an afterlife, shamans and ancestor worship came later. It rests on societies recorded in recent centuries, so it is an estimate and not an observation.",
+    "es": "Un estudio de 2016 comparó 33 sociedades cazadoras-recolectoras con un árbol de parentesco de sus lenguas. Sugiere que el animismo, la sensación de que otros seres y cosas tienen espíritu, es el rasgo más antiguo, y que la creencia en otra vida, los chamanes y el culto a los antepasados llegaron después. Se basa en sociedades descritas en siglos recientes, así que es una estimación y no una observación."
+   },
+   "related": [
+    [
+     "power.html",
+     "Belief & Power",
+     "Creencia y poder"
+    ],
+    [
+     "belief.html",
+     "Compare the traditions",
+     "Comparar las tradiciones"
+    ]
+   ],
+   "deeperSrc": [
+    "hunters"
+   ]
+  },
+  {
+   "id": "close",
+   "chapter": "answer",
+   "title": {
+    "en": "What the hand can tell us",
+    "es": "Lo que la mano puede decirnos"
+   },
+   "purpose": {
+    "en": "Answer the opening question honestly.",
+    "es": "Responder con honestidad a la pregunta inicial."
+   },
+   "highlight": true,
+   "lines": [
+    {
+     "en": "So how can we know what people believed, before anyone wrote it down?",
+     "es": "¿Cómo podemos saber, entonces, en qué creía la gente antes de que alguien lo escribiera?",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "Often, we cannot. We can know what they did.",
+     "es": "A menudo, no podemos. Podemos saber qué hicieron.",
+     "src": [],
+     "own": true
+    },
+    {
+     "en": "They dug a grave for a child. They spent weeks on a figure that no one had ever seen. They built a room for the sun.",
+     "es": "Cavaron una tumba para una criatura. Dedicaron semanas a una figura que nadie había visto jamás. Construyeron una sala para el sol.",
+     "src": [
+      "panga",
+      "lion-bm",
+      "newgrange-hi"
+     ]
+    },
+    {
+     "en": "Some of what we say today will turn out to be wrong, like the flowers of Shanidar. We will be glad to know it.",
+     "es": "Algo de lo que hoy decimos resultará equivocado, como las flores de Shanidar. Nos alegrará saberlo.",
+     "src": [
+      "shanidar"
+     ]
+    },
+    {
+     "en": "Somebody stood here, and placed a hand on the stone. We may never know why. We know that it mattered enough to do.",
+     "es": "Alguien estuvo aquí y puso una mano sobre la piedra. Quizá nunca sepamos por qué. Sabemos que le importó lo bastante como para hacerlo.",
+     "src": [
+      "manos"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "type": "photo",
+     "img": "cueva-manos",
+     "from": [
+      0.35,
+      0.5,
+      0.3
+     ],
+     "to": [
+      0.4,
+      0.5,
+      0.4
+     ],
+     "label": {
+      "en": "Cueva de las Manos, Argentina",
+      "es": "Cueva de las Manos, Argentina"
+     }
+    },
+    {
+     "at": 2,
+     "type": "diagram",
+     "name": "grave-panga",
+     "still": true,
+     "cut": true
+    },
+    {
+     "at": 2.33,
+     "type": "photo",
+     "img": "lion-man",
+     "from": [
+      0.5,
+      0.17,
+      0.9
+     ],
+     "to": [
+      0.5,
+      0.19,
+      0.8
+     ],
+     "label": {
+      "en": "The Lion Man, Museum Ulm",
+      "es": "El Hombre León, Museo de Ulm"
+     }
+    },
+    {
+     "at": 2.7,
+     "type": "photo",
+     "img": "newgrange-beam",
+     "from": [
+      0.5,
+      0.6,
+      1.1
+     ],
+     "to": [
+      0.5,
+      0.62,
+      1
+     ],
+     "label": {
+      "en": "Newgrange, December 2013",
+      "es": "Newgrange, diciembre de 2013"
+     }
+    },
+    {
+     "at": 3,
+     "type": "photo",
+     "img": "shanidar-cave",
+     "from": [
+      0.5,
+      0.5,
+      0.8
+     ],
+     "to": [
+      0.5,
+      0.5,
+      0.95
+     ],
+     "label": {
+      "en": "Shanidar Cave, Iraq",
+      "es": "Cueva de Shanidar, Irak"
+     }
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "cueva-manos",
+     "from": [
+      0.62,
+      0.55,
+      0.26
+     ],
+     "to": [
+      0.5,
+      0.5,
+      1
+     ],
+     "label": {
+      "en": "Cueva de las Manos, Argentina",
+      "es": "Cueva de las Manos, Argentina"
+     }
+    }
+   ],
+   "claims": [],
+   "plain": {
+    "en": "We cannot know everything that people believed long ago. We can know what they did, and that they cared.",
+    "es": "No podemos saber todo lo que la gente creía hace mucho. Podemos saber lo que hizo y que le importaba."
+   },
+   "deeper": {
+    "en": "Keep the three questions with you when you read any headline about the oldest religion, the first temple or a lost goddess. What was found? What did people do? What is somebody saying they believed, and on what evidence?",
+    "es": "Lleva contigo las tres preguntas cuando leas cualquier titular sobre la religión más antigua, el primer templo o una diosa perdida. ¿Qué se encontró? ¿Qué hizo la gente? ¿Qué dice alguien que creían, y con qué pruebas?"
+   },
+   "related": [
+    [
+     "belief/origins.html",
+     "Origins of Belief",
+     "Orígenes de la creencia"
+    ],
+    [
+     "sanctuary.html",
+     "The Sanctuary",
+     "El Santuario"
+    ],
+    [
+     "sanctuary.html#flame",
+     "The Eternal Flame",
+     "La Llama Eterna"
+    ]
+   ],
+   "deeperSrc": []
+  }
+ ],
+ "drawings": {
+  "timespan": {
+   "kind": "diagram",
+   "title": {
+    "en": "Human time, drawn to scale",
+    "es": "El tiempo humano, dibujado a escala"
+   },
+   "alt": {
+    "en": "A long line stands for 300,000 years of Homo sapiens. Only the last sliver at its right end, a little over 5,000 years, has writing.",
+    "es": "Una línea larga representa 300.000 años de Homo sapiens. Solo la última franja de su extremo derecho, poco más de 5.000 años, tiene escritura."
+   }
+  },
+  "ladder": {
+   "kind": "diagram",
+   "title": {
+    "en": "Hawkes’s ladder, 1954",
+    "es": "La escalera de Hawkes, 1954"
+   },
+   "alt": {
+    "en": "Four rungs, from bottom to top: how it was made, how people fed themselves, how society was organized, what people believed. The higher the rung, the harder to reach. Then the three questions: what was found, what people did, what they may have believed.",
+    "es": "Cuatro peldaños, de abajo arriba: cómo se hizo, cómo se alimentaban, cómo se organizaba la sociedad, en qué creían. Cuanto más alto, más difícil de alcanzar. Después, las tres preguntas: qué se encontró, qué hizo la gente, qué quizá creía."
+   }
+  },
+  "grave-panga": {
+   "kind": "diagram",
+   "title": {
+    "en": "How the child lay",
+    "es": "Cómo yacía la criatura"
+   },
+   "alt": {
+    "en": "A simple line drawing of a small curled figure on its side in a round pit, with a dotted shape under the head where a pillow may have been. It is a sketch, not a measured plan.",
+    "es": "Un dibujo sencillo de una pequeña figura acurrucada de lado en una fosa redonda, con una forma punteada bajo la cabeza donde pudo haber una almohada. Es un esquema, no un plano medido."
+   }
+  },
+  "grave-qafzeh": {
+   "kind": "diagram",
+   "title": {
+    "en": "Antlers over the chest",
+    "es": "Astas sobre el pecho"
+   },
+   "alt": {
+    "en": "A simple line drawing of a person lying in a pit, with two branching antlers over the chest and touching the hands. It is a sketch, not a measured plan.",
+    "es": "Un dibujo sencillo de una persona tendida en una fosa, con dos astas ramificadas sobre el pecho que tocan las manos. Es un esquema, no un plano medido."
+   }
+  },
+  "pollen": {
+   "kind": "diagram",
+   "title": {
+    "en": "Two ways pollen could get there",
+    "es": "Dos formas en que pudo llegar el polen"
+   },
+   "alt": {
+    "en": "On the left, one flower leaves one kind of pollen. On the right, a bee visits different flowers and leaves a clump of mixed pollen in its burrow. About 23 percent of the clumps at Shanidar were mixed.",
+    "es": "A la izquierda, una flor deja un solo tipo de polen. A la derecha, una abeja visita flores distintas y deja un grumo de polen mezclado en su nido. Cerca del 23 por ciento de los grumos de Shanidar eran mixtos."
+   }
+  },
+  "scale-lion": {
+   "kind": "diagram",
+   "title": {
+    "en": "The Lion Man beside a hand",
+    "es": "El Hombre León junto a una mano"
+   },
+   "alt": {
+    "en": "The figure, 31.1 centimeters tall, beside the outline of an adult hand about 19 centimeters long.",
+    "es": "La figura, de 31,1 centímetros, junto al contorno de una mano adulta de unos 19 centímetros."
+   }
+  },
+  "beads": {
+   "kind": "diagram",
+   "title": {
+    "en": "Every dot is one bead",
+    "es": "Cada punto es una cuenta"
+   },
+   "alt": {
+    "en": "About 5,000 dots on the left and about 5,400 on the right, one for each bead found with each child.",
+    "es": "Unos 5.000 puntos a la izquierda y unos 5.400 a la derecha, uno por cada cuenta hallada con cada niño."
+   }
+  },
+  "newgrange": {
+   "kind": "reconstruction",
+   "title": {
+    "en": "Newgrange, our reconstruction",
+    "es": "Newgrange, nuestra reconstrucción"
+   },
+   "alt": {
+    "en": "From inside the dark passage, a thin band of golden light enters through the opening above the door, moves along the floor and reaches the chamber at the far end. Built from published measurements. The shapes of single stones are ours.",
+    "es": "Desde dentro del oscuro pasadizo, una fina banda de luz dorada entra por la abertura sobre la puerta, avanza por el suelo y llega a la cámara del fondo. Hecha con medidas publicadas. La forma de cada piedra es nuestra."
+   }
+  },
+  "newgrange-section": {
+   "kind": "diagram",
+   "title": {
+    "en": "Newgrange, cut through the middle",
+    "es": "Newgrange, corte por el medio"
+   },
+   "alt": {
+    "en": "A side view of the mound. The passage climbs toward the chamber. Light from the low sun enters the opening above the door and runs level to the chamber floor.",
+    "es": "Vista lateral del montículo. El pasadizo sube hacia la cámara. La luz del sol bajo entra por la abertura sobre la puerta y llega recta al suelo de la cámara."
+   }
+  },
+  "theories": {
+   "kind": "diagram",
+   "title": {
+    "en": "Three kinds of answer",
+    "es": "Tres tipos de respuesta"
+   },
+   "alt": {
+    "en": "Three circles that overlap: the mind, the group and order. The place where all three meet is left open.",
+    "es": "Tres círculos que se superponen: la mente, el grupo y el orden. El lugar donde se cruzan los tres queda abierto."
+   }
+  }
+ },
+ "pictures": {
+  "cueva-manos": {
+   "file": "cueva-manos",
+   "kind": "site",
+   "alt": {
+    "en": "Dozens of hand outlines in red, white and black paint, overlapping on a rock wall.",
+    "es": "Decenas de contornos de manos en pintura roja, blanca y negra, superpuestos en una pared de roca."
+   },
+   "credit": "Mariano Cecowski",
+   "license": "CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:SantaCruz-CuevaManos-P2210651b.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/cueva-manos-1920.webp",
+     1600,
+     1200
+    ],
+    [
+     "assets/museum/origins-of-belief/cueva-manos-960.webp",
+     960,
+     720
+    ],
+    [
+     "assets/museum/origins-of-belief/cueva-manos-320.webp",
+     320,
+     240
+    ]
+   ]
+  },
+  "shanidar-cave": {
+   "file": "shanidar-cave",
+   "kind": "site",
+   "alt": {
+    "en": "The wide triangular mouth of Shanidar Cave in a rocky hillside.",
+    "es": "La amplia boca triangular de la cueva de Shanidar en una ladera rocosa."
+   },
+   "credit": "Hardscarf",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Shanidar_Cave_-_overview.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/shanidar-cave-1920.webp",
+     1920,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/shanidar-cave-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/shanidar-cave-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "shanidar-dig": {
+   "file": "shanidar-dig",
+   "kind": "site",
+   "alt": {
+    "en": "The deep excavation trench inside Shanidar Cave, with ladders and sandbags.",
+    "es": "La profunda zanja de excavación dentro de la cueva de Shanidar, con escaleras y sacos de arena."
+   },
+   "credit": "Hardscarf",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Shanidar_Cave_-_excavations.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/shanidar-dig-1920.webp",
+     1919,
+     1371
+    ],
+    [
+     "assets/museum/origins-of-belief/shanidar-dig-960.webp",
+     960,
+     686
+    ],
+    [
+     "assets/museum/origins-of-belief/shanidar-dig-320.webp",
+     320,
+     229
+    ]
+   ]
+  },
+  "blombos-ochre": {
+   "file": "blombos-ochre",
+   "kind": "object",
+   "alt": {
+    "en": "Above, a block of red ochre with a row of scratched crosses between long lines. Below, a drawing of the same lines.",
+    "es": "Arriba, un bloque de ocre rojo con una hilera de cruces rayadas entre líneas largas. Abajo, un dibujo de las mismas líneas."
+   },
+   "credit": "Chris S. Henshilwood",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Blombo.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/blombos-ochre-1920.webp",
+     331,
+     388
+    ],
+    [
+     "assets/museum/origins-of-belief/blombos-ochre-320.webp",
+     320,
+     375
+    ]
+   ]
+  },
+  "blombos-beads": {
+   "file": "blombos-beads",
+   "kind": "object",
+   "alt": {
+    "en": "Small sea snail shells, each pierced with one hole.",
+    "es": "Pequeñas conchas de caracol marino, cada una con un agujero."
+   },
+   "credit": "Chris Henshilwood and Francesco d'Errico",
+   "license": "CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:BBC-shell-beads.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/blombos-beads-1920.webp",
+     720,
+     616
+    ],
+    [
+     "assets/museum/origins-of-belief/blombos-beads-320.webp",
+     320,
+     274
+    ]
+   ]
+  },
+  "blombos-cave": {
+   "file": "blombos-cave",
+   "kind": "site",
+   "alt": {
+    "en": "Blombos Cave in a cliff above the sea.",
+    "es": "La cueva de Blombos en un acantilado sobre el mar."
+   },
+   "credit": "Vincent Mourre / Inrap",
+   "license": "CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Blombos.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/blombos-cave-1920.webp",
+     800,
+     1200
+    ],
+    [
+     "assets/museum/origins-of-belief/blombos-cave-320.webp",
+     320,
+     480
+    ]
+   ]
+  },
+  "sulawesi-hands": {
+   "file": "sulawesi-hands",
+   "kind": "site",
+   "alt": {
+    "en": "Pale hand outlines surrounded by red paint on a cave wall.",
+    "es": "Siluetas claras de manos rodeadas de pintura roja en la pared de una cueva."
+   },
+   "credit": "Cahyo",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Hands_in_Pettakere_Cave_detail.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/sulawesi-hands-1920.webp",
+     1082,
+     1512
+    ],
+    [
+     "assets/museum/origins-of-belief/sulawesi-hands-960.webp",
+     960,
+     1342
+    ],
+    [
+     "assets/museum/origins-of-belief/sulawesi-hands-320.webp",
+     320,
+     447
+    ]
+   ]
+  },
+  "chauvet-horses": {
+   "file": "chauvet-horses",
+   "kind": "replica",
+   "alt": {
+    "en": "Four horse heads drawn in black, one behind another, with wild cattle and rhinoceroses.",
+    "es": "Cuatro cabezas de caballo dibujadas en negro, una tras otra, con uros y rinocerontes."
+   },
+   "credit": "Patrick Aventurier / Grotte Chauvet 2",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Panneau_des_chevaux-detail©_Patrick_Aventurier_-_Grotte_Chauvet_2_Ardèche.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/chauvet-horses-1920.webp",
+     1920,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/chauvet-horses-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/chauvet-horses-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "lion-man": {
+   "file": "lion-man",
+   "kind": "object",
+   "alt": {
+    "en": "An upright figure in brown ivory with the head of a lion and a human stance, its arms at its sides.",
+    "es": "Una figura erguida de marfil pardo con cabeza de león y postura humana, los brazos a los costados."
+   },
+   "credit": "Dagmar Hollmann",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Loewenmensch1.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/lion-man-1920.webp",
+     1280,
+     2276
+    ],
+    [
+     "assets/museum/origins-of-belief/lion-man-960.webp",
+     960,
+     1707
+    ],
+    [
+     "assets/museum/origins-of-belief/lion-man-320.webp",
+     320,
+     569
+    ]
+   ]
+  },
+  "lion-man-face": {
+   "file": "lion-man-face",
+   "kind": "object",
+   "alt": {
+    "en": "The lion head seen close, with small round ears, eyes and a closed mouth.",
+    "es": "La cabeza de león de cerca, con orejas pequeñas y redondas, ojos y la boca cerrada."
+   },
+   "credit": "Moleskine",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Löwenmensch_Mimik.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/lion-man-face-1920.webp",
+     1920,
+     3412
+    ],
+    [
+     "assets/museum/origins-of-belief/lion-man-face-960.webp",
+     960,
+     1706
+    ],
+    [
+     "assets/museum/origins-of-belief/lion-man-face-320.webp",
+     320,
+     569
+    ]
+   ]
+  },
+  "sunghir-spears": {
+   "file": "sunghir-spears",
+   "kind": "object",
+   "alt": {
+    "en": "Long straight spears of ivory in a museum case.",
+    "es": "Lanzas largas y rectas de marfil en una vitrina de museo."
+   },
+   "credit": "Лапоть",
+   "license": "CC0 1.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Spears_1_-_Sungir_-_Vladimir_Palaty.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/sunghir-spears-1920.webp",
+     1920,
+     1040
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-spears-960.webp",
+     960,
+     520
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-spears-320.webp",
+     320,
+     173
+    ]
+   ]
+  },
+  "sunghir-horse": {
+   "file": "sunghir-horse",
+   "kind": "object",
+   "alt": {
+    "en": "A flat ivory animal covered with small drilled dots.",
+    "es": "Un animal plano de marfil cubierto de pequeños puntos perforados."
+   },
+   "credit": "Лапоть",
+   "license": "CC0 1.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Figurine_-_Sungir_-_Vladimir_Palaty.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/sunghir-horse-1920.webp",
+     1920,
+     1277
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-horse-960.webp",
+     960,
+     638
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-horse-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "sunghir-disc": {
+   "file": "sunghir-disc",
+   "kind": "object",
+   "alt": {
+    "en": "A round ivory disc with openings cut like the spokes of a wheel.",
+    "es": "Un disco redondo de marfil con aberturas recortadas como los radios de una rueda."
+   },
+   "credit": "Лапоть",
+   "license": "CC0 1.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Disk_-_Sungir_-_Vladimir_Palaty.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/sunghir-disc-1920.webp",
+     1920,
+     1462
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-disc-960.webp",
+     960,
+     731
+    ],
+    [
+     "assets/museum/origins-of-belief/sunghir-disc-320.webp",
+     320,
+     244
+    ]
+   ]
+  },
+  "gobekli-wide": {
+   "file": "gobekli-wide",
+   "kind": "site",
+   "alt": {
+    "en": "Several stone enclosures with tall T-shaped pillars, seen from a walkway above.",
+    "es": "Varios recintos de piedra con altos pilares en forma de T, vistos desde una pasarela."
+   },
+   "credit": "Middle East Minorities",
+   "license": "CC BY 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Excavated_enclosures_with_T-shaped_pillars_seen_from_a_walkway,_Göbekli_Tepe,_Şanlıurfa_Province,_Turkey,_2024.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/gobekli-wide-1920.webp",
+     1920,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-wide-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-wide-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "gobekli-ring": {
+   "file": "gobekli-ring",
+   "kind": "site",
+   "alt": {
+    "en": "A ring of stone walls and T-shaped pillars around two taller pillars.",
+    "es": "Un anillo de muros de piedra y pilares en forma de T alrededor de dos pilares más altos."
+   },
+   "credit": "Middle East Minorities",
+   "license": "CC BY 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Circular_stone_enclosure_with_T-shaped_pillars_under_a_roof,_Göbekli_Tepe,_Şanlıurfa_Province,_Turkey,_2024.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/gobekli-ring-1920.webp",
+     1920,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-ring-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-ring-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "gobekli-vulture": {
+   "file": "gobekli-vulture",
+   "kind": "object",
+   "alt": {
+    "en": "A tall stone pillar carved with a vulture, other birds, a scorpion and a row of handled shapes.",
+    "es": "Un pilar de piedra alto, tallado con un buitre, otras aves, un escorpión y una hilera de formas con asa."
+   },
+   "credit": "Sue Fleckney",
+   "license": "CC BY-SA 2.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Vulture_Stone,_Gobekli_Tepe,_Sanliurfa,_South-east_Anatolia,_Turkey.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/gobekli-vulture-1920.webp",
+     1920,
+     1347
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-vulture-960.webp",
+     960,
+     674
+    ],
+    [
+     "assets/museum/origins-of-belief/gobekli-vulture-320.webp",
+     320,
+     224
+    ]
+   ]
+  },
+  "ain-ghazal": {
+   "file": "ain-ghazal",
+   "kind": "object",
+   "alt": {
+    "en": "A human skull with a face modeled over it in pale plaster, the eyes closed.",
+    "es": "Un cráneo humano con un rostro modelado encima en yeso claro, con los ojos cerrados."
+   },
+   "credit": "Osama Shukir Muhammed Amin",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Plastered_face_modeled_on_a_human_skull._From_Ain_Ghazal,_Jordan._Pre-Pottery_Neolithic_B,_c._6500_BCE._The_Jordan_Archaeological_Museum,_Amman.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/ain-ghazal-1920.webp",
+     1920,
+     1850
+    ],
+    [
+     "assets/museum/origins-of-belief/ain-ghazal-960.webp",
+     960,
+     925
+    ],
+    [
+     "assets/museum/origins-of-belief/ain-ghazal-320.webp",
+     320,
+     308
+    ]
+   ]
+  },
+  "seated-woman": {
+   "file": "seated-woman",
+   "kind": "object",
+   "alt": {
+    "en": "A clay figure of a heavy, seated woman, her hands resting on two large cats.",
+    "es": "Una figura de barro de una mujer corpulenta sentada, con las manos apoyadas en dos grandes felinos."
+   },
+   "credit": "Nevit Dilmen",
+   "license": "CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Seated_Woman_of_Çatalhöyük_on_black_background.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/seated-woman-1920.webp",
+     1280,
+     1707
+    ],
+    [
+     "assets/museum/origins-of-belief/seated-woman-960.webp",
+     960,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/seated-woman-320.webp",
+     320,
+     427
+    ]
+   ]
+  },
+  "newgrange-field": {
+   "file": "newgrange-field",
+   "kind": "site",
+   "alt": {
+    "en": "A broad grassy mound with a white stone wall, in green fields.",
+    "es": "Un amplio montículo cubierto de hierba con un muro de piedra blanca, entre campos verdes."
+   },
+   "credit": "Allie_Caulfield",
+   "license": "CC BY 2.0",
+   "link": "https://commons.wikimedia.org/wiki/File:2019-06-07_06-22_Irland_139_Brú_na_Bóinne,_Newgrange,_Megalithic_Tomb.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/newgrange-field-1920.webp",
+     1920,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-field-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-field-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "newgrange-front": {
+   "file": "newgrange-front",
+   "kind": "site",
+   "alt": {
+    "en": "The long white quartz front of Newgrange with its dark entrance.",
+    "es": "El largo frente de cuarzo blanco de Newgrange con su entrada oscura."
+   },
+   "credit": "Ruhrfisch",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:County_Meath_-_Newgrange_-_20180709164744.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/newgrange-front-1920.webp",
+     1920,
+     652
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-front-960.webp",
+     960,
+     326
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-front-320.webp",
+     320,
+     109
+    ]
+   ]
+  },
+  "newgrange-beam": {
+   "file": "newgrange-beam",
+   "kind": "site",
+   "alt": {
+    "en": "A narrow golden band of sunlight on the floor of the dark stone passage.",
+    "es": "Una estrecha franja dorada de sol en el suelo del oscuro pasadizo de piedra."
+   },
+   "credit": "Dentp",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:2013_Solstice_Newgrange.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/newgrange-beam-1920.webp",
+     1200,
+     1600
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-beam-960.webp",
+     960,
+     1280
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-beam-320.webp",
+     320,
+     427
+    ]
+   ]
+  },
+  "newgrange-roof": {
+   "file": "newgrange-roof",
+   "kind": "site",
+   "alt": {
+    "en": "Overlapping stone slabs that close toward the top of the chamber.",
+    "es": "Losas de piedra superpuestas que se cierran hacia lo alto de la cámara."
+   },
+   "credit": "O'Dea",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Corbelled_ceiling_of_Newgrange_passage_tomb.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/newgrange-roof-1920.webp",
+     1920,
+     1440
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-roof-960.webp",
+     960,
+     720
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-roof-320.webp",
+     320,
+     240
+    ]
+   ]
+  },
+  "newgrange-spiral": {
+   "file": "newgrange-spiral",
+   "kind": "site",
+   "alt": {
+    "en": "Spirals carved into the stones inside the chamber.",
+    "es": "Espirales talladas en las piedras dentro de la cámara."
+   },
+   "credit": "Qole Pejorian",
+   "license": "CC BY 2.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Newgrange-_Inner_Sanctum.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/newgrange-spiral-1920.webp",
+     1920,
+     1437
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-spiral-960.webp",
+     960,
+     718
+    ],
+    [
+     "assets/museum/origins-of-belief/newgrange-spiral-320.webp",
+     320,
+     240
+    ]
+   ]
+  },
+  "kesh-hymn": {
+   "file": "kesh-hymn",
+   "kind": "object",
+   "alt": {
+    "en": "A four-sided block of clay covered with small wedge-shaped writing.",
+    "es": "Un bloque de barro de cuatro caras cubierto de pequeña escritura cuneiforme."
+   },
+   "credit": "Walters Art Museum",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Babylonian_-_Sumerian_Temple_Hymn_-_Walters_481802_-_View_A.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/kesh-hymn-1920.webp",
+     1761,
+     1800
+    ],
+    [
+     "assets/museum/origins-of-belief/kesh-hymn-960.webp",
+     960,
+     981
+    ],
+    [
+     "assets/museum/origins-of-belief/kesh-hymn-320.webp",
+     320,
+     327
+    ]
+   ]
+  },
+  "enheduanna-disk": {
+   "file": "enheduanna-disk",
+   "kind": "object",
+   "alt": {
+    "en": "A round alabaster disk with a carved band of four people at an altar. The tallest wears a layered dress.",
+    "es": "Un disco redondo de alabastro con una franja tallada de cuatro personas ante un altar. La más alta lleva un vestido de capas."
+   },
+   "credit": "Mefman00",
+   "license": "CC BY 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Disk_of_Enheduanna_(2).jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/enheduanna-disk-1920.webp",
+     1920,
+     1834
+    ],
+    [
+     "assets/museum/origins-of-belief/enheduanna-disk-960.webp",
+     960,
+     917
+    ],
+    [
+     "assets/museum/origins-of-belief/enheduanna-disk-320.webp",
+     320,
+     306
+    ]
+   ]
+  },
+  "oracle-bone": {
+   "file": "oracle-bone",
+   "kind": "object",
+   "alt": {
+    "en": "The shoulder blade of an ox with columns of early Chinese characters cut into it.",
+    "es": "El omóplato de un buey con columnas de caracteres chinos antiguos grabados."
+   },
+   "credit": "Null1234567890",
+   "license": "CC0 1.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Oracle_Bone_Shang_Dynasty_20260820.jpg",
+   "files": [
+    [
+     "assets/museum/origins-of-belief/oracle-bone-1920.webp",
+     1280,
+     1914
+    ],
+    [
+     "assets/museum/origins-of-belief/oracle-bone-960.webp",
+     960,
+     1436
+    ],
+    [
+     "assets/museum/origins-of-belief/oracle-bone-320.webp",
+     320,
+     478
+    ]
+   ]
+  },
+  "assets/photos/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5.webp": {
+   "file": "assets/photos/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5.webp",
+   "kind": "site",
+   "alt": {
+    "en": "A pig painted in red ochre on a pale cave wall, with two hand outlines above it.",
+    "es": "Un cerdo pintado con ocre rojo en una pared clara de cueva, con dos siluetas de manos encima."
+   },
+   "credit": "Basran Burhan",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Leang_Tedongnge_rock_art_panel_credit_Basran_Burhan.jpg",
+   "files": [
+    [
+     "assets/photos/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5.webp",
+     1200,
+     800
+    ],
+    [
+     "assets/museum/origins-of-belief/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5-960.webp",
+     960,
+     640
+    ],
+    [
+     "assets/museum/origins-of-belief/leang-tedongnge-rock-art-panel-credit-basran-bur-1461f5-320.webp",
+     320,
+     213
+    ]
+   ]
+  },
+  "assets/photos/catalhoyuksoutharea-6c70d6.webp": {
+   "file": "assets/photos/catalhoyuksoutharea-6c70d6.webp",
+   "kind": "site",
+   "alt": {
+    "en": "Excavated mud-brick rooms packed close together under a shelter.",
+    "es": "Habitaciones de adobe excavadas, muy juntas, bajo una cubierta."
+   },
+   "credit": "Ziggurat",
+   "license": "CC BY-SA 3.0",
+   "link": "https://commons.wikimedia.org/wiki/File:CatalHoyukSouthArea.JPG",
+   "files": [
+    [
+     "assets/photos/catalhoyuksoutharea-6c70d6.webp",
+     1200,
+     796
+    ],
+    [
+     "assets/museum/origins-of-belief/catalhoyuksoutharea-6c70d6-960.webp",
+     960,
+     637
+    ],
+    [
+     "assets/museum/origins-of-belief/catalhoyuksoutharea-6c70d6-320.webp",
+     320,
+     212
+    ]
+   ]
+  },
+  "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp": {
+   "file": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
+   "kind": "site",
+   "alt": {
+    "en": "A stone chamber whose walls are covered with columns of hieroglyphs, under a ceiling of stars.",
+    "es": "Una cámara de piedra con los muros cubiertos de columnas de jeroglíficos, bajo un techo de estrellas."
+   },
+   "credit": "Vincent Brown",
+   "license": "CC BY 2.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Burial_chamber_in_Unas%27_pyramid.jpg",
+   "files": [
+    [
+     "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
+     900,
+     1200
+    ],
+    [
+     "assets/museum/origins-of-belief/burial-chamber-in-unas-pyramid-473a40-320.webp",
+     320,
+     427
+    ]
+   ]
+  },
+  "assets/photos/lake-mungo-lunette-bcf350.webp": {
+   "file": "assets/photos/lake-mungo-lunette-bcf350.webp",
+   "kind": "site",
+   "alt": {
+    "en": "Low eroded ridges of pale sand and clay beside a dry lake.",
+    "es": "Crestas bajas y erosionadas de arena y arcilla claras junto a un lago seco."
+   },
+   "credit": "Rueparadis",
+   "license": "CC BY-SA 4.0",
+   "link": "https://commons.wikimedia.org/wiki/File:Lake_Mungo_lunette.jpg",
+   "files": [
+    [
+     "assets/photos/lake-mungo-lunette-bcf350.webp",
+     1200,
+     900
+    ],
+    [
+     "assets/museum/origins-of-belief/lake-mungo-lunette-bcf350-960.webp",
+     960,
+     720
+    ],
+    [
+     "assets/museum/origins-of-belief/lake-mungo-lunette-bcf350-320.webp",
+     320,
+     240
+    ]
+   ]
+  }
+ },
+ "objects": [
+  {
+   "id": "lion-man",
+   "img": "lion-man",
+   "scene": "lion-man",
+   "at": 0,
+   "title": {
+    "en": "The Lion Man",
+    "es": "El Hombre León"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 40,000 years",
+      "es": "Unos 40.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mammoth ivory",
+      "es": "Marfil de mamut"
+     }
+    },
+    {
+     "k": "size",
+     "v": {
+      "en": "31.1 cm tall",
+      "es": "31,1 cm de alto"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Stadel Cave, Hohlenstein, Germany, on 25 August 1939",
+      "es": "Cueva de Stadel, Hohlenstein, Alemania, el 25 de agosto de 1939"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Museum Ulm, Germany",
+      "es": "Museo de Ulm, Alemania"
+     }
+    }
+   ],
+   "text": {
+    "en": "Rebuilt from hundreds of fragments, last in 2012 and 2013. Dark lines and gaps show where pieces meet or are missing.",
+    "es": "Reconstruido a partir de cientos de fragmentos, la última vez en 2012 y 2013. Las líneas oscuras y los huecos muestran dónde se unen o faltan piezas."
+   },
+   "src": [
+    "lion-bm",
+    "lion-ulm"
+   ],
+   "spots": [
+    {
+     "x": 0.5,
+     "y": 0.09,
+     "text": {
+      "en": "A cave lion’s head, held level like a person’s, looking straight ahead",
+      "es": "Cabeza de león de las cavernas, erguida como la de una persona, mirando al frente"
+     }
+    }
+   ],
+   "size": {
+    "h": 31.1
+   }
+  },
+  {
+   "id": "lion-man-face",
+   "img": "lion-man-face",
+   "scene": "lion-man",
+   "at": 1,
+   "title": {
+    "en": "The face of the Lion Man",
+    "es": "El rostro del Hombre León"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 40,000 years",
+      "es": "Unos 40.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mammoth ivory",
+      "es": "Marfil de mamut"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Museum Ulm, Germany",
+      "es": "Museo de Ulm, Alemania"
+     }
+    }
+   ],
+   "text": {
+    "en": "The British Museum’s curator describes it as attentive, as if it were watching and listening.",
+    "es": "La conservadora del Museo Británico lo describe como atento, como si mirara y escuchara."
+   },
+   "src": [
+    "lion-bm"
+   ],
+   "spots": []
+  },
+  {
+   "id": "blombos-ochre",
+   "img": "blombos-ochre",
+   "scene": "blombos",
+   "at": 0,
+   "title": {
+    "en": "Engraved ochre",
+    "es": "Ocre grabado"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 75,000 years",
+      "es": "Unos 75.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Red ochre, an iron-rich stone",
+      "es": "Ocre rojo, una piedra rica en hierro"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Blombos Cave, South Africa",
+      "es": "Cueva de Blombos, Sudáfrica"
+     }
+    }
+   ],
+   "text": {
+    "en": "The photograph is small because it is the only freely licensed one we found. The lower half is a modern drawing of the lines, not part of the object.",
+    "es": "La fotografía es pequeña porque es la única con licencia libre que encontramos. La mitad inferior es un dibujo moderno de las líneas, no parte del objeto."
+   },
+   "src": [
+    "blombos-2002",
+    "blombos-engraved"
+   ],
+   "spots": [
+    {
+     "x": 0.5,
+     "y": 0.2,
+     "text": {
+      "en": "Crossed lines, cut in one row",
+      "es": "Líneas cruzadas, grabadas en una hilera"
+     }
+    },
+    {
+     "x": 0.5,
+     "y": 0.73,
+     "text": {
+      "en": "Modern drawing of the pattern",
+      "es": "Dibujo moderno del patrón"
+     }
+    }
+   ]
+  },
+  {
+   "id": "blombos-beads",
+   "img": "blombos-beads",
+   "scene": "blombos",
+   "at": 2,
+   "title": {
+    "en": "Shell beads",
+    "es": "Cuentas de concha"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 75,000 years",
+      "es": "Unos 75.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Shells of a small sea snail, Nassarius",
+      "es": "Conchas de un pequeño caracol marino, Nassarius"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Blombos Cave, South Africa",
+      "es": "Cueva de Blombos, Sudáfrica"
+     }
+    }
+   ],
+   "text": {
+    "en": "The holes were made by people, and the edges are worn from being strung or sewn.",
+    "es": "Los agujeros los hizo la gente, y los bordes están gastados por haber estado ensartadas o cosidas."
+   },
+   "src": [
+    "blombos-engraved"
+   ],
+   "spots": []
+  },
+  {
+   "id": "sunghir-spears",
+   "img": "sunghir-spears",
+   "scene": "sunghir",
+   "at": 2,
+   "title": {
+    "en": "Ivory spears",
+    "es": "Lanzas de marfil"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 34,000 years",
+      "es": "Unos 34.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mammoth ivory",
+      "es": "Marfil de mamut"
+     }
+    },
+    {
+     "k": "size",
+     "v": {
+      "en": "In the grave: from 27 cm to 2.47 m",
+      "es": "En la tumba: de 27 cm a 2,47 m"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Sunghir, Russia",
+      "es": "Sunghir, Rusia"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Vladimir, Russia",
+      "es": "Vladímir, Rusia"
+     }
+    }
+   ],
+   "text": {
+    "en": "A tusk is curved. How the makers got straight spears from it is still studied.",
+    "es": "Un colmillo es curvo. Aún se estudia cómo obtuvieron de él lanzas rectas."
+   },
+   "src": [
+    "sunghir"
+   ],
+   "spots": []
+  },
+  {
+   "id": "sunghir-horse",
+   "img": "sunghir-horse",
+   "scene": "sunghir",
+   "at": 3,
+   "title": {
+    "en": "Ivory animal",
+    "es": "Animal de marfil"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 34,000 years",
+      "es": "Unos 34.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mammoth ivory",
+      "es": "Marfil de mamut"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Sunghir, Russia",
+      "es": "Sunghir, Rusia"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Vladimir, Russia",
+      "es": "Vladímir, Rusia"
+     }
+    }
+   ],
+   "text": {
+    "en": "Often called a horse, sometimes a saiga antelope. The rows of dots were drilled one at a time.",
+    "es": "Suele llamarse caballo, a veces antílope saiga. Las hileras de puntos se perforaron una a una."
+   },
+   "src": [
+    "sunghir"
+   ],
+   "spots": []
+  },
+  {
+   "id": "sunghir-disc",
+   "img": "sunghir-disc",
+   "scene": "sunghir",
+   "at": 4,
+   "title": {
+    "en": "Ivory disc",
+    "es": "Disco de marfil"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 34,000 years",
+      "es": "Unos 34.000 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mammoth ivory",
+      "es": "Marfil de mamut"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Sunghir, Russia",
+      "es": "Sunghir, Rusia"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Vladimir, Russia",
+      "es": "Vladímir, Rusia"
+     }
+    }
+   ],
+   "text": {
+    "en": "Discs like this lay in the children’s grave. Their use is not known.",
+    "es": "En la tumba de los niños había discos como este. No se conoce su uso."
+   },
+   "src": [
+    "sunghir"
+   ],
+   "spots": []
+  },
+  {
+   "id": "gobekli-vulture",
+   "img": "gobekli-vulture",
+   "scene": "gobekli",
+   "at": 2,
+   "title": {
+    "en": "Pillar 43, the Vulture Stone",
+    "es": "Pilar 43, la Piedra del Buitre"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "Between about 9600 and 8200 BCE",
+      "es": "Entre hacia 9600 y 8200 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Limestone",
+      "es": "Piedra caliza"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Göbekli Tepe, Türkiye",
+      "es": "Göbekli Tepe, Turquía"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Still in place",
+      "es": "Sigue en su lugar"
+     }
+    }
+   ],
+   "text": {
+    "en": "We can name the animals. What scene they make, if they make one, is not known.",
+    "es": "Podemos nombrar a los animales. No se sabe qué escena forman, si es que forman una."
+   },
+   "src": [
+    "gobekli-unesco",
+    "gobekli-faq"
+   ],
+   "spots": [
+    {
+     "x": 0.26,
+     "y": 0.55,
+     "text": {
+      "en": "A vulture with an open wing",
+      "es": "Un buitre con un ala abierta"
+     }
+    },
+    {
+     "x": 0.42,
+     "y": 0.235,
+     "text": {
+      "en": "Three shapes with handles, often called bags. Their meaning is unknown",
+      "es": "Tres formas con asa, a menudo llamadas bolsas. Se desconoce su significado"
+     }
+    },
+    {
+     "x": 0.4,
+     "y": 0.84,
+     "text": {
+      "en": "A scorpion",
+      "es": "Un escorpión"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ain-ghazal",
+   "img": "ain-ghazal",
+   "scene": "faces",
+   "at": 0,
+   "title": {
+    "en": "A plastered skull",
+    "es": "Un cráneo modelado"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 6500 BCE",
+      "es": "Hacia 6500 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Human skull and plaster",
+      "es": "Cráneo humano y yeso"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Ain Ghazal, Jordan",
+      "es": "Ain Ghazal, Jordania"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Jordan Archaeological Museum, Amman",
+      "es": "Museo Arqueológico de Jordania, Amán"
+     }
+    }
+   ],
+   "text": {
+    "en": "These are the remains of a person. We show them once, for what they teach, and you may hide the picture.",
+    "es": "Son los restos de una persona. Los mostramos una vez, por lo que enseñan, y puedes ocultar la imagen."
+   },
+   "src": [
+    "skulls",
+    "skulls-2006"
+   ],
+   "spots": [],
+   "sensitive": true
+  },
+  {
+   "id": "seated-woman",
+   "img": "seated-woman",
+   "scene": "faces",
+   "at": 2,
+   "title": {
+    "en": "Seated Woman of Çatalhöyük",
+    "es": "Mujer sentada de Çatalhöyük"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 6000 to 5500 BCE",
+      "es": "Hacia 6000 a 5500 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Clay",
+      "es": "Barro"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Çatalhöyük, Türkiye",
+      "es": "Çatalhöyük, Turquía"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Museum of Anatolian Civilizations, Ankara",
+      "es": "Museo de las Civilizaciones de Anatolia, Ankara"
+     }
+    }
+   ],
+   "text": {
+    "en": "What is original and what was added by restorers matters here, because the face draws the eye and it is modern.",
+    "es": "Aquí importa qué es original y qué añadieron los restauradores, porque el rostro atrae la mirada y es moderno."
+   },
+   "src": [
+    "catal-goddess",
+    "catal-figurines"
+   ],
+   "spots": [
+    {
+     "x": 0.52,
+     "y": 0.17,
+     "text": {
+      "en": "Head: modern restoration",
+      "es": "Cabeza: restauración moderna"
+     }
+    },
+    {
+     "x": 0.8,
+     "y": 0.53,
+     "text": {
+      "en": "Animal head: modern restoration",
+      "es": "Cabeza de animal: restauración moderna"
+     }
+    },
+    {
+     "x": 0.2,
+     "y": 0.55,
+     "text": {
+      "en": "Animal head: original",
+      "es": "Cabeza de animal: original"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kesh-hymn",
+   "img": "kesh-hymn",
+   "scene": "writing",
+   "at": 1,
+   "title": {
+    "en": "The Kesh temple hymn",
+    "es": "El himno del templo de Kesh"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "This copy: about 1800 to 1600 BCE",
+      "es": "Esta copia: hacia 1800 a 1600 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Baked clay",
+      "es": "Arcilla cocida"
+     }
+    },
+    {
+     "k": "size",
+     "v": {
+      "en": "15.3 × 8.5 × 8 cm",
+      "es": "15.3 × 8.5 × 8 cm"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Mesopotamia. The exact place is not recorded",
+      "es": "Mesopotamia. No consta el lugar exacto"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Walters Art Museum, Baltimore, 48.1802. Bought in 1941",
+      "es": "Walters Art Museum, Baltimore, 48.1802. Comprado en 1941"
+     }
+    }
+   ],
+   "text": {
+    "en": "It opens with the god Enlil, who looks over all the lands and praises Kesh. The object came through the art market, so we do not know where it was dug up.",
+    "es": "Comienza con el dios Enlil, que mira todas las tierras y alaba a Kesh. El objeto llegó por el mercado de arte, así que no sabemos dónde se desenterró."
+   },
+   "src": [
+    "kesh-walters",
+    "kesh-old"
+   ],
+   "spots": []
+  },
+  {
+   "id": "enheduanna-disk",
+   "img": "enheduanna-disk",
+   "scene": "writing",
+   "at": 3,
+   "title": {
+    "en": "Disk of Enheduanna",
+    "es": "Disco de Enheduanna"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 2300 BCE",
+      "es": "Hacia 2300 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Alabaster",
+      "es": "Alabastro"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Ur, Iraq, in 1926",
+      "es": "Ur, Irak, en 1926"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Penn Museum, Philadelphia, B16665",
+      "es": "Penn Museum, Filadelfia, B16665"
+     }
+    }
+   ],
+   "text": {
+    "en": "On the back an inscription names her: “En-hedu-ana, zirru priestess, wife of the god Nanna, daughter of Sargon.” Part of it is known only from a copy made centuries later.",
+    "es": "En el reverso una inscripción la nombra: «En-hedu-ana, sacerdotisa zirru, esposa del dios Nanna, hija de Sargón». Parte se conoce solo por una copia hecha siglos después."
+   },
+   "src": [
+    "enheduanna-morgan"
+   ],
+   "spots": [
+    {
+     "x": 0.6,
+     "y": 0.36,
+     "text": {
+      "en": "Enheduanna, taller than the others, one hand raised",
+      "es": "Enheduanna, más alta que los demás, con una mano alzada"
+     }
+    },
+    {
+     "x": 0.13,
+     "y": 0.5,
+     "text": {
+      "en": "A stepped building",
+      "es": "Un edificio escalonado"
+     }
+    },
+    {
+     "x": 0.3,
+     "y": 0.85,
+     "text": {
+      "en": "Smooth area: modern repair",
+      "es": "Zona lisa: reparación moderna"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oracle-bone",
+   "img": "oracle-bone",
+   "scene": "writing",
+   "at": 4,
+   "title": {
+    "en": "Oracle bone",
+    "es": "Hueso oracular"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "About 1300 to 1050 BCE",
+      "es": "Hacia 1300 a 1050 a. C."
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Shoulder blade of an ox",
+      "es": "Omóplato de buey"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "China, Shang period",
+      "es": "China, periodo Shang"
+     }
+    }
+   ],
+   "text": {
+    "en": "Heat was applied until the bone cracked. The cracks were read as the answer.",
+    "es": "Se aplicaba calor hasta que el hueso se agrietaba. Las grietas se leían como respuesta."
+   },
+   "src": [
+    "oracle-asian",
+    "oracle-cam"
+   ],
+   "spots": [
+    {
+     "x": 0.4,
+     "y": 0.4,
+     "text": {
+      "en": "Columns of early Chinese writing",
+      "es": "Columnas de escritura china antigua"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cueva-manos",
+   "img": "cueva-manos",
+   "scene": "hands",
+   "at": 0,
+   "title": {
+    "en": "Cueva de las Manos",
+    "es": "Cueva de las Manos"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "Between about 9,300 and 1,300 years",
+      "es": "Entre unos 9.300 y 1.300 años"
+     }
+    },
+    {
+     "k": "made",
+     "v": {
+      "en": "Mineral paint blown around hands",
+      "es": "Pintura mineral soplada alrededor de las manos"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Santa Cruz, Argentina",
+      "es": "Santa Cruz, Argentina"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Still in place",
+      "es": "Sigue en su lugar"
+     }
+    }
+   ],
+   "text": {
+    "en": "Many hands, made at many times. Paint covers paint.",
+    "es": "Muchas manos, hechas en muchas épocas. La pintura cubre a la pintura."
+   },
+   "src": [
+    "manos"
+   ],
+   "spots": []
+  },
+  {
+   "id": "chauvet-horses",
+   "img": "chauvet-horses",
+   "scene": "caves",
+   "at": 2,
+   "title": {
+    "en": "Horses of Chauvet, replica",
+    "es": "Caballos de Chauvet, réplica"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "The original: more than 30,000 years. This replica: opened in 2015",
+      "es": "El original: más de 30.000 años. Esta réplica: abierta en 2015"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "Pont d’Arc, Ardèche, France",
+      "es": "Pont d’Arc, Ardèche, Francia"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Grotte Chauvet 2, the replica open to visitors",
+      "es": "Grotte Chauvet 2, la réplica abierta al público"
+     }
+    }
+   ],
+   "text": {
+    "en": "The real cave is closed so that breath and light cannot damage it.",
+    "es": "La cueva real está cerrada para que el aliento y la luz no la dañen."
+   },
+   "src": [
+    "chauvet"
+   ],
+   "spots": []
+  },
+  {
+   "id": "newgrange-beam",
+   "img": "newgrange-beam",
+   "scene": "newgrange",
+   "at": 3,
+   "title": {
+    "en": "Midwinter light at Newgrange",
+    "es": "Luz de invierno en Newgrange"
+   },
+   "facts": [
+    {
+     "k": "age",
+     "v": {
+      "en": "The tomb: about 3200 BCE. The photograph: December 2013",
+      "es": "La tumba: hacia 3200 a. C. La fotografía: diciembre de 2013"
+     }
+    },
+    {
+     "k": "found",
+     "v": {
+      "en": "County Meath, Ireland",
+      "es": "Condado de Meath, Irlanda"
+     }
+    },
+    {
+     "k": "now",
+     "v": {
+      "en": "Still in place",
+      "es": "Sigue en su lugar"
+     }
+    }
+   ],
+   "text": {
+    "en": "A real photograph of the event that our reconstruction shows.",
+    "es": "Una fotografía real del suceso que muestra nuestra reconstrucción."
+   },
+   "src": [
+    "newgrange-hi",
+    "newgrange-rte"
+   ],
+   "spots": []
+  }
+ ],
+ "sources": {
+  "panga": {
+   "title": "Earliest known human burial in Africa",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/articles/s41586-021-03457-8",
+   "kind": "Peer-reviewed study",
+   "year": 2021,
+   "author": "María Martinón-Torres et al."
+  },
+  "mpg": {
+   "title": "Oldest human burial in Africa",
+   "publisher": "Max Planck Society",
+   "url": "https://www.mpg.de/16809187/oldest-human-burial-in-africa",
+   "kind": "Museum, university or heritage body",
+   "year": 2021
+  },
+  "qafzeh11": {
+   "title": "Earliest Cranio-Encephalic Trauma from the Levantine Middle Palaeolithic",
+   "publisher": "PLOS ONE",
+   "url": "https://doi.org/10.1371/journal.pone.0102822",
+   "kind": "Peer-reviewed study",
+   "year": 2014,
+   "author": "Hélène Coqueugniot et al."
+  },
+  "qafzeh-dig": {
+   "title": "The excavation of Qafzeh",
+   "publisher": "Bulletin du Centre de recherche français à Jérusalem",
+   "url": "https://journals.openedition.org/bcrfj/1192",
+   "kind": "Peer-reviewed study",
+   "year": 2008,
+   "author": "Bernard Vandermeersch"
+  },
+  "qafzeh-ochre": {
+   "title": "An Early Case of Color Symbolism: Ochre Use by Modern Humans in Qafzeh Cave",
+   "publisher": "Current Anthropology",
+   "url": "https://doi.org/10.1086/375869",
+   "kind": "Peer-reviewed study",
+   "year": 2003,
+   "author": "Erella Hovers et al."
+  },
+  "shanidar": {
+   "title": "Shanidar et ses fleurs? Reflections on the palynology of the Neanderthal “Flower Burial” hypothesis",
+   "publisher": "Journal of Archaeological Science",
+   "url": "https://doi.org/10.1016/j.jas.2023.105822",
+   "kind": "Peer-reviewed study",
+   "year": 2023,
+   "author": "Chris O. Hunt et al."
+  },
+  "ljmu": {
+   "title": "Neanderthals did not bury dead with flowers",
+   "publisher": "Liverpool John Moores University",
+   "url": "https://www.ljmu.ac.uk/about-us/news/articles/2023/8/29/neanderthals",
+   "kind": "Museum, university or heritage body",
+   "year": 2023
+  },
+  "blombos-engraved": {
+   "title": "Engraved ochres from the Middle Stone Age levels at Blombos Cave, South Africa",
+   "publisher": "Journal of Human Evolution (PubMed)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19487016/",
+   "kind": "Peer-reviewed study",
+   "year": 2009,
+   "author": "Christopher S. Henshilwood, Francesco d'Errico and Ian Watts"
+  },
+  "blombos-2002": {
+   "title": "Emergence of Modern Human Behavior: Middle Stone Age Engravings from South Africa",
+   "publisher": "Science",
+   "url": "https://www.science.org/doi/10.1126/science.1067575",
+   "kind": "Peer-reviewed study",
+   "year": 2002,
+   "author": "Christopher S. Henshilwood et al."
+  },
+  "blombos-reply": {
+   "title": "What processes sparked off symbolic representations? A reply to Hodgson and an alternative perspective",
+   "publisher": "Journal of Archaeological Science: Reports",
+   "url": "https://doi.org/10.1016/j.jasrep.2019.102043",
+   "kind": "Peer-reviewed study",
+   "year": 2019,
+   "author": "Emmanuel Mellet et al."
+  },
+  "sulawesi-2026": {
+   "title": "Rock art from at least 67,800 years ago in Sulawesi",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/articles/s41586-025-09968-y",
+   "kind": "Peer-reviewed study",
+   "year": 2026,
+   "author": "Adhi Agus Oktaviana et al."
+  },
+  "sulawesi-2024": {
+   "title": "Narrative cave art in Indonesia by 51,200 years ago",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/articles/s41586-024-07541-7",
+   "kind": "Peer-reviewed study",
+   "year": 2024,
+   "author": "Adhi Agus Oktaviana et al."
+  },
+  "chauvet": {
+   "title": "Decorated Cave of Pont d’Arc, known as Grotte Chauvet-Pont d’Arc",
+   "publisher": "UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/1426",
+   "kind": "Museum, university or heritage body"
+  },
+  "trance-for": {
+   "title": "The Mind in the Cave, the Cave in the Mind: Altered Consciousness in the Upper Paleolithic",
+   "publisher": "Anthropology of Consciousness",
+   "url": "https://doi.org/10.1525/ac.1998.9.1.13",
+   "kind": "Peer-reviewed study",
+   "year": 1998,
+   "author": "David J. Lewis-Williams and Jean Clottes"
+  },
+  "trance-against": {
+   "title": "Testing the “Three Stages of Trance” Model",
+   "publisher": "Cambridge Archaeological Journal",
+   "url": "https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/abs/testing-the-three-stages-of-trance-model/4A7D1F755091BCE14912998EA62A0178",
+   "kind": "Peer-reviewed study",
+   "year": 2003,
+   "author": "Patricia A. Helvenston and Paul G. Bahn"
+  },
+  "manos": {
+   "title": "Cueva de las Manos, Río Pinturas",
+   "publisher": "UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/936",
+   "kind": "Museum, university or heritage body"
+  },
+  "lion-bm": {
+   "title": "The Lion Man: an Ice Age masterpiece",
+   "publisher": "British Museum",
+   "url": "https://www.britishmuseum.org/blog/lion-man-ice-age-masterpiece",
+   "kind": "Museum, university or heritage body",
+   "year": 2017,
+   "author": "Jill Cook"
+  },
+  "lion-ulm": {
+   "title": "Löwenmensch",
+   "publisher": "Museum Ulm, museum-digital",
+   "url": "https://bawue.museum-digital.de/object/2497?navlang=en",
+   "kind": "Museum, university or heritage body"
+  },
+  "sunghir": {
+   "title": "Diversity and differential disposal of the dead at Sunghir",
+   "publisher": "Antiquity",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/diversity-and-differential-disposal-of-the-dead-at-sunghir/B7672FB594E94A505A35E10C869F3808",
+   "kind": "Peer-reviewed study",
+   "year": 2018,
+   "author": "Erik Trinkaus and Alexandra P. Buzhilova"
+  },
+  "gobekli-unesco": {
+   "title": "Göbekli Tepe",
+   "publisher": "UNESCO World Heritage Centre",
+   "url": "https://whc.unesco.org/en/list/1572/",
+   "kind": "Museum, university or heritage body"
+  },
+  "gobekli-faq": {
+   "title": "Questions and answers",
+   "publisher": "The Tepe Telegrams, German Archaeological Institute",
+   "url": "https://www.dainst.blog/the-tepe-telegrams/faq/",
+   "kind": "Museum, university or heritage body"
+  },
+  "gobekli-dai": {
+   "title": "Göbekli Tepe research project",
+   "publisher": "German Archaeological Institute",
+   "url": "https://www.dainst.org/en/research/projects/noslug/5746",
+   "kind": "Museum, university or heritage body"
+  },
+  "banning": {
+   "title": "So Fair a House: Göbekli Tepe and the Identification of Temples in the Pre-Pottery Neolithic of the Near East",
+   "publisher": "Current Anthropology",
+   "url": "https://doi.org/10.1086/661207",
+   "kind": "Peer-reviewed study",
+   "year": 2011,
+   "author": "E. B. Banning"
+  },
+  "skulls": {
+   "title": "Neolithic Plastered Skulls and Railroading Epistemologies",
+   "publisher": "Bulletin of the American Schools of Oriental Research",
+   "url": "https://doi.org/10.2307/1357755",
+   "kind": "Peer-reviewed study",
+   "year": 2003,
+   "author": "Michelle Bonogofsky"
+  },
+  "skulls-2006": {
+   "title": "Complexity in Context: Plain, Painted and Modeled Skulls from the Neolithic Middle East",
+   "publisher": "British Archaeology Reports",
+   "url": "https://www.academia.edu/17917735/Complexity_in_Context_Plain_Painted_and_Modeled_Skulls_from_the_Neolithic_Middle_East",
+   "kind": "Peer-reviewed study",
+   "year": 2006,
+   "author": "Michelle Bonogofsky"
+  },
+  "catal-figurines": {
+   "title": "Figured Lifeworlds and Depositional Practices at Çatalhöyük",
+   "publisher": "Cambridge Archaeological Journal (Stanford copy)",
+   "url": "https://web.stanford.edu/group/figurines/cgi-bin/omeka/themes/figurines/pdfs/Meskell_CAJ_2008.pdf",
+   "kind": "Peer-reviewed study",
+   "year": 2008,
+   "author": "Lynn Meskell et al."
+  },
+  "catal-goddess": {
+   "title": "Was there a belief in the Mother Goddess at Çatalhöyük?",
+   "publisher": "Çatalhöyük Research Project",
+   "url": "https://www.catalhoyuk.com/node/736",
+   "kind": "Museum, university or heritage body",
+   "year": 2017,
+   "author": "Katrina Gargett"
+  },
+  "newgrange-hi": {
+   "title": "Newgrange and the Winter Solstice",
+   "publisher": "Heritage Ireland",
+   "url": "https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/",
+   "kind": "Museum, university or heritage body",
+   "year": 2026,
+   "author": "Frank Prendergast"
+  },
+  "newgrange-rte": {
+   "title": "How Newgrange’s spectacular Solstice light show was rediscovered",
+   "publisher": "RTÉ Brainstorm, Royal Irish Academy",
+   "url": "https://www.rte.ie/brainstorm/2025/1219/1549633-newgrange-winter-solstice-light-show-sunrise-discovery-michael-j-okelly",
+   "kind": "Museum, university or heritage body",
+   "year": 2025,
+   "author": "Terry Clavin"
+  },
+  "newgrange-doubt": {
+   "title": "Newgrange sun trap may be only 50 years old, says archaeologist",
+   "publisher": "The Irish Times",
+   "url": "https://www.irishtimes.com/news/ireland/irish-news/newgrange-sun-trap-may-be-only-50-years-old-says-archaeologist-1.2913483",
+   "kind": "Press report",
+   "year": 2016,
+   "author": "Lorna Siggins"
+  },
+  "newgrange-king": {
+   "title": "The “king” of Newgrange? A critical analysis of a Neolithic petrous fragment from the passage tomb chamber",
+   "publisher": "Antiquity",
+   "url": "https://www.cambridge.org/core/journals/antiquity/article/king-of-newgrange-a-critical-analysis-of-a-neolithic-petrous-fragment-from-the-passage-tomb-chamber/B620E34459D3FC0012D83A35D07AFFCF",
+   "kind": "Peer-reviewed study",
+   "year": 2025,
+   "author": "Jessica Smyth et al."
+  },
+  "kesh-old": {
+   "title": "An Archaic Sumerian Version of the Kesh Temple Hymn from Tell Abū Ṣalābīkh",
+   "publisher": "Zeitschrift für Assyriologie",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/zava.1971.61.2.193/html",
+   "kind": "Peer-reviewed study",
+   "year": 1971,
+   "author": "Robert D. Biggs"
+  },
+  "kesh-walters": {
+   "title": "Sumerian Temple Hymn, 48.1802",
+   "publisher": "Walters Art Museum, on Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Babylonian_-_Sumerian_Temple_Hymn_-_Walters_481802_-_View_A.jpg",
+   "kind": "Museum, university or heritage body"
+  },
+  "unas": {
+   "title": "Pyramid of Unas",
+   "publisher": "Egyptian Ministry of Tourism and Antiquities",
+   "url": "https://egymonuments.gov.eg/en/monuments/pyramid-of-unas/",
+   "kind": "Museum, university or heritage body"
+  },
+  "pyramid-texts": {
+   "title": "A pyramid text",
+   "publisher": "Petrie Museum, University College London",
+   "url": "https://www.ucl.ac.uk/engage/pyramid-text",
+   "kind": "Museum, university or heritage body"
+  },
+  "enheduanna-morgan": {
+   "title": "Disk of Enheduanna",
+   "publisher": "The Morgan Library & Museum",
+   "url": "https://www.themorgan.org/exhibitions/online/she-who-wrote/disk-enheduanna",
+   "kind": "Museum, university or heritage body"
+  },
+  "enheduanna-author": {
+   "title": "Originators in the Old Babylonian Sumerian literary tradition",
+   "publisher": "Hungarian Assyriological Review",
+   "url": "https://doi.org/10.52093/hara-202201-00027-000",
+   "kind": "Peer-reviewed study",
+   "year": 2022,
+   "author": "Szilvia Sövegjártó"
+  },
+  "oracle-asian": {
+   "title": "Oracle Bones",
+   "publisher": "Asian Art Museum, San Francisco",
+   "url": "https://education.asianart.org/resources/oracle-bones/",
+   "kind": "Museum, university or heritage body"
+  },
+  "oracle-cam": {
+   "title": "Inscriptions on bone",
+   "publisher": "Cambridge University Library",
+   "url": "https://exhibitions.lib.cam.ac.uk/linesofthought/artifacts/inscriptions-on-bone/",
+   "kind": "Museum, university or heritage body"
+  },
+  "writing": {
+   "title": "The Origins of Writing",
+   "publisher": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
+   "kind": "Museum, university or heritage body",
+   "year": 2004,
+   "author": "Ira Spar"
+  },
+  "sapiens": {
+   "title": "Homo sapiens",
+   "publisher": "Smithsonian Human Origins Program",
+   "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",
+   "kind": "Museum, university or heritage body"
+  },
+  "ladder": {
+   "title": "Gods and scholars: archaeologies of religion in the Near East",
+   "publisher": "Antiquity",
+   "url": "https://doi.org/10.15184/aqy.2016.163",
+   "kind": "Peer-reviewed study",
+   "year": 2016,
+   "author": "Yorke M. Rowan"
+  },
+  "ladder-jp": {
+   "title": "Editors’ Introduction: Towards an Archaeology of Japanese Ritual and Religion",
+   "publisher": "Japanese Journal of Religious Studies",
+   "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/825/pdf/download",
+   "kind": "Peer-reviewed study",
+   "year": 1992,
+   "author": "Mark J. Hudson and Simon Kaner"
+  },
+  "ritual": {
+   "title": "The Archaeology of Religious Ritual",
+   "publisher": "Annual Review of Anthropology",
+   "url": "https://doi.org/10.1146/annurev.anthro.36.081406.094425",
+   "kind": "Peer-reviewed study",
+   "year": 2007,
+   "author": "Lars Fogelin"
+  },
+  "mungo": {
+   "title": "Mungo Lady",
+   "publisher": "National Museum of Australia",
+   "url": "https://nma.gov.au/defining-moments/resources/mungo-lady",
+   "kind": "Museum, university or heritage body"
+  },
+  "hunters": {
+   "title": "Hunter-Gatherers and the Origins of Religion",
+   "publisher": "Human Nature (PubMed Central)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958132",
+   "kind": "Peer-reviewed study",
+   "year": 2016,
+   "author": "Hervey C. Peoples, Pavel Duda and Frank W. Marlowe"
+  },
+  "sep": {
+   "title": "Evolutionary Approaches to Religion",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/religion-evolutionary/",
+   "kind": "Museum, university or heritage body",
+   "author": "Jason Marsh"
+  },
+  "gods-retraction": {
+   "title": "Retraction Note: Complex societies precede moralizing gods throughout world history",
+   "publisher": "Nature",
+   "url": "https://doi.org/10.1038/s41586-021-03656-3",
+   "kind": "Peer-reviewed study",
+   "year": 2021,
+   "author": "Harvey Whitehouse et al."
+  },
+  "gods-critique": {
+   "title": "Treatment of missing data determined conclusions regarding moralizing gods",
+   "publisher": "Nature",
+   "url": "https://www.nature.com/articles/s41586-021-03655-4",
+   "kind": "Peer-reviewed study",
+   "year": 2021,
+   "author": "Bret Beheim et al."
+  },
+  "gods-retake": {
+   "title": "Testing the Big Gods hypothesis with global historical data: a review and “retake”",
+   "publisher": "Religion, Brain & Behavior",
+   "url": "https://doi.org/10.1080/2153599X.2022.2074085",
+   "kind": "Peer-reviewed study",
+   "year": 2022,
+   "author": "Harvey Whitehouse et al."
+  }
+ },
+ "guide": {
+  "aims": [
+   {
+    "en": "Tell apart a find, an action and a belief.",
+    "es": "Distinguir un hallazgo, una acción y una creencia."
+   },
+   {
+    "en": "Explain how a famous reading changed when the evidence was checked again.",
+    "es": "Explicar cómo cambió una lectura famosa cuando se volvieron a comprobar las pruebas."
+   },
+   {
+    "en": "Judge how strong a claim about prehistoric belief is.",
+    "es": "Juzgar la solidez de una afirmación sobre la creencia prehistórica."
+   }
+  ],
+  "standards": [
+   "D2.His.10.9-12",
+   "D2.His.11.9-12",
+   "D2.His.16.9-12",
+   "RH.11-12.3",
+   "RH.11-12.8",
+   "WHST.11-12.1"
+  ],
+  "time": {
+   "en": "One class of 45 to 50 minutes with the highlights, or two classes with the full film.",
+   "es": "Una clase de 45 a 50 minutos con lo esencial, o dos clases con la película completa."
+  },
+  "before": [
+   {
+    "en": "If someone found only the things in your room in 10,000 years, what could they know about what you believe? What would they get wrong?",
+    "es": "Si dentro de 10.000 años alguien encontrara solo las cosas de tu habitación, ¿qué podría saber de lo que crees? ¿En qué se equivocaría?"
+   }
+  ],
+  "watch": [
+   {
+    "scene": "panga",
+    "q": {
+     "en": "List what was found, what people did and what we do not know.",
+     "es": "Anota qué se encontró, qué hizo la gente y qué no sabemos."
+    }
+   },
+   {
+    "scene": "shanidar",
+    "q": {
+     "en": "Which two observations weakened the flower burial idea? What survived?",
+     "es": "¿Qué dos observaciones debilitaron la idea del entierro con flores? ¿Qué se mantuvo?"
+    }
+   },
+   {
+    "scene": "lion-man",
+    "q": {
+     "en": "Jill Cook makes a strong claim and sets a limit. Put each in your own words.",
+     "es": "Jill Cook hace una afirmación fuerte y pone un límite. Exprésalos con tus palabras."
+    }
+   },
+   {
+    "scene": "faces",
+    "q": {
+     "en": "What did people assume about the skulls and the seated woman? What evidence showed it?",
+     "es": "¿Qué se dio por supuesto sobre los cráneos y la mujer sentada? ¿Qué pruebas lo mostraron?"
+    }
+   },
+   {
+    "scene": "newgrange",
+    "q": {
+     "en": "Why does the opening above the door matter to the argument? Who doubts it, and who answers?",
+     "es": "¿Por qué importa en el argumento la abertura sobre la puerta? ¿Quién la pone en duda y quién responde?"
+    }
+   },
+   {
+    "scene": "why",
+    "q": {
+     "en": "Why was the 2019 study withdrawn? Why does missing information matter?",
+     "es": "¿Por qué se retiró el estudio de 2019? ¿Por qué importa la información que falta?"
+    }
+   }
+  ],
+  "discuss": [
+   {
+    "en": "Is it respectful to study human remains? Who should decide? Use Lake Mungo as your example.",
+    "es": "¿Es respetuoso estudiar restos humanos? ¿Quién debe decidirlo? Usa el lago Mungo como ejemplo."
+   },
+   {
+    "en": "Which would change your mind more, a new find or a new look at an old one? Why?",
+    "es": "¿Qué cambiaría más tu opinión, un hallazgo nuevo o una mirada nueva a uno antiguo? ¿Por qué?"
+   },
+   {
+    "en": "Can we explain why people believe without judging whether they are right?",
+    "es": "¿Podemos explicar por qué la gente cree sin juzgar si tiene razón?"
+   }
+  ],
+  "tasks": [
+   {
+    "title": {
+     "en": "Write the museum label",
+     "es": "Escribe el rótulo del museo"
+    },
+    "text": {
+     "en": "Choose one object from Explore. Write a label of 60 words or fewer. Say what it is, what people did with it and what is not known. Trade labels and underline any word that claims more than the evidence shows.",
+     "es": "Elige un objeto de Explorar. Escribe un rótulo de 60 palabras como máximo. Di qué es, qué hizo la gente con él y qué no se sabe. Intercambien los rótulos y subrayen cada palabra que afirme más de lo que muestran las pruebas."
+    }
+   },
+   {
+    "title": {
+     "en": "Read the source yourself",
+     "es": "Lee tú la fuente"
+    },
+    "text": {
+     "en": "Open one claim in Investigate and follow a link to its source. Find the sentence that supports the claim. Does the film say it as carefully as the source does?",
+     "es": "Abre una afirmación en Investigar y sigue el enlace a su fuente. Busca la frase que la respalda. ¿La película lo dice con tanto cuidado como la fuente?"
+    }
+   },
+   {
+    "title": {
+     "en": "Argue both sides",
+     "es": "Defiende las dos partes"
+    },
+    "text": {
+     "en": "Göbekli Tepe: temple or house? One group argues each side with evidence from the film. Then write one paragraph that both sides could sign.",
+     "es": "Göbekli Tepe: ¿templo o casa? Cada grupo defiende una parte con pruebas de la película. Luego escriban un párrafo que ambas partes puedan firmar."
+    }
+   }
+  ]
+ }
+}

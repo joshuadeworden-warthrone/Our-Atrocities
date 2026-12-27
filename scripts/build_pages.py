@@ -60,7 +60,7 @@ def cited(ev, text):
 # The header menu for every page. This is the only place it is written: change a name or the order here, then run this script.
 NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost"), ("now.html", "Now")]
 TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
-MORE_LINKS = [("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("belief.html", "Belief &amp; Power"), ("power.html", "Power and Accountability"), ("serial-killers.html", "Stolen Lives"), ("history/index.html", "Country histories"),
+MORE_LINKS = [("museum.html", "Virtual Museum"), ("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("belief.html", "Belief &amp; Power"), ("power.html", "Power and Accountability"), ("serial-killers.html", "Stolen Lives"), ("history/index.html", "Country histories"),
               (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
               ("research.html", "Research sources"), ("about.html", "About Our Mission")]
 
@@ -217,6 +217,15 @@ def write_progress(base):
     import build_progress
     seo = seo_head(base, "Acts of Humanity", "What people did to stop harm, answer for it and protect each other, what those acts left undone, and a source for each.", "progress.html", f"{base}assets/og/site.jpg", "website")
     return build_progress.write(site_header("", "progress.html"), seo, ASSET_V)
+
+def museum_context(base=None):
+    base = base or site_url()
+    return {"header": lambda root: site_header(root, "museum.html"), "seo": lambda title, desc, path: seo_head(base, title, desc, path, og_image(base, path.replace("/", "-").removesuffix(".html")), "website"),
+            "version": ASSET_V, "footer": FOOTER}
+
+def write_museum(base):
+    import build_museum
+    return build_museum.write(museum_context(base))
 
 def write_people(base, people, by_id):
     """The personal profiles, the Remembrance Wall and the Human Cost jump menu."""
@@ -660,6 +669,7 @@ def main():
     print(f"Wrote gaza-timeline.html: {write_timeline(base)} events")
     print(f"Wrote now.html: {write_now(base)} developing records")
     print(f"Wrote progress.html: {write_progress(base)} acts")
+    museum = [f["id"] for f in write_museum(base)]; print(f"Wrote museum.html and {len(museum)} exhibition")
     print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and remembrance.html")
     print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")

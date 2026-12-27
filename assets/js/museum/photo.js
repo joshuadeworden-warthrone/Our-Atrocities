@@ -1,0 +1,32 @@
+// A photograph and the camera over it. A view is [x, y, w]: the point at the middle of the frame, and how much of the picture's width the frame takes in.
+// With w above 1 the whole width shows, over a soft copy of itself. Notes are fixed to points on the picture and move with it.
+import { clamp } from './timeline.js';
+
+const mix = (a, b, p) => a + (b - a) * p;
+export function frame(view, ratio, W, H) {  // ratio: picture height / width. Returns where the picture lies in a W x H frame, never showing past an edge it can avoid.
+  const [cx, cy, w] = view, pw = W / w, ph = pw * ratio, seeH = H / ph;
+  const x = w >= 1 ? .5 : clamp(cx, w / 2, 1 - w / 2), y = seeH >= 1 ? .5 : clamp(cy, seeH / 2, 1 - seeH / 2);
+  return { x: W / 2 - x * pw, y: H / 2 - y * ph, w: pw, h: ph };
+}
+
+export function photo(shot, ctx) {
+  const pic = ctx.film.pictures[shot.img], el = document.createElement('div'); el.className = 'mu-photo';
+  const files = pic.files, biggest = files[0], ratio = biggest[2] / biggest[1], small = files[files.length - 1];
+  const back = new Image(), img = new Image(); back.className = 'mu-back'; img.className = 'mu-pic'; back.alt = img.alt = ''; img.decoding = back.decoding = 'async';
+  const closest = Math.min(shot.from[2], shot.to[2]), need = Math.min(ctx.width() * Math.min(devicePixelRatio || 1, 2) / closest, ctx.light() ? 1000 : 1e5);
+  img.src = ctx.base + (files.slice().reverse().find(f => f[1] >= need) || biggest)[0]; back.src = ctx.base + small[0];
+  if (Math.max(shot.from[2], shot.to[2]) > 1 || ratio < 9 / 16) el.append(back);
+  el.append(img); if (shot.sensitive) el.classList.add('is-sensitive');
+  const notes = (shot.notes || []).map(n => { const d = document.createElement('div'); d.className = 'mu-note is-' + (n.side || 'r'); d.innerHTML = '<i></i><span></span>'; d.lastChild.textContent = n.text[ctx.lang()]; el.append(d); return { n, d }; });
+  let W = 1600, H = 900;
+  return {
+    el, ready: img.decode().catch(() => { el.classList.add('is-missing'); ctx.missing(shot.img); }),
+    resize(w, h) { W = w; H = h; },
+    render({ p, at }) {
+      const a = shot.from, b = shot.to, r = frame([mix(a[0], b[0], p), mix(a[1], b[1], p), a[2] * Math.pow(b[2] / a[2], p)], ratio, W, H);
+      img.style.width = r.w.toFixed(2) + 'px'; img.style.height = r.h.toFixed(2) + 'px'; img.style.transform = `translate3d(${r.x.toFixed(2)}px,${r.y.toFixed(2)}px,0)`;
+      for (const { n, d } of notes) { const o = Math.min(clamp((at - n.at) * 7), n.until ? clamp((n.until - at) * 7) : 1); d.style.opacity = o; d.hidden = !o; d.style.transform = `translate3d(${(r.x + n.x * r.w).toFixed(1)}px,${(r.y + n.y * r.h).toFixed(1)}px,0)`; }
+    },
+    dispose() { img.src = back.src = ''; },
+  };
+}
