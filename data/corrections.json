@@ -2,6 +2,45 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-ice-detention-deaths-2025",
+      "date": "2026-12-27",
+      "record": "ice-detention-deaths-2025",
+      "kind": "number",
+      "before": "At least 49 deaths in ICE custody from January 2025 to April 2026.",
+      "after": "At least 59 deaths from January 23, 2025 to September 30, 2026.",
+      "why": "ICE’s own list, as updated December 9, 2026, shows 21 deaths in fiscal year 2025 from January 23 onward and 38 in fiscal year 2026.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-us-boat-strikes-2025",
+      "date": "2026-12-27",
+      "record": "us-boat-strikes-2025",
+      "kind": "number",
+      "before": "253 to 261 killed as of December 12, 2026.",
+      "after": "262 to 270 killed as of December 23, 2026.",
+      "why": "Just Security’s tracker now counts 262 killed in 79 acknowledged strikes, and 8 more people missing after strikes the United States has not acknowledged. The sentence on a January 5, 2026 War Powers report is also removed: that report concerned the operation in Venezuela of January 3, not the boat strikes.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-iran-protest-crackdown-2026",
+      "date": "2026-12-27",
+      "record": "iran-protest-crackdown-2026",
+      "kind": "number",
+      "before": "3,117 to 4,519 killed.",
+      "after": "3,038 to 4,519 killed.",
+      "why": "The UN Fact-Finding Mission reports that the government published a list of 3,038 names in early February 2026, after its Martyrs Foundation had first said 3,117.",
+      "sources": [
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-romusha-forced-labor",
       "date": "2026-12-27",
       "record": "romusha-forced-labor",

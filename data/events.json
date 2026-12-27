@@ -27061,11 +27061,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-venezuela-raid-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27078,6 +27078,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two statements by UN experts and the UN Special Rapporteur’s briefing note as Tier 1 sources. Brought the toll to December 23, 2026: 262 killed in 79 acknowledged strikes. Sourced the 11 killed in the first strike. Removed the sentence on a January 5, 2026 War Powers report, which concerned the operation in Venezuela, not the boat strikes. Cited each sentence. Published."
       }
     ],
     "id": "us-boat-strikes-2025",
@@ -27109,15 +27113,15 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "A follow-up 'double-tap' attack on survivors of the first strike",
+          "quote": "launching a second attack to finish off the survivors",
           "alleged": true
         }
       ],
       "legal": [
         {
           "status": "pending",
-          "by": "U.S. federal court",
-          "quote": "ordered the government to give the judge the Justice Department's legal memo"
+          "by": "U.S. federal district court, New York",
+          "quote": "ordered the government to give the court the Justice Department’s legal memorandum"
         }
       ],
       "interpretation": [
@@ -27129,18 +27133,19 @@
     },
     "scale": {
       "killed": {
-        "low": 253,
-        "high": 261
+        "low": 262,
+        "high": 270,
+        "note": "Low: 262 killed in 79 acknowledged strikes as of December 23, 2026, including 23 missing and presumed dead (Just Security tracker). High adds 8 people missing after strikes the United States has not acknowledged."
       },
       "affected": null,
-      "notes": "253 killed in 75 acknowledged strikes, including 23 missing and presumed dead, as of December 12, 2026 (Just Security tracker). 8 more missing after strikes the U.S. has not acknowledged. 3 known survivors."
+      "notes": "UN experts counted at least 223 killed in 68 strikes in the first year, to August 2026. There are 6 known survivors."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Beginning September 2, 2025, U.S. forces have struck small boats in the Caribbean and eastern Pacific that the administration says were carrying drugs. A follow-up 'double-tap' attack on survivors of the first strike led to allegations that Defense Secretary Hegseth ordered everyone killed, which senior commanders denied in testimony to Congress. Strikes have continued into December 2026. The administration has not publicly presented evidence about the people on each boat.",
-      "who_was_affected": "At least 253 people killed, mostly unnamed. Families in Trinidad and Tobago, Ecuador and elsewhere say some of the dead were fishermen or informal workers, not smugglers, and have filed lawsuits and petitions; this has not been independently verified for most cases.",
-      "what_the_records_show": "The administration's January 5, 2026 War Powers report says the president acted under his authority as Commander in Chief. On September 30, 2026 a federal court ordered the government to give the judge the Justice Department's legal memo on the strikes for private (in camera) review. UN Special Rapporteur Ben Saul's September 2026 report, covering 68 attacks and 223 deaths, found the strikes are 'serial extrajudicial killings' that 'plausibly constitute crimes against humanity.' UN High Commissioner Volker Türk said on October 31, 2025 that they 'violate international human-rights law.'",
+      "what_happened": "Since September 2, 2025, the United States military has struck small vessels in the Caribbean Sea and the Pacific Ocean, on the basis that they were trafficking drugs for groups it has designated as terrorist organizations [s4]. Most strikes killed everyone on board [s4]. The first, on September 2, 2025, killed 11 people, and the military is alleged to have used a “double tap” that day, launching a second attack to finish off the survivors [s2]. Reports alleged that Defense Secretary Pete Hegseth gave the order to kill everyone, and senior commanders later testified to Congress that he did not [s2]. By early November 2025, U.S. officials had reported at least 15 strikes, with 64 people alleged killed and three survivors [s5]. The strikes continued through December 2026 [s3]. The military has released videos of the strikes but has not provided evidence tying the people killed to drug trafficking [s2].",
+      "who_was_affected": "UN experts counted at least 223 people killed in strikes on at least 68 vessels in the first year [s4]. Just Security’s tracker counted 262 killed in 79 strikes as of December 23, 2026, including 23 people missing and presumed dead, with 6 known survivors [s1]. It lists 8 more people missing after strikes that the United States has not acknowledged [s1]. Those killed have not been publicly identified [s3]. The family of Alejandro Carranza, a fisherman missing since a strike on September 15, 2025, filed a petition with the Inter-American Commission on Human Rights and denies that he had any part in smuggling [s3]. The families of Chad Joseph and Rishi Samaroo, workers from Trinidad and Tobago, filed a wrongful death lawsuit in a federal court in Massachusetts [s3].",
+      "what_the_records_show": "The UN Special Rapporteur Ben Saul reported in September 2026 that the strikes amount to “serial extrajudicial killings in violation of the right to life” and plausibly constitute crimes against humanity [s2]. His briefing note says there is no evidence, and the United States has not claimed, that anyone aboard the vessels posed an imminent threat to U.S. personnel or to anyone else [s6]. The UN High Commissioner for Human Rights, Volker Türk, said on October 31, 2025 that the strikes violate international human rights law [s1]. On September 30, 2026 a federal district court in New York ordered the government to give the court the Justice Department’s legal memorandum on the strikes for private review, and to name every person who had been given access to it [s1].",
       "what_those_responsible_said": [
         {
           "date": "2026-07",
@@ -27154,20 +27159,20 @@
           "question": "Is this an armed conflict?",
           "positions": [
             {
-              "view": "The administration says the U.S. is in an armed conflict with drug cartels and that drug shipments are an armed attack on the United States.",
+              "view": "The administration says that the United States is in an armed conflict with drug cartels and has described the drug shipments as an armed attack.",
               "source_id": "s2"
             },
             {
-              "view": "The UN rapporteur says drug trafficking 'is not equivalent to a military attack,' so peacetime law applies and the killings are unlawful.",
-              "source_id": "s2"
+              "view": "UN experts say that no armed conflict exists, that drug trafficking is a law enforcement matter, and that the killings are extrajudicial and unlawful.",
+              "source_id": "s4"
             }
           ]
         },
         {
-          "question": "Was the September 2, 2025 follow-up strike ordered to kill survivors?",
+          "question": "Was the follow-up strike of September 2, 2025 ordered to kill survivors?",
           "positions": [
             {
-              "view": "Reports alleged Defense Secretary Hegseth ordered everyone killed; senior commanders testified to Congress that he did not.",
+              "view": "Reports alleged that Defense Secretary Hegseth ordered everyone killed; senior commanders testified to Congress that he did not.",
               "source_id": "s2"
             }
           ]
@@ -27178,12 +27183,12 @@
       {
         "id": "s1",
         "tier": 2,
-        "title": "Timeline of Boat Strikes and Related Actions",
+        "title": "Timeline of Boat Strikes and Related Actions (as of December 23, 2026)",
         "publisher": "Just Security",
         "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the overview and the entries on the court order and the United Nations read 2026-12-27"
       },
       {
         "id": "s2",
@@ -27192,8 +27197,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/22/why-united-nations-says-us-boat-strikes-may-be-crimes-against-humanity",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -27202,8 +27207,38 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/12/7/us-military-launches-another-boat-strike-in-caribbean-sea-killing-two",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "United States: UN experts demand end to unlawful killings at sea, as one-year death toll hits 223 (press release, September 1, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/09/united-states-un-experts-demand-end-unlawful-killings-sea-one-year-death",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Unprovoked lethal strikes by the United States against vessels at sea may amount to international crimes: UN experts (press release, November 4, 2025)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2025/11/unprovoked-lethal-strikes-united-states-against-vessels-sea-may-amount",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Killing “Narco-Terrorists” at Sea, briefing note by the UN Special Rapporteur on counter-terrorism and human rights, Ben Saul (September 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/sites/default/files/documents/issues/terrorism/sr-ct-briefing-note-targeting-narco-terrori.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the passages on the right to life and on crimes against humanity read 2026-12-27"
       }
     ],
     "current": {
@@ -27227,15 +27262,12 @@
         }
       ]
     },
-    "review_notes": [
-      "Need a Tier 1 source (SOUTHCOM releases or the UN rapporteur's report itself) before publishing.",
-      "Source the first strike's toll (11 killed, Sept 2, 2025); cut until sourced (the tracker's early entries were not readable here)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Southern Command; Department of Defense."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -27862,11 +27894,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "operation-metro-surge-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27875,6 +27907,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (NPR via KPBS) and s2 (Bloomberg Government): all figures and quotes confirmed. Fixed: the 70% comparison is to Biden's first year; 'highest since record-keeping began' reworded to the record the source gives; critics' position limited to weakened oversight."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added ICE’s own list of deaths as a Tier 1 source and brought the count to the end of fiscal year 2026: 38 deaths in that year and 59 since January 23, 2025. The medical examiner’s homicide ruling in one death is no longer mentioned, because the passage could not be read again in the sources. Cited each sentence. Published."
       }
     ],
     "id": "ice-detention-deaths-2025",
@@ -27906,34 +27942,29 @@
       "misconduct": [
         {
           "kind": "neglect",
-          "quote": "deaths in custody reached a record"
-        }
-      ],
-      "legal": [
-        {
-          "status": "inquiry",
-          "by": "El Paso County medical examiner",
-          "quote": "a homicide"
+          "quote": "the number of deaths reached an all-time high"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 49,
-        "high": null
+        "low": 59,
+        "high": null,
+        "note": "Deaths that ICE’s page lists from January 23, 2025 to September 30, 2026: 21 in fiscal year 2025 and 38 in fiscal year 2026. The page gives no totals; these are counts of its rows, as updated December 9, 2026."
       },
       "affected": {
         "low": 60000,
-        "high": 60000
+        "high": 60000,
+        "note": "People in immigration detention in April 2026 (NPR)"
       },
-      "notes": "49 deaths in ICE custody from January 2025 to April 2026 (Senators Ossoff and Warnock); 29 in fiscal year 2026 by mid-April, already above the previous record of 28 (2004). About 60,000 people detained."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As immigration detention grew to about 60,000 people, more than 70% above the first year of the Biden administration, deaths in custody reached a record: 29 in fiscal year 2026 by mid-April, already above the 2004 toll of 28.",
-      "who_was_affected": "Detained immigrants and asylum seekers and their families.",
-      "what_the_records_show": "Government data compiled by NPR; a later Bloomberg Government report counted 37 deaths since fall 2025, the deadliest fiscal year on record. An El Paso County medical examiner ruled the death of Geraldo Lunas Campos at Camp East Montana a homicide; the FBI is investigating. ICE issued the required 48-hour interim death notice in only 15 of 49 deaths since January 2025, according to two U.S. senators.",
+      "what_happened": "As immigration detention grew to about 60,000 people, the number of deaths reached an all-time high [s1]. NPR reported on April 17, 2026 that 29 people had died in the custody of Immigration and Customs Enforcement (ICE) since October, already more than the previous record of 28, set in 2004 [s1]. Detentions were up more than 70 percent compared to the first year of the Biden administration [s1]. By the end of September 2026, Bloomberg Government counted 37 deaths in the fiscal year, the deadliest on record for the agency [s2]. ICE’s own page, as updated on December 9, 2026, lists 38 deaths for fiscal year 2026, which ran from October 2025 through September 2026 [s3].",
+      "who_was_affected": "The dead were people held in ICE custody [s3]. The agency’s page lists 24 deaths for fiscal year 2025, 21 of them from January 23, 2025 onward [s3]. One of the dead of April 2026 was Aled Damien Carbonell-Betancourt, a 27-year-old Cuban man found unresponsive in his cell in Miami, whose death ICE’s initial report called a presumed suicide [s1].",
+      "what_the_records_show": "Congress requires ICE to make its reports on deaths in custody public within 90 days [s3]. On April 13, 2026, Senators Jon Ossoff and Raphael Warnock wrote that of the 49 deaths in custody since January 2025, ICE had issued an interim death notice within 48 hours in only 15 cases [s1]. Bloomberg Government reported that the administration had gutted watchdog offices the year before, and that former agency officials expected the trend to continue with less oversight [s2]. The acting director of ICE, Todd Lyons, told a House hearing that deaths were high because the agency held more people than at any time since its founding in 2003 [s1].",
       "what_those_responsible_said": [
         {
           "date": "2026-04",
@@ -27953,7 +27984,7 @@
           "question": "Is the death rate rising, or just the number of detainees?",
           "positions": [
             {
-              "view": "DHS says the rate is 0.009% of the detained population and denies a spike.",
+              "view": "The Department of Homeland Security denied a spike and said that death rates in custody were 0.009 percent of the detained population.",
               "source_id": "s1"
             },
             {
@@ -27972,8 +28003,8 @@
         "publisher": "NPR via KPBS",
         "url": "https://www.kpbs.org/news/national/2026/04/17/deaths-of-migrants-in-ice-custody-hit-record-high-under-trump",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -27982,8 +28013,19 @@
         "publisher": "Bloomberg Government",
         "url": "https://news.bgov.com/immigration/immigrant-deaths-in-ice-custody-nearly-double-as-oversight-wanes",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening of the article read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Detainee Death Reporting (updated December 9, 2026)",
+        "publisher": "U.S. Immigration and Customs Enforcement",
+        "url": "https://www.ice.gov/detain/detainee-death-reporting",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the lists for fiscal years 2025 and 2026 read 2026-12-27",
+        "reliability": "The page lists each death by date and name and gives no totals; the counts here are counts of its rows."
       }
     ],
     "current": {
@@ -27997,15 +28039,16 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: ICE's detainee death reporting page; update to the full FY2026 total (ended Sept 30, 2026).",
-      "'Medical neglect' as a cause was cut until sourced."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Immigration and Customs Enforcement."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the medical examiner’s ruling on the death of Geraldo Lunas Campos from an opened source.",
+      "Add the deaths ICE lists for fiscal year 2027."
+    ]
   },
   {
     "status": "review",
@@ -28109,11 +28152,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-war-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -28122,6 +28165,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked all 3 sources. Fixed: the 3,038 and 25,000-injured figures and 'backed by Israel' weren't in the sources and were cut; pellet finding attributed to Amnesty; internet blackout sourced to HRANA; UN finding stated at the level the source gives."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the UN Fact-Finding Mission’s report and press release as Tier 1 sources and now cite them directly. Added the government’s list of 3,038 names, its figure of 25,000 injured, the Mission’s view that the true toll is significantly higher, and its findings on hospitals, arrests and torture. The low end of the range moves from 3,117 to 3,038. Cited each sentence. Published."
       }
     ],
     "id": "iran-protest-crackdown-2026",
@@ -28155,47 +28202,61 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "often aimed at unarmed people's heads and torsos"
-        },
-        {
-          "kind": "suppression",
-          "quote": "Internet and phone lines were cut"
+          "quote": "used lethal force to kill and injure protesters and bystanders, including children, who posed no imminent threat"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
-          "by": "UN Fact-Finding Mission on Iran (2026)",
-          "quote": "committed crimes against humanity during the protests"
+          "by": "UN Independent International Fact-Finding Mission on Iran (2026)",
+          "quote": "amount to the crimes against humanity of murder"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 3117,
-        "high": 4519
+        "low": 3038,
+        "high": 4519,
+        "note": "Low: the government’s published list of 3,038 names (its Martyrs Foundation first reported 3,117). High: HRANA’s count of 4,519, with 9,049 more deaths under review. The UN Mission believes the true figure is significantly higher than the government’s."
       },
       "affected": null,
-      "notes": "Iranian government (Martyrs Foundation): 3,117 killed. HRANA: 4,519 killed (4,251 protesters, 197 security personnel), with 9,049 more deaths under review."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Protests began in late December 2025 among shopkeepers angry about the collapsing currency and living costs, and grew into a nationwide anti-government movement. According to Amnesty International, security forces fired shotguns loaded with metal pellets, often aimed at unarmed people's heads and torsos. Internet and phone lines were cut.",
-      "who_was_affected": "Protesters, bystanders including at least 35 people under 18 (HRANA), and tens of thousands injured or detained.",
-      "what_the_records_show": "Iran's Martyrs Foundation published an official toll of 3,117 on January 21, 2026. HRANA counted 4,519 killed (4,251 protesters and 197 security personnel), with 9,049 more deaths under review. The UN Independent International Fact-Finding Mission on Iran found on September 17, 2026 that Iran committed crimes against humanity during the protests.",
+      "what_happened": "Protests began in late December 2025 among shopkeepers angry at the sliding value of the currency and the cost of living, and grew into a widespread antigovernment movement [s1]. The UN Fact-Finding Mission found that killings by security forces occurred on a staggering and unprecedented scale across all 31 provinces [s4]. It found that security forces used lethal force to kill and injure protesters and bystanders, including children, who posed no imminent threat of death or serious injury [s4]. Amnesty International documented security forces on streets and rooftops firing rifles and shotguns loaded with metal pellets, often aimed at the heads and torsos of unarmed people [s1]. Inside hospitals, the Mission found, security forces arrested and harassed patients, medical staff and relatives, and the authorities interfered with protesters’ access to care [s4].",
+      "who_was_affected": "The dead were protesters and bystanders, including children [s4]. The rights group HRANA counted 35 people under 18 and 38 bystanders among the dead [s1]. The government reported that 25,000 people had been injured, more than half of whom needed surgery [s4]. A judiciary spokesperson said on February 17, 2026 that 10,538 people had been summoned and 8,843 indicted, and credible rights organizations reported tens of thousands detained [s4]. Detainees faced torture, solitary confinement and denial of legal counsel, and some families could not learn where their relatives were [s5].",
+      "what_the_records_show": "Iran’s Martyrs Foundation gave a first official toll of 3,117 on January 21, 2026 [s1]. In early February the government published a list of 3,038 people killed [s4]. HRANA counted 4,519 killed, including 4,251 protesters and 197 security personnel, with 9,049 more deaths under review [s1]. The UN Mission wrote that it could not yet determine the number, but that it has strong grounds to believe that the true figures are significantly higher than the government’s toll [s4]. It concluded that many of the violations amount to the crimes against humanity of murder, imprisonment, torture and other inhuman acts, committed as part of a widespread and systematic attack on a civilian population [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "The government’s list names 3,038 people; its Martyrs Foundation had first reported 3,117.",
+              "source_id": "s4"
+            },
+            {
+              "view": "HRANA counted 4,519, with 9,049 more deaths under review.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The UN Mission has strong grounds to believe that the true figures are significantly higher than the government’s toll.",
+              "source_id": "s4"
+            }
+          ]
+        },
         {
           "question": "Who caused the deaths?",
           "positions": [
             {
-              "view": "Iran's authorities said the unrest was 'riots' fuelled by the U.S.",
+              "view": "Iran’s authorities called the protests a “terrorist” incident and said that the “riots” were fuelled by the United States.",
               "source_id": "s1"
             },
             {
-              "view": "The UN mission and rights groups attribute the killings to security forces.",
-              "source_id": "s2"
+              "view": "The UN Mission attributes the killings to the security forces.",
+              "source_id": "s4"
             }
           ]
         }
@@ -28209,8 +28270,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/1/21/at-least-3117-people-killed-during-iran-protests-state-media-reports",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -28219,8 +28280,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read earlier; the record now cites the United Nations report directly 2026-12-27"
       },
       {
         "id": "s3",
@@ -28229,8 +28290,28 @@
         "publisher": "HRANA (Human Rights Activists in Iran)",
         "url": "https://www.hra-iran.org/death-toll-in-crackdown-on-protests-in-iran-spikes-to-at-least-538-hrana/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "an early count that has been superseded; nothing is cited to it 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Report of the Independent International Fact-Finding Mission on the Islamic Republic of Iran, A/HRC/63/61 (advance edited version, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/sessions-regular/session63/a-hrc-63-61-aev.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; paragraphs 30 to 31, 52 to 56 and 117 to 121 read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Iran: Civilians trapped between extreme State repression and violations arising from devastating conflict with US, Israel, UN Fact-Finding Mission finds (press release, September 17, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/09/iran-civilians-trapped-between-extreme-state-repression-and-violations",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passage on arrests and detention read 2026-12-27"
       }
     ],
     "current": {
@@ -28249,15 +28330,12 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: the UN mission report, and its specific findings (torture, arbitrary detention, enforced disappearances), which s2 summarizes only as crimes against humanity.",
-      "Replace s3 (HRANA's early count of 538) with its final report. Cut until sourced: the government's 3,038 figure, 25,000 injured, and 'real figures are much higher'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
@@ -32033,12 +32111,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "ice-detention-deaths-2025",
       "student-protester-deportations-2025"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32051,6 +32129,10 @@
       {
         "date": "2026-12-22",
         "change": "Linked the related event on arrests of pro-Palestinian students"
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two opinions of the federal court in J.G.G. v. Trump as Tier 1 sources. Sourced the 137 removals under the Alien Enemies Act and the judge’s order that the planes be returned. The detail that the exchange freed 10 U.S. citizens and residents is no longer given, because the passage could not be read again. Cited each sentence. Published."
       }
     ],
     "id": "cecot-deportations-2025",
@@ -32087,25 +32169,19 @@
       "subject": "policy",
       "misconduct": [
         {
-          "kind": "removal",
-          "quote": "removed under the 1798 Alien Enemies Act"
+          "kind": "torture",
+          "quote": "tortured and subjected to other abuses, including sexual violence"
         },
         {
-          "kind": "detention",
-          "quote": "despite a judge's emergency order"
+          "kind": "disappearance",
+          "quote": "enforced disappearances under international law"
         }
       ],
       "legal": [
         {
           "status": "court",
-          "by": "U.S. District Court for D.C.",
-          "quote": "the men were denied due process"
-        }
-      ],
-      "interpretation": [
-        {
-          "by": "Human Rights Watch",
-          "quote": "complicit in torture and enforced disappearance"
+          "by": "Judge James Boasberg, U.S. District Court for the District of Columbia",
+          "quote": "the men had been denied due process"
         }
       ]
     },
@@ -32113,16 +32189,17 @@
       "killed": null,
       "affected": {
         "low": 252,
-        "high": 252
+        "high": 252,
+        "note": "Venezuelans sent to CECOT in March and April 2025 (Human Rights Watch and Cristosal)"
       },
-      "notes": "252 Venezuelans sent to CECOT in March and April 2025, 137 of them under the Alien Enemies Act."
+      "notes": "The court’s order of February 2026 applies to 137 of them, removed under the Alien Enemies Act (NPR)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In March and April 2025 the U.S. flew 252 Venezuelan men to El Salvador's maximum-security CECOT prison, accusing many of belonging to the Tren de Aragua gang. 137 were removed under the 1798 Alien Enemies Act, despite a judge's emergency order to turn the flights around. In mid-July 2025 El Salvador sent all 252 to Venezuela in exchange for 10 U.S. citizens and residents held there.",
-      "who_was_affected": "252 Venezuelan men, roughly half with no criminal history and about 3 percent convicted of a violent or potentially violent U.S. offense, according to Human Rights Watch; and their families, who for months did not know where they were.",
-      "what_the_records_show": "Human Rights Watch and Cristosal interviewed 40 former detainees and 150 relatives and lawyers and documented beatings by guards and riot police, sexual violence, enforced disappearance and inhumane conditions. Judge James Boasberg ruled in late 2025 that the men were denied due process and, in February 2026, ordered the government to facilitate the return of those who want to challenge their removal.",
+      "what_happened": "In March and April 2025 the United States government sent 252 Venezuelans, including dozens of asylum seekers, to the Center for Terrorism Confinement (CECOT), a mega prison in El Salvador [s1]. On March 15, 2025, during a court hearing on the president’s proclamation under the Alien Enemies Act, two planes carrying Venezuelans left Harlingen, Texas [s3]. Judge James Boasberg barred removals made solely under the proclamation for 14 days and told the government’s lawyer that any plane carrying such people “needs to be returned to the United States” [s4]. The planes continued, landed in El Salvador shortly after midnight on March 16, and most of their passengers were transferred into CECOT [s3]. The court’s later order applied to 137 Venezuelans removed under the act [s2]. The men were later sent to their home countries as part of a prisoner exchange [s2].",
+      "who_was_affected": "Human Rights Watch and Cristosal found that roughly half of the 252 had no criminal history, and that only 3 percent had been convicted in the United States of a violent or potentially violent offense [s1]. Relatives and lawyers said that at least 62 were removed in the middle of their asylum cases [s1]. The two governments repeatedly refused to say where the men were, which the two organizations call enforced disappearances under international law [s1].",
+      "what_the_records_show": "Human Rights Watch and Cristosal interviewed 40 of the men and 150 relatives, lawyers and acquaintances, and reported that the men were tortured and subjected to other abuses, including sexual violence [s1]. In June 2025 Judge Boasberg wrote that the government “plainly deprived these individuals of their right to seek habeas relief before their summary removal” [s3]. He ruled late in 2025 that the men had been denied due process [s2]. On February 12, 2026 he ordered the government to facilitate the return of those now outside Venezuela who want to challenge their removal [s2].",
       "what_those_responsible_said": [
         {
           "date": "2026-02",
@@ -32136,11 +32213,15 @@
           "question": "Were the men gang members, and was the removal lawful?",
           "positions": [
             {
-              "view": "DHS says the men were Tren de Aragua members and terrorists, 'removed under the proper legal authorities.'",
+              "view": "The Department of Homeland Security says that the men were terrorists and were “removed under the proper legal authorities.”",
               "source_id": "s2"
             },
             {
-              "view": "The court found they were denied due process; HRW says the U.S. is complicit in torture and enforced disappearance.",
+              "view": "The court wrote that there is no way to know whether they were gang members, because they never had a chance to challenge the government’s word.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Human Rights Watch and Cristosal say that the men were sent to a place where they faced torture.",
               "source_id": "s1"
             }
           ]
@@ -32155,8 +32236,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2025/11/12/us/el-salvador-torture-of-venezuelan-deportees",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the report's findings read 2026-12-27"
       },
       {
         "id": "s2",
@@ -32165,8 +32246,28 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2026/02/12/nx-s1-5712542/federal-judge-orders-return-of-venezuelan-migrants-deported-to-el-salvador-under-alien-enemies-act",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "J.G.G. v. Trump, Civil Action No. 25-766 (JEB), memorandum opinion of June 4, 2025",
+        "publisher": "U.S. District Court for the District of Columbia; text at CourtListener",
+        "url": "https://www.courtlistener.com/opinion/10598460/jgg-v-trump/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the background and the ruling on the due-process claim read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "J.G.G. v. Trump, Civil Action No. 25-766 (JEB), memorandum opinion of March 24, 2025",
+        "publisher": "U.S. District Court for the District of Columbia; published by the U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_25-cv-00766/pdf/USCOURTS-dcd-1_25-cv-00766-0.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the hearing of March 15, 2025 read 2026-12-27"
       }
     ],
     "current": {
@@ -32195,14 +32296,12 @@
         "source_id": "s2"
       }
     ],
-    "review_notes": [
-      "Source the 137 removals under the Alien Enemies Act and the judge's emergency order to turn the flights around (not in s1 or s2); add a Tier 1 court filing (J.G.G. v. Trump) for flight dates and the July 2025 exchange."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Department of Homeland Security; deportations under the Alien Enemies Act."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -32850,11 +32949,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "rohingya-genocide"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32863,6 +32962,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Dawn) and s2 (The Defense Post): all figures confirmed; UN quote completed; IIMM finding stated as reported, including abuses by armed groups. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the UN Human Rights Office’s report and press release and the Investigative Mechanism’s statement as Tier 1 sources, and now cite them directly. The total stays at a minimum of 702. The record no longer says that all 702 deaths were attributed to the military, because the report covers all parties. Added the regional figures and the open-source count of at least 1,015 killed in air strikes. Cited each sentence. Published."
       }
     ],
     "id": "myanmar-election-airstrikes",
@@ -32894,39 +32997,63 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "at least 153 children among the dead"
+          "quote": "killed in attacks carried out with jet fighters, drones, paramotors and gyrocopters"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
-          "by": "UN Human Rights Office",
-          "quote": "verified at least 702 civilian deaths attributable to the military"
+          "by": "UN Human Rights Office (report A/HRC/62/51)",
+          "quote": "A minimum of 702 civilian deaths were verified"
+        }
+      ],
+      "interpretation": [
+        {
+          "by": "UN Independent Investigative Mechanism for Myanmar (2026)",
+          "quote": "a pattern of deliberate aerial attacks on civilians"
         }
       ]
     },
     "scale": {
       "killed": {
         "low": 702,
-        "high": null
+        "high": null,
+        "note": "Verified minimum of civilian deaths from August 2025 through January 2026, 505 of them from air attacks (UN Human Rights Office). The office calls it an underestimate and cites open sources indicating at least 1,015 killed in air strikes alone."
       },
       "affected": null,
-      "notes": "UN Human Rights Office: at least 702 civilians killed, including 224 women and 153 children, from August 2025 to the end of voting in January 2026; 505 by air attacks. The UN says the count is not comprehensive."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the military announced elections in August 2025, it intensified air attacks on areas held by resistance groups using jets, drones, paramotors and gyrocopters, while voting was held in phases through January 2026.",
-      "who_was_affected": "Civilians in resistance-held areas; at least 153 children among the dead.",
-      "what_the_records_show": "The UN Human Rights Office verified at least 702 civilian deaths attributable to the military and called air strikes 'the single largest cause of destruction and suffering.' A UN investigators' report in August 2026 found the military intensified air strikes on civilians before the vote and that war crimes and crimes against humanity escalated; armed groups were also implicated in serious abuses.",
+      "what_happened": "Myanmar’s military announced elections in August 2025 and held the voting in phases that ended in January 2026 [s3]. The UN Human Rights Office found two spikes in civilian deaths, in August and September 2025 and in December 2025 and January 2026, which coincided with the announcement of the elections and with the military’s advances on the battlefield [s3]. At least 505 civilians were killed in attacks carried out with jet fighters, drones, paramotors and gyrocopters [s3]. The UN’s Independent Investigative Mechanism for Myanmar reported that the military escalated its aerial attacks before the elections and that they have continued unabated [s5]. It investigated attacks on homes, schools, medical facilities, religious buildings and camps for displaced people [s5].",
+      "who_was_affected": "A minimum of 702 civilian deaths were verified across the country from August 2025 through January 2026, 224 of them women and 153 children [s3]. Of these, 573 were in the central regions and Rakhine, and Sagaing was the most dangerous region, with 191 deaths [s3]. Of the 505 people killed from the air, 175 were women and 112 were children [s3].",
+      "what_the_records_show": "The UN Human Rights Office called air strikes “the single largest cause of destruction and suffering” [s3]. It says that its figures underestimate the deaths, because internet shutdowns and other restrictions hampered documentation, and that open sources indicate at least 1,015 civilians died in more than 1,400 air strikes over the same period [s3]. The Investigative Mechanism reported in August 2026 that its investigations show “a pattern of deliberate aerial attacks on civilians”, arbitrary detentions, torture and sexual violence by the military, and that it has identified some of the units responsible [s5]. It is also investigating alleged atrocities by armed groups opposed to the military [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
+        {
+          "question": "How many civilians were killed?",
+          "positions": [
+            {
+              "view": "The UN Human Rights Office reports a verified minimum of 702 civilian deaths, 505 of them from air attacks, and says this is an underestimate.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The same report cites open sources that indicate at least 1,015 civilians killed in air strikes alone.",
+              "source_id": "s3"
+            }
+          ]
+        },
         {
           "question": "Who else is responsible?",
           "positions": [
             {
-              "view": "The UN attributes the 702 deaths to the military but notes other armed groups may also have caused civilian casualties.",
-              "source_id": "s1"
+              "view": "The UN report documents violations and abuses by all parties, and says that Rohingya people were exposed to forced recruitment, killings and arrests by the Arakan Army.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The Investigative Mechanism says that most of its evidence concerns the security forces and their militias, and that it is also investigating armed groups opposed to the military.",
+              "source_id": "s5"
             }
           ]
         }
@@ -32940,8 +33067,8 @@
         "publisher": "AFP via Dawn",
         "url": "https://www.dawn.com/news/2010173",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read earlier; the record now cites the United Nations documents directly 2026-12-27"
       },
       {
         "id": "s2",
@@ -32950,8 +33077,38 @@
         "publisher": "The Defense Post",
         "url": "https://thedefensepost.com/2026/08/12/myanmar-attacks-civilians-war-elections/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read earlier; the record now cites the United Nations documents directly 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Situation of human rights in Myanmar: report of the United Nations High Commissioner for Human Rights, A/HRC/62/51 (advance edited version, May 21, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://bangkok.ohchr.org/sites/default/files/documents/2026-06/a_hrc_62_51_advance_edited_version.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the methodology and paragraphs 9 to 13 read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Myanmar: Foreign indifference compounds suffering of civilians – UN report (press release, June 22, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/06/myanmar-foreign-indifference-compounds-suffering-civilians-un-report",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the report read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Myanmar Mechanism investigations reveal deliberate attacks on civilians by the Myanmar military – Annual Report (press release, August 11, 2026)",
+        "publisher": "Independent Investigative Mechanism for Myanmar, United Nations",
+        "url": "https://iimm.un.org/en/myanmar-mechanism-investigations-reveal-deliberate-attacks-civilians-myanmar-military-annual-report",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -32970,14 +33127,12 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: the OHCHR report and the IIMM 2026 Annual Report."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "published",
