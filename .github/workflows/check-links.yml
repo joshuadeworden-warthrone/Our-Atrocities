@@ -19,4 +19,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: if [ ${{ matrix.n }} = 6 ]; then python3 scripts/cand.py; else python3 scripts/way2.py ${{ matrix.n }}; fi
+      - run: python3 scripts/way2.py ${{ matrix.n }}
