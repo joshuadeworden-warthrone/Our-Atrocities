@@ -131,20 +131,23 @@
 .cc-icons .cc-chip{padding:0 10px}
 .cc-icons :is(.cc-tile,.cc-chip)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* Room for the icons beside the names */
-@media(min-width:1500px){.site-nav .cc-link .ico{display:inline-block}}
-@media(min-width:1900px){.oa-institution-nav .cc-link .ico{display:inline-block}}
+/* Room in the header. The widths leave space for a wide system font, since not everyone has Inter, and for the settings button on record pages.
+   Icons stand beside the names only where there is plenty. */
+@media(min-width:1760px){.site-header:not(:has(#settings-slot)) .site-nav:not(.nav-es) .cc-link .ico{display:inline-block}}
+@media(min-width:2200px){.oa-institution-nav .cc-link .ico{display:inline-block}}
 /* Less room: the launcher says Menu, then the main pages move into it. The Atlas needs its room sooner, for its own search. */
-@media(max-width:1299px){.cc-wide{display:none}.cc-narrow{display:inline}.site-nav .cc-link{padding:0 8px}.site-nav{gap:2px}}
-@media(max-width:1540px){
- .oa-institution-nav .cc-link.cc-side{display:none}
- .oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy.cc-side{display:flex}
-}
-@media(max-width:1080px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:flex}}
-@media(max-width:1180px){.oa-institution-nav .cc-link{display:none}.oa-institution-nav .cc-copy{display:flex}}
+@media(max-width:1439px){.cc-wide{display:none}.cc-narrow{display:inline}.site-nav .cc-link{padding:0 8px}.site-nav{gap:2px}}
+@media(max-width:1239px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:flex}}
+@media(max-width:1359px){.site-header:has(#settings-slot) .site-nav .cc-link{display:none}.site-header:has(#settings-slot) .site-nav .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav .cc-copy{display:flex}}
+@media(max-width:1799px){.oa-institution-nav .cc-link.cc-side{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy.cc-side{display:flex}}
+@media(max-width:1519px){.oa-institution-nav .cc-link{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy{display:flex}}
 .nav-es .cc-link{padding:0 7px}
-@media(max-width:1299px){.site-nav.nav-es .cc-link{display:none}.site-nav.nav-es .cc-main{display:grid}.site-nav.nav-es .cc-copy{display:flex}}
-@media(max-width:1440px){.oa-institution-nav.nav-es .cc-link{display:none}.oa-institution-nav.nav-es .cc-copy{display:flex}}
+@media(max-width:1599px){.site-nav.nav-es .cc-link{display:none}.site-nav.nav-es .cc-main{display:grid}.site-nav.nav-es .cc-copy{display:flex}}
+/* A record page's header stops growing, so the Spanish names never fit beside its settings button. */
+.site-header:has(#settings-slot) .site-nav.nav-es .cc-link{display:none}.site-header:has(#settings-slot) .site-nav.nav-es .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav.nav-es .cc-copy{display:flex}
+.site-header:has(#settings-slot) .site-nav{gap:1px}.site-header:has(#settings-slot) .site-nav .cc-link{padding:0 6px}
+@media(max-width:339px){.site-header:has(#settings-slot) .nav-es .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:2199px){.oa-institution-nav.nav-es .cc-link{display:none}.oa-institution-nav.nav-es .cc-main{display:grid}.oa-institution-nav.nav-es .cc-copy{display:flex}}
 
 /* Phones: a sheet across the whole screen, below the header. */
 @media(max-width:650px){

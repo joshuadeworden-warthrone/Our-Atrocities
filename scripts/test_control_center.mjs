@@ -121,6 +121,18 @@ const PARTS = {
     let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 14); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
     page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 14); await page.context().close();
   },
+  // The names beside the launcher must fit in a wide system font too: not everyone has Inter.
+  async room() {
+    for (const path of ['about.html', 'events/my-lai-massacre.html']) for (const lang of ['en', 'es']) {
+      const page = await visit(path, {lang}); await page.addStyleTag({content: ':root{--cc-font:"DejaVu Sans",Verdana,sans-serif!important}'});
+      for (const width of [1920, 1760, 1600, 1440, 1439, 1366, 1360, 1300, 1280, 1240, 1239, 1180, 700, 390, 320]) {
+        await page.setViewportSize({width, height: 800}); await page.waitForTimeout(60);
+        const r = await page.evaluate(() => { const h = document.querySelector('.site-header'), all = [...h.querySelectorAll('.wordmark,#open-settings,.site-nav>*')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()).sort((a, b) => a.left - b.left); return {page: document.documentElement.scrollWidth <= innerWidth, apart: all.every((b, i) => !i || b.left >= all[i - 1].right)}; });
+        assert.deepEqual(r, {page: true, apart: true}, `${path} ${lang} at ${width}px`);
+      }
+      await page.context().close();
+    }
+  },
   async weight() {
     const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = []; assert.ok(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => /control-center\.js|control-center\.json|theia-index|emblems/.test(r.name))), 'nothing personal is fetched before the menu is used');
     page.on('response', async r => { if (/control-center|theia|emblems/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 170000, `opening fetches under 170 KB ${JSON.stringify(got)}`);
