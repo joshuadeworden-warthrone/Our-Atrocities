@@ -62,5 +62,43 @@ try{await Promise.all([
  run('a phone',{viewport:{width:390,height:844},isMobile:true,hasTouch:true},true,async p=>{
   assert(await wide(p)<=0);await p.locator('[data-w-q="1"]').tap();const q=await p.locator('[data-w-q="1"]').boundingBox(),a=await p.locator('#w-q-1').boundingBox();assert(Math.abs(q.y+q.height-a.y)<4,'the answer opens under its question');await p.locator('[data-w="compare"]').tap();assert(await wide(p)<=0);await shot(p,'phone');
  }),
+ run('the search answers, forgives and finds people',{},false,async p=>{
+  const ask=async(q,want)=>{await p.fill('#ask-q',q);await p.waitForFunction(w=>new RegExp(w).test(document.querySelector('#ask-hits').textContent),want);};
+  await ask('how many people died at my lai','347 to 504');assert.match(await p.textContent('#ask-hits article >> nth=0'),/My Lai/);await shot(p,'search');
+  await ask('tuskeegee','Showing results for');assert.match(await p.textContent('#ask-hits article >> nth=0'),/Tuskegee/);
+  await ask('peers inquiry','Peers');assert(await p.locator('#ask-hits mark').count(),'the sentence that matched is shown');
+  await ask('anne frank','Anne Frank');await p.waitForSelector('[data-w-person="anne-frank"]');await p.click('[data-w-person="anne-frank"]');assert.equal(await p.getAttribute('[data-w-person="anne-frank"]','aria-pressed'),'true');assert.equal(await p.evaluate(()=>document.activeElement.dataset.wPerson),'anne-frank');
+  await p.keyboard.press('Escape');await p.fill('#ask-q','');await p.click('[data-desk-tab=people]');assert.match(await p.textContent('#desk-items .desk-item h3'),/Anne Frank/);assert.match(await p.textContent('#w-cites'),/Anne Frank/);
+  await p.click('[data-w-drop=person]');assert.equal(await p.locator('#desk-items .desk-item').count(),0);await p.click('#desk-status button');assert.equal(await p.locator('#desk-items .desk-item').count(),1);
+  // The evidence board finds what is inside a record, not only its title.
+  await p.goto(base+'workspace.html#board');await p.waitForSelector('#find-q');await p.fill('#find-q','hugh thompson helicopter');await p.waitForFunction(()=>/My Lai/.test(document.querySelector('#find-hits').textContent));
+ }),
+ run('projects hold part of the shelf, and one document gathers it',{},true,async p=>{
+  const rows=()=>p.locator('#desk-items .desk-item').count();
+  await p.click('[data-w=name]');await p.fill('#w-new-name','<b>Medicine</b>');await p.keyboard.press('Enter');assert.equal(await p.evaluate(()=>document.activeElement.id),'w-p-about');assert.equal(await rows(),0);
+  await p.fill('#w-p-about','Who gave consent?');await p.check('.w-many [data-w-put="record:tuskegee-syphilis-study"]');assert.equal(await rows(),1);await p.check('.w-many [data-w-put="record:holocaust"]');assert.equal(await rows(),2);
+  assert.equal(await p.locator('#w-cites p').count(),2,'citations follow the project');assert.equal(await p.textContent('[data-desk-tab=notes] span'),'1');
+  // Saving while the project is open puts the record in it.
+  await p.fill('#ask-q','watergate');await p.waitForSelector('#ask-hits [data-save-key="watergate-cover-up"]');await p.click('#ask-hits [data-save-key="watergate-cover-up"]');await p.fill('#ask-q','');assert.equal(await rows(),3);await shot(p,'project');
+  await p.reload();await p.waitForSelector('#desk-items .desk-item');assert.equal(await rows(),3,'the project stays open');
+  await p.click('#w-paper a');await p.waitForSelector('#paper h1');const doc=await p.textContent('#paper');assert.equal(await p.textContent('#paper h1'),'<b>Medicine</b>');assert.equal(await p.locator('#paper h1 b').count(),0);
+  assert.match(doc,/Who gave consent\?/);assert.match(doc,/Who kept the lists\?/);assert.match(doc,/Works Cited/);assert(!/My Lai/.test(doc));assert(!/undefined|\[object|\[s\d/.test(doc));assert.equal(await p.locator('#paper .p-item').count(),3);await shot(p,'document');
+  await p.selectOption('#paper-style','apa');assert.match(await p.textContent('#paper'),/References/);await p.click('.paper-bar a');await p.waitForSelector('#desk-items .desk-item');assert.equal(await rows(),3);
+  await p.locator('.w-in summary').first().click();await p.locator('.w-in input').first().click();assert.equal(await rows(),2);
+  await p.click('[data-w=drop-project]');assert.equal(await rows(),6,'nothing on the shelf is lost');await p.click('#desk-status button');assert.equal(await rows(),2);
+  await p.selectOption('#w-project','');assert.equal(await rows(),6);assert.equal(await p.locator('.w-in input:checked').count(),2);
+  await p.click('#w-paper a');await p.waitForSelector('#paper h1');assert.match(await p.textContent('#paper'),/My Lai/);assert.equal(await p.evaluate(()=>window.bad),undefined);
+ }),
+ run('the reminder to save a backup',{},true,async p=>{
+  assert(await p.locator('#w-remind').isVisible());assert.match(await p.textContent('#w-remind'),/only in this browser: 8 things/);assert.match(await p.textContent('#w-since'),/No backup/);await shot(p,'reminder');
+  await Promise.all([p.waitForEvent('download'),p.click('#w-remind [data-desk-action=backup]')]);assert(await p.locator('#w-remind').isHidden());assert.match(await p.textContent('#w-since'),/Nothing has changed since/);
+  await p.locator('.w-note summary').first().click();await p.locator('.w-note textarea').first().fill('A new thought');assert.match(await p.textContent('#w-since'),/1 thing has changed since/);
+  const kept=await p.evaluate(()=>localStorage['oa-last-backup']);assert(!/thought|holocaust/.test(kept),'only fingerprints are kept');
+  await p.evaluate(()=>localStorage.removeItem('oa-last-backup'));await p.reload();await p.waitForSelector('#w-remind [data-w=later]');await p.click('[data-w=later]');await p.reload();await p.waitForSelector('#desk-items .desk-item');assert(await p.locator('#w-remind').isHidden(),'quiet for a week');
+ }),
+ run('an iPhone is told that Safari can delete the work',{userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',viewport:{width:390,height:844},isMobile:true,hasTouch:true},true,async p=>{
+  assert.match(await p.textContent('#w-remind'),/seven days/);await p.locator('[data-w=name]').tap();await p.fill('#w-new-name','Phone project');await p.locator('#w-new .primary').tap();assert(await wide(p)<=0);await p.locator('.w-many input').first().check();assert.equal(await p.locator('#desk-items .desk-item').count(),1);await shot(p,'phone-project');
+  await p.fill('#ask-q','anne frank');await p.waitForSelector('.ask-people li');assert(await wide(p)<=0);await shot(p,'phone-search');await p.goto(base+'workspace.html#print/research');await p.waitForSelector('#paper h1');assert(await wide(p)<=0);await shot(p,'phone-document');
+ }),
  run('other rooms never show the opening photo',{},false,async p=>{for(const h of ['cases','board','assignments']){await p.goto('about:blank');await p.goto(base+'workspace.html#'+h,{waitUntil:'commit'});await p.waitForSelector('.desk-hero');assert(await p.locator('.w-photo').isHidden(),h);}await p.click('.rooms a >> nth=0');await p.waitForSelector('#w-questions ol');assert(await p.locator('.w-photo').isVisible());})
 ]);}finally{await browser.close();}
