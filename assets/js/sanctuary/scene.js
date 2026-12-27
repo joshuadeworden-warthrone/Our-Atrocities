@@ -9,16 +9,20 @@ import { hall } from './hall.js';
 const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
 
 const MOST_PIXELS = 6e6, REST = 45e3;  // On its own setting: the most pixels to draw at once, and how long after the last touch the picture slows down to save the battery
+const STEPS = [2, 1.6, 1.25, 1, .75];  // On its own setting: how sharp the picture may be, in dots of the picture for each dot of the page. Below 1.25 other things are left out too.
 const LIGHTS = 4;  // A fixed number of lamps shared by all candles: lighting one never makes the graphics card start over.
 
 // A picture of stone or wood repeats every meter or two, and the eye finds the repeat at once. So each surface is also shaded by where it stands in the room:
 // broad lighter and darker stretches, a little warmer here and cooler there, and darker and damper toward the ground. No two stretches of a wall come out alike.
+// The cloudiness comes out of a small block of random numbers that is made once: one look into it costs a graphics card far less than working the numbers out for every dot.
+const CLOUD = 32, cloud = (() => { let n = 7; const roll = () => (n = n * 16807 % 2147483647) / 2147483647, t = new T.Data3DTexture(Uint8Array.from({ length: CLOUD ** 3 }, () => (roll() + roll()) * 127.5), CLOUD, CLOUD, CLOUD);
+  t.format = T.RedFormat; t.minFilter = t.magFilter = T.LinearFilter; t.wrapS = t.wrapT = t.wrapR = T.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return t; })();
 const VARY = `
-float vh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(vh(i),vh(i+vec2(1,0)),f.x),mix(vh(i+vec2(0,1)),vh(i+vec2(1,1)),f.x),f.y);}
-float v3(vec3 p){return .5*(vn(p.xy+p.z*1.7)+vn(p.yz*1.3+p.x*2.1));}`;
+uniform highp sampler3D uCloud;
+float v3(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture(uCloud,(i+f+.5)/${CLOUD}.).r;}`;
 function vary(m, k) {  // k: how strongly. Plaster and planed wood are evener than rough stone.
   m.onBeforeCompile = s => {
+    s.uniforms.uCloud = { value: cloud };
     s.vertexShader = 'varying vec3 vAt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec4 at=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nat=instanceMatrix*at;\n#endif\nvAt=(modelMatrix*at).xyz;');
     s.fragmentShader = 'varying vec3 vAt;\n' + VARY + '\n' + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
 float broad=v3(vAt*.55),mid=v3(vAt*2.3+9.),warm=v3(vAt*.9+31.)-.5,damp=smoothstep(.55,0.,vAt.y)*(.5+.5*mid);
@@ -27,6 +31,9 @@ diffuseColor.rgb*=mix(vec3(1.),(.7+.42*broad)*(.86+.28*mid)*(1.-.24*damp)*vec3(1
   m.customProgramCacheKey = () => 'vary' + k; m.clone = function () { return vary(T.MeshStandardMaterial.prototype.clone.call(this), k); };  // A place makes paler and darker copies of its stone; each copy keeps this shading.
   return m;
 }
+
+// Every dot of the picture is lit by every lamp in turn. Where a lamp is out, or is too far away, or stands behind the surface, it adds nothing, so its part is skipped. The picture stays exactly the same.
+export const SKIPS = (() => { const c = T.ShaderChunk, was = c.lights_fragment_begin; c.lights_fragment_begin = was.replaceAll('RE_Direct( directLight,', 'if ( directLight.visible ) RE_Direct( directLight,').replaceAll('( directLight.visible && receiveShadow )', '( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 )'); return c.lights_fragment_begin !== was; })();
 
 export class Room {
   constructor(canvas, { still, quality, assets, small, modest }) {
@@ -99,9 +106,9 @@ export class Room {
   }
   setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.sun.intensity = this.sun.userData.power * k; this.fill.intensity = p.fill[2] * k; this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
   setQuality(q) {
-    this.level = q; const low = q === 'low', full = q === 'high'; this.ratio = low ? 1 : q === 'balanced' || q === 'auto' && this.modest ? 1.5 : 2; this.fixed = q !== 'auto';
+    this.level = q; const low = q === 'low', full = q === 'high'; this.ratio = this.best = low ? 1 : q === 'balanced' || q === 'auto' && this.modest ? 1.5 : 2; this.fixed = q !== 'auto'; this.plainer = this.capped = this.trying = false; this.first = null; this.good = 0; this.wait = 8;
     // Simple: no shadows from the candles. Balanced and Automatic: the brightest group of candles throws shadows. Full: the two brightest, and finer ones.
-    this.gl.setPixelRatio(this.sharp()); this.lamps[0].castShadow = !low; this.lamps[1].castShadow = full; const fine = full ? 1024 : 512, sh = this.lamps[0].shadow; if (sh.mapSize.x !== fine) { sh.mapSize.set(fine, fine); sh.map?.dispose(); sh.map = null; }
+    this.gl.setPixelRatio(this.sharp()); this.lamps[0].castShadow = !low; this.thin(); this.lamps[1].castShadow = full; const fine = full ? 1024 : 512, sh = this.lamps[0].shadow; if (sh.mapSize.x !== fine) { sh.mapSize.set(fine, fine); sh.map?.dispose(); sh.map = null; }
     this.changed(true); this.size?.();
   }
   setSurface(kind = 'own') { if (this.surface === kind) return; if (this.lidded) { drop(this.lidded); this.lidded = null; } this.surface = kind; if (kind !== 'own') { this.lidded = lid(kind); this.altar.add(this.lidded); } this.raise(); }
@@ -197,17 +204,33 @@ export class Room {
     const loop = now => {
       if (!this.running || this.gone) return; this.raf = requestAnimationFrame(loop); const ms = now - last, rest = now - this.touched > REST;
       if (ms < (rest ? 30 : 10)) return;  // A screen that asks for 120 pictures a second gets 60, and half of that when nobody has touched anything for a while
-      last = now; if (document.hidden) return; const slept = ms > 1500; this.frame(slept ? .05 : ms / 1000);  // Real time, so that a slow device shows fewer pictures and not a slower fire
-      // On its own setting, the picture gets simpler when the device cannot keep up: after 70 pictures, or 3 seconds when they come slowly.
-      if (this.fixed || rest || slept) { sum = n = 0; return; } sum += ms; if (++n < 70 && (sum < 3000 || n < 4)) return; if (sum / n > 27) this.simpler(sum / n > 80); sum = n = 0;
+      last = now; if (document.hidden) return;
+      const slept = ms > 1500 || ms > 950 && ms < 1100 && this.took < 50;  // A window behind another one is woken about once a second. That is sleep, not a slow device.
+      // On its own setting, the picture gets simpler when the device cannot keep up, and finer again when it can. Judged after 70 pictures, or 3 seconds when they come slowly, and before drawing, so that a change of size never shows an empty picture.
+      if (this.fixed || rest || slept) sum = n = 0; else { sum += ms; if (++n >= 70 || sum >= 3000 && n >= 4) { this.judge(sum / n); sum = n = 0; } }
+      const t = performance.now(); this.frame(slept ? .05 : ms / 1000); this.took = performance.now() - t;  // Real time, so that a slow device shows fewer pictures and not a slower fire
     };
     this.raf = requestAnimationFrame(loop);
   }
-  simpler(much) {  // First fewer pixels, then no moving shadows and no dust, then half of the grass and leaves. much: go straight to the last.
-    if (this.ratio > .75) { this.ratio = much ? .75 : this.ratio > 1.5 ? 1.5 : this.ratio > 1 ? 1 : .75; this.size(); }
-    if (this.ratio > 1) return; const was = this.lamps[0].castShadow; this.lamps[0].castShadow = false; this.plainer = this.ratio <= .75; if (this.thin() || was) this.gl.shadowMap.needsUpdate = true;
+  // ms: how long a picture took on average. Fewer dots come first, to reach 60 pictures a second. What costs the look more (shadows, dust, grass) goes only when there would be fewer than about 37.
+  judge(ms) {
+    const at = this.sharp();
+    if (ms > (this.capped ? 37 : at > 1.2 ? 20.5 : 27)) {
+      this.good = 0; if (this.trying) { this.trying = false; this.wait = Math.min(200, this.wait * 3); }  // It was too much after all: wait longer before the next try.
+      // Some devices never show more than 30 pictures a second, to save the battery. Then fewer dots change nothing, and the visitor gets the full picture back.
+      this.first ??= ms; if (!this.capped && at <= 1.2 && ms > 30 && ms < 36 && this.first < 36) { this.capped = true; return this.step(this.best); }
+      return this.step(ms > 80 ? .75 : at <= 1.2 && this.ratio > 1 ? 1 : STEPS.find(s => s < at - .04) ?? .75);
+    }
+    this.trying = false; if (this.ratio >= this.best || ms > 18.5 || ++this.good < this.wait) return;  // Smooth for about ten seconds: try one step finer.
+    this.good = 0; this.trying = true; this.step(Math.min(this.best, STEPS.findLast(s => s > this.ratio + .04) ?? this.best));
   }
-  thin() { let less = false; if (this.ratio > 1 || this.fixed) return less; if (this.at?.air) this.at.air.visible = false; if (this.plainer) this.place?.traverse(o => { if (o.isInstancedMesh && o.count > 2000) { o.count = Math.max(2000, o.count >> 1); less = true; } }); return less; }
+  step(ratio) {  // One step on the ladder. The same step always gives the same picture, whichever way it was reached.
+    this.ratio = ratio; this.size(); const shade = ratio > 1; this.plainer = ratio <= .75; if (this.thin() || this.lamps[0].castShadow !== shade) this.gl.shadowMap.needsUpdate = true; this.lamps[0].castShadow = shade;
+  }
+  thin() {  // Dust, and half of the grass and leaves
+    let other = false; const less = this.ratio <= 1 && !this.fixed; if (this.at?.air) this.at.air.visible = !less;
+    this.place?.traverse(o => { if (!o.isInstancedMesh || (o.userData.full ??= o.count) <= 2000) return; const n = less && this.plainer ? Math.max(2000, o.userData.full >> 1) : o.userData.full; other ||= o.count !== n; o.count = n; }); return other;
+  }
   pause() { cancelAnimationFrame(this.raf); }
   stop() { this.running = false; this.pause(); }
   setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (was) this.start(); }

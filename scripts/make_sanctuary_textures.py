@@ -13,7 +13,7 @@ yy, xx = np.mgrid[0:N, 0:N] / N
 
 HALF = ("stone", "floor", "plaster", "wood")  # the same list is in assets/js/sanctuary/scene.js
 def half(name):
-    for suffix, quality in (("", 80), ("-n", 84)):
+    for suffix, quality in (("", 80), ("-n", 72)):
         path = OUT / f"{name}{suffix}-half.webp"
         with Image.open(OUT / f"{name}{suffix}.webp") as im: im.convert("RGB").resize((N // 2, N // 2), Image.LANCZOS).save(path, quality=quality, method=6)
         print(path.name, path.stat().st_size // 1024, "KB")
@@ -37,7 +37,7 @@ def save(name, color, height, strength, q=80):
     dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength
     dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength
     n = np.dstack([-dx, dy, np.ones_like(dx)]); n /= np.linalg.norm(n, axis=2, keepdims=True)
-    for suffix, arr, quality in (("", color, q), ("-n", n * .5 + .5, 86)):
+    for suffix, arr, quality in (("", color, q), ("-n", n * .5 + .5, 72)):
         path = OUT / f"{name}{suffix}.webp"
         im = Image.fromarray((np.clip(arr, 0, 1) * 255 + .5).astype("uint8"))
         if suffix and name in ("bark", "ground", "rock"): im = im.resize((N // 2, N // 2), Image.LANCZOS)  # rough all over, so half the size looks the same
