@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {store,clean,ritual,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {moon,next,sun,season} from '../assets/js/sanctuary/moon.js';
@@ -43,6 +44,10 @@ const toBuild=async page=>{await page.check('[name=mode][value=build]',{force:tr
 const fetchThing=async(page,key)=>{await toBuild(page);await page.click('.s-open-shelf');await page.click(`.c-add[data-add="${key}"]`);await page.click('.s-back');};
 const PARTS={
  async data(){
+  // The download budget of docs/evidence-standard.md, section 19, in KB as a visitor receives it.
+  const weigh=files=>Math.round(files.reduce((n,f)=>{const b=readFileSync(new URL('../'+f.split('?')[0],import.meta.url));return n+(/webp$/.test(f)?b:gzipSync(b,{level:6})).length;},0)/1024),named=re=>[...text.matchAll(re)].map(m=>m[1]),code=JSON.parse(text.match(/<script type="application\/json" id="s-data">([\s\S]*?)<\/script>/)[1]).room,stones=half=>['stone','stone-n','floor','floor-n'].map(n=>`assets/sanctuary/${n}${half}.webp`);
+  const page=weigh(['sanctuary.html',...named(/rel="modulepreload" href="([^"]+)/g),...named(/rel="stylesheet" href="([^"]+)/g),'assets/sanctuary/place-chamber-tall.webp']),phone=weigh([...code,...stones('-half')]),large=weigh([...code,...stones('')]);
+  console.log(`page ${page} KB, 3D room ${phone} KB on a phone, ${large} KB on a large screen`);assert(page<=380&&phone<=380&&large<=750,'the Sanctuary keeps to its download budget');
   const first=clean(null);assert.equal(first.things.length,FIRST.things.length);
   for(const a of first.things)for(const b of first.things)if(a!==b)assert(Math.hypot(a.x-b.x,a.z-b.z)>=TYPES[a.type].r+TYPES[b.type].r-.001,`${a.type} and ${b.type} do not touch on the first altar`);
   const bad=clean({place:'../../x',light:9,volume:'loud',things:[{type:'__proto__'},{type:'constructor'},null,{type:'note',x:1e9,z:NaN,turn:Infinity,text:'a\u202eb\u0000c'.repeat(900)}],saved:[{name:{},things:'no'},7]});
@@ -619,6 +624,14 @@ const PARTS={
    const {page,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'}});await enter();const r=await page.evaluate(()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;};R.stop();R.still=false;let fire=0,cb;const was=grass();R.frame=dt=>{fire+=dt;};
     window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();let t=performance.now();for(let i=0;i<60;i++){t+=330;cb(t);}return {fire,ratio:R.ratio,shadow:R.lamps[0].castShadow,less:grass()<was};});
    assert(Math.abs(r.fire-60*.33)<.5,`real time: ${r.fire}`);assert.deepEqual([r.ratio,r.shadow,r.less],[.75,false,true]);await context.close();});
+  jobs.push(async()=>{ // The picture gets finer again when the device keeps up, and does not try again and again. A window that sleeps, or a screen that never shows more than 30 pictures a second, is no slow device.
+   const {page,errors,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'},deviceScaleFactor:2});await enter();const r=await page.evaluate(async()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;},look=()=>[R.ratio,R.lamps[0].castShadow,grass()],S=await import('three');R.stop();R.still=false;let cb,t=performance.now();R.frame=()=>{};
+    window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();t=performance.now();const run=(seconds,ms)=>{for(let s=0;s<seconds*1000;s+=ms){t+=ms;R.touched=t;cb(t);}},out={skips:/if \( directLight\.visible \)/.test(S.ShaderChunk.lights_fragment_begin),first:look()};
+    run(20,16.7);out.smooth=look();run(30,1000);out.asleep=look();run(1.8,24);out.little=look();run(40,16.7);out.back=look();run(12,200);out.slow=look();run(80,16.7);out.again=look();
+    let tries=0,was=R.ratio;for(let i=0;i<180;i++){run(1,R.ratio>1.3?24:16.7);if(R.ratio>was)tries++;was=R.ratio;}out.tries=tries;
+    R.setQuality('auto');run(30,33.4);out.saving=look();R.setQuality('low');out.low=look();return out;});
+   const full=r.first;assert.equal(r.skips,true,'three.js still has the lines that the room shortens');assert.deepEqual([full[0],full[1]],[2,true]);for(const k of ['smooth','asleep','back','again','saving'])assert.deepEqual(r[k],full,k);
+   assert.equal(r.little[0],1.6);assert.deepEqual([r.little[1],r.little[2]],[true,full[2]],'fewer dots come first');assert.deepEqual([r.slow[0],r.slow[1],r.slow[2]<full[2]],[.75,false,true]);assert(r.tries<=6,`tries: ${r.tries}`);assert.deepEqual(errors,[]);await context.close();});
   jobs.push(async()=>{ // A fast screen does not make a phone work twice as hard, and a picture nobody touches slows down.
    const {page,enter,context}=await visit({size:[500,400],state:{motion:'moving'}});await enter();const n=await page.evaluate(()=>{const R=Sanctuary.room;R.stop();let n=0,cb,t=performance.now();R.frame=()=>{n++;};window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();
     const run=hz=>{n=0;for(let i=0;i<hz;i++){t+=1000/hz;cb(t);}return n;},out=[run(60),run(90),run(120)];R.touched=t-60000;return [...out,run(60)];});
