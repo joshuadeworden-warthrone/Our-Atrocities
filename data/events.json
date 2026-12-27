@@ -42366,9 +42366,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -42377,6 +42377,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced an encyclopedia that could not be opened with the three ancient accounts and a 2024 study. The numbers, 80,000 to 150,000, are confirmed as those of Memnon and Plutarch. Published."
       }
     ],
     "id": "asiatic-vespers",
@@ -42413,8 +42417,8 @@
       ],
       "interpretation": [
         {
-          "by": "Modern historians",
-          "quote": "treat these figures as unreliable"
+          "by": "A 2024 study",
+          "quote": "the numbers are not precise"
         }
       ]
     },
@@ -42422,7 +42426,7 @@
       "killed": {
         "low": 80000,
         "high": 150000,
-        "note": "Ancient writers: 80,000 (Valerius Maximus, Memnon) to 150,000 (Plutarch)"
+        "note": "Ancient writers: 80,000 (Memnon) to 150,000 (Plutarch)"
       },
       "affected": null,
       "notes": "Ancient numbers cannot be checked and may be exaggerated."
@@ -42430,21 +42434,25 @@
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "During his war with Rome, Mithridates VI of Pontus secretly ordered the cities of the Roman province of Asia to kill every Roman and Italian, including women, children and freed slaves, on a set day. Local people carried out the killings; Appian describes people dragged from temples where they had sought refuge.",
-      "who_was_affected": "Roman and Italian settlers and traders in Asia Minor and their households.",
-      "what_the_records_show": "The main accounts are ancient histories written long after: Appian's Mithridatic Wars and Plutarch's Life of Sulla. No other records survive.",
+      "what_happened": "During his war with Rome, Mithridates VI of Pontus wrote secretly to the cities of the Roman province of Asia, ordering them to kill every Roman and Italian, including women, children and freed slaves, on a set day [s1]. He promised rewards to informers, and freedom to slaves who betrayed their masters [s1]. Local people carried out the killings [s1]. At Ephesus and Pergamon people were dragged from temples where they had sought refuge, or shot there [s1].",
+      "who_was_affected": "Roman and Italian settlers in Asia Minor, “men, women, and children, their freedmen and slaves, all who were of Italian blood” [s1].",
+      "what_the_records_show": "The accounts are ancient histories written long after [s4]. Appian describes the order and the killings city by city, and gives no total [s1]. Plutarch says that 150,000 Romans were killed in a single day [s2]. Memnon says 80,000 [s3]. Appian adds that the killings showed “quite as much hatred of the Romans as fear of Mithridates” [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Plutarch gives 150,000; other ancient writers give 80,000.",
-              "source_id": "s1"
+              "view": "Plutarch gives 150,000.",
+              "source_id": "s2"
             },
             {
-              "view": "Modern historians treat these figures as unreliable.",
-              "source_id": "s1"
+              "view": "Memnon gives 80,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "A 2024 study notes that the numbers are not precise and differ from one ancient writer to the next.",
+              "source_id": "s4"
             }
           ]
         }
@@ -42453,26 +42461,58 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Mithridates VI Eupator",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/biography/Mithridates-VI-Eupator",
+        "tier": 1,
+        "title": "Appian, Mithridatic Wars, sections 22 and 23 (translated by Horace White)",
+        "publisher": "Perseus Digital Library, Tufts University",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0230%3Atext%3DMith.%3Achapter%3D4%3Asection%3D22",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Written more than two centuries after the massacre."
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Plutarch, Life of Sulla, chapter 24 (translated by Bernadotte Perrin)",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Sulla*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (chapter 24); claims checked 2026-12-27",
+        "reliability": "Written about two centuries after the massacre."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Memnon, History of Heracleia, chapter 22 (translated by Andrew Smith)",
+        "publisher": "Attalus",
+        "url": "https://www.attalus.org/translate/memnon2.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (chapter 22); claims checked 2026-12-27",
+        "reliability": "Survives only in a summary made in the ninth century."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Terror, Trauma, and Crisis: The Asiatic Vespers and (Un)making of Memory in the Late Roman Republic (Theresa Ruoxi Xu, 2024)",
+        "publisher": "University of British Columbia",
+        "url": "https://doi.org/10.14288/1.0444021",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary and the opening pages read 2026-12-27",
+        "reliability": "A doctoral dissertation."
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Add Appian (Mithridatic Wars 22-23) and Plutarch (Sulla 24) as Tier 1 ancient sources, with a translation link.",
-      "Pre-modern: shows only when the timeline is moved back.",
-      "Party 'Kingdom of Pontus' is new."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Valerius Maximus and Cicero, and a modern estimate of how many Romans lived in the province."
+    ]
   },
   {
     "status": "review",
@@ -44201,12 +44241,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "qibya-massacre",
       "nakba-1948"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44215,6 +44255,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced an encyclopedia that could not be opened with the army’s summary of the court rulings, an archive of the case’s records, a legal study and a news report. Death toll changed from 48 or 49 to a range of 47 to 51. Corrected the curfew notice (half an hour, not none) and Shadmi’s fine (ten prutot). Added the dispute over who gave the order. Published."
       }
     ],
     "id": "kafr-qasim-massacre",
@@ -44259,9 +44303,9 @@
     },
     "scale": {
       "killed": {
-        "low": 48,
-        "high": 49,
-        "note": "48 or 49 Arab citizens of Israel, including children (49 counts an unborn child)"
+        "low": 47,
+        "high": 51,
+        "note": "47 at Kafr Qasim in the court case; 49 with two people killed in nearby villages; 51 as the village counts them"
       },
       "affected": null,
       "notes": ""
@@ -44269,33 +44313,92 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On the first day of the Suez War, Israel imposed a curfew on Arab villages near the Jordanian border, moved up to 5 p.m. without notice. Border Police at Kafr Qasim shot villagers returning from work in the fields who did not know about it.",
-      "who_was_affected": "Arab citizens of Israel from Kafr Qasim: men, women and children.",
-      "what_the_records_show": "An Israeli military court in 1958 convicted eight officers and men; Judge Benjamin Halevy ruled that an order to shoot civilians was 'manifestly illegal', with 'a black flag' flying over it. All sentences were reduced and those convicted were free by 1960. Brigade commander Yissachar Shadmi was fined one piastre. In 2014 President Reuven Rivlin attended the memorial and called it a terrible crime.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "On October 29, 1956, the first day of the Suez War, the curfew on the village of Kafr Qasim was moved from 10 p.m. to 5 p.m. with half an hour’s notice [s1]. The village head warned that people working outside the village could not be told in time [s1]. Between 5 and about 6 p.m., Border Police shot villagers returning from work in the fields who did not know about it [s1].",
+      "who_was_affected": "Arab citizens of Israel. The court case counted 47 people killed at Kafr Qasim, among them nine women and 17 children and teenagers [s2]. A boy and a man were killed that evening in two nearby villages [s1]. The village also counts the unborn child of a woman who was eight months pregnant, and an old man whose heart stopped that night, which makes 51 [s1].",
+      "what_the_records_show": "An Israeli military court in 1958 convicted eight officers and men of murder and acquitted three [s1] [s2]. Judge Benjamin Halevy wrote that an order which is plainly illegal must not be obeyed: such illegality “must wave like a black flag over the given order” [s3]. The sentences ran from 7 to 17 years, but they were cut several times, and all those convicted were free by March 1960 [s1]. The brigade commander, Col. Issachar Shadmi, was acquitted of murder; for imposing the curfew without authority he was reprimanded and fined ten prutot, a few cents [s1] [s2]. In 2014 President Reuven Rivlin came to the memorial ceremony, the first Israeli president to do so [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1956-10-29",
+          "speaker": "Col. Issachar Shadmi, as Maj. Shmuel Malinki testified",
+          "quote": "I don’t want any sentiment, I don’t want any arrests",
+          "source_id": "s3"
+        },
+        {
+          "date": "2014-10-26",
+          "speaker": "President Reuven Rivlin",
+          "quote": "The brutal killing in Kafr Qasim is an anomalous and sorrowful chapter in the history of relations between Arabs and Jews living here",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Who gave the order to shoot people coming home?",
+          "positions": [
+            {
+              "view": "Maj. Malinki testified that he was repeating the orders of his commander, Col. Shadmi, who had said that there were to be no arrests.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The court that tried Shadmi found Malinki’s account unreliable. It held that Shadmi’s words were about people who broke the curfew inside the villages, not about workers coming home.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Kafr Qasim massacre",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/event/Kafr-Qasim-massacre",
+        "tier": 2,
+        "title": "Kafr Qasim Massacre: documents, timeline and the trials",
+        "publisher": "Akevot Institute for Israeli-Palestinian Conflict Research",
+        "url": "https://kafr-qasim-massacre.akevot.org.il/index-en.php",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the summary, the timeline and the pages on the trials); claims checked 2026-12-27",
+        "reliability": "An Israeli research institute that publishes the court records of the case."
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The Kafr Qasim affair: the “black flag” test (summary of the military court rulings, in Hebrew)",
+        "publisher": "Israel Defense Forces",
+        "url": "https://www.idf.il/media/bjdd0xsj/%D7%A4%D7%A8%D7%A9%D7%AA-%D7%9B%D7%A4%D7%A8-%D7%A7%D7%A1%D7%90%D7%9D-1-merged.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The army’s own account of the rulings. It quotes the judgment."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Kufr Qassem: Between Ordinary Politics and Transformative Politics (Leora Bilsky)",
+        "publisher": "Adalah’s Review, volume 3",
+        "url": "https://www.adalah.org/uploads/oldfiles/Public/files/English/Publications/Review/3/Adalah-Review-v3-Law-and-Violence-69-Kufr-Qassem-Ordinary-Politics-Transformative-Politics-Leora-Bilsky.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on the Kufr Qassem decision); claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Israeli president calls 1956 massacre of Arabs a ‘terrible crime’ (October 26, 2014)",
+        "publisher": "Los Angeles Times",
+        "url": "https://www.latimes.com/world/middleeast/la-fg-israel-president-arab-massacre-20141026-story.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the first part of the report read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 1 (1958 verdict) and Tier 2; confirm Britannica URL and Rivlin's 2014 words."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the 1958 judgment itself in the Akevot archive."
+    ]
   },
   {
     "status": "published",
@@ -44893,11 +44996,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "figueiredo-report-indigenous-abuses"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44906,6 +45009,10 @@
       {
         "date": "2026-12-18",
         "change": "STF record could not be opened here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the Supreme Federal Court’s ruling and its report, and added three reports of the case. The number 16 is confirmed, and the record now explains why the court speaks of 12. Dates corrected to June and July 1993. Added the release of those convicted in 2011. Published."
       }
     ],
     "id": "yanomami-haximu-massacre",
@@ -44918,9 +45025,9 @@
       "precision": "exact"
     },
     "date": {
-      "start": "1993-07",
-      "end": "1993-08",
-      "display": "July to August 1993"
+      "start": "1993-06",
+      "end": "1993-07",
+      "display": "June to July 1993"
     },
     "responsible": [
       {
@@ -44953,32 +45060,87 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "In mid-1993 illegal gold miners killed 16 Yanomami at Haximu, near the Brazil-Venezuela border [s1]. A Brazilian court convicted miners of genocide, and in 2006 Brazil's Supreme Federal Court upheld the genocide conviction (RE 351487) [s1].",
-      "who_was_affected": "Yanomami of the Haximu community.",
-      "what_the_records_show": "Brazil's Supreme Federal Court decision RE 351487 (2006) [s1].",
+      "what_happened": "In mid-1993 illegal gold miners killed 16 Yanomami at Haximu, near the Brazil-Venezuela border [s4] [s5]. On June 15 miners ambushed six Yanomami men and shot four of them dead [s3]. After the Yanomami killed a miner in return, about 15 armed men found the community’s camp on July 23 and killed twelve people with guns and machetes [s3]. Most of the men were away at a feast [s4]. A Brazilian court convicted miners of genocide, and in 2006 Brazil’s Supreme Federal Court upheld the genocide conviction [s2].",
+      "who_was_affected": "Yanomami of the Haximu community. The twelve people killed at the camp were old people, women, teenagers and children; one was a baby of one year [s3] [s4].",
+      "what_the_records_show": "Prosecutors charged 24 miners in October 1993, but only five could be fully identified [s3]. A federal judge in Roraima convicted those five of genocide in December 1996 [s3]. The Supreme Federal Court ruled without dissent that the crime was genocide, a crime against the group itself, and was rightly tried by a judge and not a jury [s1] [s2]. The sentences were 19 to 20 years [s2]. In 2011 a court declared the sentences ended and the men were released [s4]. Brazil’s courts have convicted people of genocide in only one or two cases, and this is one of them [s3] [s4].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Was the number 12 or 16?",
+          "positions": [
+            {
+              "view": "The Supreme Federal Court’s report speaks of 12 Yanomami killed, the dead of the attack on the camp.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The usual number, 16, adds the four young men killed in the ambush weeks earlier.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Recurso Extraordinário 351487 (Haximu genocide case, 2006)",
+        "title": "Recurso Extraordinário 351487 (Haximu genocide case), judgment of August 3, 2006",
         "publisher": "Supremo Tribunal Federal, Brazil",
-        "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=2055386",
+        "url": "https://jurisprudencia.stf.jus.br/pages/search/sjur91356/false",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "STF portal fails here 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the court’s summary of its ruling (in Portuguese)); claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Plenário do STF decide que Justiça é competente para julgar massacre de Haximu (August 3, 2006)",
+        "publisher": "Supremo Tribunal Federal, Brazil",
+        "url": "https://noticias.stf.jus.br/postsnoticias/plenario-do-stf-decide-que-justica-e-competente-para-julgar-massacre-de-haximu/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The court’s own report of the ruling, in Portuguese."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Massacre de Haximu: relembre condenação de garimpeiros por genocídio de indígenas Yanomami (February 4, 2023)",
+        "publisher": "G1 (Globo)",
+        "url": "https://g1.globo.com/politica/noticia/2023/02/04/massacre-de-haximu-relembre-condenacao-de-garimpeiros-por-genocidio-de-indigenas-yanomami.ghtml",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Summarizes the prosecutors’ charge of 1993, in Portuguese."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Yanomami: 30 anos depois, massacre de Haximu marca embates (August 20, 2023)",
+        "publisher": "Folha de S.Paulo",
+        "url": "https://www1.folha.uol.com.br/cotidiano/2023/08/trinta-anos-depois-massacre-de-haximu-relembra-embate-politico-sobre-protecao-de-indigenas.shtml",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Supreme Court upholds genocide ruling (August 4, 2006)",
+        "publisher": "Survival International",
+        "url": "https://survivalinternational.org/news/1786",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A campaign group for Indigenous peoples."
       }
     ],
-    "review_notes": [
-      "Open RE 351487 (STF, 2006) or a report of the ruling and check the toll (16), the dates and the genocide conviction."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": {
         "low": 16,
         "high": 16,
-        "note": "16 Yanomami killed, most of them women, children and elderly"
+        "note": "16 Yanomami: four men killed in an ambush in June and twelve people, most of them women, children and old people, killed at the camp in July. The court’s ruling counts the twelve."
       },
       "affected": null,
       "notes": ""
@@ -44987,7 +45149,10 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Bruce Albert’s 1993 report, which is based on the survivors’ accounts."
+    ]
   },
   {
     "status": "review",
@@ -45639,11 +45804,11 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -45652,6 +45817,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced a source that could not be opened with the National Archives’ account of the inquiry, the Central Land Council’s report and the University of Newcastle’s entry. The higher estimate changes from 110 to about 100, the number given by descendants. Added the police apology of 2018. Published."
       }
     ],
     "id": "coniston-massacre",
@@ -45689,7 +45858,7 @@
       "legal": [
         {
           "status": "inquiry",
-          "by": "Board of Enquiry (1929)",
+          "by": "Board of Inquiry (appointed 1928)",
           "quote": "found the killings justified"
         }
       ]
@@ -45697,17 +45866,32 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a dingo trapper was killed in August 1928, police-led parties in Central Australia shot Warlpiri, Anmatyerre and Kaytetye people over several weeks [s1]. A government Board of Enquiry in 1929 found the killings justified [s1].",
-      "who_was_affected": "Warlpiri, Anmatyerre and Kaytetye people.",
-      "what_the_records_show": "The 1929 Board of Enquiry report and Constable Murray's own evidence [s1].",
-      "what_those_responsible_said": [],
+      "what_happened": "On August 7, 1928, Aboriginal men killed a white dingo trapper named Brooks near Coniston station in Central Australia [s1] [s3]. Researchers at the University of Newcastle say that it was a reprisal for his taking one of the men’s wives [s3]. From August to October, parties led by Mounted Constable George Murray rode out three times and shot Warlpiri, Anmatyerre and Kaytetye people [s1] [s3]. A government Board of Inquiry, appointed in December 1928, found the killings justified as self-defence [s1]. No one in the parties was charged [s1].",
+      "who_was_affected": "Warlpiri, Anmatyerre and Kaytetye people [s3]. The inquiry counted 31 dead [s1]. Descendants say that the number is more likely about 100 [s2]. A traditional owner said that people were shot at the water holes and that the springs were then taken over for cattle [s2].",
+      "what_the_records_show": "The Board of Inquiry found that 31 Aboriginal people had been killed and that each death was justified [s1]. Constable Murray said that he had killed 17 people himself, in self-defence [s2]. Two Aboriginal men were tried in Darwin for the murder of Brooks and found not guilty [s1]. In 2018 the Northern Territory’s police commissioner apologised at the site [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2018-08",
+          "speaker": "Reece Kershaw, Northern Territory police commissioner",
+          "quote": "There was no excuse or justification for what occurred here 90 years ago.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "How many were killed?",
           "positions": [
             {
-              "view": "The official tally was 31; Aboriginal oral history and historians put it far higher.",
+              "view": "The Board of Inquiry counted 31, from the reports of the police party itself.",
               "source_id": "s1"
+            },
+            {
+              "view": "Descendants of those killed say that the number is more likely about 100.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The University of Newcastle’s researchers estimate 90. They list other estimates, from 62 by the Central Land Council to 200 or more in Aboriginal accounts.",
+              "source_id": "s3"
             }
           ]
         }
@@ -45716,24 +45900,43 @@
     "sources": [
       {
         "id": "s1",
-        "tier": 2,
-        "title": "Coniston (Colonial Frontier Massacres map entry)",
-        "publisher": "University of Newcastle",
-        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "tier": 1,
+        "title": "Commonwealth Government Records about the Northern Territory, chapter 8 (research guide by Ted Ling, 2011)",
+        "publisher": "National Archives of Australia",
+        "url": "https://www.naa.gov.au/sites/default/files/2020-02/research-guide-government-records-nt.pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on Coniston and the Board of Inquiry); claims checked 2026-12-27",
+        "reliability": "The national archives’ own account of the inquiry, with the file numbers of its records."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Lest we forget: Coniston massacre 1928–2018 (Land Rights News, October 2018)",
+        "publisher": "Central Land Council",
+        "url": "https://www.clc.org.au/wp-content/uploads/2021/03/Land-Rights-News-October-2018.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the report on the 90th anniversary); claims checked 2026-12-27",
+        "reliability": "The land council represents the Aboriginal people of the region."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788–1930: Coniston group of massacres",
+        "publisher": "University of Newcastle",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/groups.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the Coniston entry); claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": {
         "low": 31,
-        "high": 110,
-        "note": "31 officially admitted; Aboriginal accounts and historians estimate up to 110 or more"
+        "high": 100,
+        "note": "31 in the official inquiry; about 100 according to descendants. Some Aboriginal accounts give 200 or more."
       },
       "affected": null,
       "notes": ""
@@ -45743,7 +45946,10 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "parent": "frontier-wars-australia",
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Board of Inquiry’s finding itself (National Archives of Australia, A431, 1950/2768)."
+    ]
   },
   {
     "status": "review",
@@ -45943,12 +46149,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "marshall-islands-nuclear-testing",
       "nevada-test-site-downwinders"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -45957,6 +46163,10 @@
       {
         "date": "2026-12-18",
         "change": "Source could not be opened here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the Royal Commission’s conclusions and added the radiation agency and the National Museum of Australia. Dates and the seven Maralinga explosions are confirmed. Added the commission’s findings, the Black Mist, the Milpuddie family and the payments of 1993 and 1994. Published."
       }
     ],
     "id": "maralinga-nuclear-tests",
@@ -46005,27 +46215,76 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "From 1952 to 1963 Britain tested nuclear weapons in Australia, including seven major blasts at Maralinga in South Australia [s1]. Aboriginal people, including the Maralinga Tjarutja, were moved from their lands, and some were exposed to fallout [s1].",
-      "who_was_affected": "Aboriginal people of the region and Australian and British service personnel.",
-      "what_the_records_show": "The Royal Commission into British Nuclear Tests in Australia (McClelland Royal Commission) reported in 1985 [s1].",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "From 1952 to 1963 Britain tested nuclear weapons in Australia, with the Australian government’s permission [s3]. There were twelve nuclear explosions, including seven major blasts at Maralinga in South Australia in 1956 and 1957 [s3]. Hundreds of smaller trials followed, and it was these that spread plutonium over the site [s3] [s4]. Aboriginal people, including the Maralinga Tjarutja, were moved from their lands and kept away for more than thirty years, and some were exposed to fallout [s2].",
+      "who_was_affected": "Aboriginal people of the region [s2]. In 1957 the Milpuddie family was found camping beside a bomb crater at Maralinga [s4]. After a 1953 test at Emu Field, Aboriginal people at Wallatinna described a “Black Mist” that made some of them sick [s1].",
+      "what_the_records_show": "The Royal Commission reported in 1985 [s1]. It found that the attempts to keep Aboriginal people safe during the first Maralinga tests showed “ignorance, incompetence and cynicism” [s1] [s2]. It found that the site had been chosen on the false belief that its Aboriginal owners did not use the land [s2]. It believed that Aboriginal people did experience fallout as a black mist in 1953, but could not say whether it caused lasting illness [s1]. It found that Prime Minister Menzies had agreed to the tests without asking his Cabinet [s2]. It said that Britain should pay to clean the land and that Australia should compensate the traditional owners [s2]. In 1993 Britain agreed to pay £20 million toward the clean-up, and in 1994 Australia paid 13.5 million Australian dollars to the Aboriginal people of Maralinga [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1956",
+          "speaker": "Alan Butement, chief scientist of Australia’s Department of Supply, about the patrol officer who looked for Aboriginal people near the test site",
+          "quote": "he is apparently placing the affairs of a handful of natives above those of the British Commonwealth of Nations",
+          "source_id": "s4"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Were Aboriginal people harmed by radiation?",
+          "positions": [
+            {
+              "view": "The Royal Commission found that if no Aboriginal people were injured or killed by the Maralinga explosions, “this was a matter of luck” and not of care. It could not rule out that the Milpuddie family was injured.",
+              "source_id": "s2"
+            },
+            {
+              "view": "It did not have enough evidence to say whether the Black Mist caused illness beyond short-term sickness, or the blindness of Yami Lester.",
+              "source_id": "s1"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Royal Commission into British Nuclear Tests in Australia: report (1985)",
-        "publisher": "Parliament of Australia / National Archives of Australia",
-        "url": "https://www.naa.gov.au/explore-collection/defence-and-war-service-records/british-nuclear-tests-australia",
+        "title": "Royal Commission into British Nuclear Tests in Australia: report, volume 1 (November 20, 1985)",
+        "publisher": "Parliament of Australia",
+        "url": "https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22publications%2Ftabledpapers%2FHPP032016010928%22",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "naa.gov.au fails here 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the conclusions on the Black Mist and on Aboriginal safety at Maralinga); claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Royal Commission into British Nuclear Tests in Australia: conclusions and recommendations (1985)",
+        "publisher": "Friends of the Earth Australia (copy of the report’s text)",
+        "url": "https://archive.foe.org.au/sites/default/files/Royal%20Commission%20conclusions%2Brecs.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (conclusions 1 and 2, 90 to 99, 124 to 129 and 169 to 191, and the recommendations); claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "British nuclear weapons testing in Australia",
+        "publisher": "Australian Radiation Protection and Nuclear Safety Agency (ARPANSA)",
+        "url": "https://www.arpansa.gov.au/understanding-radiation/sources-radiation/more-radiation-sources/british-nuclear-weapons-testing",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Maralinga",
+        "publisher": "National Museum of Australia",
+        "url": "https://www.nma.gov.au/defining-moments/resources/maralinga",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the Royal Commission report (1985) or the NAA guide and check the dates, the seven major Maralinga tests and the removal and exposure of Aboriginal people."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
@@ -46035,12 +46294,15 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18",
+    "verified_on": "2026-12-27",
     "came_out": [
       {
         "how": "inquiry",
-        "quote": "The Royal Commission into British Nuclear Tests in Australia (McClelland Royal Commission) reported in 1985"
+        "quote": "The Royal Commission reported in 1985"
       }
+    ],
+    "additions": [
+      "Add the health studies of Australian and British test veterans."
     ]
   },
   {
@@ -51068,9 +51330,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -51083,6 +51345,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime, Repression to Massacre, Repression."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced a general encyclopedia with a historian’s account, a chronicle from the time and the legates’ letter. The record no longer says that about 10,000 died: the leaders claimed almost 20,000, and historians think the town held only 8,000 to 10,000 people. Removed the figure of 700 Cathars, which no source here supports. Added three disputes. Published."
       }
     ],
     "id": "albigensian-crusade-beziers",
@@ -51116,7 +51382,7 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "were slaughtered, although the city probably had only some 700 Cathars"
+          "quote": "killed everyone they met"
         },
         {
           "kind": "persecution",
@@ -51127,52 +51393,120 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "About 10,000 killed at Béziers in 1209 is the figure given in the source here; some accounts say 20,000. Totals for the whole crusade (sometimes 200,000 to 1,000,000) are not reliable."
+      "notes": "The crusade’s leaders reported almost 20,000 killed at Béziers in 1209. Historians think the town had only about 8,000 to 10,000 people. No total for the whole crusade is reliable."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Pope Innocent III called a crusade against the Cathars, a Christian movement the Church declared heretical, in southern France. At Béziers in 1209 the city's inhabitants, around 10,000 people, were slaughtered, although the city probably had only some 700 Cathars. The war went on until the Treaty of Paris in 1229; at Lavaur up to 400 Cathars were burned to death. [s1]",
-      "who_was_affected": "Cathars and the Catholic townspeople of Languedoc who lived among them.",
-      "what_the_records_show": "Chronicles of the crusade and the papal legate's report. [s1]",
+      "what_happened": "In 1208, after a papal legate was murdered, Pope Innocent III called a crusade against heresy in southern France [s1]. Its targets are usually called the Cathars, a Christian movement the Church declared heretical [s1]. The crusade’s legates wrote that they had told the citizens of Béziers to hand over the heretics or leave them, and that the citizens refused [s3]. On July 22, 1209, servant boys from the crusading army broke into Béziers and killed everyone they met, and the town was burned [s1]. It was over in less than three hours [s1]. The war went on until the Peace of Paris in 1229; at Lavaur four hundred townspeople were condemned as heretics and burned [s1].",
+      "who_was_affected": "The townspeople of Béziers and of the lands between the Garonne and the Rhône, most of whom thought of themselves as ordinary Christians [s1].",
+      "what_the_records_show": "The abbot Arnold Amalric, who led the crusade, reported to the pope that almost twenty thousand people had been killed [s1]. About ten years later the monk Caesarius of Heisterbach wrote that the abbot, asked how to tell Catholics from heretics, “is said to have replied”: “Kill them all for the Lord knoweth them that are His” [s2]. The legates’ own letter was written within weeks [s3].",
       "what_is_disputed": [
         {
           "question": "How many died at Béziers?",
           "positions": [
             {
-              "view": "About 10,000 in the source here; other accounts give up to 20,000.",
+              "view": "The legates told the pope that almost twenty thousand were killed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historians put the whole population of Béziers at about 8,000 to 10,000, so the legates’ figure is too high. Laurence Marvin also argues that the destruction was not as complete as the chronicles claim.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Was the massacre ordered?",
+          "positions": [
+            {
+              "view": "Caesarius reports, as something said, that the abbot told the crusaders to kill them all.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The poet William of Tudela says it was done on purpose, to frighten other towns into giving up. Laurence Marvin argues that it was not ordered and came from a failure of command.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Were there Cathars?",
+          "positions": [
+            {
+              "view": "Mark Gregory Pegg argues that no organized Cathar heresy existed before the crusade, and that the crusaders and inquisitors created what they meant to destroy.",
               "source_id": "s1"
             }
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1209-08",
+          "speaker": "Arnold Amalric, abbot of Cîteaux and papal legate, to the pope, as quoted by Mark Gregory Pegg",
+          "quote": "divine vengeance raged marvellously",
+          "source_id": "s1"
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Albigensian Crusade",
-        "publisher": "World History Encyclopedia",
-        "url": "https://www.worldhistory.org/Albigensian_Crusade/",
+        "tier": 2,
+        "title": "The Albigensian Crusade (Mark Gregory Pegg, December 2016)",
+        "publisher": "L’Histoire",
+        "url": "https://www.lhistoire.fr/english-version/the-albigensian-crusade",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Pegg is a historian of the crusade. He argues that there was no organized Cathar church."
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Caesarius of Heisterbach, Dialogue on Miracles, book 5, chapter 21: Of the heresy of the Albigenses",
+        "publisher": "Internet Medieval Sourcebook, Fordham University",
+        "url": "https://sourcebooks.fordham.edu/source/caesarius-heresies.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (chapter 21); claims checked 2026-12-27",
+        "reliability": "A German monk writing about ten years later. He reports the abbot’s words as hearsay."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of the legates Milo and Arnold Amalric to Pope Innocent III, August 1209 (translated by W. A. and M. D. Sibly)",
+        "publisher": "Boydell Press; Cambridge University Press",
+        "url": "https://doi.org/10.1017/9781846150432.004",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the first part of the letter read 2026-12-27",
+        "reliability": "Written by the crusade’s own leaders a few weeks after the massacre."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Death or the Land: The Southern Resistance Against the Albigensian Crusade, 1209–1224 (Mikko Viinikka, 2024)",
+        "publisher": "University of Helsinki",
+        "url": "https://helda.helsinki.fi/server/api/core/bitstreams/05eda111-1c8c-43f1-b7dc-fc1fae55e562/content",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on Béziers); claims checked 2026-12-27",
+        "reliability": "A master’s thesis. It reports the estimates of the historians Strayer, Barber and Marvin."
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Claims check against the source, but it is Tier 2/3; needs a Tier 1 source (a primary chronicle in translation) before publishing."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Laurence Marvin’s study of the massacre (2006) and the chronicles of Peter of les Vaux-de-Cernay and William of Tudela."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -51185,6 +51519,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Famine, War crime to Famine."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Anglo-Saxon Chronicle as a Tier 1 source and a study that quotes Orderic Vitalis. Read the summary of the Cambridge chapter and set out its argument. No number of deaths is shown, as before. Published."
       }
     ],
     "id": "harrying-of-the-north",
@@ -51233,24 +51571,24 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "The chronicler Orderic Vitalis claimed 100,000 died of famine; historians are suspicious of the round figure but find tens of thousands believable. In 1086 Domesday Book still recorded a third of Yorkshire's land as 'waste'."
+      "notes": "The chronicler Orderic Vitalis claimed that more than 100,000 died of famine. Historians doubt the round figure; one finds tens of thousands believable, another thinks the famine was localized. In 1086 Domesday Book still recorded a third of Yorkshire’s land as “waste”."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a northern rebellion backed by a Danish army, William the Conqueror sent raiding parties across the north of England shortly after Christmas 1069 to destroy villages, food and livestock. Famine followed. [s1]",
-      "who_was_affected": "The people of Yorkshire and the north of England.",
-      "what_the_records_show": "Orderic Vitalis claimed as many as 100,000 people died of famine in the following months. John of Worcester wrote of people reduced to eating human flesh, and Symeon of Durham that no village remained inhabited between York and Durham. In 1086 one third of the land in Yorkshire was still recorded as 'waste'. [s1] A 2023 chapter in the Cambridge World History of Genocide argues it was a routine military operation with unusually severe consequences, including a regional famine and a refugee crisis. [s2]",
+      "what_happened": "In 1069 northern rebels and a Danish army took York [s3]. King William marched north, “despoiling and laying waste the shire” [s3]. Shortly after Christmas 1069 he sent raiding parties across the north of England to destroy villages, food and livestock [s1]. Famine followed [s1].",
+      "who_was_affected": "The people of Yorkshire and the north of England [s1].",
+      "what_the_records_show": "Orderic Vitalis, writing two generations later, says that William ordered all crops, herds and food to be burned “so that the whole region north of the Humber might be stripped of all means of sustenance” [s4]. Orderic claimed that more than 100,000 people died in the famine [s1] [s4]. John of Worcester wrote of people reduced to eating human flesh, and Symeon of Durham that no village remained inhabited between York and Durham [s1]. In 1086 one third of the land in Yorkshire was still recorded as “waste” [s1]. A 2023 chapter in the Cambridge World History of Genocide argues it was a routine military operation with unusually severe consequences, because it took place in the depths of winter [s2].",
       "what_is_disputed": [
         {
           "question": "How many died, and was it meant to kill?",
           "positions": [
             {
-              "view": "Orderic's 100,000 is suspect; tens of thousands is believable.",
+              "view": "Orderic’s 100,000 is suspect as a round figure, but a toll in the tens of thousands is believable.",
               "source_id": "s1"
             },
             {
-              "view": "C. P. Lewis argues the harrying was a routine campaign with unusually severe results and a probably localized famine.",
+              "view": "C. P. Lewis argues that the famine was regional but probably localized, that Domesday’s “waste” did not mean physical destruction and was not caused by the harrying alone, and that this was no genocide.",
               "source_id": "s2"
             }
           ]
@@ -51276,18 +51614,41 @@
         "publisher": "Cambridge University Press",
         "url": "https://www.cambridge.org/core/books/cambridge-world-history-of-genocide/william-the-conquerors-harrying-of-the-north-10691070/5BE39C5AD40691CBA4D57F97B6D51ECB",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the publisher’s summary of the chapter read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Anglo-Saxon Chronicle, entry for 1069 (translated by James Ingram)",
+        "publisher": "Avalon Project, Yale Law School",
+        "url": "https://avalon.law.yale.edu/medieval/ang11.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the entries for 1068 and 1069); claims checked 2026-12-27",
+        "reliability": "Written in England close to the events."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Traumas of 1066 in the Literatures of England, Normandy, and Scandinavia (Erin Michelle Goeres, 2024)",
+        "publisher": "Brepols; University College London",
+        "url": "https://discovery.ucl.ac.uk/id/eprint/10180014/1/Goeres_goeres-2024-traumas-of-1066-in-the-literatures-of-england-normandy-and-scandinavia.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the passage that quotes Orderic Vitalis on the harrying); claims checked 2026-12-27",
+        "reliability": "Quotes Orderic in Latin, with Marjorie Chibnall’s translation."
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Claims check against the source, but it is Tier 2/3; needs a Tier 1 source (a primary chronicle in translation) before publishing."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read C. P. Lewis’s chapter in full, and Orderic in Marjorie Chibnall’s edition."
+    ]
   },
   {
     "status": "review",
