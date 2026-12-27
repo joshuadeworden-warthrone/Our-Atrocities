@@ -15,7 +15,7 @@ tidy = lambda s: re.sub(r"(\.\d*?[1-9])0+(?=\D)|\.0+(?=\D)", r"\1", s)
 def sheet():
     """Every icon has the same line, corners and grid, and takes the color of the words beside it."""
     return ('<svg xmlns="http://www.w3.org/2000/svg">\n' + "".join(
-        f'<symbol id="{name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{tidy(x["svg"])}</symbol>\n'
+        f'<symbol id="{name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{tidy(x["svg"])}</symbol>\n'
         for name, x in ICONS.items()) + "</svg>\n")
 
 def icon(name, root="", version="", cls="ico"):

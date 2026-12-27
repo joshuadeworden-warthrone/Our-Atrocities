@@ -26,6 +26,7 @@ jobs:
           pip install --quiet pillow && python scripts/build_photos.py --check
           python scripts/check_accountability.py
           python scripts/build_icons.py --check
+          python scripts/build_emblems.py --check
           node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |

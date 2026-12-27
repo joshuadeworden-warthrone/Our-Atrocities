@@ -4,6 +4,7 @@ This is the only place where the site's destinations are written: a name, its Sp
 scripts/build_pages.py. How the Control Center works: docs/control-center.md. Icons: docs/icons.md.
 """
 import hashlib, html, json, re
+from build_emblems import WEB
 from build_icons import ICONS, ROOT, icon
 
 OUT = ROOT / "data" / "control-center.json"
@@ -25,22 +26,20 @@ SIDE = {"museum", "sanctuary"}  # The Atlas has less room beside its own search:
 GROUPS = [  # The four panels of the launcher
     ("Research", "Investigar", [
         ("workspace", "workspace.html", "Research workspace", "Espacio de investigación", "workspace", "saved records research notes projects boards saved collections guardados notas proyectos"),
+        ("sources", "research.html", "Research sources", "Fuentes", "sources", "primary sources bibliography archives libraries fuentes primarias archivos"),
         ("claims", "atlas.html#section=claims", "Claims Observatory", "Observatorio de afirmaciones", "claims", "conspiracy theories allegations myths teorias mitos"),
-        ("secrets", "atlas.html#section=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados"),
-        ("accountability", "power.html", "Power and Accountability", "Poder y rendición de cuentas", "accountability", "leaders presidents officials justices lideres presidentes")]),
+        ("secrets", "atlas.html#section=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados")]),
     ("Education", "Aprender", [
         ("teachers", TEACHERS, "Teach This History", "Enseñar esta historia", "education", "education teachers lessons classroom students maestros lecciones clase"),
         ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
         ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
-        ("glossary", "glossary.html", "Glossary", "Glosario", "glossary", "terms words definitions terminos definiciones")]),
+        ("events", "events/index.html", "Events by era", "Hechos por época", "timeline", "timeline chronology all events cronologia")]),
     ("Exploration", "Explorar", [
         ("observatory", "observatory.html", "Celestial Observatory", "Observatorio celeste", "observatory", "sky stars planets astronomy moon night cielo estrellas planetas luna"),
         ("belief", "belief.html", "Belief & Power", "Creencia y poder", "belief", "religion religions faith traditions religiones tradiciones"),
-        ("events", "events/index.html", "Events by era", "Hechos por época", "timeline", "timeline chronology all events cronologia"),
-        ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina")]),
+        ("accountability", "power.html", "Power and Accountability", "Poder y rendición de cuentas", "accountability", "leaders presidents officials justices lideres presidentes")]),
     ("Remembrance", "Recordar", [
         ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
-        ("wall", "remembrance.html", "Remembrance Wall", "Muro del recuerdo", "wall", "names memorial nombres"),
         ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
         ("humanity", "progress.html", "Acts of Humanity", "Actos de humanidad", "humanity", "progress repair good progreso reparacion")]),
 ]
@@ -52,9 +51,11 @@ OWN = [  # A visitor's own things. They can be pinned and asked for; the Sanctua
     ("tarot", "sanctuary.html#inside=cards", "Tarot and oracles", "Tarot y oráculos", "tarot", "cards reading runes i ching pendulum cartas runas pendulo"),
 ]
 LESS = [  # The quiet row at the foot
+    ("wall", "remembrance.html", "Remembrance Wall", "Muro del recuerdo", "wall", "names memorial nombres"),
+    ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina"),
+    ("glossary", "glossary.html", "Glossary", "Glosario", "glossary", "terms words definitions terminos definiciones"),
     ("methodology", "methodology.html", "Methodology", "Metodología", "classification", "evidence standard how we check metodo"),
     ("transparency", "transparency.html", "Transparency", "Transparencia", "lens", "coverage verification cobertura"),
-    ("sources", "research.html", "Research sources", "Fuentes", "sources", "primary sources bibliography archives libraries fuentes primarias archivos"),
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
     ("about", "about.html", "About Our Mission", "Nuestra misión", "people", "about mission support donate acerca donar"),
@@ -63,13 +64,16 @@ ALL = MAIN + [p for g in GROUPS for p in g[2]] + OWN + LESS
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
 ico = lambda name, root: icon(name, root, VERSION, "ico ico-now" if name == "now" else "ico")
-PANEL = re.search(r'<path d="([^"]+)"', ICONS["control"]["svg"]).group(1)
+PANEL = "M11.1 1.4v4.900a4.800 4.800 0 0 1-4.800 4.800H1.400C1.400 5.200 5.200 1.400 11.100 1.400z"  # One of the emblem's four panels, turned four times
 SYMBOL = '<svg class="cc-symbol" viewBox="0 0 24 24" aria-hidden="true">' + "".join(f'<g transform="rotate({r} 12 12)"><path d="{PANEL}"/></g>' for r in (0, 90, 180, 270)) + "</svg>"
+# A tile shows the sculpted emblem, and its line icon when the visitor chooses the compact size. Nothing is fetched until the menu opens.
+GEMS = hashlib.sha1(b"".join((ROOT / "assets/img/emblems" / f"{k}-96.webp").read_bytes() for k in sorted(WEB))).hexdigest()[:8]
+gem = lambda name, root: f'<img class="cc-gem" src="{root}assets/img/emblems/{name}-96.webp?v={GEMS}" alt="" width="48" height="48" loading="lazy" decoding="async">'
 both = lambda en, es, tag="span", more="": f'<{tag}{more} data-es="{e_(es)}">{e_(en)}</{tag}>'
 
 def link(p, root, current, cls=""):
     here = ' aria-current="page"' if p[1] == current else ""
-    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{root}{e_(p[1])}" data-cc="{p[0]}"{here}>{ico(p[4], root)}{both(p[2], p[3])}</a>'
+    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{root}{e_(p[1])}" data-cc="{p[0]}"{here}>{gem(p[4], root) if "cc-tile" in cls else ""}{ico(p[4], root)}{both(p[2], p[3])}</a>'
 
 def nav(cls, label, root="", current=""):
     """The main links, then the Control Center. It opens and lists every page without any script; assets/js/control-center.js adds what is personal."""

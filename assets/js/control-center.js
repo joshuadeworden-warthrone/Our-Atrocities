@@ -108,7 +108,7 @@
     for (const t of tools()) list.unshift({ name: t.name, note: tr('On this page', 'En esta página'), find: '', icon: t.icon, href: t.href, run: t.run });
     list.push({ name: tr('Find historical records', 'Buscar registros históricos'), find: 'evidence vault search records registros', icon: 'vault', href: at('index.html') },
       { name: tr('Cambiar a español', 'Switch to English'), find: 'language interface idioma interfaz spanish english español ingles translate', icon: 'language', run: swap },
-      { name: tr('Customize the Control Center', 'Personalizar el Centro de control'), find: 'settings preferences pin shortcuts layout ajustes preferencias fijar', icon: 'settings', run: custom });
+      { name: tr('Customize the Control Center', 'Personalizar el Centro de control'), find: 'settings preferences pin shortcuts layout ajustes preferencias fijar', icon: 'customize', run: custom });
     const s = document.getElementById('open-settings'); if (s) list.push({ name: tr('Reading settings', 'Ajustes de lectura'), find: 'text size contrast motion accessibility settings letra contraste movimiento accesibilidad', icon: 'accessibility', run() { nav.close(); s.click(); } });
     return list;
   }
@@ -185,7 +185,7 @@
     mineBox.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(); } });
     body.append(mineBox); dress(); const to = typeof focus === 'string' ? panel.querySelector(`#${CSS.escape(focus)}`) : focus === undefined || focus?.type ? panel.querySelector('#cc-custom-h') : null; if (to?.id === 'cc-custom-h') body.scrollTop = 0; to?.focus({ preventScroll: to.id === 'cc-custom-h' });
   }
-  const tune = el('button', { type: 'button', onclick: () => custom() }, ico('settings'), tr('Customize', 'Personalizar'));
+  const tune = el('button', { type: 'button', onclick: () => custom() }, ico('customize'), tr('Customize', 'Personalizar'));
   less.append(el('div', { class: 'cc-tools' }, el('button', { type: 'button', lang: es ? 'en' : 'es', onclick: swap }, ico('language'), es ? 'English' : 'Español'), tune));
 
   const control = window.OAControl = { on: false, show() { mineBox?.remove(); mineBox = null; clear(); front(true); paint(); body.scrollTop = 0; }, hide() { mineBox?.remove(); mineBox = null; clear(); front(true); } };

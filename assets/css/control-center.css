@@ -1,7 +1,7 @@
 /* The main pages in the header, the Control Center that opens beside them, and the line icons used on every page.
    research.css, institution.css and site-header.css import this file. The HTML is written by scripts/build_control_center.py.
    How it works: docs/control-center.md. */
-:root{--cc-ground:#121110;--cc-raised:#1d1b18;--cc-line:#37322a;--cc-gold:#d9b878;--cc-bright:#f2d9a6;--cc-text:#f1ebdf;--cc-soft:#b3aa9b;--cc-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--cc-ground:#121110;--cc-raised:#1d1b18;--cc-line:#37322a;--cc-gold:#deb363;--cc-bright:#f2d9a6;--cc-text:#f1ebdf;--cc-soft:#b3aa9b;--cc-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 .ico{display:inline-block;flex:none;width:20px;height:20px;overflow:visible;color:inherit}
 
 /* The header itself */
@@ -11,16 +11,16 @@
 .cc-link .ico{display:none;width:18px;height:18px}
 .cc-link:hover{color:var(--cc-text);background:#ffffff0c}
 .cc-link:active{background:#ffffff14}
-.cc-link[aria-current]{color:var(--cc-bright);background:#d9b8781c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
+.cc-link[aria-current]{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
 :is(.cc-link,.cc-launch,.cc-tile,.cc a,.cc button,.cc input):focus-visible{outline:2px solid var(--cc-bright);outline-offset:2px}
 
 /* The launcher: four panels around an open center. They step apart while the Control Center is open. */
 .cc{position:relative;flex:none}
 .cc-launch{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px 0 10px;border-radius:8px;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
 .cc-launch::-webkit-details-marker{display:none}.cc-launch::marker{content:""}
-.cc-launch:hover,.cc[open] .cc-launch{background:#d9b8781c;color:var(--cc-bright)}
-.cc-launch:active{background:#d9b8782e}
-.cc:has(:is(.cc-tile:not(.cc-copy),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#d9b8781c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
+.cc-launch:hover,.cc[open] .cc-launch{background:#deb3631c;color:var(--cc-bright)}
+.cc-launch:active{background:#deb3632e}
+.cc:has(:is(.cc-tile:not(.cc-copy),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
 .cc-symbol{flex:none;width:22px;height:22px;overflow:visible}
 .cc-symbol path{fill:#d4b06c;transition:transform .28s cubic-bezier(.2,.8,.3,1),fill .2s}
 .cc-symbol g:nth-child(1) path{fill:#ecd3a0}.cc-symbol g:nth-child(2) path{fill:#dcbb7c}.cc-symbol g:nth-child(3) path{fill:#b98f4b}.cc-symbol g:nth-child(4) path{fill:#cfa961}
@@ -54,10 +54,13 @@
 .cc-group .cc-h{text-align:center;padding-inline:0}
 .cc-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:86px;padding:12px 6px 8px;border-radius:10px;color:var(--cc-text);font-weight:500;text-align:center;overflow-wrap:break-word;transition:background-color .15s,color .15s}
 .cc-tile .ico{width:30px;height:30px;color:var(--cc-gold);transition:color .15s}
+/* The sculpted emblem, or the line icon in the compact size. */
+.cc-gem{width:52px;height:52px;transition:filter .15s}.cc-tile .cc-gem+.ico,.cc-compact .cc-gem{display:none}.cc-compact .cc-tile .cc-gem+.ico{display:block}
+.cc-tile:hover .cc-gem{filter:brightness(1.12)}.cc-tile:active .cc-gem{filter:brightness(.92)}
 .cc-tile:hover{background:var(--cc-raised)}
 .cc-tile:hover .ico{color:var(--cc-bright)}
 .cc-tile:active{background:#2a2620}
-.cc-tile[aria-current]{background:#d9b8781c;color:var(--cc-bright)}
+.cc-tile[aria-current]{background:#deb3631c;color:var(--cc-bright)}
 .cc-main{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line)}
 .cc-copy{display:none}
 
@@ -91,7 +94,7 @@
 .cc-found [role=option]>span{min-width:0;display:grid;gap:1px}
 .cc-found small{color:var(--cc-soft);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cc-found [role=option]:hover{background:var(--cc-raised)}
-.cc-found [aria-selected=true],.cc-found [aria-selected=true]:hover{background:#d9b87824;color:var(--cc-bright);box-shadow:inset 2px 0 0 var(--cc-gold)}
+.cc-found [aria-selected=true],.cc-found [aria-selected=true]:hover{background:#deb36324;color:var(--cc-bright);box-shadow:inset 2px 0 0 var(--cc-gold)}
 .cc-note{margin:0;padding:8px 10px;color:var(--cc-soft)}
 
 /* Making it your own */
@@ -158,6 +161,7 @@
  .cc-group .cc-h{grid-column:1/-1;text-align:left;padding:0 8px 4px}
  .cc-panel :is(.cc-tile,.cc-compact .cc-tile){flex-direction:row;justify-content:flex-start;gap:11px;min-height:50px;padding:6px 8px;font-size:14px;text-align:left}
  .cc-tile .ico,.cc-compact .cc-tile .ico{width:25px;height:25px}
+ .cc-gem{width:40px;height:40px}
  .cc-compact .cc-tile{min-height:44px}
  .cc-icons :is(.cc-main,.cc-group){grid-template-columns:repeat(4,1fr)}.cc-panel.cc-icons .cc-tile{justify-content:center}
  .cc-chip,.cc-pick label{min-height:44px}
