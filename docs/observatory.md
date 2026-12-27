@@ -75,6 +75,25 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
 
+## Beyond Earth
+
+`beyond-earth.html` is one flight from 300 km above the ground to the edge of what can be seen, with ten stops and an experiment at each: Newton's cannon, a laser echo from the moon, Voyager 1, the parallax of 61 Cygni, the shadows of TRAPPIST-1, a constellation from the side, the star S2, Hubble's lamp in Andromeda, his 24 nebulae, and the oldest light. `data/observatory/stops.json` holds the texts (built like a bench of Age of Discovery, plus `view`: distance as the power of ten in meters, and the side it is seen from); `scripts/build_beyond.py` writes them into the page as plain HTML. `space.js` draws space on an ordinary canvas, so no graphics card is needed; `far.js` measures and needs no page; `draw-far.js` draws the experiments as SVG; `beyond.js` runs the page. `#s2` leads to a stop, `#s2/try` to its experiment.
+
+What stands where:
+
+- **Stars:** the 10,050 of the HYG catalogue that have a usable distance and are bright to the eye or near to us (`far-stars.bin`, 11 bytes each: right ascension, declination, distance, true brightness, color). **Galaxies:** 10,042 of the OpenNGC catalogue, placed by their redshift (`far-galaxies.bin`, 9 bytes each). `far.json` holds the stars that are named or belong to a figure. `python3 -I scripts/build_far_data.py <hyg.csv> <NGC.csv>` writes all three.
+- **Distances of neighbors:** Triangulum Galaxy 840 kpc (arXiv 2304.00037), Large Magellanic Cloud 49.59 kpc (Pietrzynski 2019), Small Magellanic Cloud 62.44 kpc (Graczyk 2020). The edge and the age use the Planck 2018 numbers.
+- **Voyager 1** flies a straight, even line through two dated distances: 40.1 times earth to sun on February 14, 1990, and one light-day from the earth on November 18, 2026, 10:16 UT.
+
+What is simplified, and said on the page:
+
+- The Milky Way from outside is a drawing after measured arms, and the shapes of the near galaxies are drawn. Planets are dots much larger than life.
+- Galaxies placed by redshift stand a little nearer or farther than they are, because they also move on their own. The dark wedges are where our own galaxy hides what lies behind.
+- The cannon knows no air. The dip of a TRAPPIST-1 planet is worked out from its published size, with an evenly bright star. The figures turn as if the stars stood still.
+- Space is shown at one moment; the light that we see from far away is old.
+
+`expect` works as for the benches, and `check_sky.mjs` measures every number. `node scripts/build_og.js --beyond` draws the pictures.
+
 ## A sky in a film
 
 ```json
