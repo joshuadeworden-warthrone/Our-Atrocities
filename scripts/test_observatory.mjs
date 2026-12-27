@@ -23,7 +23,10 @@ async function visit({hash='',lang='en',size=[1000,700],init,routes,path='observ
  if(init)await page.addInitScript(init);if(routes)await routes(page);
  await page.goto(base+path+hash);if(path==='observatory.html'&&!fails&&more.javaScriptEnabled!==false){await page.waitForSelector('body[data-ready]');await page.evaluate(async()=>{const s=document.querySelector('script[type=module][src*="observatory/app.js"]').src;globalThis.sky=await import(s);});}
  return {page,context,errors,away,look:()=>page.evaluate(()=>({az:sky.scene.look.az,alt:sky.scene.look.alt,fov:sky.scene.look.fov})),d:()=>page.evaluate(()=>sky.S.d),card:()=>page.evaluate(()=>sky.S.card&&sky.S.card.type+':'+sky.S.card.id),
-  still:()=>page.waitForFunction(()=>{const k=sky.scene.look,now=[k.az,k.alt,k.fov],was=globalThis.__was;globalThis.__was=now;return !!was&&now.every((x,i)=>Math.abs(x-was[i])<.002);},null,{polling:300}),
+  // the eye has come to rest: the same view four times in a row, so that a glide which has not begun yet is not taken for rest
+  still:async()=>{await page.evaluate(()=>{globalThis.__was=null;globalThis.__same=0;});await page.waitForFunction(()=>{const k=sky.scene.look,now=[k.az,k.alt,k.fov],was=globalThis.__was;globalThis.__was=now;globalThis.__same=was&&now.every((x,i)=>Math.abs(x-was[i])<.002)?globalThis.__same+1:0;return globalThis.__same>=3;},null,{polling:200});},
+  // words that change with the next picture
+  says:(id,re)=>page.waitForFunction(([id,re])=>new RegExp(re).test(document.getElementById(id).textContent),[id,re.source]).catch(async()=>assert.match(await page.textContent('#'+id),re)),
   until:(f,a)=>page.waitForFunction(f,a),close:async()=>{if(!fails)assert.deepEqual(errors,[],'no errors on the page');assert.deepEqual(away,[],'nothing is sent or fetched outside this site');await context.close();}};
 }
 const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),turn=(a,b)=>Math.abs((a-b+540)%360-180);
@@ -76,18 +79,18 @@ const parts={
  // A place and a date by hand: old calendars, days that never were, nonsense, a shared place, and a visit that is remembered
  async when(){
   const v=await visit(),{page}=v,put=async o=>{for(const [k,x] of Object.entries(o)){const e=page.locator('#ob-f-'+k);if(await e.evaluate(e=>e.tagName)==='SELECT')await e.selectOption(x);else await e.fill(x);}await page.click('#ob-form button:not([type=button])');};
-  await page.click('#ob-when');await put({place:'Athens',day:'15',month:'3',year:'44',era:'bce',time:'06:00'});assert.ok(!await page.isVisible('#ob-sheet-when'));assert.match(await page.textContent('#ob-date'),/44 BCE/);assert.match(await page.textContent('#ob-at'),/Athens/);
+  await page.click('#ob-when');await put({place:'Athens',day:'15',month:'3',year:'44',era:'bce',time:'06:00'});assert.ok(!await page.isVisible('#ob-sheet-when'));await v.says('ob-date',/44 BCE/);await v.says('ob-at',/Athens/);
   await page.click('#ob-when');await put({day:'10',month:'10',year:'1582',era:'ce'});assert.match(await page.textContent('#ob-f-say'),/do not exist/);await put({day:'31',month:'2',year:'2000'});assert.match(await page.textContent('#ob-f-say'),/no such day/);await put({day:'1',year:'9999'});assert.match(await page.textContent('#ob-f-say'),/3000/);
-  await put({year:'2700',era:'bce',day:'1'});assert.ok(await page.isVisible('#ob-doubt'),'an old date says how unsure the clock is');
-  await page.click('#ob-when');await put({lat:'95'});assert.match(await page.textContent('#ob-f-say'),/Latitude/);await put({lat:'-33.9',lon:'18.4',year:'2030',era:'ce'});assert.match(await page.textContent('#ob-at'),/33.90° S/);
-  await page.reload();await page.waitForSelector('body[data-ready]');assert.match(await page.textContent('#ob-at'),/33.90° S/,'the place is remembered');assert.deepEqual(await page.evaluate(()=>[Object.keys(localStorage).filter(k=>/observ/.test(k)),document.cookie]),[['oa-observatory'],''],'in this browser alone');await v.close();
+  await put({year:'2700',era:'bce',day:'1'});await page.waitForSelector('#ob-doubt');
+  await page.click('#ob-when');await put({lat:'95'});assert.match(await page.textContent('#ob-f-say'),/Latitude/);await put({lat:'-33.9',lon:'18.4',year:'2030',era:'ce'});await v.says('ob-at',/33.90° S/);
+  await page.reload();await page.waitForSelector('body[data-ready]');await v.says('ob-at',/33.90° S/);assert.deepEqual(await page.evaluate(()=>[Object.keys(localStorage).filter(k=>/observ/.test(k)),document.cookie]),[['oa-observatory'],''],'in this browser alone');await v.close();
   const g=await visit({geolocation:{latitude:40.7128,longitude:-74.006},permissions:['geolocation']});await g.page.click('#ob-when');await g.page.click('#ob-f-here');await g.until(()=>document.getElementById('ob-f-lat').value==='40.70');await g.page.click('#ob-form button:not([type=button])');assert.deepEqual((await g.page.evaluate(()=>[sky.S.place.lat,sky.S.place.lon])),[40.7,-74],'only as exact as a town');await g.close();
   const n=await visit();await n.page.click('#ob-when');await n.page.click('#ob-f-here');await n.until(()=>/did not share/.test(document.getElementById('ob-f-say').textContent));await n.close();
  },
  async time(){
   const v=await visit(),{page}=v,d=await v.d();for(const [i,least,most] of [[1,.0002,.2],[3,.99,60],[4,365,9000]]){await page.evaluate(d=>sky.setTime(d),d);await page.selectOption('#ob-speed',String(i));await page.click('#ob-play');await v.until(([d,l])=>sky.S.d>d+l,[d,least]);await page.click('#ob-play');const gone=await v.d()-d;assert.ok(gone<most,`speed ${i}: ${gone} days`);if(i>2)near(gone,Math.round(gone),1e-6,'whole days, so that night stays night');}
-  await page.click('#ob-fwd');await page.click('#ob-back');await page.evaluate(()=>sky.setTime(1e9));assert.match(await page.textContent('#ob-date').then(async()=>{await page.waitForTimeout(300);return page.textContent('#ob-date');}),/300[01]/,'time ends at the year 3000');
-  await page.click('#ob-now');near(await v.d(),await page.evaluate(()=>Date.now()/864e5-10957.5),1e-3,'back to now');assert.ok(!await page.isVisible('#ob-now'));await v.close();
+  await page.click('#ob-fwd');await page.click('#ob-back');await page.evaluate(()=>sky.setTime(1e9));await v.says('ob-date',/300[01]/);
+  await page.click('#ob-now');near(await v.d(),await page.evaluate(()=>Date.now()/864e5-10957.5),1e-3,'back to now');await page.waitForSelector('#ob-now',{state:'hidden'});await v.close();
  },
  async layers(){
   const v=await visit({kept:{place:{en:'Rome',lat:41.9,lon:12.5,zone:'Europe/Rome'}}}),{page}=v;await page.click('#ob-layers');for(const k of await page.$$eval('[data-layer]',x=>x.map(e=>e.dataset.layer).filter(k=>k!=='flat'))){const was=await page.isChecked(`[data-layer="${k}"]`);await page.setChecked(`[data-layer="${k}"]`,!was);await page.waitForTimeout(60);await page.setChecked(`[data-layer="${k}"]`,was);}
@@ -112,7 +115,7 @@ const parts={
   const js=await visit({javaScriptEnabled:false});const text=await js.page.innerText('main');assert.match(text,/Thuban/);assert.match(text,/JavaScript/i);await js.context.close();
  },
  async spanish(){
-  const v=await visit({lang:'es',hash:'#moment=galileo-first-night'}),{page}=v;assert.equal(await page.getAttribute('html','lang'),'es');assert.match(await page.textContent('#ob-date'),/enero/);const left=await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length);assert.equal(left,0);await page.click('#ob-find');await page.fill('#ob-q','osa mayor');assert.ok(await page.locator('#ob-hits li').count()>0,'found by its Spanish name');await page.keyboard.press('Escape');await page.selectOption('#ob-lang','en');await page.waitForSelector('html[lang=en] body[data-ready]');await v.close();
+  const v=await visit({lang:'es',hash:'#moment=galileo-first-night'}),{page}=v;assert.equal(await page.getAttribute('html','lang'),'es');await v.says('ob-date',/enero/);const left=await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length);assert.equal(left,0);await page.click('#ob-find');await page.fill('#ob-q','osa mayor');assert.ok(await page.locator('#ob-hits li').count()>0,'found by its Spanish name');await page.keyboard.press('Escape');await page.selectOption('#ob-lang','en');await page.waitForSelector('html[lang=en] body[data-ready]');await v.close();
  },
  // The film on the museum's stage: its skies are drawn, the same moment gives the same sky, and without a graphics card a drawing stands in
  async film(){
