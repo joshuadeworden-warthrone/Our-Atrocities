@@ -2,6 +2,64 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-zanj-rebellion",
+      "date": "2026-12-27",
+      "record": "zanj-rebellion",
+      "kind": "date",
+      "before": "The enslaved laborers rose up in 868.",
+      "after": "The revolt began in September 869.",
+      "why": "Al-Tabari, who lived through the revolt, dates its first day to September 9, 869, and the scholarly histories agree.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-khmelnytsky-uprising-massacres",
+      "date": "2026-12-27",
+      "record": "khmelnytsky-uprising-massacres",
+      "kind": "number",
+      "before": "No number shown; chronicles were said to give 100,000 or more.",
+      "after": "Up to 20,000 Jews died, from all causes.",
+      "why": "Shaul Stampfer’s population study finds no more than 18,000 to 20,000 Jewish deaths out of about 40,000, and possibly far fewer. No opened source gives the figure of 100,000.",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-timur-conquests",
+      "date": "2026-12-27",
+      "record": "timur-conquests",
+      "kind": "number",
+      "before": "Popular lists give 15 to 20 million deaths.",
+      "after": "No total is shown.",
+      "why": "No source read for the entry supports or discusses a total. The sources give figures only for single cities, and those come from chroniclers.",
+      "sources": [
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-european-witch-trials",
+      "date": "2026-12-27",
+      "record": "european-witch-trials",
+      "kind": "fact",
+      "before": "About three in four of the accused were women.",
+      "after": "Most of the accused were women.",
+      "why": "The share rested on a student journal, which cannot carry a number. Brian Levack’s history says that most were women; the Scottish share of 84 percent stays.",
+      "sources": [
+        "s9",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-circassian-genocide",
       "date": "2026-12-27",
       "record": "circassian-genocide",
