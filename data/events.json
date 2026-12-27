@@ -7817,9 +7817,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -7828,6 +7828,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1: IAGS December 16, 2007 resolution and 80 percent vote confirmed. Cut Seyfo, labor battalions, Greece/Sweden recognition (not in source). Still needs a Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the advocacy site’s copy of the scholars’ resolution with the association’s own copy. Added two studies by the historian David Gaunt and colleagues, a resolution of the U.S. House of Representatives and a statement of Turkey’s foreign ministry. Added what the early Assyrian delegations reported about the number killed, and the historians’ caution about every figure. The record no longer says “mass executions, death marches and starvation”, which came from a press release; it now gives what the two studies describe. Turkey’s position and the U.S. role now have sources. Cited each sentence. Published."
       }
     ],
     "id": "assyrian-greek-genocides",
@@ -7862,7 +7866,11 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "mass executions, death marches and starvation"
+          "quote": "massacres, deportations and expulsions"
+        },
+        {
+          "kind": "removal",
+          "quote": "had been deported to the interior"
         }
       ],
       "interpretation": [
@@ -7875,26 +7883,50 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Death estimates vary widely and are not yet sourced; see review notes."
+      "notes": "Assyrians: the earliest stated numbers of victims range from 180,000 to 275,000 (Gaunt, Atto and Barthoma). No sourced total for Ottoman Greeks has been read; the often-quoted 353,000 for Pontic Greeks lacks evidence (Gaunt)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Alongside the Armenian genocide, Ottoman forces carried out a campaign against Assyrian (Syriac and Chaldean) and Greek Orthodox (Pontian and Anatolian) Christians, involving mass executions, death marches and starvation, according to the International Association of Genocide Scholars.",
-      "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire.",
-      "what_the_records_show": "In December 2007 the International Association of Genocide Scholars passed a resolution, with over 80 percent of voting members in favor, stating that the Ottoman campaign constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
-      "what_those_responsible_said": [],
+      "what_happened": "Between 1914 and 1923 the Ottoman Empire carried out a campaign against its Christian minorities: Armenians, Assyrians, and Pontian and Anatolian Greeks [s2]. Before 1914 the Assyrians, a name used here for the traditionally Syriac-speaking Christian communities, lived in what is now south-east Turkey, north-western Iran and the northern parts of Syria and Iraq [s3]. They suffered massacres, deportations and expulsions at the same time as the Armenian genocide [s3]. In areas of Ottoman Greek settlement there were arrests and executions of leaders, massacres, plunder and the torching of villages [s4]. From May 1919 until 1923 there were further massacres and deportations against the background of the Greco-Turkish war, and 1922 was the most intensive year [s4]. By the spring of 1922 the bulk of the Greek population of the Pontos region, on the Black Sea, had been deported to the interior [s4]. An exchange of populations under the Convention of Lausanne of January 1923 then sent the remaining Greek Orthodox to Greece and Muslims in Greece to Turkey [s4].",
+      "who_was_affected": "Assyrian and Greek Orthodox Christians of the Ottoman Empire [s2]. In 1919 Assyrians of all denominations told the Paris Peace Conference that 250,000 of their people had been killed, about half of the original population [s3]. A doctor at the Near East Relief hospital in Kharput recorded 18,000 Pontic Greeks arriving in 38 convoys between May 1921 and January 1922; many others had died on the way [s4].",
+      "what_the_records_show": "In 2007 the International Association of Genocide Scholars resolved that the Ottoman campaign against Christian minorities of the Empire between 1914 and 1923 constituted a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks [s2]. Its press release said that over eighty percent of the members who voted supported the resolution [s1]. The earliest stated numbers of Assyrian victims range from 180,000 to 275,000, and the historians who report them write that their accuracy is impossible to check [s3]. For the Pontic Greeks, the historian David Gaunt writes that an often-quoted figure of 353,000 deaths lacks evidence [s4]. Greece’s parliament recognized a genocide of the Black Sea Greeks in 1994 [s4]. In October 2019 the U.S. House of Representatives agreed, by 405 votes to 11, to a resolution that speaks of a “campaign of genocide against Armenians, Greeks, Assyrians, Chaldeans, Syriacs, Arameans, Maronites, and other Christians” [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "2007-05-23",
+          "speaker": "Ministry of Foreign Affairs of Turkey, on the Pontian Greek genocide allegations",
+          "quote": "do not have any historical or scientific basis",
+          "source_id": "s6"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Is the genocide label settled?",
           "positions": [
             {
-              "view": "The IAGS recognizes both as genocide.",
-              "source_id": "s1"
+              "view": "The International Association of Genocide Scholars holds that the campaign was a genocide against Armenians, Assyrians, and Pontian and Anatolian Greeks.",
+              "source_id": "s2"
             },
             {
-              "view": "Turkey rejects the term (source needed). Death tolls are poorly documented.",
-              "source_id": "s1"
+              "view": "Turkey’s foreign ministry says the allegations of a Pontian Greek genocide are a distortion of the historical facts.",
+              "source_id": "s6"
+            },
+            {
+              "view": "David Gaunt writes that only the actions against the Pontic Greeks have won political and scholarly recognition as genocide, and that historians in Greece dispute whether the term applies, because the Greek communities were destroyed during a war in which Greece was the aggressor.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "For Assyrians, the earliest stated numbers range from 180,000 to 275,000; their accuracy cannot be checked.",
+              "source_id": "s3"
+            },
+            {
+              "view": "For Pontic Greeks, the often-quoted figure of 353,000 lacks evidence, and no sourced total for Ottoman Greeks has been read for this entry.",
+              "source_id": "s4"
             }
           ]
         }
@@ -7908,25 +7940,77 @@
         "publisher": "greek-genocide.net (reproducing the IAGS release)",
         "url": "https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
         "archived_url": "https://web.archive.org/web/20261220150411/https://greek-genocide.net/index.php/overview/internal/press-release-international-asociation-of-genocide-scholars-2007",
-        "checked": "2026-12-17",
-        "link_status": "opened and read (advocacy site reproducing the IAGS release); claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read 2026-12-27 (an advocacy site reproducing the association’s press release); cited only for the press release, and the resolution itself is cited from the association’s own copy (s2)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Resolution of the International Association of Genocide Scholars on the Assyrian and Greek genocides (2007)",
+        "publisher": "International Association of Genocide Scholars",
+        "url": "https://genocidescholars.org/wp-content/uploads/2019/04/IAGS-Resolution-Assyrian-and-Greek-Genocide.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Introduction: Contextualizing the Sayfo in the First World War (David Gaunt, Naures Atto and Soner O. Barthoma), in Let Them Not Return: Sayfo, the Genocide against the Assyrian, Syriac and Chaldean Christians in the Ottoman Empire",
+        "publisher": "Berghahn Books",
+        "url": "https://www.berghahnbooks.com/downloads/intros/GauntLet_intro.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages and the passage on the number of victims read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "David Gaunt, chapter on the Ottoman Christian minorities, section “The Case of the Pontic Greeks”, in The I.B. Tauris Handbook of the Late Ottoman Empire",
+        "publisher": "Bloomsbury",
+        "url": "https://www.bloomsburyonlineresources.com/the-i-b-tauris-handbook-of-the-late-ottoman-empire/david-gaunt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the section on the Pontic Greeks read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "H.Res.296, Affirming the United States record on the Armenian Genocide (agreed to October 29, 2019)",
+        "publisher": "U.S. House of Representatives (Congress.gov)",
+        "url": "https://www.congress.gov/bill/116th-congress/house-resolution/296/text",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A resolution passed a century after the events; it records the position of the House, not new evidence."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Press statement No. 80 regarding the events organized in the context of the so-called Pontian-Greek genocide (May 23, 2007, unofficial translation)",
+        "publisher": "Republic of Türkiye, Ministry of Foreign Affairs",
+        "url": "https://www.mfa.gov.tr/_p_no_80---23-may-2007_-press-statement-regarding-the-events-organized-in-the-context-of-the-so-called-pontian---greek-genocide-_unofficial-translation_-__p_.en.mfa",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Turkish government’s own statement of its position."
       }
     ],
-    "review_notes": [
-      "Needs at least one Tier 1 source before publishing (for example consular reports in FRUS or British Foreign Office records).",
-      "Source s1 is an advocacy site reproducing the IAGS release; find the IAGS's own copy.",
-      "Death ranges for Assyrians and Greeks need two Tier 2 sources each (for example David Gaunt for Assyrians).",
-      "May be better as two separate events. Joshua to decide.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "US diplomats reported on the deportations, and the US-chartered Near East Relief aided survivors."
+      "text": "A 2019 resolution of the House of Representatives records that the U.S. ambassador to the Ottoman Empire, Henry Morgenthau, led protests against what he called a “campaign of race extermination”, and that Near East Relief, chartered by an Act of Congress, raised $116,000,000 between 1915 and 1930 [s5].",
+      "source_ids": [
+        "s5"
+      ]
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Source 'Seyfo', northwestern Persia, labor battalions, the 1923 end date, and recognition by Greece and Sweden (cut)."
-    ],
-    "verified_on": "2026-12-17"
+      "Read a contemporaneous official record (U.S. consular reports in Foreign Relations of the United States, or British Foreign Office papers) and add what it shows.",
+      "Add the events in north-western Persia and the labor battalions, each sourced.",
+      "Find a second scholarly estimate of Ottoman Greek deaths.",
+      "Consider splitting this entry into two, one for the Assyrians and one for the Ottoman Greeks."
+    ]
   },
   {
     "status": "published",
@@ -9464,10 +9548,10 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "established",
     "content_warning": true,
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -9484,6 +9568,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two Tier 1 sources: the British government’s Bryce Report of 1915 and the report of the Paris peace conference’s commission on responsibility of March 1919. Added the dispute over whether the civilians killed in 1914 were fighters. The death figures are unchanged. Cited each sentence. Published."
       }
     ],
     "id": "world-war-i",
@@ -9539,11 +9627,25 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "World War I was fought from 1914 to 1918 between the Allied powers (including France, Britain, Russia, Italy and from 1917 the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria). After invading Belgium and France in August 1914, the German army killed some 6,500 Belgian and French civilians that autumn. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine. Poison gas was used for the rest of the war. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries). Fighting on the Western Front ended on November 11, 1918.",
-      "who_was_affected": "More than 8.5 million soldiers died. Scholars estimate as many as 13 million non-combatants died from violence, famine and disease linked to the war. Civilians in occupied Belgium and northern France, and Christian minorities in the Ottoman Empire, were deliberately targeted.",
-      "what_the_records_show": "Horne and Kramer's study of German army and Allied records, published by Yale University Press, documents the deaths of some 6,500 Belgian and French civilians in 1914. The Imperial War Museum records that about 3 per cent of gas casualties died immediately and hundreds of thousands of veterans suffered for years afterward.",
+      "what_happened": "World War I was fought from 1914 to 1918 between the Allies (including Britain, France, Russia and later Italy and the United States) and the Central Powers (Germany, Austria-Hungary, the Ottoman Empire and Bulgaria) [s1]. After invading Belgium and France in August 1914, the German army killed some 6,500 Belgian and French civilians that autumn [s2]. In April 1915, at Ypres, the German army made the war's first major gas attack, releasing clouds of chlorine [s3]. Poison gas was used for the rest of the war; the British first used it in September 1915, and the German army was its most prolific user [s3]. In the Ottoman Empire, the government carried out the deportation and mass killing of Armenians, Assyrians and Greeks (see the linked genocide entries) [s7] [s8]. Fighting on the Western Front ended on November 11, 1918 [s1].",
+      "who_was_affected": "More than 8.5 million soldiers died [s1]. Scholars estimate that as many as 13 million non-combatants died, mostly from starvation, disease, military action and massacres [s1]. Civilians in invaded Belgium and France, and Christian minorities in the Ottoman Empire, were deliberately targeted [s2] [s7] [s8].",
+      "what_the_records_show": "John Horne and Alan Kramer’s study, based on military reports, official and private records, witness evidence and war diaries, documents the deaths of some 6,500 Belgian and French civilians in 1914 [s2]. A committee appointed by the British prime minister in December 1914 reported that there had been “deliberate and systematically organised massacres of the civil population” in many parts of Belgium [s5]. In March 1919 a commission of the Paris peace conference concluded that the Central Empires and their allies had carried on the war “by barbarous or illegitimate methods” [s6]. Its list of offences included the use of deleterious and asphyxiating gases [s6]. The Imperial War Museum records that 3 per cent of gas casualties proved immediately fatal and that hundreds of thousands of former soldiers suffered for years afterward [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Were the civilians killed in Belgium and France in 1914 fighters?",
+          "positions": [
+            {
+              "view": "German accounts at the time insisted that the civilians were guerrillas, executed for illegal resistance.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Horne and Kramer conclude that this claim began in a collective delusion among German soldiers.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -9553,8 +9655,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/world-war-i",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -9563,8 +9665,8 @@
         "publisher": "Yale University Press",
         "url": "https://yalebooks.yale.edu/9780300107913/german-atrocities-1914",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -9573,8 +9675,8 @@
         "publisher": "Imperial War Museums",
         "url": "https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
         "archived_url": "https://web.archive.org/web/20260425141537/https://www.iwm.org.uk/history/first-world-war/how-gas-became-a-terror-weapon-in-the-first-world-war",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
@@ -9585,16 +9687,55 @@
         "archived_url": "https://web.archive.org/web/20250401194915/https://www.va.gov/opa/publications/factsheets/fs_americas_wars.pdf",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report of the Committee on Alleged German Outrages (the Bryce Report, 1915)",
+        "publisher": "Committee appointed by the British government (copy at the Avalon Project, Yale Law School)",
+        "url": "https://avalon.law.yale.edu/20th_century/brycere.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the appointment, the section on looting and burning, and the conclusions read 2026-12-27",
+        "reliability": "A wartime report by a committee of the British government, one of the countries at war with Germany."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Commission on the Responsibility of the Authors of the War and on Enforcement of Penalties: report presented to the Preliminary Peace Conference, March 29, 1919 (reprinted in the American Journal of International Law, 1920)",
+        "publisher": "Preliminary Peace Conference, Paris (copy at the University of Cologne)",
+        "url": "https://iipsl.jura.uni-koeln.de/sites/iipsl/Lehre/Materialien/SS_2019/Voelkerstrafrecht/Zusatz_01.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; chapter II and its conclusions read 2026-12-27",
+        "reliability": "A report by the victorious powers on the conduct of the defeated ones."
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Resolution of the International Association of Genocide Scholars on the Assyrian and Greek genocides (2007)",
+        "publisher": "International Association of Genocide Scholars",
+        "url": "https://genocidescholars.org/wp-content/uploads/2019/04/IAGS-Resolution-Assyrian-and-Greek-Genocide.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Introduction: Contextualizing the Sayfo in the First World War (David Gaunt, Naures Atto and Soner O. Barthoma), in Let Them Not Return: Sayfo, the Genocide against the Assyrian, Syriac and Chaldean Christians in the Ottoman Empire",
+        "publisher": "Berghahn Books",
+        "url": "https://www.berghahnbooks.com/downloads/intros/GauntLet_intro.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages read 2026-12-27"
       }
     ],
     "related": [
       "armenian-genocide",
       "assyrian-greek-genocides"
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: the Bryce Report (1915), the German 'White Book' (1915), or the 1919 Commission on the Responsibility of the Authors of the War.",
-      "Cut until sourced: 'mass executions and burned towns' (the Yale page doesn't describe them; check the book)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "The United States fought in the war in 1917 and 1918; about 116,500 US service members died, 53,402 of them in battle [s4].",
@@ -9602,10 +9743,12 @@
         "s4"
       ]
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Add the 'franc-tireur' dispute, gas use by other armies, the naval blockade's civilian toll and submarine warfare, each sourced."
-    ],
-    "verified_on": "2026-12-18"
+      "Read the German government’s ‘White Book’ of 1915 and add its account in its own words.",
+      "Add the naval blockade’s civilian toll and submarine warfare, each sourced.",
+      "Add what historians say about the reliability of the Bryce Report."
+    ]
   },
   {
     "status": "published",
@@ -9813,10 +9956,10 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "related": [
       "anfal-campaign"
     ],
@@ -9832,6 +9975,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added six sources: the UN specialists’ report of 1984, the Secretary-General’s note of 1986, the Security Council president’s statement of March 21, 1986, the UN’s history of its observer mission, the Secretary-General’s 1991 finding on the attack of September 22, 1980 (as quoted at the International Court of Justice) and the National Security Archive’s documents on U.S. support for Iraq. The finding that Iraq used chemical weapons, the dates and the U.S. role now have sources. Removed the mention of chemical attacks on Iraqi Kurds until a source is read for it here. The death toll is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "iran-iraq-war",
@@ -9867,11 +10014,18 @@
       "misconduct": [
         {
           "kind": "weapons",
-          "quote": "Iraq used chemical weapons, including mustard gas and nerve agents"
+          "quote": "Iraqi forces had used chemical weapons against Iranian forces on many occasions"
         },
         {
           "kind": "killing",
-          "quote": "attacks on cities"
+          "quote": "long-range missile attacks on cities"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Secretary-General’s mission of specialists",
+          "quote": "concluded unanimously that Iraqi forces had used chemical weapons"
         }
       ]
     },
@@ -9885,9 +10039,9 @@
       "notes": ""
     },
     "sections": {
-      "what_happened": "Iraq invaded Iran on September 22, 1980. After Iran pushed Iraqi forces back in 1982, the war settled into years of trench warfare, attacks on cities (the 'war of the cities') and attacks on oil tankers in the Gulf. Iraq used chemical weapons, including mustard gas and nerve agents, against Iranian troops and against Iraqi Kurds (see the Anfal campaign entry). The war ended in a ceasefire under UN Security Council Resolution 598 on August 20, 1988.",
-      "who_was_affected": "Soldiers on both sides, including large numbers of young Iranian volunteers; civilians in border cities and in cities hit by missiles and air raids; Iranian soldiers and Kurdish civilians exposed to chemical weapons.",
-      "what_the_records_show": "UN Secretary-General missions in the mid-1980s investigated chemical weapons use, and Security Council Resolution 582 (February 24, 1986) deplored 'the use of chemical weapons contrary to obligations under the 1925 Geneva Protocol.' Iran's Basij organization counted 155,081 dead in direct engagement with Iraqi forces plus 16,154 killed in the 'war of the cities'.",
+      "what_happened": "Iraq attacked Iran on September 22, 1980 [s7]. The war brought horrific fighting at the front and long-range missile attacks on cities [s2]. In 1986 and 1987 attacks on merchant shipping in the Gulf, including oil tankers, became more frequent [s6]. UN specialists found in 1984 that aerial bombs containing mustard gas and the nerve agent tabun had been used in Iran [s3]. In 1986 the same specialists concluded unanimously that Iraqi forces had used chemical weapons against Iranian forces on many occasions [s5]. The Security Council adopted resolution 598 on July 20, 1987, and the ceasefire it demanded formally began on August 20, 1988 [s6].",
+      "who_was_affected": "Soldiers on both sides, most of them young men; almost a third of the Iranian dead counted by the Basij paramilitary organization were aged 15 to 19 [s2]. Civilians in cities hit by missiles and air raids: the Basij counted 16,154 Iranians killed in the “war of the cities” [s2]. Iranian forces exposed to chemical weapons [s4].",
+      "what_the_records_show": "The UN specialists who visited Iran in March 1984 concluded unanimously that chemical weapons in the form of aerial bombs had been used in the areas they inspected, and that the agents were mustard gas and tabun [s3]. They could not determine how widely the agents had been used [s3]. Security Council resolution 582 of February 24, 1986 deplored “the use of chemical weapons contrary to obligations under the 1925 Geneva Protocol” [s1] [s4]. In March 1986 the Secretary-General reported that the specialists had confirmed the use of chemical weapons by Iraqi forces against Iranian forces [s4]. On March 21, 1986 the President of the Security Council, speaking for its members, strongly condemned that continued use [s5]. In December 1991 the Secretary-General reported that the attack of September 22, 1980 could not be justified under the UN Charter [s7]. Iran’s Basij organization counted 155,081 dead in direct engagement with Iraqi forces [s2]. An Iraqi general, Ra’ad al-Hamdani, estimated that 250,000 Iraqis were killed [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -9896,6 +10050,19 @@
             {
               "view": "Estimates range from official figures of about 250,000 Iraqi and 155,000 to 184,000 Iranian dead to Correlates of War's 500,000 Iraqi and 750,000 Iranian dead; Kurzman argues census data suggest the true toll may be lower than the high estimates.",
               "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Did Iraq use chemical weapons?",
+          "positions": [
+            {
+              "view": "Iraq denied Iran’s allegations and accused Iran of using such weapons.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The UN specialists confirmed the use of chemical weapons by Iraqi forces against Iranian forces.",
+              "source_id": "s4"
             }
           ]
         }
@@ -9910,7 +10077,7 @@
         "url": "https://digitallibrary.un.org/record/116401/files/S_RES_582%281986%29-EN.pdf",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "link_status": "opened and read 2026-12-17; the file did not open on 2026-12-27, and its wording was confirmed that day against the Secretary-General’s note in s4, which quotes it"
       },
       {
         "id": "s2",
@@ -9919,23 +10086,82 @@
         "publisher": "University of North Carolina at Chapel Hill",
         "url": "https://kurzman.unc.edu/death-tolls-of-the-iran-iraq-war",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of the specialists appointed by the Secretary-General to investigate allegations by the Islamic Republic of Iran concerning the use of chemical weapons, S/16433 (March 26, 1984)",
+        "publisher": "United Nations Security Council (copy at Security Council Report)",
+        "url": "https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/Disarm%20S16433.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the account of the samples and the conclusions read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Report of the mission dispatched by the Secretary-General to investigate allegations of the use of chemical weapons in the conflict between the Islamic Republic of Iran and Iraq, S/17911 (March 12, 1986)",
+        "publisher": "United Nations Security Council (copy at Security Council Report)",
+        "url": "https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/Disarm%20S17911.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the Secretary-General’s note read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Statement by the President of the Security Council, S/17932 (March 21, 1986), in Resolutions and Decisions of the Security Council 1986",
+        "publisher": "United Nations Security Council (copy at Security Council Report)",
+        "url": "https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/Disarm%20SRES582.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "United Nations Iran-Iraq Military Observer Group (UNIIMOG): Background",
+        "publisher": "United Nations Peacekeeping",
+        "url": "https://peacekeeping.un.org/sites/default/files/past/uniimogbackgr.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections up to the acceptance of resolution 598 read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Oil Platforms (Islamic Republic of Iran v. United States of America), separate opinion of Judge Rigaux (November 6, 2003), quoting the Secretary-General’s report S/23273 of December 9, 1991",
+        "publisher": "International Court of Justice",
+        "url": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/90/090-20031106-JUD-01-11-EN.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; paragraphs 11 and 12 read 2026-12-27",
+        "reliability": "The Secretary-General’s report itself did not open; this opinion quotes its paragraphs 6 and 7 in full."
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Shaking Hands with Saddam Hussein: The U.S. Tilts toward Iraq, 1980-1984 (Joyce Battle, ed., Electronic Briefing Book No. 82, February 25, 2003)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB82/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the descriptions of documents 22, 33, 60 and 61 read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Attribution of chemical weapons use to Iraq (mustard gas, nerve agents, use against Kurds) needs a source: Resolution 582 (s1) deplores chemical weapons use without naming Iraq. Add the UN Secretary-General mission reports (S/16433, 1984; S/17911, 1986).",
-      "Add documented Iranian violations (POW treatment, child soldiers) with sources, or explain if none meet the standard.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
-      "text": "The United States gave Iraq intelligence and trade credits during the war. In 1987 and 1988 the US Navy fought Iranian forces in the Gulf, and in July 1988 the USS Vincennes shot down Iran Air Flight 655, killing all 290 people aboard."
+      "text": "The United States was officially neutral, but it secretly gave Iraq intelligence and military support, and its Agriculture Department guaranteed loans for Iraq’s purchases of American commodities [s8]. On July 3, 1988 the cruiser USS Vincennes mistakenly shot down an Iranian commercial airliner, killing all 290 passengers and crew [s6]."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it."
-    ],
-    "verified_on": "2026-12-17"
+      "Read the Secretary-General’s reports of 1987 and 1988 (S/18852, S/19823, S/20134) and add the chemical attacks on Iranian civilians and on Iraqi Kurds, with a link to the Anfal entry.",
+      "Add what the UN teams found about attacks on civilian areas by both sides, and about the treatment of prisoners of war.",
+      "Read the Secretary-General’s report S/23273 itself; it is quoted here from a judge’s opinion."
+    ]
   },
   {
     "status": "published",
@@ -11703,10 +11929,10 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "related": [
       "yazidi-genocide",
       "syrian-civil-war",
@@ -11724,6 +11950,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added six Tier 1 sources: the UN’s report on Mosul and its summary, the coalition’s own civilian casualty report, the UN commission’s finding of genocide against the Yazidis, and U.S. statements for the first air strike and for the loss of the Islamic State’s last territory. Added, with sources, the UN’s minimum count for Mosul (2,521 civilians) and the coalition’s own total for the whole campaign (at least 1,417). The two-battle figure is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "war-against-isis",
@@ -11738,7 +11968,7 @@
     "date": {
       "start": "2014-08-08",
       "end": "2019-03-23",
-      "display": "2014 to 2019 (U.S. air strikes from August 2014 to the fall of Baghuz)"
+      "display": "2014 to 2019 (U.S. air strikes from August 2014; the Islamic State lost its last territory in March 2019)"
     },
     "responsible": [
       {
@@ -11775,22 +12005,42 @@
           "kind": "hostages",
           "quote": "used civilians as human shields"
         }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Commission of Inquiry on Syria",
+          "quote": "had committed the crime of genocide against the Yazidis"
+        }
       ]
     },
     "scale": {
       "killed": {
         "low": 10600,
         "high": 12600,
-        "note": "Two battles only: Mosul (9,000 to 11,000 civilians, AP 2017) and Raqqa (more than 1,600 civilians killed by coalition strikes, Amnesty International and Airwars 2019). Not a war-wide total."
+        "note": "Two battles only: Mosul (9,000 to 11,000 people, AP 2017) and Raqqa (more than 1,600 civilians killed by coalition strikes, Amnesty International and Airwars 2019). Not a war-wide total. The UN’s own count for Mosul, which it calls an absolute minimum, is 2,521 civilians."
       },
       "affected": null,
-      "notes": "In Mosul the coalition acknowledged 326 deaths; in Raqqa it acknowledged 159."
+      "notes": "In Mosul the coalition acknowledged 326 deaths; in Raqqa it acknowledged 159. For the whole campaign to June 2021 it acknowledged at least 1,417."
     },
     "sections": {
-      "what_happened": "After the Islamic State seized large parts of Iraq and Syria in 2014, a U.S.-led coalition began air strikes and supported Iraqi and Syrian Kurdish-led ground forces. The Islamic State committed mass killings, enslavement and genocide against Yazidis (see linked entry), and used civilians as human shields. The battles to retake Mosul (2016-2017) and Raqqa (2017) killed thousands of civilians, many by coalition and Iraqi bombardment. The Islamic State lost its last territory at Baghuz, Syria, in March 2019.",
-      "who_was_affected": "Civilians living under Islamic State rule, especially in Mosul and Raqqa; Yazidis, Christians, Shia and others targeted by the Islamic State; people killed in air and artillery strikes.",
-      "what_the_records_show": "An Associated Press investigation using morgue records found 9,000 to 11,000 people died in the battle for Mosul; around a third died in bombardments by the coalition or Iraqi forces, about a third were killed by the Islamic State, and the rest could not be attributed. The coalition acknowledged only 326. Amnesty International and Airwars found more than 1,600 civilians were reportedly killed by coalition strikes in Raqqa from June to October 2017; the coalition admitted 159 and called the rest 'non-credible'. Amnesty also documented that the Islamic State used human shields, mined exit routes and shot people trying to flee.",
-      "what_those_responsible_said": [],
+      "what_happened": "The Islamic State took Mosul in June 2014 [s3]. On August 8, 2014 U.S. aircraft dropped the first bombs on its fighters near Erbil, Iraq, which began an air campaign by a U.S.-led coalition [s7]. The Islamic State committed mass killings, enslavement and genocide against Yazidis [s6], and used civilians as human shields [s3]. The battles to retake Mosul, from October 2016 to July 2017 [s4], and Raqqa, from June to October 2017 [s2], killed thousands of civilians, many by coalition and Iraqi bombardment [s1]. On March 23, 2019 the Syrian Democratic Forces, supported by the coalition, took the last territory the group held [s8].",
+      "who_was_affected": "Civilians living under Islamic State rule, especially in Mosul and Raqqa [s1] [s2]. By July 11, 2017 the fighting for Mosul had displaced 824,034 people [s3]. Yazidis: in June 2016 the Islamic State still held more than 3,200 Yazidi women and children [s6].",
+      "what_the_records_show": "An Associated Press investigation using morgue records found that 9,000 to 11,000 people died in the battle for Mosul [s1]. Around a third died in bombardments by the coalition or Iraqi forces, about a third were killed by the Islamic State, and the rest could not be attributed [s1]. The coalition acknowledged only 326 of the deaths [s1]. The UN recorded at least 2,521 civilians killed in the Mosul operation, mostly in Islamic State attacks, among them 741 people who were executed; it called its figures an absolute minimum [s3] [s4]. The UN recorded 461 civilian deaths from air strikes in western Mosul from February 19, 2017, and in almost all cases could not determine who carried out the strikes [s3]. Amnesty International and Airwars found that more than 1,600 civilians were reportedly killed by coalition strikes in Raqqa from June to October 2017; the coalition admitted 159 and called the rest “non-credible” [s2]. Amnesty also documented that the Islamic State used human shields, mined exit routes and shot at people trying to flee [s2]. Across the whole campaign, the coalition assessed that its actions had unintentionally killed at least 1,417 civilians in 34,987 strikes between August 2014 and June 2021 [s5]. The UN Commission of Inquiry on Syria determined in June 2016 that the Islamic State had committed the crime of genocide against the Yazidis [s6].",
+      "what_those_responsible_said": [
+        {
+          "date": "2017-12",
+          "speaker": "Col. Thomas Veale, coalition spokesman, to the Associated Press",
+          "quote": "It is simply irresponsible to focus criticism on inadvertent casualties caused by the Coalition's war to defeat ISIS",
+          "source_id": "s1"
+        },
+        {
+          "date": "2021-08-04",
+          "speaker": "Combined Joint Task Force – Operation Inherent Resolve",
+          "quote": "We follow a rigid targeting process for all of our strikes to ensure strict adherence to the Law of Armed Conflict while attempting to avoid collateral damage.",
+          "source_id": "s5"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "How many civilians did coalition strikes kill?",
@@ -11800,7 +12050,11 @@
               "source_id": "s1"
             },
             {
-              "view": "Independent investigations found roughly ten times as many.",
+              "view": "For the whole campaign from August 2014 to June 2021, the coalition assessed that it had unintentionally killed at least 1,417 civilians.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Independent investigations found far more: at least 3,200 civilian deaths from coalition or Iraqi air strikes, artillery and mortars in Mosul (Associated Press), and more than 1,600 from coalition strikes in Raqqa (Amnesty International and Airwars).",
               "source_id": "s2"
             }
           ]
@@ -11815,8 +12069,8 @@
         "publisher": "NBC News",
         "url": "https://www.nbcnews.com/storyline/isis-uncovered/liberating-mosul-isis-left-more-9-000-civilians-dead-report-n831431",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the first three quarters of the article read 2026-12-27"
       },
       {
         "id": "s2",
@@ -11825,22 +12079,82 @@
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.org/en/latest/news/2019/04/syria-unprecedented-investigation-reveals-us-led-coalition-killed-more-than-1600-civilians-in-raqqa-death-trap/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the main part of the release read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "UN report on liberation of Mosul: ISIL members should face “international crimes” charges (November 2, 2017)",
+        "publisher": "UN Office of the High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2017/11/un-report-liberation-mosul-isil-members-should-face-international-crimes",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; all but the closing lines read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Report on the Protection of Civilians in the context of the Ninewa Operations and the retaking of Mosul City, 17 October 2016 – 10 July 2017",
+        "publisher": "UN Assistance Mission for Iraq and UN Office of the High Commissioner for Human Rights (copy at ecoi.net)",
+        "url": "https://www.ecoi.net/en/file/local/1417896/1226_1510821127_mosul-report-17oct2016-10jul201731-october-2017.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on civilian casualties and on human shields read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Combined Joint Task Force – Operation Inherent Resolve Monthly Civilian Casualty Report (August 4, 2021)",
+        "publisher": "Combined Joint Task Force – Operation Inherent Resolve, Public Affairs Office",
+        "url": "https://www.inherentresolve.mil/Portals/14/Documents/CIVCAS%20Releases/2021/CJTF-OIR%20Press%20Release-CIVCAS%20(June%202021%20Data).pdf?ver=fBpuM7152i7JgJL4u7b4tQ%3D%3D",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary paragraphs read 2026-12-27",
+        "reliability": "The coalition’s own count. It lists a death only when it judges that coalition action more likely than not caused it."
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "“They came to destroy”: ISIS Crimes Against the Yazidis, A/HRC/32/CRP.2 (June 15, 2016)",
+        "publisher": "UN Independent International Commission of Inquiry on the Syrian Arab Republic",
+        "url": "https://www.ohchr.org/sites/default/files/Documents/HRBodies/HRCouncil/CoISyria/A_HRC_32_CRP.2_en.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary, the passages on enslavement and genocide, and the conclusions read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "On Third Anniversary of ISIS Fight, 5 Million are Free from Terrorist Army (August 2017)",
+        "publisher": "U.S. Department of Defense",
+        "url": "https://www.defense.gov/News/News-Stories/Article/Article/1270692/on-third-anniversary-of-isis-fight-5-million-are-free-from-terrorist-army/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening paragraphs read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Statement from Gen. Joseph Votel on liberating the last territory held by Daesh (March 23, 2019)",
+        "publisher": "U.S. Central Command",
+        "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/1760415/statement-from-gen-joseph-votel-on-liberating-the-last-territory-held-by-daesh/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: Operation Inherent Resolve civilian casualty reports and UN (UNAMI/OHCHR) reports on Mosul."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: U.S.-led coalition (Operation Inherent Resolve)."
+      "text": "The United States is listed as responsible: U.S.-led coalition (Operation Inherent Resolve). The coalition assessed that its actions unintentionally killed at least 1,417 civilians between August 2014 and June 2021 [s5]."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it (incl. Baghuz, March 2019).",
-      "Add the 2019 Baghuz air strike and the 2022 Civilian Harm Mitigation plan. Non-state party (Islamic State): same open question on standard 1.2."
-    ],
-    "verified_on": "2026-12-17"
+      "Add the air strike at Baghuz of March 18, 2019 and the Defense Department’s review of it.",
+      "Add the Defense Department’s Civilian Harm Mitigation and Response Action Plan (2022).",
+      "Add a war-wide estimate of civilian deaths from a source that counts all parties."
+    ]
   },
   {
     "status": "published",
@@ -14304,12 +14618,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-occupation-dominican-republic",
       "us-occupation-nicaragua"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14318,6 +14632,14 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (State Dept historian) and s2 (LOC country study). Added the 2,000-death estimate and 'at least ten' killed at Les Cayes from s2; constitution year 1917; cut aircraft (not in sources). Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the Senate select committee’s report of 1922 and added it as a Tier 1 source. The number of Haitians killed in the revolt changes from 2,000 to between 1,500 (the Senate committee) and 2,000 (the Library of Congress study). Added the committee’s findings on ten prisoners executed without trial and on the corvée, and its own judgment of the evidence. Cited each sentence. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Haitian scholarship on the dead: Roger Gaillard’s total of 15,000 and 5,500 deaths in forced road work, as reported by a Sciences Po chronology. The range is now 1,500 to 15,000; before it rested only on American official figures."
       }
     ],
     "id": "us-occupation-of-haiti",
@@ -14359,16 +14681,27 @@
           "quote": "used forced labor, imposed racial segregation and censored the press"
         },
         {
+          "kind": "execution",
+          "quote": "ten captured prisoners had been executed without trial"
+        },
+        {
           "kind": "killing",
           "quote": "killed at least ten peasants during a protest march"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "U.S. Senate Select Committee on Haiti and Santo Domingo",
+          "quote": "ten captured prisoners had been executed without trial"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 2000,
-        "high": 2000,
-        "note": "estimated deaths in the 1918-1920 revolt (Library of Congress country study); at least 10 more at Les Cayes in 1929"
+        "low": 1500,
+        "high": 15000,
+        "note": "Low: “a fair estimate is about 1,500” for the revolt of 1918 to 1920 (Senate select committee, 1922); the Library of Congress country study gives 2,000. High: 15,000 civilians and fighters killed during the years of resistance (Roger Gaillard, as reported by Sciences Po). The true total is unknown."
       },
       "affected": null,
       "notes": ""
@@ -14376,15 +14709,21 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Marines landed in Haiti in July 1915 after the killing of President Vilbrun Guillaume Sam. A 1915 treaty gave the United States complete control over Haitian finances. The U.S. pushed a 1917 constitution allowing foreign land ownership; when Haiti's legislature rejected it, the U.S. forced its dissolution, which lasted until 1929. The Marine-led Gendarmerie used forced labor, imposed racial segregation and censored the press. Peasant rebels (cacos), up to 40,000 of them by one estimate, rose up in 1918 and were put down by 1920 at an estimated cost of 2,000 Haitian lives. In December 1929 Marines killed at least ten peasants during a protest march at Les Cayes. The last Marines left in August 1934, with the U.S. retaining economic ties.",
-      "who_was_affected": "Haitians, especially rural peasants forced into labor gangs and those killed in the rebellion.",
-      "what_the_records_show": "The State Department's Office of the Historian describes the occupation and lists forced labor, segregation and censorship among Gendarmerie policies. The Library of Congress country study describes up to 40,000 former cacos rebelling in 1918 at a cost of an estimated 2,000 Haitian lives, the 1929 Les Cayes killings and President Hoover's Forbes Commission. A 1921 to 1922 Senate select committee investigated abuses in Haiti and the Dominican Republic.",
+      "what_happened": "After Haiti’s president was assassinated in July 1915, President Woodrow Wilson sent U.S. Marines into Haiti [s1]. A treaty of 1915 gave the United States complete control over Haitian finances and created a Gendarmerie controlled by the Marines [s1]. The United States also forced the election of a pro-American president, Philippe Sudré Dartiguenave [s1]. In 1917 Haiti’s legislature rejected a new constitution that allowed foreigners to own land; the U.S. forced its dissolution, and it did not meet again until 1929 [s1]. The Gendarmerie used forced labor, imposed racial segregation and censored the press [s1]. The forced labor was the corvée, an old Haitian law that required people to work on the roads; discontent grew when laborers were taken far from their homes to work under guard [s3]. In 1918 up to 40,000 former cacos and others rebelled, and Marine reinforcements helped put the revolt down [s2]. In December 1929 Marines killed at least ten peasants during a protest march at Les Cayes [s2]. The last Marines left in mid-August 1934 [s2], with the United States retaining economic connections [s1].",
+      "who_was_affected": "Haitians, especially rural people made to work on the roads and those killed in the rebellion [s3]. The Senate committee wrote that the dead “undoubtedly included some noncombatants” [s3].",
+      "what_the_records_show": "A Senate select committee investigated the occupation in 1921 and 1922 [s1] [s3]. Its report estimated that about 1,500 Haitians were killed in the guerrilla campaign, a figure that it said included guesses made during combat [s3]. The Library of Congress country study gives an estimated 2,000 Haitian lives [s2]. A Sciences Po chronology says the total number of victims remains unknown even roughly [s5]. It reports that the Haitian historian Roger Gaillard, counting innocent victims together with cacos killed in combat, put the dead at 15,000, and that another scholar counts 5,500 deaths in forced road work [s5]. The committee was “reasonably satisfied” that ten captured prisoners had been executed without trial between December 1918 and May 1919 [s3]. Of the three American officers it held directly responsible, one was found insane, one had died, and one was removed from the Gendarmerie without a court-martial [s3]. The committee found that torture by Americans had not been established, and it called the killing of bystanders “unavoidable, accidental, and not intentional” [s3]. It condemned as a “blunder” the taking of corvée laborers beyond their home districts [s3]. It also called the testimony of most Haitian witnesses “highly unreliable” [s3]. After the Les Cayes killings President Hoover appointed the Forbes Commission, which criticized the exclusion of Haitians from positions of real authority [s2].",
       "what_those_responsible_said": [
         {
           "date": "",
           "speaker": "U.S. Department of State, Office of the Historian (stated aim, retrospective)",
           "quote": "restore order and maintain political and economic stability in the Caribbean",
           "source_id": "s1"
+        },
+        {
+          "date": "1922",
+          "speaker": "U.S. Senate Select Committee on Haiti and Santo Domingo, on Haitians killed in the campaign",
+          "quote": "Such casualties are to be deplored. They were unhappy consequences of the irregular operations.",
+          "source_id": "s3"
         }
       ],
       "what_is_disputed": [
@@ -14392,8 +14731,33 @@
           "question": "How many Haitians were killed?",
           "positions": [
             {
-              "view": "The Library of Congress country study estimates 2,000 Haitians died in the 1918-1920 revolt. A Naval History article says 'many thousands' of Haitians, Dominicans and Nicaraguans died across the occupations, without a figure. Haitian historians' higher estimates still need sources.",
+              "view": "The Senate committee’s report of 1922 called about 1,500 a fair estimate for the guerrilla campaign, and said that no exact figure could be determined.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The Library of Congress country study estimates that 2,000 Haitians died in the revolt.",
               "source_id": "s2"
+            },
+            {
+              "view": "The Haitian historian Roger Gaillard, counting civilians and fighters together, put the dead at 15,000. An American journalist who investigated in 1920 put innocent victims at 3,000.",
+              "source_id": "s5"
+            },
+            {
+              "view": "A Naval History article says that many thousands of Filipinos, Haitians, Dominicans and Nicaraguans died as a direct result of the occupations, without a figure for Haiti.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How widespread were the abuses?",
+          "positions": [
+            {
+              "view": "The Senate committee found that accusations of military abuses were limited to a few months and a restricted area, and that very few Americans were accused.",
+              "source_id": "s3"
+            },
+            {
+              "view": "A Naval History article says that Major Clarke H. Wells allegedly ordered the illegal execution of 19 Haitian prisoners in January 1919.",
+              "source_id": "s4"
             }
           ]
         }
@@ -14407,8 +14771,8 @@
         "publisher": "U.S. Department of State, Office of the Historian",
         "url": "https://history.state.gov/milestones/1914-1920/haiti",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -14417,27 +14781,61 @@
         "publisher": "Library of Congress (hosted at countrystudies.us)",
         "url": "https://countrystudies.us/haiti/15.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Inquiry into Occupation and Administration of Haiti and the Dominican Republic, Senate Report No. 794, 67th Congress, 2nd Session (1922)",
+        "publisher": "U.S. Senate, Select Committee on Haiti and Santo Domingo (copy at the Naval History and Heritage Command)",
+        "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/i/inquiry-occupation-administration-haiti-dominicanrepublic.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on the corvée, the caco outbreak, illegal executions, the summary of the facts and the recommendations read 2026-12-27",
+        "reliability": "The report of the occupying country’s own legislature. It calls the testimony of most Haitian witnesses unreliable."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "‘Never Known a Day of Peace’ (Mark R. Folse, Naval History, August 2021)",
+        "publisher": "U.S. Naval Institute",
+        "url": "https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on Hispaniola and the closing section read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Liste chronologique des massacres commis en Haïti au XXe siècle (December 14, 2009)",
+        "publisher": "Sciences Po, Mass Violence and Resistance Research Network",
+        "url": "https://www.sciencespo.fr/mass-violence-war-massacre-resistance/fr/actualites/liste-chronologique-des-massacres-commis-en-haiti-au-x-xe-siecle/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the entry for 1915 to 1934 read 2026-12-27",
+        "reliability": "In French. It reports the Haitian historian Roger Gaillard’s findings, which rest partly on oral testimony."
       }
     ],
-    "review_notes": [
-      "Add Tier 1: 1921-22 Senate Select Committee on Haiti and Santo Domingo hearings, with Marine casualty figures.",
-      "Add a Tier 2 history (Mary Renda or Hans Schmidt) for death estimates, Haitian statements (Charlemagne Péralte) and the use of aircraft against the cacos (cut: not in either source)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Marine Corps and Navy; Marine-led Haitian Gendarmerie."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the committee’s two volumes of hearings and add Haitian testimony.",
+      "Add a history of the occupation (Hans Schmidt or Mary Renda) and Haitian historians’ estimates of the dead.",
+      "Add the report of the Forbes Commission (1930) itself."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-occupation-of-haiti",
       "us-occupation-nicaragua"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14446,6 +14844,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Marine Corps University) and s2 (Naval History): landing, military government, Merkel case and Harlee quote confirmed. Cut Trujillo (not in sources); Senate finding and abuse position worded to the sources. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the proclamation of November 29, 1916 as a Tier 1 source, and the Senate committee’s report of 1922, which deferred its findings on the Dominican Republic. Re-read both histories. The record now says that peasants charged the occupying forces with rape, torture, imprisonment and killing, in the source’s words, and adds the Buckalew case. There is still no sourced death total. Cited each sentence. Published."
       }
     ],
     "id": "us-occupation-dominican-republic",
@@ -14487,26 +14889,43 @@
           "quote": "burned homesteads and fired on fleeing civilians"
         },
         {
+          "kind": "removal",
+          "quote": "moved rural Dominicans into “concentration areas”"
+        },
+        {
           "kind": "torture",
-          "quote": "brought charges of torture and murder",
+          "quote": "charged the occupying forces with rape, torture, imprisonment and killing",
           "alleged": true
+        }
+      ],
+      "legal": [
+        {
+          "status": "charges",
+          "by": "U.S. military tribunal",
+          "quote": "faced a military tribunal in 1918"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "No sourced total of Dominican deaths yet."
+      "notes": "No sourced total of Dominican deaths. A Naval History article says that many thousands of Filipinos, Haitians, Dominicans and Nicaraguans died as a direct result of the occupations, without a figure for each country."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Marines landed on May 2, 1916, during a rebellion against President Juan Isidro Jiménez, who then resigned. In November 1916 the U.S. declared a military government that ruled for about eight years with provost courts, press censorship and a ban on firearms. Rural guerrillas, called 'bandits' (gavilleros) by the Marines, fought the occupation in the east until 1922. Marine patrols burned homesteads and fired on fleeing civilians, and Dominicans brought charges of torture and murder. The U.S. handed power back in September 1924.",
-      "who_was_affected": "Dominicans, especially rural people in the eastern provinces.",
-      "what_the_records_show": "A Marine Corps University history records that Capt. Charles Merkel faced a tribunal in 1918 for beating a prisoner and ordering four shot, and killed himself awaiting trial. The 1921 to 1922 Senate select committee heard Dominican testimony; it found the intervention justified but the administration ineffective, and could not substantiate the charges of abuse. A 2021 Naval History article says Marines moved rural Dominicans into 'concentration areas'.",
+      "what_happened": "Two warships carrying U.S. Marines arrived on May 2, 1916, during a revolt against President Juan Isidro Jiménez, who resigned rather than retake the capital with American help [s1]. On November 29, 1916 Captain Harry S. Knapp of the U.S. Navy proclaimed a military occupation and a military government [s3]. The military government ruled for about eight years with provost courts, press censorship and a ban on firearms [s1]. Guerrillas in the eastern provinces, whom the Marines called “bandits”, fought the occupation until the spring of 1922 [s1] [s2]. Marine patrols burned homesteads and fired on fleeing civilians [s1]. Marines also moved rural Dominicans into “concentration areas” in towns [s2]. Peasants charged the occupying forces with rape, torture, imprisonment and killing [s1]. The United States completed the transfer of power by September 1924 [s1].",
+      "who_was_affected": "Dominicans, especially rural people in the eastern provinces [s2]. Prisoners were occasionally shot without trial or killed while trying to escape [s1].",
+      "what_the_records_show": "A Marine Corps University history records that Captain Charles Merkel faced a military tribunal in 1918 for allegedly beating and disfiguring one Dominican prisoner and ordering four others shot, and that he killed himself while awaiting trial [s1]. In 1920 a Dominican lawyer, Pelegrín Castillo, accused Captain Charles Buckalew of murdering four prisoners; American officials acquitted Buckalew on technical grounds despite a partial confession [s1]. Dominicans testified before the Senate Select Committee on Haiti and Santo Domingo in 1921 and 1922 [s1]. A naval court of inquiry and the Senate committee could not substantiate the charges of abuse [s1]. The same history says that the committee found the intervention justified but the American administration ineffective [s1]. The committee’s printed report of 1922 dealt with Haiti and deferred its report on the Dominican Republic, because talks on ending the military government were about to begin [s4]. A 2021 Naval History article says that 26 Marines were killed in Hispaniola and that many thousands of Haitians and Dominicans, among others, died as a direct result of the occupations [s2].",
       "what_those_responsible_said": [
         {
-          "date": "",
+          "date": "1916-11-29",
+          "speaker": "Captain H. S. Knapp, U.S. Navy, proclamation of occupation",
+          "quote": "This military occupation is undertaken with no immediate or ulterior object of destroying the sovereignty of the Republic of Santo Domingo",
+          "source_id": "s3"
+        },
+        {
+          "date": "1922-01-25",
           "speaker": "Capt. William C. Harlee, U.S. Marine Corps",
           "quote": "People who are not bandits do not flee the approach of Marines.",
           "source_id": "s1"
@@ -14517,12 +14936,16 @@
           "question": "How widespread were abuses?",
           "positions": [
             {
-              "view": "The Senate committee could not substantiate the charges of abuse.",
+              "view": "A naval court of inquiry and the Senate committee could not substantiate the charges of abuse.",
               "source_id": "s1"
             },
             {
               "view": "A 2021 Naval History article says Merkel 'tortured and killed Dominicans' and quotes a witness describing people 'locked up like pigs in stockades' in concentration areas.",
               "source_id": "s2"
+            },
+            {
+              "view": "The Marine Corps University history notes that Buckalew’s own statement largely matched the charges against him, which suggests that the witnesses who recanted may have done so under duress.",
+              "source_id": "s1"
             }
           ]
         }
@@ -14536,8 +14959,8 @@
         "publisher": "Marine Corps History, Marine Corps University Press",
         "url": "https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/MCH/Marine-Corps-History-Summer-2016/Rebellion-Repression-and-Reform/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on the intervention, the guerrilla war, abuses, the courts, censorship and withdrawal read 2026-12-27"
       },
       {
         "id": "s2",
@@ -14546,27 +14969,50 @@
         "publisher": "U.S. Naval Institute",
         "url": "https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on Hispaniola and the closing section read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Proclamation of Occupation and Military Government, Captain H. S. Knapp, November 29, 1916, in Papers Relating to the Foreign Relations of the United States, 1916",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1916/d265",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The occupying power’s own statement of its reasons."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Inquiry into Occupation and Administration of Haiti and the Dominican Republic, Senate Report No. 794, 67th Congress, 2nd Session (1922)",
+        "publisher": "U.S. Senate, Select Committee on Haiti and Santo Domingo (copy at the Naval History and Heritage Command)",
+        "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/i/inquiry-occupation-administration-haiti-dominicanrepublic.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the summary of the facts and the closing passage on the Dominican Republic read 2026-12-27",
+        "reliability": "This report deals with Haiti; the committee deferred its report on the Dominican Republic."
       }
     ],
-    "review_notes": [
-      "Add Tier 1: Senate select committee hearings (1921-22).",
-      "Add a Dominican or scholarly death estimate (for example Bruce Calder, The Impact of Intervention), and a source for the Marine-trained guard and Trujillo's rise (cut for now)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Marine Corps and Navy military government; Marine-trained Guardia Nacional."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Senate committee’s hearings (two volumes, 1922) for Dominican testimony.",
+      "Read Bruce Calder, The Impact of Intervention, for an estimate of Dominican deaths."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-occupation-of-haiti",
       "us-occupation-dominican-republic"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14575,6 +15021,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Marine Corps University) and s2 (Naval History). Hatfield quote, 1927 landing, Guard and Jan 2, 1933 exit confirmed; cut claims neither source contains. Needs Tier 1 and a source on harm."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added three documents of July 1927 as Tier 1 sources: the U.S. minister’s telegram on the battle at Ocotal and two reports by the Marine commander there, including his count of civilian dead. The Marine presence from 1912 to 1925 now has a source. The National Guard sentence is reworded to match the source. No total of Nicaraguan deaths is shown, because no source read gives one. Cited each sentence. Published."
       }
     ],
     "id": "us-occupation-nicaragua",
@@ -14587,7 +15037,7 @@
       "precision": "region"
     },
     "date": {
-      "start": "1912-08",
+      "start": "1912",
       "end": "1933-01-02",
       "display": "1912 to 1933 (with a break in 1925-26)"
     },
@@ -14608,36 +15058,46 @@
       "misconduct": [
         {
           "kind": "interference",
-          "quote": "organized a Nicaraguan National Guard trained and led largely by Marine and Navy officers"
+          "quote": "organized and trained a Nicaraguan National Guard led by Marine officers"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "47 Marines died in Nicaragua (Naval History); Nicaraguan deaths not yet sourced."
+      "notes": "No source read for this entry gives a total of Nicaraguan deaths. At Ocotal in July 1927 the Marine commander estimated at least 300 dead; the U.S. minister reported more than 200. 47 Marines died in Nicaragua (Naval History)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a civil war in 1926, more than 2,000 Marines and sailors landed in Nicaragua in 1927 and organized a Nicaraguan National Guard trained and led largely by Marine and Navy officers. Augusto César Sandino led a five-year guerrilla war against the Marines. Marine aviators attacked Sandino's forces at Ocotal in July 1927, and Marine pilots used dive-bombing tactics against the Sandinistas. The last Marines left on January 2, 1933.",
-      "who_was_affected": "Nicaraguans, especially in the northern Segovias region where most fighting and air attacks took place.",
-      "what_the_records_show": "Marine Corps University Press histories describe the 1927 to 1933 campaign, the Guardia Nacional and the air attack at Ocotal. Naval History records 47 Marines killed in Nicaragua and says 'many thousands' of people in the occupied countries died, without a figure.",
+      "what_happened": "U.S. Marines were sent to Nicaragua in 1912, and a small force stayed in Managua to guard the legation until 1925 [s2]. Soon after it left, a revolt set off a civil war [s2]. The 2nd Marine Brigade was then sent to Nicaragua under Logan Feland [s2], and more than 2,000 Marines and sailors came ashore in the first stage in 1927 [s1]. The Marines organized and trained a Nicaraguan National Guard led by Marine officers [s1]. Augusto César Sandino fought the Marines for five years [s2]. On July 16, 1927 Sandino led several hundred men in an attack on the 39 Marines and 48 Nicaraguan guardsmen at Ocotal, and Marine airplanes routed the attackers with bombs and machine-gun fire [s3]. Marine pilots used dive-bombing tactics against the Sandinistas [s2]. By the summer of 1928 more than 5,000 Marines and sailors held towns and outposts in the northwest and north-central regions [s1]. The last Marines and sailors left on January 2, 1933 [s1]. The Marines never caught Sandino [s2].",
+      "who_was_affected": "Nicaraguans, especially in the northwest and north-central regions where the Marines fought Sandino [s1]. After the battle at Ocotal the Marine commander counted more than fifty dead in the streets and estimated at least three hundred dead from all causes [s4]. He reported that ten non-combatants were killed and three women wounded [s5]. He held his own forces responsible for one of those deaths, that of Senator Paguaga, and blamed the others on Sandino’s men [s5].",
+      "what_the_records_show": "The U.S. minister in Managua reported to Washington that Sandino lost more than 200 men at Ocotal [s3]. The Marine commander there, Capt. G. D. Hatfield, wrote that people of the town admitted fourteen citizens dead and twenty wounded, and that there must be many more [s4]. A week later he wrote that no count could be correct, because it was nearly dark and he had too few men to send outside the town [s5]. Naval History records that 47 Marines died in Nicaragua [s2]. It says that many thousands of Filipinos, Haitians, Dominicans and Nicaraguans died as a direct result of the occupations, without a figure for Nicaragua [s2].",
       "what_those_responsible_said": [
         {
-          "date": "1927-07",
+          "date": "1927-07-20",
           "speaker": "Capt. G. D. Hatfield, U.S. Marine Corps, on Ocotal",
-          "quote": "The air attack was the deciding factor in our favor.",
-          "source_id": "s1"
+          "quote": "The air attack was the deciding factor in our favor",
+          "source_id": "s4"
+        },
+        {
+          "date": "1927-07-20",
+          "speaker": "Charles C. Eberhardt, U.S. minister in Nicaragua, to the Secretary of State",
+          "quote": "the forebearance and self-restraint exercised by our troops under most exasperating provocation should call for nothing but commendation",
+          "source_id": "s3"
         }
       ],
       "what_is_disputed": [
         {
-          "question": "How many Nicaraguan civilians did air attacks kill?",
+          "question": "How many civilians died at Ocotal, and who killed them?",
           "positions": [
             {
-              "view": "Marine histories credit air power with defeating Sandino's attack and give no civilian figures; Nicaraguan accounts report civilian deaths at Ocotal. Sources needed.",
-              "source_id": "s1"
+              "view": "The Marine commander reported ten non-combatants killed, one of them by his own forces and the others by Sandino’s men.",
+              "source_id": "s5"
+            },
+            {
+              "view": "The same officer had written a week earlier that townspeople admitted fourteen citizens dead and twenty wounded, and that there must be many more.",
+              "source_id": "s4"
             }
           ]
         }
@@ -14651,8 +15111,8 @@
         "publisher": "Marine Corps History, Marine Corps University Press",
         "url": "https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/MCH/Marine-Corps-History-Summer-2016/The-Marine-AirGround-Task-Force-in-Nicaragua/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -14661,20 +15121,54 @@
         "publisher": "U.S. Naval Institute",
         "url": "https://www.usni.org/magazines/naval-history-magazine/2021/august/never-known-day-peace",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Minister in Nicaragua (Eberhardt) to the Secretary of State, telegram 175, July 20, 1927, in Foreign Relations of the United States, 1927, Volume III",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1927v03/d456",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A report by the U.S. minister, written four days after the battle and in praise of the Marines."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Attack on Ocotal, July 16, 1927: report of Capt. G. D. Hatfield, commanding officer, Marine Detachment, Ocotal (July 20, 1927; National Archives, Record Group 127)",
+        "publisher": "Transcribed at The Sandino Rebellion, 1927-1934 (Michael J. Schroeder)",
+        "url": "http://www.sandinorebellion.com/PCDocs/1927/PC270720-Hatfield.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Marine commander’s own report on a battle he fought."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report on dead and wounded as a result of the Battle of Ocotal: Capt. G. D. Hatfield (July 28, 1927; National Archives, Record Group 127)",
+        "publisher": "Transcribed at The Sandino Rebellion, 1927-1934 (Michael J. Schroeder)",
+        "url": "http://sandinorebellion.com/PCDocs/1927/PC270728-Hatfield.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The Marine commander’s own count. He wrote that his estimate could not be correct “or even approximately correct”."
       }
     ],
-    "review_notes": [
-      "Weakest of this batch on harm: needs a Tier 2 source on civilian deaths and abuses (for example Michael Schroeder's Sandino Rebellion archive) and a Tier 1 record.",
-      "Cut until sourced: the 1912-1925 Managua legation guard (the entry's start date), 'first organized dive-bombing', Sandino never captured, his 1934 killing and the Somoza dynasty.",
-      "Consider whether this fits the evidence standard without a documented atrocity; Joshua to decide."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Marine Corps (2nd Marine Brigade, Marine aviation); Marine-led Guardia Nacional."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Nicaraguan accounts and later studies of civilian deaths from air attacks and patrols (for example the testimonies collected at The Sandino Rebellion archive), and add what they show.",
+      "Add the fighting of 1912, with a source.",
+      "Add the killing of Sandino in 1934 and the National Guard under Somoza, each sourced."
+    ]
   },
   {
     "status": "review",
@@ -18069,7 +18563,7 @@
   {
     "id": "operation-sea-spray",
     "title": "Operation Sea-Spray: bacteria sprayed over San Francisco",
-    "status": "review",
+    "status": "published",
     "location": {
       "name": "San Francisco Bay Area, California",
       "country": "United States",
@@ -18078,9 +18572,9 @@
       "precision": "region"
     },
     "date": {
-      "start": "1950-09-20",
-      "end": "1950-09-27",
-      "display": "September 20 to 27, 1950"
+      "start": "1950-09",
+      "end": "1950-09",
+      "display": "September 1950"
     },
     "responsible": [
       {
@@ -18101,39 +18595,57 @@
           "kind": "exposure",
           "quote": "sprayed clouds of Serratia marcescens and Bacillus globigii bacteria"
         }
+      ],
+      "legal": [
+        {
+          "status": "dismissed",
+          "by": "U.S. Court of Appeals for the Ninth Circuit (1983)",
+          "quote": "ordered the case dismissed for lack of jurisdiction"
+        }
       ]
     },
     "scale": {
       "killed": {
         "low": 0,
         "high": 1,
-        "note": "one death (Edward Nevin) that may be linked; not proven"
+        "note": "One death, that of Edward Nevin, which his family attributed to the test; the trial court found that the test did not cause it."
       },
       "affected": {
         "low": 800000,
         "high": 800000,
-        "note": "approximate Bay Area population exposed"
+        "note": "“almost all of the city’s 800,000 residents” (PBS American Experience)"
       },
-      "notes": "More than 200 open-air tests (KQED)."
+      "notes": "Eleven patients at one hospital were infected (KQED; Army report of 1977). More than 200 tests nationwide (KQED)."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, which the military then believed harmless, to test how a biological attack would spread over a city. About 800,000 people were exposed. It was one of more than 200 open-air tests over U.S. cities from the 1940s through the 1960s.",
-      "who_was_affected": "Residents of the Bay Area. Days later, patients at Stanford's hospital, then in San Francisco, developed rare Serratia infections; one, Edward Nevin, died. Whether the spraying caused these infections was never proven.",
-      "what_the_records_show": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings. Nevin's family sued; they lost at trial in 1981 and on appeal.",
-      "what_those_responsible_said": [],
+      "what_happened": "For eight days in September 1950 a Navy ship off San Francisco sprayed clouds of Serratia marcescens and Bacillus globigii bacteria, to test how a biological attack would spread over a city [s1]. The military believed the bacteria to be harmless and had no plan for medical monitoring [s1]. Monitors at 43 sampling stations found that the bacteria had traveled as far as 23 miles [s1]. The experiments showed exposure among almost all of the city’s 800,000 residents [s2]. The Army’s chief chemical officer, General Anthony McAuliffe, chose San Francisco as the site and personally approved the use of Serratia marcescens [s4]. It was one of more than 200 secret tests carried out across the country from the 1940s through the 1960s [s1].",
+      "who_was_affected": "Residents of the Bay Area [s1]. Eleven patients at Stanford’s hospital, then in San Francisco, developed Serratia marcescens infections, and one of them, 75-year-old Edward Nevin, died [s1].",
+      "what_the_records_show": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings in 1977 [s1] [s3]. An Army report printed with the hearings describes eleven cases seen at a San Francisco hospital from September 1950 to February 1951 [s3]. Nevin’s relatives sued the United States for wrongful death, claiming that the test was negligent [s4]. The trial began in 1981, and the family lost [s1]. On January 17, 1983 the Ninth Circuit held that the choice of bacterium was a planning decision for which the government cannot be sued, and ordered the case dismissed for lack of jurisdiction [s4]. A dissenting judge would have allowed the suit, but would have upheld the trial court’s finding that the bacteria used by the Army did not cause Nevin’s death [s4]. The Supreme Court declined to hear the case [s1].",
+      "what_those_responsible_said": [
+        {
+          "date": "1977",
+          "speaker": "U.S. Army report to the Senate, on the infections at the San Francisco hospital",
+          "quote": "the association with the above mentioned aerolization appears to be coincidental",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
-          "question": "Did the spraying cause the Stanford infections and Edward Nevin's death?",
+          "question": "Did the spraying cause the Stanford infections and Edward Nevin’s death?",
           "positions": [
             {
-              "view": "The Nevin family lost their 1981 lawsuit and appeal; the government argued it had legal immunity.",
+              "view": "The Army called the link coincidental, because no other hospital reported similar cases and all the patients had urinary tract infections.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Scientists who testified for the family argued that the Serratia found in Nevin’s blood was likely the same as the bacteria sprayed over the city.",
               "source_id": "s1"
             },
             {
-              "view": "The family and some scientists argue the timing and rarity of the infection point to the test.",
-              "source_id": "s1"
+              "view": "The trial court found that the bacteria used by the Army did not cause Nevin’s death, as the dissenting appeals judge recorded.",
+              "source_id": "s4"
             }
           ]
         }
@@ -18147,8 +18659,8 @@
         "publisher": "KQED",
         "url": "https://www.kqed.org/news/12062909/the-true-story-of-the-militarys-secret-1950-san-francisco-biological-weapons-test",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -18157,12 +18669,33 @@
         "publisher": "PBS",
         "url": "https://www.pbs.org/wgbh/americanexperience/features/general-article/weapon-secret-testing",
         "archived_url": "",
-        "checked": "2026-12-16",
-        "link_status": "found via search 2026-12-16; not yet opened in full"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Biological Testing Involving Human Subjects by the Department of Defense, 1977 (Senate hearings, with the Army’s report on its biological test program)",
+        "publisher": "U.S. Senate (copy at the Internet Archive)",
+        "url": "https://archive.org/stream/Biotestinghumansubjectsenate1977/Biotestinghumansubjectsenate1977_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the testimony on the San Francisco test and the Army report’s section on Serratia marcescens read 2026-12-27",
+        "reliability": "The text is a machine reading of the printed hearings, with errors."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Nevin v. United States, 696 F.2d 1229 (9th Cir., January 17, 1983)",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit (copy at CourtListener)",
+        "url": "https://www.courtlistener.com/opinion/412664/mabel-nevin-v-united-states/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -18171,22 +18704,27 @@
       {
         "date": "2026-12-17",
         "change": "KQED source checked: test count, hearing year, date range and lawsuit outcome corrected to match it."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Senate hearings of 1977 and the Ninth Circuit’s decision in Nevin v. United States as Tier 1 sources, and read the PBS page that had not been opened. The eleven hospital cases now have two sources. The court’s ruling is described from its own text. The dates change from “September 20 to 27, 1950” to “September 1950”, because the sources read give only eight days in September. Cited each sentence. Published."
       }
     ],
-    "review_notes": [
-      "Still needs a Tier 1 source: the Senate hearing record on Army biological testing and Nevin v. United States.",
-      "The number of Stanford patients infected (reported as 11) needs a source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Army and U.S. Navy."
     },
-    "verified_on": "2026-12-17",
+    "verified_on": "2026-12-27",
     "came_out": [
       {
         "how": "press",
         "quote": "The tests were revealed in December 1976 newspaper reporting and in Senate hearings"
       }
+    ],
+    "additions": [
+      "Read the trial court’s decision of 1981 and the Stanford doctors’ article on the infections, and add the exact dates of the spraying.",
+      "Add the other cities tested, each with a source."
     ]
   },
   {
@@ -27838,11 +28376,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "afghanistan-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27851,6 +28389,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s3 (UN News, Oct 5, 2026): four named officials, political-persecution finding and date range confirmed. s1 and s2 could not be opened; left in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the International Criminal Court’s release of July 8, 2025, which had not opened before. Replaced a news report that could not be opened with the Taliban spokesperson’s own statement and an Al Jazeera report. Removed two uncited statements: that these were the court’s first warrants on this charge, and the list of bans as worded before; the bans are now given as the sources give them. Cited each sentence. Published."
       }
     ],
     "id": "taliban-gender-persecution",
@@ -27882,7 +28424,11 @@
       "misconduct": [
         {
           "kind": "persecution",
-          "quote": "barring girls from secondary school and women from universities"
+          "quote": "barred women from public parks and gyms and from long-distance travel without a male chaperone"
+        },
+        {
+          "kind": "restriction",
+          "quote": "barred at least 1.4 million girls from education"
         }
       ],
       "legal": [
@@ -27896,25 +28442,32 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "Restrictions apply to all women and girls in Afghanistan; girls are barred from school after sixth grade."
+      "notes": "The United Nations said in 2024 that at least 1.4 million girls had been barred from education (as reported by Al Jazeera)."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Since retaking power in August 2021, the Taliban have issued decrees barring girls from secondary school and women from universities, most jobs, parks and travel without a male guardian. The ICC issued arrest warrants on July 8, 2025 for the Taliban's supreme leader and chief justice for the crime against humanity of persecution on gender grounds.",
-      "who_was_affected": "Women and girls in Afghanistan, and people who do not conform to Taliban rules on gender.",
-      "what_the_records_show": "The ICC Pre-Trial Chamber found reasonable grounds to believe the two leaders committed gender persecution, the court's first warrants on that charge. On October 5, 2026 it unsealed the warrants, which also name Habibullah Agha and Neda Mohammad Nadim, and added political persecution of people seen as allies of women and girls. The alleged crimes run from August 15, 2021 to at least January 20, 2025.",
-      "what_those_responsible_said": [],
+      "what_happened": "The Taliban seized power in Afghanistan on August 15, 2021 [s1]. Through decrees and edicts they severely deprived girls and women of the rights to education, privacy and family life and of the freedoms of movement, expression, thought, conscience and religion, judges of the International Criminal Court found [s1]. The United Nations said in 2024 that the Taliban government had barred at least 1.4 million girls from education [s5]. The authorities also restricted women’s work for non-governmental groups and in other jobs, closed beauty salons, and barred women from public parks and gyms and from long-distance travel without a male chaperone [s5]. The ICC’s Pre-Trial Chamber II issued arrest warrants on July 8, 2025 for Haibatullah Akhundzada, the Taliban’s supreme leader, and Abdul Hakim Haqqani, their chief justice [s1].",
+      "who_was_affected": "Women and girls in Afghanistan, and people who do not conform to the Taliban’s policy on gender [s1]. The court found that people seen as “allies of girls and women” were also targeted as political opponents [s1].",
+      "what_the_records_show": "The ICC’s Pre-Trial Chamber found reasonable grounds to believe that the two leaders committed, by ordering, inducing or soliciting, the crime against humanity of persecution on gender grounds, and on political grounds against people seen as “allies of girls and women” [s1]. The alleged crimes run from August 15, 2021 to at least January 20, 2025 [s1]. The chamber kept the warrants under seal but made their existence public, because the conduct was continuing [s1]. On October 5, 2026 the court unsealed four warrants, which also name Habibullah Agha and Neda Mohammad Nadim; the four were issued between July and September 2025 [s3].",
+      "what_those_responsible_said": [
+        {
+          "date": "2025-07-08",
+          "speaker": "Zabihullah Mujahid, spokesperson of the Taliban administration",
+          "quote": "The leadership and officials of the Islamic Emirate have established unparalleled justice in Afghanistan based on the sacred laws of Islamic Sharia.",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Is this a crime or a matter of religious law?",
           "positions": [
             {
-              "view": "The Taliban reject the court and say their rules follow Islamic law.",
-              "source_id": "s2"
+              "view": "The Taliban say they do not recognize the court, and that calling the laws of Islamic Sharia oppressive is an expression of enmity toward Islam.",
+              "source_id": "s4"
             },
             {
-              "view": "The ICC and UN describe the rules as systematic persecution.",
+              "view": "The ICC’s judges found reasonable grounds to believe that the rules amount to persecution, a crime against humanity.",
               "source_id": "s1"
             }
           ]
@@ -27929,8 +28482,8 @@
         "publisher": "International Criminal Court",
         "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "could not be opened from this environment 2026-12-17 (ICC site error / NBC blocks robots)"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -27940,7 +28493,7 @@
         "url": "https://www.nbcnews.com/world/afghanistan/icc-issues-arrest-warrants-taliban-leaders-persecution-women-girls-rcna217742",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "could not be opened from this environment 2026-12-17 (ICC site error / NBC blocks robots)"
+        "link_status": "could not be opened (the site blocks automated readers); no longer cited, replaced by s4 and s5"
       },
       {
         "id": "s3",
@@ -27949,8 +28502,29 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2026/10/1168521",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Statement by the Spokesperson of the Islamic Emirate Regarding the Ruling of the So-Called International Criminal Court (July 8, 2025)",
+        "publisher": "Islamic Emirate of Afghanistan (Taliban administration), spokesperson Zabihullah Mujahid",
+        "url": "https://www.arg.gov.af/en/post_details/press_releases/eyJpdiI6Im0zNUVHS3VHSmdXK0lvOHk2T1VBV2c9PSIsInZhbHVlIjoiRkxiN2hkekRzR1VKYkNUdDRvMUY0QT09IiwibWFjIjoiMDFhOTI1N2M3YjZmYzUzMjg4ZWJiMjEzZDFlOGYxNzBkOTNkNDcyMDRhZTdlYTQ1NmM4OWJmM2JkOGRjN2NmOCJ9",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The accused party’s own statement."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "ICC issues warrants for Taliban leaders over alleged persecution of women (July 8, 2025)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2025/7/8/icc-arrest-warrants-for-taliban-leaders-over-alleged-persecution-of-women",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -27974,15 +28548,16 @@
         "source_id": "s1"
       }
     ],
-    "review_notes": [
-      "Open s1 (ICC July 8, 2025 release) or another source to confirm the warrant date, 'first warrants on that charge', and the list of decrees (secondary school, universities, jobs, parks, male guardian); s1 and s2 could not be opened here.",
-      "Replace s2 or add a direct Taliban statement for the dispute position."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add a UN report on the decrees themselves (the UN mission in Afghanistan or the Special Rapporteur), with the dates of the bans on secondary school and university.",
+      "Update when any suspect is arrested or the case moves forward."
+    ]
   },
   {
     "id": "nine-eleven-unresolved-questions",
@@ -36791,12 +37366,12 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "holodomor",
       "great-terror"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -36805,6 +37380,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked against Cameron (Davis Center): toll, herds, refugees, border shootings confirmed; archive and genocide-debate wording corrected to match. Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added an official statement of Kazakhstan’s government as a Tier 1 source and Niccolò Pianciola’s article as a second scholarly source. The death toll changes from 1.5 million to between 1.45 million (Maksudov, Kazakhs only) and 1.5 million (Cameron), with a note that Kazakhstan’s foreign ministry says some estimates exceed 2 million. Added Cameron’s statement that there is no evidence the famine was planned. Cited each sentence. Published."
       }
     ],
     "id": "kazakh-famine",
@@ -36839,7 +37418,7 @@
       "misconduct": [
         {
           "kind": "starvation",
-          "quote": "seized livestock and grain"
+          "quote": "stripping their families of livestock and grain"
         },
         {
           "kind": "killing",
@@ -36855,27 +37434,35 @@
     },
     "scale": {
       "killed": {
-        "low": 1500000,
+        "low": 1450000,
         "high": 1500000,
-        "note": "'A million and a half people, roughly a third of all Kazakhs' (Sarah Cameron)."
+        "note": "Low: 1,450,000 Kazakh deaths (S. Maksudov, cited by Niccolò Pianciola). High: “a million and a half people” (Sarah Cameron); Kazakhstan’s foreign ministry says more than 1.5 million Kazakhs. The ministry adds that some estimates exceed 2 million, without naming them."
       },
       "affected": null,
-      "notes": "More than a million people fled, some to China. Kazakhstan lost about 90 per cent of its herds during collectivization (Cameron)."
+      "notes": "More than a million people fled, some to China. Kazakhstan lost 90 per cent of its herds during collectivization (Cameron)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Soviet collectivization in Kazakhstan included a campaign to force the mostly nomadic Kazakh herders to settle. Officials seized livestock and grain, and the republic lost about 90 per cent of its herds. Famine followed from 1930 to 1933. More than a million people fled to other parts of the Soviet Union and to China; Soviet forces closed the borders and shot thousands of starving Kazakhs trying to cross into China.",
-      "who_was_affected": "Kazakhs above all. Historian Sarah Cameron estimates that more than 1.5 million people died, roughly a third of all Kazakhs. Other groups in the republic also suffered.",
-      "what_the_records_show": "Cameron's study, The Hungry Steppe (Cornell, 2018), draws on years of archival research and oral interviews, in Russian and Kazakh. She writes that the famine 'remains a largely forbidden topic' in Kazakhstan and that the government remains reluctant to address it.",
+      "what_happened": "Soviet collectivization triggered the famine [s1]. In Kazakhstan the campaign set out to turn the mostly nomadic Kazakh herders into settled producers of meat and grain for the state [s1]. Survivors recalled Soviet activists stripping their families of livestock and grain [s1]. Famine began in the winter of 1930, and a severe drought in 1931 deepened it [s1]. The republic lost 90 per cent of its herds [s1]. More than a million people, about a fifth of the republic’s population, fled, some of them to China [s1]. Moscow closed the republic’s borders, and its forces shot thousands of starving Kazakhs on the border with China [s1]. Several regions were blacklisted, which trapped starving people where no food could be found [s1].",
+      "who_was_affected": "Kazakhs above all [s2]. Historian Sarah Cameron says that a million and a half people died, and that roughly a third of all Kazakhs perished [s1]. Historian Niccolò Pianciola cites the demographer S. Maksudov’s estimate of 1,450,000 Kazakh deaths, which he gives as about 38 percent of the population and the highest share of any nationality in the USSR [s2]. Kazakhstan’s foreign ministry says that more than 1.5 million Kazakhs perished in the forced collectivization and famines of the 1930s, and that some estimates exceed 2 million [s3].",
+      "what_the_records_show": "Cameron’s study, The Hungry Steppe (Cornell, 2018), draws on years of archival research and on interviews with survivors and their descendants [s1]. She cites a July 1932 report by Kazakhstan’s commissariat of agriculture, which found that the republic had “fully lost its significance as the Soviet Union’s main livestock base” [s1]. Pianciola writes that famine reached Kazakhstan earlier than Ukraine and that, in proportion, Kazakhs suffered most from collectivization [s2]. Kazakhstan marks May 31 as the Day of Remembrance for Victims of Political Repressions and Famine [s3]. Cameron said in 2020 that the famine remained “a largely forbidden topic” in Kazakhstan [s1].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "Was it a genocide?",
           "positions": [
             {
-              "view": "Cameron says there is evidence that the famine fits an expanded definition of genocide; the government of Kazakhstan remains reluctant to address the issue.",
+              "view": "Cameron says there is evidence that the Kazakh famine fits an expanded definition of genocide.",
               "source_id": "s1"
+            },
+            {
+              "view": "Cameron also says there is no evidence that Stalin planned the famine on purpose or sought to destroy all Kazakhs, and that many of its consequences were unexpected and ran against the regime’s own interests.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Kazakhstan’s president said in 2025 that there can be no justification for the state policies of that period. The ministry’s account of his speech does not use the word genocide.",
+              "source_id": "s3"
             }
           ]
         }
@@ -36889,27 +37476,50 @@
         "publisher": "Davis Center for Russian and Eurasian Studies, Harvard University",
         "url": "https://daviscenter.fas.harvard.edu/insights/remembering-kazakh-famine",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the article and the transcript of Sarah Cameron’s talk read 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Collectivization Famine in Kazakhstan, 1931–1933 (Niccolò Pianciola, Harvard Ukrainian Studies 25, no. 3/4, 2001)",
+        "publisher": "Harvard Ukrainian Research Institute",
+        "url": "https://www.husj.harvard.edu/articles/the-collectivization-famine-in-kazakhstan-1931-1933",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening section, which is all the journal’s page shows read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "President Tokayev Pays Tribute to Victims of Political Repression and Famine at ALZHIR Memorial (May 31, 2025)",
+        "publisher": "Ministry of Foreign Affairs of the Republic of Kazakhstan",
+        "url": "https://www.gov.kz/memleket/entities/mfa/press/article/details/205294?lang=en",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "An official statement of Kazakhstan’s government. It does not name the estimates it cites."
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source (Soviet census data or decrees) and a second source for the death toll.",
-      "Marker placed at Karaganda as a regional marker; confirm a better location."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add archival documents, such as Turar Ryskulov’s letter to Stalin of March 1933 and the Politburo decree of September 17, 1932.",
+      "Read Cameron’s book and the rest of Pianciola’s article for page citations.",
+      "Check where the map marker sits."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "great-terror",
       "gulag"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -36918,6 +37528,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked against Pohl (2000): deportee and death figures confirmed (Koreans added, Kalmyk and German figures qualified); 1957 return and NKVD troop count cut. Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added two Tier 1 sources: the Supreme Soviet’s declaration of November 14, 1989 and the decree of May 11, 1944 on the Crimean Tatars. Re-read Pohl. The dates now run from 1937 to 1951, as Pohl gives them, not to 1953. Replaced an uncited figure of 1.2 million Soviet Germans in special settlements with the recorded numbers for each deportation. Restored the return of 1957, with a source. The death figure is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "soviet-deportation-of-peoples",
@@ -36931,8 +37545,8 @@
     },
     "date": {
       "start": "1937",
-      "end": "1953",
-      "display": "1937 to 1953 (main wave 1941 to 1944)"
+      "end": "1951",
+      "display": "1937 to 1951 (main wave 1941 to 1944)"
     },
     "responsible": [
       {
@@ -36958,6 +37572,10 @@
         {
           "by": "Pohl",
           "quote": "acts of ethnically motivated mass murder"
+        },
+        {
+          "by": "Supreme Soviet of the USSR, 1989",
+          "quote": "illegal and criminal"
         }
       ]
     },
@@ -36972,15 +37590,22 @@
         "high": null,
         "note": "Pohl 2000: the deported groups 'totaled more than 2 million people'"
       },
-      "notes": "Pohl gives death rates of 23.7% for North Caucasians, 19.6% for Crimean Tatars and 17.4% for Kalmyks."
+      "notes": "Pohl gives death rates of 23.7% for North Caucasians, 19.6% for those deported from Crimea and 17.4% for Kalmyks."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Soviet government deported entire ethnic groups to Central Asia and Siberia, accusing them of disloyalty or of collaborating with Nazi Germany. Koreans were deported from the Far East in 1937, Soviet Germans from 1941, and in 1943–44 the Karachays, Kalmyks, Chechens, Ingush, Balkars, Crimean Tatars and Meskhetian Turks. The Chechens and Ingush were deported in a single week, February 23 to 29, 1944. Deportees were confined to 'special settlements' under police supervision, where many died of hunger and disease.",
-      "who_was_affected": "More than 2 million people, including 171,781 Koreans in 1937, 387,229 Chechens and 91,250 Ingush, 183,155 Crimean Tatars and 93,139 Kalmyks (recorded deportations), and about 1.2 million Soviet Germans held in special settlements by the mid-1940s (Pohl, from NKVD records).",
-      "what_the_records_show": "NKVD and MVD records cited by historian J. Otto Pohl record 264,086 deaths among the exiled peoples by July 1, 1948.",
-      "what_those_responsible_said": [],
+      "what_happened": "The Soviet government deported entire ethnic groups to Central Asia and Siberia, accusing them of disloyalty or of collaborating with Nazi Germany [s1]. Koreans were deported from the Far East in 1937, Soviet Germans after the German invasion of 1941, and in 1943 and 1944 the Karachays, Kalmyks, Chechens, Ingush, Balkars, Crimean Tatars and Meskhetian Turks [s1] [s2]. The Chechens and Ingush were deported between February 23 and 29, 1944 [s1]. On May 11, 1944 a State Defense Committee decree signed by Joseph Stalin ordered that all Tatars be banished from Crimea and resettled permanently as special settlers in the Uzbek republic [s4]. Deportees were confined to special settlements, where poor conditions and harsh climates led to hundreds of thousands of deaths [s1]. In 1957 the government withdrew the accusation of collaboration and let most of the deported peoples return, but not the Crimean Tatars or the Meskhetian Turks [s2]. On November 14, 1989 the Supreme Soviet of the USSR declared the deportations illegal and criminal [s3].",
+      "who_was_affected": "More than 2 million people [s1]. NKVD records count 171,781 Koreans deported in 1937, 68,939 Karachays and 93,139 Kalmyks in 1943, and 387,229 Chechens, 91,250 Ingush, 37,713 Balkars and 183,155 Crimean Tatars in 1944 [s1]. In November 1944 the NKVD deported 94,955 Meskhetian Turks, Kurds, Khemshils and other Muslims from Georgia [s1].",
+      "what_the_records_show": "NKVD and MVD records cited by historian J. Otto Pohl record 264,086 deaths among the exiled peoples by July 1, 1948 [s1]. That was 23.7 percent of the exiled North Caucasians, 19.6 percent of those deported from Crimea and 17.4 percent of the Kalmyks [s1]. Pohl also cites Samuel Sinner’s estimate that 200,000 to 300,000 Soviet Germans died in excess of normal during the Second World War [s1]. The decree on the Crimean Tatars said that many of them had betrayed the Motherland, and it let each family take up to 500 kilograms of food [s4]. The Supreme Soviet’s declaration of 1989 names the Balkars, Ingush, Kalmyks, Karachays, Crimean Tatars, Germans, Meskhetian Turks and Chechens, and says that the policy also struck Koreans, Greeks, Kurds and other peoples [s3].",
+      "what_those_responsible_said": [
+        {
+          "date": "1944-05-11",
+          "speaker": "State Defense Committee Decree No. 5859ss, signed by Joseph Stalin (Library of Congress translation)",
+          "quote": "All Tatars are to be banished from the territory of the Crimea and resettled permanently as special settlers in the regions of the Uzbek SSR.",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Were the deportations genocide?",
@@ -36992,6 +37617,10 @@
             {
               "view": "Pohl notes that some scholars use a narrower definition of genocide; Alain Destexhe, for example, classes such ethnically targeted killings as other crimes against humanity.",
               "source_id": "s1"
+            },
+            {
+              "view": "The Supreme Soviet of the USSR in 1989 condemned the forced resettlement of whole peoples as a most serious crime, contrary to international law. It did not use the word genocide.",
+              "source_id": "s3"
             }
           ]
         }
@@ -37005,8 +37634,8 @@
         "publisher": "Journal of Genocide Research (copy hosted by gwern.net)",
         "url": "https://www.Gwern.net/doc/history/2000-pohl.pdf",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened; the opening pages, the discussion of the definition of genocide and the passages on each deportation read 2026-12-27"
       },
       {
         "id": "s2",
@@ -37015,24 +37644,43 @@
         "publisher": "Michigan State University, Seventeen Moments in Soviet History",
         "url": "https://soviethistory.msu.edu/1943/deportation-of-minorities/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "Tier 3 context only; not opened this pass, claims carried by s1 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read 2026-12-27; Tier 3, used for background only, not for numbers"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Declaration of the Supreme Soviet of the USSR of November 14, 1989, on recognizing as illegal and criminal the repressive acts against peoples subjected to forced resettlement, and on securing their rights (in Russian)",
+        "publisher": "Supreme Soviet of the USSR (text at the Russian government’s legal information portal)",
+        "url": "http://pravo.gov.ru/proxy/ips/?docview=&empire=&nd=102010220&page=1&print=1&rdk=0",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "In Russian; the summary here is the editors’ translation."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "State Defense Committee Decree No. 5859ss, “On the Crimean Tatars”, May 11, 1944 (English translation)",
+        "publisher": "Library of Congress, Revelations from the Russian Archives",
+        "url": "https://loc.gov/exhibits/archives/trans-l2tartar.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The order itself, in the Library of Congress’s translation. Its accusations are the Soviet government’s own."
       }
     ],
-    "review_notes": [
-      "Add Tier 1 sources: Beria's reports to Stalin, or the 1989 Supreme Soviet declaration condemning the deportations.",
-      "s1 is hosted on a personal site; link the publisher's DOI page as well."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "The 1957 return of most groups (but not Crimean Tatars or Meskhetian Turks) was cut: not in the cited source. Add with a source.",
-      "'Tens of thousands of NKVD troops' in the Chechen-Ingush deportation cut: not in the cited source.",
-      "Add a Tier 2 source for the ethnic-cleansing-not-genocide view (Naimark, Stalin's Genocides; Terry Martin)."
-    ],
-    "verified_on": "2026-12-17"
+      "Add Lavrentiy Beria’s reports to Stalin on the Chechen and Ingush operation (State Archive of the Russian Federation, fond R-9401), which did not open.",
+      "Add a Tier 2 source for the view that the deportations were ethnic cleansing but not genocide (Naimark, Stalin’s Genocides; Terry Martin).",
+      "Add the number of Soviet Germans deported, from a source read in full."
+    ]
   },
   {
     "status": "published",
@@ -46347,14 +46995,14 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "myall-creek-massacre",
       "coniston-massacre",
       "black-war-tasmania",
       "stolen-generations"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46363,6 +47011,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the University of Newcastle project’s introduction and statistics, which had not been readable, and added the Yoorrook Justice Commission’s 2025 report to the Parliament of Victoria as a Tier 1 source. The record now shows a minimum of 10,468 Aboriginal and Torres Strait Islander people killed in recorded massacres; it showed no number before. The end date changes from “the 1930s” to 1930, the last year the research covers. Cited each sentence. Published."
       }
     ],
     "id": "frontier-wars-australia",
@@ -46376,8 +47028,8 @@
     },
     "date": {
       "start": "1788",
-      "end": "1930s",
-      "display": "1788 to the 1930s"
+      "end": "1930",
+      "display": "1788 to 1930"
     },
     "responsible": [
       {
@@ -46402,14 +47054,21 @@
           "kind": "killing",
           "quote": "killed thousands of Aboriginal and Torres Strait Islander men, women and children"
         }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "Yoorrook Justice Commission, Victoria (2025)",
+          "quote": "the destruction of the First Peoples population in Victoria was genocide"
+        }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "As British colonies spread across Australia from 1788, settlers, police and soldiers killed thousands of Aboriginal and Torres Strait Islander men, women and children in frontier massacres [s1].",
-      "who_was_affected": "Aboriginal and Torres Strait Islander peoples.",
-      "what_the_records_show": "The University of Newcastle's Colonial Frontier Massacres in Australia map, 1788–1930, compiles each documented massacre with its sources [s1].",
+      "what_happened": "As British colonies spread across Australia from 1788, settlers, police and soldiers killed thousands of Aboriginal and Torres Strait Islander men, women and children in frontier massacres [s1] [s3]. Researchers at the University of Newcastle record 438 massacres between 1788 and 1930 [s3]. They define a massacre as the deliberate killing of six or more relatively undefended people in one operation [s2]. Massacres spread across southern Australia from 1794 to 1860, with peaks in Tasmania in the 1820s and on the mainland in the 1840s [s2]. From the 1860s the frontier shifted to northern Australia, and massacres continued in the Northern Territory and the Kimberley into the 1920s [s2]. Agents of the state, such as police, soldiers and native police, took part in 226 of the massacres, 52 percent [s3]. Very few cases came to court, and only the Myall Creek massacre of 1838 ended in the conviction and hanging of some of the attackers [s2].",
+      "who_was_affected": "Aboriginal and Torres Strait Islander peoples [s2]. The Newcastle researchers count 10,468 Aboriginal and Torres Strait Islander people killed in massacres by colonists, and 160 colonists killed in massacres by Aboriginal or Torres Strait Islander people [s3]. Survivors of a massacre were left open to further attack and to disease, and less able to find food and carry out their obligations to Country [s2].",
+      "what_the_records_show": "The Newcastle researchers call all their figures conservative, minimum estimates, and say it is likely that more massacres took place than were recorded [s3]. Their own summary gives at least 10,657 people killed at 438 sites, a number they call indicative rather than definitive [s2]. In Victoria the Yoorrook Justice Commission, a public inquiry whose report was published by the Parliament of Victoria in 2025, cited evidence of 50 massacres in which at least 978 First Nations people were killed [s4]. It found that the destruction of the First Peoples population in Victoria was genocide [s4]. Its key findings say that the colonial government played both an active and a passive role in the violence [s5]. Three of its commissioners did not approve of including the list of key findings in the final report [s5].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -46421,16 +47080,58 @@
         "publisher": "University of Newcastle, Centre for 21st Century Humanities",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened 2026-12-27: the map’s home page; the definitions and figures are cited from the project’s introduction (s2) and statistics (s3)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Introduction",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/introduction.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the definition, common features, findings, genocide and conclusion sections read 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Statistics (stage 5, 2024)",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the totals and the tables by decade and state read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Yoorrook for Transformation: Third Interim Report, summary report (June 2025)",
+        "publisher": "Yoorrook Justice Commission (published by the Parliament of Victoria)",
+        "url": "https://www.parliament.vic.gov.au/4a250f/globalassets/tabled-paper-documents/tabled-paper-9287/yoorrook-for-transformation_summaryreport_accessible.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on massacres and on genocide, with their notes read 2026-12-27",
+        "reliability": "A public inquiry established in 2021. Its massacre figures come from the University of Newcastle’s research."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Yoorrook key findings",
+        "publisher": "Yoorrook Justice Commission",
+        "url": "https://www.yoorrook.org.au/reports-and-recommendations/key-findings",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the finding on massacres read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 10468,
+        "high": null,
+        "note": "At least: Aboriginal and Torres Strait Islander people killed by colonists in 419 recorded massacres of six or more people (University of Newcastle, 2024). Killings of fewer than six people, and massacres that left no record, are not counted. The same researchers count 160 colonists killed in 13 massacres."
+      },
       "affected": null,
       "notes": ""
     },
@@ -46438,7 +47139,12 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add official records of single massacres (court, police or inquiry papers) beyond those in the linked entries.",
+      "Add estimates of deaths in frontier fighting outside massacres, with their sources.",
+      "Add findings of inquiries in other states and territories, if any are published."
+    ]
   },
   {
     "status": "published",
@@ -46746,11 +47452,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46759,6 +47465,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added five sources: a report from the lieutenant-governor’s own papers on the Black Line (Tier 1), the National Museum of Australia’s account, the University of Newcastle’s massacre statistics, and two historians. The record now gives the dates of martial law, the size and result of the Black Line, the removal to Flinders Island and the recorded deaths. Removed the uncited statement that the population fell “from several thousand to a few hundred”; the museum’s figures replace it. Cited each sentence. Published."
       }
     ],
     "id": "black-war-tasmania",
@@ -46794,16 +47504,27 @@
         {
           "kind": "removal",
           "quote": "Survivors were removed to Flinders Island"
+        },
+        {
+          "kind": "killing",
+          "quote": "drove Aboriginal Tasmanians from their lands and murdered many"
         }
       ]
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the 1820s violence between settlers and Aboriginal Tasmanians escalated; in 1828 Lieutenant-Governor George Arthur declared martial law, and in 1830 organized the 'Black Line' sweep [s1]. Survivors were removed to Flinders Island [s1].",
-      "who_was_affected": "Aboriginal Tasmanians, whose population fell from several thousand to a few hundred.",
-      "what_the_records_show": "Colonial government records and later historical studies [s1].",
-      "what_those_responsible_said": [],
+      "what_happened": "The Black War began in about 1824 [s2]. Settlers drove Aboriginal Tasmanians from their lands and murdered many, and Aboriginal warriors attacked and killed settlers and their families [s2]. In 1828 the lieutenant-governor, George Arthur, declared martial law in the settled districts [s2]. It stayed in force from November 1, 1828 until January 1832 [s5]. On October 7, 1830 more than 2,200 settlers, soldiers, police and convicts formed the ‘Black Line’, which moved south for weeks to push Aboriginal people onto the Tasman Peninsula [s2]. A report in Arthur’s papers gives the force as about 2,200 men, 550 of them troops, and describes the aim as “capturing and forcibly detaining” the Aboriginal people [s4]. The Line captured two people and killed two [s2] [s4]. On January 7, 1832 the last Oyster Bay and Big River fighters, led by Tongerlongeter, walked into Hobart to meet Arthur, and ten days later they were shipped to Flinders Island [s6]. Survivors were removed to Flinders Island [s2].",
+      "who_was_affected": "Aboriginal Tasmanians, above all the Oyster Bay, Big River, North Midlands and Ben Lomond peoples [s2]. Up to 15,000 Aboriginal people lived on the island before colonization, and fewer than 2,000 by about 1818 [s2]. About 200 people who remained in the settled districts after the Line were taken to the Wybalenna settlement on Flinders Island, where most died within a few years [s2]. By 1847 only 40 people survived there [s2].",
+      "what_the_records_show": "The historian Lyndall Ryan recorded 89 colonists killed by Aboriginal people while martial law was in force, and about 60 Aboriginal people killed [s5]. She estimated that twice that number of Aboriginal people died in unrecorded killings by colonists and in conflict between tribes [s5]. The University of Newcastle’s map of frontier massacres records 34 massacres in Tasmania with 478 victims; 29 of the massacres, with 413 victims, took place in the 1820s [s3]. The map counts only killings of six or more people, and its authors call their figures minimum estimates [s3]. Arthur’s papers at the State Library of New South Wales include his printed proclamation of martial law of November 1, 1828 [s4].",
+      "what_those_responsible_said": [
+        {
+          "date": "1830-09",
+          "speaker": "George Arthur, lieutenant-governor of Van Diemen’s Land, calling out the settlers",
+          "quote": "for the purpose of capturing those hostile tribes of the natives which are daily committing renewed atrocities upon the settlers",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -46814,24 +47535,76 @@
         "publisher": "University of Newcastle",
         "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened 2026-12-27: the map’s home page only; the figures are cited from the project’s statistics page (s3)"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Black Line (Defining Moments)",
+        "publisher": "National Museum of Australia",
+        "url": "https://www.nma.gov.au/defining-moments/resources/the-black-line",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Colonial Frontier Massacres in Australia, 1788-1930: Statistics (stage 5, 2024)",
+        "publisher": "University of Newcastle, Centre for 21st Century Humanities",
+        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/statistics.php",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the totals and the tables by decade and state read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Arthur Papers, Aborigines: report dated Sorell Camp, November 20, 1830 (transcript of manuscript A1771)",
+        "publisher": "State Library of New South Wales",
+        "url": "https://acms.sl.nsw.gov.au/_transcript/2007/D00007/a1771.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the list of contents and the Sorell Camp report read 2026-12-27",
+        "reliability": "A report from the government’s side, written while the operation was still under way. Some words of the manuscript could not be read by the transcriber."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Right Book for the Right Time? (Lyndall Ryan, Labour History, no. 85, November 2003)",
+        "publisher": "Australian Society for the Study of Labour History (copy at the Koori History Website)",
+        "url": "https://www.kooriweb.org/foley/resources/pdfs/187.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the author’s summary of her findings on the war read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Tongerlongeter (1790–1837) (Nicholas Clements, Indigenous Australian Dictionary of Biography)",
+        "publisher": "Australian Dictionary of Biography, Australian National University",
+        "url": "https://adb.anu.edu.au/biography/tongerlongeter-32251",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No total is shown. Recorded during martial law (1828 to 1832): about 60 Aboriginal people and 89 colonists killed, with unrecorded Aboriginal deaths estimated at twice the recorded number (Lyndall Ryan). The University of Newcastle counts 478 victims of 34 massacres in Tasmania, a minimum. About 200 people were removed to Flinders Island (National Museum of Australia)."
     },
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the House of Commons paper of 1831 with Arthur’s despatches and the martial law proclamation in full; the copies found did not open.",
+      "Add later historians’ estimates of the whole war’s death toll (Lyndall Ryan’s 2012 book, Nicholas Clements), each read at the source."
+    ]
   },
   {
     "status": "published",
@@ -58940,16 +59713,20 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "biafra-war-famine",
       "tigray-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the U.S. State Department’s human rights report for 2008 as a Tier 1 source and a legal scholar’s account of the trial. Added the date of the verdict, the dissent, the life sentences, the death sentences given on appeal in 2008 and their later commutation. Added how the killings were carried out, from the Human Rights Watch briefing. No death toll is shown, because the sources read give only “thousands” and “tens of thousands”. Cited each sentence. Published."
       }
     ],
     "id": "ethiopia-red-terror",
@@ -58997,16 +59774,30 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": ""
+      "notes": "No count is shown. Human Rights Watch writes of thousands found dead in the streets; RTÉ’s report on the verdict says tens of thousands were killed or disappeared."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Mengistu Haile Mariam, who led the military junta that overthrew Emperor Haile Selassie in 1974, launched the Red Terror in 1976; over the next two years thousands of young men and women turned up dead in the streets of the capital and other cities [s1].",
-      "who_was_affected": "Opponents and suspected opponents of the Derg, many of them young people [s1]. Human Rights Watch estimates at least half a million civilians died as a result of Derg actions overall, including famine and forced relocation [s1].",
-      "what_the_records_show": "Ethiopia's Special Prosecutor's Office, set up in 1992, charged 5,198 people by January 1997 [s1]. In December 2006 the Federal High Court convicted Mengistu, tried in absentia while in exile in Zimbabwe, of genocide and other crimes; Zimbabwe ruled out extraditing him [s2].",
+      "what_happened": "Mengistu Haile Mariam headed the military junta, known as the Derg, that overthrew Emperor Haile Selassie in 1974 [s1]. In 1976 he launched a campaign of terror that he officially called the “Red Terror” [s1]. In the following two years thousands of young men and women turned up dead in the streets of the capital and other cities [s1]. The campaign targeted students and young people suspected of belonging to the Ethiopian People’s Revolutionary Party [s1]. Most were killed by militia attached to the kebeles, the neighborhood committees [s1]. Families had to pay for the bullets used to kill their relatives before they could reclaim the bodies for burial [s1].",
+      "who_was_affected": "Opponents and suspected opponents of the Derg, many of them young people [s1]. A news report on the verdict said that tens of thousands of people were killed or disappeared in the Red Terror [s2]. Human Rights Watch writes that at least half a million civilians are estimated to have been killed as a result of the Derg’s actions overall, including its wars and forced relocations [s1].",
+      "what_the_records_show": "Ethiopia’s Special Prosecutor’s Office, set up in 1992, charged 5,198 people in January 1997 [s1]. On December 12, 2006, after a trial of 12 years, the Federal High Court convicted Mengistu, tried in absentia while in exile in Zimbabwe, of genocide and other crimes [s2] [s4]. One of the three judges dissented, finding the accused guilty of homicide instead [s4]. The High Court sentenced the leading accused to life in prison [s4]. The prosecutor appealed, and on May 26, 2008 the Federal Supreme Court sentenced Mengistu and 18 of his associates to death [s3] [s4]. The death sentences of those in custody were later commuted to life in prison; the commutation did not cover those tried in absentia, including Mengistu [s4]. Zimbabwe ruled out extraditing him [s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "Was the Red Terror genocide in law?",
+          "positions": [
+            {
+              "view": "The majority of the High Court convicted the accused of genocide under Ethiopia’s penal code, whose definition is wider than the Genocide Convention’s and was applied to the killing of members of political groups.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The dissenting judge held that political groups are not protected against genocide under customary international law, and found the accused guilty of homicide.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -59016,8 +59807,8 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/1999/11/24/ethiopian-dictator-mengistu-haile-mariam",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened; the first 7,000 characters read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -59026,18 +59817,40 @@
         "publisher": "RTÉ News",
         "url": "https://www.rte.ie/news/2006/1212/83581-ethiopia",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "2008 Country Reports on Human Rights Practices: Ethiopia (February 25, 2009)",
+        "publisher": "U.S. Department of State, Bureau of Democracy, Human Rights, and Labor (copy at Refworld)",
+        "url": "https://www.refworld.org/reference/annualreport/usdos/2009/66206",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the trials of officials of the Derg read 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The trial of Mengistu Haile Mariam and the genocide in Ethiopia, part 2: the conviction (Firew Tiba, Deakin University, February 26, 2022)",
+        "publisher": "Communist Crimes (Estonian Institute of Historical Memory)",
+        "url": "https://communistcrimes.org/en/trial-mengistu-haile-mariam-and-genocide-ethiopia-part-2-conviction",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on the trial, the two judgments, the sentences and the commutation read 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (official record, court or commission document) before publishing. Add the Federal High Court judgment or Special Prosecutor's report; add a sourced Red Terror death range."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Special Prosecutor’s report or the court’s judgment for the number of victims named in the charges.",
+      "Add killings by opposition groups in the same years, with a source."
+    ]
   },
   {
     "status": "published",
