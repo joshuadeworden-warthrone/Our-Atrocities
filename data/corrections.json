@@ -2,6 +2,91 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-thirty-years-war",
+      "date": "2026-12-27",
+      "record": "thirty-years-war",
+      "kind": "number",
+      "before": "4.5 million to 8 million dead.",
+      "after": "At least 5 million dead in the Holy Roman Empire, about a fifth of its population.",
+      "why": "The earlier range had no opened source. The historian Peter Wilson gives at least 5 million and notes that some estimates are much higher; no opened source supports 8 million.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-war-in-the-vendee",
+      "date": "2026-12-27",
+      "record": "war-in-the-vendee",
+      "kind": "number",
+      "before": "At least 170,000 Vendée inhabitants killed; 1,100 to 4,000 prisoners drowned at Nantes; about 50,000 killed by the infernal columns.",
+      "after": "170,000 to 200,000 dead; 1,000 to 4,800 prisoners drowned at Nantes. No figure is given for the columns alone.",
+      "why": "Jacques Hussenet’s study gives some 170,000; Jean-Clément Martin reports a consensus near 200,000 on both sides. Historians of Nantes give 1,000 to 4,000 and 1,800 to 4,800 drowned. No opened source supports 50,000 for the columns.",
+      "sources": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-partition-of-india-violence",
+      "date": "2026-12-27",
+      "record": "partition-of-india-violence",
+      "kind": "number",
+      "before": "Some 10 to 20 million people displaced.",
+      "after": "14.5 to 17.9 million people displaced.",
+      "why": "A study of the 1951 censuses counts 14.5 million arrivals and estimates 17.9 million departures; the UK National Archives says over 15 million.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-salt-march",
+      "date": "2026-12-27",
+      "record": "salt-march",
+      "kind": "number",
+      "before": "A 240-mile march; about 60,000 people jailed.",
+      "after": "A 241-mile march; between about 60,000 and 75,000 people jailed.",
+      "why": "Government of India accounts give 241 miles and a little under 61,551 convictions; the Congress Working Committee estimated 75,000 imprisoned in January 1931.",
+      "sources": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-operation-paperclip",
+      "date": "2026-12-27",
+      "record": "operation-paperclip",
+      "kind": "date",
+      "before": "1945 to 1959.",
+      "after": "1945 to 1962.",
+      "why": "The agency that ran the program was disbanded in 1962, and similar programs continued until then. No opened source supports 1959.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-al-jazeera-journalists-strike",
+      "date": "2026-12-27",
+      "record": "al-jazeera-journalists-strike",
+      "kind": "number",
+      "before": "CPJ counts 187 Palestinian journalists killed in Gaza during the war.",
+      "after": "With this strike CPJ counted 192 journalists killed since the war began, at least 184 of them Palestinians killed by Israel.",
+      "why": "The figure now follows the statement CPJ issued on this strike.",
+      "sources": [
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-manila-massacre-1945",
       "date": "2026-12-27",
       "record": "manila-massacre-1945",
