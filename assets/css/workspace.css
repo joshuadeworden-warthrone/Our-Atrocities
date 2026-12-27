@@ -202,3 +202,40 @@ html:has(.workspace){overflow-x:clip}
  .w-compare tr>:first-child{width:112px}
 }
 @media print{.workspace .rooms,.workspace .desk-hero{display:none}}
+
+/* Search answers: the sentence that matched, the people found, and the answer to a plain question */
+.ask-hits{max-height:min(72vh,680px);overflow:auto;overscroll-behavior:contain}
+/* The list of answers can be long, so the opening stays above the pictures below it. */
+[data-desk-room=research] .workspace .desk-hero{z-index:3}
+.ask-hits .record-passage{margin-top:5px;font-size:14px;line-height:1.5;color:#c9d0d9}
+.ask-hits .theia-read{padding:11px 0;margin:0;font-size:14px;border-bottom:1px solid var(--rule)}
+.ask-hits .theia-fact{margin:12px 0}.ask-hits .theia-fact-a{font-size:27px;color:#f6efe0}.ask-hits .theia-fact-a:is(.is-what,.is-who){font-size:17px}
+.ask-people{margin:0;padding:0;list-style:none}
+.ask-people li{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.ask-people a{font:500 17px/1.25 var(--serif);color:var(--text)}.ask-people span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--soft)}
+.ask-people i{font-style:normal}.ask-people .btn{flex:none;padding:6px 12px;min-height:34px;font-size:13px}
+
+/* Projects */
+.w-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px}
+.w-pick p{margin:0;font-size:15px;color:var(--soft)}
+.w-pick label{display:flex;align-items:center;gap:10px;min-width:0;font-size:15px;color:var(--soft)}.w-pick .btn{height:40px;font-size:14px}
+.w-pick form{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.workspace #desk-content :is(.w-pick select,.w-pick input,.w-project>label input){margin:0;padding:0 12px;height:40px;border:1px solid #465464;border-radius:7px;background:#0a111a;color:#f3f0e9;font:15px var(--sans);max-width:100%;box-sizing:border-box}
+.workspace #desk-content .w-pick select{min-width:220px;text-overflow:ellipsis}
+.w-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 22px;margin:0 0 16px;padding:20px 22px;border:1px solid #8c7650;border-radius:10px;background:#1a1813}
+.w-project>label{display:grid;align-content:start;gap:6px;font-size:14px;color:#d9bc88}
+.workspace #desk-content .w-project textarea{box-sizing:border-box;width:100%;min-height:62px;margin:0;padding:9px 12px;border:1px solid #465464;border-radius:7px;background:#0a111a;color:#f3f0e9;font:15px/1.5 var(--sans)}.workspace #desk-content .w-project>label input{width:100%}
+.w-project>:is(p,details){grid-column:1/-1;margin:0;font-size:14px;color:var(--soft)}
+.w-many summary{width:fit-content;padding:4px 0;color:#d9bc88;cursor:pointer}
+.w-many>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 22px;max-height:250px;overflow:auto;margin-top:6px}
+:is(.w-many,.w-in) label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:14.5px;color:var(--text);overflow-wrap:anywhere;cursor:pointer}
+:is(.w-many,.w-in) input{flex:none;width:18px;height:18px;margin:0;accent-color:#d9b36c}
+.w-in{margin-top:2px}
+.w-paper{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:24px 0 0;font-size:14.5px;color:var(--soft)}.w-paper:empty{display:none}
+
+/* The backup reminder */
+.w-remind:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:26px;padding:16px 20px;border:1px solid #8c7650;border-radius:10px;background:#1a1813}
+.w-remind p{flex:1 1 380px;margin:0;font-size:15px;line-height:1.55}.w-remind .desk-actions{margin:0}
+.w-backup .w-since{padding:11px 14px;border-left:3px solid #d9b36c;background:#1a1813}
+@media(max-width:700px){.w-project{grid-template-columns:minmax(0,1fr);padding:16px}.w-pick label:has(select){width:100%}.workspace #desk-content .w-pick select{flex:1;min-width:0}.w-remind .desk-actions{align-items:stretch}.w-remind .btn{flex:1}.ask-hits{max-height:none;overflow:visible}}
+@media(min-width:701px){.w-tabs{flex-wrap:wrap}}

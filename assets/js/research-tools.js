@@ -241,6 +241,22 @@
   ['court',tr('Proven in court','Probado en los tribunales'),tr('A conviction, a guilty plea or a court finding','Una condena, una admisión de culpabilidad o un fallo')]
  ];
  function outTags(e,root){return (e.came_out||[]).map(function(t){var x=cameOut.filter(function(k){return k[0]===t.how;})[0];return x?'<a class="oa-out is-'+x[0]+'" href="'+(root||'')+'index.html?category=covert&amp;out='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>':'';}).join('');}
- globalThis.OAResearch={cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
+ // How Theia read a search, and its answer to a plain question, in words. Used by the Evidence Vault and the Research Workspace.
+ function answer(a){
+ var lines=[],x=a&&a.fact,html='';
+ if(a){
+  if(a.corrected)lines.push(tr('Showing results for','Resultados para')+' <b>'+esc(a.corrected)+'</b>.');
+  if(a.ids.length&&a.missing.length)lines.push(tr('Nothing here matched','Nada coincidió aquí con')+' <b>'+a.missing.map(esc).join(', ')+'</b>. '+tr('These records match the rest of your search.','Estos registros coinciden con el resto de su búsqueda.'));
+  if(a.reading.length&&a.ids.length)lines.push(tr('Read as','Leído como')+' <b>'+a.reading.map(esc).join(' · ')+'</b>.');
+  if(a.order)lines.push({deadliest:tr('The highest recorded death tolls come first. Records without a count are left out.','Primero las cifras de muertes más altas. Se omiten los registros sin cifra.'),newest:tr('Newest first.','Primero los más recientes.'),oldest:tr('Oldest first.','Primero los más antiguos.')}[a.order]);
+ }
+ if(x){
+  var n=function(v){return Number(v).toLocaleString(tr('en-US','es'));},asked={killed:tr('People killed','Personas muertas'),when:tr('When','Cuándo'),where:tr('Where','Dónde'),who:tr('Who the record holds responsible','A quién responsabiliza el registro'),what:tr('What happened','Qué ocurrió')}[x.kind];
+  html='<div class="theia-fact"><p class="theia-fact-q">'+asked+'</p><p class="theia-fact-a is-'+x.kind+'">'+(x.kind==='killed'?n(x.low)+(x.high&&x.high!==x.low?tr(' to ',' a ')+n(x.high):''):esc(x.text))+'</p>'+(x.note?'<p class="theia-fact-note">'+esc(x.note)+'</p>':'')+'<p class="theia-fact-from">'+tr('From the record','Del registro')+' <a href="'+recordURL(x.id)+'">'+esc(x.title)+'</a>'+(x.status==='published'?'':'. <span class="is-review">'+tr('This record is still under review.','Este registro aún está en revisión.')+'</span>')+(x.strength==='contested'?'. <span class="is-review">'+tr('Its evidence is contested.','Su evidencia está en disputa.')+'</span>':'')+'</p></div>';
+ }
+  return {fact:html,lines:lines};
+ }
+ function passage(p){return p?'<p class="record-summary record-passage">'+(p.cut?'… ':'')+p.parts.map(function(x){return x.hit?'<mark>'+esc(x.text)+'</mark>':esc(x.text);}).join('').trim()+(p.more?' …':'')+'</p>':'';}
+ globalThis.OAResearch={answer:answer,passage:passage,cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();}
 })();
