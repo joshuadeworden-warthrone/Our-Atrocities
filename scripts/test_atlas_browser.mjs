@@ -5,6 +5,8 @@ const base='http://127.0.0.1:8765/';
 const browser=await chromium.launch({headless:true,...(process.env.OA_CHROMIUM?{executablePath:process.env.OA_CHROMIUM}:{}),args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const page=await browser.newPage({viewport:{width:1440,height:960},reducedMotion:'reduce'});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
+// What the browser is still waiting for, printed if a step stops, so a stalled page load names the file.
+const waiting=new Map();page.on('request',r=>waiting.set(r,Date.now()));page.on('requestfinished',r=>waiting.delete(r));page.on('requestfailed',r=>waiting.delete(r));
 const open=async(path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});};
 const visible=async(s)=>page.locator(s).first().waitFor({state:'visible',timeout:45000});
 try{
@@ -257,4 +259,4 @@ try{
  assert.equal(await page.locator('#filters input[type=search]').count(),0);
  assert.deepEqual(errors,[],'no uncaught page errors');
  console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
-} catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);throw error; } finally {await browser.close();}
+} catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);console.error('Still waiting for:',[...waiting].map(([r,t])=>`${r.url()} (${Date.now()-t} ms, ${r.timing().responseStart<0?'no answer yet':'answer started'})`));throw error; } finally {await browser.close();}
