@@ -511,3 +511,15 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .record-names{display:block;aspect-ratio:16/9;padding:18px 20px;overflow:hidden;font:500 19px/1.45 var(--serif);color:#e9dfcb;text-decoration:none}.record-names:hover{color:#fff3d8}.table-view .record-names{font-size:12px;padding:9px 11px}.library-immersive .murder-card .record-summary{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 @media(max-width:650px){#library-how{display:none}}
 #agenda-done{margin-top:2.2rem}
+/* A search on the Evidence Vault: how the words were read, the answer to a plain question, and the sentence each record was found by. */
+.theia-answer{margin:0 0 20px}.theia-answer p{margin:0}
+.theia-fact{padding:20px 24px 18px;margin-bottom:14px;border:1px solid #8c7650;border-radius:10px;background:#1a1813}
+.theia-fact-q{color:#d9bc88;font-weight:600;font-size:14px}
+.theia-fact-a{margin:4px 0 0!important;font:500 clamp(28px,3vw,40px)/1.15 var(--serif);color:#f6efe0;font-variant-numeric:lining-nums;text-wrap:balance}
+.theia-fact-a:is(.is-what,.is-who){font-size:19px;line-height:1.5;max-width:46em;text-wrap:pretty}
+.theia-fact-note{margin-top:8px!important;max-width:62em;color:#c3cbd5;font-size:14.5px;line-height:1.55}
+.theia-fact-from{margin-top:12px!important;font-size:14px;color:var(--muted)}.theia-fact .is-review{color:#e7c27c}
+.theia-read{color:#b9c2cd;font-size:14.5px;line-height:1.6}.theia-read b,.theia-none b{color:#f3f0e9;font-weight:600}
+#library-results>.empty{grid-column:1/-1}.theia-none p{margin:0 0 6px}
+.record-card .record-passage{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:14px;line-height:1.5}
+.record-passage mark{background:none;color:#ecd3a4;font-weight:600}

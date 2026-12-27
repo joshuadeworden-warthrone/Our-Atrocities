@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   window.OAWorkspace = { create: function (c) {
-    var R = window.OAResearch, C = window.OACite, A = window.OAClassroom, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
+    var R = window.OAResearch, C = window.OACite, P = window.OAProjects, A = window.OAClassroom, esc = R.esc, tr = R.tr, root = c.root, W = c.data || {};
     var $ = function (id) { return document.getElementById(id); };
     var list = function (x) { return Array.isArray(x) ? x : []; };
     var es = function (o, k) { return tr(o[k], o[k + '_es'] || o[k]); };
@@ -25,13 +25,72 @@
     var dropButton = function (kind, id) { return '<button type="button" class="btn" data-w-drop="' + kind + '" data-id="' + esc(id) + '">' + tr('Remove', 'Quitar') + '</button>'; };
 
     /* ---------- Search ---------- */
+    // The same search as the Evidence Vault, so a question, a misspelling or a detail inside a record finds it here too.
+    var asked = 0, folk = {};
     function hits(q) {
-      var el = $('ask-hits'), found = q ? A.find(q, 6) : [];
-      el.hidden = !q;
-      el.innerHTML = !q ? '' : found.map(function (e) {
-        return '<article><div class="w-thumb">' + picture(e.id) + '</div><div><h2><a href="' + R.recordURL(e.id) + '">' + esc(e.title) + '</a></h2><p>' + esc(when(e)) + ' ' + review(e) + '</p></div><div class="w-do">' + boardLink(e.id) + R.saveButton('record', e.id, tr('Save', 'Guardar')) + '</div></article>';
-      }).join('') + (found.length ? '<p class="ask-all"><a href="index.html?q=' + encodeURIComponent(q) + '">' + tr('See every match in the Evidence Vault', 'Ver todo en la Bóveda de evidencias') + '</a></p>' : '<p class="ask-all">' + tr('No record matches. Try a place, a year or fewer words.', 'Ningún registro coincide. Pruebe un lugar, un año o menos palabras.') + '</p>');
-      $('ask-said').textContent = q ? many(found.length, tr('record shown', 'registro mostrado'), tr('records shown', 'registros mostrados')) : '';
+      var turn = ++asked, el = $('ask-hits'), draw = function (a) { if (turn === asked) answer(q, a); };
+      if (!q) { el.hidden = true; el.innerHTML = ''; $('ask-said').textContent = ''; return; }
+      if (!window.Theia || !Theia.ask) { draw(byTitle(q)); return; }
+      if (el.hidden) { el.hidden = false; el.innerHTML = '<p class="ask-all">' + tr('Searching…', 'Buscando…') + '</p>'; }
+      Theia.ask(q).then(draw, function () { draw(byTitle(q)); });
+    }
+    function byTitle(q) { return { ids: A.find(q, 50).map(function (e) { return e.id; }), people: [], reading: [], missing: [], passage: function () { return null; } }; }
+    function personButton(p) { var on = P.hasPerson(p.id); return '<button type="button" class="btn" data-w-person="' + esc(p.id) + '" aria-pressed="' + on + '" aria-label="' + esc((on ? tr('Saved', 'Guardado') : tr('Save', 'Guardar')) + ': ' + p.name) + '">' + (on ? tr('Saved ✓', 'Guardado ✓') : tr('Save', 'Guardar')) + '</button>'; }
+    function answer(q, a) {
+      var ids = a.ids.filter(function (id) { return byId[id]; }), found = ids.slice(0, 6).map(function (id) { return byId[id]; }), said = R.answer(a), who = a.people.slice(0, 3), all = 'index.html?q=' + encodeURIComponent(q);
+      who.forEach(function (p) { folk[p.id] = p; });
+      var none = a.missing.length ? tr('No record matches. Nothing in this archive mentions', 'Ningún registro coincide. Nada en este archivo menciona') + ' <b>' + a.missing.map(esc).join(', ') + '</b>.' : tr('No record matches.', 'Ningún registro coincide.');
+      $('ask-hits').innerHTML = said.fact + (said.lines.length ? '<p class="theia-read">' + said.lines.join(' ') + '</p>' : '') +
+        (who.length ? '<ul class="ask-people" aria-label="' + tr('People', 'Personas') + '">' + who.map(function (p) { return '<li><div><a href="' + esc(p.url) + '">' + esc(p.name) + '</a><span>' + esc(p.role || p.life || '') + (p.status === 'published' ? '' : ' <i class="w-review">' + tr('Still under review', 'Aún en revisión') + '</i>') + '</span></div>' + personButton(p) + '</li>'; }).join('') + '</ul>' : '') +
+        found.map(function (e) {
+          return '<article><div class="w-thumb">' + picture(e.id) + '</div><div><h2><a href="' + R.recordURL(e.id) + '">' + esc(e.title) + '</a></h2><p>' + esc(when(e)) + ' ' + review(e) + '</p>' + R.passage(a.passage(e.id)) + '</div><div class="w-do">' + boardLink(e.id) + R.saveButton('record', e.id, tr('Save', 'Guardar')) + '</div></article>';
+        }).join('') + (found.length ? '<p class="ask-all"><a href="' + all + '">' + (ids.length > found.length ? tr('See all ' + ids.length + ' matches in the Evidence Vault', 'Ver las ' + ids.length + ' coincidencias en la Bóveda de evidencias') : tr('Open this search in the Evidence Vault', 'Abrir esta búsqueda en la Bóveda de evidencias')) + '</a></p>' : '<p class="ask-all">' + none + ' ' + tr('Try a place, a year or fewer words.', 'Pruebe un lugar, un año o menos palabras.') + '</p>');
+      $('ask-said').textContent = many(found.length, tr('record shown', 'registro mostrado'), tr('records shown', 'registros mostrados')) + (who.length ? ', ' + many(who.length, tr('person', 'persona'), tr('people', 'personas')) : '') + (a.corrected ? '. ' + tr('Showing results for', 'Resultados para') + ' ' + a.corrected : '');
+    }
+
+    /* ---------- Projects ---------- */
+    // With a project open, the shelf, the comparison, the citations and the document hold only what is in it.
+    var opened = '', naming = false, SEEN = 'oa-project-open';
+    try { opened = sessionStorage.getItem(SEEN) || ''; } catch (e) {}
+    function project() { return opened ? P.get(opened) : null; }
+    function openProject(id) { opened = id; naming = false; limit = 12; try { sessionStorage.setItem(SEEN, id); } catch (e) {} projects(); shelf(); preview(); }
+    var within = function (kind, only) { var p = only === undefined ? project() : only; return function (id) { return !p || p.items.indexOf(kind + ':' + id) >= 0; }; };
+    function kept(kind, only) { return R.ids(kind).filter(within(kind, only)); }
+    function keptPeople(only) { var on = within('person', only); return P.people().filter(function (x) { return on(x.id); }); }
+    function keptWebs(only) { var on = within('web', only); return OAWebSave.list().filter(function (x) { return on(x.href); }); }
+    // Everything on the shelf as [key, name], whatever project is open.
+    function shelved() {
+      return R.ids('record').reverse().map(function (id) { return ['record:' + id, (byId[id] || {}).title]; }).concat(R.ids('source').map(function (id) { return ['source:' + id, ((c.sources.get(id) || {}).source || {}).title]; }), P.people().map(function (x) { return ['person:' + x.id, x.name]; }),
+        R.ids('collection').map(function (id) { return ['collection:' + id, (c.collections.find(function (x) { return x.id === id; }) || {}).title]; }), OAWebSave.list().map(function (x) { return ['web:' + x.href, x.title]; })).filter(function (x) { return x[1]; });
+    }
+    function projects() {
+      var x = P.list(), p = project(), el = $('w-projects'); if (opened && !p) opened = '';
+      if (!x.length && !shelved().length) { el.innerHTML = ''; return; }
+      el.innerHTML = '<div class="w-pick">' + (x.length ? '<label>' + tr('Show', 'Mostrar') + ' <select id="w-project"><option value="">' + tr('Everything I saved', 'Todo lo guardado') + '</option>' + x.map(function (y) { return '<option value="' + y.id + '"' + (y.id === opened ? ' selected' : '') + '>' + esc(y.name || tr('Untitled project', 'Proyecto sin nombre')) + '</option>'; }).join('') + '</select></label>' : '<p>' + tr('Working on more than one thing? Keep each in its own project.', '¿Trabaja en más de un tema? Guarde cada uno en su propio proyecto.') + '</p>') +
+        (naming ? '<form id="w-new"><label><span class="oa-sr">' + tr('Name of the project', 'Nombre del proyecto') + '</span><input id="w-new-name" maxlength="120" required placeholder="' + tr('Name of the project', 'Nombre del proyecto') + '"></label><button class="btn primary">' + tr('Create', 'Crear') + '</button><button type="button" class="btn" data-w="unname">' + tr('Cancel', 'Cancelar') + '</button></form>' : '<button type="button" class="btn" data-w="name">' + tr('New project', 'Nuevo proyecto') + '</button>') + '</div>' +
+        (p ? '<div class="w-project"><label>' + tr('Name', 'Nombre') + '<input id="w-p-name" maxlength="120" value="' + esc(p.name) + '"></label><label>' + tr('What are you trying to find out?', '¿Qué quiere averiguar?') + '<textarea id="w-p-about" rows="2" maxlength="5000">' + esc(p.about) + '</textarea></label>' + addMany(p) + '<p>' + tr('What you save from the search above goes into this project while it is open.', 'Lo que guarde desde el buscador de arriba entra en este proyecto mientras esté abierto.') + ' <button type="button" class="room-link" data-w="drop-project">' + tr('Delete this project', 'Eliminar este proyecto') + '</button></p></div>' : '');
+    }
+    function addMany(p) {
+      var rest = shelved().filter(function (x) { return p.items.indexOf(x[0]) < 0; }); if (!rest.length) return '';
+      return '<details class="w-many"' + (p.items.length ? '' : ' open') + '><summary>' + tr('Add things you already saved', 'Añadir lo que ya guardó') + ' (' + rest.length + ')</summary><div>' + rest.map(function (x) { return '<label><input type="checkbox" data-w-put="' + esc(x[0]) + '" data-in="' + p.id + '"> ' + esc(x[1]) + '</label>'; }).join('') + '</div></details>';
+    }
+    // On each saved thing: which projects it is in.
+    function inProjects(key, label) {
+      var x = P.list(); if (!x.length) return '';
+      return '<details class="w-note w-in"><summary>' + belongs(key) + '</summary><div role="group" aria-label="' + esc(tr('Projects for', 'Proyectos de') + ' ' + label) + '">' + x.map(function (p) { return '<label><input type="checkbox" data-w-put="' + esc(key) + '" data-in="' + p.id + '"' + (p.items.indexOf(key) >= 0 ? ' checked' : '') + '> ' + esc(p.name || tr('Untitled project', 'Proyecto sin nombre')) + '</label>'; }).join('') + '</div></details>';
+    }
+    function belongs(key) { var on = P.list().filter(function (p) { return p.items.indexOf(key) >= 0; }); return on.length ? '<span>' + (on.length === 1 ? tr('Project', 'Proyecto') : tr('Projects', 'Proyectos')) + ':</span> ' + on.map(function (p) { return esc(p.name || tr('Untitled project', 'Proyecto sin nombre')); }).join(', ') : tr('Put in a project', 'Poner en un proyecto'); }
+    function putIn(box) {
+      var key = box.dataset.wPut, id = box.dataset.in, on = box.checked;
+      if (!P.put(id, key, on)) { box.checked = !on; c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); return; }
+      if (box.closest('.w-many')) { shelf(); preview(); return; }
+      if (id === opened && !on) { projects(); shelf(); preview(); c.msg(tr('Taken out of this project. It is still on your shelf.', 'Fuera de este proyecto. Sigue en su estante.')); $('w-shelf-bar').querySelector('[aria-pressed="true"]').focus({ preventScroll: true }); return; }
+      box.closest('details').querySelector('summary').innerHTML = belongs(key); safety();
+    }
+    function dropProject() {
+      var p = project(), st = $('desk-status'); if (!p || !P.drop(p.id)) return;
+      openProject(''); st.innerHTML = tr('Project deleted. Everything in it is still on your shelf.', 'Proyecto eliminado. Todo lo que contenía sigue en su estante.') + ' <button type="button">' + tr('Undo', 'Deshacer') + '</button>';
+      st.querySelector('button').addEventListener('click', function () { P.restore(p); openProject(p.id); c.msg(tr('Put back.', 'Restaurado.')); }); $('w-projects').querySelector('[data-w="name"]').focus({ preventScroll: true });
     }
 
     /* ---------- Unfinished work ---------- */
@@ -60,11 +119,11 @@
     var match = function (t) { return !find || t.toLowerCase().indexOf(find.toLowerCase()) >= 0; };
     function noteFold(key, label) {
       var t = R.notes()[key] || '';
-      return '<details class="w-note"><summary>' + (t ? '<span>' + tr('Note', 'Nota') + ':</span> ' + esc(t.replace(/\s+/g, ' ').slice(0, 90)) + (t.length > 90 ? '…' : '') : tr('Add a note', 'Añadir una nota')) + '</summary>' + c.noteBox(key).replace('<textarea ', '<textarea aria-label="' + esc(tr('Notes on', 'Notas sobre') + ' ' + label) + '" ') + '</details>';
+      return '<details class="w-note"><summary>' + (t ? '<span>' + tr('Note', 'Nota') + ':</span> ' + esc(t.replace(/\s+/g, ' ').slice(0, 90)) + (t.length > 90 ? '…' : '') : tr('Add a note', 'Añadir una nota')) + '</summary>' + c.noteBox(key).replace('<textarea ', '<textarea aria-label="' + esc(tr('Notes on', 'Notas sobre') + ' ' + label) + '" ') + '</details>' + inProjects(key, label);
     }
     // Saved most recently first, unless the reader asks for another order.
     function savedRecords() {
-      var x = R.ids('record').reverse().map(function (id) { return byId[id] || { id: id, gone: true, title: id }; }).filter(function (e) { return match([e.title, where(e), when(e), R.notes()['record:' + e.id] || ''].join(' ')); });
+      var x = kept('record').reverse().map(function (id) { return byId[id] || { id: id, gone: true, title: id }; }).filter(function (e) { return match([e.title, where(e), when(e), R.notes()['record:' + e.id] || ''].join(' ')); });
       if (sort === 'title') x.sort(function (a, b) { return a.title.localeCompare(b.title); });
       if (sort === 'year') x.sort(function (a, b) { return (R.startYear(a) == null ? 1e9 : R.startYear(a)) - (R.startYear(b) == null ? 1e9 : R.startYear(b)); });
       return x;
@@ -84,7 +143,7 @@
     }
     // The same questions asked of two or three saved records.
     function sideBySide() {
-      var all = R.ids('record').filter(function (id) { return byId[id]; }).reverse();
+      var all = kept('record').filter(function (id) { return byId[id]; }).reverse();
       sides = sides.filter(function (id, i, l) { return all.indexOf(id) >= 0 && l.indexOf(id) === i; }); all.forEach(function (id) { if (sides.length < 2 && sides.indexOf(id) < 0) sides.push(id); });
       var none = '<span class="w-none">' + tr('Not in the record', 'No consta') + '</span>', num = function (n) { return Number(n).toLocaleString(tr('en-US', 'es')); };
       var amount = function (s) { return s && typeof s === 'object' && s.low != null ? '<b class="w-num">' + num(s.low) + (s.high != null && s.high !== s.low ? tr(' to ', ' a ') + num(s.high) : '') + '</b>' + (s.note ? '<small>' + esc(s.note) + '</small>' : '') : s && typeof s === 'object' && s.note ? esc(s.note) : typeof s === 'string' ? esc(s) : ''; };
@@ -104,6 +163,8 @@
     }
     function emptyShelf() {
       if (find) return '<p class="empty">' + tr('Nothing you saved matches that.', 'Nada de lo guardado coincide.') + '</p>';
+      if (project()) return '<p class="empty">' + (shelved().length ? tr('Nothing of this kind is in the project yet. Add it from the list above, or save something new.', 'Aún no hay nada de este tipo en el proyecto. Añádalo desde la lista de arriba o guarde algo nuevo.') : tr('Search above and save what you find. It goes into this project.', 'Busque arriba y guarde lo que encuentre. Entrará en este proyecto.')) + '</p>';
+      if (tab === 'people') return '<p class="empty">' + tr('Search a name at the top of this page and press “Save” beside the person.', 'Busque un nombre al principio de esta página y pulse «Guardar» junto a la persona.') + ' <a href="people/index.html">' + tr('Browse Human Cost', 'Explorar Costo humano') + '</a></p>';
       if (tab === 'notes') return '<p class="empty">' + tr('Notes you write on a saved record or source gather here.', 'Las notas que escriba sobre un registro o una fuente se reúnen aquí.') + '</p>';
       if (tab === 'sources') return '<p class="empty">' + tr('Open any source in a record and press “Save to workspace”.', 'Abra cualquier fuente de un registro y pulse «Guardar».') + '</p>';
       if (tab === 'collections') return '<p class="empty"><a href="index.html#themes">' + tr('Browse the Evidence Vault by theme', 'Explore la Bóveda de evidencias por tema') + '</a> ' + tr('and save the ones you want to come back to.', 'y guarde las que quiera volver a ver.') + '</p>';
@@ -112,21 +173,25 @@
     }
     function items() {
       var html = '', n = R.notes(), more = '';
-      if (tab === 'records') { var rows = savedRecords(); if (compare && R.ids('record').filter(function (id) { return byId[id]; }).length > 1) html = sideBySide(); else { html = strip(rows) + rows.slice(0, limit).map(recordRow).join(''); if (rows.length > limit) more = '<button type="button" class="btn w-more" data-w="more">' + tr('Show', 'Mostrar') + ' ' + (rows.length - limit) + ' ' + tr('more', 'más') + '</button>'; } }
-      if (tab === 'collections') html = R.ids('collection').map(function (id) { return c.collections.find(function (x) { return x.id === id; }); }).filter(function (x) { return x && match(x.title + ' ' + x.description); }).map(function (x) { return '<article class="desk-item"><div class="w-what"><h3><a href="collections.html?collection=' + encodeURIComponent(x.id) + '">' + esc(x.title) + '</a></h3><p>' + esc(x.description) + '</p>' + noteFold('collection:' + x.id, x.title) + '</div><div class="w-do">' + dropButton('collection', x.id) + '</div></article>'; }).join('');
-      if (tab === 'sources') html = R.ids('source').reverse().map(function (id) { var p = c.sources.get(id); if (!p) return match(id) ? '<article class="desk-item is-gone"><p>' + esc(id) + '. ' + tr('This source is no longer in the archive.', 'Esta fuente ya no está en el archivo.') + '</p>' + dropButton('source', id) + '</article>' : ''; var s = p.source, e = p.record; return match([s.title, s.publisher, e.title].join(' ')) ? '<article class="desk-item"><div class="w-what"><h3><a href="' + R.sourceURL(e.id, s.id) + '">' + esc(s.title || tr('Untitled source', 'Fuente sin título')) + '</a></h3><p>' + [s.publisher, s.tier === 1 ? tr('First-hand', 'De primera mano') : ''].filter(Boolean).map(esc).join(' · ') + '</p><p>' + tr('From', 'De') + ' <a href="' + R.recordURL(e.id) + '">' + esc(e.title) + '</a></p>' + noteFold('source:' + id, s.title || '') + '</div><div class="w-do">' + boardLink(e.id) + dropButton('source', id) + '</div></article>' : ''; }).join('');
-      if (tab === 'investigations') html = OAWebSave.list().reverse().filter(function (x) { return match([x.title, x.line, n['web:' + x.href] || ''].join(' ')); }).map(function (x) {
+      if (tab === 'records') { var rows = savedRecords(); if (compare && kept('record').filter(function (id) { return byId[id]; }).length > 1) html = sideBySide(); else { html = strip(rows) + rows.slice(0, limit).map(recordRow).join(''); if (rows.length > limit) more = '<button type="button" class="btn w-more" data-w="more">' + tr('Show', 'Mostrar') + ' ' + (rows.length - limit) + ' ' + tr('more', 'más') + '</button>'; } }
+      if (tab === 'collections') html = kept('collection').map(function (id) { return c.collections.find(function (x) { return x.id === id; }); }).filter(function (x) { return x && match(x.title + ' ' + x.description); }).map(function (x) { return '<article class="desk-item"><div class="w-what"><h3><a href="collections.html?collection=' + encodeURIComponent(x.id) + '">' + esc(x.title) + '</a></h3><p>' + esc(x.description) + '</p>' + noteFold('collection:' + x.id, x.title) + '</div><div class="w-do">' + dropButton('collection', x.id) + '</div></article>'; }).join('');
+      if (tab === 'sources') html = kept('source').reverse().map(function (id) { var p = c.sources.get(id); if (!p) return match(id) ? '<article class="desk-item is-gone"><p>' + esc(id) + '. ' + tr('This source is no longer in the archive.', 'Esta fuente ya no está en el archivo.') + '</p>' + dropButton('source', id) + '</article>' : ''; var s = p.source, e = p.record; return match([s.title, s.publisher, e.title].join(' ')) ? '<article class="desk-item"><div class="w-what"><h3><a href="' + R.sourceURL(e.id, s.id) + '">' + esc(s.title || tr('Untitled source', 'Fuente sin título')) + '</a></h3><p>' + [s.publisher, s.tier === 1 ? tr('First-hand', 'De primera mano') : ''].filter(Boolean).map(esc).join(' · ') + '</p><p>' + tr('From', 'De') + ' <a href="' + R.recordURL(e.id) + '">' + esc(e.title) + '</a></p>' + noteFold('source:' + id, s.title || '') + '</div><div class="w-do">' + boardLink(e.id) + dropButton('source', id) + '</div></article>' : ''; }).join('');
+      if (tab === 'people') html = keptPeople().reverse().filter(function (x) { return match([x.name, x.role, x.life, n['person:' + x.id] || ''].join(' ')); }).map(function (x) { return '<article class="desk-item"><div class="w-what"><h3><a href="' + personURL(x.id) + '">' + esc(x.name) + '</a></h3><p>' + [x.role, x.life].filter(Boolean).map(esc).join(' · ') + ' ' + review(x) + '</p>' + noteFold('person:' + x.id, x.name) + '</div><div class="w-do">' + dropButton('person', x.id) + '</div></article>'; }).join('');
+      if (tab === 'investigations') html = keptWebs().reverse().filter(function (x) { return match([x.title, x.line, n['web:' + x.href] || ''].join(' ')); }).map(function (x) {
         return '<article class="desk-item"><div class="w-what"><h3><a href="' + esc(x.href) + '">' + esc(x.title) + '</a></h3><p>' + esc(x.line) + '</p>' + (x.at ? '<p>' + tr('Saved', 'Guardado') + ' ' + new Date(x.at + 'T12:00').toLocaleDateString(tr('en-US', 'es'), { dateStyle: 'long' }) + '</p>' : '') + noteFold('web:' + x.href, x.title) + '</div><div class="w-do"><a href="' + esc(x.href) + '">' + tr('Open in the Historical Web', 'Abrir en la Red histórica') + '</a>' + dropButton('web', x.href) + '</div></article>';
       }).join('');
-      if (tab === 'notes') html = Object.keys(n).map(function (k) { var kind = k.split(':')[0], id = k.slice(kind.length + 1), x = kind === 'web' ? OAWebSave.list().find(function (y) { return y.href === id; }) : kind === 'record' ? byId[id] : kind === 'collection' ? c.collections.find(function (y) { return y.id === id; }) : (c.sources.get(id) || {}).source, name = x && x.title || id, link = kind === 'web' ? id : kind === 'record' ? R.recordURL(id) : kind === 'collection' ? 'collections.html?collection=' + encodeURIComponent(id) : x ? R.sourceURL(id.split(':')[0], id.slice(id.indexOf(':') + 1)) : ''; return match(name + ' ' + n[k]) ? '<article class="desk-item"><div class="w-what"><h3>' + (x ? '<a href="' + esc(link) + '">' + esc(name) + '</a>' : esc(name)) + '</h3>' + c.noteBox(k) + '</div></article>' : ''; }).join('');
+      if (tab === 'notes') html = keptNotes().map(function (k) { var kind = k.split(':')[0], id = k.slice(kind.length + 1), x = kind === 'web' ? OAWebSave.list().find(function (y) { return y.href === id; }) : kind === 'person' ? P.people().map(function (y) { return { id: y.id, title: y.name }; }).find(function (y) { return y.id === id; }) : kind === 'record' ? byId[id] : kind === 'collection' ? c.collections.find(function (y) { return y.id === id; }) : (c.sources.get(id) || {}).source, name = x && x.title || id, link = kind === 'web' ? id : kind === 'person' ? personURL(id) : kind === 'record' ? R.recordURL(id) : kind === 'collection' ? 'collections.html?collection=' + encodeURIComponent(id) : x ? R.sourceURL(id.split(':')[0], id.slice(id.indexOf(':') + 1)) : ''; return match(name + ' ' + n[k]) ? '<article class="desk-item"><div class="w-what"><h3>' + (x ? '<a href="' + esc(link) + '">' + esc(name) + '</a>' : esc(name)) + '</h3>' + c.noteBox(k) + '</div></article>' : ''; }).join('');
       $('desk-items').innerHTML = html ? html + more : emptyShelf();
     }
+    var personURL = function (id) { return 'people/' + encodeURIComponent(id) + '.html'; };
+    function keptNotes(only) { var p = only === undefined ? project() : only; return Object.keys(R.notes()).filter(function (k) { return !p || p.items.indexOf(k) >= 0; }); }
     function shelf() {
-      var n = { records: R.ids('record').length, sources: R.ids('source').length, collections: R.ids('collection').length, investigations: OAWebSave.list().length, notes: Object.keys(R.notes()).length }, any = n.records + n.sources + n.collections + n.investigations + n.notes;
-      var tabs = [['records', tr('Records', 'Registros')], ['sources', tr('Sources', 'Fuentes')], ['collections', tr('Collections', 'Colecciones')], ['investigations', tr('Investigations', 'Investigaciones')], ['notes', tr('Notes', 'Notas')]];
+      var n = { records: kept('record').length, sources: kept('source').length, people: keptPeople().length, collections: kept('collection').length, investigations: keptWebs().length, notes: keptNotes().length }, any = n.records + n.people + n.sources + n.collections + n.investigations + n.notes;
+      var tabs = [['records', tr('Records', 'Registros')], ['sources', tr('Sources', 'Fuentes')], ['people', tr('People', 'Personas')], ['collections', tr('Collections', 'Colecciones')], ['investigations', tr('Investigations', 'Investigaciones')], ['notes', tr('Notes', 'Notas')]];
       $('w-shelf-bar').innerHTML = '<div role="group" class="w-tabs" aria-label="' + tr('What to show', 'Qué mostrar') + '">' + tabs.map(function (t) { return '<button type="button" data-desk-tab="' + t[0] + '" aria-pressed="' + (tab === t[0]) + '">' + t[1] + ' <span>' + n[t[0]] + '</span></button>'; }).join('') + '</div>' +
         (any ? '<div class="w-sift"><input type="search" id="w-find" value="' + esc(find) + '" aria-label="' + tr('Search what you saved', 'Buscar en lo guardado') + '" placeholder="' + tr('Search what you saved', 'Buscar en lo guardado') + '">' + (tab === 'records' && n.records > 1 ? '<label class="w-sort"' + (compare ? ' hidden' : '') + '><span class="oa-sr">' + tr('Order', 'Orden') + '</span><select id="w-sort">' + [['saved', tr('Last saved first', 'Últimos guardados')], ['year', tr('Oldest event first', 'Hecho más antiguo')], ['title', tr('A to Z', 'De la A a la Z')]].map(function (o) { return '<option value="' + o[0] + '"' + (sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><button type="button" class="btn" data-w="compare" aria-pressed="' + compare + '">' + tr('Compare side by side', 'Comparar lado a lado') + '</button>' : '') + '</div>' : '');
-      items();
+      items(); safety();
+      $('w-paper').innerHTML = any ? '<a class="btn" href="workspace.html#print/research' + (opened ? '/' + opened : '') + '">' + tr('Make one document of this', 'Reunir todo en un documento') + '</a><span>' + tr('Records, notes and citations together, to print or to paste into Word or Google Docs.', 'Registros, notas y citas juntos, para imprimir o pegar en Word o Google Docs.') + '</span>' : '';
     }
 
     /* ---------- Reading a document ---------- */
@@ -142,11 +207,12 @@
 
     /* ---------- Citations and the backup file ---------- */
     var STYLES = ['mla', 'apa', 'chicago'];
-    function toCite() {
-      return R.ids('record').map(function (id) { var e = byId[id]; if (!e) return null; var log = list(e.changelog); return { files: R.recordItem(e), page: { kind: 'page', title: e.title, date: log.length ? log[log.length - 1].date : '', url: C.siteUrl(R.recordURL(id)) } }; })
-        .concat(R.ids('source').map(function (id) { var p = c.sources.get(id), s = p && p.source; return p && { files: R.sourceItem(p.record, s), page: { kind: 'source', title: s.title, by: s.publisher, url: s.url } }; })).filter(Boolean);
+    function toCite(only) {
+      return kept('record', only).map(function (id) { var e = byId[id]; if (!e) return null; var log = list(e.changelog); return { files: R.recordItem(e), page: { kind: 'page', title: e.title, date: log.length ? log[log.length - 1].date : '', url: C.siteUrl(R.recordURL(id)) } }; })
+        .concat(keptPeople(only).map(function (x) { var url = C.siteUrl(personURL(x.id)); return { files: { id: 'person-' + x.id, title: x.name, publisher: 'Our Atrocities', url: url, date: '', checked: '', kind: 'record', status: x.status }, page: { kind: 'page', title: x.name, date: '', url: url } }; }))
+        .concat(kept('source', only).map(function (id) { var p = c.sources.get(id), s = p && p.source; return p && { files: R.sourceItem(p.record, s), page: { kind: 'source', title: s.title, by: s.publisher, url: s.url } }; })).filter(Boolean);
     }
-    function cited(style) { return toCite().map(function (x) { return C.format(x.page, style); }).sort(function (a, b) { return C.plain(a).replace(/^[“"]/, '').localeCompare(C.plain(b).replace(/^[“"]/, '')); }); }
+    function cited(style, only) { return toCite(only).map(function (x) { return C.format(x.page, style); }).sort(function (a, b) { return C.plain(a).replace(/^[“"]/, '').localeCompare(C.plain(b).replace(/^[“"]/, '')); }); }
     function preview() {
       var f = $('workspace-format').value, x = toCite(), el = $('w-cites'); $('w-cite-do').hidden = !x.length;
       if (!x.length) { el.innerHTML = '<p class="w-blank">' + tr('Save a record or a source and its citation is written here for you.', 'Guarde un registro o una fuente y su cita se escribirá aquí.') + '</p>'; return; }
@@ -155,11 +221,60 @@
     function carry() {
       var style = R.read('oa-cite-style', 'mla'), names = C.styles.concat([['plain', tr('With dates checked', 'Con fechas de revisión')], ['bibtex', 'BibTeX'], ['ris', 'RIS (Zotero, EndNote)']]); if (!names.some(function (s) { return s[0] === style; })) style = 'mla';
       $('w-carry').innerHTML = '<section class="w-cite"><header><h2>' + tr('Your citations, written for you', 'Sus citas, ya escritas') + '</h2><label><span class="oa-sr">' + tr('Citation style', 'Estilo de cita') + '</span><select id="workspace-format">' + names.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === style ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></label></header><div id="w-cites" class="w-cites" tabindex="0" role="region" aria-label="' + tr('Citations', 'Citas') + '"></div><div class="desk-actions" id="w-cite-do"><button type="button" class="btn primary" data-desk-action="copy">' + tr('Copy them all', 'Copiar todas') + '</button><button type="button" class="btn" data-desk-action="download">' + tr('Download', 'Descargar') + '</button></div></section>' +
-        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p>' + tr('A backup file holds your records, notes, boards, cases and assignments. Open it on another computer to carry on there.', 'Una copia guarda sus registros, notas, tableros, casos y tareas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
-      preview();
+        '<section class="w-backup"><h2>' + tr('Keep your work safe', 'Proteja su trabajo') + '</h2><p>' + tr('Everything here is stored in this browser and nowhere else. We cannot see it, and we cannot bring it back if the browser is cleared.', 'Todo se guarda en este navegador y en ningún otro lugar. No podemos verlo ni recuperarlo si se borran los datos del navegador.') + '</p><p id="w-since" class="w-since"></p><p>' + tr('A backup file holds your records, people, projects, notes, boards, cases and assignments. Open it on another computer to carry on there.', 'Una copia guarda sus registros, personas, proyectos, notas, tableros, casos y tareas. Ábrala en otra computadora para continuar allí.') + '</p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><label class="btn desk-file">' + tr('Open a backup file', 'Abrir una copia') + '<input type="file" id="desk-import" accept="application/json,.json"></label></div><p>' + tr('On a shared computer, save a backup and then', 'En una computadora compartida, guarde una copia y luego') + ' <a href="workspace.html#assignments">' + tr('clear your school work', 'borre su trabajo escolar') + '</a>.</p></section>';
+      preview(); safety();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
-    function saveCopy() { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+    function saveCopy() { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, people: P.people(), projects: P.all(), investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); P.backedUp(work()); if (here()) safety(); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
+
+    /* ---------- What a backup would miss ---------- */
+    // Everything the reader made here, one entry for each thing.
+    function work() {
+      var out = {}, n = R.notes(), b = A.backup(), all = P.all(), each = function (kind, x, used) { Object.keys(x || {}).forEach(function (id) { if (!used || used(x[id])) out[kind + ' ' + id] = x[id]; }); };
+      ['record', 'source', 'collection'].forEach(function (k) { R.ids(k).forEach(function (id) { out[k + ' ' + id] = 1; }); });
+      P.people().forEach(function (x) { out['person ' + x.id] = 1; }); OAWebSave.list().forEach(function (x) { out['web ' + x.href] = 1; });
+      each('note', n); each('project', all); each('work', b.work); each('case', b.cases); each('lesson', b.kept);
+      each('board', b.boards, function (x) { return x.question || x.claim || list(x.cards).length; });
+      return out;
+    }
+    // Safari deletes what a site stored after seven days of use without a visit (webkit.org/tracking-prevention). Every browser on an iPhone or iPad is built on it.
+    var webkit = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Macintosh.*Version\/[\d.]+.*Safari/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+    function safety() {
+      var total = Object.keys(work()).length, s = P.since(work()), el = $('w-since'), top = $('w-remind'), moving = document.querySelector('.moving-note');
+      var things = many(s.changed, tr('thing has', 'elemento ha'), tr('things have', 'elementos han')), day = s.at ? new Date(s.at).toLocaleDateString(tr('en-US', 'es'), { dateStyle: 'long' }) : '';
+      var apple = webkit ? ' ' + tr('Safari, and any browser on an iPhone or iPad, can delete it after seven days of use without a visit to this site.', 'Safari, y cualquier navegador en un iPhone o iPad, puede borrarlo tras siete días de uso sin visitar este sitio.') : '';
+      if (el) { el.hidden = !total && !s.at; el.textContent = (s.at ? tr('Last backup from this browser: ', 'Última copia desde este navegador: ') + day + '. ' + (s.changed ? things + ' ' + tr('changed since.', 'cambiado desde entonces.') : tr('Nothing has changed since.', 'Nada ha cambiado desde entonces.')) : tr('No backup has been saved from this browser yet.', 'Aún no se ha guardado ninguna copia desde este navegador.')) + apple; }
+      if (!top) return;
+      var due = s.changed >= (webkit ? 3 : 5) && (!s.at || Date.now() - s.at > 7 * 864e5) && !s.snoozed && !(moving && moving.offsetParent);
+      if (!due) { top.hidden = true; top.innerHTML = ''; return; }
+      top.hidden = false; if (top.innerHTML) { $('w-remind-n').textContent = remindLine(s, things, day) + apple; return; }
+      top.innerHTML = '<p id="w-remind-n"></p><div class="desk-actions"><button type="button" class="btn primary" data-desk-action="backup">' + tr('Save a backup file', 'Guardar una copia') + '</button><button type="button" class="btn" data-w="later">' + tr('Remind me in a week', 'Recordármelo en una semana') + '</button></div>';
+      $('w-remind-n').textContent = remindLine(s, things, day) + apple;
+    }
+    function remindLine(s, things, day) { return s.at ? things + ' ' + tr('changed since your last backup on ', 'cambiado desde su última copia, del ') + day + '.' : tr('Your work is only in this browser: ', 'Su trabajo está solo en este navegador: ') + many(s.changed, tr('thing', 'elemento'), tr('things', 'elementos')) + tr(', with no backup.', ', sin ninguna copia.'); }
+
+    /* ---------- One document ---------- */
+    // Everything on the shelf, or in one project, on the white page that classroom.js prints. The archive's words and the reader's are kept apart.
+    function paper(id, style) {
+      var p = id ? P.get(id) : null; if (id && !p) return '';
+      var N = R.notes(), mine = function (key) { return N[key] ? '<p><b>' + tr('My notes', 'Mis notas') + '</b></p><blockquote>' + esc(N[key]).replace(/\n/g, '<br>') + '</blockquote>' : ''; };
+      var flag = function (e) { return e.status === 'published' ? '' : '<p class="p-note">' + tr('This page of the archive is still under review. Check it against its sources before you rely on it.', 'Esta página del archivo aún está en revisión. Compruébela con sus fuentes antes de usarla.') + '</p>'; };
+      var bare = function (t) { return String(t || '').replace(/\s*\[s\d+\]/g, ''); }, part = function (title, rows) { return rows.length ? '<h2 class="p-part">' + title + '</h2>' + rows.join('') : ''; }, item = function (title, inner) { return '<section class="p-item"><h3>' + title + '</h3>' + inner + '</section>'; };
+      var order = kept('record', p).filter(function (x) { return byId[x]; }).sort(function (a, b) { return (R.startYear(byId[a]) == null ? 1e9 : R.startYear(byId[a])) - (R.startYear(byId[b]) == null ? 1e9 : R.startYear(byId[b])); });
+      var records = order.map(function (x) {
+        var e = byId[x], s = e.sections || {}, open = list(s.what_is_disputed).map(function (d) { return d && d.question; }).filter(Boolean);
+        return item(esc(e.title), '<p><small>' + [when(e), where(e), STRENGTH[e.evidence_strength] ? tr('Evidence', 'Evidencia') + ': ' + STRENGTH[e.evidence_strength].toLowerCase() : ''].filter(Boolean).map(esc).join(' · ') + '</small></p>' + flag(e) + (typeof s.what_happened === 'string' ? '<p lang="en">' + esc(A.sentences(bare(s.what_happened)).slice(0, 3).join(' ')) + '</p>' : '') + (open.length ? '<p lang="en"><b>' + tr('Still in dispute', 'Aún en disputa') + ':</b> ' + open.map(esc).join(' · ') + '</p>' : '') + mine('record:' + x));
+      });
+      var sources = kept('source', p).map(function (x) { var y = c.sources.get(x); return y ? item(esc(y.source.title || tr('Untitled source', 'Fuente sin título')), '<p><small>' + [y.source.publisher, tr('from the record', 'del registro') + ' ' + y.record.title].filter(Boolean).map(esc).join(' · ') + '</small></p>' + mine('source:' + x)) : ''; }).filter(Boolean);
+      var folk = keptPeople(p).map(function (x) { return item(esc(x.name), '<p><small>' + [x.role, x.life].filter(Boolean).map(esc).join(' · ') + '</small></p>' + flag(x) + mine('person:' + x.id)); });
+      var other = kept('collection', p).map(function (x) { var y = c.collections.find(function (z) { return z.id === x; }); return y ? item(esc(y.title), '<p>' + esc(y.description) + '</p>' + mine('collection:' + x)) : ''; }).filter(Boolean);
+      var webs = keptWebs(p).map(function (x) { return item(esc(x.title), '<p>' + esc(x.line) + '<br><small>' + esc(C.siteUrl(x.href)) + '</small></p>' + mine('web:' + x.href)); });
+      var works = cited(style, p); if (!records.length && !sources.length && !folk.length && !other.length && !webs.length && !p) return '';
+      return '<p class="p-kicker">' + new Date().toLocaleDateString(tr('en-US', 'es'), { dateStyle: 'long' }) + '</p><h1>' + esc(p ? p.name || tr('Untitled project', 'Proyecto sin nombre') : tr('My research', 'Mi investigación')) + '</h1>' + (p && p.about ? '<p class="p-big">' + esc(p.about).replace(/\n/g, '<br>') + '</p>' : '') +
+        part(tr('Records', 'Registros'), records) + part(tr('People', 'Personas'), folk) + part(tr('Sources', 'Fuentes'), sources) + part(tr('Collections', 'Colecciones'), other) + part(tr('Investigations', 'Investigaciones'), webs) +
+        (works.length ? '<h2 class="p-part">' + (style === 'mla' ? tr('Works Cited', 'Obras citadas') : style === 'apa' ? tr('References', 'Referencias') : tr('Bibliography', 'Bibliografía')) + '</h2>' + works.map(function (w) { return '<p class="p-cite">' + w + '</p>'; }).join('') : '') +
+        '<p class="p-foot">' + tr('The summaries are the archive’s words, shortened. The notes are yours. Open each source and check it before you quote it.', 'Los resúmenes son palabras del archivo, abreviadas. Las notas son suyas. Abra cada fuente y compruébela antes de citarla.') + '</p>';
+    }
     function carryOut(action) {
       if (action === 'backup') { saveCopy(); return; }
       var f = $('workspace-format').value;
@@ -172,23 +287,34 @@
     /* ---------- The page ---------- */
     // Taking something off the shelf keeps its note, and Undo puts it back in the same place.
     function dropped(kind, id) {
-      var web = kind === 'web', before = web ? OAWebSave.list() : R.ids(kind), st = $('desk-status'); if (web ? !OAWebSave.drop(id) : R.toggle(kind, id) === null) { c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); return; }
+      var web = kind === 'web', one = kind === 'person', before = web ? OAWebSave.list() : one ? P.people() : R.ids(kind), st = $('desk-status'); if (web ? !OAWebSave.drop(id) : one ? !P.dropPerson(id) : R.toggle(kind, id) === null) { c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); return; }
       changed(); st.innerHTML = tr('Removed from your shelf.', 'Quitado de su estante.') + ' <button type="button">' + tr('Undo', 'Deshacer') + '</button>';
-      st.querySelector('button').addEventListener('click', function () { if (web) OAWebSave.write(before); else R.write(R.keys[kind], before); changed(); c.msg(tr('Put back.', 'Restaurado.')); });
+      st.querySelector('button').addEventListener('click', function () { if (web) OAWebSave.write(before); else if (one) P.writePeople(before); else R.write(R.keys[kind], before); changed(); c.msg(tr('Put back.', 'Restaurado.')); });
       $('w-shelf-bar').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     }
-    function changed() { A.refreshRooms(); if (here()) { shelf(); preview(); } }
+    function changed() { A.refreshRooms(); if (here()) { projects(); shelf(); preview(); } }
     var clear; new MutationObserver(function () { clearTimeout(clear); if ($('desk-status').textContent) clear = setTimeout(function () { $('desk-status').textContent = ''; }, 10000); }).observe($('desk-status'), { childList: true, characterData: true, subtree: true });
     var here = function () { return A.shown() === 'research'; };
     function render() {
       $('desk-title').textContent = tr('Research Workspace', 'Espacio de investigación'); document.title = $('desk-title').textContent + ' | Our Atrocities';
       $('desk-lead').textContent = tr('Find the evidence. Question it. Build your own case.', 'Encuentre la evidencia. Cuestiónela. Arme su propio caso.');
-      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-questions" id="w-questions"></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div></section><section class="w-read" id="w-read"></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
+      root.innerHTML = '<section class="w-again" id="w-again"></section><section class="w-remind" id="w-remind" hidden aria-label="' + tr('Backup', 'Copia de seguridad') + '"></section><section class="w-questions" id="w-questions"></section><section class="w-shelf"><header><h2>' + tr('Your shelf', 'Su estante') + '</h2></header><div id="w-projects"></div><div class="w-bar" id="w-shelf-bar"></div><div id="desk-items"></div><p class="w-paper" id="w-paper"></p></section><section class="w-read" id="w-read"></section><div class="w-carry" id="w-carry"></div><nav class="w-next" aria-label="' + tr('More help with research', 'Más ayuda para investigar') + '">' +
         [['research.html', tr('Where to look next', 'Dónde seguir buscando'), tr('Archives, courts and collections outside this site', 'Archivos, tribunales y colecciones fuera de este sitio')], ['methodology.html', tr('How we grade sources', 'Cómo valoramos las fuentes'), tr('What counts as first-hand, and what does not', 'Qué cuenta como primera mano y qué no')], ['glossary.html', tr('Words you will meet', 'Palabras que encontrará'), tr('Research and legal terms in plain language', 'Términos de investigación y derecho en lenguaje claro')]].map(function (x) { return '<a href="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
       if (/^#investigations/.test(location.hash)) tab = 'investigations'; // the link the Historical Web gives after saving
-      again(); questions(); shelf(); reading(); carry();
+      again(); questions(); projects(); shelf(); reading(); carry();
       if (tab === 'investigations') root.querySelector('.w-shelf').scrollIntoView();
     }
+    var DO = {
+      name: function () { naming = true; projects(); $('w-new-name').focus(); },
+      unname: function () { naming = false; projects(); $('w-projects').querySelector('[data-w="name"]').focus(); },
+      'drop-project': dropProject,
+      later: function () { P.later(7); safety(); c.msg(tr('We will remind you in a week.', 'Se lo recordaremos en una semana.')); $('desk-title').tabIndex = -1; $('desk-title').focus({ preventScroll: true }); }
+    };
+    root.addEventListener('submit', function (ev) {
+      if (ev.target.id !== 'w-new') return; ev.preventDefault(); var name = $('w-new-name').value.trim(); if (!name) return;
+      var id = P.add(name); if (!id) { c.msg(tr('This browser could not save another project.', 'Este navegador no pudo guardar otro proyecto.')); return; }
+      openProject(id); $('w-p-about').focus();
+    });
     root.addEventListener('click', function (ev) {
       if (!here()) return; var b;
       if ((b = ev.target.closest('[data-desk-tab]'))) { tab = b.dataset.deskTab; limit = 12; shelf(); $('w-shelf-bar').querySelector('[data-desk-tab="' + tab + '"]').focus(); }
@@ -199,19 +325,33 @@
       else if ((b = ev.target.closest('[data-w-ask]'))) { var q = W.questions[+b.dataset.wAsk]; A.ask(es(q, 'q'), q.records.filter(function (id) { return byId[id]; })); }
       else if ((b = ev.target.closest('[data-w-note]'))) showNote(+b.dataset.wNote);
       else if ((b = ev.target.closest('[data-w-dot]'))) { var id = b.dataset.wDot; if (!$('w-r-' + id)) { limit = 1e4; items(); } $('w-r-' + id).scrollIntoView({ block: 'center' }); $('w-r-' + id).focus({ preventScroll: true }); }
-      else if ((b = ev.target.closest('[data-w]'))) { if (b.dataset.w === 'more') { limit = 1e4; items(); } else { compare = !compare; shelf(); $('w-shelf-bar').querySelector('[data-w="compare"]').focus(); } }
+      else if ((b = ev.target.closest('[data-w]')) && DO[b.dataset.w]) DO[b.dataset.w]();
+      else if (b) { if (b.dataset.w === 'more') { limit = 1e4; items(); } else { compare = !compare; shelf(); $('w-shelf-bar').querySelector('[data-w="compare"]').focus(); } }
     });
-    root.addEventListener('input', function (ev) { if (here() && ev.target.id === 'w-find') { find = ev.target.value.trim(); items(); } });
+    root.addEventListener('input', function (ev) { if (!here()) return; var t = ev.target;
+      if (t.id === 'w-find') { find = t.value.trim(); items(); }
+      else if (t.id === 'w-p-name' || t.id === 'w-p-about') { if (!P.change(opened, function (p) { p[t.id === 'w-p-name' ? 'name' : 'about'] = t.value; })) c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); else { if (t.id === 'w-p-name') $('w-project').selectedOptions[0].textContent = t.value || tr('Untitled project', 'Proyecto sin nombre'); safety(); } }
+      else if (t.dataset.noteKey) safety();
+    });
     root.addEventListener('change', function (ev) {
       if (!here()) return; var t = ev.target;
-      if (t.id === 'w-sort') { sort = t.value; items(); }
+      if (t.id === 'w-project') { openProject(t.value); $('w-project').focus(); }
+      else if (t.dataset.wPut) putIn(t);
+      else if (t.id === 'w-sort') { sort = t.value; items(); }
       else if (t.id === 'workspace-format') { if (STYLES.indexOf(t.value) >= 0) R.write('oa-cite-style', t.value); preview(); }
       else if (t.dataset.wSide) { var i = +t.dataset.wSide, was = sides[i], other = sides.indexOf(t.value); if (t.value) { if (other >= 0 && was) sides[other] = was; if (other < 0 || was) sides[i] = t.value; } else sides.splice(i, 1); items(); root.querySelector('[data-w-side="' + i + '"]').focus(); }
     });
     // The notice that the site is moving (scripts/build_pages.py) stands above every room.
     var copy = document.querySelector('[data-save-copy]'); if (copy) copy.addEventListener('click', saveCopy);
     // Saving from the search keeps the reader's place: only the shelf, the citations and the counts are drawn again.
-    document.addEventListener('oa-workspace-change', changed);
+    document.addEventListener('oa-workspace-change', function (ev) {
+      var d = ev.detail || {}; if (d.on && project()) P.put(opened, d.kind + ':' + d.id, true);
+      // Ask the browser not to clear this site when space runs low. Firefox would put up a question, so it is left alone there.
+      if (d.on && navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {});
+      changed();
+    });
+    // Another tab may have changed the projects or the people.
+    window.addEventListener('storage', function (ev) { if (here() && (!ev.key || P.keys.indexOf(ev.key) >= 0) && !$('w-projects').contains(document.activeElement)) { projects(); shelf(); } });
 
     /* ---------- The opening is written in workspace.html, so it is there before the records are ---------- */
     if (R.lang() === 'es') document.querySelectorAll('[data-es]').forEach(function (el) { if (el.id !== 'desk-title' && el.id !== 'desk-lead') { if (el.placeholder) el.placeholder = el.dataset.es; else el.textContent = el.dataset.es; } });
@@ -220,7 +360,15 @@
     form.addEventListener('submit', function (ev) { ev.preventDefault(); if (q.value.trim()) location.href = 'index.html?q=' + encodeURIComponent(q.value.trim()); });
     form.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { q.value = ''; hits(''); q.focus(); } });
     form.addEventListener('click', function (ev) { var b = ev.target.closest('[data-ask]'); if (b) { q.value = b.textContent; hits(q.value); q.focus(); } });
+    // The search file is fetched when the reader reaches for the box, so the first answer comes quickly.
+    q.addEventListener('focus', function () { if (window.Theia && Theia.people) Theia.people('').catch(function () {}); }, { once: true });
+    form.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-w-person]'), p = b && folk[b.dataset.wPerson]; if (!p) return;
+      var on = !P.hasPerson(p.id); if (!(on ? P.addPerson(p) : P.dropPerson(p.id))) { c.msg(tr('This browser could not save the change.', 'Este navegador no pudo guardar el cambio.')); return; }
+      b.outerHTML = personButton(p); form.querySelector('[data-w-person="' + p.id + '"]').focus();
+      document.dispatchEvent(new CustomEvent('oa-workspace-change', { detail: { kind: 'person', id: p.id, on: on } }));
+    });
     if (q.value.trim()) hits(q.value.trim());
-    return { render: render };
+    return { render: render, paper: paper, work: work };
   } };
 })();
