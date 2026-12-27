@@ -31,6 +31,14 @@ export function play(kind) {  // 'none' stops
   now = { kind, gain: gain(0), parts: [], timers: {} }; now.gain.connect(out); MAKE[kind](now.gain, now.parts, now.timers); now.gain.gain.setTargetAtTime(1, ctx.currentTime, .9);
 }
 export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+// A chime for meditation: the same way of making a bell, higher, softer and slower to speak.
+export function chime() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[1, .2, 6.5], [1.003, .1, 6], [2.01, .07, 4], [2.98, .03, 2.2], [4.1, .012, 1]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 523 * r; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .5, t + .035); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
+// A quiet tone for the breath: up while breathing in, down while breathing out. Nothing (null) lets it fade at once.
+let air = null; export function breathe(way, long) {
+  if (air) { const a = air; air = null; try { a.g.gain.cancelScheduledValues(ctx.currentTime); a.g.gain.setTargetAtTime(0, ctx.currentTime, .08); a.o.stop(ctx.currentTime + .5); } catch (e) {} } if (!way) return;
+  wake(); const t = ctx.currentTime + .02, o = ctx.createOscillator(), g = gain(0), [from, to] = way === 'in' ? [165, 220] : [220, 165]; o.type = 'triangle'; o.frequency.setValueAtTime(from, t); o.frequency.linearRampToValueAtTime(to, t + long);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + long * .45); g.gain.linearRampToValueAtTime(0, t + long * .97); chain(o, filter('lowpass', 420), g, out); o.start(t); o.stop(t + long); air = { o, g };
+}
 export const back = () => { if (now && ctx.state !== 'running') ctx.resume().catch(() => {}); };  // A phone stops the sound for a call or a locked screen, and does not start it again by itself
 export const hush = () => { play('none'); };
 export const state = () => ({ kind: now?.kind || 'none', running: ctx?.state || 'off' });
