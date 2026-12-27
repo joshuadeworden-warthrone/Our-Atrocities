@@ -3,8 +3,8 @@ import * as T from 'three';
 import { flame, smoke, ember, shade, SHADES, shared } from './effects.js';
 import { SIGN, INNER, RING } from './symbols.js';
 
-const lathe = (pts, n = 56) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n);
-const mat = (color, roughness, metalness = 0, more) => new T.MeshStandardMaterial({ color, roughness, metalness, ...more });
+export const lathe = (pts, n = 56) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n);
+export const mat = (color, roughness, metalness = 0, more) => new T.MeshStandardMaterial({ color, roughness, metalness, ...more });
 // No real surface is one even color. These add what the eye expects, worked out from where a point lies on the piece, so it costs no picture to download:
 // metal that is worn brighter in some places and duller in others, wood with its grain along the piece, fired clay and river stone with their speckle, water that is never quite flat.
 const GRAIN = `
@@ -15,9 +15,11 @@ const WORN = {
   metal: 'float w1=d3(vOp*46.),w2=d3(vOp*260.);roughnessFactor=clamp(roughnessFactor*(.62+.85*w1)+.07*w2*w2,.05,1.);diffuseColor.rgb*=.84+.22*w1;',
   wood: 'float w1=dn(vec2((vOp.x+vOp.z*.8)*230.+d3(vOp*30.)*5.,vOp.y*11.)),w2=d3(vOp*18.);diffuseColor.rgb*=(.66+.5*w1)*(.85+.3*w2);roughnessFactor=clamp(roughnessFactor*(.8+.6*w1),0.,1.);',
   clay: 'float w1=d3(vOp*900.),w2=d3(vOp*34.);diffuseColor.rgb*=(.86+.2*w1)*(.86+.26*w2);roughnessFactor=clamp(roughnessFactor*(.85+.3*w2),0.,1.);',
+  marble: 'float w1=d3(vOp*3.1),w2=dn(vec2((vOp.x+vOp.z*.55)*4.2+d3(vOp*7.)*3.4,vOp.y*4.)),w3=smoothstep(.09,.0,abs(w2-.5)),w4=smoothstep(.04,.0,abs(d3(vOp*11.+3.)-.5));diffuseColor.rgb*=(.86+.2*w1)*(1.-.42*w3*w1-.16*w4);roughnessFactor=clamp(roughnessFactor*(.8+.5*w1),.05,1.);',
+  board: 'float pl=floor((vOp.z+.5)*5.4),w1=dn(vec2(vOp.x*3.4+pl*7.3+d3(vOp*4.)*.8,vOp.z*120.+pl)),w2=dn(vec2(vOp.x*1.1+pl*3.1,vOp.z*17.));diffuseColor.rgb*=(.7+.42*w1)*(.78+.4*w2)*mix(.35,1.,1.-step(.488,abs(fract((vOp.z+.5)*5.4)-.5)));roughnessFactor=clamp(roughnessFactor*(.8+.5*w1),0.,1.);',
   stone: 'float w1=d3(vOp*700.),w2=d3(vOp*40.),w3=smoothstep(.56,.6,dn(vOp.xz*55.+w2*3.));diffuseColor.rgb*=(.82+.3*w1)*(.8+.34*w2)*(1.+.22*w3);roughnessFactor=clamp(roughnessFactor*(.8+.45*w2),0.,1.);'
 };
-const worn = (m, kind) => {
+export const worn = (m, kind) => {
   m.onBeforeCompile = s => {
     s.vertexShader = 'varying vec3 vOp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvOp=position;');
     s.fragmentShader = 'varying vec3 vOp;\n' + GRAIN + '\n' + s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + WORN[kind]);
@@ -25,7 +27,7 @@ const worn = (m, kind) => {
   m.customProgramCacheKey = () => 'worn-' + kind; return m;
 };
 // Water in a bowl: the surface leans a little this way and that, more when the air moves, so what it mirrors is never perfectly still.
-const ripple = m => {
+export const ripple = m => {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, { uTime: shared.uTime, uDraft: shared.uDraft });
     s.vertexShader = 'varying vec3 vOp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvOp=position;');
@@ -34,7 +36,7 @@ vec2 rp=vOp.xz*17.;float rk=.03+.07*uDraft;vec3 lean=vec3(dn(rp+uTime*.21)-dn(rp
   };
   m.customProgramCacheKey = () => 'ripple'; return m;
 };
-const M = {  // Shared by every piece, so ten candles cost no more than one.
+export const M = {  // Shared by every piece, so ten candles cost no more than one.
   brass: worn(mat(0xb98a42, .3, 1), 'metal'), bronze: worn(mat(0x6e4f30, .42, 1), 'metal'), silver: worn(mat(0xb9b6ae, .26, 1), 'metal'), wick: mat(0x16110d, 1), ash: mat(0x8d8780, 1), stick: mat(0x4a2f20, .95),
   grip: worn(mat(0x2a150c, .45), 'wood'), leather: worn(mat(0x3c1013, .52), 'clay'), page: mat(0xd9ccb0, .9), river: worn(mat(0x5c5a57, .62), 'stone'), clay: worn(mat(0x23201f, .5), 'clay'), stem: mat(0x32462a, .8), leaf: mat(0x3a5230, .75, 0, { side: T.DoubleSide }),
   terra: worn(mat(0x7d4526, .82), 'clay'), oil: mat(0x4a3108, .12, 0, { shadowSide: T.DoubleSide }), wood: worn(mat(0x4b2413, .42), 'wood'), gilt: worn(mat(0xc99a45, .27, 1), 'metal'), copper: worn(mat(0x9a5230, .33, 1), 'metal'), enamel: mat(0x1d3a72, .3), shell: mat(0xcdb59a, .55, 0, { side: T.DoubleSide }), facets: worn(mat(0xc99a45, .27, 1, { flatShading: true }), 'metal'),
@@ -42,11 +44,21 @@ const M = {  // Shared by every piece, so ten candles cost no more than one.
   paper: mat(0xdccfb3, .88, 0, { side: T.DoubleSide }), wax: mat(0x7c1519, .38), water: ripple(new T.MeshPhysicalMaterial({ color: 0x1b2326, roughness: .05, metalness: 0, transparent: true, opacity: .72, clearcoat: 1 })),
   quartz: new T.MeshPhysicalMaterial({ color: 0xdfe4ea, roughness: .08, metalness: 0, transparent: true, opacity: .62, flatShading: true, clearcoat: 1, envMapIntensity: 2.4, side: T.DoubleSide })
 };
+// What a thing can be made of, by the names in TYPES (state.js). Made once, when the first piece asks for it, and then shared like M.
+const SHELF = {}, ASK = {
+  black: () => worn(mat(0x1d1b1a, .5, .85), 'metal'), dark: () => worn(mat(0x1c0f0a, .4), 'wood'), pale: () => worn(mat(0xa98455, .5), 'wood'), stone: () => worn(mat(0x7a756c, .72), 'stone'), slate: () => worn(mat(0x2b2e33, .5), 'stone'),
+  marble: () => worn(mat(0xd9d4ca, .24), 'marble'), ivory: () => worn(mat(0xcbb994, .5), 'clay'), 'stone-dark': () => worn(mat(0x2c2b2b, .55), 'stone'), 'stone-pale': () => worn(mat(0xb6ab98, .66), 'stone'), 'stone-red': () => worn(mat(0x7c4232, .64), 'stone'),
+  'book-brown': () => worn(mat(0x3f2412, .55), 'clay'), 'book-black': () => worn(mat(0x141110, .5), 'clay'), 'book-blue': () => worn(mat(0x14234a, .52), 'clay'), 'book-green': () => worn(mat(0x17301f, .52), 'clay'),
+  ...Object.fromEntries([['rose', 0xf0b3bd], ['violet', 0xa98ad8], ['smoke', 0x5b4c42]].map(([k, c]) => ['quartz-' + k, () => { const m = M.quartz.clone(); m.color.setHex(c); m.opacity = .72; return m; }])),
+  'top-marble': () => worn(mat(0xcfcac0, .3), 'marble'), 'top-slate': () => worn(mat(0x34373c, .46), 'marble'), 'top-oak': () => worn(mat(0x8a5f35, .55), 'board'), 'top-walnut': () => worn(mat(0x4a2a17, .45), 'board')
+};
+export const made = k => M[k] || (SHELF[k] ??= (m => { keep.add(m); return m; })(ASK[k]()));
+export const WAXES = { white: 0xece8de, gold: 0xc98f2c, red: 0x7a1418, blue: 0x22386e, green: 0x2a4a30, black: 0x1f1c1c };
 const BLOOM = { white: 0xe9e2d3, gold: 0xd98a16, red: 0x8f1620 };
-const mesh = (g, m, shadow = true) => { const o = new T.Mesh(g, m); o.castShadow = shadow; o.receiveShadow = true; return o; };
+export const mesh = (g, m, shadow = true) => { const o = new T.Mesh(g, m); o.castShadow = shadow; o.receiveShadow = true; return o; };
 
 // A small brush of random marks, for wax and stone that would look plastic if they were perfectly even.
-function rough(geo, by, scale = 30, seed = 1) {
+export function rough(geo, by, scale = 30, seed = 1) {
   const p = geo.attributes.position, v = new T.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
@@ -69,8 +81,8 @@ const waxMat = (color, tall) => {
   return m;
 };
 
-const glowAt = (size, x, y) => { const e = ember(size); e.position.set(x, y, 0); e.visible = false; return e; };
-function candle(g, geo, color, top, size) {
+export const glowAt = (size, x, y) => { const e = ember(size); e.position.set(x, y, 0); e.visible = false; return e; };
+export function candle(g, geo, color, top, size) {
   const wax = waxMat(color, top), body = mesh(geo, wax);
   const wick = mesh(new T.CylinderGeometry(.0011, .0014, .013, 6).translate(0, .0065, 0), M.wick, false); wick.position.y = top - .005; wick.rotation.z = .12;
   const ember = mesh(new T.SphereGeometry(.0017, 8, 6), new T.MeshBasicMaterial({ color: 0xff5a18, transparent: true, opacity: 0 }), false); ember.position.set(-.0015, top + .007, 0);
@@ -88,15 +100,15 @@ function candle(g, geo, color, top, size) {
     } };
 }
 
-const MAKE = {
-  pillar(g) {
+export const MAKE = {
+  pillar(g, o) {
     const top = .185;
     g.add(mesh(lathe([[0, 0], [.052, 0], [.054, .004], [.05, .009], [.044, .011], [0, .011]]), M.bronze));
-    candle(g, rough(lathe([[0, .011], [.034, .011], [.0355, .02], [.035, .09], [.0345, .17], [.034, .19], [.0325, .1935], [.030, .191], [.026, .1865], [.012, .1845], [0, .184]], 48), .0005, 60, 3), 0xe2d2ae, top, 1.05);
+    candle(g, rough(lathe([[0, .011], [.034, .011], [.0355, .02], [.035, .09], [.0345, .17], [.034, .19], [.0325, .1935], [.030, .191], [.026, .1865], [.012, .1845], [0, .184]], 48), .0005, 60, 3), WAXES[o.finish] || 0xe2d2ae, top, 1.05);
   },
-  taper(g) {
+  taper(g, o) {
     g.add(mesh(lathe([[0, 0], [.05, 0], [.052, .004], [.047, .009], [.03, .013], [.014, .02], [.0085, .032], [.0085, .042], [.0155, .05], [.017, .056], [.0155, .062], [.008, .07], [.007, .088], [.013, .096], [.026, .1], [.028, .104], [.025, .105], [.014, .104], [.0135, .124], [.0148, .127], [.0148, .13], [.0118, .13], [.0118, .112], [0, .112]]), M.brass));
-    candle(g, lathe([[0, .112], [.0114, .112], [.0112, .2], [.0098, .33], [.0085, .355], [.006, .3625], [0, .361]], 28), 0xe7dcc3, .361, .92);
+    candle(g, lathe([[0, .112], [.0114, .112], [.0112, .2], [.0098, .33], [.0085, .355], [.006, .3625], [0, .361]], 28), WAXES[o.finish] || 0xe7dcc3, .361, .92);
   },
   lamp(g) {  // A small open clay lamp, pinched at the lip where the wick rests
     const b = lathe([[0, .004], [.026, .004], [.03, 0], [.033, .001], [.05, .016], [.056, .03], [.0575, .034], [.055, .0345], [.05, .029], [.032, .014], [0, .0115]], 72), p = b.attributes.position;
@@ -113,26 +125,26 @@ const MAKE = {
     g.userData = { set(on, now) { this.on = on; if (now) { fade = +on; this.step(0); } }, step(dt) {
       fade += Math.sign(+this.on - fade) * Math.min(Math.abs(+this.on - fade), dt * .45); ember.visible = red.visible = fade > .02; red.userData.u.uGlow.value = fade; s.visible = fade > .01; s.userData.u.uFade.value = fade; s.userData.u.uFrom.value = this.on ? 0 : (1 - fade) * .9; return fade !== +this.on; } };
   },
-  bowl(g) {
-    g.add(mesh(lathe([[0, .006], [.036, .006], [.038, 0], [.043, 0], [.041, .01], [.07, .022], [.096, .044], [.108, .066], [.11, .071], [.107, .072], [.093, .05], [.066, .029], [.03, .02], [0, .019]]), M.silver));
+  bowl(g, o) {
+    g.add(mesh(lathe([[0, .006], [.036, .006], [.038, 0], [.043, 0], [.041, .01], [.07, .022], [.096, .044], [.108, .066], [.11, .071], [.107, .072], [.093, .05], [.066, .029], [.03, .02], [0, .019]]), o.finish === 'clay' ? M.terra : made(o.finish || 'silver')));
     const w = mesh(new T.CircleGeometry(1, 56).rotateX(-Math.PI / 2), M.water, false); g.add(w); let k = 0;
     g.userData = { set(on, now) { this.on = on; if (now) { k = +on; this.step(0); } }, step(dt) { k += Math.sign(+this.on - k) * Math.min(Math.abs(+this.on - k), dt * .9); w.visible = k > .02; w.position.y = .022 + .034 * k; w.scale.setScalar(.045 + .053 * Math.sqrt(k)); return k !== +this.on; } };
   },
-  bell(g) {
+  bell(g, o) {
     const b = new T.Group();
-    b.add(mesh(lathe([[.05, 0], [.053, .001], [.053, .005], [.046, .016], [.037, .036], [.0325, .058], [.029, .07], [.018, .079], [.006, .082], [.006, .088], [.011, .092], [.006, .096], [0, .096], [0, .078], [.017, .075], [.027, .066], [.034, .036], [.049, .001]]), M.brass),
+    b.add(mesh(lathe([[.05, 0], [.053, .001], [.053, .005], [.046, .016], [.037, .036], [.0325, .058], [.029, .07], [.018, .079], [.006, .082], [.006, .088], [.011, .092], [.006, .096], [0, .096], [0, .078], [.017, .075], [.027, .066], [.034, .036], [.049, .001]]), made(o.finish || 'brass')),
       mesh(lathe([[0, .092], [.007, .094], [.0095, .108], [.0075, .122], [.011, .142], [.012, .156], [.0075, .166], [.009, .172], [.006, .178], [0, .179]], 32), M.grip));
     g.add(b); let t = 9;
     g.userData = { act() { t = 0; }, step(dt) { t += dt; const a = Math.max(0, 1 - t / 1.1); b.rotation.z = Math.sin(t * 17) * .2 * a; b.position.y = Math.abs(Math.sin(t * 17)) * .008 * a; return t < 1.2; } };
   },
-  book(g) {
-    const W = .15, D = .21, H = .03, cover = (c, y) => { const m = mesh(new T.BoxGeometry(W + .008, .0035, D + .01).translate(W / 2 + .004, 0, 0), c); m.position.set(-W / 2, y, 0); return m; };
-    const back = cover(M.leather, .002), front = new T.Group(), lid = cover(M.leather, 0); lid.position.x = 0; front.add(lid);
+  book(g, o) {
+    const hide = o.finish ? made('book-' + o.finish) : M.leather, W = .15, D = .21, H = .03, cover = (c, y) => { const m = mesh(new T.BoxGeometry(W + .008, .0035, D + .01).translate(W / 2 + .004, 0, 0), c); m.position.set(-W / 2, y, 0); return m; };
+    const back = cover(hide, .002), front = new T.Group(), lid = cover(hide, 0); lid.position.x = 0; front.add(lid);
     for (const [w, d, x, z] of [[W * .78, .0022, W / 2, D * .42], [W * .78, .0022, W / 2, -D * .42], [.0022, D * .84, W * .11, 0], [.0022, D * .84, W * .89, 0]]) front.add(mesh(new T.BoxGeometry(w, .0006, d).translate(x + .004, .002, z), M.brass, false));
     front.add(mesh(new T.PlaneGeometry(W * .97, D * .97).rotateX(Math.PI / 2).translate(W / 2 + .002, -.002, 0), M.page, false));
     front.position.set(-W / 2, H + .0055, 0);
     const pages = mesh(new T.BoxGeometry(W, H - .001, D).translate(.001, H / 2 + .0035, 0), [M.page, M.page, M.page, M.page, M.page, M.page]);
-    const spine = mesh(new T.CylinderGeometry(H * .58, H * .58, D + .01, 20, 1, false, Math.PI, Math.PI).rotateX(Math.PI / 2).scale(.36, 1, 1), M.leather); spine.position.set(-W / 2, H / 2 + .0035, 0);
+    const spine = mesh(new T.CylinderGeometry(H * .58, H * .58, D + .01, 20, 1, false, Math.PI, Math.PI).rotateX(Math.PI / 2).scale(.36, 1, 1), hide); spine.position.set(-W / 2, H / 2 + .0035, 0);
     g.add(back, front, pages, spine); let k = 0;
     g.userData = { set(on, now) { this.on = on; if (now) { k = +on; this.step(0); } }, step(dt) { k += Math.sign(+this.on - k) * Math.min(Math.abs(+this.on - k), dt * 1.1); const e = k * k * (3 - 2 * k); front.rotation.z = e * Math.PI * .985; front.position.y = H + .0055 - e * .012; g.children.forEach(c => { if (c.isMesh || c.isGroup) c.userData.x ??= c.position.x; c.position.x = c.userData.x + e * W * .5; }); return k !== +this.on; } };
   },
@@ -153,15 +165,15 @@ const MAKE = {
     }
     inst.computeBoundingSphere(); g.add(inst); g.userData = { color(c) { bloomMat.color.setHex(BLOOM[c]); } };
   },
-  crystal(g) {
+  crystal(g, o) {
     g.add(mesh(rough(new T.SphereGeometry(.06, 28, 14, 0, 6.2832, 0, 1.6).scale(1, .3, .85), .003, 70), M.river));
     for (const [x, z, h, r, a, b] of [[0, 0, .125, .019, .06, .05], [.03, .01, .078, .013, .42, .1], [-.028, .012, .09, .014, -.32, .16], [.006, .032, .055, .011, .1, .5], [-.008, -.03, .07, .012, -.1, -.35], [.04, -.02, .045, .009, .62, -.3]]) {
-      const c = mesh(lathe([[0, 0], [r * .92, 0], [r, h * .7], [r * .42, h * .93], [0, h]], 6), M.quartz); c.position.set(x, .008, z); c.rotation.set(b, x * 40, -a); g.add(c);
+      const c = mesh(lathe([[0, 0], [r * .92, 0], [r, h * .7], [r * .42, h * .93], [0, h]], 6), o.finish ? made('quartz-' + o.finish) : M.quartz); c.position.set(x, .008, z); c.rotation.set(b, x * 40, -a); g.add(c);
     }
   },
-  stone(g) { g.add(mesh(rough(new T.SphereGeometry(.05, 40, 24).scale(1.05, .46, .8).translate(0, .022, 0), .0016, 42, 5), M.river)); },
-  beads(g) {  // Thirty-three beads laid down in a loose loop, with a plain tassel
-    const N = 33, at = a => { const r = .058 + .008 * Math.sin(a * 2 + .6) + .004 * Math.sin(a * 3); return new T.Vector3(Math.cos(a) * r * 1.12, .0055, Math.sin(a) * r * .82 - .008); }, m = new T.Matrix4(), round = new T.InstancedMesh(new T.SphereGeometry(.0058, 18, 12), M.wood, N); round.castShadow = round.receiveShadow = true;
+  stone(g, o) { g.add(mesh(rough(new T.SphereGeometry(.05, 40, 24).scale(1.05, .46, .8).translate(0, .022, 0), .0016, 42, 5), o.finish ? made('stone-' + o.finish) : M.river)); },
+  beads(g, o) {  // Thirty-three beads laid down in a loose loop, with a plain tassel
+    const N = 33, at = a => { const r = .058 + .008 * Math.sin(a * 2 + .6) + .004 * Math.sin(a * 3); return new T.Vector3(Math.cos(a) * r * 1.12, .0055, Math.sin(a) * r * .82 - .008); }, m = new T.Matrix4(), round = new T.InstancedMesh(new T.SphereGeometry(.0058, 18, 12), made(o.finish || 'wood'), N); round.castShadow = round.receiveShadow = true;
     const line = new T.CatmullRomCurve3(Array.from({ length: 60 }, (_, i) => at(i / 60 * Math.PI * 2)), true); line.getSpacedPoints(N).slice(0, N).forEach((p, i) => round.setMatrixAt(i, m.makeTranslation(p.x, p.y, p.z))); round.computeBoundingSphere();
     const end = at(1.2), knot = mesh(new T.SphereGeometry(.0072, 16, 12).scale(.8, .8, 1.3), M.brass); knot.position.copy(end).add(new T.Vector3(.004, 0, .013));
     g.add(round, mesh(new T.TubeGeometry(line, 160, .0009, 5, true), M.stick, false), knot);
@@ -183,7 +195,7 @@ const MAKE = {
     for (const [w, h, x, y] of [[W + .016, .008, 0, H / 2 + .004], [W + .016, .008, 0, -H / 2 - .004], [.008, H, W / 2 + .004, 0], [.008, H, -W / 2 - .004, 0]]) frame.add(mesh(new T.BoxGeometry(w, h, .011).translate(x, y, 0), M.brass));
     frame.add(face, mesh(new T.BoxGeometry(W, H, .005).translate(0, 0, -.004), M.grip)); frame.position.set(0, H / 2 + .008, 0); frame.rotation.x = -.2; g.add(frame);
     const leg = mesh(new T.BoxGeometry(.03, .1, .003), M.grip); leg.position.set(0, .046, -.038); leg.rotation.x = .42; g.add(leg);
-    g.userData = { text(t) {
+    g.userData = { tips: frame, leg, text(t) {
       const x = c.getContext('2d'); x.fillStyle = '#e6dac0'; x.fillRect(0, 0, 680, 420); x.fillStyle = '#120b07'; x.textAlign = 'center'; x.textBaseline = 'middle';
       let size = 132, lines; const font = () => { x.font = `600 ${size}px "Source Serif 4",Georgia,serif`; };
       do { font(); lines = ['']; for (const w of t.trim().split(/\s+/)) { const next = (lines.at(-1) + ' ' + w).trim(); if (x.measureText(next).width > 590 && lines.at(-1)) lines.push(w); else lines[lines.length - 1] = next; } size -= 6; } while (size > 24 && (lines.length * size * 1.2 > 360 || lines.some(l => x.measureText(l).width > 600)));
@@ -194,17 +206,18 @@ const MAKE = {
     const R = .066, stand = new T.Group(), { map, relief } = gilded(o.of), face = mesh(new T.CircleGeometry(R - .002, 64), new T.MeshStandardMaterial({ map, metalnessMap: relief, roughnessMap: relief, bumpMap: relief, bumpScale: .6, metalness: 1, roughness: 1 }), false);
     face.position.z = .0062; stand.add(mesh(new T.CylinderGeometry(R, R, .012, 64).rotateX(Math.PI / 2), M.grip), mesh(new T.TorusGeometry(R, .0032, 12, 72), M.brass), face);
     stand.position.set(0, R + .014, 0); stand.rotation.x = -.14; g.add(stand);
-    g.add(mesh(lathe([[0, 0], [.036, 0], [.038, .004], [.034, .008], [.02, .011], [.012, .018], [0, .018]]).scale(1, 1, .72), M.brass));
+    g.add(mesh(lathe([[0, 0], [.036, 0], [.038, .004], [.034, .008], [.02, .011], [.012, .018], [0, .018]]).scale(1, 1, .72), M.brass)); g.userData = { tips: stand };
   },
   artifact(g, o) { MODEL[o.of](g); },
-  deck(g) {  // A pack lying face down, squared up by hand and so never quite straight
-    const W = .07, D = .12, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 280; c.height = 480;
-    x.fillStyle = '#4d1115'; x.fillRect(0, 0, 280, 480); x.strokeStyle = '#d9b979'; x.lineWidth = 1.5; x.globalAlpha = .5; for (let i = -480; i < 760; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 480, 480); x.moveTo(i, 480); x.lineTo(i + 480, 0); x.stroke(); }
-    x.globalAlpha = 1; x.lineWidth = 4; x.strokeRect(14, 14, 252, 452); x.lineWidth = 2; x.strokeRect(24, 24, 232, 432); x.beginPath(); x.moveTo(140, 130); x.lineTo(215, 240); x.lineTo(140, 350); x.lineTo(65, 240); x.closePath(); x.fillStyle = '#3a0c10'; x.fill(); x.stroke();
-    const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const top = new T.MeshStandardMaterial({ map, roughness: .6 });
-    for (let i = 0; i < 16; i++) { const h = .0019, m = mesh(new T.BoxGeometry(W, h - .0002, D), i === 15 ? [M.page, M.page, top, M.page, M.page, M.page] : M.page); m.position.set(Math.sin(i * 5) * .0011, h * (i + .5), Math.cos(i * 3) * .0011); m.rotation.y = Math.sin(i * 7 + 1) * .014; g.add(m); }
-  }
+  deck(g) { pack(g, '#4d1115', '#3a0c10', x => { x.beginPath(); x.moveTo(140, 130); x.lineTo(215, 240); x.lineTo(140, 350); x.lineTo(65, 240); x.closePath(); }); }
 };
+export function pack(g, back, middle, shape) {  // A pack lying face down, squared up by hand and so never quite straight
+  const W = .07, D = .12, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 280; c.height = 480;
+  x.fillStyle = back; x.fillRect(0, 0, 280, 480); x.strokeStyle = '#d9b979'; x.lineWidth = 1.5; x.globalAlpha = .5; for (let i = -480; i < 760; i += 28) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 480, 480); x.moveTo(i, 480); x.lineTo(i + 480, 0); x.stroke(); }
+  x.globalAlpha = 1; x.lineWidth = 4; x.strokeRect(14, 14, 252, 452); x.lineWidth = 2; x.strokeRect(24, 24, 232, 432); shape(x); x.fillStyle = middle; x.fill(); x.stroke();
+  const map = new T.CanvasTexture(c); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const top = new T.MeshStandardMaterial({ map, roughness: .6 });
+  for (let i = 0; i < 16; i++) { const h = .0019, m = mesh(new T.BoxGeometry(W, h - .0002, D), i === 15 ? [M.page, M.page, top, M.page, M.page, M.page] : M.page); m.position.set(Math.sin(i * 5) * .0011, h * (i + .5), Math.cos(i * 3) * .0011); m.rotation.y = Math.sin(i * 7 + 1) * .014; g.add(m); }
+}
 
 function gilded(of) {  // The symbol as a picture in color, and as a map of what is metal (blue), how rough it is (green) and how high it stands (red)
   const S = 640, both = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = S; return c; }), [x, y] = both.map(c => c.getContext('2d')), d = SIGN[of], inner = INNER[of];
@@ -256,16 +269,25 @@ const MODEL = {
 };
 
 // How wide and deep each piece is where it meets the altar, a little more under what overhangs close above it.
-const FOOT = { pillar: [.108], taper: [.104], lamp: [.115, .1], incense: [.13], bowl: [.16], bell: [.106], book: [.16, .22, 1], flowers: [.095], crystal: [.12, .1], stone: [.105, .08], beads: [.14, .11], note: [.13, .09, 1], name: [.17, .06, 1], symbol: [.08, .06], deck: [.072, .122, 1],
+export const FOOT = { pillar: [.108], taper: [.104], lamp: [.115, .1], incense: [.13], bowl: [.16], bell: [.106], book: [.16, .22, 1], flowers: [.095], crystal: [.12, .1], stone: [.105, .08], beads: [.14, .11], note: [.13, .09, 1], name: [.17, .06, 1], symbol: [.08, .06], deck: [.072, .122, 1],
   cone: [.1, .045, 1], kiddush: [.07], lota: [.11], lamp_: [.09], shell: [.06, .05, 1], stupa: [.1, .1, 1] };
+// Pieces that few altars have are drawn in pieces.js. It is fetched the first time an altar holds one, and adds itself to MAKE and FOOT.
+export const known = type => !!MAKE[type];
 export function build(o) {
-  const g = new T.Group(); MAKE[o.type](g, o); g.add(shade(...FOOT[o.type === 'artifact' ? (o.of === 'lamp' ? 'lamp_' : o.of) : o.type])); g.userData.on = o.on; g.userData.of = o.of; g.userData.set?.(o.on, true);
+  const g = new T.Group(); MAKE[o.type](g, o); const { tips, leg } = g.userData;
+  if (tips && o.lean) {  // Only what stands in the frame or stand tips, about its lowest edge. The leg behind it is set to reach its middle again.
+    const box = () => { const b = new T.Box3(); tips.updateMatrixWorld(true); tips.traverseVisible(m => m.isMesh && b.expandByObject(m, true)); return b; }, was = Math.max(0, box().min.y); tips.rotation.x -= o.lean * Math.PI / 180; tips.position.y += was - box().min.y;
+    if (leg) { const c = box().getCenter(new T.Vector3()), y = c.y - .006, z = c.z - .01, back = .035; leg.position.set(0, y / 2, z - back / 2); leg.rotation.x = Math.atan2(back, y); leg.scale.y = Math.hypot(y, back) / leg.geometry.parameters.height; }
+  }
+  g.add(shade(...FOOT[o.type === 'artifact' ? (o.of === 'lamp' ? 'lamp_' : o.of) : o.type])); g.userData.on = o.on; g.userData.look = look(o); g.userData.set?.(o.on, true);
+  const k = o.size || 1; g.userData.size = k; if (k !== 1) { g.scale.setScalar(k); g.traverse(m => { const u = m.material?.uniforms?.uSize; if (u) u.value *= k; }); }  // Flames and embers are drawn to face the visitor and do not follow the scale by themselves.
   g.name = o.id; g.position.set(o.x, 0, o.z); g.rotation.y = -o.turn * Math.PI / 180;
   return g;
 }
+export const look = o => [o.of, o.finish, o.size, o.lean, o.holds, o.photo].join('|');  // When one of these changes, the piece is built anew
 const keep = new Set([...Object.values(M), ...SHADES]);
 export function drop(root) {  // Give the graphics card back what a removed piece was using.
-  root.traverse(m => { if (m.geometry && !m.userData.shared) m.geometry.dispose(); for (const x of [m.material].flat()) if (x && !keep.has(x)) { for (const k of ['map', 'metalnessMap']) x[k]?.isCanvasTexture && x[k].dispose(); x.dispose(); } });
+  root.traverse(m => { if (m.isInstancedMesh) m.dispose(); if (m.geometry && !m.userData.shared) m.geometry.dispose(); for (const x of [m.material].flat()) if (x && !keep.has(x)) { for (const k of ['map', 'metalnessMap', 'emissiveMap']) x[k]?.isCanvasTexture && x[k].dispose(); x.dispose(); } });
   root.removeFromParent();
 }
 
@@ -291,4 +313,11 @@ export function cloth(kind) {  // A runner over the altar: flat on top, hanging 
   g.computeVertexNormals();
   const o = mesh(g, new T.MeshStandardMaterial({ map: tex, roughnessMap: orm, metalnessMap: orm, metalness: 1, roughness: 1, side: T.DoubleSide })); o.userData.maps = [tex, orm];
   return o;
+}
+
+// A top for the altar that a visitor can choose instead of the one the place has. It sits over that one like a lid, so it fits every altar.
+export const LID = .012;
+export function lid(kind) {
+  const m = made('top-' + kind), g = new T.Group(), soft = .008, W = 2.09, D = .955, H = .064, shape = new T.Shape(), a = W / 2 - soft, b = D / 2 - soft;
+  shape.moveTo(-a, -b); shape.lineTo(a, -b); shape.lineTo(a, b); shape.lineTo(-a, b); g.add(mesh(new T.ExtrudeGeometry(shape, { depth: H - soft * 2, bevelSize: soft, bevelThickness: soft, bevelSegments: 3 }).rotateX(-Math.PI / 2).translate(0, LID - H + soft, 0), m)); return g;
 }

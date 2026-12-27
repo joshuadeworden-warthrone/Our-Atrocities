@@ -185,6 +185,6 @@ export function oracles(ui) {
     tarot: () => T.panel()
   };
   const start = () => { view = { at: 'hub' }; at = null; };
-  return { relay, tell, reading: T.relay, tellReading: T.tell, boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), tarot() { T.reset(); view = { at: 'tarot' }; },
+  return { relay, tell, reading: T.relay, tellReading: T.tell, boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), about(id) { if (needs()) return origins(id); go('system', id); ui.home(); }, system: id => needs() ? sys(id) : null, waiting, tarot() { T.reset(); view = { at: 'tarot' }; }, see(id, where = 'system') { T.reset(); view = { at: where, id }; },
     reset() { T.reset(); start(); question = word = date = ''; how = 'hold'; }, moved() { T.moved(); at = null; told = ''; if (view.at === 'kept' && !S().casts.length) view = { at: 'hub' }; }, esc() { if (T.esc()) return true; if (!on()) return false; if (at != null && !(pieces(R()) && R().got.length === 1)) { at = null; draw(); focus('h2'); } return true; } };
 }
