@@ -1,5 +1,5 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors devices sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar places practice own tarot signs flame research tabs doors devices spanish sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -400,6 +400,29 @@ const PARTS={
   }]);
  },
  // What differs between devices: a phone that takes the graphics card away, a slow one, a fast screen, a small one, a screen at 400%, and a screen reader in Spanish.
+ async spanish(){
+  // The long texts in Spanish: everywhere inside, and in the page itself. What we quote from old English books stays English, and says so.
+  const es=JSON.parse(readFileSync(new URL('../data/sanctuary-es.json',import.meta.url))),spanish=new Set(Object.values(es)),init=()=>localStorage.setItem('oa-research-language','"es"'),plain=s=>s.replace(/\[\d+\]/g,'').trim();
+  const {page,errors,away,panel,context}=await visit({state:{flat:true},init});
+  const left=await page.evaluate(()=>[...document.querySelectorAll('[data-tx]')].filter(e=>e.textContent.trim()&&e.lang!=='es').map(e=>e.textContent.slice(0,60)));assert.deepEqual(left,[],'every long text of the page is in Spanish');
+  assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.s-learn-list sup a')].filter(a=>!document.querySelector(a.getAttribute('href'))).length),0,'the numbers still lead to their sources');
+  assert(!/undefined|\[\d+\]/.test(await page.evaluate(()=>[...document.querySelectorAll('.s-learn-list')].map(e=>e.textContent).join(' '))),'every number of a source is a link');
+  const english=()=>page.evaluate(()=>[...document.querySelectorAll('.s-panel [lang=en],#s-learn [lang=en],.s-now [lang=en]')].map(e=>e.textContent.slice(0,80)));
+  await page.click('#s-enter-flat');await panel('practice');
+  const P=JSON.parse(readFileSync(new URL('../data/sanctuary-practices.json',import.meta.url)));
+  for(const x of P.traditions){await page.click(`.s-panel .s-things button:has(:text-is("${x.es}"))`);await page.waitForSelector('.s-panel h3:not([lang])');const all=await page.textContent('.s-panel');for(const k of ['background','practice','texts','days','altar','care'])assert(all.includes(plain(es[x.text[k]]).slice(0,40)),`${x.id}: ${k}`);assert.deepEqual(await english(),[],x.id);await page.click('.s-panel .s-back');}
+  await panel('calendar');await page.waitForSelector('.s-panel h3');await page.waitForFunction(()=>!/Trayendo los d/.test(document.querySelector('.s-panel').textContent));assert.deepEqual(await english(),[]);
+  await panel('cards');await page.waitForSelector('.s-panel .s-thing-name');await toTarot(page);assert.deepEqual(await english(),[]);
+  await page.click('.s-panel button:has-text("Ver las 78 cartas")');await page.click('.s-panel .s-grid button >> nth=0');assert.match(await page.textContent('.s-panel'),/Una persona joven avanza/);const quoted=await english();assert(quoted.length===2&&quoted.every(x=>x[0]==='“'),'only what Waite wrote is in English');
+  // A guided practice from its first step to its last.
+  const r=P.rituals.find(x=>x.id==='account');await panel('practice');await page.evaluate(()=>{location.hash='#practice=account';});await context.close();
+  const two=await visit({state:{flat:true},init});await two.page.goto(base+'#practice=account');await two.page.reload();await two.page.waitForSelector('.s-panel button:has-text("Comenzar")');assert(!/In the evening|The verse/.test(await two.page.textContent('.s-panel')));await two.page.click('.s-panel button:has-text("Comenzar")');
+  for(const [i,s] of r.steps.entries()){await two.page.waitForSelector(`.s-now h2:has-text("${es[s.title]}")`);assert((await two.page.textContent('.s-now')).includes(es[s.text]));if(s.quote)assert((await two.page.textContent('.s-now')).includes(es[s.by]));assert.equal(await two.page.locator('.s-now [lang=en]').count(),0);if(i<r.steps.length-1)await two.page.click('.s-now .s-next');}
+  assert.deepEqual(two.errors,[]);await two.context.close();assert.deepEqual(errors,[]);assert.deepEqual(away,[]);assert(spanish.size>1000);
+  // If the Spanish does not arrive, everything still opens, in English and marked so. In English it is never fetched.
+  const three=await visit({state:{flat:true},init:()=>{localStorage.setItem('oa-research-language','"es"');const get=window.fetch;window.fetch=(u,...a)=>/sanctuary-es/.test(u)?Promise.reject(new Error('gone')):get(u,...a);}});await three.page.click('#s-enter-flat');await three.panel('practice');await three.page.click('.s-panel .s-things button >> nth=0');assert(await three.page.locator('.s-panel [lang=en]').count()>0);await three.context.close();
+  const four=await visit({state:{flat:true}});assert.equal(await four.page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/sanctuary-es/.test(e.name)).length),0);assert.equal(await four.page.evaluate(()=>document.querySelector('.s-learn-list article p[data-tx]').lang),'');await four.context.close();
+ },
  async devices(){
   const live='#s-stage.is-live:not(.is-changing)',jobs=[],drawn=p=>p.evaluate(()=>{const R=Sanctuary.room,gl=R.gl.getContext();R.frame(.02);const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,a=new Uint8Array(4*w*h);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);let s=0;for(let i=0;i<a.length;i+=4)s+=a[i]+a[i+1]+a[i+2];return s/(w*h);});
   jobs.push(async()=>{ // The card is taken away and given back: the same picture returns. Gone for good: the list takes over for this visit, and the choice of 3D is kept.
@@ -424,8 +447,8 @@ const PARTS={
    const {page,panel,context}=await visit({size:[320,256],state:{flat:true}});await page.click('#s-enter-flat');for(const n of ['altar','place','light','practice','calendar']){await panel(n);
     const p=await page.evaluate(()=>{const p=document.querySelector('.s-panel'),b=p.getBoundingClientRect();return [b.width,b.height,b.left,b.right,p.scrollWidth-p.clientWidth];});assert(p[0]>280&&p[1]>110&&p[2]>=0&&p[3]<=320&&p[4]<=1,`${n}: ${p}`);}await context.close();});
   jobs.push(async()=>{ // In Spanish, texts that exist only in English say so, so that a screen reader reads them in English.
-   const {page,panel,context}=await visit({state:{flat:true},init:()=>localStorage.setItem('oa-research-language','"es"')});await page.click('#s-enter-flat');assert.equal(await page.getAttribute('#s-app','lang'),'es');await panel('practice');await page.click('.s-panel .s-things button >> nth=0');
-   assert(await page.locator('.s-panel [lang=en]').count()>0);assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.s-panel h2,.s-panel button')].filter(e=>/^(Práctica|Volver|Empezar|Comenzar)/.test(e.textContent)&&e.closest('[lang]').lang!=='es').length),0,'Spanish words stay Spanish');await context.close();});
+   const {page,panel,context}=await visit({state:{flat:true},init:()=>localStorage.setItem('oa-research-language','"es"')});await page.click('#s-enter-flat');assert.equal(await page.getAttribute('#s-app','lang'),'es');await panel('practice');await page.click('.s-panel .s-things button:has(:text-is("Judaísmo"))');
+   await page.click('.s-panel .s-mode label:has-text("Investigación")');await page.waitForSelector('.s-panel [lang=en]');assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.s-panel h2,.s-panel button')].filter(e=>/^(Práctica|Volver|Empezar|Comenzar)/.test(e.textContent)&&e.closest('[lang]').lang!=='es').length),0,'Spanish words stay Spanish');await context.close();});
   jobs.push(async()=>{ // A phone on its side with a panel open: the buttons at the top do not touch.
    const {page,enter,panel,context}=await visit({size:[844,390]});await enter();await panel('practice');assert.deepEqual(await page.evaluate(()=>{const b=[...document.querySelectorAll('.s-top button')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);return b.slice(1).filter((x,i)=>x.left-b[i].right<6).length;}),0);await context.close();});
   await inTurn([...jobs,pictures]);

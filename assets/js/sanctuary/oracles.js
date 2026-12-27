@@ -6,7 +6,7 @@ import { mix, line as throwLine, dots } from './deck.js';
 import { oracle, rune, blank, hexagram, coins, chart, figure, whole, lines, turned, make, line, ring } from './signs.js';
 import { back } from './art.js';
 import { sun } from './moon.js';
-import { t, lang, EN } from './words.js';
+import { t, lang, EN, local } from './words.js';
 
 const pad = n => String(n).padStart(2, '0'), day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(pad).join('-');
 const ROLE = ['Mother', 'Mother', 'Mother', 'Mother', 'Daughter', 'Daughter', 'Daughter', 'Daughter', 'Niece', 'Niece', 'Niece', 'Niece', 'Right Witness', 'Left Witness', 'Judge'];
@@ -39,11 +39,11 @@ export function oracles(ui) {
   const home = (label = t('Cards and signs'), where = 'hub', id) => btn([icon('leave'), label], () => go(where, id), { class: 's-link s-back' }), head = text => el('h3', { class: 's-view', tabindex: -1 }, text);
   const T = tarot({ ...ui, home: () => { view = { at: 'tarot' }; ui.home(); }, hub: name => [home(), head(name)] });
 
-  const get = (name, put) => { wait[name] ??= fetch(DATA[name]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(put).catch(() => { failed = true; wait[name] = null; }).then(() => { if (ui.inside()) draw(); }); };
+  const get = (name, put) => { wait[name] ??= fetch(DATA[name]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(local).then(put).catch(() => { failed = true; wait[name] = null; }).then(() => { if (ui.inside()) draw(); }); };
   const needs = kind => { if (failed) return false; if (!D) get('divination', d => { D = d; }); if (kind === 'iching' && !I) get('iching', d => { I = d.hexagrams; }); return !!D && (kind !== 'iching' || !!I); };
   const waiting = () => failed ? [el('p', { class: 's-warn' }, t('This did not load. Check your connection and try again.')), btn(t('Try again'), () => { failed = false; draw(); }, { class: 's-act' })] : [el('p', { class: 's-hint' }, t('Fetching the words and signs'))];
   const sys = id => D.systems.find(s => s.id === id), nameOf = x => say(x.name, x.es), kindOf = x => say(...DATA.kinds[x.kind]), when = c => c.when ? new Date(c.when + 'T12:00').toLocaleDateString(lang, { dateStyle: 'medium' }) : '';
-  const english = () => lang === 'es' && el('p', { class: 's-hint' }, t('What is written about each sign is only in English for now.'));
+  const english = () => lang === 'es' && el('p', { class: 's-hint' }, t('Legge’s book is quoted in English, as it was printed.'));
   const origins = id => learn({ ...sys(id), heading: t('On this page') });
   const fair = id => learn({ name: 'How chance works here', es: 'Cómo funciona el azar aquí', kind: 'ours', text: sys(id).fair, heading: t('Check it yourself'), here: t('All chance comes from one short, open file on this site. Our test runs it thousands of times to see that each result comes as often as it should.'), sources: [], links: [['assets/js/sanctuary/deck.js', t('The code of the shuffle')]] });
 
@@ -56,12 +56,12 @@ export function oracles(ui) {
   function about(kind, i, changing) {  // changing: the lines that change, for a figure of the I Ching that was cast
     const x = list(kind)[i];
     if (kind === 'oracle') return el('div', { class: 's-prose' }, el('h4', {}, t('To think about')), el('p', {}, say(x.think, x.thinkEs)), el('p', { class: 's-asks' }, say(x.ask, x.askEs)), suggest());
-    if (kind === 'runes') return el('div', { class: 's-prose' }, el('p', {}, `${t('The letter')} ${x.sound}.`), x.name[0] === '*' && el('p', { class: 's-hint' }, t('An asterisk marks a name that scholars have worked out from later ones.')), el('h4', {}, t('In the Old English poem')), el('blockquote', {}, el('p', { lang: EN() }, x.verse), el('cite', {}, t('Translated by Bruce Dickins, 1915'))), el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN() }, x.ask), suggest(), x.note && [el('h4', {}, t('Misuse')), el('p', { lang: EN() }, x.note[0]), el('p', { class: 's-hint' }, link(x.note))]);
+    if (kind === 'runes') return el('div', { class: 's-prose' }, el('p', {}, `${t('The letter')} ${x.sound}.`), x.name[0] === '*' && el('p', { class: 's-hint' }, t('An asterisk marks a name that scholars have worked out from later ones.')), el('h4', {}, t('In the Old English poem')), el('blockquote', {}, el('p', { lang: EN(x.verse) }, x.verse), el('cite', {}, t('Translated by Bruce Dickins, 1915'))), el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN(x.ask) }, x.ask), suggest(), x.note && [el('h4', {}, t('Misuse')), el('p', { lang: EN(x.note[0]) }, x.note[0]), el('p', { class: 's-hint' }, link(x.note))]);
     if (kind === 'geomancy') return el('div', { class: 's-prose' }, el('p', {}, `${t('In the book of 1655 it goes with')}: ${say(x.planet, x.planetEs)}.`), el('p', { class: 's-hint' }, t('We name the figure and leave it there. The old books turn it into forecasts of illness, money and marriage, and it cannot know any of them.')));
-    const say1 = k => el('li', { value: k + 1, lang: EN() }, x.text[k]);
-    return el('div', { class: 's-prose' }, el('p', { class: 's-hint' }, `${x.zh}, ${x.py}. ${t('Legge writes')} ${x.legge}.`), el('h4', {}, t('The text of the figure')), el('blockquote', {}, el('p', { lang: EN() }, x.judgment), el('cite', {}, t('Translated by James Legge, 1882'))),
+    const say1 = k => el('li', { value: k + 1, lang: EN(x.text[k]) }, x.text[k]);
+    return el('div', { class: 's-prose' }, el('p', { class: 's-hint' }, `${x.zh}, ${x.py}. ${t('Legge writes')} ${x.legge}.`), el('h4', {}, t('The text of the figure')), el('blockquote', {}, el('p', { lang: EN(x.judgment) }, x.judgment), el('cite', {}, t('Translated by James Legge, 1882'))),
       changing ? changing.length > 0 && [el('h4', {}, t(changing.length === 1 ? 'The line that changes' : 'The lines that change')), el('ol', { class: 's-lines' }, changing.map(say1))] : [el('h4', {}, t('The six lines, from the bottom up')), el('ol', { class: 's-lines' }, x.text.map((_, k) => say1(k)))],
-      el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN() }, x.ask), suggest());
+      el('h4', {}, t('To think about')), el('p', { class: 's-asks', lang: EN(x.ask) }, x.ask), suggest());
   }
 
   /* ---------- What is on the table ---------- */
@@ -169,14 +169,14 @@ export function oracles(ui) {
     system: id => {
       if (!needs(id)) return [home(), ...waiting()]; const x = sys(id), cards = id === 'oracle' || id === 'runes', top = [home(), el('div', {}, head(nameOf(x)), el('p', { class: 's-kind' }, `${kindOf(x)}. ${t('On this page')}: ${say(...DATA.kinds.simulation).toLowerCase()}`))], from = btn(t('Where this comes from'), () => origins(id));
       if (TRY[id]) return [...top, el('p', { class: 's-hint' }, t('To try and understand. It gives no answers.')), ...TRY[id](), el('div', { class: 's-stack' }, from)];
-      return [...top, el('p', { class: 's-hint' }, t('Something to think with. It cannot tell the future, and it does not claim to.')), id !== 'oracle' && english(),
+      return [...top, el('p', { class: 's-hint' }, t('Something to think with. It cannot tell the future, and it does not claim to.')), id === 'iching' && english(),
         el('label', { class: 's-field' }, t('A question, if you have one'), el('textarea', { rows: 2, maxlength: 300, value: question, oninput: e => { question = e.target.value; } }), el('small', {}, t('Questions that start with “what” or “how” work better than “will I”.'))),
         cards && choice(t('How many'), 'many', [['1', t('One')], ['3', t('Three')]], String(many), v => { many = +v; }), id === 'iching' && choice(t('With what'), 'way', WAYS.map(w => [w, t({ coins: 'Three coins', yarrow: 'Yarrow stalks' }[w])]), way, v => { way = v; }),
         btn(t({ oracle: 'Shuffle the cards', runes: 'Mix the stones', iching: 'Begin with the first line', geomancy: 'Make the sixteen lines' }[id]), () => begin(id), { class: 's-act' }),
         el('div', { class: 's-stack' }, btn(t({ oracle: 'Look through all 24 cards', runes: 'Look through all 24 runes', iching: 'Look through all 64 figures', geomancy: 'Look through all 16 figures' }[id]), () => go('all', id)), btn(t('How chance works here'), () => fair(id)), from)];
     },
     all: id => { if (!needs(id)) return [home(), ...waiting()]; const x = sys(id); return [home(nameOf(x), 'system', id), head(t({ oracle: 'All 24 cards', runes: 'All 24 runes', iching: 'All 64 figures', geomancy: 'All 16 figures' }[id])), el('ul', { class: 'o-grid is-' + id }, list(id).map((_, i) => el('li', {}, el('button', { type: 'button', 'aria-label': title(id, i), title: title(id, i), onclick: () => go('one', [id, i]) }, pic(id, i)))))]; },
-    one: ([id, i]) => { if (!needs(id)) return [home(), ...waiting()]; const x = list(id)[i]; return [el('div', { class: 's-back-row' }, home(t('All of them'), 'all', id), el('span', {}), iconBtn('left', t('Previous'), () => go('one', [id, i - 1]), { disabled: !i }), iconBtn('right', t('Next'), () => go('one', [id, i + 1]), { disabled: i === list(id).length - 1 })), el('div', { class: 'o-big is-' + id }, pic(id, i)), el('div', {}, head(id === 'runes' ? x.name : id === 'geomancy' ? x.name : title(id, i)), el('p', { class: 's-kind' }, id === 'oracle' ? say(x.see, x.seeEs) : id === 'iching' ? '' : say(x.sense, x.es))), id !== 'oracle' && english(), about(id, i)]; },
+    one: ([id, i]) => { if (!needs(id)) return [home(), ...waiting()]; const x = list(id)[i]; return [el('div', { class: 's-back-row' }, home(t('All of them'), 'all', id), el('span', {}), iconBtn('left', t('Previous'), () => go('one', [id, i - 1]), { disabled: !i }), iconBtn('right', t('Next'), () => go('one', [id, i + 1]), { disabled: i === list(id).length - 1 })), el('div', { class: 'o-big is-' + id }, pic(id, i)), el('div', {}, head(id === 'runes' ? x.name : id === 'geomancy' ? x.name : title(id, i)), el('p', { class: 's-kind' }, id === 'oracle' ? say(x.see, x.seeEs) : id === 'iching' ? '' : say(x.sense, x.es))), id === 'iching' && english(), about(id, i)]; },
     history: () => needs() ? [home(), head(t('Older and living ways')), el('p', { class: 's-hint' }, t('Only described here. Some belong to people who train for years, or to a faith that is alive today.')), el('ul', { class: 's-things' }, D.history.map(x => entry(x, () => learn({ ...x, heading: t('On this page') }))))] : [home(), ...waiting()],
     kept: () => { const s = S(); if (!needs(s.casts.some(c => c.kind === 'iching') ? 'iching' : '')) return [home(), ...waiting()];
       return [home(), head(t('What you kept')), el('p', { class: 's-hint' }, t('Only in this browser. They are part of the file you can save under Journal.')), el('ul', { class: 's-notes' }, s.casts.map(c => { const label = c.question || nameOf(sys(c.kind)); return el('li', {}, el('b', {}, label), el('span', {}, [when(c), c.question && nameOf(sys(c.kind))].filter(Boolean).join(', ')), el('p', { class: 's-names' }, names(c)), c.text && el('p', {}, c.text), el('div', { class: 's-row' },
