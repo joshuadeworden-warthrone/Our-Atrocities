@@ -37,8 +37,10 @@ const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [fait
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 let toastTimer; function toast(text, undo, label = t('Undo')) {
-  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); }) : ''); const away = () => { toastTimer = setTimeout(() => box.matches(':hover') || box.contains(document.activeElement) ? away() : box.replaceChildren(), undo ? 9000 : 4200); }; away();  // It stays while someone is on it
+  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); steady(); }) : ''); const away = () => { toastTimer = setTimeout(() => box.matches(':hover') || box.contains(document.activeElement) ? away() : box.replaceChildren(), undo ? 9000 : 4200); }; away();  // It stays while someone is on it
 }
+// The button that was pressed is gone, so the keyboard goes to what is open now, not back to the top of the page.
+function steady() { const a = document.activeElement; if (inside && (!a || a === document.body)) ($('.s-panel:not([hidden]) h2,.s-now h2,.s-read h2,.is-book:not([hidden]) h2', app) || (S.flat || !room ? $('.s-leave', app) : $('#s-canvas'))).focus({ preventScroll: true }); }
 let saveTimer; function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { meet(); const was = store.kept; store.save(); if (was !== store.kept && (panel === 'keep' || book.on())) draw(); }, 200); }
 addEventListener('pagehide', () => store.data && inside && store.save());
 // Another tab has saved something: show it here too. A tab that was asleep looks when it wakes.
@@ -157,7 +159,8 @@ function open(name) { panel = panel === name ? null : name; asked = null; draw()
 let drawing; function draw() {
   if (!inside) return;
   // Redrawing a panel must not take the visitor's place away: keep the focused control and how far the panel is scrolled.
-  const p = $('.s-panel', app), a = document.activeElement, all = 'button,input,textarea,select', path = a && app.contains(a) && a.closest('.s-panel,.s-card'), at = path ? [...path.querySelectorAll(all)].indexOf(a) : -1, key = path && [a.tagName, a.getAttribute('aria-label') || a.value || a.textContent, a.name || ''].join('|'), y = p.scrollTop;
+  const p = $('.s-panel', app), a = document.activeElement, all = 'button,input,textarea,select', path = a && app.contains(a) && a.closest('.s-panel,.s-card'), at = path ? [...path.querySelectorAll(all)].indexOf(a) : -1, key = path && [a.tagName, a.getAttribute('aria-label') || a.value || a.textContent, a.name || ''].join('|'), title = at < 0 && a?.matches('.s-panel h2,.s-panel .s-view') && (a.matches('.s-view') ? '.s-view' : 'h2'), y = p.scrollTop;
+  if (hall.on()) { for (const b of [...cards.boxes, book.box]) b.hidden = true; app.classList.remove('has-table', 'has-book'); }  // The hall never opens with the journal or the cards still lying over it.
   const inHall = hall.on(), first = inHall ? 'remember' : 'altar', guide = inHall ? hall.card() : ritual.card(), table = !inHall && [cards.sync(), book.sync()].some(Boolean), wide = guide || table ? null : S.flat && !panel ? first : panel, o = !inHall && !guide && !table && chosen && find(chosen), held = inHall && !guide && !wide && hall.held(), was = $('.s-now', app), y1 = was?.scrollTop;
   // The guide is redrawn only when it says something new, so that what someone is typing or reading in it stays put.
   if (!guide || !was || guide.outerHTML !== was.outerHTML || !was.contains(a)) { const had = was?.contains(a) && [...was.querySelectorAll('button,input,textarea')].indexOf(a); was?.remove(); if (guide) { app.insertBefore(guide, $('.s-toast', app)); guide.scrollTop = y1 || 0; if (had !== false && had >= 0) $('.s-next', guide)?.focus({ preventScroll: true }); } }
@@ -169,6 +172,7 @@ let drawing; function draw() {
   ritual.sit.paint(); const under = table || ritual.sit.covers(), seen3 = !S.flat && !under; canvas.tabIndex = seen3 ? 0 : -1; seen3 ? canvas.removeAttribute('aria-hidden') : canvas.setAttribute('aria-hidden', 'true'); awake();  // A picture that is covered or turned off is no stop for the keyboard
   app.classList.toggle('has-panel', !!wide); app.classList.toggle('has-card', !!(o || held) && !wide); aside(); if (room && !S.flat) under ? room.stop() : room.start();  // What covers the room lets it rest.
   if (at >= 0) { const now = path.isConnected && !path.hidden ? path : null, list = now ? [...now.querySelectorAll(all)] : [], same = list.filter(e => [e.tagName, e.getAttribute('aria-label') || e.value || e.textContent, e.name || ''].join('|') === key), best = same.sort((q, r) => Math.abs(list.indexOf(q) - at) - Math.abs(list.indexOf(r) - at))[0] || list[Math.min(at, list.length - 1)]; best?.focus({ preventScroll: true }); }
+  else if (title && !p.hidden) ($(title, p) || $('h2', p)).focus({ preventScroll: true });  // What was fetched has arrived, and the heading that was being read is a new one.
 }
 function aside() {  // Move the altar into the part of the picture that a panel leaves free
   if (!room) return; const p = $('.s-panel', app), c = $('.s-card', app), side = !matchMedia('(max-width:1000px) and (orientation:portrait),(max-width:640px)').matches; let x = 0, y = 0;
@@ -217,7 +221,7 @@ async function go(p) {
   $('#s-still').src = STILL(p); if (!room) return; stage.classList.add('is-changing');
   try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at && !hall.on() && room.at.name !== 'hall') { S.place = room.at.name; save(); draw(); } }
 }
-function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); } }
+function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setCloth(S.cloth); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); steady(); } }
 function settings() { sound.level(S.volume, S.mute); sound.play(S.sound); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
 /* ---------- Coming in and leaving ---------- */
