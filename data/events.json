@@ -6893,9 +6893,9 @@
     }
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-22",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -6920,6 +6920,10 @@
       {
         "date": "2026-12-22",
         "change": "Added who exposed it: Gareth Jones."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the 1988 report of the US Commission on the Ukraine Famine in a scanned copy, and a Law Library of Congress report on the Soviet directives, among them the directive of January 22, 1933 that stopped farmers from leaving. The death toll is now a range of 3.5 to 7 million, with 3.9 million as the most detailed study; it was shown as 3.9 million only. Added the Commission’s finding that the American government knew and did nothing. Cited each sentence. Published."
       }
     ],
     "id": "holodomor",
@@ -6967,6 +6971,10 @@
           "quote": "defined the Holodomor as a deliberate act of genocide"
         },
         {
+          "by": "US Commission on the Ukraine Famine (1988)",
+          "quote": "committed genocide against Ukrainians"
+        },
+        {
           "by": "Russian Foreign Ministry",
           "quote": "rejects the genocide label"
         }
@@ -6974,9 +6982,9 @@
     },
     "scale": {
       "killed": {
-        "low": 3900000,
-        "high": 3900000,
-        "note": "Rudnytskyi et al. (2015): 3.9 million excess deaths in Ukraine. Most scholarly estimates range from about 3.5 to 7 million (University of Minnesota CHGS)."
+        "low": 3500000,
+        "high": 7000000,
+        "note": "Most scholarly estimates range from about 3.5 to 7 million (University of Minnesota). The most detailed demographic study gives 3.9 million excess deaths in Ukraine (Rudnytskyi and others, 2015). The Law Library of Congress wrote of approximately five million."
       },
       "affected": null,
       "notes": "Total losses including 0.6 million lost births: 4.5 million (Rudnytskyi et al.)."
@@ -6984,9 +6992,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During forced collectivization of agriculture, Stalin set unrealistically high grain procurement quotas for Ukraine. Authorities took 4.27 million tons of grain from Ukraine in 1932 and searched homes for hidden food; more than a third of Ukrainian villages were put on 'blacklists' for missing quotas and cut off from supplies; and directives from Stalin and Molotov in January 1933 stopped farmers from leaving Ukraine and the Kuban [s4]. Millions starved.",
-      "who_was_affected": "Ukrainian peasants above all. A 2015 demographic study (Rudnytskyi and colleagues) estimates 3.9 million excess deaths in Ukraine, plus 0.6 million lost births [s1]; most scholarly estimates range from about 3.5 million to 7 million deaths [s4].",
-      "what_the_records_show": "A US Commission on the Ukraine Famine reported to Congress in 1988 [s2]. On November 28, 2006, Ukraine's parliament defined the Holodomor as a deliberate act of genocide [s4].",
+      "what_happened": "During the forced collectivization of agriculture, Stalin set unrealistically high grain procurement quotas for Ukraine [s4]. The Soviet state took 4.27 million tons of grain from Ukraine in 1932, and brigades searched homes for hidden food [s4]. More than a third of Ukraine’s villages were put on “blacklists” for missing their quotas and cut off from supplies [s4]. A directive of January 22, 1933 stopped farmers from leaving Ukraine and the North Caucasus: it banned the sale of train tickets to them and set up police and military units to catch those who tried to leave [s6]. Millions starved [s2] [s4].",
+      "who_was_affected": "Ukrainian farmers and villagers above all, who made up roughly 80 percent of Ukraine’s population [s4]. A 2015 demographic study estimates 3.9 million excess deaths in Ukraine from 1932 to 1934, and 0.6 million lost births [s1]. Most scholarly estimates range from about 3.5 million to 7 million deaths [s4]. Mass starvation also struck Kazakhstan and the North Caucasus in the same years [s6].",
+      "what_the_records_show": "The US Commission on the Ukraine Famine reported to Congress in 1988 that the famine was man-made and caused by the seizure of the 1932 crop, and that its victims numbered in the millions [s2]. The Law Library of Congress wrote in 2008 that no formal act of the Soviet authorities proves an organized campaign to destroy the Ukrainian people, but that directives of 1932 and 1933 are generally recognized as the legal background for the actions that led to mass death [s6]. On November 28, 2006, Ukraine's parliament defined the Holodomor as a deliberate act of genocide [s4].",
       "what_those_responsible_said": [
         {
           "date": "2017-11",
@@ -7001,12 +7009,20 @@
           "question": "Was the famine a genocide against Ukrainians?",
           "positions": [
             {
-              "view": "Ukraine's parliament (2006) defines it as a deliberate act of genocide, pointing to measures such as blacklisting and the sealing of Ukraine's borders.",
+              "view": "Ukraine's parliament (2006) defines it as a deliberate act of genocide. The University of Minnesota’s center points to measures such as blacklisting and the sealing of Ukraine's borders.",
               "source_id": "s4"
             },
             {
-              "view": "Russia rejects the genocide label; a Russian Foreign Ministry spokeswoman called it 'politically charged' (2017).",
+              "view": "The US Commission on the Ukraine Famine found in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Russia rejects the genocide label; a Russian Foreign Ministry spokeswoman called it 'politically charged' in 2017 and said that the famine also struck Belarus, Kazakhstan and regions of Russia.",
               "source_id": "s3"
+            },
+            {
+              "view": "Former Soviet and most Russian historians hold that the deaths were unintended consequences of radical economic reforms.",
+              "source_id": "s6"
             }
           ]
         }
@@ -7017,21 +7033,21 @@
         "id": "s1",
         "tier": 2,
         "title": "Demography of a man-made human catastrophe: the case of massive famine in Ukraine 1932-1933 (Rudnytskyi, Levchuk, Wolowyna, Shevchuk, Kovbasiuk)",
-        "publisher": "Canadian Studies in Population / Harvard Ukrainian Research Institute",
-        "url": "https://gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
-        "archived_url": "https://web.archive.org/web/20260523221451/https://www.gis.huri.harvard.edu/publications/demography-man-made-human-catastrophe-case-massive-famine-ukraine-1932%E2%80%931933",
-        "checked": "2026-12-22",
-        "link_status": "opened and read; claims checked 2026-12-22"
+        "publisher": "Canadian Studies in Population 42, no. 1–2 (2015)",
+        "url": "https://journals.library.ualberta.ca/csp/index.php/csp/en/article/view/21772",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
         "tier": 1,
         "title": "Investigation of the Ukrainian Famine, 1932-1933: Report to Congress (1988)",
-        "publisher": "Commission on the Ukraine Famine (catalogue record)",
-        "url": "https://catalog.hathitrust.org/Record/001291139",
-        "archived_url": "https://web.archive.org/web/20250429083105/https://catalog.hathitrust.org/Record/001291139",
-        "checked": "2026-12-22",
-        "link_status": "catalog record only; HathiTrust full view failed from this fetcher 2026-12-22"
+        "publisher": "Commission on the Ukraine Famine; U.S. Government Printing Office (scanned copy)",
+        "url": "https://frontiercentre.org/wp-content/uploads/Investigation_of_the_Ukrainian_Famine_1932-1933_report_to_Congress.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the Commission’s findings and the summary of the American response read 2026-12-27"
       },
       {
         "id": "s3",
@@ -7040,8 +7056,8 @@
         "publisher": "Acton Institute, Transatlantic Blog",
         "url": "https://acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
         "archived_url": "https://web.archive.org/web/20260812112004/https://www.acton.org/publications/transatlantic/2017/11/27/russia-still-denies-holodomor-was-genocide",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
@@ -7050,8 +7066,8 @@
         "publisher": "University of Minnesota, Center for Holocaust and Genocide Studies",
         "url": "https://cla.umn.edu/chgs/holodomor",
         "archived_url": "",
-        "checked": "2026-12-22",
-        "link_status": "opened and read; claims checked 2026-12-22"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s5",
@@ -7062,20 +7078,31 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read 2026-12-22"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Soviet Union: Legal Acts Regarding the 1932–33 Starvation in Ukraine (October 2008)",
+        "publisher": "Law Library of Congress, Global Legal Research Center",
+        "url": "https://tile.loc.gov/storage-services/service/ll/llglrd/2019670044/2019670044.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A research report. It says that it is not the official opinion of the United States government."
       }
     ],
-    "review_notes": [
-      "Needs a readable Tier 1 source: the 1988 Commission report text (HathiTrust full view failed here) or the 1932–33 decrees themselves. Text is otherwise checked against Tier 2 sources."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The US Commission on the Ukraine Famine, created by Congress, concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933. [s2]"
+      "text": "The US Commission on the Ukraine Famine concluded in 1988 that Stalin and those around him committed genocide against Ukrainians in 1932 and 1933 [s2]. It also found that the American government had ample and timely information about the famine but took no steps that might have eased it, and that it recognized the Soviet government in November 1933 [s2]."
     },
-    "verified_on": "2026-12-22",
+    "verified_on": "2026-12-27",
     "additions": [
       "Add the 1988 Commission's genocide finding with a quote once the report text opens.",
       "Add Davies and Wheatcroft, The Years of Hunger (2004), for the view that Stalin's policies caused the famine without aiming to destroy Ukrainians as a group.",
-      "Add a source for famine in Kazakhstan, the Volga and the North Caucasus (see the Kazakh famine entry)."
+      "Add a source for famine in Kazakhstan, the Volga and the North Caucasus (see the Kazakh famine entry).",
+      "Add the Soviet directives themselves in translation.",
+      "Add the 1990 report of the International Commission of Inquiry into the 1932–33 Famine in Ukraine."
     ],
     "exposed_by": [
       {
@@ -10074,10 +10101,10 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "related": [],
     "changelog": [
       {
@@ -10091,6 +10118,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Torture and detention abuse, Massacre to War or military campaign, Torture and detention abuse, Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the OPCW team’s report itself, two documents of the UN Commission of Inquiry and the U.S. government’s own report on its use of force. Added, with sources, barrel bombs, attacks on hospitals, sieges, the starvation of eastern Ghouta, crimes in detention, abuses by armed groups and the U.S. role. Removed Iran and Turkey from the list of states involved until a source is read. The civilian death toll is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "syrian-civil-war",
@@ -10142,6 +10173,14 @@
         {
           "kind": "killing",
           "quote": "Over 300,000 civilians were killed in the first ten years"
+        },
+        {
+          "kind": "starvation",
+          "quote": "deliberately starved civilians as a method of warfare"
+        },
+        {
+          "kind": "torture",
+          "quote": "committed crimes against humanity in detention"
         }
       ],
       "legal": [
@@ -10149,6 +10188,11 @@
           "status": "inquiry",
           "by": "OPCW investigation team",
           "quote": "concluded the Syrian air force did"
+        },
+        {
+          "status": "inquiry",
+          "by": "UN Commission of Inquiry on Syria",
+          "quote": "this amounted to a crime against humanity"
         }
       ]
     },
@@ -10162,9 +10206,9 @@
       "notes": "Does not include combatants or deaths after March 2021."
     },
     "sections": {
-      "what_happened": "In March 2011, Syrian security forces met peaceful protests with force, and the uprising became a civil war involving the government, many armed opposition groups, Kurdish-led forces, the Islamic State, and foreign states including Russia, Iran, Turkey and a U.S.-led coalition. Over 300,000 civilians were killed in the first ten years, including in chemical attacks that the OPCW attributed to the Syrian air force. The war's main phase ended when the Assad government fell in December 2024.",
-      "who_was_affected": "Syrian civilians across the country; detainees in government prisons; people under siege; millions of refugees and displaced people.",
-      "what_the_records_show": "The UN Human Rights Office estimated in 2022 that 306,887 civilians were killed from March 2011 to March 2021. The Organisation for the Prohibition of Chemical Weapons' Investigation and Identification Team found in April 2020 that the Syrian Arab Air Force used sarin and chlorine in attacks on Ltamenah on March 24, 25 and 30, 2017, and that such operations occur only on orders from the highest levels of the armed forces.",
+      "what_happened": "In 2011 the Syrian government met peaceful protests with force, and an armed conflict grew out of the crackdown [s5]. The war drew in many armed groups, among them the Islamic State, Hay’at Tahrir al-Sham and Kurdish forces, as well as Russia, which intervened on the government’s side in September 2015, and a coalition led by the United States [s4]. Over 300,000 civilians were killed in the first ten years [s1], including in chemical attacks that the OPCW attributed to the Syrian air force [s3]. Government forces bombed and shelled crowded civilian areas, dropped improvised “barrel bombs” from helicopters, attacked hospitals, and laid sieges that cut off food, water and medicine [s4]. Armed groups also launched indiscriminate attacks, laid sieges and used civilians as human shields [s4]. On December 8, 2024 the government of President Bashar al-Assad fell [s5].",
+      "who_was_affected": "Syrian civilians across the country [s1]. The UN commission found that the former government committed crimes against humanity in detention, including extermination, murder, torture, rape and enforced disappearance [s5]. More than 15 million Syrians, over two thirds of the pre-war population, were forced to flee their homes [s5].",
+      "what_the_records_show": "The UN Human Rights Office estimated in 2022 that 306,887 civilians were killed from March 1, 2011 to March 31, 2021: 143,350 deaths documented one by one and 163,537 more estimated statistically [s1]. The High Commissioner said that these were people killed as a direct result of war operations, and that deaths from the loss of health care, food and clean water were not included [s1]. The Organisation for the Prohibition of Chemical Weapons’ Investigation and Identification Team concluded in April 2020 that there were reasonable grounds to believe that the Syrian Arab Air Force dropped sarin bombs on Ltamenah on March 24 and 30, 2017, and a chlorine cylinder on the town’s hospital on March 25 [s3]. The three attacks affected at least 106 people [s3]. The team said that such operations occur only on orders from the highest levels of the Syrian armed forces, and that it is not a judicial body [s3]. The UN commission found that in eastern Ghouta pro-government forces deliberately starved civilians as a method of warfare, and that this amounted to a crime against humanity [s4].",
       "what_those_responsible_said": [
         {
           "date": "2020-04",
@@ -10180,6 +10224,10 @@
             {
               "view": "The OPCW investigation team concluded the Syrian air force did and found no evidence for Syria's claim that armed groups fabricated the attacks.",
               "source_id": "s2"
+            },
+            {
+              "view": "Syria’s Foreign Ministry called the report misleading and rejected it in form and content.",
+              "source_id": "s2"
             }
           ]
         }
@@ -10193,8 +10241,8 @@
         "publisher": "UN News",
         "url": "https://news.un.org/en/story/2022/06/1121532",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -10203,24 +10251,63 @@
         "publisher": "Arms Control Association",
         "url": "https://www.armscontrol.org/blog/2020-04-13/opcw-investigation-confirms-syria-responsible-three-chemical-attacks-2017",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "First Report by the OPCW Investigation and Identification Team: Ltamenah, 24, 25 and 30 March 2017, S/1867/2020 (April 8, 2020)",
+        "publisher": "Organisation for the Prohibition of Chemical Weapons, Technical Secretariat",
+        "url": "https://www.opcw.org/sites/default/files/documents/2020/04/s-1867-2020(e).pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the executive summary and the conclusions on each attack and on orders read 2026-12-27",
+        "reliability": "The team says that it is not a judicial body and establishes facts only."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Civilians under attack in Syria: policy paper (June 28, 2022)",
+        "publisher": "UN Independent International Commission of Inquiry on the Syrian Arab Republic",
+        "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/coisyria/2022-06-28/Policy-paper-CoH-27-June.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on indiscriminate attacks, attacks on hospitals, sieges and human shields read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report of the Independent International Commission of Inquiry on the Syrian Arab Republic, A/HRC/58/66 (March 2025)",
+        "publisher": "UN Human Rights Council",
+        "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/sessions-regular/session58/advance-version/a-hrc-58-66-auv.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the introduction and the section on the overthrow of the government read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Report on the Legal and Policy Frameworks Guiding the United States’ Use of Military Force and Related National Security Operations (2018)",
+        "publisher": "U.S. Department of State (report of the President to Congress)",
+        "url": "https://www.state.gov/wp-content/uploads/2019/10/Report-to-Congress-on-legal-and-policy-frameworks-guiding-use-of-military-force-.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on Syria read 2026-12-27",
+        "reliability": "The United States government’s own account of its use of force."
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: the OPCW IIT first report (S/1867/2020) and OHCHR report A/HRC/50/68.",
-      "Cut until sourced: barrel bombs, sieges and the 2011 protest origin as causes of death. Add the UN Commission of Inquiry on detention, torture and sieges.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States led air strikes against ISIS in Syria from 2014, armed some opposition groups, and struck Syrian government targets after chemical attacks in 2017 and 2018."
+      "text": "The United States led a coalition that carried out airstrikes against the Islamic State in Syria and supported the Syrian Democratic Forces on the ground [s6]. On April 6, 2017 US forces struck the Shayrat military airfield in response to a chemical weapons attack in southern Idlib province two days earlier [s6]."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
-      "Non-state perpetrators (ISIS, opposition groups): same open question on standard 1.2."
-    ],
-    "verified_on": "2026-12-17"
+      "Read the UN Human Rights Office’s report A/HRC/50/68 itself; the death toll is taken from the UN’s news report on it.",
+      "Add the roles of Iran and Turkey with sources.",
+      "Add trials, for example the Koblenz judgment of 2022 against a Syrian intelligence officer."
+    ]
   },
   {
     "status": "published",
@@ -10385,10 +10472,10 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "evidence_strength": "well-documented",
     "content_warning": true,
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "related": [],
     "changelog": [
       {
@@ -10402,6 +10489,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Torture and detention abuse to War or military campaign, Massacre, Torture and detention abuse."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read the joint UN-Ethiopian report itself and two reports of the UN commission of experts. Added, with sources, the killings at Maikadra, Axum and Bora, the abuses in Amhara and Afar, and the commission’s findings of war crimes by all three forces and of starvation used as a method of warfare. The death toll is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "tigray-war",
@@ -10447,15 +10538,24 @@
           "quote": "torture, arbitrary detention and gang rapes by all sides"
         },
         {
+          "kind": "killing",
+          "quote": "killed more than 100 civilians in Axum"
+        },
+        {
           "kind": "starvation",
-          "quote": "looting of food and crops while the region was under a blockade"
+          "quote": "denied and obstructed humanitarian access to Tigray"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
           "by": "UN Human Rights Office and Ethiopian Human Rights Commission",
-          "quote": "found abuses by 'all sides'"
+          "quote": "all parties had committed violations"
+        },
+        {
+          "status": "inquiry",
+          "by": "UN International Commission of Human Rights Experts on Ethiopia",
+          "quote": "had all committed war crimes"
         }
       ]
     },
@@ -10466,18 +10566,24 @@
         "note": "Low: some Ethiopian officials say fewer than 100,000 were killed. Ghent University (March 2022): up to 500,000, including 150,000 to 200,000 from starvation. High: AU mediator Olusegun Obasanjo, 'about 600,000' (January 2023)."
       },
       "affected": null,
-      "notes": "More than 1,300 rapes were reported to authorities by mid-2021, likely far fewer than the real number."
+      "notes": "More than 1,300 rapes were reported to authorities, likely far fewer than the real number (joint investigation)."
     },
     "sections": {
-      "what_happened": "Fighting began in November 2020 between Ethiopia's federal government and the Tigray People's Liberation Front, which governed Tigray. Eritrean forces and Amhara regional forces fought alongside the federal army. A joint UN-Ethiopian investigation found torture, arbitrary detention and gang rapes by all sides, and looting of food and crops while the region was under a blockade; reports of summary executions continued. Tigray forces detained and tortured Amhara civilians. The war ended with a peace agreement signed in Pretoria on November 2, 2022.",
-      "who_was_affected": "Civilians in Tigray, and in neighboring Amhara and Afar; people who died of hunger and lack of medical care under the blockade; survivors of sexual violence; detainees.",
-      "what_the_records_show": "A joint investigation by the UN Human Rights Office and the Ethiopian Human Rights Commission, released November 3, 2021, found abuses by 'all sides', including torture, arbitrary detention and gang rapes, up to late June 2021. It could not confirm deliberate starvation as a weapon of war. UN High Commissioner Michelle Bachelet said the large numbers of violations were linked to the Ethiopian and Eritrean defense forces, though the report itself does not say so explicitly.",
+      "what_happened": "Fighting began in November 2020 between Ethiopia’s federal government and the Tigray forces that had long dominated the national government [s1]. Eritrean troops were in Ethiopia from early November 2020 and carried out joint operations with the federal army [s5]. A joint UN-Ethiopian investigation found torture, arbitrary detention and gang rapes by all sides [s1] [s3]. It found that a Tigrayan youth group killed more than 200 Amhara civilians in Maikadra on November 9, 2020, that Eritrean soldiers killed more than 100 civilians in Axum on November 28, 2020, and that federal soldiers killed at least 70 men in and around Bora in January 2021 [s3]. From late June 2021 the federal government cut the region off [s5]. A UN commission of experts found reasonable grounds to believe that the federal government and allied regional governments denied and obstructed humanitarian access to Tigray in order to deprive its people of food and health care [s4]. From July 2021 Tigrayan forces killed civilians and committed rape in the Amhara and Afar regions [s5]. The war ended with a peace agreement signed in Pretoria on November 2, 2022 [s2].",
+      "who_was_affected": "Civilians in Tigray, and in the neighboring Amhara and Afar regions [s3] [s5]. More than 1,300 rapes were reported to authorities, a number the joint investigation said was likely far below the real one [s1]. Researchers at Ghent University estimated that 150,000 to 200,000 people died of starvation and more than 100,000 from lack of medical care [s2].",
+      "what_the_records_show": "The joint investigation by the UN Human Rights Office and the Ethiopian Human Rights Commission, released on November 3, 2021, covered November 3, 2020 to June 28, 2021 [s1] [s3]. It found reasonable grounds to believe that all parties had committed violations, some of which may amount to war crimes and crimes against humanity [s3]. It could not confirm the deliberate denial of aid or the use of starvation as a weapon of war, and it called for further investigation [s3]. UN High Commissioner Michelle Bachelet said that the large numbers of violations were linked to the Ethiopian and Eritrean defense forces [s1]. In 2022 the UN’s International Commission of Human Rights Experts on Ethiopia found reasonable grounds to believe that federal soldiers, Tigrayan forces and Eritrean soldiers had all committed war crimes, and that the federal government had committed crimes against humanity [s4]. It found that federal forces had intentionally used the starvation of civilians as a method of warfare [s4].",
       "what_those_responsible_said": [
         {
           "date": "2021-11-03",
           "speaker": "Office of Prime Minister Abiy Ahmed, Ethiopia",
           "quote": "clearly established the claim of genocide as false and utterly lacking of any factual basis",
           "source_id": "s1"
+        },
+        {
+          "date": "2023",
+          "speaker": "President Isaias Afwerki of Eritrea, on allegations against Eritrean troops, as reported by the UN commission",
+          "quote": "fantasy",
+          "source_id": "s5"
         }
       ],
       "what_is_disputed": [
@@ -10485,16 +10591,24 @@
           "question": "How many people died?",
           "positions": [
             {
-              "view": "Estimates run from under 100,000 (some Ethiopian officials) to up to 500,000 (Ghent University) and about 600,000 (AU mediator Obasanjo). Ethiopia's human rights chief said the full number will probably never be known.",
+              "view": "Estimates run from under 100,000 (some Ethiopian officials) to up to 500,000 (Ghent University) and about 600,000 (African Union mediator Olusegun Obasanjo). Ethiopia’s human rights chief said the full number will probably never be known.",
               "source_id": "s2"
             }
           ]
         },
         {
-          "question": "Was there genocide or deliberate starvation?",
+          "question": "Was starvation used as a weapon, and was there genocide?",
           "positions": [
             {
-              "view": "The joint UN-Ethiopian investigation could not confirm deliberate starvation; Ethiopia's government said it disproved genocide claims. The investigation covered only events to June 2021 and had limited access.",
+              "view": "The joint UN-Ethiopian investigation of 2021 could not confirm the deliberate denial of aid or the use of starvation as a weapon of war. It covered events only to June 2021.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The UN commission of experts found in 2022 that the federal government and its allies used starvation of civilians as a method of warfare.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Ethiopia’s government said the joint report showed the claim of genocide to be false. The UN High Commissioner said the suggestions of ethnically motivated violence warranted further investigation.",
               "source_id": "s1"
             }
           ]
@@ -10509,8 +10623,8 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/world/u-n-report-says-ethiopias-war-marked-by-extreme-brutality",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -10519,23 +10633,51 @@
         "publisher": "The National",
         "url": "https://thenationalnews.com/world/africa/2023/01/16/tigray-death-toll-could-be-as-high-as-600000-african-union-envoy-says",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of the EHRC/OHCHR Joint Investigation into Alleged Violations of International Human Rights, Humanitarian and Refugee Law Committed by all Parties to the Conflict in the Tigray Region (November 3, 2021)",
+        "publisher": "Ethiopian Human Rights Commission and UN Office of the High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/sites/default/files/2021-11/OHCHR-EHRC-Tigray-Report.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the executive summary and the findings on killings, sexual violence and humanitarian relief read 2026-12-27",
+        "reliability": "One of the two bodies was created by Ethiopia’s government. The team could not visit Axum and other places."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Report of the International Commission of Human Rights Experts on Ethiopia, A/HRC/51/46 (September 2022)",
+        "publisher": "UN Human Rights Council (copy at the University of Michigan Law School)",
+        "url": "https://repository.law.umich.edu/cgi/viewcontent.cgi?article=1271&context=other",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the findings on humanitarian access and on international criminal law read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Report of the International Commission of Human Rights Experts on Ethiopia, A/HRC/54/55 (September 2023)",
+        "publisher": "UN Human Rights Council",
+        "url": "https://www.ohchr.org/sites/default/files/documents/hrbodies/hrcouncil/chreetiopia/A_HRC_54_55_AUV.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on Amhara, Afar, Eritrean forces and starvation read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: the OHCHR-EHRC joint report (digitallibrary.un.org record 3947207) and the UN International Commission of Human Rights Experts on Ethiopia (2022).",
-      "Cut until sourced: massacres (e.g. Axum) and abuses in Afar."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
+    "verified_on": "2026-12-27",
     "additions": [
-      "Basic war chronology (start and end dates, major campaign dates) is widely documented but not yet cited here; add a Tier 1/2 source for it.",
-      "Non-state party (TPLF): same open question on standard 1.2."
-    ],
-    "verified_on": "2026-12-17"
+      "Add the Ghent University study itself; its numbers are taken from a newspaper report.",
+      "Follow any trials: the joint report said Ethiopia’s own investigations did not match the scale of the violations."
+    ]
   },
   {
     "status": "published",
@@ -32653,8 +32795,8 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "related": [
       "gaza-genocide-allegation",
@@ -32670,6 +32812,10 @@
       {
         "date": "2026-12-17",
         "change": "Amnesty and UNHCR figures checked; unsourced 'hundreds of villages' cut until sourced. Dispute positions (Morris, Pappé, 'Arab leaders' account) still need page citations."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the text of resolution 194 and the UN mediator’s report of September 1948 as Tier 1 sources, and the writings of Benny Morris and Ilan Pappé for the dispute. Added, with sources, the expulsion from Lydda and Ramle, the mediator’s count of 360,000 refugees by September 1948, Israel’s refusal to allow a return, and the U.S. role. The number of refugees is unchanged at 700,000 to 900,000. Cited each sentence. Published."
       }
     ],
     "id": "nakba-1948",
@@ -32683,8 +32829,8 @@
     },
     "date": {
       "start": "1947-11",
-      "end": "1949",
-      "display": "November 1947 to 1949"
+      "end": "1949-07",
+      "display": "November 1947 to July 1949"
     },
     "responsible": [
       {
@@ -32726,31 +32872,38 @@
       "affected": {
         "low": 700000,
         "high": 900000,
-        "note": "Palestinians expelled or fled: Amnesty 'more than 700,000'; UNHCR 750,000 to 900,000"
+        "note": "Palestinians who fled or were expelled. Low: “some 700,000” (Benny Morris). High: 750,000 to 900,000 (UN refugee agency, 2006). Ilan Pappé gives more than 750,000."
       },
       "notes": ""
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "During the 1947 to 1949 war that followed the UN partition plan and Israel's founding, more than 700,000 Palestinian Arabs fled or were expelled from their homes in the territory that became Israel. Many of their homes were later destroyed, and Israel did not allow refugees to return. Palestinians call this the Nakba ('catastrophe'). Arab states' armies invaded in May 1948, and there was violence by both sides.",
-      "who_was_affected": "Palestinian Arabs from towns and villages across the territory that became Israel, most of whom ended up as refugees in Gaza, the West Bank, Lebanon, Syria and Jordan. Their descendants are registered as refugees with UNRWA.",
-      "what_the_records_show": "The UN General Assembly resolved in December 1948 (resolution 194, as summarized by UNHCR) that refugees wishing to return to their homes and live at peace should be permitted to do so, and that compensation should be paid to those choosing not to return. Israeli historians working from newly opened Israeli military archives, notably Benny Morris, documented expulsions and atrocities by Jewish forces as well as flight driven by fear and the fighting.",
-      "what_those_responsible_said": [],
+      "what_happened": "After the UN General Assembly recommended the partition of Palestine in November 1947, armed clashes between Arabs and Jews began, and the conflict lasted until July 1949 [s2]. During it, between about 700,000 and 900,000 Palestinian Arabs fled or were expelled from their homes in the territory that became Israel [s2] [s6]. Many of their homes were later destroyed, and Israel did not allow the refugees to return [s2] [s5]. The war also drew in the armies of Arab states [s6]. In July 1948 David Ben-Gurion approved the expulsion of the people of Lydda and Ramle, the largest expulsion of the war [s6]. Palestinians call these events the Nakba, the catastrophe [s1].",
+      "who_was_affected": "Palestinian Arabs, among them the large Arab populations of Jaffa, Haifa, Acre, Ramleh and Lydda [s5]. By September 10, 1948 the UN mediator counted 360,000 Arab refugees [s5]. He also reported that some 7,000 Jewish women and children from Jerusalem and from areas occupied by Arab forces had sought refuge in Jewish-controlled territory [s5]. In 2006 the UN refugee agency counted more than 4.2 million Palestinian refugees across the Middle East [s2].",
+      "what_the_records_show": "The UN mediator, Count Folke Bernadotte, reported in September 1948 that almost the whole of the Arab population had “fled or was expelled from the area under Jewish occupation” [s5]. He wrote that the exodus resulted from panic created by fighting, from rumours of real or alleged acts of terrorism, or from expulsion [s5]. He also reported large-scale looting and the destruction of villages without apparent military necessity [s5]. Israel’s provisional government rejected his proposal to let some refugees return, and said that security made it impossible while the war lasted [s5]. On December 11, 1948 the General Assembly resolved that refugees wishing to return to their homes and live at peace with their neighbours should be permitted to do so at the earliest practicable date, and that compensation should be paid for the property of those choosing not to return [s4]. The UN refugee agency wrote in 2006 that the resolution was never implemented [s2]. The historian Benny Morris, working from Israeli and British archives opened later, documented expulsions as well as flight driven by fear and the fighting [s6].",
+      "what_those_responsible_said": [
+        {
+          "date": "1948-08-01",
+          "speaker": "Provisional Government of Israel, reply to the UN mediator",
+          "quote": "The Palestinian Arab exodus of 1948 is one of those cataclysmic phenomena which, according to the experience of other countries, change the course of history.",
+          "source_id": "s5"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Were Palestinians expelled under a plan, or did they flee the war?",
           "positions": [
             {
-              "view": "Benny Morris, from Israeli military archives, found both expulsions and atrocities and flight from fear and fighting, and argues there was no single master plan, though he describes Plan Dalet as permitting expulsions (see review notes).",
-              "source_id": "s3"
+              "view": "Benny Morris concludes that the refugee problem was “born of war, not by design, Jewish or Arab”. He writes that Plan D was not a grand plan of expulsion but gave commanders “carte blanche to completely clear vital areas”, and that no expulsion policy was ever announced.",
+              "source_id": "s6"
             },
             {
-              "view": "Historian Ilan Pappé argues the expulsions were a planned ethnic cleansing (see review notes).",
-              "source_id": "s3"
+              "view": "Historian Ilan Pappé argues the expulsions were a planned ethnic cleansing: he writes that Zionist leaders finalized Plan Dalet on March 10, 1948, and that more than 750,000 people were uprooted and 531 villages destroyed.",
+              "source_id": "s7"
             },
             {
-              "view": "The traditional Israeli account says most Palestinians left at the urging of Arab leaders; archival research has largely not supported this (see review notes).",
-              "source_id": "s3"
+              "view": "The official Israeli explanation was that Palestinians left voluntarily, on the orders or at the behest of Arab leaders. Morris found no evidence that the Arab Higher Committee issued blanket instructions to leave, though Arab commanders and the committee ordered close to two dozen villages evacuated.",
+              "source_id": "s6"
             }
           ]
         }
@@ -32764,18 +32917,18 @@
         "publisher": "Amnesty International",
         "url": "https://nakba.amnesty.org/en/about/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; more than 700,000 confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
         "tier": 1,
         "title": "The State of the World's Refugees 2006, Box 5.1 (Palestinian refugees)",
         "publisher": "UNHCR (via UNISPAL)",
-        "url": "https://www.un.org/unispal/?p=204463",
+        "url": "https://www.un.org/unispal/document/auto-insert-204463/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; 750,000 to 900,000 and resolution 194 summary confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -32785,22 +32938,70 @@
         "url": "https://www.cambridge.org/core/books/birth-of-the-palestinian-refugee-problem-revisited/8AE72A6813CEA7DDDE8F9386313F0D97",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17"
+        "link_status": "catalogue page of the book, opened 2026-12-17; the record now cites Morris's chapter (s6) instead"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "General Assembly resolution 194 (III): Palestine, progress report of the United Nations Mediator (December 11, 1948)",
+        "publisher": "United Nations General Assembly (UN Information System on the Question of Palestine)",
+        "url": "https://www.un.org/unispal/en/document/auto-insert-177019",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Progress Report of the United Nations Mediator on Palestine, A/648 (September 16, 1948)",
+        "publisher": "Count Folke Bernadotte, UN Mediator on Palestine (UN Information System on the Question of Palestine)",
+        "url": "https://www.un.org/unispal/en/document/auto-insert-198227",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the parts on refugees, Israel's reply of August 1, 1948, and the number of refugees read 2026-12-27",
+        "reliability": "Written during the war by the UN’s mediator."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Origins of the Palestinian Refugee Problem (Benny Morris), in Laurence J. Silberstein (ed.), New Perspectives on Israeli History",
+        "publisher": "New York University Press, 1991 (copy at Emory University)",
+        "url": "https://ismi.emory.edu/documents/Readings/Morris,%20Benny%20Origins.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on causes, Plan D, the Arab Higher Committee, the decision against return, and Lydda and Ramle read 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "The 1948 Ethnic Cleansing of Palestine (Ilan Pappé), Journal of Palestine Studies 36, no. 1 (2006)",
+        "publisher": "University of California Press for the Institute for Palestine Studies (copy at the University of Exeter)",
+        "url": "https://ore.exeter.ac.uk/repository/bitstream/handle/10871/15208/1948%20Ethnic%20Cleansing%20of%20Palestine.pdf;sequence=2",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the abstract and opening pages read 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Creation of Israel, 1948",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1945-1952/creation-israel",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Add UN General Assembly resolution 194 text as a Tier 1 source.",
-      "Pappé (The Ethnic Cleansing of Palestine, 2006) and the 'Arab leaders' orders' account need their own citations.",
-      "Morris's characterization of Plan Dalet is from memory; check the book.",
-      "Add Lydda and Ramle expulsions (July 1948) with a source, since the marker sits at Lydda.",
-      "Include Jewish communities attacked in the same war (for example Gush Etzion, May 1948) as related events for completeness.",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
-      "text": "The United States voted for the 1947 UN partition plan, and President Truman recognized Israel on May 14, 1948."
+      "text": "The United States backed the UN partition resolution of November 29, 1947, and President Truman recognized Israel on May 14, 1948, the day it was proclaimed [s8]. The United States was one of the three members of the UN Conciliation Commission that resolution 194 set up [s4]."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Morris’s book The Birth of the Palestinian Refugee Problem Revisited (2004) and add page citations.",
+      "Link the attacks on Jewish communities in the same war (for example Gush Etzion, May 1948) as related events once they have records."
+    ]
   },
   {
     "status": "published",
@@ -36372,13 +36573,13 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "great-terror",
       "soviet-deportation-of-peoples",
       "katyn-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -36387,6 +36588,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked: Khlevniuk and Alexopoulos figures and quotes; unsupported 'peaked in early 1950s' and 'low millions' claims replaced; 28 million (Tier 3) removed from scale. Stays in review: no Tier 1 source."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added three Tier 1 records: the camp administration’s own count of deaths, its count of prisoners in 1953, and the amnesty decree of March 27, 1953. The minimum death toll changes from 1,005,000 (the war years only) to 1,606,748 (1930 to 1956). The amnesty is now given as 1,201,738 released of 2,472,247 held, in place of about one million of 2.5 million. Added an estimate of over 18 million people who entered the camps and colonies. Cited each sentence. Published."
       }
     ],
     "id": "gulag",
@@ -36401,7 +36606,7 @@
     "date": {
       "start": "1930",
       "end": "1953",
-      "display": "1930 to 1953 (the system was wound down in the late 1950s)"
+      "display": "1930 to 1953 (the system came to an end in 1959)"
     },
     "responsible": [
       {
@@ -36431,31 +36636,39 @@
     },
     "scale": {
       "killed": {
-        "low": 1005000,
+        "low": 1606748,
         "high": null,
-        "note": "At least 1,005,000 died in camps and colonies in 1941–1945 alone, by Interior Ministry statistics (Khlevniuk); deaths in other years not yet added"
+        "note": "1,606,748 deaths recorded by the camp administration for 1930 to 1956; the figures for 1930 to 1934 cover the camps only (Gulag certificate, State Archive of the Russian Federation). Historians, among them Golfo Alexopoulos and John Keep, argue that the records understate the deaths."
       },
-      "affected": null,
-      "notes": "In 1950 the camps, colonies and prisons held about 2.7 million people, with about 2.5 million more in special exile (Khlevniuk). Historian Golfo Alexopoulos argues official death rates were lowered by releasing dying prisoners."
+      "affected": {
+        "low": 18000000,
+        "high": null,
+        "note": "Edwin Bacon’s estimate of people who entered the camps and colonies up to 1953 (cited by John Keep)"
+      },
+      "notes": "In 1950 the camps, colonies and prisons held about 2.7 million people, with about 2.5 million more in special exile (Khlevniuk)."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "From 1930 the Soviet state built a vast network of forced labor camps and colonies, run by the secret police and Interior Ministry. Prisoners, many convicted on political charges, worked in mines, forests and on construction projects, often in the far north and Siberia, with little food and in extreme cold. In 1950 the camps, colonies and prisons held about 2.7 million people. After Stalin's death in 1953 an amnesty released about a million of the 2.5 million prisoners and the system was gradually reduced.",
-      "who_was_affected": "Millions of Soviet citizens convicted of political and ordinary crimes, deported peoples, and foreign prisoners. In 1950 about 2.7 million people were held in camps, colonies and prisons.",
-      "what_the_records_show": "Soviet archives opened after 1991 contain the camp administration's own statistics. Historian Oleg Khlevniuk reports from them that 1,005,000 inmates died in camps and colonies during the war years 1941–1945 alone. Historian Golfo Alexopoulos argues that the regime 'fully intended to mask the destructive nature of the camps by lying with the numbers', for example by releasing prisoners who were close to death so their deaths were not recorded in camp statistics.",
+      "what_happened": "After a Politburo resolution of June 27, 1929, the Soviet state built a vast network of forced labor camps and colonies in remote areas, to develop natural resources with prisoner labor [s1]. Prisoners were put to work in industry, construction and transport [s1]. In 1950 the camps, colonies and prisons held about 2.7 million people, with about 2.5 million more in special exile [s1]. On January 1, 1953, 21.9 percent of those in the camps and colonies had been convicted of counter-revolutionary crimes [s5]. Shortly after Stalin’s death in March 1953, an amnesty decree freed prisoners with sentences of up to five years, but not those serving more than five years for counter-revolutionary crimes [s1] [s6]. It released 1,201,738 of the 2,472,247 people then in the camps and colonies [s5]. The system came to an end in October 1959 [s1].",
+      "who_was_affected": "Soviet citizens convicted of political and ordinary crimes, and deported “special settlers”, who included family members [s1] [s5]. The historian Edwin Bacon estimates that over 18 million people entered the camps and colonies up to Stalin’s death [s7].",
+      "what_the_records_show": "The camp administration’s own certificate records 1,606,748 prisoner deaths from 1930 to 1956 [s4]. The worst years were 1942, when 352,560 prisoners died, 24.9 percent of the average number held, and 1943, when 267,826 died [s4]. The figures for 1930 to 1934 cover the camps only [s4]. Historian Oleg Khlevniuk reports from Interior Ministry statistics that 1,005,000 inmates died in camps and colonies from 1941 through 1945 [s1]. Historian Golfo Alexopoulos argues that the regime “fully intended to mask the destructive nature of the camps by lying with the numbers”: camps routinely released prisoners who were close to death, so that their deaths were not counted [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many people died in the Gulag?",
           "positions": [
             {
-              "view": "The camps' own Interior Ministry statistics record deaths year by year; from them, Khlevniuk reports 1,005,000 deaths in 1941–1945 alone.",
-              "source_id": "s1"
+              "view": "The camp administration’s own records count 1,606,748 deaths from 1930 to 1956.",
+              "source_id": "s4"
             },
             {
-              "view": "Alexopoulos argues the official mortality figures are 'profoundly misleading' because dying prisoners were released and their deaths not counted.",
+              "view": "Golfo Alexopoulos argues that the official figures understate the deaths, because camps routinely released prisoners who were about to die.",
               "source_id": "s2"
+            },
+            {
+              "view": "John Keep writes that the yearly camp death figures published from the archives are “clearly understated”, and that much more work is needed before plausible figures can be reached.",
+              "source_id": "s7"
             }
           ]
         }
@@ -36469,8 +36682,8 @@
         "publisher": "University of Houston course reader (reprint)",
         "url": "https://www.uh.edu/~vlazarev/4389/Gulag-khlev.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -36479,8 +36692,8 @@
         "publisher": "Hoover Institution",
         "url": "https://www.hoover.org/news/gulags-veiled-mortality-golfo-alexopoulos",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -36491,20 +36704,59 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "Tier 3; may not carry numbers, so the 28 million figure was removed 2026-12-17"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Certificate on the mortality of prisoners in the Gulag system, 1930–1956 (document 103), in GULAG: Glavnoe upravlenie lagerei, 1918–1960 (Moscow, 2000)",
+        "publisher": "State Archive of the Russian Federation, fond 9414; published by the International Democracy Foundation (scanned copy, in Russian)",
+        "url": "https://imwerden.de/pdf/gulag_1918-1960_2000__ocr.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; document 103 read 2026-12-27",
+        "reliability": "The camp administration’s own count. Historians argue that it leaves deaths out."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Certificate on the number, movement and composition of prisoners in the camps and colonies of the Interior Ministry, 1953–1955 (document 102), in GULAG: Glavnoe upravlenie lagerei, 1918–1960",
+        "publisher": "State Archive of the Russian Federation; published by the Alexander N. Yakovlev Archive (in Russian)",
+        "url": "https://www.alexanderyakovlev.org/fond/issues-doc/1009315",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; sections I to III read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Decree of the Presidium of the USSR Supreme Soviet on amnesty (March 27, 1953), in English translation",
+        "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+        "url": "https://soviethistory.msu.edu/1954/prisoners-return/prisoners-return-texts/first-post-stalin-amnesty/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Recent Writing on Stalin’s Gulag: An Overview (John L. H. Keep), Crime, Histoire & Sociétés 1, no. 2 (1997)",
+        "publisher": "International Association for the History of Crime and Criminal Justice",
+        "url": "https://doi.org/10.4000/chs.1014",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the passages on the number of prisoners and on mortality read 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source, for example published Gulag administration (GULAG/MVD) statistics or a decree such as the 1953 amnesty.",
-      "Add a sourced total of recorded deaths 1930–1953 and Alexopoulos's higher estimate (Illness and Inhumanity in Stalin's Gulag, 2017)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "additions": [
-      "The 'estimated 28 million' passed through the system figure came from a Tier 3 article and was removed from scale; add it back with a Tier 2 source (for example Khlevniuk, The History of the Gulag, 2004)."
+      "Read Golfo Alexopoulos, Illness and Inhumanity in Stalin’s Gulag (2017), for her higher estimate of deaths.",
+      "Add executions, which the camp death records do not include."
     ],
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -44053,13 +44305,13 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "holocaust",
       "world-war-ii",
       "gulag"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44068,6 +44320,10 @@
       {
         "date": "2026-12-18",
         "change": "Checked against USHMM: uncited totals removed from scale; text matched. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Nuremberg judgment on Sauckel and the UN War Crimes Commission’s reports of the Krupp and IG Farben trials as Tier 1 sources. The record now gives numbers it lacked: 13.5 to more than 20 million forced laborers and about 2.5 million dead. Removed the statement that Sauckel was hanged in 1946 (the judgment read gives only the sentence) and that US forces liberated forced laborers, until sources are read. Cited each sentence. Published."
       }
     ],
     "id": "nazi-forced-labor",
@@ -44109,22 +44365,56 @@
           "status": "convicted",
           "by": "Nuremberg tribunal",
           "quote": "convicted Fritz Sauckel of war crimes and crimes against humanity"
+        },
+        {
+          "status": "convicted",
+          "by": "United States military tribunals at Nuremberg (Krupp and IG Farben trials)",
+          "quote": "guilty of using prisoners of war, foreign civilians and concentration camp inmates as forced labor"
         }
       ]
     },
     "scale": {
-      "killed": null,
-      "affected": null,
-      "notes": "Many forced laborers died of ill-treatment, disease and starvation (USHMM). Totals of about 12 to 20 million workers and over 2.5 million deaths need sources."
+      "killed": {
+        "low": 2500000,
+        "high": 2500000,
+        "note": "People who did not survive forced labor in the German Reich, most of them concentration camp inmates and Soviet prisoners of war (Mark Spoerer; Museum of Forced Labor under National Socialism)"
+      },
+      "affected": {
+        "low": 13500000,
+        "high": 20000000,
+        "note": "Low: 13.5 million foreign civilians, prisoners of war and camp inmates on German territory (Mark Spoerer). High: more than 20 million with German-occupied areas included (Buchenwald and Mittelbau-Dora Memorials Foundation)."
+      },
+      "notes": "The Nuremberg tribunal found that Sauckel’s program alone deported more than 5,000,000 people."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "To keep its war economy going, Nazi Germany subjected millions of people to forced labor, including nearly three million Soviet civilians deported to Germany, Austria and Bohemia-Moravia from 1942 to 1944 [s1]. Jews, Poles, Soviet civilians and concentration camp prisoners were brutally exploited, and the policy of 'annihilation through work' forced prisoners into conditions meant to lead to illness, injury and death [s1].",
-      "who_was_affected": "Civilians from Poland, the Soviet Union and other occupied countries, Soviet prisoners of war, concentration camp prisoners, and Jews in ghettos and camps.",
-      "what_the_records_show": "The Nuremberg tribunal convicted Fritz Sauckel of war crimes and crimes against humanity for the labor program, and he was hanged in 1946. Later U.S. trials convicted industrialists from Krupp and IG Farben.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "To keep its war economy going, Nazi Germany subjected millions of people to forced labor [s1]. From 1942 to 1944 the Germans deported nearly three million Soviet citizens to Germany, Austria and Bohemia-Moravia as forced laborers [s1]. Jews, Poles, Soviet civilians and concentration camp prisoners were brutally exploited [s1]. Under a policy of “annihilation through work”, camp prisoners were forced to work in conditions meant to lead to illness, injury and death [s1]. From March 1942 Fritz Sauckel directed the labor program, and the Nuremberg tribunal found that it involved the deportation for slave labor of more than 5,000,000 people [s2].",
+      "who_was_affected": "Foreign civilians, prisoners of war, and prisoners in concentration camps and ghettos, from almost all parts of Europe [s1] [s6]. The historian Mark Spoerer estimates that 13.5 million foreign civilians, prisoners of war and camp inmates worked on German territory, and that about 80 to 90 percent of them were forced laborers [s5]. A German memorial foundation counts more than 20 million forced laborers when German-occupied areas are included [s6]. About 2.5 million did not survive, most of them concentration camp inmates and Soviet prisoners of war [s5] [s6].",
+      "what_the_records_show": "The Nuremberg tribunal convicted Fritz Sauckel of war crimes and crimes against humanity and sentenced him to death by hanging [s2] [s3]. It quoted his own statement of March 1, 1944 that of five million foreign workers who had come to Germany, not even 200,000 came voluntarily [s2]. United States military tribunals at Nuremberg later found eleven of the twelve Krupp defendants and five IG Farben officials guilty of using prisoners of war, foreign civilians and concentration camp inmates as forced labor [s4]. Alfried Krupp was sentenced to twelve years in prison, and the Farben sentences ran from one and a half to eight years [s4]. The evidence showed that Krupp had employed 69,898 foreign civilian workers, 4,978 concentration camp inmates and 23,076 prisoners of war between 1940 and 1945 [s4]. Under a German law of 2000, a foundation funded by the federal government and German companies made one-time payments to 1,665,000 former forced laborers and their heirs [s7].",
+      "what_those_responsible_said": [
+        {
+          "date": "1944-03-01",
+          "speaker": "Fritz Sauckel, as quoted in the Nuremberg judgment",
+          "quote": "out of five million foreign workers who arrived in Germany not even 200,000 came voluntarily",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was Sauckel responsible for how the workers were treated?",
+          "positions": [
+            {
+              "view": "Sauckel argued that he was not responsible for the excesses: others obtained the workers, transported them and cared for them, and he had urged humane treatment.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The tribunal found that he had overall responsibility for the slave labor program, knew of the ruthless methods used to obtain workers and supported them.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -44134,21 +44424,81 @@
         "publisher": "United States Holocaust Memorial Museum",
         "url": "https://encyclopedia.ushmm.org/content/en/article/forced-labor-an-overview",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal: Sauckel (October 1, 1946)",
+        "publisher": "International Military Tribunal, Nuremberg (Yale Law School, Avalon Project)",
+        "url": "https://avalon.law.yale.edu/imt/judsauck.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Judgment of the International Military Tribunal: The Sentences (October 1, 1946)",
+        "publisher": "International Military Tribunal, Nuremberg (Yale Law School, Avalon Project)",
+        "url": "https://avalon.law.yale.edu/imt/judsent.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Law Reports of Trials of War Criminals, volume X: The I.G. Farben and Krupp Trials (1949)",
+        "publisher": "United Nations War Crimes Commission",
+        "url": "https://unwcc.org/wp-content/uploads/2022/11/Law-Reports-Volume-10.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the outlines of both trials, the findings on the slave labour counts and the sentences read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Recent Findings on Forced Labor under the Nazi Regime and an Agenda for Future Research (Mark Spoerer), Annali dell’Istituto storico italo-germanico in Trento 28 (2002)",
+        "publisher": "Fondazione Bruno Kessler",
+        "url": "https://heyjoe.fbk.eu/index.php/anisig/article/download/3499/3500/3500",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the sections on definitions and on numbers read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "What was forced labor under Nazi rule?",
+        "publisher": "Museum of Forced Labor under National Socialism, Buchenwald and Mittelbau-Dora Memorials Foundation",
+        "url": "https://www.museum-zwangsarbeit.de/en/geschichte/einfuehrung",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Payment Programme of the Foundation EVZ",
+        "publisher": "German Federal Archives, Portal on Forced Labour in the National Socialist State",
+        "url": "https://apps.bundesarchiv.de/zwangsarbeit/leistungen/direktleistungen/leistungsprogramm/index.html.en",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: the Nuremberg judgment on Fritz Sauckel and the Krupp and IG Farben trial records (claims in what_the_records_show are not yet sourced).",
-      "Add sources for the total number of forced laborers and deaths (for example the EVZ foundation).",
-      "Add a source for the U.S. role paragraph (added Dec 17, not yet cited)."
-    ],
+    "review_notes": [],
     "parent": "world-war-ii",
     "us_role": {
       "bucket": "response",
-      "text": "US forces liberated forced laborers in 1945, and US prosecutors at Nuremberg tried officials responsible, including Fritz Sauckel."
+      "text": "United States military tribunals at Nuremberg tried the directors of Krupp and IG Farben for using forced labor [s4]."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add a source for Sauckel’s execution on October 16, 1946.",
+      "Read Spoerer and Fleischhacker’s article in The Journal of Interdisciplinary History (2002) for the numbers by country."
+    ]
   },
   {
     "status": "review",
@@ -58370,11 +58720,11 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "afghanistan-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -58383,6 +58733,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Conquest and occupation, Forced removal and internment to War or military campaign, Conquest and occupation, Forced removal and internment."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added a death toll, which the record lacked: 800,000 to 1.2 million Afghans, from the historian Artemy Kalinovsky. Added the General Assembly’s 1986 resolution on bombardment of villages, torture and executions, the vote of 1980 from the English text, and the U.S. role from the State Department’s own records. Cited each sentence. Published."
       }
     ],
     "id": "soviet-afghan-war",
@@ -58422,28 +58776,58 @@
         {
           "kind": "removal",
           "quote": "About 600,000 refugees had fled"
+        },
+        {
+          "kind": "torture",
+          "quote": "the commonplace practice of torture and of summary executions"
         }
       ],
       "interpretation": [
         {
           "by": "UN General Assembly (1980)",
-          "quote": "demanded the immediate, unconditional and total withdrawal"
+          "quote": "called for the immediate, unconditional and total withdrawal"
+        },
+        {
+          "by": "UN General Assembly (1986)",
+          "quote": "indiscriminate bombardments and military operations aimed mainly at villages"
         }
       ]
     },
     "scale": {
-      "killed": null,
-      "affected": null,
+      "killed": {
+        "low": 800000,
+        "high": 1200000,
+        "note": "Afghans killed in the war (Artemy Kalinovsky, 2011). He also counts over 14,000 Soviet soldiers."
+      },
+      "affected": {
+        "low": 6200000,
+        "high": 6200000,
+        "note": "Afghan refugees in Pakistan and Iran by February 15, 1989 (UN refugee agency)"
+      },
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "The Soviet army entered Afghanistan in 1979 to support the communist regime that had seized power in 1978 [s2]. On January 14, 1980, the UN General Assembly demanded the immediate, unconditional and total withdrawal of foreign troops from Afghanistan [s1].",
-      "who_was_affected": "Afghan civilians. About 600,000 refugees had fled to Pakistan and Iran by the end of 1979; by February 15, 1989, the total had reached 6.2 million, split almost equally between the two countries [s2].",
-      "what_the_records_show": "General Assembly resolution ES-6/2 also asked for conditions that would let refugees return home and called for humanitarian aid through UNHCR [s1].",
+      "what_happened": "The Soviet army entered Afghanistan in 1979 to support the communist regime that had seized power the year before [s2]. Soviet troops killed the Afghan leader Hafizullah Amin and installed Babrak Karmal as head of government [s3]. On January 14, 1980, the UN General Assembly, by 104 votes to 18, called for the immediate, unconditional and total withdrawal of the foreign troops from Afghanistan [s1]. The war lasted ten years [s3] [s5]. In 1986 the General Assembly said that the Afghan authorities, with heavy support from foreign troops, were acting with great severity against their opponents [s6]. It expressed grave concern at indiscriminate bombardments and military operations aimed mainly at villages and farming [s6]. The last Soviet soldier left in February 1989 [s2].",
+      "who_was_affected": "Afghan civilians [s6]. About 600,000 refugees had fled to Pakistan and Iran by the end of 1979; by February 15, 1989, the total had reached 6.2 million, split almost equally between the two countries [s2]. The historian Artemy Kalinovsky puts the dead at between 800,000 and 1.2 million Afghans and over 14,000 Soviet soldiers [s5].",
+      "what_the_records_show": "General Assembly resolution ES-6/2 also urged conditions for the voluntary return of the refugees and appealed for humanitarian relief coordinated with the UN High Commissioner for Refugees [s1]. From 1984 a UN special rapporteur examined human rights in Afghanistan, and the Afghan authorities refused to cooperate with him [s6]. After examining his 1986 report, the General Assembly wrote of the commonplace practice of torture and of summary executions of opponents of the government [s6]. It noted that the violations had already caused millions of people to flee their homes and country [s6].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many Afghans died?",
+          "positions": [
+            {
+              "view": "Artemy Kalinovsky gives a range of 800,000 to 1.2 million Afghans.",
+              "source_id": "s5"
+            },
+            {
+              "view": "The U.S. State Department’s historians write only that the ten-year war cost millions of lives.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -58451,10 +58835,10 @@
         "tier": 1,
         "title": "A/RES/ES-6/2: The situation in Afghanistan and its implications for international peace and security (January 14, 1980)",
         "publisher": "United Nations General Assembly",
-        "url": "https://digitallibrary.un.org/record/10591/files/A_RES_ES-6_2-FR.pdf",
+        "url": "https://digitallibrary.un.org/record/10591",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "French text read 2026-12-18; English text and the vote read 2026-12-27 in the copy at un-project.org/votes/resolution/A-RES-ES-6-2/; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -58463,18 +58847,60 @@
         "publisher": "UN High Commissioner for Refugees",
         "url": "https://www.unhcr.org/asia/node/8533",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened and read; claims checked 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Soviet Invasion of Afghanistan and the U.S. Response, 1978–1980",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Briefing Memorandum from the Director of the Bureau of Intelligence and Research (Spiers) to Secretary of State Muskie: Afghanistan Covert Action Program (May 9, 1980), Foreign Relations of the United States, 1977–1980, vol. XII, document 267",
+        "publisher": "U.S. Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1977-80v12/d267",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the first part of the memorandum read 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Soviet war in Afghanistan (1979–1992) (Artemy Kalinovsky), The Encyclopedia of War",
+        "publisher": "Wiley-Blackwell, 2011",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1002/9781444338232.wbeow585",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; the abstract; the full entry is behind a paywall read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "A/RES/41/158: Question of human rights and fundamental freedoms in Afghanistan (December 4, 1986)",
+        "publisher": "United Nations General Assembly (text read in the copy at UN Project)",
+        "url": "https://un-project.org/votes/resolution/A-RES-41-158/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "response",
-      "text": "The United States armed the Afghan resistance during the war (needs a source)."
+      "text": "From mid-1979 the United States gave non-lethal aid to Afghan insurgents [s3]. On December 28, 1979 it expanded its covert program to supply lethal weapons for the first time, sent through Saudi Arabia and Pakistan [s4]. It also imposed sanctions and trade embargoes on the Soviet Union and called for a boycott of the 1980 Moscow Olympics [s3]."
     },
-    "review_notes": [
-      "Add a source for the US role (CIA support for the mujahideen) and a sourced range of Afghan deaths; the UN resolution link is the French text, add the English PDF."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the UN special rapporteur’s reports themselves (Felix Ermacora, from 1985); the UN’s copies did not open.",
+      "Read Kalinovsky’s full entry or his book A Long Goodbye for the basis of the death toll."
+    ]
   },
   {
     "status": "review",

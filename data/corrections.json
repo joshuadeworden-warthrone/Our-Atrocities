@@ -2,6 +2,65 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-gulag",
+      "date": "2026-12-27",
+      "record": "gulag",
+      "kind": "number",
+      "before": "The record gave at least 1,005,000 dead, which counted the war years 1941 to 1945 only.",
+      "after": "It gives at least 1,606,748 dead, for 1930 to 1956.",
+      "why": "The camp administration’s own certificate of deaths was read. Historians argue that even this count is too low.",
+      "sources": [
+        "s4",
+        "s1"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-holodomor",
+      "date": "2026-12-27",
+      "record": "holodomor",
+      "kind": "number",
+      "before": "The record gave 3.9 million dead as a single number.",
+      "after": "It gives a range of 3.5 to 7 million, and names 3.9 million as the most detailed study.",
+      "why": "The standard asks for a range with the source of each end. The University of Minnesota’s center gives the range of scholarly estimates; the Law Library of Congress wrote of approximately five million.",
+      "sources": [
+        "s4",
+        "s1",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-tigray-war",
+      "date": "2026-12-27",
+      "record": "tigray-war",
+      "kind": "fact",
+      "before": "The record said that investigators could not confirm starvation as a weapon of war, and that food was looted while the region was under a blockade.",
+      "after": "It adds that a later UN commission found that the federal government used starvation of civilians as a method of warfare, and it gives the looting and the cutting-off of the region as separate events.",
+      "why": "The reports of the UN’s International Commission of Human Rights Experts on Ethiopia were read. The joint report of 2021 covered events only to June 2021.",
+      "sources": [
+        "s4",
+        "s5",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-nazi-forced-labor",
+      "date": "2026-12-27",
+      "record": "nazi-forced-labor",
+      "kind": "fact",
+      "before": "The record said that Fritz Sauckel was hanged in 1946 and that US prosecutors tried him.",
+      "after": "It says that the Nuremberg tribunal sentenced him to death by hanging, and that United States tribunals tried the Krupp and IG Farben directors.",
+      "why": "The judgment that was read gives the sentence, not the execution. Sauckel was tried by the four-power International Military Tribunal.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-anti-apartheid-protests",
       "date": "2026-12-27",
       "record": "anti-apartheid-protests",

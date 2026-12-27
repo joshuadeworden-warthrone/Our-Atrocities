@@ -535,7 +535,7 @@
         if (!isTheory(r.e)) return;
         if (r.title && r.title < 14 && titled) r.title = 0.5;
         else if (r.title && r.title < 14 && named1) { r.title = 0; r.last = true; }
-        else if (!r.title) { r.score *= 0.5; r.last = !terms.length; }
+        else if (!r.title) { r.score *= 0.5; r.last = !terms.length || !r.all || answered; }
       });
     }
     if (!hasFilters && !terms.length) out = out.filter(function (r) { return r.title; });
