@@ -225,6 +225,12 @@ document.addEventListener('click', e => {
   box.querySelector('.mu-why').innerHTML = `<b>${n === c.right ? tr('Yes.', 'Sí.') : tr('Not quite.', 'No del todo.')}</b> ${n === c.right ? '' : esc(tr('The answer: ', 'La respuesta: ') + c.options[c.right][l] + '. ')}${esc(c.why[l])} <button type="button" class="mu-link" data-go="${esc(c.scene)}.${c.at}">${tr('See that part of the film', 'Ver esa parte de la película')}</button>`;
 });
 
+/* ---------- Files to take away, written when they are asked for ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-take]'); if (!b) return;
+  try { const { takehome, hand } = await import('./takehome.js'); hand(takehome({ film, timing, lang, tr, esc, page: location.origin + location.pathname })[b.dataset.take](), id); say(tr('The file is ready.', 'El archivo está listo.')); } catch { say(tr('The file could not be made.', 'No se pudo crear el archivo.')); }
+});
+
 /* ---------- Search in the words of the film ---------- */
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 $('mu-find').addEventListener('input', e => {

@@ -26,14 +26,15 @@ export async function kit(ctx, { files = {}, background = '#05060a', fog, fov = 
       done(parent = scene) { shapes.forEach((g, i) => { if (!put[i].length) return; const m = keep(new THREE.InstancedMesh(g, material, put[i].length)); m.castShadow = m.receiveShadow = shadows; put[i].forEach((x, k) => m.setMatrixAt(k, x)); parent.add(m); }); },
     };
   };
-  let ratio = 1, slow = 0, last = 0, width = 1600, height = 900;
-  const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, light ? 1 : 1.75) * ratio); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
+  let ratio = 1, held = true, slow = 0, last = 0, width = 1600, height = 900;
+  const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, light ? 1 : 1.75) * (held ? 1 : ratio)); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
   const finish = draw => ({
     canvas: renderer.domElement,
     resize(w, h) { width = w; height = h; size(); },
     render(m) {
+      const rest = !ctx.playing?.(); if (rest !== held) { held = rest; if (ratio < 1) size(); }  // a picture that is held still is drawn in full
       draw(m); const now = performance.now(), took = now - last; last = now; renderer.render(scene, camera);
-      if (took > 40 && took < 400) { if (++slow > 25 && ratio > .5) { ratio *= .8; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+      if (held) slow = 0; else if (took > 40 && took < 400) { if (++slow > 25 && ratio > .5) { ratio *= .8; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
       if (ctx.stats) { ctx.stats.triangles = renderer.info.render.triangles; ctx.stats.ratio = ratio; }
     },
     dispose() { for (const x of bin) x.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
