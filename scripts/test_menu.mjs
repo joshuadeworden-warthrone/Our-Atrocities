@@ -33,13 +33,14 @@ await page.click('.nav-more summary');assert.ok(await page.isVisible('.nav-more 
 await page.keyboard.press('Escape');assert.equal(await page.locator('.nav-more').getAttribute('open'),null,'Escape closes the menu');
 await page.close();
 // Phones: the row of main pages under the header slides sideways, shows part of the next page, starts on the current one and covers nothing.
+// It is looked at from the top of the page. The Vault goes to its themes by itself once its records have come (collections.html leads there), so the top is asked for until the page stays.
 const rows=[...pages];await Promise.all([0,1,2,3].map(async()=>{
  const page=await browser.newPage({viewport:{width:390,height:800}});
  for(let path;(path=rows.shift());){
   await page.goto(base+path,{waitUntil:'load'});await page.waitForTimeout(300);
   for(const width of [390,320,360,430,650,651,1440]){
    await page.setViewportSize({width,height:800});await page.waitForTimeout(60);
-   const at=`${path} row at ${width}px`,r=await page.evaluate(async()=>{scrollTo({top:0,behavior:'instant'});for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);const n=document.querySelector('.main-row'),b=n.getBoundingClientRect();if(!b.height)return null;
+   const at=`${path} row at ${width}px`,r=await page.evaluate(async()=>{for(let k=0;k<20&&(!k||scrollY);k++){scrollTo({top:0,behavior:'instant'});for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);}const n=document.querySelector('.main-row'),b=n.getBoundingClientRect();if(!b.height)return null;
     const d=n.firstChild,bar=document.querySelector('.site-header,.topbar').getBoundingClientRect(),next=(document.querySelector('.oa-mapbar')||document.querySelector('.main-row~:not(script)')).getBoundingClientRect(),c=d.querySelector('[aria-current]'),k=c&&c.getBoundingClientRect();
     return {names:Array.from(d.children,a=>a.textContent),under:Math.abs(b.top-bar.bottom)<1.5,clear:next.top>=b.bottom-1,wide:b.left<=0&&b.right>=innerWidth-1,tall:b.height>=40,slides:d.scrollWidth>d.clientWidth,hint:n.classList.contains('more-right')||n.classList.contains('more-left'),inView:!c||(k.left>=0&&k.right<=innerWidth),page:document.documentElement.scrollWidth<=innerWidth};});
    if(width>650){assert.equal(r,null,at+': hidden');continue;}
