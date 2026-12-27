@@ -39,6 +39,18 @@ const tests=[
   await w.waitForTimeout(20);await w.reload();await w.waitForSelector('[data-answer="0"]');assert.equal((await read(w,'oa-assignments'))[id].at,first,'opening it again');
   await w.fill('[data-answer="0"]','mine');assert((await read(w,'oa-assignments'))[id].at>first,'typing');
  }],
+ ['projects and saved people travel in a backup, and a bad file cannot break them',{'oa-projects':{paaaa:{name:'Old name',items:['record:holocaust'],at:1000},pbbbb:{name:'Newer here',items:[],at:9000}}},async p=>{
+  const f=file({});const d=JSON.parse(f.buffer);d.people=[{id:'anne-frank',name:'Anne Frank',role:'Diarist',status:'published'},{id:'../x',name:'bad'},{id:'no-name'}];
+  d.projects={paaaa:{name:'New name',about:'Why',items:['record:holocaust','person:anne-frank','javascript:alert(1)',7],at:5000},pbbbb:{name:'Stale',items:[],at:5000},'__proto__x':{name:'bad'},pcccc:'bad'};d.notes={'person:anne-frank':'a note'};
+  await bring(p,{...f,buffer:Buffer.from(JSON.stringify(d))});const x=await read(p,'oa-projects');
+  assert.deepEqual(Object.keys(x).sort(),['paaaa','pbbbb']);assert.equal(x.paaaa.name,'New name');assert.deepEqual(x.paaaa.items,['record:holocaust','person:anne-frank']);assert.equal(x.pbbbb.name,'Newer here');
+  assert.deepEqual((await read(p,'oa-saved-people')).map(y=>y.id),['anne-frank']);assert.equal((await read(p,'oa-research-notes'))['person:anne-frank'],'a note');
+  await p.click('#undo-import');assert.equal((await read(p,'oa-projects')).paaaa.name,'Old name');assert.equal(await read(p,'oa-saved-people'),null);
+ }],
+ ['a backup saved here opens whole in an empty browser',{'oa-projects':{paaaa:{name:'Mine',items:['record:holocaust'],at:1000}},'oa-saved-people':[{id:'anne-frank',name:'Anne Frank',status:'published'}],'oa-saved-records':['holocaust']},async p=>{
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click('.w-backup [data-desk-action="backup"]')]),buffer=readFileSync(await d.path());await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});
+  await bring(p,{name:'b.json',mimeType:'application/json',buffer});assert.equal((await read(p,'oa-projects')).paaaa.name,'Mine');assert.equal((await read(p,'oa-saved-people'))[0].name,'Anne Frank');assert.match(await p.textContent('#w-since'),/Nothing has changed since/,'the file is this browser’s backup');
+ }],
  ['a file that is not a backup changes nothing',{'oa-boards':{aaaa:board('aaaa','kept',1000)}},async p=>{
   const before=await p.evaluate(()=>JSON.stringify(localStorage));await p.setInputFiles('#desk-import',{name:'b.json',mimeType:'application/json',buffer:Buffer.from('{"version":1}')});await p.waitForFunction(()=>/Unable/.test(document.querySelector('#desk-status').textContent));assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),before);
  }],

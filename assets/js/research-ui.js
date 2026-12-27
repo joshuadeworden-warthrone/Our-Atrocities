@@ -60,10 +60,7 @@ function murderCard(e){
  return '<article class="record-card murder-card"><a class="record-media record-names" href="'+url+'" tabindex="-1" aria-hidden="true">'+(names.length?names.slice(0,8).map(esc).join(', ')+(names.length>8?' …':''):esc(c.named_note))+'</a><div class="record-header"><div class="record-kind">'+esc(tr('Serial murder','Asesinatos en serie'))+' · '+label(murders.kinds[c.kind])+'</div></div><div><h3><a href="'+url+'">'+esc(c.name)+'</a></h3><p class="record-summary" title="'+esc(c.summary)+'">'+esc(c.summary)+'</p><div class="record-date">'+esc(c.years)+' · '+esc(c.country)+'</div></div><div class="record-bottom"><span class="chip '+(c.status==='published'?'published':'review')+'">'+status(e)+'</span><span class="chip">'+label(murders.outcomes[c.outcome])+'</span><span class="small">'+n.total+' citations · '+n.primary+' primary</span></div><div class="record-actions"><a class="read-record" href="'+url+'">'+esc(tr('Read case','Leer el caso'))+' ↗</a></div></article>';
 }
 // The sentence of the record that holds the words searched for, with those words marked. A record found by its title keeps its description.
-function passage(e,found){
- var p=found&&found.passage&&found.passage(e.id);if(!p)return '';
- return '<p class="record-summary record-passage">'+(p.cut?'… ':'')+p.parts.map(function(x){return x.hit?'<mark>'+esc(x.text)+'</mark>':esc(x.text);}).join('').trim()+(p.more?' …':'')+'</p>';
-}
+function passage(e,found){var R=window.OAResearch;return R&&R.passage&&found&&found.passage?R.passage(found.passage(e.id)):'';}
 function card(e,found){
  if(e.murder)return murderCard(e);
  var c=countSources(e),kind=categoryName(e),current=e.current&&e.current.status;var description=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'Explore the historical context and supporting evidence.';
@@ -186,17 +183,7 @@ function library(){
  // Above the results: how Theia read the words, and the answer to a plain question, taken from one record's own fields.
  function showAnswer(a){
   var box=$('theia-answer');if(!box){box=document.createElement('section');box.id='theia-answer';box.className='theia-answer';box.setAttribute('aria-label',tr('How Theia read your search','Cómo leyó Theia su búsqueda'));$('library-results').before(box);}
-  var lines=[],x=a&&a.fact,html='';
-  if(a){
-   if(a.corrected)lines.push(tr('Showing results for','Resultados para')+' <b>'+esc(a.corrected)+'</b>.');
-   if(a.ids.length&&a.missing.length)lines.push(tr('Nothing here matched','Nada coincidió aquí con')+' <b>'+a.missing.map(esc).join(', ')+'</b>. '+tr('These records match the rest of your search.','Estos registros coinciden con el resto de su búsqueda.'));
-   if(a.reading.length&&a.ids.length)lines.push(tr('Read as','Leído como')+' <b>'+a.reading.map(esc).join(' · ')+'</b>.');
-   if(a.order)lines.push({deadliest:tr('The highest recorded death tolls come first. Records without a count are left out.','Primero las cifras de muertes más altas. Se omiten los registros sin cifra.'),newest:tr('Newest first.','Primero los más recientes.'),oldest:tr('Oldest first.','Primero los más antiguos.')}[a.order]);
-  }
-  if(x){
-   var n=function(v){return Number(v).toLocaleString(tr('en-US','es'));},asked={killed:tr('People killed','Personas muertas'),when:tr('When','Cuándo'),where:tr('Where','Dónde'),who:tr('Who the record holds responsible','A quién responsabiliza el registro'),what:tr('What happened','Qué ocurrió')}[x.kind];
-   html='<div class="theia-fact"><p class="theia-fact-q">'+asked+'</p><p class="theia-fact-a is-'+x.kind+'">'+(x.kind==='killed'?n(x.low)+(x.high&&x.high!==x.low?tr(' to ',' a ')+n(x.high):''):esc(x.text))+'</p>'+(x.note?'<p class="theia-fact-note">'+esc(x.note)+'</p>':'')+'<p class="theia-fact-from">'+tr('From the record','Del registro')+' <a href="events/'+encodeURIComponent(x.id)+'.html">'+esc(x.title)+'</a>'+(x.status==='published'?'':'. <span class="is-review">'+tr('This record is still under review.','Este registro aún está en revisión.')+'</span>')+(x.strength==='contested'?'. <span class="is-review">'+tr('Its evidence is contested.','Su evidencia está en disputa.')+'</span>':'')+'</p></div>';
-  }
+  var x=R&&R.answer?R.answer(a):{fact:'',lines:[]},lines=x.lines,html=x.fact;
   box.hidden=!lines.length&&!html;box.innerHTML=html+(lines.length?'<p class="theia-read" role="status">'+lines.join(' ')+'</p>':'');
  }
  // Saying plainly that something is not here is an answer too.
