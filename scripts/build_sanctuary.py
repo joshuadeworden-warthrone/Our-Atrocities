@@ -13,6 +13,8 @@ SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "p
 
 ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen.
 
+ROOM = ["effects", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen.
+
 CITE = r"\[(\d+)\]"
 PRACTICED = {t["id"] for t in read("sanctuary-practices.json")["traditions"]}
 
