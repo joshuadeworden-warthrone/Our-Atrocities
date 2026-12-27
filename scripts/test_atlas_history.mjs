@@ -106,5 +106,6 @@ if (part !== 'data') {
     console.log('ok   phone, in Spanish: the controls fit');
     await page.close();
   };
-  try { await Promise.all([flat(), globe(), phone()]); assert.deepEqual(errors, []); } finally { await browser.close(); }
+  // One after another: together they left GitHub's machines, which draw the globe without a graphics card, no picture for 30 seconds, and a button is only pressed once it stands still for two pictures
+  try { await flat(); await globe(); await phone(); assert.deepEqual(errors, []); } finally { await browser.close(); }
 }
