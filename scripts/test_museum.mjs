@@ -155,6 +155,7 @@ const parts={
   const theme=film.scenes[2].theme;await page.selectOption('[data-by=theme]',theme);assert.ok(page.url().includes('theme='));const n=await seen();await page.reload();await page.waitForSelector('body[data-ready]');assert.equal(await seen(),n,'the choice is in the address');
   for(const i of await page.locator('main img').all())assert.ok(await i.evaluate(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0,()=>false);}),await i.getAttribute('src'));assert.equal(await page.locator('#mu-cards>li').filter({hasNot:page.locator('img')}).count(),0,'every scene has a picture');
   assert.equal(await page.locator('.mu-hall').count(),FILMS.length,'only finished exhibitions are shown');assert.ok(await page.isHidden('[data-continue]'));await v.close();
+  for(const lang of ['en','es']){const n=await visit({path:'museum.html',lang,size:[320,640]});assert.equal(await n.page.evaluate(()=>document.documentElement.scrollWidth),320,'the narrowest phone, '+lang);await n.close();}
   const w=await visit({path:'museum.html',state:{films:{[film.id]:{mark:{scene:'caves',at:2.2},bookmarks:[]}}}});await w.page.click('[data-continue]');await w.page.waitForSelector('#mu-stage');await w.page.waitForSelector('body[data-ready]');const at=await w.now();assert.equal(at.scene,'caves');near(at.at,2.2,.05,'to the line');await w.close();
  },
  // Phones: a stroke across the picture, the lens under the film, and full screen without the browser's own.

@@ -1,9 +1,10 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar build places practice own tarot signs flame research tabs doors devices spanish sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar build places practice own tarot signs flame research tabs doors devices library spanish sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {store,clean,ritual,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {moon,next,sun,season} from '../assets/js/sanctuary/moon.js';
@@ -43,6 +44,10 @@ const toBuild=async page=>{await page.check('[name=mode][value=build]',{force:tr
 const fetchThing=async(page,key)=>{await toBuild(page);await page.click('.s-open-shelf');await page.click(`.c-add[data-add="${key}"]`);await page.click('.s-back');};
 const PARTS={
  async data(){
+  // The download budget of docs/evidence-standard.md, section 19, in KB as a visitor receives it.
+  const weigh=files=>Math.round(files.reduce((n,f)=>{const b=readFileSync(new URL('../'+f.split('?')[0],import.meta.url));return n+(/webp$/.test(f)?b:gzipSync(b,{level:6})).length;},0)/1024),named=re=>[...text.matchAll(re)].map(m=>m[1]),code=JSON.parse(text.match(/<script type="application\/json" id="s-data">([\s\S]*?)<\/script>/)[1]).room,stones=half=>['stone','stone-n','floor','floor-n'].map(n=>`assets/sanctuary/${n}${half}.webp`);
+  const page=weigh(['sanctuary.html',...named(/rel="modulepreload" href="([^"]+)/g),...named(/rel="stylesheet" href="([^"]+)/g),'assets/sanctuary/place-chamber-tall.webp']),phone=weigh([...code,...stones('-half')]),large=weigh([...code,...stones('')]);
+  console.log(`page ${page} KB, 3D room ${phone} KB on a phone, ${large} KB on a large screen`);assert(page<=380&&phone<=380&&large<=750,'the Sanctuary keeps to its download budget');
   const first=clean(null);assert.equal(first.things.length,FIRST.things.length);
   for(const a of first.things)for(const b of first.things)if(a!==b)assert(Math.hypot(a.x-b.x,a.z-b.z)>=TYPES[a.type].r+TYPES[b.type].r-.001,`${a.type} and ${b.type} do not touch on the first altar`);
   const bad=clean({place:'../../x',light:9,volume:'loud',things:[{type:'__proto__'},{type:'constructor'},null,{type:'note',x:1e9,z:NaN,turn:Infinity,text:'a\u202eb\u0000c'.repeat(900)}],saved:[{name:{},things:'no'},7]});
@@ -500,6 +505,82 @@ const PARTS={
    for(const f of ['theia','research-ui','research-tools'])assert(!/oa-sanctuary/.test(readFileSync(new URL(`../assets/js/${f}.js`,import.meta.url),'utf8')),f+' never opens what a visitor saved');await context.close();
   }]);
  },
+ // The library below the door: seven tabs, filters, entries that open, an address for each, the list of sources and the state of review.
+ async library(){
+  const P=JSON.parse(readFileSync(new URL('../data/sanctuary-practices.json',import.meta.url))),G=JSON.parse(readFileSync(new URL('../data/sanctuary-divination.json',import.meta.url))),C=JSON.parse(readFileSync(new URL('../data/sanctuary-calendar.json',import.meta.url)));
+  const TABS=['objects','practices','traditions','signs','days','environments','sources'],part=id=>text.slice(text.indexOf(`<section class="s-learn-list" id="${id}"`)).split('</section>')[0];
+  // Nothing was lost or doubled: every entry of the data stands under exactly one tab, with the address it always had.
+  const ids=[...text.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,'no id twice');
+  const where={objects:DATA.learn.map(l=>l.id).filter(i=>!['tarot','flame','meditation','moon','newgrange'].includes(i)),practices:[...P.rituals.map(r=>'practice-'+r.id),'meditation','flame'],traditions:P.traditions.map(t=>t.id),signs:['tarot',...[...G.systems,...G.history].map(x=>'sign-'+x.id)],days:['days-sky','moon',...P.traditions.map(t=>'days-'+t.id)],environments:Object.entries(DATA.places).map(([k,p])=>p[4]||'place-'+k)};
+  let total=0;for(const [tab,all] of Object.entries(where)){const found=[...part(tab).matchAll(/<article id="about-([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(found,all,tab);total+=all.length;}
+  assert.equal([...text.matchAll(/<article id="about-/g)].length,total);
+  // Every source of every entry is in the list of sources, once, and every entry carries its label and says how far it is reviewed.
+  const cited=new Set([...DATA.learn,...P.traditions,...G.systems,...G.history,C.sky,...Object.values(C.faiths)].flatMap(x=>(x.sources||[]).map(s=>s[2]))),listed=[...part('sources').matchAll(/<li data-group="[a-z ]+"><a href="([^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&'));
+  assert.deepEqual([...cited].sort(),[...listed].sort(),'the list of sources holds what the entries cite');assert.equal(new Set(listed).size,listed.length);
+  assert.equal([...text.matchAll(/<p class="s-kind">/g)].length-4,total,'every entry has its label');assert.equal([...text.matchAll(/<p class="s-review"><a href="#review">/g)].length,total);
+  assert.deepEqual(DATA.review.done,{},'nobody has reviewed an entry yet, and the page says so');assert.equal([...text.matchAll(new RegExp(`>0 of ${total} entries<`,'g'))].length,3);assert(text.includes(`>All ${total} entries<`));
+  for(const a of text.matchAll(/href="(?:sanctuary\.html)?#([\w-]+)"/g))assert(ids.includes(a[1])||a[1]==='flame',a[1]+' leads somewhere');
+  // Theia finds the library's parts, and each of its addresses is on the page.
+  const theia=JSON.parse(readFileSync(new URL('../data/theia-index.json',import.meta.url))).sanctuary.map(x=>x.url.split('#')[1]||'');for(const h of ['library','sources','review','about-place-garden','about-newgrange'])assert(theia.includes(h),h);
+  for(const h of theia)assert(!h||/^(practice=|flame)/.test(h)||ids.includes(h),h+' in Theia is on the page');
+  await inTurn([async()=>{
+   const {page,errors,away,context}=await visit({state:{flat:true}});const shown=()=>page.evaluate(()=>[...document.querySelectorAll('[role=tabpanel]')].filter(p=>p.offsetParent).map(p=>p.id)),kept=await page.evaluate(()=>Object.keys(localStorage).sort().join());
+   assert.deepEqual(await shown(),['objects']);assert.equal(await page.locator('[role=tab]').count(),7);assert.equal(await page.getAttribute('#tab-objects','aria-selected'),'true');
+   assert.equal(await page.locator('#objects article.is-shut').count(),where.objects.length,'entries start closed');assert.equal(await page.locator('#objects article footer >> visible=true').count(),0);
+   // Tabs by pointer and by keyboard. The address follows, and Back still leaves the page.
+   const before=await page.evaluate(()=>history.length);await page.click('#tab-traditions');assert.deepEqual(await shown(),['traditions']);assert.equal(await page.evaluate(()=>location.hash),'#traditions');
+   await page.keyboard.press('ArrowRight');assert.deepEqual(await shown(),['signs']);assert.equal(await page.evaluate(()=>document.activeElement.id),'tab-signs');await page.keyboard.press('End');assert.deepEqual(await shown(),['sources']);await page.keyboard.press('ArrowRight');assert.deepEqual(await shown(),['objects']);
+   assert.equal(await page.evaluate(()=>history.length),before);
+   // Filters: what is cast by chance, what only shows how something works, and what is only described, stay apart.
+   await page.click('#tab-signs');const seen=()=>page.evaluate(()=>[...document.querySelectorAll('#signs article')].filter(a=>a.offsetParent).map(a=>a.id.slice(6)));
+   await page.click('#signs .s-filter button:has-text("Cast by honest chance")');assert.deepEqual(await seen(),['tarot','sign-oracle','sign-runes','sign-iching','sign-geomancy']);assert.equal(await page.textContent('#signs .l-count'),'5 of 16');
+   await page.click('#signs .s-filter button:has-text("Demonstrations")');assert.deepEqual(await seen(),['sign-pendulum','sign-astrology','sign-numerology']);
+   await page.click('#signs .s-filter button:has-text("Described, never cast")');assert.deepEqual(await seen(),G.history.map(x=>'sign-'+x.id));
+   // An entry opens and closes. Its label, its text, its sources and its links are all there.
+   const ifa=page.locator('#about-sign-ifa');await ifa.locator('.s-open').click();assert.equal(await ifa.locator('.s-open').getAttribute('aria-expanded'),'true');assert.equal(await ifa.locator('.s-kind').textContent(),'Living tradition');assert(await ifa.locator('footer ol a').first().isVisible());assert.match(await ifa.textContent(),/we do not imitate it/);
+   await ifa.locator('.s-open').click();assert(!await ifa.locator('footer').isVisible());
+   // A link to an entry under another tab opens that tab and the entry, and takes off a filter that would hide it.
+   await page.click('#tab-objects');await page.click('#objects .s-filter button:has-text("Light")');await page.click('#about-candle .s-open');await page.click('#tab-practices');await page.click('#about-practice-yahrzeit .s-open');await page.click('#about-practice-yahrzeit .s-related a[href="#about-name"]');await page.waitForSelector('#about-name footer',{state:'visible'});
+   assert.deepEqual(await shown(),['objects']);assert(await page.locator('#about-name footer').isVisible());assert.equal(await page.evaluate(()=>location.hash),'#about-name');assert.equal(await page.textContent('#objects .l-count'),'');
+   await page.click('#objects .s-all');assert.equal(await page.locator('#objects article.is-shut').count(),0);await page.click('#objects .s-all');assert.equal(await page.locator('#objects article:not(.is-shut)').count(),0);
+   // The list of sources leads back to the entries, and can be narrowed to one tab.
+   await page.click('#tab-sources');await page.click('#sources .s-filter button:has-text("Environments")');assert.equal(await page.locator('#sources li >> visible=true').count(),DATA.learn.find(l=>l.id==='newgrange').sources.length);
+   await page.click('#sources li:visible .s-cited a');await page.waitForSelector('#about-newgrange footer',{state:'visible'});assert.deepEqual(await shown(),['environments']);assert(await page.locator('#about-newgrange footer').isVisible());
+   // An entry's own address is copied, and stands in the address bar.
+   await context.grantPermissions(['clipboard-read','clipboard-write']);await page.click('#about-newgrange .l-link');await page.waitForSelector('#about-newgrange .l-link:has-text("Link copied")');assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),base+'#about-newgrange');
+   assert.match(await page.getAttribute('#about-newgrange .s-own a:not(.l-link)','href'),/^report\.html\?page=sanctuary\.html%23about-newgrange&title=Newgrange$/);
+   // Using the library saves nothing, and asks nothing of anyone outside.
+   assert.equal(await page.evaluate(()=>Object.keys(localStorage).sort().join()),kept);assert.deepEqual(away,[]);assert.deepEqual(errors,[]);
+   // The search is Theia's: the question goes to the front page.
+   await page.fill('#s-theia-q','incense');await page.press('#s-theia-q','Enter');await page.waitForURL(/index\.html\?q=incense$/);await context.close();
+  },async()=>{
+   // Addresses from before the tabs still arrive: an entry, one of its sources, a part of the page, and the door to the room.
+   const context=await browser.newContext({viewport:{width:1280,height:760}}),page=await context.newPage();page.setDefaultTimeout(TIME);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.addInitScript(s=>{if(location.protocol==='http:')localStorage.setItem('oa-sanctuary',s);},JSON.stringify({quality:'low',motion:'still',flat:true}));
+   const at=async(hash,tab,inView)=>{await page.goto('about:blank');await page.goto(base+hash);await page.waitForSelector('.s-tabbed #s-enter:enabled');await page.waitForFunction(s=>{const e=document.querySelector(s),r=e?.getBoundingClientRect();return r&&r.top>=0&&r.top<innerHeight;},inView);assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('[role=tabpanel]')].filter(p=>p.offsetParent).map(p=>p.id)),[tab],hash);};
+   await at('#about-sign-ifa','signs','#about-sign-ifa h3');assert(await page.locator('#about-sign-ifa footer').isVisible());
+   await at('#candle-2','objects','#candle-2');assert(await page.locator('#about-candle footer').isVisible());
+   await at('#about-days-islam','days','#about-days-islam h3');await at('#about-buddhism','traditions','#about-buddhism h3');
+   await at('#days','days','.s-tabs');await at('#labels','objects','#labels-h');await at('#review','objects','#review-h');
+   await page.goto('about:blank');await page.goto(base+'#practice=metta');await page.waitForSelector('.s-panel');assert.deepEqual(errors,[]);await context.close();
+  },async()=>{
+   // In Spanish. A text that we have only in English is shown in English, and its entry says so.
+   const es=JSON.parse(readFileSync(new URL('../data/sanctuary-es.json',import.meta.url))),gone=DATA.learn.find(l=>l.id==='candle').text[0];delete es[gone];
+   const context=await browser.newContext({viewport:{width:390,height:800},hasTouch:true}),page=await context.newPage();page.setDefaultTimeout(TIME);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.addInitScript(s=>{localStorage.setItem('oa-sanctuary',s);localStorage.setItem('oa-research-language','"es"');},JSON.stringify({quality:'low',motion:'still',flat:true}));
+   await page.route('**/sanctuary-es.json*',r=>r.fulfill({json:es}));await page.goto(base);await page.waitForSelector('.s-tabbed #s-enter:enabled');
+   assert.deepEqual(await page.locator('[role=tab] span').allTextContents(),['Objetos','Prácticas','Tradiciones','Adivinación','Días sagrados','Lugares','Fuentes']);assert.equal(await page.textContent('#about-lamp .s-open'),'Leer todo');assert.equal(await page.textContent('#about-lamp .s-review'),'Escrita a partir de fuentes. Aún sin revisar.');
+   assert.equal(await page.locator('.s-en-note').count(),1);assert.equal(await page.textContent('#about-candle .s-en-note'),'Partes de esta entrada están solo en inglés.');
+   assert.match(await page.textContent('#review'),/ningún hablante nativo la ha revisado/);assert.match(await page.textContent('#about-practice-metta'),/Su historia y sus fuentes están en la entrada de Budismo\./);
+   // On a phone nothing is wider than the screen, and every tab and button is large enough for a finger.
+   for(const tab of ['objects','days','sources']){await page.click('#tab-'+tab);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab+' fits the screen');}
+   assert(await page.evaluate(()=>[...document.querySelectorAll('[role=tab],.s-filter button,.s-open')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=44)),'large enough to press');assert.deepEqual(errors,[]);await context.close();
+  },async()=>{
+   // Without scripts the page is one long list, and everything can still be read and reached.
+   const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();await page.goto(base+'#about-sign-ifa');
+   assert.equal(await page.locator('.s-learn-list article >> visible=true').count(),total);assert(await page.locator('#about-sign-ifa footer ol a').first().isVisible());assert.equal(await page.locator('.s-filter >> visible=true').count(),0);assert.equal(await page.locator('#sources li >> visible=true').count(),listed.length);await context.close();
+  }]);
+ },
  // What differs between devices: a phone that takes the graphics card away, a slow one, a fast screen, a small one, a screen at 400%, and a screen reader in Spanish.
  async spanish(){
   // The long texts in Spanish: everywhere inside, and in the page itself. What we quote from old English books stays English, and says so.
@@ -543,6 +624,14 @@ const PARTS={
    const {page,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'}});await enter();const r=await page.evaluate(()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;};R.stop();R.still=false;let fire=0,cb;const was=grass();R.frame=dt=>{fire+=dt;};
     window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();let t=performance.now();for(let i=0;i<60;i++){t+=330;cb(t);}return {fire,ratio:R.ratio,shadow:R.lamps[0].castShadow,less:grass()<was};});
    assert(Math.abs(r.fire-60*.33)<.5,`real time: ${r.fire}`);assert.deepEqual([r.ratio,r.shadow,r.less],[.75,false,true]);await context.close();});
+  jobs.push(async()=>{ // The picture gets finer again when the device keeps up, and does not try again and again. A window that sleeps, or a screen that never shows more than 30 pictures a second, is no slow device.
+   const {page,errors,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'},deviceScaleFactor:2});await enter();const r=await page.evaluate(async()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;},look=()=>[R.ratio,R.lamps[0].castShadow,grass()],S=await import('three');R.stop();R.still=false;let cb,t=performance.now();R.frame=()=>{};
+    window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();t=performance.now();const run=(seconds,ms)=>{for(let s=0;s<seconds*1000;s+=ms){t+=ms;R.touched=t;cb(t);}},out={skips:/if \( directLight\.visible \)/.test(S.ShaderChunk.lights_fragment_begin),first:look()};
+    run(20,16.7);out.smooth=look();run(30,1000);out.asleep=look();run(1.8,24);out.little=look();run(40,16.7);out.back=look();run(12,200);out.slow=look();run(80,16.7);out.again=look();
+    let tries=0,was=R.ratio;for(let i=0;i<180;i++){run(1,R.ratio>1.3?24:16.7);if(R.ratio>was)tries++;was=R.ratio;}out.tries=tries;
+    R.setQuality('auto');run(30,33.4);out.saving=look();R.setQuality('low');out.low=look();return out;});
+   const full=r.first;assert.equal(r.skips,true,'three.js still has the lines that the room shortens');assert.deepEqual([full[0],full[1]],[2,true]);for(const k of ['smooth','asleep','back','again','saving'])assert.deepEqual(r[k],full,k);
+   assert.equal(r.little[0],1.6);assert.deepEqual([r.little[1],r.little[2]],[true,full[2]],'fewer dots come first');assert.deepEqual([r.slow[0],r.slow[1],r.slow[2]<full[2]],[.75,false,true]);assert(r.tries<=6,`tries: ${r.tries}`);assert.deepEqual(errors,[]);await context.close();});
   jobs.push(async()=>{ // A fast screen does not make a phone work twice as hard, and a picture nobody touches slows down.
    const {page,enter,context}=await visit({size:[500,400],state:{motion:'moving'}});await enter();const n=await page.evaluate(()=>{const R=Sanctuary.room;R.stop();let n=0,cb,t=performance.now();R.frame=()=>{n++;};window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();
     const run=hz=>{n=0;for(let i=0;i<hz;i++){t+=1000/hz;cb(t);}return n;},out=[run(60),run(90),run(120)];R.touched=t-60000;return [...out,run(60)];});
