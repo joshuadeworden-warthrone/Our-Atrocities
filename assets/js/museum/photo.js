@@ -21,11 +21,13 @@ export function photo(shot, ctx) {
   let W = 1600, H = 900;
   return {
     el, ready: img.decode().catch(() => { el.classList.add('is-missing'); ctx.missing(shot.img); }),
-    resize(w, h) { W = w; H = h; },
+    resize(w, h) { W = w; H = h; for (const o of notes) o.wide = 0; },
     render({ p, at }) {
       const a = shot.from, b = shot.to, r = frame([mix(a[0], b[0], p), mix(a[1], b[1], p), a[2] * Math.pow(b[2] / a[2], p)], ratio, W, H);
       img.style.width = r.w.toFixed(2) + 'px'; img.style.height = r.h.toFixed(2) + 'px'; img.style.transform = `translate3d(${r.x.toFixed(2)}px,${r.y.toFixed(2)}px,0)`;
-      for (const { n, d } of notes) { const o = Math.min(clamp((at - n.at) * 7), n.until ? clamp((n.until - at) * 7) : 1); d.style.opacity = o; d.hidden = !o; d.style.transform = `translate3d(${(r.x + n.x * r.w).toFixed(1)}px,${(r.y + n.y * r.h).toFixed(1)}px,0)`; }
+      for (const note of notes) { const { n, d } = note, x = r.x + n.x * r.w, o = Math.min(clamp((at - n.at) * 7), n.until ? clamp((n.until - at) * 7) : 1); d.style.opacity = o; d.hidden = !o; if (!o) continue;
+        note.wide ||= d.lastChild.offsetWidth + 24; const left = n.side === 'l'; d.classList.toggle('is-l', left ? x > note.wide || x > W / 2 : x + note.wide > W && x > note.wide);  // on the other side where it would run off the picture
+        d.style.transform = `translate3d(${x.toFixed(1)}px,${(r.y + n.y * r.h).toFixed(1)}px,0)`; }
     },
     dispose() { img.src = back.src = ''; },
   };

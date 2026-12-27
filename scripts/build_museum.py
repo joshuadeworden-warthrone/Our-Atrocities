@@ -13,6 +13,7 @@ from pathlib import Path
 from build_museum_audio import fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
+KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university or heritage body": "Museo, universidad u organismo de patrimonio", "Press report": "Noticia de prensa"}
 STRENGTH = {"strong": ("Strong evidence", "Pruebas sólidas"), "moderate": ("Good evidence, some doubt", "Buenas pruebas, alguna duda"), "contested": ("Contested", "En disputa"), "unknown": ("Unknown", "Se desconoce")}
 PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Our reconstruction", "Nuestra reconstrucción")}
 SCRIPTS = ["timeline", "clock", "stage", "photo", "map", "diagrams", "newgrange", "store", "viewer", "player"]
@@ -104,21 +105,21 @@ def exhibition(f, header, seo, version, footer, standards):
     for s in f["scenes"]:
         for n, c in enumerate(s["claims"]):
             claims.append(f'<article id="claim-{s["id"]}-{n}" data-scene="{s["id"]}" data-n="{n}" tabindex="-1"><p class="mu-strength is-{c["strength"]}">{es(*STRENGTH[c["strength"]])}</p><h3>{two(c["text"])}</h3><p class="mu-from"><button type="button" class="mu-link" data-go="{s["id"]}.{c["line"]}">{two(s["title"])}</button></p>'
-                          f'<dl><dt>{es("What supports it", "Qué la respalda")}</dt><dd>{two(c["evidence"])}</dd><dt>{es("What limits it, or speaks against it", "Qué la limita o la contradice")}</dt><dd>{two(c["other"])}</dd></dl><ul class="mu-src">' + "".join(f'<li><a href="{e_(S[i]["url"])}" target="_blank" rel="noopener">{e_(S[i]["title"])}</a> <span>{e_(S[i]["publisher"])}{", " + str(S[i]["year"]) if S[i].get("year") else ""}. {e_(S[i]["kind"])}</span></li>' for i in c["src"]) + "</ul></article>")
+                          f'<dl><dt>{es("What supports it", "Qué la respalda")}</dt><dd>{two(c["evidence"])}</dd><dt>{es("What limits it, or speaks against it", "Qué la limita o la contradice")}</dt><dd>{two(c["other"])}</dd></dl><ul class="mu-src">' + "".join(f'<li><a href="{e_(S[i]["url"])}" target="_blank" rel="noopener">{e_(S[i]["title"])}</a> <span>{e_(S[i]["publisher"])}{", " + str(S[i]["year"]) if S[i].get("year") else ""}. {es(S[i]["kind"], KIND[S[i]["kind"]])}</span></li>' for i in c["src"]) + "</ul></article>")
         shown = []
         for x in s["shots"]:
             d = f["pictures"][x["img"]] if x["type"] == "photo" else f["drawings"][x["name"]] if x["type"] in ("diagram", "model") else None
             t = d["alt"] if d else {"en": "A map that shows " + ", ".join(m["text"]["en"] for m in x["marks"]) + ".", "es": "Un mapa que muestra " + ", ".join(m["text"]["es"] for m in x["marks"]) + "."}
             if t not in shown: shown.append(t)
         script.append(f'<section id="scene-{s["id"]}"><h3><button type="button" class="mu-link" data-go="{s["id"]}.0">{two(s["title"])}</button></h3>' + (f'<p class="mu-careful">{two(s["care"])}</p>' if s.get("care") else "")
-                      + "".join(f'<p class="mu-line" data-mark="{s["id"]}.{n}"><button type="button" class="mu-link" data-go="{s["id"]}.{n}" aria-label="Go to this line">▸</button> {two(l)}{ref(l["src"])}</p>' for n, l in enumerate(s["lines"]))
+                      + "".join(f'<p class="mu-line" data-mark="{s["id"]}.{n}"><button type="button" class="mu-link" data-go="{s["id"]}.{n}" aria-label="Go to this line" data-es-label="Ir a esta línea">▸</button> {two(l)}{ref(l["src"])}</p>' for n, l in enumerate(s["lines"]))
                       + f'<details><summary>{es("What the pictures show", "Qué muestran las imágenes")}</summary><ul>{"".join(f"<li>{two(t)}</li>" for t in shown)}</ul></details><p class="mu-line mu-deep"><b>{es("Go deeper:", "Para profundizar:")}</b> {two(s["deeper"])}{ref(s["deeperSrc"])}</p></section>')
     objects = "".join(f'<li><button type="button" data-object="{o["id"]}"{" class=is-sensitive" if o.get("sensitive") else ""}>{pic(f["pictures"][o["img"]])}<b>{two(o["title"])}</b><span>{es(o["facts"][0]["v"]["en"], o["facts"][0]["v"]["es"])}</span><i>{es(*PICTURE[f["pictures"][o["img"]]["kind"]])}</i></button></li>' for o in f["objects"])
     g = f["guide"]; items = lambda x: "<ul>" + "".join(f"<li>{two(t)}</li>" for t in x) + "</ul>"; name = {s["id"]: s for s in f["scenes"]}
     guide = (f'<p>{two(g["time"])}</p><h3>{es("Students will", "El alumnado podrá")}</h3>{items(g["aims"])}<h3>{es("Before the film", "Antes de la película")}</h3>{items(g["before"])}<h3>{es("While watching", "Durante la película")}</h3><ul>'
              + "".join(f'<li><button type="button" class="mu-link" data-go="{w["scene"]}.0">{two(name[w["scene"]]["title"])}</button>: {two(w["q"])}</li>' for w in g["watch"]) + f'</ul><h3>{es("Talk about it", "Para conversar")}</h3>{items(g["discuss"])}<h3>{es("Work with the evidence", "Trabajar con las pruebas")}</h3>'
              + "".join(f'<h4>{two(t["title"])}</h4><p>{two(t["text"])}</p>' for t in g["tasks"]) + f'<h3>{es("Standards", "Estándares")}</h3><ul>' + "".join(f'<li><b>{e_(k)}</b> {e_(standards[k]["text"])}</li>' for k in g["standards"]) + f'</ul><p class="mu-row"><button type="button" class="btn primary" id="mu-class">{es("Show it to a class", "Mostrarla en clase")}</button> <button type="button" class="btn" onclick="print()">{es("Print this guide", "Imprimir esta guía")}</button> <a href="{root}teachers.html">{es("More lessons on Teach This History", "Más lecciones en Enseñar esta historia")}</a></p><p class="mu-small">{es("“Show it to a class” fills the screen and stops after every scene with a question.", "«Mostrarla en clase» llena la pantalla y se detiene tras cada escena con una pregunta.")}</p>')
-    sources = "".join(f'<li id="source-{k}">{e_(s["author"]) + ". " if s.get("author") else ""}<a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a>. {e_(s["publisher"])}{", " + str(s["year"]) if s.get("year") else ""}. <span class="mu-small">{e_(s["kind"])}</span></li>' for k, s in S.items())
+    sources = "".join(f'<li id="source-{k}">{e_(s["author"]) + ". " if s.get("author") else ""}<a href="{e_(s["url"])}" target="_blank" rel="noopener">{e_(s["title"])}</a>. {e_(s["publisher"])}{", " + str(s["year"]) if s.get("year") else ""}. <span class="mu-small">{es(s["kind"], KIND[s["kind"]])}</span></li>' for k, s in S.items())
     credits = "".join(f'<li>{es(*PICTURE[p["kind"]])}. {two(p["alt"])} <a href="{e_(p["link"])}" target="_blank" rel="noopener">{e_(p["credit"])}</a>, {e_(p["license"])}.</li>' for p in f["pictures"].values())
     poster, longest, best = f["pictures"][f["poster"]], minutes(seconds(f, f["journeys"][0])), minutes(seconds(f, f["journeys"][1]))
     icon = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{d}</svg>'
@@ -189,6 +190,22 @@ def lobby(all_films, header, seo, version, footer):
 <script defer src="assets/js/research-tools.js?v={version}"></script><script defer src="assets/js/shared-navigation.js?v={version}"></script>
 <script>addEventListener("DOMContentLoaded",function(){{var R=window.OAResearch,s=document.getElementById("mu-lang");if(R.lang()==="es"){{document.documentElement.lang="es";document.querySelectorAll("[data-es]").forEach(function(e){{e.textContent=e.dataset.es}})}}s.value=R.lang();s.addEventListener("change",function(){{if(R.write(R.keys.lang,s.value))location.reload()}})}})</script></body></html>
 """
+
+def search_index():
+    """What Theia finds in the museum (Theia.museum): each exhibition, its scenes and its objects. Called by scripts/build_theia_index.py."""
+    out = []
+    def put(title, where, note, find=""): out.append({"name": title["en"], "es": title["es"], "url": where, "find": find, "note": note[0], "noteEs": note[1]})
+    for f in films():
+        page = f"museum/{f['id']}.html"; film = (f["title"]["en"], f["title"]["es"]); long = minutes(seconds(f, f["journeys"][0]))
+        put(f["title"], page, (f"A film of {long} minutes, with its evidence", f"Una película de {long} minutos, con sus pruebas"), "virtual museum documentary film exhibition museo virtual documental pelicula exposicion " + f["summary"]["en"])
+        for o in f["objects"]: put(o["title"], f"{page}#object={o['id']}", ("Up close, in the film " + film[0], "De cerca, en la película " + film[1]), " ".join(x["v"]["en"] for x in o["facts"]))
+        for s in f["scenes"]: put(s["title"], f"{page}#scene={s['id']}", ("A scene of the film " + film[0], "Una escena de la película " + film[1]), s["purpose"]["en"])
+    return out
+
+def door(home, scene=""):
+    """The way in from another page, for scripts/build_belief.py. home is the path back to the front of the site."""
+    f = films()[0]; at = f"#scene={scene}" if scene else ""
+    return f'<a href="{home}museum/{f["id"]}.html{at}">{es("Watch the film in the Virtual Museum: " + f["title"]["en"], "Ver la película en el Museo Virtual: " + f["title"]["es"])}</a>'
 
 def write(ctx):
     """ctx: header(root), seo(title, description, path), version, footer. Returns the exhibitions written."""

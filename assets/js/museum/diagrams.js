@@ -22,8 +22,11 @@ function sheet() {
 const draw = (from, span) => (path => at => { path.length_ ||= path.getTotalLength(); path.style.strokeDasharray = path.length_; path.style.strokeDashoffset = path.length_ * (1 - rise(at, from, span)); return at > from ? 1 : 0; });
 const inked = (s, d, from, span, colour, width) => { const p = line(d, colour, width); return s.add(p, draw(from, span)(p)); };
 
-// A person curled on one side, seen from above. Plain on purpose: a sketch of a position, not a picture of a body.
-const CURLED = 'M700 300 C640 262 560 300 556 372 C553 424 588 452 628 450 C604 500 606 580 660 640 C704 690 776 706 838 690 C900 676 930 640 922 606 C914 574 874 560 836 566 L742 540 C776 508 846 500 896 512 C934 522 962 500 958 470 C954 440 922 428 884 426 C826 424 766 432 724 452 C742 404 742 330 700 300 Z';
+// One outline around several thick strokes that run into each other: a figure or a hand. Plain on purpose, a sketch of a position and not a picture of a body.
+const outline = (strokes, fill, width = 5) => { const layer = (colour, more) => strokes.map(([d, w]) => line(d, colour, w + more)); return E('g', {}, ...layer(INK, width * 2), ...layer(fill, 0)); };
+const CURLED = [['M612 392 l1 0', 128], ['M668 470 C664 540 706 600 790 628', 118], ['M690 446 C700 470 706 490 716 520', 84], ['M800 630 C850 590 868 530 858 462', 62], ['M858 462 C900 500 926 560 936 634', 44], ['M936 640 l28 -16', 34], ['M716 470 C752 492 786 488 796 462', 34], ['M796 462 C776 436 742 414 712 404', 30]];
+const ON_BACK = [['M478 440 l1 0', 116], ['M560 440 L820 440', 128], ['M590 392 C640 330 700 326 706 398', 34], ['M590 488 C640 552 700 556 706 484', 34], ['M828 412 L1010 330', 58], ['M1010 330 L1096 476', 44], ['M828 470 L1004 424', 58], ['M1004 424 L1064 578', 44]];
+const HAND = [['M1000 640 L1000 690', 104], ['M1040 640 L1040 690', 104], ['M970 612 L952 476', 34], ['M1006 604 L1000 440', 35], ['M1043 606 L1052 456', 34], ['M1076 622 L1102 506', 29], ['M962 676 L886 594', 36], ['M1020 700 L1020 742', 84]];
 
 const DRAWINGS = {
   timespan(s, tr) {
@@ -50,7 +53,7 @@ const DRAWINGS = {
     s.add(line('M1330 700 C1400 560 1400 420 1330 310 M1330 310 l6 34 M1330 310 l32 16', GOLD, 5), at => rise(at, 3.45), steps);
     s.words(1475, 455, 230, tr('What people do leaves traces', 'Lo que la gente hace deja huellas'), at => between(at, 3.5, 3.95), 'is-small is-gold');
     [[290, tr('What was found', 'Lo que se encontró'), tr('The object, the place, the date', 'El objeto, el lugar, la fecha'), 4.3], [800, tr('What people did', 'Lo que la gente hizo'), tr('Worked out from the find', 'Se deduce del hallazgo'), 4.52], [1310, tr('What they may have believed', 'Lo que quizá creían'), tr('Argued, seldom proved', 'Se argumenta, pocas veces se prueba'), 4.72]].forEach(([x, a, b, from], i) => {
-      s.add(E('rect', { x: x - 215, y: 300, width: 430, height: 320, rx: 10, fill: i === 2 ? 'none' : '#141d28', stroke: i === 2 ? GOLD : '#51647a', 'stroke-width': 3, 'stroke-dasharray': i === 2 ? '4 14' : 'none', 'stroke-linecap': 'round' }), at => rise(at, from));
+      s.add(E('rect', { x: x - 215, y: 300, width: 430, height: 370, rx: 10, fill: i === 2 ? 'none' : '#141d28', stroke: i === 2 ? GOLD : '#51647a', 'stroke-width': 3, 'stroke-dasharray': i === 2 ? '4 14' : 'none', 'stroke-linecap': 'round' }), at => rise(at, from));
       s.words(x, 345, 380, a, at => rise(at, from), i === 2 ? 'is-gold' : ''); s.words(x, 510, 370, b, at => rise(at, from + .05), 'is-small');
     });
   },
@@ -59,9 +62,8 @@ const DRAWINGS = {
     s.add(E('ellipse', { cx: 760, cy: 480, rx: 330, ry: 300, fill: '#2a2119' }), at => rise(at, 1));
     s.add(E('ellipse', { cx: 760, cy: 480, rx: 330, ry: 300, fill: 'none', stroke: EARTH, 'stroke-width': 5 }), at => rise(at, 1));
     s.add(E('ellipse', { cx: 760, cy: 480, rx: 330, ry: 300, fill: 'none', stroke: GOLD, 'stroke-width': 5 }), free(at => between(at, 2.05, 2.95)));
-    s.add(E('ellipse', { cx: 628, cy: 380, rx: 118, ry: 76, fill: '#d1ae7518', stroke: GOLD, 'stroke-width': 4, 'stroke-dasharray': '3 13', 'stroke-linecap': 'round', transform: 'rotate(-14 628 380)' }), free(at => rise(at, 3.2)));
-    s.add(E('path', { d: CURLED, fill: '#d9cdb8', opacity: .16 }), at => null); const body = s.svg.lastChild; s.add(E('g'), at => { body.style.opacity = .16 * rise(at, 1.25, .3); return 1; });
-    inked(s, CURLED, 1.15, .6, INK, 5);
+    s.add(E('ellipse', { cx: 612, cy: 400, rx: 112, ry: 88, fill: '#d1ae7518', stroke: GOLD, 'stroke-width': 4, 'stroke-dasharray': '3 13', 'stroke-linecap': 'round', transform: 'rotate(-10 612 400)' }), free(at => rise(at, 3.2)));
+    s.add(outline(CURLED, '#4d4338'), at => rise(at, 1.2, .35));
     s.words(1130, 250, 400, tr('A pit, dug on purpose', 'Una fosa, cavada a propósito'), free(at => between(at, 2.1, 4)), 'is-left');
     s.words(1130, 370, 400, tr('Filled soon after with different earth', 'Rellenada poco después con otra tierra'), free(at => between(at, 2.55, 4)), 'is-left is-small');
     s.words(60, 330, 330, tr('Perhaps a pillow', 'Quizá una almohada'), free(at => rise(at, 3.3)), 'is-left is-gold'); s.add(line('M395 372 L505 392', GOLD, 3), free(at => rise(at, 3.3)));
@@ -71,11 +73,7 @@ const DRAWINGS = {
   'grave-qafzeh'(s, tr) {
     s.add(E('rect', { x: 340, y: 210, width: 920, height: 480, rx: 170, fill: '#2a2119', stroke: EARTH, 'stroke-width': 5 }), at => rise(at, 1));
     // Lying on the back, head to the left, hands brought up to the chest, knees bent to one side
-    const body = E('g', { fill: '#d9cdb826', stroke: INK, 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' },
-      E('circle', { cx: 490, cy: 440, r: 62 }), E('path', { d: 'M560 372 C640 346 760 356 850 384 C890 398 890 486 850 500 C760 528 640 534 560 508 C546 470 546 410 560 372 Z' }),
-      E('path', { d: 'M850 392 L1050 300 L1130 486 M852 492 L1040 408 L1090 572', fill: 'none', 'stroke-width': 30, stroke: '#77705f' }),
-      E('path', { d: 'M592 366 C640 296 706 300 700 402 M592 514 C640 590 712 576 700 474', fill: 'none', 'stroke-width': 24, stroke: '#77705f' }));
-    s.add(body, at => rise(at, 1.1, .3));
+    s.add(outline(ON_BACK, '#4d4338'), at => rise(at, 1.1, .3));
     const antler = 'M676 404 C700 340 760 300 850 262 M722 340 C716 296 730 262 756 236 M776 304 C782 262 806 236 838 220 M676 470 C708 536 770 578 862 612 M724 534 C722 580 738 612 766 636 M786 572 C796 614 820 636 852 652';
     const a = line(antler, GOLD, 13); s.add(a, draw(2, .4)(a));
     s.words(1270, 160, 320, tr('Two deer antlers, touching the hands', 'Dos astas de ciervo que tocan las manos'), at => rise(at, 2.3), 'is-left is-gold'); s.add(line('M1255 215 L880 262', GOLD, 3), at => rise(at, 2.3));
@@ -96,8 +94,8 @@ const DRAWINGS = {
     s.add(E('g', {}, ...[[1340, 742, 0], [1362, 730, 1], [1384, 744, 2], [1352, 764, 2], [1376, 766, 0], [1398, 762, 1]].map(([x, y, c]) => grain(x, y, C[c]))), at => rise(at, 4.02));
     const bee = E('g', {}, E('ellipse', { rx: 26, ry: 16, fill: GOLD }), line('M-6 -15 V15 M8 -13 V13', '#2a2119', 6), E('ellipse', { cx: -4, cy: -20, rx: 13, ry: 18, fill: '#ffffff88', transform: 'rotate(-20)' }), E('ellipse', { cx: 12, cy: -19, rx: 11, ry: 16, fill: '#ffffff66', transform: 'rotate(18)' }));
     s.add(bee, at => { way.length_ ||= way.getTotalLength(); const p = way.getPointAtLength(way.length_ * rise(at, 3.55, .5)); bee.setAttribute('transform', `translate(${p.x} ${p.y})`); return between(at, 3.5, 4.3); });
-    s.words(400, 80, 640, tr('Whole flowers leave one kind of pollen together', 'Las flores enteras dejan junto un solo tipo de polen'), at => rise(at, 3.2));
-    s.words(1190, 80, 640, tr('Bees mix the pollen of different plants', 'Las abejas mezclan polen de plantas distintas'), at => rise(at, 3.6), 'is-gold');
+    s.words(400, 125, 640, tr('Whole flowers leave one kind of pollen together', 'Las flores enteras dejan junto un solo tipo de polen'), at => rise(at, 3.2));
+    s.words(1190, 125, 640, tr('Bees mix the pollen of different plants', 'Las abejas mezclan polen de plantas distintas'), at => rise(at, 3.6), 'is-gold');
     s.words(800, 800, 1500, tr('At Shanidar, about 23 percent of the clumps were mixed', 'En Shanidar, cerca del 23 por ciento de los grumos eran mixtos'), at => rise(at, 4.1));
   },
   'scale-lion'(s, tr, ctx) {
@@ -107,19 +105,17 @@ const DRAWINGS = {
     s.add(E('rect', { x: 560 - w / 2, y: base - h * .985, width: w, height: h, fill: '#6f6f6f' })); s.add(img, at => 1);
     s.add(line(`M330 ${x(0)} V${x(31.1)}` + [0, 10, 20, 30].map(c => ` M330 ${x(c)} h-26`).join(''), GOLD, 4), at => rise(at, 2.02));
     [0, 10, 20, 30].forEach(c => s.words(205, x(c) - 24, 180, c + ' cm', at => rise(at, 2.05), 'is-small is-right'));
-    const hand = 'M1010 700 V640 M950 700 C940 640 932 600 916 560 M1086 700 C1090 660 1092 640 1094 600 M960 600 L938 480 M1004 590 L1000 440 M1050 592 L1064 462 M1092 620 L1118 520 M940 690 L872 590';
-    const o = E('g', { transform: 'translate(0 0)' }, line(hand, INK, 58), line('M960 690 L1070 690 M960 660 L1076 660 M960 630 L1080 630', INK, 66), line(hand, '#0c1219', 50), line('M960 690 L1070 690 M960 660 L1076 660 M960 630 L1080 630', '#0c1219', 58));
-    // The hand is drawn 312 units tall and stands for 19 cm
-    const k = 19 * unit / 330; o.setAttribute('transform', `translate(${1010 - 1010 * k} ${base - 740 * k}) scale(${k})`); s.add(o, at => rise(at, 2.2));
+    // The hand is drawn 372 units tall, from the tip of the middle finger to the wrist, and stands for 19 cm
+    const o = outline(HAND, '#10171f', 4), k = 19 * unit / 372; o.setAttribute('transform', `translate(${1010 - 1010 * k} ${base - 786 * k}) scale(${k})`); s.add(o, at => rise(at, 2.2));
     s.words(1010, 200, 560, tr('31.1 centimeters tall', '31,1 centímetros de alto'), at => rise(at, 2.05), 'is-big');
-    s.words(1330, 560, 380, tr('An adult hand, about 19 cm', 'Una mano adulta, unos 19 cm'), at => rise(at, 2.25), 'is-small is-left');
+    s.words(1170, 580, 330, tr('An adult hand, about 19 cm', 'Una mano adulta, unos 19 cm'), at => rise(at, 2.25), 'is-small is-left');
     s.words(1010, 285, 560, tr('More than 400 hours of carving', 'Más de 400 horas de talla'), at => rise(at, 2.55), 'is-gold');
   },
   beads(s, tr, ctx) {
     const canvas = document.createElement('canvas'); canvas.width = 1600; canvas.height = 900; s.el.insertBefore(canvas, s.svg);
     const g = canvas.getContext('2d'); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    // Two fields, head to head. The rows follow a curve, as beads sewn in rows on clothing do.
-    const field = (n, x0, dir) => Array.from({ length: n }, (_, i) => { const row = i % 50, col = Math.floor(i / 50), u = col / (n / 50), v = (row + .5) / 50 * 2 - 1, half = 210 * (1 - .35 * Math.pow(u, 3)) * (u < .12 ? .55 + u * 3.75 : 1); return [x0 + dir * (u * 620 + 12 * (1 - v * v)) + (rnd() - .5) * 2.4, 440 + v * half + (rnd() - .5) * 2.4, .35 + rnd() * .65]; });
+    // Two fields, head to head, wider at the shoulders and narrowing away. The rows bend, as beads sewn around a body do.
+    const field = (n, x0, dir) => Array.from({ length: n }, (_, i) => { const row = i % 46, u = Math.floor(i / 46) / (n / 46), v = (row + .5) / 46 * 2 - 1, half = 205 * Math.pow(Math.sin(Math.PI * Math.min(.5, .1 + u * 1.7)), .8) * (1 - .52 * Math.pow(u, 1.6)); return [x0 + dir * (u * 640 + 26 * v * v * (1 - u)) + (rnd() - .5) * 5, 420 + v * half + Math.sin(u * 9 + v) * 5 + (rnd() - .5) * 4, .3 + rnd() * .7]; });
     const left = field(5000, 770, -1), right = field(5400, 830, 1); let drawn = -1;
     s.add(E('g'), at => {
       const p = clamp((at - 1.02) / .72), n = Math.round(p * 5400); if (n === drawn) return 1;
@@ -140,7 +136,7 @@ const DRAWINGS = {
     s.svg.append(cut); beam.setAttribute('clip-path', 'url(#mu-beam)'); s.add(beam, at => { cut.firstChild.setAttribute('width', 1600 * rise(at, 2.2, 1.2)); return rise(at, 2.2, .1); });
     s.words(330, 180, 460, tr('Opening above the door', 'Abertura sobre la puerta'), at => rise(at, 2.1), 'is-gold'); s.add(line(`M300 262 L${X(-.6)} ${Y(2.7)}`, GOLD, 3), at => rise(at, 2.1));
     s.words(X(9.5), 715, 600, tr('Passage, 19 meters', 'Pasadizo, 19 metros'), at => rise(at, 2.02)); s.words(X(21.5), 715, 360, tr('Chamber', 'Cámara'), at => rise(at, 2.02));
-    s.words(800, 815, 1400, tr('Side view, from published measurements. The slopes are simplified', 'Vista lateral, con medidas publicadas. Las pendientes están simplificadas'), at => rise(at, 2.02), 'is-small');
+    s.words(800, 815, 1580, tr('Side view, from published measurements. Slopes simplified', 'Vista lateral, con medidas publicadas. Pendientes simplificadas'), at => rise(at, 2.02), 'is-small');
   },
   theories(s, tr) {
     [[620, 350, tr('The mind', 'La mente'), tr('We sense someone there', 'Sentimos que hay alguien'), 1.05, 480, 235], [980, 350, tr('The group', 'El grupo'), tr('Rites build trust', 'Los ritos crean confianza'), 2.05, 1120, 235], [800, 610, tr('Order', 'El orden'), tr('Gods who watch', 'Dioses que vigilan'), 3.05, 800, 655]].forEach(([x, y, a, b, from, tx, ty]) => {

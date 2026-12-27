@@ -1805,8 +1805,8 @@
      },
      "notes": [
       {
-       "x": 0.26,
-       "y": 0.55,
+       "x": 0.25,
+       "y": 0.54,
        "text": {
         "en": "A vulture",
         "es": "Un buitre"
@@ -1981,12 +1981,12 @@
      "from": [
       0.5,
       0.5,
-      1.3
+      2
      ],
      "to": [
       0.5,
-      0.48,
-      0.95
+      0.5,
+      1.72
      ],
      "label": {
       "en": "Plastered skull from Ain Ghazal",
@@ -2278,8 +2278,8 @@
       0.7
      ],
      "label": {
-      "en": "The chamber roof, Newgrange",
-      "es": "El techo de la cámara, Newgrange"
+      "en": "The chamber, Newgrange",
+      "es": "La cámara, Newgrange"
      }
     },
     {
@@ -2423,14 +2423,14 @@
      "type": "photo",
      "img": "kesh-hymn",
      "from": [
+      0.37,
       0.5,
-      0.5,
-      0.35
+      0.2
      ],
      "to": [
+      0.45,
       0.5,
-      0.5,
-      0.7
+      0.62
      ],
      "label": {
       "en": "Kesh temple hymn, a copy of about 1800 to 1600 BCE",
@@ -2462,13 +2462,13 @@
      "img": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
      "from": [
       0.5,
-      0.35,
+      0.24,
       1
      ],
      "to": [
       0.5,
-      0.55,
-      0.8
+      0.25,
+      0.7
      ],
      "label": {
       "en": "Burial chamber of King Unas, Saqqara",
@@ -3240,8 +3240,8 @@
    "file": "shanidar-dig",
    "kind": "site",
    "alt": {
-    "en": "The deep excavation trench inside Shanidar Cave, with ladders and sandbags.",
-    "es": "La profunda zanja de excavación dentro de la cueva de Shanidar, con escaleras y sacos de arena."
+    "en": "The stepped excavation trench inside Shanidar Cave, its walls held up by red boards.",
+    "es": "La zanja escalonada de excavación dentro de la cueva de Shanidar, con las paredes sostenidas por tablas rojas."
    },
    "credit": "Hardscarf",
    "license": "CC BY-SA 4.0",
@@ -3449,8 +3449,8 @@
    "file": "sunghir-spears",
    "kind": "object",
    "alt": {
-    "en": "Long straight spears of ivory in a museum case.",
-    "es": "Lanzas largas y rectas de marfil en una vitrina de museo."
+    "en": "Long, narrow ivory spears in a museum case. The longest runs the whole length of the case.",
+    "es": "Lanzas largas y estrechas de marfil en una vitrina. La más larga recorre toda la vitrina."
    },
    "credit": "Лапоть",
    "license": "CC0 1.0",
@@ -3477,8 +3477,8 @@
    "file": "sunghir-horse",
    "kind": "object",
    "alt": {
-    "en": "A flat ivory animal covered with small drilled dots.",
-    "es": "Un animal plano de marfil cubierto de pequeños puntos perforados."
+    "en": "A small, flat ivory animal with a long head and short legs, dotted with little pits.",
+    "es": "Un pequeño animal plano de marfil, de cabeza larga y patas cortas, salpicado de hoyuelos."
    },
    "credit": "Лапоть",
    "license": "CC0 1.0",
@@ -3505,8 +3505,8 @@
    "file": "sunghir-disc",
    "kind": "object",
    "alt": {
-    "en": "A round ivory disc with openings cut like the spokes of a wheel.",
-    "es": "Un disco redondo de marfil con aberturas recortadas como los radios de una rueda."
+    "en": "A flat, worn ivory disc with a hole at its center.",
+    "es": "Un disco de marfil plano y gastado con un agujero en el centro."
    },
    "credit": "Лапоть",
    "license": "CC0 1.0",
@@ -3589,8 +3589,8 @@
    "file": "gobekli-vulture",
    "kind": "object",
    "alt": {
-    "en": "A tall stone pillar carved with a vulture, other birds, a scorpion and a row of handled shapes.",
-    "es": "Un pilar de piedra alto, tallado con un buitre, otras aves, un escorpión y una hilera de formas con asa."
+    "en": "A broad stone pillar carved with a row of three handled shapes and, below, a vulture with an open wing and other birds. Rubble hides its lower part.",
+    "es": "Un ancho pilar de piedra tallado con una hilera de tres formas con asa y, debajo, un buitre con un ala abierta y otras aves. Los escombros ocultan su parte inferior."
    },
    "credit": "Sue Fleckney",
    "license": "CC BY-SA 2.0",
@@ -3617,8 +3617,8 @@
    "file": "ain-ghazal",
    "kind": "object",
    "alt": {
-    "en": "A human skull with a face modeled over it in pale plaster, the eyes closed.",
-    "es": "Un cráneo humano con un rostro modelado encima en yeso claro, con los ojos cerrados."
+    "en": "Part of a face modeled in pale plaster over a broken human skull, with the slit of a closed eye and a nose.",
+    "es": "Parte de un rostro modelado en yeso claro sobre un cráneo humano roto, con la ranura de un ojo cerrado y una nariz."
    },
    "credit": "Osama Shukir Muhammed Amin",
    "license": "CC BY-SA 4.0",
@@ -3729,8 +3729,8 @@
    "file": "newgrange-beam",
    "kind": "site",
    "alt": {
-    "en": "A narrow golden band of sunlight on the floor of the dark stone passage.",
-    "es": "Una estrecha franja dorada de sol en el suelo del oscuro pasadizo de piedra."
+    "en": "A narrow, bright band of sunlight on the rough floor of the dark stone passage.",
+    "es": "Una franja estrecha y brillante de sol en el suelo áspero del oscuro pasadizo de piedra."
    },
    "credit": "Dentp",
    "license": "CC BY-SA 4.0",
@@ -3757,8 +3757,8 @@
    "file": "newgrange-roof",
    "kind": "site",
    "alt": {
-    "en": "Overlapping stone slabs that close toward the top of the chamber.",
-    "es": "Losas de piedra superpuestas que se cierran hacia lo alto de la cámara."
+    "en": "Tall stones and overlapping slabs inside the chamber.",
+    "es": "Piedras altas y losas superpuestas dentro de la cámara."
    },
    "credit": "O'Dea",
    "license": "CC BY-SA 4.0",
@@ -3813,8 +3813,8 @@
    "file": "kesh-hymn",
    "kind": "object",
    "alt": {
-    "en": "A four-sided block of clay covered with small wedge-shaped writing.",
-    "es": "Un bloque de barro de cuatro caras cubierto de pequeña escritura cuneiforme."
+    "en": "The six faces of a block of clay. Four are covered with small wedge-shaped writing.",
+    "es": "Las seis caras de un bloque de barro. Cuatro están cubiertas de pequeña escritura cuneiforme."
    },
    "credit": "Walters Art Museum",
    "license": "Public domain",
@@ -3953,8 +3953,8 @@
    "file": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
    "kind": "site",
    "alt": {
-    "en": "A stone chamber whose walls are covered with columns of hieroglyphs, under a ceiling of stars.",
-    "es": "Una cámara de piedra con los muros cubiertos de columnas de jeroglíficos, bajo un techo de estrellas."
+    "en": "A stone chamber with a peaked ceiling of carved stars. Columns of small hieroglyphs cover the gable, and painted patterns the wall below.",
+    "es": "Una cámara de piedra con techo a dos aguas de estrellas talladas. Columnas de pequeños jeroglíficos cubren el frontón, y motivos pintados el muro de abajo."
    },
    "credit": "Vincent Brown",
    "license": "CC BY 2.0",
@@ -4258,8 +4258,8 @@
     }
    ],
    "text": {
-    "en": "A tusk is curved. How the makers got straight spears from it is still studied.",
-    "es": "Un colmillo es curvo. Aún se estudia cómo obtuvieron de él lanzas rectas."
+    "en": "Sixteen spears lay beside the two children. The longest is almost two and a half meters.",
+    "es": "Junto a los dos niños había dieciséis lanzas. La más larga mide casi dos metros y medio."
    },
    "src": [
     "sunghir"
@@ -4306,8 +4306,8 @@
     }
    ],
    "text": {
-    "en": "Often called a horse, sometimes a saiga antelope. The rows of dots were drilled one at a time.",
-    "es": "Suele llamarse caballo, a veces antílope saiga. Las hileras de puntos se perforaron una a una."
+    "en": "Often called a horse, sometimes a saiga antelope.",
+    "es": "Suele llamarse caballo, a veces antílope saiga."
    },
    "src": [
     "sunghir"
@@ -4411,27 +4411,35 @@
    ],
    "spots": [
     {
-     "x": 0.26,
-     "y": 0.55,
+     "x": 0.25,
+     "y": 0.54,
      "text": {
-      "en": "A vulture with an open wing",
-      "es": "Un buitre con un ala abierta"
+      "en": "A vulture. Its open wing reaches to the right",
+      "es": "Un buitre. Su ala abierta se extiende a la derecha"
      }
     },
     {
-     "x": 0.42,
-     "y": 0.235,
+     "x": 0.3,
+     "y": 0.24,
      "text": {
       "en": "Three shapes with handles, often called bags. Their meaning is unknown",
       "es": "Tres formas con asa, a menudo llamadas bolsas. Se desconoce su significado"
      }
     },
     {
-     "x": 0.4,
-     "y": 0.84,
+     "x": 0.49,
+     "y": 0.65,
      "text": {
-      "en": "A scorpion",
-      "es": "Un escorpión"
+      "en": "Another bird",
+      "es": "Otra ave"
+     }
+    },
+    {
+     "x": 0.38,
+     "y": 0.63,
+     "text": {
+      "en": "A round shape. What it stands for is not known",
+      "es": "Una forma redonda. No se sabe qué representa"
      }
     }
    ]

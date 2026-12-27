@@ -31,7 +31,7 @@ export class Stage {
     this.watch = new ResizeObserver(() => { this.measure(); ctx.redraw(); }); this.watch.observe(root); this.measure();
   }
   measure() {
-    const w = this.root.clientWidth, h = this.root.clientHeight; if (!w || w === this.width) return;
+    const w = this.root.clientWidth, h = this.root.clientHeight; if (!w || w === this.width && h === this.height) return;  // on a phone the opening is taller than the film
     this.width = w; this.height = h; this.root.style.setProperty('--k', 1600 / w);
     for (const set of this.sets.values()) for (const s of set.shots) s.view.resize?.(w, h);
   }

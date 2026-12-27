@@ -11,7 +11,7 @@ const quiet = matchMedia('(prefers-reduced-motion: reduce)'), still = () => set.
 const light = () => document.documentElement.classList.contains('oa-lite') || innerWidth < 700;
 
 if (lang() === 'es') all('[data-es]').forEach(el => { el.textContent = el.dataset.es; });
-for (const at of ['label', 'placeholder', 'content']) all(`[data-es-${at}]`).forEach(el => { if (lang() === 'es') el.setAttribute(at === 'label' ? 'aria-label' : at, el.getAttribute(`data-es-${at}`)); });
+for (const at of ['label', 'placeholder', 'content']) all(`[data-es-${at}]`).forEach(el => { if (lang() === 'es') { el.setAttribute(at === 'label' ? 'aria-label' : at, el.getAttribute(`data-es-${at}`)); if (at === 'label' && el.title) el.title = el.dataset.esLabel; } });
 document.documentElement.lang = lang();
 
 const [film, timing] = await Promise.all([fetch(root.dataset.src).then(r => r.json()), fetch(root.dataset.timing).then(r => r.json())]);
@@ -66,11 +66,12 @@ function facts(shot) {  // what is on the screen, in words
 }
 function tag(shot) {
   const f = facts(shot), hard = shot.sensitive && !set.hard;
-  $('mu-tag').innerHTML = `<b class="is-${f.kind}">${KINDS[f.kind]}</b> ${esc(f.title)}`; $('mu-credit').innerHTML = `${tr('Picture', 'Imagen')}: ${f.credit}`; $('mu-tell').textContent = f.alt; $('mu-hidden').hidden = !hard; if (hard) $('mu-hidden').textContent = tr('Picture hidden. It shows: ', 'Imagen oculta. Muestra: ') + f.alt;
+  $('mu-tag').innerHTML = `<b class="is-${f.kind}">${KINDS[f.kind]}</b> <span>${esc(f.title)}</span>`; $('mu-credit').innerHTML = `<b>${esc(f.title)}</b>${tr('Picture', 'Imagen')}: ${f.credit}`; $('mu-tell').textContent = f.alt; $('mu-hidden').hidden = !hard; if (hard) $('mu-hidden').textContent = tr('Picture hidden. It shows: ', 'Imagen oculta. Muestra: ') + f.alt;
 }
 const STRENGTH = { strong: tr('Strong evidence', 'Pruebas sólidas'), moderate: tr('Good evidence, some doubt', 'Buenas pruebas, alguna duda'), contested: tr('Contested', 'En disputa'), unknown: tr('Unknown', 'Se desconoce') };
+const SHORT = { strong: tr('strong', 'sólidas'), moderate: tr('good, some doubt', 'buenas, con dudas'), contested: tr('contested', 'en disputa'), unknown: tr('unknown', 'se desconoce') };
 function evidence(c) {
-  const b = $('mu-evidence'); b.hidden = !c; if (c) b.innerHTML = `<i class="is-${c.strength}"></i><span>${tr('Evidence', 'Pruebas')}: ${STRENGTH[c.strength].toLowerCase()}</span>`;
+  const b = $('mu-evidence'); b.hidden = !c; if (c) b.innerHTML = `<i class="is-${c.strength}"></i><span><span>${tr('Evidence', 'Pruebas')}: </span>${SHORT[c.strength]}</span>`;
   const n = c && film.scenes.find(s => s.claims.includes(c)).claims.indexOf(c); all('.mu-claims article').forEach(a => a.classList.toggle('is-now', !!c && a.classList.contains('is-here') && +a.dataset.n === n));
 }
 
@@ -101,8 +102,8 @@ function choose(j, at) {
 }
 function ask() {  // after a scene, when the film is shown to a class
   const s = line.at(clock.t).scene, q = film.guide.watch.find(w => w.scene === s.id); $('mu-ask').hidden = false;
-  $('mu-ask').innerHTML = `<div><p class="mu-kind">${tr('Pause and talk', 'Pausa para conversar')}</p><p>${esc(q ? q.q[lang()] : tr('What was found? What did people do? What may they have believed?', '¿Qué se encontró? ¿Qué hizo la gente? ¿Qué quizá creían?'))}</p><button type="button" class="btn primary" id="mu-next">${tr('Next scene', 'Escena siguiente')}</button></div>`;
-  $('mu-next').onclick = () => { step(1); clock.play(); }; $('mu-next').focus();
+  $('mu-ask').innerHTML = `<div><p class="mu-kind">${tr('Pause and talk', 'Pausa para conversar')}</p><p>${esc(q ? q.q[lang()] : tr('What was found? What did people do? What may they have believed?', '¿Qué se encontró? ¿Qué hizo la gente? ¿Qué quizá creían?'))}</p><button type="button" class="btn primary" id="mu-onward">${tr('Next scene', 'Escena siguiente')}</button></div>`;
+  $('mu-onward').onclick = () => { step(1); clock.play(); }; $('mu-onward').focus();
 }
 function show(to, stay) {
   if (to !== mode && to !== 'watch') { left = mark(); if (clock.playing) clock.pause(); }
@@ -181,6 +182,7 @@ function follow() {
   if (film.scenes.some(s => s.id === h.get('scene'))) { go({ scene: h.get('scene'), at: clamp(parseFloat(h.get('at')) || 0, 0, 99) }); done = true; }
   if (['watch', 'explore', 'investigate'].includes(h.get('mode'))) show(h.get('mode'));
   if (h.get('object')) look(h.get('object'));
+  const part = location.hash.length > 1 ? $(location.hash.slice(1)) : null, fold = part?.closest('details') || part?.querySelector('details'); if (fold) { fold.open = true; part.scrollIntoView(); done = true; }  // #guide, #script, #source-…
   return done;
 }
 clock.voice = set.voice; clock.rate = set.rate; clock.setRate(set.rate); clock.setVolume(set.volume); clock.stopEach = set.each;

@@ -43,6 +43,12 @@
         '<div class="t-lessons" id="lesson-grid">' + lessonCards() + '</div><p class="t-note">' + tr('We find topics by searching the words of each record, so we can miss some. Most lessons describe killing. Read the records yourself before you assign them.', 'Buscamos los temas por palabras en cada registro, así que algo puede escaparse. La mayoría describe muertes. Lea los registros antes de asignarlos.') + '</p></section>';
     }
 
+    /* ---------- A film from the Virtual Museum, with its own study guide (scripts/build_museum.py) ---------- */
+    function museum() {
+      return '<section class="t-part" id="museum"><header><h2>' + tr('A film to watch together', 'Una película para ver en clase') + '</h2><p>' + tr('“Humanity: The Origins of Belief” takes 11 minutes, or 6 for the highlights. It can stop after each scene with a question. The study guide has aims, tasks and standards.', '«La humanidad: los orígenes de la creencia» dura 11 minutos, o 6 si elige lo esencial. Puede detenerse tras cada escena con una pregunta. La guía de estudio tiene objetivos, tareas y estándares.') + '</p></header>' +
+        '<p><a class="btn primary" href="museum/origins-of-belief.html#guide">' + tr('Open the film and its guide', 'Abrir la película y su guía') + '</a></p></section>';
+    }
+
     /* ---------- Cases: a folder with its first document showing ---------- */
     function cases() {
       return '<section class="t-part bleed is-desk" id="investigate"><header><h2>' + tr('Be the investigator', 'Investigue el caso') + '</h2><p>' + tr('Students judge real documents before they learn the answer. Each case takes about one class. Mark the reasoning, not the answer.', 'El alumnado juzga documentos reales antes de saber la respuesta. Cada caso dura una clase. Evalúe el razonamiento, no la respuesta.') + '</p></header><div class="t-cases">' +
@@ -136,7 +142,7 @@
         way('investigate', tr('One class', 'Una clase'), tr('Solve a case', 'Resolver un caso'), tr(n + ' cases, on screen or on paper', n + ' casos, en pantalla o en papel')) +
         way('lessons', tr('Two or three classes', 'Dos o tres clases'), tr('Teach a lesson', 'Dar una lección'), tr(h.lessonKeys().length + ' lessons, planned step by step', h.lessonKeys().length + ' lecciones, planificadas paso a paso')) +
         way('build', tr('Homework', 'Para casa'), tr('Make an assignment', 'Crear una tarea'), tr('Pick records and questions, send one link', 'Elija registros y preguntas y envíe un enlace')) + '</nav>' + bar(section) + begin() +
-        (h.lang === 'es' ? '<p class="room-notice">Las guías y los registros están en inglés por ahora.</p>' : '') + lessons() + cases() + slides() + standards() + handouts() + care() + feedback() +
+        (h.lang === 'es' ? '<p class="room-notice">Las guías y los registros están en inglés por ahora.</p>' : '') + lessons() + museum() + cases() + slides() + standards() + handouts() + care() + feedback() +
         '<p class="t-students">' + tr('This page has answer keys. If you are a student, your work is in the', 'Esta página tiene respuestas. Si es estudiante, su trabajo está en el') + ' <a href="workspace.html">' + tr('Research Workspace', 'Espacio de investigación') + '</a>.</p>';
       if (section) jump(section);
     }

@@ -169,6 +169,11 @@ def practiced(i):
     t = PRACTICED.get(i)
     return f'<p class="bp-practice"><a href="sanctuary.html#practice={i}">{es("What people practice, in the Sanctuary", "Lo que la gente practica, en el Santuario")}</a></p>' if t else ""
 
+def filmed(i):
+    """The way to the exhibition of the Virtual Museum on the same subject."""
+    from build_museum import door
+    return f'<p class="bp-practice">{door("")}</p>' if i == "origins" else ""
+
 def tradition(t, profiles, records):
     """One name inside a family. All look the same, and each says plainly what we have: a full profile, something in a collection, or nothing yet."""
     p = profiles.get(t.get("profile"))
@@ -379,7 +384,7 @@ def collection_page(c, data, records, header, seo, version):
     panels = "".join(f'<figure>{image(m, None, " fetchpriority=\"high\"")}<figcaption><b>{es(m["label"], m["es"])}</b><span>{e_(m["caption"])} {by(m)}</span></figcaption></figure>' for m in c["panels"])
     facts = "".join(f"<div><dt>{es(a, b)}</dt><dd>{cited(c, t)}</dd></div>" for a, b, t in c["facts"])
     body = f"""<a class="skip" href="{here}#main">Skip to content</a>{header}
-<main class="now-page bp-profile bp-collection" id="main">{family_bar(data, here, c["family"])}<header><div class="bp-opening"><a class="bp-back" href="belief.html#area-{c["area"]}">{es("Belief &amp; Power", "Creencia y poder")}</a><h1>{es(c["title"], c["es"])}</h1><p class="now-lede">{e_(c["lede"])}</p><p class="bp-state">{"" if c["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> '}{es("Sources opened", "Fuentes abiertas")} {day(c["checked"])}.</p>{practiced(c["id"])}</div><div class="bp-panels">{panels}</div></header>
+<main class="now-page bp-profile bp-collection" id="main">{family_bar(data, here, c["family"])}<header><div class="bp-opening"><a class="bp-back" href="belief.html#area-{c["area"]}">{es("Belief &amp; Power", "Creencia y poder")}</a><h1>{es(c["title"], c["es"])}</h1><p class="now-lede">{e_(c["lede"])}</p><p class="bp-state">{"" if c["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> '}{es("Sources opened", "Fuentes abiertas")} {day(c["checked"])}.</p>{practiced(c["id"])}{filmed(c["id"])}</div><div class="bp-panels">{panels}</div></header>
 <dl class="bp-facts">{facts}</dl>
 <div class="bp-body"><nav class="bp-index" aria-label="On this page"><details open><summary>{es("On this page", "En esta página")}</summary><ol>{index}</ol></details></nav>
 <div class="bp-text">{"".join(out)}<section class="bp-sources" id="sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Compruébelo usted">Check for yourself</h2>{source_list(c)}<p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</section></div></div></main>"""

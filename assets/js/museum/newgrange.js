@@ -12,7 +12,7 @@ export async function build(ctx) {
   const tex = async (file, colour) => { const t = await loader.loadAsync(ctx.base + 'assets/sanctuary/' + file); t.wrapS = t.wrapT = THREE.RepeatWrapping; if (colour) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; bin.push(t); return t; };
   const [rock, rockN, ground, groundN] = await Promise.all([tex('rock.webp', true), tex('rock-n.webp'), tex('ground.webp', true), tex('ground-n.webp')]);
   const renderer = new THREE.WebGLRenderer({ antialias: !light, powerPreference: 'high-performance' }); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color('#05060a'); scene.fog = new THREE.FogExp2('#0a0806', .028);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#05060a'); scene.fog = new THREE.FogExp2('#0a0806', .016);
   const camera = new THREE.PerspectiveCamera(58, 16 / 9, .05, 60);
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const keep = x => { bin.push(x); return x; };
@@ -21,7 +21,7 @@ export async function build(ctx) {
   const stone = keep(new THREE.MeshStandardMaterial({ map: rock, normalMap: rockN, normalScale: new THREE.Vector2(1.5, 1.5), roughness: .96, color: '#b7a48c' }));
   const shapes = Array.from({ length: 5 }, () => {
     const g = keep(new THREE.BoxGeometry(1, 1, 1, 5, 9, 3)), p = g.attributes.position, a = rnd() * 9, b = rnd() * 9, v = new THREE.Vector3();
-    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const top = v.y > .3 ? (v.y - .3) * .5 : 0; p.setXYZ(i, v.x * (1 - top) + Math.sin(v.y * 5 + a) * .05 + Math.sin(v.z * 7 + b) * .03, v.y + Math.sin(v.x * 4 + b) * .03, v.z * (1 - top * .6) + Math.sin(v.y * 6 + b) * .1 + Math.cos(v.x * 5 + a) * .09); }
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const top = v.y > .3 ? (v.y - .3) * .5 : 0; g.attributes.uv.setXY(i, g.attributes.uv.getX(i) * .55 + a, g.attributes.uv.getY(i) * 1.15 + b); p.setXYZ(i, v.x * (1 - top) + Math.sin(v.y * 5 + a) * .05 + Math.sin(v.z * 7 + b) * .03, v.y + Math.sin(v.x * 4 + b) * .03, v.z * (1 - top * .6) + Math.sin(v.y * 6 + b) * .1 + Math.cos(v.x * 5 + a) * .09); }
     g.computeVertexNormals(); return g;
   });
   const put = shapes.map(() => []), at = new THREE.Object3D();
@@ -46,20 +46,20 @@ export async function build(ctx) {
   scene.add(new THREE.Mesh(strip, keep(new THREE.MeshStandardMaterial({ map: ground, normalMap: groundN, roughness: 1, color: '#8d7a63' }))));
 
   // The sun: the sky in the opening, the shaft in the air and the band on the floor, whose far end moves with the film
-  const gold = new THREE.Color('#ffc163');
+  const gold = new THREE.Color('#ffdca0');
   const sky = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.0, .34)), keep(new THREE.MeshBasicMaterial({ color: '#ffe7b0', fog: false, toneMapped: false }))); sky.position.set(0, 2.32, -.12); scene.add(sky);
   const glow = (vertex, fragment, uniforms) => keep(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms, vertexShader: vertex, fragmentShader: fragment }));
   const reach = { value: 0 }, power = { value: 0 }, plain = 'varying vec2 u;varying float z;void main(){u=uv;vec4 w=modelMatrix*vec4(position,1.);z=w.z;gl_Position=projectionMatrix*viewMatrix*w;}';
   const bandGeo = keep(new THREE.PlaneGeometry(1, 1, 1, 80)); bandGeo.rotateX(-Math.PI / 2);
   { const p = bandGeo.attributes.position; for (let i = 0; i < p.count; i++) { const k = p.getZ(i) + .5, z = 11 + k * 12.6; p.setXYZ(i, p.getX(i) * mix(.62, .34, k), floorY(z) + .035, z); } }
-  scene.add(new THREE.Mesh(bandGeo, glow(plain, 'varying vec2 u;varying float z;uniform float r,p;uniform vec3 c;float h(vec2 q){return fract(sin(dot(floor(q),vec2(41.3,289.1)))*43758.5);}void main(){float e=abs(u.x-.5)*2.,g=mix(h(vec2(u.x*26.,z*38.)),h(vec2(u.x*9.,z*13.)),.5);float a=(1.-smoothstep(.55,1.,e+g*.18))*(1.-smoothstep(r-.7,r,z))*smoothstep(11.,12.5,z);gl_FragColor=vec4(c*(1.5+g*.9),a*p*.8);}', { r: reach, p: power, c: { value: gold } })));
+  scene.add(new THREE.Mesh(bandGeo, glow(plain, 'varying vec2 u;varying float z;uniform float r,p;uniform vec3 c;float h(vec2 q){return fract(sin(dot(floor(q),vec2(41.3,289.1)))*43758.5);}void main(){float e=abs(u.x-.5)*2.,g=mix(h(vec2(u.x*26.,z*38.)),h(vec2(u.x*9.,z*13.)),.5);float a=(1.-smoothstep(.55,1.,e+g*.18))*(1.-smoothstep(r-.7,r,z))*smoothstep(11.,12.5,z);gl_FragColor=vec4(c*(.62+g*.5),a*p*.95);}', { r: reach, p: power, c: { value: gold } })));
   const shaftGeo = keep(new THREE.BufferGeometry()), far = [23.4, 2.06];
   { const pos = [], uv = [], idx = []; for (let k = 0; k < 7; k++) { const x = (k / 6 - .5); pos.push(x * .84, 2.2, 0, x * .84, 2.46, 0, x * .3, far[1], far[0] - 3.4, x * .3, far[1] + .05, far[0]); uv.push(0, 0, 0, 1, 1, 0, 1, 1); const b = k * 4; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } shaftGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); shaftGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); shaftGeo.setIndex(idx); }
-  scene.add(new THREE.Mesh(shaftGeo, glow(plain, 'varying vec2 u;varying float z;uniform float r,p;uniform vec3 c;void main(){float a=sin(clamp(u.y,0.,1.)*3.1416)*(1.-smoothstep(r-2.,r,z))*mix(1.,.35,u.x);gl_FragColor=vec4(c,a*p*.075);}', { r: reach, p: power, c: { value: gold } })));
+  scene.add(new THREE.Mesh(shaftGeo, glow(plain, 'varying vec2 u;varying float z;uniform float r,p;uniform vec3 c;void main(){float a=sin(clamp(u.y,0.,1.)*3.1416)*(1.-smoothstep(r-2.,r,z))*mix(1.,.35,u.x);gl_FragColor=vec4(c,a*p*.11);}', { r: reach, p: power, c: { value: gold } })));
   const halo = new THREE.Mesh(keep(new THREE.PlaneGeometry(5, 3.4)), glow(plain, 'varying vec2 u;varying float z;uniform float p;uniform vec3 c;void main(){float d=length((u-.5)*vec2(2.,2.6));gl_FragColor=vec4(c,pow(max(0.,1.-d),3.)*p*.5);}', { p: power, c: { value: gold } })); halo.position.set(0, 2.32, .5); scene.add(halo);
   // Light thrown back from the band onto the stones
-  const bounce = [13, 16, 19, 22].map(z => { const l = new THREE.PointLight('#ffb45e', 0, 7, 1.7); l.position.set(0, floorY(z) + .35, z); scene.add(l); return l; });
-  const door = new THREE.PointLight('#ffd9a0', 0, 9, 1.6); door.position.set(0, 2.3, 1.1); scene.add(door); scene.add(new THREE.HemisphereLight('#5a6a86', '#1b140e', .34));
+  const bounce = [13, 16, 19, 22].map(z => { const l = new THREE.PointLight('#ffbe78', 0, 9, 1.5); l.position.set(0, floorY(z) + .35, z); scene.add(l); return l; });
+  const door = new THREE.PointLight('#ffd9a0', 0, 9, 1.6); door.position.set(0, 2.3, 1.1); scene.add(door); scene.add(new THREE.HemisphereLight('#8296b8', '#2a2018', .85));
 
   let ratio = 1, slow = 0, last = 0, width = 1600, height = 900;
   const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, light ? 1 : 1.75) * ratio); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
@@ -71,7 +71,7 @@ export async function build(ctx) {
       const p = soft(clamp((at - 2) / 1.35)), q = still ? .72 : p, z = mix(9.5, 22.7, q);  // back along the passage, ahead of the light, into the chamber
       camera.position.set(mix(.12, .34, q), floorY(z) + mix(1.32, 1.05, q), z); camera.lookAt(0, mix(2.2, 2.35, q), mix(0, 6, q));
       reach.value = mix(11, 23.4, soft(clamp((at - 2.35) / 1.0))); power.value = clamp((at - 2.05) * 2.4); door.intensity = 9 * power.value; sky.material.color.set('#ffe7b0').multiplyScalar(.25 + .75 * power.value);
-      for (const l of bounce) l.intensity = 2.6 * clamp((reach.value - l.position.z + .8) / 1.5) * power.value;
+      for (const l of bounce) l.intensity = 7.5 * clamp((reach.value - l.position.z + .8) / 1.5) * power.value;
       const now = performance.now(), took = now - last; last = now; renderer.render(scene, camera);
       if (took > 40 && took < 400) { if (++slow > 25 && ratio > .5) { ratio *= .8; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
       if (stats) { stats.triangles = renderer.info.render.triangles; stats.ratio = ratio; }

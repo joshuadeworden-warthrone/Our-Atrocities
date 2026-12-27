@@ -18,7 +18,7 @@ export function map(shot, ctx) {
     render({ p, still, at }) {
       const a = shot.from, b = shot.to, q = still ? 1 : clamp(p * 1.25), e = q * q * (3 - 2 * q), lon = a[0] + (b[0] - a[0]) * e, lat = a[1] + (b[1] - a[1]) * e;
       const far = Math.hypot(b[0] - a[0], b[1] - a[1]), rise = 1 + Math.sin(Math.PI * e) * clamp(far / Math.max(a[2], b[2]) - .5, 0, .8), span = a[2] * Math.pow(b[2] / a[2], e) * rise;
-      const sx = W / span, sy = sx / Math.cos(lat * Math.PI / 180), X = l => W / 2 + (l - lon) * sx, Y = l => H / 2 - (l - lat) * sy, key = [lon, lat, span, W].join();
+      const sx = W / span, sy = sx / Math.cos(lat * Math.PI / 180), X = l => W / 2 + (l - lon) * sx, Y = l => H / 2 - (l - lat) * sy, key = [lon, lat, span, W, H].join();
       if (key !== drawn && land) {
         drawn = key; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0a1018'; g.fillRect(0, 0, canvas.width, canvas.height);
         const west = lon - span / 2, east = lon + span / 2, half = H / 2 / sy, step = span > 80 ? 20 : span > 40 ? 10 : 5;
