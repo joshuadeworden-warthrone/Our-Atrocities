@@ -320,6 +320,13 @@ def source_list(p):
     return "".join(f'<h3>{es(a, b)}</h3><ol>' + "".join(source(s) for s in p["sources"] if s["tier"] == n) + "</ol>" for n, a, b in (
         (1, "Primary sources", "Fuentes primarias"), (2, "Scholarship and investigations", "Estudios e investigaciones"), (3, "Reference works and press", "Obras de referencia y prensa")) if any(s["tier"] == n for s in p["sources"]))
 
+def long_name(p):
+    """A name of one long word in wide letters, such as Haudenosaunee, is set a little smaller so that it stays inside its column.
+    The width is a rough count: narrow letters as a half, m and w as one and a half."""
+    width = max(sum(0.5 if c in "fijlrt" else 1.5 if c in "mw" else 1 for c in word.lower()) for word in p["name"].split())
+    return ' style="font-size:clamp(56px,8.5vw,140px)"' if width > 12.4 else ""
+
+
 def profile_page(p, data, records, refusers, header, seo, version):
     out = []
     here = f"belief/{p['id']}.html"
@@ -340,7 +347,7 @@ def profile_page(p, data, records, refusers, header, seo, version):
     facts = "".join(f"<div><dt>{es(a, b)}</dt><dd>{cited(p, c)}</dd></div>" for a, b, c in p["facts"])
     m = p["photo"]
     body = f"""<a class="skip" href="{here}#main">Skip to content</a>{header}
-<main class="now-page bp-profile" id="main">{family_bar(data, here, subject["id"])}<header>{image(m, None, ' fetchpriority="high"')}<div><a class="bp-back" href="belief.html#{subject["id"]}">{es("Belief &amp; Power", "Creencia y poder")}: {es(subject["name"], subject["es"])}</a><h1>{es(p["name"], p["es"])}</h1><p class="now-lede">{e_(p["lede"])}</p><p class="bp-state">{"" if p["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '}{es("Sources opened", "Fuentes abiertas")} {day(p["checked"])}.</p>{practiced(p["id"])}</div><p class="bp-caption">{e_(m["caption"])} {by(m)}</p></header>
+<main class="now-page bp-profile" id="main">{family_bar(data, here, subject["id"])}<header>{image(m, None, ' fetchpriority="high"')}<div><a class="bp-back" href="belief.html#{subject["id"]}">{es("Belief &amp; Power", "Creencia y poder")}: {es(subject["name"], subject["es"])}</a><h1{long_name(p)}>{es(p["name"], p["es"])}</h1><p class="now-lede">{e_(p["lede"])}</p><p class="bp-state">{"" if p["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '}{es("Sources opened", "Fuentes abiertas")} {day(p["checked"])}.</p>{practiced(p["id"])}</div><p class="bp-caption">{e_(m["caption"])} {by(m)}</p></header>
 <dl class="bp-facts">{facts}</dl>
 {timeline(p)}
 <div class="bp-body"><nav class="bp-index" aria-label="The nine parts"><details open><summary>{es("The nine parts", "Las nueve partes")}</summary><ol>{index}</ol></details></nav>
