@@ -32,7 +32,13 @@ def one(line):
             f, b, ct = get(v, 30); alt.append((f, title(b, ct)))
         except Exception: pass
     return u, why, alt, way(u)
-n, of = map(int, sys.argv[1:3]); lines = pathlib.Path("scripts/probe.txt").read_text().strip().split("\n")[n::of]
+n, of = map(int, sys.argv[1:3])
+if n == 0:
+    for q in ("sites.tufts.edu/atrocityendings/2015/", "sites.tufts.edu/atrocityendings/?p="):
+        try:
+            for r in json.loads(get("https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original&filter=statuscode:200&matchType=prefix&collapse=urlkey&limit=400&url=" + urllib.parse.quote(q, safe=""), 90)[1])[1:]: print("TUFTS", *r)
+        except Exception as e: print("TUFTS ERR", e)
+lines = pathlib.Path("scripts/probe.txt").read_text().strip().split("\n")[n::of]
 with cf.ThreadPoolExecutor(2) as ex:
     for u, why, alt, w in ex.map(one, lines):
         print("@@", u, "|", why[:40]); [print("  ALT", *a) for a in alt]; [print("  WAY", *a) for a in w]; sys.stdout.flush()
