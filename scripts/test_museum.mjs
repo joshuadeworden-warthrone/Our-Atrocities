@@ -1,6 +1,7 @@
 // The Virtual Museum: the film keeps time with its voice, every way of moving about lands on the right moment, the evidence and objects open, a visit is remembered
 // only in the browser, and the exhibition still works without 3D, without sound, without pictures and without JavaScript.
 // It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
+// The parts play the first film; scripts/test_observatory.mjs looks at the one with a sky.
 // Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys lens more files lobby touch fail devices class memory theia)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
@@ -16,7 +17,7 @@ const server=createServer((q,r)=>{const file=join(home,normalize(decodeURICompon
  const data=readFileSync(file),head={'Content-Type':KINDS[extname(file)]||'application/octet-stream','Accept-Ranges':'bytes'},m=/^bytes=(\d+)-(\d*)$/.exec(q.headers.range||'');if(!m){r.writeHead(200,{...head,'Content-Length':data.length});return r.end(data);}
  const a=+m[1],b=Math.min(m[2]?+m[2]:Infinity,data.length-1);r.writeHead(206,{...head,'Content-Length':b-a+1,'Content-Range':`bytes ${a}-${b}/${data.length}`});r.end(data.subarray(a,b+1));});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/`;
-const FILMS=readdirSync(new URL('data/museum/',root)).map(f=>JSON.parse(read('data/museum/'+f))),film=FILMS[0],timing=JSON.parse(read(`assets/museum/${film.id}/timing.json`)),PAGE=`museum/${film.id}.html`;
+const FILMS=readdirSync(new URL('data/museum/',root)).map(f=>JSON.parse(read('data/museum/'+f))),film=FILMS.find(f=>f.id===(process.env.OA_FILM||'origins-of-belief')),timing=JSON.parse(read(`assets/museum/${film.id}/timing.json`)),PAGE=`museum/${film.id}.html`;
 const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
 async function visit({hash='',lang='en',size=[1280,860],init,routes,path=PAGE,fails=false,state,...more}={}){
  const context=await browser.newContext({viewport:{width:size[0],height:size[1]},...more}),page=await context.newPage(),errors=[],away=[];page.setDefaultTimeout(TIME);

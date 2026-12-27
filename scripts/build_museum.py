@@ -27,6 +27,8 @@ two = lambda t: es(t["en"], t["es"])
 minutes = lambda s: max(1, round(s / 60))
 stamp = lambda *paths: hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
 
+def at_(f): return f' style="object-position:{f["posterAt"]}"' if f.get("posterAt") else ""  # which part of a tall poster shows in a wide frame
+
 def sky_version():
     """The one version of the Observatory's scripts and star data, the same on its own page (build_observatory.py) and in the films."""
     from build_observatory import VERSION_OF; return stamp(*VERSION_OF())
@@ -176,7 +178,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
 <p class="mu-hidden" id="mu-hidden" hidden></p>
 <p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button>
-<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}" fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
+<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
 <p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button></p></div></div>
 <div class="mu-ask" id="mu-ask" hidden></div>
 <div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p></div></div>

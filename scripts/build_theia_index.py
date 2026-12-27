@@ -113,7 +113,8 @@ def build():
     index["sanctuary"] = sanctuary_index()
     # The Virtual Museum: exhibitions, scenes and objects (Theia.museum).
     from build_museum import search_index as museum_index
-    index["museum"] = museum_index()
+    from build_observatory import search_index as observatory_index
+    index["museum"] = museum_index() + [x | {"note": "In the Celestial Observatory", "noteEs": "En el Observatorio Celeste"} for x in observatory_index()]
     out = DATA / "theia-index.json"
     out.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index["events"]), len(index["people"]), out.stat().st_size
