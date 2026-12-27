@@ -9,11 +9,13 @@ The site runs on any domain. Only two things name the address:
 
 A browser keeps saved things for one address only. Sanctuary journals, altars and candles, and the Research Workspace, do not follow the site to a new domain. GitHub also redirects the old address at once, and after that a visitor can no longer reach what they saved there. So start weeks before:
 
-1. Put the new address in `moving_to` in `data/site.json` and run `python3 scripts/build_pages.py`. The Sanctuary then asks visitors to save a copy as a file. Publish this and leave it up for at least a month.
+1. Put the new address in `moving_to` in `data/site.json` and run `python3 scripts/build_pages.py`. The Sanctuary, the Research Workspace and the teachers' page then ask visitors to save a copy as a file. Publish this and leave it up for at least a month.
 2. Tell people in other places too, because someone who does not visit in that time will not see it.
-3. After the move, empty `moving_to` again. Visitors open their file under Journal, "Copies, saved altars and erasing", "Open a saved file", "Add it to what is here".
+3. After the move, empty `moving_to` again. There are two files, one for each place:
+   - The Sanctuary's: under Journal, "Copies, saved altars and erasing", "Open a saved file", "Add it to what is here".
+   - The Research Workspace's: under "Keep your work safe", "Open a backup file". It also holds a teacher's saved assignments and draft.
 
-The Research Workspace has a backup file of its own. The notice does not cover it yet.
+Not carried over, because each is quick to do again: quiz progress on records, the place reached in a guided tour, and display settings.
 
 ## Steps
 

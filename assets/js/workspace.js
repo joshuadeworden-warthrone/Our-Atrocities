@@ -159,8 +159,9 @@
       preview();
       $('desk-import').addEventListener('change', function () { c.importFile(this.files[0]); });
     }
+    function saveCopy() { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); c.msg(tr('Backup file saved.', 'Copia guardada.')); }
     function carryOut(action) {
-      if (action === 'backup') { R.download(JSON.stringify({ version: 1, saved: { record: R.ids('record'), collection: R.ids('collection'), source: R.ids('source') }, investigations: OAWebSave.list(), notes: R.notes(), classroom: A.backup() }, null, 2), 'our-atrocities-workspace.json', 'application/json'); c.msg(tr('Backup file saved.', 'Copia guardada.')); return; }
+      if (action === 'backup') { saveCopy(); return; }
       var f = $('workspace-format').value;
       if (STYLES.indexOf(f) < 0) { c.exportFiles(toCite().map(function (x) { return x.files; }), f, action === 'download'); return; }
       var html = cited(f).map(function (h) { return '<p>' + h + '</p>'; }).join('');
@@ -207,6 +208,8 @@
       else if (t.id === 'workspace-format') { if (STYLES.indexOf(t.value) >= 0) R.write('oa-cite-style', t.value); preview(); }
       else if (t.dataset.wSide) { var i = +t.dataset.wSide, was = sides[i], other = sides.indexOf(t.value); if (t.value) { if (other >= 0 && was) sides[other] = was; if (other < 0 || was) sides[i] = t.value; } else sides.splice(i, 1); items(); root.querySelector('[data-w-side="' + i + '"]').focus(); }
     });
+    // The notice that the site is moving (scripts/build_pages.py) stands above every room.
+    var copy = document.querySelector('[data-save-copy]'); if (copy) copy.addEventListener('click', saveCopy);
     // Saving from the search keeps the reader's place: only the shelf, the citations and the counts are drawn again.
     document.addEventListener('oa-workspace-change', changed);
 
