@@ -30,6 +30,12 @@ kept = "\n".join(c.report([(e, s, u, "https://web.archive.org/x") for e, s, u, _
 assert "0 are gone, 2 are gone but have an archived copy" in kept, kept
 assert c.report([("e", "s1", "https://a.example/x", "")], {"https://a.example/x": "URLError: certificate verify failed: unable to get local issuer"}, datetime.date(2026, 1, 1))[3].count("1 have an incomplete certificate")
 
+# A site that stops answering is left alone after five tries, and one answer starts the count again.
+asked = []
+def silent(u): asked.append(u); return 200 if u == 3 else "URLError: timed out"
+out = c.visit(range(20), silent)
+assert asked == list(range(9)) and out[8].startswith("URLError") and out[9] == out[19] == c.QUIET, (asked, out)
+
 # Every file is read, pictures and licenses are not taken for sources, and nothing that is not an address comes out.
 rows = list(c.entries()); seen = {r[0] for r in rows}
 for f in c.MORE: assert f.removesuffix(".json") in seen, f

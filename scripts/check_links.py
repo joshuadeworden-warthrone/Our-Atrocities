@@ -106,14 +106,25 @@ def status(url):
     # Many sites answer HEAD wrongly, so only GET can say that a page is missing.
     return result if opens(result) else ask(url, "GET", 40)
 
+QUIET = "the site stopped answering"
+
+def visit(urls, ask_one):
+    """Ask one site for its pages, one at a time. After five in a row with no answer the rest are left, or one slow site holds up the whole check."""
+    out, silent = {}, 0
+    for u in urls:
+        out[u] = ask_one(u) if silent < 5 else QUIET
+        silent = 0 if isinstance(out[u], int) or out[u] in GONE else silent + 1
+    return out
+
 def check(urls):
-    """Each site is asked one thing at a time; many sites are asked at once. What gave no answer is asked again at the end."""
-    sites = collections.defaultdict(list)
-    for u in urls: sites[urllib.parse.urlsplit(u).netloc].append(u)
+    """Many sites are asked at once, but each only for one thing at a time. What gave no answer is asked again at the end."""
+    def rounds(some, ask_one):
+        sites = collections.defaultdict(list)
+        for u in some: sites[urllib.parse.urlsplit(u).netloc].append(u)
+        return {u: r for part in ex.map(lambda us: visit(us, ask_one), sorted(sites.values(), key=len, reverse=True)) for u, r in part.items()}
     with cf.ThreadPoolExecutor(32) as ex:
-        res = {u: r for part in ex.map(lambda us: [(u, status(u)) for u in us], sorted(sites.values(), key=len, reverse=True)) for u, r in part}
-        again = [u for u, r in res.items() if not opens(r) and r not in GONE and r not in REFUSED]
-        res.update(zip(again, ex.map(lambda u: ask(u, "GET", 60), again)))
+        res = rounds(urls, status)
+        res.update(rounds([u for u, r in res.items() if not opens(r) and r not in GONE and r not in REFUSED], lambda u: ask(u, "GET", 60)))
     return res
 
 def report(rows, res, today):
