@@ -1,0 +1,166 @@
+// The Virtual Museum: the film keeps time with its voice, every way of moving about lands on the right moment, the evidence and objects open, a visit is remembered
+// only in the browser, and the exhibition still works without 3D, without sound, without pictures and without JavaScript.
+// It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
+// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys fail devices class memory theia)
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {extname,join,normalize} from 'node:path';
+import {chromium} from 'playwright';
+import {Timeline,clockText} from '../assets/js/museum/timeline.js';
+import {frame} from '../assets/js/museum/photo.js';
+const root=new URL('../',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8'),want=process.argv.slice(2),TIME=+process.env.OA_TIMEOUT||30000;
+const KINDS={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'},home=fileURLToPath(root);
+const server=createServer((q,r)=>{const file=join(home,normalize(decodeURIComponent(q.url.split('?')[0])));if(!file.startsWith(home)||!existsSync(file)||!statSync(file).isFile()){r.writeHead(404);return r.end();}
+ const data=readFileSync(file),head={'Content-Type':KINDS[extname(file)]||'application/octet-stream','Accept-Ranges':'bytes'},m=/^bytes=(\d+)-(\d*)$/.exec(q.headers.range||'');if(!m){r.writeHead(200,{...head,'Content-Length':data.length});return r.end(data);}
+ const a=+m[1],b=Math.min(m[2]?+m[2]:Infinity,data.length-1);r.writeHead(206,{...head,'Content-Length':b-a+1,'Content-Range':`bytes ${a}-${b}/${data.length}`});r.end(data.subarray(a,b+1));});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/`;
+const FILMS=readdirSync(new URL('data/museum/',root)).map(f=>JSON.parse(read('data/museum/'+f))),film=FILMS[0],timing=JSON.parse(read(`assets/museum/${film.id}/timing.json`)),PAGE=`museum/${film.id}.html`;
+const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+async function visit({hash='',lang='en',size=[1280,860],init,routes,path=PAGE,fails=false,state,...more}={}){
+ const context=await browser.newContext({viewport:{width:size[0],height:size[1]},...more}),page=await context.newPage(),errors=[],away=[];page.setDefaultTimeout(TIME);
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
+ page.on('request',r=>{if(!r.url().startsWith(base)&&!/^(blob|data):/.test(r.url())||r.method()!=='GET')away.push(r.url());});
+ await page.addInitScript(([l,s])=>{if(!localStorage.getItem('oa-research-language'))localStorage.setItem('oa-research-language',JSON.stringify(l));if(s&&!localStorage.getItem('oa-museum'))localStorage.setItem('oa-museum',JSON.stringify(s));},[lang,state]);
+ if(init)await page.addInitScript(init);if(routes)await routes(page);
+ await page.goto(base+path+hash);if(path===PAGE&&more.javaScriptEnabled!==false)await page.waitForSelector('body[data-ready]');
+ return {page,context,errors,away,now:()=>page.evaluate(()=>({t:oaMuseum.clock.t,playing:oaMuseum.clock.playing,speaks:oaMuseum.clock.speaks,...oaMuseum.mark(),total:oaMuseum.line.total,scenes:oaMuseum.line.scenes.length})),
+  until:(f,a)=>page.waitForFunction(f,a),close:async()=>{if(!fails)assert.deepEqual(errors,[],'no errors on the page');assert.deepEqual(away,[],'nothing is sent or fetched outside this site');await context.close();}};
+}
+const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`);
+
+const parts={
+ // Without a browser: one line of time, and marks that mean the same moment in both languages and every journey.
+ async time(){
+  for(const f of FILMS){const t=JSON.parse(read(`assets/museum/${f.id}/timing.json`));
+   for(const lang of ['en','es'])for(const j of f.journeys){
+    const line=new Timeline(f,t,lang,j.scenes?j:null);assert.equal(line.scenes.length,(j.scenes||f.scenes).length,j.id);
+    for(const s of line.scenes){
+     for(let at=0;at<s.data.lines.length;at+=.37){const time=line.time({scene:s.id,at}),back=line.mark(time);assert.equal(back.scene,s.id);near(back.at,at,.01,`${lang} ${s.id} there and back`);}
+     assert.equal(s.lines.length,s.data.lines.length,s.id+': one time for every line');let last=0;for(const [a,b,text] of s.captions){assert.ok(a>=last-.01&&b>a&&b<=s.seconds+.5&&text.trim(),`${lang} ${s.id}: captions in order`);assert.ok(b-a>=.6,`${lang} ${s.id}: a caption stays long enough: ${text}`);last=a;}
+     let shot=-1;for(const x of s.data.shots){assert.ok(x.at>shot&&x.at<s.data.lines.length,`${s.id}: shots in order`);shot=x.at;}assert.equal(s.data.shots[0].at,0,s.id+': a picture from the first moment');
+     assert.ok(existsSync(new URL(`assets/museum/${f.id}/${lang}/${s.id}.mp3`,root)));
+    }
+    assert.equal(line.mark(line.total+99).scene,line.scenes.at(-1).id);assert.equal(line.mark(-5).scene,line.scenes[0].id);
+   }
+  }
+  for(const v of [[.5,.5,1],[0,0,.3],[1,1,.4],[.5,.1,.9],[.4,.9,1.5]])for(const ratio of [.5,.67,1,1.6]){const r=frame(v,ratio,1600,900);if(v[2]<1){assert.ok(r.x<=.01&&r.x+r.w>=1599.9,'no empty edge beside a picture');if(r.h>=900)assert.ok(r.y<=.01&&r.y+r.h>=899.9,'or above it');}}
+  assert.equal(clockText(667.2),'11:07');
+ },
+ // The film by itself: voice, picture and subtitle stay together, scenes follow one another, pause holds still, and it ends.
+ async play(){
+  const v=await visit(),{page}=v;await page.click('[data-start=full]');await v.until(()=>oaMuseum.clock.t>3);
+  const s=await page.evaluate(async()=>{let worst=0,captions=0,n=0;const {clock}=oaMuseum;for(const end=performance.now()+4000;performance.now()<end;){await new Promise(requestAnimationFrame);if(clock.waiting||!clock.playing)continue;n++;const m=oaMuseum.line.at(clock.t);worst=Math.max(worst,Math.abs(m.scene.start+clock.el.currentTime-clock.t));const c=oaMuseum.line.caption(m.scene,m.local);if((c?c[2]:'')===document.querySelector('#mu-caption span').textContent)captions++;}return {worst,captions,n};});
+  assert.ok(s.n>20,'pictures were drawn');assert.ok(s.worst<.3,'voice and picture are together: '+s.worst);assert.ok(s.captions>=s.n*.9,'the subtitle is the one being said '+JSON.stringify(s));
+  const second=await page.evaluate(()=>oaMuseum.line.scenes[1].start);await page.evaluate(t=>oaMuseum.clock.seek(t-1.2),second);await v.until(t=>oaMuseum.clock.t>t+.6,second);assert.equal((await v.now()).scene,film.scenes[1].id,'the next scene follows');assert.ok((await v.now()).playing);
+  await page.keyboard.press('k');const a=await v.now();await page.waitForTimeout(500);const b=await v.now();assert.equal(a.playing,false);assert.equal(a.t,b.t,'pause holds the moment');assert.equal(await page.getAttribute('#mu-play','aria-label'),'Play');
+  await page.click('#mu-play');await v.until(t=>oaMuseum.clock.t>t+.5,b.t);
+  for(const [scene,at] of [['lion-man',3.4],['caves',1.2],['newgrange',2.6]]){await page.evaluate(([scene,at])=>oaMuseum.go({scene,at},true),[scene,at]);await page.waitForFunction(()=>!oaMuseum.clock.waiting&&!oaMuseum.clock.el.seeking&&oaMuseum.clock.el.readyState>2);await page.waitForTimeout(400);
+   const m=await page.evaluate(()=>oaMuseum.clock.tick(performance.now())&&({...oaMuseum.mark(),gap:Math.abs(oaMuseum.line.at(oaMuseum.clock.t).scene.start+oaMuseum.clock.el.currentTime-oaMuseum.clock.t)}));assert.equal(m.scene,scene);assert.ok(m.at>=at-.02&&m.at<at+.5,`a jump while playing lands on its line: ${m.at} for ${at}`);assert.ok(m.gap<.3,'and the voice is there too: '+m.gap);}
+  await page.evaluate(()=>oaMuseum.clock.seek(oaMuseum.line.total-1));await page.waitForSelector('#mu-end:not([hidden])');assert.equal((await v.now()).playing,false,'the film ends');
+  console.log('  worst gap between voice and picture',s.worst.toFixed(3)+' s over',s.n,'frames');await v.close();
+ },
+ // Every way of moving about.
+ async move(){
+  const v=await visit(),{page}=v,lines=film.scenes.length;assert.equal((await v.now()).scenes,lines);
+  await page.locator('#mu-time').evaluate(e=>{e.value=300;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});near((await v.now()).t,300,.2,'the bar moves the film');assert.ok(await page.isHidden('#mu-poster'));
+  const at=(await v.now()).scene,i=film.scenes.findIndex(s=>s.id===at);await page.click('#mu-next');assert.equal((await v.now()).scene,film.scenes[i+1].id);await page.click('#mu-prev');assert.equal((await v.now()).scene,film.scenes[i].id);
+  for(const s of film.scenes){await page.evaluate(id=>{oaMuseum.go({scene:id,at:.5});oaMuseum.frame();},s.id);assert.equal((await v.now()).scene,s.id);assert.ok((await page.textContent('#mu-now h2')).includes(s.title.en));}
+  await page.evaluate(()=>oaMuseum.go({scene:'gobekli',at:2.5}));await page.click('[data-journey=highlights]');let n=await v.now();assert.equal(n.scene,'gobekli','the moment stays when the journey changes');near(n.at,2.5,.02,'to the line');assert.equal(n.scenes,film.journeys[1].scenes.length);
+  await page.click('[data-journey=graves]');n=await v.now();assert.ok(film.journeys.find(j=>j.id==='graves').scenes.includes(n.scene));
+  await page.evaluate(()=>oaMuseum.go({scene:'caves',at:0}));assert.equal((await v.now()).scenes,lines,'a scene outside the journey opens the full film');
+  await page.click('#mu-link');const link=await page.evaluate(()=>oaMuseum.mark());
+  const w=await visit({hash:`#scene=${link.scene}&at=2.4`});n=await w.now();assert.equal(n.scene,link.scene,'a link opens its moment');near(n.at,2.4,.02,'to the line');assert.ok(await w.page.isHidden('#mu-poster'));await w.close();
+  const x=await visit({hash:'#scene=nowhere&at=x&mode=zzz&journey=q'});assert.equal((await x.now()).t,0,'a broken link opens the beginning');await x.close();
+  const g=await visit({hash:'#guide'});assert.ok(await g.page.isVisible('#mu-class'),'a link to the study guide opens it');await g.close();
+  await v.close();
+ },
+ // Investigate and Explore keep the place in the film.
+ async evidence(){
+  const v=await visit(),{page}=v,s=film.scenes.find(s=>s.id==='shanidar'),c=s.claims[0];await page.evaluate(([scene,at])=>oaMuseum.go({scene,at}),[s.id,c.line+.6]);
+  await page.waitForFunction(()=>document.getElementById('mu-evidence').textContent.startsWith('Evidence: '));await page.click('#mu-play');await page.waitForTimeout(300);await page.click('#mu-evidence');const at=await v.now();assert.equal(at.playing,false,'looking at evidence pauses the film');
+  const card=page.locator('.mu-claims article.is-now');assert.ok((await card.textContent()).includes(c.text.en));assert.ok((await card.locator('.mu-src a').count())===c.src.length);assert.ok(await card.isVisible());
+  for(const f of film.scenes.flatMap(s=>s.claims.map((c,n)=>`claim-${s.id}-${n}`)))assert.equal(await page.locator('#'+f).count(),1,f);
+  await page.click('[role=tab][data-mode=explore]');assert.ok(await page.isVisible('.mu-objects'));await page.click('[data-go="writing.0"]');assert.equal((await v.now()).scene,'writing');
+  await page.click('[role=tab][data-mode=watch]');await page.click('#mu-return');const back=await v.now();assert.equal(back.scene,s.id,'back to where the film was');near(back.at,at.at,.3,'to the line');
+  await page.locator('#script summary').first().click();await page.fill('#mu-find','neandert');const found=await page.locator('.mu-script .mu-line:visible').count();assert.ok(found>0&&found<40,'search in the words of the film '+found);await page.fill('#mu-find','');
+  const cite=await page.locator('[data-cite-title]').count();assert.equal(cite,1);await page.click('[data-cite-title]');await page.waitForSelector('.oa-cite');assert.ok((await page.textContent('.oa-cite')).includes(film.title.en),'the film can be cited');await v.close();
+ },
+ // Objects up close, by pointer and by keyboard.
+ async objects(){
+  const v=await visit({hash:'#mode=explore'}),{page}=v;
+  await page.click('[data-object=lion-man]');await page.waitForSelector('.mu-viewer[open]');assert.ok(page.url().endsWith('#object=lion-man'));const size=()=>page.locator('.mu-table img').evaluate(e=>e.getBoundingClientRect().width);const a=await size();
+  await page.click('[data-do=in]');assert.ok(await size()>a*1.3);await page.click('[data-do=reset]');near(await size(),a,1,'whole picture');await page.focus('.mu-table');await page.keyboard.press('+');assert.ok(await size()>a*1.3,'plus key');await page.keyboard.press('r');await page.keyboard.press('0');
+  await page.click('.mu-about [data-spot="0"]');assert.ok(await size()>a*2,'a note shows its place');const b=await page.locator('.mu-spot').first().boundingBox(),t=await page.locator('.mu-table').boundingBox();assert.ok(b.x>t.x&&b.x<t.x+t.width&&b.y>t.y&&b.y<t.y+t.height,'and the place is in view');
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.mu-viewer[open]').count(),0);assert.equal(await page.evaluate(()=>document.activeElement.dataset.object),'lion-man','the focus goes back');await page.waitForFunction(()=>!location.hash);
+  await page.click('[data-object=lion-man]');for(const o of film.objects){assert.equal((await page.textContent('#mu-view-h')),(film.objects.concat(film.objects[0]))[film.objects.indexOf(o)].title.en);const p=film.pictures[o.img];assert.ok((await page.textContent('.mu-about')).includes(p.credit),'credit for '+o.id);assert.ok(await page.locator('.mu-table img').evaluate(e=>e.decode().then(()=>e.naturalWidth>0)));await page.click('[data-do=next]');}
+  await page.click('[data-do=film]');assert.equal((await v.now()).scene,film.objects[0].scene);await v.close();
+ },
+ // A visit is kept in this browser only, and can be erased.
+ async keep(){
+  const v=await visit(),{page}=v;await page.evaluate(()=>oaMuseum.go({scene:'caves',at:3.2}));await page.click('#mu-bookmark');assert.ok((await page.textContent('#mu-say')).includes('Bookmarked'));await page.click('#mu-cc');
+  await page.reload();await page.waitForSelector('body[data-ready]');let n=await v.now();assert.equal(n.scene,'caves','the place is kept');near(n.at,3.2,.1,'to the line');assert.ok(await page.isVisible('#mu-resume'));assert.equal(await page.getAttribute('#mu-cc','aria-pressed'),'false');assert.ok((await page.textContent('#mu-marks')).includes(film.scenes.find(s=>s.id==='caves').title.en));
+  await page.click('#mu-resume');await v.until(()=>oaMuseum.clock.playing);await page.click('#mu-play');await page.click('.mu-settings summary');await page.selectOption('#set-lang','es');await page.waitForSelector('html[lang=es] body[data-ready]');n=await v.now();assert.equal(n.scene,'caves','changing the language keeps the place');
+  const keys=await page.evaluate(()=>Object.keys(localStorage));assert.ok(keys.includes('oa-museum'));assert.ok(!read('data/theia-index.json').includes('oa-museum'));
+  await page.click('.mu-settings summary');await page.click('#mu-forget');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('oa-museum')).films['origins-of-belief']),undefined,'and erased');await v.close();
+ },
+ // The keyboard alone, and names for everything a screen reader meets.
+ async keys(){
+  const v=await visit(),{page}=v;await page.focus('[data-start=full]');await page.keyboard.press('Enter');await v.until(()=>oaMuseum.clock.t>.5);await page.focus('#mu-time');
+  await page.keyboard.press('l');assert.ok((await v.now()).t>10);await page.keyboard.press('j');assert.ok((await v.now()).t<10);await page.keyboard.press('n');assert.equal((await v.now()).scene,film.scenes[1].id);await page.keyboard.press('k');assert.equal((await v.now()).playing,false);
+  await page.keyboard.press('c');assert.ok(await page.isHidden('#mu-caption'));await page.keyboard.press('m');assert.equal(await page.getAttribute('#mu-voice','aria-pressed'),'false');const t=(await v.now()).t;await page.keyboard.press('k');await v.until(t=>oaMuseum.clock.t>t+.4,t);await page.keyboard.press('k');
+  await page.focus('[role=tab][data-mode=watch]');await page.keyboard.press('ArrowRight');assert.equal(await page.evaluate(()=>document.body.dataset.mode),'explore');
+  const bad=await page.evaluate(()=>[...document.querySelectorAll('main button,main input,main select,main a')].filter(e=>e.offsetParent&&!(e.getAttribute('aria-label')||e.textContent.trim()||e.closest('label')?.textContent.trim())).map(e=>e.outerHTML.slice(0,90)));assert.deepEqual(bad,[],'every control has a name');
+  const ids=await page.evaluate(()=>{const a=[...document.querySelectorAll('[id]')].map(e=>e.id);return a.filter((x,i)=>a.indexOf(x)!==i);});assert.deepEqual(ids,[],'no id twice');
+  await page.focus('#mu-time');assert.notEqual(await page.locator('#mu-time').evaluate(e=>getComputedStyle(e).outlineStyle),'none','the focus shows');assert.ok((await page.getAttribute('#mu-time','aria-valuetext')).includes(' of '));await v.close();
+ },
+ // What happens when something is missing.
+ async fail(){
+  await Promise.all([
+   (async()=>{const v=await visit({fails:true,routes:p=>p.route('**/*.mp3*',r=>r.abort())});await v.page.click('[data-start=full]');await v.until(()=>oaMuseum.clock.t>1.5);assert.equal((await v.now()).speaks,false);assert.ok((await v.page.textContent('#mu-caption')).length>5,'without the voice the film goes on with subtitles');await v.close();})(),
+   (async()=>{const v=await visit({fails:true,hash:'#scene=lion-man&at=1',routes:p=>p.route('**/*.webp',r=>r.abort())});await v.until(()=>oaMuseum.stats.missing.length);await v.page.click('#mu-play');await v.until(()=>oaMuseum.mark().at>1.2);await v.close();})(),
+   (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9',init:()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return /webgl/.test(k)?null:get.call(this,k,...a);};},fails:true});await v.page.waitForTimeout(1500);assert.ok(await v.page.isVisible('.is-model .mu-drawing'),'without WebGL the drawing stands in');await v.close();})(),
+   (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9'});await v.page.waitForSelector('.is-model canvas');await v.page.evaluate(()=>{const c=[...document.querySelectorAll('.mu-model canvas')].find(c=>c.getContext('webgl2'));c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext();});await v.page.waitForSelector('.is-model .mu-drawing:visible');await v.context.close();})(),
+   (async()=>{const v=await visit({hash:'#scene=newgrange&at=2.9',state:{settings:{flat:true}}});await v.page.waitForTimeout(500);assert.ok(await v.page.isVisible('.is-model .mu-drawing'),'drawings instead of 3D');assert.ok(!(await v.page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/three/.test(r.name)))),'and three.js is not fetched');await v.close();})(),
+   (async()=>{const v=await visit({hash:'#scene=faces&at=.5',state:{settings:{hard:false}}});assert.ok(await v.page.isVisible('#mu-hidden'),'a hidden picture is told in words');await v.close();})(),
+   (async()=>{const v=await visit({javaScriptEnabled:false}),body=await v.page.locator('main').innerText().catch(()=>''),html=await v.page.content();for(const s of film.scenes){for(const l of s.lines)assert.ok(html.includes(l.en.replace(/&/g,'&amp;').slice(0,30))||html.includes(l.en.slice(0,20)),s.id);}assert.ok(body.length>500);await v.context.close();})(),
+   (async()=>{const v=await visit({reducedMotion:'reduce',hash:'#scene=lion-man&at=1.2'});const place=()=>v.page.locator('.mu-shot:visible .mu-pic').last().evaluate(e=>e.style.transform),a=await place();await v.page.evaluate(()=>oaMuseum.go({scene:'lion-man',at:1.8}));await v.page.waitForTimeout(200);assert.equal(await place(),a,'reduced motion keeps the camera still');await v.close();})(),
+  ]);
+ },
+ // Phone, tablet, a phone on its side, and Spanish: nothing runs off the page and nothing stays in English.
+ async devices(){
+  await Promise.all([[390,844,'es'],[320,640,'en'],[820,1180,'es'],[844,390,'en'],[1920,1080,'es']].map(async([w,h,lang])=>{
+   const small=w<900,v=await visit({size:[w,h],lang,hasTouch:small,isMobile:small}),{page}=v,at=`${w}x${h} ${lang}`;await page.click('[data-start=full]');await v.until(()=>oaMuseum.clock.t>1);await page.click('#mu-play');
+   for(const [scene,k] of [['hands',.5],['panga',3],['newgrange',2],['why',4.8]]){await page.evaluate(([scene,at])=>oaMuseum.go({scene,at}),[scene,k]);await v.until(t=>document.getElementById('mu-now').textContent.includes(t),film.scenes.find(s=>s.id===scene).title[lang]);await page.waitForTimeout(250);  // a slow machine draws the scene late
+    const r=await page.evaluate(()=>{const s=document.getElementById('mu-stage'),b=s.getBoundingClientRect();return {wide:document.documentElement.scrollWidth-innerWidth,ratio:b.width/b.height,fits:oaMuseum.stage.width===s.clientWidth&&oaMuseum.stage.height===s.clientHeight,bar:[...document.querySelectorAll('.mu-bar>button')].filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().top))};});
+    assert.ok(r.wide<=0,at+': fits the width');near(r.ratio,16/9,.02,at+': the shape of the film');assert.ok(r.fits,at+': the picture knows its size');assert.ok(new Set(r.bar).size===1,at+': the controls stand in one row '+r.bar);}
+   if(lang==='es'){assert.equal(await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length),0,at);assert.ok((await page.textContent('#mu-now')).includes(film.scenes.find(s=>s.id==='why').title.es));assert.ok(/Pruebas/.test(await page.locator('#mu-evidence').textContent()));}
+   await page.click('[role=tab][data-mode=explore]');await page.click('[data-object=lion-man]');const o=await page.evaluate(()=>{const t=document.querySelector('.mu-table').getBoundingClientRect(),a=document.querySelector('.mu-about').getBoundingClientRect();return [t.width,t.height,a.width,a.height];});assert.ok(Math.min(...o)>90,at+': object and text both have room '+o);await v.close();
+  }));
+  const v=await visit({path:'museum.html',lang:'es'});assert.equal(await v.page.locator('.mu-hall').count(),FILMS.length);assert.ok((await v.page.textContent('h1')).includes('Museo'));await v.page.click('.mu-hall .btn');await v.page.waitForSelector('body[data-ready]');await v.close();
+ },
+ // In class: it stops after each scene and asks.
+ async class(){
+  const v=await visit({hash:'#guide'}),{page}=v;await page.click('#mu-class');await v.until(()=>oaMuseum.clock.playing);await page.evaluate(()=>oaMuseum.clock.seek(oaMuseum.line.scenes[1].start-1));await page.waitForSelector('#mu-ask:not([hidden])');assert.equal((await v.now()).playing,false);assert.ok((await page.textContent('#mu-ask')).length>30);
+  await page.click('#mu-onward');await v.until(()=>oaMuseum.clock.playing);assert.equal((await v.now()).scene,film.scenes[1].id);await v.close();
+ },
+ // Three times through every scene: old scenes are let go of, and the memory in use does not climb.
+ async memory(){
+  const v=await visit(),{page}=v,client=await v.context.newCDPSession(page),used=async()=>{await client.send('HeapProfiler.collectGarbage');return (await client.send('Runtime.getHeapUsage')).usedSize/1048576;},heap=[];
+  for(let round=0;round<3;round++){await page.evaluate(async()=>{for(const s of oaMuseum.film.scenes){oaMuseum.go({scene:s.id,at:1});await oaMuseum.stage.set(oaMuseum.line.scenes.find(x=>x.id===s.id)).ready;oaMuseum.frame();await new Promise(r=>setTimeout(r,40));}});heap.push(await used());}
+  const s=await page.evaluate(()=>({open:oaMuseum.stage.sets.size,made:oaMuseum.stage.made,closed:oaMuseum.stage.closed,shots:document.querySelectorAll('.mu-shot').length,canvases:document.querySelectorAll('#mu-stage canvas').length,enter:oaMuseum.stats.enter,missing:oaMuseum.stats.missing}));
+  assert.ok(s.open<=2,'at most two scenes are held: '+s.open);assert.ok(s.made>40);assert.equal(s.made-s.closed,s.open);assert.deepEqual(s.missing,[]);assert.ok(heap[2]<heap[0]*1.25+2,'memory does not climb '+heap);
+  const sorted=s.enter.toSorted((a,b)=>a-b);console.log('  memory after each round',heap.map(x=>x.toFixed(1)).join(', '),'MB; a scene is ready after',sorted[sorted.length>>1],'ms (middle),',sorted.at(-1),'ms (worst)');await v.close();
+ },
+ // Search finds the public parts.
+ async theia(){
+  const v=await visit({path:'index.html'}),{page}=v;await page.waitForFunction(()=>window.Theia&&Theia.museum);const ask=q=>page.evaluate(q=>Theia.museum(q).then(r=>r.map(x=>x.url)),q);
+  for(const [q,url] of [['lion man','#object=lion-man'],['virtual museum',PAGE],['origins of belief film',PAGE],['Hombre León','#object=lion-man'],['Humanity: The Origins of Belief',PAGE]])assert.ok((await ask(q))[0]?.includes(url),q+' '+await ask(q));
+  for(const q of ['Holocaust','Rwanda','My Lai','United States','Christianity','a hand'])assert.deepEqual(await ask(q),[],q+' is not answered with the museum');
+  for(const x of JSON.parse(read('data/theia-index.json')).museum)assert.ok(existsSync(new URL(x.url.split('#')[0],root)));await v.context.close();
+ },
+};
+const names=want.length?want:Object.keys(parts);let failed=0;
+for(const n of names){const t=performance.now();try{await parts[n]();console.log('ok',n,((performance.now()-t)/1000).toFixed(1)+' s');}catch(e){failed++;console.log('FAILED',n,e.stack.split('\n').slice(0,6).join('\n'));}}
+await browser.close();server.close();console.log(failed?`${failed} of ${names.length} parts failed.`:`Passed: ${names.join(', ')}.`);process.exit(failed?1:0);

@@ -82,6 +82,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
   var profiles = []; // Belief & Power profiles and their dark chapters, searched by profileHits
+  var museum = []; // exhibitions, scenes and objects of the Virtual Museum, searched by museumHits.
   var sanctuary = []; // public texts of the Sanctuary, searched by sanctuaryHits. Never what a visitor made there.
   var earlier = {}; // states of the past under the country of today, as the Country Histories count them
   var groups = []; // a people and the names of its nations: a record may say "Cheyenne" and never "Native American"
@@ -157,7 +158,7 @@
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
         earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; }); otherWords(ix);
-        usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || []; sanctuary = ix.sanctuary || [];
+        usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || []; sanctuary = ix.sanctuary || []; museum = ix.museum || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
       }
@@ -768,6 +769,20 @@
     }).map(function (it) { return { name: it.s.name, es: it.s.es, url: it.s.url, note: it.s.note, noteEs: it.s.noteEs }; });
   }
 
+  // The Virtual Museum. The title has to say every word asked, or, for an object, where and when it was found too. Asking for the museum or a film shows them all.
+  function museumHits(q) {
+    var asked = norm(q).replace(/\b(?:the |our |a )?(?:virtual museum|museo virtual|museum|museo|documentar(?:y|ies)|documental(?:es)?|films?|peliculas?|exhibitions?|exposicion(?:es)?)\b/g, ' ').trim(), whole = asked !== norm(q);
+    if (!asked) return museum.slice(0, 4).map(plain);
+    var got = rankList(asked, museum.map(function (s) { return { name: s.name, find: s.es + ' ' + s.find, s: s }; }), function (it) { return it.s.url.indexOf('#') === -1 ? 40 : it.s.url.indexOf('#object') !== -1 ? 10 : 0; }), read = tokens(got.read || asked); if (!read.length) return [];
+    return got.items.filter(function (it) {
+      var d = termsOf(it), own = d.name.concat(tokens(it.s.es)), object = it.s.url.indexOf('#object') !== -1, says = function (list) { return read.every(function (t) { return list.indexOf(t) !== -1; }); };
+      if (whole) return says(d.all);
+      if (entityIndex[asked] && norm(it.name) !== asked) return false;
+      return (says(own) || object && says(d.all)) && (read.length > 1 || !(df[read[0]] > 12) || norm(it.name) === asked);
+    }).map(function (it) { return plain(it.s); });
+    function plain(s) { return { name: s.name, es: s.es, url: s.url, note: s.note, noteEs: s.noteEs }; }
+  }
+
   // A sort menu beside a search box: "Best match" is offered, and chosen, only while there is a search. A sort the reader picked is left alone.
   function orderFor(input, select, label) {
     var first = select.options[0], on = !!input.value.trim(), best = first.value === 'match';
@@ -867,6 +882,7 @@
     people: function (q) { return load().then(function () { return peopleHits(q); }); },
     cases: function (q) { return load().then(function () { return caseHits(q); }); },
     profiles: function (q) { return load().then(function () { return profileHits(q); }); },
+    museum: function (q) { return load().then(function () { return museumHits(q); }); },
     sanctuary: function (q) { return load().then(function () { return sanctuaryHits(q); }); },
     orderFor: orderFor, warm: load,
     // The records that answer a question, for lists whose entries quote records.
