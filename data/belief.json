@@ -156,22 +156,12 @@
       {
        "name": "Shinto",
        "es": "Sintoísmo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-shinto"
-        ]
-       ]
+       "profile": "shinto"
       },
       {
        "name": "Taoism",
        "es": "Taoísmo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-daoism"
-        ]
-       ]
+       "profile": "daoism"
       }
      ]
     }
@@ -393,12 +383,7 @@
       {
        "name": "Zoroastrianism",
        "es": "Zoroastrismo",
-       "see": [
-        [
-         "A short account, in the Sanctuary",
-         "sanctuary.html#about-zoroastrianism"
-        ]
-       ]
+       "profile": "zoroastrianism"
       }
      ]
     },
@@ -7469,6 +7454,1557 @@
      "chapter": "The bombing of Air India Flight 182"
     }
    ]
+  },
+  {
+   "id": "daoism",
+   "name": "Taoism",
+   "es": "Taoísmo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "China's own organized religion, also written Daoism. It teaches people to follow the Way and not to force things. Its priests have also served emperors, fought rivals and sold poison as a cure for death.",
+   "why": "Taoism is known for calm and for yielding. This page asks the question that we ask of every tradition: what have its followers and institutions done? Much of the harm here was done at court, where priests had the ear of an emperor. Taoists were also persecuted, and we tell that too.",
+   "photo": {
+    "src": "assets/photos/baiyun-guan-01-6f70ea.webp",
+    "alt": "A stone gateway opening onto a courtyard with two carved stone tablets and a temple hall beyond",
+    "caption": "The White Cloud Temple in Beijing, China, the seat of the country's Taoist association.",
+    "credit": "Leeluv via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Baiyun-guan_01.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Chinese tradition names Laozi as the first teacher, and says that he wrote the Daode jing, the Book of the Way and its Virtue. Western scholars doubt that he ever lived. The book was in circulation by the late 300s BCE. A second book, the Zhuangzi, is named for a man who lived at about that time. [s1]",
+      "Taoism as an organized religion begins later. In 142 CE, its followers say, Laozi appeared as a god to a man named Zhang Daoling in western China. Zhang's movement, the Way of the Celestial Masters, had priests, registers of members and rites to heal the sick, who had to confess their sins. His grandson ruled a small state on those lines. [s1]",
+      "Two main branches live today. The Celestial Masters, also called Zhengyi, have priests who marry and live among the people. Complete Perfection, or Quanzhen, was founded by Wang Zhe in the 1100s. Its monks and nuns do not marry. [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The Daode jing is short. Taoists see it as the source of their whole tradition. The earliest known text of the Celestial Masters is a commentary on it. [s1]",
+      "New scriptures came by revelation. The Highest Clarity texts were received from 364 to 370, and the Numinous Treasure texts from 397 to 402. These took in ideas from Buddhism. [s1]",
+      "Emperors had the texts gathered into a canon. The one printed in 1445 is still the standard, and holds 1,476 works. [s1] [s13]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "The Dao, or Way, is the source of everything and the pattern that everything follows. A person does well to move with it and not against it. [s1]",
+      "Taoists honor a great many gods and immortals, with Laozi among the highest. Priests perform rites to renew a community's bond with them, to heal, and to care for the dead. [s1]",
+      "Many Taoists have sought a long life, or a life beyond death. Some did it by meditation and care of the body. Others made elixirs from minerals, which this page comes back to. [s1] [s8]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "The religion spread across China with the help of the state. The Tang emperors, who ruled from 618 to 907, claimed Laozi as their ancestor and had a canon compiled. [s1]",
+      "In 1222 the Quanzhen master Qiu Chuji met Chinggis Khan in Central Asia. The Khan freed his followers from taxes and labor, and the order grew fast across northern China. [s7]",
+      "Taoism reached Korea, Japan and Vietnam mainly as books and practices, and Chinese migrants took it overseas. We have found no case in which it spread by conquest.",
+      "Taoists have themselves been persecuted. In 1281 the Mongol emperor ordered all Taoist books burned except the Daode jing. [s6] During China's Cultural Revolution, from 1966, temples were destroyed, scriptures were burned, and monks and nuns were forced out, imprisoned or beaten. [s9]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "184",
+       "title": "The Yellow Turban rising",
+       "text": [
+        "Zhang Jue and his two brothers were healers in eastern China. They treated the sick by confession, as the Celestial Masters did in the west, and promised an age of Great Peace. By about 180 they had organized their followers, said to number hundreds of thousands, into 36 districts, each with a military command. [s2] [s3]",
+        "In 184 they rose against the Han emperor. The army crushed them in ten months, in a campaign that included mass executions. Bands that used their name fought on for some twenty years. [s2]",
+        "Almost all that we know comes from the officials who defeated them, and their figures cannot be trusted. Those records say that the brothers killed people as offerings to heaven. The historian Grégoire Espesset doubts it. [s2]"
+       ],
+       "role": "both",
+       "why": "A religious promise of a new age moved people to fight. Hunger, disease and bad government had made them ready to hear it.",
+       "evidence": "contested",
+       "year": 184
+      },
+      {
+       "when": "845",
+       "title": "A Taoist at court and the attack on Buddhism",
+       "text": [
+        "The Tang emperor Wuzong was a devoted Taoist. In 845 he ordered Buddhism cut down. According to the official count, 4,600 monasteries and 40,000 shrines were closed, and 260,500 monks and nuns were forced back into ordinary life. The Japanese monk Ennin was in China and wrote down what he saw. [s4]",
+        "Other foreign religions were hit as well. In 843 the court ordered Manichaean priests killed, and in 845 more than 3,000 Christian and Zoroastrian clergy were made to give up their calling. [s5]",
+        "The dynasty's history says that the Taoist priest Zhao Guizhen urged the emperor on. He was executed after the emperor died. A modern study warns that the chief minister had begun the restrictions, and that the Confucian historians may have made the Taoists' part larger than it was. [s4]"
+       ],
+       "role": "both",
+       "why": "The emperor's faith and a priest's advice were part of the cause. The state also had its own reasons.",
+       "against": "Four centuries earlier a ruler in northern China had ordered monks buried alive. The Taoist master at that court, Kou Qianzhi, is recorded as trying to stop him. [s4]",
+       "evidence": "contested",
+       "year": 845
+      },
+      {
+       "when": "The 1220s to 1281",
+       "title": "Temples taken from the Buddhists",
+       "text": [
+        "With the Khan's favor, the Quanzhen order grew rich and bold. By one count its members took over 482 Buddhist temples in northern China. They also spread a book claiming that Laozi had gone west and become the Buddha, so that Buddhism was only a lesser form of Taoism. [s6]",
+        "Buddhists complained to the Mongol court. Debates were held before the rulers in 1255 and 1258, and the Taoists lost. Seventeen Taoist leaders were made to become Buddhist monks, and temples were ordered returned. In 1281 came the order to burn Taoist books. [s6]"
+       ],
+       "role": "institution",
+       "why": "An order with power at court used it against a rival religion, and was then punished in the same way.",
+       "year": 1255
+      },
+      {
+       "when": "The 600s to the 800s",
+       "title": "Poison sold as a cure for death",
+       "text": [
+        "Alchemists promised that the right elixir would lift the body beyond death. Most of the writings on this art are Taoist. The chief ingredients were minerals: mercury, arsenic, sulfur and lead. [s8]",
+        "In 794 a 62-year-old general, Li Baozhen, swallowed thousands of pills from such a maker and fell unconscious. A Taoist adept purged him and he woke. The maker told him that he had almost succeeded, so he took three thousand more, and died. [s8]",
+        "Many people died this way under the Tang, among them five emperors. [s8] Alchemists knew of the danger, and their books are full of ways to tame the poison. [s8]"
+       ],
+       "role": "motive",
+       "why": "People took the elixirs because they believed the promise, and trusted the men who made it.",
+       "year": 794
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Medicine. In 2015 Tu Youyou won a Nobel Prize for a drug against malaria that has saved a great many lives. She wrote that a handbook by Ge Hong gave her the idea of how to extract it without heat. [s12] Ge Hong, who lived from 283 to 343, also wrote a survey of alchemy and the other arts of long life. [s1]",
+      "Chemistry. The alchemists' search led to real discoveries. A Taoist book, probably of the 800s, warns alchemists not to heat sulfur with saltpeter and honey, because some had scorched their hands and faces and burned down their houses. It is one of the first records anywhere of what became gunpowder. [s11]",
+      "Lives saved. After Qiu Chuji met the Khan, his order used its protected status to shelter people in war-torn northern China. The official history of the dynasty says that twenty to thirty thousand were saved. [s7]",
+      "Care for nature. An early code of 180 rules for Taoist priests forbids felling trees without need, throwing poison into lakes and rivers, and drying up marshes. [s13]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is Taoism a philosophy or a religion?",
+       "Western writers once split it in two: a pure philosophy of Laozi and Zhuangzi, and a later religion that they called a corruption. Scholars now mostly reject that split. The religion read those books as its own from the start. [s1]"
+      ],
+      [
+       "Did Laozi exist?",
+       "Probably not as tradition describes him. Western scholars generally treat the Daode jing as a work that grew over time and not as the book of one man. For believers he is a god who has appeared many times. [s1]"
+      ],
+      [
+       "How have women fared?",
+       "Taoist texts honor the feminine. One of the first seven Quanzhen masters was a woman, Sun Bu'er. [s1] Even so, Taoist women lived in a society ruled by men, and some practices aimed at long life used women for the benefit of men. [s14]"
+      ],
+      [
+       "Did the meeting with Chinggis Khan do any good?",
+       "The Khan asked for a medicine to prolong his life. Qiu Chuji answered that he had none, and asked him to give the ruined north three years without taxes. The Khan did not do that, but he protected Qiu's order, and the order saved many people. The historian Yao Tao-chung concluded that the meetings “did not really change the Khan's ways.” [s7]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "China had about 9,000 registered Taoist temples in 2018, and some 40,000 priests and nuns. Fewer than one in a hundred adults call themselves Taoist, but far more take part: 18 percent say that they believe in the immortals. [s10]",
+      "The state permits Taoism only inside an association that it controls, with its seat at the White Cloud Temple in Beijing. [s1] [s9] Taoism also lives on in Taiwan, in Hong Kong and among Chinese communities abroad."
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The scriptures themselves, the Mongol-era edicts, and modern studies that go back to the Chinese records. The numbers for China today come from the Pew Research Center.",
+      "Weaker ground. The figures for 184 and 845 come from officials and court historians with reasons of their own. How much Taoist priests drove the attack on Buddhism is disputed. The count of 482 temples comes from one study that we read at second hand.",
+      "What is missing. This profile says little about Taiwan, about village religion, or about secret societies that used Taoist ideas. It rests on sources in English. No Taoist community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. We have found no Taoist holy war and no Taoist inquisition. The harm on this page came when Taoists held power at court, or promised what no one can give. The same alchemy that killed emperors also led, many centuries later, to a medicine that saves lives. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Religious Daoism, by Fabrizio Pregadio",
+     "publisher": "Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/daoism-religion/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Grégoire Espesset, Latter Han religious mass movements and the early Daoist church, in Early Chinese Religion, 2009",
+     "publisher": "Brill",
+     "url": "https://doi.org/10.1163/ej.9789004168350.i-1312.158",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Zhang Jue, in the Encyclopedia of Religion",
+     "publisher": "Encyclopedia.com",
+     "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/zhang-jue",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Shi Longdu, Buddhism and the State in Medieval China, doctoral thesis, 2016",
+     "publisher": "SOAS, University of London",
+     "url": "https://soas-repository.worktribe.com/OutputFile/345615",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Iranian Religions in China, 2024",
+     "publisher": "Brill",
+     "url": "https://brill.com/display/book/9789004700833/BP000014.xml",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Bataa Mishig-Ish, The Mongol Khaans and Taoism, 2012",
+     "publisher": "International Journal of Buddhist Thought and Culture",
+     "url": "https://oak.go.kr/repository/journal/18957/NRF004_2012_v19n0_85.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "Yao Tao-chung, Ch'iu Ch'u-chi and Chinggis Khan, Harvard Journal of Asiatic Studies, 1986",
+     "publisher": "University of Hawaiʻi at Mānoa",
+     "url": "https://scholarspace.manoa.hawaii.edu/server/api/core/bitstreams/ef53501e-a736-4509-8b35-9654fb573dfb/content",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Yan Liu, Healing with Poisons: Potent Medicines in Medieval China, 2021",
+     "publisher": "University of Washington Press",
+     "url": "https://library.oapen.org/bitstream/handle/20.500.12657/75533/9780295749013.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "The Battle for China's Spirit: Chinese Buddhism and Taoism, 2017",
+     "publisher": "Freedom House",
+     "url": "https://freedomhouse.org/report/2017/battle-china-spirit-chinese-buddhism-taoism",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Measuring Religion in China, 2023",
+     "publisher": "Pew Research Center",
+     "url": "https://pewresearch.org/religion/wp-content/uploads/sites/7/2023/08/PF_2023.08.30_religion-china_REPORT.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Joseph Needham, lecture on the history of gunpowder and firearms in China, 1979",
+     "publisher": "University of London Press",
+     "url": "https://read.uolpress.co.uk/read/7f1523c7-5746-4bfc-8b6e-98dff23d79ad/section/9e1a027f-5c02-4d6a-9df6-3f687329092d",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Tu Youyou, Nobel Lecture, December 7, 2015",
+     "publisher": "The Nobel Foundation",
+     "url": "https://www.nobelprize.org/uploads/2018/06/tu-lecture.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Daoism: Sacred Texts",
+     "publisher": "Yale Forum on Religion and Ecology",
+     "url": "https://fore.yale.edu/World-Religions/Daoism/Misc/Sacred-Texts",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Catherine Despeux and Livia Kohn, Women in Daoism, 2003, introduction",
+     "publisher": "Three Pines Press",
+     "url": "https://threepinespress.com/wp-content/uploads/2020/07/WOMEN-Cont.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Taoism Taoist Taoists Daoism Daoist Daoists Dao Tao Laozi Lao Tzu Zhuangzi Daode jing Tao Te Ching Celestial Masters Quanzhen Zhengyi immortals elixir alchemy Yellow Turbans taoísta taoístas",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "By tradition Laozi, whom scholars doubt ever lived. The organized religion dates from Zhang Daoling in 142 CE. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "The Celestial Masters, or Zhengyi, and Complete Perfection, or Quanzhen. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Daode jing and the Zhuangzi, and a canon of 1,476 works printed in 1445. [s1] [s13]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Complete Perfection, founded in the 1100s, brought in monastic life. [s1]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "Under 1 percent of Chinese adults by name. 18 percent believe in the immortals. [s10]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -320,
+     "when": "The late 300s BCE",
+     "title": "The Daode jing is in circulation",
+     "text": "Scholars doubt that Laozi wrote it, or lived. [s1]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 142,
+     "when": "142 CE",
+     "title": "The Celestial Masters begin",
+     "text": "Followers say that Laozi appeared to Zhang Daoling. [s1]",
+     "kind": "origins",
+     "evidence": "teaching",
+     "part": "origins"
+    },
+    {
+     "year": 364,
+     "when": "364 to 370",
+     "title": "New scriptures by revelation",
+     "text": "The Highest Clarity texts are received. [s1]",
+     "kind": "text",
+     "evidence": "teaching",
+     "part": "scriptures"
+    },
+    {
+     "year": 1150,
+     "when": "The 1100s",
+     "title": "Complete Perfection is founded",
+     "text": "Wang Zhe starts an order of monks and nuns. [s1]",
+     "kind": "reform",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 1222,
+     "when": "1222",
+     "title": "A Taoist meets Chinggis Khan",
+     "text": "Qiu Chuji says that he has no medicine to prolong life. His order later shelters thousands. [s7]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1281,
+     "when": "1281",
+     "title": "Taoist books are burned",
+     "text": "The Mongol emperor spares only the Daode jing. [s6]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1445,
+     "when": "1445",
+     "title": "The canon is printed",
+     "text": "It holds 1,476 works and is still the standard. [s1] [s13]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 1966,
+     "when": "From 1966",
+     "title": "The Cultural Revolution",
+     "text": "Temples are destroyed, and monks and nuns are forced out or beaten. [s9]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 2015,
+     "when": "2015",
+     "title": "A Nobel Prize with a Taoist root",
+     "text": "Tu Youyou credits a handbook by Ge Hong. [s12]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "China, since the 300s BCE",
+     "what": "The first books teach people not to force others. The alchemists' promise cost believers their lives. [s1] [s8]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Poison sold as a cure for death"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "China, 845",
+     "what": "A Taoist emperor, urged on by a priest, closed thousands of Buddhist monasteries. How large the priests' part was is disputed. [s4]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "A Taoist at court and the attack on Buddhism"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Eastern China, 184",
+     "what": "A movement that promised Great Peace went to war. [s2]",
+     "drivers": [
+      "religious",
+      "economic"
+     ],
+     "chapter": "The Yellow Turban rising"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "China, 618 to 1281",
+     "what": "Emperors used Taoism to support their rule, and Taoists used emperors against their rivals. [s1] [s6]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Temples taken from the Buddhists"
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Taoist temples copied and kept books. We have not yet opened a source on how many people they taught."
+    },
+    {
+     "area": "science",
+     "effect": "positive",
+     "scope": "China, the 800s to 2015",
+     "what": "Alchemy led to one of the first records of gunpowder, and an old Taoist handbook to a malaria drug. [s11] [s12]"
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "China",
+     "what": "Women have been priests and masters. Some practices used women for the benefit of men. [s1] [s14]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "positive",
+     "scope": "Northern China, the 1220s",
+     "what": "The Quanzhen order sheltered people from war. The dynasty's history says twenty to thirty thousand. [s7]"
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "China, since 1445",
+     "what": "A canon of 1,476 works survives. [s1] [s13]"
+    },
+    {
+     "area": "peace",
+     "effect": "mixed",
+     "scope": "Central Asia, 1222",
+     "what": "Qiu Chuji asked Chinggis Khan for relief for the ruined north. A historian found that the Khan's ways did not change. [s7]",
+     "drivers": [
+      "political"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shinto",
+   "name": "Shinto",
+   "es": "Sintoísmo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "The way of the kami, the gods and spirits of Japan. It has no founder and no single holy book. Its shrines mark births, harvests and the new year. From 1868 to 1945 the state also used them to make an emperor sacred and a war holy.",
+   "why": "Most Japanese visit shrines and few call it a religion. That makes Shinto easy to see as custom only. This page asks the question that we ask of every tradition: what have its followers and institutions done? Here the hardest part is to tell what priests and believers did from what a government did in their name.",
+   "photo": {
+    "src": "assets/photos/torii-path-with-lantern-at-fushimi-inari-taisha-6a429b.webp",
+    "alt": "A path through a tunnel of red wooden gates, with a lantern hanging overhead",
+    "caption": "The path of torii gates at the Fushimi Inari shrine in Kyoto, Japan, in 2019.",
+    "credit": "Basile Morin via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "Shinto has no founder. The Association of Shinto Shrines, which speaks for most shrines, says that it grew up with Japanese life itself. [s1] There are signs of belief in kami from the Yayoi period, 300 BCE to 300 CE. [s4]",
+      "The word Shinto came into use after Buddhism arrived in the 500s, to name what was not Buddhist. For more than a thousand years after that the two were joined. Temples stood inside shrines, monks read sutras to the kami, and the kami were explained as forms taken by buddhas. [s3] [s4]",
+      "For this reason some historians reject the idea that Shinto is the unbroken native religion of Japan. The historian Kuroda Toshio challenged that picture in the 1980s, and many scholars have followed him. [s13] In 1868 the new Meiji government ordered kami and buddhas separated, and the Shinto of today dates in large part from then. [s3]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "Shinto has no scripture. Its most important texts are two histories written for the court, the Kojiki of 712 and the Nihon shoki of 720. They tell the myths of the kami and trace the emperors' descent from the sun goddess Amaterasu. [s1] [s2]",
+      "Scholars at Kokugakuin, a Shinto university, warn that both books give dates to legends and report them as fact. [s2]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "Kami are many: gods and spirits of places and of nature. People visit a shrine to pray or to give thanks, and at turning points in life: a birth, a child's third, fifth and seventh years, a wedding. [s1]",
+      "Purity matters more than creed. In one rite a priest sweeps away impurity with a wand. In another, people wash in flowing water, often under a waterfall. [s4] Each shrine has its festival, the matsuri, and shrines are open to everyone. [s1]",
+      "There is no test of belief. Most people who practice Shinto would say that they have no religion, or that they are Buddhist. [s1]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Shinto did not seek converts. It spread in the modern age with Japan's empire. The state built shrines in its colonies, among them the great Chosen Shrine in Seoul in 1925, and required colonial subjects to bow at them. [s8]",
+      "When the empire fell in 1945 the shrines abroad closed. A few shrines have since been founded overseas by choice, such as one in California in 1986. [s4]",
+      "At home the state took over the shrines in 1868. It controlled their money and trained their priests until 1945. [s6] In 1946 most shrines joined a private body, the Association of Shinto Shrines. [s19]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "1868 to 1874",
+       "title": "The breaking of the buddhas",
+       "text": [
+        "On March 28, 1868, the new government ordered Buddhist monks out of the shrines. A second order banned Buddhist images and names for the kami. The office that wrote the orders was staffed almost wholly by men of National Learning, a school which taught that Japan must be cleansed of foreign things, Buddhism first. [s6]",
+        "In many places people took the orders as leave to destroy. Some 18,000 temples were destroyed from 1872 to 1874, and possibly as many again in the four years before. About 56,000 monks were forced into lay life. Statues and ritual objects were melted down for cannon. [s5] In the Satsuma domain alone some 4,500 temples were destroyed. [s6]",
+        "Who did it? The historian Helen Hardacre wrote of the “pent-up resentment of the Shinto priesthood.” John Breen and Mark Teeuwen answer that she gives little evidence that priests took part. [s5] Shinto scholars at Kokugakuin date the resentment to before 1868, when priests at some shrines had begun to oppose the Buddhist temples set over them. [s3]"
+       ],
+       "role": "both",
+       "why": "The belief that Japan's own gods had been buried under a foreign religion gave the cause. A new government that wanted one sacred center gave the orders.",
+       "against": "The government itself drew back, and the campaign ended in the 1870s. Kokugakuin calls it “ultimately abortive.” [s2]",
+       "evidence": "contested",
+       "year": 1868
+      },
+      {
+       "when": "The 1930s to 1945",
+       "title": "Shrine worship forced on Korea",
+       "text": [
+        "Japan ruled Korea from 1910. From the 1930s the colonial government required Koreans, and school pupils first of all, to bow at Shinto shrines. It said that the rites were patriotic and not religious. Many Christians could not accept that. [s8]",
+        "In 1938 the Presbyterian assembly met with senior police officers seated facing the delegates. No debate and no votes against were allowed, and it declared that shrine rites were not religious. [s8] Those who still refused were jailed. About 2,000 were arrested and some 200 churches were closed. [s8] Fifty Koreans are known to have died for their refusal. [s7]"
+       ],
+       "role": "justification",
+       "why": "A colonial state used the shrines as a test of loyalty. We have not found what part Shinto priests played in the arrests.",
+       "year": 1935
+      },
+      {
+       "when": "1868 to 1945",
+       "title": "The shrines and the emperor's wars",
+       "text": [
+        "After 1868 Japan's leaders made the emperor sacred, as a descendant of the sun goddess, and built obedience to him into school and shrine. [s6] The scholar Murakami Shigeyoshi called the years from 1931 to 1945 the time of a “fascist state religion,” when every religion in Japan was put to work for the war. [s14]",
+        "Yasukuni Shrine in Tokyo, founded in 1869, took in the spirits of soldiers who died for the emperor. It was paid for by the government until 1945. [s9] The records linked below tell what Japan's armies did in those years.",
+        "In December 1945 the occupying Allies cut the shrines off from the state. Their order spoke of “the perversion of Shinto theory and beliefs into militaristic and ultra-nationalistic propaganda designed to delude the Japanese people and lead them into wars of aggression.” [s12]"
+       ],
+       "role": "justification",
+       "why": "The state used Shinto to make the war sacred. Historians disagree about how far Shinto itself was changed or to blame, and the question is argued further down this page.",
+       "against": "The same order of 1945 let shrine Shinto continue as a religion, once separated from the state, if its followers wished. [s12]",
+       "evidence": "contested",
+       "records": [
+        "japan-war-crimes-asia",
+        "nanjing-massacre"
+       ],
+       "year": 1937
+      },
+      {
+       "when": "1978 to today",
+       "title": "War criminals honored at Yasukuni",
+       "text": [
+        "In 1978 Yasukuni Shrine added fourteen wartime leaders to the 2.5 million dead honored there. An Allied court had convicted them as “Class A” war criminals. It was done in secret and became known later. [s9]",
+        "The shrine also holds the names of Koreans and Taiwanese who died in Japan's forces. Their families were not told of the deaths or of the enshrinement. Some have sued the shrine to have the names removed. [s11]",
+        "Visits by Japanese prime ministers bring protests from China and from both Koreas. [s9] The shrine is private. Bills to make it a state body again failed in parliament six times from 1969 to 1974, against the opposition of Buddhists, Christians and others. [s15]"
+       ],
+       "role": "institution",
+       "why": "A religious body chose to honor men convicted of planning a war of aggression, and keeps the dead of the colonies against their families' will.",
+       "year": 1978
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "Sacred forests. Tens of thousands of shrines stand in groves. A study of 35,899 shrine and temple forests found in 2025 that they lost trees at half the rate of other unprotected forests, and held up as well as strictly protected reserves. [s18] Not all are ancient: many were planted, as the forest of the Meiji Shrine in Tokyo was in the 1920s. [s17]",
+      "A shared calendar. About eight in ten Japanese visit a shrine at the new year, and local festivals bring neighbors together whatever they believe. [s1]",
+      "A shrine rebuilt for 1,300 years. The shrines of Ise are taken down and built again every twenty years. The custom is dated to 685, and lapsed only once, for 124 years. [s2]",
+      "Women in the priesthood. Women were shut out in 1871. In 1946 the new shrine association let them back in, and in 1948 let them head shrines. It gave two reasons: equality, and the widows of priests killed in the war. [s16]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Is Shinto a religion?",
+       "Shinto bodies counted 83 million followers in 2023, about two thirds of Japan. [s20] In a national survey fewer than one person in a hundred named Shinto as their religion. [s21] Before 1945 the state said that shrine rites were a civic duty and not a religion, which let it require them of everyone. [s8] [s12] The answer still matters, because Japan's constitution keeps religion and state apart."
+      ],
+      [
+       "Was there a “State Shinto”?",
+       "The Allies used the term in 1945 for the shrines as run by the government. [s12] Some scholars use it broadly, for the whole system of emperor worship in schools, army and shrines. [s14] Helen Hardacre uses it narrowly, and notes that Japan had rejected the idea of a state religion. Others prefer to speak only of state management of shrines. [s13]"
+      ],
+      [
+       "Why are women kept out of some sacred places?",
+       "The island of Okinoshima became a World Heritage site in 2017. Its goddesses are female, and no woman may land. The shrine calls this an old tradition. The scholar Lindsey DeWitt found that the ban on women, unlike the island's other taboos, is hard to trace in the records. [s10] In 2023 women were 17.5 percent of the priests of the shrine association, and they still meet ideas of impurity tied to menstruation. [s16]"
+      ],
+      [
+       "Is Shinto political today?",
+       "The Association of Shinto Shrines founded a political arm in 1969. It works to revise the postwar constitution, to restore state support for Yasukuni and to strengthen the place of the emperor. By the end of 2018 it counted 295 members of parliament, over 40 percent of the total. [s19] We have found no count of how many priests agree with it."
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "Japan had 80,569 Shinto shrines at the end of 2023. [s20] The shrine association has about 20,000 priests, so that many serve several shrines. [s1]",
+      "About eight in ten Japanese still visit a shrine at the new year. [s1] The argument over Yasukuni has not ended: the shrine remains a point of conflict between Japan, China and the two Koreas. [s9]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. The orders of 1868 and of 1945, which survive, the Japanese government's own yearly count of religious bodies, and a doctoral study of the churches in Korea.",
+      "Weaker ground. The numbers of temples destroyed are estimates. How far Shinto priests took part in that destruction, and in what was done in Korea, is not established in the sources that we have opened. “State Shinto” is a term that scholars still dispute.",
+      "What is missing. This profile says little about the Shinto sects founded since the 1800s, about Okinawa and the Ainu, or about shrines in Taiwan and Manchuria. It rests on sources in English, and on one government table in Japanese. No Shinto community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. For most of its history Shinto had neither the doctrine nor the organization to persecute anyone. The harm on this page belongs to the years from 1868 to 1945, when a state made the shrines its own. That does not clear the shrines: priests served that state, and at Yasukuni a private shrine has chosen since 1978 to honor its worst men. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Questions and answers on Shinto",
+     "publisher": "Jinja Honcho, the Association of Shinto Shrines",
+     "url": "https://www.jinjahoncho.or.jp/en/faq/",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "A Brief Chronological Table of Shinto History, 2013",
+     "publisher": "Kokugakuin University",
+     "url": "https://jmapps.ne.jp/kokugakuin/files/6807/pdf_files/68995.pdf",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Shinto and Buddhism, in the Encyclopedia of Shinto",
+     "publisher": "Kokugakuin University",
+     "url": "https://d-museum.kokugakuin.ac.jp/eos/detail/id=8945",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "Shintō",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/shinto",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "John Breen and Mark Teeuwen, Ideologues, bureaucrats and priests, in Shinto in History, 2000",
+     "publisher": "Routledge",
+     "url": "https://www.taylorfrancis.com/chapters/mono/10.4324/9781315027890-20/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Brian Victoria, Abolish Buddhism and Destroy Shakyamuni!, 2019",
+     "publisher": "Journal of the Oxford Centre for Buddhist Studies",
+     "url": "https://www.jocbs.org/index.php/jocbs/article/download/209/271",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "James Huntley Grayson, The Shintō Shrine Conflict and Protestant Martyrs in Korea, 1938–1945, 2001",
+     "publisher": "Missiology: An International Review",
+     "url": "https://doi.org/10.1177/009182960102900302",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read; the full article is behind a paywall."
+    },
+    {
+     "id": "s8",
+     "title": "Sung-Gun Kim, Korean Christianity and the Shinto Shrine Issue in the War Period, 1931–1945, doctoral thesis, 1989",
+     "publisher": "University of Hull",
+     "url": "https://hull-repository.worktribe.com/file/4210369/1/Thesis",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s9",
+     "title": "Japan's Yasukuni shrine a symbol of haunting wartime legacy, August 4, 2020",
+     "publisher": "Reuters",
+     "url": "https://www.reuters.com/article/uk-ww2-anniversary-yasukuni-explainer-idUKKCN25003Z/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Lindsey E. DeWitt, Okinoshima, Japan's newly minted UNESCO World Heritage site, 2017",
+     "publisher": "Ghent University Academic Bibliography",
+     "url": "https://hdl.handle.net/1854/LU-8636507",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Utsumi Aiko, Yasukuni Shrine Imposes Silence on Bereaved Families, 2006",
+     "publisher": "The Asia-Pacific Journal: Japan Focus",
+     "url": "https://doi.org/10.1017/s1557466006005407",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "SCAPIN-448, Abolition of Governmental Sponsorship, Support, Perpetuation, Control and Dissemination of State Shinto, December 15, 1945",
+     "publisher": "Supreme Commander for the Allied Powers, in a database of Nagoya University",
+     "url": "https://jahis.law.nagoya-u.ac.jp/scapindb/docs/scapin-448",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Okuyama Michiaki, Recent Research on “State Shinto”, 2018",
+     "publisher": "Nanzan Institute for Religion and Culture",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/3/article/152/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "Shimazono Susumu, State Shinto in the Lives of the People, 2009",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1272/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Mark R. Mullins, The Neo-Nationalist Response to the Aum Crisis, 2012",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1346/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Dana Mirsalis, Blood and Logistics: Female Shinto Priests Negotiating Menstrual Pollution, 2024",
+     "publisher": "Japanese Religions",
+     "url": "https://www.jstage.jst.go.jp/article/jrxisjp/46/1/46_27/_pdf/-char/en",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Aike P. Rots, Sacred Forests, Sacred Nation, 2015",
+     "publisher": "Japanese Journal of Religious Studies",
+     "url": "https://nirc.nanzan-u.ac.jp/journal/6/article/1415/pdf/download",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Jonathan Peereman and others, Relative effects of sacred forests and protected areas on forest conservation and structure in Japan, 2025",
+     "publisher": "Conservation Biology",
+     "url": "https://doi.org/10.1111/cobi.70093",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read."
+    },
+    {
+     "id": "s19",
+     "title": "Mark R. Mullins, Abe and the Revival of Shinto Nationalism, in The Abe Legacy, 2022",
+     "publisher": "The Asia-Pacific Journal: Japan Focus",
+     "url": "https://apjjf.org/2022/16/mcneil",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Religious Yearbook, 2024 edition, in Japanese",
+     "publisher": "Agency for Cultural Affairs, Government of Japan",
+     "url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/pdf/r06nenkan.pdf",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "Noriko Iwai, Measuring religion in Japan, 2017",
+     "publisher": "Pew Research Center",
+     "url": "https://www.pewresearch.org/wp-content/uploads/sites/7/2017/11/Religion20171117.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Shinto Shintoism Shintoist kami jinja shrine shrines torii matsuri Amaterasu Ise Yasukuni Kojiki Nihon shoki Jinja Honcho State Shinto haibutsu kishaku Okinoshima sintoísta santuario",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "None. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "Shrine Shinto, to which most shrines belong, and smaller sects founded mostly since the 1800s. [s1]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "None. The Kojiki of 712 and the Nihon shoki of 720 tell the myths. [s1] [s2]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "The separation from Buddhism in 1868, and from the state in 1945. [s3] [s12]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "83 million by the count of Shinto bodies. Under 1 percent of people name it as their religion. [s20] [s21]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -300,
+     "when": "300 BCE to 300 CE",
+     "title": "Signs of kami worship",
+     "text": "Archaeology of the Yayoi period shows belief in kami. [s4]",
+     "kind": "origins",
+     "evidence": "archaeology",
+     "part": "origins"
+    },
+    {
+     "year": 685,
+     "when": "685",
+     "title": "Ise is to be rebuilt every twenty years",
+     "text": "The date comes from tradition. The custom lapsed once, from 1462 to 1585. [s2]",
+     "kind": "good",
+     "evidence": "teaching",
+     "part": "contributions"
+    },
+    {
+     "year": 712,
+     "when": "712",
+     "title": "The Kojiki is presented to the court",
+     "text": "The Nihon shoki follows in 720. [s2]",
+     "kind": "text",
+     "evidence": "archaeology",
+     "part": "scriptures"
+    },
+    {
+     "year": 763,
+     "when": "The 700s",
+     "title": "Kami and buddhas are joined",
+     "text": "Temples are built at shrines, and sutras are read to the kami. [s3]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 1868,
+     "when": "March 28, 1868",
+     "title": "Kami and buddhas are separated",
+     "text": "The order sets off the destruction of temples. [s6]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1871,
+     "when": "1871",
+     "title": "Women are shut out of the priesthood",
+     "text": "They return in 1946. [s16]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1925,
+     "when": "1925",
+     "title": "A great shrine in colonial Seoul",
+     "text": "Koreans are later required to bow at shrines. [s8]",
+     "kind": "spread",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 1945,
+     "when": "December 15, 1945",
+     "title": "Shrine and state are separated",
+     "text": "The Allied order ends public money for shrines. [s12]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 1978,
+     "when": "1978",
+     "title": "War criminals are enshrined",
+     "text": "Yasukuni adds fourteen convicted leaders in secret. [s9]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 2017,
+     "when": "2017",
+     "title": "A World Heritage island closed to women",
+     "text": "Okinoshima is listed by UNESCO. [s10]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "controversies"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "negative",
+     "scope": "Korea, the 1930s to 1945",
+     "what": "People were made to bow at shrines against their faith, and jailed if they refused. [s8]",
+     "drivers": [
+      "political",
+      "religious"
+     ],
+     "chapter": "Shrine worship forced on Korea"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Japan, 1868 to 1874",
+     "what": "Thousands of Buddhist temples were destroyed and about 56,000 monks forced into lay life. [s5]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "The breaking of the buddhas"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Asia, 1931 to 1945",
+     "what": "The state used shrines and myth to make its wars sacred. How far Shinto itself is to blame is disputed. [s12] [s14]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ],
+     "chapter": "The shrines and the emperor's wars"
+    },
+    {
+     "area": "politics",
+     "effect": "negative",
+     "scope": "Japan, since 1969",
+     "what": "The shrine association's political arm works to revise the postwar constitution and to return Yasukuni to the state. [s19]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Shrines and Shinto universities teach and publish. We have not yet opened a source that measures it."
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no clear effect, good or bad."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "Japan, since 1871",
+     "what": "Women were shut out of the priesthood for 75 years and are 17.5 percent of priests now. Some sacred places are still closed to them. [s10] [s16]",
+     "drivers": [
+      "religious"
+     ]
+    },
+    {
+     "area": "humanitarian",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "Shrines take part in relief after disasters. We have not yet opened a source on it."
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "Japan",
+     "what": "Festivals and the new year visit bring neighbors together, and shrine groves have kept forest standing. [s1] [s18]"
+    },
+    {
+     "area": "peace",
+     "effect": "negative",
+     "scope": "East Asia, since 1978",
+     "what": "Honors at Yasukuni for convicted war leaders keep the wounds of the war open between Japan and its neighbors. [s9]",
+     "drivers": [
+      "political",
+      "ethnic"
+     ],
+     "chapter": "War criminals honored at Yasukuni"
+    }
+   ]
+  },
+  {
+   "id": "zoroastrianism",
+   "name": "Zoroastrianism",
+   "es": "Zoroastrismo",
+   "status": "review",
+   "checked": "2026-12-27",
+   "lede": "One of the oldest living religions, born among the ancient Iranians. It asks each person to choose good thoughts, good words and good deeds. It was once the faith of an empire and persecuted others. For most of the thirteen centuries since, in Iran, it has been the one persecuted.",
+   "why": "Few religions have been on both sides so plainly. This page asks the question that we ask of every tradition: what have its followers and institutions done? When its priests stood beside a throne, people of other faiths suffered. Today the community is small, and its hardest disputes are about whom it keeps out.",
+   "photo": {
+    "src": "assets/photos/zoroastrian-fire-temple-yazd-02-44da80.webp",
+    "alt": "A columned temple behind a round pool",
+    "caption": "The Zoroastrian fire temple in Yazd, Iran.",
+    "credit": "Bernard Gagnon via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "link": "https://commons.wikimedia.org/wiki/File:Zoroastrian_Fire_Temple%2C_Yazd_02.jpg",
+    "focus": "50% 50%"
+   },
+   "parts": [
+    {
+     "id": "origins",
+     "blocks": [
+      "The religion goes back to Zarathustra, whom the Greeks called Zoroaster. Nobody knows when he lived. Scholars have argued for dates from the 1200s BCE to the 500s BCE, and most now favor about 1000 BCE. They agree that he lived in the east of the Iranian world, not in Persia itself. [s1]",
+      "Whether the first Persian emperors, Cyrus and Darius, followed his teaching is not settled. They honored Ahura Mazda, but their inscriptions never name the prophet, and they left other peoples' religions alone. [s1]",
+      "The Sasanian kings, who ruled Iran from about 224 to 651 CE, were Zoroastrians without doubt. They joined throne and priesthood, and their state was, in the words of the historian William Malandra, “generally intolerant both of foreign, that is, non-Zoroastrian, religions and of internal deviations.” [s1]"
+     ]
+    },
+    {
+     "id": "scriptures",
+     "blocks": [
+      "The scripture is the Avesta. Its oldest part is the Gathas, seventeen hymns that Zoroastrians hold to be the prophet's own words. [s3]",
+      "For many centuries the texts were known by heart and not written. Priests of the Sasanian period collected and edited them, long after they were composed. Only a part of what those priests gathered has survived. [s1]",
+      "Later books in Middle Persian, most from the 800s and 900s, explain the teaching and preserve much that would otherwise be lost. [s1]"
+     ]
+    },
+    {
+     "id": "beliefs",
+     "blocks": [
+      "There is one supreme God, Ahura Mazda, the Lord of Wisdom. The world is the scene of a struggle between good and evil, and every person is free to choose a side and must answer for the choice. [s3]",
+      "The good life is summed up in three things: good thoughts, good words, good deeds. [s3] At the end of time the dead will rise and be judged. [s20]",
+      "Zoroastrians pray before a fire. They do not worship it: the fire stands for the light and purity of God. In the temple at Yazd, in Iran, the flame is said to have burned for 1,500 years. [s4]"
+     ]
+    },
+    {
+     "id": "expansion",
+     "blocks": [
+      "Under the Sasanian kings the number of sacred fires and of priests grew across Iran. [s1] Then, in the 600s, Arab Muslim armies conquered the empire.",
+      "Most Iranians became Muslim slowly, over centuries, and seldom by the sword. [s1] People in the cities converted from the 700s to the 900s, and those in the country later. [s2] Zoroastrians were allowed to live as a protected community that paid a special tax, the jizya. [s2] By 1250 they were probably fewer than one in five of the people of Iran. [s10]",
+      "Worse followed. Under the Safavid shahs, from 1501, Zoroastrians were pressed to convert, and around 1700 a shah decreed forced conversion and the destruction of their temples, an order carried out only in places. When Afghan armies invaded in the 1720s, Zoroastrians at Kerman were killed for not being Muslims. Some Zoroastrians then joined the invaders and killed Muslims in their turn, and a later shah punished the community with forced conversion or death. [s2] By the mid-1800s about 7,000 remained in all Iran. [s10] [s11]",
+      "Some had left long before. According to the Parsis' own story, a group sailed from Iran to Gujarat, in India, in 716 or 936. Other evidence shows Zoroastrian traders in India even earlier. [s2] These are the Parsis, and they are now the larger part of the community. [s17]"
+     ]
+    },
+    {
+     "id": "dark",
+     "chapters": [
+      {
+       "when": "About 270 to 293",
+       "title": "A high priest's boast in stone",
+       "text": [
+        "Kartir was the leading Zoroastrian priest under several Sasanian kings. He had his deeds carved on rock in four places, at some time between about 276 and 293. He says that the rites of the gods were increased, and that Jews, Buddhists, Hindus, Nazarenes, Christians, another group that scholars cannot identify, and Manichaeans were “struck down” in the land. Idols were destroyed, and their shrines turned into seats of the gods. [s5]",
+        "How much violence stands behind the word is disputed. [s5] One case is known from the other side. Manichaean writings say that the magi accused their prophet Mani before Kartir, who took the charge up to the king. The king had Mani put in chains. [s5] He died a prisoner."
+       ],
+       "role": "both",
+       "why": "A priest with the power of the state behind him set out to clear the land of other religions, and recorded it as a pious act.",
+       "evidence": "contested",
+       "year": 290
+      },
+      {
+       "when": "339 to 379",
+       "title": "Christians killed under Shapur II",
+       "text": [
+        "After the Roman emperors became Christian, the Christians of Iran came under suspicion as friends of the enemy. Under King Shapur II the killing began in 339 and went on, in waves, for forty years. The clergy suffered most, and the accounts tell of groups of 40 or 120 people executed together. [s6] [s7]",
+        "The trials were often held by a senior Zoroastrian priest, who demanded that a convert return to “the Good Religion.” [s7] The practice of Christianity itself was never forbidden. [s7]",
+        "Nobody knows how many died. An ancient writer gave 16,000, a figure that the historian Christelle Jullien says must be qualified, and a modern scholar has suggested perhaps 35,000. [s6] [s7] The accounts were written by Christians, some of them long afterward, and mix history with legend. Recent studies argue that the violence was aimed at particular people and was smaller than once thought. [s8]"
+       ],
+       "role": "both",
+       "why": "The king feared treason in a war with Rome. The priests who judged the accused treated leaving the Zoroastrian religion as a crime.",
+       "evidence": "contested",
+       "year": 339
+      },
+      {
+       "when": "528",
+       "title": "The killing of Mazdak and his followers",
+       "text": [
+        "Mazdak was, it seems, a Zoroastrian priest. In a time of hardship he preached social justice, and by some accounts that property should be held in common. He won both common people and nobles. King Kawad took his side for a while. [s1] [s9]",
+        "In 528 the king's son Khosrow had Mazdak and his followers killed, by one account at a banquet. [s1] Afterward Khosrow called a council of priests and ruled that lay people should learn the prayers only, and should no longer be taught how to interpret the religion. [s9]",
+        "What we know of Mazdak comes from the side that won, which set out to blacken him. The charge that he wanted women held in common is probably false. [s9]"
+       ],
+       "role": "both",
+       "why": "Priests and nobles saw a threat to their order in a teaching that came from inside their own religion.",
+       "evidence": "contested",
+       "year": 528
+      },
+      {
+       "when": "1908 to today",
+       "title": "Born into the faith, then shut out",
+       "text": [
+        "In 1903 a Parsi of the Tata family married a French woman, and she was received into the religion in Bombay. Whether she could then use the community's temples and funeral grounds went to court. In 1908 the judges agreed that the religion itself allows converts. But they ruled that the community's trusts were meant only for Parsis by descent, and for the children of Parsi fathers. [s13]",
+        "The rule about fathers still holds in many places. A Parsi man who marries outside may bring up his children in the faith. A Parsi woman who does so is often treated as having left it. In Gujarat a temple trust barred such a woman from the funeral rites of her own parents. The High Court upheld the trust in 2012, saying that a wife is presumed to take her husband's religion. [s14] [s15]",
+        "She appealed. In December 2017, before India's Supreme Court, the trust agreed to let her and her sisters attend their parents' last rites, on compassionate grounds. The court left the wider question for a later hearing. [s14] We have not found a final ruling."
+       ],
+       "role": "institution",
+       "why": "Community bodies decide who belongs, and they have counted descent through fathers and not through mothers.",
+       "against": "In the United States, Zoroastrian temples are open to people of other religions. [s4]",
+       "year": 1908
+      }
+     ]
+    },
+    {
+     "id": "contributions",
+     "blocks": [
+      "An idea of choice. The teaching that every person must choose between good and evil, and will be judged, is very old in this religion. Many scholars think that Jewish, and through them Christian and Muslim, ideas of resurrection, heaven and hell owe much to it. Not all agree, because the fullest Zoroastrian texts are late. [s20]",
+      "Charity in Bombay. The Parsi merchant Jamsetjee Jejeebhoy paid for a hospital, an art school, causeways and bridges, and schools, for people of every community. It must be added that much of his fortune came from shipping opium to China. [s18]",
+      "Schools for girls. By 1875 the schools of the Parsi Benevolent Institution taught as many girls as boys. [s19]",
+      "A voice for India and for Iran. Dadabhai Naoroji, a Parsi, became the first Indian in the British Parliament in 1892, and helped to lead the Indian National Congress. [s19] Parsis also sent an envoy to Iran, Manekji Limji Hataria. After years of his work the shah ended the jizya in 1882, for Zoroastrians and for other minorities. [s10] [s11]"
+     ]
+    },
+    {
+     "id": "controversies",
+     "questions": [
+      [
+       "Did Zoroastrians marry their closest relatives?",
+       "The Middle Persian books praise marriage between father and daughter, mother and son, or brother and sister as one of the most pious acts. How common it was outside royal and noble families is not clear, though Jewish and Christian writers of the time cite real cases. Since at least the 1400s Zoroastrians have explained the word as marriage between cousins, and Parsis have long treated the closer kind as forbidden. [s12]"
+      ],
+      [
+       "One God or two powers?",
+       "Zoroastrians today describe their faith as belief in one God. [s3] In the Sasanian period the leading theology held that good and evil were two original spirits, or that both were sons of Time. [s1]"
+      ],
+      [
+       "Can a person become a Zoroastrian?",
+       "The judges of 1908 found that the religion calls for it. [s13] Most Parsi priests and trusts in India do not accept converts, and Indian temples are closed to outsiders. [s4] [s13] In the United States temples welcome visitors of other religions. [s4] The community in India is shrinking, which makes the question pressing. [s16]"
+      ],
+      [
+       "How much of the scripture is lost?",
+       "Most of it. One Zoroastrian account holds that about three quarters of the religious books of the Sasanian period were destroyed in the invasions and persecutions that followed. [s3] Malandra confirms that what survives is only a fraction of what the Sasanian priests collected. He adds that those priests worked long after the texts were composed, so that the age of any part is hard to tell. [s1]"
+      ]
+     ]
+    },
+    {
+     "id": "today",
+     "blocks": [
+      "The whole world may hold about 110,000 to 120,000 Zoroastrians. That is the estimate of a survey by their North American federation in 2012, which warns that it is not a true census. [s17] India counted 57,264 Parsis in 2011, half the number of 1941, and the government pays for a program to help Parsi couples have children. [s16] [s17]",
+      "Iran has about 25,000 by its own count. The constitution recognizes them, with Jews and Christians, and gives them one seat in parliament. No non-Muslim may be a judge or hold high office. [s21] In 2017 a Zoroastrian elected to the city council of Yazd was suspended because he was not a Muslim. After a public outcry he was allowed back in 2018. [s22]",
+      "The priesthood is short of men. In Iran and North America lay assistants now help, and in North America some of them are women. [s2]"
+     ]
+    },
+    {
+     "id": "evidence",
+     "blocks": [
+      "Strongest ground. Kartir's own inscriptions, the Indian court records of 1908 and 2012, and the census of India.",
+      "Weaker ground. The persecutions of the 300s are told by the victims' side, in accounts that mix history and legend, and Mazdak's story by his enemies. The numbers of dead are guesses. The dates of Zarathustra are unknown.",
+      "What is missing. This profile says little about rules of purity, about the towers where the dead are laid out, or about Zoroastrians in Central Asia and China. It rests on sources in English. No Zoroastrian community has reviewed it, and we are still checking every sentence.",
+      "Our conclusion. With a state behind it, this religion's priesthood struck at other faiths and at dissent in its own. Without one, its people in Iran were taxed, humbled and at times forced to convert, for more than a thousand years. What is argued over now is small beside either: who may enter a temple and mourn there. That is our reading of these cases, not a finding about the whole tradition."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "William W. Malandra, Zoroastrianism i. Historical review up to the Arab conquest",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/zoroastrianism-i-historical-review/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s2",
+     "title": "Jamsheed K. Choksy, Zoroastrianism ii. Historical review: from the Arab conquest to modern times",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/zoroastrianism-02-arab-conquest-to-modern/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s3",
+     "title": "Ancient faith in the modern world",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/ancient-faith-in-the-modern-world",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s4",
+     "title": "A visit to a dar-e-mehr",
+     "publisher": "Pluralism Project, Harvard University",
+     "url": "https://pluralism.org/a-visit-to-a-dar-e-mehr",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s5",
+     "title": "Prods Oktor Skjærvø, Kartir",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/kartir/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s6",
+     "title": "Christelle Jullien, Martyrs, Christian",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/martyrs-christian/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s7",
+     "title": "James R. Russell, Christianity i. In pre-Islamic Persia: literary sources",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/christianity-i/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s8",
+     "title": "Simcha Gross, Being Roman in the Sasanian Empire, 2021",
+     "publisher": "Studies in Late Antiquity",
+     "url": "https://doi.org/10.1525/sla.2021.5.3.361",
+     "tier": 2,
+     "checked": "2026-12-27",
+     "link_status": "Abstract read."
+    },
+    {
+     "id": "s9",
+     "title": "Philip G. Kreyenbroek, Iran ix. Religions in Iran, pre-Islamic: an overview",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/iran-ix1-religions-in-iran/iran-ix-religions-in-iran-1-pre-islamic-1-1-overview/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s10",
+     "title": "Janet Kestenberg Amighi, Zoroastrians of 19th-century Yazd and Kerman",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/kerman-13-zoroastrians/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s11",
+     "title": "Hataria, Manekji Limji",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/hataria-manekji-limji/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s12",
+     "title": "Prods Oktor Skjærvø, Marriage ii. Next of kin marriage in Zoroastrianism",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/marriage-next-of-kin/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s13",
+     "title": "Parsi Panchayat Case, 1909: a summary of Petit v. Jijibhai",
+     "publisher": "Bombay High Court",
+     "url": "https://bombayhighcourt.gov.in/bhc/libweb/historicalcases/cases/Parsi_Panchayat_Case_-1909.html",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s14",
+     "title": "SC permits Parsi woman married to Hindu man to participate in Zoroastrian funeral rites of parents, December 15, 2017",
+     "publisher": "LiveLaw",
+     "url": "https://www.livelaw.in/sc-permits-parsi-woman-married-hindu-man-participate-zoroastrian-funeral-rites-parents",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s15",
+     "title": "Judgment of the Gujarat High Court, March 23, 2012",
+     "publisher": "CourtKutchehry",
+     "url": "https://courtkutchehry.com/judgments/goolrokh-m-gupta-maiden-name-goolrokha-appellant-hash-burjor-pardiwala-president-and-others-resp",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s16",
+     "title": "Declining Parsi population in the country, March 21, 2022",
+     "publisher": "Press Information Bureau, Government of India",
+     "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1807702&lang=2&reg=3",
+     "tier": 1,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s17",
+     "title": "Roshan Rivetna, The Zarathushti World: a demographic picture, 2012",
+     "publisher": "Federation of Zoroastrian Associations of North America",
+     "url": "https://www.fezana.org/files/Demographics/Zworld6Sep12.pdf",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s18",
+     "title": "Jesse S. Palsetia, Jejeebhoy, Jamsetjee",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/jejeebhoy-jamsetjee/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s19",
+     "title": "Bombay, the Zoroastrian community, by John R. Hinnells",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/bombay/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s20",
+     "title": "Shaul Shaked, Eschatology i. In Zoroastrianism and Zoroastrian influence",
+     "publisher": "Encyclopaedia Iranica",
+     "url": "https://www.iranicaonline.org/articles/eschatology-i/",
+     "tier": 3,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s21",
+     "title": "2023 Report on International Religious Freedom: Iran",
+     "publisher": "United States Department of State",
+     "url": "https://2021-2025.state.gov/reports/2023-report-on-international-religious-freedom/iran/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    },
+    {
+     "id": "s22",
+     "title": "Iran lifts ban on non-Muslim city council member after outcry, July 21, 2018",
+     "publisher": "Reuters",
+     "url": "https://www.reuters.com/article/us-iran-religion-councilor/iran-lifts-ban-on-non-muslim-city-council-member-after-outcry-idUSKBN1KB0KA/",
+     "tier": 2,
+     "checked": "2026-12-27"
+    }
+   ],
+   "find": "Zoroastrianism Zoroastrian Zoroastrians Zarathustra Zarathushtra Zoroaster Ahura Mazda Ohrmazd Avesta Gathas Parsi Parsis Parsee fire temple magi mobed Sasanian Kartir Mazdak Yazd navjote zoroastriano zoroastrianos parsis",
+   "facts": [
+    [
+     "Founder",
+     "Fundador",
+     "Zarathustra. Most scholars favor about 1000 BCE, and the date is not known. [s1]"
+    ],
+    [
+     "Main branches",
+     "Ramas principales",
+     "The Zoroastrians of Iran, and the Parsis of India and their descendants abroad. [s2]"
+    ],
+    [
+     "Scriptures",
+     "Escrituras",
+     "The Avesta. Its oldest part is the Gathas. [s3]"
+    ],
+    [
+     "Reform movements",
+     "Movimientos de reforma",
+     "Since the 1900s, arguments over converts and mixed marriages, and lay assistants to the priests. [s2] [s13]"
+    ],
+    [
+     "Followers",
+     "Seguidores",
+     "About 110,000 to 120,000 in the world in 2012, by an estimate that is not a census. [s17]"
+    ]
+   ],
+   "chronology": [
+    {
+     "year": -1000,
+     "when": "About 1000 BCE",
+     "title": "Zarathustra teaches",
+     "text": "The date is the one most scholars favor. Proposals range over seven centuries. [s1]",
+     "kind": "origins",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 224,
+     "when": "About 224 CE",
+     "title": "The Sasanian kings take power",
+     "text": "They join throne and priesthood. [s1]",
+     "kind": "spread",
+     "evidence": "scholarship",
+     "part": "origins"
+    },
+    {
+     "year": 290,
+     "when": "About 290",
+     "title": "Kartir's inscriptions",
+     "text": "A high priest records that other religions were struck down. [s5]",
+     "kind": "split",
+     "evidence": "archaeology",
+     "part": "dark"
+    },
+    {
+     "year": 550,
+     "when": "The 500s",
+     "title": "The Avesta is fixed in writing",
+     "text": "Priests settle the canon, most likely under Khosrow I. [s1]",
+     "kind": "text",
+     "evidence": "scholarship",
+     "part": "scriptures"
+    },
+    {
+     "year": 651,
+     "when": "651",
+     "title": "The last Sasanian king dies",
+     "text": "Iran is under Muslim rule. Conversion takes centuries. [s1] [s2]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "expansion"
+    },
+    {
+     "year": 936,
+     "when": "716 or 936",
+     "title": "Parsis land in Gujarat",
+     "text": "The date comes from the Parsis' own story and can be read two ways. [s2]",
+     "kind": "spread",
+     "evidence": "teaching",
+     "part": "expansion"
+    },
+    {
+     "year": 1882,
+     "when": "August 1882",
+     "title": "The jizya ends in Iran",
+     "text": "The shah abolishes the tax after years of Parsi appeals. [s11]",
+     "kind": "rights",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1892,
+     "when": "1892",
+     "title": "A Parsi in the British Parliament",
+     "text": "Dadabhai Naoroji is the first Indian elected. [s19]",
+     "kind": "good",
+     "evidence": "testimony",
+     "part": "contributions"
+    },
+    {
+     "year": 1908,
+     "when": "1908",
+     "title": "A court defines who is a Parsi",
+     "text": "Converts may join the religion but not use the community's trusts. [s13]",
+     "kind": "split",
+     "evidence": "testimony",
+     "part": "dark"
+    },
+    {
+     "year": 2017,
+     "when": "December 2017",
+     "title": "A daughter may mourn her parents",
+     "text": "A temple trust gives way before India's Supreme Court. [s14]",
+     "kind": "reform",
+     "evidence": "testimony",
+     "part": "dark"
+    }
+   ],
+   "impact": [
+    {
+     "area": "conscience",
+     "effect": "mixed",
+     "scope": "Since ancient times",
+     "what": "The teaching puts free choice at its center. Sasanian priests punished those who chose to leave. [s3] [s7]",
+     "drivers": [
+      "religious"
+     ],
+     "chapter": "Christians killed under Shapur II"
+    },
+    {
+     "area": "persecution",
+     "effect": "negative",
+     "scope": "Iran, about 270 to 379",
+     "what": "A high priest recorded that seven other religions were struck down, and Christians were later tried by priests and killed. [s5] [s6]",
+     "drivers": [
+      "religious",
+      "political"
+     ],
+     "chapter": "A high priest's boast in stone"
+    },
+    {
+     "area": "violence",
+     "effect": "negative",
+     "scope": "Iran, 528",
+     "what": "A reformer from inside the religion was killed with his followers. [s1] [s9]",
+     "drivers": [
+      "religious",
+      "political",
+      "economic"
+     ],
+     "chapter": "The killing of Mazdak and his followers"
+    },
+    {
+     "area": "politics",
+     "effect": "mixed",
+     "scope": "Iran to 651, India since the 1800s",
+     "what": "The Sasanian state joined throne and priesthood. Parsis later helped to found Indian national politics. [s1] [s19]",
+     "drivers": [
+      "political",
+      "religious"
+     ]
+    },
+    {
+     "area": "education",
+     "effect": "positive",
+     "scope": "Bombay, from 1849",
+     "what": "Parsi charity founded schools for the poor, with as many girls as boys by 1875. [s18] [s19]"
+    },
+    {
+     "area": "science",
+     "effect": "insufficient",
+     "scope": "",
+     "what": "We have found no clear effect, good or bad."
+    },
+    {
+     "area": "gender",
+     "effect": "mixed",
+     "scope": "India, since 1908",
+     "what": "Girls were schooled early. A woman who marries outside is often shut out, and a man is not. [s13] [s14] [s19]",
+     "drivers": [
+      "religious",
+      "ethnic"
+     ],
+     "chapter": "Born into the faith, then shut out"
+    },
+    {
+     "area": "humanitarian",
+     "effect": "mixed",
+     "scope": "Bombay, the 1800s",
+     "what": "A Parsi merchant paid for a hospital and relief for the poor of every community, with a fortune made partly from opium. [s18]",
+     "drivers": [
+      "economic"
+     ]
+    },
+    {
+     "area": "culture",
+     "effect": "positive",
+     "scope": "From ancient times",
+     "what": "Ideas of judgment, resurrection, heaven and hell in later religions may owe much to it. Scholars are not agreed. [s20]"
+    },
+    {
+     "area": "peace",
+     "effect": "positive",
+     "scope": "Iran, 1882",
+     "what": "Appeals by Parsis ended a tax on Zoroastrians and other minorities. [s10] [s11]"
+    }
+   ]
   }
  ],
  "areas": [
@@ -7477,7 +9013,7 @@
    "name": "World Religions",
    "es": "Religiones del mundo",
    "state": "open",
-   "text": "Every tradition in the same nine parts. Nine profiles are written so far.",
+   "text": "Every tradition in the same nine parts. Twelve profiles are written so far.",
    "links": [
     [
      "Baháʼí Faith",
@@ -7512,8 +9048,20 @@
      "belief/humanism.html"
     ],
     [
+     "Shinto",
+     "belief/shinto.html"
+    ],
+    [
      "Sikhism",
      "belief/sikhism.html"
+    ],
+    [
+     "Taoism",
+     "belief/daoism.html"
+    ],
+    [
+     "Zoroastrianism",
+     "belief/zoroastrianism.html"
     ],
     [
      "All the families",
