@@ -1,0 +1,33 @@
+/* Sky Through Time: the record stands beside the sky that it speaks of. Colors and type come from observatory.css. */
+.tt-head{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline;padding:16px max(22px,env(safe-area-inset-left)) 10px;color:var(--ivory)}
+.tt-head h1{margin:0;font:500 clamp(24px,2.3vw,33px)/1.15 var(--serif);letter-spacing:-.02em}.tt-head p{margin:0;color:var(--dim);font-size:15px}
+.tt-rail{position:relative;border-block:1px solid #a5824c55;background:var(--stone)}
+.tt-rail ol{position:relative;display:flex;margin:0;padding:0 8px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#a5824c66 transparent}
+.tt-rail li{flex:1 0 122px}.tt-rail a{display:grid;align-content:start;gap:1px;height:100%;min-height:44px;padding:10px 9px 11px;border-bottom:3px solid transparent;color:var(--dim);text-decoration:none;font-size:13px;line-height:1.35}
+.tt-rail b{color:var(--bronze-lit);font:500 17px/1.25 var(--serif);font-variant-numeric:lining-nums}.tt-rail a:hover{color:var(--ivory);background:#2a251c}.tt-rail [aria-current]{color:var(--ivory);border-color:var(--bronze-lit);background:#211d16}.tt-rail :focus-visible{outline-offset:-3px}
+.tt-room{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,430px);height:calc(100svh - 231px);min-height:540px}
+.through .tt-stage{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+.tt-now{position:absolute;z-index:2;left:22px;top:16px;max-width:calc(100% - 200px);pointer-events:none;color:var(--ivory);text-shadow:0 1px 8px #000d}.tt-now p{margin:0;font-size:14px}.tt-now #tt-at{font:500 clamp(18px,1.7vw,23px)/1.25 var(--serif);font-variant-numeric:lining-nums tabular-nums}.tt-now #tt-doubt{color:var(--bronze-lit);font-size:13px}
+.tt-acts{position:absolute;z-index:2;right:18px;top:14px;display:grid;justify-items:end;gap:6px}.tt-acts button{min-height:44px;padding:0 15px;border:0;border-radius:22px;background:#0d1016cc}.tt-acts button:hover{background:#2a251c;color:var(--bronze-lit)}
+.tt-acts [hidden]{display:none}
+.tt-foot{position:relative;z-index:2;padding:26px 22px 14px;background:linear-gradient(#04060b00,#04060bd9 45%);pointer-events:none}.tt-foot>*{pointer-events:auto}
+#tt-numbers{display:flex;flex-wrap:wrap;gap:4px 34px;margin:0 0 4px;color:var(--ivory);pointer-events:none}#tt-numbers dt{font-size:13px;color:#c4c9d3}#tt-numbers dd{margin:0;font:500 24px/1.15 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--bronze-lit)}
+.tt-time{display:flex;align-items:center;gap:12px}.tt-time button{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid #a5824c88;border-radius:50%;background:#0d1016d9}.tt-time button:hover{color:var(--bronze-lit);border-color:var(--bronze-lit)}.tt-time input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--bronze-lit);cursor:pointer}
+.tt-panel{overflow:auto;overscroll-behavior:contain;padding:22px 26px 30px;background:var(--stone);border-left:1px solid #a5824c55;color:#d0d3da;font-size:15.5px;line-height:1.58;scrollbar-width:thin;scrollbar-color:#a5824c66 transparent}
+.tt-case[hidden]{display:none}.tt-case p{margin:0 0 12px}.tt-case .tt-where{margin:0 0 3px;color:var(--dim);font-size:14px}.tt-case h2{margin:0 0 16px;font:500 28px/1.14 var(--serif);letter-spacing:-.02em;color:var(--ivory)}
+.tt-case h3{margin:20px 0 8px;font:500 19px/1.3 var(--serif);color:var(--ivory)}
+.tt-record{margin:0 0 16px;padding:0 0 0 16px;border-left:3px solid var(--bronze)}.tt-record blockquote{margin:0}.tt-record blockquote p{margin:0;font:400 20px/1.42 var(--serif);color:var(--ivory)}.tt-record figcaption{margin-top:7px;color:var(--dim);font-size:13.5px;line-height:1.45}
+.tt-readings{list-style:none;margin:0;padding:0;border-top:1px solid #35332f}.tt-readings li{border-bottom:1px solid #35332f}
+.tt-readings button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:9px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:15px}.tt-readings button::before{content:"";flex:none;width:11px;height:11px;border:2px solid var(--bronze);border-radius:50%}.tt-readings button:hover{color:var(--bronze-lit)}.tt-readings [aria-pressed=true]{color:var(--bronze-lit)}.tt-readings [aria-pressed=true]::before{background:var(--bronze-lit);border-color:var(--bronze-lit)}
+.tt-readings p{padding-left:27px;margin:0 0 13px}.tt-readings p[hidden]{display:none}
+.tt-verdict{margin:22px 0 14px}.tt-verdict h3:first-child{color:var(--bronze-lit);font-size:22px}
+.tt-case details{font-size:14px;color:var(--dim)}.tt-case summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ivory)}.tt-case summary:hover{color:var(--bronze-lit)}.tt-case details ul{margin:0;padding-left:18px}.tt-case details li{margin-bottom:7px;overflow-wrap:anywhere}
+/* Without the script every record is open and the page is simply read */
+body.through:not(.tt-live) .tt-room{height:auto}body.through:not(.tt-live) .tt-stage{position:sticky;top:0;height:60svh}body.through:not(.tt-live) .tt-panel{overflow:visible}body.through:not(.tt-live) .tt-case{margin-bottom:56px}body[data-failed] .tt-foot,body[data-failed] .tt-acts{display:none}
+@media(max-width:860px){
+ .tt-head{padding:12px 16px 8px}.tt-head p{font-size:14px}.tt-rail li{flex-basis:136px}.tt-rail a{padding:8px 10px}.tt-rail b{font-size:15.5px}
+ .tt-room{display:block;height:auto;min-height:0}.through .tt-stage,body.through:not(.tt-live) .tt-stage{position:sticky;top:var(--bar,0px);height:46svh;min-height:300px;z-index:3}.tt-panel{overflow:visible;border:0;padding:20px 18px 26px}
+ .tt-now{left:14px;top:10px;max-width:calc(100% - 140px)}.tt-now p{font-size:13px}.tt-now #tt-at{font-size:17px}.tt-acts{right:8px;top:8px}.tt-foot{padding:18px 14px 6px}#tt-numbers{gap:0 22px;margin:0}#tt-numbers dt{font-size:12.5px}#tt-numbers dd{font-size:19px}
+}
+@media(max-height:480px) and (orientation:landscape){.tt-room{height:calc(100svh - 20px);min-height:300px}.through .tt-stage{height:calc(100svh - 20px)}}
+@media(forced-colors:active){.tt-readings [aria-pressed=true]::before{background:Highlight}.tt-rail [aria-current]{border-color:Highlight}}

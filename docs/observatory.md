@@ -43,6 +43,17 @@ What it does not know, and says on the page:
 - **Twilight, the glow of the air and the corona** are drawings of what an eye would see, not measurements.
 - Comets, satellites, novae and stars that change their brightness are not in it.
 
+## Sky Through Time
+
+`sky-through-time.html` holds eleven old records against the sky of their day. `scripts/build_through.py` writes it (through `build_observatory.py`) from `data/observatory/records.json`; `assets/js/observatory/through.js` runs it, `records.js` does its measuring and `eye.js` turns the view.
+
+- A record has its words (`record`, and `by`, which says whose words they are and whether we shortened them), a `story`, two to four `readings`, a `verdict` (`agrees`, `open` or `fails`), what the sky `settles`, what it `cannot`, and `sources`. Everything is in both languages, and the build stops if a part is missing.
+- A reading is one sky to try: `at` is the moment at Greenwich, `place` another place than the record's, `run` the minutes before and after that the slider covers, `fov` and `close` the two views. The view holds `see` (a body), `mark` (a point in `records.js`), `see_star` or, with `north`, the still point of the sky.
+- `measure` lists the numbers under the sky, and `expect` what they must be. `check_sky.mjs` measures them all again, so a text cannot drift away from the sky.
+- `run: "ages"` turns the slider into five thousand years of the same spring evening. `even: true` lets the earth turn as if the tides had never slowed it.
+- Times are counted from the place's own noon. A clock that is unsure by a minute or more says so.
+- To add a record: open its sources, compute its sky first, write the text from the numbers, and say what the sky cannot tell. A record with only one possible reading belongs in the Living Sky's moments instead.
+
 ## A sky in a film
 
 ```json
@@ -67,9 +78,9 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 ## Tests
 
 - `node scripts/check_sky.mjs`: is the sky right? A second or two, no browser.
-- `node scripts/test_observatory.mjs`: does it answer? Mouse, keys, fingers, search, dates, layers, moments, Spanish, reduced motion, no graphics card, a graphics card that stops, no network, no JavaScript, the film's skies and the Sanctuary.
+- `node scripts/test_observatory.mjs`: does it answer? Mouse, keys, fingers, search, dates, layers, moments, Spanish, reduced motion, no graphics card, a graphics card that stops, no network, no JavaScript, the film's skies, the Sanctuary and Sky Through Time.
 
 ## Left for later
 
-- Six experiences are planned. Living Sky and the first film are done. Sky Through Time, The Sacred Sky, more of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
+- Six experiences are planned. Living Sky, the first film and Sky Through Time are done. The Sacred Sky, more of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.

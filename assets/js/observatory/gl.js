@@ -153,7 +153,7 @@ export class Painter {
     this.points(pts, f, Math.max(faint, layers.air && f.faint < 3 ? f.faint : 0), grow);
     globes.sort((a, b) => b.b.dist - a.b.dist); const eclipse = shadow(all, f.moving);
     for (const { b, r, v } of globes) {
-      if (look.project(v) === null) continue; const name = b.name, map = MAPS[name]; let tex = map ? this.picture(name, map) : null; if (name === 'moon' && r > 260 && !this.light) tex = this.picture('moon-big', 'moon.webp') || tex;
+      if (look.project(v) === null || b.name === 'moon' && r < 9 * this.px && f.cover < 1 && f.cover > .012) continue;  /* before a sun this small the moon is lost in the glare; it shows once one looks closer, or when the sun is gone */ const name = b.name, map = MAPS[name]; let tex = map ? this.picture(name, map) : null; if (name === 'moon' && r > 260 && !this.light) tex = this.picture('moon-big', 'moon.webp') || tex;
       const body = name === 'sun' ? sky.turn : matmul3(spin(name, sky.tt - b.dist / 173.14), sky.turn), light = mul(sky.turn, b.toSun); let shade = [0, 0, 0], umbra = [1, 2], total = 0;
       if (name === 'moon') { const ax = f.seen(eclipse.axis), c = v, V = look.axes(), right = unit(V.slice(0, 3).map((x, k) => x - c[k] * dot(V.slice(0, 3), c))), up = cross(c.map(x => -x), right), gap = Math.acos(Math.min(1, dot(ax, c))); if (gap < .03) { shade = [dot(ax, right) / b.size, dot(ax, up) / b.size, 1]; umbra = [eclipse.dark / b.size, eclipse.half / b.size]; total = Math.max(0, Math.min(1, (umbra[0] - Math.hypot(shade[0], shade[1]) + 1) / 2)) ** 4; } }
       if (name === 'sun') total = Math.max(0, Math.min(1, (.012 - f.cover) / .01));
