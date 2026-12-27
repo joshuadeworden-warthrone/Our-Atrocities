@@ -23,6 +23,12 @@ two = lambda t: es(t["en"], t["es"])
 minutes = lambda s: max(1, round(s / 60))
 stamp = lambda *paths: hashlib.sha256(b"".join(p.read_bytes() for p in paths)).hexdigest()[:10]
 
+def state(f):
+    """Whether the exhibition has been checked by someone besides us, in the words the Belief & Power pages use."""
+    y, m, d = map(int, f["checked"].split("-")); en = "January February March April May June July August September October November December".split()[m - 1]; sp = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()[m - 1]
+    under = "" if f["status"] == "published" else f'<b>{es("Under review.", "En revisión.")}</b> {es("We are still checking every sentence.", "Aún comprobamos cada frase.")} '
+    return under + es(f"Sources opened {en} {d}, {y}.", f"Fuentes abiertas el {d} de {sp} de {y}.")
+
 def films():
     found = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/museum").glob("*.json"))]
     return [f | {"timing": json.loads((ROOT / "assets/museum" / f["id"] / "timing.json").read_text(encoding="utf-8"))} for f in found]
@@ -169,6 +175,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <details id="guide"><summary><h2>{es("Study guide", "Guía de estudio")}</h2></summary>{guide}</details>
 <details id="sources"><summary><h2>{es("Sources", "Fuentes")} <span class="mu-count">{len(S)}</span></h2></summary><ol class="mu-sources">{sources}</ol></details>
 <details id="credits"><summary><h2>{es("Pictures, drawings and voice", "Imágenes, dibujos y voz")}</h2></summary><p>{two(f["voice"]["note"])} {es("The voice model is Kokoro, which is open source.", "El modelo de voz es Kokoro, de código abierto.")}</p><p>{es("The drawings, maps and the 3D scene of Newgrange are ours. The 3D scene follows published measurements, and the shape of its single stones is our own. Coastlines: Natural Earth.", "Los dibujos, los mapas y la escena 3D de Newgrange son nuestros. La escena 3D sigue medidas publicadas y la forma de cada piedra es nuestra. Costas: Natural Earth.")}</p><p>{es("The Spanish text is our own translation.", "El texto en español es traducción nuestra.")}</p><ul>{credits}</ul></details>
+<p class="mu-small">{state(f)}</p>
 <p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
 </main>{foot(root, footer)}
 <script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
