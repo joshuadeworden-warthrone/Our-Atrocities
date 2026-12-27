@@ -62,7 +62,7 @@ export class Scene {
   }
   render(time = 0) {
     if (!this.painter || !this.w) return; const { look } = this; look.clean(); if (look.fov < 26 && !this.deep && !this.asked && !this.light && !this.flat) { this.asked = true; fetched(this.base, 'data/observatory/stars-2.bin', 'arrayBuffer').then(b => { this.deep = unpack(b); this.painter.addStars(this.deep); this.redraw(); }).catch(() => {}); }
-    const cover = this.eclipse > 0 ? Math.max(this.totality ? .008 : .02, 1 - this.eclipse) : 1;
+    const cover = this.eclipse > 0 ? this.totality ? .008 : Math.max(.03, Math.sqrt(1 - this.eclipse)) : 1;  // the eye opens as the light goes, so a sun that is nine tenths covered still gives a dim day, not a night
     this.painter.draw({ look, sky: this.sky, all: this.all, seen: this.seen, speed: this.speed, moving: this.moving, layers: this.layers, time, cover, faint: this.faint, moonDim: this.redMoon, grow: this.grow });
     labels(this);
   }

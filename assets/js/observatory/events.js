@@ -24,6 +24,7 @@ export function phase(d, goal, way = 1) {  // the next (or last) moment at which
 }
 // Eclipses of the moon are the same for everyone who can see it. k: 1 the earth's axis of shadow, measured from the middle of the earth
 function dark(d) { const tt = even(d), way = speed(tt), m = ahead(fromEarth('moon', tt), way), s = ahead(fromEarth('sun', tt), way), M = Math.hypot(...m), S = Math.hypot(...s), pm = 6378.137 / AU / M, ps = 6378.137 / AU / S, sr = RADIUS.sun / AU / S; return { gap: apart(m, s.map(v => -v)), moon: RADIUS.moon / AU / M, in: 1.01 * pm + ps - sr, out: 1.01 * pm + ps + sr }; }
+export const moonShadow = d => { const k = dark(d); return Math.max(0, Math.min(1, (k.in + k.moon - k.gap) / (2 * k.moon))); };  // how much of the moon's width stands in the full shadow, 0 to 1
 export function moonEclipse(d, way = 1) {
   for (let i = 0, t = d; i < 60; i++) {
     t = phase(t, 180, way); const top = least(x => dark(x).gap, t - .15, t + .15), k = dark(top), big = (k.in + k.moon - k.gap) / (2 * k.moon);

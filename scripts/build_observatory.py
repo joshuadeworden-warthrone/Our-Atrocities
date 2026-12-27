@@ -83,6 +83,8 @@ def page(ctx, found):
 </section>
 <div class="ob-below"><section class="ob-intro"><p>{es("This is the real sky. Drag it, come closer, and choose any place and any night from 3000 BCE to the year 3000. People have watched this same sky for thousands of years: to pray, to plant, to find their way, to rule others, and to learn what is true.", "Este es el cielo real. Arrástralo, acércate y elige cualquier lugar y cualquier noche desde el 3000 a. C. hasta el año 3000. La gente lleva miles de años mirando este mismo cielo: para rezar, para sembrar, para orientarse, para mandar sobre otros y para saber qué es verdad.")}</p></section>
 <section aria-labelledby="ob-h-mom"><h2 id="ob-h-mom">{es("Nights that people wrote down", "Noches que alguien dejó escritas")}</h2><p>{es("Go to the place and the hour. The sky is computed from the orbits, not arranged to fit the story, so you can check the story against it.", "Ve al lugar y a la hora. El cielo se calcula a partir de las órbitas, no se arregla para que encaje con la historia, así que puedes comprobar la historia con él.")}</p><ol class="ob-moments">{cards}</ol></section>
+<section class="ob-journey" id="through"><div><h2>{es("Sky Through Time", "El cielo a través del tiempo")}</h2><p>{es("Did an eclipse stop a war? Could the sun have gone dark at Passover? Which star stood over Caesar’s Rome? Eleven old records, held against the computed sky, with what it proves and what it cannot.", "¿Paró un eclipse una guerra? ¿Pudo oscurecerse el Sol en la Pascua judía? ¿Qué estrella había sobre la Roma de César? Once registros antiguos frente al cielo calculado, con lo que demuestra y lo que no puede demostrar.")}</p>
+<p class="mu-row"><a class="ob-go" href="sky-through-time.html">{es("Test the records", "Poner a prueba los registros")}</a></p></div><a href="sky-through-time.html"><img src="assets/img/sky-through-time.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 {journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
@@ -93,11 +95,13 @@ def page(ctx, found):
 
 def search_index():
     """For Theia: the page and its moments."""
+    from build_through import search_index as through
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()]
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through()
 
 def write(ctx):
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); return found
+    from build_through import write as through  # the second experience, Sky Through Time
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context

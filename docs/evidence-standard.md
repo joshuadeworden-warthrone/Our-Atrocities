@@ -470,6 +470,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **No belief is given to an ancient people without a source,** and no modern reading is passed off as theirs. A building's alignment is not proof of what its builders thought.
 - **Constellation lines are one tradition's.** The page says that they are the Western ones. Other peoples' skies are added only from published work by, or agreed with, those peoples, and knowledge that a community keeps to itself stays out, even when it has been printed.
 - **A calculated picture of the past says so on the screen,** and says when it shows more than people could see at the time.
+- **A matching sky proves little.** Sky Through Time says of each old record what the sky settles and, just as large, what it cannot: not why people acted, not what God meant, not what a painter had in mind. "The sky agrees" is said only of what was computed. Words we shortened or summed up are called so beside them, and a record that fits a legend badly is shown as well as one that fits.
 - **Science is not the hero of every story.** A film tells what an observation did not prove, who else held a careful view, and what power did on each side.
 - **A place is the visitor's own business.** The browser is asked only when the visitor presses the button, the answer is rounded to about ten kilometers, and it stays in `localStorage` under `oa-observatory`.
 - Tests: `node scripts/check_sky.mjs` and `node scripts/test_observatory.mjs`.

@@ -27855,12 +27855,17 @@
     ],
     "current": {
       "status": "recent",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-27",
       "updates": [
+        {
+          "date": "2026-01-14",
+          "text": "A Senate war powers resolution on Venezuela is blocked on a point of order, 50 to 50, with the Vice President voting yea.",
+          "source_id": "s5"
+        },
         {
           "date": "2026-01-22",
           "text": "House war powers resolution on Venezuela fails 215 to 215.",
-          "source_id": "s2"
+          "source_id": "s6"
         }
       ]
     },
