@@ -200,14 +200,15 @@ export class Room {
   }
 
   start() {
-    if (this.running) return; this.running = true; if (this.gone) return; if (this.still) return this.changed(true); this.touched = performance.now(); let last = this.touched, sum = 0, n = 0;
+    if (this.running) return; this.running = true; if (this.gone) return; if (this.still) return this.changed(true); this.touched = performance.now(); let last = this.touched, sum = 0, all = [];
     const loop = now => {
       if (!this.running || this.gone) return; this.raf = requestAnimationFrame(loop); const ms = now - last, rest = now - this.touched > REST;
       if (ms < (rest ? 30 : 10)) return;  // A screen that asks for 120 pictures a second gets 60, and half of that when nobody has touched anything for a while
       last = now; if (document.hidden) return;
       const slept = ms > 1500 || ms > 950 && ms < 1100 && this.took < 50;  // A window behind another one is woken about once a second. That is sleep, not a slow device.
       // On its own setting, the picture gets simpler when the device cannot keep up, and finer again when it can. Judged after 70 pictures, or 3 seconds when they come slowly, and before drawing, so that a change of size never shows an empty picture.
-      if (this.fixed || rest || slept) sum = n = 0; else { sum += ms; if (++n >= 70 || sum >= 3000 && n >= 4) { this.judge(sum / n); sum = n = 0; } }
+      // A few slow pictures among many are a hiccup, such as something loading, so the slowest tenth does not count.
+      if (this.fixed || rest || slept) { sum = 0; all = []; } else { sum += ms; all.push(ms); if (all.length >= 70 || sum >= 3000 && all.length >= 4) { const most = all.sort((a, b) => a - b).slice(0, Math.ceil(all.length * .9)); this.judge(most.reduce((a, b) => a + b) / most.length); sum = 0; all = []; } }
       const t = performance.now(); this.frame(slept ? .05 : ms / 1000); this.took = performance.now() - t;  // Real time, so that a slow device shows fewer pictures and not a slower fire
     };
     this.raf = requestAnimationFrame(loop);
