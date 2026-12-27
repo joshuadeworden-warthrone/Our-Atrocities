@@ -100,11 +100,12 @@ export function reading(r) {
   for (const c of list(r.cards, s.places.length)) { const v = code(c.c); if (!v || used.has(v.slice(0, 3))) return null; used.add(v.slice(0, 3)); cards.push({ c: v, up: c.up === true, own: words(c.own, 1000) }); }
   return s.places.length ? { id: newId(), when: day(r.when), spread: s, deck: one(r.deck, DECKS, 'smith'), question: words(r.question, 300), cards, text: words(r.text, 4000), ...marks(r) } : null;
 }
+const left = r => r.away === true ? { away: true } : {};  // Left lying while the visitor is at the altar
 function table(r) {  // The reading on the table: still in the pile, being chosen, or laid out
   const out = reading(r); if (!out) return null; const n = out.spread.places.length;
-  if (out.cards.length === n) return { ...out, stage: 'laid', kept: r.kept === true };
+  if (out.cards.length === n) return { ...out, stage: 'laid', kept: r.kept === true, ...left(r) };
   if (!whole(r.order) || out.cards.some(c => !r.order.includes(c.c))) return null;
-  return { ...out, stage: one(r.stage, ['pile', 'pick'], 'pile'), order: [...r.order], kept: false };
+  return { ...out, stage: one(r.stage, ['pile', 'pick'], 'pile'), order: [...r.order], kept: false, ...left(r) };
 }
 
 // The other ways of asking. got: what came, as numbers, in the order it came. Oracle cards and runes: which of the 24, and open says which are turned over.
@@ -114,7 +115,7 @@ const every = (v, lo, hi) => Array.isArray(v) && v.length <= 16 && v.every(n => 
 export const done = c => c.kind === 'iching' ? c.got.length === 6 : c.kind === 'geomancy' || c.open.every(Boolean);
 export function cast(c) {
   const kind = one(c?.kind, CASTS, null), g = c?.got; if (!kind) return null;
-  const out = { id: newId(), kind, when: day(c.when), question: words(c.question, 300), got: [], text: words(c.text, 4000), kept: c.kept === true, ...marks(c) };
+  const out = { id: newId(), kind, when: day(c.when), question: words(c.question, 300), got: [], text: words(c.text, 4000), kept: c.kept === true, ...left(c), ...marks(c) };
   if (kind === 'iching') { if (!every(g, 6, 9) || g.length > 6) return null; out.way = one(c.way, WAYS, 'coins'); }
   else if (kind === 'geomancy') { if (!every(g, 9, 16) || g.length !== 16) return null; }
   else { if (!every(g, 0, 23) || ![1, 3].includes(g.length) || new Set(g).size !== g.length) return null; out.open = g.map((_, i) => c.open?.[i] === true); }
@@ -163,7 +164,7 @@ function cleaned(s) {
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...marks(a) })),
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000), ...marks(n) })),
-    tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300) },
+    tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
     spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c)),
     entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean),

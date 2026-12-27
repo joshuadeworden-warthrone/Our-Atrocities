@@ -65,10 +65,18 @@ export function oracles(ui) {
   }
 
   /* ---------- What is on the table ---------- */
-  const R = () => S().cast, on = () => ui.inside() && !!R() && !S().table && !S().session, focus = q => side.querySelector(q)?.focus({ preventScroll: true }), pieces = r => r.kind === 'oracle' || r.kind === 'runes';
+  const R = () => S().cast, on = () => ui.inside() && !!R() && !R().away && !T.on() && !S().session, focus = q => side.querySelector(q)?.focus({ preventScroll: true }), pieces = r => r.kind === 'oracle' || r.kind === 'runes';
   const placeOf = (r, i) => say(...D.places[r.got.length][i]);
+  // What is on the table can be left lying while the visitor goes back to the altar, and is taken up again from the panel.
+  function aside() { R().away = true; at = null; save(); draw(); ui.out(); toast(t('It stays on the table. You find it under Cards and signs.')); }
+  function resume() { delete R().away; save(); ui.close(); toast(''); draw(); focus('h2'); }
+  function replace() {  // Something new takes its place. What had been kept goes back to where it was kept, and the rest can be brought back.
+    const s = S(), was = s.cast; toast(''); if (!was) return; s.cast = null; if (was.kept && s.casts.length < MOST_CASTS) { const k = s.casts.findIndex(x => x.when <= was.when); s.casts.splice(k < 0 ? s.casts.length : k, 0, { ...was, kept: false, away: undefined }); return; }
+    if (was.got.length) toast(t('What was on the table is put away.'), () => { s.cast = { ...was, away: undefined }; at = null; save(); ui.close(); draw(); focus('h2'); }, t('Bring it back'));
+  }
+  function toBook() { const s = S(), r = s.cast; if (s.casts.length >= MOST_CASTS) return toast(t('You can keep 100 of these. Delete one first.')); const o = { ...r, kept: false }, k = s.casts.findIndex(x => x.when <= r.when); s.casts.splice(k < 0 ? s.casts.length : k, 0, o); s.cast = null; at = null; view = { at: 'hub' }; save(); ui.journal('casts', o); }
   function begin(kind) {
-    toast('');  // An offer to bring back what was there before ends here
+    replace();  // An offer to bring back what was there before ends here
     const got = kind === 'iching' ? [] : kind === 'geomancy' ? Array.from({ length: 16 }, () => dots()) : mix(24).slice(0, many);
     S().cast = { id: newId(), kind, when: day(new Date()), question, got, text: '', kept: false, ...(kind === 'iching' ? { way } : kind === 'geomancy' ? {} : { open: got.map(() => false) }) }; question = ''; at = null;
     save(); ui.close(); draw(); arrive(); focus('h2'); live(t(kind === 'geomancy' ? 'The chart is ready.' : kind === 'iching' ? 'Throw the first line.' : 'They are on the table, face down.'));
@@ -99,7 +107,7 @@ export function oracles(ui) {
   }
 
   const foot = r => el('div', { class: 's-row s-foot' }, btn(t('How chance works here'), () => fair(r.kind), { class: 's-link' }), btn(t(r.kept ? 'Delete this' : 'Put it away without keeping'), () => away(false), { class: 's-link' }));
-  const ending = r => !done(r) ? foot(r) : el('div', { class: 's-ending' }, el('label', { class: 's-field' }, t('What do you make of it?'), el('textarea', { rows: 3, maxlength: 4000, value: r.text, oninput: e => { r.text = e.target.value; save(); } }), el('small', {}, t('Only in this browser.'))), el('div', { class: 's-stack' }, btn(t('Keep this'), () => away(true), { class: 's-act' })), foot(r));
+  const ending = r => !done(r) ? foot(r) : el('div', { class: 's-ending' }, el('label', { class: 's-field' }, t('What do you make of it?'), el('textarea', { rows: 3, maxlength: 4000, value: r.text, oninput: e => { r.text = e.target.value; save(); } }), el('small', {}, t('Only in this browser.'))), el('div', { class: 's-stack' }, btn(t('Keep this'), () => away(true), { class: 's-act' }), btn(t('Keep it and write in your journal'), toBook)), foot(r));
   const steps = (n, label) => el('div', { class: 's-back-row' }, btn([icon('leave'), label], () => { at = null; draw(); side.scrollTop = 0; focus('h2'); }, { class: 's-link s-back' }), el('span', {}, `${at + 1} ${t('of')} ${n}`), iconBtn('left', t('Previous'), () => { at--; draw(); focus('h2'); }, { disabled: at === 0 }), iconBtn('right', t('Next'), () => { at++; draw(); focus('h2'); }, { disabled: at === n - 1 }));
   function words(r) {
     const s = sys(r.kind), top = [el('h2', { tabindex: -1 }, nameOf(s)), r.question && el('p', { class: 's-lead' }, r.question)], n = r.got.length;
@@ -129,7 +137,9 @@ export function oracles(ui) {
   }
 
   /* ---------- To try and understand: no chance, and nothing kept ---------- */
-  const entry = (x, onclick) => el('li', {}, el('button', { type: 'button', class: 's-thing-name', onclick }, el('b', {}, nameOf(x)), el('span', {}, say(x.line ?? x.when, x.lineEs ?? x.whenEs))));
+  const entry = (x, onclick, sign) => el('li', {}, el('button', { type: 'button', class: 's-thing-name' + (sign ? ' has-sign' : ''), onclick }, sign && el('i', { class: 'o-sign', 'aria-hidden': 'true' }, sign), el('b', {}, nameOf(x)), el('span', {}, say(x.line ?? x.when, x.lineEs ?? x.whenEs))));
+  const glyph = (d, ...more) => make('svg', { viewBox: '-20 -20 40 40' }, line(d, { 'stroke-width': 1.5 }), ...more), GOLD = { fill: '#d9b979' };
+  const SIGNS = { oracle: () => oracle(3, ''), runes: () => rune(1), iching: () => hexagram([7, 8, 7, 7, 8, 7]), geomancy: () => figure([1, 2, 1, 1]), pendulum: () => glyph('M-12-15H12M0-15L6 6', make('path', { d: 'M6 5L10 10L8 17L3 11Z', ...GOLD })), astrology: () => glyph(ring(0, 0, 16) + ring(0, 0, 9) + 'M9 0H16M-9 0H-16M0 9V16M0-9V-16', make('circle', { r: 3, ...GOLD })), numerology: () => glyph('M-13-9L-9-13V9M-13 9H-5M0-7Q0-13 6-13T12-7Q12-3 0 9H13') };
   function pendulum() {
     const N = 250, svg = make('svg', { viewBox: '-110 -22 220 300', class: 'o-pendulum', role: 'img', 'aria-label': t('A weight on a thread, held by a hand') }), trace = line('', { opacity: .4, 'stroke-dasharray': '3 4' }), thread = line('', { stroke: '#d8ccb6', 'stroke-width': 1 }), bob = make('path', { d: 'M0-9L6 0L0 20L-6 0Z', fill: '#c9a05c' }), hand = make('path', { d: 'M-46-14Q-22-22-4-10L6-5Q9 1 3 3L-10 1Q-26 8-46 4Z', fill: '#7a5a44' });
     svg.append(line('M-60 254H60', { opacity: .25 }), trace, thread, bob, hand);
@@ -160,12 +170,17 @@ export function oracles(ui) {
 
   /* ---------- The panel ---------- */
   const names = c => c.kind === 'iching' ? [hexName(hex(c.got)), c.got.some(v => v === 6 || v === 9) && hexName(hex(turned(c.got)))].filter(Boolean).join(' → ') : c.kind === 'geomancy' ? `${t('Judge')}: ${fig(chart(c.got)[14]).name}` : c.got.map(g => c.kind === 'oracle' ? nameOf(D.oracle[g]) : D.runes[g].name).join(', ');
-  function relay(c) { const s = S(); s.casts.splice(s.casts.indexOf(c), 1); s.cast = { ...c, id: newId(), kept: true }; at = null; save(); toast(''); ui.close(); draw(); focus('h2'); }
+  function relay(c) { const s = S(); s.casts.splice(s.casts.indexOf(c), 1); replace(); s.cast = { ...c, id: newId(), kept: true }; at = null; save(); ui.close(); draw(); focus('h2'); }
   const tell = c => needs(c.kind) ? { name: nameOf(sys(c.kind)), lines: [[names(c), '']] } : null;  // For the journal. Null until the words have arrived.
   const VIEW = {
-    hub: () => { const s = S(), ok = needs(); return [el('p', { class: 's-hint' }, t('Ways that people have asked questions, each with its own history. Nothing here can tell the future or claims to.')),
-      el('ul', { class: 's-things' }, entry({ name: 'Tarot cards', es: 'Cartas del tarot', line: 'All 78 cards, two decks, and spreads of your own', lineEs: 'Las 78 cartas, dos barajas y tus propias tiradas' }, () => go('tarot')), ok && D.systems.map(x => entry(x, () => go('system', x.id)))),
-      ok ? el('div', { class: 's-stack' }, btn(t('Older and living ways'), () => go('history')), s.casts.length > 0 && btn(`${t('What you kept')} (${s.casts.length})`, () => go('kept'))) : waiting()]; },
+    hub: () => {  // What chance decides, what is only shown to be understood, and what is only described stand apart.
+      const s = S(), ok = needs(), list = by => el('ul', { class: 's-things' }, by), row = id => entry(sys(id), () => go('system', id), SIGNS[id]?.()), r = s.cast, chance = D ? D.systems.filter(x => !TRY[x.id]) : [];
+      return [el('p', { class: 's-hint' }, t('Ways that people have asked questions, each with its own history. Nothing here can tell the future or claims to.')),
+        r && el('div', { class: 't-waits' }, el('p', {}, el('b', {}, t('Still on the table')), r.question || (D ? nameOf(sys(r.kind)) : '')), btn(t('Go on with it'), resume, { class: 's-act' })),
+        el('section', {}, el('h3', {}, t('Drawn by chance')), el('p', { class: 's-hint' }, t('Honest chance decides what comes, and you decide what to make of it.')), list([entry({ name: 'Tarot cards', es: 'Cartas del tarot', line: 'All 78 cards, two decks, and spreads of your own', lineEs: 'Las 78 cartas, dos barajas y tus propias tiradas' }, () => go('tarot'), back()), ...chance.map(x => row(x.id))])),
+        ...(ok ? [el('section', {}, el('h3', {}, t('To try and understand')), el('p', { class: 's-hint' }, t('No chance and no answers. Each one shows how something works.')), list(Object.keys(TRY).map(row))),
+          el('section', {}, el('h3', {}, t('Only to read about')), el('p', { class: 's-hint' }, t('Some belong to people who train for years, or to a faith that is alive today.')), list(entry({ name: 'Older and living ways', es: 'Maneras antiguas y vivas', line: `${D.history.length} ways, described and not imitated`, lineEs: `${D.history.length} maneras, descritas y no imitadas` }, () => go('history')))),
+          s.casts.length > 0 && el('div', { class: 's-stack' }, btn(`${t('What you kept')} (${s.casts.length})`, () => go('kept')))] : waiting())]; },
     system: id => {
       if (!needs(id)) return [home(), ...waiting()]; const x = sys(id), cards = id === 'oracle' || id === 'runes', top = [home(), el('div', {}, head(nameOf(x)), el('p', { class: 's-kind' }, `${kindOf(x)}. ${t('On this page')}: ${say(...DATA.kinds.simulation).toLowerCase()}`))], from = btn(t('Where this comes from'), () => origins(id));
       if (TRY[id]) return [...top, el('p', { class: 's-hint' }, t('To try and understand. It gives no answers.')), ...TRY[id](), el('div', { class: 's-stack' }, from)];
@@ -185,6 +200,6 @@ export function oracles(ui) {
     tarot: () => T.panel()
   };
   const start = () => { view = { at: 'hub' }; at = null; };
-  return { relay, tell, reading: T.relay, tellReading: T.tell, boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), about(id) { if (needs()) return origins(id); go('system', id); ui.home(); }, system: id => needs() ? sys(id) : null, waiting, tarot() { T.reset(); view = { at: 'tarot' }; }, see(id, where = 'system') { T.reset(); view = { at: where, id }; },
-    reset() { T.reset(); start(); question = word = date = ''; how = 'hold'; }, moved() { T.moved(); at = null; told = ''; if (view.at === 'kept' && !S().casts.length) view = { at: 'hub' }; }, esc() { if (T.esc()) return true; if (!on()) return false; if (at != null && !(pieces(R()) && R().got.length === 1)) { at = null; draw(); focus('h2'); } return true; } };
+  return { aside, casting: on, relay, tell, reading: T.relay, tellReading: T.tell, boxes: [T.box, box], sync, on: () => T.on() || on(), panel: () => VIEW[view.at](view.id).flat(9).filter(Boolean), about(id) { if (needs()) return origins(id); go('system', id); ui.home(); }, system: id => needs() ? sys(id) : null, waiting, tarot() { T.reset(); view = { at: 'tarot' }; }, see(id, where = 'system') { T.reset(); view = { at: where, id }; },
+    reset() { T.reset(); start(); question = word = date = ''; how = 'hold'; }, moved() { T.moved(); at = null; told = ''; if (view.at === 'kept' && !S().casts.length) view = { at: 'hub' }; }, esc() { if (T.esc()) return true; if (!on()) return false; if (at != null && !(pieces(R()) && R().got.length === 1)) { at = null; draw(); focus('h2'); } else aside(); return true; } };
 }

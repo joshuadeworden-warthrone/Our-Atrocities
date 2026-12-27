@@ -2,6 +2,78 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-circassian-genocide",
+      "date": "2026-12-27",
+      "record": "circassian-genocide",
+      "kind": "number",
+      "before": "About 600,000 died.",
+      "after": "Between about 333,000 and at least 625,000 died.",
+      "why": "The single figure came from one magazine article. A 2015 journal article says estimates generally fall between one third and one half of a million; Walter Richmond’s 2013 history calculates at least 625,000.",
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-bengal-famine-1770",
+      "date": "2026-12-27",
+      "record": "bengal-famine-1770",
+      "kind": "number",
+      "before": "Between one sixth and one third of the population died; no number shown.",
+      "after": "Between 1 million and 10 million died.",
+      "why": "The East India Company’s officers reported the loss of at least a third of the inhabitants, which W. W. Hunter read as ten million. The demographer Tim Dyson judges that far too high and reports Rajat Datta’s estimate of 1 to 2 million in the worst-hit districts.",
+      "sources": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-yangzhou-massacre",
+      "date": "2026-12-27",
+      "record": "yangzhou-massacre",
+      "kind": "number",
+      "before": "Up to 800,000 killed.",
+      "after": "No figure is shown.",
+      "why": "The 800,000 comes from the survivor Wang Xiuchu’s account. Historians reject it: Antonia Finnane estimates that the city held no more than 175,000 people at the time.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sacks-of-rome",
+      "date": "2026-12-27",
+      "record": "sacks-of-rome",
+      "kind": "date",
+      "before": "The Vandals sacked Rome in June 455.",
+      "after": "The Vandals sacked Rome in 455.",
+      "why": "The opened account dates the Vandals’ entry to late May 455, and no opened source gives June, so the month is left out.",
+      "sources": [
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-columbus-hispaniola",
+      "date": "2026-12-27",
+      "record": "columbus-hispaniola",
+      "kind": "number",
+      "before": "About 500 enslaved Taíno shipped in early 1495; only about 300 survived the voyage.",
+      "after": "About 500 to 550 people shipped in February 1495; about 200 died at sea. At least 1,500 had been sent for sale by 1500.",
+      "why": "The earlier figures rested on a background source. Michele de Cuneo, who sailed with the captives, gives 550 embarked and about 200 dead; Erin Stone’s study gives 500 chosen; Consuelo Varela gives the total by 1500.",
+      "sources": [
+        "s4",
+        "s9",
+        "s10"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-thirty-years-war",
       "date": "2026-12-27",
       "record": "thirty-years-war",
