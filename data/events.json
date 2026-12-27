@@ -28509,9 +28509,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -28520,6 +28520,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked all 3 sources. Fixed: removed a 505+16 split that doesn't sum to 518; 'brazen' isn't in HRW's text; cut unsourced Mwanza 'shoot to kill' witness claim and 'young men'; Othman quotes confirmed."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the State House statement of April 23, 2026 as a Tier 1 source; the commission’s full report could not be found in English. Reopened the three news sources. Added the regional totals, the injuries, the arrests and Human Rights Watch’s criticism of the inquiry. The split between civilians and security personnel is now shown as a dispute, because the reported figures do not add up. Cited each sentence. Published."
       }
     ],
     "id": "tanzania-election-killings-2025",
@@ -28553,31 +28557,32 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "police and plainclothes people killed hundreds"
+          "quote": "police and people in plainclothes killed hundreds of protesters and bystanders"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
-          "by": "Tanzanian Commission of Inquiry",
-          "quote": "reported that 518 people died"
+          "by": "Presidential Commission of Inquiry, chaired by Mohamed Chande Othman (2026)",
+          "quote": "legal classification is a matter for the courts"
         }
       ]
     },
     "scale": {
       "killed": {
         "low": 518,
-        "high": null
+        "high": null,
+        "note": "Presidential Commission of Inquiry: 518 dead, 21 of them children; 197 deaths from gunshot wounds. Human Rights Watch treats 518 as a minimum."
       },
       "affected": null,
-      "notes": "Government Commission of Inquiry: 518 dead, 21 of them children; 197 deaths from gunshot wounds. (A reported split of 505 civilians and 16 security personnel does not add up to 518 and was removed.)"
+      "notes": "More than 2,390 people were injured (State House statement). The reported split of 505 civilians and 16 security personnel does not add up to 518."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Protests broke out on election day, October 29, 2025, after main opposition candidates were excluded. Security forces responded with gunfire; police and plainclothes people killed hundreds, according to Human Rights Watch. Mwanza region alone recorded 90 deaths.",
-      "who_was_affected": "Protesters and bystanders; 21 children were among the dead.",
-      "what_the_records_show": "The government's Commission of Inquiry, chaired by retired Chief Justice Mohamed Chande Othman, reported that 518 people died, most from bleeding after severe injuries and 197 from gunshot wounds. It said 'legal classification is a matter for the courts.' Human Rights Watch reported in October 2026 that authorities had yet to make any arrests for the violations.",
+      "what_happened": "Protests broke out over Tanzania’s general election of October 29, 2025, after alleged irregularities and the exclusion of opposition candidates, and were met with a violent security crackdown [s2]. Human Rights Watch writes that on and after election day, police and people in plainclothes killed hundreds of protesters and bystanders, in response to the protests and while enforcing a five-day nationwide lockdown [s3]. The authorities arrested more than 2,000 people whom they accused of destroying government property and of treason [s3]. President Samia Suluhu Hassan established a commission of inquiry on November 18, 2025, chaired by the former Chief Justice Mohamed Chande Othman [s4].",
+      "who_was_affected": "The commission reported 518 dead, 490 male and 28 female, 21 of them children [s1]. Dar es Salaam recorded 182 deaths, Mwanza 90, Mbeya 80 and Arusha 53 [s1]. The State House statement gives approximately 518 deaths and more than 2,390 injuries [s4]. Families have reported burying their relatives with no body, and the fate of many people remains unknown [s3].",
+      "what_the_records_show": "The commission’s chair said that 197 deaths were caused by gunshot wounds, and that 373 of the dead were brought to health facilities already dead [s1]. He said that most of the deaths were unnatural, but that “legal classification is a matter for the courts” [s1]. The commission concluded that the events were organized, coordinated and financed riots that did not meet the legal definition of peaceful assembly [s2]. Human Rights Watch wrote that the commission failed to scrutinize the role of the security forces in a meaningful way [s3]. One year after the election, the authorities had made no arrests for the human rights violations [s3].",
       "what_those_responsible_said": [
         {
           "date": "2026-04-23",
@@ -28591,12 +28596,21 @@
           "question": "Was the unrest organized, and who is responsible?",
           "positions": [
             {
-              "view": "The inquiry said the unrest was organized and financed.",
+              "view": "The inquiry said that the unrest was planned, coordinated and financed.",
               "source_id": "s2"
             },
             {
-              "view": "Human Rights Watch says the government intensified its crackdown and that no arrests have been made for the killings.",
+              "view": "Human Rights Watch says that police and people in plainclothes killed hundreds, and that the inquiry failed to scrutinize the security forces.",
               "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How many of the dead were civilians?",
+          "positions": [
+            {
+              "view": "The commission’s chair was reported as saying that 505 were civilians and 16 were members of the security forces, figures that add up to 521, not 518.",
+              "source_id": "s1"
             }
           ]
         }
@@ -28610,8 +28624,8 @@
         "publisher": "The Citizen (Tanzania)",
         "url": "https://www.thecitizen.co.tz/tanzania/news/national/commission-518-killed-in-election-related-violence-in-tanzania-majority-from-gunshots-5433526",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -28620,8 +28634,8 @@
         "publisher": "Mail & Guardian",
         "url": "https://mg.co.za/news/africa/2026-04-23-tanzania-inquiry-finds-2025-election-unrest-was-organised-and-financed/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -28630,8 +28644,18 @@
         "publisher": "Human Rights Watch",
         "url": "https://www.hrw.org/news/2026/10/28/no-accountability-one-year-after-tanzania-election-violence",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "President Samia Receives Commission of Inquiry Report; Calls for National Healing, Accountability and Reforms (public statement, April 23, 2026)",
+        "publisher": "Directorate of Presidential Communications, State House, United Republic of Tanzania",
+        "url": "https://www.ikulu.go.tz/uploads/documents/en-1776964368-President%20Samia%20Receives%20Inquiry%20Commission%20Report%20on%202025%20Election%20Violence%20copy.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -28650,14 +28674,15 @@
         }
       ]
     },
-    "review_notes": [
-      "Need the inquiry report itself (Tier 1); it would also settle the civilian/security split and the April 2026 date."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the commission’s full report when it can be opened."
+    ]
   },
   {
     "status": "published",
