@@ -333,3 +333,4 @@
  .bp-score li{grid-template-columns:minmax(0,1fr) 56px}.bp-score li span{grid-column:1/-1}
 }
 .now-page .bp-more{margin-top:8px}.bp-more a{font-weight:600;color:var(--lapis)}
+.now-page .bp-practice{margin-top:14px}.bp-practice a{color:#e6c891}

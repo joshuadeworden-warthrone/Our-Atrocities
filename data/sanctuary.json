@@ -59,12 +59,14 @@
   "jainism": ["Jainism", "Jainismo"], "judaism": ["Judaism", "Judaísmo"], "norse": ["Norse religion", "Religión nórdica"], "shinto": ["Shinto", "Sintoísmo"], "sikhism": ["Sikhism", "Sijismo"], "sumer": ["Ancient Sumer", "Antigua Sumeria"], "wicca": ["Wicca", "Wicca"]
  },
  "kinds": {
-  "documented": ["Documented practice", "Práctica documentada", "What people did, from a source we opened."],
-  "contemporary": ["Living tradition", "Tradición viva", "What people do today, as they describe it."],
-  "astronomy": ["Astronomy", "Astronomía", "Worked out from the paths of the sun and the moon. It says nothing about what they mean."],
-  "rebuilt": ["Reconstruction", "Reconstrucción", "A real place, rebuilt from its measurements. Its entry says which parts are our guess."],
-  "ours": ["Our own design", "Diseño propio", "Made for this site. It does not come from any tradition."],
-  "personal": ["Your own creation", "Creación tuya", "Made by you, in this browser."]
+  "documented": ["Documented practice", "Práctica documentada", "What people did, from a source we opened.", "Lo que la gente hizo, según una fuente que abrimos."],
+  "contemporary": ["Living tradition", "Tradición viva", "What people do today, as they describe it.", "Lo que la gente hace hoy, según lo describe."],
+  "astronomy": ["Astronomy", "Astronomía", "Worked out from the paths of the sun and the moon. It says nothing about what they mean.", "Calculado a partir del recorrido del sol y la luna. No dice nada de lo que significan."],
+  "rebuilt": ["Reconstruction", "Reconstrucción", "A real place, rebuilt from its measurements. Its entry says which parts are our guess.", "Un lugar real, reconstruido con sus medidas. Su texto dice qué partes suponemos."],
+  "simulation": ["Symbolic simulation", "Simulación simbólica", "A drawing on your screen that stands for something people do. It is not the act itself.", "Un dibujo en tu pantalla que representa algo que la gente hace. No es el acto en sí."],
+  "disputed": ["Disputed interpretation", "Interpretación en disputa", "Scholars, or people of the tradition, do not agree on it.", "Los estudiosos, o personas de la tradición, no están de acuerdo."],
+  "ours": ["Our own design", "Diseño propio", "Made for this site. It does not come from any tradition.", "Hecho para este sitio. No viene de ninguna tradición."],
+  "personal": ["Your own creation", "Creación tuya", "Made by you, in this browser.", "Hecho por ti, en este navegador."]
  },
  "learn": [
   {"id": "altar", "name": "The altar", "es": "El altar", "kind": "documented",

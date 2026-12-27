@@ -81,6 +81,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
   var profiles = []; // Belief & Power profiles and their dark chapters, searched by profileHits
+  var sanctuary = []; // public texts of the Sanctuary, searched by sanctuaryHits. Never what a visitor made there.
   var earlier = {}; // states of the past under the country of today, as the Country Histories count them
   var groups = []; // a people and the names of its nations: a record may say "Cheyenne" and never "Native American"
   var murders = []; // serial murder cases, searched by caseHits
@@ -141,7 +142,7 @@
       if (ix && ix.events) {
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
         earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; });
-        usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || [];
+        usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || []; sanctuary = ix.sanctuary || [];
         var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
         return;
       }
@@ -644,6 +645,21 @@
     });
   }
 
+  // The Sanctuary's traditions, practices, symbols, ways of asking and days. A search about an event, a country or a person must not be answered with an
+  // altar, so the name has to say every word asked, unless the question itself is about practice or remembrance.
+  var SACRED = /\b(?:sanctuary|santuario|altars?|rituals?|practi[cs]es?|prayers?|pray|meditat\w*|sacred|spiritual|symbols?|tarot|divination|oracles?|candles?|festivals?|holy days?|scriptures?|sutt?r?as?)\b/;
+  var MEMORY = /\b(?:remembrance|remember|memorial|commemorat\w*|candles?|vigil|mourning|day of|eternal flame)\b/;
+  function sanctuaryHits(q) {
+    var asked = norm(q), about = SACRED.test(asked), memory = MEMORY.test(asked);
+    var pool = sanctuary.filter(function (s) { return memory || s.for !== 'memory'; }).map(function (s) { return { name: s.name, find: s.es + ' ' + (about || memory ? s.find : ''), s: s }; });
+    var got = rankList(q, pool, function (it) { return it.s.url === 'sanctuary.html#flame' ? 40 : 0; }), read = tokens(got.read || q); if (!read.length || (!about && !memory && entityIndex[asked])) return [];
+    return got.items.filter(function (it) {
+      var d = termsOf(it), says = function (list) { return read.every(function (t) { return list.indexOf(t) !== -1; }); };
+      if (about || memory) return says(d.all);
+      return says(d.name.concat(tokens(it.s.es))) && (read.length > 1 || !(df[read[0]] > 12) || norm(it.name) === asked);
+    }).map(function (it) { return { name: it.s.name, es: it.s.es, url: it.s.url, note: it.s.note, noteEs: it.s.noteEs }; });
+  }
+
   // A sort menu beside a search box: "Best match" is offered, and chosen, only while there is a search. A sort the reader picked is left alone.
   function orderFor(input, select, label) {
     var first = select.options[0], on = !!input.value.trim(), best = first.value === 'match';
@@ -655,6 +671,7 @@
   window.Theia = { rankList: rankList,
     cases: function (q) { return load().then(function () { return caseHits(q); }); },
     profiles: function (q) { return load().then(function () { return profileHits(q); }); },
+    sanctuary: function (q) { return load().then(function () { return sanctuaryHits(q); }); },
     orderFor: orderFor, warm: load,
     // The records that answer a question, for lists whose entries quote records.
     records: function (q, n) { return load().then(function () { return answer(q).r.filter(function (r) { return !isPerson(r.e); }).slice(0, n || 4).map(function (r) { return { id: r.e.id, title: r.e.title }; }); }); },

@@ -115,6 +115,7 @@
 .record-foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}.record-foot a{color:#d9c096}
 
 /* "Verify this": every statement beside its source. Green is the source's own words, gold a source we read, and the rest is still open. */
+.ico-candle{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M9 11h6v10H9zM12 11V8.5M12 8c1.9-1.6 1.2-3.3 0-5-1.2 1.7-1.9 3.4 0 5Z'/%3E%3C/svg%3E")}
 .ico-verify{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m15.7 15.7 5 5M7.4 10.6l2.2 2.2 4-4.4'/%3E%3C/svg%3E")}
 .record-page .story .record-menu a.menu-verify{margin:0 0 12px;border:1px solid #b8975f;border-radius:7px;color:#f0d6a6;text-align:center;font-weight:600}
 .is-verifying{overflow:hidden}

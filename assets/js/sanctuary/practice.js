@@ -14,9 +14,9 @@ const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth(
 const SPOT = { flowers: { x: -.45, z: -.22 }, pillar: { x: .3, z: -.18 }, taper: { x: .3, z: -.18 }, lamp: { x: 0, z: -.05 }, incense: { x: .5, z: -.12 } };  // Tall things go to the back, so they do not hide the rest.
 
 export function practices(ui) {
-  const { el, btn, icon, iconBtn, choice, DATA, app, state, save, toast, draw, change, add, act, relay, learn, say } = ui, P = DATA.practices;
+  const { el, btn, icon, iconBtn, choice, DATA, app, state, save, toast, draw, change, add, act, relay, learn, research, reading, say } = ui, P = DATA.practices;
   const ours = id => P.rituals.find(r => r.id === id), faith = id => P.traditions.find(x => x.id === id), name = x => say(x.name, x.es), title = r => ours(r.id) ? say(r.title, r.es) : r.title || t('Without a name');
-  let view = { at: 'list' }, way = { own: false, quiet: 1, bell: false }, idea = null, clock = null, last = 0;
+  let view = { at: 'list' }, mode = 'practice', way = { own: false, quiet: 1, bell: false }, idea = null, clock = null, last = 0;
   const go = (at, id) => { view = { at, id }; draw(); const p = app.querySelector('.s-panel'); p.scrollTop = 0; p.querySelector('.s-view')?.focus({ preventScroll: true }); };
   const back = (label, at, id) => btn([icon('leave'), label], () => go(at, id), { class: 's-link s-back' }), head = text => el('h3', { class: 's-view', tabindex: -1 }, text);
   const row = (label, small, onclick) => el('li', {}, el('button', { type: 'button', class: 's-thing-name', onclick }, el('b', {}, label), el('span', {}, small)));
@@ -44,7 +44,7 @@ export function practices(ui) {
   function tick() {  // The clock measures real time, so a slow or sleeping page does not stretch the quiet.
     clearInterval(clock); clock = null; if (!timed() || now().paused || now().left <= 0 || !ui.inside()) return; last = performance.now(); let kept = 0;
     clock = setInterval(() => {
-      const s = now(); if (!s || !ui.inside()) return clearInterval(clock); const at = performance.now(); s.left = Math.max(0, s.left - (at - last) / 1000); last = at;
+      const s = now(); if (!s || !ui.inside()) return clearInterval(clock); const at = performance.now(); if (!reading()) s.left = Math.max(0, s.left - (at - last) / 1000); last = at;  // Reading about a practice does not use up its quiet
       const c = app.querySelector('.s-clock'); if (c) c.textContent = time(Math.ceil(s.left)); if (++kept % 10 === 0) save();
       if (s.left <= 0) { clearInterval(clock); save(); if (s.bell) ui.bell(); draw(); ui.live(t('The time is up. Stay as long as you like.')); }
     }, 1000);
@@ -79,7 +79,7 @@ export function practices(ui) {
       el('div', { class: 's-steps' }, btn(t('Back'), () => to(n - 1), { class: 's-link' }), s.before && btn(t('Finish and keep this altar'), () => stop(true)), btn(t(s.before ? 'Finish, and bring my altar back' : 'Finish'), () => stop(false), { class: 's-act' })));
     const p = step(), verb = p.do?.split(':')[0], done = s.did.includes(s.at), quiet = timed();
     return el('section', { class: 's-now', 'aria-label': t('Practice') },
-      el('header', {}, el('p', {}, el('span', { class: 's-which' }, `${r.title || t('Without a name')}, `), `${s.at + 1} ${t('of')} ${n}`), source && btn(t('Where this comes from'), () => about(source), { class: 's-link' }), iconBtn('pause', t('Pause'), () => pause(true)), iconBtn('close', t('End now'), () => stop(false))),
+      el('header', {}, el('p', {}, el('span', { class: 's-which' }, `${r.title || t('Without a name')}, `), `${s.at + 1} ${t('of')} ${n}`), source && btn(t(source.for ? 'Research' : 'Where this comes from'), () => source.for ? research.open(source.for, name(faith(source.for)), [el('h3', {}, title(source)), el('p', { class: 's-kind' }, kind(source)), ...source.about.map(x => el('p', {}, cite(x))), el('p', { class: 's-hint' }, source.here), el('ol', { class: 's-cites' }, faith(source.for).sources.map(([a, b, u], i) => source.about.join(' ').includes(`[${i + 1}]`) && el('li', { value: i + 1 }, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b))), el('h3', {}, name(faith(source.for)))]) : about(source), { class: 's-link' }), iconBtn('pause', t('Pause'), () => pause(true)), iconBtn('close', t('End now'), () => stop(false))),
       el('h2', { tabindex: -1 }, p.title || t(PART[p.part]), p.optional && el('small', {}, t('Optional'))), p.text && el('p', { class: 's-say' }, p.text), p.quote && el('blockquote', {}, el('p', {}, `“${p.quote}”`), el('cite', {}, p.by)), r.moon && !s.at && sky(),
       quiet && el('p', { class: 's-time' }, el('span', { class: 's-clock', role: 'timer' }, time(Math.ceil(s.left))), s.left <= 0 && el('span', {}, t('The time is up. Stay as long as you like.'))), (verb === 'write' || verb === 'name') && field(p.do),
       el('div', { class: 's-steps' }, s.at > 0 && btn(t('Back'), () => to(s.at - 1), { class: 's-link' }), verb && DO[p.do] && verb !== 'write' && verb !== 'name' && (done && verb !== 'ring' ? el('span', { class: 's-did' }, t(DID[verb])) : btn(t(DO[p.do]), () => perform(p.do), { class: 's-do' })),
@@ -106,7 +106,9 @@ export function practices(ui) {
         choice(t('Altar cloth'), 'idea-cloth', CLOTHS.map(c => [c, t(c[0].toUpperCase() + c.slice(1)), el('i', { class: 's-swatch is-' + c })]), I.cloth, v => set('cloth', v), 's-cloths'), el('p', { class: 's-hint s-after' }, t('Choose the color you like. Colors mean different things in different places, so we give them no meaning here.')),
         ...moonTick(I, draw), ...timing(r), el('p', { class: 's-hint' }, t('A symbolic practice for yourself. It cannot heal, foresee anything or act on another person.')),
         el('div', { class: 's-row' }, btn(t('Begin'), () => { way.own = false; begin(build()); }, { class: 's-act' }), btn(t('Keep this practice'), () => { const s = S(); if (s.rituals.length >= MOST_RITUALS) return toast(t('You can keep 40 practices. Delete one first.')); s.rituals.unshift(ritual(build())); if (s.draft?.edits != null) s.draft.edits++; idea = null; save(); go('mine', 0); toast(`“${name}” ${t('saved')}`); }, { class: 's-link' }), btn(t('Change the steps'), () => start(build()), { class: 's-link' }))]; },
-    faith: id => { const x = faith(id), r = P.rituals.filter(r => r.for === id), T = x.text; return [back(t('All practices'), 'list'), head(name(x)), el('div', { class: 's-prose' }, [['', T.background], ['What people do', T.practice], ['Texts', T.texts], ['Days', T.days], ['On this altar', T.altar], ['With respect', T.care]].map(([h, p]) => [h && el('h4', {}, t(h)), el('p', {}, cite(p))])),
+    faith: id => { const x = faith(id), r = P.rituals.filter(r => r.for === id), T = x.text, both = choice(t('Research or practice'), 'mode', [['practice', t('Practice')], ['research', t('Research')]], mode, v => { mode = v; draw(); }, 's-mode');
+      if (mode === 'research') return [back(t('All practices'), 'list'), head(name(x)), both, ...research.body(id)];
+      return [back(t('All practices'), 'list'), head(name(x)), both, el('div', { class: 's-prose' }, [['', T.background], ['What people do', T.practice], ['Texts', T.texts], ['Days', T.days], ['On this altar', T.altar], ['With respect', T.care]].map(([h, p]) => [h && el('h4', {}, t(h)), el('p', {}, cite(p))])),
       x.closed ? el('section', {}, el('h3', {}, t('To read, not to act out')), el('p', { class: 's-care' }, cite(x.closed))) : el('section', {}, el('h3', {}, t('Guided practice')), el('ul', { class: 's-things' }, r.map(r => row(title(r), count(r), () => go('ritual', r.id))))),
       el('section', { class: 's-prose' }, el('h4', {}, t('Sources')), el('ol', {}, x.sources.map(([a, b, u]) => el('li', {}, el('a', { href: u, target: '_blank', rel: 'noopener' }, a), ', ' + b)))), el('p', { class: 's-prose' }, !x.page && t('Our full page on this tradition is not written yet.') + ' ', x.links.map(([u, n], i) => [i ? ', ' : '', el('a', { href: u, target: '_blank' }, n)]))]; },
     ritual: id => { const r = ours(id), f = faith(r.for); return [f ? back(name(f), 'faith', f.id) : back(t('All practices'), 'list'), ...offer(r), el('div', { class: 's-row' }, btn(t('Where this comes from'), () => about(r), { class: 's-link' }), btn(t('Copy and change'), () => start(copy(r)), { class: 's-link' }))]; },
@@ -140,7 +142,7 @@ export function practices(ui) {
   const pick = (label, list, value, set) => el('label', { class: 's-field' }, label, el('select', { onchange: e => { set(e.target.value); save(); draw(); } }, list.map(([v, n]) => el('option', { value: v, selected: v === value }, n))));
   function offer(r) {  // A practice before it begins
     const mine = !ours(r.id), f = mine && faith(r.for), set = setOf(r);
-    return [el('div', {}, head(title(r)), el('p', { class: 's-kind' }, kind(r)), r.intention && el('p', { class: 's-lead' }, r.intention)),
+    return [el('div', {}, head(title(r)), el('p', { class: 's-kind' }, r.for && !mine ? `${kind(r)}. ${t('On this page')}: ${say(...DATA.kinds.simulation).toLowerCase()}` : kind(r)), r.intention && el('p', { class: 's-lead' }, r.intention)),
       f && el('p', { class: 's-hint' }, `${t('Draws on')}: ${name(f)}. ${t('These are your own words and not a practice of that tradition.')}`),
       !mine && el('p', { class: 's-hint' }, r.here), r.safety && el('p', { class: 's-care' }, r.safety),
       mine && r.from && el('p', { class: 's-hint' }, `${t('Where it comes from, in your words')}: ${r.from}`), mine && r.moon && sky(), ...timing(r),
@@ -149,5 +151,7 @@ export function practices(ui) {
       btn(t('Begin'), () => begin(r), { class: 's-act' }),
       el('section', {}, el('h3', {}, t('What happens')), el('ol', { class: 's-prose' }, r.steps.map(s => el('li', {}, s.title || t(s.do ? DO[s.do] : PART[s.part]), s.optional && ` (${t('Optional').toLowerCase()})`))))];
   }
-  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
+  // An address can open a tradition or one practice: sanctuary.html#practice=judaism, or #practice=still
+  const find = id => faith(id) ? { at: 'faith', id } : ours(id) ? { at: 'ritual', id } : null;
+  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, find(id) { const v = find(id); if (v) { view = v; mode = 'practice'; } return !!v; }, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
 }

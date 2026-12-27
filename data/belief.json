@@ -40,7 +40,13 @@
      "traditions": [
       {
        "name": "Baháʼí Faith",
-       "es": "Fe bahá’í"
+       "es": "Fe bahá’í",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-bahai"
+        ]
+       ]
       },
       {
        "name": "Christianity",
@@ -94,19 +100,43 @@
      "traditions": [
       {
        "name": "Buddhism",
-       "es": "Budismo"
+       "es": "Budismo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-buddhism"
+        ]
+       ]
       },
       {
        "name": "Hinduism",
-       "es": "Hinduismo"
+       "es": "Hinduismo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-hinduism"
+        ]
+       ]
       },
       {
        "name": "Jainism",
-       "es": "Jainismo"
+       "es": "Jainismo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-jainism"
+        ]
+       ]
       },
       {
        "name": "Sikhism",
-       "es": "Sijismo"
+       "es": "Sijismo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-sikhism"
+        ]
+       ]
       }
      ]
     }
@@ -150,11 +180,23 @@
       },
       {
        "name": "Shinto",
-       "es": "Sintoísmo"
+       "es": "Sintoísmo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-shinto"
+        ]
+       ]
       },
       {
        "name": "Taoism",
-       "es": "Taoísmo"
+       "es": "Taoísmo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-daoism"
+        ]
+       ]
       }
      ]
     }
@@ -375,7 +417,13 @@
       },
       {
        "name": "Zoroastrianism",
-       "es": "Zoroastrismo"
+       "es": "Zoroastrismo",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-zoroastrianism"
+        ]
+       ]
       }
      ]
     },
@@ -480,7 +528,13 @@
       },
       {
        "name": "Yoruba",
-       "es": "Yoruba"
+       "es": "Yoruba",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-yoruba"
+        ]
+       ]
       },
       {
        "name": "Zulu",
@@ -552,12 +606,22 @@
         [
          "Sky Woman",
          "belief/origins.html#sky-woman"
+        ],
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-haudenosaunee"
         ]
        ]
       },
       {
        "name": "Lakota",
-       "es": "Lakota"
+       "es": "Lakota",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-lakota"
+        ]
+       ]
       }
      ]
     },
@@ -906,7 +970,13 @@
       },
       {
        "name": "Secular humanism",
-       "es": "Humanismo secular"
+       "es": "Humanismo secular",
+       "see": [
+        [
+         "A short account, in the Sanctuary",
+         "sanctuary.html#about-humanism"
+        ]
+       ]
       }
      ]
     }

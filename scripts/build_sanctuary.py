@@ -6,12 +6,13 @@ Rules: docs/evidence-standard.md, section 19. Test: node scripts/test_sanctuary.
 """
 import datetime, hashlib, json, re
 from build_now import ROOT, e_, es, read
-from build_belief import LANGUAGE, shell
+from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "practice", "art", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "things", "places", "rooms", "hall", "scene", "moon", "research", "practice", "art", "tarot", "signs", "oracles", "flame", "journal", "calendar"]
 
 CITE = r"\[(\d+)\]"
+PRACTICED = {t["id"] for t in read("sanctuary-practices.json")["traditions"]}
 
 def linked(who, links):
     for href, _ in links:
@@ -82,10 +83,86 @@ def check_divination(d, hexagrams, data):
 ELSEWHERE = {"student-protester-deportations-2025", "national-guard-deployments-2025", "gaza-war-arms-and-funding"}
 HARM = {"genocide", "massacre", "war", "war-crime", "repression", "conquest-occupation", "forced-removal", "enslavement-forced-labor", "famine", "torture-detention", "human-experimentation", "industrial-disaster"}
 
+def remembered():
+    """The records that a candle can be lit for in the Eternal Flame. Their own pages link there (scripts/build_pages.py)."""
+    return {e["id"] for e in json.loads((ROOT / "assets/sanctuary/flame.json").read_text(encoding="utf-8"))["events"]}
+
+def chapters():
+    """{record: [[address, name]]}: the chapters of Belief & Power that tell of a record in this archive."""
+    out, data = {}, curly(read("belief.json"))
+    for p in data["profiles"] + data["collections"]:
+        for c in (c for part in p["parts"] for c in part.get("chapters", [])):
+            for i in c.get("records", []): out.setdefault(i, []).append([f'belief/{p["id"]}.html#{slug(c["title"])}', f'{p["name"]}: {c["title"]}'])
+    return out
+
+def histories(e):
+    """The history pages of the countries where it happened, if we have them. A record placed in many countries gets none."""
+    found = [c.strip() for c in (e["location"].get("country") or "").split(";") if c.strip()]
+    paths = [(f"history/{re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')}.html", c) for c in found]
+    return [[p, f"{c}: its history in this archive"] for p, c in paths if (ROOT / p).exists()] if len(found) < 3 else []
+
+MODES = (("origins", "Origins"), ("expansion", "Historical development"), ("beliefs", "Cultural context"), ("scriptures", "Sacred texts"), ("evidence", "Academic interpretations"))
+
+ORDER = {"one": "Origins", "two": "Sacred texts", "three": "Cultural context", "four": "Historical development", "five": "Dark chapters", "six": "Contributions to humanity", "seven": "Controversies", "eight": "Modern-day influence", "nine": "Academic interpretations"}  # a profile points to its own parts by number
+
+def research(traditions):
+    """assets/sanctuary/research/<tradition>.json, the research side of each tradition: its full page in Belief & Power in short form, or else the short account
+    that the Sanctuary has, saying that the rest is not written. Every sentence and source is one that those pages already have. Returns {tradition: version}."""
+    out, belief, folder = {}, curly(read("belief.json")), ROOT / "assets/sanctuary/research"; folder.mkdir(exist_ok=True)
+    pages, themes = {p["id"]: p for p in belief["profiles"]}, {c["id"]: c for c in belief["collections"]}
+    listed = lambda sources: [[int(s["id"][1:]), s["title"], s["publisher"], s["url"], s["tier"]] for s in sources]
+    for t in traditions:
+        x, p = t["text"], pages.get(t["id"]) or themes.get(t["id"])
+        if bool(p) != bool(t["page"]): raise SystemExit(f"sanctuary-practices.json: {t['id']}: page must say whether Belief & Power has a page on it")
+        if t["id"] in pages:
+            part, here = {q["id"]: q for q in p["parts"]}, f"belief/{p['id']}.html"
+            parts = [{"name": name, "text": part[k]["blocks"]} for k, name in MODES]
+            parts.append({"name": "Controversies", "kind": "disputed", "text": [], "items": [[q, a] for q, a in part["controversies"]["questions"]]})
+            parts.append({"name": "Dark chapters", "text": ["What has been done in its name or by its institutions. Each chapter says what part religion played and who objected."], "links": [[f"{here}#{slug(c['title'])}", f"{c['title']}, {c['when'][0].lower() + c['when'][1:]}"] for c in part["dark"]["chapters"]]})
+            parts += [{"name": name, "text": part[k]["blocks"]} for k, name in (("contributions", "Contributions to humanity"), ("today", "Modern-day influence"))]
+            parts.append({"name": "What each date rests on", "text": [], "items": [[f"{m['when']}: {m['title']}", m["text"], EVIDENCE[m["evidence"]][0]] for m in p["chronology"]]})
+            entry_ = {"state": "done" if p["status"] == "published" else "full", "parts": parts, "sources": listed(p["sources"]), "links": [[here, f"{p['name']}, in nine parts"]]}
+        elif p:
+            here = f"belief/{p['id']}.html"; parts = [{"name": q["name"], "text": q["text"], "items": [[z["name"], z["link"], EVIDENCE[z["proof"]][0]] for z in q.get("pairs", [])], "links": [[f"{here}#{slug(c['title'])}", f"{c['title']}, {c['when'][0].lower() + c['when'][1:]}"] for c in q.get("chapters", [])]} for q in p["parts"]]
+            used = set(re.findall(r"\[(s\d+)\]", json.dumps(parts))); entry_ = {"state": "done" if p["status"] == "published" else "theme", "parts": parts, "sources": listed(s for s in p["sources"] if s["id"] in used), "links": [[here, p["title"]]]}
+        else:
+            parts = [{"name": n, "text": [x[k]]} for n, k in (("Background", "background"), ("What people do", "practice"), ("Sacred texts", "texts"), ("Days", "days"))]
+            used = {int(n) for q in parts for n in re.findall(CITE, q["text"][0])}
+            entry_ = {"state": "short", "parts": parts, "sources": [[i, *s, 0] for i, s in enumerate(t["sources"], 1) if i in used], "links": t["links"]}
+        text = re.sub(r"\b[Pp]arts? (" + "|".join(ORDER) + r")(?: and (" + "|".join(ORDER) + r"))?\b", lambda m: " and ".join(f"“{ORDER[n]}”" for n in m.groups() if n), json.dumps(entry_, ensure_ascii=False, separators=(",", ":"))); (folder / f"{t['id']}.json").write_text(text, encoding="utf-8"); out[t["id"]] = hashlib.sha256(text.encode()).hexdigest()[:10]
+    for old in folder.glob("*.json"):
+        if old.stem not in out: old.unlink()
+    return out
+
+def search_index():
+    """What the site's search (Theia) needs to find the Sanctuary's public texts. It reads only the files in data/, never anything a visitor made, which exists
+    only in that visitor's browser. `for` marks the days of remembrance, which are found only when someone asks about remembering. scripts/build_theia_index.py stores this."""
+    data, p, signs, days, tarot = read("sanctuary.json"), read("sanctuary-practices.json"), read("sanctuary-divination.json"), read("sanctuary-calendar.json"), read("sanctuary-tarot.json")
+    names, own = {t["id"]: t for t in p["traditions"]}, {}
+    for r in p["rituals"]: own.setdefault(r["for"], []).append(r)
+    plain = lambda s: re.sub(CITE, "", s); page = "sanctuary.html"; out = []
+    def put(name, es_, where, note, note_es, find=""): out.append({"name": name, "es": es_, "url": page + where, "find": find, "note": note, "noteEs": note_es})
+    put("The Sanctuary", "El Santuario", "", "A quiet place to remember, reflect and learn", "Un lugar tranquilo para recordar, reflexionar y aprender", "altar practice ritual meditation prayer spiritual sacred")
+    put("The Eternal Flame", "La llama eterna", "#flame", "Light a candle for someone in this archive, or keep silence", "Enciende una vela por alguien de este archivo, o guarda silencio", "memorial candle remembrance silence vigil mourning grief unnamed victims")
+    put("Calendar of the moon and holy days", "Calendario de la luna y los días sagrados", "#days", "Moon, solstices and the days of the traditions", "Luna, solsticios y los días de las tradiciones", "lunar sacred calendar festivals full moon new moon solstice equinox")
+    for t in p["traditions"]:
+        put(t["name"], t["es"], f"#about-{t['id']}", "What people do, with sources" + ("" if "closed" in t else ", and a guided practice"), "Lo que la gente hace, con fuentes" + ("" if "closed" in t else ", y una práctica guiada"), " ".join([plain(t["text"]["texts"]), "tradition practice ritual symbols sacred texts scripture"]))
+    for r in p["rituals"]:
+        f = names.get(r["for"]); put(r["title"], r["es"], f"#practice={r['id']}", f"A guided practice, {f['name']}" if f else "A guided practice of our own", f"Una práctica guiada, {f['es']}" if f else "Una práctica guiada nuestra", f"practice ritual meditation prayer {f['name'] if f else ''}")
+    for l in data["learn"]:
+        kind, _, of = l["id"].partition("-"); faith = data["from"][data["which"][kind][of][2]] if of and kind in data["which"] else None
+        put(l["name"], l["es"], f"#about-{l['id']}", {"symbol": "A symbol", "artifact": "An object"}[kind] + f", {faith[0]}" if faith else "Where it comes from, with sources", {"symbol": "Un símbolo", "artifact": "Un objeto"}[kind] + f", {faith[1]}" if faith else "De dónde viene, con fuentes", f"{kind} sacred history {faith[0] if faith else ''}" + (" major minor arcana card cards " + " ".join([*(s["name"] for s in tarot["suits"].values()), *(c["name"] for c in tarot["cards"])]) if l["id"] == "tarot" else ""))
+    for x in signs["systems"] + signs["history"]: put(x["name"], x["es"], f"#about-sign-{x['id']}", "A way of asking, with its history", "Una forma de preguntar, con su historia", "divination oracle fortune telling signs")
+    for d in days["days"]: put(d["name"], d["es"], f"#about-days-{d['for']}", f"A day of {names[d['for']]['name']}", f"Un día de {names[d['for']]['es']}", f"holy day festival calendar {names[d['for']]['name']}")
+    for d in read("sanctuary-flame.json")["days"]:
+        put(d["name"], d["es"], f"#flame=event:{d['event']}" if d["event"] else "#flame", "A day of remembrance, in the Eternal Flame", "Un día de memoria, en la llama eterna", "remembrance memorial day candle commemoration"); out[-1]["for"] = "memory"
+    return out
+
 def flame():
     """assets/sanctuary/flame.json: who a candle can be lit for. The people and communities come from the Remembrance Wall, the events from the records, the days from data/sanctuary-flame.json."""
     days, cfg, folk = read("sanctuary-flame.json")["days"], read("people-groups.json"), {p["id"]: p for p in read("people.json")["people"]}
     events, faces = {e["id"]: e for e in read("events.json")}, read("portraits.json")
+    titles, told = {**{e["id"]: e["title"] for e in read("good.json")}, **{i: e["title"] for i, e in events.items()}}, chapters()
     plain = lambda s: re.sub(r"\s*\[s\d+\]", "", s)
     last = lambda w: re.sub(r"[^a-z ]", "", (w.get("sort") or (w.get("name") or folk[w["id"]]["name"]).split(" (")[0].split()[-1]).lower())
     people, seen = [], set()
@@ -102,7 +179,8 @@ def flame():
     for e in events.values():
         killed = (e.get("scale") or {}).get("killed")
         if e["classification"]["subject"] == "claim" or e["id"] in ELSEWHERE or not (killed or e["type"]["primary"] in HARM or e["id"] in needed): continue
-        records.append({"id": e["id"], "name": e["title"], "years": e["date"]["display"], "place": e["location"].get("country", ""), "text": [plain(x) for x in (e["sections"]["what_happened"], e["sections"].get("who_was_affected")) if x]} | ({"review": 1} if e["status"] != "published" else {}))
+        records.append({"id": e["id"], "name": e["title"], "years": e["date"]["display"], "place": e["location"].get("country", ""), "text": [plain(x) for x in (e["sections"]["what_happened"], e["sections"].get("who_was_affected")) if x]} | ({"review": 1} if e["status"] != "published" else {})
+                       | {k: v for k, v in (("related", [[i, titles[i]] for i in dict.fromkeys(e.get("related") or []) if i in titles and i != e["id"]][:4]), ("belief", told.get(e["id"], [])[:3]), ("history", histories(e))) if v})
     records.sort(key=lambda e: re.sub(r"^(the|a) ", "", e["name"].lower()))
     out = {"people": people, "peoples": [{k: c[k] for k in ("id", "name", "place", "event", "text")} for c in cfg["communities"]], "events": records, "days": days}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/flame.json").write_text(text, encoding="utf-8")
@@ -170,6 +248,8 @@ def entry(l, kinds):
     sources = "<ol>" + "".join(f'<li id="{l["id"]}-{i}"><a href="{e_(u)}" target="_blank" rel="noopener">{e_(a)}</a>, {e_(b)}</li>' for i, (a, b, u) in enumerate(l["sources"], 1)) + "</ol>" if l["sources"] else ""
     more = '<p class="s-more">' + " ".join(f'<a href="{u}">{e_(n)}</a>' for u, n in l["links"]) + "</p>" if l["links"] else ""
     kind = {**kinds, "closed": ["To read, not to act out", "Para leer, no para representar"]}[l["kind"]]
+    if l["id"] in PRACTICED:
+        inside = f'<a href="sanctuary.html#practice={l["id"]}">{es("Open it inside", "Abrirlo dentro")}</a>'; more = more.replace("</p>", f" {inside}</p>") or f'<p class="s-more">{inside}</p>'
     return f'<article id="about-{l["id"]}"><header><h3>{es(l["name"], l["es"])}</h3><p class="s-kind">{es(kind[0], kind[1])}</p></header><div>{text}<p class="s-here">{e_(l["here"])}</p></div><footer>{sources}{more}</footer></article>'
 
 def tradition(t, rituals, kinds):
@@ -186,7 +266,7 @@ def write(header, seo, version):
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
     mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
-    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({k: data[k] for k in ("places", "things", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}}})
     later = "".join(f"<li><h3>{es(a, b)}</h3><p>{e_(c)}</p></li>" for a, b, c in data["later"])
@@ -204,10 +284,11 @@ def write(header, seo, version):
 <section class="s-learn-list" id="practices" aria-labelledby="practices-h"><header><h2 id="practices-h" data-es="Tradiciones y prácticas">Traditions and practices</h2><p>{len(practices["traditions"])} traditions so far, in alphabetical order. {sum("closed" not in t for t in practices["traditions"])} have a guided practice. The others are only described, because their ceremonies belong to the people who keep them. Many traditions are still missing. A nation or a people here stands for itself, not for a whole continent. No one from these communities has checked our wording yet, so this part is also under review.</p></header>{"".join(tradition(t, practices["rituals"], data["kinds"]) for t in practices["traditions"])}</section>
 <section class="s-learn-list" id="days" aria-labelledby="days-h"><header><h2 id="days-h" data-es="Días y luna">Days and moon</h2><p>What the calendar inside shows, how each date is found, and which sources say so. Astronomy comes first and stands apart from what people have made of it. The other days are listed by tradition, in alphabetical order. No one from these communities has checked the list yet, so it is under review.</p></header>{holy_days(days, practices["traditions"], data["kinds"])}</section>
 <section class="s-learn-list" id="signs" aria-labelledby="signs-h"><header><h2 id="signs-h" data-es="Cartas y signos">Cards and signs</h2><p>Ways that people have asked questions, apart from the tarot. They come from different peoples and do not work alike. Four can be cast inside, by honest chance, and three can be tried to see how they work. The older and living ones after them are only described. None of them can tell the future, and nothing here claims that they can.</p></header>{"".join(entry({**x, "id": "sign-" + x["id"]}, data["kinds"]) for x in signs["systems"] + signs["history"])}</section>
+<section class="s-learn-list s-label-list" id="labels" aria-labelledby="labels-h"><header><h2 id="labels-h" data-es="Qué significan nuestras etiquetas">What our labels mean</h2><p>Every entry above has one. A guided practice or a casting has two: what it is in its tradition, and that on this page it is a simulation.</p></header><dl>{"".join(f"<div><dt>{es(k[0], k[1])}</dt><dd>{es(k[2], k[3])}</dd></div>" for k in data["kinds"].values())}</dl><p class="s-find">{es("Theia, the search on our front page, finds everything on this page. It never sees what you make inside.", "Theia, el buscador de nuestra portada, encuentra todo lo de esta página. Nunca ve lo que haces dentro.")} <a href="index.html">{es("Ask Theia", "Preguntar a Theia")}</a></p></section>
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún no existe">Not built yet</h2><p>We will open each part when it works.</p></header><ul>{later}</ul></section>
 <section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html">Belief &amp; Power</a> <a href="remembrance.html">Remembrance Wall</a></p></div><div><p><a href="report.html">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
-<div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog>
+<div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog><dialog id="s-research" aria-labelledby="s-research-h"></dialog>
 <script type="application/json" id="s-data">{app}</script><script type="importmap">{maps}</script>"""
     page = shell(TITLE, DESC, header, seo(TITLE, DESC, "sanctuary.html"), version, body, ["research-tools", "shared-navigation"])
     page = page.replace(f'<link rel="stylesheet" href="assets/css/belief.css?v={version}">', f'<link rel="stylesheet" href="assets/css/sanctuary.css{v}">').replace("scripts/build_belief.py from data/belief.json", "scripts/build_sanctuary.py from data/sanctuary.json").replace("</body>", f'<script type="module" src="assets/js/sanctuary/ui.js{v}"></script></body>').replace('<footer class="footer">', '<footer class="footer" data-out>')
