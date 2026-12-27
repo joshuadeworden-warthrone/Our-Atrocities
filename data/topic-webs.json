@@ -9782,11 +9782,11 @@
        "name": "Women and girls shut out",
        "kind": "event",
        "when": "",
-       "says": "Decrees bar girls from secondary school and women from universities and most jobs.",
+       "says": "Decrees shut girls out of education, and the authorities restricted women's work.",
        "evidence": [
         {
          "record": "taliban-gender-persecution",
-         "quote": "decrees barring girls from secondary school"
+         "quote": "the Taliban government had barred at least 1.4 million girls from education"
         }
        ],
        "open": "taliban-gender-persecution"
@@ -9872,7 +9872,7 @@
      "evidence": [
       {
        "record": "taliban-gender-persecution",
-       "quote": "Since retaking power in August 2021"
+       "quote": "The Taliban seized power in Afghanistan on August 15, 2021"
       }
      ],
      "means": "related"
@@ -9971,7 +9971,7 @@
      },
      {
       "name": "Afghan women and girls",
-      "says": "They are shut out of school and most jobs.",
+      "says": "Girls are shut out of school, and women's work is restricted.",
       "point": "women"
      }
     ],
