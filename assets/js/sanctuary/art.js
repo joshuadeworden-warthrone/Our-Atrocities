@@ -63,10 +63,11 @@ export function face(id, name) {
   }
   g.push(word(158, Math.min(8.4, 150 / name.length), name)); return sheet(...g);
 }
-// The back looks the same both ways up, so it gives nothing away.
+// The back carries the golden eye of this site. Every line on it has a partner on the other side of the middle, so the card looks the same both ways up and gives nothing away.
 export function back() {
-  const net = []; for (let i = -8; i <= 18; i++) net.push(`M${i * 10 - 90} 172L${i * 10 + 82} 0M${i * 10 - 90} 0L${i * 10 + 82} 172`);
-  const s = sheet(make('rect', { width: 100, height: 172, fill: '#4d1115' }), line(net.join(''), { 'stroke-width': .35, opacity: .55 }), make('path', { d: 'M0 0H100V172H0ZM8 8V164H92V8Z', fill: '#3a0c10', 'fill-rule': 'evenodd' }), line('M5 5H95V167H5ZM8 8H92V164H8Z', { 'stroke-width': .7 }),
-    make('path', { d: 'M50 44L78 86L50 128L22 86Z', fill: '#3a0c10', stroke: '#d9b979', 'stroke-width': .9 }), full(star(50, 86, 19, 8, .5), '#d9b979'), full(ring(50, 86, 5), '#3a0c10'));
-  return s;
+  const net = [], X = 50, Y = 86, lid = (w, h) => `M${X - w} ${Y}Q${X} ${Y - h} ${X + w} ${Y}Q${X} ${Y + h} ${X - w} ${Y}Z`; for (let i = -8; i <= 18; i++) net.push(`M${i * 10 - 96} 172L${i * 10 + 76} 0M${i * 10 - 96} 0L${i * 10 + 76} 172`);
+  const both = d => [d, make('g', { transform: `rotate(180 ${X} ${Y})` }, d.cloneNode(true))], beam = rays(X, Y, 34, 47, 9, -56, 112) + rays(X, Y, 34, 41, 8, -49, 98);
+  return sheet(make('rect', { width: 100, height: 172, fill: '#4d1115' }), line(net.join(''), { 'stroke-width': .35, opacity: .5 }), make('path', { d: 'M0 0H100V172H0ZM8 8V164H92V8Z', fill: '#3a0c10', 'fill-rule': 'evenodd' }), line('M5 5H95V167H5ZM8 8H92V164H8Z', { 'stroke-width': .7 }),
+    ...both(full(leaf(16, 16, 11, 135) + leaf(84, 16, 11, 225), '#d9b979')), make('ellipse', { cx: X, cy: Y, rx: 40.5, ry: 52, fill: '#2c080b', stroke: '#d9b979', 'stroke-width': .9 }), line(lid(38, 57), { 'stroke-width': .4, opacity: .7 }),
+    ...both(line(beam, { 'stroke-width': .7 })), full(lid(36, 44), '#d9b979'), full(lid(30.5, 34), '#170507'), full(ring(X, Y, 16), '#d9b979'), full(ring(X, Y, 14.2), '#5c1318'), line(rays(X, Y, 8, 13.2, 24), { 'stroke-width': .55 }), full(ring(X, Y, 7), '#120405'), full(star(X, Y, 6, 8, .4), '#ecd9b0'));
 }
