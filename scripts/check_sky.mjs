@@ -56,4 +56,22 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  // At Sandusky in 1806 the sun was gone for four and a half minutes
  const s=next(M(1806,6,1),41.45,-82.7,1,1);assert.equal(s.kind,'total');near(s.full[1]-s.full[0],4.57/1440,.2,'Sandusky, 1806');assert.ok(cover(s.top,40.10,-84.63).part<1);console.log(`Sky Through Time: ${count} numbers in the texts agree.`);}
 
+// 8. The Sacred Sky: the same for its texts, and every line and name finds its star
+{const {when,measure,find,lines}=await import('../assets/js/observatory/voices.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con])=>({i,name,letter,con})),find_=(n,tt)=>star(set,find(names,n).i,tt),things=json('data/observatory/sacred.json'),by={height:1.2,bearing:1.2,apart:.06,lit:.3,low:.3};let count=0;const voices=things.flatMap(t=>t.voices);
+ for(const v of voices){lines(names,v);for(const n of v.names)if(typeof n.at==='string'&&!['sun','moon','venus'].includes(n.at))find(names,n.at);for(const [m,want] of Object.entries(v.expect)){const got=measure(m,when(v),v.place,find_);assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${v.id}: ${m} is ${got}, the text says ${want}`);count++;}}
+ const get=id=>voices.find(v=>v.id===id),crossing=(what,d,p,h,up)=>{for(let k=0;k<1440;k++){const a=measure('height_'+what,d+k/1440,p,find_)-h,b=measure('height_'+what,d+(k+1)/1440,p,find_)-h;if(up?a<0&&b>=0:a>=0&&b<0)return d+k/1440;}};
+ // Hawaii: the Pleiades clear the horizon within minutes of sunset. Four minutes, says the text
+ {const v=get('makahiki'),noon=when(v)-6/24;near(crossing('Alcyone',noon,v.place,0,true)-crossing('sun',noon,v.place,-.83,false),4/1440,2.5/1440,'Makalii rises as the sun sets');}
+ // Hesiod: how many nights the Pleiades are lost in the light, if they need the sun 13 degrees down and themselves 2 degrees up
+ {const v=get('hesiod'),p=v.place;let gone=0;for(let k=0;k<100;k++){const mid=M(-699,3,20)+k-p.lon/360,dawn=crossing('sun',mid,p,-13,true),dusk=crossing('sun',mid+.5,p,-13,false);if(measure('height_Alcyone',dawn,p,find_)<2&&measure('height_Alcyone',dusk,p,find_)<2)gone++;}assert.ok(Math.abs(gone-42)<=2,'nights without the Pleiades: '+gone);}
+ // India: where the Krittikas rose
+ {const p=get('krittika').place,rise=y=>{const d=M(y,10,1,12)-p.lon/360;return measure('bearing_Alcyone',crossing('Alcyone',d,p,0,true),p,find_);};for(const [y,az,by] of [[-799,77,1],[-2899,90,.6]])assert.ok(Math.abs(rise(y)-az)<by,`The Krittikas rose at ${rise(y)} in ${y}`);}
+ // Chang'an today: three of the seven set, and none did under the Han
+ {const v=get('carriage'),seven=['Dubhe','Merak','Phecda','Megrez','Alioth','Mizar','Alkaid'],set_=y=>seven.filter(n=>measure('low_'+n,M(y,4,15),v.place,find_)<0).length;assert.equal(set_(-99),0);assert.equal(set_(2027),3);}
+ // Yucatan: eight years earlier Venus came back within three days of the same date
+ {const p=get('maya').place,back=y=>{for(let k=0;k<30;k++){const mid=M(y,9,8)+k-p.lon/360,dawn=crossing('sun',mid,p,-7,true);if(measure('height_venus',dawn,p,find_)>5)return k;}};const gap=Math.abs(back(907)-back(899));assert.ok(gap<=3,'Venus after eight years: '+gap);}
+ // 7 BCE: Jupiter and Saturn met in May, October and December, never closer than most of a degree
+ {const met=[];let a=9,b=9;for(let d=M(-6,3,1);d<M(-5,2,1);d++){const c=measure('apart_jupiter_saturn',d,{lat:0,lon:0});if(b<a&&b<=c){met.push(calendar(d-1).month);assert.ok(b>.9);}a=b;b=c;}assert.deepEqual(met.filter((m,i)=>m!==met[i-1]),[5,10,12]);}
+ console.log(`The Sacred Sky: ${voices.length} voices, ${count} numbers agree.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));
