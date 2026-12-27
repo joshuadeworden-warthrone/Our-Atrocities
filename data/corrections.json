@@ -2,6 +2,61 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-kafr-qasim-massacre",
+      "date": "2026-12-27",
+      "record": "kafr-qasim-massacre",
+      "kind": "number",
+      "before": "The record gave 48 or 49 people killed, a curfew moved without notice, and a fine of one piastre for the brigade commander.",
+      "after": "It gives 47 to 51 killed, half an hour’s notice, and a fine of ten prutot.",
+      "why": "The court case counted 47 dead in the village; two more were killed nearby, and the village counts 51. The archive of the case gives the notice and the fine.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-albigensian-crusade-beziers",
+      "date": "2026-12-27",
+      "record": "albigensian-crusade-beziers",
+      "kind": "number",
+      "before": "The record said that about 10,000 people were killed at Béziers and that the town had some 700 Cathars.",
+      "after": "It gives the leaders’ own claim of almost 20,000 and historians’ view that the town held only 8,000 to 10,000 people. The 700 is removed.",
+      "why": "The old numbers came from a general encyclopedia, which cannot carry numbers under the evidence standard.",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-coniston-massacre",
+      "date": "2026-12-27",
+      "record": "coniston-massacre",
+      "kind": "number",
+      "before": "The record gave 31 to 110 people killed.",
+      "after": "It gives 31 to about 100.",
+      "why": "No opened source gives 110. Descendants of those killed say about 100.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-yanomami-haximu-massacre",
+      "date": "2026-12-27",
+      "record": "yanomami-haximu-massacre",
+      "kind": "date",
+      "before": "The record dated the killings to July and August 1993.",
+      "after": "It dates them to June and July 1993.",
+      "why": "The prosecutors’ charge puts the ambush on June 15 and the attack on the camp on July 23. The news reached the authorities in August.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-qibya-massacre",
       "date": "2026-12-27",
       "record": "qibya-massacre",
