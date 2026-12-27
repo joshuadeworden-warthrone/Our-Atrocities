@@ -316,8 +316,8 @@
       45.41,
       11.88
      ],
+     "quiet": 0.55,
      "layers": {
-      "names": true,
       "figures": true
      }
     },
@@ -632,12 +632,12 @@
      "from": [
       0.5,
       0.42,
-      1.5
+      2.4
      ],
      "to": [
       0.52,
       0.38,
-      0.95
+      1.75
      ],
      "label": {
       "en": "The page in Copernicus’s own hand",
@@ -655,18 +655,18 @@
      "img": "copernicus-page",
      "from": [
       0.5,
-      0.4,
-      0.8
+      0.41,
+      1.9
      ],
      "to": [
       0.52,
-      0.42,
-      0.45
+      0.41,
+      1.5
      ],
      "notes": [
       {
        "x": 0.52,
-       "y": 0.435,
+       "y": 0.408,
        "text": {
         "en": "Sol, the Sun",
         "es": "El Sol"
@@ -1082,6 +1082,8 @@
        "fov": 0.42
       }
      ],
+     "grow": 1.7,
+     "quiet": 0.35,
      "stars": true,
      "place": [
       45.41,
@@ -1292,6 +1294,8 @@
        "fov": 0.42
       }
      ],
+     "grow": 1.7,
+     "quiet": 0.35,
      "stars": true,
      "place": [
       45.41,
@@ -1487,6 +1491,9 @@
        "fov": 0.36
       }
      ],
+     "grow": 1.7,
+     "quiet": 0.35,
+     "eyepiece": true,
      "stars": true,
      "place": [
       45.41,
@@ -1503,13 +1510,13 @@
      "type": "map",
      "from": [
       12,
-      44,
-      14
+      43.6,
+      30
      ],
      "to": [
       12.2,
       43.6,
-      9
+      20
      ],
      "marks": [
       {
@@ -1679,7 +1686,7 @@
         0
        ],
        "see": "venus",
-       "fov": 0.03,
+       "fov": 0.021,
        "even": true
       },
       {
@@ -1692,7 +1699,7 @@
         0
        ],
        "see": "venus",
-       "fov": 0.03
+       "fov": 0.021
       }
      ],
      "stars": true,

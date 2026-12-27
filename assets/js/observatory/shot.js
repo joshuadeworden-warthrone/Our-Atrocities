@@ -3,6 +3,7 @@
 //   stars   true: the view keeps still among the stars, north up, without ground or air, as in a telescope that follows the sky
 //   keys    [{ at, t, az, alt, fov, see, radec }]  at: the line of the scene (1.5 is halfway through the second); t: [year, month, day, hour, minute] at Greenwich;
 //           fov: degrees from top to bottom; and the direction as az and alt, as a body to look at (see), or as a point of the star maps of 2000 (radec, in degrees)
+//   quiet   no names on the sky before this line of the scene, while the scene's own title stands there.   grow: draws points of light larger
 //   eyepiece  true: a round field, as in a telescope.   track: a body whose path among the stars is drawn.   layers: see scene.js.   clock: 'date', 'time' or false.   say: the words of the small label
 import { Scene } from './scene.js';
 import { moment, calendar, even } from './time.js';
@@ -32,19 +33,20 @@ export async function build(ctx) {
     canvas: box, scene,
     resize(w, h) { W = w; H = h; scene.size(w, h); },
     render({ at, still }) {
+      if (!scene.w) { const w = box.clientWidth, h = box.clientHeight; if (!w) return; this.resize(w, h); }  // made after the stage was measured
       let i = 0; while (i < keys.length - 1 && at >= keys[i + 1].at) i++;
       const a = keys[i], b = keys[i + 1] || a, q = b === a || still ? 0 : (at - a.at) / (b.at - a.at), p = smooth(q), d = mix(a.d, b.d, a.even ? q : p);
       scene.set({ d, lat, lon }); const A = aim(a), B = aim(b), look = scene.look; look.az = turn(A[0], B[0], p); look.alt = mix(A[1], B[1], p); look.fov = a.fov * (b.fov / a.fov) ** p;
       if (shot.track) { const n = path.findIndex(x => x[0] > d), upto = n < 0 ? path.length : n; if (upto !== drawnTo) { drawnTo = upto; const o = []; for (let k = 1; k < upto; k++) o.push([path[k - 1][1], path[k][1], [.95, .62, .38, .9]]); scene.painter.setLines('track', o); } }
-      scene.render(0); words(d);
+      scene.quiet = at < (shot.quiet || 0); scene.render(0); words(d);
     },
     dispose() { scene.dispose(); box.remove(); },
   };
   function words(d) {
     const g = scene.pen, k = Math.max(.62, W / 1600), l = ctx.lang(), c = calendar(d + local); g.save(); g.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
-    if (shot.eyepiece) { g.globalCompositeOperation = 'destination-over'; const r = H * .47, f = g.createRadialGradient(W / 2, H / 2, r * .97, W / 2, H / 2, r * 1.03); f.addColorStop(0, 'rgba(3,4,6,0)'); f.addColorStop(1, 'rgba(3,4,6,1)'); g.fillStyle = f; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
-    const lines = [shot.clock === false ? '' : date(c, l) + (shot.clock === 'date' ? '' : ', ' + clock(c)), shot.say?.[l] || ''].filter(Boolean); g.textBaseline = 'top'; g.shadowColor = 'rgba(2,4,9,.95)'; g.shadowBlur = 6;
-    lines.forEach((t, n) => { const px = Math.max(n ? 11 : 13, (n ? 25 : 34) * k); g.font = n ? `400 ${px}px Inter,system-ui,sans-serif` : `500 ${px}px "Source Serif 4",Georgia,serif`; g.fillStyle = n ? '#b9c2ce' : '#f0dcb4'; g.textAlign = 'left'; g.fillText(t, 44 * k, 40 * k + n * Math.max(19, 46 * k)); });
+    if (shot.eyepiece) { const r = H * .47, f = g.createRadialGradient(W / 2, H / 2, r * .985, W / 2, H / 2, r * 1.004); f.addColorStop(0, 'rgba(2,3,4,0)'); f.addColorStop(1, 'rgba(2,3,4,1)'); g.fillStyle = f; g.fillRect(0, 0, W, H); g.lineWidth = 1.5; g.strokeStyle = 'rgba(165,130,76,.55)'; g.beginPath(); g.arc(W / 2, H / 2, r * 1.006, 0, 7); g.stroke(); }
+    const lines = [shot.clock === false ? '' : date(c, l) + (shot.clock === 'date' ? '' : ', ' + clock(c)), shot.say?.[l] || ''].filter(Boolean); g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(2,4,9,.95)'; g.shadowBlur = 6;
+    lines.reverse().forEach((t, i) => { const n = lines.length > 1 && !i ? 1 : 0; g.textAlign = 'right'; const px = Math.max(n ? 11 : 13, (n ? 25 : 34) * k); g.font = n ? `400 ${px}px Inter,system-ui,sans-serif` : `500 ${px}px "Source Serif 4",Georgia,serif`; g.fillStyle = n ? '#b9c2ce' : '#f0dcb4'; g.fillText(t, W - 40 * k, H - 40 * k - i * Math.max(18, 42 * k)); });
     g.restore();
   }
 }

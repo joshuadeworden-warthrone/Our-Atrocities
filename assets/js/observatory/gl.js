@@ -8,7 +8,7 @@ import { tint } from './catalog.js';
 const GAL = [-.0548755604, -.8734370902, -.4838350155, .4941094279, -.44482963, .7469822445, -.867666149, -.1980763734, .4559837762];  // from the axes of 2000 to the plane of the Milky Way
 const HEAD = `#version 300 es
 precision highp float;precision highp int;
-uniform mat3 uView;uniform vec2 uHalf;uniform float uScale,uAir,uNight;uniform vec3 uSun,uMoon;uniform float uSunAlt,uMoonLight,uCover,uDim;
+uniform mat3 uView;uniform vec2 uHalf;uniform float uScale,uAir,uNight;uniform vec3 uSun,uMoon;uniform float uSunAlt,uMoonLight,uCover,uDim,uSharp;
 const float PI=3.14159265;
 vec4 flatten(vec3 v){float z=min(v.z,.96);return vec4(v.xy*2./(1.-z)*uScale/uHalf,0.,1.);}
 vec3 raise(vec3 v){if(uAir<.5)return v;float a=degrees(asin(clamp(v.z,-1.,1.)));if(a<-1.9||a>60.)return v;float r=1.02/60./tan(radians(a+10.3/(a+5.11)));if(a<-1.)r*=(a+1.9)/.9;float b=radians(a+r),c=length(v.xy);return vec3(v.xy/max(c,1e-6)*cos(b),sin(b));}
@@ -18,7 +18,7 @@ vec3 heaven(vec3 d){
  vec3 c=mix(night,mix(vec3(.045,.135,.36),vec3(.34,.52,.74),low),day*day);
  float toward=dot(normalize(d.xy+1e-5),normalize(uSun.xy+1e-5))*.5+.5,dusk=exp(-pow((uSunAlt+3.5)/5.2,2.))*uCover;
  c+=dusk*(vec3(.72,.27,.075)*exp(-up*11.)*pow(toward,3.)+vec3(.2,.1,.14)*exp(-up*4.2)*pow(toward,1.4)*.8+vec3(.05,.07,.15)*exp(-up*2.));
- c+=uMoonLight*(vec3(.012,.018,.034)*(.5+low*.7)+vec3(.05,.06,.08)*pow(max(dot(d,uMoon),0.),26.))*(1.-day);
+ c+=uMoonLight*(vec3(.012,.018,.034)*(.5+low*.7)+vec3(.05,.06,.08)*pow(max(dot(d,uMoon),0.),26.)+vec3(.3,.33,.38)*pow(max(dot(d,uMoon),0.),2600.)*smoothstep(1.1,.2,uScale*.0175/uSharp/24.))*(1.-day);
  if(uCover<.2)c+=vec3(.25,.13,.05)*exp(-up*9.)*(1.-uCover*5.)*smoothstep(-2.,5.,uSunAlt);
  return c*uAir*uDim;}
 vec3 show(vec3 c){c=c/(1.+c*.35);return pow(max(c,0.),vec3(1./2.2));}
@@ -56,7 +56,7 @@ void main(){vec3 up=transpose(uView)[1];mat3 V=transpose(uView);Z=-uAt;X=normali
  if(disc>0.){hit=(-H-sqrt(disc))/A;vec3 s=bo+bd*hit,n=normalize(s*sq*sq);float lon=atan(s.y*sq.y,s.x*sq.x),lat=asin(clamp(s.z*sq.z,-1.,1.));vec2 uv=vec2(fract(.5+lon/(2.*PI)),.5-lat/PI);
   vec2 dx=dFdx(uv),dy=dFdy(uv);dx.x-=round(dx.x);dy.x-=round(dy.x);vec3 t=pow(textureGrad(uMap,uv,dx,dy).rgb,vec3(2.2))*uTint;
   float mu=max(dot(n,-bd),0.),m0=dot(n,l);
-  if(uKind>.5){float b=m0>0.?2.2*m0/(m0+mu+.04):0.;b=mix(b,max(m0,0.)*1.5,.25);b*=smoothstep(-.01,.05,m0);
+  if(uKind>.5){t*=1.+2.6*smoothstep(26.,5.,uPxR/uSharp);float b=m0>0.?2.2*m0/(m0+mu+.04):0.;b=mix(b,max(m0,0.)*1.5,.25);b*=smoothstep(-.01,.05,m0);
    float da=length(q-uShade.xy),um=smoothstep(uUmbra.x+.05,uUmbra.x-.05,da),pe=uShade.z>0.?clamp((uUmbra.y-da)/(uUmbra.y-uUmbra.x),0.,1.):0.;vec3 k=t*b*1.25;
    if(uShade.z>0.){k*=1.-.9*pow(pe,2.4)*step(uUmbra.x,da);vec3 cu=t*b*mix(vec3(.2,.045,.014),vec3(.34,.13,.06),smoothstep(0.,uUmbra.x,da))*(.12+2.*uTotal);k=mix(k,cu,um);}
    vec3 sky=heaven(uAt);c=vec4(show(k+sky+t*.004*uSee),1.);}
@@ -137,7 +137,7 @@ export class Painter {
     const gl = this.gl; if (gl.isContextLost()) return; const { look, sky, all, layers } = f, W = this.canvas.width, H = this.canvas.height, air = layers.air ? 1 : 0;
     const sun = f.seen(all.sun.at), moon = f.seen(all.moon.at), alt = Math.asin(sun[2]) / rad, faint = f.faint + (faintest(look.fov) - 6.5) * (f.faint > 3 ? 1 : 0);
     const moonUp = moon[2] > 0 ? Math.min(1, 10 ** (-.4 * (all.moon.mag + 12.7))) * Math.min(1, moon[2] * 6) * f.moonDim : 0;
-    this.now = { uView: look.axes(), uHalf: [W / 2, H / 2], uScale: look.scale * this.px, uAir: air, uSun: sun, uMoon: moon, uSunAlt: alt, uMoonLight: moonUp, uCover: f.cover, uNight: Math.max(0, Math.min(1, (f.faint - 3.6) / 2.6)), uTurn: sky.turn, uPx: this.px };
+    this.now = { uView: look.axes(), uHalf: [W / 2, H / 2], uScale: look.scale * this.px, uAir: air, uSun: sun, uMoon: moon, uSunAlt: alt, uMoonLight: moonUp, uCover: f.cover, uNight: Math.max(0, Math.min(1, (f.faint - 3.6) / 2.6)), uTurn: sky.turn, uPx: this.px, uSharp: this.px };
     gl.viewport(0, 0, W, H); gl.disable(gl.BLEND);
     const glare = air * (sun[2] > -.02 ? 1 : 0) * Math.min(1, Math.max(0, (look.fov - 2) / 14)); this.now.uDim = 1 - (1 - Math.min(1, Math.max(.1, (look.fov / 16) ** .7))) * Math.max(0, Math.min(1, (f.faint - 1) / 3)); this.now.uGlare = glare * f.cover ** .5;
     this.full('back', { uGal: matmul(GAL, sky.turn), uWay: this.tex.way || this.blank, uWayOn: layers.way ? 1 : 0, uGlare: glare, uFov: look.fov });
