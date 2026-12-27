@@ -9,19 +9,21 @@ def title(b, ct):
     m = re.search(rb"<title[^>]*>(.*?)</title>", b, re.S | re.I)
     return html.unescape(" ".join(m[1].decode("utf-8", "replace").split()))[:140] if m else "[no title] " + ct
 def way(u):
-    for k in range(3):
+    err = ""
+    for k in range(4):
         try:
-            q = "https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original,length,mimetype&filter=statuscode:200&limit=-3&url=" + urllib.parse.quote(u, safe="")
-            rows = json.loads(get(q)[1] or b"[]")[1:]
-            out = []
-            for ts, orig, n, mime in rows[::-1][:2]:
-                a = f"https://web.archive.org/web/{ts}/{orig}"
-                try: f, b, ct = get(a); out.append((a, title(b, ct)))
-                except Exception as e: out.append((a, "ERR " + str(e)[:60]))
-                time.sleep(1.5)
-            return out
-        except Exception as e: err = str(e)[:80]; time.sleep(8 * (k + 1))
-    return [("FAILED", err)]
+            q = "https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original&filter=statuscode:200&limit=-2&url=" + urllib.parse.quote(u, safe="")
+            rows = json.loads(get(q, 40)[1] or b"[]")[1:]; break
+        except Exception as e: err = str(e)[:80]; time.sleep(6 * (k + 1))
+    else: return [("FAILED", err)]
+    out = []
+    for ts, orig in rows[::-1]:
+        a = f"https://web.archive.org/web/{ts}/{orig}"
+        for k in range(3):
+            try: f, b, ct = get(a, 40); return out + [(a, title(b, ct))]
+            except Exception as e: err = str(e)[:60]; time.sleep(5)
+        out.append((a, "ERR " + err))
+    return out or [("NONE", "")]
 def one(line):
     u, why = line.split("\t"); p = urllib.parse.urlsplit(u); alt = []
     host = p.netloc[4:] if p.netloc.startswith("www.") else "www." + p.netloc
@@ -30,7 +32,7 @@ def one(line):
             f, b, ct = get(v, 30); alt.append((f, title(b, ct)))
         except Exception: pass
     return u, why, alt, way(u)
-lines = pathlib.Path("scripts/probe.txt").read_text().strip().split("\n")
-with cf.ThreadPoolExecutor(4) as ex:
+n, of = map(int, sys.argv[1:3]); lines = pathlib.Path("scripts/probe.txt").read_text().strip().split("\n")[n::of]
+with cf.ThreadPoolExecutor(2) as ex:
     for u, why, alt, w in ex.map(one, lines):
         print("@@", u, "|", why[:40]); [print("  ALT", *a) for a in alt]; [print("  WAY", *a) for a in w]; sys.stdout.flush()
