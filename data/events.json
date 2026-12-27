@@ -27665,6 +27665,10 @@
       {
         "date": "2026-12-27",
         "change": "Added the Senate and House roll calls, three UN human rights office statements (all Tier 1), two Reuters reports and BBC Mundo. Death toll changed from at least 40, an anonymous official’s early figure, to the Venezuelan government’s 100. The Senate vote is now described as what it was: a 50 to 50 vote, with the Vice President’s yea, on a point of order that blocked the resolution. The January 5 War Powers report is no longer mentioned, because the source that carried it could not be read that far. Cited each sentence. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Type changed from “conquest and occupation” to “war or military campaign”. The opened sources describe an armed attack and the seizure of the president in a raid of under 30 minutes, after which a Venezuelan interim president took office. None of them shows the United States taking or ruling Venezuelan territory, which is what the conquest type requires. UN experts call it an armed attack and aggression, and the record keeps those words."
       }
     ],
     "id": "us-venezuela-raid-2026",
@@ -27688,7 +27692,7 @@
       }
     ],
     "type": {
-      "primary": "conquest-occupation",
+      "primary": "war",
       "secondary": []
     },
     "classification": {
@@ -27716,7 +27720,7 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft took part in an operation that disabled Venezuela’s air defenses [s1]. Explosions rang out across Caracas, and the Venezuelan government said that the strikes also hit the states of Miranda, Aragua and La Guaira [s1]. U.S. helicopters landed at President Nicolás Maduro’s compound at 2:01 a.m., and Maduro and his wife, Cilia Flores, were taken into U.S. custody and flown to New York [s1]. President Trump said that the United States would “run” Venezuela until a new leader was chosen [s1].",
+      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft took part in an operation that disabled Venezuela’s air defenses [s1]. Explosions rang out across Caracas, and the Venezuelan government said that the strikes also hit the states of Miranda, Aragua and La Guaira [s1]. U.S. helicopters landed at President Nicolás Maduro’s compound at 2:01 a.m., and Maduro and his wife, Cilia Flores, were taken into U.S. custody and flown to New York [s1]. President Trump said that the United States would “run” Venezuela until a new leader was chosen [s1]. The raid itself lasted less than 30 minutes [s1]. Trump also said that the United States would not occupy Venezuela, on a condition about the conduct of Delcy Rodríguez [s1]. Rodríguez became Venezuela’s interim president [s7].",
       "who_was_affected": "Venezuela’s interior minister, Diosdado Cabello, said that 100 people died in the U.S. attack [s7]. The defense minister said that 47 Venezuelan soldiers were killed, nine of them women [s8]. Cuba said that 32 members of its military and intelligence services in Venezuela were killed [s7]. Venezuelan media reported at least two civilians killed, a woman of 80 and a woman of 45 [s9]. Trump said that a few U.S. personnel were injured and that he believed none was killed [s1].",
       "what_the_records_show": "On December 24, 2025, UN experts said that the U.S. maritime blockade of Venezuela was illegal armed aggression under the General Assembly’s 1974 Definition of Aggression [s4]. On January 7, 2026, UN experts condemned the bombardment of Caracas and other cities and the forcible abduction of President Nicolás Maduro and his wife [s3]. They called the use of force a clear breach of Article 2(4) of the UN Charter [s3]. The UN High Commissioner for Human Rights said that the operation undermined the principle that states must not use force against the territorial integrity or political independence of any state [s10]. On January 14, 2026, the Senate voted 50 to 50, with the Vice President voting yea, to sustain a point of order against the privileged status of a resolution to remove U.S. forces from hostilities against Venezuela [s5]. On January 22, a House resolution to direct the removal of U.S. forces from Venezuela failed by 215 votes to 215 [s6].",
       "what_those_responsible_said": [
@@ -27876,8 +27880,7 @@
     },
     "verified_on": "2026-12-27",
     "additions": [
-      "Add the administration’s War Powers report of January 5, 2026 from an official copy.",
-      "The type is still “conquest and occupation”; that label is the editor’s to confirm."
+      "Add the administration’s War Powers report of January 5, 2026 from an official copy."
     ]
   },
   {
@@ -27903,6 +27906,10 @@
       {
         "date": "2026-12-27",
         "change": "Added the criminal complaint in the Pretti case and the Minnesota attorney general’s statement as Tier 1 sources, and reopened the three news sources. Added the medical examiner’s homicide ruling and the complaint’s account of the shots. President Trump’s remark about guns and the exact day the operation ended are no longer given, because the opened text does not carry them. The charged agent is still not named in the record. Cited each sentence. Published."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Named the charged agent, Jesus Ochoa, from the criminal complaint, at the editor’s decision. The record says that he is charged and has not been tried. The second officer who fired has not been charged and is not named."
       }
     ],
     "id": "operation-metro-surge-2026",
@@ -27941,7 +27948,7 @@
       "legal": [
         {
           "status": "charges",
-          "by": "Hennepin County Attorney’s Office (December 15, 2026)",
+          "by": "Hennepin County Attorney’s Office, against Border Patrol agent Jesus Ochoa (December 15, 2026)",
           "quote": "A charge is not a conviction, and the case has not been tried"
         }
       ]
@@ -27962,7 +27969,7 @@
     "sections": {
       "what_happened": "On December 1, 2025, an immigration enforcement operation that the Department of Homeland Security named Operation Metro Surge began in the Minneapolis–St. Paul area, home to the largest Somali community in the United States [s1]. More than 3,000 Homeland Security officers were deployed to Minnesota [s4]. On January 7, 2026, an Immigration and Customs Enforcement officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, and witnesses recorded it on video [s1]. On January 24, federal officers shot Alex Pretti, 37, in the street near Nicollet Avenue and 26th Street in Minneapolis [s4]. He had been observing federal agents and was shot while coming to the aid of a woman whom an agent had shoved to the ground [s3]. In February 2026 the administration announced the end of the operation, after about 4,000 arrests [s1].",
       "who_was_affected": "Two U.S. citizens, Renée Good and Alex Pretti, were killed by federal officers [s1]. Pretti was an intensive-care nurse at the veterans’ hospital in Minneapolis [s4]. About 4,000 people were arrested during the operation [s1].",
-      "what_the_records_show": "The Hennepin County Medical Examiner documented ten gunshot wounds on Alex Pretti’s body and ruled the manner of death a homicide [s4]. According to the criminal complaint, two officers fired ten shots in about five seconds, the first at near-contact range into his back [s4]. The complaint says that Pretti’s gun was never fired and that he held a valid permit to carry it [s4]. On December 15, 2026, Hennepin County prosecutors charged a Border Patrol agent with two counts of second-degree murder in Pretti’s death [s3]. A charge is not a conviction, and the case has not been tried [s3]. It was the first criminal charge against a federal agent over the killing of Renée Good or Pretti [s3]. Prosecutors did not charge the second officer who fired, and said that they wanted to see his statement first [s3]. Minnesota’s attorney general said that work on the Good case is ongoing [s5]. Two federal agents were charged earlier over other uses of force during the operation [s2].",
+      "what_the_records_show": "The Hennepin County Medical Examiner documented ten gunshot wounds on Alex Pretti’s body and ruled the manner of death a homicide [s4]. According to the criminal complaint, two officers fired ten shots in about five seconds, the first at near-contact range into his back [s4]. The complaint says that Pretti’s gun was never fired and that he held a valid permit to carry it [s4]. On December 15, 2026, Hennepin County prosecutors charged Jesus Ochoa, a Border Patrol agent, with two counts of second-degree murder in Pretti’s death [s3]. The complaint says that Ochoa fired eight of the ten shots [s4]. A charge is not a conviction, and the case has not been tried [s3]. It was the first criminal charge against a federal agent over the killing of Renée Good or Pretti [s3]. Prosecutors did not charge the second officer who fired, and said that they wanted to see his statement first [s3]. Minnesota’s attorney general said that work on the Good case is ongoing [s5]. Two federal agents were charged earlier over other uses of force during the operation [s2].",
       "what_those_responsible_said": [
         {
           "date": "2026-01-07",
@@ -28041,7 +28048,7 @@
       {
         "id": "s4",
         "tier": 1,
-        "title": "Amended complaint and statement of probable cause in the killing of Alex Pretti, State of Minnesota, Hennepin County District Court (prosecutor file 26A11669, December 2026)",
+        "title": "Amended complaint and statement of probable cause, State of Minnesota v. Jesus Ochoa, Hennepin County District Court (prosecutor file 26A11669, December 2026)",
         "publisher": "Hennepin County Attorney’s Office",
         "url": "https://www.hennepinattorney.org/-/media/cao/news/2026/December/signed-color-complaint.pdf",
         "archived_url": "",
@@ -28062,7 +28069,7 @@
     ],
     "current": {
       "status": "recent",
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-27",
       "updates": [
         {
           "date": "2026-02-12",
@@ -28076,7 +28083,7 @@
         },
         {
           "date": "2026-12-15",
-          "text": "A Border Patrol agent was charged with second-degree murder in Alex Pretti's death. No one had been charged in Renée Good's death.",
+          "text": "Border Patrol agent Jesus Ochoa was charged with second-degree murder in Alex Pretti’s death. A charge is not a conviction. No one had been charged in Renée Good’s death.",
           "source_id": "s3"
         }
       ]
