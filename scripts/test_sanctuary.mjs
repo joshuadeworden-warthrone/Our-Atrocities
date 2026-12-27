@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {store,clean,ritual,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
 import {moon,next,sun,season} from '../assets/js/sanctuary/moon.js';
@@ -43,6 +44,10 @@ const toBuild=async page=>{await page.check('[name=mode][value=build]',{force:tr
 const fetchThing=async(page,key)=>{await toBuild(page);await page.click('.s-open-shelf');await page.click(`.c-add[data-add="${key}"]`);await page.click('.s-back');};
 const PARTS={
  async data(){
+  // The download budget of docs/evidence-standard.md, section 19, in KB as a visitor receives it.
+  const weigh=files=>Math.round(files.reduce((n,f)=>{const b=readFileSync(new URL('../'+f.split('?')[0],import.meta.url));return n+(/webp$/.test(f)?b:gzipSync(b,{level:6})).length;},0)/1024),named=re=>[...text.matchAll(re)].map(m=>m[1]),code=JSON.parse(text.match(/<script type="application\/json" id="s-data">([\s\S]*?)<\/script>/)[1]).room,stones=half=>['stone','stone-n','floor','floor-n'].map(n=>`assets/sanctuary/${n}${half}.webp`);
+  const page=weigh(['sanctuary.html',...named(/rel="modulepreload" href="([^"]+)/g),...named(/rel="stylesheet" href="([^"]+)/g),'assets/sanctuary/place-chamber-tall.webp']),phone=weigh([...code,...stones('-half')]),large=weigh([...code,...stones('')]);
+  console.log(`page ${page} KB, 3D room ${phone} KB on a phone, ${large} KB on a large screen`);assert(page<=380&&phone<=380&&large<=750,'the Sanctuary keeps to its download budget');
   const first=clean(null);assert.equal(first.things.length,FIRST.things.length);
   for(const a of first.things)for(const b of first.things)if(a!==b)assert(Math.hypot(a.x-b.x,a.z-b.z)>=TYPES[a.type].r+TYPES[b.type].r-.001,`${a.type} and ${b.type} do not touch on the first altar`);
   const bad=clean({place:'../../x',light:9,volume:'loud',things:[{type:'__proto__'},{type:'constructor'},null,{type:'note',x:1e9,z:NaN,turn:Infinity,text:'a\u202eb\u0000c'.repeat(900)}],saved:[{name:{},things:'no'},7]});
