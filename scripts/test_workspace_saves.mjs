@@ -1,6 +1,9 @@
 // Saved work in the Research Workspace: a backup brings over newer work, and two open tabs do not write over each other.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_workspace_saves.mjs
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/';
 const card=(id,text,why)=>({id,kind:'note',col:'for',text,who:'',why:why||'',record:'',sources:[]});
@@ -71,6 +74,22 @@ const tests=[
 tests.push(['a teacher’s draft follows the other tab',{},async(p,open)=>{
   const a=await p.context().newPage(),b=await p.context().newPage();for(const x of [a,b]){await x.goto(base+'teachers.html#build');await x.waitForSelector('#b-title');}
   await a.fill('#b-title','My class');await b.waitForFunction(()=>document.querySelector('#b-title').value==='My class');
+ }]);
+// Weeks before the site moves, its pages ask visitors to save a copy. The notice is written the way the build writes it, and is not on the page before then.
+const notice=page=>execFileSync('python3',['-B','-c','import sys;sys.path.insert(0,"scripts");import build_pages as b;print(b.moving_notice("ouratrocities.example",sys.argv[1]))',page],{cwd:fileURLToPath(new URL('..',import.meta.url)),encoding:'utf8'}).trim();
+const moving=async(c,page,es)=>{await c.route('**/'+page,async r=>{const a=await r.fetch(),t=await a.text();assert.equal(t.includes('moving-note'),false,'no notice without an address');await r.fulfill({response:a,body:t.replace('id="main">','id="main">'+notice(page))});});if(es)await c.addInitScript(()=>{if(location.protocol==='http:')localStorage.setItem('oa-research-language','"es"');});};
+const draft={v:1,t:'Unsent',n:'',d:'',r:['holocaust'],s:[],q:['Who knew?'],b:0,k:0,c:''};
+tests.push(['the moving notice saves everything, in every room, and the file opens elsewhere',{'oa-boards':{aaaa:board('aaaa','my claim',1000)},'oa-saved-records':['holocaust'],'oa-research-notes':{'record:holocaust':'my note'},'oa-teach-draft':draft},async p=>{
+  const c=p.context();await moving(c,'workspace.html');const save=async h=>{await p.goto('about:blank');await p.goto(base+'workspace.html#'+h);await p.waitForSelector('.rooms');const [d]=await Promise.all([p.waitForEvent('download'),p.click('[data-save-copy]')]);assert.match(await p.textContent('#desk-status'),/saved/);return readFileSync(await d.path());};
+  const buffer=await save('board');assert.deepEqual(JSON.parse(buffer),JSON.parse(await save('research')));assert.match(await p.textContent('.moving-note'),/moving to ouratrocities\.example/);
+  await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForSelector('#desk-import',{state:'attached'});await bring(p,{name:'b.json',mimeType:'application/json',buffer});
+  assert.equal((await read(p,'oa-boards')).aaaa.claim,'my claim');assert.deepEqual(await read(p,'oa-saved-records'),['holocaust']);assert.equal((await read(p,'oa-research-notes'))['record:holocaust'],'my note');assert.equal((await read(p,'oa-teach-draft')).t,'Unsent');
+  await p.click('#undo-import');assert.equal(await read(p,'oa-teach-draft'),null);
+  await p.evaluate(()=>localStorage.setItem('oa-teach-draft',JSON.stringify({t:'Mine',r:[],q:[]})));await bring(p,{name:'b.json',mimeType:'application/json',buffer});assert.equal((await read(p,'oa-teach-draft')).t,'Mine','a draft already here stays');
+ }],
+ ['the moving notice on the teachers’ page, in Spanish',{},async p=>{
+  const c=p.context();await moving(c,'teachers.html',true);const t=await c.newPage();await t.setViewportSize({width:360,height:760});await t.goto(base+'teachers.html');await t.waitForSelector('.t-bar');
+  const said=await t.textContent('.moving-note');assert.match(said,/se muda a ouratrocities/);assert.doesNotMatch(said,/\b(the|your|copy|this)\b/i);assert.equal(await t.getAttribute('.moving-note .btn','href'),'workspace.html');assert(await t.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }]);
 let failed=0;
 try{for(let i=0;i<tests.length;i+=5)for(const r of await Promise.allSettled(tests.slice(i,i+5).map(t=>run(...t))))if(r.status==='rejected'){failed++;console.error('FAILED '+r.reason.message.slice(0,400));}}finally{await browser.close();}

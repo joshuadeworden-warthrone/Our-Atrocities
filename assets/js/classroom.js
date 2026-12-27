@@ -636,7 +636,7 @@
   }
 
   /* ---------- Backup, shared with "My research" ---------- */
-  function backup() { return { boards: map(KEY.boards), work: map(KEY.work), cases: K.all(), kept: map(KEY.kept) }; }
+  function backup() { return { boards: map(KEY.boards), work: map(KEY.work), cases: K.all(), kept: map(KEY.kept), draft: draft() }; }
   // What to do with one thing from a backup: the newer of the two stays. n counts what happened, so the page can say so.
   function take(mine, at, n) { var was = mine && +mine.at || 0; if (!mine || was < at) { n[mine ? 'updated' : 'added']++; return true; } if (was > at) n.kept++; return false; }
   function restore(d) {
@@ -647,7 +647,9 @@
       b[id] = { id: id, question: str(x.question, LIMIT.line), claim: str(x.claim, 5000), at: +x.at || 0, work: str(x.work, 40), records: list(x.records).filter(function (r) { return byId[r]; }), cards: list(x.cards).filter(function (c) { return c && ok(c.id) && KIND[c.kind] && COLS.some(function (k) { return k[0] === c.col; }); }).map(function (c) { return { id: c.id, kind: c.kind, col: c.col, text: str(c.text, 3000), who: str(c.who, 300), why: str(c.why, 3000), record: str(c.record, 200), sources: list(c.sources).filter(function (s) { return typeof s === 'string'; }) }; }) }; });
     Object.keys(workIn).forEach(function (id) { var x = workIn[id]; if (!ok(id) || !x || !decode(str(x.code, 60001)) || !take(w[id], +x.at || 0, n)) return; var a = {}; Object.keys(x.answers || {}).forEach(function (q) { if (/^\d+$/.test(q)) a[q] = str(x.answers[q], 20000); }); w[id] = { code: x.code, answers: a, read: list(x.read).filter(function (r) { return byId[r]; }), name: str(x.name, 80), at: +x.at || 0, board: ok(x.board) ? x.board : '' }; });
     var kept = map(KEY.kept); Object.keys(d.kept && typeof d.kept === 'object' ? d.kept : {}).forEach(function (id) { var a = ok(id) && d.kept[id] && clean(d.kept[id].a); if (a && take(kept[id], +d.kept[id].at || 0, n)) kept[id] = { a: a, at: +d.kept[id].at || 0 }; });
-    return R.write(KEY.boards, b) && R.write(KEY.work, w) && R.write(KEY.kept, kept) && K.restore(d.cases, n) && n;
+    // A teacher's unsaved draft carries no date, so it only fills an empty one.
+    var used = function (a) { return a && (a.t || a.n || a.d || a.r.length || a.q.length || a.c); }, came = d.draft && typeof d.draft === 'object' ? clean(d.draft) : null, fill = used(came) && !used(draft()); if (fill) n.added++;
+    return R.write(KEY.boards, b) && R.write(KEY.work, w) && R.write(KEY.kept, kept) && (!fill || R.write(KEY.draft, came)) && K.restore(d.cases, n) && n;
   }
 
   function start(c) {
@@ -662,5 +664,5 @@
     K.listen(root); listen(); route();
     window.addEventListener('storage', function (ev) { sync(ev.key); }); window.addEventListener('pageshow', function (ev) { if (ev.persisted) sync(); });
   }
-  window.OAClassroom = { start: start, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.active, K.key]; }, sentences: sentences, passages: passages, encode: encode, recent: recent, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
+  window.OAClassroom = { start: start, shown: function () { return shown; }, backup: backup, restore: restore, keys: function () { return [KEY.boards, KEY.work, KEY.kept, KEY.draft, KEY.active, K.key]; }, sentences: sentences, passages: passages, encode: encode, recent: recent, ask: ask, find: find, refreshRooms: refreshRooms, openBoard: function (id) { if (boards()[id]) show(id); picked = ''; go('board'); } };
 })();

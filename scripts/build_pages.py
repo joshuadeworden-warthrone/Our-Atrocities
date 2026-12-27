@@ -107,6 +107,24 @@ def stamp_menus():
             new = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", "", new, flags=re.S).replace("</header>", "</header>" + main_row("", current), 1)
         if new != text: path.write_text(new, encoding="utf-8")
 
+def moving_notice(address, page):
+    """What visitors read in the weeks before the site moves. A browser keeps saved work for one address only."""
+    es = lambda en, es: f'<span data-es="{e_(es)}">{en}</span>'
+    save = (f'<button type="button" class="btn primary" data-save-copy data-es="Guardar una copia">Save a copy</button>' if page == "workspace.html"
+            else '<a class="btn primary" href="workspace.html" data-es="Guardar una copia en el Espacio de investigación">Save a copy in the Research Workspace</a>')
+    return (f'<!-- moving:start --><section class="moving-note" aria-labelledby="moving-h"><h2 id="moving-h">{es("This site is moving to", "Este sitio se muda a")} {e_(address)}</h2>'
+            f'<p>{es("Your browser will not take your saved records, notes, boards, cases and assignments along. Save a copy as a file now. At the new address, open it in the Research Workspace, under “Keep your work safe”.", "Su navegador no llevará consigo sus registros, notas, tableros, casos y tareas guardados. Guarde ahora una copia en un archivo. En la nueva dirección, ábrala en el Espacio de investigación, en «Proteja su trabajo».")}</p>'
+            f'<p>{save}</p><p class="moving-more">{es("Things you made in the Sanctuary are not in this file. Save them there.", "Lo que hizo en el Santuario no está en este archivo. Guárdelo allí.")} <a href="sanctuary.html" data-es="Ir al Santuario">Go to the Sanctuary</a></p></section><!-- moving:end -->')
+
+def stamp_moving():
+    """Put the notice on the pages that keep a visitor's work, or take it away, as data/site.json says."""
+    address = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8")).get("moving_to", "")
+    for name in ("workspace.html", "teachers.html"):
+        path = ROOT / name; text = path.read_text(encoding="utf-8")
+        new = re.sub(r"<!-- moving:start -->.*?<!-- moving:end -->", "", text, flags=re.S)
+        if address: new = new.replace('<main class="container" id="main">', '<main class="container" id="main">' + moving_notice(address, name), 1)
+        if new != text: path.write_text(new, encoding="utf-8")
+
 def page(title, desc, body, canonical):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -585,6 +603,7 @@ def main():
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
     stamp_menus()
+    stamp_moving()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", lambda m: main_row("", "atlas.html"), atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)

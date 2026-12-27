@@ -2,6 +2,65 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-ludlow-massacre",
+      "date": "2026-12-27",
+      "record": "ludlow-massacre",
+      "kind": "number",
+      "before": "The record gave 13 people killed: the two women and eleven children who died under a burning tent.",
+      "after": "It gives 19 to 21 people killed.",
+      "why": "The 1915 federal report also counts five strikers and a boy who were shot that day, and one militiaman.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-pequot-war-mystic-massacre",
+      "date": "2026-12-27",
+      "record": "pequot-war-mystic-massacre",
+      "kind": "number",
+      "before": "The record gave 400 to 500 Pequot killed.",
+      "after": "It gives 400 to 700.",
+      "why": "One of the two English captains wrote that six or seven hundred people died in the fort. The record now shows his number beside the lower ones.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-gnadenhutten-massacre",
+      "date": "2026-12-27",
+      "record": "gnadenhutten-massacre",
+      "kind": "number",
+      "before": "The record gave one number, 94 people killed.",
+      "after": "It gives a range: 90 to 96.",
+      "why": "The records from 1782 and the missionaries’ accounts give about ninety and 96. The 94 came from a summary.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-navajo-long-walk",
+      "date": "2026-12-27",
+      "record": "navajo-long-walk",
+      "kind": "number",
+      "before": "The record gave 2,000 to 2,500 deaths.",
+      "after": "It gives 2,000 to 3,000.",
+      "why": "A Diné historian gives more than 2,500 deaths, and the memorial at Fort Sumner estimates 3,000.",
+      "sources": [
+        "s1",
+        "s4",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-26-sand-creek-massacre",
       "date": "2026-12-26",
       "record": "sand-creek-massacre",
