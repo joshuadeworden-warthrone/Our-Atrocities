@@ -15,13 +15,6 @@ def way(u):
     return u,"NONE",err
 if __name__=="__main__":
     n=int(sys.argv[1])
-    if n==0:
-        try:
-            for r in __import__('json').loads(get("https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp,original&filter=statuscode:200&filter=original:.*vietnam.*&matchType=prefix&collapse=urlkey&limit=30&url=sites.tufts.edu%2Fatrocityendings%2F2015",60)[1]): print("%% VIET",*r)
-        except Exception as e: print("%% VIET ERR",e)
-    if n==1:
-        f,b,ct=get("https://web.archive.org/web/20240709171236/https://sites.tufts.edu/atrocityendings/?p=491",60)
-        print("%% LIST",sorted(set(re.findall(r"atrocityendings/[^\"' ]*(?:vietnam|cambodia|rwanda|timor|guatemala)[^\"' ]*",b.decode("utf8","replace")))), b[:200])
     L=pathlib.Path("scripts/way2.txt").read_text().split()[n::7]
     with cf.ThreadPoolExecutor(1) as ex:
         for r in ex.map(way,L): print("%%"," | ".join(r)); sys.stdout.flush()
