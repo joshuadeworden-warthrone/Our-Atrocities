@@ -45,4 +45,15 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  const at=(n,ra,dec,by)=>assert.ok(apart(star(set,i(n),0),place(ra*rad,dec*rad))/rad*3600<by,n+' is not in its place');at('Sirius',101.28716,-16.71612,15);at('Vega',279.23474,38.78369,15);at('Betelgeuse',88.79294,7.40706,15);at('Polaris',37.95456,89.26411,15);
  const pole=(n,year)=>{const s=sky(M(year,6,1),0,0);return 90-Math.asin(mul(s.date,star(set,i(n),s.tt))[2]/Math.hypot(...star(set,i(n),s.tt)))/rad;};assert.ok(pole('Polaris',2024)<.8,'Polaris now');assert.ok(pole('Polaris',-2599)>20,'Polaris was no pole star then');assert.ok(pole('Thuban',-2599)<2.5,'Thuban was: '+pole('Thuban',-2599));}
 
+// 7. Sky Through Time: every number in its texts, measured by the code that draws the page
+{const {stand,moments,measure}=await import('../assets/js/observatory/records.js'),{cover,sunEclipse:next}=await import('../assets/js/observatory/events.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names,find=(n,tt)=>star(set,names.find(s=>s[1]===n)[0],tt),list=json('data/observatory/records.json');
+ const by={hidden:.006,shadow:.03,crossing:0,height:1,apart:.2,pole:.06};let count=0;
+ for(const r of list)for(const x of r.readings)for(const [m,want] of Object.entries(x.expect)){assert.ok(x.measure.includes(m),`${r.id}/${x.id} shows ${m}`);const got=measure(m,moments(r,x),stand(r,x),{star:find,mark:x.mark});assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${r.id}/${x.id}: ${m} is ${got}, the text says ${want}`);count++;}
+ // Assyria: between 860 and 700 BCE only 857 and 763 BCE brought a deep eclipse to Assur between May and July
+ const deep=[];for(let d=M(-859,1,1);d<M(-699,1,1);){const e=next(d,35.46,43.26,1,200),c=calendar(e.top);d=e.top+10;if(c.month>4&&c.month<8&&e.big>.8)deep.push(c.year);}assert.deepEqual(deep,[-856,-762]);
+ // Tahiti: how long Venus needed, against Cook's 6 h 6 min 20 s from first to last touch, and 17 min 30 s to enter
+ const venus=list.find(r=>r.id==='tahiti'),on=d=>measure('crossing',d,venus.place),edge=(a,b,f)=>{for(let i=0;i<40;i++){const m=(a+b)/2;if(f(on(m)))b=m;else a=m;}return b;},t0=M(1769,6,3,18),mid=M(1769,6,3,22,25),t1=M(1769,6,4,3),a=edge(t0,mid,v=>v>0),b=edge(t0,mid,v=>v>1),z=edge(mid,t1,v=>v<1);near(z-a,(6*60+7+25/60)/1440,.2,'the crossing of 1769');near(b-a,19/1440,.2,'and its beginning');
+ // At Sandusky in 1806 the sun was gone for four and a half minutes
+ const s=next(M(1806,6,1),41.45,-82.7,1,1);assert.equal(s.kind,'total');near(s.full[1]-s.full[0],4.57/1440,.2,'Sandusky, 1806');assert.ok(cover(s.top,40.10,-84.63).part<1);console.log(`Sky Through Time: ${count} numbers in the texts agree.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));

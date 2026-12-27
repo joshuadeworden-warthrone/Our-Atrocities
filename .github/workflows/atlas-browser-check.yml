@@ -230,7 +230,7 @@ jobs:
       - name: Check that the page and its data agree
         run: |
           python3 scripts/build_observatory.py
-          git diff --exit-code --stat -- observatory.html
+          git diff --exit-code --stat -- observatory.html sky-through-time.html
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1

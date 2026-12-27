@@ -1,0 +1,1669 @@
+[
+ {
+  "id": "assyria",
+  "year": {
+   "en": "763 BCE",
+   "es": "763 a. C."
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "The eclipse that dates Assyria",
+   "es": "El eclipse que fecha Asiria"
+  },
+  "place": {
+   "en": "Assur, Iraq",
+   "es": "Asur, Irak",
+   "lat": 35.46,
+   "lon": 43.26
+  },
+  "record": {
+   "en": "Bur-Sagale of Guzana, revolt in the city of Assur. In the month Simanu an eclipse of the sun took place.",
+   "es": "Bur-Sagale de Guzana, rebelión en la ciudad de Asur. En el mes de simanu hubo un eclipse de Sol."
+  },
+  "by": {
+   "en": "Assyrian list of year names, one line for each year",
+   "es": "Lista asiria de nombres de años, una línea por año"
+  },
+  "story": {
+   "en": "Assyrian scribes named each year after an official and kept the names in order. The list says who came after whom, but not how long ago. One eclipse in it can tie the whole chain to our calendar.",
+   "es": "Los escribas asirios daban a cada año el nombre de un funcionario y guardaban los nombres en orden. La lista dice quién fue después de quién, pero no hace cuánto tiempo. Un solo eclipse puede atar toda la cadena a nuestro calendario."
+  },
+  "readings": [
+   {
+    "id": "assur",
+    "name": {
+     "en": "15 June 763 BCE, Assur",
+     "es": "15 de junio del 763 a. C., Asur"
+    },
+    "at": [
+     -762,
+     6,
+     15,
+     7,
+     44
+    ],
+    "note": {
+     "en": "In Simanu, our May or June, the moon covers 96 percent of the sun near the middle of the morning.",
+     "es": "En simanu, nuestro mayo o junio, la Luna cubre el 96 por ciento del Sol a media mañana."
+    },
+    "expect": {
+     "hidden": 0.962
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "nineveh",
+    "name": {
+     "en": "The same morning, Nineveh",
+     "es": "La misma mañana, Nínive"
+    },
+    "at": [
+     -762,
+     6,
+     15,
+     7,
+     45
+    ],
+    "note": {
+     "en": "A hundred kilometers north only one percent of the sun is left. The clock of that century is unsure by about nine minutes, so the shadow’s path may have run a little nearer or farther.",
+     "es": "Cien kilómetros al norte solo queda un uno por ciento del Sol. El reloj de aquel siglo tiene una duda de unos nueve minutos, así que la sombra pudo pasar algo más cerca o más lejos."
+    },
+    "place": {
+     "en": "Nineveh, Iraq",
+     "es": "Nínive, Irak",
+     "lat": 36.36,
+     "lon": 43.15
+    },
+    "expect": {
+     "hidden": 0.993
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "other",
+    "name": {
+     "en": "13 June 809 BCE, Assur",
+     "es": "13 de junio del 809 a. C., Asur"
+    },
+    "at": [
+     -808,
+     6,
+     13,
+     7,
+     15
+    ],
+    "note": {
+     "en": "In the 1800s this eclipse was also proposed. The season fits, but more than a quarter of the sun’s width stays free and the day hardly darkens.",
+     "es": "En el siglo XIX también se propuso este eclipse. La estación encaja, pero más de una cuarta parte del ancho del Sol queda libre y el día apenas se oscurece."
+    },
+    "expect": {
+     "hidden": 0.644
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "settles": {
+   "en": "763 BCE fits the month and the depth. With that one date, the years of the kings in the list, and events in neighboring lands that mention them, fall into place.",
+   "es": "El 763 a. C. encaja con el mes y con la profundidad. Con esa sola fecha se ordenan los años de los reyes de la lista y los hechos de los países vecinos que los nombran."
+  },
+  "cannot": {
+   "en": "The scribe did not write how dark it became. We also searched the years 860 to 700 BCE: one other deep eclipse fell on Assur near that season, on 4 July 857 BCE. The sky alone does not choose. It needs the length of the list and other records beside it. And the line puts a revolt next to an eclipse; it does not say that one caused the other.",
+   "es": "El escriba no anotó cuánto oscureció. También buscamos entre los años 860 y 700 a. C.: otro eclipse profundo cayó sobre Asur cerca de esa estación, el 4 de julio del 857 a. C. El cielo por sí solo no elige. Necesita la longitud de la lista y otros registros. Y la línea pone una rebelión junto a un eclipse; no dice que uno causara la otra."
+  },
+  "sources": [
+   {
+    "who": "R. van Gent, Utrecht University",
+    "title": "Babylonian and Assyrian chronology",
+    "url": "https://webspace.science.uu.nl/~gent0113/babylon/babybibl_chronology.htm",
+    "for": {
+     "en": "The words of the list and the studies of it",
+     "es": "Las palabras de la lista y los estudios sobre ella"
+    }
+   },
+   {
+    "who": "F. Espenak, NASA",
+    "title": "Solar Eclipses of Historical Interest",
+    "url": "https://eclipse.gsfc.nasa.gov/SEhistory/SEhistory.html",
+    "for": {
+     "en": "The eclipse of 763 BCE, computed independently",
+     "es": "El eclipse del 763 a. C., calculado por otra vía"
+    }
+   }
+  ]
+ },
+ {
+  "id": "thales",
+  "year": {
+   "en": "585 BCE",
+   "es": "585 a. C."
+  },
+  "verdict": "open",
+  "title": {
+   "en": "Did Thales predict the eclipse?",
+   "es": "¿Predijo Tales el eclipse?"
+  },
+  "place": {
+   "en": "Sardis, Lydia (Turkey)",
+   "es": "Sardes, Lidia (Turquía)",
+   "lat": 38.49,
+   "lon": 28.04
+  },
+  "record": {
+   "en": "While Lydians and Medes were fighting, day suddenly became night. Thales of Miletus had foretold it, the story says, and the armies made peace.",
+   "es": "Mientras lidios y medos luchaban, el día se volvió noche de repente. Tales de Mileto lo había anunciado, dice el relato, y los ejércitos hicieron la paz."
+  },
+  "by": {
+   "en": "Herodotus, Histories 1.74, about 150 years later. Our summary, not his words",
+   "es": "Heródoto, Historias 1.74, unos 150 años después. Resumen nuestro, no sus palabras"
+  },
+  "story": {
+   "en": "This is often called the day science began: a Greek thinker foretelling the sky without gods. Two claims are tied together in it. One is that the sun went dark. The other is that somebody knew it would.",
+   "es": "A menudo se lo llama el día en que empezó la ciencia: un pensador griego que anuncia el cielo sin dioses. En el relato van atadas dos afirmaciones. Una, que el Sol se oscureció. Otra, que alguien lo sabía de antemano."
+  },
+  "readings": [
+   {
+    "id": "sardis",
+    "name": {
+     "en": "28 May 585 BCE, Sardis",
+     "es": "28 de mayo del 585 a. C., Sardes"
+    },
+    "at": [
+     -584,
+     5,
+     28,
+     15,
+     55,
+     42
+    ],
+    "note": {
+     "en": "In the Lydian capital the sun goes out for a little under a minute, about an hour before it sets.",
+     "es": "En la capital lidia el Sol se apaga algo menos de un minuto, más o menos una hora antes de ponerse."
+    },
+    "expect": {
+     "hidden": 1
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "halys",
+    "name": {
+     "en": "The same evening, near the Halys",
+     "es": "La misma tarde, cerca del Halis"
+    },
+    "at": [
+     -584,
+     5,
+     28,
+     15,
+     55
+    ],
+    "note": {
+     "en": "The river Halys was the border, and many place the battle there. Our model leaves two percent of the sun. The clock of that century is unsure by about eight minutes, enough to move the shadow.",
+     "es": "El río Halis era la frontera, y muchos sitúan allí la batalla. Nuestro modelo deja un dos por ciento del Sol. El reloj de aquel siglo tiene una duda de unos ocho minutos, suficiente para mover la sombra."
+    },
+    "place": {
+     "en": "River Halys, Anatolia (Turkey)",
+     "es": "Río Halis, Anatolia (Turquía)",
+     "lat": 39.6,
+     "lon": 34.4
+    },
+    "expect": {
+     "hidden": 0.98
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "moon",
+    "name": {
+     "en": "Or the moon, 3 September 609 BCE",
+     "es": "O la Luna, 3 de septiembre del 609 a. C."
+    },
+    "at": [
+     -608,
+     9,
+     3,
+     21,
+     21
+    ],
+    "note": {
+     "en": "One scholar proposes that the war ended under an eclipse of the moon instead. It happened: the full moon stood high and turned dark near midnight.",
+     "es": "Un estudioso propone que la guerra terminó bajo un eclipse de Luna. Ocurrió: la luna llena estaba alta y se oscureció cerca de la medianoche."
+    },
+    "place": {
+     "en": "River Halys, Anatolia (Turkey)",
+     "es": "Río Halis, Anatolia (Turquía)",
+     "lat": 39.6,
+     "lon": 34.4
+    },
+    "see": "moon",
+    "measure": [
+     "shadow"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -130,
+     150
+    ],
+    "expect": {
+     "shadow": 1
+    }
+   }
+  ],
+  "settles": {
+   "en": "On 28 May 585 BCE a total eclipse did cross Asia Minor late in the day.",
+   "es": "El 28 de mayo del 585 a. C. un eclipse total sí cruzó Asia Menor al final del día."
+  },
+  "cannot": {
+   "en": "The sky cannot show what Thales knew. A study of the cycles he might have used finds that none of them explains the prediction. Herodotus does not say how it was done, and does not give a date that we could check.",
+   "es": "El cielo no puede mostrar lo que Tales sabía. Un estudio de los ciclos que pudo usar concluye que ninguno explica la predicción. Heródoto no dice cómo lo hizo ni da una fecha que podamos comprobar."
+  },
+  "sources": [
+   {
+    "who": "M. Querejeta, 2011",
+    "title": "On the Eclipse of Thales, Cycles and Probabilities",
+    "url": "https://arxiv.org/abs/1307.2095",
+    "for": {
+     "en": "Herodotus’ account, and why no cycle explains a prediction",
+     "es": "El relato de Heródoto y por qué ningún ciclo explica una predicción"
+    }
+   },
+   {
+    "who": "T. Worthen, Electronic Antiquity 3.7",
+    "title": "Herodotus’s Report on Thales’ Eclipse",
+    "url": "https://scholar.lib.vt.edu/ejournals/ElAnt/V3N7/worthen.html",
+    "for": {
+     "en": "The proposal of a lunar eclipse in 609 BCE",
+     "es": "La propuesta de un eclipse de Luna en el 609 a. C."
+    }
+   }
+  ]
+ },
+ {
+  "id": "babylon",
+  "year": {
+   "en": "136 BCE",
+   "es": "136 a. C."
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "The clay that timed the earth",
+   "es": "La arcilla que midió la Tierra"
+  },
+  "place": {
+   "en": "Babylon, Iraq",
+   "es": "Babilonia, Irak",
+   "lat": 32.54,
+   "lon": 44.42
+  },
+  "record": {
+   "en": "The sun was eclipsed after sunrise and became entirely total. Venus, Mercury, Jupiter and Mars were visible.",
+   "es": "El Sol se eclipsó después del amanecer y el eclipse llegó a ser total. Se vieron Venus, Mercurio, Júpiter y Marte."
+  },
+  "by": {
+   "en": "Two Babylonian tablets. Our summary, not a translation",
+   "es": "Dos tablillas babilónicas. Resumen nuestro, no una traducción"
+  },
+  "story": {
+   "en": "Babylonian observers watched the sky for centuries and wrote down what they saw. They also timed it. This is the one total eclipse that is known for certain to have been seen from Babylon.",
+   "es": "Los observadores babilónicos miraron el cielo durante siglos y anotaron lo que veían. También midieron el tiempo. Este es el único eclipse total que se sabe con certeza que se vio desde Babilonia."
+  },
+  "readings": [
+   {
+    "id": "total",
+    "name": {
+     "en": "15 April 136 BCE, Babylon",
+     "es": "15 de abril del 136 a. C., Babilonia"
+    },
+    "at": [
+     -135,
+     4,
+     15,
+     5,
+     25
+    ],
+    "note": {
+     "en": "The sun goes out in the morning, and the four planets of the tablets stand above the horizon. Saturn, which they do not name, is below it.",
+     "es": "El Sol se apaga por la mañana y los cuatro planetas de las tablillas están sobre el horizonte. Saturno, que no nombran, está debajo."
+    },
+    "expect": {
+     "hidden": 1
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 74,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "even",
+    "name": {
+     "en": "If the earth had never slowed",
+     "es": "Si la Tierra nunca se hubiera frenado"
+    },
+    "at": [
+     -135,
+     4,
+     15,
+     6,
+     32
+    ],
+    "note": {
+     "en": "Here we let the earth turn at the steady rate of a modern clock. The shadow misses Babylon, and even at its deepest the moon only nibbles seven percent of the sun’s area. The tablets rule this sky out.",
+     "es": "Aquí dejamos que la Tierra gire al ritmo constante de un reloj moderno. La sombra no llega a Babilonia, y en lo más hondo la Luna solo muerde un siete por ciento del Sol. Las tablillas descartan este cielo."
+    },
+    "even": true,
+    "expect": {
+     "hidden": 0.073
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "settles": {
+   "en": "Tides slow the turning earth. Added up over 21 centuries, the lag comes to more than three hours, a seventh of a turn. A tablet made by people who believed the sky carried messages is some of our best evidence for it.",
+   "es": "Las mareas frenan el giro de la Tierra. Sumado durante 21 siglos, el retraso pasa de tres horas, una séptima parte de una vuelta. Una tablilla hecha por gente que creía que el cielo traía mensajes es una de nuestras mejores pruebas."
+  },
+  "cannot": {
+   "en": "This is not a fully independent check. The rule our clock uses for ancient times was itself drawn from old eclipse records. The tablets put the start 96 minutes after sunrise and our model at 106, so the fit is good, not perfect.",
+   "es": "Esta no es una comprobación del todo independiente. La regla que usa nuestro reloj para la Antigüedad salió ella misma de viejos registros de eclipses. Las tablillas sitúan el comienzo 96 minutos después del amanecer y nuestro modelo a los 106: el ajuste es bueno, no perfecto."
+  },
+  "sources": [
+   {
+    "who": "M. Zawilski, Journal for Occultation Astronomy 2023-2",
+    "title": "Ancient Reports of Eclipses and Occultations",
+    "url": "https://www.iota-es.de/JOA/JOA2023_2.pdf",
+    "for": {
+     "en": "The tablets, and why this eclipse is certain",
+     "es": "Las tablillas y por qué este eclipse es seguro"
+    }
+   },
+   {
+    "who": "F. Espenak, EclipseWise",
+    "title": "Total Solar Eclipse of −135 April 15",
+    "url": "https://eclipsewise.com/solar/SEprime/-0199--0100/SE-0135Apr15Tprime.html",
+    "for": {
+     "en": "The eclipse and the slowing of the earth, computed independently",
+     "es": "El eclipse y el frenado de la Tierra, calculados por otra vía"
+    }
+   }
+  ]
+ },
+ {
+  "id": "caesar",
+  "year": {
+   "en": "44 BCE",
+   "es": "44 a. C."
+  },
+  "verdict": "fails",
+  "title": {
+   "en": "Constant as the northern star",
+   "es": "Constante como la estrella del norte"
+  },
+  "place": {
+   "en": "Rome, Italy",
+   "es": "Roma, Italia",
+   "lat": 41.89,
+   "lon": 12.49
+  },
+  "record": {
+   "en": "But I am constant as the Northern Star",
+   "es": "Pero yo soy constante como la estrella del norte"
+  },
+  "by": {
+   "en": "Julius Caesar in Shakespeare’s play, about 1599",
+   "es": "Julio César en la obra de Shakespeare, hacia 1599"
+  },
+  "story": {
+   "en": "Shakespeare gives Caesar these words moments before his murder in 44 BCE. The picture needs a star that stands still while all others turn. The earth’s axis sways once in about 26,000 years, so the still point wanders among the stars.",
+   "es": "Shakespeare pone estas palabras en boca de César momentos antes de su asesinato en el 44 a. C. La imagen necesita una estrella quieta mientras las demás giran. El eje de la Tierra se balancea una vez cada 26 000 años, más o menos, así que el punto quieto vaga entre las estrellas."
+  },
+  "readings": [
+   {
+    "id": "rome",
+    "name": {
+     "en": "44 BCE, Caesar’s Rome",
+     "es": "44 a. C., la Roma de César"
+    },
+    "at": [
+     -43,
+     3,
+     15,
+     20,
+     0
+    ],
+    "note": {
+     "en": "The still point is empty. Polaris circles 12 degrees away from it, more than 20 widths of the moon.",
+     "es": "El punto quieto está vacío. La Polar da vueltas a 12 grados, más de 20 veces el ancho de la Luna."
+    },
+    "expect": {
+     "pole_Polaris": 12.0
+    },
+    "measure": [
+     "pole_Polaris",
+     "pole_Thuban"
+    ],
+    "fov": 58,
+    "close": 30,
+    "north": true,
+    "run": "ages",
+    "layers": {
+     "equator": true,
+     "figures": true
+    }
+   },
+   {
+    "id": "london",
+    "name": {
+     "en": "1599, Shakespeare’s London",
+     "es": "1599, el Londres de Shakespeare"
+    },
+    "at": [
+     1599,
+     3,
+     15,
+     20,
+     0
+    ],
+    "note": {
+     "en": "Polaris has come within three degrees. A good comparison for his audience, though not for Caesar.",
+     "es": "La Polar está ya a menos de tres grados. Una buena comparación para su público, aunque no para César."
+    },
+    "place": {
+     "en": "London, England",
+     "es": "Londres, Inglaterra",
+     "lat": 51.51,
+     "lon": -0.09
+    },
+    "expect": {
+     "pole_Polaris": 2.87
+    },
+    "measure": [
+     "pole_Polaris",
+     "pole_Thuban"
+    ],
+    "fov": 58,
+    "close": 30,
+    "north": true,
+    "run": "ages",
+    "layers": {
+     "equator": true,
+     "figures": true
+    }
+   },
+   {
+    "id": "giza",
+    "name": {
+     "en": "2800 BCE, Old Egypt",
+     "es": "2800 a. C., el Egipto antiguo"
+    },
+    "at": [
+     -2799,
+     3,
+     15,
+     20,
+     0
+    ],
+    "note": {
+     "en": "Thuban, a fainter star, stands almost exactly on the still point.",
+     "es": "Thuban, una estrella más débil, está casi exactamente en el punto quieto."
+    },
+    "place": {
+     "en": "Giza, Egypt",
+     "es": "Guiza, Egipto",
+     "lat": 29.98,
+     "lon": 31.13
+    },
+    "expect": {
+     "pole_Thuban": 0.08
+    },
+    "measure": [
+     "pole_Polaris",
+     "pole_Thuban"
+    ],
+    "fov": 58,
+    "close": 30,
+    "north": true,
+    "run": "ages",
+    "layers": {
+     "equator": true,
+     "figures": true
+    }
+   },
+   {
+    "id": "now",
+    "name": {
+     "en": "2027",
+     "es": "2027"
+    },
+    "at": [
+     2027,
+     3,
+     15,
+     20,
+     0
+    ],
+    "note": {
+     "en": "Polaris is two thirds of a degree away and still coming closer, until about the year 2100.",
+     "es": "La Polar está a dos tercios de grado y aún se acerca, hasta alrededor del año 2100."
+    },
+    "expect": {
+     "pole_Polaris": 0.62
+    },
+    "measure": [
+     "pole_Polaris",
+     "pole_Thuban"
+    ],
+    "fov": 58,
+    "close": 30,
+    "north": true,
+    "run": "ages",
+    "layers": {
+     "equator": true,
+     "figures": true
+    }
+   }
+  ],
+  "settles": {
+   "en": "No northern star stood still for the real Caesar. The line belongs to the sky of 1599.",
+   "es": "Para el César real ninguna estrella del norte estaba quieta. La frase pertenece al cielo de 1599."
+  },
+  "cannot": {
+   "en": "It is a play, not a report, and a poet may borrow a later sky. The error matters only when somebody uses such a line as proof of what the ancients saw.",
+   "es": "Es una obra de teatro, no un informe, y un poeta puede tomar prestado un cielo posterior. El error solo importa cuando alguien usa una frase así como prueba de lo que veían los antiguos."
+  },
+  "sources": [
+   {
+    "who": "Folger Shakespeare Library",
+    "title": "Julius Caesar, act 3",
+    "url": "https://www.folger.edu/explore/shakespeares-works/julius-caesar/read/3/",
+    "for": {
+     "en": "Caesar’s words",
+     "es": "Las palabras de César"
+    }
+   },
+   {
+    "who": "NASA",
+    "title": "Surprise! TESS Shows Ancient North Star Undergoes Eclipses",
+    "url": "https://www.nasa.gov/universe/surprise-tess-shows-ancient-north-star-undergoes-eclipses/",
+    "for": {
+     "en": "Thuban as the old pole star, and the 26,000-year sway",
+     "es": "Thuban como antigua estrella polar y el balanceo de 26 000 años"
+    }
+   }
+  ]
+ },
+ {
+  "id": "crucifixion",
+  "year": {
+   "en": "About 33 CE",
+   "es": "Hacia el 33 d. C."
+  },
+  "verdict": "fails",
+  "title": {
+   "en": "The darkness at the crucifixion",
+   "es": "La oscuridad en la crucifixión"
+  },
+  "place": {
+   "en": "Jerusalem",
+   "es": "Jerusalén",
+   "lat": 31.78,
+   "lon": 35.23
+  },
+  "record": {
+   "en": "The Gospels tell of darkness over the land from the sixth hour, about noon, to the ninth, while Jesus was dying at Passover time.",
+   "es": "Los Evangelios hablan de una oscuridad sobre la tierra desde la hora sexta, hacia el mediodía, hasta la novena, mientras Jesús moría en tiempos de la Pascua judía."
+  },
+  "by": {
+   "en": "Matthew 27, Mark 15 and Luke 23. Our summary",
+   "es": "Mateo 27, Marcos 15 y Lucas 23. Resumen nuestro"
+  },
+  "story": {
+   "en": "People have long asked whether this was an eclipse. The date is not known; many scholars choose between 7 April 30 and 3 April 33. But the records do give one clue that the sky can test: Passover falls at full moon.",
+   "es": "Hace mucho que se pregunta si fue un eclipse. La fecha no se conoce; muchos estudiosos eligen entre el 7 de abril del 30 y el 3 de abril del 33. Pero los registros dan una pista que el cielo puede poner a prueba: la Pascua judía cae en luna llena."
+  },
+  "readings": [
+   {
+    "id": "noon",
+    "name": {
+     "en": "3 April 33, noon",
+     "es": "3 de abril del 33, mediodía"
+    },
+    "at": [
+     33,
+     4,
+     3,
+     9,
+     39
+    ],
+    "note": {
+     "en": "At full moon the moon stands on the far side of the earth from the sun. At noon it is deep under the ground. It cannot cover the sun on this day or at any Passover.",
+     "es": "En luna llena, la Luna está al otro lado de la Tierra respecto al Sol. A mediodía está muy por debajo del suelo. No puede cubrir el Sol este día ni en ninguna Pascua judía."
+    },
+    "see": "sun",
+    "measure": [
+     "hidden",
+     "height_moon"
+    ],
+    "fov": 62,
+    "close": 2.2,
+    "run": [
+     0,
+     180
+    ],
+    "expect": {
+     "hidden": 0,
+     "height_moon": -62.5
+    }
+   },
+   {
+    "id": "evening",
+    "name": {
+     "en": "3 April 33, moonrise",
+     "es": "3 de abril del 33, salida de la Luna"
+    },
+    "at": [
+     33,
+     4,
+     3,
+     16,
+     0
+    ],
+    "note": {
+     "en": "That evening the moon rises with the last of the earth’s shadow on it: an eighth of its width in our model, a fifth by the count of two scholars. They link it to the words “the moon turned to blood” in Acts 2. It is fair to doubt that anyone noticed so little shadow in twilight.",
+     "es": "Esa tarde la Luna sale con el final de la sombra de la Tierra encima: un octavo de su ancho en nuestro modelo, un quinto según dos estudiosos. Ellos lo relacionan con las palabras «la Luna se convertirá en sangre» de Hechos 2. Cabe dudar de que alguien notara tan poca sombra en el crepúsculo."
+    },
+    "see": "moon",
+    "measure": [
+     "shadow",
+     "height_moon"
+    ],
+    "fov": 40,
+    "close": 2.2,
+    "run": [
+     -10,
+     30
+    ],
+    "expect": {
+     "shadow": 0.133
+    }
+   },
+   {
+    "id": "thirty",
+    "name": {
+     "en": "7 April 30, moonrise",
+     "es": "7 de abril del 30, salida de la Luna"
+    },
+    "at": [
+     30,
+     4,
+     7,
+     16,
+     20
+    ],
+    "note": {
+     "en": "The other favored date has a bright, ordinary moon.",
+     "es": "La otra fecha preferida tiene una luna brillante y corriente."
+    },
+    "see": "moon",
+    "measure": [
+     "shadow",
+     "height_moon"
+    ],
+    "fov": 40,
+    "close": 2.2,
+    "run": [
+     -10,
+     60
+    ],
+    "expect": {
+     "shadow": 0
+    }
+   }
+  ],
+  "settles": {
+   "en": "The darkness was not an eclipse of the sun. That holds for every year, because it holds for every full moon.",
+   "es": "La oscuridad no fue un eclipse de Sol. Eso vale para cualquier año, porque vale para cualquier luna llena."
+  },
+  "cannot": {
+   "en": "It does not tell us whether there was another darkness, such as dust or cloud, or whether the writers meant a sign and not weather. Those are questions of faith and of texts. It also does not choose the year: a small eclipse of the moon fits one reading of one verse.",
+   "es": "No nos dice si hubo otra oscuridad, como polvo o nubes, ni si los autores hablaban de una señal y no del tiempo. Esas son preguntas de fe y de textos. Tampoco elige el año: un pequeño eclipse de Luna encaja con una lectura de un versículo."
+  },
+  "sources": [
+   {
+    "who": "C. J. Humphreys and W. G. Waddington, Tyndale Bulletin 43.2 (1992)",
+    "title": "The Jewish Calendar, a Lunar Eclipse and the Date of Christ’s Crucifixion",
+    "url": "https://tyndalebulletin.org/article/30487-the-jewish-calendar-a-lunar-eclipse-and-the-date-of-christ-s-crucifixion",
+    "for": {
+     "en": "Both dates, the impossible solar eclipse and the argument for the lunar one",
+     "es": "Las dos fechas, el eclipse solar imposible y el argumento a favor del lunar"
+    }
+   }
+  ]
+ },
+ {
+  "id": "guest-star",
+  "year": {
+   "en": "1054",
+   "es": "1054"
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "The guest star",
+   "es": "La estrella invitada"
+  },
+  "place": {
+   "en": "Kaifeng, China",
+   "es": "Kaifeng, China",
+   "lat": 34.8,
+   "lon": 114.31
+  },
+  "record": {
+   "en": "A guest star appeared near Tianguan. It was first seen on 4 July 1054 and was gone from sight on 6 April 1056.",
+   "es": "Una estrella invitada apareció cerca de Tianguan. Se vio por primera vez el 4 de julio de 1054 y dejó de verse el 6 de abril de 1056."
+  },
+  "by": {
+   "en": "Chinese court records. Our summary; the dates are modern conversions",
+   "es": "Registros de la corte china. Resumen nuestro; las fechas son conversiones modernas"
+  },
+  "story": {
+   "en": "Chinese court astronomers reported new stars as signs that concerned the ruler. Their duty was political, and their care was real. Tianguan is the star we call Zeta Tauri. Beside it a telescope now shows the Crab Nebula, the wreck of an exploded star.",
+   "es": "Los astrónomos de la corte china comunicaban las estrellas nuevas como señales para el gobernante. Su deber era político y su cuidado, real. Tianguan es la estrella que llamamos Zeta Tauri. A su lado, un telescopio muestra hoy la nebulosa del Cangrejo, los restos de una estrella que estalló."
+  },
+  "readings": [
+   {
+    "id": "kaifeng",
+    "name": {
+     "en": "4 July 1054, before dawn",
+     "es": "4 de julio de 1054, antes del alba"
+    },
+    "at": [
+     1054,
+     7,
+     3,
+     20,
+     30
+    ],
+    "note": {
+     "en": "We mark the place of the Crab Nebula. It stands in the east before sunrise, just where a new star would first be noticed. The star itself is not drawn, because no orbit or catalogue predicts it.",
+     "es": "Marcamos el lugar de la nebulosa del Cangrejo. Está al este antes de salir el Sol, justo donde primero se notaría una estrella nueva. La estrella no está dibujada, porque ninguna órbita ni catálogo la predice."
+    },
+    "mark": "crab",
+    "measure": [
+     "height_mark"
+    ],
+    "fov": 60,
+    "close": 9,
+    "run": [
+     -100,
+     40
+    ],
+    "expect": {
+     "height_mark": 19.2
+    }
+   },
+   {
+    "id": "side",
+    "name": {
+     "en": "Which side of Tianguan?",
+     "es": "¿A qué lado de Tianguan?"
+    },
+    "at": [
+     1054,
+     7,
+     3,
+     20,
+     30
+    ],
+    "note": {
+     "en": "One text puts the guest southeast of Tianguan. The nebula lies about one degree away on the other side, to the northwest. Most scholars take the word as a slip. A few think the match is less sure than it is said to be.",
+     "es": "Un texto sitúa a la invitada al sureste de Tianguan. La nebulosa está a un grado, al otro lado, al noroeste. La mayoría de los estudiosos lo toma por un error. Unos pocos creen que la identificación es menos segura de lo que se dice."
+    },
+    "mark": "crab",
+    "measure": [
+     "height_mark"
+    ],
+    "fov": 7,
+    "close": 7,
+    "run": [
+     -100,
+     40
+    ],
+    "layers": {
+     "air": false
+    },
+    "near_star": {
+     "star": "Tianguan",
+     "en": "Zeta Tauri",
+     "es": "Zeta Tauri"
+    },
+    "expect": {
+     "height_mark": 19.2
+    }
+   },
+   {
+    "id": "chaco",
+    "name": {
+     "en": "5 July 1054, Chaco Canyon",
+     "es": "5 de julio de 1054, cañón del Chaco"
+    },
+    "at": [
+     1054,
+     7,
+     5,
+     11,
+     15
+    ],
+    "note": {
+     "en": "The next morning, over North America, a thin moon stood four degrees from the place. Rock paintings of a crescent and a star have been read as this sight.",
+     "es": "A la mañana siguiente, sobre Norteamérica, una Luna fina estaba a cuatro grados del lugar. Unas pinturas rupestres con una media luna y una estrella se han leído como esta escena."
+    },
+    "place": {
+     "en": "Chaco Canyon, New Mexico, USA",
+     "es": "Cañón del Chaco, Nuevo México, EE. UU.",
+     "lat": 36.06,
+     "lon": -107.96
+    },
+    "mark": "crab",
+    "measure": [
+     "height_mark",
+     "apart_moon"
+    ],
+    "fov": 44,
+    "close": 9,
+    "run": [
+     -90,
+     40
+    ],
+    "expect": {
+     "height_mark": 20,
+     "apart_moon": 4.2
+    }
+   }
+  ],
+  "settles": {
+   "en": "The place and season agree. The guest star is generally recognized as the explosion that left the Crab Nebula.",
+   "es": "El lugar y la estación coinciden. Se reconoce en general que la estrella invitada fue la explosión que dejó la nebulosa del Cangrejo."
+  },
+  "cannot": {
+   "en": "The rock paintings are not dated, and the archaeoastronomer E. C. Krupp has argued against reading them as the supernova. A moon near the place that morning is a fact. What a painter meant is not something the sky can tell us, and we do not speak for the peoples whose heritage it is.",
+   "es": "Las pinturas rupestres no están fechadas, y el arqueoastrónomo E. C. Krupp ha argumentado en contra de leerlas como la supernova. Que la Luna estaba cerca esa mañana es un hecho. Lo que quiso decir quien pintó no nos lo puede contar el cielo, y no hablamos en nombre de los pueblos a los que pertenece esa herencia."
+  },
+  "sources": [
+   {
+    "who": "D. A. Green and F. R. Stephenson",
+    "title": "Historical Supernovae",
+    "url": "https://arxiv.org/abs/astro-ph/0301603",
+    "for": {
+     "en": "The Chinese dates, Tianguan and the Crab Nebula",
+     "es": "Las fechas chinas, Tianguan y la nebulosa del Cangrejo"
+    }
+   },
+   {
+    "who": "G. W. Collins, W. P. Claspy and J. C. Martin",
+    "title": "A Reinterpretation of Historical References to the Supernova of 1054 AD",
+    "url": "https://arxiv.org/abs/astro-ph/9904285",
+    "for": {
+     "en": "The trouble with the direction",
+     "es": "El problema de la dirección"
+    }
+   },
+   {
+    "who": "Scientific American",
+    "title": "‘Supernova’ Cave Art Myth Debunked",
+    "url": "https://www.scientificamerican.com/blog/observations/e28098supernovae28099-cave-art-myth-debunked/",
+    "for": {
+     "en": "E. C. Krupp’s doubts about the rock art",
+     "es": "Las dudas de E. C. Krupp sobre el arte rupestre"
+    }
+   }
+  ]
+ },
+ {
+  "id": "tahiti",
+  "year": {
+   "en": "1769",
+   "es": "1769"
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "Venus crosses the sun over Tahiti",
+   "es": "Venus cruza el Sol sobre Tahití"
+  },
+  "place": {
+   "en": "Point Venus, Tahiti",
+   "es": "Punta Venus, Tahití",
+   "lat": -17.4956,
+   "lon": -149.4939
+  },
+  "record": {
+   "en": "Not a cloud was to be seen the whole day. We differed from one another in observing the times of the contacts much more than could be expected.",
+   "es": "No se vio una nube en todo el día. Nuestras horas de los contactos difirieron entre sí mucho más de lo que cabía esperar."
+  },
+  "by": {
+   "en": "James Cook’s journal, 3 June 1769, shortened and in modern spelling",
+   "es": "Diario de James Cook, 3 de junio de 1769, abreviado"
+  },
+  "story": {
+   "en": "Venus passes in front of the sun in pairs of crossings more than a century apart. Timed from far corners of the earth, a crossing gives the distance to the sun. Cook’s ship carried observers to Tahiti for it, and he, Charles Green and Daniel Solander timed the four contacts.",
+   "es": "Venus pasa por delante del Sol en pares de tránsitos separados por más de un siglo. Medido desde rincones lejanos de la Tierra, un tránsito da la distancia al Sol. El barco de Cook llevó observadores a Tahití para ello, y él, Charles Green y Daniel Solander midieron los cuatro contactos."
+  },
+  "readings": [
+   {
+    "id": "enters",
+    "name": {
+     "en": "Venus enters",
+     "es": "Venus entra"
+    },
+    "at": [
+     1769,
+     6,
+     3,
+     19,
+     40
+    ],
+    "note": {
+     "en": "Cook timed 17 and a half minutes from first touch to fully inside. The orbits give 19. The black spot seemed to cling to the edge, so the exact moment slipped away.",
+     "es": "Cook midió 17 minutos y medio desde el primer roce hasta estar dentro del todo. Las órbitas dan 19. La mancha negra parecía pegarse al borde, y el instante exacto se escapaba."
+    },
+    "see": "sun",
+    "measure": [
+     "crossing"
+    ],
+    "fov": 0.9,
+    "close": 0.25,
+    "run": [
+     -25,
+     360
+    ],
+    "expect": {
+     "crossing": 1
+    }
+   },
+   {
+    "id": "middle",
+    "name": {
+     "en": "Halfway",
+     "es": "A mitad de camino"
+    },
+    "at": [
+     1769,
+     6,
+     3,
+     22,
+     25
+    ],
+    "note": {
+     "en": "Venus stands well inside the sun, a thirtieth as wide.",
+     "es": "Venus está bien dentro del Sol, con una treintava parte de su ancho."
+    },
+    "see": "sun",
+    "measure": [
+     "crossing"
+    ],
+    "fov": 0.9,
+    "close": 0.25,
+    "run": [
+     -190,
+     195
+    ],
+    "expect": {
+     "crossing": 2
+    }
+   },
+   {
+    "id": "leaves",
+    "name": {
+     "en": "Venus leaves",
+     "es": "Venus sale"
+    },
+    "at": [
+     1769,
+     6,
+     4,
+     1,
+     12
+    ],
+    "note": {
+     "en": "From first touch to last, Cook’s clock counted 6 hours, 6 minutes and 20 seconds. Our sky gives 6 hours, 7 minutes and 25 seconds.",
+     "es": "Del primer roce al último, el reloj de Cook contó 6 horas, 6 minutos y 20 segundos. Nuestro cielo da 6 horas, 7 minutos y 25 segundos."
+    },
+    "see": "sun",
+    "measure": [
+     "crossing"
+    ],
+    "fov": 0.9,
+    "close": 0.25,
+    "run": [
+     -355,
+     25
+    ],
+    "expect": {
+     "crossing": 1
+    }
+   }
+  ],
+  "settles": {
+   "en": "Cook’s crossing lasted as long as the orbits say, to about a minute in six hours. His times helped to find the distance to the sun within a fraction of one percent of today’s value.",
+   "es": "El tránsito de Cook duró lo que dicen las órbitas, con un minuto de diferencia en seis horas. Sus tiempos ayudaron a hallar la distancia al Sol con un error de una fracción del uno por ciento."
+  },
+  "cannot": {
+   "en": "We compare lengths, not hours, because his clock was not set to the sun. And the crossing was only half of the voyage. Secret orders told Cook to go on and take possession of land for the king “with the Consent of the Natives”. For the peoples of the Pacific, what followed was not a story about astronomy.",
+   "es": "Comparamos duraciones, no horas, porque su reloj no estaba puesto con el Sol. Y el tránsito era solo la mitad del viaje. Unas órdenes secretas mandaban a Cook seguir adelante y tomar posesión de tierras para el rey «con el consentimiento de los nativos». Para los pueblos del Pacífico, lo que vino después no fue una historia de astronomía."
+  },
+  "sources": [
+   {
+    "who": "South Seas project",
+    "title": "Cook’s Journal, 3 June 1769",
+    "url": "https://paulturnbull.org/project/southseas/journals/cook/17690603.html",
+    "for": {
+     "en": "Cook’s words",
+     "es": "Las palabras de Cook"
+    }
+   },
+   {
+    "who": "W. Orchiston, International Astronomical Union Colloquium 196",
+    "title": "James Cook’s 1769 transit of Venus expedition to Tahiti",
+    "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/391FFDBDD18E795F590B7A2974EA337F/S1743921305001262a.pdf/james_cooks_1769_transit_of_venus_expedition_to_tahiti.pdf",
+    "for": {
+     "en": "The times and what came of them",
+     "es": "Los tiempos y su resultado"
+    }
+   },
+   {
+    "who": "National Library of Australia",
+    "title": "Transit of Venus",
+    "url": "https://www.library.gov.au/learn/digital-classroom/science-and-strategy-enlightenment/transit-venus",
+    "for": {
+     "en": "The voyage and its secret orders",
+     "es": "El viaje y sus órdenes secretas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "greenville",
+  "year": {
+   "en": "1806",
+   "es": "1806"
+  },
+  "verdict": "open",
+  "title": {
+   "en": "The Prophet and the black sun",
+   "es": "El Profeta y el Sol negro"
+  },
+  "place": {
+   "en": "Greenville, Ohio, USA",
+   "es": "Greenville, Ohio, EE. UU.",
+   "lat": 40.1,
+   "lon": -84.63
+  },
+  "record": {
+   "en": "Ask of him to cause the sun to stand still, the moon to alter its course.",
+   "es": "Pedidle que haga detenerse al Sol, que la Luna cambie su curso."
+  },
+  "by": {
+   "en": "William Henry Harrison, governor of Indiana Territory, daring the Delaware to test Tenskwatawa, 1806",
+   "es": "William Henry Harrison, gobernador del Territorio de Indiana, retando a los delaware a poner a prueba a Tenskwatawa, 1806"
+  },
+  "story": {
+   "en": "Tenskwatawa, the Shawnee Prophet, was calling Native nations to turn away from American goods and power. Harrison wrote to discredit him. It is told that the Prophet then named a day, and that on it the sun went dark before the gathered people.",
+   "es": "Tenskwatawa, el Profeta shawnee, llamaba a las naciones nativas a apartarse de los bienes y del poder de Estados Unidos. Harrison escribió para desacreditarlo. Se cuenta que el Profeta anunció entonces un día, y que ese día el Sol se oscureció ante la gente reunida."
+  },
+  "readings": [
+   {
+    "id": "greenville",
+    "name": {
+     "en": "16 June 1806, Greenville",
+     "es": "16 de junio de 1806, Greenville"
+    },
+    "at": [
+     1806,
+     6,
+     16,
+     15,
+     43
+    ],
+    "note": {
+     "en": "In the middle of the morning less than one percent of the sun is left. Near Greenville the day turns to a deep, strange dusk.",
+     "es": "A media mañana queda menos del uno por ciento del Sol. En Greenville el día se vuelve un crepúsculo profundo y extraño."
+    },
+    "expect": {
+     "hidden": 0.994
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "lake",
+    "name": {
+     "en": "The same morning, by Lake Erie",
+     "es": "La misma mañana, junto al lago Erie"
+    },
+    "at": [
+     1806,
+     6,
+     16,
+     15,
+     48
+    ],
+    "note": {
+     "en": "To the northeast, at today’s Sandusky, the eclipse was total for four and a half minutes.",
+     "es": "Al noreste, en la actual Sandusky, el eclipse fue total durante cuatro minutos y medio."
+    },
+    "place": {
+     "en": "Sandusky, Ohio, USA",
+     "es": "Sandusky, Ohio, EE. UU.",
+     "lat": 41.45,
+     "lon": -82.7
+    },
+    "expect": {
+     "hidden": 1
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "settles": {
+   "en": "The eclipse is real, and at Greenville it was all but total.",
+   "es": "El eclipse es real, y en Greenville fue casi total."
+  },
+  "cannot": {
+   "en": "How the Prophet knew is not recorded, and one review found no substantial record of the prediction itself. Printed almanacs had forecast the eclipse, so the knowledge was in the country. Followers saw a sign of power. The sky can confirm the hour, not the source.",
+   "es": "No consta cómo lo supo el Profeta, y una revisión no halló ningún registro sólido de la predicción misma. Los almanaques impresos habían anunciado el eclipse, así que el dato circulaba por el país. Sus seguidores vieron una señal de poder. El cielo puede confirmar la hora, no el origen."
+  },
+  "sources": [
+   {
+    "who": "R. D. Edmunds, Dictionary of Canadian Biography",
+    "title": "Tenskwatawa",
+    "url": "https://www.biographi.ca/en/bio/tenskwatawa_7E.html",
+    "for": {
+     "en": "His life, and Harrison’s challenge",
+     "es": "Su vida y el reto de Harrison"
+    }
+   },
+   {
+    "who": "Kent State University",
+    "title": "The Prophet and the Future President",
+    "url": "https://www.kent.edu/today/news/prophet-and-future-president",
+    "for": {
+     "en": "The almanacs",
+     "es": "Los almanaques"
+    }
+   },
+   {
+    "who": "B. Kramer, Eclipse-Chasers",
+    "title": "Tecumseh and the Eclipse of 1806",
+    "url": "https://www.eclipse-chasers.com/article/history/tse1806.html",
+    "for": {
+     "en": "What the records lack",
+     "es": "Lo que falta en los registros"
+    }
+   }
+  ]
+ },
+ {
+  "id": "henson",
+  "year": {
+   "en": "1830",
+   "es": "1830"
+  },
+  "verdict": "open",
+  "title": {
+   "en": "The star that led north",
+   "es": "La estrella que guiaba al norte"
+  },
+  "place": {
+   "en": "Ohio River, Kentucky, USA",
+   "es": "Río Ohio, Kentucky, EE. UU.",
+   "lat": 37.8,
+   "lon": -87.0
+  },
+  "record": {
+   "en": "I knew the North Star, blessed be God for setting it in the heavens!",
+   "es": "Yo conocía la Estrella del Norte, ¡bendito sea Dios por ponerla en los cielos!"
+  },
+  "by": {
+   "en": "Josiah Henson, who escaped slavery in Kentucky in 1830, in his life story of 1858",
+   "es": "Josiah Henson, que escapó de la esclavitud en Kentucky en 1830, en el relato de su vida de 1858"
+  },
+  "story": {
+   "en": "Henson walked north by night with his wife and children to reach freedom in Canada. Many people today also know a song, “Follow the Drinking Gourd”, said to be a coded map that used the Big Dipper to find the same star.",
+   "es": "Henson caminó de noche hacia el norte con su esposa y sus hijos para llegar libre a Canadá. Mucha gente conoce hoy además una canción, «Follow the Drinking Gourd» («Sigue la calabaza de beber»), de la que se dice que era un mapa en clave que usaba la Osa Mayor para hallar la misma estrella."
+  },
+  "readings": [
+   {
+    "id": "night",
+    "name": {
+     "en": "A September night, 1830",
+     "es": "Una noche de septiembre de 1830"
+    },
+    "at": [
+     1830,
+     9,
+     21,
+     2,
+     48
+    ],
+    "note": {
+     "en": "Let the night run. Everything turns, and Polaris stays within two degrees of true north. Whoever knew it needed no map.",
+     "es": "Deja correr la noche. Todo gira, y la Polar se queda a menos de dos grados del norte verdadero. Quien la conocía no necesitaba mapa."
+    },
+    "see_star": "Polaris",
+    "measure": [
+     "pole_Polaris",
+     "height_star"
+    ],
+    "fov": 62,
+    "close": 20,
+    "run": [
+     -60,
+     480
+    ],
+    "layers": {
+     "figures": true,
+     "equator": true
+    },
+    "expect": {
+     "pole_Polaris": 1.6
+    }
+   },
+   {
+    "id": "spring",
+    "name": {
+     "en": "A spring evening",
+     "es": "Una noche de primavera"
+    },
+    "at": [
+     1830,
+     4,
+     21,
+     2,
+     48
+    ],
+    "note": {
+     "en": "In spring the Big Dipper stands high in the evening, and its two outer stars point down to Polaris. On autumn evenings it lies low, near the trees.",
+     "es": "En primavera la Osa Mayor está alta al anochecer, y sus dos estrellas del extremo apuntan a la Polar. En las noches de otoño queda baja, cerca de los árboles."
+    },
+    "see_star": "Polaris",
+    "measure": [
+     "pole_Polaris",
+     "height_star"
+    ],
+    "fov": 80,
+    "close": 20,
+    "run": [
+     -60,
+     480
+    ],
+    "layers": {
+     "figures": true
+    },
+    "expect": {
+     "pole_Polaris": 1.6
+    }
+   }
+  ],
+  "settles": {
+   "en": "The star was where Henson says, and it was a true guide. That people used it to free themselves is in their own words.",
+   "es": "La estrella estaba donde dice Henson y era una guía fiel. Que la gente la usó para liberarse está en sus propias palabras."
+  },
+  "cannot": {
+   "en": "The song is another matter. It was first printed in 1928 by a folklorist, H. B. Parks, and no earlier record is known. The sky makes the song possible and does not make it old. The real courage needs no legend.",
+   "es": "La canción es otra cosa. La publicó por primera vez en 1928 un folclorista, H. B. Parks, y no se conoce ningún registro anterior. El cielo hace posible la canción, pero no la hace antigua. El valor real no necesita leyenda."
+  },
+  "sources": [
+   {
+    "who": "Josiah Henson",
+    "title": "Father Henson’s Story of His Own Life, chapter 12",
+    "url": "https://gutenberg.org/cache/epub/49129/pg49129-images.html",
+    "for": {
+     "en": "His words",
+     "es": "Sus palabras"
+    }
+   },
+   {
+    "who": "J. Bresler",
+    "title": "Follow the Drinking Gourd: the collection story",
+    "url": "https://followthedrinkinggourd.org/Collection_Story.htm",
+    "for": {
+     "en": "Where the song comes from, and the doubts",
+     "es": "De dónde viene la canción y las dudas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "southampton",
+  "year": {
+   "en": "1831",
+   "es": "1831"
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "The sign Nat Turner waited for",
+   "es": "La señal que esperaba Nat Turner"
+  },
+  "place": {
+   "en": "Southampton County, Virginia, USA",
+   "es": "Condado de Southampton, Virginia, EE. UU.",
+   "lat": 36.72,
+   "lon": -77.1
+  },
+  "record": {
+   "en": "On the appearance of the sign, (the eclipse of the sun last February) I should arise and prepare myself, and slay my enemies with their own weapons.",
+   "es": "Al aparecer la señal (el eclipse de Sol del pasado febrero) debía levantarme y prepararme, y matar a mis enemigos con sus propias armas."
+  },
+  "by": {
+   "en": "The Confessions of Nat Turner, written down by the lawyer Thomas R. Gray, 1831",
+   "es": "Las confesiones de Nat Turner, puestas por escrito por el abogado Thomas R. Gray, 1831"
+  },
+  "story": {
+   "en": "Nat Turner was enslaved, a preacher, and a reader of signs. He took the eclipse as God’s word that the time had come. In August he led the uprising that is known by his name.",
+   "es": "Nat Turner estaba esclavizado, predicaba y leía señales. Tomó el eclipse como palabra de Dios de que había llegado la hora. En agosto encabezó la rebelión que lleva su nombre."
+  },
+  "readings": [
+   {
+    "id": "southampton",
+    "name": {
+     "en": "12 February 1831, Southampton",
+     "es": "12 de febrero de 1831, Southampton"
+    },
+    "at": [
+     1831,
+     2,
+     12,
+     17,
+     52
+    ],
+    "note": {
+     "en": "Just after noon the moon covers 96 percent of the sun, and only a thin bow is left.",
+     "es": "Poco después del mediodía la Luna cubre el 96 por ciento del Sol y solo queda un arco fino."
+    },
+    "expect": {
+     "hidden": 0.96
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "ring",
+    "name": {
+     "en": "The same day, Nantucket",
+     "es": "El mismo día, Nantucket"
+    },
+    "at": [
+     1831,
+     2,
+     12,
+     18,
+     7
+    ],
+    "note": {
+     "en": "Farther north the moon stood wholly inside the sun and left a ring. It was a little too far away to cover it.",
+     "es": "Más al norte la Luna quedó entera dentro del Sol y dejó un anillo. Estaba un poco demasiado lejos para cubrirlo."
+    },
+    "place": {
+     "en": "Nantucket, Massachusetts, USA",
+     "es": "Nantucket, Massachusetts, EE. UU.",
+     "lat": 41.28,
+     "lon": -70.1
+    },
+    "expect": {
+     "hidden": 0.959
+    },
+    "see": "sun",
+    "measure": [
+     "hidden"
+    ],
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "settles": {
+   "en": "The eclipse in the Confessions happened, in the month that Turner gives, and nobody there could have missed it under a clear sky.",
+   "es": "El eclipse de las Confesiones ocurrió, en el mes que da Turner, y con el cielo despejado nadie allí pudo dejar de notarlo."
+  },
+  "cannot": {
+   "en": "The sky says nothing about what God willed, and the words reach us through a white lawyer who sold them. The people who rose killed 55 white people. White mobs and militia then killed about three dozen Black people without trial, and some counts are far higher; the courts put 19 to death. The sign explains when. Slavery explains why.",
+   "es": "El cielo no dice nada de lo que quería Dios, y las palabras nos llegan por un abogado blanco que las vendió. Quienes se alzaron mataron a 55 personas blancas. Después, turbas y milicias blancas mataron sin juicio a unas tres docenas de personas negras, y algunos recuentos son mucho más altos; los tribunales ejecutaron a 19. La señal explica cuándo. La esclavitud explica por qué."
+  },
+  "sources": [
+   {
+    "who": "Thomas R. Gray, 1831",
+    "title": "The Confessions of Nat Turner",
+    "url": "https://www.gutenberg.org/ebooks/15333",
+    "for": {
+     "en": "The words about the sign",
+     "es": "Las palabras sobre la señal"
+    }
+   },
+   {
+    "who": "Encyclopedia Virginia",
+    "title": "Nat Turner’s Revolt (1831)",
+    "url": "https://encyclopediavirginia.org/entries/turners-revolt-nat-1831/",
+    "for": {
+     "en": "The uprising, the dead and doubts about Gray’s text",
+     "es": "La rebelión, los muertos y las dudas sobre el texto de Gray"
+    }
+   }
+  ]
+ },
+ {
+  "id": "stars-fell",
+  "year": {
+   "en": "1833",
+   "es": "1833"
+  },
+  "verdict": "agrees",
+  "title": {
+   "en": "The night the stars fell",
+   "es": "La noche en que cayeron las estrellas"
+  },
+  "place": {
+   "en": "Saint Michaels, Maryland, USA",
+   "es": "Saint Michaels, Maryland, EE. UU.",
+   "lat": 38.78,
+   "lon": -76.22
+  },
+  "record": {
+   "en": "I witnessed this gorgeous spectacle, and was awe-struck. The air seemed filled with bright, descending messengers from the sky.",
+   "es": "Presencié ese espectáculo magnífico y quedé sobrecogido. El aire parecía lleno de mensajeros brillantes que bajaban del cielo."
+  },
+  "by": {
+   "en": "Frederick Douglass, My Bondage and My Freedom, 1855",
+   "es": "Frederick Douglass, Mi esclavitud y mi libertad, 1855"
+  },
+  "story": {
+   "en": "Before dawn on 13 November 1833, meteors fell over North America by the tens of thousands an hour. Douglass, then enslaved in Maryland, thought of the last days in the Bible. Lakota keepers of winter counts drew the year as the one when the stars fell. In Connecticut, Denison Olmsted asked the newspapers for reports and began the science of meteors.",
+   "es": "Antes del alba del 13 de noviembre de 1833 cayeron sobre Norteamérica meteoros por decenas de miles cada hora. Douglass, entonces esclavizado en Maryland, pensó en los últimos días de la Biblia. Los guardianes lakota de las cuentas de inviernos dibujaron ese año como el de las estrellas que cayeron. En Connecticut, Denison Olmsted pidió informes por los periódicos y dio comienzo a la ciencia de los meteoros."
+  },
+  "readings": [
+   {
+    "id": "dawn",
+    "name": {
+     "en": "13 November 1833, before dawn",
+     "es": "13 de noviembre de 1833, antes del alba"
+    },
+    "at": [
+     1833,
+     11,
+     13,
+     9,
+     35
+    ],
+    "note": {
+     "en": "We mark the point in Leo that these meteors seem to come from. It stands high, and the moon is far under the horizon, so the sky was dark. The meteors are not drawn, because our model cannot compute them.",
+     "es": "Marcamos el punto de Leo del que parecen salir estos meteoros. Está alto, y la Luna queda muy por debajo del horizonte, así que el cielo estaba oscuro. Los meteoros no están dibujados, porque nuestro modelo no puede calcularlos."
+    },
+    "mark": "leonids",
+    "measure": [
+     "height_mark",
+     "height_moon"
+    ],
+    "fov": 80,
+    "close": 40,
+    "run": [
+     -300,
+     80
+    ],
+    "layers": {
+     "figures": true
+    },
+    "expect": {
+     "height_mark": 58,
+     "height_moon": -46
+    }
+   },
+   {
+    "id": "evening",
+    "name": {
+     "en": "The evening before",
+     "es": "La noche anterior"
+    },
+    "at": [
+     1833,
+     11,
+     13,
+     2,
+     5
+    ],
+    "note": {
+     "en": "At nine in the evening that point is still under the ground. This side of the earth had not yet turned to face the stream.",
+     "es": "A las nueve de la noche ese punto aún está bajo el suelo. Este lado de la Tierra todavía no se había girado hacia la corriente."
+    },
+    "mark": "leonids",
+    "measure": [
+     "height_mark",
+     "height_moon"
+    ],
+    "fov": 80,
+    "close": 40,
+    "run": [
+     -60,
+     440
+    ],
+    "layers": {
+     "figures": true
+    },
+    "expect": {
+     "height_mark": -20.2
+    }
+   }
+  ],
+  "settles": {
+   "en": "The hours fit. Reports put the storm after three in the morning and until daybreak, when Leo is high. That the streaks spread from one point in the sky showed that they come from outside our air.",
+   "es": "Las horas encajan. Los informes sitúan la tormenta después de las tres de la madrugada y hasta el amanecer, cuando Leo está alto. Que los trazos se abrieran desde un punto del cielo mostró que vienen de fuera de nuestro aire."
+  },
+  "cannot": {
+   "en": "The model cannot say how many fell: the figures of 50,000 to 150,000 an hour are estimates made afterward. Nor can it weigh what the night meant to a boy in slavery, to the Lakota, or to those who waited for the end of the world.",
+   "es": "El modelo no puede decir cuántos cayeron: las cifras de 50 000 a 150 000 por hora son estimaciones posteriores. Tampoco puede pesar lo que significó la noche para un muchacho en esclavitud, para los lakota o para quienes esperaban el fin del mundo."
+  },
+  "sources": [
+   {
+    "who": "Library of Congress",
+    "title": "How Newspapers Helped Crowdsource a Scientific Discovery",
+    "url": "https://blogs.loc.gov/headlinesandheroes/2020/09/how-newspapers-helped-crowdsource-a-scientific-discovery-the-1833-leonid-meteor-storm/",
+    "for": {
+     "en": "The night, the numbers and Olmsted",
+     "es": "La noche, las cifras y Olmsted"
+    }
+   },
+   {
+    "who": "Frederick Douglass",
+    "title": "My Bondage and My Freedom (1855)",
+    "url": "https://en.wikisource.org/wiki/My_Bondage_and_My_Freedom_(1855)",
+    "for": {
+     "en": "His words",
+     "es": "Sus palabras"
+    }
+   }
+  ]
+ }
+]
