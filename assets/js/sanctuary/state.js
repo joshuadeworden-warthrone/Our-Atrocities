@@ -1,16 +1,32 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 4;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal. See needs().
+const KEY = 'oa-sanctuary', V = 5;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
-export const TYPES = {  // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
-  pillar: { r: .055, does: 'light' }, taper: { r: .055, does: 'light' }, lamp: { r: .065, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill' },
-  bell: { r: .065, does: 'ring' }, book: { r: .15, does: 'open' }, flowers: { r: .1, colors: ['white', 'gold', 'red'] },
-  crystal: { r: .075 }, stone: { r: .06 }, beads: { r: .085 }, note: { r: .085, text: 600 }, name: { r: .1, text: 80 },
-  symbol: { r: .08, of: ['ankh', 'crescent', 'cross', 'wheel', 'khanda', 'ninestar', 'om', 'hand', 'pentacle', 'david', 'hammer', 'torii', 'yinyang'] },
-  artifact: { r: .085, of: ['cone', 'kiddush', 'lota', 'lamp', 'shell', 'stupa'] }, deck: { r: .085, does: 'cards' }
+const WAX = ['ivory', 'white', 'gold', 'red', 'blue', 'green', 'black'], METAL = ['brass', 'silver', 'bronze', 'copper'];
+// r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
+// finish: what it can be made of, the usual one first. holds: what can lie in it. lean: it can lean back or forward. photo: it holds a picture of the visitor's own. fixed: it keeps its size,
+// because it follows a real object or stands for a faith. high: other things can stand on it, this far above the altar. more: its shape is in pieces.js, fetched when an altar has one.
+export const TYPES = {
+  pillar: { r: .055, does: 'light', finish: WAX }, taper: { r: .055, does: 'light', finish: WAX }, lamp: { r: .065, does: 'light' }, incense: { r: .085, does: 'light' }, bowl: { r: .115, does: 'fill', finish: ['silver', 'brass', 'copper', 'clay'] },
+  bell: { r: .065, does: 'ring', finish: ['brass', 'silver', 'bronze'] }, book: { r: .15, does: 'open', finish: ['red', 'brown', 'black', 'blue', 'green'] }, flowers: { r: .1, colors: ['white', 'gold', 'red'] },
+  crystal: { r: .075, finish: ['clear', 'rose', 'violet', 'smoke'] }, stone: { r: .06, finish: ['gray', 'dark', 'pale', 'red'] }, beads: { r: .085, finish: ['wood', 'dark', 'pale'] }, note: { r: .085, text: 600 }, name: { r: .1, text: 80, lean: true },
+  symbol: { r: .08, fixed: true, lean: true, of: ['ankh', 'crescent', 'cross', 'wheel', 'khanda', 'ninestar', 'om', 'hand', 'pentacle', 'david', 'hammer', 'torii', 'yinyang'] },
+  artifact: { r: .085, fixed: true, of: ['cone', 'kiddush', 'lota', 'lamp', 'shell', 'stupa'] }, deck: { r: .085, fixed: true, does: 'cards' },
+  lantern: { r: .08, does: 'light', more: true, finish: ['black', 'brass', 'copper'] }, candelabra: { r: .13, does: 'light', more: true, finish: METAL }, brazier: { r: .13, does: 'light', more: true, finish: ['bronze', 'black', 'copper'] }, memorial: { r: .055, does: 'light', text: 80, more: true, finish: WAX },
+  chalice: { r: .06, does: 'fill', more: true, finish: ['silver', 'brass', 'copper', 'glass'] }, plate: { r: .12, more: true, finish: ['clay', 'silver', 'brass', 'wood'], holds: ['none', 'bread', 'fruit', 'grain', 'petals'] }, cauldron: { r: .11, does: 'fill', more: true, finish: ['black', 'bronze', 'copper'] }, singing: { r: .09, does: 'ring', more: true, finish: ['bronze', 'brass', 'silver'] },
+  wand: { r: .13, does: 'trace', more: true, finish: ['wood', 'dark', 'pale'] }, athame: { r: .12, does: 'trace', more: true },
+  branch: { r: .13, more: true, finish: ['green', 'silver', 'gold'] }, seashell: { r: .07, more: true, finish: ['pale', 'rose', 'brown'] }, feather: { r: .12, more: true, finish: ['white', 'gray', 'brown', 'black'] }, herbs: { r: .11, more: true, finish: ['green', 'violet', 'silver'] }, seeds: { r: .075, more: true, finish: ['gold', 'red', 'dark', 'white'] },
+  oracle: { r: .085, fixed: true, does: 'oracle', more: true }, runes: { r: .11, does: 'runes', more: true, finish: ['gray', 'pale', 'wood'] }, coins: { r: .07, does: 'iching', more: true }, pendulum: { r: .08, does: 'pendulum', more: true, finish: ['brass', 'silver', 'quartz'] }, mirror: { r: .1, does: 'cover', lean: true, more: true, finish: ['dark', 'silver'] },
+  armillary: { r: .1, does: 'sky', more: true, finish: METAL }, astrolabe: { r: .085, does: 'sky', lean: true, more: true, finish: METAL }, sundial: { r: .09, does: 'sky', more: true, finish: ['stone', 'brass', 'bronze'] }, moonglobe: { r: .08, does: 'sky', more: true },
+  lectern: { r: .15, does: 'study', more: true, finish: ['wood', 'dark', 'pale'] }, scroll: { r: .13, does: 'texts', more: true }, quill: { r: .09, does: 'write', more: true, finish: ['white', 'gray', 'brown', 'black'] },
+  frame: { r: .1, text: 80, photo: true, lean: true, more: true, finish: ['brass', 'silver', 'wood', 'black'] }, plaque: { r: .11, text: 120, lean: true, more: true, finish: ['brass', 'bronze', 'stone', 'dark'] },
+  tray: { r: .2, high: .012, more: true, finish: ['wood', 'dark', 'brass', 'silver'] }, step: { r: .14, high: .07, more: true, finish: ['stone', 'dark', 'wood', 'pale'] }
 };
 const LATER = ['symbol', 'artifact', 'deck'];  // Things that version 1 of this file does not know and would throw away
+const NEWER = Object.keys(TYPES).filter(k => TYPES[k].more), CHANGED = ['size', 'lean', 'finish'];  // And what version 4 does not know: these things, and these parts of any thing
+// surface: what the top of the altar is made of. own: the top that the place brings.
+export const SIZES = [.7, .8, .9, 1, 1.1, 1.2, 1.3, 1.4], LEANS = [-20, -10, 0, 10, 20, 30, 40], SURFACES = ['own', 'marble', 'slate', 'oak', 'walnut'], MOST_PHOTO = 60000;
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
 export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'];
 
@@ -32,6 +48,8 @@ const marks = o => { const out = {}, f = folder(o?.folder), l = tags(o?.tags); i
 let n = 0;
 export const newId = () => 'o' + Date.now().toString(36) + (n++).toString(36);
 
+// A photograph is a small picture inside the text itself, never an address, so that opening a file cannot fetch anything.
+export const picture = v => typeof v === 'string' && v.length <= MOST_PHOTO && /^data:image\/(?:jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v);
 function thing(o) {
   if (!o || typeof o !== 'object' || !Object.hasOwn(TYPES, o.type)) return null;
   const t = TYPES[o.type], x = TABLE.w / 2 - t.r, z = TABLE.d / 2 - t.r;
@@ -39,11 +57,16 @@ function thing(o) {
   if (t.colors) out.color = one(o.color, t.colors, t.colors[0]);
   if (t.text) out.text = words(o.text, t.text);
   if (t.of) out.of = one(o.of, t.of, t.of[0]);
+  if (t.holds) out.holds = one(o.holds, t.holds, t.holds[0]);
+  if (t.photo && picture(o.photo)) out.photo = o.photo;
+  if (t.finish && t.finish.indexOf(o.finish) > 0) out.finish = o.finish;  // These three are there only when they are not the usual.
+  if (!t.fixed && SIZES.includes(o.size) && o.size !== 1) out.size = o.size;
+  if (t.lean && LEANS.includes(o.lean) && o.lean) out.lean = o.lean;
   if (o.made === true) out.made = true;  // Set out by the practice under way
   return out;
 }
 const things = list => (Array.isArray(list) ? list : []).slice(0, MOST).map(thing).filter(Boolean);
-const altar = a => ({ cloth: one(a?.cloth, CLOTHS, 'red'), things: things(a?.things) });
+const altar = a => { const out = { cloth: one(a?.cloth, CLOTHS, 'red'), things: things(a?.things) }; if (SURFACES.indexOf(a?.surface) > 0) out.surface = a.surface; return out; };
 
 const day = v => { const d = /^\d{4}-\d\d-\d\d$/.test(v) && new Date(v + 'T12:00Z'); return d && !isNaN(d) && d.toISOString().startsWith(v) ? v : ''; };  // A day that exists
 const ofOurs = v => typeof v === 'string' && /^[a-z]{1,20}$/.test(v) ? v : '';  // The id of a practice or tradition in data/sanctuary-practices.json
@@ -129,12 +152,13 @@ export const FIRST = { cloth: 'red', things: [
 // and ask to be loaded again. The same goes for version 3 and a practice with something in EXTRA. Everything else stays version 1, so that such a tab can go on saving.
 // Version 4 is for a mark of the journal on something that older versions know. Pages, folders and reminders have keys of their own, which every version leaves alone.
 const marked = o => !!o && MARKS.some(k => o[k]);
-const needs = s => [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+const newer = a => !!a && ((a.surface || 'own') !== 'own' || (a.things || []).some(o => NEWER.includes(o.type) || CHANGED.some(k => o[k] != null)));
+const needs = s => [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
 
 export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
 function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
-  return { v: 1, place: one(s.place, PLACES, 'chamber'), ...altar(s.things ? s : FIRST),
+  return { v: 1, place: one(s.place, PLACES, 'chamber'), surface: 'own', ...altar(s.things ? s : FIRST),
     light: num(s.light, 0, 1, .5), sound: one(s.sound, SOUNDS, 'none'), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...marks(a) })),
@@ -150,7 +174,7 @@ function cleaned(s) {
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
 const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS };
 export const BIGGEST = 2e7;  // The largest file we open. A browser keeps about five million characters, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
@@ -178,7 +202,7 @@ export const store = {
     if (they('rituals') && (me('rituals') || me('draft')) && D.draft) D.draft.edits = null;  // The numbers of the practices have moved, so the draft becomes a new one.
     if (ALTAR.some(they)) {  // The altar and the practice under way belong together.
       if (!ALTAR.some(me)) ALTAR.forEach(k => take(k, theirs[k]));
-      else if (!D.session && !theirs.session) { const all = blend(old('things'), D.things, theirs.things).slice(0, MOST); all.forEach(o => settle(all, o)); take('things', all); if (!me('cloth')) take('cloth', theirs.cloth); }
+      else if (!D.session && !theirs.session) { const all = blend(old('things'), D.things, theirs.things).slice(0, MOST); all.forEach(o => settle(all, o)); take('things', all); for (const k of ['cloth', 'surface']) if (!me(k)) take(k, theirs[k]); }
     }
     for (const k of [...LISTS, ...SINGLE, ...ALTAR]) B[k] = T[k];
     return got;
@@ -191,8 +215,8 @@ export const store = {
     if (this.write({ ...s, ...Object.fromEntries(mine.map(k => [k, this.data[k]])), v: this.data.v })) for (const k of mine) this.base[k] = now[k];
     return this.kept;
   },
-  // A file says version 4 when it holds something that an older copy of this page would drop while opening it.
-  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles and settings.', ...D, v: D.entries.length || D.folders.length || D.reminders.length ? V : needs(D) }, null, 1); },
+  // A file says version 4 or more when it holds something that an older copy of this page would drop while opening it.
+  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles and settings.', ...D, v: D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
   check(text) {  // Throws when the file is not ours
     if (text.length > BIGGEST) throw new Error('too big');
     const s = JSON.parse(text); if (!s || !(s.v >= 1 && s.v <= V) || !Array.isArray(s.things)) throw new Error('not ours'); return clean(s);
@@ -212,24 +236,55 @@ export const store = {
   erase() { try { localStorage.removeItem(KEY); } catch (e) {} this.newer = false; this.kept = true; this.seen = null; this.data = clean(null); this.base = parts(this.data); return this.data; }
 };
 
+// How much room a thing takes, and how it may stand on a tray or a stone step. Something small enough stands on it when its middle is far enough in; anything else stays beside it.
+export const reach = o => TYPES[o.type].r * (o.size || 1), top = o => (TYPES[o.type].high || 0) * (o.size || 1);
+const deep = (base, o) => reach(base) - reach(o), fits = (base, o) => !!TYPES[base.type].high && !TYPES[o.type].high && deep(base, o) >= 0;
+export const under = (list, o) => list.find(b => b.id !== o.id && fits(b, o) && Math.hypot(b.x - o.x, b.z - o.z) <= deep(b, o) + .002) || null;  // What it stands on, or null
+export const riders = (list, base) => TYPES[base.type].high ? list.filter(o => under([base], o)) : [];
+const apart = (a, b) => under([a], b) || under([b], a) ? 0 : reach(a) + reach(b);
+export const touching = (a, b) => Math.hypot(a.x - b.x, a.z - b.z) < apart(a, b) - .002;
+
 // Keep things on the table and out of each other: the one being moved gives way.
 export function settle(list, o) {
-  const r = TYPES[o.type].r, X = TABLE.w / 2 - r, Z = TABLE.d / 2 - r, keep = () => { o.x = Math.min(X, Math.max(-X, o.x)); o.z = Math.min(Z, Math.max(-Z, o.z)); };
-  const hit = () => list.find(b => b.id !== o.id && Math.hypot(b.x - o.x, b.z - o.z) < r + TYPES[b.type].r - .001);
+  const r = reach(o), X = TABLE.w / 2 - r, Z = TABLE.d / 2 - r, keep = () => { o.x = Math.min(X, Math.max(-X, o.x)); o.z = Math.min(Z, Math.max(-Z, o.z)); };
+  const hit = () => list.find(b => b.id !== o.id && Math.hypot(b.x - o.x, b.z - o.z) < apart(o, b) - .001);
   keep();
   for (let i = 0; i < 12; i++) {
     const b = hit(); if (!b) return true;
-    const d = Math.hypot(o.x - b.x, o.z - b.z) || .001, need = r + TYPES[b.type].r;
+    const d = Math.hypot(o.x - b.x, o.z - b.z) || .001, on = fits(b, o) && d < reach(b), need = on ? deep(b, o) : r + reach(b);  // Let go over a tray, it goes onto the tray.
     o.x = b.x + (o.x - b.x || .001) / d * need; o.z = b.z + (o.z - b.z) / d * need; keep();
   }
   return !hit();
 }
-export function freeSpot(list, type, near = { x: 0, z: .15 }) {  // The free place nearest the front and middle, or nearest the one asked for. Null when the altar is full.
-  const r = TYPES[type].r; let best = null;
+// Move one thing, and with it whatever stands on it. Gives false, and changes nothing, when there is no room.
+export function carry(list, o, x, z) {
+  const load = riders(list, o), was = [o, ...load].map(a => [a, a.x, a.z]), rest = list.filter(a => !load.includes(a)); o.x = x; o.z = z;
+  const ok = settle(rest, o); if (ok) for (const [a, ax, az] of was.slice(1)) { a.x = ax + o.x - was[0][1]; a.z = az + o.z - was[0][2]; }
+  if (ok && was.every(([a]) => !list.some(b => b !== a && touching(a, b)))) return true;
+  for (const [a, ax, az] of was) { a.x = ax; a.z = az; } return false;
+}
+const inside = o => Math.abs(o.x) <= TABLE.w / 2 - reach(o) + .001 && Math.abs(o.z) <= TABLE.d / 2 - reach(o) + .001;
+// Put several things in new places at once: to is [[thing, x, z]]. All of them move, or none.
+export function shift(list, to) {
+  const was = to.map(([o]) => [o, o.x, o.z]); for (const [o, x, z] of to) { o.x = x; o.z = z; }
+  if (to.every(([o]) => inside(o) && !list.some(b => b !== o && touching(o, b)))) return true;
+  for (const [o, x, z] of was) { o.x = x; o.z = z; } return false;
+}
+export function freeSpot(list, type, near = { x: 0, z: .15 }, size = 1) {  // The free place nearest the front and middle, or nearest the one asked for. Null when the altar is full.
+  const me = { id: null, type, size }, r = reach(me); let best = null;
   for (let x = -TABLE.w / 2 + r; x <= TABLE.w / 2 - r + .001; x += .04) for (let z = -TABLE.d / 2 + r; z <= TABLE.d / 2 - r + .001; z += .04) {
-    if (list.some(b => Math.hypot(b.x - x, b.z - z) < r + TYPES[b.type].r + .01)) continue;
+    if (list.some(b => Math.hypot(b.x - x, b.z - z) < r + reach(b) + .01)) continue;
     const far = Math.abs(x - near.x) + Math.abs(z - near.z);
     if (!best || far < best.far) best = { x, z, far };
   }
   return best && { x: best.x, z: best.z };
+}
+
+// One altar as a file of its own, to give to someone or bring back later. Written words and photographs stay out of it.
+const wordless = a => { const out = altar(a); for (const o of out.things) { if (o.text) o.text = ''; delete o.photo; } return out; };
+export const altarFile = (s, name) => JSON.stringify({ about: 'Our Atrocities, the Sanctuary. One altar, without written words or photographs.', altarOnly: true, v: V, name: words(name, 60), place: s.place, ...wordless(s) }, null, 1);
+export function altarFrom(text) {  // Throws when the file is not one of these
+  if (text.length > BIGGEST) throw new Error('too big');
+  const a = JSON.parse(text); if (!a || a.altarOnly !== true || !(a.v >= 1 && a.v <= V) || !Array.isArray(a.things)) throw new Error('not ours');
+  return { name: words(a.name, 60), place: one(a.place, PLACES, 'chamber'), surface: 'own', ...wordless(a) };
 }

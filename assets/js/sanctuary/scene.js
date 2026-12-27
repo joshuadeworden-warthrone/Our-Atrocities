@@ -1,9 +1,9 @@
 // The room itself: camera, light, the altar and what stands on it. It knows nothing about buttons; ui.js drives it.
 import * as T from 'three';
-import { TYPES, settle } from './state.js';
+import { TABLE, reach, top, under } from './state.js';
 import { air, rainfall, motes, flicker } from './effects.js';
 import { PLACE, TOP } from './places.js';
-import { build, drop, cloth } from './things.js';
+import { build, drop, cloth, known, look, lid, LID } from './things.js';
 import { hall } from './hall.js';
 
 const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
@@ -104,7 +104,14 @@ export class Room {
     this.gl.setPixelRatio(this.sharp()); this.lamps[0].castShadow = !low; this.lamps[1].castShadow = full; const fine = full ? 1024 : 512, sh = this.lamps[0].shadow; if (sh.mapSize.x !== fine) { sh.mapSize.set(fine, fine); sh.map?.dispose(); sh.map = null; }
     this.changed(true); this.size?.();
   }
-  setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.lift = this.cloth ? .0045 : 0; for (const g of this.items.values()) g.position.y = this.lift; this.changed(true); }
+  setSurface(kind = 'own') { if (this.surface === kind) return; if (this.lidded) { drop(this.lidded); this.lidded = null; } this.surface = kind; if (kind !== 'own') { this.lidded = lid(kind); this.altar.add(this.lidded); } this.raise(); }
+  raise() { const base = this.lidded ? LID : 0; if (this.cloth) this.cloth.position.y = base; this.lift = base + (this.cloth ? .0045 : 0); this.level_(); this.changed(true); }  // Everything stands on the cloth, on the top that was chosen, or on the altar itself.
+  level_() { const all = [...this.items.values()].map(g => g.userData.o); for (const g of this.items.values()) { const on = under(all, g.userData.o); g.position.y = this.lift + (on ? top(on) : 0); } this.ring.position.y = this.lift + .003; if (this.lines) this.lines.position.y = this.lift + .002; }  // What stands on a tray or a step is higher up.
+  // Fine lines on the altar while someone builds with the grid on, by cells of the same size as the steps things move in
+  grid(cell) {
+    if (this.lines) { drop(this.lines); this.lines = null; } if (cell) { const p = [], X = TABLE.w / 2, Z = TABLE.d / 2; for (let x = 0; x <= X + .001; x += cell) for (const s of x ? [-1, 1] : [1]) p.push(s * x, 0, -Z, s * x, 0, Z); for (let z = 0; z <= Z + .001; z += cell) for (const s of z ? [-1, 1] : [1]) p.push(-X, 0, s * z, X, 0, s * z);
+      this.lines = new T.LineSegments(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3)), new T.LineBasicMaterial({ color: 0xf0cf94, transparent: true, opacity: .2, depthWrite: false })); this.altar.add(this.lines); this.level_(); } this.changed(); }
+  setCloth(kind) { if (this.cloth) { this.cloth.userData.maps.forEach(t => t.dispose()); drop(this.cloth); } this.cloth = cloth(kind); if (this.cloth) this.altar.add(this.cloth); this.raise(); }
 
   // The hall of the Eternal Flame: its lamps, the visitor's candles, and which one is being looked at
   setMemory(people, candles, now) { this.memory = { people, candles }; if (this.at?.hall) { if (this.memory.shown !== people) { this.at.hall.people(people); this.memory.shown = people; } this.at.hall.candles(candles, now); this.changed(); } }
@@ -117,23 +124,31 @@ export class Room {
     for (const c of this.at.hall.all()) { v.copy(c.v); v.y += (c.tall || .08) + .03; const near = v.distanceTo(this.cam.position); v.project(this.cam); if (v.z > 1) continue; const d = Math.hypot(b.left + (v.x + 1) / 2 * b.width - x, b.top + (1 - v.y) / 2 * b.height - y); if (d < Math.max(16, 90 / near) && (!best || d < best.d)) best = { id: c.id, d }; } return best?.id ?? null; }
   whereLight(id) { const c = this.at?.hall?.all().find(c => c.id === id); if (!c) return null; const v = c.v.clone(); v.y += (c.tall || .08) + .03; v.project(this.cam); const b = this.canvas.getBoundingClientRect(); return { x: b.left + (v.x + 1) / 2 * b.width, y: b.top + (1 - v.y) / 2 * b.height }; }
 
-  setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); list.forEach(o => this.add(o)); }
-  add(o) { const g = build(o); g.position.y = this.lift || 0; g.userData.o = o; g.userData.seed = Math.random() * 40; if (this.counted?.get(o.id)) g.userData.bead?.(this.counted.get(o.id)); this.items.set(o.id, g); this.altar.add(g); this.changed(true); }
-  remove(id) { const g = this.items.get(id); if (!g) return; drop(g); this.items.delete(id); if (this.chosen === id) this.choose(null); this.changed(true); }
+  setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); this.wanted = new Map(); this.look.on = null; list.forEach(o => this.add(o)); }
+  add(o) {  // Pieces that few altars have come in a file of their own. What is asked for meanwhile waits for it, unless it is taken away again.
+    this.wanted ??= new Map(); if (!known(o.type)) { this.wanted.set(o.id, o); (this.pieces ??= import('./pieces.js').catch(e => { this.pieces = null; throw e; })).then(() => { if (!this.wanted.delete(o.id)) return; this.add(o); if (this.chosen === o.id) this.choose(o.id); }).catch(() => this.events.dispatchEvent(new Event('missing'))); return; }
+    const g = build(o); g.userData.o = o; g.userData.seed = Math.random() * 40; g.userData.drawn = () => this.changed(); if (this.counted?.get(o.id)) g.userData.bead?.(this.counted.get(o.id)); this.items.set(o.id, g); this.altar.add(g); this.level_(); this.changed(true); if (this.picked?.has(o.id)) this.select(this.picked);
+  }
+  remove(id) { this.wanted?.delete(id); if (this.look.on === id) this.near(null); const g = this.items.get(id); if (!g) return; drop(g); this.items.delete(id); if (this.chosen === id) this.choose(null); this.level_(); this.changed(true); }
   sync(o, how) {
     const g = this.items.get(o.id); if (!g) return; const u = g.userData;
-    if (u.of !== o.of) { drop(g); this.items.delete(o.id); this.add(o); if (this.chosen === o.id) this.choose(o.id); return; }  // Another symbol or object is another model
+    if (u.look !== look(o)) { drop(g); this.items.delete(o.id); this.add(o); if (this.chosen === o.id) this.choose(o.id); return; }  // Another symbol, size or material is another model
     if (how === 'ring') u.act?.(); if (u.on !== o.on) u.set?.(o.on, this.still); if (o.color) u.color?.(o.color); if (how === 'text') u.text?.(o.text);
-    g.position.set(o.x, this.lift || 0, o.z); g.rotation.y = -o.turn * Math.PI / 180; if (this.chosen === o.id) this.choose(o.id); u.busy = true; this.changed(true);
+    g.position.x = o.x; g.position.z = o.z; g.rotation.y = -o.turn * Math.PI / 180; this.level_(); if (this.chosen === o.id) this.choose(o.id); this.halos(); u.busy = true; this.changed(true);
   }
+  // Several chosen at once each get a ring of their own.
+  select(ids) { this.picked = new Set(ids); for (const h of this.rings || []) h.removeFromParent(); this.rings = [...this.picked].map(id => { const h = new T.Mesh(this.ring.geometry, this.ring.material); h.userData = { shared: true, id }; this.altar.add(h); return h; }); this.halos(); this.changed(); }
+  halos() { for (const h of this.rings || []) { const g = this.items.get(h.userData.id); h.visible = !!g; if (g) { h.position.set(g.position.x, g.position.y + .003, g.position.z); h.scale.setScalar(reach(g.userData.o) * 1.06); } } }
+  // Go up to one thing and look at it closely. Any drag, wheel or key of the visitor's own turns about it; another view, or null, goes back.
+  near(id) { const g = id && this.items.get(id), k = this.look; if (!g) { if (k.on) { k.on = null; this.aim({ far: Math.max(this.limit.near, k.far) }); } return; } const b = new T.Box3().setFromObject(g), s = b.getSize(new T.Vector3()); this.tall = Math.min(.42, s.y); this.aim({ turn: 0, up: 1.2 }); k.on = id; k.far = T.MathUtils.clamp(Math.max(s.x, s.y, s.z) * 2.3, .42, 1); if (this.still) this.now = { ...k }; this.changed(); }
   mark(id, n) { (this.counted ??= new Map()).set(id, n); this.items.get(id)?.userData.bead?.(n); this.changed(); }  // Which bead of a string someone has reached
-  choose(id) { this.chosen = id; const g = id && this.items.get(id); this.ring.visible = !!g; if (g) { this.ring.position.set(g.position.x, .0075, g.position.z); this.ring.scale.setScalar(TYPES[g.userData.o.type].r * 1.12); } this.changed(); }
+  choose(id) { this.chosen = id; const g = id && this.items.get(id); this.ring.visible = !!g; if (g) { this.ring.position.set(g.position.x, g.position.y + .003, g.position.z); this.ring.scale.setScalar(reach(g.userData.o) * 1.12); } this.changed(); }
 
   // seat: as if sitting at the altar, which may come closer than the place otherwise lets a visitor stand, and sees more to the sides. film: the slow walk of view('film').
   // Whatever the visitor does with the picture ends both, because aim() is what every drag, wheel and key calls.
-  aim(v, keep) { const l = this.limit, k = this.look; if (!keep) { this.film = false; if (v.far !== undefined) k.seat = 0; } Object.assign(k, v); k.turn = T.MathUtils.clamp(k.turn, -l.turn, l.turn); k.up = T.MathUtils.clamp(k.up, l.high * .62, l.low); k.far = T.MathUtils.clamp(k.far, k.seat ? Math.min(1, l.near) : l.near, l.far); if (this.still) this.now = { ...k }; this.changed(); }
+  aim(v, keep) { const l = this.limit, k = this.look; if (!keep) { this.film = false; if (v.far !== undefined) k.seat = 0; } Object.assign(k, v); k.turn = T.MathUtils.clamp(k.turn, -l.turn, l.turn); k.up = T.MathUtils.clamp(k.up, l.high * .62, l.low); k.far = T.MathUtils.clamp(k.far, k.on ? .34 : k.seat ? Math.min(1, l.near) : l.near, k.on ? 1.3 : l.far); if (this.still) this.now = { ...k }; this.changed(); }
   view(name) {
-    const l = this.limit; this.aim({ seat: 0, ...{ front: { turn: 0, up: 1.43, far: 2.95 }, near: { turn: 0, up: 1.24, far: 1.55 }, above: { turn: 0, up: .64, far: 2.2 }, left: { turn: -9, up: 1.38, far: 2.6 }, right: { turn: 9, up: 1.38, far: 2.6 },
+    const l = this.limit; this.look.on = null; this.aim({ seat: 0, ...{ front: { turn: 0, up: 1.43, far: 2.95 }, near: { turn: 0, up: 1.24, far: 1.55 }, above: { turn: 0, up: .64, far: 2.2 }, left: { turn: -9, up: 1.38, far: 2.6 }, right: { turn: 9, up: 1.38, far: 2.6 },
       seat: { turn: 0, up: 1.27, far: 1, seat: 1 }, film: { turn: Math.min(.2, l.turn), up: 1.33, far: Math.min(2.5, l.far) } }[name] }, true);
     this.film = name === 'film'; this.filmed = air.time.value; this.named = name;
   }
@@ -142,9 +157,9 @@ export class Room {
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
   leave(px, py) { this.shift.tx = px; this.shift.ty = py; if (this.still) { this.shift.x = px; this.shift.y = py; } this.changed(); }  // Keep the altar in the middle of what a panel leaves free
 
-  pick(x, y) { this.point(x, y); const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
+  pick(x, y) { this.point(x, y); const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
     if (o) return o.userData.o.id; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
-    let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - TYPES[g.userData.o.type].r; if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
+    let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - reach(g.userData.o); if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
   point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
   onTop(x, y) { this.point(x, y); const v = new T.Vector3(); return this.ray.ray.intersectPlane(this.top, v) ? { x: v.x, z: v.z } : null; }
   where(id) { const g = this.items.get(id); if (!g) return null; const b = new T.Box3().setFromObject(g), v = new T.Vector3(g.position.x, TOP + .1, g.position.z).project(this.cam), r = this.canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, b }; }
@@ -158,8 +173,9 @@ export class Room {
     air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
     this.stroll(t); n.seat ??= 0; k.seat ??= 0; for (const a of ['turn', 'up', 'far', 'seat']) n[a] += (k[a] - n[a]) * (this.film ? Math.min(ease, 1 - Math.exp(-dt * 1.2)) : ease); this.shift.x += (this.shift.tx - this.shift.x) * ease; this.shift.y += (this.shift.ty - this.shift.y) * ease;
     // Narrow screens step back, so the whole altar stays in view.
-    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
+    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : k.on ? Math.max(1, .8 / this.cam.aspect) : Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
     const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); focus ? (this.spotAt ??= focus.clone()).lerp(this.toward || focus, ease) && aim.copy(this.spotAt) : aim.set(0, TOP + .1 + low * .3, 0);
+    const at = !focus && k.on && this.items.get(k.on), close = this.closer ??= { k: 0, v: new T.Vector3() }; if (at) close.v.lerp(new T.Vector3(at.position.x, TOP + at.position.y + this.tall * .45, at.position.z), close.k < .02 ? 1 : ease); close.k += ((at ? 1 : 0) - close.k) * ease; if (close.k > .001) aim.lerp(close.v, close.k);
     this.cam.position.set(aim.x + Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, aim.z + Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + n.seat * 12; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
@@ -169,7 +185,7 @@ export class Room {
     const lit = []; let busy = false;
     if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
-      if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + u.glow, z: g.position.z, p: u.power * u.life * f }); } }
+      if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f }); } }
     if (busy && this.still) this.changed();
     const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
     groups.sort((a, b) => b.p - a.p); const share = .92 / (1 + lit.length * .1);
@@ -195,5 +211,4 @@ export class Room {
   pause() { cancelAnimationFrame(this.raf); }
   stop() { this.running = false; this.pause(); }
   setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (was) this.start(); }
-  place_(o, list, x, z) { o.x = x; o.z = z; settle(list, o); this.sync(o); }
 }

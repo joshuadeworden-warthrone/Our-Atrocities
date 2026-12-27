@@ -89,9 +89,22 @@ void main(){float d=length(vUv-.5)*2.,b=.55+.45*noise(vec2(uTime*(1.1+uDraft*2.)
   m.renderOrder = 3; m.frustumCulled = false; m.userData.u = u; return m;
 }
 
+// Sparks over a bowl of coals: each one leaves at its own moment, wavers as it climbs, cools from yellow to red and is gone. No two climb alike, and the air carries them.
+export function sparks(n, wide, tall) {
+  const p = new Float32Array(n * 3), k = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * wide; p.set([Math.cos(a) * r, 0, Math.sin(a) * r], i * 3); k.set([Math.random() * 50, .5 + Math.random() * .9, .45 + Math.random() * .55], i * 3); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('k', new T.BufferAttribute(k, 3));
+  const u = { ...shared, uFade: { value: 0 }, uTall: { value: tall } }, m = new T.Points(g, new T.ShaderMaterial({ ...lit, uniforms: u,
+    vertexShader: `attribute vec3 k;uniform float uTime,uTall,uFade,uDraft;uniform vec2 uWind;varying float vA,vL;${NOISE}
+void main(){float run=uTime*k.y*.42+k.x,n=floor(run),l=fract(run);float here=step(.55,hash(vec2(n,k.x)));vL=l;
+ vec3 q=position*(1.-.3*l);q.y+=l*uTall*k.z;q.x+=(noise(vec2(l*3.+n,k.x))-.5)*.12*l+uWind.x*l*l*.5;q.z+=(noise(vec2(l*3.4+n,k.x+9.))-.5)*.1*l+uWind.y*l*l*.5;
+ vA=here*smoothstep(0.,.06,l)*pow(1.-l,1.3)*(.6+.4*noise(vec2(uTime*9.,k.x)))*uFade;vec4 v=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(5.2/-v.z*(1.-.4*l),1.,9.);}`,
+    fragmentShader: `varying float vA,vL;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(max(1.-d,0.),1.4)*vA;gl_FragColor=vec4(mix(vec3(2.4,1.3,.42),vec3(1.5,.24,.05),smoothstep(.05,.8,vL))*a,a);${END}}` }));
+  m.frustumCulled = false; m.renderOrder = 4; m.userData.u = u; return m;
+}
+
 // Where something stands, less light reaches the surface under it. A soft dark patch, drawn on the surface, holds every piece to the altar in any light and on any device.
 // w and d: how wide and deep the piece is where it meets the altar. The patch reaches about as far again beyond that, fading out.
-const shadeGeo = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), shadeMat = [2, 5].map(n => new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+const shadeGeo = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), shadeMat = [2, 5].map(n => new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -4,
   vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `varying vec2 vUv;void main(){vec2 p=abs(vUv-.5)*2.;float d=pow(pow(p.x,${n}.)+pow(p.y,${n}.),1./${n}.);float a=pow(smoothstep(1.,.38,d),1.7)*.66;gl_FragColor=vec4(0.,0.,0.,a);}` }));
 export const SHADES = shadeMat;
