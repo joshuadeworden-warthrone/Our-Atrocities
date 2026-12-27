@@ -27280,12 +27280,12 @@
     "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "minab-school-strike-2026",
       "iran-protest-crackdown-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27298,6 +27298,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Congressional Research Service report (R48887) and the UN human rights office’s release (both Tier 1), and two casualty compilations by the BBC and Al Jazeera. Death toll changed from more than 1,700 civilians to 3,527 to 3,636 people killed in Iran, of whom 1,460 to 1,701 were civilians. The timeline now gives the April 7 ceasefire, the June 17 memorandum and its collapse. The record no longer says that nuclear sites were hit in 2026 or that the ceasefire was mediated by Pakistan, and the Council on Foreign Relations tracker was removed because it was not reopened. Cited each sentence. Published."
       }
     ],
     "id": "iran-war-2026",
@@ -27312,7 +27316,7 @@
     "date": {
       "start": "2026-02-28",
       "end": "2026",
-      "display": "February 28, 2026 to present (large-scale fighting halted by a mid-2026 ceasefire)"
+      "display": "February 28, 2026 to present"
     },
     "responsible": [
       {
@@ -27337,27 +27341,41 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "the strike on an elementary school in Minab"
+          "quote": "killed over 150 people, including approximately 120 girls and boys"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Independent International Fact-Finding Mission on Iran (September 2026)",
+          "quote": "amounted to the war crimes of making a civilian object the object of an attack and launching an indiscriminate attack"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 1700,
-        "high": null
+        "low": 3527,
+        "high": 3636,
+        "note": "Deaths in Iran only. Low: official figures as of late August 2026 (Al Jazeera’s compilation). High: HRANA’s count, which it calls an absolute minimum. Civilians among them: 1,460 (Iran’s government, mid-April) to 1,701 (HRANA)."
       },
       "affected": null,
-      "notes": "Human rights groups estimated more than 1,700 civilians killed in Iran by the end of April 2026, over 1,000 of them in the first five days. Lebanon's Health Ministry reports more than 4,300 killed by Israeli strikes there since early March (civilians and fighters not separated)."
+      "notes": "Also killed: 60 people in Israel (to June 18), 28 in Gulf states (to late August) and 18 U.S. service members (to September 15). Deaths in Lebanon are counted in that war’s own record."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On February 28, 2026, the United States and Israel launched strikes on Iran, killing Supreme Leader Ali Khamenei and hitting nuclear and military sites. Iran fired missiles at Israel and at U.S. bases in the region, and fighting spread to Lebanon. A Pakistan-mediated ceasefire and a June memorandum halted large-scale fighting, but both sides have traded strikes since over alleged violations.",
-      "who_was_affected": "Civilians in Iran, Israel, Lebanon and Gulf states. The deadliest single incident documented so far is the strike on an elementary school in Minab on the first day (see its own entry).",
-      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 that there are 'reasonable grounds to believe' the U.S. committed a war crime by launching indiscriminate attacks, citing the Minab school strike (over 150 killed, about 120 of them children) and an alleged strike on a sports complex in Lamerd (22 killed), which the U.S. denied; together at least 178 civilians. The same report found Iran's government likely committed crimes against humanity in its earlier protest crackdown.",
+      "what_happened": "On February 28, 2026, United States and Israeli forces began striking targets in Iran [s4]. Israel killed Supreme Leader Ali Khamenei and dozens of other senior Iranian leaders [s4]. Iran launched hundreds of missiles and thousands of drones at Israel and at Gulf states, including bases where U.S. forces were present, and attacked commercial shipping in the Strait of Hormuz [s4]. On April 7 the United States and Iran agreed to a two-week ceasefire, which was later extended [s4]. The two presidents signed a memorandum of understanding on June 17, but it collapsed weeks later amid renewed fighting and expired in August [s4]. The two sides traded attacks through July 23, and the United States reinstated a naval blockade of Iran on July 14 [s4].",
+      "who_was_affected": "Iran’s government counted at least 3,468 people killed as of mid-April, 1,460 of them civilians and 2,008 military personnel [s6]. The rights group HRANA counted 3,636 killed, 1,701 of them civilians, including 307 children, and called its figures absolute minimums [s6]. Israeli authorities said that 60 people had been killed as of June 18, among them 21 civilians killed in Iranian missile strikes [s6]. By late August official figures gave 3,527 killed in Iran and 28 in Gulf states [s7]. Eighteen U.S. service members had been killed and 824 wounded as of September 15, 2026 [s4]. The deadliest single incident documented so far is the strike on a primary school in Minab on the first day, which killed over 150 people, including approximately 120 girls and boys [s5].",
+      "what_the_records_show": "The UN Independent International Fact-Finding Mission on Iran reported on September 17, 2026 [s5]. It found reasonable grounds to believe that United States strikes in Minab and in Lamerd amounted to the war crimes of making a civilian object the object of an attack and launching an indiscriminate attack, respectively [s5]. The mission said that the United States failed in its obligation to do everything feasible to verify that the school in Minab was a military objective [s3]. The strike in Lamerd killed 22 civilians [s5]. The United States denied carrying out any strike near Lamerd on February 28 [s1]. The same report found that Iran’s government committed crimes against humanity in its earlier crackdown on protests [s5]. In the U.S. Congress, the House approved three resolutions directing the removal of U.S. forces from hostilities with Iran, and the Senate approved one [s4]. The Congressional Research Service put the cost of U.S. military operations at $33.4 billion as of June 29 [s4].",
       "what_those_responsible_said": [
         {
-          "date": "2026-06-17",
+          "date": "2026-02-28",
+          "speaker": "Donald Trump, U.S. President, on the goal of the strikes",
+          "quote": "eliminate imminent threats from the Iranian regime",
+          "source_id": "s4"
+        },
+        {
+          "date": "2026-06",
           "speaker": "Donald Trump, U.S. President, on the Minab school strike",
           "quote": "Nobody did that on purpose.",
           "source_id": "s1"
@@ -27365,15 +27383,32 @@
       ],
       "what_is_disputed": [
         {
-          "question": "Was the war lawful?",
+          "question": "What was the war for, and was it authorized?",
           "positions": [
             {
-              "view": "The U.S. and Israel describe it as preventing Iran from building nuclear weapons.",
-              "source_id": "s2"
+              "view": "U.S. officials named as objectives destroying Iran’s missile arsenal and navy and ensuring that Iran does not acquire a nuclear weapon.",
+              "source_id": "s4"
             },
             {
-              "view": "Critics, including members of Congress who passed war powers resolutions, say it lacked congressional authorization and a lawful basis under the UN Charter.",
-              "source_id": "s2"
+              "view": "The Congressional Research Service notes that Iran’s nuclear facilities do not appear to have been a primary target of U.S. strikes in 2026.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Majorities in the House, three times, and in the Senate, once, voted to direct the removal of U.S. forces from the hostilities.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many people have been killed?",
+          "positions": [
+            {
+              "view": "Official counts and HRANA’s count for Iran differ by fewer than 200, but HRANA calls its figures absolute minimums.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Analysts told BBC Verify that the figures are almost certainly an undercount and that the final toll will likely remain contested.",
+              "source_id": "s6"
             }
           ]
         }
@@ -27387,18 +27422,8 @@
         "publisher": "TIME",
         "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
-      },
-      {
-        "id": "s2",
-        "tier": 2,
-        "title": "Confrontation Between the United States and Iran (Global Conflict Tracker)",
-        "publisher": "Council on Foreign Relations",
-        "url": "https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran/alerts",
-        "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -27407,40 +27432,86 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "U.S.-Iran Conflict and Implications for U.S. Policy (R48887, updated September 18, 2026)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.congress.gov/crs_external_products/R/HTML/R48887.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the summary, the timeline, the numbers and the sections on Congress, the nuclear program and civilian casualties); claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Iran: Civilians trapped between extreme State repression and violations arising from devastating conflict with US, Israel, UN Fact-Finding Mission finds (press release, September 17, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/09/iran-civilians-trapped-between-extreme-state-repression-and-violations",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Thousands killed in US-Israeli war on Iran - but experts say true total may never be known (BBC Verify, June 19, 2026)",
+        "publisher": "BBC News",
+        "url": "https://www.bbc.com/news/articles/cy735xlv50ko",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "US-Israel war on Iran, six months down the line: In numbers (August 28, 2026)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2026/8/28/us-israel-war-on-iran-six-months-down-the-line-in-numbers",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on deaths); claims checked 2026-12-27"
       }
     ],
     "current": {
       "status": "ongoing",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-27",
       "updates": [
         {
           "date": "2026-02-28",
           "text": "U.S. and Israel strike Iran; Supreme Leader Khamenei killed.",
-          "source_id": "s2"
+          "source_id": "s4"
+        },
+        {
+          "date": "2026-04-07",
+          "text": "Two-week ceasefire agreed, later extended.",
+          "source_id": "s4"
+        },
+        {
+          "date": "2026-06-17",
+          "text": "U.S. and Iranian presidents sign a memorandum of understanding; it collapses within weeks.",
+          "source_id": "s4"
         },
         {
           "date": "2026-09-17",
           "text": "UN fact-finding mission finds reasonable grounds of U.S. war crimes in two February 28 strikes.",
-          "source_id": "s3"
-        },
-        {
-          "date": "2026-12",
-          "text": "Ceasefire holds loosely; strikes traded over alleged violations; nuclear and Hormuz disputes unresolved.",
-          "source_id": "s2"
+          "source_id": "s5"
         }
       ]
     },
-    "review_notes": [
-      "Cut or source (not in s1-s3): Iranian missile fire at Israel and U.S. bases, fighting in Lebanon, the rights-group civilian count (1,700+) and Lebanon's 4,300+ in the scale notes, the war powers resolutions, and the U.S./Israeli nuclear justification in the dispute.",
-      "Needs Tier 1: the UN mission report (A/HRC/61 series)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Central Command."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Fact-Finding Mission’s full report.",
+      "Update the timeline and the tolls for October to December 2026 from a source that can be opened."
+    ]
   },
   {
     "status": "published",
@@ -32904,12 +32975,12 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "no-kings-protests",
       "operation-metro-surge-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -32918,6 +32989,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (NPR, retiered from 1 to 2: it is news coverage) and s2 (JURIST). Quotes confirmed and extended; governors' objections limited to the two the source names; cut the unsourced statute reading. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Supreme Court’s opinion in Trump v. Illinois (Tier 1) and reread both articles. The record now gives the Washington and Memphis deployments, the Illinois call-up of October 4, 2025, the Court’s reading of “regular forces”, and the two dissenting justices. It also records that a Guard member was killed in an attack in Washington. Cited each sentence. Published."
       }
     ],
     "id": "national-guard-deployments-2025",
@@ -32950,28 +33025,28 @@
       "misconduct": [
         {
           "kind": "overreach",
-          "quote": "federalized National Guard units, over the objections"
+          "quote": "seized control of California’s National Guard against Governor Gavin Newsom’s wishes"
         }
       ],
       "legal": [
         {
           "status": "court",
-          "by": "U.S. Supreme Court (2025)",
-          "quote": "failed to identify a source of authority"
+          "by": "U.S. Supreme Court, Trump v. Illinois (December 23, 2025)",
+          "quote": "the Government has failed to identify a source of authority that would allow the military to execute the laws in Illinois"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "No deaths attributed to the deployments in the sources reviewed."
+      "notes": "No deaths are attributed to the troops in the sources reviewed. One National Guard member was killed in an attack in Washington in November 2025."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Beginning with Los Angeles in June 2025 during protests against immigration raids, the president federalized National Guard units, over the objections of California's and Illinois's governors, and sent troops to several cities, including Washington, Chicago and Portland. Federal courts blocked or limited several deployments. In December 2025 the Supreme Court refused to allow the Chicago-area deployment, and the president announced the withdrawal of troops from Chicago, Los Angeles and Portland.",
-      "who_was_affected": "Residents and protesters in the affected cities; state governments whose Guard units were taken over.",
-      "what_the_records_show": "The Supreme Court's unsigned opinion said 'the Government has failed to identify a source of authority that would allow the military to execute the laws in Illinois.'",
+      "what_happened": "In June 2025 President Trump seized control of California’s National Guard against Governor Gavin Newsom’s wishes and deployed thousands of troops to Los Angeles in response to protests over immigration raids [s1]. More than 2,000 troops were on the streets of Washington, D.C. from August, after the president said that there was a crime emergency there [s1]. Troops were deployed in Memphis from October, where Tennessee’s governor welcomed them [s1]. On October 4, 2025, the president called 300 members of the Illinois National Guard into federal service, and members of the Texas National Guard were federalized the next day and sent to Chicago [s3]. A federal district court barred the federalization and deployment in Illinois, and the Seventh Circuit kept the bar on deployment [s3]. In Oregon, a federal judge blocked a deployment in Portland [s1]. On December 23, 2025, the Supreme Court denied the government’s application to lift the Illinois order [s3]. On December 31 the president announced that he was removing the Guard from Chicago, Los Angeles and Portland [s2].",
+      "who_was_affected": "Residents and protesters in the cities where troops were sent, and the states whose Guard units were taken over, were affected [s1]. In November 2025 an attack on National Guard members near the White House killed one and wounded another [s1].",
+      "what_the_records_show": "The president relied on 10 U.S.C. 12406(3), which lets him federalize the Guard if he is “unable with the regular forces to execute the laws of the United States” [s3]. The Supreme Court concluded that “regular forces” likely means the regular forces of the United States military, not civilian law enforcement officers [s3]. It wrote that, at this preliminary stage, the Government has failed to identify a source of authority that would allow the military to execute the laws in Illinois [s3]. Justices Alito and Thomas dissented [s1]. A federal judge ordered the Los Angeles deployment to end in December 2025, and an appeals court agreed [s1]. In Washington, a federal judge ordered an end to the deployment in November 2025, but an appeals court later ruled that Guard members could remain for now [s1].",
       "what_those_responsible_said": [
         {
           "date": "2025-12-31",
@@ -32982,14 +33057,22 @@
       ],
       "what_is_disputed": [
         {
-          "question": "Were the deployments needed to protect federal agents and reduce crime?",
+          "question": "Were the deployments needed and lawful?",
           "positions": [
             {
-              "view": "The president says crime fell in the three cities 'ONLY' because of the Guard.",
+              "view": "The administration said that it needed the Guard to stop violence against immigration agents at detention facilities in the Chicago area.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The president said that crime had been greatly reduced in the three cities “ONLY” because of the Guard.",
               "source_id": "s2"
             },
             {
-              "view": "Federal courts blocked the Illinois and Portland deployments, and the Supreme Court found no source of authority for using the military to execute the laws in Illinois.",
+              "view": "The Supreme Court found that the government had not shown that the statute permits federalizing the Guard to protect federal personnel and property in Illinois.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Justice Alito wrote in dissent that the Court failed to explain why the president’s inherent constitutional authority to protect federal officers and property was not sufficient.",
               "source_id": "s1"
             }
           ]
@@ -33004,8 +33087,8 @@
         "publisher": "NPR",
         "url": "https://npr.org/2025/12/23/nx-s1-5641959/supreme-court-chicago-national-guard",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -33014,18 +33097,28 @@
         "publisher": "JURIST",
         "url": "https://www.jurist.org/news/2026/01/trump-pulls-national-guard-out-of-chicago-los-angeles-and-portland-after-court-ruling/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Trump v. Illinois, No. 25A443, on application for stay (December 23, 2025)",
+        "publisher": "Supreme Court of the United States",
+        "url": "https://www.supremecourt.gov/opinions/25pdf/25a443_new_b07d.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the opinion of the Court and Justice Kavanaugh’s concurrence); claims checked 2026-12-27"
       }
     ],
     "current": {
       "status": "recent",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-27",
       "updates": [
         {
           "date": "2025-12-23",
-          "text": "Supreme Court blocks the Chicago-area deployment.",
-          "source_id": "s1"
+          "text": "Supreme Court denies the government’s application in the Illinois case.",
+          "source_id": "s3"
         },
         {
           "date": "2025-12-31",
@@ -33034,22 +33127,23 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: the Supreme Court order itself (Trump v. Illinois); it would also confirm the date and the reading of 'regular forces' in 10 U.S.C. 12406 (cut until sourced).",
-      "Add D.C. and Memphis status."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Federalized National Guard and active-duty troops under presidential order."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add what happened to the Washington and Memphis deployments during 2026.",
+      "Justice Gorsuch’s position is not recorded here: the opened report names only Justices Alito and Thomas."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-war-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -33062,6 +33156,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the UN human rights office’s Lebanon Assessment Report and the Health Ministry’s own statement of December 19, 2026 (both Tier 1), and a December 27 report of the ministry’s latest count. Death toll updated from 4,358 (early September) to 4,397 (December 27). People affected changed from 360,000 still displaced in August to the peak of over 1.2 million displaced. Added Israeli and UN casualties, the April 8 strikes on Beirut and the UN findings. Cited each sentence. Published."
       }
     ],
     "id": "lebanon-war-2026",
@@ -33097,43 +33195,78 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "struck Beirut, killing 31 people"
+          "quote": "an Israeli strike on Beirut killed 31 people"
         },
         {
           "kind": "land",
-          "quote": "occupying a 'buffer zone' in southern Lebanon"
+          "quote": "made a previously fertile and populated area of 700 square kilometers into a barren buffer zone"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN human rights office, Lebanon Assessment Report (December 2026)",
+          "quote": "amounting to war crimes directed against medical units, transport and personnel"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 4358,
-        "high": null
+        "low": 4397,
+        "high": null,
+        "note": "Lebanese Ministry of Public Health: 4,397 killed and 12,450 injured from March 2 to December 27, 2026, civilians and fighters not separated. In Israel and on the border to June 15: two civilians, 29 soldiers and one contractor killed (UN human rights office, from Israeli government data)."
       },
       "affected": {
-        "low": 360000,
-        "high": null
+        "low": 1200000,
+        "high": null,
+        "note": "Over 1.2 million people displaced by April 16, 2026; over 300,000 still displaced in late 2026 (UN human rights office)."
       },
-      "notes": "Lebanese Health Ministry: 4,358 killed and 12,359 injured from March 2 to early September 2026 (civilians and fighters not separated); nearly 9,000 since October 2023. UNHCR: 360,000 still displaced in August 2026."
+      "notes": "Since October 8, 2023, the ministry counts 8,960 killed and 30,677 injured in Lebanon (to December 19, 2026)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a Hezbollah rocket hit northern Israel on March 2, 2026, during the U.S.-Israeli war with Iran, Israel struck Beirut, killing 31 people, and launched a ground operation, occupying a 'buffer zone' in southern Lebanon. U.S.-brokered agreements were signed in June, but Israeli strikes have continued.",
-      "who_was_affected": "Lebanese civilians, health workers, and hundreds of thousands displaced; Israeli civilians in the north under rocket fire.",
-      "what_the_records_show": "Lebanese Health Ministry tallies; UNHCR displacement figures. The ministry recorded 179 Israeli attacks on ambulance crews, which killed 135 health workers. An airstrike on Jabal Amel Hospital in early June killed at least 4 and injured 127.",
-      "what_those_responsible_said": [],
+      "what_happened": "On March 2, 2026, an Israeli strike on Beirut killed 31 people, after a Hezbollah rocket targeted northern Israel [s1]. Israel announced in March that it was installing a “buffer” zone in southern Lebanon, and has kept its forces there since [s1]. By April 16, Israeli operations had displaced over 1.2 million people, a fifth of Lebanon’s population [s2]. On April 8, just after a ceasefire was announced, Israeli jets struck more than 100 locations in and around Beirut in ten minutes, killing at least 370 people [s2]. In the south, Israeli forces razed whole villages and made a previously fertile and populated area of 700 square kilometers into a barren buffer zone [s2]. Two agreements brokered by the United States were signed in June, and the framework agreement of June 26 depended on Hezbollah’s disarmament [s1]. Hezbollah’s leader, Naim Qassem, called that agreement “null and void” [s1]. Israeli attacks continued after the agreements [s1].",
+      "who_was_affected": "Lebanon’s Ministry of Public Health counted 4,393 people killed and 12,441 injured from March 2 to December 19, 2026 [s3]. By December 27 the ministry’s count was 4,397 killed and 12,450 injured [s4]. The ministry’s count does not distinguish civilians from members of armed groups [s2]. From March 2 to June 15, Israeli attacks killed at least 3,798 people in Lebanon, including 363 women and 247 children [s2]. In the same period Hezbollah attacks killed two civilians in northern Israel, and Hezbollah’s armed wing killed 29 Israeli soldiers and one contractor [s2]. Seven UN peacekeepers were killed, two by the Israeli military and four by non-state actors, most likely Hezbollah’s armed wing [s2]. Over 300,000 people were still displaced when the UN report was written [s2].",
+      "what_the_records_show": "The UN human rights office assessed the conduct of all parties from June 2026, with the agreement of Lebanon’s government, and published its report on December 1, 2026 [s2]. It found reasonable grounds to believe that Israeli airstrikes deliberately targeted and killed clearly identifiable first responders, amounting to war crimes directed against medical units, transport and personnel [s2]. It found that the razing of villages and the displacement orders entail the war crimes of forcible transfer and of destroying property without military necessity [s2]. It also found reasonable grounds to believe that these acts may amount to crimes against humanity [s2]. The Health Ministry recorded 179 Israeli attacks on ambulance crews from March 2 to early September, which killed 135 health workers [s1]. An airstrike hit Jabal Amel Hospital on June 1, killing at least four people and injuring 127 [s1]. In October, Israel’s defense minister said that Israeli forces had demolished 60 villages in southern Lebanon, including 23,000 homes, and were prohibiting 200,000 residents from returning [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2026",
+          "speaker": "Israel Katz, Israeli Minister of Defense, as quoted by the UN human rights office",
+          "quote": "the Gaza model",
+          "source_id": "s2"
+        },
+        {
+          "date": "2026",
+          "speaker": "Naim Qassem, Hezbollah Secretary-General, on the June 26 framework agreement",
+          "quote": "null and void",
+          "source_id": "s1"
+        }
+      ],
       "what_is_disputed": [
+        {
+          "question": "Was the destruction in southern Lebanon lawful?",
+          "positions": [
+            {
+              "view": "Israel’s stated aim was to keep its northern communities safe, and it called the cleared area a “forward defense zone”.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The UN human rights office found that the destruction and displacement entail war crimes and may amount to crimes against humanity.",
+              "source_id": "s2"
+            }
+          ]
+        },
         {
           "question": "Who are the dead?",
           "positions": [
             {
-              "view": "The Israeli military says it targets Hezbollah fighters and infrastructure.",
-              "source_id": "s1"
+              "view": "The Health Ministry’s totals do not separate civilians from fighters.",
+              "source_id": "s2"
             },
             {
-              "view": "The Health Ministry's totals do not separate civilians and fighters; strikes on hospitals and ambulances are documented.",
-              "source_id": "s1"
+              "view": "The UN report counts 363 women and 247 children among at least 3,798 people killed by June 15, and documents strikes on paramedics and journalists.",
+              "source_id": "s2"
             }
           ]
         }
@@ -33147,13 +33280,45 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/amp/news/2026/9/6/nearly-9000-killed-in-israeli-attacks-on-lebanon-since-2023",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; tolls, displacement, Beirut strike and agreements confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "United Nations Human Rights: Lebanon Assessment Report (December 1, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/documents/country-reports/united-nations-human-rights-lebanon-assessment-report",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the executive summary); claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Update on the toll of the aggression, December 19, 2026 (statement of the Public Health Emergency Operations Center)",
+        "publisher": "Ministry of Public Health, Lebanon",
+        "url": "https://moph.gov.lb/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%AD%D8%B5%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D8%A7%D9%86-19122026",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Read in Arabic. The ministry’s count does not separate civilians from fighters."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Lebanon Reports Israeli Strikes Killed 4,397 Since March (December 27, 2026)",
+        "publisher": "Jordan News Agency (Petra)",
+        "url": "https://petra.gov.jo/en/news/lebanon-reports-israeli-strikes-killed-4397-since-march",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the opening of the report); claims checked 2026-12-27",
+        "reliability": "A state news agency relaying the Lebanese ministry’s statement."
       }
     ],
     "current": {
       "status": "ongoing",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-27",
       "updates": [
         {
           "date": "2026-06-26",
@@ -33164,13 +33329,25 @@
           "date": "2026-09-06",
           "text": "Health Ministry: 4,358 killed since March 2.",
           "source_id": "s1"
+        },
+        {
+          "date": "2026-12-01",
+          "text": "UN human rights office publishes its assessment: reasonable grounds of war crimes, and possible crimes against humanity, in Israeli operations.",
+          "source_id": "s2"
+        },
+        {
+          "date": "2026-12-27",
+          "text": "Health Ministry: 4,397 killed since March 2.",
+          "source_id": "s4"
         }
       ]
     },
-    "review_notes": [
-      "Single Tier 2 source; add Lebanese Health Ministry and UN (UNIFIL/OHCHR) Tier 1. Need a direct Israeli government statement. Update toll to December."
-    ],
-    "verified_on": "2026-12-17"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add a statement from the Israeli government or military in its own words; the record now quotes Israeli ministers through the UN report.",
+      "Read the full UN report beyond its executive summary."
+    ]
   },
   {
     "status": "published",

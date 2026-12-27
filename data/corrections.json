@@ -2,6 +2,36 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-lebanon-war-2026",
+      "date": "2026-12-27",
+      "record": "lebanon-war-2026",
+      "kind": "number",
+      "before": "At least 4,358 killed (to early September 2026); 360,000 people affected.",
+      "after": "At least 4,397 killed (to December 27, 2026); over 1.2 million people displaced at the peak.",
+      "why": "Lebanon’s Ministry of Public Health raised its count to 4,393 on December 19 and 4,397 on December 27, 2026. The old figure for people affected was those still displaced in August; the UN human rights office reports over 1.2 million displaced by April 16 and over 300,000 still displaced in late 2026.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-iran-war-2026",
+      "date": "2026-12-27",
+      "record": "iran-war-2026",
+      "kind": "number",
+      "before": "More than 1,700 killed (civilians in Iran, to the end of April 2026).",
+      "after": "3,527 to 3,636 killed in Iran, of whom 1,460 to 1,701 were civilians.",
+      "why": "The old figure counted civilians only and had no opened source. Iran’s government counted 3,468 dead by mid-April (1,460 civilians); HRANA counted 3,636 (1,701 civilians); official figures stood at 3,527 in late August. The record also now dates the ceasefire to April 7, 2026 and no longer says that nuclear sites were hit in 2026.",
+      "sources": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-atlantic-slave-trade-ouidah",
       "date": "2026-12-27",
       "record": "atlantic-slave-trade-ouidah",
