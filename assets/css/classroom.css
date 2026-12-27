@@ -2,6 +2,9 @@
 @font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 /* The Research Workspace's rooms: evidence board, assignments, teacher guides, and the white page a handout prints on. */
 .oa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The notice that the site is moving, written by scripts/build_pages.py while data/site.json has a new address. */
+.moving-note{margin:0 calc(50% - 50vw);padding:24px calc(50vw - 50%);background:#3a1411;color:#f3ead9}.moving-note h2{margin:0;font:500 25px/1.25 var(--serif);overflow-wrap:anywhere}.moving-note p{max-width:62em;margin:10px 0 0;font-size:16px;line-height:1.55}.moving-note .moving-more{font-size:14.5px}.moving-note .moving-more a{color:#f0cf95}
+.is-paper .moving-note{display:none}@media print{.moving-note{display:none}}
 .rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 26px}
 .rooms a{display:grid;gap:3px;padding:16px 18px;border:1px solid #2f3b49;border-radius:10px;background:#0f1721;color:var(--text);text-decoration:none}
 .rooms a b{font:500 20px/1.25 var(--serif)}.rooms a span{font-size:13px;color:#a8b3c0}

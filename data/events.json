@@ -12143,9 +12143,9 @@
     "verified_on": "2026-12-22"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12154,6 +12154,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Montana Historical Society journal article): counts and both quotes confirmed. Fixed: Clarke was a rancher, not a trader; captives released for smallpox only 'some'; cut 'no one court-martialed' (not in source). Needs Tier 1 to publish."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Army’s report, the Indian agent’s report and the Commissioner of Indian Affairs’ 1870 report as Tier 1 sources (s3 to s5). They confirm the counts; the death toll is unchanged. Quoted both reports, added the dispute over the number killed and cited each sentence. Published."
       }
     ],
     "id": "marias-massacre",
@@ -12197,17 +12201,17 @@
       "killed": {
         "low": 173,
         "high": 217,
-        "note": "173 (Baker's report) to 217 (guide Joe Kipp's count); survivor estimates reach nearly 300"
+        "note": "173 (Baker’s report; the Indian agent’s count) to 217 (guide Joe Kipp’s count); some survivors’ estimates come close to 300"
       },
       "affected": null,
-      "notes": "Indian agent William Pease counted 18 old men, 15 young men, 90 women and 50 children killed. About 140 prisoners were released."
+      "notes": "Indian agent William Pease counted 18 older men, 15 young men, 90 women and 50 children killed. Baker first reported over 100 women and children captured, later 140, and said they were let go."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "Sent to punish a Piikuni (Piegan Blackfeet) band blamed for the killing of rancher Malcolm Clarke, Baker's troops attacked the sleeping winter camp of Chief Heavy Runner, whose band was not the one sought. Heavy Runner was shot after showing papers that said he was a friend to the whites. Many people in the camp were sick with smallpox, and most of the able-bodied men were away hunting. Soldiers burned the lodges and possessions and took the horses.",
-      "who_was_affected": "Heavy Runner's band of Piikuni. Most of the dead, by the Indian agent's count, were women, children and old men.",
-      "what_the_records_show": "Baker first reported 'We killed one hundred and seventy-three Indians', later revised to 120 warriors and 53 women and children. Agent William Pease's report counted 158 non-combatants among the dead. When his findings were published in the New York Times and read in Congress, they set off a national outcry.",
+      "what_happened": "Sent to punish a Piikuni (Piegan Blackfeet) band blamed for the killing of rancher Malcolm Clarke, Baker’s troops attacked the sleeping winter camp of Chief Heavy Runner, whose band was not the one sought [s1]. Heavy Runner was shot after showing papers that said he was a friend to the whites [s1]. Many people in the camp were sick with smallpox [s1] [s4]. Most of the able-bodied men were away hunting [s1]. Soldiers burned the lodges and possessions and took the horses [s1] [s3].",
+      "who_was_affected": "Heavy Runner’s band of Piikuni [s1]. Most of the dead, by the Indian agent’s count, were women, children and old men [s4].",
+      "what_the_records_show": "Maj. Baker reported on February 18, 1870: “We killed one hundred and seventy-three Indians” [s3]. He later wrote that 120 of them were able-bodied men and 53 were women and children [s1] [s5]. The Indian agent, Lt. William Pease, reported that 33 were men, only 15 of them of fighting age, and that 90 were women and 50 were children aged twelve or younger, “many of them in their mothers’ arms” [s4]. Gen. Alfred Sully told Washington that the band the Army wanted “was not the band that suffered” [s4]. When Pease’s findings were published in the New York Times and read in Congress, they set off a national outcry [s1].",
       "what_those_responsible_said": [
         {
           "date": "1870-01",
@@ -12227,11 +12231,24 @@
           "question": "Who was killed?",
           "positions": [
             {
-              "view": "Baker reported most of the dead were warriors.",
-              "source_id": "s1"
+              "view": "Baker reported that 120 of the 173 dead were able-bodied men, and said that his troops tried to spare the women and children.",
+              "source_id": "s5"
             },
             {
-              "view": "The Indian agent's count found most were women, children and old men.",
+              "view": "The Indian agent’s count found that 158 of the 173 dead were women, children or men over 37.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "The Army reported 173.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The guide Joe Kipp said that he had counted 217 dead, and some survivors put the number near 300.",
               "source_id": "s1"
             }
           ]
@@ -12258,24 +12275,53 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened; lesson page, Tier 3 background only 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Expedition against Piegan Indians: letter from the Secretary of War with Maj. Baker’s report (House Executive Document 197, 41st Congress, 2nd session, March 15, 1870)",
+        "publisher": "U.S. House of Representatives; University of Oklahoma College of Law",
+        "url": "https://digitalcommons.law.ou.edu/indianserialset/5856",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The commander’s own report. He was asked to correct it because it left out who had been killed."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Expedition against Piegan Indians: letter from the Secretary of the Interior with the reports of Gen. Sully and Lt. Pease (House Executive Document 185, 41st Congress, 2nd session, March 8, 1870)",
+        "publisher": "U.S. House of Representatives; University of Oklahoma College of Law",
+        "url": "https://digitalcommons.law.ou.edu/indianserialset/5855",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 6 to 9); claims checked 2026-12-27",
+        "reliability": "The Indian agent’s count, taken from Piikuni who had been in the camp."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Annual Report of the Commissioner of Indian Affairs, 1870",
+        "publisher": "U.S. Office of Indian Affairs; University of Utah",
+        "url": "https://collections.lib.utah.edu/details?id=368840",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the page on the Piegan expedition); claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Add Baker's report and Pease's report as Tier 1 sources (National Archives or congressional documents).",
-      "'No one was court-martialed' was cut: s1 doesn't say it. Restore with a source if wanted."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: 2nd Cavalry and 13th Infantry under Maj. Eugene Baker."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "american-revolutionary-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12284,6 +12330,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (American Battlefield Trust). Cut details it does not contain (harvest, neutrality, Pennsylvania, no prosecution); killed set to its 94."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added three Tier 1 records (two Moravian missionaries and the commander of Fort Pitt) and a scholarly study. Death toll changed from 94 to a range of 90 to 96. Added, with sources, the corn harvest, who the victims were, the missing accountability and two disputes. Cited each sentence. Published."
       }
     ],
     "id": "gnadenhutten-massacre",
@@ -12303,7 +12353,7 @@
     "responsible": [
       {
         "party": "United States",
-        "unit": "Pennsylvania militia under Col. David Williamson"
+        "unit": "Pennsylvania militia under David Williamson"
       }
     ],
     "type": {
@@ -12321,9 +12371,9 @@
     },
     "scale": {
       "killed": {
-        "low": 94,
-        "high": 94,
-        "note": "94 (American Battlefield Trust); 96 is also often cited"
+        "low": 90,
+        "high": 96,
+        "note": "Low: “about ninety” (Gen. Irvine to Washington, April 1782). High: 96 (Heckewelder; the scalp count reported to Zeisberger). The American Battlefield Trust says 94."
       },
       "affected": null,
       "notes": ""
@@ -12331,11 +12381,42 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Revolutionary War, militia led by Col. David Williamson marched to the Moravian mission village of Gnadenhutten, under what the American Battlefield Trust calls the pretense of ending Native American raids on settlers. They imprisoned the Christian Native American villagers overnight, killed them the next day, then burned the village. The killings fueled Native American hatred of the settlers.",
-      "who_was_affected": "Christian Native Americans of the Moravian mission (usually described as Lenape, or Delaware, and Mohican), men, women and children.",
-      "what_the_records_show": "The core facts come from Moravian missionary records and later testimony; neither has yet been added here as a source.",
+      "what_happened": "During the Revolutionary War, Christian Delaware (Lenape) and Mohican people who had been forced away from their Moravian mission towns came back in the hungry winter of 1782 to gather the corn left in their fields [s3] [s5]. Militia led by David Williamson came to Gnadenhutten, told them that no harm would come to them, then disarmed and bound them [s3] [s5]. The militiamen debated what to do and decided to kill them [s4] [s5]. They imprisoned the Christian Native American villagers overnight, killed them the next day, then burned the village [s1]. The victims prayed and sang hymns while they waited [s2] [s3]. Many were struck down with a cooper’s mallet [s2] [s3]. Two boys escaped and told what had happened [s2] [s3].",
+      "who_was_affected": "Between 90 and 96 people were killed [s2] [s3] [s4]. Heckewelder counted 62 adults, a third of them women, and 34 children [s2]. Most were Delaware or Mohican members of the Moravian mission [s3] [s5]. Zeisberger wrote that others were friends visiting from Sandusky [s3].",
+      "what_the_records_show": "The missionary David Zeisberger recorded the news in his diary within weeks [s3]. On April 20, 1782, the commander of Fort Pitt told George Washington that about ninety men, women and children had been put to death, “tis said after cool deliberation” [s4]. Congress and Pennsylvania asked for an investigation, but no one was held to account [s5].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "Gen. Irvine reported “about ninety Men, Women & Children” six weeks later.",
+              "source_id": "s4"
+            },
+            {
+              "view": "Heckewelder gives 62 adults and 34 children, which makes 96.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Zeisberger first counted 86 of his own people missing. A prisoner then told him that the militia had 96 scalps, and he concluded that the others were visiting friends.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Did the whole militia agree to the killing?",
+          "positions": [
+            {
+              "view": "Accounts agree that the decision was not unanimous. Heckewelder says that some men objected and walked away from the killing.",
+              "source_id": "s2"
+            },
+            {
+              "view": "A local official was told that only thirty or forty of the men agreed or took part.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -12347,26 +12428,69 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; Tier 3, background only 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "A Narrative of the Mission of the United Brethren among the Delaware and Mohegan Indians (1820), John Heckewelder",
+        "publisher": "McCarty & Davis, Philadelphia; scan at the Internet Archive",
+        "url": "https://archive.org/details/narrativeofmissi00heck",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 318 to 323, in another scan of the same 1820 edition); claims checked 2026-12-27",
+        "reliability": "Heckewelder was one of the mission’s own missionaries. He was not at Gnadenhutten that day and relied on two boys who survived and on members of the militia."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Diary of David Zeisberger, a Moravian Missionary among the Indians of Ohio, vol. 1 (written 1781 onward; translated by Eugene F. Bliss, 1885)",
+        "publisher": "Robert Clarke & Co., Cincinnati",
+        "url": "https://www.electriccanadian.com/history/first/diaryofdavidzeis01zeis.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 78 to 85); claims checked 2026-12-27",
+        "reliability": "Written within weeks of the killings by the head of the mission, from what survivors and a prisoner told him."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Brig. Gen. William Irvine to George Washington, Fort Pitt, April 20, 1782",
+        "publisher": "U.S. National Archives, Founders Online",
+        "url": "https://founders.archives.gov/documents/Washington/99-01-02-08209",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Irvine commanded at Fort Pitt but was away when the killings happened."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "“Our Own Flesh and Blood?”: Delaware Indians and Moravians in the Eighteenth-Century Ohio Country (Jennifer L. Miller, doctoral dissertation, 2017)",
+        "publisher": "West Virginia University",
+        "url": "https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=9191&context=etd",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 158 to 183, on the massacre); claims checked 2026-12-27",
+        "reliability": "A doctoral dissertation, examined by historians but not published as a book."
       }
     ],
-    "review_notes": [
-      "Has no Tier 1 or Tier 2 source. Add Moravian records (Heckewelder or Zeisberger) and a scholarly history before publishing.",
-      "Source the Lenape/Mohican identity, the harvest, the villagers' neutrality, the 96 figure and the militia's state (Pennsylvania).",
-      "Pre-1789: confirm the 'United States' party label is acceptable."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
-      "text": "The United States is listed as responsible: Pennsylvania militia under Col. David Williamson."
+      "text": "The United States is listed as responsible: Pennsylvania militia under David Williamson, during the Revolutionary War."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Rob Harper’s article in The William and Mary Quarterly (July 2007) once the full text can be read."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "philippine-american-war",
       "bud-dajo-massacre"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -12375,6 +12499,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Army War College study). Fixed the executions (ten porters plus one suspect, not eleven porters and guides), Waller's 11-2 acquittal, Glenn's June 1902 trial; cut the unsourced 2018 bell return. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the War Department’s review and Roosevelt’s order as a Tier 1 source, and four studies. Replaced an unsourced position on civilian deaths with two sourced ones, one of them 15,000. No total is given, because the sources do not agree. Added the return of the Balangiga bells. Cited each sentence. Published."
       }
     ],
     "id": "samar-campaign-1901",
@@ -12430,15 +12558,21 @@
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "No reliable total of Filipino civilian deaths on Samar has been found yet."
+      "notes": "No agreed total of Filipino civilian deaths on Samar exists. One estimate is 15,000; the U.S. government said in 1902 that no civilians were killed under Gen. Smith’s orders."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On September 28, 1901, villagers and guerrillas at Balangiga attacked Company C of the 9th U.S. Infantry, killing most of the company. In response Gen. Jacob Smith ordered a campaign across Samar. He told Maj. Waller he wanted all persons killed who were capable of bearing arms and that the interior of Samar must be made a 'howling wilderness'. Smith treated Filipino boys aged ten and older as combatants. Troops burned dwellings and rice, destroyed livestock, and used the 'water cure' (water torture) on prisoners. Waller had ten Filipino porters and one other Filipino suspect executed without trial.",
-      "who_was_affected": "Civilians of Samar, especially in the interior. The church bells of Balangiga were taken as trophies to the United States and Korea.",
-      "what_the_records_show": "The 1902 courts-martial are the main record. Waller was tried for murder over the executions and acquitted by an 11-2 vote. Smith was convicted of conduct prejudicial to good order and discipline, admonished, and forced into retirement by President Roosevelt. Maj. Edwin Glenn was convicted in June 1902 of using the water cure and given a one-month suspension and a $50 fine. A U.S. Army War College study (2001) summarizes these trials.",
+      "what_happened": "On September 28, 1901, villagers and guerrillas at Balangiga attacked Company C of the 9th U.S. Infantry, killing most of the company [s1] [s3]. In response Gen. Jacob Smith ordered a campaign across Samar [s1] [s3]. He told Maj. Waller he wanted all persons killed who were capable of bearing arms and that the interior of Samar must be made a 'howling wilderness' [s1]. Asked for an age limit, he said ten years [s2]. Troops burned dwellings and rice, destroyed livestock, and used the 'water cure' (water torture) on prisoners [s1]. Waller had ten Filipino porters and one other Filipino suspect executed without trial [s1].",
+      "who_was_affected": "Civilians of Samar, especially in the interior. The burning of crops, boats and houses and a naval blockade cut off their food, and many were forced to the coast [s3]. The church bells of Balangiga were taken as trophies to the United States and Korea [s1] [s6]. They were handed back to the Philippines on December 11, 2018 [s6].",
+      "what_the_records_show": "The 1902 courts-martial are the main record [s1]. Waller was tried for murder over the executions and acquitted by an 11-2 vote [s1]. Smith was convicted of conduct prejudicial to good order and discipline, admonished, and forced into retirement by President Roosevelt [s1] [s2]. Roosevelt called the shooting of the porters an act that “sullied the American name” [s2]. Maj. Edwin Glenn was convicted in June 1902 of using the water cure and given a one-month suspension and a $50 fine [s1].",
       "what_those_responsible_said": [
+        {
+          "date": "1901-10",
+          "speaker": "Brig. Gen. Jacob H. Smith, to Maj. Waller, as found by the court",
+          "quote": "I want no prisoners. I wish you to kill and burn; the more you kill and burn the better you will please me",
+          "source_id": "s2"
+        },
         {
           "date": "1901-10",
           "speaker": "Brig. Gen. Jacob H. Smith, to Maj. Waller",
@@ -12450,6 +12584,12 @@
           "speaker": "Brig. Gen. Jacob H. Smith",
           "quote": "must be made a howling wilderness",
           "source_id": "s1"
+        },
+        {
+          "date": "1902-07-12",
+          "speaker": "Secretary of War Elihu Root, review of the verdict",
+          "quote": "No women or children or helpless persons and non-combatants or prisoners were put to death in pursuance of them.",
+          "source_id": "s2"
         }
       ],
       "what_is_disputed": [
@@ -12457,12 +12597,29 @@
           "question": "How many civilians died?",
           "positions": [
             {
-              "view": "A pretrial investigation found no wholesale slaughter of innocents on Samar; Waller's own report lists 39 insurgents killed in one eleven-day sweep.",
+              "view": "A pretrial investigation found no wholesale slaughter of innocents on Samar; Waller’s own report lists 39 insurgents killed in one eleven-day sweep.",
               "source_id": "s1"
             },
             {
-              "view": "Filipino historians describe large civilian losses from the burning and starvation; a sourced figure is still needed.",
-              "source_id": "s1"
+              "view": "A 2020 study, citing the Filipino historian Rolando Borrinaga, says that the campaign led to 15,000 deaths.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Another study says that the island’s population fell from 312,192 to 257,715 between October 1901 and March 1902. That counts people who fled as well as people who died.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "Were Gen. Smith’s spoken orders carried out?",
+          "positions": [
+            {
+              "view": "Secretary Root said that Smith’s officers did not follow them.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Historian Brian Linn writes that Smith publicly encouraged retaliation, and that the numbers killed and captured show Americans on Samar were “shooting first and asking questions later.”",
+              "source_id": "s3"
             }
           ]
         }
@@ -12478,18 +12635,68 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Secretary of War Elihu Root’s review and President Roosevelt’s order in the case of Gen. Jacob H. Smith, July 12 and 14, 1902 (printed in full, Democratic Watchman, July 25, 1902)",
+        "publisher": "Pennsylvania Newspaper Archive, Penn State University",
+        "url": "https://pana.ulprod.k8s.libraries.psu.edu/lccn/sn83031981/1902-07-25/ed-1/seq-6/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "The government’s own review of the verdict. It defends the campaign as a whole."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Samar 1900-1902: The ‘Howling Wilderness’ (Brian M. Linn)",
+        "publisher": "Naval History, Fall 1990, U.S. Naval Institute",
+        "url": "https://www.usni.org/magazines/naval-history-magazine/1990/september/samar-1900-1902-howling-wilderness",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on 1901 and 1902); claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Samar Counterinsurgency Campaign of 1899-1902: Lessons Worth Learning? (William N. Holden)",
+        "publisher": "Asian Culture and History 6, no. 1 (2014)",
+        "url": "https://ccsenet.org/journal/index.php/ach/article/download/29381/18535",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (section 4.1, on abuses); claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The bells of Balangiga: from massacre to memoryscape (William N. Holden)",
+        "publisher": "Canadian Journal of Tropical Geography 7, no. 2 (2020)",
+        "url": "https://revuecangeotrop.ca/wp-content/uploads/2021/01/Article_1_William-N.-Holden_vol_7_2_2020-complete.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on the campaign and the bells); claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "The Return of the Bells of Balangiga to the Republic of the Philippines, in Context (updated December 11, 2018)",
+        "publisher": "Congressional Research Service",
+        "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF10990/IF10990.4.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Senate Document 213 (57th Congress) court-martial records or the Lodge Committee hearings.",
-      "Second disputed position (Filipino historians on civilian losses) has no source of its own; s1 does not contain it. Add one (e.g. Brian Linn) or remove the position.",
-      "Add a source for the 2018 return of the Balangiga bells (cut from the text for now)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: 6th Separate Brigade under Brig. Gen. Jacob H. Smith; Marine battalion under Maj. Littleton Waller."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the court-martial records in Senate Document 213, 57th Congress."
+    ]
   },
   {
     "status": "published",
@@ -13079,9 +13286,9 @@
     "verified_on": "2026-12-23"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13090,6 +13297,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (PBS American Experience). Both Rockefeller quotes confirmed. Cut details s1 doesn't contain (Ten Days' War, federal troops, evictions, immigrants, no convictions, total deaths, and the 'who fired first' positions drafted from general knowledge)."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the 1915 federal report as a Tier 1 source (s2). Death toll changed from 13 to a range of 19 to 21: the old number left out the people who were shot. Added the prisoners killed, the ten days of fighting, the court-martial and both sides on who started it. Cited each sentence. Published."
       }
     ],
     "id": "ludlow-massacre",
@@ -13125,23 +13336,30 @@
           "kind": "killing",
           "quote": "was hit with machine-gun fire and then set on fire"
         }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "U.S. Commission on Industrial Relations (1915)",
+          "quote": "militiamen set the tents on fire and looted them"
+        }
       ]
     },
     "scale": {
       "killed": {
-        "low": 13,
-        "high": 13,
-        "note": "2 women and 11 children died in a pit under a tent (PBS); total deaths that day are often given as higher, source needed"
+        "low": 19,
+        "high": 21,
+        "note": "Low: five strikers, a boy, two women and eleven children (U.S. Commission on Industrial Relations, 1915). High: the same report’s total for Ludlow, which includes one militiaman."
       },
       "affected": null,
-      "notes": ""
+      "notes": "At least 50 people died in ten days of fighting, including those at Ludlow (same report)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Coal miners at the Rockefeller-owned Colorado Fuel and Iron Company and other mines struck from September 1913 for better wages and conditions and union recognition, and lived in tent colonies. On April 20, 1914, the Ludlow colony was hit with machine-gun fire and then set on fire by the state militia; company guards also took part. Two women and eleven children who had sheltered in a pit under a tent suffocated.",
-      "who_was_affected": "Striking miners and their families.",
-      "what_the_records_show": "John D. Rockefeller Jr. testified about the strike before the U.S. Commission on Industrial Relations on January 26, 1915.",
+      "what_happened": "Coal miners at the Rockefeller-owned Colorado Fuel and Iron Company and other mines struck from September 1913 for better wages and conditions and union recognition [s1]. The companies owned the houses in many camps, so strikers and their families moved to tent colonies set up by the union [s2]. On April 20, 1914, the Ludlow colony was hit with machine-gun fire and then set on fire by the state militia; company guards also took part [s1] [s2]. Five men and an eleven-year-old boy were shot dead [s2]. Two women and eleven children who had sheltered in a pit under a tent died of smoke and fire [s1] [s2]. Three of the men, including the strike leader Louis Tikas, were shot while they were prisoners [s2]. Strikers then attacked mines across the area for ten days, until federal troops arrived [s2].",
+      "who_was_affected": "Striking miners and their families. About 1,200 men, women and children were living in the Ludlow colony [s2]. Six strikers and family members were shot and 13 women and children died in the fire [s2]. One militiaman was also killed [s2]. At least 50 people died in the ten days of fighting, including those killed at Ludlow [s2].",
+      "what_the_records_show": "The U.S. Commission on Industrial Relations published its investigator’s report in 1915 [s2]. It says that militiamen set the tents on fire and looted them, and that Tikas was struck on the head with a rifle by Lt. Karl Linderfelt and then shot three times in the back by others [s2]. Linderfelt and other guardsmen were tried by a court-martial of fellow officers; he was found guilty of striking Tikas and was lowered in rank [s2]. John D. Rockefeller Jr. testified before the commission on January 26, 1915 [s1].",
       "what_those_responsible_said": [
         {
           "date": "1914-04-21",
@@ -13161,8 +13379,34 @@
           "question": "Who started the shooting?",
           "positions": [
             {
-              "view": "Accounts differ on who fired the first shot; PBS notes a first shot was fired without saying by whom. Sourced positions from both sides are still needed.",
-              "source_id": "s1"
+              "view": "A board of National Guard officers charged that the strikers had planned an attack on the militia and started the fight.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The federal investigator found that accounts of the first shot vary, but that the first offensive move was the militia’s: it took a hill near the colony, set up a machine gun and exploded two bombs as a signal.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Was the fire set on purpose?",
+          "positions": [
+            {
+              "view": "Witnesses said that militiamen lit the tents on their officers’ orders.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The officers denied it. They said that the fire began by accident, but admitted that their men then spread it.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "How many died at Ludlow?",
+          "positions": [
+            {
+              "view": "The federal report lists 19 dead among the strikers and their families, and one militiaman. In another place it gives a total of 21.",
+              "source_id": "s2"
             }
           ]
         }
@@ -13178,25 +13422,36 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Report on the Colorado Strike (George P. West, 1915)",
+        "publisher": "U.S. Commission on Industrial Relations; scan at the Internet Archive",
+        "url": "https://ia800600.us.archive.org/18/items/reportoncolorado00unit/reportoncolorado00unit.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on the strike, April 20, 1914 and its aftermath); claims checked 2026-12-27",
+        "reliability": "The federal commission’s investigator used sworn testimony and the coroner’s inquest. He was openly critical of the coal companies and the militia."
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source: Commission on Industrial Relations report (1915-16) or the Colorado military commission report.",
-      "Cut until sourced: evictions to tent colonies, the 'Ten Days' War', federal troops, immigrants, no Guard convictions, the total death toll, and both sides' 'who fired first' positions."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Colorado National Guard, alongside Colorado Fuel & Iron Company guards."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the full report of the Colorado officers’ board (May 2, 1914)."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "trail-of-tears",
       "american-civil-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13205,6 +13460,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Minnesota Historical Society): 392 tried, 303 sentenced, 39 approved, 38 hanged, 4,000 spectators, no counsel and language barrier confirmed. Cut 'trials lasting minutes' and 'largest mass execution' (not in s1); flagged context, camp and expulsion for sources."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Lincoln’s order, his message to the Senate and the 1863 removal act as Tier 1 sources, and a law review study. Sourced the late payments, the settlers killed, the Fort Snelling camp, the expulsion and the bounties. Added estimates of deaths in the camp and at Crow Creek; the number hanged is unchanged. Cited each sentence. Published."
       }
     ],
     "id": "dakota-1862-execution-expulsion",
@@ -13257,29 +13516,57 @@
       "killed": {
         "low": 38,
         "high": 38,
-        "note": "38 men hanged on December 26, 1862; deaths in the Fort Snelling camp are not yet sourced"
+        "note": "38 men hanged on December 26, 1862. Not included: an estimated 102 to 300 people who died in the Fort Snelling camp and more than 200 at Crow Creek (Minnesota Historical Society)"
       },
       "affected": {
         "low": 392,
         "high": 392,
-        "note": "Dakota men tried by the commission"
+        "note": "Dakota men tried by the commission. More than 1,600 other Dakota were held at Fort Snelling."
       },
       "notes": ""
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the U.S.-Dakota War of August to September 1862, in which Dakota fighters killed hundreds of settlers after the government failed to deliver treaty payments, a five-man military commission tried 392 Dakota men between September 28 and November 5. It sentenced 303 to death. President Lincoln reviewed the transcripts and approved 39 names; one was reprieved. On December 26, 1862, 38 Dakota men were hanged together at Mankato before about 4,000 spectators. Dakota women, children and elders were held through the winter in a camp at Fort Snelling, and in 1863 the Dakota were expelled from Minnesota.",
-      "who_was_affected": "The Dakota people of Minnesota, including many who had not fought.",
-      "what_the_records_show": "The Minnesota Historical Society describes the trials, the 303 death sentences, Lincoln's review (he expanded the criteria beyond rape to include 'massacres' of civilians) and the hanging.",
-      "what_those_responsible_said": [],
+      "what_happened": "In the summer of 1862 the U.S. government’s yearly payment to the Dakota did not arrive, and its agent held back food from hungry families [s5]. In the U.S.-Dakota War of August and September 1862, Dakota fighters killed about 500 to 600 settlers and soldiers [s5]. A five-man military commission then tried 392 Dakota men between September 28 and November 5 [s1]. It sentenced 303 to death [s1]. President Lincoln had the records reviewed and ordered 39 executions [s2] [s3]. One man was reprieved [s1]. On December 26, 1862, 38 Dakota men were hanged together at Mankato before about 4,000 spectators [s1]. More than 1,600 Dakota, most of them women, children and elderly people, were held through the winter in a camp at Fort Snelling [s6]. In 1863 Congress ended the treaties and ordered removal, and the Dakota were expelled from Minnesota, except for a few protected groups [s4] [s6] [s8].",
+      "who_was_affected": "The Dakota people of Minnesota, including many who had not fought [s6]. Estimates of deaths in the Fort Snelling camp run from 102 to 300, most from measles and other diseases [s7]. More than 200 people, most of them children, died in the first six months at the Crow Creek reservation [s8]. About 2,000 Ho-Chunk people, whose nation had stayed out of the war, were removed too [s7].",
+      "what_the_records_show": "Lincoln’s order of December 6, 1862 lists the 39 men by name and number [s2]. He told the Senate that he had looked first for men guilty of rape and found only two, and then for those proven to have taken part in “massacres, as distinguished from participation in battles” [s3]. The Act of March 3, 1863 directed the President to give the Dakota land “outside of the limits of any state” and put their Minnesota reservations up for sale [s4]. From 1863 the state of Minnesota also paid rewards for killing Dakota men, at first $25 for a scalp and later up to $200 [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "1862-12-11",
+          "speaker": "President Abraham Lincoln, message to the Senate",
+          "quote": "Anxious to not act with so much clemency as to encourage another outbreak on the one hand, nor with so much severity as to be real cruelty on the other",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Were the trials fair?",
           "positions": [
             {
-              "view": "The Minnesota Historical Society notes the defendants had no lawyers and the proceedings were held in a language foreign to them.",
+              "view": "The Minnesota Historical Society quotes law professor Carol Chomsky: the evidence was sparse, the tribunal was biased, and the men had no lawyers in proceedings held in a foreign language.",
               "source_id": "s1"
+            },
+            {
+              "view": "Some trials lasted no longer than five minutes, and the commission’s legal authority has been questioned ever since.",
+              "source_id": "s6"
+            }
+          ]
+        },
+        {
+          "question": "How many people died in the Fort Snelling camp?",
+          "positions": [
+            {
+              "view": "One Minnesota Historical Society page gives 102 to 300.",
+              "source_id": "s7"
+            },
+            {
+              "view": "Another page by the same society gives 130 to 300.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Law professor Colette Routel says at least 200, and notes that one historian puts it at nearly half of those held.",
+              "source_id": "s5"
             }
           ]
         }
@@ -13295,25 +13582,91 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Order to Brig. Gen. Henry Sibley, December 6, 1862 (transcript)",
+        "publisher": "Dickinson College, House Divided Project",
+        "url": "https://housedivided.dickinson.edu/sites/lincoln/?p=1070",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Message to the Senate on the Dakota trials, December 11, 1862 (Abraham Lincoln)",
+        "publisher": "The American Presidency Project, UC Santa Barbara",
+        "url": "https://www.presidency.ucsb.edu/documents/message-the-senate-responding-the-resolution-regarding-indian-barbarities-the-state",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "An Act for the Removal of the Sisseton, Wahpaton, Medawakanton, and Wahpakoota Bands of Sioux or Dakota Indians, March 3, 1863 (12 Stat. 819)",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/link/statute/12/819",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Minnesota Bounties on Dakota Men during the U.S.-Dakota War (Colette Routel)",
+        "publisher": "William Mitchell Law Review 40, no. 1 (2013)",
+        "url": "https://open.mitchellhamline.edu/cgi/viewcontent.cgi?article=1547&context=wmlr",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on the war, the camp, the removal and the bounties); claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 3,
+        "title": "The US-Dakota War of 1862 (Historic Fort Snelling)",
+        "publisher": "Minnesota Historical Society",
+        "url": "https://www.mnhs.org/fortsnelling/learn/us-dakota-war",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 3,
+        "title": "Forced Marches & Imprisonment",
+        "publisher": "Minnesota Historical Society, U.S.-Dakota War of 1862",
+        "url": "https://www.mnhs.org/usdakotawar/stories/history/aftermath/forced-marches-imprisonment",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 3,
+        "title": "Exile",
+        "publisher": "Minnesota Historical Society, U.S.-Dakota War of 1862",
+        "url": "https://www.mnhs.org/usdakotawar/stories/history/aftermath/exile",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1: Lincoln's December 6, 1862 execution order (National Archives) and the 1863 removal acts.",
-      "Unsourced, to source or cut: the war's cause (late treaty payments) and 'hundreds of settlers' killed; the Fort Snelling winter camp; the 1863 expulsion. s1 does not contain them.",
-      "Add sourced figures for Fort Snelling camp deaths and the 1863 bounties."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Army military commission under Col. Henry Sibley; approved by President Lincoln; U.S. Congress (1863 removal acts)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "trail-of-tears"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -13322,6 +13675,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (NAU) and s2 (NLM). Wording matched (poisoned water; 'more than 300 miles'; disease, contaminated water and crop failures); Mescalero detail now from NLM (about 400). Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Treaty of 1868 as a Tier 1 source, three historical studies and the memorial’s own page. Death toll changed from 2,000 to 2,500 to a range of 2,000 to 3,000, with the source of each number. Added the Army’s orders, General Sherman’s letter and the dispute over the number of deaths. Cited each sentence. Published."
       }
     ],
     "id": "navajo-long-walk",
@@ -13370,24 +13727,49 @@
     "scale": {
       "killed": {
         "low": 2000,
-        "high": 2500,
-        "note": "close to 2,000 died at Bosque Redondo, plus several hundred on the march (NAU Cline Library); approximate"
+        "high": 3000,
+        "note": "Low: close to 2,000 at Bosque Redondo, not counting several hundred on the march (Northern Arizona University). Middle: more than 2,500 (Denetdale). High: an estimated 3,000 (New Mexico Historic Sites)."
       },
       "affected": {
         "low": 9000,
         "high": 11468,
-        "note": "about 9,000 reached Fort Sumner (NLM); 11,468 forced on the march (NAU)"
+        "note": "about 9,000 reached Fort Sumner (NLM); 11,468 forced on the march (NAU); over 11,000 held in all (Denetdale)"
       },
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "To break Diné (Navajo) resistance, the Army under Kit Carson burned cornfields and poisoned water sources across Navajo country in 1863 and 1864. Diné were forced to walk more than 300 miles to Bosque Redondo, a reservation at Fort Sumner, New Mexico; those who could not keep up were left to die or shot. About 9,000 reached Fort Sumner, where some 400 Mescalero Apache were already held. At Bosque Redondo they faced disease, contaminated water and failed crops. A treaty in 1868 let the Diné return to part of their homeland.",
-      "who_was_affected": "The Diné (Navajo) people, and Mescalero Apache held at the same site.",
-      "what_the_records_show": "The Treaty of 1868 (Treaty of Bosque Redondo), held at the National Archives, ended the internment and set out a reservation of about 3.5 million acres.",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_happened": "To break Diné (Navajo) resistance, the Army under Kit Carson burned cornfields and poisoned water sources across Navajo country in 1863 and 1864 [s1]. The orders were to kill all men able to bear arms, hold women and children as captives, and destroy the crops [s5]. Soldiers cut down fruit trees, burned homes and slaughtered livestock [s4]. Diné were forced to walk more than 300 miles to Bosque Redondo, a reservation at Fort Sumner, New Mexico; those who could not keep up were left to die or shot [s1] [s4]. Some 400 Mescalero Apache were already held there [s2] [s5]. The water was alkaline and made people sick, and drought, insects and floods ruined the crops [s4] [s5]. A treaty signed on June 1, 1868 let the Diné return to part of their homeland [s3].",
+      "who_was_affected": "The Diné (Navajo) people, and Mescalero Apache held at the same site. More than 11,000 Diné were held between 1864 and 1868 [s4]. A count made in 1865 found 8,491 at Bosque Redondo [s5]. More than 2,500 Diné died on the marches and at Bosque Redondo, according to the Diné historian Jennifer Nez Denetdale [s4].",
+      "what_the_records_show": "The Treaty of 1868 was signed at Fort Sumner by Lt. Gen. William T. Sherman and Samuel F. Tappan for the United States and by Barboncito, Armijo, Manuelito and other Diné leaders [s3]. It set aside a reservation, bound the Diné to stay on it, and set $50,000 for the cost of moving them from Bosque Redondo [s3]. The reservation was about 3.5 million acres [s1]. Army reports count 126 deaths in one group that set out in March 1864 and 110 in the next [s6].",
+      "what_those_responsible_said": [
+        {
+          "date": "1868-06-11",
+          "speaker": "Lt. Gen. William T. Sherman, letter to his brother, Senator John Sherman",
+          "quote": "The scarcity of wood, the foul character of water, which is salty and full of alkali, and their utter despair, made it certain that we would have to move them",
+          "source_id": "s5"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many Diné died?",
+          "positions": [
+            {
+              "view": "Northern Arizona University’s library says that close to 2,000 died at Bosque Redondo and several hundred more on the march.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Historian Jennifer Nez Denetdale says that more than 2,500 died on the march and in captivity.",
+              "source_id": "s4"
+            },
+            {
+              "view": "New Mexico Historic Sites, which runs the memorial, estimates 3,000 deaths.",
+              "source_id": "s7"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -13409,17 +13791,68 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Treaty Between the United States of America and the Navajo Tribe of Indians, concluded June 1, 1868",
+        "publisher": "Navajo Nation Judicial Branch",
+        "url": "https://courts.navajo-nsn.gov/Treaty1868.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Discontinuities, Remembrances, and Cultural Survival: History, Diné/Navajo Memory, and the Bosque Redondo Memorial (Jennifer Nez Denetdale)",
+        "publisher": "New Mexico Historical Review 82, no. 3 (2007)",
+        "url": "https://digitalrepository.unm.edu/nmhr/vol82/iss3/2",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on the Long Walk and Bosque Redondo); claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The Navaho Exile at Bosque Redondo (Charles Amsden)",
+        "publisher": "New Mexico Historical Review 8, no. 1 (1933)",
+        "url": "https://digitalrepository.unm.edu/nmhr/vol8/iss1/3",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Quotes the Army’s letters and orders. Its own comments on Native people show the prejudice of its time."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Old Fort Wingate in the Navajo War (Neil C. Mangum)",
+        "publisher": "New Mexico Historical Review 66, no. 4 (1991)",
+        "url": "https://digitalrepository.unm.edu/nmhr/vol66/iss4/3",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (passages on the marches of 1864); claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 3,
+        "title": "Bosque Redondo Memorial at Fort Sumner Historic Site",
+        "publisher": "New Mexico Historic Sites",
+        "url": "https://www.nmhistoricsites.dca.nm.gov/bosque-redondo/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Needs Tier 1 (Treaty of 1868 text, Carleton's orders) and a Tier 2 history (for example Jennifer Denetdale or Lynn Bailey).",
-      "The '3.5 million acres' reservation figure is not in either source; confirm from the treaty or cut."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Army, Department of New Mexico (Gen. James Carleton; campaign led by Kit Carson)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Gen. Carleton’s own letters from the 1867 report “Condition of the Indian Tribes”."
+    ]
   },
   {
     "status": "published",
@@ -14089,12 +14522,12 @@
     "parent": "colonization-of-the-americas"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "pequot-war-mystic-massacre",
       "slavery-united-states"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14111,6 +14544,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Enslavement and forced labor to War or military campaign, Massacre, Enslavement and forced labor."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added an official report of 1676 and a letter by the army’s chaplain as Tier 1 sources, the full study of enslavement, and four other sources. Added a minimum number of deaths, the causes and the shipment to Spain. The question of battle or massacre now cites a historian who discusses it, and two more disputes are listed. Cited each sentence. Published."
       }
     ],
     "id": "king-philips-war",
@@ -14149,7 +14586,7 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "colonial troops massacred hundreds of Narragansett people"
+          "quote": "massacred hundreds of Narragansett people"
         },
         {
           "kind": "slavery",
@@ -14158,24 +14595,79 @@
       ]
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": 3600,
+        "high": null,
+        "note": "At least: about 600 English and more than 3,000 Native people (Edward Randolph, October 1676). Later estimates are higher; one is that at least 3,000 to 5,000 Native people died, counting hunger and disease."
+      },
       "affected": null,
-      "notes": "Thousands of English and Native people were killed; relative to population it was the deadliest war in American history (Gordon S. Wood). Thousands of Native people were sold into slavery abroad."
+      "notes": "Thousands of Native people were sold into slavery abroad. In proportion to population it was the deadliest war in American history (Gordon S. Wood)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Metacom, the Wampanoag leader the English called King Philip, led an alliance of Native nations against the New England colonies. Native forces destroyed 25 English towns, more than half of those in New England. Thousands of English and Native people were killed. At the Great Swamp in Rhode Island, colonial troops massacred hundreds of Narragansett people. Metacom was shot in August 1676. Colonies sold captured and surrendered Native people, including non-combatants, into slavery in Barbados, Bermuda, Jamaica, the Azores, Spain and Tangier.",
-      "who_was_affected": "Wampanoag, Narragansett and other Native nations of southern New England, thousands of whom were killed or enslaved; and English colonists, thousands of whom were killed.",
-      "what_the_records_show": "Historian Linford Fisher's study of colonial records (Ethnohistory, 2017) found that Native people who surrendered to avoid enslavement, including non-combatants, were enslaved at nearly the same rate as captured fighters. Rhode Island's 1676 law appeared to ban Indian slavery but in practice let surrendered people be 'disposed of' for the colony's benefit, with children five and under bound to serve until age 30.",
-      "what_those_responsible_said": [],
+      "what_happened": "Metacom, the Wampanoag leader the English called King Philip, led an alliance of Native nations against the New England colonies [s1] [s6]. Fights over land, English livestock and English authority had built up for years [s6]. The war began in June 1675, after Plymouth Colony executed three Wampanoag men for murder [s1]. Native forces destroyed 25 English towns, more than half of those in New England [s1]. On December 19, 1675, an army from Massachusetts, Plymouth and Connecticut attacked the fortified Narragansett village in the Great Swamp in Rhode Island, massacred hundreds of Narragansett people and set the homes on fire “with many living and dead persons in them” [s4] [s9]. Metacom was shot in August 1676 [s1]. Colonies sold captured and surrendered Native people, including non-combatants, into slavery, and shipped them to Barbados, Bermuda, Jamaica, the Azores, Spain and Tangier [s2] [s5]. Fighting went on in Maine until 1678 [s8].",
+      "who_was_affected": "Wampanoag, Narragansett, Nipmuc and other Native nations of New England [s6]. An English official counted “upward of 3000 Indians men women and children” killed by October 1676 [s3]. Many others died of hunger and disease [s8]. Christian Native people who were loyal to the English were held on barren islands, where many died of cold and hunger [s1]. English colonists were killed too, about 600 by the same official’s count, and about 1,200 of their houses burned [s3].",
+      "what_the_records_show": "Joseph Dudley, chaplain to the English army, reported the burning of the Narragansett village two days later [s4]. Historian Linford Fisher’s study of colonial records found that Native people who surrendered to avoid enslavement, including non-combatants, were enslaved at nearly the same rate as captured fighters [s2]. Plymouth condemned 57 people who had surrendered to “perpetuall servitude” [s5]. On September 28, 1675, a ship took 178 people to be sold at Cadiz, Spain, at least 45 of whom had surrendered [s5]. Rhode Island’s 1676 law appeared to ban Indian slavery, but in practice the colony sold people who surrendered for set terms, and children aged five and under had to serve until age 30 [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "1675-12-21",
+          "speaker": "Joseph Dudley, chaplain to the English army, on the Great Swamp attack",
+          "quote": "fired the wigwams, with many living and dead persons in them",
+          "source_id": "s4"
+        },
+        {
+          "date": "1676-10-12",
+          "speaker": "Edward Randolph, agent of the English crown",
+          "quote": "upward of 3000 Indians men women and children destroyed, who if well managed would have been very serviceable to the English",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Was the Great Swamp attack a battle or a massacre?",
           "positions": [
             {
-              "view": "The fight at the Great Swamp is often called the Great Swamp Fight; Narragansett people commemorate it as a massacre in which hundreds were killed. Colonial accounts calling it a victory still need a primary source.",
-              "source_id": "s1"
+              "view": "The historian James A. Warren says that it was both. The Narragansett fought back fiercely, which makes it a battle. The burning and killing of non-combatants after the fort was taken “could certainly be called a massacre”.",
+              "source_id": "s9"
+            },
+            {
+              "view": "Joseph Dudley, who was there, described “a fierce fight” of about an hour before the homes were set on fire.",
+              "source_id": "s4"
+            }
+          ]
+        },
+        {
+          "question": "How many Narragansett were killed at the Great Swamp?",
+          "positions": [
+            {
+              "view": "Joseph Dudley, who was there, supposed that at least 200 men had been killed. He gave no number for women and children.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The Narragansett were reported as saying that they lost forty fighting men, a leader, and some 300 old men, women and children who burned in their homes. The historians Ellis and Morris found this the most reliable account.",
+              "source_id": "s7"
+            },
+            {
+              "view": "James A. Warren gives an estimate of 300 to 600 people, at least half of them old men, women and children.",
+              "source_id": "s9"
+            },
+            {
+              "view": "The minister Increase Mather wrote that a thousand were killed.",
+              "source_id": "s7"
+            }
+          ]
+        },
+        {
+          "question": "How many English colonists were killed?",
+          "positions": [
+            {
+              "view": "Edward Randolph reported about 600 men in October 1676.",
+              "source_id": "s3"
+            },
+            {
+              "view": "A review of Daniel Mandell’s history gives 3,000.",
+              "source_id": "s6"
             }
           ]
         }
@@ -14201,26 +14693,98 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Edward Randolph’s report to the Committee for Trade and Plantations, October 12, 1676: the causes and results of the war",
+        "publisher": "Ruhr-Universität Bochum, Germans in North America source collection",
+        "url": "https://www.ruhr-uni-bochum.de/gna/Quellensammlung/01/01_edwardrandolphkingphilipswar_1675.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Randolph was sent by the English crown and was hostile to the Massachusetts government."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Joseph Dudley to Gov. John Leverett, December 21, 1675, on the Great Swamp attack (in George M. Bodge, Soldiers in King Philip’s War)",
+        "publisher": "Internet Archive",
+        "url": "https://archive.org/stream/soldiersinkingph00inbodg/soldiersinkingph00inbodg_djvu.txt",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (both Dudley letters and Bodge’s summary of the casualty reports); claims checked 2026-12-27",
+        "reliability": "Dudley was the army’s chaplain and wrote two days after the attack."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "“Why shall wee have peace to bee made slaves”: Indian Surrenderers During and After King Philip’s War (Linford D. Fisher)",
+        "publisher": "Ethnohistory 64, no. 1 (2017); PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5654607/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Review of Daniel R. Mandell, King Philip’s War: Colonial Expansion, Native Resistance, and the End of Indian Sovereignty",
+        "publisher": "American Indian Culture and Research Journal 36, no. 3 (2012)",
+        "url": "https://escholarship.org/content/qt95h5h29p/qt95h5h29p_noSplash_53bd78a163ae818c40d9a3be36a98d43.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the review; the book itself has not been read); claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "King Philip’s War, chapter 9 (George W. Ellis and John E. Morris, 1906)",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "http://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/America/United_States/_Topics/history/_Texts/EAMKPW/9*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the passage on the number killed at the Great Swamp); claims checked 2026-12-27",
+        "reliability": "An older history that compares the reports made at the time."
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "The Great Swamp Massacre, a Conversation with James A. Warren",
+        "publisher": "Rhode Island Historical Society",
+        "url": "https://www.rihs.org/the-great-swamp-massacre-a-conversation-with-james-a-warren/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 3,
+        "title": "Battlefields of King Philip’s War: Turners Falls Project overview",
+        "publisher": "Town of Montague, Massachusetts",
+        "url": "https://montague-ma.gov/files/Battle_of_Turners_Falls_Project_Overview.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the summary of the war and its aftermath); claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Add Tier 1: colonial court and council records on sales of captives (for example Plymouth Colony Records).",
-      "Cut until sourced: the war's causes (land loss), the December 1675 date and the women and children killed at the Great Swamp, and attacks on Native food supplies.",
-      "Add sourced death ranges, Narragansett and colonial (Hubbard, Mather) sources for the dispute, and confirm the 'England' party label."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Fought by the New England colonies in what is now the United States, before independence."
     },
-    "verified_on": "2026-12-17",
-    "parent": "colonization-of-the-americas"
+    "verified_on": "2026-12-27",
+    "parent": "colonization-of-the-americas",
+    "additions": [
+      "Add a Narragansett account of the Great Swamp attack in the nation’s own words."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "king-philips-war"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -14237,6 +14801,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to Massacre."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the accounts of both English captains as Tier 1 sources (s2, s3). Death toll changed from 400 to 500 to a range of 400 to 700, because Mason gives a higher number. Added, with sources, the time of the attack, the women and children killed, and what happened to the survivors. Cited each sentence. Published."
       }
     ],
     "id": "pequot-war-mystic-massacre",
@@ -14275,8 +14843,8 @@
     "scale": {
       "killed": {
         "low": 400,
-        "high": 500,
-        "note": "Pequot dead during the Mistick campaign (Mashantucket Pequot Museum & Research Center); includes those killed in the withdrawal"
+        "high": 700,
+        "note": "Low: about 400 in the fort (Underhill, 1638) and 400 to 500 in the whole campaign (Mashantucket Pequot Museum). High: “six or seven hundred” in the fort (Mason)."
       },
       "affected": null,
       "notes": "Thirty percent or more of the English force were casualties."
@@ -14284,24 +14852,38 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Pequot War, on the morning of May 26, 1637, English colonial militia and their Native allies attacked and burned the fortified Pequot village at Mistick. English reports say more Pequot were killed during the English withdrawal than at the fort itself; 400 to 500 Pequot died in the campaign.",
-      "who_was_affected": "The Pequot people.",
-      "what_the_records_show": "The Mashantucket Pequot Museum & Research Center has studied the battlefield, including a 2011 National Park Service American Battlefield Protection Program grant to document the English withdrawal route.",
+      "what_happened": "During the Pequot War, on the morning of May 26, 1637, English colonial militia and their Native allies attacked and burned the fortified Pequot village at Mistick [s1] [s2]. The first shots were fired at daybreak, when most of the people inside were asleep [s3]. Capt. John Mason said “We must burn them” and set fire to the houses, and Capt. John Underhill lit a second fire at the other end of the fort [s2] [s3]. People who came out were killed with swords [s2] [s3]. During the English withdrawal that day, Pequot men from other villages attacked the column and many more Pequot were killed [s1] [s3].",
+      "who_was_affected": "The Pequot people. Underhill wrote that men, women and children were burned in the fort or killed as they came out [s3]. Mason says that seven people were taken captive and about seven escaped [s2]. Underhill says no more than five escaped [s3]. Later in the war about 180 captives were divided up to be kept as servants [s2]. The survivors who gave themselves up were handed to the Mohegan, Narragansett and Niantic leaders, and an agreement at Hartford said that none of them should live in their own country or be called Pequot any more [s2].",
+      "what_the_records_show": "The two English captains each left an account of the attack. Mason wrote that between six and seven hundred people died in the fort “in little more than one hour’s space” [s2]. Underhill reported that about four hundred people were in the fort [s3]. Two English soldiers were killed and about twenty wounded [s2]. The Mashantucket Pequot Museum & Research Center has studied the battlefield, including a 2011 National Park Service grant to document the English withdrawal route [s1].",
       "what_those_responsible_said": [
         {
           "date": "1637",
           "speaker": "Capt. John Mason, A Brief History of the Pequot War",
           "quote": "Some of them fell with our Shot; and probably more might, but for want of Munition.",
-          "source_id": "s1"
+          "source_id": "s2"
+        },
+        {
+          "date": "1638",
+          "speaker": "Capt. John Underhill, Newes from America",
+          "quote": "sometimes the Scripture declareth women and children must perish with their parents",
+          "source_id": "s3"
         }
       ],
       "what_is_disputed": [
         {
-          "question": "How many were killed in the fort itself?",
+          "question": "How many Pequot were killed?",
           "positions": [
             {
-              "view": "The museum gives 400 to 500 Pequot dead across the Mistick campaign, more of them in the withdrawal than at the fort.",
+              "view": "The Mashantucket Pequot Museum gives 400 to 500 Pequot dead across the whole Mistick campaign, and notes that the English reported killing more of them in the withdrawal than at the fort.",
               "source_id": "s1"
+            },
+            {
+              "view": "Underhill wrote that about 400 people were in the fort and no more than five escaped. He adds that over a hundred fighting men were killed or wounded in the withdrawal.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Mason wrote that six or seven hundred died in the fort alone, “as some of themselves confessed.”",
+              "source_id": "s2"
             }
           ]
         }
@@ -14317,18 +14899,40 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; claims checked 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "A Brief History of the Pequot War (written about 1670, printed 1736), Major John Mason, ed. Paul Royster",
+        "publisher": "University of Nebraska-Lincoln, DigitalCommons",
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1042&context=etas",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 6 to 18); claims checked 2026-12-27",
+        "reliability": "Mason commanded the Connecticut force. He wrote about 30 years later and to justify the attack."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Newes from America (1638), Captain John Underhill, ed. Paul Royster",
+        "publisher": "University of Nebraska-Lincoln, DigitalCommons",
+        "url": "https://digitalcommons.unl.edu/cgi/viewcontent.cgi?article=1037&context=etas",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 32 to 39); claims checked 2026-12-27",
+        "reliability": "Underhill commanded the Massachusetts Bay men at the fort and published his account the next year."
       }
     ],
-    "review_notes": [
-      "Add Mason's and Underhill's narratives as Tier 1 (1637-38) and a Tier 2 history (Andrew Lipman or Alfred Cave).",
-      "Cut until sourced: attack before dawn, people shot as they fled, most inside being women, children and elderly, and the fate of survivors (enslavement, sale to the Caribbean, handover to the Mohegan and Narragansett); s1 contains none of them."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "Carried out by English colonists in what is now the United States, before independence."
     },
-    "verified_on": "2026-12-17",
-    "parent": "colonization-of-the-americas"
+    "verified_on": "2026-12-27",
+    "parent": "colonization-of-the-americas",
+    "additions": [
+      "Add a modern scholarly history (for example Alfred Cave or Andrew Lipman) on the captives sold abroad."
+    ]
   },
   {
     "status": "review",
@@ -43413,13 +44017,13 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "deir-yassin-massacre",
       "kafr-qasim-massacre",
       "nakba-1948"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -43428,6 +44032,10 @@
       {
         "date": "2026-12-18",
         "change": "Resolution text checked (Avalon). Other details need sources; stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the UN observers’ report and the Security Council debate as Tier 1 sources, Foreign Minister Sharett’s diary and an Associated Press account. Death toll changed from 69 to a range of 53 to 69. Both sides of the dispute now have their own sources; before, they cited a resolution that does not discuss them. Added the government’s denial. Published."
       }
     ],
     "id": "qibya-massacre",
@@ -43467,31 +44075,51 @@
     },
     "scale": {
       "killed": {
-        "low": 69,
+        "low": 53,
         "high": 69,
-        "note": "69 villagers, about two-thirds of them women and children"
+        "note": "53 in the UN observers’ report of October 27, 1953; 69 in later accounts"
       },
       "affected": null,
-      "notes": "About 45 houses were blown up."
+      "notes": "Between 41 and 45 houses were blown up."
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a grenade attack killed an Israeli woman and her two children in Yehud, Israeli forces crossed into the Jordanian-held West Bank and attacked the village of Qibya at night, blowing up houses with people inside.",
-      "who_was_affected": "Palestinian villagers of Qibya.",
-      "what_the_records_show": "On November 24, 1953 the UN Security Council expressed 'the strongest censure' of the Israeli action at Qibya on 14–15 October 1953 [s1][s2].",
-      "what_those_responsible_said": [],
+      "what_happened": "On the night of October 12 to 13, 1953, a grenade thrown into a house in the Israeli village of Yehud killed a woman and her two small children [s3]. Two nights later Israeli soldiers led by Ariel Sharon crossed into the Jordanian-held West Bank and attacked the village of Qibya, firing into doorways and throwing grenades [s3] [s5]. They destroyed more than forty homes, blowing up houses with people inside, and a school [s3].",
+      "who_was_affected": "Palestinian villagers of Qibya. UN observers reported 53 killed [s3]. Later accounts say 69 [s5] [s6]. They differ on how many were women and children: from about half to three quarters [s5] [s6].",
+      "what_the_records_show": "UN observers who reached the village the next morning reported that “bullet-riddled bodies near the doorways and multiple bullet hits on the doors” showed that people had been forced to stay inside until their homes were blown up [s3]. On November 24, 1953 the UN Security Council expressed 'the strongest censure' of the Israeli action at Qibya on 14–15 October 1953 [s1] [s2]. Prime Minister David Ben-Gurion said that no army unit had taken part [s4]. The diary of his foreign minister, Moshe Sharett, calls that account a “fabrication” [s5].",
+      "what_those_responsible_said": [
+        {
+          "date": "1953-10",
+          "speaker": "Prime Minister David Ben-Gurion",
+          "quote": "it is clear beyond doubt that not a single army unit was absent from its base on the night of the attack on Qibya",
+          "source_id": "s4"
+        }
+      ],
       "what_is_disputed": [
         {
           "question": "Did the attackers know people were in the houses?",
           "positions": [
             {
-              "view": "Sharon later wrote that he believed the houses were empty.",
-              "source_id": "s1"
+              "view": "Sharon said later that he had thought the houses were empty.",
+              "source_id": "s6"
             },
             {
-              "view": "UN observers and survivors reported people were trapped and killed inside.",
-              "source_id": "s1"
+              "view": "UN observers concluded from bullet marks and bodies at the doors that people had been forced to remain inside while their homes were blown up.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "The UN’s chief observer reported 53 dead two weeks later.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The Journal of Palestine Studies, citing a biography of Sharon, gives 69.",
+              "source_id": "s5"
             }
           ]
         }
@@ -43517,16 +44145,60 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Report of Maj. Gen. Vagn Bennike to the Security Council, October 27, 1953 (verbatim record)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/document/auto-insert-176158/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (paragraphs 18 to 42); claims checked 2026-12-27",
+        "reliability": "Bennike headed the UN observers. Their team reached the village the next morning."
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Security Council debate on Qibya, November 1953 (verbatim record)",
+        "publisher": "United Nations",
+        "url": "https://www.un.org/unispal/document/auto-insert-178969/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (paragraphs 60 to 68); claims checked 2026-12-27",
+        "reliability": "Quotes the Israeli prime minister’s statement on the raid."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "The 1953 Qibya Raid Revisited: Excerpts from Moshe Sharett’s Diaries",
+        "publisher": "Journal of Palestine Studies 31, no. 4 (2002)",
+        "url": "https://www.palestine-studies.org/sites/default/files/attachments/jps-articles/jps.2002.31.4.77.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the introduction and the entries of October 15 to 19); claims checked 2026-12-27",
+        "reliability": "Sharett was Israel’s foreign minister. The introduction is by the journal, which is published for the Institute for Palestine Studies."
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Major events in the life of Ariel Sharon (Associated Press, January 11, 2014)",
+        "publisher": "The Times of Israel",
+        "url": "https://www.timesofisrael.com/major-events-in-the-life-of-ariel-sharon/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Add sources for the death toll (69, about two-thirds women and children), the Yehud grenade attack that preceded it, the houses blown up, and Ben-Gurion's false radio statement (for example Benny Morris, Israel's Border Wars, or FRUS 1952-54 vol. IX doc. 738)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "response",
       "text": "The United States joined the UN Security Council's 1953 censure of Israel for the raid."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Benny Morris, Israel’s Border Wars, and the Israeli army’s own orders."
+    ]
   },
   {
     "status": "review",
@@ -44810,11 +45482,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "frontier-wars-australia"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -44823,6 +45495,10 @@
       {
         "date": "2026-12-18",
         "change": "Map home page opened (confirms period only). Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced a source whose record could not be opened with the reports of both 1838 trials, the National Museum of Australia and Towards Truth. Death toll changed from 28 to a range of 28 to 30. Added the first acquittal, the leader who escaped, and why four men went free. Published."
       }
     ],
     "id": "myall-creek-massacre",
@@ -44854,7 +45530,7 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "killed about 28 Wirrayaraay people"
+          "quote": "killed at least 28 Wirrayaraay men, women and children"
         }
       ],
       "legal": [
@@ -44868,33 +45544,89 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On June 10, 1838, a group of stockmen killed about 28 Wirrayaraay people, mostly women, children and elderly men, at Myall Creek station [s1]. After a first trial ended in acquittal, seven of the men were convicted at a second trial and hanged in December 1838, a rare case of settlers being punished for killing Aboriginal people [s1].",
-      "who_was_affected": "Wirrayaraay people of the Gamilaraay nation.",
-      "what_the_records_show": "Colonial court records of the two trials survive [s1].",
+      "what_happened": "On June 10, 1838, a group of armed stockmen, most of them convicts or former convicts, came to Myall Creek station in New South Wales, where a group of Wirrayaraay people was camped [s1] [s4]. They tied the people together, led them away and killed at least 28 Wirrayaraay men, women and children, then burned the bodies [s1] [s4]. Two boys escaped by jumping into the creek [s1]. Eleven men were tried in November 1838 and found not guilty [s2]. Seven of them were then tried for other killings from the same day, convicted at a second trial and hanged on December 18, 1838 [s3] [s4].",
+      "who_was_affected": "Wirrayaraay people, who had been living peacefully on the station and knew its workers [s4].",
+      "what_the_records_show": "At the first trial the prosecutor spoke of 28 people killed, and Chief Justice Dowling told the jury that “the life of a black is as precious and valuable in the eye of the law, as that of the highest noble in the land” [s2]. When Justice Burton passed sentence, he spoke of “not less than thirty human souls, slaughtered in cool blood” [s3]. The leader, John Fleming, the only free settler in the group, was never caught [s1]. The other four men went free after an Aboriginal witness could not give evidence [s1] [s4].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "The remains of at least 28 people were seen at the site. The final number has never been confirmed.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The judge at the second trial said not less than thirty.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "Why did the last four men go free?",
+          "positions": [
+            {
+              "view": "The National Museum of Australia says that the Aboriginal stockman who was to testify disappeared.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Towards Truth says that the attorney general admitted the Aboriginal witness’s evidence could not be used in court.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 2,
-        "title": "Myall Creek (Colonial Frontier Massacres map entry)",
-        "publisher": "University of Newcastle",
-        "url": "https://c21ch.newcastle.edu.au/colonialmassacres/",
+        "title": "Myall Creek massacre",
+        "publisher": "National Museum of Australia",
+        "url": "https://www.nma.gov.au/defining-moments/resources/myall-creek-massacre",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened the map's home page only (period 1788–1930; 'thousands' killed); the specific massacre entries were not readable 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "R v Kilmeister (No 1) [1838] NSWSupC 105 (November 15, 1838)",
+        "publisher": "Supreme Court of New South Wales; AustLII",
+        "url": "https://classic.austlii.edu.au/au/other/NSWSupC/1838/105.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the charge, the opening and the summing up); claims checked 2026-12-27",
+        "reliability": "A newspaper’s report of the trial, collected by legal historians."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "R v Kilmeister (No 2) [1838] NSWSupC 110 (November 26 to December 5, 1838)",
+        "publisher": "Supreme Court of New South Wales; AustLII",
+        "url": "https://classic.austlii.edu.au/au/other/NSWSupC/1838/110.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the verdict and the sentence); claims checked 2026-12-27",
+        "reliability": "Newspaper reports of the trial, collected by legal historians."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Myall Creek massacre 1838-1839",
+        "publisher": "Towards Truth (Indigenous Law Centre and Justice and Equity Centre)",
+        "url": "https://towardstruth.org.au/themes/country/dispossession/120-frontier-wars/sub0535-myall-creek-massacre",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Open the specific Colonial Frontier Massacres map entry (or its introduction) and check each figure and detail; the home page gives neither counts nor the massacre's details.",
-      "Needs a Tier 1 source (colonial court, police or inquiry records)."
-    ],
+    "review_notes": [],
     "scale": {
       "killed": {
         "low": 28,
-        "high": 28,
-        "note": "About 28 Wirrayaraay people killed"
+        "high": 30,
+        "note": "At least 28 (National Museum of Australia; the prosecutor in 1838) to “not less than thirty” (Justice Burton, 1838)"
       },
       "affected": null,
       "notes": ""
@@ -44904,7 +45636,7 @@
       "text": "The sources gathered for this entry record little or no direct US role."
     },
     "parent": "frontier-wars-australia",
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -45704,11 +46436,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "gallic-wars"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -45717,6 +46449,10 @@
       {
         "date": "2026-12-18",
         "change": "Appian page too long to reach the Spartacus sections here. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read Appian in full for these events and added Plutarch and a university study of the ancient accounts. The 6,000 crucified is confirmed as Appian’s number. Added the dispute over how the last rebels died and the prisoners killed by the rebels; removed the words “as a warning”, which neither source says. Published."
       }
     ],
     "id": "third-servile-war",
@@ -45750,7 +46486,7 @@
       "misconduct": [
         {
           "kind": "execution",
-          "quote": "crucified about 6,000 captives"
+          "quote": "captured and crucified about 6,000 people"
         }
       ]
     },
@@ -45758,7 +46494,7 @@
       "killed": {
         "low": 6000,
         "high": 6000,
-        "note": "6,000 crucified, per Appian; many more died in the final battle"
+        "note": "6,000 crucified, according to Appian, the only source here for the number. Many more died in the battles."
       },
       "affected": null,
       "notes": ""
@@ -45766,40 +46502,74 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Enslaved gladiators led by Spartacus broke out of a school in Capua in 73 BCE and built an army of tens of thousands of escaped slaves that defeated several Roman forces. In 71 BCE Crassus defeated them in southern Italy. Spartacus died in battle, and Crassus crucified about 6,000 captives along the Appian Way from Capua to Rome as a warning.",
-      "who_was_affected": "Enslaved people who joined the revolt.",
-      "what_the_records_show": "The main accounts are Appian's Civil Wars (1.116-120) and Plutarch's Life of Crassus, written about 150 to 200 years later.",
+      "what_happened": "In 73 BCE Spartacus, a Thracian who had been sold as a gladiator, broke out of a training school in Capua with about seventy others [s1] [s3]. Fugitive slaves and some free farm workers joined them [s1]. Appian says that the army grew to 70,000 and then 120,000 people and defeated several Roman forces [s1]. In 71 BCE Marcus Licinius Crassus trapped and defeated them in southern Italy, and Spartacus died in the battle [s1] [s2] [s3]. The survivors fought on in the mountains until all but 6,000 were dead; the Romans captured and crucified about 6,000 people along the whole road from Capua to Rome [s1].",
+      "who_was_affected": "Enslaved people, and some free workers, who joined the revolt [s1]. Appian says that so many died in the last battle that it was impossible to count them [s1]. The rebels killed people too: Appian writes that Spartacus sacrificed 300 Roman prisoners and killed the rest of his prisoners before marching on Rome [s1].",
+      "what_the_records_show": "The main accounts are Appian’s Civil Wars and Plutarch’s Life of Crassus, both written about two centuries later [s3]. No account of the war from the rebels’ side survives [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "What happened to the last of the rebels?",
+          "positions": [
+            {
+              "view": "Appian says that Crassus followed them into the mountains, and that the last 6,000 were captured and crucified.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Plutarch says that those who fled met Pompey’s army and were cut to pieces. His account of the end does not mention crucifixions.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
         "id": "s1",
         "tier": 1,
-        "title": "Appian, The Civil Wars, Book 1 (Loeb translation)",
-        "publisher": "LacusCurtius (University of Chicago)",
-        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Appian/Civil_Wars/1*.html",
+        "title": "Appian, The Civil Wars, Book 1, sections 116 to 120 (translated by Horace White)",
+        "publisher": "Perseus Digital Library, Tufts University",
+        "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0551.tlg017.perseus-eng2:1.14/",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "opened, but the page fetch stopped before sections 116–120 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Written about two centuries after the war."
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Plutarch, Life of Crassus, chapter 11 (translated by Bernadotte Perrin)",
+        "publisher": "Perseus Digital Library, Tufts University",
+        "url": "https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0007.tlg039.perseus-eng2:11/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Written about two centuries after the war."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Peasant and Slave Rebellions in the Roman Republic (Adam Donaldson, doctoral dissertation, 2012)",
+        "publisher": "University of Arizona",
+        "url": "https://repository.arizona.edu/bitstream/handle/10150/268576/azu_etd_12565_sip1_m.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the sections on the ancient evidence and the course of the war); claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Read Appian, Civil Wars 1.116–120 (and Plutarch, Crassus 8–11) and check the Capua breakout, army size, Crassus's victory and the 6,000 crucified."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "kitos-war",
       "bar-kokhba-revolt"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -45812,6 +46582,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Enslavement and forced labor to War or military campaign, Massacre, Enslavement and forced labor."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Read Josephus’s account of the siege and of Masada, and added four modern studies. The numbers are unchanged, and the doubt about them now has its own source. Added how the captives were treated and Josephus’s claim about who burned the Temple. Published."
       }
     ],
     "id": "siege-of-jerusalem-70",
@@ -45856,7 +46630,7 @@
       "interpretation": [
         {
           "by": "Modern historians",
-          "quote": "consider the death figure exaggerated"
+          "quote": "Historians widely agree that Josephus’s estimates are too high"
         }
       ]
     },
@@ -45864,32 +46638,41 @@
       "killed": {
         "low": null,
         "high": 1100000,
-        "note": "Josephus gives 1,100,000 dead in the siege; historians think this far too high for the city's population"
+        "note": "Josephus’s figure for the siege. Historians widely agree that his estimates are too high, and no reliable count exists."
       },
       "affected": {
         "low": 97000,
         "high": 97000,
-        "note": "Captives enslaved, per Josephus"
+        "note": "Captives taken during the whole war, according to Josephus"
       },
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "A Jewish revolt against Roman rule began in 66 CE. Roman forces retook Galilee and in 70 CE besieged Jerusalem, crowded with pilgrims for Passover. Famine killed many inside; when the walls fell, Roman troops burned the Second Temple and killed or enslaved the survivors. The last rebels held out at Masada until 73 or 74 CE.",
-      "who_was_affected": "Jews of Judea and pilgrims in Jerusalem.",
-      "what_the_records_show": "The main account is Josephus's The Jewish War; Josephus was a rebel commander who went over to the Romans and wrote under their patronage. The Arch of Titus in Rome shows the Temple's treasures carried in triumph.",
+      "what_happened": "A Jewish revolt against Roman rule began in 66 CE [s5]. Roman forces retook Galilee first [s3]. In 70 CE Roman legions under Titus besieged Jerusalem, crowded with pilgrims for Passover [s1]. Famine and disease killed many inside [s1]. Roman troops burned the Second Temple, and Josephus says that ten thousand people caught there were killed, “children, and old men, and profane persons, and priests” [s1]. When the last walls fell, the Romans killed or enslaved the survivors [s1]. The last rebels held out at Masada until 73 or 74 CE [s3] [s5]. Josephus says that 960 people there killed themselves and one another rather than be taken [s6].",
+      "who_was_affected": "Jews of Judea and pilgrims in Jerusalem [s1]. Josephus writes that the old and weak were killed; many people over seventeen were sent to the mines of Egypt or to die in arenas, and those under seventeen were sold as slaves [s1].",
+      "what_the_records_show": "The main account is by Josephus, a Jewish commander who became a prisoner of the Romans [s5]. The Arch of Titus in Rome shows soldiers carrying the Temple’s treasures in the victory parade of 71 CE [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "Josephus: 1,100,000 dead and 97,000 captured.",
+              "view": "Josephus says that 1,100,000 people died in the siege and that 97,000 were taken captive during the whole war.",
               "source_id": "s1"
             },
             {
-              "view": "Modern historians generally consider the death figure exaggerated.",
+              "view": "Historians widely agree that Josephus’s estimates are too high. Recent estimates of the city’s usual population are about 80,000 or more, with far larger crowds at festivals.",
+              "source_id": "s2"
+            }
+          ]
+        },
+        {
+          "question": "Did Titus order the Temple burned?",
+          "positions": [
+            {
+              "view": "Josephus says that a soldier set the fire without orders and that Titus tried to have it put out. No other ancient account is cited here yet.",
               "source_id": "s1"
             }
           ]
@@ -45900,22 +46683,74 @@
       {
         "id": "s1",
         "tier": 1,
-        "title": "Flavius Josephus, The Wars of the Jews (William Whiston translation)",
-        "publisher": "Project Gutenberg",
-        "url": "https://www.gutenberg.org/ebooks/2850",
+        "title": "Flavius Josephus, The Wars of the Jews, Book 6 (translated by William Whiston)",
+        "publisher": "Perseus Digital Library, Tufts University",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0148%3Abook%3D6",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened this pass (Gutenberg ebook landing page) 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (chapters 4 to 10); claims checked 2026-12-27",
+        "reliability": "Josephus was a rebel commander who went over to the Romans."
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Paul and Sedition: Pauline Apologetic in Acts, note on ancient population figures (Craig S. Keener)",
+        "publisher": "Journal of Greco-Roman Christianity and Judaism 7 (2010)",
+        "url": "http://www.jgrchj.net/volume7/JGRChJ7-9_Keener.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (pages 148 to 150, on Josephus’s numbers and the size of Jerusalem); claims checked 2026-12-27"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Masada: From Jewish Revolt to Modern Myth, chapter 1 (Jodi Magness)",
+        "publisher": "Princeton University Press",
+        "url": "https://assets.press.princeton.edu/chapters/s13482.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the opening pages, on the siege and its date); claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "The Flavian Triumph and the Arch of Titus: The Jewish God in Flavian Rome (2010)",
+        "publisher": "University of California, eScholarship",
+        "url": "https://escholarship.org/uc/item/9xw0k5kh",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the abstract and the section on the arch); claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Judaea (Barbara Burrell, in a Wiley companion volume, 2024)",
+        "publisher": "Wiley",
+        "url": "https://doi.org/10.1002/9781118538265.ch29",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened; only the public summary read 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Flavius Josephus, The Wars of the Jews, Book 7, on Masada (translated by William Whiston)",
+        "publisher": "Lexundria",
+        "url": "https://lexundria.com/j_bj/7.275-7.406/wst",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (sections 389 to 406); claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Check Josephus, Jewish War 6.9.3 for the 1,100,000 dead and 97,000 captives, and add a Tier 2 source for the scholarly view that the figure is too high and for the Masada date."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Tacitus and Sulpicius Severus on whether Titus ordered the Temple burned."
+    ]
   },
   {
     "status": "published",
@@ -47325,11 +48160,11 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "civil-rights-act-1964"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -47338,6 +48173,10 @@
       {
         "date": "2026-12-18",
         "change": "King Institute page checked; dates corrected. Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the federal court ruling as a Tier 1 source (s2). Added the four women who brought the case, the bombings and indictments, and a state official’s telegram. Published."
       }
     ],
     "id": "montgomery-bus-boycott",
@@ -47382,10 +48221,17 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "After Rosa Parks was arrested on December 1, 1955 for refusing to give up her bus seat, Black residents of Montgomery, Alabama boycotted the city buses from December 5, 1955 to December 20, 1956, led by the Montgomery Improvement Association and its president, Martin Luther King Jr. [s1]. On June 5, 1956 a federal court ruled bus segregation unconstitutional in Browder v. Gayle, and the Supreme Court affirmed in November 1956 [s1].",
-      "who_was_affected": "Black residents of Montgomery.",
-      "what_the_records_show": "Court records of Browder v. Gayle; the King Papers [s1].",
-      "what_those_responsible_said": [],
+      "what_happened": "After Rosa Parks was arrested on December 1, 1955 for refusing to give up her bus seat, Black residents of Montgomery, Alabama boycotted the city buses from December 5, 1955 to December 20, 1956, led by the Montgomery Improvement Association and its president, Martin Luther King Jr. [s1]. State law and city rules required the buses to separate Black and white riders [s2]. The homes of King and another leader, E. D. Nixon, were bombed, and more than 80 leaders of the boycott were indicted [s1]. On June 5, 1956 a federal court ruled bus segregation unconstitutional in Browder v. Gayle, and the Supreme Court affirmed in November 1956 [s1] [s2].",
+      "who_was_affected": "Black residents of Montgomery. On the first day, 90 percent of them stayed off the buses [s1]. Aurelia Browder, Susie McDonald, Claudette Colvin and Mary Louise Smith brought the court case; Colvin had been arrested at 15, before Parks [s1] [s2].",
+      "what_the_records_show": "The court found that each of the four women had been made to follow the segregation rules, or arrested and fined for refusing [s2]. Two of the three judges held that the laws “violate the due process and equal protection of the law clauses of the Fourteenth Amendment” [s2]. Judge Lynne dissented [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "1956-04-24",
+          "speaker": "C. C. (Jack) Owen, president of the Alabama Public Service Commission, telegram",
+          "quote": "I hereby defy ruling handed down by the United States Supreme Court ordering desegregation on public carriers.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -47398,16 +48244,24 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Browder v. Gayle, 142 F. Supp. 707 (M.D. Ala. 1956)",
+        "publisher": "U.S. District Court for the Middle District of Alabama; Justia",
+        "url": "https://law.justia.com/cases/federal/district-courts/FSupp/142/707/2263463/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "us_role": {
       "bucket": "perpetrated",
       "text": "A protest against laws or actions of the US government."
     },
-    "review_notes": [
-      "Needs a Tier 1 source (for example the Browder v. Gayle ruling, 142 F. Supp. 707, or the Supreme Court's 352 U.S. 903 order)."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27"
   },
   {
     "status": "review",
@@ -49983,9 +50837,9 @@
     "verified_on": "2026-12-18"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -49994,6 +50848,10 @@
       {
         "date": "2026-12-18",
         "change": "The Collector checked: dates, Procopius on Theodora, the Hippodrome and the 30,000 figure confirmed. Stays in review: needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added Procopius as a Tier 1 source and a university encyclopedia that compares the chronicles. Death toll changed from 30,000 to a range of 30,000 to 35,000. Published."
       }
     ],
     "id": "nika-riots-massacre",
@@ -50034,25 +50892,29 @@
     "scale": {
       "killed": {
         "low": 30000,
-        "high": 30000,
-        "note": "Traditional figure from Byzantine writers; no independent count"
+        "high": 35000,
+        "note": "More than 30,000 (Procopius) to 35,000 (Theophanes and the Chronicon Paschale). There is no independent count."
       },
       "affected": null,
-      "notes": "About 30,000 killed in one day is the figure usually given, from Byzantine writers; there is no independent count."
+      "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In January 532 rioting by the chariot-racing factions in Constantinople turned into a revolt against Emperor Justinian I. After Empress Theodora, according to Procopius, urged him not to flee, Justinian sent the generals Belisarius and Mundus to the Hippodrome where the crowd had gathered. The soldiers sealed the exits and slaughtered the people trapped inside. [s1]",
-      "who_was_affected": "Citizens of Constantinople gathered in the Hippodrome.",
-      "what_the_records_show": "By the end of the day, about 30,000 people lay dead. [s1]",
+      "what_happened": "In January 532 the two chariot-racing factions in Constantinople joined forces after the authorities would not release their arrested members [s2] [s3]. The rioting became a revolt against Emperor Justinian I, and much of the city burned [s2] [s3]. On January 18 the crowd proclaimed a rival emperor, Hypatius, and gathered in the Hippodrome [s2] [s3]. After Empress Theodora, according to Procopius, urged him not to flee, Justinian’s generals Belisarius and Mundus attacked the crowd there [s2]. Their soldiers entered from separate sides and slaughtered the people trapped inside [s2] [s3]. Hypatius and Pompeius, another nephew of an earlier emperor, were killed the next day and thrown into the sea [s2].",
+      "who_was_affected": "People of Constantinople gathered in the Hippodrome, “a vast multitude crowding each other in great disorder” [s2].",
+      "what_the_records_show": "Procopius wrote that “there perished among the populace on that day more than thirty thousand” [s2]. Two later chronicles say 35,000 [s3].",
       "what_is_disputed": [
         {
           "question": "How many died?",
           "positions": [
             {
-              "view": "About 30,000 is the traditional figure; it comes from Byzantine writers, not a count.",
-              "source_id": "s1"
+              "view": "Procopius, who lived at the time, says more than 30,000.",
+              "source_id": "s2"
+            },
+            {
+              "view": "The later chronicles of Theophanes and the Chronicon Paschale say 35,000. All the figures come from writers, not from a count.",
+              "source_id": "s3"
             }
           ]
         }
@@ -50069,16 +50931,39 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Procopius, History of the Wars, Book I, chapter 24 (translated by H. B. Dewing, 1914)",
+        "publisher": "LacusCurtius, University of Chicago",
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/1F*.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Procopius worked for Belisarius, one of the two generals who led the killing."
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Nika riot",
+        "publisher": "Encyclopaedia Romana, University of Chicago",
+        "url": "https://penelope.uchicago.edu/encyclopaedia_romana/circusmaximus/nika.html",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Compares Procopius with the chronicles of Malalas, Theophanes and the Chronicon Paschale."
       }
     ],
     "us_role": {
       "bucket": "none",
       "text": "No U.S. role: this happened long before the United States existed."
     },
-    "review_notes": [
-      "Claims check against the source, but it is Tier 2/3; needs a Tier 1 source (a primary chronicle in translation) before publishing."
-    ],
-    "verified_on": "2026-12-18"
+    "review_notes": [],
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add Geoffrey Greatrex, “The Nika Riot: A Reappraisal” (Journal of Hellenic Studies, 1997)."
+    ]
   },
   {
     "status": "review",
