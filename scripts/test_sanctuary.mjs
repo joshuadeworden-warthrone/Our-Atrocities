@@ -570,7 +570,9 @@ try{
  // The page itself: no unknown words, every statement has a source, and the whole history can be read without 3D or scripts.
  const data=DATA;for(const l of data.learn)assert(text.includes(`id="about-${l.id}"`),l.id);assert.deepEqual(Object.keys(data.things),Object.keys(TYPES));assert.deepEqual(Object.keys(data.places),PLACES);for(const k in data.which)assert.deepEqual(Object.keys(data.which[k]),TYPES[k].of);assert.deepEqual(Object.keys(SIGN),TYPES.symbol.of);
  for(const n of want.length?want:Object.keys(PARTS)){const t=Date.now();await PARTS[n]();console.log(`${n} passed (${((Date.now()-t)/1000).toFixed(0)} s)`);}
-}catch(e){  // What each open page showed when the test stopped, and whether it still answered
+}catch(e){  // What each open page showed when the test stopped, and whether it still answered and still drew
+ const alive=()=>new Promise(done=>{const t=performance.now(),R=globalThis.Sanctuary?.room,say=v=>done(JSON.stringify({picture:v,timer:Math.round(performance.now()-t),seen:document.visibilityState,focus:document.hasFocus(),room:R?{running:R.running,still:R.still,gone:!!R.gone,lost:R.gl.getContext().isContextLost(),ratio:R.ratio}:null,toast:document.querySelector('.s-toast')?.textContent}));requestAnimationFrame(()=>say(Math.round(performance.now()-t)+' ms'));setTimeout(()=>say('none in 4 s'),4000);});
+ for(const page of browser.contexts().flatMap(c=>c.pages()))console.log('Drawing:',await Promise.race([page.evaluate(alive).catch(x=>x.message),new Promise(r=>setTimeout(r,8000,'no answer in 8 seconds'))]));
  for(const page of browser.contexts().flatMap(c=>c.pages()))console.log('Open page:',await Promise.race([page.evaluate(()=>[location.hash,document.activeElement?.className||document.activeElement?.tagName,document.querySelector('#s-app .s-panel')?.innerText.slice(0,200)].join(' | ')).catch(x=>x.message),new Promise(r=>setTimeout(r,8000,'no answer in 8 seconds'))]));
  throw e;
 }finally{await browser.close();}
