@@ -53,14 +53,22 @@ def check_tarot(t):
     ids = [f"m{i:02d}" for i in range(22)] + [f"{s}{i:02d}" for s in "wcsp" for i in range(1, 15)]
     if [c["id"] for c in t["cards"]] != ids or len({c["name"] for c in t["cards"]}) != 78 or len({c["es"] for c in t["cards"]}) != 78: raise SystemExit("sanctuary-tarot.json: the 78 cards must be there once each, in order")
     for c in t["cards"]:
-        if not all([c["see"], c["ask"], *c["think"], c["waite"][0]]) or len(c["think"]) != 2 or len(c["waite"]) != 2 or not c["ask"].endswith("?"): raise SystemExit(f"sanctuary-tarot.json: {c['id']} is missing a part")
+        if "see" in c: raise SystemExit(f"sanctuary-tarot.json: {c['id']}: what is in the picture belongs to a deck, under decks, not to the card")
+        if not all([c["ask"], *c["think"], c["waite"][0]]) or len(c["think"]) != 2 or len(c["waite"]) != 2 or not c["ask"].endswith("?"): raise SystemExit(f"sanctuary-tarot.json: {c['id']} is missing a part")
         if ("old" in c) != (c["id"][0] == "m"): raise SystemExit(f"sanctuary-tarot.json: {c['id']}: the trumps, and only they, have an older name")
         for f in (f"{c['id']}.webp", f"small/{c['id']}.webp"):
             if not (ROOT / "assets/sanctuary/tarot" / f).exists(): raise SystemExit(f"assets/sanctuary/tarot/{f} is missing")
+    seen = {}
+    for k, x in t["decks"].items():
+        if list(x["art"]) != ids or not x["credit"]: raise SystemExit(f"sanctuary-tarot.json: the deck {k} must say who made it and describe each of its own 78 pictures, in order")
+        for i, a in x["art"].items():
+            if not a["see"] or bool(a.get("said")) == bool(a.get("signs")): raise SystemExit(f"sanctuary-tarot.json: {k} {i} needs what is in the picture, and either our words (signs) or Waite's (said)")
+            if a["see"] in seen: raise SystemExit(f"sanctuary-tarot.json: {k} {i} has the same description as {seen[a['see']]}")
+            seen[a["see"]] = f"{k} {i}"
     for s in t["spreads"]:
         if not 1 <= len(s["places"]) <= 12 or len(s.get("at", s["places"])) != len(s["places"]) or s["kind"] not in ("ours", "documented"): raise SystemExit(f"sanctuary-tarot.json: {s['id']} does not fit on the table")
         if s["kind"] == "documented" and not s.get("note"): raise SystemExit(f"sanctuary-tarot.json: {s['id']} must say what we changed")
-    text = " ".join([*(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values())])
+    text = " ".join([*(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values()), *(s for x in t["decks"].values() for s in x["suits"].values())])
     if any(int(n) > len(t["sources"]) for n in re.findall(CITE, text)): raise SystemExit("sanctuary-tarot.json cites a source that is not there")
 
 def check_divination(d, hexagrams, data):
@@ -284,8 +292,10 @@ def long_texts():
     for x in c["days"] + read("sanctuary-flame.json")["days"]: put(x["name"], x["text"])
     for x in d["runes"]: put(x["name"], x["verse"], x["ask"], *x.get("note", [])[:1])
     for x in read("sanctuary-iching.json")["hexagrams"]: put(x["name"], x["ask"])
-    put("tarot", *t["fair"], *(x["text"] for x in t["suits"].values()), *(x["about"] for x in t["decks"].values()))
-    for x in t["cards"]: put(x["id"], x["see"], *x["think"], x["ask"])
+    put("tarot", *t["fair"], *(x["text"] for x in t["suits"].values()), *(s for x in t["decks"].values() for s in (x["about"], x["credit"], *x["suits"].values())))
+    for k, x in t["decks"].items():
+        for i, a in x["art"].items(): put(f"{k} {i}", a["see"], a.get("signs"))
+    for x in t["cards"]: put(x["id"], *x["think"], x["ask"])
     for x in t["spreads"]: put(x["id"], x.get("note"), *(place[2] for place in x["places"]))
     return out
 
