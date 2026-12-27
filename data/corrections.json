@@ -2,6 +2,61 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-imjin-war",
+      "date": "2026-12-27",
+      "record": "imjin-war",
+      "kind": "number",
+      "before": "At least 125,000 Koreans died; 60,000 to 70,000 were taken to Japan as prisoners.",
+      "after": "Over 200,000 Koreans died; 20,000 to 100,000 were taken to Japan.",
+      "why": "The earlier figures came from an encyclopedia article, which cannot carry a number. Two journal articles of 2026 give the new ones, and a Korean study estimates at least 450,000 dead.",
+      "sources": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-spanish-conquest-of-the-inca",
+      "date": "2026-12-27",
+      "record": "spanish-conquest-of-the-inca",
+      "kind": "number",
+      "before": "About 7,000 Inca were killed at Cajamarca.",
+      "after": "Eyewitnesses counted from 2,000 to 8,000 dead at Cajamarca.",
+      "why": "Pizarro’s secretary, who was there, wrote of two thousand killed. Three other eyewitnesses gave 6,000 to 8,000, and John Hemming notes that their numbers grew with time.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-sichuan-massacres",
+      "date": "2026-12-27",
+      "record": "sichuan-massacres",
+      "kind": "date",
+      "before": "1644 to 1646.",
+      "after": "1644 to 1647.",
+      "why": "Zhang Xianzhong was killed by Qing forces in 1647.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-massacre-of-the-latins",
+      "date": "2026-12-27",
+      "record": "massacre-of-the-latins",
+      "kind": "date",
+      "before": "1182.",
+      "after": "April 1182.",
+      "why": "A 2022 study dates the attack to April 1182.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-zanj-rebellion",
       "date": "2026-12-27",
       "record": "zanj-rebellion",
