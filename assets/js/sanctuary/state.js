@@ -12,7 +12,7 @@ export const TYPES = {  // r: how much room it takes on the altar, in meters. do
 };
 const LATER = ['symbol', 'artifact', 'deck'];  // Things that version 1 of this file does not know and would throw away
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
-export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'high'];
+export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'];
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
 export const PARTS = ['prepare', 'open', 'words', 'act', 'quiet', 'close'], QUIET = [0, 1, 3, 5, 10, 20], MOST_RITUALS = 40, MOST_STEPS = 20, MOST_NOTES = 200;

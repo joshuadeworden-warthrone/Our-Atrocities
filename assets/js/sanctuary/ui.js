@@ -75,9 +75,15 @@ function openSaved(a) { const was = { place: S.place, cloth: S.cloth, things: S.
 const allLit = () => { const c = S.things.filter(o => TYPES[o.type].does === 'light' && o.type !== 'incense'); return c.length && c.every(o => o.on); };
 function every() { const on = !allLit(); S.things.forEach(o => { if (TYPES[o.type].does === 'light' && o.type !== 'incense' && o.on !== on) { o.on = on; room?.sync(o); } }); save(); draw(); }
 
+// Counting on the prayer beads: only when someone presses, one bead at a time, and only for this visit. Nothing about it is saved, and no words or number of rounds are suggested.
+const BEADS = 33, reached = new Map();
+function bead(o, n) { reached.set(o.id, n); room?.mark(o.id, n); draw(); live(n ? `${t('Bead')} ${n} ${t('of')} ${BEADS}${n === BEADS ? '. ' + t('You have gone round the whole string.') : ''}` : t('The count is cleared.')); }
 function controls(o) {  // The same controls in the Altar list and on the small card over the picture
   const T = TYPES[o.type], out = [];
   if (T.does) out.push(btn(action(o), () => act(find(o.id)), { class: 's-act' }));
+  if (o.type === 'book') out.push(btn(t('Read your journal'), () => book.show(), { class: 's-do' }));
+  if (o.type === 'beads') { const n = reached.get(o.id) || 0; out.push(el('div', { class: 's-count', role: 'group', 'aria-label': t('Count on the beads') }, el('p', { class: 's-hint' }, n ? `${t('Bead')} ${n} ${t('of')} ${BEADS}` : t('Count on the beads, if you like. Your place is kept for this visit only.')),
+    el('div', { class: 's-row' }, btn(t(n === BEADS ? 'Go round again' : 'Next bead'), () => bead(o, n % BEADS + 1), { class: 's-do' }), n ? btn(t('Clear the count'), () => bead(o, 0), { class: 's-link' }) : ''))); }
   if (T.of) out.push(el('div', { class: 's-one-of' }, o.type === 'symbol' && sign(o.of), el('label', { class: 's-field' }, t(o.type === 'symbol' ? 'Symbol' : 'Object'), el('select', { onchange: e => { o.of = e.target.value; change(o); live(`${called(o)}, ${faith(o)}`); } }, T.of.map(k => el('option', { value: k, selected: k === o.of }, `${called({ type: o.type, of: k })} (${faith({ type: o.type, of: k })})`))))));
   if (T.colors) out.push(choice(t('Color'), 'color-' + o.id, T.colors.map(c => [c, t(c[0].toUpperCase() + c.slice(1))]), o.color, v => { o.color = v; change(o); }));
   if (T.text) out.push(el('label', { class: 's-field' }, t(o.type === 'note' ? 'Your words' : 'A name, or a few words'), el(o.type === 'note' ? 'textarea' : 'input', { rows: 4, maxlength: T.text, value: o.text, autocomplete: 'off', oninput: e => { o.text = e.target.value; change(o, 'text'); } }), el('small', {}, t('Only you can see this. It is saved in this browser.'))));
@@ -135,9 +141,9 @@ const PANELS = {
     !S.flat && range(t('Room light'), S.light, v => { S.light = v; room?.setLight(v); save(); }),
     choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')]], S.sound, v => { S.sound = v; sound.level(S.volume, S.mute); sound.play(v); save(); }),
     range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
-    !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right']].map(([k, n]) => btn(t(n), () => room?.view(k))))),
+    !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right'], ['seat', 'Seated at the altar'], ['film', 'A slow walk']].map(([k, n]) => btn(t(n), () => { room?.view(k); if (k === 'film' && still()) toast(t('Movement is turned off, so the view stays in one place.')); }))), el('p', { class: 's-hint' }, t('A slow walk moves the view gently by itself until you touch the picture.'))),
     !S.flat && choice(t('Movement'), 'motion', [['moving', t('Moving')], ['still', t('Still')]], still() ? 'still' : 'moving', v => { S.motion = v; save(); root.classList.toggle('s-still', still()); room?.setStill(still()); }),
-    !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(where()); } }),
+    !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['balanced', t('Balanced')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(where()); } }),
     el('div', { class: 's-stack' }, btn(t(S.flat ? 'Turn on 3D' : 'Turn off 3D'), () => flat(!S.flat)))]]
 };
 const hall = flame({ reading: () => reading(), el, btn, icon, iconBtn, choice, DATA, app, save, toast: (...a) => toast(...a), draw: () => draw(), say, live: s => live(s), still, state: () => S, room: () => room, inside: () => inside, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, show: name => { panel = name; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) });
