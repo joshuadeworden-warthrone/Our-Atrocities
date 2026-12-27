@@ -1819,6 +1819,20 @@
   "saved": "2026-12-24",
   "sha256": "4d902ce1ab119a02c3384bb518b834404136a99468e54f6764973947aff7ce04"
  },
+ "assets/photos/fs-f1921-2-001-f87552.webp": {
+  "from": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/fs/FS-F1921.2_001.jpg",
+  "w": 1200,
+  "h": 599,
+  "saved": "2026-12-27",
+  "sha256": "3ec907a540b15fea1940216572c16aa7d00f275886c858cb36e9c81921c640de"
+ },
+ "assets/photos/fs-s2018-1-9-001crop-2cb489.webp": {
+  "from": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/fs/FS-S2018.1.9_001crop.jpg",
+  "w": 1200,
+  "h": 801,
+  "saved": "2026-12-27",
+  "sha256": "691ff280af42e438285ed6a1a5306c4fba73d4c294a38b5358b3241823d8e153"
+ },
  "assets/photos/gacaca-trial-e665a4.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Gacaca_trial.jpg?width=1200",
   "w": 1200,
@@ -3001,6 +3015,13 @@
   "h": 961,
   "saved": "2026-12-23",
   "sha256": "f215fdfc2e77cc39d50800726d6f40e89727dab36866177cce4aa76bb2acebdf"
+ },
+ "assets/photos/npg-npg-87-181-244548.webp": {
+  "from": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_87_181.jpg",
+  "w": 824,
+  "h": 1200,
+  "saved": "2026-12-27",
+  "sha256": "0cf91100408f711848ca6fa1b5c2414a49bffa88d3af3f03e5f9e2d8f00898a6"
  },
  "assets/photos/nsala-of-wala-in-the-nsongo-district-0e2533.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Nsala_of_Wala_in_the_Nsongo_District.jpg?width=1200",
