@@ -133,6 +133,7 @@ export function journal(ui) {
 
   return {
     box, sync, on, show, write(more) { here = true; ui.close(); want = { ...want, kind: '', folder: '', tag: '', only: '' }; start({ kind: 'reflection', ...more }); },
+    about(k, o) { here = true; ui.close(); turn(k, o, true); focus('.b-leaf textarea'); },  // A page that was just kept elsewhere, open to write on
     // Everything with a date, for the calendar
     pages: () => ['entries', 'notes', 'readings', 'casts'].flatMap(k => S()[k].filter(o => o.when).map(o => ({ id: k + (o.key || o.id), when: o.when, title: page(k, o).title, open: () => { here = true; ui.close(); turn(k, o); } }))),
     text() {  // The whole journal as a plain file that any program can read
