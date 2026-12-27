@@ -390,9 +390,9 @@ const PARTS={
    await page.evaluate(()=>Sanctuary.room.gl.getContext().getExtension('WEBGL_lose_context').loseContext());await page.waitForSelector('#s-app.is-flat');await page.click('[data-panel=light]');await page.check('[name=sound][value=wind]',{force:true});
    const s=await saved();assert.equal(s.sound,'wind');assert(!s.flat,'one bad moment does not turn 3D off for good');assert.deepEqual(await page.evaluate(()=>{const c=document.querySelector('#s-canvas');return [c.tabIndex,c.getAttribute('aria-hidden')];}),[-1,'true'],'a picture that is not there cannot be reached');
    assert.deepEqual(errors.filter(e=>!/context lost/i.test(e)),[]);await context.close();})());
-  jobs.push((async()=>{ // A small screen fetches the small pictures, a large one the large. Low quality is small everywhere.
+  const pictures=async()=>{ // A small screen fetches the small pictures, a large one the large. Low quality is small everywhere. It runs by itself: a full picture without a graphics card needs the whole machine.
    for(const [size,quality,half] of [[[390,844],'auto',true],[[1280,760],'auto',false],[[1280,760],'low',true]]){const {page,enter,context}=await visit({size,state:{quality}}),got=[];page.on('request',r=>/sanctuary\/(stone|floor|plaster|wood)(-n)?(-half)?\.webp/.test(r.url())&&got.push(r.url()));await enter();
-    assert(got.length>=2);assert.deepEqual(got.filter(u=>u.includes('-half')!==half),[],`${size} ${quality}`);await context.close();}})());
+    assert(got.length>=2);assert.deepEqual(got.filter(u=>u.includes('-half')!==half),[],`${size} ${quality}`);await context.close();}};
   jobs.push((async()=>{ // Three pictures a second: the picture gets simpler by itself, and the fire keeps real time. The clock is stepped by hand, so that a busy test machine changes nothing.
    const {page,enter,context}=await visit({size:[500,400],state:{quality:'auto',place:'woodland'}});await enter();const r=await page.evaluate(()=>{const R=Sanctuary.room,grass=()=>{let n=0;R.place.traverse(o=>{if(o.isInstancedMesh)n+=o.count;});return n;};R.stop();R.still=false;let fire=0,cb;const was=grass();R.frame=dt=>{fire+=dt;};
     window.requestAnimationFrame=f=>{cb=f;return 1;};window.cancelAnimationFrame=()=>{};R.start();let t=performance.now();for(let i=0;i<60;i++){t+=330;cb(t);}return {fire,ratio:R.ratio,shadow:R.lamps[0].castShadow,less:grass()<was};});
@@ -409,7 +409,7 @@ const PARTS={
    assert(await page.locator('.s-panel [lang=en]').count()>0);assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.s-panel h2,.s-panel button')].filter(e=>/^(Práctica|Volver|Empezar|Comenzar)/.test(e.textContent)&&e.closest('[lang]').lang!=='es').length),0,'Spanish words stay Spanish');await context.close();})());
   jobs.push((async()=>{ // A phone on its side with a panel open: the buttons at the top do not touch.
    const {page,enter,panel,context}=await visit({size:[844,390]});await enter();await panel('practice');assert.deepEqual(await page.evaluate(()=>{const b=[...document.querySelectorAll('.s-top button')].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left);return b.slice(1).filter((x,i)=>x.left-b[i].right<6).length;}),0);await context.close();})());
-  await Promise.all(jobs);
+  await Promise.all(jobs);await pictures();
  },
  // Meditation: every choice can be left out, the breath keeps its pace, chimes come when asked for and never in silence, and one press ends it.
  async sit(){
