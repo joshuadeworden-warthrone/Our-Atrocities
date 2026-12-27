@@ -8,7 +8,7 @@ const data = read('data/control-center.json'), icons = read('data/icons.json');
 const browser = await chromium.launch(); let failed = 0;
 const DAY = 864e5, films = {films: {galileo: {mark: {scene: 'hour', at: 3}, when: Date.now()}}};
 async function visit(path, {store = {}, lang = 'en', size = [1440, 900], ...more} = {}) {
-  const context = await browser.newContext({viewport: {width: size[0], height: size[1]}, reducedMotion: 'reduce', locale: 'en-US', ...more}), page = await context.newPage(); page.errors = [];
+  const context = await browser.newContext({viewport: {width: size[0], height: size[1]}, reducedMotion: 'reduce', locale: 'en-US', ...more}), page = await context.newPage(); page.errors = []; page.setDefaultTimeout(60000);
   await context.addInitScript(([store, lang]) => { if (sessionStorage.seeded) return; sessionStorage.seeded = 1; if (lang === 'es') store = {...store, 'oa-research-language': 'es', 'oa-prefs': {lang: 'es'}}; for (const [k, v] of Object.entries(store)) localStorage.setItem(k, typeof v === 'string' && k === 'oa-sanctuary' ? v : JSON.stringify(v)); }, [store, lang]);
   page.on('pageerror', e => page.errors.push(e.message)); await page.goto(base + path, {waitUntil: 'load'}); return page;
 }
@@ -127,6 +127,8 @@ const PARTS = {
     assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
   },
 };
-const wanted = Object.keys(PARTS).filter(p => !only.length || only.includes(p)), queue = [...wanted];
-await Promise.all([0, 1, 2].map(async () => { for (let p; (p = queue.shift());) try { await PARTS[p](); console.log(`Passed: ${p}`); } catch (e) { failed++; console.log(`FAILED: ${p}\n${e.message.slice(0, 1200)}`); } }));
+// The pages with 3D take turns at the end: without a graphics card two of them at once can hold a click up for a minute, so each starts with every other page closed.
+const HEAVY = ['atlas', 'observatory', 'inside', 'layouts'], wanted = Object.keys(PARTS).filter(p => !only.length || only.includes(p)), light = wanted.filter(p => !HEAVY.includes(p));
+const run = async p => { try { await PARTS[p](); console.log(`Passed: ${p}`); } catch (e) { failed++; console.log(`FAILED: ${p}\n${e.message.slice(0, 1200)}`); } };
+await Promise.all([0, 1, 2].map(async () => { for (let p; (p = light.shift());) await run(p); })); for (const p of wanted.filter(p => HEAVY.includes(p))) { await Promise.all(browser.contexts().map(c => c.close())); await run(p); }
 await browser.close(); if (failed) process.exit(1); console.log(`Passed all ${wanted.length} parts.`);
