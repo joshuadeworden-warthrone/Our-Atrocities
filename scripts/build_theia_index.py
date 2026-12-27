@@ -111,6 +111,9 @@ def build():
     # The Sanctuary's public texts (Theia.sanctuary). What visitors make there stays in their browsers and can never be in this file.
     from build_sanctuary import search_index as sanctuary_index
     index["sanctuary"] = sanctuary_index()
+    # The Virtual Museum: exhibitions, scenes and objects (Theia.museum).
+    from build_museum import search_index as museum_index
+    index["museum"] = museum_index()
     out = DATA / "theia-index.json"
     out.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(index["events"]), len(index["people"]), out.stat().st_size

@@ -438,3 +438,18 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **The list of sources is made, not written.** It holds every source that an entry cites, once, with the entries that cite it. The test compares it with the data.
 - **Review is recorded, never assumed** (`review` in `data/sanctuary.json`). Four steps: written from sources, checked line by line, read by a specialist, read by the community. Every entry shows how far it has come, and the page counts from `review.done`. Add a line there only when that review has happened, with who did it as they agreed to be named, and the day. On Dec 27 2026 the list is empty: no person has checked an entry line by line, and no specialist or community has read one. The wording of the four steps and of what we promise reviewers is a draft by Claude until Joshua confirms it.
 - **What is only in English says so.** On the Spanish page an entry with a text that has no Spanish carries a note, and the review part says that the Spanish is our own and unreviewed.
+
+## 20. The Virtual Museum (Joshua, Dec 27 2026)
+
+`museum.html` and `museum/<exhibition>.html` are written by `scripts/build_museum.py` from `data/museum/<exhibition>.json`. How the film works, and how to add one, is in [museum.md](museum.md). The rules for what an exhibition may say:
+
+- **Three things stay apart:** what was found, what people did, and what they may have believed. A sentence about belief says "may", "perhaps" or "some researchers think", unless the people themselves wrote it down.
+- **Every spoken line has a source** that someone has opened, or is marked `own` when it is our question or summary. The build stops without one or the other.
+- **A claim that people argue about gets a card:** how strong the evidence is (strong, good with some doubt, contested, unknown), what supports it, and what limits it or speaks against it. The last part is never empty.
+- **A picture says what it is.** Original object, photograph of a place, replica, map, our drawing or our reconstruction: the label is on the screen while the picture is. A replica is never called an original. A drawing of a grave shows a position, not a body, and says that it is not a measured plan.
+- **The voice is synthetic and the page says so.** It never speaks as a person from the past.
+- **Human remains** are shown only where the film needs them, with a line of warning, a way to skip and a way to hide the picture. The words tell the same story without it.
+- **Pictures** need a license that lets this site use them, with the maker, the license and a link in the credits.
+- **Living traditions are not evidence about the past.** People today are not shown as leftovers of an earlier age.
+- **What a visitor does stays with the visitor.** Place, bookmarks and settings are in `localStorage` under `oa-museum`, and no search reads them.
+- Test: `node scripts/test_museum.mjs`.

@@ -2,6 +2,76 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-romusha-forced-labor",
+      "date": "2026-12-27",
+      "record": "romusha-forced-labor",
+      "kind": "number",
+      "before": "About 12,000 of some 60,000 Allied prisoners and an estimated 80,000 to 100,000 Asian laborers died on the Thailand–Burma Railway.",
+      "after": "More than 12,500 prisoners of war died; estimates for the Asian laborers run from at least 60,000 to about 225,000.",
+      "why": "The earlier figures came from an encyclopedia article, which cannot carry a number. The Tokyo tribunal found at least 60,000 laborers dead, Australia’s Department of Veterans’ Affairs gives up to 90,000, and NIOD reports estimates of about 100,000 to about 225,000.",
+      "sources": [
+        "s2",
+        "s3",
+        "s4",
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-trans-saharan-indian-ocean-slave-trades",
+      "date": "2026-12-27",
+      "record": "trans-saharan-indian-ocean-slave-trades",
+      "kind": "number",
+      "before": "11 to 17 million people were taken across the Sahara, Red Sea and Indian Ocean.",
+      "after": "No total for the whole period is shown. Estimates for the Sahara up to 1500 run from about 3.5 million to nearly 6 million, and one estimate for the three trades from 1400 to 1900 is about 6 million.",
+      "why": "The earlier range came from an encyclopedia article, which cannot carry a number, and no opened study gives a total for the whole period.",
+      "sources": [
+        "s2",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-second-intifada-suicide-bombings",
+      "date": "2026-12-27",
+      "record": "second-intifada-suicide-bombings",
+      "kind": "number",
+      "before": "415 killed.",
+      "after": "525 people killed in suicide bombings from 2000 to 2005.",
+      "why": "The earlier figure was Human Rights Watch’s count of civilians killed in all kinds of attack up to August 2002. The new figure is the Israel Security Agency’s count for suicide bombings over the whole period, and includes members of the security forces.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-huang-chao-guangzhou-massacre",
+      "date": "2026-12-27",
+      "record": "huang-chao-guangzhou-massacre",
+      "kind": "date",
+      "before": "Guangzhou was taken about 878 to 879.",
+      "after": "Guangzhou was sacked in 879.",
+      "why": "John Chaffee, from the Chinese record, dates Huang Chao’s arrival to the fifth month of 879.",
+      "sources": [
+        "s3"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-figueiredo-report-indigenous-abuses",
+      "date": "2026-12-27",
+      "record": "figueiredo-report-indigenous-abuses",
+      "kind": "fact",
+      "before": "The report was rediscovered in 2013.",
+      "after": "The report was rediscovered in November 2012.",
+      "why": "Brazil’s National Truth Commission gives November 2012.",
+      "sources": [
+        "s2"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-imjin-war",
       "date": "2026-12-27",
       "record": "imjin-war",
