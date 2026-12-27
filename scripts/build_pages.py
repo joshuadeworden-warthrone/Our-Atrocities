@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270112e"
+ASSET_V = "20270113a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -608,13 +608,15 @@ def main():
     build_web.write_near(web, topics)
     build_web.write_lessons(web, topics)
     print(f"Wrote data/web.json: {len(web['nodes'])} entries, {len(web['links'])} links")
+    from build_sanctuary import flame, remembered
+    flame(); lit = remembered()  # which records a candle can be lit for
     bodies = json.loads(subprocess.run(["node", str(ROOT / "scripts" / "render_records.mjs")], capture_output=True, check=True, encoding="utf-8").stdout)
     for ev in events:
         desc = describe(ev.get("summary") or (ev.get("record") or {}).get("description") or ev.get("sections", {}).get("what_happened") or ev["title"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
               "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
-        (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]], ld), encoding="utf-8")
+        (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]].replace('<span>Verify this</span></a></div>', '<span>Verify this</span></a>' + (f'<a class="record-go" href="sanctuary.html#flame=event:{e_(ev["id"])}"><span class="record-ico ico-candle" aria-hidden="true"></span><span>Light a candle</span></a>' if ev["id"] in lit else '') + '</div>', 1), ld), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"

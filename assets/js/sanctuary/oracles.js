@@ -167,7 +167,7 @@ export function oracles(ui) {
       el('ul', { class: 's-things' }, entry({ name: 'Tarot cards', es: 'Cartas del tarot', line: 'All 78 cards, two decks, and spreads of your own', lineEs: 'Las 78 cartas, dos barajas y tus propias tiradas' }, () => go('tarot')), ok && D.systems.map(x => entry(x, () => go('system', x.id)))),
       ok ? el('div', { class: 's-stack' }, btn(t('Older and living ways'), () => go('history')), s.casts.length > 0 && btn(`${t('What you kept')} (${s.casts.length})`, () => go('kept'))) : waiting()]; },
     system: id => {
-      if (!needs(id)) return [home(), ...waiting()]; const x = sys(id), cards = id === 'oracle' || id === 'runes', top = [home(), el('div', {}, head(nameOf(x)), el('p', { class: 's-kind' }, kindOf(x)))], from = btn(t('Where this comes from'), () => origins(id));
+      if (!needs(id)) return [home(), ...waiting()]; const x = sys(id), cards = id === 'oracle' || id === 'runes', top = [home(), el('div', {}, head(nameOf(x)), el('p', { class: 's-kind' }, `${kindOf(x)}. ${t('On this page')}: ${say(...DATA.kinds.simulation).toLowerCase()}`))], from = btn(t('Where this comes from'), () => origins(id));
       if (TRY[id]) return [...top, el('p', { class: 's-hint' }, t('To try and understand. It gives no answers.')), ...TRY[id](), el('div', { class: 's-stack' }, from)];
       return [...top, el('p', { class: 's-hint' }, t('Something to think with. It cannot tell the future, and it does not claim to.')), id !== 'oracle' && english(),
         el('label', { class: 's-field' }, t('A question, if you have one'), el('textarea', { rows: 2, maxlength: 300, value: question, oninput: e => { question = e.target.value; } }), el('small', {}, t('Questions that start with “what” or “how” work better than “will I”.'))),

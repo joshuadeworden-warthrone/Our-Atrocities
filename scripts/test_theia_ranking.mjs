@@ -77,4 +77,8 @@ for(const q of ['Native Americans','Native American','American Indians'])await h
 const austria=await search('Austria');assert.ok(austria.includes('nazi-forced-labor'));assert.ok(!theory(austria[0]),'a documented record leads for Austria');
 assert.equal((await search('Arctic Ocean'))[0],'hollow-earth','half of a place name is not enough');
 assert.equal((await search('Mongolia'))[0],'mongol-conquests');assert.ok(!(await search('Native Americans')).includes('landsat'));
+// 14. The Sanctuary answers a question about a tradition, a practice or a day of remembrance, and stays out of a search about an event, a country or a people.
+const sacred=async q=>Array.from(await Theia.sanctuary(q),x=>x.name);
+for(const [q,name] of [['tarot','Tarot cards'],['the fool tarot','Tarot cards'],['I Ching','The I Ching'],['Ifa','Ifá'],['budismo','Buddhism'],['Metta Sutta','Buddhism'],['Ramadan','Ramadan begins'],['eternal flame','The Eternal Flame'],['Holocaust remembrance','Holocaust Remembrance Day'],['sanctuary','The Sanctuary']])assert.equal((await sacred(q))[0],name,q);
+for(const q of ['Holocaust','Gaza','Hiroshima','Nakba','Srebrenica','Nanjing','Wounded Knee','Armenian genocide','Canada','India','Iran','slavery','Jews','Jewish','Native Americans','trail of tears','Anne Frank','torture','war','book burning','stoning','moon landing','September 11','Emmett Till'])assert.deepEqual(await sacred(q),[],q);
 console.log(`Theia ranking passed: ${queries.length} searches and ${all.length} full titles.`);

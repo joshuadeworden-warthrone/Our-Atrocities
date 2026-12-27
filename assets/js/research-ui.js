@@ -180,6 +180,9 @@ function library(){
  function showProfiles(found){
   showBeside('library-profiles',tr('In Belief &amp; Power','En Creencia y poder'),found,'belief.html',tr('Open Belief &amp; Power','Abrir Creencia y poder'));
  }
+ function showSanctuary(found){
+  showBeside('library-sanctuary',tr('In the Sanctuary','En el Santuario'),found.map(function(s){return {url:s.url,name:tr(s.name,s.es),note:tr(s.note,s.noteEs)};}),'sanctuary.html',tr('About the Sanctuary','Sobre el Santuario'));
+ }
  async function render(reset){
   var version=++renderVersion;
   if(reset)currentPage=1;
@@ -217,8 +220,9 @@ function library(){
   var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
   var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
   var belief=q&&!killers&&window.Theia&&Theia.profiles?await Theia.profiles($('library-query').value).catch(function(){return [];}):[];
+  var sacred=q&&!killers&&window.Theia&&Theia.sanctuary?await Theia.sanctuary($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
-  showCases(found);showProfiles(belief);
+  showCases(found);showProfiles(belief);showSanctuary(sacred);
   $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
