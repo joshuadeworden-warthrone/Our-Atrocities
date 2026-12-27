@@ -15830,12 +15830,12 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "slavery-united-states",
       "columbus-hispaniola"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -15844,6 +15844,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked all 5 sources: Ouidah dates, 15,000-20,000 a year, 1851 and palm-oil facts, Law's findings and the chiefs' apology quote confirmed. Cut Ghezo, de Souza and the Kérékou apology (not in sources); dispute positions worded to the sources."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the engagement of January 13, 1852 between Britain and King Gezo as a Tier 1 source, and Robin Law’s history of Ouidah. The number of people affected changed from a yearly figure (15,000 to 20,000) to Law’s total of well over a million. Reopened the five earlier sources. Robert Harms’s remark and the whole-trade total of 12.5 million are no longer mentioned, because no opened source carries them. Cited each sentence. Published."
       }
     ],
     "id": "atlantic-slave-trade-ouidah",
@@ -15883,30 +15887,30 @@
           "kind": "slavery",
           "quote": "15,000 to 20,000 enslaved people a year were shipped from it"
         }
-      ],
-      "interpretation": [
-        {
-          "by": "Historian Robert Harms",
-          "quote": "'could not have endured' without the cooperation of a huge network of African rulers and merchants"
-        }
       ]
     },
     "scale": {
       "killed": null,
       "affected": {
-        "low": 15000,
-        "high": 20000,
-        "note": "enslaved people exported from Ouidah per year at its early-1700s peak (PBS)"
+        "low": 1000000,
+        "high": null,
+        "note": "Well over a million enslaved people shipped from Ouidah between the 1670s and the 1860s (Robin Law)."
       },
-      "notes": "About 12.5 million Africans were taken across the Atlantic in the whole trade (figure cited by Brown University)."
+      "notes": "At its peak in the first two decades of the 1700s, 15,000 to 20,000 people a year were shipped from Ouidah (PBS)."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Ouidah, on the coast of present-day Benin, became one of the busiest slave ports in Africa: the French moved their trading post there in 1671, and the English and Portuguese soon followed. In the first two decades of the 1700s, 15,000 to 20,000 enslaved people a year were shipped from it. In 1727-28 the inland Kingdom of Dahomey conquered Ouidah. Dahomey's early kings relied on slave-raiding rather than buying captives from the interior; from the mid-1700s Dahomey also acted as a middleman, buying captives from farther inland. The trade wound down after Brazil abolished its slave trade in 1851, and by 1865 palm oil had entirely replaced slaves in Ouidah's exports.",
-      "who_was_affected": "Men, women and children captured in wars and raids on peoples neighboring Dahomey, and from farther inland, who were sold to European and Brazilian traders and shipped to the Americas.",
-      "what_the_records_show": "Historian Robin Law's study of Dahomey (Journal of African History, 1989) documents the early reliance on slave-raiding and the later middleman role. In August 1999 Ghana's National House of Chiefs apologized for chiefs' role in the trade.",
+      "what_happened": "Ouidah, on the coast of present-day Benin, rose as an exporter of enslaved people in the late 17th century [s1]. In 1671 the French moved their trading post there, and the English and Portuguese soon followed [s1]. In the first two decades of the 1700s, 15,000 to 20,000 enslaved people a year were shipped from it [s1]. In 1727 to 1728 the inland Kingdom of Dahomey conquered Ouidah and made it the kingdom’s main port [s1]. Dahomey’s kings at first relied only on slave-raiding, and did not buy captives from the interior [s2]. From the middle of the 18th century Dahomey also acted as a middleman in the supply of captives from the interior [s2]. Britain blockaded Dahomey from January 1, 1852 [s7]. On January 13, 1852, King Gezo signed an engagement that abolished the export of slaves from his territories [s7]. By 1865 palm oil had entirely replaced slaves in Ouidah’s exports [s1].",
+      "who_was_affected": "The historian Robin Law estimates that well over a million enslaved people were shipped from Ouidah between the 1670s and the 1860s [s6]. That made it the second most important point of embarkation in Africa, behind Luanda [s6]. The kings of Dahomey captured and sold people from neighboring communities [s4]. Many of the captives did not survive the Atlantic crossing [s4].",
+      "what_the_records_show": "The records of the French, English and Portuguese forts at Ouidah are the most informative sources for the 18th century, and the English records are the best preserved [s6]. The engagement of 1852 has one article, and King Gezo refused the longer standard treaty that the British officers had brought [s7]. For a festival called Ouidah 92, local authorities laid out a three-mile memorial route from the town to the beach [s3]. Every January a Walk of Repentance is held in Ouidah [s3]. In August 1999 Ghana's National House of Chiefs apologized for the role that chiefs and elders had played in the trade [s5].",
       "what_those_responsible_said": [
+        {
+          "date": "1863",
+          "speaker": "King Glele of Dahomey, as reported by a British mission",
+          "quote": "He did not send slaves away in his own ships, but “white men” came to him for them",
+          "source_id": "s6"
+        },
         {
           "date": "1999-08-09",
           "speaker": "Odeefuo Boa Amponsem, Denkyirahene, President of Ghana's National House of Chiefs",
@@ -15916,27 +15920,14 @@
       ],
       "what_is_disputed": [
         {
-          "question": "Did African rulers sell 'their own people'?",
-          "positions": [
-            {
-              "view": "Dahomey's early kings supplied captives by raiding, including wars on neighbors such as the Mahi; whether they sold their own subjects is not settled by the sources here.",
-              "source_id": "s2"
-            },
-            {
-              "view": "Historian Robert Harms says the trade 'could not have endured' without the cooperation of a huge network of African rulers and merchants, and some West Africans today are reckoning with that complicity.",
-              "source_id": "s4"
-            }
-          ]
-        },
-        {
           "question": "Who bears the main responsibility?",
           "positions": [
             {
-              "view": "European and American demand, ships, financing and plantations drove the trade's scale.",
-              "source_id": "s3"
+              "view": "Robin Law writes that it was not Africans who turned up in ships at ports in Europe or America offering cargoes of slaves for sale.",
+              "source_id": "s6"
             },
             {
-              "view": "African states and merchants chose to supply it and profited from it.",
+              "view": "NPR reported that some West Africans are trying to reconcile the complicity of African rulers and slave merchants, and that there is still bad blood between descendants of raided villages and descendants of the Kingdom of Dahomey.",
               "source_id": "s4"
             }
           ]
@@ -15951,8 +15942,8 @@
         "publisher": "PBS",
         "url": "https://www.pbs.org/wonders/Episodes/Epi3/ouidah.htm",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -15961,8 +15952,8 @@
         "publisher": "Journal of African History, vol. 30, 1989 (Cambridge University Press)",
         "url": "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/slaveraiders-and-middlemen-monopolists-and-freetraders-the-supply-of-slaves-for-the-atlantic-trade-in-dahomey-c-17151850/25FD3A6506F945524A260237736CA0BB",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the abstract); claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -15971,8 +15962,8 @@
         "publisher": "History in Focus, Institute of Historical Research, University of London",
         "url": "https://archives.history.ac.uk/history-in-focus/Slavery/articles/araujo.html",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
@@ -15981,8 +15972,8 @@
         "publisher": "NPR",
         "url": "https://www.npr.org/2004/04/12/1833314/slaverys-bitter-legacy-in-w-africa",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s5",
@@ -15991,21 +15982,40 @@
         "publisher": "GhanaWeb",
         "url": "https://www.ghanaweb.com/GhanaHomePage/NewsArchive/National-House-Chiefs-apologises-for-chiefs-role-in-slave-trade-8270",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Ouidah: The Social History of a West African Slaving ‘Port’, 1727–1892 (Robin Law, 2004), Introduction",
+        "publisher": "James Currey and Ohio University Press",
+        "url": "https://api.pageplace.de/preview/DT0400.9781782049760_A43376574/preview-9781782049760_A43376574.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the introduction, in the publisher’s preview); claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Engagement between Her Majesty the Queen of England and the King and Chiefs of Dahomey, for the abolition of the traffic in slaves, January 13, 1852; printed in Dahomey and the Ending of the Trans-Atlantic Slave Trade: The Journals and Correspondence of Vice-Consul Louis Fraser, 1851–1852 (ed. Robin Law, 2012)",
+        "publisher": "The British Academy and Oxford University Press",
+        "url": "https://www.fonteshistoriaeafricanae.co.uk/wp-content/uploads/2024/02/Dahomey-and-the-Ending-of-the-Trans-Atlantic-Slave-Trade.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the engagement, Commander Forbes’s report of January 18, 1852, and the editor’s account of the negotiation); claims checked 2026-12-27",
+        "reliability": "The original is in the British National Archives (FO 84/886). It is read here in a scholarly edition."
       }
     ],
-    "review_notes": [
-      "Needs a Tier 1 source (e.g. SlaveVoyages.org embarkation data or contemporary records).",
-      "Cut until sourced: King Ghezo's campaigns, Francisco Félix de Souza, and Benin President Kérékou's 1999 apology (none in the sources).",
-      "First 'Who bears responsibility' position (European/American demand) cites s3, which doesn't state it; replace the source.",
-      "Whether Dahomey sold its own subjects, and 'Africans did not see themselves as one people', need a direct scholarly source."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the SlaveVoyages database estimate for Ouidah when it can be opened."
+    ]
   },
   {
     "id": "mkultra",
@@ -27433,11 +27443,11 @@
     "verified_on": "2026-12-17"
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "iran-war-2026"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27446,6 +27456,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked all 3 sources. Fixed a real error: the victims were not 'mostly girls' (Amnesty: 66 boys, 54 girls of 110 listed). UN wording matched to the quoted report; NYT-specific attribution replaced with what Time reports. Needs Tier 1."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the UN human rights office’s release on the Fact-Finding Mission’s report as a Tier 1 source and reopened the three earlier sources. The upper death figure changed from 175 to 156, because no opened source carries 168 or 175. Cited each sentence. Published."
       }
     ],
     "id": "minab-school-strike-2026",
@@ -27479,24 +27493,37 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "at least 110 schoolchildren killed"
+          "quote": "at least 110 school children were among the dead"
+        }
+      ],
+      "legal": [
+        {
+          "status": "inquiry",
+          "by": "UN Independent International Fact-Finding Mission on Iran (September 2026)",
+          "quote": "amounted to the war crime of making a civilian object the object of an attack"
+        },
+        {
+          "status": "pending",
+          "by": "U.S. Department of Defense command investigation (opened March 2026)",
+          "quote": "the investigation was ongoing"
         }
       ]
     },
     "scale": {
       "killed": {
         "low": 150,
-        "high": 175
+        "high": 156,
+        "note": "UN Fact-Finding Mission: over 150 killed, about 120 of them children. Iranian authorities: 156. Amnesty International could not independently corroborate the number."
       },
       "affected": null,
-      "notes": "Iranian authorities: 156 dead. UN mission: over 150, about 120 of them children. Some reports give 168 or 175. Amnesty could not independently verify the toll."
+      "notes": "The judiciary’s list of March 3, 2026 gave at least 110 children (reported as 66 boys and 54 girls), 26 teachers and four parents."
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "At about 10:45 a.m. on February 28, 2026, roughly an hour into the U.S.-Israeli attack on Iran, missiles struck an elementary school in Minab next to a Revolutionary Guard naval compound. Satellite images show the school had been walled off from the compound since at least 2016. The western half of the school was destroyed.",
-      "who_was_affected": "Schoolchildren, boys and girls, and staff. Amnesty documented at least 110 schoolchildren killed by March 3 (66 boys and 54 girls in the judiciary's list).",
-      "what_the_records_show": "Gen. Dan Caine confirmed on March 2 that U.S. Navy Tomahawks were fired in southern Iran on February 28. A U.S. official said outdated Defense Intelligence Agency target coordinates likely caused the strike. The Pentagon's investigation was still open in September 2026. The UN fact-finding mission found the U.S. failed to verify that the building was a military objective and that the strike 'went beyond mere negligence.'",
+      "what_happened": "United States and Israeli air strikes on Iran began at 9:45 a.m. local time on February 28, 2026 [s1]. The governor of Hormozgan province said that Shajareh Tayyebeh Elementary School in Minab was struck one hour later, at 10:45 a.m. [s1]. The school was hit together with 12 other structures in an adjacent Islamic Revolutionary Guard Corps compound [s1]. The building that held the school had been separated from the rest of the compound since at least 2016 [s1]. Satellite images from March 4 show the western half of the school building destroyed [s1].",
+      "who_was_affected": "Both girls and boys attended the school [s1]. According to the Iranian authorities, 156 people were killed [s1]. On March 3, 2026, the judiciary’s news agency announced that at least 110 school children were among the dead, as well as 26 teachers and four parents [s1]. Amnesty International said that it could not independently corroborate the number of people killed [s1]. The UN Fact-Finding Mission on Iran reported that the strike killed over 150 people, including approximately 120 girls and boys [s4].",
+      "what_the_records_show": "On March 2, 2026, Gen. Dan Caine, Chairman of the Joint Chiefs of Staff, confirmed that the U.S. Navy had fired Tomahawk missiles in southern Iran on February 28 [s1]. The Pentagon opened a formal command investigation in March, and a U.S. official told the Associated Press that the strike was likely the result of outdated target coordinates supplied by the Defense Intelligence Agency [s2]. The UN Fact-Finding Mission found reasonable grounds to believe that the strike in Minab amounted to the war crime of making a civilian object the object of an attack [s4]. Its report said that the failure to update the targeting databases and to verify that the building was a military objective “went beyond mere negligence” [s2]. In September 2026 the Pentagon said that the investigation was ongoing [s2].",
       "what_those_responsible_said": [
         {
           "date": "2026-03-09",
@@ -27505,7 +27532,7 @@
           "source_id": "s1"
         },
         {
-          "date": "2026-06-17",
+          "date": "2026-06",
           "speaker": "Donald Trump, U.S. President",
           "quote": "Nobody did that on purpose.",
           "source_id": "s2"
@@ -27516,11 +27543,15 @@
           "question": "Negligence or a war crime?",
           "positions": [
             {
-              "view": "U.S. officials say the strike was a mistake caused by outdated intelligence and is under investigation.",
+              "view": "A U.S. official said that the strike was likely the result of outdated target coordinates. The Pentagon’s investigation has not reported.",
               "source_id": "s2"
             },
             {
-              "view": "The UN mission found reasonable grounds of a war crime; Amnesty says the U.S. broke the laws of war by not taking feasible precautions.",
+              "view": "The UN mission said that the United States failed in its obligation to do everything feasible to verify that the school was a military objective.",
+              "source_id": "s3"
+            },
+            {
+              "view": "Amnesty International says that the evidence points to a failure to take feasible precautions, which is a serious breach of international humanitarian law.",
               "source_id": "s1"
             }
           ]
@@ -27535,8 +27566,8 @@
         "publisher": "Amnesty International",
         "url": "https://www.amnesty.org/en/latest/news/2026/03/usa-iran-those-responsible-for-deadly-and-unlawful-us-strike-on-school-that-killed-over-100-children-must-be-held-accountable/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -27545,8 +27576,8 @@
         "publisher": "TIME",
         "url": "https://time.com/article/2026/09/18/us-iran-israel-war-crimes-strike-minab-school-un-report/",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -27555,8 +27586,18 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/9/17/un-fact-finding-mission-says-us-committed-possible-war-crimes-in-iran",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Iran: Civilians trapped between extreme State repression and violations arising from devastating conflict with US, Israel, UN Fact-Finding Mission finds (press release, September 17, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/09/iran-civilians-trapped-between-extreme-state-repression-and-violations",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -27575,22 +27616,22 @@
         }
       ]
     },
-    "review_notes": [
-      "Needs Tier 1: the UN mission report PDF and the Pentagon investigation when released.",
-      "Victim photos must not be used (evidence standard 6)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Navy (Tomahawk cruise missiles), U.S. Central Command."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read the Fact-Finding Mission’s full report and the Pentagon’s investigation when it is released."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "us-boat-strikes-2025"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27599,6 +27640,10 @@
       {
         "date": "2026-12-17",
         "change": "Checked s1 (Al Jazeera): 150 aircraft, custody, Trump's 'run' Venezuela and quote confirmed (quote extended). 'Drug-trafficking charges' and 'indicted' softened to the source's wording. Congressional votes still to confirm."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the Senate and House roll calls, three UN human rights office statements (all Tier 1), two Reuters reports and BBC Mundo. Death toll changed from at least 40, an anonymous official’s early figure, to the Venezuelan government’s 100. The Senate vote is now described as what it was: a 50 to 50 vote, with the Vice President’s yea, on a point of order that blocked the resolution. The January 5 War Powers report is no longer mentioned, because the source that carried it could not be read that far. Cited each sentence. Published."
       }
     ],
     "id": "us-venezuela-raid-2026",
@@ -27630,29 +27675,34 @@
       "misconduct": [
         {
           "kind": "interference",
-          "quote": "whose government was removed by a foreign military"
+          "quote": "the forcible abduction of President Nicolás Maduro and his wife"
+        },
+        {
+          "kind": "killing",
+          "quote": "100 people died in the U.S. attack"
         }
       ]
     },
     "scale": {
       "killed": {
-        "low": 40,
-        "high": null
+        "low": 100,
+        "high": 100,
+        "note": "Venezuela’s interior minister: 100 dead. The defense minister counted 47 Venezuelan soldiers and Cuba 32 of its personnel. There is no independent count."
       },
       "affected": null,
-      "notes": "No official casualty count. An unnamed official told the New York Times at least 40 people were killed."
+      "notes": "UN experts wrote that the attack caused the loss of an unknown number of lives."
     },
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft struck Venezuelan air defenses and helicopters landed at President Nicolás Maduro's compound in Caracas. Maduro and his wife, Cilia Flores, were taken into U.S. custody and Maduro was flown to New York, over his alleged role in shipping drugs to the U.S. President Trump said the U.S. would 'run' Venezuela until a new leader was chosen.",
-      "who_was_affected": "Venezuelan soldiers and civilians killed in the strikes (at least 40 by one official account); the people of Venezuela, whose government was removed by a foreign military.",
-      "what_the_records_show": "The administration's January 5, 2026 War Powers report cites the president's authority as Commander in Chief. In Congress, a House war powers resolution failed 215 to 215 on January 22, and a Senate resolution failed 50 to 50 on January 14 with the Vice President breaking the tie. UN experts had called the earlier naval blockade of Venezuela illegal armed aggression in December 2025.",
+      "what_happened": "Early on January 3, 2026, about 150 U.S. aircraft took part in an operation that disabled Venezuela’s air defenses [s1]. Explosions rang out across Caracas, and the Venezuelan government said that the strikes also hit the states of Miranda, Aragua and La Guaira [s1]. U.S. helicopters landed at President Nicolás Maduro’s compound at 2:01 a.m., and Maduro and his wife, Cilia Flores, were taken into U.S. custody and flown to New York [s1]. President Trump said that the United States would “run” Venezuela until a new leader was chosen [s1].",
+      "who_was_affected": "Venezuela’s interior minister, Diosdado Cabello, said that 100 people died in the U.S. attack [s7]. The defense minister said that 47 Venezuelan soldiers were killed, nine of them women [s8]. Cuba said that 32 members of its military and intelligence services in Venezuela were killed [s7]. Venezuelan media reported at least two civilians killed, a woman of 80 and a woman of 45 [s9]. Trump said that a few U.S. personnel were injured and that he believed none was killed [s1].",
+      "what_the_records_show": "On December 24, 2025, UN experts said that the U.S. maritime blockade of Venezuela was illegal armed aggression under the General Assembly’s 1974 Definition of Aggression [s4]. On January 7, 2026, UN experts condemned the bombardment of Caracas and other cities and the forcible abduction of President Nicolás Maduro and his wife [s3]. They called the use of force a clear breach of Article 2(4) of the UN Charter [s3]. The UN High Commissioner for Human Rights said that the operation undermined the principle that states must not use force against the territorial integrity or political independence of any state [s10]. On January 14, 2026, the Senate voted 50 to 50, with the Vice President voting yea, to sustain a point of order against the privileged status of a resolution to remove U.S. forces from hostilities against Venezuela [s5]. On January 22, a House resolution to direct the removal of U.S. forces from Venezuela failed by 215 votes to 215 [s6].",
       "what_those_responsible_said": [
         {
           "date": "2026-01-03",
           "speaker": "Donald Trump, U.S. President",
-          "quote": "We're going to make sure that country is run properly. We're not doing this in vain.",
+          "quote": "We’re going to make sure that country is run properly. We’re not doing this in vain.",
           "source_id": "s1"
         }
       ],
@@ -27661,12 +27711,29 @@
           "question": "Law enforcement or illegal use of force?",
           "positions": [
             {
-              "view": "The administration presents it as a 'massive joint military and law enforcement raid' against a leader it accuses of drug shipping.",
+              "view": "The Secretary of Defense described it as part of a “massive joint military and law enforcement raid” against a leader whom the United States accuses of involvement in shipping drugs.",
               "source_id": "s1"
             },
             {
-              "view": "UN experts and many international lawyers say using force on another state's territory without Security Council approval or self-defense violates the UN Charter.",
-              "source_id": "s2"
+              "view": "UN experts say that the unprovoked use of armed force on Venezuelan territory breaches the UN Charter and may constitute the international crime of aggression.",
+              "source_id": "s3"
+            }
+          ]
+        },
+        {
+          "question": "How many people were killed?",
+          "positions": [
+            {
+              "view": "Venezuela’s interior minister gave 100 dead, without saying how many were soldiers.",
+              "source_id": "s8"
+            },
+            {
+              "view": "Two civil society groups counted 42 Venezuelan military dead by January 6, and Cuba counted 32 of its own personnel.",
+              "source_id": "s9"
+            },
+            {
+              "view": "UN experts wrote that the attack caused the loss of an unknown number of lives.",
+              "source_id": "s3"
             }
           ]
         }
@@ -27680,18 +27747,89 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/1/4/how-the-us-attack-on-venezuela-abduction-of-maduro-unfolded",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
-        "id": "s2",
-        "tier": 2,
-        "title": "Timeline of Boat Strikes and Related Actions",
-        "publisher": "Just Security",
-        "url": "https://justsecurity.org/124002/timeline-vessel-strikes-related-actions",
+        "id": "s3",
+        "tier": 1,
+        "title": "UN experts condemn US aggression against Venezuela (press release, January 7, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2026/01/un-experts-condemn-us-aggression-against-venezuela",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened 2026-12-17; tracker page truncated, Venezuela-related entries (war powers votes, UN experts on blockade) not confirmed"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "UN experts condemn United States blockade and aggression against Venezuela (press release, December 24, 2025)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-releases/2025/12/un-experts-condemn-united-states-blockade-and-aggression-against-venezuela",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Roll Call Vote 9, 119th Congress, 2nd Session: On the Point of Order re the privileged status of S.J.Res. 98 (January 14, 2026)",
+        "publisher": "United States Senate",
+        "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00009.htm",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Roll Call 48, H.Con.Res. 68: To direct the removal of United States Armed Forces from Venezuela that have not been authorized by Congress (January 22, 2026)",
+        "publisher": "Office of the Clerk, U.S. House of Representatives",
+        "url": "https://clerk.house.gov/Votes/202648",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Venezuela’s interior minister says 100 people died in U.S. attack (January 8, 2026)",
+        "publisher": "Reuters",
+        "url": "https://www.reuters.com/world/americas/venezuelas-interior-minister-says-100-people-died-us-attack-2026-01-08/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Forty-seven Venezuelan soldiers killed in US attack, minister says (January 16, 2026)",
+        "publisher": "Reuters",
+        "url": "https://www.reuters.com/world/americas/forty-seven-venezuelan-soldiers-killed-us-attack-minister-says-2026-01-16/",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "“No me dieron ninguna explicación de cómo murió”: qué se sabe de los militares y los civiles venezolanos muertos durante los ataques de EE.UU. (January 7, 2026)",
+        "publisher": "BBC News Mundo",
+        "url": "https://www.bbc.com/mundo/articles/cqj2v8507kdo",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "Read in Spanish."
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Türk says U.S. operation in Venezuela clearly undermines fundamental principle of international law (press briefing note, January 6, 2026)",
+        "publisher": "Office of the UN High Commissioner for Human Rights",
+        "url": "https://www.ohchr.org/en/press-briefing-notes/2026/01/turk-says-us-operation-venezuela-clearly-undermines-fundamental",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -27705,23 +27843,24 @@
         }
       ]
     },
-    "review_notes": [
-      "Confirm the war powers votes (House 215-215 on Jan 22; Senate 50-50 on Jan 14) and the UN experts' December 2025 'illegal armed aggression' statement with Tier 1 sources (congress.gov roll calls, OHCHR); s2 could not be read that far.",
-      "Casualty figure is a single anonymous-sourced floor; find an official or HRW count. Type conquest-occupation: ask Joshua."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: Joint force under 'Operation Absolute Resolve'."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the administration’s War Powers report of January 5, 2026 from an official copy.",
+      "The type is still “conquest and occupation”; that label is the editor’s to confirm."
+    ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "ice-detention-deaths-2025",
       "no-kings-protests"
     ],
-    "last_checked": "2026-12-21",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -27734,6 +27873,10 @@
       {
         "date": "2026-12-21",
         "change": "Added the December 15, 2026 murder charges in Alex Pretti's death (MPR News) and the Homeland Security response; replaced the statement that no charges had been filed."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Added the criminal complaint in the Pretti case and the Minnesota attorney general’s statement as Tier 1 sources, and reopened the three news sources. Added the medical examiner’s homicide ruling and the complaint’s account of the shots. President Trump’s remark about guns and the exact day the operation ended are no longer given, because the opened text does not carry them. The charged agent is still not named in the record. Cited each sentence. Published."
       }
     ],
     "id": "operation-metro-surge-2026",
@@ -27772,7 +27915,7 @@
       "legal": [
         {
           "status": "charges",
-          "by": "U.S. prosecutors",
+          "by": "Hennepin County Attorney’s Office (December 15, 2026)",
           "quote": "A charge is not a conviction, and the case has not been tried"
         }
       ]
@@ -27791,9 +27934,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "On December 1, 2025, the Department of Homeland Security began an immigration enforcement surge in the Twin Cities, home to the largest Somali community in the U.S. On January 7, 2026, an ICE officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, in her car; bystanders filmed it. On January 24, a Border Patrol agent shot and killed Alex Pretti, 37, a U.S. citizen and VA intensive-care nurse, after he stepped between agents and a woman; bystander video shows him holding only a phone, agents appearing to disarm him of a holstered, licensed gun, and then several shots into his back. Border czar Tom Homan announced the end of the operation on February 12.",
-      "who_was_affected": "Renée Good and Alex Pretti and their families; about 4,000 people arrested; Somali and Latino residents; protesters and journalists, some later charged.",
-      "what_the_records_show": "On December 15, 2026, Hennepin County prosecutors charged a Border Patrol agent with two counts of second-degree murder in the death of Alex Pretti [s3]. A charge is not a conviction, and the case has not been tried. It was the first criminal charge against a federal agent over the killing of Renée Good or Pretti [s3]. Prosecutors had not charged a second officer who fired at Pretti, and said the federal government had refused to share that officer's statement [s3]. No one had been charged in Good's death; Minnesota's attorney general said work on that case continues [s3]. Two federal agents were charged earlier over other uses of force during the operation [s2].",
+      "what_happened": "On December 1, 2025, an immigration enforcement operation that the Department of Homeland Security named Operation Metro Surge began in the Minneapolis–St. Paul area, home to the largest Somali community in the United States [s1]. More than 3,000 Homeland Security officers were deployed to Minnesota [s4]. On January 7, 2026, an Immigration and Customs Enforcement officer shot and killed Renée Good, 37, a U.S. citizen and mother of three, and witnesses recorded it on video [s1]. On January 24, federal officers shot Alex Pretti, 37, in the street near Nicollet Avenue and 26th Street in Minneapolis [s4]. He had been observing federal agents and was shot while coming to the aid of a woman whom an agent had shoved to the ground [s3]. In February 2026 the administration announced the end of the operation, after about 4,000 arrests [s1].",
+      "who_was_affected": "Two U.S. citizens, Renée Good and Alex Pretti, were killed by federal officers [s1]. Pretti was an intensive-care nurse at the veterans’ hospital in Minneapolis [s4]. About 4,000 people were arrested during the operation [s1].",
+      "what_the_records_show": "The Hennepin County Medical Examiner documented ten gunshot wounds on Alex Pretti’s body and ruled the manner of death a homicide [s4]. According to the criminal complaint, two officers fired ten shots in about five seconds, the first at near-contact range into his back [s4]. The complaint says that Pretti’s gun was never fired and that he held a valid permit to carry it [s4]. On December 15, 2026, Hennepin County prosecutors charged a Border Patrol agent with two counts of second-degree murder in Pretti’s death [s3]. A charge is not a conviction, and the case has not been tried [s3]. It was the first criminal charge against a federal agent over the killing of Renée Good or Pretti [s3]. Prosecutors did not charge the second officer who fired, and said that they wanted to see his statement first [s3]. Minnesota’s attorney general said that work on the Good case is ongoing [s5]. Two federal agents were charged earlier over other uses of force during the operation [s2].",
       "what_those_responsible_said": [
         {
           "date": "2026-01-07",
@@ -27802,10 +27945,10 @@
           "source_id": "s1"
         },
         {
-          "date": "2026-01",
-          "speaker": "Donald Trump, U.S. President, on Pretti",
-          "quote": "You can't have guns. You can't walk in with guns.",
-          "source_id": "s1"
+          "date": "2026-01-24",
+          "speaker": "U.S. Department of Homeland Security, on the Pretti shooting",
+          "quote": "fired defensive shots",
+          "source_id": "s3"
         },
         {
           "date": "2026-12-15",
@@ -27819,12 +27962,20 @@
           "question": "Were the shootings self-defense?",
           "positions": [
             {
-              "view": "Vice President Vance said the officer fired in self-defense because Good was trying to hit him with her car; officials said Pretti was armed (he carried a licensed, holstered gun).",
+              "view": "Vice President Vance said that the officer fired in self-defense because Good was trying to hit him with her vehicle.",
               "source_id": "s1"
             },
             {
-              "view": "Videos make the Good account unclear, and agents appear to have disarmed Pretti before the first shot; his attorney says murder charges are warranted.",
+              "view": "Homeland Security said that Pretti was armed with a handgun and that a struggle followed as agents tried to subdue him.",
+              "source_id": "s3"
+            },
+            {
+              "view": "In the videos it is unclear whether Good’s car touched the officer, who fired first from in front of the car and twice more from its side.",
               "source_id": "s1"
+            },
+            {
+              "view": "Prosecutors’ experts concluded that the use of deadly force against Pretti was unreasonable: he displayed no weapon and did not reach toward his waistband.",
+              "source_id": "s4"
             }
           ]
         }
@@ -27838,8 +27989,8 @@
         "publisher": "PBS NewsHour",
         "url": "https://www.pbs.org/newshour/nation/a-timeline-of-trumps-immigration-crackdown-in-minnesota",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -27848,8 +27999,8 @@
         "publisher": "FOX 9",
         "url": "https://fox9.com/news/ice-shootings-where-do-minnesotas-criminal-investigations-stand-aug-20-2026",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; claims checked 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -27858,8 +28009,29 @@
         "publisher": "MPR News",
         "url": "https://www.mprnews.org/story/2026/12/15/border-patrol-agent-charged-with-murder-in-alex-pretti-killing-during-minnesota-ice-surge",
         "archived_url": "",
-        "checked": "2026-12-21",
-        "link_status": "opened; charge claims checked 2026-12-21"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Amended complaint and statement of probable cause in the killing of Alex Pretti, State of Minnesota, Hennepin County District Court (prosecutor file 26A11669, December 2026)",
+        "publisher": "Hennepin County Attorney’s Office",
+        "url": "https://www.hennepinattorney.org/-/media/cao/news/2026/December/signed-color-complaint.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27",
+        "reliability": "A charging document. It sets out what prosecutors say they can prove; nothing in it has been tested at trial."
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Statement on the charges in the killing of Alex Pretti (press release, December 15, 2026)",
+        "publisher": "Office of the Minnesota Attorney General",
+        "url": "https://www.ag.state.mn.us/Office/Communications/2026/12/15_Ochoa.asp",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the passage on the Good case); claims checked 2026-12-27"
       }
     ],
     "current": {
@@ -27883,15 +28055,15 @@
         }
       ]
     },
-    "review_notes": [
-      "Need Tier 1: medical examiner rulings and the December 15, 2026 criminal complaint. The agent is not named here because a charge is not a finding of responsibility.",
-      "Cut until sourced: Hennepin County medical examiner's homicide ruling on Pretti, federal prosecutors leaving the U.S. Attorney's office, and use-of-force experts' views on the video (none are in s1 or s2)."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "perpetrated",
       "text": "The United States is listed as responsible: U.S. Immigration and Customs Enforcement; U.S. Border Patrol (Department of Homeland Security)."
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Add the medical examiner’s ruling in Renée Good’s death and any charging decision in her case."
+    ]
   },
   {
     "status": "published",
@@ -31110,8 +31282,8 @@
     ]
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-17",
+    "status": "published",
+    "last_checked": "2026-12-27",
     "content_warning": true,
     "parent": "gaza-genocide-allegation",
     "related": [
@@ -31133,6 +31305,10 @@
       {
         "date": "2026-12-17",
         "change": "Cited the U.S. role paragraph (SIPRI arms-import data, CRS aid overview) and replaced 'largest supplier' with the sourced figure."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Opened the UN experts’ release, Forensic Architecture’s report, the BBC and CNN, and reopened the two Al Jazeera reports and the Commission of Inquiry statement. The relatives are no longer named one by one and the mother’s reaction is no longer quoted, because no opened source carries them. The Washington Post investigation was removed because it could not be opened. Cited each sentence. Published."
       }
     ],
     "id": "hind-rajab-killing",
@@ -31166,14 +31342,19 @@
       "misconduct": [
         {
           "kind": "killing",
-          "quote": "the car came under heavy fire"
+          "quote": "Israeli forces fired more than 300 bullets into the car"
         }
       ],
       "legal": [
         {
           "status": "inquiry",
-          "by": "UN Commission of Inquiry",
-          "quote": "found the 162nd Division responsible"
+          "by": "UN Commission of Inquiry on the Occupied Palestinian Territory (2024)",
+          "quote": "the Israeli Army’s 162nd Division is responsible"
+        },
+        {
+          "status": "pending",
+          "by": "Israeli Military Police Criminal Investigation Division (opened August 2026)",
+          "quote": "opened a criminal investigation by the Military Police"
         }
       ]
     },
@@ -31181,28 +31362,22 @@
       "killed": {
         "low": 9,
         "high": 9,
-        "note": "Hind Rajab (5), six relatives, and Red Crescent paramedics Yusuf al-Zeino and Ahmed al-Madhoun; the UN Commission of Inquiry counts seven family members and two paramedics [s4]"
+        "note": "Seven members of one family, among them Hind Rajab (5), and two Red Crescent paramedics (UN Commission of Inquiry)."
       },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "sections": {
-      "what_happened": "On January 29, 2024, after Israeli evacuation orders for western Gaza City, five-year-old Hind Rajab and six relatives tried to leave the Tel al-Hawa neighborhood in a small car [s2]. Near a petrol station the car came under heavy fire [s1]. Hind's 15-year-old cousin Layan Hamada called the Palestine Red Crescent Society (PRCS), said a tank was next to them, and was killed on the line [s1]. Hind survived alone among her dead relatives and stayed on the phone with PRCS dispatchers for about three hours [s2]. After coordinating with Israeli authorities (COGAT), PRCS sent paramedics Yusuf al-Zeino and Ahmed al-Madhoun; contact with them and with Hind was lost soon after they reached the area [s5]. On February 10, 2024, rescuers and family found the relatives dead in the car and the burned-out ambulance with both paramedics about 50 meters away [s5].",
-      "who_was_affected": "Nine people were killed: Hind Rajab (born May 3, 2018); her great-uncle Bashar Hamada, his wife Ana'am, and their children Layan, Raghad, Sarah and Mohammad; and PRCS paramedics Yusuf al-Zeino and Ahmed al-Madhoun [s5].",
-      "what_the_records_show": "A June 2024 reconstruction by Forensic Architecture and Earshot with Al Jazeera's Fault Lines found an Israeli tank fired on the car from 13 to 23 meters away and that a tank shell hit the ambulance [s1]. It reported 335 bullet holes in the car and 64 shots in six seconds during Layan's call, and found it not plausible that the shooter could not see civilians inside [s3]. An April 2024 Washington Post investigation placed Israeli armored vehicles in the area on satellite images and found the ambulance was destroyed on the route COGAT had approved [s6]. On October 30, 2024, Navi Pillay, chair of the UN Commission of Inquiry on the Occupied Palestinian Territory, told the UN General Assembly that the Commission concluded the Israeli Army's 162nd Division was responsible, and that the killings were the war crimes of wilful killing and an attack on civilian objects [s4]. In August 2026 the Israeli military acknowledged for the first time that its troops fired at the car and opened a Military Police criminal investigation [s2].",
+      "what_happened": "On January 29, 2024, five-year-old Hind Rajab and six relatives tried to follow Israeli evacuation orders and leave their neighborhood in Gaza City by car [s2]. Israeli forces fired more than 300 bullets into the car [s2]. Hind’s 15-year-old cousin Layan Hamada called the Palestine Red Crescent Society, said that a tank was next to them, and was shot while on the line [s3]. Hind survived among her dead relatives and was on the phone with paramedics and her mother for three hours [s1]. The Red Crescent sent an ambulance after it received clearance from COGAT, a branch of the Israeli military [s2]. The crew told operators that they were nearing the place, and that was the last that operators heard from them or from Hind [s7]. On February 10, 2024, the bodies of Hind and her six relatives were found in the car, and the bodies of the two paramedics were found in their ambulance about 50 meters away [s3].",
+      "who_was_affected": "Seven members of one family were killed, among them five-year-old Hind Rajab, and two paramedics [s4]. The relatives were her aunt, her uncle and four cousins [s3]. The paramedics were Yusuf al-Zeino and Ahmed al-Madhoun of the Palestine Red Crescent Society [s7].",
+      "what_the_records_show": "Forensic Architecture and Earshot, working with Al Jazeera’s Fault Lines, mapped 335 bullet holes on the car [s3]. Earshot counted 64 gunshots in six seconds on the recording of Layan’s call, a rate of fire that it found consistent with weapons issued by the Israeli army [s3]. The reconstruction found that the tank was likely 13 to 23 meters away when it opened fire, and that a tank shell hit the ambulance directly [s1]. The ambulance was attacked after Israeli authorities had approved its journey, with a map and an approved route [s1]. On July 19, 2024, United Nations independent experts said that the killings may amount to a war crime, and called Israel’s claim that its troops were not in the area “unacceptable” [s5]. On October 30, 2024, Navi Pillay, who chaired the UN Commission of Inquiry, told the General Assembly that the Commission had concluded that the Israeli Army’s 162nd Division is responsible, and that the acts were the war crimes of wilful killing and an attack against civilian objects [s4]. The Israeli military had said that a preliminary investigation found its forces were “not present near the vehicle or within firing range” [s8]. On August 19, 2026, it confirmed for the first time that its troops had fired on the car, and opened a criminal investigation by the Military Police [s7].",
       "what_those_responsible_said": [
         {
-          "date": "2024-02",
-          "summary": "An early Israeli military statement to The Washington Post and CNN said Israeli forces were not present near the vehicle or within firing range.",
-          "source_id": "s6",
-          "speaker": "Israel Defense Forces"
-        },
-        {
           "date": "2026-08-19",
-          "quote": "The findings of the examination indicate that IDF troops fired at a vehicle that was approaching them... Due to alleged failures in the co-ordination of the movement of the Palestine Red Crescent ambulance, it has been decided to initiate a criminal investigation of the incident by Military Police Criminal Investigation Division.",
-          "source_id": "s7",
-          "speaker": "Israel Defense Forces"
+          "speaker": "Israel Defense Forces",
+          "quote": "The findings of the examination indicate that IDF troops fired at a vehicle that was approaching them",
+          "source_id": "s8"
         }
       ],
       "what_is_disputed": [
@@ -31210,20 +31385,20 @@
           "question": "Who is responsible, and was it deliberate?",
           "positions": [
             {
-              "view": "The Israeli military now says troops fired at a vehicle approaching them, which it says was moving against an evacuation notice, and cites failures in coordinating the ambulance; it opened an internal criminal investigation.",
-              "source_id": "s2"
+              "view": "The Israeli military says that its troops fired at a vehicle that was traveling against a notice it had published to residents, and that there were alleged failures in coordinating the ambulance’s movement.",
+              "source_id": "s7"
             },
             {
-              "view": "The UN Commission of Inquiry found the 162nd Division responsible for the war crimes of wilful killing and attacking civilian objects.",
+              "view": "The UN Commission of Inquiry called it a deliberate attack on an ambulance and held the 162nd Division responsible for war crimes.",
               "source_id": "s4"
             },
             {
-              "view": "Forensic Architecture found no evidence of an exchange of fire and concluded the tank crew had a clear line of sight.",
-              "source_id": "s3"
+              "view": "The investigation with Forensic Architecture placed several Israeli tanks beside the car and found no evidence of any armed exchange.",
+              "source_id": "s2"
             },
             {
-              "view": "Hind's mother, Wissam Hamada, called the 2026 probe long overdue and said justice has not yet begun.",
-              "source_id": "s7"
+              "view": "UN independent experts said the car was in the line of sight of an Israeli tank and was shot at from very close range.",
+              "source_id": "s5"
             }
           ]
         }
@@ -31237,8 +31412,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2024/6/23/israeli-tank-fired-at-hind-rajab-family-car-from-metres-away-investigation",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; distance, ambulance hit, approved route confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s2",
@@ -31247,8 +31422,8 @@
         "publisher": "Al Jazeera",
         "url": "https://www.aljazeera.com/news/2026/8/20/who-was-hind-rajab-and-why-is-israel-investigating-her-killing",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read; admission, ICC complaint (3 May 2025), family position confirmed 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -31257,18 +31432,18 @@
         "publisher": "Forensic Architecture",
         "url": "https://forensic-architecture.org/investigation/the-killing-of-hind-rajab",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "unverified: page needs JavaScript (335 holes, 64 shots, line-of-sight finding from Joshua's notes)"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s4",
         "tier": 1,
-        "title": "Statement by Navi Pillay, Chair of the Commission of Inquiry on the Occupied Palestinian Territory, to the UN General Assembly (October 30, 2024)",
+        "title": "Statement by Navi Pillay, Chair of the Commission of Inquiry on the Occupied Palestinian Territory, to the General Assembly Third Committee (October 30, 2024)",
         "publisher": "UN OHCHR",
         "url": "https://www.ohchr.org/en/statements-and-speeches/2025/10/statement-navi-pillay-chair-commission-inquiry-occupied-0",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "opened and read 2026-12-17; date, seven family members incl. five-year-old Hind, two paramedics, 162nd Division and war-crimes finding confirmed"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s5",
@@ -31277,18 +31452,8 @@
         "publisher": "UN OHCHR",
         "url": "https://www.ohchr.org/en/press-releases/2024/07/gaza-killing-hind-rajab-and-her-family-war-crime-too-many-warn-experts",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "from Joshua; fetch failed here 2026-12-17"
-      },
-      {
-        "id": "s6",
-        "tier": 2,
-        "title": "Hind Rajab killing: timeline (April 16, 2024, archived copy)",
-        "publisher": "The Washington Post",
-        "url": "https://archive.vn/2025.08.29-023626/https://www.washingtonpost.com/world/interactive/2024/hind-rajab-israel-gaza-killing-timeline/",
-        "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "from Joshua; not yet opened"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s7",
@@ -31297,8 +31462,8 @@
         "publisher": "BBC News",
         "url": "https://www.bbc.co.uk/news/articles/crl7yjlpx2po",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "from Joshua; site blocked here 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s8",
@@ -31307,8 +31472,8 @@
         "publisher": "CNN",
         "url": "https://www.cnn.com/2026/08/19/middleeast/israel-military-idf-hind-rajab-firing-intl",
         "archived_url": "",
-        "checked": "2026-12-17",
-        "link_status": "from Joshua; site blocked here 2026-12-17"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "tier": 2,
@@ -31331,15 +31496,16 @@
         "id": "s10"
       }
     ],
-    "review_notes": [
-      "Open s5-s8 (blocked here) and check the names of the dead, the IDF quotes, the mother's words and the Washington Post findings.",
-      "s3 Forensic Architecture page needs JavaScript; confirm 335 bullet holes, 64 shots in 6 seconds and the 'not plausible' finding from its report or Al Jazeera's Fault Lines."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "backed",
       "text": "In 2020 to 2024 the United States supplied 66% of Israel's major arms imports, far more than any other country, and most U.S. military aid to Israel pays for U.S.-made weapons; see the entry on arms and funding for the Gaza war. [s9] [s10]"
     },
-    "verified_on": "2026-12-17"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Name the six relatives once a source that lists them can be opened.",
+      "Add The Washington Post’s April 2024 investigation if it can be read."
+    ]
   },
   {
     "status": "published",
@@ -45617,9 +45783,9 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -45628,6 +45794,10 @@
       {
         "date": "2026-12-18",
         "change": "Verification attempted: the only source (Britannica) could not be opened from here, and Tier 3 cannot carry the figures. Stays in review."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Replaced the encyclopedia article, which was never opened, with two eyewitness accounts by Alexander Bulatovich (Tier 1) and four scholarly studies from both sides of the debate. Dates changed from 1878–1904 to 1882–1898, the span that the opened sources cover. The note on a circulating figure of 5 to 6 million was replaced by Bulcha’s estimate of at least four to five million, with his caution. The gabbar system is no longer named. Cited each sentence. Published."
       }
     ],
     "id": "menelik-conquests",
@@ -45640,9 +45810,9 @@
       "precision": "regional"
     },
     "date": {
-      "start": "1878",
-      "end": "1904",
-      "display": "1878 to 1904"
+      "start": "1882",
+      "end": "1898",
+      "display": "1882 to 1898"
     },
     "responsible": [
       {
@@ -45661,44 +45831,69 @@
       "subject": "campaign",
       "misconduct": [
         {
+          "kind": "killing",
+          "quote": "killed or mutilated"
+        },
+        {
           "kind": "slavery",
-          "quote": "many people were enslaved or made tenant-serfs"
+          "quote": "captured the women and children as slaves"
         },
         {
           "kind": "land",
-          "quote": "was given to soldiers and settlers"
+          "quote": "part was divided among the soldiers and military leaders"
         }
       ],
       "interpretation": [
         {
-          "by": "Oromo and southern historians",
-          "quote": "describe mass killing, enslavement and land seizure"
+          "by": "Mekuria Bulcha (2005)",
+          "quote": "a clear case of genocidal killing"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "A figure of 5 to 6 million deaths circulates; it comes from contested estimates of population loss through war, famine (1888 to 1892) and disease. No agreed number exists."
+      "notes": "No agreed number exists. Mekuria Bulcha (2005) suggests that at least four to five million people were killed, died of disease, or were enslaved, and adds that the exact number is difficult to know. Bulatovich wrote in 1897 that more than half of the Oromo population had been destroyed."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "Menelik II, first as king of Shewa and then as emperor, expanded his realm south and west, conquering Oromo, Sidama, Wolayta, Kaffa and other peoples. Conquered land was given to soldiers and settlers, and many people were enslaved or made tenant-serfs (the gabbar system).",
-      "who_was_affected": "Oromo, Wolayta, Kaffa, Sidama and other peoples of the south and west.",
-      "what_the_records_show": "European travelers' accounts and Ethiopian chronicles describe the campaigns. The Wolayta campaign (1894) and the Arsi campaign are among the best described.",
+      "what_happened": "The wars of conquest against the Arsi Oromo were fought from 1882 to 1886 [s4]. From the late 1880s, Menelik II sent armies and colonists across the west, south and southeast of present-day Ethiopia [s6]. Some polities, such as Jimma, negotiated a degree of autonomy by paying tax and tribute [s6]. Elsewhere local populations were frequently devastated, and extreme violence was visited upon Welayta and Kaffa [s6]. Gaston Vanderheym, a Frenchman who accompanied Menelik on the 1894 expedition against Wolayta, described it as a “terrible butchery” [s4]. In November 1896 Ras Wolda Giyorgis marched into Kaffa with 10,000 men [s3]. His detachments laid waste the country, took prisoner the women and children who were hidden in the forests, and set fire to everything that could burn [s3]. Kaffa was annexed to the Ethiopian empire in 1897 [s3]. Mekuria Bulcha writes that soldiers killed the men and captured the women and children as slaves [s4]. In the conquered Oromo country, families were attached to the land, part of the population had to cultivate land for the ruler, and part was divided among the soldiers and military leaders [s2].",
+      "who_was_affected": "The Oromo, the people of Wolayta, the Kaficho of Kaffa, and other peoples of the south and west [s4]. Bulatovich, who traveled there in 1896 and 1897, wrote of “the dreadful annihilation of more than half the population” among the Oromo during the conquest [s2]. He estimated that 1,200,000 to 1,500,000 Oromo lived in the zone west of Addis Ababa that he surveyed [s2].",
+      "what_the_records_show": "Alexander Bulatovich, a Russian officer, published two accounts of what he saw, in 1897 and 1900 [s2] [s3]. Bulcha, citing the historian Abbas Haji, writes that weeks after the Arsi defeat at Azule in 1886, thousands of Oromo were called to a place named Anole and were killed or mutilated [s4]. He cites Chris Prouty for a figure of about 119,000 people killed in Wolayta in less than two weeks in 1894 [s4]. He calls the onslaught that Bulatovich witnessed a clear case of genocidal killing [s4]. He also writes that it is difficult to know the exact number of people who died during the wars of conquest [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
           "question": "How should these conquests be described?",
           "positions": [
             {
-              "view": "Many Oromo and southern historians describe mass killing, enslavement and land seizure.",
-              "source_id": "s1"
+              "view": "Ethiopia’s older national history, which Sara Marzagora calls the Great Tradition, celebrated them as the reunification of the old Ethiopian nation.",
+              "source_id": "s5"
             },
             {
-              "view": "Others present them as the unification of Ethiopia; the subject is politically divisive in Ethiopia today.",
-              "source_id": "s1"
+              "view": "The Oromo Liberation Front and other movements saw them as an act of internal colonialism.",
+              "source_id": "s5"
+            },
+            {
+              "view": "Richard Reid writes that Menelik’s empire was as brutally violent as the European colonial projects on its borders.",
+              "source_id": "s6"
+            },
+            {
+              "view": "Brian Yates writes that the oppression was excessive and exploitative but different in nature from colonial oppression, because Menelik’s state incorporated regional elites whatever their identity.",
+              "source_id": "s7"
+            }
+          ]
+        },
+        {
+          "question": "How many people died?",
+          "positions": [
+            {
+              "view": "Mekuria Bulcha suggests that at least four to five million people were killed, died of the attendant diseases, or were captured and sold into slavery.",
+              "source_id": "s4"
+            },
+            {
+              "view": "The same author writes that the exact number is difficult to know. No opened source gives a count made at the time.",
+              "source_id": "s4"
             }
           ]
         }
@@ -45706,26 +45901,79 @@
     },
     "sources": [
       {
-        "id": "s1",
-        "tier": 3,
-        "title": "Menelik II",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/biography/Menelik-II",
+        "id": "s2",
+        "tier": 1,
+        "title": "From Entotto to the River Baro: An Account of a Trip to the Southwestern Regions of the Ethiopian Empire, 1896–97 (Alexander Bulatovich, St. Petersburg, 1897; translated by Richard Seltzer)",
+        "publisher": "Seltzer Books; printed in Ethiopia Through Russian Eyes (Red Sea Press, 2000)",
+        "url": "https://seltzerbooks.com/entotto.pdf",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the passages on population and on Abyssinian rule); claims checked 2026-12-27",
+        "reliability": "Bulatovich was a Russian officer who traveled in the conquered country and admired Menelik. His population figures are his own estimates."
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "With the Armies of Menelik II (Alexander Bulatovich, St. Petersburg, 1900; translated by Richard Seltzer)",
+        "publisher": "Seltzer Books; printed in Ethiopia Through Russian Eyes (Red Sea Press, 2000)",
+        "url": "https://www.seltzerbooks.com/armies.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the account of the conquest of Kaffa); claims checked 2026-12-27",
+        "reliability": "Bulatovich served with Ras Wolda Giyorgis’s army in 1897 and 1898."
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Genocidal Violence in the Making of Nation and State in Ethiopia (Mekuria Bulcha), African Sociological Review, vol. 9, no. 2, 2005",
+        "publisher": "CODESRIA",
+        "url": "https://www.journals.codesria.org/index.php/asr/en/article/download/1373/1445/1559",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on the conquest of the south); claims checked 2026-12-27",
+        "reliability": "Bulcha is a sociologist and a leading scholar of Oromo studies, and argues that the conquests were genocidal."
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "History in Twentieth-Century Ethiopia: The ‘Great Tradition’ and the Counter-Histories of National Failure (Sara Marzagora), accepted version of an article in The Journal of African History, 2017",
+        "publisher": "SOAS Research Online",
+        "url": "https://soas-repository.worktribe.com/preview/423628/Marzagora-2017-history-in-twentieth-century-Ethiopia-the-great-tradition-and-the-counter-histories-of-national%20failure.pdf",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the section on the counter-histories); claims checked 2026-12-27"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Atrocity in Ethiopian History (Richard Reid), Journal of Genocide Research, vol. 24, no. 1, 2022 (online October 2021)",
+        "publisher": "Taylor & Francis",
+        "url": "https://doi.org/10.1080/14623528.2021.1992924",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the passage on Menelik’s empire); claims checked 2026-12-27"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Does Adwa Have a Colonial Legacy? Assessing the Viability of the Colonial Thesis for Understanding Late Nineteenth and Early Twentieth Century Ethiopia (Brian J. Yates), Ethiopian Journal of the Social Sciences and Humanities, vol. 17, no. 1, 2022",
+        "publisher": "Addis Ababa University",
+        "url": "https://doi.org/10.4314/ejossah.v17i1.4",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened and read (the abstract and conclusion); claims checked 2026-12-27"
       }
     ],
-    "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 scholarship from both sides of the debate before publishing.",
-      "New party 'Ethiopian Empire'."
-    ],
+    "review_notes": [],
     "us_role": {
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-27",
+    "additions": [
+      "Read Vanderheym (1896), Prouty (1986) and Abbas Haji (1995) directly; they are cited here through Bulcha.",
+      "Add Bahru Zewde’s A History of Modern Ethiopia for the dates of each campaign."
+    ]
   },
   {
     "status": "review",
@@ -76933,14 +77181,18 @@
     "review_notes": []
   },
   {
-    "status": "review",
-    "last_checked": "2026-12-26",
-    "verified_on": "2026-12-26",
+    "status": "published",
+    "last_checked": "2026-12-27",
+    "verified_on": "2026-12-27",
     "content_warning": true,
     "changelog": [
       {
         "date": "2026-12-26",
         "change": "Created with the stories of people accused of witchcraft. All sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Reopened the UN human rights office’s study (A/HRC/52/47) and confirmed the figure of at least 20,000 victims in 60 countries from 2009 to 2019 and the groups most at risk. The other seven sources were opened and checked on December 26, 2026; India’s parliamentary answer would not open again today. Replaced an uncited opening sentence with the study’s own statement, and cited three more sentences. Published."
       }
     ],
     "id": "witchcraft-accusation-attacks",
@@ -77007,8 +77259,8 @@
     },
     "evidence_strength": "established",
     "sections": {
-      "what_happened": "An illness, a death or a failed harvest is blamed on a person, who is then beaten, driven out or killed. In Mount Hagen, Papua New Guinea, relatives of a boy who had died burned Kepari Leniata alive in February 2013 [s3]. In Kafaba, Ghana, 90-year-old Akua Denteh was beaten to death in July 2020 [s5]. India’s crime bureau counts witchcraft as a motive for murder. It recorded 126 such murders in 2000, 126 in 2001, 151 in 2002 and 129 in 2003 [s7].",
-      "who_was_affected": "The groups most at risk are women, older people, children, people with disabilities and people with albinism [s1][s2]. More than 500 people, most of them older women, were living in four camps in northern Ghana when Amnesty International visited in 2023 and 2024. They fled there after being accused [s4].",
+      "what_happened": "Human rights abuses that follow accusations of witchcraft occur in all parts of the world [s2]. In Mount Hagen, Papua New Guinea, relatives of a boy who had died burned Kepari Leniata alive in February 2013 [s3]. Nine years later, no one had been brought to justice for her killing [s8]. In Kafaba, Ghana, 90-year-old Akua Denteh was beaten to death in July 2020 [s5]. India’s crime bureau counts witchcraft as a motive for murder [s7]. It recorded 126 such murders in 2000, 126 in 2001, 151 in 2002 and 129 in 2003 [s7].",
+      "who_was_affected": "The groups most at risk are women, older people, children, people with disabilities and people with albinism [s1][s2]. More than 500 people, most of them older women, were living in four camps in northern Ghana when Amnesty International visited in 2023 and 2024 [s4]. They fled there after being accused [s4].",
       "what_the_records_show": "In 2021 the UN Human Rights Council condemned killings, burning and torture that follow accusations of witchcraft, and told governments to keep these crimes apart from the lawful practice of religion [s1]. A Ghana court sentenced two women to 12 years for the killing of Akua Denteh [s5]. In July 2026, six years after her death, Ghana had no law against such accusations [s6].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
@@ -77071,8 +77323,8 @@
         "publisher": "Office of the UN High Commissioner for Human Rights",
         "url": "https://static1.squarespace.com/static/636a707e71e94d4e82623edb/t/640af5d6aec9b87f874dc17f/1727226202720/G2300784.pdf",
         "archived_url": "",
-        "checked": "2026-12-26",
-        "link_status": "opened and read; claims checked 2026-12-26"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s3",
@@ -77135,11 +77387,10 @@
         "link_status": "opened and read; claims checked 2026-12-26"
       }
     ],
-    "review_notes": [
-      "Needs official figures for India after 2003, and records from Tanzania, Nigeria, Malawi and Nepal."
-    ],
+    "review_notes": [],
     "additions": [
-      "Update when Ghana’s bill becomes law."
+      "Update when Ghana’s bill becomes law.",
+      "Add official figures for India after 2003, and records from Tanzania, Nigeria, Malawi and Nepal."
     ]
   }
 ]

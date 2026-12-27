@@ -2,6 +2,62 @@
   "_note": "The public corrections list (corrections.html). One entry per published correction, newest first. 'before' is what the site said, in plain words; 'after' is what it says now; 'why' is the reason; 'sources' are source ids in that record (or {title,url} for pages without them). found_by is 'editors' or 'reader'. Never put a reader's name or email here. Run python3 scripts/build_corrections.py after an edit.",
   "corrections": [
     {
+      "id": "2026-12-27-atlantic-slave-trade-ouidah",
+      "date": "2026-12-27",
+      "record": "atlantic-slave-trade-ouidah",
+      "kind": "number",
+      "before": "People affected: 15,000 to 20,000.",
+      "after": "People affected: well over a million.",
+      "why": "The old figure was the number shipped from Ouidah in one year at its peak, not a total. Robin Law (2004) estimates that well over a million enslaved people were shipped from Ouidah between the 1670s and the 1860s. The yearly figure is still given in the record.",
+      "sources": [
+        "s6"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-menelik-conquests",
+      "date": "2026-12-27",
+      "record": "menelik-conquests",
+      "kind": "date",
+      "before": "1878 to 1904",
+      "after": "1882 to 1898",
+      "why": "No opened source supports 1878 or 1904. The opened sources date the Arsi wars to 1882 to 1886 and the last campaign they describe, in which Bulatovich served, to 1898.",
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-minab-school-strike-2026",
+      "date": "2026-12-27",
+      "record": "minab-school-strike-2026",
+      "kind": "number",
+      "before": "150 to 175 killed.",
+      "after": "150 to 156 killed.",
+      "why": "No opened source carries the figures of 168 or 175. The UN Fact-Finding Mission reports over 150 killed, about 120 of them children, and the Iranian authorities gave 156.",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "found_by": "editors"
+    },
+    {
+      "id": "2026-12-27-us-venezuela-raid-2026",
+      "date": "2026-12-27",
+      "record": "us-venezuela-raid-2026",
+      "kind": "number",
+      "before": "At least 40 killed.",
+      "after": "100 killed, by the Venezuelan government’s count.",
+      "why": "The old figure came from an unnamed official on the day after the raid. On January 7, 2026, Venezuela’s interior minister said that 100 people died; the defense minister later counted 47 Venezuelan soldiers and Cuba 32 of its personnel. There is no independent count. The record also now says that the Senate’s 50 to 50 vote was on a point of order, not on the resolution itself.",
+      "sources": [
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "found_by": "editors"
+    },
+    {
       "id": "2026-12-27-ice-detention-deaths-2025",
       "date": "2026-12-27",
       "record": "ice-detention-deaths-2025",
