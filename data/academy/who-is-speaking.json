@@ -1,0 +1,162 @@
+{
+  "id": "who-is-speaking",
+  "record": "bloody-sunday-1972",
+  "content": {"en": "Soldiers shooting civilians, with no graphic detail", "es": "Soldados que disparan contra civiles, sin detalles gráficos"},
+  "scene": [
+    {"en": "Derry, Northern Ireland, January 30, 1972. British soldiers shot dead 13 civilians at a march.", "es": "Derry, Irlanda del Norte, 30 de enero de 1972. Soldados británicos mataron a tiros a 13 civiles en una marcha."},
+    {"en": "A tribunal reported within three months. It said the soldiers had fired at armed gunmen. For 38 years that was the official account. In 2010 a second inquiry found that it was false.", "es": "Un tribunal informó en menos de tres meses. Dijo que los soldados habían disparado contra hombres armados. Durante 38 años ese fue el relato oficial. En 2010 una segunda investigación concluyó que era falso."},
+    {"en": "Both were official. So how could a reader have told them apart? With three questions.", "es": "Las dos eran oficiales. ¿Cómo podía distinguirlas un lector? Con tres preguntas."}
+  ],
+  "questions": [
+    {"en": "Who made this, and when?", "es": "¿Quién hizo esto, y cuándo?"},
+    {"en": "How do they know?", "es": "¿Cómo lo saben?"},
+    {"en": "What do they stand to gain or lose?", "es": "¿Qué pueden ganar o perder?"}
+  ],
+  "passages": {
+    "widgery-a": {
+      "source": "s4", "from": {"claim": "k4", "side": "evidence", "n": 0},
+      "who": {"en": "The Widgery Tribunal’s report, April 1972, conclusion 8", "es": "Informe del Tribunal Widgery, abril de 1972, conclusión 8"},
+      "note": {"en": "The Yellow Card held the soldiers’ standing orders on opening fire.", "es": "La Tarjeta Amarilla contenía las órdenes permanentes de los soldados sobre cuándo abrir fuego."},
+      "parts": [{"en": "Soldiers who identified armed gunmen fired upon them in accordance with the standing orders in the Yellow Card.", "es": "Los soldados que identificaron a hombres armados dispararon contra ellos conforme a las órdenes permanentes de la Tarjeta Amarilla."}]
+    },
+    "widgery-b": {
+      "source": "s4", "read": "2026-12-28",
+      "who": {"en": "The same conclusion, next sentence", "es": "La misma conclusión, frase siguiente"},
+      "parts": [{"en": "Each soldier was his own judge of whether he had identified a gunman.", "es": "Cada soldado fue su propio juez de si había identificado a un hombre armado."}]
+    },
+    "saville-accounts": {
+      "source": "s3", "from": {"claim": "k4", "side": "against", "n": 0},
+      "who": {"en": "The Bloody Sunday Inquiry under Lord Saville, June 2010, paragraph 3.78", "es": "Investigación del Domingo Sangriento, dirigida por Lord Saville, junio de 2010, párrafo 3.78"},
+      "parts": [{"en": "all the soldiers (apart from Private T) who were in our view responsible for the casualties insisted that they had shot at gunmen or bombers, which they had not", "es": "todos los soldados (salvo el soldado T) que a nuestro juicio fueron responsables de las víctimas insistieron en que habían disparado contra hombres armados o con bombas, lo cual no era cierto"}]
+    },
+    "saville-false": {
+      "source": "s3", "from": {"claim": "k4", "side": "against", "n": 1},
+      "who": {"en": "The Bloody Sunday Inquiry, paragraph 3.82", "es": "Investigación del Domingo Sangriento, párrafo 3.82"},
+      "parts": [{"en": "many of these soldiers have knowingly put forward false accounts in order to seek to justify their firing", "es": "muchos de estos soldados han presentado a sabiendas relatos falsos para tratar de justificar sus disparos"}]
+    },
+    "saville-finding": {
+      "source": "s3", "from": {"claim": "k2", "side": "evidence", "n": 0},
+      "who": {"en": "The Bloody Sunday Inquiry under Lord Saville, June 2010, paragraph 3.70", "es": "Investigación del Domingo Sangriento, dirigida por Lord Saville, junio de 2010, párrafo 3.70"},
+      "parts": [
+        {"en": "None of the casualties shot by soldiers of Support Company was armed with a firearm or", "es": "Ninguna de las víctimas de los disparos de los soldados de la Compañía de Apoyo llevaba un arma de fuego ni"},
+        {"en": "(with the probable exception of Gerald Donaghey)", "es": "(con la probable excepción de Gerald Donaghey)"},
+        {"en": "a bomb of any description.", "es": "una bomba de ningún tipo."},
+        {"en": "None was posing any threat of causing death or serious injury.", "es": "Ninguna representaba amenaza alguna de causar la muerte o lesiones graves."},
+        {"en": "In no case was any warning given before soldiers opened fire.", "es": "En ningún caso se dio aviso antes de que los soldados abrieran fuego."}
+      ]
+    },
+    "first-shot": {
+      "source": "s1", "from": {"claim": "k3", "side": "evidence", "n": 0},
+      "who": {"en": "The Prime Minister’s statement, June 15, 2010", "es": "Declaración del primer ministro, 15 de junio de 2010"},
+      "parts": [{"en": "on balance the first shot in the vicinity of the march was fired by the British Army", "es": "en conjunto, el primer disparo en las cercanías de la marcha lo hizo el Ejército británico"}]
+    },
+    "prime-minister": {
+      "source": "s1", "read": "2026-12-28", "gap": 1,
+      "who": {"en": "David Cameron, Prime Minister, to Parliament, June 15, 2010", "es": "David Cameron, primer ministro, ante el Parlamento, 15 de junio de 2010"},
+      "parts": [
+        {"en": "Mr Speaker, I am deeply patriotic. I never want to believe anything bad about our country. I never want to call into question the behaviour of our soldiers and our Army who I believe to be the finest in the world.", "es": "Señor presidente, soy profundamente patriota. Nunca quiero creer nada malo de nuestro país. Nunca quiero poner en duda la conducta de nuestros soldados y de nuestro Ejército, que considero el mejor del mundo."},
+        {"en": "What happened on Bloody Sunday was both unjustified and unjustifiable. It was wrong.", "es": "Lo que ocurrió el Domingo Sangriento fue injustificado e injustificable. Estuvo mal."}
+      ]
+    }
+  },
+  "steps": [
+    {
+      "kind": "weigh", "question": 0, "passage": "widgery-a",
+      "say": {"en": "Start with the first report. Here is its conclusion on why the soldiers fired.", "es": "Empieza por el primer informe. Esta es su conclusión sobre por qué dispararon los soldados."},
+      "ask": {"en": "On its own, how much weight would you give this?", "es": "Por sí sola, ¿cuánto peso le darías?"},
+      "reply": {"en": "Keep your answer in mind. You will be asked again at the end. A tribunal’s report is a fair place to start, but who made a document is only the first question.", "es": "Recuerda tu respuesta. Al final se te preguntará otra vez. El informe de un tribunal es un buen punto de partida, pero quién hizo un documento es solo la primera pregunta."}
+    },
+    {
+      "kind": "choose", "question": 1, "passage": "widgery-b",
+      "say": {"en": "The same conclusion goes on.", "es": "La misma conclusión continúa."},
+      "ask": {"en": "According to this sentence, who decided that the people fired on were gunmen?", "es": "Según esta frase, ¿quién decidió que las personas contra las que se disparó eran hombres armados?"},
+      "options": [
+        {"text": {"en": "The tribunal, after checking each shooting", "es": "El tribunal, tras comprobar cada disparo"},
+         "reply": {"en": "The sentence does not say that. It says each soldier was the judge.", "es": "La frase no dice eso. Dice que cada soldado fue el juez."}},
+        {"right": true, "text": {"en": "The soldiers who fired", "es": "Los soldados que dispararon"},
+         "reply": {"en": "Yes. The words “armed gunmen” come from the men who fired. This archive’s record says the same: it was the soldiers’ account, and the tribunal accepted it. A report can be no stronger than what it rests on.", "es": "Sí. Las palabras «hombres armados» vienen de quienes dispararon. El registro de este archivo dice lo mismo: era el relato de los soldados, y el tribunal lo aceptó. Un informe no puede ser más sólido que aquello en lo que se apoya."}},
+        {"text": {"en": "People who were in the crowd", "es": "Personas que estaban entre la multitud"},
+         "reply": {"en": "The sentence names no one but the soldiers.", "es": "La frase no nombra a nadie más que a los soldados."}}
+      ]
+    },
+    {
+      "kind": "choose", "question": 2, "then": "saville-accounts",
+      "say": {"en": "A soldier who has shot someone has a great deal to lose if that person was unarmed.", "es": "Un soldado que ha disparado contra alguien tiene mucho que perder si esa persona iba desarmada."},
+      "ask": {"en": "Does having something to lose mean a witness is lying?", "es": "¿Tener algo que perder significa que un testigo miente?"},
+      "options": [
+        {"text": {"en": "Yes. Their account should be thrown out", "es": "Sí. Hay que descartar su relato"},
+         "reply": {"en": "No. People with everything at stake often tell the truth. Throwing out their words would leave most of history blank.", "es": "No. Quienes se lo juegan todo a menudo dicen la verdad. Descartar sus palabras dejaría en blanco la mayor parte de la historia."}},
+        {"text": {"en": "No. It makes no difference", "es": "No. No cambia nada"},
+         "reply": {"en": "It does make a difference: to what you do next.", "es": "Sí cambia algo: lo que haces después."}},
+        {"right": true, "text": {"en": "No, but their word needs a second source that does not share their stake", "es": "No, pero su palabra necesita una segunda fuente que no comparta su interés"},
+         "reply": {"en": "Yes. A stake is not a lie. It is a reason to look for someone who could check. Here someone did, 38 years later.", "es": "Sí. Un interés no es una mentira. Es una razón para buscar a alguien que pueda comprobarlo. Aquí alguien lo hizo, 38 años después."}}
+      ],
+      "after": {"en": "The inquiry also found that {q:saville-false}.", "es": "La investigación concluyó además que {q:saville-false}."}
+    },
+    {
+      "kind": "choose", "question": 1, "passage": "saville-finding",
+      "say": {"en": "The second inquiry lasted 12 years. Its report runs to more than 5,000 pages. This is its finding on the people who were shot.", "es": "La segunda investigación duró 12 años. Su informe tiene más de 5.000 páginas. Esta es su conclusión sobre las personas que recibieron los disparos."},
+      "ask": {"en": "Both inquiries were official. What is the best reason to give this one more weight?", "es": "Las dos investigaciones eran oficiales. ¿Cuál es la mejor razón para dar más peso a esta?"},
+      "options": [
+        {"text": {"en": "It is newer", "es": "Es más reciente"},
+         "reply": {"en": "Newer is not better by itself. Memories fade and papers are lost. What matters is what the later source was able to check.", "es": "Lo más reciente no es mejor por sí mismo. Los recuerdos se borran y los papeles se pierden. Lo que importa es qué pudo comprobar la fuente posterior."}},
+        {"right": true, "text": {"en": "It examined each shooting and did not take the soldiers’ word as the answer", "es": "Examinó cada disparo y no tomó la palabra de los soldados como respuesta"},
+         "reply": {"en": "Yes. It is the second question again, “How do they know?”, with a different answer. Length and cost prove nothing by themselves either. What counts is what was checked.", "es": "Sí. Es otra vez la segunda pregunta, «¿Cómo lo saben?», con una respuesta distinta. La extensión y el coste tampoco prueban nada por sí mismos. Lo que cuenta es qué se comprobó."}},
+        {"text": {"en": "It agrees with what I already thought", "es": "Coincide con lo que yo ya pensaba"},
+         "reply": {"en": "That is the trap to watch for in yourself. A source is not better because you like its answer.", "es": "Esa es la trampa que debes vigilar en ti. Una fuente no es mejor porque te guste su respuesta."}}
+      ]
+    },
+    {
+      "kind": "mark", "passage": "saville-finding", "target": 1, "link": "k3",
+      "label": {"en": "Read closely", "es": "Lee con atención"},
+      "say": {"en": "Read the same finding once more, slowly.", "es": "Lee la misma conclusión otra vez, despacio."},
+      "ask": {"en": "Tap the words where the inquiry holds back from saying more than it found.", "es": "Toca las palabras donde la investigación evita decir más de lo que halló."},
+      "miss": {"en": "That part is stated flat out. Look for the place where the inquiry allows for an exception.", "es": "Esa parte se afirma sin reservas. Busca el lugar donde la investigación admite una excepción."},
+      "reply": {"en": "Yes. A careful source marks where its evidence ran out. On who fired first, the Prime Minister reported the finding as {q:first-shot}. That is why this archive rates “The Army fired the first shot” as Well documented and not Established.", "es": "Sí. Una fuente cuidadosa señala dónde se le acabaron las pruebas. Sobre quién disparó primero, el primer ministro dio la conclusión así: {q:first-shot}. Por eso este archivo califica «El Ejército hizo el primer disparo» como Bien documentado y no como Establecido."}
+    },
+    {
+      "kind": "choose", "question": 2, "passage": "prime-minister",
+      "say": {"en": "On the day the report came out, the Prime Minister spoke to Parliament. He led the government that answers for the Army.", "es": "El día en que se publicó el informe, el primer ministro habló ante el Parlamento. Dirigía el gobierno que responde por el Ejército."},
+      "ask": {"en": "Why does this statement carry weight?", "es": "¿Por qué tiene peso esta declaración?"},
+      "options": [
+        {"text": {"en": "Because a prime minister said it", "es": "Porque lo dijo un primer ministro"},
+         "reply": {"en": "Rank is not evidence. The 1972 report had rank too.", "es": "El rango no es una prueba. El informe de 1972 también tenía rango."}},
+        {"right": true, "text": {"en": "Because he says what he would like to believe, and then says the opposite", "es": "Porque dice lo que le gustaría creer y luego dice lo contrario"},
+         "reply": {"en": "Yes. Words spoken against the speaker’s own wishes are hard to explain away. But notice what the statement is not. He is reporting the inquiry, not investigating again. It adds weight. It does not add a second investigation.", "es": "Sí. Las palabras dichas contra los deseos de quien habla son difíciles de descartar. Pero fíjate en lo que la declaración no es. Él informa de la investigación; no investiga de nuevo. Añade peso. No añade una segunda investigación."}},
+        {"text": {"en": "Because it is a new, separate investigation", "es": "Porque es una investigación nueva e independiente"},
+         "reply": {"en": "It is not. He is reporting what the inquiry found. One investigation repeated by ten people is still one investigation.", "es": "No lo es. Informa de lo que halló la investigación. Una investigación repetida por diez personas sigue siendo una sola."}}
+      ]
+    },
+    {
+      "kind": "weigh", "again": 0, "passage": "widgery-a", "link": "k4",
+      "label": {"en": "Look again", "es": "Mira otra vez"},
+      "say": {"en": "Go back to where you began.", "es": "Vuelve a donde empezaste."},
+      "ask": {"en": "How much weight would you give the first report’s conclusion now?", "es": "¿Cuánto peso le darías ahora a la conclusión del primer informe?"},
+      "reply": {"en": "This archive rates the soldiers’ account Disproven. The reason is not that a later report outranks an earlier one. The first rested on the word of the people with the most to lose. The second checked that word, shooting by shooting, and found it false.", "es": "Este archivo califica el relato de los soldados como Refutado. La razón no es que un informe posterior valga más que uno anterior. El primero se apoyaba en la palabra de quienes más tenían que perder. El segundo comprobó esa palabra, disparo por disparo, y halló que era falsa."}
+    }
+  ],
+  "learned": [
+    [{"en": "Official is not the same as reliable.", "es": "Oficial no es lo mismo que fiable."}, {"en": "Two official inquiries reached opposite conclusions. Rank tells you who is speaking, not whether they are right.", "es": "Dos investigaciones oficiales llegaron a conclusiones opuestas. El rango te dice quién habla, no si tiene razón."}],
+    [{"en": "A report is only as strong as what it rests on.", "es": "Un informe solo es tan sólido como aquello en lo que se apoya."}, {"en": "Ask what the author saw, heard or checked, and what they took on someone’s word.", "es": "Pregunta qué vio, oyó o comprobó el autor, y qué aceptó por la palabra de otro."}],
+    [{"en": "A stake is not a lie.", "es": "Un interés no es una mentira."}, {"en": "It is a reason to find a second source that does not share it.", "es": "Es una razón para buscar una segunda fuente que no lo comparta."}],
+    [{"en": "Repeated is not confirmed.", "es": "Repetido no es confirmado."}, {"en": "Count investigations, not the people who quote them.", "es": "Cuenta las investigaciones, no las personas que las citan."}],
+    [{"en": "Careful sources show their doubt.", "es": "Las fuentes cuidadosas muestran sus dudas."}, {"en": "Words like “probable” and “on balance” tell you where the evidence ran out.", "es": "Palabras como «probable» y «en conjunto» te dicen dónde se acabaron las pruebas."}]
+  ],
+  "doubt": [
+    {"en": "We chose a case where the later answer is clear. Most are not.", "es": "Elegimos un caso en el que la respuesta posterior es clara. La mayoría no lo son."},
+    {"en": "You read the 1972 conclusions on a page that is not neutral. It is an assessment by the Irish government, which rejects them. We quoted only the tribunal’s own numbered words from it.", "es": "Leíste las conclusiones de 1972 en una página que no es neutral. Es una evaluación del gobierno irlandés, que las rechaza. De ella citamos solo las palabras numeradas del propio tribunal."},
+    {"en": "The second inquiry did not find everything its critics expected. The Prime Minister reported that it found no evidence that the shootings were planned in advance.", "es": "La segunda investigación no halló todo lo que esperaban sus críticos. El primer ministro informó de que no encontró pruebas de que los disparos se hubieran planeado de antemano."},
+    {"en": "The Spanish wording of every quotation is our own translation. The sources are in English.", "es": "La versión en español de cada cita es traducción nuestra. Las fuentes están en inglés."},
+    {"en": "No historian or teacher has reviewed this lesson yet.", "es": "Ningún historiador ni docente ha revisado todavía esta lección."}
+  ],
+  "next": [
+    {"url": "events/bloody-sunday-1972.html", "name": {"en": "Read the full record", "es": "Lee el registro completo"}, "why": {"en": "Every main claim about that day, each with its own rating and passages.", "es": "Cada afirmación principal sobre ese día, con su calificación y sus pasajes."}},
+    {"url": "workspace.html#cases/tonkin", "name": {"en": "Be the investigator: The night of August 4", "es": "Investiga tú: La noche del 4 de agosto"}, "why": {"en": "Use the three questions on a case where no one tells you the answer first.", "es": "Usa las tres preguntas en un caso en el que nadie te da antes la respuesta."}},
+    {"url": "methodology.html#claim-ratings", "name": {"en": "How this archive rates a claim", "es": "Cómo califica este archivo una afirmación"}, "why": {"en": "The five ratings, and the evidence each one requires.", "es": "Las cinco calificaciones y las pruebas que exige cada una."}}
+  ],
+  "uses": {
+    "s4": {"en": "the 1972 tribunal’s conclusions, word for word", "es": "las conclusiones del tribunal de 1972, palabra por palabra"},
+    "s3": {"en": "the second inquiry’s findings", "es": "las conclusiones de la segunda investigación"},
+    "s1": {"en": "the Prime Minister’s words, and how long the inquiry took", "es": "las palabras del primer ministro y cuánto duró la investigación"}
+  }
+}

@@ -29,7 +29,9 @@ WRITTEN = {"two-skies.html", "sky-lessons.html", "celestial-globe.html", "beyond
 def case(r):
     readings = "".join(f'<li><button type="button" data-reading="{x["id"]}" aria-pressed="false">{two(x["name"])}</button><p>{two(x["note"])}</p></li>' for x in r["readings"])
     sources = "".join(f'<li><a href="{e_(s["url"])}" rel="noopener" lang="en">{e_(s["title"])}</a>, {e_(s["who"])}. {two(s["for"])}.</li>' for s in r["sources"])
-    links = "".join(f'<li><a href="{e_(a["url"])}">{two(a["name"])}</a></li>' for a in r["links"]); rate = RATINGS[r["rating"]]
+    from build_network import back  # the person of the Historical Web to whom this case belongs, unless the case names that page itself
+    home = back(f"power:{r['id']}"); more = [{"url": home[0], "name": {"en": home[1], "es": home[2]}}] if home and not any(a["url"].split("#")[0] == home[0] for a in r["links"]) else []
+    links = "".join(f'<li><a href="{e_(a["url"])}">{two(a["name"])}</a></li>' for a in r["links"] + more); rate = RATINGS[r["rating"]]
     return f'''<article class="tt-case" id="case-{r["id"]}" aria-labelledby="tt-h-{r["id"]}"><p class="tt-where">{two(r["year"])}, {two(r["place"])}</p><h2 id="tt-h-{r["id"]}">{two(r["title"])}</h2>
 <figure class="tt-record"><blockquote><p>{two(r["record"])}</p></blockquote><figcaption>{two(r["by"])}</figcaption></figure><p class="sp-power"><b>{es("Who held the power", "Quién tenía el poder")}</b> {two(r["power"])}</p><p>{two(r["story"])}</p>
 <h3>{es("The sky above it", "El cielo de ese momento")}</h3><ul class="tt-readings">{readings}</ul>

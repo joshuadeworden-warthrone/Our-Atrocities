@@ -12,7 +12,7 @@ It stores names of records, not copies. `scripts/build_network.py` reads each re
 | `scene:galileo/venus` | a scene | same |
 | `claim:galileo/decree/1` | the second claim of a scene, with its label and evidence | same |
 | `object:galileo/telescope`, `picture:galileo/dialogue` | an object, a picture with its credit | same |
-| `moments:`, `benches:`, `stops:`, `records:` + id | a part of the Observatory | `data/observatory/` |
+| `moments:`, `benches:`, `stops:`, `records:`, `power:` + id | a part of the Observatory | `data/observatory/` |
 | `codex:jupiter` | a Codex record | `data/observatory/codex.json` |
 | `belief:christianity/<question>` | a question on a Belief & Power page | `data/belief.json` |
 | `history:Italy/<title>` | a turning point | `data/history.json` |
