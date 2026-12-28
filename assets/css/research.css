@@ -500,3 +500,11 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 #library-results>.empty{grid-column:1/-1}.theia-none p{margin:0 0 6px}
 .record-card .record-passage{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:14px;line-height:1.5}
 .record-passage mark{background:none;color:#ecd3a4;font-weight:600}
+/* Theia as a researcher: the evidence behind an answer, why a record matched, and what is under the records. */
+.theia-cites{margin-top:8px!important;font-size:13.5px;line-height:1.55;color:#c9c0b3}.theia-quote{margin:12px 0 0;padding:0 0 0 14px;border-left:2px solid #8c7650}.theia-quote+.theia-quote{margin-top:20px}.theia-quote>p:first-child{font:500 18px/1.5 var(--serif);color:#f6efe0;max-width:46em}.theia-quote mark{background:none;color:#ecd3a4}.theia-quote .theia-fact-from{margin-top:6px!important}
+.theia-fact.is-short .theia-fact-q{font:500 21px/1.35 var(--serif);color:#f6efe0}
+.record-why{margin:7px 0 0;font-size:12.5px;line-height:1.5;color:#b9ad9b}
+.theia-more{margin:0 0 16px;color:#c9c0b3;font-size:14.5px;line-height:1.6}.theia-more[hidden]{display:none}
+.library-below{margin:22px 0;scroll-margin-top:92px}.library-below:focus{outline:none}.library-below h2 small{font:500 14px var(--sans,inherit);color:var(--muted)}.library-below li span a{font:inherit!important;font-size:inherit!important}.library-below-note{margin:0;font-size:13px;color:var(--muted)}.library-below .btn{margin-top:4px}
+.vault-browsing .vault-home{margin-right:20px}.search-tips{display:none;font-size:14px}.vault-browsing .search-tips{display:inline-block;vertical-align:top;margin:7px 0 0;max-width:100%}.search-tips summary{display:inline-block;padding:5px 0;color:var(--accent);cursor:pointer}.search-tips ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}.search-tips li button{min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:#181614;color:#f3f0e9;font:inherit;cursor:pointer}.search-tips li button:hover{border-color:var(--accent)}.search-tips li span,.search-tips p{color:#c9c0b3}.search-tips p{margin:0}
+@media(max-width:650px){.vault-browsing .search-tips{margin-top:3px}.vault-browsing .search-tips[open]{display:block}.search-tips li button{min-height:44px}.search-tips summary{padding:11px 0}.theia-more a{display:inline-block;padding:6px 0}}

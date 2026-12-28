@@ -100,5 +100,25 @@ try{
   if(kind)assert.equal(await page.locator('#home-note a').getAttribute('href'),'atlas.html#section='+kind);
  }
  await page.click('[data-library-category="claims"]');await page.waitForFunction(()=>/Claims Observatory/.test(document.querySelector('#home-note').textContent));
- await page.close();console.log('Passed the Vault home page and the old links.');
+ await page.close();
+ // Theia as a researcher: an answer with its source, what is under the records, the way down to it by keyboard, and exact searches.
+ for(const [width,es] of [[1280,0],[390,1],[320,0]]){
+  const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
+  if(es)await page.addInitScript(()=>localStorage.setItem('oa-research-language','"es"'));
+  const ready=()=>page.waitForFunction(()=>/^\d+ /.test(document.querySelector('#library-count').textContent)&&document.querySelector('#library-results').style.visibility==='');
+  await page.goto(base+'?q=Tuskegee');await page.waitForSelector('#library-sources:not([hidden]) li a');
+  assert.match(await page.locator('.record-card .record-why').first().textContent(),es?/^Encontrado en su título/:/^Found in its title/);
+  for(const id of ['library-sources','library-sections','library-related'])assert(await page.locator('#'+id).isVisible(),id);
+  const n=await page.locator('#library-sources li').count();await page.locator('#library-sources button').press('Enter');assert(await page.locator('#library-sources li').count()>n,'the rest of the sources open');
+  assert(await page.evaluate(()=>document.activeElement.closest('#library-sources li')),'the keyboard goes on with the first new source');
+  await page.locator('#theia-more a').first().press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'library-sources');
+  await page.locator('.search-tips summary').press('Enter');assert(await page.locator('.search-tips li button').first().isVisible());
+  if(width<=650)assert((await page.locator('.search-tips summary, .search-tips li button, .library-below button').evaluateAll(l=>l.filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect().height))).every(h=>h>=44),'large enough to tap');
+  await page.locator('.search-tips li button',{hasText:'Tulsa OR Rosewood'}).click();await page.waitForFunction(()=>/Tulsa/.test(document.querySelector('.record-card h3')?.textContent||''));await ready();
+  await page.fill('#library-query','did the CIA kill JFK');await page.waitForSelector('.theia-fact');assert.match(await page.locator('.theia-fact').textContent(),es?/JFK/:/Unproven/);
+  await page.fill('#library-query','who killed Olof Palme');await page.waitForSelector('.theia-none');assert.match(await page.locator('.theia-none').textContent(),es?/no tiene evidencia suficiente/:/does not have enough evidence/);
+  await page.fill('#library-query','oklahoma city bombing');await page.waitForSelector('#theia-more [data-out]');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`no sideways scrolling at ${width}`);assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('Passed the Vault home page and the old links.');
 }finally{await browser.close();}
