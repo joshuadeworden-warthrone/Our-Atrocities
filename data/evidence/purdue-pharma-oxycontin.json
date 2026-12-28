@@ -131,10 +131,22 @@
     },
     {
       "id": "k6",
-      "claim": "Purdue's conduct fueled the opioid epidemic.",
-      "label": "unproven",
-      "why": "A federal agency said so when it announced the sentence. What is missing is any opened source that measures it: no figures on overdoses or deaths tied to Purdue's products have been read, and no court finding on deaths is among this record's sources.",
+      "claim": "The launch and marketing of OxyContin drove a large share of overdose deaths in the United States.",
+      "label": "well-documented",
+      "why": "A peer-reviewed economics study measured it by comparing states where Purdue marketed less, and a federal agency said the same in plain words when Purdue was sentenced. It is one study, read here in its abstract, and no court has made a finding on deaths, so it is not rated higher.",
       "evidence": [
+        {
+          "source": "s7",
+          "locator": "Abstract",
+          "excerpt": "Our results show that the introduction and marketing of OxyContin explain a substantial share of overdose deaths over the last two decades.",
+          "shows": "The study's finding."
+        },
+        {
+          "source": "s7",
+          "locator": "Abstract",
+          "excerpt": "triplicate states saw substantially slower growth in overdose deaths, continuing even twenty years after OxyContin's introduction",
+          "shows": "The comparison behind it: states with stricter prescription rules, where OxyContin was sold and marketed less."
+        },
         {
           "source": "s5",
           "locator": "Opening",
