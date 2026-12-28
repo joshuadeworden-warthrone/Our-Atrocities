@@ -1,5 +1,5 @@
 // Atlas in Motion: the way down to a place, the Time Lens, the photograph, the keyboard, reduced motion and no 3D.
-//   node scripts/test_atlas_motion.mjs [data|desktop|phone|link|spanish|flat]   one part; with no word it runs all
+//   node scripts/test_atlas_motion.mjs [data|desktop|phone|link|second|spanish|flat]   one part; with no word it runs all
 // The page must be served on port 8765, or at the address in OA_BASE.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -23,6 +23,7 @@ const shot = (page, name) => shots ? page.screenshot({ path: `${shots}/${name}.j
 const inRange = page => page.evaluate(() => document.querySelector('#oa-atlas-status-text').textContent);
 
 function data() {
+  const es = JSON.parse(readFileSync('data/atlas/es.json', 'utf8')), names = new Set(['name', 'id', 'file', 'source', 'record', 'pace', 'maker', 'publisher', 'license', 'credit', 'left', 'right', 'about']);
   const { places } = JSON.parse(readFileSync('data/atlas/places.json', 'utf8')), records = JSON.parse(readFileSync('data/events-list.json', 'utf8'));
   for (const p of places) {
     assert(records.some(r => r.id === p.record), p.id + ': its record exists');
@@ -31,6 +32,8 @@ function data() {
       assert(/^https:/.test(x.source)); if (x.file) { assert(existsSync(x.file), x.file); assert(x.alt, 'alt text'); }
     }
     p.ground_images.forEach(g => assert(existsSync(g.file), g.file));
+    (function words(x) { for (const [k, v] of Object.entries(x)) if (v && typeof v === 'object') words(v); else if (typeof v === 'string' && !names.has(k) && /[a-z]{3}/.test(v)) assert(es[v], `${p.id}: no Spanish for “${v}”`); })(p);
+    const [w, s, e, n] = p.lens.bounds; p.spots.forEach(t => assert(t.lat > s && t.lat < n && t.lng > w && t.lng < e, `${p.id}: ${t.name} lies inside the photographs`));
   }
 }
 
@@ -86,6 +89,17 @@ async function link() {
   await page.click('[data-do=leave]'); await page.waitForFunction(() => !document.body.classList.contains('oam-site'));
   await page.click('[data-view=map]'); assert.equal(await page.locator('#oam-ladder').isVisible(), false, 'the ladder belongs to the globe');
 }
+// From one place straight on to the next: the second one's own pictures, spots and photograph take over.
+async function second() {
+  const page = await open(gl, '#travel=hiroshima', { width: 1440, height: 900 }, { reducedMotion: 'reduce' });
+  const there = id => page.waitForFunction(p => document.body.classList.contains('oam-site') && !OAMotion.travelling() && OAMotion.here() === p, id);
+  await there('hiroshima'); await page.evaluate(() => { OAMotion.travel({ place: 'nagasaki' }); }); await there('nagasaki'); await page.waitForTimeout(1200); await shot(page, 'nagasaki-site');
+  const text = await page.innerText('#oam-dock') + await page.innerText('#oam-spots'); assert.match(text, /Nagasaki/); assert.match(text, /Urakami Cathedral/); assert.doesNotMatch(text, /Hiroshima|Aioi/);
+  await page.locator('#oam-knob').focus(); await page.keyboard.press('End'); await page.waitForTimeout(400); await shot(page, 'nagasaki-before'); await page.keyboard.press('Home'); await page.waitForTimeout(400); await shot(page, 'nagasaki-after');
+  await page.click('[data-do=look]'); await page.waitForTimeout(700); await shot(page, 'nagasaki-look'); assert.match(await page.innerText('#oam-look'), /Urakami/); await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { OAMotion.travel({ place: 'nagasaki' }); }); await page.waitForTimeout(1500); await there('nagasaki'); await shot(page, 'nagasaki-phone');
+  await page.setViewportSize({ width: 1440, height: 900 }); for (const l of ['city', 'region']) { await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
+}
 async function spanish() {
   const es = JSON.parse(readFileSync('data/atlas/es.json', 'utf8')), code = readFileSync('assets/js/atlas-motion.js', 'utf8');
   for (const m of code.matchAll(/\bT\('([^']+)'\)/g)) assert(es[m[1]], 'no Spanish for: ' + m[1]);
@@ -102,7 +116,7 @@ async function flat() {
   await page.waitForSelector('.oam-plain img'); assert.equal(await page.locator('.oam-plain figure').count(), 3); await page.waitForTimeout(500); await shot(page, 'no-3d');
   await page.click('[data-look=close]'); assert.equal(await page.locator('#oam-look').isVisible(), false);
 }
-for (const [name, run] of Object.entries({ data, desktop, phone, link, spanish, flat })) if (part === 'all' || part === name) {
+for (const [name, run] of Object.entries({ data, desktop, phone, link, second, spanish, flat })) if (part === 'all' || part === name) {
   try { await run(); console.log(name + ' OK'); } finally { await browser?.close(); browser = null; }
 }
 assert.deepEqual(errors, []);

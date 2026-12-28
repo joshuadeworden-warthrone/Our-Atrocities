@@ -40,7 +40,8 @@
      Away from the places with their own pictures the old limit holds, because the picture of the Earth has nothing more to
      show. Over such a place each sharper square lets the camera come closer, as long as the square fills the view. */
   function steps(p) {
-    return p.ground_images.map(function (g) { return { half: g.km / 2, low: g.km <= 15 ? 5 : g.km <= 60 ? 14 : g.km <= 400 ? 85 : 600 }; }).concat([{ half: 1.9, low: p.altitude * EARTH_KM * .3 }]);
+    var b = p.lens && p.lens.bounds, half = b ? Math.min(b[3] - b[1], (b[2] - b[0]) * Math.cos(p.lat * RAD)) * EARTH_KM * RAD * .45 : 1.9;
+    return p.ground_images.map(function (g) { return { half: g.km / 2, low: g.km <= 15 ? 5 : g.km <= 60 ? 14 : g.km <= 400 ? 85 : 600 }; }).concat([{ half: half, low: p.altitude * EARTH_KM * .3 }]);
   }
   function floor(lat, lng) {
     var best = FAR_FLOOR;
