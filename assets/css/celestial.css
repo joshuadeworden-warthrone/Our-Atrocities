@@ -26,5 +26,5 @@ body.celestial:not(.cs-live) .cs-bar,body.celestial:not(.cs-live) .cs-head butto
 }
 @media(max-height:480px) and (orientation:landscape){.celestial .cs-stage{height:100svh;min-height:300px}.cs-sheet,#cs-sheet-place{top:6px;bottom:6px;max-height:none}}
 @media(forced-colors:active){.cs-choice :checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}.cs-bar{border:1px solid ButtonText}}
-.cs-go+.cs-quiet,#cs-keep+.cs-note{margin-top:12px}
+.cs-sheet form+.cs-quiet,#cs-keep+.cs-note{margin-top:12px}
 .cs-stars+p{margin-top:26px}
