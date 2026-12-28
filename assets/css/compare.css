@@ -112,6 +112,7 @@
   .cmp-sheet{padding:16px 18px 14px}
   .cmp-sheet blockquote{margin:14px 0 12px;font-size:20px}
   .cmp-sheet blockquote.is-long{font-size:18px}
+  .cmp-stand button{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
   .cmp-seam{height:44px;font-size:34px}
   .cmp-seam:empty{height:14px}
 }
