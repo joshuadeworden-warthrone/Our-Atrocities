@@ -30,7 +30,8 @@ def load(lesson_id):
     events = read("events.json"); ev = next((e for e in (events if isinstance(events, list) else events["events"]) if e["id"] == x["record"]), None)
     if not ev or ev.get("status") != "published": stop(f'{x["record"]} is not a published record')
     sources = {s["id"]: s for s in ev["sources"]}
-    claims = {k["id"]: k for k in json.loads((ROOT / "data/evidence" / f'{x["record"]}.json').read_text(encoding="utf-8")).get("key_claims", [])}
+    rated = ROOT / "data/evidence" / f'{x["record"]}.json'  # a record with no rated claims has no such file: then every passage carries the day its source was read
+    claims = {k["id"]: k for k in json.loads(rated.read_text(encoding="utf-8")).get("key_claims", [])} if rated.exists() else {}
     for pid, p in x["passages"].items():
         s = sources.get(p["source"])
         if not s or "opened and read" not in s.get("link_status", ""): stop(f"passage {pid} quotes a source that is not marked opened and read")
