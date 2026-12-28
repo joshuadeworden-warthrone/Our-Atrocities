@@ -126,6 +126,8 @@ def seconds(f, journey, lang="en"): return sum(f["timing"][lang][s["id"]]["secon
 def small(p, width=960): return next((x for x in p["files"] if x[1] <= width), p["files"][-1])
 
 def exhibition(f, header, seo, version, footer, standards):
+    from build_network import back
+    home = back(f"film:{f['id']}", "../")
     root, S, numbers = "../", f["sources"], {k: i for i, k in enumerate(f["sources"], 1)}
     ref = lambda ids: "".join(f' <sup><a href="#source-{i}" aria-label="Source {numbers[i]}">{numbers[i]}</a></sup>' for i in ids)
     pic = lambda p, cls="": f'<img src="{root}{small(p, 480)[0]}" alt="{e_(p["alt"]["en"])}" loading="lazy"{cls}>'
@@ -223,9 +225,9 @@ def exhibition(f, header, seo, version, footer, standards):
 <details id="sources"><summary><h2>{es("Sources", "Fuentes")} <span class="mu-count">{len(S)}</span></h2></summary><ol class="mu-sources">{sources}</ol>{take(("sources", "Download the list", "Descargar la lista"), ("ris", "For Zotero or EndNote", "Para Zotero o EndNote"))}</details>
 <details id="credits"><summary><h2>{es("Pictures, drawings and voice", "Imágenes, dibujos y voz")}</h2></summary><p>{two(f["voice"]["note"])} {es("The voice model is Kokoro, which is open source.", "El modelo de voz es Kokoro, de código abierto.")}</p>{"".join(f"<p>{two(t)}</p>" for t in f["making"])}<p>{es("The Spanish text is our own translation.", "El texto en español es traducción nuestra.")}</p><ul>{credits}</ul></details>
 <p class="mu-small">{state(f)}</p>
-<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
+{f'<p><a href="{home[0]}">{es(*home[1:])}</a></p>' if home else ""}<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
 </main>{foot(root, footer)}
-<script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={version}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
+<script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={stamp(ROOT / "assets/js/web-save.js")}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
 """
 
 def lobby(all_films, header, seo, version, footer):

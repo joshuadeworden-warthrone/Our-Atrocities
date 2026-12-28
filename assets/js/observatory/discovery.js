@@ -1,5 +1,6 @@
 // Age of Discovery: ten instruments to be used. The words stand in the page (scripts/build_discovery.py); this file sets the bench that was chosen, moves it and reads it. bench.js does the measuring, draw-bench.js the drawing.
 import * as B from './bench.js';
+import { follow, opened, failed } from './loading.js';
 import { draw, DEFS } from './draw-bench.js';
 import { load } from './orbits.js';
 import { unpack, star, tint } from './catalog.js';
@@ -63,6 +64,6 @@ const asked = () => list.find(x => x.id === location.hash.slice(1)) || list[0]; 
 new ResizeObserver(() => { dirty = true; }).observe(view); let last = 0;
 function frame(t) { requestAnimationFrame(frame); const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; if (S.playing) { S.at += (slide.max - slide.min) / (S.bench.id === 'gears' ? 120 : 16) * dt; const v = S.at; setTo(v); if (v >= +slide.max) play(false); } if (dirty) { dirty = false; show(); } }
 try {
-  const v = stage.dataset.v || '', get = (p, as = 'json') => fetch('data/observatory/' + p + v).then(r => { if (!r.ok) throw new Error(r.status); return r[as](); }), [benches, orbits, bright, words] = await Promise.all([get('benches.json'), get('orbits.json'), get('stars-1.bin', 'arrayBuffer'), get('stars.json')]);
-  load(orbits); set = unpack(bright); names = words.names; list = benches; document.body.classList.add('tt-live'); stage.classList.add('ready'); choose(asked(), undefined, true); show(); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.ageOfDiscovery = { S, list, choose, pick, setTo };
-} catch (e) { console.error(e); document.body.dataset.failed = '1'; const p = $('tt-status'); p.hidden = false; p.textContent = tr('The instruments could not be loaded. Every discovery and its sources can still be read. Load the page again to try once more.', 'No se pudieron cargar los instrumentos. Todos los descubrimientos y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
+  const v = stage.dataset.v || '', get = (p, as = 'json') => follow(fetch('data/observatory/' + p + v).then(r => { if (!r.ok) throw new Error(r.status); return r[as](); })), [benches, orbits, bright, words] = await Promise.all([get('benches.json'), get('orbits.json'), get('stars-1.bin', 'arrayBuffer'), get('stars.json')]);
+  load(orbits); set = unpack(bright); names = words.names; list = benches; document.body.classList.add('tt-live'); opened(stage); choose(asked(), undefined, true); show(); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.ageOfDiscovery = { S, list, choose, pick, setTo };
+} catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('tt-status'); p.hidden = false; p.textContent = tr('The instruments could not be loaded. Every discovery and its sources can still be read. Load the page again to try once more.', 'No se pudieron cargar los instrumentos. Todos los descubrimientos y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }

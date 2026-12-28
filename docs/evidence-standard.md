@@ -428,6 +428,7 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **A thing on the altar does what it is.** The book opens the visitor's own journal. The beads count only when pressed, one at a time; the count lasts for the visit, is never saved, and the page suggests no words and no number of rounds.
 - **The catalogue of things** (Dec 27 2026). `TYPES` in `state.js` says what a thing is and what can be changed about it (`finish`, `holds`, `lean`, `text`), `things` in `data/sanctuary.json` gives its name, its entry in `learn` and one line of cultural context in both languages, and `shelves` says where it is found. The build stops if one of these is missing or if a thing has no picture. Pictures are taken of our own models by `scripts/draw_sanctuary_things.mjs <name>`; take them again when a model changes. The newer models are in `pieces.js`, which a page fetches only when an altar needs one, so mark such a type `more`.
 - **No thing without a use.** A new thing must do something that fits it: give light, sound, a way to an existing part of the Sanctuary, something true about the sky today, or a place to stand things on. The context line says where a thing comes from and never gives it to every tradition. Say what is living, what is closed and what is modern. Never offer an eagle feather, a bundle for smudging or a copy of an object that a community keeps to itself.
+- **The broom, the mortar, the herb jar and the key** (Dec 28 2026) came with the page on witches today. The broom sweeps once and the pestle turns, each with a sound that the page makes; the key leads to the page on how a pendulum works; the jar and the mortar hold dried herbs, seeds, petals or salt. None of them cleans, protects, heals or answers anything, and each entry says so. Where we found no source that we could open for how witches use a thing today, its entry gives the history of the tool and says that the rest is missing. A jar is never called a spell jar, and nothing on the page is a recipe. They are the first things after version 6 of the saved data (`NEWEST` in `state.js`), so an altar that holds one says version 7.
 - **Building and practicing are apart.** The altar opens in Practice, where a drag looks around and no key moves or removes anything. One thing can be moved there by hand: the one that the visitor tapped first, so that nothing is disturbed by accident, and the page offers Undo at once. Turning, adding and removing need Build. A guided practice always counts as Practice, and in it nothing can be moved at all. Everything that can be done with the hand in Build is also a button in the panel (`altar.js`), and works without 3D.
 - **The guided first altar** (`welcome.js`, Dec 28 2026) asks one question, offers ready-made altars (`READY`) and has three short steps. It opens by itself only for someone who has nothing saved in this browser, and otherwise from the Altar panel. Every part can be passed over and one press ends it. The answer to the question is never saved. The ready-made altars are our own arrangements, say so, follow no tradition, and start with every flame unlit. An altar that someone has made goes to Saved altars before a ready-made one takes its place, and comes back when they stop or leave.
 - **Without 3D the altar is drawn** (`sketch.js`, Dec 28 2026). It shows the visitor's own altar with cut-out pictures of the same models, one for each material and state, made by `node scripts/draw_sanctuary_things.mjs --cut`. Run that after adding or changing a thing; the test part `drawn` names what is missing. The drawing can be tapped and dragged, and the list beside it does the same for the keyboard and a screen reader. It does not show how a thing is turned or leans, the place, the weather or the light. Looking around, those three and the closer views are the only things that need 3D; say so, and add nothing else that does.
@@ -491,3 +492,58 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **The Codex names the kind of knowledge in the margin.** Measured, written down, believed, found out, today's science and not yet known stand apart on every page of `codex/`, and every statement has its source beside it. A number that measurers disagree on is given as a range. A picture says when its colors were chosen or when it is no photograph. Written by `scripts/build_codex.py` from `data/observatory/codex.json`.
 - **A place is the visitor's own business.** The browser is asked only when the visitor presses the button, the answer is rounded to about ten kilometers, and it stays in `localStorage` under `oa-observatory`.
 - Tests: `node scripts/check_sky.mjs` and `node scripts/test_observatory.mjs`.
+
+## 22. The Historical Knowledge Network (Dec 28 2026)
+
+A subject page (`web/galileo.html`) is written by `scripts/build_network.py` from `data/network/`. How it works and how to add a subject is in [knowledge-network.md](knowledge-network.md). The rules:
+
+- **One record, read in many places.** A subject page takes titles, claims, evidence labels, pictures and sources from the record they belong to. It never keeps its own version of them. What stands in `data/network/` is only what no other section says: the steps of a life, excerpts of documents, and a line on why each link matters.
+- **A fact told in several places is held together.** The subject lists each place and the words it uses. When the words change, the build stops until someone has compared them. Two places may use different words where both are right; the page then says why.
+- **An excerpt says who wrote it, when, and what it does not prove.** Words spoken under threat are named as that. An unsigned or disputed paper is named as that. The link goes to the full text.
+- **Gaps are on the page.** What the site does not have about a subject stands under "Not here yet".
+- **The links go both ways.** Each record a subject leans on links back to it. The builders ask `build_network.back()`, so no link is typed by hand.
+- Test: `node scripts/test_network.mjs`.
+
+## 23. A rating for each main claim (Joshua, Dec 28 2026)
+
+One `evidence_strength` describes a whole record. The main factual claims inside a record also get their own rating, because one claim can be weaker or stronger than the record around it (an established massacre with a contested death toll).
+
+**The five ratings** are the same five keys everywhere: `established`, `well-documented`, `contested`, `unproven`, `disproven`. Their names and meanings, in English and Spanish, live in `data/evidence-ratings.json`, and any builder reads them from there. `CLAIM_LABELS` and `CLAIM_MEANS` in `assets/js/story.js` repeat them for the page; the checker stops if they differ.
+
+| Rating | Meaning (Joshua's words) | What the data must hold |
+|---|---|---|
+| Established | Supported by strong and converging evidence. | Passages from two different sources, one of them Tier 1. Nothing listed against. |
+| Well documented | Credible documentation supports the finding. | At least one supporting passage. |
+| Contested | Significant disagreement remains about the interpretation or facts. | At least one passage for and one against. |
+| Unproven | Insufficient evidence to establish the claim. | `why` says what is missing. Passages are optional. |
+| Disproven | Reliable evidence contradicts the claim. | At least one passage against. A lack of proof is unproven, not disproven. |
+
+**Where it lives.** In the record's evidence file, `data/evidence/<event id>.json`, as the list `key_claims`, beside the sentence records of section 11. The event gets `"claim_ratings": true`. A file may hold `claims`, `key_claims` or both.
+
+```json
+{
+  "id": "k2",
+  "claim": "Between 347 and 504 people were killed.",
+  "label": "contested",
+  "why": "One or two plain sentences: why this rating, and what would be needed for a higher one.",
+  "evidence": [ { "source": "s2", "locator": "Section, paragraph or page", "excerpt": "Copied word for word.", "find": "optional short run of words to link to", "shows": "What this passage establishes." } ],
+  "against": [ { "source": "s8", "locator": "...", "excerpt": "...", "shows": "..." } ],
+  "checked": "2026-12-28"
+}
+```
+
+Rules:
+- **Three to eight main claims a record.** Choose the assertions a reader would repeat: what was done, by whom, to how many, what was hidden, what a court or inquiry decided. Each is one sentence that could be shown true or false. It need not be a sentence of the record, but it must say no more than the record does.
+- **A rating rests on passages that were opened.** Every passage comes from one of the record's own sources, that source is Tier 1 or 2, and its `link_status` starts with "opened and read". Open the source again on the day you rate; never rate from memory or from the record's own wording. Never paraphrase in `excerpt`.
+- **Rate the evidence in hand.** If the source that would make a claim established has not been opened, the claim is well documented and `why` says so. A claim's rating may be lower than the record's `evidence_strength`; it should not be higher without changing the record too.
+- **Sources that repeat each other count once.** Two articles that both summarize the same study are one source for this purpose; say so in `why`.
+- **Contested needs credible evidence on both sides**, as in section 10. A denial by the party accused is not enough on its own.
+- **A record that has not been rated says so** on its page. Never fill a rating to make a record look finished.
+- **The same standard for everyone.** Same kind of claim, same kind of evidence, same rating, whoever is responsible.
+- `checked` is the day the passages for that claim were read. `key_claims_method` in the file says how.
+- A link ending `events/<event id>.html#rated-k2` opens that claim.
+- Claims records (section 10) keep rating their allegations in `claims[]` with the same five keys. They do not use `key_claims`.
+
+`scripts/check_claim_evidence.py` checks all of this and runs on every pull request. After changing a file, run it and `python3 scripts/build_pages.py`. If a record's source is removed or renumbered, the checker names the main claim that cites it.
+
+**Rolling it out.** Published records with Tier 1 sources first, a few at a time, each batch its own pull request.

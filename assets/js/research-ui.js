@@ -130,7 +130,7 @@ function library(){
   after.after(claimsNote);
  }
  // Browse by theme (index.html). Choosing a theme sets the Theme filter; the chosen theme is described above its records.
- var themeBox=$('themes'),themeNote=null;
+ var themeBox=$('themes'),themeNote=null,themesHome=null;
  function themeName(c){return tr(c.title,c.title_es||c.title);}
  function pickTheme(id){
   $('filter-collection').value=id;
@@ -150,6 +150,7 @@ function library(){
   themeNote.addEventListener('click',function(ev){if(ev.target.closest('button'))pickTheme('');});
   // Open on a wide front page. On a phone, or above a list of results, it waits for a tap.
   themeBox.open=innerWidth>650&&!document.documentElement.classList.contains('vault-browsing');
+  themesHome=themeBox.nextElementSibling;
   var toThemes=function(){themeBox.open=true;themeBox.scrollIntoView({block:'start',behavior:'instant'});};
   // Listing the records rewrites the address, so what the link asked for is read first.
   var askedForThemes=location.hash==='#themes';
@@ -173,6 +174,11 @@ function library(){
  var renderVersion=0;
  // On the home page a search puts the results straight under the search box. They stay there until the reader goes back to the front page.
  function showResults(){if(page!=='library')return;var root=document.documentElement;if(!root.classList.contains('vault-browsing')){root.classList.add('vault-browsing');window.scrollTo(0,0);}}
+ // While something is searched for, the themes wait, closed, under the results. Without a search they go back to their own place.
+ function placeThemes(searching){
+  if(!themeBox||(themeBox.nextElementSibling!==themesHome)===searching)return;
+  if(searching){themeBox.open=false;document.querySelector('.library-layout').after(themeBox);}else themesHome.before(themeBox);
+ }
  // Serial murder cases are not records, so a search that finds some shows them on their own, above the records.
  // Answers from sections that are not records: serial murder cases and Belief & Power profiles.
  function showBeside(id,title,rows,all,more){
@@ -211,6 +217,7 @@ function library(){
   var version=++renderVersion;
   if(reset)currentPage=1;
   var q=normalize($('library-query').value.trim()),c=collections.find(function(x){return x.id===$('filter-collection').value;}),f={};
+  placeThemes(!!q);
   filters.forEach(function(k){f[k]=$('filter-'+k).value;});
   // Serial murder cases have no collection, evidence label or place in the workspace.
   var killers=f.category==='killers',pool=killers?cases:evs;

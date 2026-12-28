@@ -149,5 +149,102 @@
         }
       ]
     }
-  ]
+  ],
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The federal government ran or supported boarding schools that took Native children from their families in order to assimilate them.",
+      "label": "established",
+      "why": "Two official records say so in the government's own voice: the Interior Department's statement on its investigation and the President's formal apology.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 4, statement of Assistant Secretary Bryan Newland",
+          "excerpt": "For the first time in the history of the United States, the federal government is accounting for its role in operating historical Indian boarding schools that forcibly confined and attempted to assimilate Indigenous children.",
+          "find": "forcibly confined and attempted to assimilate Indigenous children",
+          "shows": "The government ran the schools, and their aim was assimilation."
+        },
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 19",
+          "excerpt": "But then—then the Federal Government mandated—mandated the removal of children from their families and Tribes, launching what's called the Federal Indian Boarding School era.",
+          "find": "launching what's called the Federal Indian Boarding School era",
+          "shows": "The government ordered children removed from their families."
+        }
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "k2",
+      "claim": "There were 417 federal schools in 37 states or then-territories.",
+      "label": "well-documented",
+      "why": "This is the count of one official investigation, as the Interior Department announced it. No second count has been opened, and the investigative report itself has not been read for this rating.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 5",
+          "excerpt": "Volume 2 updates the official list of federal Indian boarding schools and maps to include 417 institutions across 37 states or then-territories.",
+          "find": "417 institutions across 37 states or then-territories",
+          "shows": "The department's own count."
+        }
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "k3",
+      "claim": "At least 973 children died in the schools.",
+      "label": "well-documented",
+      "why": "One official investigation confirmed this number, and the department calls it a minimum. It is a floor from the records found so far, not a total.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 5",
+          "excerpt": "confirms that at least 973 American Indian, Alaska Native, and Native Hawaiian children died while attending federal operated or supported schools.",
+          "find": "at least 973 American Indian, Alaska Native, and Native Hawaiian children",
+          "shows": "The confirmed minimum."
+        }
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "k4",
+      "claim": "The system ran until 1969.",
+      "label": "unproven",
+      "why": "Neither opened source names 1969 as the year the system ended. The Interior Department counts federal funding through 1969, and the President said the era ran \"to 1970\". The record's closing year needs a source that states it.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Paragraph 5",
+          "excerpt": "estimates that the U.S. government made appropriations available of more than $23.3 billion in Fiscal Year 2023 inflation-adjusted dollars between 1871 and 1969",
+          "shows": "Federal funding is counted through 1969. This is a span for a money figure, not a closing date."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 19",
+          "excerpt": "Over a 150-year span—150 years—from the early 1800s to 1870—to 1970.",
+          "shows": "The President gave a different end year."
+        }
+      ],
+      "checked": "2026-12-19"
+    },
+    {
+      "id": "k5",
+      "claim": "On October 25, 2024, the President of the United States formally apologized for the schools.",
+      "label": "well-documented",
+      "why": "The official transcript of the remarks is the record of the act itself. It is one source, so the rating is not higher.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Remarks, paragraph 34 (dated October 25, 2024 in the document heading)",
+          "excerpt": "I formally apologize, as President of the United States of America, for what we did. I formally apologize. And it's long overdue.",
+          "find": "I formally apologize, as President of the United States of America",
+          "shows": "The apology, in the President's words."
+        }
+      ],
+      "checked": "2026-12-19"
+    }
+  ],
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record."
 }

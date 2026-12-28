@@ -16,6 +16,12 @@ const iconSet = createHash('sha1').update(readFileSync(new URL('data/icons.json'
 const ico = name => `<svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=${iconSet}#${name}"/></svg>`;
 
 const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));
+// Main claims with their own ratings (data/evidence/<id>.json, evidence standard section 23) are written into the page itself.
+for (const e of events) {
+  if (!e.claim_ratings) continue;
+  const proof = data(`evidence/${e.id}`, null);
+  if (proof && Array.isArray(proof.key_claims)) { e.key_claims = proof.key_claims; e.key_claims_checked = proof.checked; }
+}
 const people = data('people', {people: []}).people, media = data('media', {}).events || {}, learning = data('learning', {}).events || {};
 const portraits = data('portraits', {}), photoFiles = data('photos', {}), near = data('web-near', {near: {}, webs: {}});
 const base = (data('site', {}).base_url || '').replace(/\/*$/, '/');

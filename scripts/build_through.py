@@ -4,7 +4,7 @@ Every record, reading, limit and source of data/observatory/records.json stands 
 docs/observatory.md explains the data. scripts/build_observatory.py runs this.
 """
 import json
-from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, stamp, two
+from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, loading, stamp, two
 
 VERDICT = {"agrees": ("The sky agrees", "El cielo lo confirma"), "open": ("The sky cannot settle it", "El cielo no puede decidirlo"), "fails": ("The sky says otherwise", "El cielo dice otra cosa")}
 DATA = ROOT / "data/observatory/records.json"
@@ -49,9 +49,10 @@ def page(ctx, found):
 <nav class="tt-rail" aria-label="Records" data-es-label="Registros"><ol>{rail}</ol></nav>
 <div class="tt-room"><section class="ob-stage tt-stage" id="tt-stage" data-v="?v={data}" aria-label="The computed sky" data-es-label="El cielo calculado">
 <div class="ob-view" id="tt-view" tabindex="0" role="application" aria-describedby="tt-help" aria-label="The sky" data-es-label="El cielo"></div>
-<div class="tt-now"><p id="tt-at"></p><p id="tt-place"></p><p id="tt-doubt" hidden></p></div>
+<div class="tt-now"><p id="tt-at"></p><p id="tt-place"></p><p id="tt-basis"><span></span> <span></span></p><p id="tt-doubt" hidden></p></div>
 <div class="tt-acts"><button type="button" id="tt-back" hidden>{es("Back to the event", "Volver al suceso")}</button><button type="button" id="tt-near" aria-pressed="false">{es("Look closer", "Ver de cerca")}</button></div>
 <div class="tt-foot"><dl id="tt-numbers"></dl><div class="tt-time"><button type="button" id="tt-play" {label("Let it happen", "Dejar que ocurra")}>{icon("play")}</button><input type="range" id="tt-slide" min="0" max="1" value="0" step="any" aria-label="Time" data-es-label="Tiempo"></div></div>
+{loading("Computing the sky of the record", "Calculando el cielo del registro", "tt-stage")}
 <p class="ob-status" id="tt-status" role="status" hidden></p><p class="ob-sr" id="tt-tell" aria-live="polite"></p><noscript><p class="ob-status">The moving sky needs JavaScript. The records, what they can prove and their sources can be read without it.</p></noscript></section>
 <div class="tt-panel" id="tt-panel" tabindex="-1">{"".join(map(case, found))}</div></div>
 <div class="ob-below"><section aria-labelledby="tt-h-how"><h2 id="tt-h-how">{es("How to read a match", "Cómo leer una coincidencia")}</h2><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in HOW)}</dl>

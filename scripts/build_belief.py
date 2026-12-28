@@ -333,6 +333,7 @@ def long_name(p):
 
 
 def profile_page(p, data, records, refusers, header, seo, version):
+    from build_network import back
     out = []
     here = f"belief/{p['id']}.html"
     subject = next(f for f in data["families"] if any(t.get("profile") == p["id"] for g in f["groups"] for t in g["traditions"]))
@@ -343,7 +344,7 @@ def profile_page(p, data, records, refusers, header, seo, version):
             m = part["figure"]
             inner = f'<figure class="bp-figure">{image(m)}<figcaption>{e_(m["caption"])} {by(m)}</figcaption></figure>' + inner
         inner += "".join(chapter(p, c, here, records, refusers) for c in part.get("chapters", []))
-        for q, a in part.get("questions", []): inner += f"<div class=\"bp-question\"><h3>{e_(q)}</h3><p>{cited(p, a)}</p></div>"
+        for q, a in part.get("questions", []): inner += f"<div class=\"bp-question\"><h3>{e_(q)}</h3><p>{cited(p, a)}</p>" + (f'<p class="bp-records"><a href="{home[0]}">{es(*home[1:])}</a></p>' if (home := back(f"belief:{p['id']}/{q}")) else "") + "</div>"
         if k == "dark": inner = f'<p class="bp-key">{es("After each chapter we give our own reading of what part religion played, and name people of the same faith who objected, where we have found them.", "Tras cada capítulo damos nuestra lectura del papel de la religión y nombramos a creyentes que se opusieron, si los hemos hallado.")}</p>' + inner
         if k == "evidence": inner += impact(p)
         out.append(f'<section id="{k}" aria-labelledby="{k}-h"><h2 id="{k}-h">{es(name, spanish)}</h2>{inner}</section>')
