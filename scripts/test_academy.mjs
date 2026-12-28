@@ -45,7 +45,7 @@ try{
    if(path!=='academy.html')assert(await page.locator('.aca-orig').first().evaluate(e=>!e.hidden),'a translated quotation shows its English original');}
   const dead=await page.evaluate(async()=>{const own=[...new Set([...document.querySelectorAll('main a[href],main img')].map(e=>e.href||e.src).filter(u=>u.startsWith(location.origin)))];const bad=[];for(const u of own){const r=await fetch(u);if(!r.ok){bad.push(u);continue;}const id=new URL(u).hash.slice(1);if(id&&!/workspace\.html$/.test(new URL(u).pathname)&&!id.includes('=')&&!new DOMParser().parseFromString(await r.text(),'text/html').getElementById(id))bad.push(u);}return bad;});
   assert.deepEqual(dead,[],path+': every link, place and picture on this site opens');
-  const heads=await page.locator('main :is(h1,h2,h3)').evaluateAll(a=>a.map(e=>+e.tagName[1]));assert.equal(heads.filter(n=>n===1).length,1,path+' has one h1');
+  const heads=await page.locator('main :is(h1,h2,h3)').evaluateAll(a=>a.map(e=>+e.tagName[1]));assert.equal(heads.filter(n=>n===1).length,1,path+' has one h1');assert.ok(!/\{q:/.test(await page.content()),path+' has no unfilled quotation');
   assert(heads.every((n,i)=>!i||n<=heads[i-1]+1),path+': no heading level is skipped');
   assert.deepEqual(errors,[]);await context.close();
  }
@@ -58,5 +58,5 @@ try{
  for(const m of open){await p.goto(`${base}academy/${m.id}.html`);const n=await p.locator('.aca-step').count();
   assert.equal(await p.locator('.aca-step:visible').count(),n);assert(await p.locator('.aca-reply').first().isVisible());assert(await p.locator('#learned-h').isVisible());}
  await plain.close();
- console.log(`Academy: ${PAGES.length} pages, ${open.length} lesson worked through in two languages`);
+ console.log(`Academy: ${PAGES.length} pages, ${open.length} lessons worked through in two languages`);
 }finally{await browser.close();}

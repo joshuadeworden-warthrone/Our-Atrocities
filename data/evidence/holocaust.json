@@ -1,0 +1,186 @@
+{
+  "event": "holocaust",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Nazi Germany and its collaborators set out to murder the Jews of Europe, and said so among themselves.",
+      "label": "established",
+      "why": "The head of the SS said it to his officers in 1943, the commandant of Auschwitz swore to it in 1946, and the US Holocaust Memorial Museum's history says the same. Nothing opened disagrees.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Speech at Poznan, October 4, 1943",
+          "excerpt": "I am referring here to the evacuation of the Jews, the extermination of the Jewish people.",
+          "shows": "Himmler naming the policy to senior SS officers."
+        },
+        {
+          "source": "s7",
+          "locator": "Affidavit of Rudolf Höss, paragraph 6",
+          "excerpt": "The \"final solution\" of the Jewish question meant the complete extermination of all Jews in Europe.",
+          "shows": "The Auschwitz commandant, under oath."
+        },
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "The Nazis and their allies and collaborators killed six million Jewish people. This systematic, state-sponsored genocide is now known as the Holocaust.",
+          "shows": "The museum's history."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Jews were murdered with poison gas at killing centers, Auschwitz among them.",
+      "label": "established",
+      "why": "The commandant of Auschwitz described the gassing under oath, and the museum's history counts the dead at five killing centers. The commandant's own totals for Auschwitz are far higher than historians' figures; his affidavit is used here for the fact of the gassing, not for a number.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Affidavit of Rudolf Höss, paragraph 4",
+          "excerpt": "Mass executions by gassing commenced during the summer 1941 and continued until fall 1944.",
+          "shows": "When the gassing ran, from the man who supervised it."
+        },
+        {
+          "source": "s7",
+          "locator": "Affidavit of Rudolf Höss, paragraph 6",
+          "excerpt": "So when I set up the extermination building at Auschwitz, I used Cyclon B, which was a crystallized prussic acid which we dropped into the death chamber from a small opening.",
+          "shows": "How it was done."
+        },
+        {
+          "source": "s1",
+          "locator": "Table 1",
+          "excerpt": "Approximately 2.7 million Jews were murdered at killing centers.",
+          "shows": "The museum's count for the five killing centers."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Between five and six million Jews were murdered; six million is the figure most often given.",
+      "label": "established",
+      "why": "The museum gives six million and says historians' figures run from 5.1 to 6 million. A sworn statement from 1945 reports the SS's own count of about six million. No single document lists every death, so the figure is built from many records.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"How many Jewish people died in the Holocaust?\"",
+          "excerpt": "In total, six million Jewish men, women, and children were murdered by the Nazi German regime and its allies and collaborators.",
+          "shows": "The museum's total."
+        },
+        {
+          "source": "s3",
+          "locator": "Passage on the number of dead",
+          "excerpt": "Holocaust historians have placed the number of Jews killed in the Holocaust between 5.1 and 6 million, based on legitimate available historical sources and demographic methods.",
+          "shows": "The range historians give."
+        },
+        {
+          "source": "s6",
+          "locator": "Affidavit of Wilhelm Höttl, November 26, 1945",
+          "excerpt": "Approximately four million Jews had been killed in the various extermination camps while an additional two million met death in other ways, the major part of which were shot by operational squads of the Security Police during the campaign against Russia.",
+          "shows": "What Eichmann told an SS officer in August 1944, as that officer swore."
+        },
+        {
+          "source": "s1",
+          "locator": "After Table 1",
+          "excerpt": "There is no single Nazi German document that accounts for every death in the Holocaust.",
+          "shows": "Why the total is an estimate built from many records."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "At the Wannsee Conference on January 20, 1942, Reinhard Heydrich set out a plan that covered 11 million Jews in Europe.",
+      "label": "well-documented",
+      "why": "Two articles in the museum's encyclopedia say so. The conference minutes themselves have not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Opening",
+          "excerpt": "At the conference, Heydrich outlined the expansion of Nazi mass murder to encompass 11 million Jews in Europe.",
+          "shows": "What Heydrich set out."
+        },
+        {
+          "source": "s8",
+          "locator": "Third paragraph",
+          "excerpt": "While the exact words of the attendees are not known, the protocol records no voiced opposition to the plan.",
+          "shows": "No one present objected, by the minutes."
+        },
+        {
+          "source": "s5",
+          "locator": "Section \"Nazi German Documents as Evidence\"",
+          "excerpt": "Among the most crucial documents submitted as evidence at Nuremberg was the Wannsee Conference Protocol.",
+          "shows": "The minutes were evidence at Nuremberg."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The Nazis did not use gas chambers to kill Jews, as Holocaust deniers say.",
+      "label": "disproven",
+      "why": "The man who ran Auschwitz described the gas chambers under oath, and German records document the transports and the gassing.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Passage on gas chambers",
+          "excerpt": "Some Holocaust deniers assert that the Nazis did not use gas chambers to kill Jews.",
+          "shows": "The claim, as the museum reports it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s7",
+          "locator": "Affidavit of Rudolf Höss, paragraph 2",
+          "excerpt": "I commanded Auschwitz until 1 December 1943, and estimate that at least 2.500.000 victims were executed and exterminated there by gassing and burning",
+          "shows": "The commandant's sworn account. Historians' figure for Auschwitz is lower; the gassing is not in doubt."
+        },
+        {
+          "source": "s1",
+          "locator": "After Table 1",
+          "excerpt": "One of the best documented aspects of the Holocaust by the perpetrators are transports to and gassing operations at killing centers.",
+          "shows": "The perpetrators' own records."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "The number of Jewish dead was greatly exaggerated, as Holocaust deniers say.",
+      "label": "disproven",
+      "why": "The SS's own count in 1944 was about six million, and historians working from records and population studies arrive at 5.1 to 6 million. No perpetrator at Nuremberg denied the killing.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Passage on the number of dead",
+          "excerpt": "They assert that Jews and the Allied powers deliberately inflated the numbers of Jews killed during the war.",
+          "shows": "The claim, as the museum reports it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s6",
+          "locator": "Affidavit of Wilhelm Höttl, November 26, 1945",
+          "excerpt": "Himmler was not satisfied with the report since, in his opinion, , the number of Jews, who had been killed, must have been more than six million.",
+          "shows": "The head of the SS thought the count of six million too low. The doubled comma is in the source."
+        },
+        {
+          "source": "s3",
+          "locator": "Passage on the number of dead",
+          "excerpt": "Holocaust historians have placed the number of Jews killed in the Holocaust between 5.1 and 6 million, based on legitimate available historical sources and demographic methods.",
+          "shows": "The historians' range."
+        },
+        {
+          "source": "s5",
+          "locator": "Section \"Survivor and Perpetrator Eyewitness Testimony\"",
+          "excerpt": "None of the perpetrators denied the Holocaust. Most just tried to deflect their responsibility for the killings.",
+          "shows": "What the accused said at Nuremberg."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

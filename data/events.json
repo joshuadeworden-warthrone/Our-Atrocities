@@ -494,6 +494,7 @@
       "notes": "About 12.5 million people were shipped from Africa to the Americas overall, and about 10.7 million survived the crossing."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "Slavery existed in the English colonies and then the United States from 1619 through 1865, and the country legally recognized slavery through its Constitution and its laws [s3]. The 1860 census, the last to count enslaved people, found that the enslaved population had peaked at 3,953,760 [s5]. Slavery ended with the Thirteenth Amendment, ratified December 6, 1865 [s2].",
@@ -2299,6 +2300,7 @@
       "notes": "USHMM breakdown: about 2.7 million killed at killing centers, about 2 million in mass shootings, 800,000 to 1 million in ghettos and camps, at least 250,000 in other violence. Historians' range is 5.1 to 6 million (USHMM, 'Holocaust Deniers and Public Misinformation')."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "Nazi Germany and its collaborators carried out the systematic, state-organized killing of European Jews. Persecution began in 1933 with laws that stripped Jews of rights. From 1941, mobile killing units shot Jews in mass executions in the occupied Soviet Union, and from late 1941 to 1945 Jews from across Europe were deported to killing centers such as Auschwitz-Birkenau, Treblinka, Sobibor, Belzec, Chelmno and Majdanek.",
@@ -36344,6 +36346,7 @@
       "notes": "Burial societies alone counted more than 155,000 bodies (Tokyo tribunal). Some Japanese historians give much lower totals; see What is disputed."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "Japanese troops entered Nanjing, then China's capital, on the morning of December 13, 1937. Over the following weeks soldiers killed surrendered Chinese soldiers and civilians in large numbers, raped women and girls, looted homes and shops, and burned about a third of the city. A few neutral residents who stayed behind organized an International Safety Zone.",
@@ -58804,6 +58807,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "In November 2016 two Boeing 737 MAX Flight Technical Pilots learned of an important change to MCAS, an automated flight-control system, but did not share it with the FAA group that sets pilot training. As a result MCAS information was left out of the July 2017 FAA report, airline manuals and pilot training. Lion Air Flight 610 crashed into the Java Sea on October 29, 2018, and Ethiopian Airlines Flight 302 crashed near Ejere, Ethiopia on March 10, 2019. [s1]",

@@ -1,0 +1,168 @@
+{
+  "event": "nanjing-massacre",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "After Japanese troops entered Nanjing on December 13, 1937, they killed civilians and prisoners of war in large numbers.",
+      "label": "established",
+      "why": "The Tokyo tribunal found it in two parts of its judgment, and Japan's own Foreign Ministry says it cannot be denied.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "all resistance had ceased as the Japanese Army entered the city on the morning of 13 December 1937",
+          "shows": "The date, and that the fighting was over."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "Solders went through the streets indiscriminately killing Chinese men, women and children without apparent provocation or excuse",
+          "shows": "The tribunal's finding on the killing of civilians. The misspelling is in the source."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "Over 30,000 such prisoners of war were so killed.",
+          "shows": "Prisoners who had surrendered."
+        },
+        {
+          "source": "s2",
+          "locator": "Question 6",
+          "excerpt": "The Government of Japan believes that it cannot be denied that following the entrance of the Japanese Army into Nanjing in 1937, the killing of noncombatants, looting and other acts occurred.",
+          "shows": "Japan's government today."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "About 20,000 women and girls were raped in the first month.",
+      "label": "well-documented",
+      "why": "This is the Tokyo tribunal's finding. No second source with its own count has been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "Approximately 20,000 cases of rape occurred within the city during the first month of the occupation.",
+          "shows": "The tribunal's figure."
+        },
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "In this period of six or seven weeks, thousands of women were raped, upwards of 100,000 people were killed, and untold property was stolen and burned.",
+          "shows": "The same judgment, in its verdict."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "More than 200,000 people were killed.",
+      "label": "contested",
+      "why": "Only the number is in question, not the massacre. The tribunal's findings say over 200,000 in six weeks. Its verdict on the commander says upwards of 100,000. Japan's government says no number can be fixed. Higher figures are often cited, but no source for them that meets this site's standard has been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "the total number of civilians and prisoners of war murdered in Nanking and its vicinity during the first six weeks of the Japanese occupation was over 200,000",
+          "shows": "The tribunal's estimate."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "burial societies and other organizations counted more than 155,000 bodies which they buried",
+          "shows": "The count the tribunal used to test its estimate."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "upwards of 100,000 people were killed",
+          "shows": "A lower figure in the same judgment."
+        },
+        {
+          "source": "s2",
+          "locator": "Question 6",
+          "excerpt": "However, there are numerous theories as to the actual number of victims, and the Government of Japan believes it is difficult to determine which the correct number is.",
+          "shows": "Japan's government gives no number."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The atrocities were smaller than charged, as Japanese witnesses told the Tokyo tribunal.",
+      "label": "disproven",
+      "why": "The tribunal heard that denial and rejected it on the evidence of neutral witnesses. Japan's government now says the killing cannot be denied.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "Although the extent of the atrocities was denied by Japanese witnesses",
+          "shows": "The denial, as the tribunal recorded it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "the contrary evidence of neutral witnesses of different nationalities and undoubted responsibility is overwhelming",
+          "shows": "The tribunal's answer."
+        },
+        {
+          "source": "s2",
+          "locator": "Question 6",
+          "excerpt": "The Government of Japan believes that it cannot be denied that following the entrance of the Japanese Army into Nanjing in 1937, the killing of noncombatants, looting and other acts occurred.",
+          "shows": "Japan's government today."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The Tokyo tribunal held General Matsui Iwane criminally responsible for failing to stop the atrocities.",
+      "label": "well-documented",
+      "why": "The judgment itself says so. It is one source, so it is not rated higher; his sentence has not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "The Tribunal is satisfied that MATSUI knew what was happening. He did nothing, or nothing effective, to abate these horrors.",
+          "shows": "What the tribunal found he knew and did."
+        },
+        {
+          "source": "s4",
+          "locator": "Verdict on Matsui",
+          "excerpt": "The Tribunal holds the accused MATSUI guilty under Count 55",
+          "shows": "The verdict."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "A few neutral foreigners stayed in the city, set up a safety zone and later gave evidence.",
+      "label": "established",
+      "why": "The tribunal's judgment and a Yale library's account of one of them agree.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Rape of Nanking\"",
+          "excerpt": "all but a few neutrals who remained behind to organize an International Safety Zone, fled from the city",
+          "shows": "The neutrals and the zone."
+        },
+        {
+          "source": "s10",
+          "locator": "Biography of John Magee",
+          "excerpt": "Films taken by Magee in Nanking and sent to the West provided some of the first available visual documentation of the Nanking Massacre. After the war, Magee was a witness at the Tokyo Trial.",
+          "shows": "One of them filmed what he saw and testified."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

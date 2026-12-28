@@ -8,6 +8,9 @@
   - `steps`: `weigh` (how much weight, asked without a right answer; `again` points back at an earlier weigh step and shows both answers), `choose` (exactly one best answer, and a reply for every option) and `mark` (tap one part of the passage; `target` is its number). `then` and `after` show only after the best answer. `link` leads to a rated claim of the record. `{q:passage-id}` inside a text is replaced with the passage's own words in quotation marks.
   - `learned`, `doubt` (what the lesson left out or could have wrong; every lesson has it), `next`, and `uses` (what each source was used for; it must list exactly the sources quoted).
 - **Build**: `scripts/build_academy.py`, run by `scripts/build_pages.py`. It stops when a quoted passage is no longer word for word in the rated claim it names, when a source is not marked opened and read, or when a text lacks one language. `python3 scripts/build_academy.py --check` checks without writing.
+- **Its place on the site** is the front of the Research Workspace (the owner's choice, 2026-12-28): `academy()` in `assets/js/workspace.js` reads `data/academy.json` and shows a card for each open lesson between "Start with a question" and the shelf, with a link to `academy.html`. It saves nothing and reads nothing a visitor saved. `scripts/test_workspace.mjs` checks it. The Academy has no menu tile; Theia opens it by name (`QUIET` in `scripts/build_control_center.py`).
+- **A quotation inside a sentence**: write `{q:passage-id}` in `say`, `reply` or `after`, and the builder puts the passage's own words there in quotation marks. The build stops if a mark is left unfilled.
+- `"photo": false` in a lesson leaves out the record's picture (lesson 2: the record's picture shows a burial trench).
 - **Pages**: `assets/js/academy.js` and `assets/css/academy.css`. Without scripts a lesson shows every step, every answer and its explanation at once.
 
 ## Rules
@@ -17,12 +20,11 @@
 - Never ask a visitor to play a victim or someone who harmed them.
 - The Spanish wording of a quotation is our translation: the page says so and shows the English beside it.
 - Nothing is kept beyond the visit: answers live in `sessionStorage` so that changing the language keeps the place. If finished lessons are ever remembered between visits, they must go into the workspace backup (docs/classroom.md).
-- Cases ("Be the investigator") are practice for these skills. Do not build a lesson on the documents of a case, or the lesson gives the case away. Bloody Sunday has no case.
+- Cases ("Be the investigator") are practice for these skills. Do not build a lesson on the documents of a case, or the lesson gives the case away. Bloody Sunday and Wounded Knee have no case.
 
 ## Not done
 
-- Seven of the eight lessons are not written.
-- The Academy is not in the menu. Theia opens it by name (it is in `QUIET` in `scripts/build_control_center.py`). A place in the menu needs the owner's choice and an emblem.
-- No historian, teacher or native Spanish reader has reviewed lesson 1. Not tried on a real phone, in Safari or with a screen reader.
+- Six of the eight lessons are not written. Lesson 1 is on Bloody Sunday, lesson 2 on Wounded Knee.
+- No historian, teacher or native Spanish reader has reviewed the lessons. Not tried on a real phone, in Safari or with a screen reader.
 
 Test: `python3 -m http.server 8765`, then `node scripts/test_academy.mjs`.
