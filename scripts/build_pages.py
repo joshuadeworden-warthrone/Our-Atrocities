@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270116a"
+ASSET_V = "20270117a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -327,6 +327,7 @@ def vault_front(page_html, events, people):
         "counts": f'<b>{stats["records"]:,}</b> <span data-es="registros">records</span> · <b>{stats["citations"]:,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{stats["published"]:,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
         "searches": "".join(f'<li><a href="index.html?q={quote(q["ask"])}" data-finds="{e_(q["finds"])}"><img src="assets/img/vault-ask/{e_(q["finds"])}.webp" alt="" width="176" height="176"><span data-es="{e_(q["es"])}">{e_(q["ask"])}</span></a></li>' for q in cfg["searches"]),
         "documents": "".join(dict.fromkeys(documents)),
+        "kept": vault_kept(events),
         "human-cost": f'<b data-es="El costo humano.">Human Cost.</b> <span data-es="{sum(p["status"] == "published" for p in people)} historias publicadas de personas detrás de los registros.">{sum(p["status"] == "published" for p in people)} published life stories of the people behind the records.</span>',
         "faces": "".join(f"<li>{e_(n)}. {link(m)}{licence(m)}</li>" for n, m in faces),
         "days": "".join(days),
@@ -366,6 +367,27 @@ def record_page(ev, base, desc, body, jsonld):
 <footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
 </body></html>
 """
+
+# The same six periods as the Period filter (periodHas in assets/js/research-ui.js).
+PERIODS = [("ancient", -99999, 1499, "Before 1500", "Antes de 1500"), ("early", 1500, 1799, "1500 to 1799", "1500 a 1799"), ("1800", 1800, 1899, "1800 to 1899", "1800 a 1899"),
+           ("1900", 1900, 1945, "1900 to 1945", "1900 a 1945"), ("cold", 1946, 1991, "1946 to 1991", "1946 a 1991"), ("modern", 1992, 99999, "1992 to today", "1992 a hoy")]
+
+# The same rules as the filters (theory, good and covert in assets/js/research-ui.js). scripts/test_vault_front.mjs checks that the counts agree.
+def is_claim(e): return e.get("evidence_strength") in ("unproven", "disproven")
+def is_secret(e):
+    kinds = {e["type"]["primary"], *(e["type"].get("secondary") or [])}
+    return not is_claim(e) and e.get("kind") not in ("positive", "good") and bool(kinds & {"covert-program", "covert-intervention", "human-experimentation", "concealment", "criminal-case"} or e.get("corporate") or e.get("theory"))
+
+def vault_kept(events):
+    """On the Vault's front page: Secrets Exposed and the Claims Observatory, which live here, and the records by era."""
+    both = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
+    card = lambda cat, gem, n, name, name_es, says, says_es: (f'<article class="vault-kept-door"><img src="assets/img/emblems/{gem}-192.webp" alt="" width="96" height="96" loading="lazy"><div><h3><a href="index.html?category={cat}">{both(name, name_es)}</a></h3>'
+        f'<p>{both(says, says_es)}</p><p class="vault-kept-links"><b>{n}</b> {both("records", "registros")} <a href="atlas.html#section={cat}">{both("See them on the Atlas", "Verlos en el Atlas")}</a></p></div></article>')
+    eras = "".join(f'<li><a href="index.html?period={k}">{both(en, sp)}<small>{sum(lo <= year(e) <= hi for e in events)}</small></a></li>' for k, lo, hi, en, sp in PERIODS)
+    return ('<section class="vault-kept" aria-labelledby="vault-kept-title"><h2 id="vault-kept-title" data-es="Colecciones de la Bóveda">Collections of the Vault</h2><div class="vault-kept-doors">'
+        + card("covert", "secrets", sum(map(is_secret, events)), "Secrets Exposed", "Secretos revelados", "Secret programs, interventions and cover-ups, and the records that brought them to light.", "Programas secretos, intervenciones y encubrimientos, y los documentos que los sacaron a la luz.")
+        + card("claims", "claims", sum(map(is_claim, events)), "Claims Observatory", "Observatorio de afirmaciones", "Theories, allegations and mysteries, checked against the evidence. A record here does not mean the claim is true.", "Teorías, acusaciones y misterios, contrastados con la evidencia. Que haya un registro aquí no significa que la afirmación sea cierta.")
+        + f'</div><h3 class="vault-eras-title" id="eras">{both("The records by era", "Los registros por época")}</h3><ul class="vault-eras">{eras}</ul><p class="vault-eras-all"><a href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
 
 def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
