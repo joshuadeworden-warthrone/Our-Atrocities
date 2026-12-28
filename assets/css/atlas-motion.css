@@ -1,6 +1,7 @@
 /* Atlas in Motion: the ladder of levels, the Time Lens, the panel of a place and the photograph to look around in. */
 #oam button,.oam-year button{font:500 14px/1.2 var(--oa-sans);color:var(--text);background:#1d1b18;border:1px solid #4a4238;border-radius:6px;cursor:pointer;min-height:40px;padding:8px 13px}
-#oam button:hover,.oam-year button:hover{background:#363029}
+#oam .oam-do a{display:inline-flex;align-items:center;font:500 14px/1.2 var(--oa-sans);color:var(--text);background:#1d1b18;border:1px solid #4a4238;border-radius:6px;min-height:40px;padding:8px 13px;text-decoration:none}
+#oam .oam-do a:hover,#oam button:hover,.oam-year button:hover{background:#363029}
 #oam [hidden]{display:none!important}
 .oam-ladder{position:fixed;left:25px;top:252px;z-index:21;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .oam-ladder ol{list-style:none;margin:0;padding:5px;background:#181715ee;border:1px solid var(--line);border-radius:8px;min-width:140px}
@@ -72,7 +73,7 @@ body.story-open :is(.oam-ladder,.oam-dock,.oam-lens,.oam-spots,.oam-places),body
  #oam .oam-knob{top:195px}
  .oam-dock{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));transform:none;width:auto;padding:12px 13px;max-height:44dvh}
  .oam-dock h2{font-size:18px}.oam-sides{gap:8px;margin:9px 0}.oam-look header,.oam-look footer{padding-inline:14px}
- .oam-dock .oam-do button{flex:1 1 auto}
+ .oam-dock .oam-do :is(button,a){flex:1 1 auto;justify-content:center}
  body.oam-site .oa-map-control button:nth-child(n+4){display:none}
 }
 @media(prefers-reduced-motion:reduce){#oam *{transition-duration:.01ms!important}}
