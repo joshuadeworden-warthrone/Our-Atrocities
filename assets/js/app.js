@@ -889,6 +889,10 @@
   }
   // Slide the globe to the middle of what the panels leave free. The camera keeps looking at the same place.
   var globeShift = [0, 0], shiftTimer = 0;
+  function timelineRoom() {
+    var r = $('timeline').getBoundingClientRect(); if (!r.height) return;
+    document.documentElement.style.setProperty('--oa-timeline-room', Math.ceil(window.innerHeight - r.top + 10) + 'px');
+  }
   function centerGlobe(now) {
     if (!globe || !globe.globeOffset) return;
     var a = freeArea(), from = globeShift.slice(), to = [Math.round((a.left + a.right - window.innerWidth) / 2), Math.round((a.top + a.bottom - window.innerHeight) / 2)];
@@ -1220,6 +1224,9 @@
     };
     $('t-from').addEventListener('input', onInput);
     $('t-to').addEventListener('input', onInput);
+    // The list and the Layers panel end where the timeline begins, however tall it is.
+    if (window.ResizeObserver) new ResizeObserver(timelineRoom).observe($('timeline'));
+    window.addEventListener('resize', function () { timelineRoom(); setTimeout(timelineRoom, 200); }); timelineRoom();  // the width rules can apply a moment after the event
     $('t-eras').innerHTML = liveEras.map(function (er, i) {
       return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(er.name) + '" aria-label="' + esc(er.name) + '"><span class="era-full">' + esc(er.short) + '</span><span class="era-tight">' + esc(er.tight || er.short) + '</span></button>';
     }).join('');

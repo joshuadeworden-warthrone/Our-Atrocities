@@ -50,6 +50,20 @@ async function layout() {
   assert.deepEqual(bad, [], 'controls overlap');
   console.log('ok   the timeline and the other controls never overlap, in 60 combinations of size and open panel');
 
+  // The list, and the opened Layers panel.
+  await page.evaluate(() => { OAAtlas.closeCluster(false); return OABorders.set(null); });
+  for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const what of ['list', 'layers']) {
+    await page.setViewportSize({ width, height });
+    await page.locator(`[data-view=${what === 'list' ? 'list' : 'map'}]`).click();
+    if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel summary').click(); }
+    await page.waitForTimeout(300);
+    const hit = await page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#oa-atlas-list' ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
+    if (what === 'layers') await page.locator('#oa-layer-panel summary').evaluate(e => e.parentElement.removeAttribute('open'));
+    assert.deepEqual(hit, [], `${what} at ${width}x${height}`);
+  }
+  await page.locator('[data-view=map]').click();
+  console.log('ok   the list and the Layers panel end where the timeline begins');
+
   // Names on the flat map clear each other, and the reader sets how many there are.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.evaluate(() => { OAAtlas.closeCluster(false); return OABorders.set(null); });
