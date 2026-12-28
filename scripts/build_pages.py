@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270210a"
+ASSET_V = "20270214a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -384,7 +384,7 @@ def record_page(ev, base, desc, body, jsonld):
     evidence = "".join(claim_evidence_html(ev))
     from build_network import answers  # a person of the Historical Web in whose life this event stands
     if who := answers().get(f"event:{ev['id']}"): body += f'<p class="record-person"><a href="web/{who["id"]}.html"><span data-es="{e_("Parte de la vida de " + who["name"]["es"])}">{e_("Part of the life of " + who["name"]["en"])}</span></a></p>'
-    if sites := site_profiles(ev["id"]): body = body.replace('</div><div class="record-tools">', f'{sites}</div><div class="record-tools">', 1)
+    if sites := site_profiles(ev["id"]) + __import__("build_documents").links(ev["id"], menu.VERSION): body = body.replace('</div><div class="record-tools">', f'{sites}</div><div class="record-tools">', 1)
     if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
     return f"""<!DOCTYPE html>
 <html lang="en" class="oa-institution text-view record-page"><head>

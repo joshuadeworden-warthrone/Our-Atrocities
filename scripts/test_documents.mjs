@@ -83,6 +83,7 @@ async function bare(d){
  assert.equal(await page.locator('#try:visible,#mine:visible,#rd-bar:visible').count(),0,'nothing that needs scripts is offered');await context.close();
 }
 try{
+ for(const d of docs)assert(readFileSync(at(`events/${d.record}.html`),'utf8').includes(`href="documents/${d.id}.html"`),`${d.record} does not link to ${d.id}`);
  const jobs=[zooms,notes,...docs.flatMap(d=>[()=>reads(d),()=>bare(d)]),...['documents.html',...docs.map(d=>`documents/${d.id}.html`)].flatMap(p=>['en','es'].map(l=>()=>widths(p,l)))];
  const work=async()=>{while(jobs.length)await jobs.shift()();};await Promise.all([work(),work(),work()]);
  console.log(`Document reader: ${docs.length} documents zoom, read, translate and take notes at every width, in both languages`);
