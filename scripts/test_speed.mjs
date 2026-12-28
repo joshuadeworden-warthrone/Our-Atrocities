@@ -53,8 +53,9 @@ async function visit([page, limit, picture]) {
   await p.goto(base + page, {waitUntil: 'load', timeout: 60000});
   await p.waitForLoadState('networkidle', {timeout: 30000}).catch(() => {});
   await p.waitForTimeout(500);
-  const {moved, what, later} = await p.evaluate(() => ({moved: window.oaMoved, what: window.oaWhat, later: [...document.querySelectorAll('img[loading=lazy]')].map(i => i.currentSrc)}));
+  const {moved, what, later} = await p.evaluate(() => ({moved: window.oaMoved, what: window.oaWhat, later: [...document.querySelectorAll('img[loading=lazy]')].flatMap(i => [i.currentSrc, i.src])}));
   // Pictures further down are fetched as a reader gets near them, at a distance the browser chooses.
+  // On a busy machine such a picture can already be asked for while its currentSrc is still empty, so src counts too.
   for (const url of later) if (url.startsWith(base)) seen.delete(decodeURIComponent(url.slice(base.length).split('?')[0]));
   const kb = [...seen.keys()].reduce((n, f) => n + weigh(f), 0) / 1024;
   const [big, name] = [...seen].filter(([, t]) => t === 'image').map(([f]) => [weigh(f) / 1024, f]).sort((a, b) => b[0] - a[0])[0] || [0, ''];
