@@ -113,6 +113,8 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="celestial-codex.html">{es("Open the Codex", "Abrir el Códice")}</a></p></div><a href="celestial-codex.html"><img src="assets/img/celestial-codex.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="lessons"><a href="sky-lessons.html"><img src="assets/img/sky-lessons.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Sky Lessons", "Lecciones del cielo")}</h2><p>{es("Six short lessons for beginners. Find north from the stars, tell a planet from a star, read the moon, follow the sun for a year, and hold an old eclipse record against the sky.", "Seis lecciones breves para principiantes. Encuentra el norte por las estrellas, distingue un planeta de una estrella, lee la Luna, sigue al Sol durante un año y compara un antiguo registro de eclipse con el cielo.")}</p>
 <p class="mu-row"><a class="ob-go" href="sky-lessons.html">{es("Begin a lesson", "Empezar una lección")}</a></p></div></section>
+<section class="ob-journey" id="power"><div><h2>{es("The Sky and Power", "El cielo y el poder")}</h2><p>{es("A philosopher charged in Athens, an observatory torn down in Istanbul, astronomers taken at night in Leningrad, elders arrested in Hawaii. Nine times that a question about the sky met those who rule, and what the evidence says about each.", "Un filósofo acusado en Atenas, un observatorio derribado en Estambul, astrónomos detenidos de noche en Leningrado, ancianos arrestados en Hawái. Nueve veces en que una pregunta sobre el cielo chocó con quienes mandan, y lo que dicen las pruebas de cada una.")}</p>
+<p class="mu-row"><a class="ob-go" href="sky-and-power.html">{es("Read the cases", "Leer los casos")}</a></p></div><a href="sky-and-power.html"><img src="assets/img/sky-and-power.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 {journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
@@ -128,13 +130,14 @@ def search_index():
     from build_discovery import search_index as discovery
     from build_globe import search_index as globe
     from build_two_skies import search_index as skies
+    from build_power_sky import search_index as power
     from build_lessons import search_index as lessons
     from build_laboratory import search_index as laboratory
     from build_beyond import search_index as beyond
     from build_celestial import search_index as celestial
     from build_codex import search_index as codex
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + lessons() + through() + skies() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + lessons() + through() + skies() + power() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
@@ -142,12 +145,13 @@ def write(ctx):
     from build_discovery import write as discovery  # the fourth, Age of Discovery
     from build_globe import write as globe  # the Celestial Globe
     from build_two_skies import write as skies  # Two Skies
+    from build_power_sky import write as power  # The Sky and Power
     from build_lessons import write as lessons  # Sky Lessons
     from build_laboratory import write as laboratory  # the Sky Laboratory
     from build_beyond import write as beyond  # the fifth, Beyond Earth
     from build_celestial import write as celestial  # the sixth, the Celestial Sanctuary
     from build_codex import write as codex  # the Celestial Codex
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); lessons(ctx); through(ctx); skies(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); lessons(ctx); through(ctx); skies(ctx); power(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context

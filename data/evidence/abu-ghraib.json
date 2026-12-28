@@ -1,0 +1,133 @@
+{
+  "event": "abu-ghraib",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Between October and December 2003, U.S. military police at Abu Ghraib beat detainees, kept them naked, forced them into sexual poses and photographed it.",
+      "label": "established",
+      "why": "Two separate Army investigations found it, the first on confessions, witness statements and the photographs themselves.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Findings, Part One, paragraph 5",
+          "excerpt": "That between October and December 2003, at the Abu Ghraib Confinement Facility (BCCF), numerous incidents of sadistic, blatant, and wanton criminal abuses were inflicted on several detainees.",
+          "shows": "The Army's first investigation."
+        },
+        {
+          "source": "s1",
+          "locator": "Findings, Part One, paragraph 6",
+          "excerpt": "Forcibly arranging detainees in various sexually explicit positions for photographing;",
+          "shows": "One of the acts the investigation lists. The list also names punching, slapping and kicking, and keeping detainees naked for days."
+        },
+        {
+          "source": "s2",
+          "locator": "Executive summary, paragraph (2)",
+          "excerpt": "This investigation identified forty-four (44) alleged instances or events of detainee abuse committed by MP and MI Soldiers, as well as civilian contractors.",
+          "shows": "The second investigation counted 44 alleged instances."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Military intelligence personnel asked for some of the abuse and took part in some of it.",
+      "label": "well-documented",
+      "why": "The Army's second investigation found this. Its count of 27 people is of those who 'allegedly' did so, and in eleven instances it found intelligence personnel directly involved. The first investigation names one such act.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Executive summary, paragraph (2)",
+          "excerpt": "On sixteen (16) of these occasions, abuse by the MP Soldiers was, or was alleged to have been, requested, encouraged, condoned, or solicited by MI personnel.",
+          "shows": "Sixteen occasions. MI is military intelligence; MP is military police."
+        },
+        {
+          "source": "s2",
+          "locator": "Executive summary, paragraph (2)",
+          "excerpt": "In eleven (11) instances, MI personnel were found to be directly involved in the abuse.",
+          "shows": "Eleven instances of direct involvement."
+        },
+        {
+          "source": "s1",
+          "locator": "Findings, Part One, paragraph 5",
+          "excerpt": "In addition to the aforementioned crimes, there were also abuses committed by members of the 325th MI Battalion, 205th MI Brigade, and Joint Interrogation and Debriefing Center (JIDC).",
+          "shows": "The first investigation also found abuse by intelligence units."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The use of nakedness and dogs on detainees came to Abu Ghraib from Afghanistan and Guantanamo.",
+      "label": "established",
+      "why": "The Army's investigation traced nudity through both places, and the Senate Armed Services Committee found the same for nudity, stress positions and dogs.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Findings on nudity, paragraph (3)",
+          "excerpt": "The use of nudity as an interrogation technique or incentive to maintain the cooperation of detainees was not a technique developed at Abu Ghraib, but rather a technique which was imported and can be traced through Afghanistan and GTMO.",
+          "shows": "The Army's finding. GTMO is Guantanamo."
+        },
+        {
+          "source": "s5",
+          "locator": "The committee's conclusion 19, quoted by its chairman",
+          "excerpt": "Interrogation techniques such as stripping detainees of their clothes, placing them in stress positions, and using military working dogs to intimidate them appeared in Iraq only after they had been approved for use in Afghanistan and at GTMO.",
+          "shows": "The Senate committee's finding."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The abuse was the work of a few soldiers acting on their own.",
+      "label": "contested",
+      "why": "The Army's second investigation put the main cause on a small group and said the abuse was never officially approved. The Senate Armed Services Committee concluded the opposite four years later and tied it to decisions by senior officials.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Executive summary",
+          "excerpt": "The primary causes are misconduct (ranging from inhumane to sadistic) by a small group of morally corrupt soldiers and civilians, a lack of discipline on the part of the leaders and Soldiers of the 205",
+          "shows": "The Army's finding on causes. The excerpt stops where the scan breaks the unit's name; the sentence goes on to name the brigade and a failure of leadership above it."
+        },
+        {
+          "source": "s2",
+          "locator": "Executive summary, paragraph (2)",
+          "excerpt": "The abuse, however, was directed on an individual basis and never officially sanctioned or approved.",
+          "shows": "Not officially approved."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "The committee's conclusion 19, quoted by its chairman",
+          "excerpt": "The abuse of detainees at Abu Ghraib in late 2003 was not simply the result of a few soldiers acting on their own.",
+          "shows": "The Senate committee's conclusion."
+        },
+        {
+          "source": "s5",
+          "locator": "The committee's conclusion 13, quoted by its chairman",
+          "excerpt": "Secretary Rumsfeld’s December 2, 2002 approval of Mr. Haynes’s recommendation that most of the techniques contained in GTMO’s October 11, 2002 request be authorized, influenced and contributed to the use of abusive techniques, including military working dogs, forced nudity, and stress positions, in Afghanistan and Iraq.",
+          "shows": "The committee tied the techniques to the Secretary of Defense's approval."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Specialist Charles Graner was convicted and sentenced to ten years in prison.",
+      "label": "well-documented",
+      "why": "One news report of the court-martial says so. The court-martial record has not been opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Summary of the report",
+          "excerpt": "Military jurors sentence Army Spc. Charles Graner to 10 years in prison for his role in abuse of inmates at Iraq's Abu Ghraib prison. He was convicted Friday of multiple counts of abuse.",
+          "shows": "The conviction and the sentence."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

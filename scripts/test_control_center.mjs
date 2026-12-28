@@ -41,6 +41,16 @@ const PARTS = {
     for (let i = 0; i < 80 && await page.evaluate(() => document.querySelector('.cc').open); i++) { assert.ok(await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.width > 0 && r.height > 0; }), 'every stop is visible'); await page.keyboard.press('Tab'); } await shut('Tab past the end');
     await page.goto(base + 'index.html'); await page.keyboard.press('/'); assert.ok(await page.evaluate(() => document.activeElement.matches('.theia-input-wrap input')), 'a page with its own Theia bar keeps the slash key'); assert.deepEqual(page.errors, []);
   },
+  // The emblem's four panels turn and step apart as the menu opens, and come back as it closes. Without motion they change at once.
+  async button() {
+    const look = page => page.evaluate(() => { const s = document.querySelector('.cc-symbol'), m = e => { const t = new DOMMatrix(getComputedStyle(e).transform); return [Math.round(Math.atan2(t.b, t.a) * 180 / Math.PI), t.e, t.f]; }; return JSON.stringify([m(s)[0], ...[...s.children].map(e => m(e).slice(1))]); });
+    const rest = '[0,[0,0],[0,0],[0,0],[0,0]]', apart = '[135,[-1.5,-1.5],[1.5,-1.5],[1.5,1.5],[-1.5,1.5]]';
+    const page = await visit('about.html', {reducedMotion: 'no-preference'}); assert.equal(await look(page), rest);
+    const flip = (page, to) => page.evaluate(to => { document.querySelector('.cc').open = to; return document.querySelector('.cc-symbol').getAnimations({subtree: true}).filter(a => a.transitionProperty === 'transform').length; }, to);
+    for (const [to, end] of [[true, apart], [false, rest]]) { assert.equal(await flip(page, to), 5, 'the emblem and its four panels move'); await page.waitForFunction(() => !document.querySelector('.cc-symbol').getAnimations({subtree: true}).length); assert.equal(await look(page), end); }
+    const still = await visit('about.html'); assert.equal(await flip(still, true), 0, 'nothing moves for a device that asks for no motion'); assert.equal(await look(still), apart);
+    const chosen = await visit('about.html', {reducedMotion: 'no-preference'}); await chosen.evaluate(() => document.documentElement.classList.add('oa-reduce-motion')); assert.equal(await flip(chosen, true), 0, 'nor for a visitor who chose it here'); assert.equal(await look(chosen), apart);
+  },
   async plain() {
     const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 1440, height: 900}}), page = await context.newPage(); await page.goto(base + 'methodology.html'); await page.click('.cc-launch');
     assert.ok(await page.isVisible('.cc-panel a[href="observatory.html"]'), 'the menu works without JavaScript'); assert.ok(!await page.isVisible('.cc-own'));

@@ -1,0 +1,147 @@
+{
+  "event": "bloody-sunday-1972",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On January 30, 1972, British soldiers shot dead 13 civilians in Derry.",
+      "label": "established",
+      "why": "The public inquiry's report says so and a news account of the 2025 trial agrees.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Principal Conclusions and Overall Assessment, paragraph 5.5",
+          "excerpt": "The firing by soldiers of 1 PARA on Bloody Sunday caused the deaths of 13 people and injury to a similar number, none of whom was posing a threat of causing death or serious injury.",
+          "shows": "The inquiry's count and which unit fired."
+        },
+        {
+          "source": "s3",
+          "locator": "Principal Conclusions and Overall Assessment, opening chapter",
+          "excerpt": "Thirteen civilians were killed by Army gunfire on the day.",
+          "shows": "That the dead were civilians."
+        },
+        {
+          "source": "s7",
+          "locator": "Opening paragraphs",
+          "excerpt": "Members of the Parachute Regiment shot dead 13 civil rights protesters in Londonderry on 30 January 1972.",
+          "shows": "A news account gives the same number and date."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "None of the people shot was posing a threat, and the soldiers gave no warning before firing.",
+      "label": "established",
+      "why": "This is the finding of the twelve-year Saville Inquiry. The Prime Minister accepted it in Parliament, and the prosecution service said its own decisions do not diminish it. Those two repeat the inquiry and are not separate investigations.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Principal Conclusions and Overall Assessment, paragraph 3.70",
+          "excerpt": "None of the casualties shot by soldiers of Support Company was armed with a firearm or (with the probable exception of Gerald Donaghey) a bomb of any description. None was posing any threat of causing death or serious injury. In no case was any warning given before soldiers opened fire.",
+          "find": "None was posing any threat of causing death or serious injury",
+          "shows": "The inquiry's finding, with the one exception it names."
+        },
+        {
+          "source": "s1",
+          "locator": "The Prime Minister's statement, quoting the report",
+          "excerpt": "What happened on Bloody Sunday was both unjustified and unjustifiable.",
+          "shows": "The government accepted the finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Statement of the Director of Public Prosecutions",
+          "excerpt": "I wish to clearly state that where a decision has been reached not to prosecute, that this is in no way diminishes any finding by the Bloody Sunday Inquiry that those killed or injured were not posing a threat to any of the soldiers.",
+          "find": "those killed or injured were not posing a threat to any of the soldiers",
+          "shows": "The prosecutor let the finding stand."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The Army fired the first shot.",
+      "label": "well-documented",
+      "why": "The Saville Inquiry found this on balance, as the Prime Minister reported. The first inquiry, under Lord Widgery in 1972, had said the opposite. The government set Widgery's account aside when it accepted Saville's, but Saville's own wording is 'on balance', so the rating is not higher.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "The Prime Minister's statement, summarizing the report",
+          "excerpt": "…on balance the first shot in the vicinity of the march was fired by the British Army…",
+          "find": "on balance the first shot in the vicinity of the march was fired by the British Army",
+          "shows": "Saville's finding as the Prime Minister gave it to Parliament."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Lord Widgery's conclusion 7, reproduced in the Irish government's assessment",
+          "excerpt": "There is no reason to suppose that the soldiers would have opened fire if they had not been fired upon first.",
+          "shows": "The 1972 inquiry's opposite conclusion."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The soldiers fired at gunmen and bombers, as they said at the time.",
+      "label": "disproven",
+      "why": "This was the soldiers' account, and the 1972 Widgery report accepted it. The Saville Inquiry examined each shooting and found that they had not shot at gunmen or bombers, and that many soldiers knowingly gave false accounts.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Lord Widgery's conclusion 8, reproduced in the Irish government's assessment",
+          "excerpt": "Soldiers who identified armed gunmen fired upon them in accordance with the standing orders in the Yellow Card.",
+          "shows": "The 1972 inquiry's version."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Principal Conclusions and Overall Assessment, paragraph 3.78",
+          "excerpt": "In other words, all the soldiers (apart from Private T) who were in our view responsible for the casualties insisted that they had shot at gunmen or bombers, which they had not, and (with the possible exception of Lance Corporal F’s belated admission with regard to Michael Kelly) did not accept that they had shot the known casualties, which they had.",
+          "find": "insisted that they had shot at gunmen or bombers, which they had not",
+          "shows": "Saville: they had not shot at gunmen or bombers."
+        },
+        {
+          "source": "s3",
+          "locator": "Principal Conclusions and Overall Assessment, paragraph 3.82",
+          "excerpt": "We have concluded, for the reasons we give, that apart from Private T many of these soldiers have knowingly put forward false accounts in order to seek to justify their firing.",
+          "shows": "Saville: many of the accounts were knowingly false."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Only one soldier was ever prosecuted, and he was found not guilty in 2025.",
+      "label": "well-documented",
+      "why": "The prosecution service's own announcement shows the single prosecution. The verdict comes from one news account; the court's written judgment has not been opened.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Statement of the Director of Public Prosecutions, March 14, 2019",
+          "excerpt": "It has been concluded that there is sufficient available evidence to prosecute one former soldier, Soldier F, for the murder of James Wray and William McKinney; and for the attempted murders of Joseph Friel, Michael Quinn, Joe Mahon and Patrick O’Donnell.",
+          "find": "sufficient available evidence to prosecute one former soldier, Soldier F",
+          "shows": "One soldier was to be prosecuted."
+        },
+        {
+          "source": "s5",
+          "locator": "Statement of the Director of Public Prosecutions, March 14, 2019",
+          "excerpt": "In respect of the other 18 suspects, including 16 former soldiers and two alleged Official IRA members, it has been concluded that the available evidence is insufficient to provide a reasonable prospect of conviction.",
+          "shows": "No one else was."
+        },
+        {
+          "source": "s7",
+          "locator": "Opening paragraph",
+          "excerpt": "The trial of a former paratrooper accused of murdering two men on Bloody Sunday has ended at Belfast Crown Court with him being found not guilty of all charges - and this is how the case unfolded.",
+          "find": "found not guilty of all charges",
+          "shows": "The verdict."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
