@@ -6,7 +6,8 @@ There are two families, both from the owner's approved sheets. **Emblems** (scul
 `data/emblems.json` is the registry. Masters are transparent PNGs in `assets/img/emblems/masters`, cut one by one from the sheets at the size they were drawn (about 200 pixels, so nothing larger than about 100 on screen stays sharp). `python3 scripts/build_emblems.py` makes `name-96.webp` and `name-192.webp`, evened out so that all look the same size. Ten masters have no web size (`master_only`): controls use line icons.
 - `sanctuary` is the arch. `offering`, a flame in a low bowl from the first sheet, is not used, so that the Sanctuary and the Eternal Flame are never mixed up.
 - `verified` has a checkmark. It may stand only beside evidence that has been verified.
-- Do not draw new emblems without a sheet from the owner.
+- `mission` is the owner's own mark, the eye, Earth and flame of the logo (`assets/img/logo-still.webp`).
+- Do not draw new emblems without a sheet from the owner. The one exception is the Guardians of History insignia, which their specification asked for: `docs/support.md`.
 
 ## Line icons
 

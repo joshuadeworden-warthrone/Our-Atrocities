@@ -31,6 +31,16 @@ a:hover>.abt-frame img,a.abt-frame:hover img{filter:brightness(1.12)}
 .abt-hero .btn.secondary{background:#11100fcc}
 .abt-page .abt-caption{padding:12px var(--edge) 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 
+/* The three pages inside Our Mission */
+.abt-take ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px var(--gap)}
+.abt-take a:has(h2){display:block;color:var(--text);text-decoration:none}
+.abt-take img{display:block;width:96px;height:96px;margin-bottom:14px}
+.abt-page .abt-take h2{font-size:clamp(25px,2.2vw,34px)}
+.abt-take a:hover h2{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
+.abt-take li p{margin-top:8px;font-size:16px;color:#dcd4c9;max-width:25em}
+.abt-page>.abt-take{padding-bottom:0}
+.abt-take .abt-links{margin-top:20px}
+
 .abt-why-we{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr);gap:20px var(--gap)}
 .abt-page .abt-lead{font:500 clamp(25px,2.7vw,42px)/1.26 var(--serif);letter-spacing:-.015em}
 .abt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px var(--gap);margin-top:clamp(24px,2.6vw,40px);color:#dcd4c9;font-size:16.5px}
@@ -122,10 +132,11 @@ a:hover>.abt-frame img,a.abt-frame:hover img{filter:brightness(1.12)}
  .abt-hero::after{inset:0 0 auto;aspect-ratio:1/1;background:linear-gradient(#0000 62%,#0b0b0a)}
  .abt-intro{display:block;margin-top:-40px;padding-inline:var(--edge)}
  .abt-page h1{font-size:clamp(42px,12.6vw,64px);margin-bottom:18px}
- .abt-page header,.abt-why-we,.abt-two,.abt-parts ul,.abt-who,.abt-help ul,.abt-inside,.abt-support{grid-template-columns:minmax(0,1fr)}
+ .abt-take ul,.abt-page header,.abt-why-we,.abt-two,.abt-parts ul,.abt-who,.abt-help ul,.abt-inside,.abt-support{grid-template-columns:minmax(0,1fr)}
  .abt-standard ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
  .abt-standard dl,.abt-wrong ol>li,.abt-limits ul{grid-template-columns:minmax(0,1fr)}
  .abt-method ol{grid-template-columns:minmax(0,1fr);row-gap:0}
+ .abt-take a:has(h2){display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 16px;align-items:center}.abt-take img{width:76px;height:76px;grid-row:1/3;margin:0}.abt-take h2{align-self:end}.abt-take li p{align-self:start;margin-top:4px}
  .abt-method li{border-top:0;border-left:2px solid #8b7149;margin-left:15px;padding:2px 0 28px 30px}
  .abt-method li:last-child{border-color:#0000;padding-bottom:0}
  .abt-method li::before{left:-16px;top:-2px}

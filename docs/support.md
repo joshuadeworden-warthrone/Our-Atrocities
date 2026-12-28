@@ -1,0 +1,34 @@
+# Our Mission: support, Guardians, giving and funding
+
+Four pages inside Our Mission (`about.html`), each with one job:
+
+| Page | Job |
+|---|---|
+| `support.html` | Contributions to Our Atrocities itself |
+| `guardians.html` | The community: free, open to anyone, giving or not |
+| `give-to-humanity.html` | How we would choose other organizations, and how to check one today |
+| `funding.html` | The rules for money, what is true today, and what must happen before payments open |
+
+`scripts/build_mission.py` writes all four (run by `build_pages.py`). Look: `assets/css/mission.css`. Script: `assets/js/mission.js`. Amounts, purposes and requirements: `data/support.json`.
+
+## Payments are off
+There is no payment code on the site. The form adds up a contribution on the page, and its button is disabled. Nothing typed there is stored or sent, and `scripts/test_mission.mjs` checks this.
+
+`"open": true` in `data/support.json` stops the build on purpose. Changing one word must not be enough to take money. To open:
+1. Meet every entry in `requirements`, and set each one's `met` to true. The owner decides this, with an accountant or lawyer where it says so.
+2. Choose a payment company. Use its own hosted checkout, so that card details never touch this site.
+3. Connect the form to it in `mission.js`, and show the real fee and the legal name of the recipient in the summary before anyone pays.
+4. Correct everything that says contributions are not open: the note above the form, the tax line, `funding.html`, and the test.
+
+## Supporters without accounts
+The site has no accounts and is not to have any. A payment company can still give supporters their history, receipts, and a way to change or cancel a monthly gift: Stripe, for example, has a hosted page that sends a sign-in link by email (https://docs.stripe.com/customer-management/activate-no-code-customer-portal). Yearly summaries and thanks by name would need work of our own, or a donation platform that does them.
+
+## Rules for these pages
+- No numbers we can't show the records for: no totals, supporters, partners or impact.
+- No countdowns, guilt, preselected extras or hard cancellation. A person's suffering is never a reason to give.
+- A supporter's amount is never shown anywhere, including on the Guardian card.
+- Research stays free, and money never decides what the archive says.
+- Photographs are real, credited, and only resized or trimmed.
+
+## The Guardians insignia
+`scripts/draw_guardian_emblem.py` draws the emblem, the badge and the wallpapers into `assets/img/guardians/`. It needs numpy, scipy and pillow, and is not part of the build. Everyone has the same insignia. The card is drawn in the visitor's browser and the name is not kept.
