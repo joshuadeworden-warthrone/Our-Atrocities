@@ -1,5 +1,5 @@
 // Atlas in Motion: the way down to a place, the Time Lens, the photograph, the keyboard, reduced motion and no 3D.
-//   node scripts/test_atlas_motion.mjs [data|desktop|phone|link|second|spanish|flat]   one part; with no word it runs all
+//   node scripts/test_atlas_motion.mjs [data|desktop|phone|link|second|textures|spanish|flat]   one part; with no word it runs all
 // The page must be served on port 8765, or at the address in OA_BASE.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -100,6 +100,20 @@ async function second() {
   await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { OAMotion.travel({ place: 'nagasaki' }); }); await page.waitForTimeout(1500); await there('nagasaki'); await shot(page, 'nagasaki-phone');
   await page.setViewportSize({ width: 1440, height: 900 }); for (const l of ['city', 'region']) { await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
 }
+// The picture that is copied in strips must be the same picture, the right way up, as the one three.js loads by itself.
+async function textures() {
+  const page = await open(gl, '', { width: 640, height: 480 }); await loaded(page);
+  const got = await page.evaluate(async () => {
+    const r = new THREE.WebGLRenderer(), file = 'assets/atlas/hiroshima/after.webp', dress = t => { t.colorSpace = THREE.SRGBColorSpace; };
+    const strips = await OATexture.load(file, r, dress), whole = await new Promise((ok, no) => new THREE.TextureLoader().load(file, t => { dress(t); ok(t); }, undefined, no));
+    const read = map => { const size = 128, to = new THREE.WebGLRenderTarget(size, size), scene = new THREE.Scene(), px = new Uint8Array(size * size * 4);
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map, toneMapped: false })); scene.add(m);
+      r.setRenderTarget(to); r.render(scene, new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1)); r.readRenderTargetPixels(to, 0, 0, size, size, px); return px; };
+    const a = read(strips), b = read(whole); let off = 0, spread = 0; for (let i = 0; i < a.length; i++) { off += Math.abs(a[i] - b[i]); spread += Math.abs(b[i] - b[a.length - 1 - i]); }
+    return { off: off / a.length, spread: spread / a.length, strips: !!strips.isDataTexture };
+  });
+  assert(got.strips, 'the picture did not go through the strips'); assert(got.off < 2, 'off by ' + got.off); assert(got.spread > 10, 'the picture is blank');
+}
 async function spanish() {
   const es = JSON.parse(readFileSync('data/atlas/es.json', 'utf8')), code = readFileSync('assets/js/atlas-motion.js', 'utf8');
   for (const m of code.matchAll(/\bT\('([^']+)'\)/g)) assert(es[m[1]], 'no Spanish for: ' + m[1]);
@@ -116,7 +130,7 @@ async function flat() {
   await page.waitForSelector('.oam-plain img'); assert.equal(await page.locator('.oam-plain figure').count(), 3); await page.waitForTimeout(500); await shot(page, 'no-3d');
   await page.click('[data-look=close]'); assert.equal(await page.locator('#oam-look').isVisible(), false);
 }
-for (const [name, run] of Object.entries({ data, desktop, phone, link, second, spanish, flat })) if (part === 'all' || part === name) {
+for (const [name, run] of Object.entries({ data, desktop, phone, link, second, textures, spanish, flat })) if (part === 'all' || part === name) {
   try { await run(); console.log(name + ' OK'); } finally { await browser?.close(); browser = null; }
 }
 assert.deepEqual(errors, []);
