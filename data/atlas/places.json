@@ -30,35 +30,58 @@
     },
     {
      "file": "assets/atlas/hiroshima/sat-b.webp",
-     "km": 260,
+     "km": 560,
      "bounds": [
-      131.039462,
-      33.226995,
-      133.869938,
-      35.562605
+      129.406495,
+      31.879529,
+      135.502905,
+      36.910071
      ]
     },
     {
      "file": "assets/atlas/hiroshima/sat-c.webp",
-     "km": 45,
+     "km": 200,
      "bounds": [
-      132.209755,
-      34.19268,
-      132.699645,
-      34.59692
+      131.366055,
+      33.496489,
+      133.543345,
+      35.293111
      ]
     },
     {
      "file": "assets/atlas/hiroshima/sat-d.webp",
-     "km": 12,
+     "km": 64,
      "bounds": [
-      132.389381,
-      34.340901,
-      132.520019,
-      34.448699
+      132.106334,
+      34.10734,
+      132.803066,
+      34.68226
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-e.webp",
+     "km": 14,
+     "bounds": [
+      132.378495,
+      34.331918,
+      132.530905,
+      34.457682
      ]
     }
    ],
+   "tone": {
+    "base": [
+     0.1486,
+     0.2051,
+     0.0852
+    ],
+    "true": [
+     0.3787,
+     0.423,
+     0.3329
+    ],
+    "power": 1.398
+   },
    "ground_credit": {
     "maker": "ESA WorldCover, from Copernicus Sentinel-2",
     "license": "CC BY 4.0",

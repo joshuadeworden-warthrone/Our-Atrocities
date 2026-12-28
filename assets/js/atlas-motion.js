@@ -40,7 +40,7 @@
      Away from the places with their own pictures the old limit holds, because the picture of the Earth has nothing more to
      show. Over such a place each sharper square lets the camera come closer, as long as the square fills the view. */
   function steps(p) {
-    return p.ground_images.map(function (g) { return { half: g.km / 2, low: g.km <= 15 ? 5 : g.km <= 60 ? 14 : g.km <= 400 ? 85 : 600 }; }).concat([{ half: 1.9, low: p.altitude * EARTH_KM * .3 }]);
+    return p.ground_images.map(function (g) { return { half: g.km * .34, low: g.km * .36 }; }).concat([{ half: 1.9, low: p.altitude * EARTH_KM * .3 }]);
   }
   function floor(lat, lng) {
     var best = FAR_FLOOR;
@@ -68,7 +68,7 @@
     return mesh;
   }
   // Each picture is asked for once. A picture that fails is asked for again the next time it is needed.
-  function picture(key, file, bounds, order, lensSide) {
+  function picture(key, file, bounds, order, lensSide, tone) {
     var have = pictures.get(key); if (have) return have;
     var T3 = window.THREE, mesh = sheet(bounds), job = { mesh: mesh, on: false, ready: null };
     mesh.renderOrder = order;   // below zero: above the Earth, below the borders and the outlines
@@ -77,6 +77,19 @@
       mesh.material.onBeforeCompile = function (s) {
         s.uniforms.oaEdge = job.edge; s.uniforms.oaSide = job.side;
         s.fragmentShader = 'uniform float oaEdge;uniform float oaSide;\n' + s.fragmentShader.replace('void main() {', 'void main() {\n if(oaSide<0.&&gl_FragCoord.x>oaEdge)discard;if(oaSide>0.&&gl_FragCoord.x<oaEdge)discard;');
+      };
+    }
+    if (tone) {
+      // Soft edges, and one change of color for the whole view: the colors of the picture of the Earth high up, the
+      // satellite's own close in. The squares share it, so that none of them shows as a square.
+      // High up the open sea is left to the globe, whose own sea catches the light.
+      job.near = { value: 0 }; job.far = { value: 1 };
+      mesh.material.onBeforeCompile = function (s) {
+        s.uniforms.oaNear = job.near; s.uniforms.oaFar = job.far; s.uniforms.oaBase = { value: new T3.Vector3().fromArray(tone.base) }; s.uniforms.oaTrue = { value: new T3.Vector3().fromArray(tone.true) };
+        s.fragmentShader = 'uniform float oaNear;uniform float oaFar;uniform vec3 oaBase;uniform vec3 oaTrue;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' +
+          'vec2 oaE=min(vMapUv,1.-vMapUv);diffuseColor.a*=smoothstep(0.,.16,oaE.x)*smoothstep(0.,.16,oaE.y);' +
+          'vec3 oaC=diffuseColor.rgb,oaOwn=pow(oaTrue*pow(max(pow(oaC,vec3(1./2.2)),vec3(.004))/oaBase,vec3(' + (1 / tone.power).toFixed(4) + ')),vec3(2.2));oaOwn=pow(oaOwn,vec3(1.28))*1.12;' +
+          'float oaSea=smoothstep(1.2,2.1,oaC.b/max(oaC.r,1e-4))*smoothstep(.09,.035,oaC.g);diffuseColor.rgb=mix(oaC,mix(oaOwn,oaC*1.5,oaSea),oaNear);diffuseColor.a*=1.-oaSea*oaFar;');
       };
     }
     job.ready = new Promise(function (done) {
@@ -88,8 +101,9 @@
     pictures.set(key, job); group.add(mesh);
     return job;
   }
-  var SHOW = [[.75, .4], [.075, .045], [.013, .008], [.0034, .0022]];   // each square fades in between these two heights
-  function squares(p, upTo) { return p.ground_images.slice(0, upTo).map(function (g, i) { return picture(p.id + ':' + i, g.file, g.bounds, -10 + i).ready; }); }
+  function byHeight(from, to, x) { return smooth(Math.log(from), Math.log(to), Math.log(x)); }
+  // Each square comes up while the ground it covers fills the view.
+  function squares(p, upTo) { return p.ground_images.slice(0, upTo).map(function (g, i) { return picture(p.id + ':' + i, g.file, g.bounds, -10 + i, false, p.tone).ready; }); }
   function lensPictures(p) {
     return p.lens.pictures.filter(function (x) { return x.file; }).map(function (x) { return picture(p.id + ':' + x.id, x.file, p.lens.bounds, -4, true).ready; });
   }
@@ -98,7 +112,7 @@
     if (!globe || !group) return;
     var v = globe.pointOfView(), alt = v.altitude;
     if (near) {
-      var want = SHOW.filter(function (s) { return alt < s[0] * 1.6; }).length;
+      var want = near.ground_images.filter(function (g) { return alt * EARTH_KM < g.km * 5; }).length;
       if (want) squares(near, want);
       if (alt < .02 && near.lens) lensPictures(near);
     }
@@ -106,7 +120,7 @@
     places.forEach(function (p) {
       p.ground_images.forEach(function (g, i) {
         var job = pictures.get(p.id + ':' + i); if (!job) return;
-        var o = job.on ? 1 - smooth(SHOW[i][1], SHOW[i][0], alt) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o;
+        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(500, 1600, alt * EARTH_KM);
       });
       if (p.lens) p.lens.pictures.forEach(function (x) {
         var job = pictures.get(p.id + ':' + x.id); if (!job) return;

@@ -18,7 +18,7 @@ Nothing here is asked for until the camera comes near a place, except the small 
 
 ## Adding a place
 
-1. Four lined-up satellite squares, from about 1,200 km wide down to about 10 km (`ground_images`, widest first, bounds as west, south, east, north).
+1. Five lined-up satellite squares, 1,500, 560, 200, 64 and 14 km wide (`ground_images`, widest first, bounds as west, south, east, north), and `tone`, the one color change they share. `scripts/build_originals_ground.py <id> <lat> <lng>` on the branch `originals-opening` makes both. The page softens the edges, moves the colors from those of the Earth picture to the satellite's own on the way down, and high up leaves the open sea to the globe, so no square shows.
 2. At least two pictures of the same ground for the Time Lens, both cut to `lens.bounds`. North is up.
 3. The point itself, with a source for it (`point`), and the record it belongs to (`record`).
 4. If there is one, a photograph from the ground (`look`).
