@@ -14,21 +14,19 @@
 .cc-link[aria-current]{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
 :is(.cc-link,.cc-launch,.cc-tile,.cc a,.cc button,.cc input):focus-visible{outline:2px solid var(--cc-bright);outline-offset:2px}
 
-/* The launcher: four panels around an open center. A cross takes its place while the Control Center is open. */
+/* The launcher: the sculpted emblem of four panels around an open center. A cross takes its place while the Control Center is open. */
 .cc{position:relative;flex:none}
-.cc-launch{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px 0 10px;border-radius:8px;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
+.cc-launch{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px 0 6px;border-radius:8px;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
 .cc-launch::-webkit-details-marker{display:none}.cc-launch::marker{content:""}
 .cc-launch:hover,.cc[open] .cc-launch{background:#deb3631c;color:var(--cc-bright)}
 .cc-launch:active{background:#deb3632e}
 .cc:has(:is(.cc-tile:not(.cc-copy),.cc-less a)[aria-current]) .cc-launch{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
-.cc-symbol{flex:none;width:22px;height:22px;overflow:visible}
-.cc-symbol path{fill:#d4b06c;transition:transform .28s cubic-bezier(.2,.8,.3,1),fill .2s}
-.cc-symbol g:nth-child(1) path{fill:#ecd3a0}.cc-symbol g:nth-child(2) path{fill:#dcbb7c}.cc-symbol g:nth-child(3) path{fill:#b98f4b}.cc-symbol g:nth-child(4) path{fill:#cfa961}
+.cc-symbol{flex:none;width:32px;height:32px;transition:filter .2s}.cc-launch:hover .cc-symbol{filter:brightness(1.12)}
 .cc-narrow{display:none}
 /* While it is open the button says Close. The words share one cell, so nothing beside them moves. */
 .cc-word{display:inline-grid;align-items:center}.cc-word>*{grid-area:1/1}
 .cc-shut,.cc[open] :is(.cc-wide,.cc-narrow){visibility:hidden}.cc[open] .cc-shut{visibility:visible}
-.cc-launch>.ico{display:none;width:22px;height:22px}.cc[open] .cc-launch>.ico{display:block}.cc[open] .cc-symbol{display:none}
+.cc-launch>.ico{display:none;box-sizing:border-box;width:32px;height:32px;padding:5px}.cc[open] .cc-launch>.ico{display:block}.cc[open] .cc-symbol{display:none}
 
 /* The panel */
 .cc-panel{position:absolute;z-index:5;top:calc(100% + 14px);right:0;width:min(900px,calc(94vw - 66px));max-height:calc(100dvh - 96px);display:flex;flex-direction:column;box-sizing:border-box;background:var(--cc-ground);border:1px solid var(--cc-line);border-radius:14px;box-shadow:0 24px 60px #000c;color:var(--cc-text);font:500 13px/1.3 var(--cc-font);letter-spacing:0;white-space:normal;text-align:left;overflow:hidden}
@@ -181,9 +179,9 @@
 
 /* Phones: a sheet across the whole screen, below the header. */
 @media(max-width:650px){
- .cc-launch{min-height:44px;padding:0 9px 0 7px;gap:8px}
+ .cc-launch{min-height:44px;padding:0 10px 0 5px;gap:7px}
  /* The Atlas header also holds Theia and the settings, so the symbol stands alone there. Its name is still read out. */
- .oa-institution-nav .cc-launch{padding:0 8px;min-width:44px;justify-content:center;gap:0}html[lang=es] .theia-toggle-text{display:none}.oa-institution-nav{flex:none}.oa-institution-nav .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .oa-institution-nav .cc-launch{padding:0 6px;min-width:44px;justify-content:center;gap:0}html[lang=es] .theia-toggle-text{display:none}.oa-institution-nav{flex:none}.oa-institution-nav .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .cc-panel{position:fixed;top:var(--cc-top,62px);left:0;right:0;bottom:0;width:auto;max-height:none;border:0;border-top:1px solid var(--cc-line);border-radius:0;box-shadow:none}
  .cc-body{padding:10px 10px 0}
  .cc-ask kbd{display:none}
@@ -228,8 +226,8 @@
  .cc-panel{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
  .cc-body{overflow:visible}.cc-ask{position:sticky;top:0;z-index:2;background:var(--cc-ground)}
 }
-@media(prefers-reduced-motion:reduce){.cc[open] .cc-panel{animation:none}.cc-symbol path,.cc *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.cc[open] .cc-panel{animation:none}.cc *{transition:none!important}}
 .oa-reduce-motion .cc[open] .cc-panel{animation:none}
 .oa-contrast{--cc-line:#8f8778;--cc-soft:#ece6da;--cc-gold:#ffda94}
-@media(forced-colors:active){.cc-symbol path{fill:CanvasText}.cc-panel{border:1px solid CanvasText}.cc-found [aria-selected=true]{outline:2px solid Highlight}}
+@media(forced-colors:active){.cc-panel{border:1px solid CanvasText}.cc-found [aria-selected=true]{outline:2px solid Highlight}}
 @media print{.cc,.main-row{display:none!important}}
