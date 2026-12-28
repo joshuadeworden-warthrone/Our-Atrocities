@@ -131,6 +131,21 @@ html:has(.workspace){overflow-x:clip}
 .w-first h4{margin:11px 0 3px;font:500 18px/1.25 var(--serif)}.w-first li p{flex:1;margin:0 0 11px;font-size:13px;color:#bab1a3}
 .w-first .btn{padding:7px 12px;font-size:13.5px}
 
+/* The Historical Literacy Academy's place on the front of the workspace: one card for each open lesson. */
+.w-academy{padding:0 0 66px}
+.w-lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.w-lessons li{margin:0}
+.w-lessons a{position:relative;display:flex;flex-direction:column;height:100%;padding:24px 26px 22px;border:1px solid var(--rule);border-top:2px solid #a58b64;border-radius:4px;background:#191612;color:inherit;text-decoration:none;overflow:hidden}
+.w-lessons a:hover,.w-lessons a:focus-visible{border-color:#d9b36c;background:#1e1a14}
+.w-lessons i{position:absolute;right:18px;top:2px;font:500 96px/1 var(--serif);font-style:normal;color:#ecd3a41a}
+.w-lessons span{position:relative;font-size:13px;letter-spacing:.04em;color:var(--gold-text)}
+.w-lessons b{position:relative;margin:9px 0 8px;font:500 clamp(23px,2vw,28px)/1.2 var(--serif);text-wrap:balance}
+.w-lessons small{flex:1;max-width:46ch;font-size:15px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.w-lessons em{margin-top:18px;font:600 14.5px var(--sans);font-style:normal;color:var(--gold-text);text-decoration:underline;text-decoration-color:#ecd3a466;text-underline-offset:4px}
+.w-lessons-all{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.w-academy{padding-bottom:42px}.w-lessons a{padding:20px 20px 19px}}
+@media print{.w-academy{display:none}}
+
 /* The marked document. The chosen part stays lit and the rest of the page dims. */
 .w-read{margin:0 var(--wide);padding:64px var(--in) 72px;background:#17130c}
 .w-doc{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
