@@ -411,6 +411,10 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 
 :where(.library-out button){--o:#dcc9a3}
 
+/* Human Cost has two views: the stories, and the wall of names (people/names.html) */
+.hc-views{display:flex;gap:26px;margin:0 0 26px;font-size:15px;font-weight:600}
+.hc-views a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.hc-views a:hover{color:var(--text)}.hc-views [aria-current]{color:var(--text);border-color:var(--accent)}
 /* Human Cost: the title, with the faces of people whose stories are here */
 .hc-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding-top:52px}
 .hc-hero .hc-title{font-size:inherit;letter-spacing:-.02em}
