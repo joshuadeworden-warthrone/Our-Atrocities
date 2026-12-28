@@ -21,10 +21,11 @@ const listWorks=async p=>{await p.locator('#oa-atlas-loading [data-fallback=list
 try{await Promise.all([
   run('nothing is downloaded twice, and the extras wait for the globe',browser,async p=>{
     const seen=new Map();let up=false;const tooSoon=[];
+    const open=new Set();p.on('request',r=>open.add(r));for(const end of ['requestfinished','requestfailed'])p.on(end,r=>open.delete(r));
     p.on('request',r=>{const u=new URL(r.url());if(!u.href.startsWith(base))return;seen.set(u.pathname,(seen.get(u.pathname)||new Set()).add(u.search));if(!up&&LATER.test(u.pathname))tooSoon.push(u.pathname);});
     await p.exposeFunction('oaUp',()=>{up=true;});
     await p.addInitScript(()=>{let a;Object.defineProperty(window,'OAAtlas',{configurable:true,get:()=>a,set:v=>{const r=v.ready;v.ready=function(){window.oaUp();return r.apply(this,arguments);};a=v;}});});
-    await p.goto(base+'atlas.html');await ready(p);await p.waitForLoadState('networkidle');
+    await p.goto(base+'atlas.html');await ready(p);await p.waitForLoadState('networkidle').catch(e=>{throw new Error(`${e.message} Still open: ${[...open].map(r=>r.url()).join(', ')||'nothing'}`);});
     assert.deepEqual([...seen].filter(([,q])=>q.size>1).map(([f])=>f),[],'the same file was fetched under two addresses');
     assert.deepEqual(tooSoon,[],'these should wait until the globe is on screen');
     for(const f of ['earth-blue-marble.jpg','earth-water.png','earth-topology.jpg','history.json']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
