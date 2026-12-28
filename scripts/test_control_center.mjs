@@ -78,7 +78,8 @@ const PARTS = {
     await page.click('.cc-chip:has-text("Save this record")'); await page.waitForFunction(() => localStorage.getItem('oa-saved-records')?.includes('my-lai-massacre')); await open(page); assert.ok(!(await names(page, '.cc-chip')).includes('Save this record'), 'not offered once saved');
     await page.click('.cc-chip:has-text("Cite")'); await page.waitForSelector('dialog[open]'); await page.context().close();
     page = await visit('sanctuary.html'); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['My altar', 'My calendar', 'My journal', 'Guided practice']); await page.context().close();
-    page = await visit('museum/galileo.html'); await open(page); assert.ok((await names(page, '.cc-own .cc-chip')).includes('Chapters')); await page.click('.cc-chip:has-text("Transcript")'); await page.waitForFunction(() => { const r = document.querySelector('#script').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); await page.context().close();
+    // A film offers its chapters once it has begun; until then the menu can start it.
+    page = await visit('museum/galileo.html'); await open(page); await page.click('.cc-chip:has-text("Play or pause")'); await page.waitForSelector('#mu-chapters', {state: 'visible'}); await open(page); assert.ok((await names(page, '.cc-own .cc-chip')).includes('Chapters')); await page.click('.cc-chip:has-text("Transcript")'); await page.waitForFunction(() => { const r = document.querySelector('#script').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); await page.context().close();
     page = await visit('about.html'); await open(page); assert.equal(await page.locator('.cc').getByText('On this page').count(), 0); await page.context().close();
   },
   async atlas() {
