@@ -28,30 +28,6 @@
     },
     {
       "id": "k2",
-      "claim": "About 800,000 people were killed.",
-      "label": "contested",
-      "why": "The UN's independent inquiry gives about 800,000. The Human Rights Watch study, built on four years of research in Rwanda, gives at least half a million, and the report of it calls that well below the UN figure.",
-      "evidence": [
-        {
-          "source": "s6",
-          "locator": "Introduction",
-          "excerpt": "Approximately 800,000 people were killed during the 1994 genocide in Rwanda.",
-          "shows": "The UN inquiry's figure."
-        }
-      ],
-      "against": [
-        {
-          "source": "s4",
-          "locator": "Paragraphs 2 and 3",
-          "excerpt": "The death toll mentioned in the report drawn up by the Paris-based International Federation of Human Rights Leagues and U.S.-based Human Rights Watch is well below estimates by others, including U.N officials who spoke of up to 800,000 slaughtered.",
-          "find": "is well below estimates by others",
-          "shows": "The study's figure, at least half a million, is lower."
-        }
-      ],
-      "checked": "2026-12-28"
-    },
-    {
-      "id": "k3",
       "claim": "It was a genocide: the killers meant to destroy the Tutsi as a group.",
       "label": "established",
       "why": "The UN tribunal ruled so in its first judgment, the head of the government that oversaw the killing pleaded guilty to genocide, and the UN's own inquiry uses the word.",
@@ -73,6 +49,30 @@
           "locator": "Introduction",
           "excerpt": "Rwandans killed Rwandans, brutally decimating the Tutsi population of the country, but also targetting moderate Hutus.",
           "shows": "The UN inquiry on who was killed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The death toll was about 800,000, as the United Nations says, rather than the lower figure of at least 500,000.",
+      "label": "contested",
+      "why": "Only the number is disputed. Both sources call it a genocide, and the genocide itself is rated Established above. The UN's independent inquiry gives about 800,000 dead. The Human Rights Watch study, built on four years of research in Rwanda, gives at least half a million.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Introduction",
+          "excerpt": "Approximately 800,000 people were killed during the 1994 genocide in Rwanda.",
+          "shows": "The UN inquiry's figure."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Paragraphs 2 and 3",
+          "excerpt": "The death toll mentioned in the report drawn up by the Paris-based International Federation of Human Rights Leagues and U.S.-based Human Rights Watch is well below estimates by others, including U.N officials who spoke of up to 800,000 slaughtered.",
+          "find": "is well below estimates by others",
+          "shows": "The study's figure, at least half a million, is lower."
         }
       ],
       "checked": "2026-12-28"

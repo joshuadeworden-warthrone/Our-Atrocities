@@ -8,7 +8,7 @@
       "id": "k1",
       "claim": "On June 17, 1972, five men were caught breaking into the Democratic National Committee's headquarters.",
       "label": "well-documented",
-      "why": "A university research center's account says so. No court record or police report has been opened for this rating.",
+      "why": "The Nixon Library's list of trial tapes and the Supreme Court's opinion confirm the break-in, the burglars and the charges that followed. The date and the number of men come from one scholarly account, so the rating is not higher.",
       "evidence": [
         {
           "source": "s1",
@@ -21,6 +21,12 @@
           "locator": "Section \"The Smoking Gun and Deep Throat\"",
           "excerpt": "By the end of January, all had either pleaded guilty or, in the case of Liddy and burglar James McCord, been convicted.",
           "shows": "The burglars and two organizers pleaded guilty or were convicted."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "Haldeman and Nixon discuss the progress of the FBI's investigation especially the tracing of the source of money found on the burglars.",
+          "shows": "The National Archives' own summary of a tape from six days later speaks of the burglars and the FBI's investigation."
         }
       ],
       "checked": "2026-12-28"
@@ -28,9 +34,15 @@
     {
       "id": "k2",
       "claim": "President Nixon approved a plan to have the CIA block the FBI's investigation.",
-      "label": "well-documented",
-      "why": "A university research center that publishes the White House tapes says so twice. The tape itself is in this record's sources but has not been opened for this rating.",
+      "label": "established",
+      "why": "The Nixon Library's summary of the June 23, 1972 tape, which was played in open court, describes the plan, and a university research center that publishes the tapes says Nixon agreed to it. The full transcript was not read for this rating.",
       "evidence": [
+        {
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "They propose having the CIA ask the FBI to halt their investigation of the Watergate break-in by claiming that the break-in was a national security operation.",
+          "shows": "The National Archives' summary of the tape. \"They\" are Nixon and his chief of staff, H. R. Haldeman."
+        },
         {
           "source": "s1",
           "locator": "Section \"The Smoking Gun and Deep Throat\"",
@@ -51,7 +63,7 @@
       "id": "k3",
       "claim": "No one in the White House was involved in the break-in, as Nixon said in August 1972.",
       "label": "disproven",
-      "why": "Nixon said it at a news conference. His own chief of staff and other aides were later indicted, and the tapes showed Nixon himself agreeing to obstruct the investigation.",
+      "why": "Nixon said it at a news conference. A grand jury later indicted his chief of staff and other aides for conspiracy to obstruct justice and named Nixon himself as a coconspirator, and the tape of June 23, 1972 records him and his chief of staff planning to halt the FBI's investigation. An indictment is a charge, not a conviction; the tape is what settles it.",
       "evidence": [
         {
           "source": "s8",
@@ -62,16 +74,22 @@
       ],
       "against": [
         {
-          "source": "s1",
-          "locator": "Section \"The tapes: Nixon's last line of defense\"",
-          "excerpt": "In early March 1974, a Federal Grand Jury indicted Haldeman, Erlichman, Colson, Mitchell, and three other Nixon aides.",
-          "shows": "White House aides were indicted. An indictment is a charge, not a conviction."
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "They propose having the CIA ask the FBI to halt their investigation of the Watergate break-in by claiming that the break-in was a national security operation.",
+          "shows": "The President and his chief of staff, six days after the break-in."
         },
         {
-          "source": "s1",
-          "locator": "Section \"The Smoking Gun and Deep Throat\"",
-          "excerpt": "Nixon agreed to let Haldeman and another aide, John Erlichman, instruct the CIA to thwart the FBI investigation.",
-          "shows": "The President and his chief of staff acted to block the investigation six days after the break-in."
+          "source": "s6",
+          "locator": "Opinion of the Court, part I",
+          "excerpt": "Although he was not designated as such in the indictment, the grand jury named the President, among others, as an unindicted coconspirator.",
+          "shows": "The grand jury named Nixon."
+        },
+        {
+          "source": "s6",
+          "locator": "Footnote 3",
+          "excerpt": "Each had occupied either a position of responsibility on the White House staff or the Committee for the Re-election of the President.",
+          "shows": "Who the seven indicted men were."
         }
       ],
       "checked": "2026-12-28"
