@@ -14,7 +14,7 @@ TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.
 
 # id, address, name, Spanish name, icon, other words Theia should know it by.
 MAIN = [  # Always in the header on a wide screen, and in the row under it on a phone
-    ("vault", "index.html", "Evidence Vault", "Bóveda de evidencias", "vault", "home inicio historical records archive documents search registros archivo"),
+    ("vault", "index.html", "Evidence Vault", "Bóveda de evidencias", "vault", "home inicio historical records archive documents search all events by era timeline chronology registros archivo hechos por epoca cronologia"),
     ("atlas", "atlas.html", "Atlas of Humanity", "Atlas de la Humanidad", "atlas", "map globe world mapa globo mundo"),
     ("web", "web.html", "Historical Web", "Red histórica", "web", "connections links network conexiones"),
     ("people", "people/index.html", "Human Cost", "El costo humano", "people", "victims survivors stories lives victimas sobrevivientes historias personas"),
@@ -27,13 +27,12 @@ GROUPS = [  # The four panels of the launcher
     ("Research", "Investigar", [
         ("workspace", "workspace.html", "Research workspace", "Espacio de investigación", "workspace", "saved records research notes projects boards saved collections guardados notas proyectos"),
         ("sources", "research.html", "Research sources", "Fuentes", "sources", "primary sources bibliography archives libraries fuentes primarias archivos"),
-        ("claims", "atlas.html#section=claims", "Claims Observatory", "Observatorio de afirmaciones", "claims", "conspiracy theories allegations myths teorias mitos"),
-        ("secrets", "atlas.html#section=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados")]),
+        ("claims", "index.html?category=claims", "Claims Observatory", "Observatorio de afirmaciones", "claims", "conspiracy theories allegations myths teorias mitos"),
+        ("secrets", "index.html?category=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados")]),
     ("Education", "Aprender", [
         ("teachers", TEACHERS, "Teach This History", "Enseñar esta historia", "education", "education teachers lessons classroom students maestros lecciones clase"),
         ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
-        ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
-        ("events", "events/index.html", "Events by era", "Hechos por época", "timeline", "timeline chronology all events cronologia")]),
+        ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas")]),
     ("Exploration", "Explorar", [
         ("observatory", "observatory.html", "Celestial Observatory", "Observatorio celeste", "observatory", "sky stars planets astronomy moon night cielo estrellas planetas luna"),
         ("belief", "belief.html", "Belief & Power", "Creencia y poder", "belief", "religion religions faith traditions religiones tradiciones"),
