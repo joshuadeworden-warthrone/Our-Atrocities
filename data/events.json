@@ -1891,6 +1891,7 @@
       "notes": "Exact number of detainees abused is not established in the reports reviewed."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "U.S. soldiers at Abu Ghraib prison beat detainees, kept them naked, forced them into sexually humiliating poses, threatened them with dogs, and photographed the abuse. The photos became public in April 2004.",
@@ -4839,6 +4840,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "Bosnian Serb forces captured the UN-declared 'safe area' of Srebrenica on July 11, 1995. In the following days they separated Bosnian Muslim (Bosniak) men and boys from women and children, forcibly transferred around 30,000 women, children and elderly, and systematically killed thousands of men. To hide the crimes, many bodies were later moved and reburied in secondary and tertiary mass graves.",
@@ -19367,6 +19369,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "In 2002 and 2003 the U.S. government told the public and the United Nations that Iraq had chemical and biological weapons and was rebuilding a nuclear program; the October 2002 National Intelligence Estimate made the same judgments [s1] [s9]. The U.S.-led invasion followed in March 2003. After the invasion, the Iraq Survey Group found no evidence of weapons stockpiles before the war, and found that Iraq had not tried to rebuild a nuclear weapons capability after 1991 [s3].",
@@ -62144,6 +62147,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "On January 30, 1972, British soldiers opened fire in the Bogside in Derry; the Saville Inquiry found that in no case was any warning given and that, on balance, the British Army fired the first shot [s1].",
