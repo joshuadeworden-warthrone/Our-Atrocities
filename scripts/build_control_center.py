@@ -4,6 +4,7 @@ This is the only place where the site's destinations are written: a name, its Sp
 scripts/build_pages.py. How the Control Center works: docs/control-center.md. Icons: docs/icons.md.
 """
 import hashlib, html, json, re
+from urllib.parse import quote
 from build_emblems import WEB
 from build_icons import ICONS, ROOT, icon
 
@@ -16,12 +17,13 @@ TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.
 MAIN = [  # Always in the header on a wide screen, and in the row under it on a phone
     ("vault", "index.html", "Evidence Vault", "Bóveda de evidencias", "vault", "home inicio historical records archive documents search all events by era timeline chronology registros archivo hechos por epoca cronologia"),
     ("atlas", "atlas.html", "Atlas of Humanity", "Atlas de la Humanidad", "atlas", "map globe world mapa globo mundo"),
-    ("web", "web.html", "Historical Web", "Red histórica", "web", "connections links network conexiones"),
     ("people", "people/index.html", "Human Cost", "El costo humano", "people", "victims survivors stories lives victimas sobrevivientes historias personas"),
+    ("web", "web.html", "Historical Web", "Red histórica", "web", "connections links network conexiones"),
     ("museum", "museum.html", "Virtual Museum", "Museo Virtual", "museum", "exhibitions documentary documentaries film films exposiciones documental peliculas"),
     ("sanctuary", "sanctuary.html", "Sanctuary", "Santuario", "sanctuary", "reflect reflection quiet religion rezar reflexion"),
     ("now", "now.html", "Now", "Ahora", "now", "current ongoing today news developing court actualidad"),
 ]
+TOP = {"vault", "atlas", "people"}  # The three places a newcomer should see first: the largest in the menu
 SIDE = {"museum", "sanctuary"}  # The Atlas has less room beside its own search: these two move into the Control Center there first
 GROUPS = [  # The four panels of the launcher
     ("Research", "Investigar", [
@@ -59,6 +61,24 @@ LESS = [  # The quiet row at the foot
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
     ("about", "about.html", "About Our Mission", "Nuestra misión", "people", "about mission support donate acerca donar"),
 ]
+# A few words on what each place is. Computers show them; a phone has no room.
+SAYS = {
+    "vault": ("Every record, with its sources", "Cada registro, con sus fuentes"), "atlas": ("The records on a globe", "Los registros en un globo"),
+    "people": ("The stories of the people harmed", "Las historias de quienes sufrieron"), "web": ("How events connect", "Cómo se conectan los hechos"),
+    "museum": ("Documentaries to explore", "Documentales para explorar"), "sanctuary": ("A private place to reflect", "Un lugar privado para reflexionar"),
+    "now": ("What is still unfolding", "Lo que sigue ocurriendo"),
+    "workspace": ("Your saved records and notes", "Tus registros y notas"), "sources": ("Where the evidence comes from", "De dónde vienen las pruebas"),
+    "claims": ("Theories checked against evidence", "Teorías frente a las pruebas"), "secrets": ("Cover-ups, and how they came out", "Encubrimientos y cómo se supieron"),
+    "teachers": ("Lessons for the classroom", "Lecciones para la clase"), "histories": ("One country at a time", "País por país"),
+    "collections": ("Records grouped by theme", "Registros por tema"),
+    "observatory": ("The real sky, past and present", "El cielo real, ayer y hoy"), "belief": ("Faiths and the power they held", "Las religiones y su poder"),
+    "accountability": ("What leaders did and answered for", "Lo que hicieron los líderes"),
+    "flame": ("Light a candle to remember", "Enciende una vela para recordar"), "stolen": ("The victims of serial killers", "Víctimas de asesinos en serie"),
+    "humanity": ("Rescue, repair and progress", "Rescate, reparación y progreso"),
+}
+# Questions to try, under Theia's line. Each opens the Vault on Theia's answer.
+# Spanish questions are not all understood yet, so there each one looks for its subject.
+ASKS = [("What happened at My Lai?", "¿Qué pasó en My Lai?", "My Lai"), ("How many people died in the Holocaust?", "¿Cuántas personas murieron en el Holocausto?", "Holocausto"), ("What was MKUltra?", "¿Qué fue MKUltra?", "MKUltra")]
 ALL = MAIN + [p for g in GROUPS for p in g[2]] + OWN + LESS
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
@@ -72,18 +92,20 @@ both = lambda en, es, tag="span", more="": f'<{tag}{more} data-es="{e_(es)}">{e_
 
 def link(p, root, current, cls=""):
     here = ' aria-current="page"' if p[1] == current else ""
-    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{root}{e_(p[1])}" data-cc="{p[0]}"{here}>{gem(p[4], root) if "cc-tile" in cls else ""}{ico(p[4], root)}{both(p[2], p[3])}</a>'
+    if "cc-link" in cls: here += f' title="{e_(SAYS[p[0]][0])}" data-es-title="{e_(SAYS[p[0]][1])}"'
+    return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{root}{e_(p[1])}" data-cc="{p[0]}"{here}>{gem(p[4], root) if "cc-tile" in cls else ""}{ico(p[4], root)}{both(p[2], p[3])}{both(*SAYS[p[0]], "small") if "cc-tile" in cls else ""}</a>'
 
 def nav(cls, label, root="", current=""):
     """The main links, then the Control Center. It opens and lists every page without any script; assets/js/control-center.js adds what is personal."""
     side = lambda p: " cc-side" if p[0] in SIDE else ""
     main = "".join(link(p, root, current, ("cc-link" + side(p))) for p in MAIN)
-    copies = "".join(link(p, root, current, "cc-tile cc-copy" + side(p)) for p in MAIN)
+    copies = "".join(link(p, root, current, "cc-tile cc-copy" + (" cc-top" if p[0] in TOP else "") + side(p)) for p in MAIN)
     groups = "".join(f'<div class="cc-group" role="group" aria-label="{en}" data-es-label="{es}">{both(en, es, "p", chr(32) + "class=" + chr(34) + "cc-h" + chr(34))}{"".join(link(p, root, current, "cc-tile") for p in items)}</div>' for en, es, items in GROUPS)
+    asks = "".join(f'<a href="{root}index.html?q={quote(en)}" data-es-ask="{quote(q)}">{both(en, es)}</a>' for en, es, q in ASKS)
     less = "".join(f'<a href="{root}{p[1]}" data-cc="{p[0]}"{" aria-current=" + chr(34) + "page" + chr(34) if p[1] == current else ""} data-es="{e_(p[3])}">{e_(p[2])}</a>' for p in LESS)
-    return (f'<nav class="{cls}" aria-label="{label}">{main}<details class="cc"><summary class="cc-launch">{SYMBOL}<span class="cc-word">{both("Control Center", "Centro de control", "span", " class=" + chr(34) + "cc-wide" + chr(34))}{both("Menu", "Menú", "span", " class=" + chr(34) + "cc-narrow" + chr(34))}</span></summary>'
-            f'<div class="cc-panel"><form class="cc-ask" role="search" action="{root}index.html"><span class="theia-eye" aria-hidden="true"></span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Ask Theia" data-es-hint="Pregunta a Theia" aria-label="Ask Theia, or name a page to open" data-es-label="Pregunta a Theia, o nombra una página"></form>'
-            f'<div class="cc-body"><div class="cc-own" hidden></div><div class="cc-main">{copies}</div><div class="cc-groups">{groups}</div></div><div class="cc-less">{less}</div></div></details></nav>')
+    return (f'<nav class="{cls}" aria-label="{label}">{main}<details class="cc"><summary class="cc-launch">{SYMBOL}{ico("close", root)}<span class="cc-word">{both("Control Center", "Centro de control", "span", " class=" + chr(34) + "cc-wide" + chr(34))}{both("Menu", "Menú", "span", " class=" + chr(34) + "cc-narrow" + chr(34))}{both("Close", "Cerrar", "span", " class=" + chr(34) + "cc-shut" + chr(34))}</span></summary>'
+            f'<div class="cc-panel"><i class="cc-grip" aria-hidden="true"></i><form class="cc-ask" role="search" action="{root}index.html"><span class="theia-eye" aria-hidden="true"></span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Ask Theia" data-es-hint="Pregunta a Theia" aria-label="Ask Theia, or name a page to open" data-es-label="Pregunta a Theia, o nombra una página"></form>'
+            f'<div class="cc-body"><div class="cc-asks">{asks}</div><div class="cc-main">{copies}</div><div class="cc-own" hidden></div><div class="cc-groups">{groups}</div></div><div class="cc-less">{less}</div></div></details></nav>')
 
 def row(root="", current=""):
     """The links of the phone row (main_row in build_pages.py)."""

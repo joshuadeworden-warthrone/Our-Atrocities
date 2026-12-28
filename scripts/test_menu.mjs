@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://localhost:8765/';
-const MAIN=['Evidence Vault','Atlas of Humanity','Historical Web','Human Cost','Virtual Museum','Sanctuary','Now'];
+const MAIN=['Evidence Vault','Atlas of Humanity','Human Cost','Historical Web','Virtual Museum','Sanctuary','Now'];
 const GRID=['Research workspace','Research sources','Claims Observatory','Secrets Exposed','Teach This History','Country histories','Thematic collections','Celestial Observatory','Belief & Power','Power and Accountability','Eternal Flame','Stolen Lives','Acts of Humanity'];
 const LESS=['Remembrance Wall','Gaza timeline','Glossary','Methodology','Transparency','Corrections','Report a mistake','About Our Mission'];
 const person=JSON.parse(fs.readFileSync('data/people.json','utf8')).people[0].id;
@@ -17,7 +17,7 @@ await Promise.all([0,1,2,3].map(async()=>{
   await page.setViewportSize({width:1440,height:900});await page.goto(base+path,{waitUntil:'load'});await page.waitForTimeout(400);
   for(const width of [1440,1280,1181,1180,1024,961,960,700,390,320]){
    await page.setViewportSize({width,height:800});
-   const r=await page.evaluate(()=>{const n=document.querySelector('.site-nav,.oa-institution-nav'),shown=e=>getComputedStyle(e).display!=='none',text=q=>Array.from(n.querySelectorAll(q)).filter(shown).map(e=>e.textContent);
+   const r=await page.evaluate(()=>{const n=document.querySelector('.site-nav,.oa-institution-nav'),shown=e=>getComputedStyle(e).display!=='none',text=q=>Array.from(n.querySelectorAll(q)).filter(shown).map(e=>(e.querySelector('span')||e).textContent);
     const boxes=Array.from(n.parentElement.children).filter(e=>shown(e)&&e.offsetWidth).map(e=>e.getBoundingClientRect()).sort((a,b)=>a.left-b.left),links=Array.from(n.children).filter(shown).map(e=>e.getBoundingClientRect());
     return {main:text(':scope>a'),copies:text('.cc-copy'),grid:text('.cc-group .cc-tile'),less:text('.cc-less a'),right:Math.max(...links.map(b=>b.right)),oneLine:links.every(b=>Math.abs(b.top+b.height/2-links[0].top-links[0].height/2)<4),overlap:boxes.some((b,i)=>i&&b.left<boxes[i-1].right-1)};});
    const at=`${path} at ${width}px`;

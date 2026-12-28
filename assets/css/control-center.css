@@ -14,7 +14,7 @@
 .cc-link[aria-current]{color:var(--cc-bright);background:#deb3631c;box-shadow:inset 0 -2px 0 var(--cc-gold)}
 :is(.cc-link,.cc-launch,.cc-tile,.cc a,.cc button,.cc input):focus-visible{outline:2px solid var(--cc-bright);outline-offset:2px}
 
-/* The launcher: four panels around an open center. They step apart while the Control Center is open. */
+/* The launcher: four panels around an open center. A cross takes its place while the Control Center is open. */
 .cc{position:relative;flex:none}
 .cc-launch{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 12px 0 10px;border-radius:8px;color:var(--cc-text);font-size:13px;font-weight:600;line-height:1;cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:color .15s,background-color .15s}
 .cc-launch::-webkit-details-marker{display:none}.cc-launch::marker{content:""}
@@ -24,13 +24,14 @@
 .cc-symbol{flex:none;width:22px;height:22px;overflow:visible}
 .cc-symbol path{fill:#d4b06c;transition:transform .28s cubic-bezier(.2,.8,.3,1),fill .2s}
 .cc-symbol g:nth-child(1) path{fill:#ecd3a0}.cc-symbol g:nth-child(2) path{fill:#dcbb7c}.cc-symbol g:nth-child(3) path{fill:#b98f4b}.cc-symbol g:nth-child(4) path{fill:#cfa961}
-.cc[open] .cc-symbol path{transform:translate(-1.5px,-1.5px)}
-.cc[open] .cc-symbol{animation:cc-open .42s cubic-bezier(.2,.8,.3,1)}
-@keyframes cc-open{from{transform:rotate(-90deg)}to{transform:none}}
 .cc-narrow{display:none}
+/* While it is open the button says Close. The words share one cell, so nothing beside them moves. */
+.cc-word{display:inline-grid;align-items:center}.cc-word>*{grid-area:1/1}
+.cc-shut,.cc[open] :is(.cc-wide,.cc-narrow){visibility:hidden}.cc[open] .cc-shut{visibility:visible}
+.cc-launch>.ico{display:none;width:22px;height:22px}.cc[open] .cc-launch>.ico{display:block}.cc[open] .cc-symbol{display:none}
 
 /* The panel */
-.cc-panel{position:absolute;z-index:5;top:calc(100% + 14px);right:0;width:min(660px,calc(100vw - 32px));max-height:calc(100dvh - 96px);display:flex;flex-direction:column;box-sizing:border-box;background:var(--cc-ground);border:1px solid var(--cc-line);border-radius:14px;box-shadow:0 24px 60px #000c;color:var(--cc-text);font:500 13px/1.3 var(--cc-font);letter-spacing:0;white-space:normal;text-align:left;overflow:hidden}
+.cc-panel{position:absolute;z-index:5;top:calc(100% + 14px);right:0;width:min(900px,calc(94vw - 66px));max-height:calc(100dvh - 96px);display:flex;flex-direction:column;box-sizing:border-box;background:var(--cc-ground);border:1px solid var(--cc-line);border-radius:14px;box-shadow:0 24px 60px #000c;color:var(--cc-text);font:500 13px/1.3 var(--cc-font);letter-spacing:0;white-space:normal;text-align:left;overflow:hidden}
 .cc[open] .cc-panel{animation:cc-in .16s ease-out}
 @keyframes cc-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .site-header:has(.cc[open]),.oa-institution .topbar:has(.cc[open]){z-index:10000}
@@ -61,8 +62,37 @@
 .cc-tile:hover .ico{color:var(--cc-bright)}
 .cc-tile:active{background:#2a2620}
 .cc-tile[aria-current]{background:#deb3631c;color:var(--cc-bright)}
-.cc-main{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line)}
-.cc-copy{display:none}
+/* A few words on what the place is, on computers only. */
+.cc-tile{gap:0}.cc-tile>span{margin-top:8px}
+.cc-tile small{display:none;margin-top:3px;color:var(--cc-soft);font-size:12px;font-weight:400;line-height:1.35;text-wrap:balance}
+@media(min-width:1000px){
+ .cc-panel:not(.cc-compact,.cc-icons){--cc-show:grid}.cc-panel:not(.cc-compact,.cc-icons) .cc-group .cc-tile{display:grid}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile{grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:2px 11px;min-height:66px;padding:8px;text-align:left}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile :is(.cc-gem,.ico){grid-row:1/3;align-self:center;width:46px;height:46px}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile>span{margin:0;align-self:end;font-weight:600;line-height:1.25}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-tile small{display:block;margin:0;line-height:1.3;text-wrap:pretty}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-group .cc-h{text-align:left;padding-inline:8px}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-top{grid-template-columns:58px minmax(0,1fr);min-height:80px;padding:10px 14px}
+ .cc-panel:not(.cc-compact,.cc-icons) .cc-top .cc-gem{width:58px;height:58px}.cc-top>span{font-size:15px}
+}
+/* Three places lead, and the other main pages stand smaller under them. */
+.cc-main{display:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line)}
+.cc-copy{display:none;grid-column:span 3}
+.cc-top{grid-column:span 4;background:linear-gradient(180deg,#2a241a,#1b1814);box-shadow:inset 0 0 0 1px #6b5530;font-weight:600}
+.cc-top .cc-gem{width:64px;height:64px}.cc-top:hover{background:linear-gradient(180deg,#352c1e,#211d17)}
+.cc-link:nth-child(-n+3):not([aria-current]){color:var(--cc-text)}
+/* Questions to try, under Theia's line */
+.cc-asks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;padding:0 6px}
+.cc-asks a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--cc-line);border-radius:16px;color:var(--cc-soft);font-size:13px;white-space:nowrap}
+.cc-asks a:hover{color:var(--cc-bright);border-color:#6b5530}
+/* Press and hold to pin */
+.cc a[data-cc]{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.cc-held{background:#deb3632e}
+.cc-hint{display:flex;align-items:center;gap:7px;margin:0;padding:0 7px;font-size:12.5px}.cc-hint .ico{width:16px;height:16px;color:var(--cc-gold)}
+.cc-told-at{position:sticky;bottom:0;flex:none;height:0;z-index:3}
+.cc-told{position:absolute;left:12px;right:12px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:max-content;max-width:calc(100% - 24px);min-height:44px;margin:auto;padding:0 8px 0 16px;border-radius:10px;background:#f1ebdf;color:#17130b;font-weight:600;box-shadow:0 8px 24px #000a}
+.cc-panel .cc-told button{min-height:40px;padding:0 10px;color:#6b4a0c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cc-grip{display:none}
 
 /* What is personal: pinned places, what to pick up again, and this page's own tools */
 .cc-own{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--cc-line);display:grid;gap:12px}
@@ -137,17 +167,17 @@
 @media(min-width:2200px){.oa-institution-nav .cc-link .ico{display:inline-block}}
 /* Less room: the launcher says Menu, then the main pages move into it. The Atlas needs its room sooner, for its own search. */
 @media(max-width:1439px){.cc-wide{display:none}.cc-narrow{display:inline}.site-nav .cc-link{padding:0 8px}.site-nav{gap:2px}}
-@media(max-width:1239px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:flex}}
-@media(max-width:1359px){.site-header:has(#settings-slot) .site-nav .cc-link{display:none}.site-header:has(#settings-slot) .site-nav .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav .cc-copy{display:flex}}
-@media(max-width:1799px){.oa-institution-nav .cc-link.cc-side{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy.cc-side{display:flex}}
-@media(max-width:1519px){.oa-institution-nav .cc-link{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy{display:flex}}
+@media(max-width:1239px){.site-nav .cc-link{display:none}.site-nav .cc-main{display:grid}.site-nav .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:1359px){.site-header:has(#settings-slot) .site-nav .cc-link{display:none}.site-header:has(#settings-slot) .site-nav .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav .cc-copy{display:var(--cc-show,flex)}}
+@media(max-width:1799px){.oa-institution-nav .cc-link.cc-side{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy.cc-side{display:var(--cc-show,flex)}}
+@media(max-width:1519px){.oa-institution-nav .cc-link{display:none}.oa-institution-nav .cc-main{display:grid}.oa-institution-nav .cc-copy{display:var(--cc-show,flex)}}
 .nav-es .cc-link{padding:0 7px}
-@media(max-width:1599px){.site-nav.nav-es .cc-link{display:none}.site-nav.nav-es .cc-main{display:grid}.site-nav.nav-es .cc-copy{display:flex}}
+@media(max-width:1599px){.site-nav.nav-es .cc-link{display:none}.site-nav.nav-es .cc-main{display:grid}.site-nav.nav-es .cc-copy{display:var(--cc-show,flex)}}
 /* A record page's header stops growing, so the Spanish names never fit beside its settings button. */
-.site-header:has(#settings-slot) .site-nav.nav-es .cc-link{display:none}.site-header:has(#settings-slot) .site-nav.nav-es .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav.nav-es .cc-copy{display:flex}
+.site-header:has(#settings-slot) .site-nav.nav-es .cc-link{display:none}.site-header:has(#settings-slot) .site-nav.nav-es .cc-main{display:grid}.site-header:has(#settings-slot) .site-nav.nav-es .cc-copy{display:var(--cc-show,flex)}
 .site-header:has(#settings-slot) .site-nav{gap:1px}.site-header:has(#settings-slot) .site-nav .cc-link{padding:0 6px}
 @media(max-width:339px){.site-header:has(#settings-slot) .nav-es .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(max-width:2199px){.oa-institution-nav.nav-es .cc-link{display:none}.oa-institution-nav.nav-es .cc-main{display:grid}.oa-institution-nav.nav-es .cc-copy{display:flex}}
+@media(max-width:2199px){.oa-institution-nav.nav-es .cc-link{display:none}.oa-institution-nav.nav-es .cc-main{display:grid}.oa-institution-nav.nav-es .cc-copy{display:var(--cc-show,flex)}}
 
 /* Phones: a sheet across the whole screen, below the header. */
 @media(max-width:650px){
@@ -155,22 +185,41 @@
  /* The Atlas header also holds Theia and the settings, so the symbol stands alone there. Its name is still read out. */
  .oa-institution-nav .cc-launch{padding:0 8px;min-width:44px;justify-content:center;gap:0}html[lang=es] .theia-toggle-text{display:none}.oa-institution-nav{flex:none}.oa-institution-nav .cc-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .cc-panel{position:fixed;top:var(--cc-top,62px);left:0;right:0;bottom:0;width:auto;max-height:none;border:0;border-top:1px solid var(--cc-line);border-radius:0;box-shadow:none}
- .cc-body{padding:12px 10px 16px}
+ .cc-body{padding:10px 10px 0}
  .cc-ask kbd{display:none}
  .cc-main,.cc-groups{grid-template-columns:1fr}
- .cc-main{grid-template-columns:1fr 1fr}
- .cc-groups{gap:14px}
+ .cc-main{grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:8px;padding-bottom:8px}
+ /* Two folded groups to a row. What is in an open one takes the full width under its row. */
+ .cc-folds .cc-groups{grid-template-columns:1fr 1fr;gap:6px}.cc-folds .cc-group{display:contents}
+ .cc-group:nth-child(-n+2)>.cc-h{order:1}.cc-group:nth-child(-n+2)>a{order:2}.cc-group:nth-child(n+3)>.cc-h{order:3}.cc-group:nth-child(n+3)>a{order:4}
+ .cc-groups{gap:8px}
+ .cc-asks{flex-wrap:nowrap;margin:0 -10px 10px;padding:0 10px;overflow-x:auto;scrollbar-width:none}.cc-asks::-webkit-scrollbar{display:none}.cc-asks a{min-height:40px;border-radius:20px}
+ .cc-own{gap:6px;margin-bottom:8px;padding-bottom:8px}.cc-own>:only-child:has(.cc-quick)>.cc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cc-ask input{height:48px}
+ .cc-panel .cc-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 13px;border-radius:9px;background:var(--cc-raised);text-align:left}
+ .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}
+ .cc-fold::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--cc-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .cc-panel .cc-fold[aria-expanded=true]{background:#deb3631c}.cc-fold[aria-expanded=true] b{color:var(--cc-bright)}.cc-fold[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+ .cc-folds :is(.cc-groups,.cc-less) .cc-h{padding:0;grid-column:auto}.cc-folds .cc-go:nth-child(n+3){display:none}
+ /* The foot is one row: More, the language and Customize. */
+ .cc-panel.cc-folds .cc-less{display:flex;padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:0 6px;margin-top:10px}
+ .cc-folds .cc-less .cc-h{order:1}.cc-folds .cc-less .cc-fold{width:auto}.cc-folds .cc-less .cc-tools{order:2;width:auto;flex:1;border:0}
+ .cc-folds .cc-less>a{order:3}.cc-folds .cc-hint{order:4;width:100%;justify-content:center;min-height:36px}
+ .cc-folds :is(.cc-group,.cc-less):not(.cc-shown)>a{display:none}
  .cc-group{display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
  .cc-group .cc-h{grid-column:1/-1;text-align:left;padding:0 8px 4px}
  .cc-panel :is(.cc-tile,.cc-compact .cc-tile){flex-direction:row;justify-content:flex-start;gap:11px;min-height:50px;padding:6px 8px;font-size:14px;text-align:left}
+ .cc-tile>span{margin-top:0}
+ .cc-panel :is(.cc-copy,.cc-compact .cc-copy){flex-direction:column;justify-content:center;gap:4px;min-height:70px;padding:5px 3px;font-size:12.5px;line-height:1.2;text-align:center}
+ .cc-panel :is(.cc-top,.cc-compact .cc-top){min-height:100px;padding:8px 6px;font-size:14px}
  .cc-tile .ico,.cc-compact .cc-tile .ico{width:25px;height:25px}
- .cc-gem{width:40px;height:40px}
+ .cc-gem{width:40px;height:40px}.cc-copy .cc-gem{width:36px;height:36px}.cc-top .cc-gem{width:54px;height:54px}
  .cc-compact .cc-tile{min-height:44px}
- .cc-icons :is(.cc-main,.cc-group){grid-template-columns:repeat(4,1fr)}.cc-panel.cc-icons .cc-tile{justify-content:center}
+ .cc-icons .cc-group{grid-template-columns:repeat(4,1fr)}.cc-panel.cc-icons .cc-tile{justify-content:center}
  .cc-chip,.cc-pick label{min-height:44px}
  .cc-quick{grid-template-columns:1fr}
  .cc-less{padding:6px 10px max(8px,env(safe-area-inset-bottom));gap:0}
  .cc-less :is(a,button){min-height:40px;font-size:13px}
+ .cc-grip{display:block;width:38px;height:4px;margin:7px auto 0;border-radius:2px;background:#5a5143}
  .cc-tools{width:100%;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
  .cc-body::after{content:"";display:block}
  /* Only html: with the body locked too, the header would stop sticking and the sheet would open far above a page that has been scrolled. */
@@ -179,8 +228,8 @@
  .cc-panel{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
  .cc-body{overflow:visible}.cc-ask{position:sticky;top:0;z-index:2;background:var(--cc-ground)}
 }
-@media(prefers-reduced-motion:reduce){.cc[open] .cc-symbol,.cc[open] .cc-panel{animation:none}.cc-symbol path,.cc *{transition:none!important}}
-.oa-reduce-motion .cc[open] .cc-symbol,.oa-reduce-motion .cc[open] .cc-panel{animation:none}
+@media(prefers-reduced-motion:reduce){.cc[open] .cc-panel{animation:none}.cc-symbol path,.cc *{transition:none!important}}
+.oa-reduce-motion .cc[open] .cc-panel{animation:none}
 .oa-contrast{--cc-line:#8f8778;--cc-soft:#ece6da;--cc-gold:#ffda94}
 @media(forced-colors:active){.cc-symbol path{fill:CanvasText}.cc-panel{border:1px solid CanvasText}.cc-found [aria-selected=true]{outline:2px solid Highlight}}
 @media print{.cc,.main-row{display:none!important}}
