@@ -250,11 +250,11 @@ const PARTS={
   start({rituals:[{title:'one'},{title:'two'}],draft:{title:'two!',steps:[],edits:1}});A.data.rituals.shift();A.data.draft.edits=0;A.save();B.data.draft.title='two!!';B.save();assert.deepEqual([on().draft.title,on().draft.edits],['two!!',null]);assert.deepEqual(on().rituals.map(r=>r.title),['two']);
   // Older code keeps what it does not know, and stands back from a later version.
   start({journal:[{text:'later'}]});A.data.notes.push(note('a'));A.save();assert.deepEqual(on().journal,[{text:'later'}]);
-  raw=JSON.stringify({...on(),v:6});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
+  raw=JSON.stringify({...on(),v:7});const later=raw;A.data.notes.push(note('lost?'));assert.equal(A.save(),false);assert(A.newer&&!A.kept);assert.equal(raw,later,'nothing is written over it');
   // Things that version 1 would throw away make it stand back, wherever they are kept. Without them it can go on saving.
   const sign={type:'symbol',of:'om',x:0,z:0},v=()=>on().v;start({});A.data.notes.push(note('a'));A.save();assert.equal(v(),1);A.data.things.push(clean({things:[sign]}).things[0]);A.save();assert.equal(v(),2);B.data.notes.push(note('b'));B.save();assert.deepEqual([v(),on().things[0].of,B.data.things[0].of],[2,'om','om']);A.data.things=[];A.save();assert.equal(v(),1);
   start({saved:[{name:'x',things:[sign]}]});A.data.light=0;A.save();assert.equal(v(),2);assert.equal(clean({things:[],session:{ritual:{steps:[{part:'act'}]},before:{things:[sign]}}}).v,2);
-  for(const n of [1,2,3,4,5])assert.equal(A.import(JSON.stringify({v:n,things:[sign]})).things[0].of,'om');assert.throws(()=>A.import(JSON.stringify({v:6,things:[]})));A.data.things=[];assert.equal(JSON.parse(A.export()).v,1);
+  for(const n of [1,2,3,4,5,6])assert.equal(A.import(JSON.stringify({v:n,things:[sign]})).things[0].of,'om');assert.throws(()=>A.import(JSON.stringify({v:7,things:[]})));A.data.things=[];assert.equal(JSON.parse(A.export()).v,1);
   // So do the newer parts of a practice, in a kept one, in the draft and in one under way.
   const step=[{part:'act'}];for(const more of [{altar:{}},{safety:'x'},{from:'x'},{moon:true}]){start({rituals:[{steps:step,...more}]});A.data.light=0;A.save();assert.equal(v(),3,Object.keys(more)[0]);assert.equal(clean({things:[],draft:{steps:step,...more}}).v,3);}
   assert.equal(clean({things:[],session:{ritual:{steps:step,moon:true}}}).v,3);assert.equal(clean({things:[],rituals:[{steps:step,safety:'',moon:1,altar:7}]}).v,1);
@@ -276,7 +276,7 @@ const PARTS={
   // Erasing in one tab clears the other.
   await panel('keep');await a.click('button:has-text("Erase everything")');await a.click('button:has-text("Yes, erase everything")');await b.waitForFunction(()=>!Sanctuary.state.notes.length);await b.click('.s-mute');await b.waitForTimeout(400);assert(!/from b/.test(await b.evaluate(()=>localStorage.getItem('oa-sanctuary'))));
   // A later version saved from another tab.
-  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:6}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
+  await b.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oa-sanctuary'));localStorage.setItem('oa-sanctuary',JSON.stringify({...s,v:7}));});await a.waitForSelector('.s-toast:has-text("Reload this page")');await panel('keep');assert.match(await a.textContent('.s-panel .s-warn'),/Reload this page/);
   assert.deepEqual(errors,[]);await context.close();
  },
  // The cards: chance is fair, no card comes twice, the order stays as it was shuffled, and readings and spreads are kept, opened and thrown away.
