@@ -1,0 +1,178 @@
+{
+  "event": "mau-mau-emergency",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Kenyans held by the British colonial administration during the Emergency were tortured and ill-treated.",
+      "label": "established",
+      "why": "The British government said so to Parliament in 2013. A scholar working from declassified colonial files describes beatings approved by the administration, and a 1957 letter by Kenya's attorney general set out how detainees were to be beaten.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Statement of June 6, 2013",
+          "excerpt": "The British Government recognises that Kenyans were subject to torture and other forms of ill treatment at the hands of the colonial administration.",
+          "shows": "The government's own words."
+        },
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "Camp staff achieved this by using systematic brutality that had been sanctioned by the colonial administration.",
+          "shows": "What the declassified files show."
+        },
+        {
+          "source": "s3",
+          "locator": "Opening of the report",
+          "excerpt": "vulnerable parts of the body should not be struck, particularly the spleen, liver or kidneys",
+          "shows": "The attorney general's letter to the governor, as quoted from the released files."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Guards beat eleven detainees to death at Hola camp on March 3, 1959.",
+      "label": "established",
+      "why": "The inquest found that the men died of violence, and Parliament debated it twice that year. Ten men died on the day and an eleventh afterwards.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "on 3 March 1959 at Hola detention camp in the north province, 11 detainees were killed and many more injured after being set upon by guards",
+          "shows": "The killings."
+        },
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "were due to shock and haemorrhage due to multiple bruising caused by violence",
+          "shows": "The inquest's finding, as quoted."
+        },
+        {
+          "source": "s5",
+          "locator": "Speech of Enoch Powell, July 27, 1959",
+          "excerpt": "learnt on the afternoon of 3rd March that on the day on which that operation was carried out ten men had died at Hola Camp",
+          "shows": "Ten deaths on the day, told to the House of Commons."
+        },
+        {
+          "source": "s6",
+          "locator": "Statement of May 14, 1959",
+          "excerpt": "both we and the Government of Kenya were deeply shocked, as was the whole House, by this incident",
+          "shows": "The minister did not dispute the deaths."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The men at Hola died from drinking water, as the Kenya government first announced.",
+      "label": "disproven",
+      "why": "The inquest found they died of violence, and the announcement was made after officials had discussed whether violence was the cause.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "The initial official account blamed the deaths on contaminated water.",
+          "shows": "The first official account."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "the local inquest magistrate revealed the deaths “were due to shock and haemorrhage due to multiple bruising caused by violence”",
+          "shows": "The inquest."
+        },
+        {
+          "source": "s5",
+          "locator": "Speech of Enoch Powell, July 27, 1959",
+          "excerpt": "a good deal of discussion as to whether violence was the cause of the deaths of these men",
+          "shows": "What officials discussed before issuing the announcement."
+        },
+        {
+          "source": "s5",
+          "locator": "Debate of July 27, 1959",
+          "excerpt": "What was really happening was that dying men were vomiting water that they had drunk",
+          "shows": "A member of Parliament on the medical officer's first opinion."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "No one was prosecuted for the deaths at Hola.",
+      "label": "established",
+      "why": "The minister told the House of Commons that Kenya's attorney general would bring no charge, and a scholar confirms that none was ever brought. Two camp officers faced only disciplinary proceedings.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Statement of May 14, 1959",
+          "excerpt": "The Attorney-General of Kenya has decided that on the evidence available no charge can be framed against identified individuals in respect of identified illegal force used in the incident.",
+          "shows": "The decision not to prosecute."
+        },
+        {
+          "source": "s6",
+          "locator": "Statement of May 14, 1959",
+          "excerpt": "Disciplinary proceedings are, however, being started against the camp commandant and his second-in-command",
+          "shows": "What was done instead."
+        },
+        {
+          "source": "s4",
+          "locator": "Section on violence in detention",
+          "excerpt": "Still, no one was ever prosecuted for these killings.",
+          "shows": "No prosecution followed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Between 70,000 and 150,000 people were held without trial as Mau Mau suspects.",
+      "label": "well-documented",
+      "why": "One scholar gives this range from the colonial files, and the British government confirms detention without trial but gives no number. The width of the range shows that the true figure is not settled.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Opening section",
+          "excerpt": "From 1953 to 1960, between 70,000 and 150,000 Mau Mau suspects were detained without trial in an archipelago of camps.",
+          "shows": "The range."
+        },
+        {
+          "source": "s1",
+          "locator": "Statement of June 6, 2013",
+          "excerpt": "Many of those detained were never tried and the links of many with the Mau Mau were never proven.",
+          "shows": "The government on detention without trial."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "In 2013 Britain settled with 5,228 Kenyan claimants for £19.9 million in all and expressed regret, while denying legal liability.",
+      "label": "well-documented",
+      "why": "The Foreign Secretary's statement to Parliament gives each part. No court has ruled on liability, so that question is not rated here.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Statement of June 6, 2013",
+          "excerpt": "The agreement includes payment of a settlement sum in respect of 5,228 claimants, as well as a gross costs sum, to the total value of £19.9 million.",
+          "shows": "The settlement."
+        },
+        {
+          "source": "s1",
+          "locator": "Statement of June 6, 2013",
+          "excerpt": "The British government sincerely regrets that these abuses took place",
+          "shows": "The regret."
+        },
+        {
+          "source": "s1",
+          "locator": "Statement of June 6, 2013",
+          "excerpt": "We continue to deny liability on behalf of the Government and British taxpayers today for the actions of the colonial administration",
+          "shows": "The denial of liability."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

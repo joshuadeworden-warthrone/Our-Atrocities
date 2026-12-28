@@ -148,6 +148,21 @@ html:has(.workspace){overflow-x:clip}
 .w-lessons em{margin-top:18px;font:600 14.5px var(--sans);font-style:normal;color:var(--gold-text);text-decoration:underline;text-decoration-color:#ecd3a466;text-underline-offset:4px}
 .w-lessons-all{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0;font-size:15px;color:var(--soft)}
 @media(max-width:700px){.w-academy{padding-bottom:42px}.w-lessons a{padding:20px 20px 19px}}
+/* The Evidence Comparison Laboratory's place: two sheets of paper that do not say the same, as on its own bench. */
+.w-cases{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.w-cases li{margin:0}
+.w-cases a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px clamp(26px,4vw,56px);align-items:center;color:inherit;text-decoration:none}
+.w-sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.w-sheets>span{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:190px;padding:22px 22px 16px;border-radius:2px;background:#ece4d3;color:#1d1812}
+.w-sheets q{font:500 clamp(20px,1.9vw,26px)/1.3 var(--serif);text-wrap:balance}
+.w-sheets small{font-size:14px;line-height:1.4;color:#5d5140}
+.w-case b{display:block;font:500 clamp(24px,2.2vw,31px)/1.18 var(--serif);text-wrap:balance}
+.w-case strong{display:block;margin-top:12px;font:400 17px/1.45 var(--sans)}
+.w-case small{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.w-case em{display:inline-block;margin-top:18px;font:600 14.5px var(--sans);font-style:normal;color:var(--gold-text);text-decoration:underline;text-decoration-color:#ecd3a466;text-underline-offset:4px}
+.w-cases a:hover em,.w-cases a:focus-visible em{text-decoration-color:currentColor}
+@media(max-width:900px){.w-cases a{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.w-sheets{gap:8px}.w-sheets>span{min-height:170px;padding:16px 14px 12px}.w-sheets q{font-size:18px}}
 @media print{.w-academy{display:none}}
 
 /* The marked document. The chosen part stays lit and the rest of the page dims. */

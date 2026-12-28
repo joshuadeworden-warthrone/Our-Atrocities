@@ -5,6 +5,7 @@
 - **A comparison** is `data/compare/<id>.json`: `record` (a published record), `accounts` (who, when, how they knew, what was at stake), `sources`, and `questions`.
   - Each question has a passage for every account, or `null` where the account does not say (then `silent` explains it). `key` is the words to mark and must be inside the passage. `via` says when words are second-hand.
   - `pairs` holds one letter for each pair of accounts, in the order of `accounts`: `a` agree, `p` in part, `c` conflict, `s` one does not say. `notes` adds a line for a pair. `claim` links to a rated claim of the record.
+- **Its place**: the Research Workspace, beside the Academy (`laboratory()` in `assets/js/workspace.js`, from `data/comparisons.json`, which the build writes). `front` names the question and the two accounts whose marked words stand there. The record links to its comparison, the sitemap lists it, and Theia opens it by name.
 - **Build**: `scripts/build_compare.py`, run by `scripts/build_pages.py`. `python3 scripts/build_compare.py --check` only checks.
 - **Pages**: `assets/js/compare.js`, `assets/css/compare.css`. Without scripts the whole comparison can be read.
 - **Test**: `python3 -m http.server 8765`, then `node scripts/test_compare.mjs`.
@@ -18,6 +19,6 @@
 
 ## Not done
 
-- One comparison (Amritsar). It is not linked from any page or listed in the sitemap until the owner chooses its place.
+- One comparison (Amritsar).
 - Its sources are not yet in the record's own list. Both reports' chapters on the shooting were read in full; the inquiry's appendices and evidence volumes were not.
 - No historian or native Spanish reader has reviewed it. Not tried on a real phone, in Safari or with a screen reader.

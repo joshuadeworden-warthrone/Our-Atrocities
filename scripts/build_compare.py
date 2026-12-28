@@ -43,6 +43,8 @@ def load(path):
         for n in q["notes"]:
             if tuple(n.split("-")) not in pairs: stop(f"{at} has a note for a pair that does not exist: {n}")
         if q.get("claim") and q["claim"] not in claims: stop(f"{at} links to a rated claim that is not there")
+    front = next((q for q in x["questions"] if q["id"] == x["front"]["question"]), None)
+    if not front or len(x["front"]["accounts"]) != 2 or not all(front["passages"].get(a) for a in x["front"]["accounts"]): stop("front needs one question and two accounts that answer it")
     if used != set(x["sources"]): stop("the sources listed are not the ones quoted")
     x["_event"] = ev
     return x
@@ -52,7 +54,9 @@ def page(ctx, x):
     root, v, ev = "../", f'?v={ctx["version"]}', x["_event"]; name = {a["id"]: a["name"] for a in x["accounts"]}
     title = f'Compare the evidence: {x["title"]["en"]}'; desc = "Set five accounts of one event side by side, judge where they agree and conflict, then see how the evidence compares. Every passage links to its source."
     photo = (read("media.json")["events"].get(x["record"]) or [None])[0]; size = read("photos.json").get(photo["src"], {}) if photo else {}
-    figure = (f'<figure class="cmp-photo"><div><img src="{root}{e_(photo["src"])}" alt="{e_(photo["alt"])}" width="{size.get("w", 1200)}" height="{size.get("h", 800)}" fetchpriority="high"></div><figcaption><span lang="en">{e_(photo["caption"])}</span> '
+    cut = photo["src"].replace(".webp", "-small.webp") if photo else ""  # phones get the smaller copy
+    small = f'<source media="(max-width:760px)" srcset="{root}{e_(cut)}">' if cut and (ROOT / cut).exists() else ""
+    figure = (f'<figure class="cmp-photo"><div><picture>{small}<img src="{root}{e_(photo["src"])}" alt="{e_(photo["alt"])}" width="{size.get("w", 1200)}" height="{size.get("h", 800)}" fetchpriority="high"></picture></div><figcaption><span lang="en">{e_(photo["caption"])}</span> '
               f'<a href="{e_(photo["link"])}"{OUT}>{e_(photo["credit"])}</a></figcaption></figure>') if photo else ""
     people = "".join(f'<li><h3 data-es="{e_(a["name"]["es"])}">{e_(a["name"]["en"])}</h3>{tag("p", a["who"], " class=" + chr(34) + "cmp-who" + chr(34))}<dl><div><dt>{es("When", "Cuándo")}</dt><dd>{two(a["when"])}</dd></div>'
                      f'<div><dt>{es("How they knew", "Cómo lo sabían")}</dt><dd>{two(a["knew"])}</dd></div><div><dt>{es("What was at stake for them", "Qué se jugaban")}</dt><dd>{two(a["stake"])}</dd></div></dl></li>' for a in x["accounts"])
@@ -88,13 +92,30 @@ def page(ctx, x):
 def everything(): return [load(p) for p in sorted((ROOT / "data/compare").glob("*.json"))]
 
 
+def paths(): return [f"compare/{p.stem}.html" for p in sorted((ROOT / "data/compare").glob("*.json"))]
+
+
+def card(x):
+    """What the Research Workspace shows of a comparison: its question and the marked words of two accounts."""
+    q = next(q for q in x["questions"] if q["id"] == x["front"]["question"]); name = {a["id"]: a["name"] for a in x["accounts"]}
+    return {"id": x["id"], "record": x["record"], "title": x["title"], "ask": q["ask"], "accounts": len(x["accounts"]), "questions": len(x["questions"]),
+            "front": [{"name": name[a], "words": q["passages"][a]["key"]} for a in x["front"]["accounts"]]}
+
+
+def listing(done): return json.dumps({"comparisons": [card(x) for x in done]}, ensure_ascii=False, indent=1) + "\n"
+
+
 def write(ctx):
     """ctx: header(root) gives the site header, seo(title, desc, path) the head tags, version the stamp for files."""
     (ROOT / "compare").mkdir(exist_ok=True); done = everything()
     for x in done: (ROOT / "compare" / f'{x["id"]}.html').write_text(page(ctx, x), encoding="utf-8")
-    return [f'compare/{x["id"]}.html' for x in done]
+    (ROOT / "data/comparisons.json").write_text(listing(done), encoding="utf-8")
+    return paths()
 
 
 if __name__ == "__main__":
-    if "--check" in sys.argv: print(f"Evidence comparisons: {len(everything())}, every one complete in both languages")
+    if "--check" in sys.argv:
+        done = everything()
+        if (ROOT / "data/comparisons.json").read_text(encoding="utf-8") != listing(done): raise SystemExit("data/comparisons.json is out of date: run scripts/build_pages.py")
+        print(f"Evidence comparisons: {len(done)}, every one complete in both languages")
     else: raise SystemExit("Run scripts/build_pages.py, or this file with --check.")
