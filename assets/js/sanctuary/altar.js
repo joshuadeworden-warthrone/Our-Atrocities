@@ -13,8 +13,11 @@ const TOP = { own: 'As the place has it', marble: 'Marble', slate: 'Slate', oak:
 
 export function altar(ui) {
   const { el, btn, icon, iconBtn, choice, DATA, save, draw, toast, say, live, learn, find, called, nameOf, faith, about, told, spot, use, relay } = ui, S = ui.state, room = ui.room;
-  let mode = 'use', grid = false, several = false, view = null, shown = 'all'; const group = new Set(), past = [], ahead = [];
+  let mode = 'use', grid = false, several = false, view = null, shown = 'all', extra = false, finer = false; const group = new Set(), past = [], ahead = [];
   const building = () => mode === 'build' && !S().session, list = () => S().things;
+
+  // What a beginner does not need stands behind one button, which stays open for the visit once someone opens it.
+  const more = (id, label, open, flip, body) => [el('button', { type: 'button', class: 's-link s-more', 'aria-expanded': String(open), 'data-more': id, onclick: () => { flip(); draw(); } }, t(label)), open && body];
 
   /* ---------- Undo ---------- */
   // A step back brings back what stood where, in what material and on which top and cloth. Flames and written words stay as they are now.
@@ -66,18 +69,20 @@ export function altar(ui) {
   const moves = (go, spin) => el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => go(-.06, 0)), iconBtn('back', t('Back'), () => go(0, -.06)), iconBtn('forward', t('Forward'), () => go(0, .06)), iconBtn('right', t('Right'), () => go(.06, 0)), iconBtn('tl', t('Turn left'), () => spin(-15)), iconBtn('tr', t('Turn right'), () => spin(15)));
   function controls(o) {  // The same in the list and on the small card over the picture
     const T = TYPES[o.type], out = use(o), kinds = [];
-    if (!ui.flat()) out.push(btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' }));
-    if (!building()) return [...out, el('div', { class: 's-row' }, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' }))];
+    const closer = !ui.flat() && btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' });
+    if (!building()) return [...out, el('div', { class: 's-row' }, closer, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' }))];
+    if (closer) out.push(closer);
     if (T.of) out.push(el('div', { class: 's-one-of' }, o.type === 'symbol' && ui.sign(o.of), pick(t(o.type === 'symbol' ? 'Symbol' : 'Object'), T.of.map(k => [k, `${called({ type: o.type, of: k })} (${faith({ type: o.type, of: k })})`]), o.of, v => { set(o, 'of', v); live(`${called(o)}, ${faith(o)}`); })));
     if (T.colors) out.push(choice(t('Color'), 'color-' + o.id, T.colors.map(c => [c, t(c[0].toUpperCase() + c.slice(1))]), o.color, v => { keep(snap()); o.color = v; done([o]); }));
-    if (T.finish) kinds.push(pick(t('Material'), T.finish.map(f => [f, t(FINISH[f])]), o.finish || T.finish[0], v => set(o, 'finish', v, T.finish[0])));
     if (T.holds) kinds.push(pick(t('What is on it'), T.holds.map(h => [h, t(HOLDS[h])]), o.holds, v => set(o, 'holds', v)));
+    const own = kinds.splice(0); if (own.length) out.push(el('div', { class: 's-pair' }, own));
+    if (T.finish) kinds.push(pick(t('Material'), T.finish.map(f => [f, t(FINISH[f])]), o.finish || T.finish[0], v => set(o, 'finish', v, T.finish[0])));
     if (!T.fixed) kinds.push(pick(t('Size'), SIZES.map(n => [n, n === 1 ? t('Usual') : `${Math.round(n * 100)}%`]), o.size || 1, v => set(o, 'size', +v, 1)));
     if (T.lean) kinds.push(pick(t('Lean'), LEANS.map(n => [n, n ? `${t(n < 0 ? 'Toward you' : 'Away from you')}, ${Math.abs(n)}°` : t('Usual')]), o.lean || 0, v => set(o, 'lean', +v, 0)));
-    if (kinds.length) out.push(el('div', { class: 's-pair' }, kinds));
     if (T.photo) out.push(el('div', { class: 's-stack' }, el('label', { class: 's-file' }, t(o.photo ? 'Another photograph' : 'Put in a photograph'), el('input', { type: 'file', accept: 'image/*', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) photo(o, f); } })), o.photo && btn(t('Take the photograph out'), () => set(o, 'photo', null, null))));
     out.push(moves((x, z) => move(find(o.id), x, z), by => turn(find(o.id), by)));
-    out.push(el('div', { class: 's-row' }, btn(t('Copy'), () => copy(o), { class: 's-link' }), btn(t('The same on the other side'), () => twin([o]), { class: 's-link' })), el('div', { class: 's-row' }, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Remove'), () => remove([o]), { class: 's-link' })));
+    out.push(el('div', { class: 's-row' }, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Remove'), () => remove([o]), { class: 's-link' })));
+    out.push(...more('thing', kinds.length ? 'Size, material and copies' : 'Copies', finer, () => { finer = !finer; }, el('div', { class: 's-finer' }, kinds.length > 0 && el('div', { class: 's-pair' }, kinds), el('div', { class: 's-row' }, btn(t('Copy'), () => copy(o), { class: 's-link' }), btn(t('The same on the other side'), () => twin([o]), { class: 's-link' })))).filter(Boolean));
     return out;
   }
 
@@ -98,6 +103,8 @@ export function altar(ui) {
 
   /* ---------- The catalogue ---------- */
   const ALL = DATA.shelves.flatMap(([id, , , names]) => names.map(n => { const [type, of] = n.split(':'); return { id, key: of ? `${type}-${of}` : type, type, of }; })), learnt = x => about(x).startsWith('sign:') ? ui.system(about(x).slice(5)) : DATA.learn.find(l => l.id === about(x));  // Null until the words on the ways of asking have arrived
+  const meaning = x => {  // The first words of its history, for the small card. The whole text and its sources are behind About this.
+    const l = learnt(x); if (!l?.text) return ''; const all = l.text[0].replace(/\[\d+\]/g, '').match(/.+?[.!?](?=\s|$)/g) || [l.text[0]]; return all[0].length < 60 && all[1] ? all[0] + all[1] : all[0]; };
   const context = x => faith(x) || say(DATA.things[x.type][3], DATA.things[x.type][4]), what = x => t(MORE[x.type] || USE[TYPES[x.type].does] || 'It stands on the altar. You can turn it, move it and change it.'), picture = (x, more) => el('img', { src: `assets/sanctuary/things/${x.key}.webp`, alt: '', width: 360, height: 360, loading: 'lazy', ...more });
   const go = v => { view = v; draw(); const p = ui.app.querySelector('.s-panel'); p.scrollTop = 0; p.querySelector('.s-view')?.focus({ preventScroll: true }); }, back = (word, to) => btn([icon('leave'), t(word)], () => go(to), { class: 's-link s-back' }), head = text => el('h3', { class: 's-view', tabindex: -1 }, text);
   const VIEW = {
@@ -129,20 +136,25 @@ export function altar(ui) {
   const panel = () => {
     if (view && !S().session) return VIEW[view.at](view);
     const top = choice(t('What you are doing'), 'mode', [['use', t('Practice')], ['build', t('Build')]], building() ? 'build' : 'use', setMode, 'a-mode'), n = lights(), every = n.length > 0 && btn(t(n.every(o => o.on) ? 'Put out every candle' : 'Light every candle'), ui.every, { class: 's-link' });
-    if (!building()) return [top, el('p', { class: 's-hint' }, t('Use what is on the altar. Nothing can be moved or removed by accident.')), onIt(), every && el('div', { class: 's-row' }, every), el('div', { class: 's-stack' }, btn(t('Keep this altar, or open a saved one'), () => ui.open('keep')))];
-    return [top, el('div', { class: 's-tools', role: 'group', 'aria-label': t('Building tools') }, btn([icon('undo'), t('Undo')], undo, { disabled: !past.length }), btn([icon('redo'), t('Redo')], redo, { disabled: !ahead.length }),
-        el('button', { type: 'button', 'aria-pressed': String(grid), onclick: () => { grid = !grid; lines(); draw(); } }, icon('grid'), t('Grid')), el('button', { type: 'button', 'aria-pressed': String(several), onclick: () => { several = !several; group.clear(); if (several && ui.chosen()) group.add(ui.chosen()); ui.pick(null); tidy(); draw(); } }, icon('several'), t('Several'))),
+    const ready = btn(t('Start from a ready-made altar'), ui.guided), kept = btn(t('Keep this altar, or open a saved one'), () => ui.open('keep'));
+    if (!building()) return [top, el('p', { class: 's-hint' }, t('Use what is on the altar. Nothing can be moved or removed by accident.'), !ui.flat() && ' ' + t('To move a thing in the picture, tap it once and then drag it.')), onIt(), every && el('div', { class: 's-row' }, every), el('div', { class: 's-stack' }, ready, kept)];
+    const tool = (name, label, pressed, go) => el('button', { type: 'button', 'aria-pressed': String(pressed), onclick: go }, icon(name), t(label)), looks = (label, name, all, now, go) => choice(t(label), name, all, now, go, 's-cloths');
+    return [top, el('div', { class: 's-tools is-two', role: 'group', 'aria-label': t('Building tools') }, btn([icon('undo'), t('Undo')], undo, { disabled: !past.length }), btn([icon('redo'), t('Redo')], redo, { disabled: !ahead.length })),
       btn(t('Add something'), () => go({ at: 'add' }), { class: 's-act s-open-shelf' }), tools(), onIt(), every && el('div', { class: 's-row' }, every),
-      choice(t('Altar top'), 'surface', SURFACES.map(s => [s, t(TOP[s]), el('i', { class: 's-swatch is-top-' + s })]), S().surface, v => { keep(snap()); S().surface = v; room()?.setSurface(v); save(); draw(); }, 's-cloths'),
-      choice(t('Altar cloth'), 'cloth', CLOTHS.map(c => [c, t(c[0].toUpperCase() + c.slice(1)), el('i', { class: 's-swatch is-' + c })]), S().cloth, v => { keep(snap()); S().cloth = v; room()?.setCloth(v); save(); draw(); }, 's-cloths'), el('div', { class: 's-row' }, btn(t('About this') + ': ' + t('Altar cloth').toLowerCase(), () => learn('cloth'), { class: 's-link' })),
-      el('section', {}, el('h3', {}, t('Keep or share')), el('div', { class: 's-stack' }, btn(t('Keep this altar, or open a saved one'), () => ui.open('keep')), btn(t('Save this altar as a file'), () => ui.give(altarFile(S(), ''), `${stem(t('My altar'))}.json`, 'application/json')),
-        el('label', { class: 's-file' }, t('Open an altar from a file'), el('input', { type: 'file', accept: '.json,application/json', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); } }))), el('p', { class: 's-hint s-after' }, t('A file of one altar leaves out every written word, name and photograph, so you can give it to someone.'))),
-      el('section', {}, el('h3', {}, t('Start over')), el('div', { class: 's-add' }, list().length > 0 && btn(t('Clear the altar'), () => ui.setAsked({ clear: true })), btn(t('Back to the first altar'), () => ui.setAsked({ first: true }))),
-        askTo('clear', 'Take everything off the altar?', 'Yes, clear it', () => swap({ things: [] }, 'Altar cleared')), askTo('first', 'Put our first altar in the place of yours? Keep yours first if you want it back later.', 'Yes, start again', () => { const c = clean(null); swap({ things: c.things, cloth: c.cloth, surface: c.surface }, 'This is the first altar again'); }))];
+      looks('Altar cloth', 'cloth', CLOTHS.map(c => [c, t(c[0].toUpperCase() + c.slice(1)), el('i', { class: 's-swatch is-' + c })]), S().cloth, v => { keep(snap()); S().cloth = v; room()?.setCloth(v); save(); draw(); }), el('div', { class: 's-row' }, btn(t('About this') + ': ' + t('Altar cloth').toLowerCase(), () => learn('cloth'), { class: 's-link' })),
+      el('section', {}, el('h3', {}, t('Start over')), el('div', { class: 's-add' }, ready, list().length > 0 && btn(t('Clear the altar'), () => ui.setAsked({ clear: true })), btn(t('Back to the first altar'), () => ui.setAsked({ first: true }))),
+        askTo('clear', 'Take everything off the altar?', 'Yes, clear it', () => swap({ things: [] }, 'Altar cleared')), askTo('first', 'Put our first altar in the place of yours? Keep yours first if you want it back later.', 'Yes, start again', () => { const c = clean(null); swap({ things: c.things, cloth: c.cloth, surface: c.surface }, 'This is the first altar again'); })),
+      el('div', { class: 's-stack' }, kept),
+      ...more('tools', 'More tools', extra || grid || several, () => { const open = extra || grid || several; extra = !open; if (open) { grid = several = false; group.clear(); lines(); tidy(); } }, el('div', { class: 's-extra' },
+        el('div', { class: 's-tools is-two', role: 'group', 'aria-label': t('More tools') }, tool('grid', 'Grid', grid, () => { grid = !grid; extra = true; lines(); draw(); }), tool('several', 'Several', several, () => { several = !several; extra = true; group.clear(); if (several && ui.chosen()) group.add(ui.chosen()); ui.pick(null); tidy(); draw(); })),
+        el('p', { class: 's-hint' }, t('The grid lines things up as you move them. Several lets you move or change more than one at a time.')),
+        looks('Altar top', 'surface', SURFACES.map(s => [s, t(TOP[s]), el('i', { class: 's-swatch is-top-' + s })]), S().surface, v => { keep(snap()); S().surface = v; room()?.setSurface(v); save(); draw(); }),
+        el('section', {}, el('h3', {}, t('Give it to someone')), el('div', { class: 's-stack' }, btn(t('Save this altar as a file'), () => ui.give(altarFile(S(), ''), `${stem(t('My altar'))}.json`, 'application/json')),
+          el('label', { class: 's-file' }, t('Open an altar from a file'), el('input', { type: 'file', accept: '.json,application/json', onchange: e => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); } }))), el('p', { class: 's-hint s-after' }, t('A file of one altar leaves out every written word, name and photograph, so you can give it to someone.')))))].filter(Boolean);
   };
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
   function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
-  return { panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
-    esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
+  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
+    esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }
