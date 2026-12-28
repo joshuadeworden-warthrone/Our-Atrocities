@@ -48,6 +48,7 @@ jobs:
           node scripts/test_atlas_view.mjs
           node scripts/test_atlas_motion.mjs
           node scripts/test_places.mjs
+          node scripts/test_atlas_layers.mjs
           node scripts/test_reconstruction.mjs browser
       - name: Check that the main pages stay light and steady while they load
         run: |

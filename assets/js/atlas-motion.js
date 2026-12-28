@@ -354,7 +354,8 @@
       '<li class="is-on"><b>' + esc(T('Borders')) + '</b> ' + esc(T(SURE[B.vague(y)])) + '</li>' +
       '<li class="' + (n ? 'is-on' : 'is-off') + '"><b>' + esc(T('Records')) + '</b> ' + (n ? n + ' ' + esc(T(n === 1 ? 'record covers this year.' : 'records cover this year.')) + ' <button type="button" data-year="only">' + esc(T('Show only these')) + '</button>' : esc(T('None on this site cover this year. That does not mean nothing happened.'))) + '</li>' +
       '<li class="' + (shots.length ? 'is-on' : 'is-off') + '"><b>' + esc(T('Lined-up photographs')) + '</b> ' + (shots.length ? shots.map(function (p) { return '<button type="button" data-year-place="' + p.id + '">' + esc(p.name) + '</button>'; }).join(' ') : esc(T('None yet for this year.'))) + '</li>' +
-      '<li class="is-off"><b>' + esc(T('Towns, archaeological sites, migrations')) + '</b> ' + esc(T('Not on this map yet.')) + '</li></ul>';
+      '<li class="is-on"><b>' + esc(T('Archaeological sites, memorials')) + '</b> ' + esc(T('Turn them on under Layers.')) + '</li>' +
+      '<li class="is-off"><b>' + esc(T('Towns, migrations')) + '</b> ' + esc(T('Not on this map yet.')) + '</li></ul>';
   }
 
   /* ---------- Setting up ---------- */
@@ -433,7 +434,8 @@
     travel: function (o) { return travel(o).catch(function () { return false; }); },
     stop: function () { flight++; }, travelling: function () { return travelling; },
     here: function () { return near && globe && globe.pointOfView().altitude < .02 ? near.id : ''; },
-    places: function () { return places.map(function (p) { return { id: p.id, name: p.name, lat: p.lat, lng: p.lng, year: p.year }; }); },
+    places: function () { return places.map(function (p) { return { id: p.id, name: p.name, lat: p.lat, lng: p.lng, year: p.year, profile: p.profile }; }); },
+    ready: begin,
     PACES: PACES
   };
 })();
