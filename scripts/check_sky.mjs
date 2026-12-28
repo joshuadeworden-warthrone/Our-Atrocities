@@ -84,4 +84,18 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  degrees(90-measure('height_sun',B.noon(B.LONGEST,B.ALEXANDRIA),B.ALEXANDRIA,find_),B.shadow(0,'alexandria').angle,.15,'the bowl and the sun');assert.equal(64*48*127*19,38*24*32*254);
  console.log(`Age of Discovery: ${benches.length} benches, ${count} numbers agree.`);}
 
+// 10. Beyond Earth: every number in its texts, and the flight held against the rest of the Observatory
+{const F=await import('../assets/js/observatory/far.js'),{CENTER,ANDROMEDA}=await import('../assets/js/observatory/space.js'),stops=json('data/observatory/stops.json'),far=json('data/observatory/far.json');let count=0;const is=(got,want,by,why)=>assert.ok(Math.abs(got-want)<=by,`${why}: ${got}, not ${want}`);
+ const run={cannon:F.cannon,echo:F.echo,voyager:F.voyager,parallax:(v,c)=>F.sway(v,far.stars[c]),transit:F.transit,around:(v,c)=>F.around(v,far.figures[c]),s2:(v,c)=>F.s2(v,+c),lamp:F.lamp,hubble:F.spread,relic:F.relic};
+ for(const s of stops){assert.ok(s.expect.length,s.id);for(const x of s.expect){is(run[s.id](x.v,x.choice)[x.key],x.is,x.by,`${s.id} ${x.choice||''} at ${x.v}, ${x.key}`);count++;}}
+ // a ball on a round path keeps its height, and one thrown a little faster comes back to the mountain
+ {const c=F.cannon(4,'earth').circle,r=F.cannon(c+1e-6,'earth');assert.equal(r.fate,'orbits');const far_=r.path.map(p=>Math.hypot(...p));is(Math.max(...far_)/Math.min(...far_),1,1e-3,'a round path');assert.equal(F.cannon(c*Math.SQRT2+.01,'earth').fate,'leaves');}
+ // the star S2 obeys Kepler: the sweep from the dark point is the same in every year, although it is a hundred times faster at its nearest
+ {let fast=0,slow=9e9;for(let y=2002.5;y<2018;y+=.5){const s=F.s2(y).speed;fast=Math.max(fast,s);slow=Math.min(slow,s);}assert.ok(fast/slow>8,'S2 hurries past');}
+ // the center of the Milky Way lies 27,000 light-years off, Andromeda two and a half million; light from the edge started 13.8 billion years ago
+ is(Math.hypot(...CENTER)/1000,26.7,.4,'the center of the Milky Way');is(ANDROMEDA[2]/1e6,2.5,.08,'Andromeda');is(F.edge()[0],45.2,.4,'the edge, in billions of light-years');is(F.edge()[1],13.79,.04,'its age, in billions of years');
+ // the lists hold what the page says they hold
+ {const n=(f,k)=>file('data/observatory/'+f).length/k;assert.equal(n('far-stars.bin',11),10050);assert.equal(n('far-galaxies.bin',9),10042);}
+ console.log(`Beyond Earth: ${stops.length} stops, ${count} numbers agree.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));

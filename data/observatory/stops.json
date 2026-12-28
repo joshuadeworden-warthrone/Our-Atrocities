@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "cannon",
+  "year": {
+   "en": "300 km up",
+   "es": "A 300 km de altura"
+  },
+  "title": {
+   "en": "The ball that never lands",
+   "es": "La bola que nunca cae"
+  },
+  "sub": {
+   "en": "Newton’s cannon",
+   "es": "El cañón de Newton"
+  },
+  "place": {
+   "en": "just above the air",
+   "es": "justo encima del aire"
+  },
+  "story": {
+   "en": "Isaac Newton imagined a cannon on a mountain so tall that it stands above the air. A slow ball drops nearby. A faster one lands farther off, because the round earth bends away under it. Throw it fast enough, and the ground bends away as quickly as the ball falls. It is still falling, and it never lands.",
+   "es": "Isaac Newton imaginó un cañón sobre una montaña tan alta que sobresale del aire. Una bola lenta cae cerca. Una más rápida cae más lejos, porque la Tierra redonda se curva bajo ella. Lánzala lo bastante deprisa y el suelo se aparta tan rápido como cae la bola. Sigue cayendo, y nunca llega al suelo."
+  },
+  "do": {
+   "en": "Find the speed at which the ball stops hitting the ground, and then the speed at which it never comes back. Then try the moon and Mars.",
+   "es": "Busca la velocidad a la que la bola deja de chocar con el suelo, y luego la velocidad a la que ya no vuelve. Después prueba en la Luna y en Marte."
+  },
+  "found": {
+   "en": "From 7.7 km a second the ball goes around the earth, once in about 90 minutes. From 10.9 it leaves for good. One rule, that pull fades with the square of the distance, governs the ball, the moon and the planets.",
+   "es": "A partir de 7,7 km por segundo la bola da la vuelta a la Tierra, una vez cada 90 minutos aproximadamente. A partir de 10,9 se va para siempre. Una sola regla, que la atracción se debilita con el cuadrado de la distancia, gobierna la bola, la Luna y los planetas."
+  },
+  "limit": {
+   "en": "We leave out the air, the mountains and the turning of the world. Real spacecraft at this height still brush some air and sink slowly.",
+   "es": "Dejamos fuera el aire, las montañas y el giro del planeta. A esta altura las naves reales aún rozan algo de aire y bajan despacio."
+  },
+  "price": {
+   "en": "The first big rocket was a German weapon, the V-2, and prisoners of the Mittelbau camps were made to build it. Some 60,000 people were sent to those camps. A third or more died, at least 10,000 of them for the V-2, about twice as many as the weapon killed. Its designer Wernher von Braun went to Buchenwald to pick prisoners, a memo of August 1944 shows. In the United States he was later honored for the Saturn V, the rocket to the moon.",
+   "es": "El primer cohete grande fue un arma alemana, el V-2, y obligaron a construirlo a prisioneros de los campos de Mittelbau. Enviaron a esos campos a unas 60 000 personas. Murió un tercio o más, al menos 10 000 por el V-2, cerca del doble de las que mató el arma. Su diseñador, Wernher von Braun, fue a Buchenwald a escoger prisioneros, según un memorando de agosto de 1944. En Estados Unidos lo honraron después por el Saturno V, el cohete a la Luna."
+  },
+  "slide": {
+   "from": 0,
+   "to": 12,
+   "step": 0.05,
+   "at": 4,
+   "name": {
+    "en": "Speed of the ball, in km a second",
+    "es": "Velocidad de la bola, en km por segundo"
+   }
+  },
+  "choices": [
+   {
+    "id": "earth",
+    "name": {
+     "en": "Earth",
+     "es": "Tierra"
+    }
+   },
+   {
+    "id": "moon",
+    "name": {
+     "en": "Moon",
+     "es": "Luna"
+    }
+   },
+   {
+    "id": "mars",
+    "name": {
+     "en": "Mars",
+     "es": "Marte"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 4,
+    "key": "circle",
+    "is": 7.73,
+    "by": 0.01,
+    "choice": "earth"
+   },
+   {
+    "v": 4,
+    "key": "escape",
+    "is": 10.93,
+    "by": 0.01,
+    "choice": "earth"
+   },
+   {
+    "v": 7.75,
+    "key": "period",
+    "is": 91,
+    "by": 1,
+    "choice": "earth"
+   },
+   {
+    "v": 4,
+    "key": "circle",
+    "is": 1.55,
+    "by": 0.01,
+    "choice": "moon"
+   },
+   {
+    "v": 4,
+    "key": "escape",
+    "is": 4.82,
+    "by": 0.01,
+    "choice": "mars"
+   }
+  ],
+  "view": {
+   "log": 7.42,
+   "sun": 48,
+   "lat": 16
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "Newton’s Cannon",
+    "who": "Smithsonian National Air and Space Museum",
+    "url": "https://howthingsfly.si.edu/media/newtons-cannon",
+    "for": {
+     "en": "the thought experiment",
+     "es": "el experimento mental"
+    }
+   },
+   {
+    "title": "Wonder Weapons and Slave Labor",
+    "who": "Smithsonian National Air and Space Museum",
+    "url": "https://airandspace.si.edu/stories/editorial/wonder-weapons-and-slave-labor",
+    "for": {
+     "en": "the numbers of prisoners and of the dead",
+     "es": "las cifras de prisioneros y de muertos"
+    }
+   },
+   {
+    "title": "Mittelbau main camp: in depth",
+    "who": "United States Holocaust Memorial Museum",
+    "url": "https://encyclopedia.ushmm.org/content/en/article/mittelbau-main-camp-in-depth",
+    "for": {
+     "en": "who the prisoners were and how they lived in the tunnels",
+     "es": "quiénes eran los prisioneros y cómo vivían en los túneles"
+    }
+   },
+   {
+    "title": "Dora and the V-2: the engineers",
+    "who": "University of Alabama in Huntsville",
+    "url": "https://dora.uah.edu/engineers.html",
+    "for": {
+     "en": "von Braun at Buchenwald, and his later honors",
+     "es": "von Braun en Buchenwald y sus honores posteriores"
+    }
+   }
+  ]
+ },
+ {
+  "id": "echo",
+  "year": {
+   "en": "1.3 light-seconds",
+   "es": "1,3 segundos luz"
+  },
+  "title": {
+   "en": "An echo from the moon",
+   "es": "Un eco de la Luna"
+  },
+  "sub": {
+   "en": "Laser and mirror",
+   "es": "Láser y espejo"
+  },
+  "place": {
+   "en": "the moon",
+   "es": "la Luna"
+  },
+  "story": {
+   "en": "In 1969 the crew of Apollo 11 left a tray of small glass prisms on the moon. Each sends light back exactly where it came from. Observatories still fire laser flashes at it and time the echo. Light always travels at the same speed, so the time is the distance.",
+   "es": "En 1969 la tripulación del Apolo 11 dejó en la Luna una bandeja de pequeños prismas de vidrio. Cada uno devuelve la luz justo hacia donde vino. Los observatorios siguen disparándole destellos de láser y cronometran el eco. La luz viaja siempre a la misma velocidad, así que el tiempo es la distancia."
+  },
+  "do": {
+   "en": "Watch the flash go there and back at its true speed. Then move through January 2027 and find the day when the moon is nearest.",
+   "es": "Mira el destello ir y volver a su velocidad real. Luego recorre enero de 2027 y busca el día en que la Luna está más cerca."
+  },
+  "found": {
+   "en": "The echo needs between 2.3 and 2.7 seconds, because the moon’s path is not a circle. Real observatories time it so well that they know the distance to a few millimeters. The moon is moving away from us by 3.8 centimeters a year.",
+   "es": "El eco tarda entre 2,3 y 2,7 segundos, porque el camino de la Luna no es un círculo. Los observatorios reales lo cronometran tan bien que conocen la distancia con pocos milímetros de error. La Luna se aleja de nosotros 3,8 centímetros al año."
+  },
+  "limit": {
+   "en": "We measure straight from ground to ground as if the moon stood overhead, and leave out the air. In the picture the flash is drawn far too large; the distance and both globes are to scale.",
+   "es": "Medimos en línea recta de suelo a suelo, como si la Luna estuviera justo encima, y dejamos fuera el aire. En el dibujo el destello es demasiado grande; la distancia y los dos globos están a escala."
+  },
+  "price": {
+   "en": "The day before the launch, Ralph Abernathy brought poor families and mule-drawn wagons to the gates and spoke of a “distorted sense of national priorities.” NASA’s director Thomas Paine told them that if not pressing the button would solve those problems, he would not press it. The rocket flew; the question who shares in such feats stayed.",
+   "es": "La víspera del lanzamiento, Ralph Abernathy llevó familias pobres y carros tirados por mulas hasta las puertas y habló de un «sentido deformado de las prioridades nacionales». El director de la NASA, Thomas Paine, les dijo que, si no apretar el botón resolviera esos problemas, no lo apretaría. El cohete voló; la pregunta de quién participa en tales hazañas quedó."
+  },
+  "slide": {
+   "from": 0,
+   "to": 30,
+   "step": 0.25,
+   "at": 12,
+   "name": {
+    "en": "Days since January 1, 2027",
+    "es": "Días desde el 1 de enero de 2027"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 21.75,
+    "key": "back",
+    "is": 2.33,
+    "by": 0.01
+   },
+   {
+    "v": 6.25,
+    "key": "back",
+    "is": 2.66,
+    "by": 0.01
+   }
+  ],
+  "view": {
+   "log": 9.1,
+   "sun": 62,
+   "lat": 34
+  },
+  "more": [
+   {
+    "url": "museum/galileo.html",
+    "name": {
+     "en": "Film: what Galileo saw on the moon",
+     "es": "Película: lo que Galileo vio en la Luna"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Apollo Experiment That Keeps on Giving",
+    "who": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/",
+    "for": {
+     "en": "the reflectors, a few millimeters, 3.8 centimeters a year",
+     "es": "los reflectores, los pocos milímetros y los 3,8 centímetros al año"
+    }
+   },
+   {
+    "title": "In 1969, many African Americans sought economic justice instead of a moon landing",
+    "who": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/history/nasa-landing-moon-many-african-americans-sought-economic-justice-instead-180972622/",
+    "for": {
+     "en": "Abernathy, Paine and what they said",
+     "es": "Abernathy, Paine y lo que dijeron"
+    }
+   }
+  ]
+ },
+ {
+  "id": "voyager",
+  "year": {
+   "en": "One light-day",
+   "es": "Un día luz"
+  },
+  "title": {
+   "en": "A question that takes two days",
+   "es": "Una pregunta que tarda dos días"
+  },
+  "sub": {
+   "en": "Voyager 1",
+   "es": "Voyager 1"
+  },
+  "place": {
+   "en": "beyond the planets",
+   "es": "más allá de los planetas"
+  },
+  "story": {
+   "en": "Voyager 1 left the earth in 1977. In August 2012 it passed the edge of the wind that blows from the sun, and was the first thing made by people to reach the space between the stars. On November 18, 2026, its radio signal needed a whole day to reach us for the first time.",
+   "es": "Voyager 1 dejó la Tierra en 1977. En agosto de 2012 pasó el límite del viento que sopla del Sol y fue el primer objeto hecho por personas que llegó al espacio entre las estrellas. El 18 de noviembre de 2026 su señal de radio necesitó por primera vez un día entero para llegar hasta nosotros."
+  },
+  "do": {
+   "en": "Follow the spacecraft from 1990 to 2036. How long do you wait for an answer?",
+   "es": "Sigue a la nave de 1990 a 2036. ¿Cuánto esperas una respuesta?"
+  },
+  "found": {
+   "en": "Radio waves are light, and nothing is faster. Whoever sends an order to Voyager 1 today hears two days later whether it worked. Its transmitter has about 23 watts, no more than the bulb in a refrigerator.",
+   "es": "Las ondas de radio son luz, y nada es más rápido. Quien envía hoy una orden a Voyager 1 sabe dos días después si ha funcionado. Su transmisor tiene unos 23 vatios, como la bombilla de un frigorífico."
+  },
+  "limit": {
+   "en": "We draw its way as a straight, even line through two dated distances, which is true to within about one part in a hundred. The small wave in the time comes from the earth, which circles the sun meanwhile. When its power will run out nobody knows to the year; two of its ten instruments still worked in 2026.",
+   "es": "Dibujamos su camino como una línea recta y uniforme que pasa por dos distancias con fecha, con un error de alrededor de uno entre cien. La pequeña onda en el tiempo viene de la Tierra, que mientras tanto gira alrededor del Sol. Nadie sabe el año exacto en que se quedará sin energía; en 2026 aún funcionaban dos de sus diez instrumentos."
+  },
+  "price": {
+   "en": "Voyager carries a golden record with greetings in 55 languages, music and 115 pictures. A small team chose what stands for all of us. They left out pictures of war, so as not to sound like a threat, and also politics and religion. It is our best face, not our whole one.",
+   "es": "Voyager lleva un disco de oro con saludos en 55 idiomas, música y 115 imágenes. Un equipo pequeño eligió lo que nos representa a todos. Dejó fuera las imágenes de guerra, para no parecer una amenaza, y también la política y la religión. Es nuestra mejor cara, no la cara entera."
+  },
+  "slide": {
+   "from": 1990.2,
+   "to": 2036,
+   "step": 0.02,
+   "at": 2026.98,
+   "name": {
+    "en": "Year",
+    "es": "Año"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 2026.88,
+    "key": "hours",
+    "is": 24,
+    "by": 0.02
+   },
+   {
+    "v": 2012.65,
+    "key": "r",
+    "is": 121.6,
+    "by": 1.3
+   },
+   {
+    "v": 2013.7,
+    "key": "hours",
+    "is": 17.3,
+    "by": 0.3
+   }
+  ],
+  "view": {
+   "log": 13.72,
+   "lon": 330,
+   "lat": 42
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "NASA’s Voyager 1 has reached one light-day from earth",
+    "who": "Smithsonian National Air and Space Museum, November 18, 2026",
+    "url": "https://www.smithsonianmag.com/blogs/air-space-museum/2026/11/18/nasas-voyager-1-has-reached-1-lightday-from-earth-it-is-the-first-humanmade-object-in-space-to-reach-that-distance/",
+    "for": {
+     "en": "the day, the distance and the instruments that still work",
+     "es": "el día, la distancia y los instrumentos que aún funcionan"
+    }
+   },
+   {
+    "title": "NASA Spacecraft Embarks on Historic Journey Into Interstellar Space",
+    "who": "NASA Jet Propulsion Laboratory, 2013",
+    "url": "https://www.jpl.nasa.gov/news/nasa-spacecraft-embarks-on-historic-journey-into-interstellar-space",
+    "for": {
+     "en": "the space between the stars, 17 hours in 2013, 23 watts",
+     "es": "el espacio entre las estrellas, 17 horas en 2013, 23 vatios"
+    }
+   },
+   {
+    "title": "What Is on Voyager’s Golden Record?",
+    "who": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/science-nature/what-is-on-voyagers-golden-record-73063839/",
+    "for": {
+     "en": "what the record holds and what was left out",
+     "es": "qué contiene el disco y qué se dejó fuera"
+    }
+   }
+  ]
+ },
+ {
+  "id": "parallax",
+  "year": {
+   "en": "4 to 11 light-years",
+   "es": "De 4 a 11 años luz"
+  },
+  "title": {
+   "en": "The star that sways",
+   "es": "La estrella que se mece"
+  },
+  "sub": {
+   "en": "Bessel’s measurement",
+   "es": "La medición de Bessel"
+  },
+  "place": {
+   "en": "the nearest stars",
+   "es": "las estrellas más cercanas"
+  },
+  "story": {
+   "en": "Hold up a finger and close one eye, then the other: it jumps against the wall. The earth’s way around the sun gives us two such eyes, half a year apart. In 1838 Friedrich Bessel announced that the star 61 Cygni sways by a third of an arc second, the width of a coin seen from over ten kilometers away.",
+   "es": "Levanta un dedo y cierra un ojo, luego el otro: salta contra la pared. El camino de la Tierra alrededor del Sol nos da dos ojos así, separados medio año. En 1838 Friedrich Bessel anunció que la estrella 61 Cygni se mece un tercio de segundo de arco, el ancho de una moneda vista a más de diez kilómetros."
+  },
+  "do": {
+   "en": "Let a year pass and watch the star. The distance on the right only comes true once you have seen the widest sway. Then try the nearest bright star, Alpha Centauri.",
+   "es": "Deja pasar un año y mira la estrella. La distancia de la derecha solo es cierta cuando has visto el vaivén más ancho. Luego prueba con la estrella brillante más cercana, Alfa Centauri."
+  },
+  "found": {
+   "en": "Bessel found 0.314 arc seconds, about ten light-years; today’s value is 11.4. It was the first firm distance to a star. Since then the satellite Gaia has measured more than a billion stars in the same way. All nearer rungs of the ladder to the galaxies stand on this one.",
+   "es": "Bessel halló 0,314 segundos de arco, unos diez años luz; el valor de hoy es 11,4. Fue la primera distancia segura a una estrella. Desde entonces el satélite Gaia ha medido así más de mil millones de estrellas. Toda la escalera hasta las galaxias se apoya en este peldaño."
+  },
+  "limit": {
+   "en": "Near stars also drift across the sky, 61 Cygni by more than five arc seconds a year. We leave the drift out, so that the sway can be seen. The background stars are only decoration.",
+   "es": "Las estrellas cercanas también se desplazan por el cielo, 61 Cygni más de cinco segundos de arco al año. Omitimos ese desplazamiento para que se vea el vaivén. Las estrellas del fondo son solo adorno."
+  },
+  "price": {
+   "en": "Thomas Henderson had measured Alpha Centauri at the Cape in 1832 and 1833, but waited for more proof until 1839, and the medal went to Bessel. He hated his post, a “dismal swamp among slaves and savages.” The words show the colony that carried his observatory, and how he saw the people who lived there.",
+   "es": "Thomas Henderson había medido Alfa Centauri en El Cabo en 1832 y 1833, pero esperó más pruebas hasta 1839, y la medalla fue para Bessel. Odiaba su puesto, un «pantano lúgubre entre esclavos y salvajes». Sus palabras muestran la colonia que sostenía su observatorio y cómo veía a la gente que vivía allí."
+  },
+  "slide": {
+   "from": 0,
+   "to": 12,
+   "step": 0.1,
+   "at": 0,
+   "name": {
+    "en": "Months since January 2026",
+    "es": "Meses desde enero de 2026"
+   }
+  },
+  "choices": [
+   {
+    "id": "61 Cygni",
+    "name": {
+     "en": "61 Cygni",
+     "es": "61 Cygni"
+    }
+   },
+   {
+    "id": "Rigil Kentaurus",
+    "name": {
+     "en": "Alpha Centauri",
+     "es": "Alfa Centauri"
+    }
+   },
+   {
+    "id": "Barnard's Star",
+    "name": {
+     "en": "Barnard’s Star",
+     "es": "Estrella de Barnard"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 12,
+    "key": "seen",
+    "is": 0.286,
+    "by": 0.003,
+    "choice": "61 Cygni"
+   },
+   {
+    "v": 12,
+    "key": "says",
+    "is": 11.4,
+    "by": 0.1,
+    "choice": "61 Cygni"
+   },
+   {
+    "v": 12,
+    "key": "says",
+    "is": 4.32,
+    "by": 0.05,
+    "choice": "Rigil Kentaurus"
+   },
+   {
+    "v": 12,
+    "key": "says",
+    "is": 5.95,
+    "by": 0.05,
+    "choice": "Barnard's Star"
+   }
+  ],
+  "view": {
+   "log": 17.326,
+   "lon": 20,
+   "lat": 28
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "Friedrich Wilhelm Bessel",
+    "who": "MacTutor, University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bessel.html",
+    "for": {
+     "en": "why 61 Cygni, 0.314 arc seconds, ten light-years",
+     "es": "por qué 61 Cygni, 0,314 segundos de arco, diez años luz"
+    }
+   },
+   {
+    "title": "Thomas Henderson",
+    "who": "MacTutor, University of St Andrews",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Henderson/",
+    "for": {
+     "en": "his measurement, his delay and his words on the Cape",
+     "es": "su medición, su retraso y sus palabras sobre El Cabo"
+    }
+   },
+   {
+    "title": "Parallax",
+    "who": "European Space Agency, Gaia",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Parallax",
+    "for": {
+     "en": "the finger, the two eyes, and a billion stars",
+     "es": "el dedo, los dos ojos y mil millones de estrellas"
+    }
+   },
+   {
+    "title": "HYG star database",
+    "who": "D. Nash, from the Hipparcos and Gliese catalogues",
+    "url": "https://github.com/astronexus/HYG-Database",
+    "for": {
+     "en": "the distances used here",
+     "es": "las distancias usadas aquí"
+    }
+   }
+  ]
+ },
+ {
+  "id": "transit",
+  "year": {
+   "en": "40 light-years",
+   "es": "40 años luz"
+  },
+  "title": {
+   "en": "Seven shadows",
+   "es": "Siete sombras"
+  },
+  "sub": {
+   "en": "The planets of TRAPPIST-1",
+   "es": "Los planetas de TRAPPIST-1"
+  },
+  "place": {
+   "en": "a red star in Aquarius",
+   "es": "una estrella roja en Acuario"
+  },
+  "story": {
+   "en": "No telescope can show the planets of this small red star as more than a point. But their paths lie edge-on to us, so each passes in front of the star and takes away a little of its light. From that little, and from how often it comes, we know seven worlds.",
+   "es": "Ningún telescopio puede mostrar los planetas de esta pequeña estrella roja como algo más que un punto. Pero vemos sus órbitas de canto, así que cada uno pasa por delante de la estrella y le quita un poco de luz. Con ese poco, y con la frecuencia con que ocurre, conocemos siete mundos."
+  },
+  "do": {
+   "en": "Choose a planet and let it cross. The deeper the dip, the larger the planet.",
+   "es": "Elige un planeta y deja que cruce. Cuanto más hondo es el bache, mayor es el planeta."
+  },
+  "found": {
+   "en": "Planet b takes 0.74 percent of the light, so it is 1.12 times as wide as the earth. All seven are about the size of the earth and would fit well inside the path of Mercury. Three of them receive about as much warmth as liquid water needs, if they have air.",
+   "es": "El planeta b quita el 0,74 por ciento de la luz, así que es 1,12 veces más ancho que la Tierra. Los siete tienen más o menos el tamaño de la Tierra y cabrían de sobra dentro de la órbita de Mercurio. Tres de ellos reciben más o menos el calor que necesita el agua líquida, si tienen aire."
+  },
+  "limit": {
+   "en": "The curve is worked out from the published size, period and duration, with an evenly bright star. Real measurements jitter, and the star has spots and flares. The Webb telescope found no thick air on b and c; about the others it was too early to say in January 2026. Nobody has found life there.",
+   "es": "La curva se calcula con el tamaño, el periodo y la duración publicados y una estrella de brillo uniforme. Las medidas reales tiemblan, y la estrella tiene manchas y erupciones. El telescopio Webb no halló aire denso en b ni en c; sobre los demás era pronto para decirlo en enero de 2026. Nadie ha encontrado vida allí."
+  },
+  "price": {
+   "en": "The telescope that studies them is named after James Webb, NASA’s head in the 1960s. In 1963 NASA dismissed Clifford Norton for homosexuality, as the rules of the time demanded; he sued and won. Astronomers asked for another name. NASA’s historian found no proof in 2022 that Webb had known of it, and NASA kept the name; the critics answered that he very likely knew how his agency worked.",
+   "es": "El telescopio que los estudia lleva el nombre de James Webb, jefe de la NASA en los años sesenta. En 1963 la NASA despidió a Clifford Norton por homosexualidad, como exigían las normas de entonces; él demandó y ganó. Hubo astrónomos que pidieron otro nombre. En 2022 el historiador de la NASA no halló pruebas de que Webb lo supiera y la agencia mantuvo el nombre; los críticos respondieron que muy probablemente sabía cómo actuaba su agencia."
+  },
+  "slide": {
+   "from": -80,
+   "to": 80,
+   "step": 1,
+   "at": -60,
+   "name": {
+    "en": "Minutes from the middle of the passage",
+    "es": "Minutos desde el centro del paso"
+   }
+  },
+  "choices": [
+   {
+    "id": "b",
+    "name": {
+     "en": "b",
+     "es": "b"
+    }
+   },
+   {
+    "id": "c",
+    "name": {
+     "en": "c",
+     "es": "c"
+    }
+   },
+   {
+    "id": "d",
+    "name": {
+     "en": "d",
+     "es": "d"
+    }
+   },
+   {
+    "id": "e",
+    "name": {
+     "en": "e",
+     "es": "e"
+    }
+   },
+   {
+    "id": "f",
+    "name": {
+     "en": "f",
+     "es": "f"
+    }
+   },
+   {
+    "id": "g",
+    "name": {
+     "en": "g",
+     "es": "g"
+    }
+   },
+   {
+    "id": "h",
+    "name": {
+     "en": "h",
+     "es": "h"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 0,
+    "key": "lost",
+    "is": 0.738,
+    "by": 0.001,
+    "choice": "b"
+   },
+   {
+    "v": 0,
+    "key": "size",
+    "is": 1.12,
+    "by": 0.005,
+    "choice": "b"
+   },
+   {
+    "v": 0,
+    "key": "size",
+    "is": 0.755,
+    "by": 0.005,
+    "choice": "h"
+   },
+   {
+    "v": 0,
+    "key": "size",
+    "is": 0.92,
+    "by": 0.005,
+    "choice": "e"
+   }
+  ],
+  "view": {
+   "log": 18.076,
+   "lon": 75,
+   "lat": 12
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "Refining the Transit-timing and Photometric Analysis of TRAPPIST-1",
+    "who": "E. Agol and others, Planetary Science Journal 2 (2021)",
+    "url": "https://arxiv.org/pdf/2010.01074.pdf",
+    "for": {
+     "en": "size, period, duration and dip of each planet",
+     "es": "tamaño, periodo, duración y bache de cada planeta"
+    }
+   },
+   {
+    "title": "NASA Telescope Reveals Largest Batch of Earth-Size, Habitable-Zone Planets Around Single Star",
+    "who": "NASA Jet Propulsion Laboratory, 2017",
+    "url": "https://www.jpl.nasa.gov/news/nasa-telescope-reveals-largest-batch-of-earth-size-habitable-zone-planets-around-single-star/",
+    "for": {
+     "en": "the seven, and the three where water could be liquid",
+     "es": "los siete, y los tres donde el agua podría ser líquida"
+    }
+   },
+   {
+    "title": "What is Webb Revealing About the TRAPPIST-1 System?",
+    "who": "NASA Science, January 2026",
+    "url": "https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-is-webb-revealing-about-the-trappist-1-system/",
+    "for": {
+     "en": "what is known about their air",
+     "es": "lo que se sabe de su aire"
+    }
+   },
+   {
+    "title": "NASA Shares James Webb History Report",
+    "who": "NASA, 2022",
+    "url": "https://www.nasa.gov/centers-and-facilities/goddard/nasa-shares-james-webb-history-report",
+    "for": {
+     "en": "the dismissal of Clifford Norton and the findings on Webb",
+     "es": "el despido de Clifford Norton y las conclusiones sobre Webb"
+    }
+   },
+   {
+    "title": "NASA once again declines to rename the James Webb Space Telescope",
+    "who": "NPR, 2022",
+    "url": "https://www.npr.org/2022/11/18/1137762508/nasa-declines-rename-james-webb-space-telescope-report",
+    "for": {
+     "en": "the petition and the answer of the critics",
+     "es": "la petición y la respuesta de los críticos"
+    }
+   }
+  ]
+ },
+ {
+  "id": "around",
+  "year": {
+   "en": "50 to 2,000 light-years",
+   "es": "De 50 a 2000 años luz"
+  },
+  "title": {
+   "en": "Orion from the side",
+   "es": "Orión de lado"
+  },
+  "sub": {
+   "en": "Constellations in depth",
+   "es": "Las constelaciones en profundidad"
+  },
+  "place": {
+   "en": "the stars we see at night",
+   "es": "las estrellas que vemos de noche"
+  },
+  "story": {
+   "en": "The stars of a constellation look like neighbors. Most are not: they only stand in the same direction. Walk around them and the hunter falls apart.",
+   "es": "Las estrellas de una constelación parecen vecinas. La mayoría no lo son: solo están en la misma dirección. Camina a su alrededor y el cazador se deshace."
+  },
+  "do": {
+   "en": "Turn the slider and leave home behind. Look for the angle at which you can no longer recognize the figure.",
+   "es": "Mueve el control y deja atrás nuestra casa. Busca el ángulo en el que ya no reconoces la figura."
+  },
+  "found": {
+   "en": "In Orion the nearest of the seven stars is some 250 light-years away and the farthest about 2,000. The Big Dipper holds together better: five of its seven stars do belong together and lie some 80 light-years off. A pattern in the sky is a view from one place, ours.",
+   "es": "En Orión la más cercana de las siete estrellas está a unos 250 años luz y la más lejana a unos 2000. El Carro resiste mejor: cinco de sus siete estrellas sí van juntas y están a unos 80 años luz. Una figura en el cielo es la vista desde un lugar, el nuestro."
+  },
+  "limit": {
+   "en": "Distances of hundreds of light-years are uncertain, for Orion’s belt by several hundred. The stars also move; we hold them still. You walk on a circle around the middle star.",
+   "es": "Las distancias de cientos de años luz son inciertas, en el cinturón de Orión por varios cientos. Las estrellas también se mueven; aquí las dejamos quietas. Caminas por un círculo alrededor de la estrella central."
+  },
+  "price": {
+   "en": "In 1922 astronomers in Rome agreed on 88 constellations. Those names mix the old Greek figures with later European ones, and they became the official sky. Other peoples see other figures in the same stars, and many still use them.",
+   "es": "En 1922 los astrónomos acordaron en Roma 88 constelaciones. Esos nombres mezclan las antiguas figuras griegas con otras europeas posteriores, y se convirtieron en el cielo oficial. Otros pueblos ven otras figuras en las mismas estrellas, y muchos las siguen usando."
+  },
+  "slide": {
+   "from": 0,
+   "to": 180,
+   "step": 1,
+   "at": 0,
+   "name": {
+    "en": "Degrees walked around it",
+    "es": "Grados caminados a su alrededor"
+   }
+  },
+  "choices": [
+   {
+    "id": "Ori",
+    "name": {
+     "en": "Orion",
+     "es": "Orión"
+    }
+   },
+   {
+    "id": "UMa",
+    "name": {
+     "en": "Big Dipper",
+     "es": "El Carro"
+    }
+   },
+   {
+    "id": "Cas",
+    "name": {
+     "en": "Cassiopeia",
+     "es": "Casiopea"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 0,
+    "key": "near",
+    "is": 252,
+    "by": 3,
+    "choice": "Ori"
+   },
+   {
+    "v": 0,
+    "key": "last",
+    "is": 1977,
+    "by": 10,
+    "choice": "Ori"
+   },
+   {
+    "v": 0,
+    "key": "near",
+    "is": 80,
+    "by": 1,
+    "choice": "UMa"
+   },
+   {
+    "v": 0,
+    "key": "last",
+    "is": 123,
+    "by": 1,
+    "choice": "UMa"
+   },
+   {
+    "v": 0,
+    "key": "near",
+    "is": 55,
+    "by": 1,
+    "choice": "Cas"
+   }
+  ],
+  "view": {
+   "log": 19.326,
+   "lon": 130,
+   "lat": 22
+  },
+  "more": [
+   {
+    "url": "sacred-sky.html#orion",
+    "name": {
+     "en": "What other peoples see in Orion",
+     "es": "Lo que otros pueblos ven en Orión"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Constellations",
+    "who": "International Astronomical Union",
+    "url": "https://iauarchive.eso.org/public/themes/constellations/",
+    "for": {
+     "en": "the 88, where they come from, and that their stars do not belong together",
+     "es": "las 88, su origen, y que sus estrellas no van juntas"
+    }
+   },
+   {
+    "title": "The Ursa Major Moving Group",
+    "who": "Astronomy",
+    "url": "https://www.astronomy.com/science/ursa-major-moving-group/",
+    "for": {
+     "en": "the five stars of the Dipper that belong together",
+     "es": "las cinco estrellas del Carro que van juntas"
+    }
+   },
+   {
+    "title": "HYG star database",
+    "who": "D. Nash, mostly from the Hipparcos satellite",
+    "url": "https://github.com/astronexus/HYG-Database",
+    "for": {
+     "en": "the distance of every star shown",
+     "es": "la distancia de cada estrella mostrada"
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "year": {
+   "en": "27,000 light-years",
+   "es": "27 000 años luz"
+  },
+  "title": {
+   "en": "Weighing what nobody sees",
+   "es": "Pesar lo que nadie ve"
+  },
+  "sub": {
+   "en": "The star S2",
+   "es": "La estrella S2"
+  },
+  "place": {
+   "en": "the center of the Milky Way",
+   "es": "el centro de la Vía Láctea"
+  },
+  "story": {
+   "en": "In the middle of the Milky Way stars race around a point where there is nothing to see. One of them, S2, takes 16 years for a round. Two teams followed it for decades, one at the Keck telescopes in Hawaii, one in Chile. In 2020 Andrea Ghez and Reinhard Genzel shared a Nobel Prize for it.",
+   "es": "En el centro de la Vía Láctea hay estrellas que corren alrededor de un punto donde no se ve nada. Una de ellas, S2, tarda 16 años en dar una vuelta. Dos equipos la siguieron durante décadas, uno en los telescopios Keck de Hawái y otro en Chile. En 2020 Andrea Ghez y Reinhard Genzel compartieron por ello un Premio Nobel."
+  },
+  "do": {
+   "en": "Give the dark point another mass and run the years. Only one mass keeps the star on time.",
+   "es": "Dale otra masa al punto oscuro y haz correr los años. Solo una masa mantiene a la estrella en hora."
+  },
+  "found": {
+   "en": "It takes 4.15 million suns to hold S2. At its nearest, in May 2018, it passed at 120 times the distance from earth to sun, with 7,700 km a second. So much mass in so small and dark a space can hardly be anything but a black hole.",
+   "es": "Hacen falta 4,15 millones de soles para sujetar a S2. En su punto más cercano, en mayo de 2018, pasó a 120 veces la distancia de la Tierra al Sol, a 7700 km por segundo. Tanta masa en un espacio tan pequeño y oscuro apenas puede ser otra cosa que un agujero negro."
+  },
+  "limit": {
+   "en": "The dots are the computed places for each year from the published orbit, not single measurements. We leave out the tiny turn of the orbit that Einstein’s theory predicts and that has been found.",
+   "es": "Los puntos son los lugares calculados para cada año con la órbita publicada, no mediciones sueltas. Omitimos el pequeño giro de la órbita que predice la teoría de Einstein y que se ha comprobado."
+  },
+  "price": {
+   "en": "The Keck telescopes stand on Maunakea, a mountain sacred to many Native Hawaiians, on land taken when the kingdom was overthrown in 1893. Observatories paid a dollar a year. In 2019, 38 elders were arrested in the protest against another giant telescope; some Hawaiians support it. A new authority with Hawaiian members is to take over the summit from the university.",
+   "es": "Los telescopios Keck están en el Maunakea, montaña sagrada para muchos hawaianos nativos, en tierras tomadas cuando el reino fue derrocado en 1893. Los observatorios pagaban un dólar al año. En 2019 detuvieron a 38 ancianos en la protesta contra otro telescopio gigante; algunos hawaianos lo apoyan. Una nueva autoridad con miembros hawaianos ha de recibir la cumbre de manos de la universidad."
+  },
+  "slide": {
+   "from": 2002.35,
+   "to": 2018.4,
+   "step": 0.05,
+   "at": 2002.35,
+   "name": {
+    "en": "Year",
+    "es": "Año"
+   }
+  },
+  "choices": [
+   {
+    "id": "4.154",
+    "name": {
+     "en": "4.15 million suns",
+     "es": "4,15 millones de soles"
+    }
+   },
+   {
+    "id": "2",
+    "name": {
+     "en": "2 million",
+     "es": "2 millones"
+    }
+   },
+   {
+    "id": "8",
+    "name": {
+     "en": "8 million",
+     "es": "8 millones"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": 2018.379,
+    "key": "P",
+    "is": 16.05,
+    "by": 0.02,
+    "choice": "4.154"
+   },
+   {
+    "v": 2018.379,
+    "key": "speed",
+    "is": 7660,
+    "by": 30,
+    "choice": "4.154"
+   },
+   {
+    "v": 2018.379,
+    "key": "r",
+    "is": 118.4,
+    "by": 2,
+    "choice": "4.154"
+   },
+   {
+    "v": 2018.379,
+    "key": "P",
+    "is": 23.1,
+    "by": 0.1,
+    "choice": "2"
+   }
+  ],
+  "view": {
+   "log": 21.096,
+   "lon": 232,
+   "lat": 44
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "A geometric distance measurement to the Galactic center black hole",
+    "who": "GRAVITY Collaboration, Astronomy & Astrophysics 625 (2019)",
+    "url": "https://arxiv.org/pdf/1904.05721.pdf",
+    "for": {
+     "en": "the orbit of S2, the mass and the distance",
+     "es": "la órbita de S2, la masa y la distancia"
+    }
+   },
+   {
+    "title": "Keck astronomer wins Nobel Prize",
+    "who": "University of Hawaiʻi News, 2020",
+    "url": "https://www.hawaii.edu/news/2020/10/08/keck-astronomer-nobel-prize/",
+    "for": {
+     "en": "Ghez’s work on Maunakea",
+     "es": "el trabajo de Ghez en el Maunakea"
+    }
+   },
+   {
+    "title": "Astronomy’s relationship with the lands and communities of Maunakea",
+    "who": "arXiv 2407.14629 (2024)",
+    "url": "https://arxiv.org/pdf/2407.14629",
+    "for": {
+     "en": "the overthrow, the land, the lease and the new authority",
+     "es": "el derrocamiento, la tierra, el arrendamiento y la nueva autoridad"
+    }
+   },
+   {
+    "title": "Thirty Meter Telescope faces continued opposition in Hawaii",
+    "who": "Physics Today",
+    "url": "https://physicstoday.aip.org/news/thirty-meter-telescope-faces-continued-opposition-in-hawaii",
+    "for": {
+     "en": "the 38 elders, and views for and against",
+     "es": "los 38 ancianos, y opiniones a favor y en contra"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lamp",
+  "year": {
+   "en": "2.5 million light-years",
+   "es": "2,5 millones de años luz"
+  },
+  "title": {
+   "en": "The lamp in Andromeda",
+   "es": "La lámpara de Andrómeda"
+  },
+  "sub": {
+   "en": "Hubble’s star V1",
+   "es": "La estrella V1 de Hubble"
+  },
+  "place": {
+   "en": "the nearest large galaxy",
+   "es": "la gran galaxia más cercana"
+  },
+  "story": {
+   "en": "Was the misty patch in Andromeda a cloud among our stars, or a Milky Way of its own? In October 1923 Edwin Hubble found a star in it that pulses in 31.4 days. Henrietta Leavitt had shown that the pulse gives away the true brightness of such a star. So it is a lamp of known strength. How far away must it be to look so faint?",
+   "es": "¿Era la mancha brumosa de Andrómeda una nube entre nuestras estrellas o una Vía Láctea propia? En octubre de 1923 Edwin Hubble halló en ella una estrella que late cada 31,4 días. Henrietta Leavitt había mostrado que el pulso delata el brillo verdadero de esas estrellas. Es, pues, una lámpara de potencia conocida. ¿A qué distancia tiene que estar para verse tan débil?"
+  },
+  "do": {
+   "en": "Push the lamp away until it looks as faint as on Hubble’s plate. Then use today’s yardstick and do it again.",
+   "es": "Aleja la lámpara hasta que se vea tan débil como en la placa de Hubble. Luego usa la vara de medir de hoy y hazlo otra vez."
+  },
+  "found": {
+   "en": "With the yardstick of his day Hubble came to some 900,000 light-years, far outside the Milky Way. That settled it: there are other galaxies. Today 55 such stars give 2.48 million. He was wrong by almost three times and still right about what mattered.",
+   "es": "Con la vara de su época Hubble llegó a unos 900 000 años luz, muy fuera de la Vía Láctea. Eso lo decidió: hay otras galaxias. Hoy 55 de esas estrellas dan 2,48 millones. Se equivocó casi tres veces y aun así acertó en lo que importaba."
+  },
+  "limit": {
+   "en": "Both settings use the star’s greatest brightness of 1923. “Today” is worked backward from the modern distance, with dust and corrections in one number. The row of Milky Ways counts 100,000 light-years for each.",
+   "es": "Los dos ajustes usan el brillo máximo de la estrella en 1923. «Hoy» se calcula hacia atrás desde la distancia moderna, con el polvo y las correcciones en una sola cifra. La fila de Vías Lácteas cuenta 100 000 años luz por cada una."
+  },
+  "price": {
+   "en": "Leavitt had died in 1921 and never learned what her rule had opened. She had been one of the women whom Harvard hired as “computers,” for far less than the men.",
+   "es": "Leavitt había muerto en 1921 y nunca supo lo que su regla había abierto. Había sido una de las mujeres que Harvard contrataba como «computadoras», por mucho menos que a los hombres."
+  },
+  "slide": {
+   "from": -1,
+   "to": 0.8,
+   "step": 0.005,
+   "at": -0.6,
+   "name": {
+    "en": "Distance tried",
+    "es": "Distancia probada"
+   }
+  },
+  "choices": [
+   {
+    "id": "then",
+    "name": {
+     "en": "Hubble’s yardstick",
+     "es": "La vara de Hubble"
+    }
+   },
+   {
+    "id": "now",
+    "name": {
+     "en": "Today’s",
+     "es": "La de hoy"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "v": -0.0458,
+    "key": "off",
+    "is": 0,
+    "by": 0.03,
+    "choice": "then"
+   },
+   {
+    "v": 0.3948,
+    "key": "off",
+    "is": 0,
+    "by": 0.03,
+    "choice": "now"
+   }
+  ],
+  "view": {
+   "log": 22.826,
+   "lon": 262,
+   "lat": 14
+  },
+  "more": [
+   {
+    "url": "age-of-discovery.html#leavitt",
+    "name": {
+     "en": "Leavitt’s stars, to try yourself",
+     "es": "Las estrellas de Leavitt, para probar"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hubble Views the Star That Changed the Universe",
+    "who": "NASA Science",
+    "url": "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/",
+    "for": {
+     "en": "the night of 1923, 31.4 days and 900,000 light-years",
+     "es": "la noche de 1923, los 31,4 días y los 900 000 años luz"
+    }
+   },
+   {
+    "title": "A Spiral Nebula as a Stellar System, Messier 31",
+    "who": "E. Hubble, Astrophysical Journal 69 (1929), at ADS",
+    "url": "https://articles.adsabs.harvard.edu/pdf/1929ApJ....69..103H",
+    "for": {
+     "en": "40 pulsing stars and how the distance follows",
+     "es": "40 estrellas pulsantes y cómo se sigue la distancia"
+    }
+   },
+   {
+    "title": "Modern observations of Hubble’s first-discovered Cepheid in M31",
+    "who": "M. Templeton and others, arXiv 1111.0262 (2011)",
+    "url": "https://arxiv.org/pdf/1111.0262",
+    "for": {
+     "en": "Hubble’s brightness of 18.2 and the pulse measured again",
+     "es": "el brillo de 18,2 de Hubble y el pulso medido de nuevo"
+    }
+   },
+   {
+    "title": "A sub-2% Distance to M31",
+    "who": "S. Li and others, Astrophysical Journal 920 (2021)",
+    "url": "https://arxiv.org/abs/2107.08029",
+    "for": {
+     "en": "55 stars, 761,000 parsecs",
+     "es": "55 estrellas, 761 000 pársecs"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hubble",
+  "year": {
+   "en": "Up to a billion light-years",
+   "es": "Hasta mil millones de años luz"
+  },
+  "title": {
+   "en": "Everything is moving apart",
+   "es": "Todo se aleja"
+  },
+  "sub": {
+   "en": "Hubble’s 24 nebulae of 1929",
+   "es": "Las 24 nebulosas de Hubble de 1929"
+  },
+  "place": {
+   "en": "ten thousand galaxies",
+   "es": "diez mil galaxias"
+  },
+  "story": {
+   "en": "Light from a galaxy that moves away is stretched toward red. Vesto Slipher had measured this for years, and Milton Humason photographed ever fainter ones, night after night. In 1929 Hubble set the speeds against the distances of 24 nebulae: the farther, the faster.",
+   "es": "La luz de una galaxia que se aleja se estira hacia el rojo. Vesto Slipher llevaba años midiéndolo, y Milton Humason fotografiaba, noche tras noche, galaxias cada vez más débiles. En 1929 Hubble comparó las velocidades con las distancias de 24 nebulosas: cuanto más lejos, más deprisa."
+  },
+  "do": {
+   "en": "Lay the line through his points as well as you can. Then see what it says about the age of everything, and try today’s value, near 70.",
+   "es": "Pasa la línea por sus puntos lo mejor que puedas. Mira luego qué dice sobre la edad de todo, y prueba el valor de hoy, cerca de 70."
+  },
+  "found": {
+   "en": "Hubble settled on about 500 km a second for each million parsecs. A straight line through zero fits these points best at 424. No place is the middle: seen from any galaxy, the others move away. Run it backward, and everything was once close together.",
+   "es": "Hubble se quedó con unos 500 km por segundo por cada millón de pársecs. Una recta desde cero se ajusta mejor a estos puntos con 424. Ningún lugar es el centro: desde cualquier galaxia, las demás se alejan. Hazlo correr hacia atrás, y todo estuvo una vez junto."
+  },
+  "limit": {
+   "en": "His distances were several times too short, so his world came out only two billion years old, younger than the earth. Even now the methods disagree: about 67 from the oldest light, about 73 from most measures nearby. Nobody knows yet why. The age shown here assumes an even pace.",
+   "es": "Sus distancias eran varias veces demasiado cortas, así que su mundo resultaba tener solo dos mil millones de años, menos que la Tierra. Aún hoy los métodos discrepan: unos 67 según la luz más antigua, unos 73 según la mayoría de las medidas cercanas. Nadie sabe todavía por qué. La edad que mostramos supone un ritmo constante."
+  },
+  "price": {
+   "en": "Humason had left school early, hauled supplies up Mount Wilson with mules and cleaned the observatory before he was let near a telescope. He took most of the hardest plates. The law carries one name, Hubble’s; the paper of 1929 does not name Slipher.",
+   "es": "Humason dejó pronto la escuela, subió provisiones al monte Wilson con mulas y limpió el observatorio antes de que lo dejaran acercarse a un telescopio. Tomó la mayoría de las placas más difíciles. La ley lleva un solo nombre, el de Hubble; el artículo de 1929 no nombra a Slipher."
+  },
+  "slide": {
+   "from": 50,
+   "to": 900,
+   "step": 2,
+   "at": 250,
+   "name": {
+    "en": "Speed for each million parsecs",
+    "es": "Velocidad por cada millón de pársecs"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 424,
+    "key": "miss",
+    "is": 224,
+    "by": 1
+   },
+   {
+    "v": 500,
+    "key": "age",
+    "is": 2,
+    "by": 0.1
+   },
+   {
+    "v": 70,
+    "key": "age",
+    "is": 14,
+    "by": 0.1
+   }
+  ],
+  "view": {
+   "log": 24.726,
+   "lon": 300,
+   "lat": 20
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae",
+    "who": "E. Hubble, Proceedings of the National Academy of Sciences 15 (1929)",
+    "url": "https://web.pa.msu.edu/courses/2010spring/AST860/Hubble1929.pdf",
+    "for": {
+     "en": "the 24 distances and speeds, and his value",
+     "es": "las 24 distancias y velocidades, y su valor"
+    }
+   },
+   {
+    "title": "Milton Humason",
+    "who": "Linda Hall Library",
+    "url": "https://www.lindahall.org/about/news/scientist-of-the-day/milton-humason",
+    "for": {
+     "en": "mules, floors and spectra; Slipher’s work before",
+     "es": "mulas, suelos y espectros; el trabajo anterior de Slipher"
+    }
+   },
+   {
+    "title": "Cosmic conflict continues",
+    "who": "Physics World, 2025",
+    "url": "https://physicsworld.com/a/cosmic-conflict-continues-new-data-fuel-the-hubble-tension-debate/",
+    "for": {
+     "en": "the values that disagree",
+     "es": "los valores que no concuerdan"
+    }
+   },
+   {
+    "title": "OpenNGC",
+    "who": "M. Verga, with redshifts from the NASA/IPAC database",
+    "url": "https://github.com/mattiaverga/OpenNGC",
+    "for": {
+     "en": "the galaxies you fly through",
+     "es": "las galaxias entre las que vuelas"
+    }
+   }
+  ]
+ },
+ {
+  "id": "relic",
+  "year": {
+   "en": "The edge",
+   "es": "El borde"
+  },
+  "title": {
+   "en": "The oldest light",
+   "es": "La luz más antigua"
+  },
+  "sub": {
+   "en": "The glow of the empty sky",
+   "es": "El resplandor del cielo vacío"
+  },
+  "place": {
+   "en": "as far as light has come",
+   "es": "hasta donde ha llegado la luz"
+  },
+  "story": {
+   "en": "In 1964 and 1965 Arno Penzias and Robert Wilson could not get rid of a faint hiss in their radio antenna in New Jersey. It came from everywhere, day and night. It was light from the time when the young, hot universe first became clear, stretched since then into radio waves.",
+   "es": "En 1964 y 1965 Arno Penzias y Robert Wilson no lograban quitar un débil siseo de su antena de radio en Nueva Jersey. Venía de todas partes, de día y de noche. Era luz de la época en que el universo joven y caliente se hizo transparente, estirada desde entonces hasta ser ondas de radio."
+  },
+  "do": {
+   "en": "The dots are what the satellite COBE measured. Find the temperature at which the curve of a glowing body runs through all of them.",
+   "es": "Los puntos son lo que midió el satélite COBE. Busca la temperatura a la que la curva de un cuerpo que brilla pasa por todos ellos."
+  },
+  "found": {
+   "en": "Only 2.725 degrees above absolute zero fits, and then the curve meets all 43 points to within about a thousandth of the peak. So the sky glows like one body of one heat. That is the strongest sign that everything began hot and dense.",
+   "es": "Solo encajan 2,725 grados sobre el cero absoluto, y entonces la curva toca los 43 puntos con un error de alrededor de una milésima del máximo. El cielo brilla, pues, como un solo cuerpo a una sola temperatura. Es la señal más fuerte de que todo empezó caliente y denso."
+  },
+  "limit": {
+   "en": "The place this light left is now about 45 billion light-years away, because space stretched while the light was on its way for 13.8 billion years. It is the edge of what we can see, not of what there is. What was before, and whether it had a cause, these measurements do not say.",
+   "es": "El lugar que dejó esta luz está ahora a unos 45 mil millones de años luz, porque el espacio se estiró mientras la luz viajaba durante 13 800 millones de años. Es el borde de lo que podemos ver, no de lo que hay. Qué hubo antes, y si tuvo una causa, estas mediciones no lo dicen."
+  },
+  "price": {
+   "en": "Penzias was born in Munich in 1933. His Jewish family was rounded up for deportation to Poland and sent back. In 1939 he was put on a train to England with his little brother, just six years old himself. The parents got out too, his mother only weeks before the war. Many other children had no such train.",
+   "es": "Penzias nació en Múnich en 1933. A su familia judía la reunieron para deportarla a Polonia y la devolvieron. En 1939 lo subieron a un tren a Inglaterra con su hermano pequeño, cuando él acababa de cumplir seis años. Los padres también lograron salir, su madre solo semanas antes de la guerra. Muchos otros niños no tuvieron ese tren."
+  },
+  "slide": {
+   "from": 2,
+   "to": 4,
+   "step": 0.005,
+   "at": 3.5,
+   "name": {
+    "en": "Temperature, in kelvin",
+    "es": "Temperatura, en kelvin"
+   }
+  },
+  "choices": [],
+  "expect": [
+   {
+    "v": 2.725,
+    "key": "most",
+    "is": 0.43,
+    "by": 0.02
+   },
+   {
+    "v": 2.725,
+    "key": "share",
+    "is": 0.11,
+    "by": 0.02
+   },
+   {
+    "v": 3.5,
+    "key": "share",
+    "is": 127,
+    "by": 2
+   }
+  ],
+  "view": {
+   "log": 27.056,
+   "lon": 330,
+   "lat": 30
+  },
+  "more": [],
+  "sources": [
+   {
+    "title": "COBE FIRAS monopole spectrum",
+    "who": "NASA, LAMBDA archive",
+    "url": "https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html",
+    "for": {
+     "en": "all 43 points and 2.725 kelvin",
+     "es": "los 43 puntos y los 2,725 kelvin"
+    }
+   },
+   {
+    "title": "Holmdel Horn Antenna",
+    "who": "American Physical Society",
+    "url": "https://www.aps.org/funding-recognition/historic-sites/holmdel-horn-antenna",
+    "for": {
+     "en": "the hiss from every side",
+     "es": "el siseo desde todos los lados"
+    }
+   },
+   {
+    "title": "Arno Penzias: Biographical",
+    "who": "The Nobel Prize",
+    "url": "https://www.nobelprize.org/prizes/physics/1978/penzias/auto-biography/",
+    "for": {
+     "en": "his childhood and his flight, in his own words",
+     "es": "su infancia y su huida, en sus propias palabras"
+    }
+   },
+   {
+    "title": "How Large is the Observable Universe?",
+    "who": "PBS Nova",
+    "url": "https://www.pbs.org/wgbh/nova/article/how-large-is-the-observable-universe",
+    "for": {
+     "en": "why the edge is farther than light has traveled",
+     "es": "por qué el borde está más lejos de lo que la luz ha viajado"
+    }
+   }
+  ]
+ }
+]
