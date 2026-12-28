@@ -1,0 +1,892 @@
+[
+ {
+  "id": "pole-star",
+  "when": {
+   "en": "2560 BCE and 2027",
+   "es": "2560 a. C. y 2027"
+  },
+  "title": {
+   "en": "The star that stood still",
+   "es": "La estrella que se quedaba quieta"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "2560 BCE",
+     "es": "2560 a. C."
+    },
+    "place": {
+     "en": "Giza, Egypt",
+     "es": "Guiza, Egipto",
+     "lat": 29.98,
+     "lon": 31.13
+    },
+    "at": [
+     -2559,
+     4,
+     5,
+     21,
+     30
+    ],
+    "look": {
+     "az": 0,
+     "alt": 27,
+     "fov": 58
+    }
+   },
+   {
+    "label": {
+     "en": "2027",
+     "es": "2027"
+    },
+    "place": {
+     "en": "Giza, Egypt",
+     "es": "Guiza, Egipto",
+     "lat": 29.98,
+     "lon": 31.13,
+     "zone": "Africa/Cairo"
+    },
+    "at": [
+     2027,
+     4,
+     5,
+     21,
+     30
+    ],
+    "look": {
+     "az": 0,
+     "alt": 27,
+     "fov": 58
+    }
+   }
+  ],
+  "layers": {
+   "figures": true
+  },
+  "pole": true,
+  "stars": [
+   "Thuban",
+   "Polaris"
+  ],
+  "rows": [
+   {
+    "what": "pole:Thuban",
+    "name": {
+     "en": "Thuban, from the still point",
+     "es": "Thuban, del punto quieto"
+    },
+    "expect": [
+     1.35,
+     25.75
+    ]
+   },
+   {
+    "what": "pole:Polaris",
+    "name": {
+     "en": "Polaris, from the still point",
+     "es": "La Polar, del punto quieto"
+    },
+    "expect": [
+     25.25,
+     0.62
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Turn the night. Which star stays where it is on the left, and which one on the right?",
+   "es": "Haz girar la noche. ¿Qué estrella se queda en su sitio a la izquierda, y cuál a la derecha?"
+  },
+  "changed": {
+   "en": "The earth’s axis sways like a slow top, once in about 26,000 years. When the Great Pyramid was built, the still point of the sky lay a little over 1° from Thuban, a faint star of the Dragon. Polaris was 25° away and circled like any other star. Today they have changed places.",
+   "es": "El eje de la Tierra se balancea como una peonza lenta, una vez cada 26 000 años más o menos. Cuando se construyó la Gran Pirámide, el punto quieto del cielo estaba a poco más de 1° de Thuban, una estrella débil del Dragón. La Polar quedaba a 25° y daba vueltas como cualquier otra. Hoy han cambiado los papeles."
+  },
+  "same": {
+   "en": "The still point itself stands 30° above the northern horizon in both, because that height is the latitude of Giza.",
+   "es": "El punto quieto está a 30° sobre el horizonte norte en los dos, porque esa altura es la latitud de Guiza."
+  },
+  "unsure": {
+   "en": "Whether the Egyptians steered by Thuban is disputed. One NASA teacher’s page says that they regarded it as their pole star. American Scientist calls that possible but not very likely, and describes another proposal, that the builders used two brighter stars on either side of the pole. The sky shows where Thuban stood, not who looked at it.",
+   "es": "Se discute si los egipcios se guiaban por Thuban. Una página educativa de la NASA dice que la tenían por estrella polar. American Scientist lo considera posible pero no muy probable, y describe otra propuesta: que los constructores usaran dos estrellas más brillantes a ambos lados del polo. El cielo muestra dónde estaba Thuban, no quién la miraba."
+  },
+  "sources": [
+   {
+    "who": "American Scientist, 2004",
+    "title": "Astronomy and the Great Pyramid",
+    "url": "https://www.americanscientist.org/article/astronomy-and-the-great-pyramid",
+    "for": {
+     "en": "Thuban as an unlikely pole star, and the proposal of two stars",
+     "es": "Thuban como estrella polar poco probable, y la propuesta de las dos estrellas"
+    }
+   },
+   {
+    "who": "David P. Stern, NASA Goddard (archived)",
+    "title": "Precession",
+    "url": "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm",
+    "for": {
+     "en": "The sway of the axis, and the opposite view on Thuban",
+     "es": "El balanceo del eje, y la opinión contraria sobre Thuban"
+    }
+   }
+  ]
+ },
+ {
+  "id": "southern-cross",
+  "when": {
+   "en": "33 CE and 2027",
+   "es": "33 d. C. y 2027"
+  },
+  "title": {
+   "en": "The cross that sank",
+   "es": "La cruz que se hundió"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "33 CE",
+     "es": "33 d. C."
+    },
+    "place": {
+     "en": "Jerusalem",
+     "es": "Jerusalén",
+     "lat": 31.78,
+     "lon": 35.23
+    },
+    "at": [
+     33,
+     4,
+     20,
+     21,
+     8
+    ],
+    "look": {
+     "az": 180,
+     "alt": 13,
+     "fov": 34
+    }
+   },
+   {
+    "label": {
+     "en": "2027",
+     "es": "2027"
+    },
+    "place": {
+     "en": "Jerusalem",
+     "es": "Jerusalén",
+     "lat": 31.78,
+     "lon": 35.23,
+     "zone": "Asia/Jerusalem"
+    },
+    "at": [
+     2027,
+     5,
+     10,
+     22,
+     59
+    ],
+    "look": {
+     "az": 180,
+     "alt": 13,
+     "fov": 34
+    }
+   }
+  ],
+  "layers": {
+   "figures": true
+  },
+  "stars": [
+   "Acrux",
+   "Gacrux"
+  ],
+  "rows": [
+   {
+    "what": "top:Gacrux",
+    "name": {
+     "en": "Top of the cross, at its highest",
+     "es": "Lo alto de la cruz, como mucho"
+    },
+    "expect": [
+     12.13,
+     0.95
+    ]
+   },
+   {
+    "what": "top:Acrux",
+    "name": {
+     "en": "Foot of the cross, at its highest",
+     "es": "El pie de la cruz, como mucho"
+    },
+    "expect": [
+     5.99,
+     -5.03
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Find the Southern Cross on the left. How much of it is still there on the right?",
+   "es": "Busca la Cruz del Sur a la izquierda. ¿Cuánto queda de ella a la derecha?"
+  },
+  "changed": {
+   "en": "Two thousand years ago the whole Southern Cross rose over Jerusalem on spring nights. The sway of the axis has carried it south. Today only its top star reaches the horizon, too low to be seen through the air.",
+   "es": "Hace dos mil años, la Cruz del Sur entera salía sobre Jerusalén en las noches de primavera. El balanceo del eje la ha llevado hacia el sur. Hoy solo su estrella más alta llega al horizonte, demasiado baja para verse a través del aire."
+  },
+  "same": {
+   "en": "The stars of the cross have hardly moved among each other. It is our horizon that has tipped.",
+   "es": "Las estrellas de la cruz apenas se han movido entre sí. Lo que se ha inclinado es nuestro horizonte."
+  },
+  "unsure": {
+   "en": "An old and much used book on star names says that the Cross was last seen from Jerusalem about the time that Christ was crucified. The computed sky does not support that: its lowest star still cleared a flat horizon there until about the year 1100. Hills and haze would have hidden it earlier, and nobody can say in which year. Ptolemy counted these stars as part of the Centaur, not as a cross.",
+   "es": "Un libro antiguo y muy usado sobre los nombres de las estrellas dice que la Cruz se vio por última vez desde Jerusalén hacia la época en que Cristo fue crucificado. El cielo calculado no lo apoya: su estrella más baja aún superaba allí un horizonte llano hasta cerca del año 1100. Los montes y la bruma la habrían ocultado antes, y nadie puede decir en qué año. Ptolomeo contaba estas estrellas como parte del Centauro, no como una cruz."
+  },
+  "sources": [
+   {
+    "who": "Richard Hinckley Allen, Star Names (LacusCurtius, University of Chicago)",
+    "title": "Crux",
+    "url": "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Topics/astronomy/_Texts/secondary/ALLSTA/Crux*.html",
+    "for": {
+     "en": "The claim about Jerusalem, and Ptolemy’s Centaur",
+     "es": "La afirmación sobre Jerusalén, y el Centauro de Ptolomeo"
+    }
+   },
+   {
+    "who": "David P. Stern, NASA Goddard (archived)",
+    "title": "Precession",
+    "url": "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm",
+    "for": {
+     "en": "The sway of the axis",
+     "es": "El balanceo del eje"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ten-days",
+  "when": {
+   "en": "October 1582",
+   "es": "Octubre de 1582"
+  },
+  "title": {
+   "en": "Ten missing dates",
+   "es": "Diez fechas perdidas"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "October 4, 1582",
+     "es": "4 de octubre de 1582"
+    },
+    "place": {
+     "en": "Rome",
+     "es": "Roma",
+     "lat": 41.9,
+     "lon": 12.5
+    },
+    "at": [
+     1582,
+     10,
+     4,
+     21,
+     0
+    ],
+    "look": {
+     "az": 122,
+     "alt": 32,
+     "fov": 122
+    }
+   },
+   {
+    "label": {
+     "en": "October 15, 1582",
+     "es": "15 de octubre de 1582"
+    },
+    "place": {
+     "en": "Rome",
+     "es": "Roma",
+     "lat": 41.9,
+     "lon": 12.5
+    },
+    "at": [
+     1582,
+     10,
+     15,
+     21,
+     0
+    ],
+    "look": {
+     "az": 122,
+     "alt": 32,
+     "fov": 122
+    }
+   }
+  ],
+  "layers": {
+   "figures": false
+  },
+  "stars": [],
+  "rows": [
+   {
+    "what": "up:saturn",
+    "name": {
+     "en": "Saturn",
+     "es": "Saturno"
+    },
+    "expect": [
+     36.4,
+     36.3
+    ]
+   },
+   {
+    "what": "up:moon",
+    "name": {
+     "en": "Moon",
+     "es": "Luna"
+    },
+    "expect": [
+     19.8,
+     9.9
+    ]
+   },
+   {
+    "what": "lit:moon",
+    "name": {
+     "en": "Moon, lit part",
+     "es": "Luna, parte iluminada"
+    },
+    "expect": [
+     0.87,
+     0.78
+    ]
+   }
+  ],
+  "ask": {
+   "en": "The calendar says eleven days have passed. How many nights does the moon say?",
+   "es": "El calendario dice que han pasado once días. ¿Cuántas noches dice la Luna?"
+  },
+  "changed": {
+   "en": "One night. The moon has moved on by its usual step of a day and lost a little light. In Rome, Thursday 4 October 1582 was followed by Friday 15 October, by order of Pope Gregory XIII.",
+   "es": "Una noche. La Luna ha avanzado lo que suele en un día y ha perdido algo de luz. En Roma, al jueves 4 de octubre de 1582 le siguió el viernes 15 de octubre, por orden del papa Gregorio XIII."
+  },
+  "same": {
+   "en": "Nearly everything. Jupiter and Saturn stand where they stood the evening before. The old calendar had fallen about ten days behind the seasons, and Easter had slid with it. The reform moved the dates back to the sky, not the sky to the dates.",
+   "es": "Casi todo. Júpiter y Saturno están donde estaban la tarde anterior. El calendario viejo se había desajustado unos diez días de las estaciones, y la Pascua con él. La reforma llevó las fechas de vuelta al cielo, no el cielo a las fechas."
+  },
+  "unsure": {
+   "en": "The sky of these nights is known to a fraction of a degree. What depended on power was the date. Catholic rulers obeyed quickly. Many Protestant lands saw a papal plot and kept the old count, so the same night had two dates across Europe. Britain and its colonies changed only in 1752.",
+   "es": "El cielo de estas noches se conoce con un error de una fracción de grado. Lo que dependía del poder era la fecha. Los gobernantes católicos obedecieron pronto. Muchas tierras protestantes vieron una conjura papal y mantuvieron la cuenta antigua, así que la misma noche tenía dos fechas en Europa. Gran Bretaña y sus colonias no cambiaron hasta 1752."
+  },
+  "sources": [
+   {
+    "who": "Brendan Wolfe, Encyclopedia Virginia",
+    "title": "The Gregorian Calendar",
+    "url": "https://encyclopediavirginia.org/entries/the-gregorian-calendar/",
+    "for": {
+     "en": "The two dates, the reason, and Britain in 1752",
+     "es": "Las dos fechas, el motivo, y Gran Bretaña en 1752"
+    }
+   },
+   {
+    "who": "Nathan Dorn, Library of Congress",
+    "title": "Inter Gravissimas",
+    "url": "https://blogs.loc.gov/law/2013/01/inter-gravissimas-or-why-the-pope-is-never-late-for-tea/",
+    "for": {
+     "en": "Who obeyed, and who did not until the eighteenth century",
+     "es": "Quién obedeció, y quién no lo hizo hasta el siglo XVIII"
+    }
+   },
+   {
+    "who": "MacTutor, University of St Andrews",
+    "title": "Errors in the Julian Calendar",
+    "url": "https://mathshistory.st-andrews.ac.uk/Extras/JulianErrors/",
+    "for": {
+     "en": "The suspicion of a papal plot",
+     "es": "La sospecha de una conjura papal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "spring-sun",
+  "when": {
+   "en": "1000 BCE and 2027",
+   "es": "1000 a. C. y 2027"
+  },
+  "title": {
+   "en": "The sun left the Ram",
+   "es": "El Sol dejó el Carnero"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "1000 BCE",
+     "es": "1000 a. C."
+    },
+    "place": {
+     "en": "Babylon, Iraq",
+     "es": "Babilonia, Irak",
+     "lat": 32.54,
+     "lon": 44.42
+    },
+    "at": [
+     -999,
+     3,
+     30,
+     12,
+     0
+    ],
+    "look": {
+     "see": "sun",
+     "fov": 92
+    }
+   },
+   {
+    "label": {
+     "en": "2027",
+     "es": "2027"
+    },
+    "place": {
+     "en": "Babylon, Iraq",
+     "es": "Babilonia, Irak",
+     "lat": 32.54,
+     "lon": 44.42
+    },
+    "at": [
+     2027,
+     3,
+     20,
+     12,
+     0
+    ],
+    "look": {
+     "see": "sun",
+     "fov": 92
+    }
+   }
+  ],
+  "layers": {
+   "figures": true,
+   "air": false,
+   "ground": false,
+   "ecliptic": true
+  },
+  "stars": [
+   "Hamal"
+  ],
+  "rows": [
+   {
+    "what": "from:Hamal",
+    "name": {
+     "en": "From the sun to Hamal, the Ram’s brightest star",
+     "es": "Del Sol a Hamal, la estrella más brillante del Carnero"
+    },
+    "expect": [
+     10.6,
+     39.6
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Both are noon on the first day of spring, with the daylight taken away. Which stars stand behind the sun?",
+   "es": "Las dos son mediodía del primer día de primavera, sin la luz del día. ¿Qué estrellas hay detrás del Sol?"
+  },
+  "changed": {
+   "en": "Three thousand years ago the spring sun stood among the stars of Aries, the Ram. Around the year 1 it passed into Pisces, the Fishes, and there it still is. The sway of the axis shifts the seasons against the stars by about 1° in a human lifetime.",
+   "es": "Hace tres mil años, el Sol de primavera estaba entre las estrellas de Aries, el Carnero. Hacia el año 1 pasó a Piscis, los Peces, y ahí sigue. El balanceo del eje desplaza las estaciones frente a las estrellas cerca de 1° en una vida humana."
+  },
+  "same": {
+   "en": "The sun still follows the same path through the same constellations. Only the day on which it meets each of them has moved.",
+   "es": "El Sol sigue el mismo camino por las mismas constelaciones. Solo se ha movido el día en que se encuentra con cada una."
+  },
+  "unsure": {
+   "en": "The Babylonians drew most of these figures some 3,000 years ago, but no line in the sky marks where the Ram ends. The lines here are modern. Astrology still counts its signs from the first day of spring, so its Aries no longer lies among the stars of Aries. Astrology is a belief, not a science.",
+   "es": "Los babilonios dibujaron la mayoría de estas figuras hace unos 3000 años, pero ninguna línea en el cielo marca dónde acaba el Carnero. Las líneas de aquí son modernas. La astrología aún cuenta sus signos desde el primer día de primavera, así que su Aries ya no está entre las estrellas de Aries. La astrología es una creencia, no una ciencia."
+  },
+  "sources": [
+   {
+    "who": "David P. Stern, NASA Goddard (archived)",
+    "title": "Precession",
+    "url": "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm",
+    "for": {
+     "en": "The move from Aries into Pisces about the year 1",
+     "es": "El paso de Aries a Piscis hacia el año 1"
+    }
+   },
+   {
+    "who": "Danny Lewis, Smithsonian Magazine",
+    "title": "NASA Didn’t Change Your Astrological Sign",
+    "url": "https://www.smithsonianmag.com/smart-news/nasa-didnt-change-your-astrological-sign-stars-did-180960584/",
+    "for": {
+     "en": "The age of the figures, and astrology",
+     "es": "La edad de las figuras, y la astrología"
+    }
+   }
+  ]
+ },
+ {
+  "id": "two-giants",
+  "when": {
+   "en": "1226 and 2020",
+   "es": "1226 y 2020"
+  },
+  "title": {
+   "en": "Two giants, side by side",
+   "es": "Dos gigantes, uno junto a otro"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "March 5, 1226",
+     "es": "5 de marzo de 1226"
+    },
+    "place": {
+     "en": "Rome",
+     "es": "Roma",
+     "lat": 41.9,
+     "lon": 12.5
+    },
+    "at": [
+     1226,
+     3,
+     5,
+     5,
+     0
+    ],
+    "look": {
+     "see": "jupiter",
+     "fov": 0.34
+    }
+   },
+   {
+    "label": {
+     "en": "December 21, 2020",
+     "es": "21 de diciembre de 2020"
+    },
+    "place": {
+     "en": "Rome",
+     "es": "Roma",
+     "lat": 41.9,
+     "lon": 12.5,
+     "zone": "Europe/Rome"
+    },
+    "at": [
+     2020,
+     12,
+     21,
+     17,
+     45
+    ],
+    "look": {
+     "see": "jupiter",
+     "fov": 0.34
+    }
+   }
+  ],
+  "layers": {
+   "figures": false
+  },
+  "stars": [],
+  "rows": [
+   {
+    "what": "gap:jupiter:saturn",
+    "name": {
+     "en": "Between Jupiter and Saturn",
+     "es": "Entre Júpiter y Saturno"
+    },
+    "expect": [
+     2.17,
+     6.13
+    ]
+   },
+   {
+    "what": "up:jupiter",
+    "name": {
+     "en": "Height of Jupiter",
+     "es": "Altura de Júpiter"
+    },
+    "expect": [
+     6.5,
+     11.4
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Both are seen close up, as through a small telescope. In which year were they closer?",
+   "es": "Las dos se ven de cerca, como con un telescopio pequeño. ¿En qué año estuvieron más cerca?"
+  },
+  "changed": {
+   "en": "Before dawn on 5 March 1226 the two planets stood 2 minutes of arc apart, a fourteenth of the moon’s width. On 21 December 2020 the gap was 6 minutes. To the eye both must have looked nearly like one star.",
+   "es": "Antes del amanecer del 5 de marzo de 1226, los dos planetas estaban a 2 minutos de arco, la decimocuarta parte del ancho de la Luna. El 21 de diciembre de 2020 la distancia era de 6 minutos. A simple vista, las dos veces debieron de parecer casi una sola estrella."
+  },
+  "same": {
+   "en": "They are not near each other at all. Saturn is almost twice as far from the sun as Jupiter. They line up as seen from here about every twenty years, and rarely so closely.",
+   "es": "En realidad no están cerca. Saturno está casi al doble de distancia del Sol que Júpiter. Se alinean vistos desde aquí cada veinte años más o menos, y rara vez tan juntos."
+  },
+  "unsure": {
+   "en": "In 1623 they came even a little closer than in 2020, but only 13° from the sun, in bright twilight, so few people if any can have seen it. That is why NASA spoke of nearly 800 years. We know where the planets stood in 1226. We have not found who watched them, and we do not claim that anybody did. Nobody has a telescope picture of that morning: the moons and rings here are computed.",
+   "es": "En 1623 se acercaron incluso un poco más que en 2020, pero a solo 13° del Sol, con mucha claridad, así que pocas personas pudieron verlo, si es que alguien lo vio. Por eso la NASA habló de casi 800 años. Sabemos dónde estaban los planetas en 1226. No hemos encontrado quién los miró, y no afirmamos que alguien lo hiciera. No existe ninguna imagen de telescopio de esa mañana: las lunas y los anillos de aquí están calculados."
+  },
+  "sources": [
+   {
+    "who": "NASA, 2020",
+    "title": "The ‘Great’ Conjunction of Jupiter and Saturn",
+    "url": "https://www.nasa.gov/history/the-great-conjunction-of-jupiter-and-saturn/",
+    "for": {
+     "en": "The 400 and 800 years, and the closeness in 2020",
+     "es": "Los 400 y 800 años, y la cercanía en 2020"
+    }
+   }
+  ]
+ },
+ {
+  "id": "midsummer",
+  "when": {
+   "en": "2500 BCE and 2027",
+   "es": "2500 a. C. y 2027"
+  },
+  "title": {
+   "en": "Midsummer at the stones",
+   "es": "El solsticio entre las piedras"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "2500 BCE",
+     "es": "2500 a. C."
+    },
+    "place": {
+     "en": "Stonehenge, England",
+     "es": "Stonehenge, Inglaterra",
+     "lat": 51.18,
+     "lon": -1.83
+    },
+    "at": [
+     -2499,
+     7,
+     14,
+     3,
+     40
+    ],
+    "look": {
+     "az": 48.8,
+     "alt": 3,
+     "fov": 12
+    }
+   },
+   {
+    "label": {
+     "en": "2027",
+     "es": "2027"
+    },
+    "place": {
+     "en": "Stonehenge, England",
+     "es": "Stonehenge, Inglaterra",
+     "lat": 51.18,
+     "lon": -1.83,
+     "zone": "Europe/London"
+    },
+    "at": [
+     2027,
+     6,
+     21,
+     4,
+     59
+    ],
+    "look": {
+     "az": 48.8,
+     "alt": 3,
+     "fov": 12
+    }
+   }
+  ],
+  "layers": {
+   "figures": false
+  },
+  "stars": [],
+  "rows": [
+   {
+    "what": "rise:sun",
+    "name": {
+     "en": "The sun comes up, east of north",
+     "es": "El Sol sale, desde el norte hacia el este"
+    },
+    "expect": [
+     48.2,
+     49.3
+    ]
+   },
+   {
+    "what": "tilt",
+    "name": {
+     "en": "Tilt of the earth’s axis",
+     "es": "Inclinación del eje de la Tierra"
+    },
+    "expect": [
+     23.97,
+     23.44
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Both views look the same way. Is the longest day’s sun in the same place?",
+   "es": "Las dos vistas miran hacia el mismo lado. ¿Está el Sol del día más largo en el mismo sitio?"
+  },
+  "changed": {
+   "en": "The earth stands a little straighter now. Its tilt has shrunk by half a degree in 4,500 years, so the midsummer sun comes up about 1° farther south, two of its own widths.",
+   "es": "La Tierra está ahora un poco más derecha. Su inclinación ha disminuido medio grado en 4500 años, así que el Sol del solsticio de verano sale cerca de 1° más al sur, dos veces su propio ancho."
+  },
+  "same": {
+   "en": "One degree is little. The stones still face the midsummer sunrise well enough for thousands of people to gather and watch it.",
+   "es": "Un grado es poco. Las piedras aún miran al amanecer del solsticio lo bastante bien como para que miles de personas se reúnan a verlo."
+  },
+  "unsure": {
+   "en": "The great stones went up in about 2500 BCE, give or take. The layout follows the solstices, but what people believed or did there is not known. We draw a flat horizon: the real one is a little higher, so the sun appears a little later and farther south. The stones themselves are not drawn.",
+   "es": "Las grandes piedras se levantaron hacia el 2500 a. C., con cierto margen. El trazado sigue los solsticios, pero no se sabe qué creía o hacía allí la gente. Dibujamos un horizonte llano: el real es algo más alto, así que el Sol aparece un poco más tarde y más al sur. Las piedras no están dibujadas."
+  },
+  "sources": [
+   {
+    "who": "English Heritage",
+    "title": "Understanding Stonehenge",
+    "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/understanding-stonehenge/",
+    "for": {
+     "en": "The date, the solstices, and what is unknown",
+     "es": "La fecha, los solsticios, y lo que no se sabe"
+    }
+   },
+   {
+    "who": "English Heritage",
+    "title": "Skyscape",
+    "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/stone-circle/skyscape/",
+    "for": {
+     "en": "The crowds at midsummer sunrise",
+     "es": "La multitud en el amanecer del solsticio"
+    }
+   },
+   {
+    "who": "NASA",
+    "title": "Milankovitch (Orbital) Cycles and Their Role in Earth’s Climate",
+    "url": "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/",
+    "for": {
+     "en": "The slowly shrinking tilt",
+     "es": "La inclinación que disminuye despacio"
+    }
+   }
+  ]
+ },
+ {
+  "id": "two-hunters",
+  "when": {
+   "en": "2027, twice",
+   "es": "2027, dos veces"
+  },
+  "title": {
+   "en": "The hunter on his head",
+   "es": "El cazador cabeza abajo"
+  },
+  "sides": [
+   {
+    "label": {
+     "en": "New York",
+     "es": "Nueva York"
+    },
+    "place": {
+     "en": "New York",
+     "es": "Nueva York",
+     "lat": 40.71,
+     "lon": -74.01,
+     "zone": "America/New_York"
+    },
+    "at": [
+     2027,
+     1,
+     15,
+     22,
+     0
+    ],
+    "look": {
+     "see": "Alnilam",
+     "fov": 48
+    }
+   },
+   {
+    "label": {
+     "en": "Sydney",
+     "es": "Sídney"
+    },
+    "place": {
+     "en": "Sydney",
+     "es": "Sídney",
+     "lat": -33.87,
+     "lon": 151.21,
+     "zone": "Australia/Sydney"
+    },
+    "at": [
+     2027,
+     1,
+     15,
+     22,
+     0
+    ],
+    "look": {
+     "see": "Alnilam",
+     "fov": 48
+    }
+   }
+  ],
+  "layers": {
+   "figures": true
+  },
+  "stars": [
+   "Betelgeuse",
+   "Rigel"
+  ],
+  "rows": [
+   {
+    "what": "up:Betelgeuse",
+    "name": {
+     "en": "Betelgeuse, the shoulder",
+     "es": "Betelgeuse, el hombro"
+    },
+    "expect": [
+     56.6,
+     45.2
+    ]
+   },
+   {
+    "what": "up:Rigel",
+    "name": {
+     "en": "Rigel, the foot",
+     "es": "Rigel, el pie"
+    },
+    "expect": [
+     40.7,
+     63.2
+    ]
+   }
+  ],
+  "ask": {
+   "en": "Same date, same hour on the clock. What has happened to Orion?",
+   "es": "La misma fecha, la misma hora en el reloj. ¿Qué le ha pasado a Orión?"
+  },
+  "changed": {
+   "en": "Only the place. A New Yorker looks south to Orion, and the shoulder is on top. A person in Sydney looks north to the same stars from the other side of the globe, and the foot is on top. The moon is turned over too.",
+   "es": "Solo el lugar. En Nueva York se mira al sur para ver a Orión, y el hombro está arriba. En Sídney se mira al norte hacia las mismas estrellas desde el otro lado del globo, y el pie está arriba. La Luna también está del revés."
+  },
+  "same": {
+   "en": "The stars, and the figure they make. Neither view is the right way up.",
+   "es": "Las estrellas, y la figura que forman. Ninguna de las dos vistas es la correcta."
+  },
+  "unsure": {
+   "en": "Nothing about the positions. But the hunter himself is one tradition among many, seen from the north. Peoples of the south have drawn other figures here, and The Sacred Sky shows some of them.",
+   "es": "Nada en cuanto a las posiciones. Pero el cazador es una tradición entre muchas, vista desde el norte. Pueblos del sur han dibujado aquí otras figuras, y El cielo sagrado muestra algunas."
+  },
+  "sources": [
+   {
+    "who": "Michael E. Bakich, Astronomy magazine",
+    "title": "Why do the constellations and the Moon appear upside down from the Southern Hemisphere?",
+    "url": "https://www.astronomy.com/astronomy-for-beginners/why-do-the-constellations-and-the-moon-appear-upside-down-from-the-southern-hemisphere/",
+    "for": {
+     "en": "Why both turn over",
+     "es": "Por qué se dan la vuelta"
+    }
+   }
+  ]
+ }
+]
