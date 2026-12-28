@@ -696,6 +696,66 @@
    ]
   },
   {
+   "id": "witches",
+   "name": "Witchcraft",
+   "es": "Brujería",
+   "text": {
+    "background": "Witchcraft today is something people take up by choice, and it is not one religion. Wicca, which Gerald Gardner made public in 1951, is its best-known religious form, and there are others that are not Wiccan.[1][2] Historians have shown that the people once tried as witches were not practicing an older religion.[1]",
+    "practice": "About three in four practice alone.[4] Many begin with an altar at home, state a clear intention, and use a quiet exercise called grounding to steady themselves. Some watch the moon and light a candle when it is dark.[2]",
+    "texts": "There is no scripture. Witches in a coven may keep a Book of Shadows, a collection of rites that passes from teacher to student and is traditionally copied by hand.[3] People who practice alone often learn from published guides instead.[4]",
+    "days": "Many witches keep the Wheel of the Year, eight festivals that come from Wicca, and many follow the moon.[6][2] Others keep neither. The Wheel’s days stand under Modern Paganism in the calendar.",
+    "altar": "We set out a few plain things: a candle, a bowl of water, a stone, flowers. Nothing has to be bought, and some witches say that no tools are needed at all.[5] At home, use what you already have.",
+    "care": "Covens are private, and an initiation belongs to the people who give it.[3] We show no initiation and no rite of a coven. Nothing here promises a result, acts on another person or takes the place of medical care. Hoodoo, Vodou, Santería and brujería are traditions of their own, and we do not offer them as witchcraft."
+   },
+   "links": [
+    [
+     "belief/witches.html",
+     "Witches today"
+    ],
+    [
+     "belief/witchcraft.html",
+     "Witchcraft and esotericism"
+    ],
+    [
+     "belief/paganism.html",
+     "Paganism, then and now"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Lecture on modern pagan witchcraft, by Ronald Hutton (2025)",
+     "Gresham College",
+     "https://www.gresham.ac.uk/sites/default/files/transcript/2025-04-28_1425_Hutton-T.pdf"
+    ],
+    [
+     "What do Pagans do?",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/what-do-pagans-do"
+    ],
+    [
+     "Paganism glossary",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/paganism-glossary-terms"
+    ],
+    [
+     "Scott Cunningham and Solitary Paganism, by Helen A. Berger (2025)",
+     "Center for the Study of World Religions, Harvard Divinity School",
+     "https://cswr.hds.harvard.edu/news/2025/04/scott-cunningham-and-solitary-paganism"
+    ],
+    [
+     "How Modern Witches Enchant TikTok, by Chris Miller (2022)",
+     "Religions",
+     "https://mdpi.com/2077-1444/13/2/118"
+    ],
+    [
+     "Cycles of celebration",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/cycles-of-celebration"
+    ]
+   ]
+  },
+  {
    "id": "yoruba",
    "name": "Yoruba religion",
    "es": "Religión yoruba",
@@ -1558,6 +1618,191 @@
      "part": "close",
      "title": "Serve someone",
      "text": "The same code asks for service to others. Who could use your help today?"
+    }
+   ]
+  },
+  {
+   "id": "first-altar",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "A first altar",
+   "es": "Un primer altar",
+   "intention": "To make a small place of your own.",
+   "about": [
+    "The Pluralism Project reports that many Pagans begin by building an altar at home, and that it may hold natural objects, photographs of the dead and things of personal meaning.[2] A study of witches online found some who say that no tools are needed at all.[5]"
+   ],
+   "here": "This is one plain way to begin, written by us from those descriptions. It belongs to no coven and no lineage, and no arrangement is wrong.",
+   "safety": "At home, never leave a flame burning alone. A shelf, a windowsill or a box that closes will do, and nobody has to know.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.2
+    },
+    {
+     "type": "bowl",
+     "x": -0.3,
+     "z": 0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Choose the place",
+     "text": "Here it is this table. At home it can be a shelf, a windowsill or a box that closes."
+    },
+    {
+     "part": "act",
+     "title": "Something from the ground",
+     "text": "A stone you picked up is enough.",
+     "do": "place:stone"
+    },
+    {
+     "part": "act",
+     "title": "Water",
+     "text": "Plain water from the tap.",
+     "do": "fill"
+    },
+    {
+     "part": "act",
+     "title": "Something that grew",
+     "text": "A flower, a leaf, or a twig that had already fallen.",
+     "do": "place:flowers"
+    },
+    {
+     "part": "act",
+     "title": "Light",
+     "text": "One candle. At home an electric one is just as good.",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Say why you are here",
+     "text": "In your own words, aloud or not. You can write them down.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Stay a minute",
+     "text": "Look at what you have made.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Leave it as it is, or put out the light. You can change all of it tomorrow.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "grounding",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "Grounding",
+   "es": "Arraigo",
+   "intention": "To come back to where you are.",
+   "about": [
+    "The Pluralism Project describes grounding as a meditation that connects a person with the energy of the Earth, and says that Pagans use it to keep their balance in body and feeling.[2]"
+   ],
+   "here": "The steps and the words below are ours. They say what you can notice, and make no claim about energy.",
+   "safety": "If attention to your body is hard for you, keep your eyes open or stop. This is not care.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "stone",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Sit or stand",
+     "text": "With your feet on the floor if you can. Any position that is comfortable will do."
+    },
+    {
+     "part": "act",
+     "title": "Notice your weight",
+     "text": "Where your body meets the chair, the bed or the ground."
+    },
+    {
+     "part": "act",
+     "title": "Breathe as you are",
+     "text": "Do not change your breath. Only follow it."
+    },
+    {
+     "part": "quiet",
+     "title": "Stay with the ground",
+     "text": "Some people picture roots. You do not have to picture anything.",
+     "minutes": 3
+    },
+    {
+     "part": "close",
+     "title": "Come back",
+     "text": "Look around, and name three things that you can see."
+    }
+   ]
+  },
+  {
+   "id": "moon-candle",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "A candle for the moon",
+   "es": "Una vela para la luna",
+   "intention": "To mark where the month is.",
+   "about": [
+    "Pagans watch the waxing and waning of the moon, and some light a candle when it is dark.[2] What each phase means differs from one witch to the next."
+   ],
+   "here": "The moon on this page is worked out from astronomy, and we give its phases no meaning. Any night will do.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "moonglobe",
+     "x": 0,
+     "z": -0.2
+    },
+    {
+     "type": "pillar",
+     "x": 0.3,
+     "z": 0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Find the moon",
+     "text": "Look outside if you can. The calendar here shows tonight’s phase."
+    },
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Look back over the month",
+     "text": "One thing that began, and one that ended. You can write them down.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit with it",
+     "text": "",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
     }
    ]
   },
