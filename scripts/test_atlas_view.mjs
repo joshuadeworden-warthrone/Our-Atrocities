@@ -65,7 +65,9 @@ async function layout() {
   // On a slow device the timeline can still be moving after the last resize timer. Here it takes a second on purpose.
   await page.setViewportSize({ width: 1024, height: 768 }); await page.locator('[data-view=list]').click(); await page.waitForTimeout(300);
   const slow = await page.addStyleTag({ content: '#timeline{transition:bottom 1s!important}' });
-  await page.setViewportSize({ width: 768, height: 1024 }); await page.waitForTimeout(1600);
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.waitForFunction(() => { const t = document.querySelector('#timeline'); return innerWidth === 768 && getComputedStyle(t).bottom === '83px' && !t.getAnimations().length; }); // arrived, however long that took
+  await page.waitForFunction(() => document.querySelector('#oa-atlas-list').getBoundingClientRect().bottom <= document.querySelector('#timeline').getBoundingClientRect().top, null, { timeout: 10000 }).catch(() => {}); // the numbers below say what is wrong
   const [listEnd, lineTop] = await page.evaluate(() => [document.querySelector('#oa-atlas-list').getBoundingClientRect().bottom, document.querySelector('#timeline').getBoundingClientRect().top]);
   assert.ok(listEnd <= lineTop, `the list ends above a timeline that arrives late: ${listEnd} and ${lineTop}`); await slow.evaluate(e => e.remove());
   await page.locator('[data-view=map]').click();
