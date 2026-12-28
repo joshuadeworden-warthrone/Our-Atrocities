@@ -356,6 +356,8 @@ def record_page(ev, base, desc, body, jsonld):
     css = "".join(f'<link rel="stylesheet" href="assets/css/{n}.css{v}">' for n in ("site", "institution", "accountability", "site-header", "record"))
     if 'class="record-timeline"' in body: css += f'<link rel="stylesheet" href="assets/css/gaza-timeline.css{v}">'
     evidence = "".join(claim_evidence_html(ev))
+    from build_network import answers  # a person of the Historical Web in whose life this event stands
+    if who := answers().get(f"event:{ev['id']}"): body += f'<p class="record-person"><a href="web/{who["id"]}.html"><span data-es="{e_("Parte de la vida de " + who["name"]["es"])}">{e_("Part of the life of " + who["name"]["en"])}</span></a></p>'
     if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
     return f"""<!DOCTYPE html>
 <html lang="en" class="oa-institution text-view record-page"><head>
@@ -697,7 +699,7 @@ def main():
     print(f"Wrote progress.html: {write_progress(base)} acts")
     museum = [f["id"] for f in write_museum(base)]; print(f"Wrote museum.html and {len(museum)} exhibition")
     print(f"Wrote observatory.html with {len(write_observatory(base))} moments")
-    print(f"Wrote web/: {len(write_network(base))} subject")  # after every part it links to
+    print(f"Wrote web/: {len(write_network(base))} subjects")  # after every part it links to
     print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and remembrance.html")
     print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")
