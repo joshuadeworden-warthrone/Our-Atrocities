@@ -97,20 +97,23 @@ async function globe() {
   if (!marker) { await page.locator('[data-map-action=plus]').click(); await page.waitForTimeout(1500); marker = (await clear()).asElement(); }
   assert.ok(marker, 'a group in the left half of the globe');
   const box = await marker.boundingBox(), x = box.x + box.width / 2, y = box.y + box.height / 2;
-  await page.mouse.move(x - 60, y); await page.mouse.move(x, y, { steps: 3 }); await page.waitForTimeout(700);
+  await page.mouse.move(x - 60, y); await page.mouse.move(x, y, { steps: 3 });
   const shown = () => page.evaluate(() => [...document.querySelectorAll('.oa-cluster-peek,.node-label,.float-tooltip-kap,.oa-border-tip')].filter(e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.textContent.trim() && !e.closest('.behind')).map(e => e.textContent.slice(0, 60)));
-  assert.ok((await shown()).some(t => /records in this area/.test(t)), 'pointing at a group shows its name');
-  await page.mouse.down(); await page.mouse.up(); await page.waitForSelector('#oa-cluster-tray:not([hidden])'); await page.waitForTimeout(1200);
+  // Without a graphics card a frame can take a second, so wait for what should happen, not for a set time.
+  const until = async (what, ok) => { const end = Date.now() + 20000; let v; do { v = await what(); if (ok(v)) return v; await page.waitForTimeout(200); } while (Date.now() < end); return v; };
+  const names = await until(shown, l => l.some(t => /records in this area/.test(t)));
+  assert.ok(names.some(t => /records in this area/.test(t)), 'pointing at a group shows its name: ' + JSON.stringify(names));
+  await page.mouse.down(); await page.mouse.up(); await page.waitForSelector('#oa-cluster-tray:not([hidden])'); await until(shown, l => !l.length); await page.waitForTimeout(1200);
   assert.deepEqual(await shown(), [], 'the name goes as soon as the group is chosen, and none takes its place');
   assert.equal(await page.locator('.oa-cluster-anchor.is-open').count(), 1, 'the open group stays marked');
   console.log('ok   choosing a group clears the pop-up names');
 
   // The middle of the globe is the middle of the space the panel leaves free.
-  const off = await page.evaluate(() => { const c = document.querySelector('#oa-cluster-tray').getBoundingClientRect(), t = document.querySelector('#timeline').getBoundingClientRect(), b = document.querySelector('.oa-mapbar').getBoundingClientRect(), g = OAAtlas.globeCenter(); return [g.x - c.left / 2, g.y - (b.bottom + t.top) / 2]; });
+  const off = await until(() => page.evaluate(() => { const c = document.querySelector('#oa-cluster-tray').getBoundingClientRect(), t = document.querySelector('#timeline').getBoundingClientRect(), b = document.querySelector('.oa-mapbar').getBoundingClientRect(), g = OAAtlas.globeCenter(); return [g.x - c.left / 2, g.y - (b.bottom + t.top) / 2]; }), o => Math.abs(o[0]) < 3 && Math.abs(o[1]) < 3);
   assert.ok(Math.abs(off[0]) < 3 && Math.abs(off[1]) < 3, 'the globe is centered in the free space: off by ' + off);
   const open3d = await page.evaluate(() => document.querySelector('.oa-cluster-anchor.is-open').dataset.group);
   await page.evaluate(() => new Promise(r => setTimeout(r, 700)));
-  const overlaps = await page.evaluate(() => { const l = [...document.querySelectorAll('.oa-geographic-label:not(.behind) span')].map(e => e.getBoundingClientRect()); return l.flatMap((a, i) => l.slice(i + 1).filter(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4)).length; });
+  const overlaps = await until(() => page.evaluate(() => { const l = [...document.querySelectorAll('.oa-geographic-label:not(.behind) span')].map(e => e.getBoundingClientRect()); return l.flatMap((a, i) => l.slice(i + 1).filter(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 4)).length; }), n => n === 0);
   assert.equal(overlaps, 0, 'place names on the globe cover each other');
   console.log('ok   the globe is centered beside the open panel');
 
