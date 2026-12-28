@@ -26,17 +26,18 @@ const ease = p => { p = clamp(p); return p * .4 + p * p * (3 - 2 * p) * .6; };
 // A scene in three dimensions. The drawing named in `alt` stands in until it is ready, and for good where 3D is off, refused or too slow.
 function solid(shot, ctx, load) {
   const flat = diagram({ name: shot.alt }, ctx), el = document.createElement('div'); el.className = 'mu-model'; el.append(flat.el);
-  let room = null, gone = false;
+  let room = null, gone = false, width = 0, height = 0;
   const ready = flat.ready.then(async () => {
     if (ctx.flat()) return;
     try {
       const { build } = await load();
       const made = await build(ctx); if (gone) return made.dispose();
       made.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); made.canvas.remove(); flat.el.hidden = false; room = null; ctx.redraw(); });
+      if (width) made.resize?.(width, height);  // the stage was measured while this was being built
       room = made; el.append(made.canvas); flat.el.hidden = true; ctx.redraw();
     } catch (e) { console.info('Museum: showing the drawing instead of the 3D scene.', e.message); }
   });
-  return { el, ready, get solid() { return !!room; }, render(m) { room ? room.render(m) : flat.render(m); }, resize(w, h) { flat.resize?.(w, h); room?.resize(w, h); }, dispose() { gone = true; room?.dispose(); flat.dispose?.(); } };
+  return { el, ready, get solid() { return !!room; }, render(m) { room ? room.render(m) : flat.render(m); }, resize(w, h) { width = w; height = h; flat.resize?.(w, h); room?.resize?.(w, h); }, dispose() { gone = true; room?.dispose(); flat.dispose?.(); } };
 }
 
 export class Stage {

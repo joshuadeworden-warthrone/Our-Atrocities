@@ -26,8 +26,9 @@ export async function kit(ctx, { files = {}, background = '#05060a', fog, fov = 
       done(parent = scene) { shapes.forEach((g, i) => { if (!put[i].length) return; const m = keep(new THREE.InstancedMesh(g, material, put[i].length)); m.castShadow = m.receiveShadow = shadows; put[i].forEach((x, k) => m.setMatrixAt(k, x)); parent.add(m); }); },
     };
   };
+  const sharp = document.documentElement.classList.contains('oa-lite') ? 1 : light ? 2 : 1.75;  // a phone's picture is small: twice its size is still fewer points than a computer's
   let ratio = 1, held = true, slow = 0, last = 0, width = 1600, height = 900;
-  const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, light ? 1 : 1.75) * (held ? 1 : ratio)); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
+  const size = () => { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, sharp) * (held ? 1 : ratio)); renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix(); };
   const finish = draw => ({
     canvas: renderer.domElement,
     resize(w, h) { width = w; height = h; size(); },
