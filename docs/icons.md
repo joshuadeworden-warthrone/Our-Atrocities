@@ -1,6 +1,6 @@
 # Icons and emblems
 
-There are two families, both from the owner's approved sheets. **Emblems** (sculpted gold) stand for places: the Control Center's tiles and the ways in on the home page. **Line icons** are for controls, the header, the compact size and anything under 40 pixels.
+There are two families, both from the owner's approved sheets. **Emblems** (sculpted gold) stand for places: the Control Center's button and tiles, and the ways in on the home page. **Line icons** are for controls, the header, the compact size and anything under 40 pixels, except the Control Center's button, which wears its emblem at 32 by the owner's wish.
 
 ## Emblems
 `data/emblems.json` is the registry. Masters are transparent PNGs in `assets/img/emblems/masters`, cut one by one from the sheets at the size they were drawn (about 200 pixels, so nothing larger than about 100 on screen stays sharp). `python3 scripts/build_emblems.py` makes `name-96.webp` and `name-192.webp`, evened out so that all look the same size. Ten masters have no web size (`master_only`): controls use line icons.

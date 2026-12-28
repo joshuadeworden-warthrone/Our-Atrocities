@@ -36,7 +36,7 @@
   }
   let mine = clean({});
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(mine)); return true; } catch { say(tr('This browser is not keeping changes, so they last until you leave.', 'Este navegador no guarda los cambios; duran hasta que salgas.')); return false; } }
-  function dress() { panel.classList.toggle('cc-compact', mine.density === 'compact'); panel.classList.toggle('cc-icons', !mine.words); panel.querySelectorAll('.cc-tile').forEach(a => { if (mine.words) a.removeAttribute('title'); else a.title = a.textContent; }); }
+  function dress() { panel.classList.toggle('cc-compact', mine.density === 'compact'); panel.classList.toggle('cc-icons', !mine.words); panel.querySelectorAll('.cc-tile').forEach(a => { if (mine.words) a.removeAttribute('title'); else a.title = a.querySelector('span').textContent; }); }
   const live = el('p', { class: 'sr-only cc-live', role: 'status', style: 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0' }); panel.append(live);
   const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 30); };
 
@@ -70,7 +70,7 @@
   const TOOLS = [
     ['[data-story].record', [['cite', 'Cite this record', 'Citar este registro', '[data-cite-title]'], ['save', 'Save this record', 'Guardar este registro', '[data-oa-save="record"][aria-pressed="false"]'], ['sources', 'See its sources', 'Ver sus fuentes', '.record-sources', 'show'], ['place', 'See it on the Atlas', 'Verlo en el Atlas', '.record-go[href*="atlas.html"]']]],
     ['#oa-canvas-tools', [['layers', 'Map layers', 'Capas del mapa', '#oa-layer-panel:not([open])>summary'], ['borders', 'Borders by year', 'Fronteras por año', '#t-borders'], ['filter', 'Filters', 'Filtros', '#toggle-filters'], ['flat-map', 'Flat map', 'Mapa plano', '[data-view="map"][aria-pressed="false"]'], ['globe', 'Globe', 'Globo', '[data-view="globe"][aria-pressed="false"]'], ['today', 'On this day', 'Un día como hoy', '#otd-btn']]],
-    ['#mu-stage', [['play', 'Play or pause', 'Reproducir o pausar', '#mu-play'], ['chapters', 'Chapters', 'Capítulos', '#mu-chapters:not([open])>summary'], ['transcript', 'Transcript', 'Transcripción', '#script', 'show'], ['lens', 'Examine the evidence', 'Examinar las pruebas', '#tab-investigate']]],
+    ['#mu-stage', [['play', 'Play or pause', 'Reproducir o pausar', '#mu-poster [data-start="full"],#mu-play'], ['chapters', 'Chapters', 'Capítulos', '#mu-chapters:not([open])>summary'], ['transcript', 'Transcript', 'Transcripción', '#script', 'show'], ['lens', 'Examine the evidence', 'Examinar las pruebas', '#tab-investigate']]],
     ['#s-enter', [['altar', 'My altar', 'Mi altar', '#inside=altar'], ['calendar', 'My calendar', 'Mi calendario', '#inside=calendar'], ['journal', 'My journal', 'Mi diario', '#inside=journal'], ['practice', 'Guided practice', 'Práctica guiada', '#inside=practice']]],
     ['#ob-stage', [['clock', 'Choose a time', 'Elegir la hora', '#ob-when'], ['constellation', 'What to show', 'Qué mostrar', '#ob-layers'], ['lens', 'Find in the sky', 'Buscar en el cielo', '#ob-find']]],
   ];
@@ -78,13 +78,13 @@
     const set = TOOLS.find(t => document.querySelector(t[0])); if (!set) return [];
     return set[1].map(([icon, en, sp, to, how]) => {
       if (/^#inside=/.test(to)) return { icon, name: tr(en, sp), href: here + to };
-      const target = document.querySelector(to); if (!target || !target.getClientRects().length || target.disabled || target.closest('[inert]')) return null;
+      const target = [...document.querySelectorAll(to)].find(e => e.getClientRects().length && !e.disabled && !e.closest('[inert]')); if (!target) return null;  // the first one that can be used now
       return { icon, name: tr(en, sp), run() { nav.close(); if (how !== 'show') { target.focus({ preventScroll: true }); target.click(); return; } if (target.tagName === 'DETAILS') target.open = true; if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); } };
     }).filter(Boolean).slice(0, 4);
   }
 
-  const chip = x => x.run ? el('button', { type: 'button', class: 'cc-chip', title: !mine.words && x.name, onclick: x.run }, ico(x.icon), el('span', {}, x.name)) : el('a', { class: 'cc-chip', href: x.href, title: !mine.words && x.name }, ico(x.icon), el('span', {}, x.name));
-  const called = p => tr(p.en, p.es), pinned = () => mine.pins.map(place).filter(Boolean).map(p => ({ icon: p.icon, name: called(p), href: at(p.href) }));
+  const chip = x => x.run ? el('button', { type: 'button', class: 'cc-chip', title: !mine.words && x.name, onclick: x.run }, ico(x.icon), el('span', {}, x.name)) : el('a', { class: 'cc-chip', href: x.href, 'data-cc': x.id, title: !mine.words && x.name }, ico(x.icon), el('span', {}, x.name));
+  const called = p => tr(p.en, p.es), pinned = () => mine.pins.map(place).filter(Boolean).map(p => ({ id: p.id, icon: p.icon, name: called(p), href: at(p.href) }));
   const part = (name, box) => el('div', { role: 'group', 'aria-label': name }, el('p', { class: 'cc-h' }, name), box);
   function paint() {
     dress(); fresh = false; const pins = pinned(), again = shortcuts(), now = tools(); if (fresh) keep();
@@ -92,7 +92,7 @@
       pins.length && part(tr('Pinned', 'Fijados'), el('div', { class: 'cc-line' }, ...pins.map(chip))),
       now.length && part(tr('On this page', 'En esta página'), el('div', { class: 'cc-line' }, ...now.map(chip))),
       again.length && part(tr('For you', 'Para ti'), el('div', { class: 'cc-quick' }, ...again.map(x => el('a', { class: 'cc-go', href: x.href, onclick: x.done }, ico(x.icon), el('span', {}, el('b', {}, x.name), el('small', {}, x.note)))))),
-    ].filter(Boolean)); own.hidden = !own.children.length;
+    ].filter(Boolean)); own.hidden = !own.children.length; hint.hidden = pins.length > 0;
   }
 
   /* ---------- Theia's line ---------- */
@@ -188,6 +188,42 @@
   const tune = el('button', { type: 'button', onclick: () => custom() }, ico('customize'), tr('Customize', 'Personalizar'));
   less.append(el('div', { class: 'cc-tools' }, el('button', { type: 'button', lang: es ? 'en' : 'es', onclick: swap }, ico('language'), es ? 'English' : 'Español'), tune));
 
-  const control = window.OAControl = { on: false, show() { mineBox?.remove(); mineBox = null; clear(); front(true); paint(); body.scrollTop = 0; }, hide() { mineBox?.remove(); mineBox = null; clear(); front(true); } };
+  const hint = el('p', { class: 'cc-hint' }, ico('pin'), tr('Press and hold a place to pin it', 'Mantén pulsado un lugar para fijarlo')); less.querySelector('.cc-tools').before(hint);
+
+  /* ---------- Press and hold to pin ---------- */
+  // Customize does the same without holding, so the keyboard and a screen reader lose nothing.
+  const toast = el('div', { class: 'cc-told', hidden: true }); panel.append(el('div', { class: 'cc-told-at' }, toast)); let fade;
+  function told(text, undo) { clearTimeout(fade); toast.replaceChildren(el('span', {}, text), ...(undo ? [el('button', { type: 'button', onclick: () => { undo(); toast.hidden = true; } }, tr('Undo', 'Deshacer'))] : [])); toast.hidden = false; say(text); fade = setTimeout(() => { toast.hidden = true; }, 6000); }
+  function pin(id) {
+    const p = place(id), was = [...mine.pins]; if (!p) return;
+    if (was.includes(id)) mine.pins = was.filter(x => x !== id); else if (was.length >= MOST) { told(tr(`${MOST} places are pinned already. Hold one to unpin it.`, `Ya hay ${MOST} lugares fijados. Mantén pulsado uno para quitarlo.`)); return; } else mine.pins.push(id);
+    keep(); paint(); told(`${called(p)}: ${was.includes(id) ? tr('unpinned', 'quitado') : tr('pinned', 'fijado')}`, () => { mine.pins = was; keep(); paint(); });
+  }
+  let hold = 0, held = false, from = null;
+  const letGo = () => { clearTimeout(hold); hold = 0; from?.a.classList.remove('cc-held'); from = null; };
+  panel.addEventListener('pointerdown', e => {
+    letGo(); held = false; const a = e.target.closest('a[data-cc]'); if (!a || e.button || !control.on || !place(a.dataset.cc)) return;
+    from = { a, x: e.clientX, y: e.clientY }; a.classList.add('cc-held'); hold = setTimeout(() => { held = true; letGo(); try { navigator.vibrate?.(12); } catch { /* no matter */ } pin(a.dataset.cc); }, 500);
+  });
+  panel.addEventListener('pointermove', e => { if (from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) letGo(); });
+  for (const k of ['pointerup', 'pointercancel', 'pointerleave']) panel.addEventListener(k, letGo);
+  panel.addEventListener('scroll', letGo, { passive: true, capture: true });
+  panel.addEventListener('click', e => { if (held) { held = false; if (e.target.closest('a[data-cc]')) { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
+  panel.addEventListener('contextmenu', e => { if ((hold || held) && e.target.closest('a[data-cc]')) e.preventDefault(); });
+  panel.addEventListener('dragstart', e => { if (e.target.closest?.('a[data-cc]')) e.preventDefault(); });
+
+  /* ---------- Swipe down to close, on a phone ---------- */
+  const phone = matchMedia('(max-width:650px)'); let swipe = null;
+  const settle = () => { panel.style.transform = ''; swipe = null; };
+  panel.addEventListener('touchstart', e => { swipe = phone.matches && e.touches.length === 1 && panel.scrollTop <= 0 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), by: 0, on: false } : null; }, { passive: true });
+  panel.addEventListener('touchmove', e => {
+    if (!swipe || held) return; const dx = e.touches[0].clientX - swipe.x, dy = e.touches[0].clientY - swipe.y;
+    if (!swipe.on) { if (Math.hypot(dx, dy) < 6) return; if (dy <= Math.abs(dx) || e.touches.length > 1) { swipe = null; return; } swipe.on = true; panel.style.transition = 'none'; }
+    if (e.cancelable) e.preventDefault(); swipe.by = Math.max(0, dy); panel.style.transform = `translateY(${swipe.by}px)`;
+  }, { passive: false });
+  panel.addEventListener('touchend', () => { if (!swipe?.on) { swipe = null; return; } const far = swipe.by > 120 || (swipe.by > 40 && swipe.by / (Date.now() - swipe.t) > .5); panel.style.transition = ''; settle(); if (far) nav.close(true); });
+  panel.addEventListener('touchcancel', () => { panel.style.transition = ''; settle(); });
+
+  const control = window.OAControl = { on: false, show() { mineBox?.remove(); mineBox = null; clear(); front(true); paint(); body.scrollTop = 0; }, hide() { letGo(); toast.hidden = true; mineBox?.remove(); mineBox = null; clear(); front(true); } };
   control.ready = fetch(`${base}data/control-center.json${nav.version}`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { Object.assign(DATA, d); mine = clean(read(KEY, {})); control.on = true; if (cc.open) control.show(); });
 })();

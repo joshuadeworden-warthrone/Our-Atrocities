@@ -94,7 +94,10 @@
   var SOFT = {}; 'crime atrocity abuse history empire government army military soldier victim killing'.split(' ').forEach(function (w) { SOFT[w] = 1; });
   var synonyms = []; // a subject and the words records use for it: a record may say "Stonewall" and never "LGBT"
   var spanish = [], spanishSmall = {}; // Spanish words for what the records call by an English name
+  var names = []; // a record's other names, and its title
+  var scripts = []; // names written in Chinese, Arabic, Cyrillic and other scripts, and the titles of the records they mean
   var strong = {}; // words that stand in a title, a place, a kind or a responsible party. A bold guess at a typo may only land on one of these.
+  var elsewhere = {}; // words in the names of what the museum, Belief & Power, the Sanctuary and Stolen Lives hold
   var FIELDS = { title: 5, place: 3, who: 3, types: 2, body: 1 };
 
   /* ---------- Text helpers ---------- */
@@ -150,6 +153,8 @@
   function otherWords(x) {
     synonyms = Object.keys(x.synonyms || {}).map(function (k) { return [norm(k), x.synonyms[k].map(norm).map(stem)]; }).sort(byLength);
     spanish = Object.keys(x.spanish || {}).map(function (k) { return [norm(k), x.spanish[k]]; }).sort(byLength);
+    names = Object.keys(x.names || {}).map(function (k) { return [k, norm(x.names[k]), x.names[k]]; }).sort(byLength);
+    scripts = Object.keys(x.scripts || {}).map(function (k) { return [k.normalize('NFC').toLowerCase(), x.scripts[k]]; }).sort(byLength);
     spanishSmall = {}; (x.spanish_small || []).forEach(function (w) { spanishSmall[norm(w)] = 1; });
   }
   function load() {
@@ -161,8 +166,7 @@
         Object.keys(ix.aliases || {}).forEach(function (k) { userAliases.push([norm(k), norm(ix.aliases[k])]); });
         earlier = ix.earlier || {}; groups = Object.keys(ix.groups || {}).map(function (k) { return [norm(k), ix.groups[k].map(norm).map(stem)]; }); otherWords(ix);
         usStates = ix.states || []; murders = ix.cases || []; profiles = ix.profiles || []; sanctuary = ix.sanctuary || []; museum = ix.museum || [];
-        var ids=new Set(ix.events.map(function(e){return e.id;})); build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
-        return;
+        var ids=new Set(ix.events.map(function(e){return e.id;})); return build(ix.events.concat(extra.filter(function(e){return !ids.has(e.id);}), (ix.people || []).map(personDoc), (ix.leaders || []).map(leaderDoc)));
       }
       return Promise.all([get('data/events.json'), get('data/good.json'), get('data/current-patches.json'), get('data/places.json'), get('data/theia-aliases.json'), get('data/people.json'), get('data/leaders.json')]).then(function (res) {
         otherWords(res[4] || {});
@@ -180,17 +184,23 @@
         });
         usStates = res[3] && res[3].states ? Object.keys(res[3].states) : [];
         all = all.filter(function (e) { return e && e.id && e.title && e.type; });
-        build(all.concat(((res[5] && res[5].people) || []).filter(function (p) { return p.id && p.name; }).map(personDoc), ((res[6] && res[6].leaders) || []).map(leaderDoc)));
+        return build(all.concat(((res[5] && res[5].people) || []).filter(function (p) { return p.id && p.name; }).map(personDoc), ((res[6] && res[6].leaders) || []).map(leaderDoc)));
       });
     });
     return ready;
   }
 
+  // Lets a tap or a key through between two pieces of work. Not a timer: those wait a second in a tab that is not in front.
+  function breathe(next) {
+    if (typeof MessageChannel === 'undefined') { setTimeout(next, 0); return; }
+    var c = new MessageChannel(); c.port1.onmessage = function () { c.port1.close(); next(); }; c.port2.postMessage(0);
+  }
+  // Reads every record into the index, a few at a time, so that a phone never stands still while the first search is made ready.
   function build(list) {
     events = list; byId = {}; docs = []; df = {}; strong = {}; fuzzCache = {};
     var sums = {};
     Object.keys(FIELDS).forEach(function (f) { sums[f] = 0; });
-    list.forEach(function (e) {
+    function read(e) {
       byId[e.id] = e;
       var s = e.sections || {};
       var said = (s.what_those_responsible_said || []).map(function (q) { return (q.speaker || '') + ' ' + (q.quote || ''); }).join(' ');
@@ -216,41 +226,71 @@
       d.titleNorm = norm(e.title).replace(/^the (?=.)/, ''); d.said = ' ' + norm([raw.place, raw.who, raw.body].join(' ')) + ' ';
       Object.keys(seenTerm).forEach(function (t) { df[t] = (df[t] || 0) + 1; });
       docs.push(d);
+    }
+    return new Promise(function (done, failed) {
+      var at = 0;
+      (function some() {
+        try {
+          var until = Date.now() + 12; while (at < list.length && Date.now() < until) read(list[at++]);
+          if (at < list.length) breathe(some); else { finish(); done(); }
+        } catch (err) { failed(err); }
+      })();
     });
-    Object.keys(FIELDS).forEach(function (f) { avgLen[f] = sums[f] / Math.max(1, list.length); });
+    function finish() {
+      Object.keys(FIELDS).forEach(function (f) { avgLen[f] = sums[f] / Math.max(1, list.length); });
+      elsewhere = {}; [museum, profiles, sanctuary, murders].forEach(function (l) { l.forEach(function (x) { tokens(x.name).forEach(function (t) { elsewhere[t] = 1; }); }); });
 
-    // Names Theia can recognise: every responsible party and country in the data, plus common aliases.
-    entityIndex = {};
-    list.forEach(function (e) {
-      parties(e).concat(countries(e)).forEach(function (n) { entityIndex[norm(n)] = n; });
-    });
-    Object.keys(ENTITY_ALIASES).forEach(function (k) { entityIndex[k] = ENTITY_ALIASES[k]; });
-    var keys = {};
-    Object.keys(TYPE_WORDS).forEach(function (t) { TYPE_WORDS[t].forEach(function (w) { keys[norm(w)] = { kind: 'type', value: t }; }); });
-    Object.keys(entityIndex).forEach(function (k) { if (k.length > 1) keys[k] = { kind: 'entity', value: entityIndex[k] }; });
-    usStates.forEach(function (s) { keys[norm(s)] = { kind: 'usstate', value: s }; });
-    Object.keys(REGION_WORDS).forEach(function (w) { keys[w] = { kind: 'region', value: REGION_WORDS[w] }; });
-    phraseKeys = Object.keys(keys).sort(function (a, b) { return b.split(' ').length - a.split(' ').length || b.length - a.length; })
-      .map(function (k) { return { key: k, info: keys[k] }; });
+      // Names Theia can recognise: every responsible party and country in the data, plus common aliases.
+      entityIndex = {};
+      list.forEach(function (e) {
+        parties(e).concat(countries(e)).forEach(function (n) { entityIndex[norm(n)] = n; });
+      });
+      Object.keys(ENTITY_ALIASES).forEach(function (k) { entityIndex[k] = ENTITY_ALIASES[k]; });
+      var keys = {};
+      Object.keys(TYPE_WORDS).forEach(function (t) { TYPE_WORDS[t].forEach(function (w) { keys[norm(w)] = { kind: 'type', value: t }; }); });
+      Object.keys(entityIndex).forEach(function (k) { if (k.length > 1) keys[k] = { kind: 'entity', value: entityIndex[k] }; });
+      usStates.forEach(function (s) { keys[norm(s)] = { kind: 'usstate', value: s }; });
+      Object.keys(REGION_WORDS).forEach(function (w) { keys[w] = { kind: 'region', value: REGION_WORDS[w] }; });
+      phraseKeys = Object.keys(keys).sort(function (a, b) { return b.split(' ').length - a.split(' ').length || b.length - a.length; })
+        .map(function (k) { return { key: k, info: keys[k] }; });
+    }
   }
 
   /* ---------- Understanding the question ---------- */
   // One way of writing for things written several ways, and English for the Spanish words Theia knows.
-  function canon(q) {
+  function canon(q, say) {
+    var written = String(q).normalize('NFC').toLowerCase(); scripts.forEach(function (w) { if (written.indexOf(w[0]) === -1) return; if (say) say.push(w[1]); q = written = written.split(w[0]).join(' ' + w[1] + ' '); });
     var s = ' ' + norm(q) + ' ', was = s, es = false;
+    names.forEach(function (n) { if (s.indexOf(' ' + n[0] + ' ') !== -1 && s.indexOf(' ' + n[1] + ' ') === -1) { s = s.split(' ' + n[0] + ' ').join(' ' + n[1] + ' '); if (say) say.push(n[2]); } });
     s = s.replace(/ (?:world war|ww) ?(?:2|two) /g, ' world war ii ').replace(/ (?:world war|ww) ?(?:1|one) /g, ' world war i ').replace(/ second world war /g, ' world war ii ').replace(/ first world war /g, ' world war i ');
-    spanish.forEach(function (w) { if (s.indexOf(' ' + w[0] + ' ') !== -1) { s = s.split(' ' + w[0] + ' ').join(' ' + w[1] + ' '); es = true; } });
+    spanish.forEach(function (w) { if (s.indexOf(' ' + w[0] + ' ') !== -1) { s = s.split(' ' + w[0] + ' ').join(' ' + w[1] + ' '); es = true; if (say) say.push(w[1]); } });
     if (es) s = ' ' + s.trim().split(' ').filter(function (w) { return !spanishSmall[w]; }).join(' ') + ' ';
     return s === was ? q : s.trim();
   }
+  // "1914-18", "1940..1950" and "1940–1950" are ranges.
+  function dashes(q, said) {
+    return String(q).replace(/(^|[^\d-])(\d{3,4})\s*(?:\.\.|[-\u2013\u2014])\s*(\d{4}|\d{2,3})(?![-\d])/g, function (m, before, a, b) {
+      var end = b.length < a.length ? a.slice(0, a.length - b.length) + b : b; if (+end < +a) return m;
+      if (said) said.push(a, b); return before + a + ' to ' + end;
+    });
+  }
   function parse(asked) {
-    var q = canon(asked);
-    var p = { raw: asked, q: q, swaps: [], terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
+    var also = [], q = canon(asked, also);
+    var p = { also: also, raw: asked, q: q, swaps: [], kindWords: [], terms: [], types: [], entities: [], regions: [], usrole: '', usstate: '', from: null, to: null, sort: '', theories: false, onlyDisproven: false,
       good: false, nations: [], verified: false, now: false, count: false, disputed: false, understood: [] };
     groups.forEach(function (g) { if ((' ' + norm(q) + ' ').indexOf(' ' + g[0] + ' ') !== -1) p.nations = g[1]; });
     synonyms.forEach(function (g) { if ((' ' + norm(q) + ' ').indexOf(' ' + g[0] + ' ') !== -1 && !p.swaps.some(function (x) { return x.words.join(' ').indexOf(g[0]) !== -1; })) p.swaps.push({ words: tokens(g[0]), alts: g[1] }); });
     var spent = {}; // words that set a date, an order or a kind of record, so they are not part of the subject
-    var other = expandAliases(norm(q)), s = ' ' + other + ' ';
+    var dated = [], other = expandAliases(norm(q), also), s = ' ' + expandAliases(norm(dashes(q, dated))) + ' ';
+    dated.forEach(function (d) { spent[d] = 1; });
+    // Years with an era: "44 BCE" becomes @-44 and "79 CE" @79, so that short and early years can be told from other numbers.
+    var era = function (re, fn) { s = s.replace(re, function (m) { tokens(m).forEach(function (t) { spent[t] = 1; }); return fn.apply(null, arguments); }); };
+    era(/ (\d{1,2})(?:st|nd|rd|th) century (?:bce|bc|b c e|b c)(?= )/g, function (m, c) { p.from = -c * 100; p.to = -(c - 1) * 100 - 1; return ' '; });
+    era(/ (\d{1,4}) (to|and|until|through) (\d{1,4}) (?:bce|bc|b c e|b c)(?= )/g, function (m, a, w, b) { return ' @-' + a + ' ' + w + ' @-' + b; });
+    era(/ (\d{1,4}) (?:bce|bc|b c e|b c)(?= )/g, function (m, y) { return ' @-' + y; });
+    era(/ (\d{1,4}) (?:ce|ad)(?= )/g, function (m, y) { return ' @' + y; });
+    era(/ ad (\d{1,4})(?= )/g, function (m, y) { return ' @' + y; });
+    var num = function (y) { return +String(y).replace('@', ''); };
     var take = function (re, fn) { s = s.replace(re, function (m) { tokens(m).forEach(function (t) { spent[t] = 1; }); fn.apply(null, arguments); return ' '; }); };
     var thisYear = new Date().getFullYear();
     take(/ (?:verified only|verified records only|published only|published records only|only verified|only published)(?= )/g,function(){p.verified=true;});
@@ -262,16 +302,17 @@
     // The U.S. relationship lens (app.js #us=<bucket>).
     US_ROLE_WORDS.forEach(function (r) { take(r[0], function () { p.usrole = r[1]; }); });
 
-    take(/ between (\d{3,4}) (?:and|to) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
-    take(/ from (\d{3,4}) (?:to|until|through) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
-    take(/ (\d{3,4}) (?:to|until|through) (\d{3,4})(?= )/g, function (m, a, b) { p.from = +a; p.to = +b; });
+    take(/ (?:from |between )?(?:the )?(\d{3})0s (?:to|and|until|through) (?:the )?(\d{3})0s(?= )/g, function (m, a, b) { p.from = +a * 10; p.to = +b * 10 + 9; });
+    take(/ between (@-?\d{1,4}|\d{3,4}) (?:and|to) (@-?\d{1,4}|\d{3,4})(?= )/g, function (m, a, b) { p.from = num(a); p.to = num(b); });
+    take(/ from (@-?\d{1,4}|\d{3,4}) (?:to|until|through) (@-?\d{1,4}|\d{3,4})(?= )/g, function (m, a, b) { p.from = num(a); p.to = num(b); });
+    take(/ (@-?\d{1,4}|\d{3,4}) (?:to|until|through) (@-?\d{1,4}|\d{3,4})(?= )/g, function (m, a, b) { p.from = num(a); p.to = num(b); });
     take(/ (\d{1,2})(?:st|nd|rd|th) century(?= )/g, function (m, c) { p.from = (c - 1) * 100; p.to = c * 100 - 1; });
     take(/ (\d{2})00s(?= )/g, function (m, c) { p.from = +c * 100; p.to = +c * 100 + 99; });
     take(/ (\d{3})0s(?= )/g, function (m, d) { p.from = +d * 10; p.to = +d * 10 + 9; });
     take(/ (\d{2})s(?= )/g, function (m, d) { var y = 1900 + +d; p.from = y; p.to = y + 9; });
-    take(/ (?:since|after) (\d{3,4})(?= )/g, function (m, y) { p.from = +y; });
-    take(/ before (\d{3,4})(?= )/g, function (m, y) { p.to = +y; });
-    take(/ (?:in )?(1[0-9]{3}|20[0-9]{2})(?= )/g, function (m, y) { p.from = +y; p.to = +y; });
+    take(/ (?:since|after) (@-?\d{1,4}|\d{3,4})(?= )/g, function (m, y) { p.from = num(y); });
+    take(/ (?:before|until) (@-?\d{1,4}|\d{3,4})(?= )/g, function (m, y) { p.to = num(y); });
+    take(/ (?:in )?(@-?\d{1,4}|1[0-9]{3}|20[0-9]{2})(?= )/g, function (m, y) { p.from = num(y); p.to = num(y); });
 
     take(/ (deadliest|largest|biggest|worst|bloodiest|most deadly|most killed|highest death toll)(?= )/g, function () { p.sort = 'deadliest'; });
     take(/ (latest|newest|most recent|recent)(?= )/g, function () { p.sort = 'newest'; });
@@ -279,7 +320,7 @@
     take(/ how many (?:people )?(?:were )?(?:killed|died|dead|deaths|victims)?(?= )/g, function () { p.count = true; });
     take(/ (death toll|body count|killed|deaths|died|victims)(?= )/g, function () { p.count = true; });
     take(/ (now|ongoing|current|currently|today|in court|on trial|cases?)(?= )/g, function () { p.now = true; });
-    take(/ (debunked|disproven|hoax|fake|false)(?= )/g, function () { p.theories = true; p.onlyDisproven = true; });
+    take(/ (debunked|disproven|hoax|fake|false)(?= )/g, function () { p.theories = true; p.onlyDisproven = !/^(?:is|are|was|were|did) /.test(norm(q)); }); // "Is it fake?" asks for the rating, whatever it is
     take(/ (conspiracy theories|conspiracy theory|conspiracy|conspiracies|theories|theory|myth|myths|rumou?r)(?= )/g, function () { p.theories = true; });
     take(/ (disputed|contested|debated|controversial)(?= )/g, function () { p.disputed = true; });
     take(/ (good things?|did right|got right|positive|helped|good)(?= )/g, function () { p.good = true; });
@@ -299,6 +340,7 @@
       var needle = ' ' + k.key + ' ';
       if (padded.indexOf(needle) === -1) return;
       padded = padded.split(needle).join(' '); tokens(k.key).forEach(function (t) { p.eaten[t] = 1; });
+      if (k.info.kind === 'type') p.kindWords = p.kindWords.concat(tokens(k.key));
       if (k.info.kind === 'type') { if (p.types.indexOf(k.info.value) === -1) p.types.push(k.info.value); }
       else if (k.info.kind === 'usstate') p.usstate = k.info.value;
       else if (k.info.kind === 'region') k.info.value.forEach(function (r) { if (p.regions.indexOf(r) === -1) p.regions.push(r); });
@@ -338,10 +380,11 @@
   /* ---------- Ranking ---------- */
   // Aliases from data/theia-aliases.json, longest first: "shoah" is searched as "holocaust".
   var userAliases = [];
-  function expandAliases(s) {
+  function expandAliases(s, say) {
     var out = ' ' + s + ' ';
     userAliases.slice().sort(function (a, b) { return b[0].length - a[0].length; }).forEach(function (a) {
-      out = out.split(' ' + a[0] + ' ').join(' ' + a[1] + ' ');
+      if (out.indexOf(' ' + a[0] + ' ') === -1) return;
+      out = out.split(' ' + a[0] + ' ').join(' ' + a[1] + ' '); if (say) say.push(a[1]);
     });
     return out.trim();
   }
@@ -369,6 +412,8 @@
     return terms.map(function (t) {
       if (Array.isArray(t)) return t;
       if (df[t] || t.length < 5 || /^\d+$/.test(t)) return [t];
+      // The name of something in another section of the site ("Galileo" in the museum) is not a misspelled "Galilee".
+      if (elsewhere[t]) { if (p) (p.missing = p.missing || []).push(t); return [t]; }
       if (!fuzzCache[t]) {
         var max = t.length >= 7 ? 2 : 1, hits = [];
         // A guess keeps the first letter. A short word, or one two edits away, must be a word the records are named by,
@@ -465,7 +510,8 @@
       if(p.verified && e.status!=='published')return false;
       if (p.usrole && (!e.us_role || e.us_role.bucket !== p.usrole)) return false;
       if (p.regions.length && regionOf && e.location && p.regions.indexOf(regionOf(e)) === -1) return false;
-      if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; })) return false;
+      // With dates set, a title that says the kind counts too: "wars 100 BCE to 1 BCE" finds the Gallic Wars, filed as a conquest.
+      if (p.types.length && !typesOf(e).some(function (t) { return p.types.indexOf(t) !== -1; }) && !((p.from != null || p.to != null) && !isPerson(e) && p.kindWords.some(function (w) { return tokens(e.title).indexOf(w) !== -1; }))) return false;
       if (p.entities.length && !p.entities.every(function (n) { return entityMatch(e, n); })) return false;
       if (p.usstate && (e.location.country !== 'United States' || norm(e.location.name).indexOf(norm(p.usstate)) === -1)) return false;
       if (p.from != null && endYear(e) != null && endYear(e) < p.from) return false;
@@ -590,9 +636,93 @@
     }
     return { p: p, r: r };
   }
+  /* ---------- Exact searches: "a phrase", AND, OR, NOT, -word, source:word and parentheses ---------- */
+  var FIELD_NAMES = { title: 'title', titulo: 'title', place: 'place', country: 'place', lugar: 'place', pais: 'place', source: 'source', publisher: 'source', fuente: 'source', by: 'who', who: 'who', type: 'types', kind: 'types', tipo: 'types', status: 'status', evidence: 'evidence' };
+  var FIELD_RE = /(^|[\s(-])(title|titulo|título|place|country|lugar|pais|país|source|publisher|fuente|by|who|type|kind|tipo|status|evidence):(?=\S)/i;
+  // The search as a tree, or null when it is an ordinary one. Words that stand together stay one search, read as always.
+  function logicOf(q) {
+    q = String(q).replace(/[\u201c\u201d\u00ab\u00bb]/g, '"').trim();
+    var shouted = !/[a-z]/.test(q) && q.split(/\s+/).length > 4; // a title in capitals is not a search with AND in it
+    var marked = /"[^"]*[^\s"][^"]*"/.test(q) || /(?:^|[\s(])-(?=[a-z"(])/i.test(q) || FIELD_RE.test(q) || (!shouted && /(?:^|[\s)])(?:AND|OR|NOT)(?=[\s(])/.test(q));
+    if (!marked || docs.some(function (d) { return norm(d.e.title) === norm(q); })) return null;
+    var list = [], re = /\s*(?:(\()|(\))|(-)(?=[a-z"(])|([a-z\u00c0-\u024f]+):(?:"([^"]*)"|([^\s()"]+))|"([^"]*)"|([^\s()"]+)|("))/iy, m, at = 0;
+    while (at < q.length && (re.lastIndex = at, m = re.exec(q))) {
+      at = re.lastIndex; var field = m[4] && FIELD_NAMES[norm(m[4])];
+      if (m[1]) list.push({ op: '(' }); else if (m[2]) list.push({ op: ')' }); else if (m[3]) list.push({ op: 'minus' });
+      else if (field) list.push({ field: field, text: m[5] || m[6] || '' });
+      else if (m[4]) list.push({ word: m[0].trim() });
+      else if (m[7] != null) { if (norm(m[7])) list.push({ phrase: m[7].trim() }); }
+      else if (m[8]) list.push(!shouted && /^(?:AND|OR|NOT)$/.test(m[8]) ? { op: m[8] } : { word: m[8] });
+    }
+    var i = 0;
+    function run() { var w = []; while (list[i] && list[i].word) w.push(list[i++].word); return { run: w.join(' ') }; }
+    function factor() {
+      var t = list[i];
+      if (t.op === 'NOT') { i++; return list[i] && list[i].op !== ')' && list[i].op !== 'OR' ? { not: factor() } : null; }
+      if (t.op === 'minus') { i++; if (!list[i]) return null; return { not: list[i].word ? { run: list[i++].word } : factor() }; } // "-word" leaves out that one word
+      if (t.op === '(') { i++; var inner = either(); if (list[i] && list[i].op === ')') i++; return inner; }
+      if (t.word) return run();
+      i++; return t.op ? null : t;
+    }
+    function all() {
+      var out = []; while (list[i] && list[i].op !== 'OR' && list[i].op !== ')') { if (list[i].op === 'AND') { i++; continue; } var f = factor(); if (f && (f.run == null || norm(f.run))) out.push(f); }
+      return out.length === 1 ? out[0] : out.length ? { and: out } : null;
+    }
+    function either() { var out = [all()]; while (list[i] && list[i].op === 'OR') { i++; out.push(all()); } out = out.filter(Boolean); return out.length === 1 ? out[0] : out.length ? { or: out } : null; }
+    var tree = null; while (i < list.length) { var next = either(); if (next) tree = tree ? { and: [tree, next] } : next; if (list[i] && list[i].op === ')') i++; }
+    return tree;
+  }
+  function holdsAll(d, words) { return words.length > 0 && words.every(function (t) { return Object.keys(FIELDS).some(function (f) { return d.tf[f][t]; }); }); }
+  function runLogic(q, tree, ids, publishedOnly) {
+    var scope = ids && new Set(ids), concepts = [], empty = [], fixed = [], p = parse('');
+    var pool = docs.filter(function (d) { return (isPerson(d.e) || !scope || scope.has(d.e.id)) && (!publishedOnly || d.e.status === 'published'); });
+    var leaf = function (test, strong) { var got = new Map(); pool.forEach(function (d) { if (test(d)) got.set(d, strong && strong(d) ? 1.5 : 0.5); }); return got; };
+    function look(n, out) { // out: this part is being left out, so it is read word for word and never guessed at
+      if (n.phrase) {
+        var words = ' ' + norm(n.phrase) + ' ', inTitle = function (d) { return (' ' + norm(d.e.title) + ' ').indexOf(words) !== -1; };
+        if (!out) tokens(n.phrase).forEach(function (t) { concepts.push([t]); });
+        return leaf(function (d) { return inTitle(d) || d.said.indexOf(words) !== -1; }, inTitle);
+      }
+      if (n.field) {
+        var asked = tokens(n.text), slug = norm(n.text), named = ENTITY_ALIASES[slug] || entityIndex[slug];
+        if (!out && (n.field === 'title' || n.field === 'source')) asked.forEach(function (t) { concepts.push([t]); });
+        return leaf(function (d) {
+          if (n.field === 'status') return (d.e.status === 'published') === /^pub/.test(slug);
+          if (n.field === 'evidence') return norm(d.e.evidence_strength).indexOf(slug) === 0;
+          if (n.field === 'source') return (d.e.sources || []).some(function (x) { var has = tokens([x.title, x.publisher, x.url].join(' ')); return asked.length && asked.every(function (t) { return has.indexOf(t) !== -1; }); });
+          if (named && (n.field === 'place' ? countries(d.e).indexOf(named) !== -1 : n.field === 'who' && parties(d.e).indexOf(named) !== -1)) return true;
+          return asked.length > 0 && asked.every(function (t) { return d.tf[n.field][t]; });
+        });
+      }
+      var r = parse(n.run); r.verified = publishedOnly;
+      var literal = r.subject.length ? leaf(function (d) { return holdsAll(d, r.subject); }) : new Map();
+      if (out) { if (r.entities.length && !r.terms.length) pool.forEach(function (d) { if (!isPerson(d.e) && r.entities.every(function (x) { return entityMatch(d.e, x); })) literal.set(d, 1); }); return literal; }
+      if (scope) r.scopedIds = scope;
+      var a = loosen(n.run, r, search(r, false)), top = a.r.reduce(function (m, x) { return Math.max(m, x.score); }, 0) || 1, got = new Map(), of = new Map(docs.map(function (d) { return [d.e, d]; }));
+      literal.forEach(function (v, d) { if ((r.from == null || isPerson(d.e) || endYear(d.e) == null || endYear(d.e) >= r.from) && (r.to == null || isPerson(d.e) || startYear(d.e) == null || startYear(d.e) <= r.to)) got.set(d, 0.05); });
+      a.r.forEach(function (x) { got.set(of.get(x.e), 0.05 + x.score / top + x.title / 14); });
+      if (scope) pool.forEach(function (d) { if (isPerson(d.e) && holdsAll(d, r.subject)) got.set(d, 0.5); });
+      (a.p.fixedPairs || []).forEach(function (f) { fixed.push(f); }); ((a.p.concepts || []).length ? a.p.concepts : r.subject.map(function (t) { return [t]; })).forEach(function (c) { concepts.push(c); });
+      return got;
+    }
+    function name(n) { return n.phrase ? '\u201c' + n.phrase + '\u201d' : n.field ? n.text : n.run; }
+    function walk(n, out) {
+      if (n.not) { var gone = walk(n.not, !out), rest = new Map(); pool.forEach(function (d) { if (!gone.has(d)) rest.set(d, 0); }); return rest; }
+      if (n.or) { var any = new Map(); n.or.forEach(function (x) { walk(x, out).forEach(function (v, d) { any.set(d, Math.max(v, any.get(d) || 0)); }); }); return any; }
+      if (n.and) { var parts = n.and.map(function (x) { return walk(x, out); }), all = new Map(); parts[0].forEach(function (v, d) { if (parts.every(function (m) { return m.has(d); })) all.set(d, parts.reduce(function (sum, m) { return sum + m.get(d); }, 0)); }); return all; }
+      var got = look(n, out); if (!got.size && !out) empty.push(name(n)); return got;
+    }
+    var rows = []; walk(tree, false).forEach(function (v, d) { rows.push({ e: d.e, score: v, title: 0, whole: 0, share: 1, all: true }); });
+    // A claim that was not asked for follows the documented records here too.
+    var last = function (r) { return isTheory(r.e) ? 1 : 0; };
+    rows.sort(function (a, b) { return last(a) - last(b) || b.score - a.score || (startYear(a.e) || 0) - (startYear(b.e) || 0) || a.e.title.localeCompare(b.e.title); });
+    p.raw = p.q = q; p.concepts = concepts; p.fixedPairs = fixed.length ? fixed : null; p.logic = { tree: tree, empty: empty };
+    return { p: p, r: rows };
+  }
   function sides(q) { return String(q).match(/^\s*(?:compare\s+)?(.+?)\s+(?:vs\.?|versus|compared (?:to|with))\s+(.+?)\s*\??$/i) || String(q).match(/^\s*compare\s+(.+?)\s+(?:and|with|to)\s+(.+?)\s*\??$/i); }
   function answer(q, publishedOnly) {
     publishedOnly=!!publishedOnly||/\b(?:verified|published)(?: records)? only\b/i.test(q);
+    var tree = logicOf(q); if (tree) return runLogic(q, tree, null, publishedOnly);
     // "My Lai vs Haditha", "compare Tulsa and Rosewood": answer each side, then show them together.
     var cm = sides(q);
     if (cm) {
@@ -794,6 +924,7 @@
   }
 
   function scoped(q, ids) {
+    var tree = logicOf(q); if (tree) return runLogic(q, tree, ids);
     var p = parse(q); p.scopedIds = new Set(ids);
     if (/\b(?:verified|published)(?: records)? only\b/i.test(q)) p.verified = true;
     return loosen(q, p, search(p, false));
@@ -821,12 +952,13 @@
     if (first && first.title && !p.sort && !byName.length) events.forEach(function (e) { if (isPerson(e) && !e.leader && e.event === first.e.id && rows.indexOf(e) === -1) rows.push(e); });
     // Those it happened to come before those in power, unless a leader is who was asked for.
     if (!byName.length) rows.sort(function (a, b) { return (a.leader ? 1 : 0) - (b.leader ? 1 : 0); });
-    return rows.map(function (e) { return { id: e.personId, leader: !!e.leader, name: e.title, url: 'people/' + encodeURIComponent(e.personId) + '.html', role: e.role, life: e.date.display, status: e.status }; });
+    return rows.map(personRow);
   }
   // What Theia took the words to mean, for the line above the results.
   function reading(p) {
     var out = p.types.map(function (t) { return TYPE_LABELS[t]; }).concat(p.entities, p.regions, p.usstate || []);
-    if (p.from != null || p.to != null) out.push(p.from === p.to ? String(p.from) : p.from == null ? 'before ' + p.to : p.to == null ? 'since ' + p.from : p.from + ' to ' + p.to);
+    var y = function (n) { return n < 0 ? -n + ' BCE' : String(n); };
+    if (p.from != null || p.to != null) out.push(p.from === p.to ? y(p.from) : p.from == null ? 'before ' + y(p.to) : p.to == null ? 'since ' + y(p.from) : y(p.from) + ' to ' + y(p.to));
     if (p.usrole) out.push({ perpetrated: 'carried out by the United States', backed: 'backed by the United States', response: 'U.S. response', none: 'no U.S. role' }[p.usrole]);
     if (p.now) out.push('ongoing or in court'); if (p.disputed) out.push('with something in dispute'); if (p.theories) out.push('claims and theories'); if (p.good) out.push('acts of humanity'); if (p.verified) out.push('published records only');
     return out;
@@ -865,6 +997,7 @@
     if (kind === 'what') out.text = sentencesOf(e).slice(0, 2).join(' ');
     return kind === 'killed' || out.text ? out : null;
   }
+  function personRow(e) { return { id: e.personId, leader: !!e.leader, name: e.title, url: 'people/' + encodeURIComponent(e.personId) + '.html', role: e.role, life: e.date.display, status: e.status }; }
   function askIn(q, ids) {
     var two = sides(q);
     if (two) {
@@ -872,13 +1005,21 @@
       if (first && second && first !== second) return { ids: [first, second], people: [], reading: [], order: '', fact: null, corrected: '', missing: [], compare: true, passage: function () { return null; } };
     }
     var a = scoped(q, ids), p = a.p, words = String(q).split(/\s+/);
-    return { ids: a.r.map(function (r) { return r.e.id; }), people: peopleHits(q, a.r[0]), reading: reading(p), order: p.sort, fact: fact(p, a.r),
+    if (p.logic) return { ids: a.r.filter(function (r) { return !isPerson(r.e); }).map(function (r) { return r.e.id; }), people: a.r.filter(function (r) { return isPerson(r.e); }).map(function (r) { return personRow(r.e); }), logic: p.logic, reading: [], order: '', fact: null, missing: [],
+      corrected: p.fixedPairs && a.r.length ? correctedQuery(p) : '', passage: function (id) { return byId[id] ? passage(p, byId[id]) : null; }, read: p, rows: a.r };
+    // Other words the search also looked for: another name of the event, or the words records use for the subject.
+    var also = p.also.slice(); p.swaps.forEach(function (x) { also = also.concat(x.alts.map(function (t) { return surface[t] || t; })); });
+    also = also.filter(function (w, i) { return also.indexOf(w) === i && (' ' + norm(q) + ' ').indexOf(' ' + norm(w) + ' ') === -1 && !also.some(function (x) { return x !== w && (' ' + norm(x) + ' ').indexOf(' ' + norm(w) + ' ') !== -1; }); });
+    return { ids: a.r.map(function (r) { return r.e.id; }), people: peopleHits(q, a.r[0]), also: also, read: p, rows: a.r, reading: reading(p), order: p.sort, fact: fact(p, a.r),
       corrected: p.fixedPairs && a.r.length ? correctedQuery(p) : '',
       missing: (p.missing || []).map(function (t) { return words.find(function (w) { return stem(norm(w)) === t; }); }).filter(Boolean).map(function (w) { return w.replace(/^[^\w\u00c0-\u024f]+|[^\w\u00c0-\u024f]+$/g, ''); }),
       passage: function (id) { return byId[id] ? passage(p, byId[id]) : null; } };
   }
 
   window.Theia = { rankList: rankList,
+    // What theia-research.js builds on, so that only the pages that show it load it.
+    core: { load: load, base: BASE, all: function () { return events; }, find: function (id) { return byId[id]; }, norm: norm, tokens: tokens, stem: stem, parse: parse, coverage: coverage, entityMatch: entityMatch, isPerson: isPerson, isTheory: isTheory,
+      doc: function (e) { return docs.find(function (d) { return d.e === e; }); }, common: function (t) { return df[t] || 0; }, surface: function (t) { return surface[t] || t; }, isEntity: function (q) { return !!entityIndex[norm(q)]; }, typeLabel: function (t) { return TYPE_LABELS[t] || t; }, termsOf: termsOf },
     // Everything the Evidence Vault and the workspace show for a search: the records, the people, and how the words were read.
     ask: function (q, ids) { return load().then(function () { return askIn(q, ids || events.filter(function (e) { return !isPerson(e); }).map(function (e) { return e.id; })); }); },
     people: function (q) { return load().then(function () { return peopleHits(q); }); },

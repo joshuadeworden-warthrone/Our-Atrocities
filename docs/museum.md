@@ -15,7 +15,7 @@ What an exhibition may say is in section 20 of the [evidence standard](evidence-
 | Clock | `clock.js` | The voice leads. Without a voice the clock keeps time by itself |
 | Director | `stage.js` | Draws the moment it is given: `photo.js`, `map.js`, `diagrams.js`, `footage.js`, and 3D scenes such as `newgrange.js` and `gobekli.js`, which share the light, stone and clean-up in `solid.js` |
 | Sound | `ambience.js` | A quiet chord and wind under the voice, made by the browser. No sound file |
-| Evidence Lens | `lens.js` | The claims, sources and doubts of the moment on the screen, beside the film |
+| Evidence Lens | `lens.js` | A drawer beside the film with two sides. Claims: what is claimed at this moment, and how well it stands. Sources: every sentence and picture of the scene with where it comes from |
 | Time ruler | `ruler.js` | Where the scene stands in 300,000 years, on its title |
 | Player | `player.js` | Controls, the three modes, evidence, bookmarks, links and class view |
 | Object viewer | `viewer.js` | One photograph up close, with notes, a scale bar, and how the object was found and kept |
@@ -33,23 +33,33 @@ The scripts are in `assets/js/museum/`.
 
 ## Shots
 
-- `photo`: `img`, and a camera that goes `from` one view `to` another. A view is `[x, y, width]` in parts of the picture; a width above 1 shows all of it. `notes` are pinned to points on the picture.
+- `photo`: `img`, and a camera that goes `from` one view `to` another. A view is `[x, y, width]` in parts of the picture; a width above 1 shows all of it. For a picture that stays for more than two sentences, write a `path` instead of `to`: `[{ "at": 1.3, "see": [x, y, width] }]`. The camera rests, travels to each view so that it arrives with the word, and rests again. Move only toward what is being said. `notes` are pinned to points on the picture.
 - `map`: views are `[longitude, latitude, degrees across]`, with `marks`.
 - `diagram`: a drawing in `diagrams.js`, by `name`.
 - `model`: a 3D scene in its own file with a `build()`, and `alt`, the drawing that stands in when 3D is off, missing or lost.
 - `footage`: a moving picture. `clip` names an entry in the film's `clips` (`files`, `still`, `kind`, `alt`, `credit`, `license`, `link`, and `changes` if it was cut), and `in` is the second to begin at. It is always silent and follows the film's clock. The first film has none yet; see "Left for later".
 - `sky`: the Celestial Observatory's sky, from `assets/js/observatory/shot.js`. How to write one is in [observatory.md](observatory.md).
 
-Any shot may have `turn`, the way it takes over from the last one: `cross` (the usual), `dip` (through black), `light` (through a warm wash) or `push`. A photograph may have `lamp`: a light that moves over it and darkens the rest. A lamp shows only what the photograph holds; it never adds a line or a color.
+The way one shot takes over from the last follows from what the two are: from a map the camera goes on down to the place (`arrive`), a page is laid on the table (`lay`; mark the picture with `"paper": true`), a drawing rises out of a picture (`trace`), and a picture opens again from a drawing (`open`). Otherwise they cross. A shot may name its own `turn`: one of these, `cross`, `dip` (through black, for a change of place or time), `light` (through a warm wash), `push`, or `rebuild` (a line passes over the ruin and leaves the reconstruction behind it). A photograph may have `lamp`: a light that moves over it and darkens the rest. A lamp shows only what the photograph holds; it never adds a line or a color.
 
 A film with drawings of its own puts them in `drawings-<name>.js`, says `"drawn": "<name>"`, and builds them from the helpers that `diagrams.js` exports.
 
 `sensitive: true` on a shot lets the visitor hide it.
 
+## The voices
+
+`python3 scripts/build_museum_audio.py <id> --voices <folder>` records what has changed; `--all` records everything. It needs `kokoro-onnx` and `soundfile`, and the open Kokoro model files from the kokoro-onnx releases on GitHub.
+
+- **Names** are given by their exact sounds in `SOUNDS`. Without that the voice guesses, and guesses wrong: it said “FOW-kolt” for Foucault. For every new name, look at what `sounds()` returns, and let a speech recognizer listen to the recording.
+- **Volume** is brought to the same loudness for every scene (-19 LUFS), and to -20 for the descriptions.
+- **Descriptions aloud.** Every photograph, drawing, 3D scene and clip has its `alt` text recorded by a second voice in `<lang>/told/`. When a visitor turns them on, the film waits while the picture is described and then goes on. The build stops when a description has no recording.
+
 ## What the data must also say
 
 - **Film:** `regions` and `themes` (names in both languages), `close` (the last card, with `related`, the id of one other film to offer; it never starts by itself) and `making` (how pictures, sound and reconstructions were made). `checks`, the questions at the end, are optional, and so are `order` (the place on the front page), `ruler` (`{ "from", "to", "now", "marks" }` for an even scale of years instead of the long one) and `posterAt` (which part of a tall poster shows in a wide frame).
 - **Scene:** `theme`, and `when` and `region` if it has a date and a place. `when` is `{ "from", "to", "text" }`, in years, negative before the common era. `thumb` is a picture for the lists when the scene has no photograph.
+- **Line:** `rest`, optional: seconds of extra quiet after it, for a sentence that needs time.
+- **Reconstruction:** `guess`, what we had to imagine. It is shown in the drawer beside the film. The label on the picture begins with “Interpretation”.
 - **Chapter:** `tone`, optional, for the sound under it.
 - **Claim:** `strength`, and `sort`, which the lens shows: `fact`, `reading`, `contested` or `unsupported`. The build refuses a sort that its strength does not carry.
 - **Source:** `primary: true` for the people who dug it up, measured it or wrote it.

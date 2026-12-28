@@ -11,6 +11,12 @@ The menu on every page. It replaced "More" and is also Theia's command line.
 
 Without JavaScript the menu still opens and reaches every place.
 
+## What leads
+- `TOP` names the three places that stand largest: Evidence Vault, Atlas, Human Cost. `SAYS` holds the few words under each name; computers show them (1000 px and wider) and phones do not. `ASKS` holds the questions under Theia's line; each opens the Vault on her answer.
+- On a phone `fold()` in shared-navigation.js folds the four groups and the foot, so the menu fits one screen. One is open at a time, and the group of the current page starts open. Without JavaScript they all stand open.
+- The button reads Close while the menu is open. On a phone a swipe down from the top closes it too.
+- Pressing and holding a place for half a second pins it, or unpins a pinned one, with Undo. Customize does the same for the keyboard and screen readers.
+
 ## Keys
 Ctrl+K or Command+K opens it at Theia's line from any page. "/" goes to the page's own Theia bar when it has one. Escape clears what is typed, then goes back a view, then closes.
 
@@ -19,7 +25,7 @@ There is one search. Commands and places are ranked with `Theia.rankList`, and r
 
 ## What is offered
 - **On this page**: `TOOLS` in control-center.js. A tool presses the page's own button and is listed only while that button is there, visible and enabled. Four at most.
-- **For you**: `shortcuts()`. Four at most. Each is offered only when what it promises exists in this browser. "On this day" follows the visitor's own date. "A record you saved has changed" compares the record's last change with the date it was first seen in this menu.
+- **For you**: `shortcuts()`. Four at most, two on a phone. Each is offered only when what it promises exists in this browser. "On this day" follows the visitor's own date. "A record you saved has changed" compares the record's last change with the date it was first seen in this menu.
 
 ## What is kept, and what is never read
 - `oa-control-center`: layout, pins, size, words, suggestions, and the dates of saved records. Everything read back passes through `clean()`.

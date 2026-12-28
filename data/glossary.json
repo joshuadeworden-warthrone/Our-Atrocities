@@ -75,8 +75,8 @@
     "term": "Kinds of place",
     "es": "Tipos de lugar",
     "group": "Geography",
-    "definition": "The shape of a marker on the Atlas. A circle is one place, a rounded square an area, a double square a law or policy, a diamond several places, a dashed circle an uncertain spot and a dotted circle a subject with no place of its own.",
-    "definition_es": "La forma de un marcador en el Atlas. Un círculo es un lugar, un cuadrado redondeado una zona, un cuadrado doble una ley o política, un rombo varios lugares, un círculo de rayas un punto incierto y un círculo de puntos un tema sin lugar propio.",
+    "definition": "The shape of a marker on the Atlas. A circle is one place, a rounded square an area, a double square a law or policy, a diamond several places. The line shows how sure the spot is: solid for an exact spot, dashed for a town or region, dotted where the marker stands for a wider place, and dashed with a halo for an approximate one.",
+    "definition_es": "La forma de un marcador en el Atlas. Un círculo es un lugar, un cuadrado redondeado una zona, un cuadrado doble una ley o política, un rombo varios lugares. La línea indica la certeza del punto: continua si es exacto, de rayas si es una localidad o región, de puntos si el marcador representa un lugar más amplio, y de rayas con halo si es aproximado.",
     "source": "methodology.html"
   },
   {

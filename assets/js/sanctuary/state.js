@@ -1,7 +1,7 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 6;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary. See needs().
+const KEY = 'oa-sanctuary', V = 8;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary, version 7 the things in NEWEST, version 8 a saved altar with its light, and the people someone remembers. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 const WAX = ['ivory', 'white', 'gold', 'red', 'blue', 'green', 'black'], METAL = ['brass', 'silver', 'bronze', 'copper'];
 // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
@@ -15,20 +15,26 @@ export const TYPES = {
   artifact: { r: .085, fixed: true, of: ['cone', 'kiddush', 'lota', 'lamp', 'shell', 'stupa'] }, deck: { r: .085, fixed: true, does: 'cards' },
   lantern: { r: .08, does: 'light', more: true, finish: ['black', 'brass', 'copper'] }, candelabra: { r: .13, does: 'light', more: true, finish: METAL }, brazier: { r: .13, does: 'light', more: true, finish: ['bronze', 'black', 'copper'] }, memorial: { r: .055, does: 'light', text: 80, more: true, finish: WAX },
   chalice: { r: .06, does: 'fill', more: true, finish: ['silver', 'brass', 'copper', 'glass'] }, plate: { r: .12, more: true, finish: ['clay', 'silver', 'brass', 'wood'], holds: ['none', 'bread', 'fruit', 'grain', 'petals'] }, cauldron: { r: .11, does: 'fill', more: true, finish: ['black', 'bronze', 'copper'] }, singing: { r: .09, does: 'ring', more: true, finish: ['bronze', 'brass', 'silver'] },
-  wand: { r: .13, does: 'trace', more: true, finish: ['wood', 'dark', 'pale'] }, athame: { r: .12, does: 'trace', more: true },
-  branch: { r: .13, more: true, finish: ['green', 'silver', 'gold'] }, seashell: { r: .07, more: true, finish: ['pale', 'rose', 'brown'] }, feather: { r: .12, more: true, finish: ['white', 'gray', 'brown', 'black'] }, herbs: { r: .11, more: true, finish: ['green', 'violet', 'silver'] }, seeds: { r: .075, more: true, finish: ['gold', 'red', 'dark', 'white'] },
-  oracle: { r: .085, fixed: true, does: 'oracle', more: true }, runes: { r: .11, does: 'runes', more: true, finish: ['gray', 'pale', 'wood'] }, coins: { r: .07, does: 'iching', more: true }, pendulum: { r: .08, does: 'pendulum', more: true, finish: ['brass', 'silver', 'quartz'] }, mirror: { r: .1, does: 'cover', lean: true, more: true, finish: ['dark', 'silver'] },
+  wand: { r: .13, does: 'trace', more: true, finish: ['wood', 'dark', 'pale'] }, athame: { r: .12, does: 'trace', more: true }, broom: { r: .17, does: 'sweep', more: true, finish: ['wood', 'dark', 'pale'] }, mortar: { r: .075, does: 'grind', more: true, finish: ['stone', 'pale', 'bronze', 'wood'], holds: ['none', 'herbs', 'seeds', 'petals'] },
+  branch: { r: .13, more: true, finish: ['green', 'silver', 'gold'] }, seashell: { r: .07, more: true, finish: ['pale', 'rose', 'brown'] }, feather: { r: .12, more: true, finish: ['white', 'gray', 'brown', 'black'] }, herbs: { r: .11, more: true, finish: ['green', 'violet', 'silver'] }, seeds: { r: .075, more: true, finish: ['gold', 'red', 'dark', 'white'] }, jar: { r: .05, more: true, holds: ['herbs', 'seeds', 'petals', 'salt', 'none'] },
+  oracle: { r: .085, fixed: true, does: 'oracle', more: true }, runes: { r: .11, does: 'runes', more: true, finish: ['gray', 'pale', 'wood'] }, coins: { r: .07, does: 'iching', more: true }, pendulum: { r: .08, does: 'pendulum', more: true, finish: ['brass', 'silver', 'quartz'] }, mirror: { r: .1, does: 'cover', lean: true, more: true, finish: ['dark', 'silver'] }, key: { r: .07, does: 'key', more: true, finish: ['black', 'brass', 'silver'] },
   armillary: { r: .1, does: 'sky', more: true, finish: METAL }, astrolabe: { r: .085, does: 'sky', lean: true, more: true, finish: METAL }, sundial: { r: .09, does: 'sky', more: true, finish: ['stone', 'brass', 'bronze'] }, moonglobe: { r: .08, does: 'sky', more: true },
   lectern: { r: .15, does: 'study', more: true, finish: ['wood', 'dark', 'pale'] }, scroll: { r: .13, does: 'texts', more: true }, quill: { r: .09, does: 'write', more: true, finish: ['white', 'gray', 'brown', 'black'] },
   frame: { r: .1, text: 80, photo: true, lean: true, more: true, finish: ['brass', 'silver', 'wood', 'black'] }, plaque: { r: .11, text: 120, lean: true, more: true, finish: ['brass', 'bronze', 'stone', 'dark'] },
   tray: { r: .2, high: .012, more: true, finish: ['wood', 'dark', 'brass', 'silver'] }, step: { r: .14, high: .07, more: true, finish: ['stone', 'dark', 'wood', 'pale'] }
 };
 const LATER = ['symbol', 'artifact', 'deck'];  // Things that version 1 of this file does not know and would throw away
+const NEWEST = ['broom', 'mortar', 'jar', 'key'];  // Things that version 6 does not know and would throw away
 const NEWER = Object.keys(TYPES).filter(k => TYPES[k].more), CHANGED = ['size', 'lean', 'finish'];  // And what version 4 does not know: these things, and these parts of any thing
 // surface: what the top of the altar is made of. own: the top that the place brings.
 export const SIZES = [.7, .8, .9, 1, 1.1, 1.2, 1.3, 1.4], LEANS = [-20, -10, 0, 10, 20, 30, 40], SURFACES = ['own', 'marble', 'slate', 'oak', 'walnut'], MOST_PHOTO = 60000;
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
-export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'];
+export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night', 'stream', 'birds'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'], HOURS = ['place', 'clock', 'dawn', 'day', 'dusk', 'night'];
+// The visitor's own light. tint: the color of the light that falls into the place. from: where it falls from. glow: how bright the candles are, .5 as they were made. mix: several sounds at once, each with its own loudness.
+export const TINTS = ['own', 'white', 'warm', 'amber', 'rose', 'violet', 'moon', 'green'], FROMS = ['place', 'left', 'right', 'front', 'back', 'above'];
+const mood = m => ({ light: num(m?.light, 0, 1, .5), hour: one(m?.hour, HOURS, 'place'), tint: one(m?.tint, TINTS, 'own'), from: one(m?.from, FROMS, 'place'), glow: num(m?.glow, 0, 1, .5) });
+export const moodOf = s => mood(s);
+const mix = v => Object.fromEntries(SOUNDS.slice(1).map(k => [k, num(v?.[k], 0, 1, 0)]).filter(([, n]) => n));
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
 export const PARTS = ['prepare', 'open', 'words', 'act', 'quiet', 'close'], QUIET = [0, 1, 3, 5, 10, 20], MOST_RITUALS = 40, MOST_STEPS = 20, MOST_NOTES = 200;
@@ -150,6 +156,11 @@ export function light(l) {
   const month = whole(l.month, 1, 12), of = typeof l.of === 'string' && /^[a-z0-9-]{1,80}$/.test(l.of) ? l.of : ''; return { id: newId(), star, of, name: words(l.name, 120), text: words(l.text, 600), year, month, day: month ? whole(l.day, 1, 31) : 0, when: day(l.when) };
 }
 
+// The people someone remembers, who are nobody's business but theirs. Any part of a date may be missing: 0 is a part that is not known.
+export const MOST_PEOPLE = 40;
+const date = d => { const whole = (v, b) => Number.isInteger(v) && v >= 1 && v <= b ? v : 0, month = whole(d?.month, 12); return { year: whole(d?.year, 2100), month, day: month ? whole(d?.day, [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]) : 0 }; };
+export function person(p) { const name = words(p?.name, 80).trim(); return name ? { id: newId(), name, born: date(p.born), died: date(p.died), text: words(p.text, 1200), ...(picture(p.photo) && { photo: p.photo }) } : null; }
+
 // The first altar a visitor sees. It is our own arrangement and follows no tradition.
 export const FIRST = { cloth: 'red', things: [
   { type: 'pillar', x: -.52, z: -.12, on: true }, { type: 'pillar', x: -.36, z: -.21, on: true }, { type: 'taper', x: .4, z: -.2, on: true }, { type: 'taper', x: .58, z: -.13, on: true },
@@ -161,29 +172,30 @@ export const FIRST = { cloth: 'red', things: [
 // Version 4 is for a mark of the journal on something that older versions know. Pages, folders, reminders and lights have keys of their own, which every version leaves alone. A file with lights says version 6, because opening a file replaces everything.
 const marked = o => !!o && MARKS.some(k => o[k]);
 const newer = a => !!a && ((a.surface || 'own') !== 'own' || (a.things || []).some(o => NEWER.includes(o.type) || CHANGED.some(k => o[k] != null)));
-const needs = s => [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+const newest = a => !!a && (a.things || []).some(o => NEWEST.includes(o.type));
+const needs = s => (s.saved || []).some(a => a.mood) ? 8 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newest) ? 7 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
 
 export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
 function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
   return { v: 1, place: one(s.place, PLACES, 'chamber'), surface: 'own', ...altar(s.things ? s : FIRST),
-    light: num(s.light, 0, 1, .5), sound: one(s.sound, SOUNDS, 'none'), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
-    weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
-    saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...marks(a) })),
+    ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
+    weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true, direct: s.direct === true,
+    saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...(a.mood && typeof a.mood === 'object' && { mood: mood(a.mood) }), ...marks(a) })),
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000), ...marks(n) })),
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
     spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c)),
-    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean),
+    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean),
     calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
-const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS };
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE };
 export const BIGGEST = 2e7;  // The largest file we open. A browser keeps about five million characters, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
@@ -194,12 +206,12 @@ function blend(base, mine, theirs) {  // Their list, without what this tab remov
 }
 
 export const store = {
-  data: null, kept: true, newer: false,  // kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
+  data: null, kept: true, newer: false, fresh: false,  // fresh: nothing was saved here when the page was opened. kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
   passing: new Set(),  // Settings that are only for this visit
   pass(k, on = true) { on ? this.passing.add(k) : this.passing.delete(k); },
   seen: null, base: null,  // The saved text this tab read or wrote last, and what each part was then
   read() { let raw = null, s = null; try { raw = localStorage.getItem(KEY); s = JSON.parse(raw); } catch (e) {} if (!s || typeof s !== 'object' || Array.isArray(s)) s = null; this.newer = s?.v > V; if (this.newer) this.kept = false; return [raw, s]; },
-  load() { const [raw, s] = this.read(); this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
+  load() { const [raw, s] = this.read(); this.fresh = raw === null; this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
   sync() {  // Take in what another tab has saved since. Returns the names of the parts that changed here.
     const [raw, s] = this.read(); if (raw === this.seen || this.newer) return []; this.seen = raw;
     const D = this.data, B = this.base, theirs = clean(s), T = parts(theirs), M = parts(D), they = k => T[k] !== B[k], quiet = v => v.replace(/"(?:left|past)":[\d.]+,/g, ''), me = k => quiet(M[k]) !== quiet(B[k]), old = k => JSON.parse(B[k]), got = [];
@@ -224,7 +236,7 @@ export const store = {
     return this.kept;
   },
   // A file says version 4 or more when it holds something that an older copy of this page would drop while opening it.
-  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles, lights and settings.', ...D, v: D.lights.length ? V : D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
+  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles, lights, the people you remember and settings.', ...D, v: D.people.length ? V : D.lights.length ? Math.max(6, needs(D)) : D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
   check(text) {  // Throws when the file is not ours
     if (text.length > BIGGEST) throw new Error('too big');
     const s = JSON.parse(text); if (!s || !(s.v >= 1 && s.v <= V) || !Array.isArray(s.things)) throw new Error('not ours'); return clean(s);

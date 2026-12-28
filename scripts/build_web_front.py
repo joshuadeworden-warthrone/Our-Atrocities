@@ -196,7 +196,10 @@ class Front:
                 ("#web=iraq-war&ledger=1", "Who benefited, who paid", "Every web ends with the gains on one side and the human cost on the other.", icon('<path d="M24 5v22M15 27h18M9 9h30M9 9 4 19h10zM39 9l-5 10h10z"/>'))]
         day = lambda d: f"{MONTHS[int(d[5:7]) - 1]}{f' {int(d[8:])},' if len(d) > 7 else ''} {d[:4]}"
         news = "".join(f'<li><a href="#web={c["web"]}&amp;point={c["point"]}"><time datetime="{c["date"]}">{day(c["date"])}</time><b>{esc(self.points[c["web"] + "/" + c["point"]]["name"])}</b><span>{esc(c["says"])}</span><small>{esc(self.webs[c["web"]]["title"])}</small></a></li>' for c in self.topics["changes"][:3])
-        return ("".join(self.group(**g) for g in self.front["groups"])
+        import build_network
+        subjects = "".join(f'<a href="web/{s["id"]}.html"><img src="{build_network.small(build_network.picture(s["picture"]), 320)[0]}" alt="" width="104" height="130" loading="lazy" decoding="async"><b>{esc(s["name"]["en"])}</b><span>{esc(s["lead"]["en"])}</span></a>' for s in build_network.subjects())
+        return (f'<section class="tw-group" aria-labelledby="tw-g-subjects"><h2 id="tw-g-subjects">Start from one person</h2><p class="tw-sub">Life, documents, film, sky and open questions on one page, read from the same records as the rest of the site.</p><div class="tw-subjects">{subjects}</div></section>'
+                + "".join(self.group(**g) for g in self.front["groups"])
                 + self.group("wars", self.chain["title"], self.chain["short"], wars, self.timeline())
                 + '<h2>More ways to read a web</h2><div class="tw-ways">' + "".join(f'<a href="{esc(h)}">{i}<b>{esc(t)}</b><span>{esc(s)}</span></a>' for h, t, s, i in ways) + "</div>"
                 + f'<h2>Recently updated</h2><ul class="tw-news">{news}</ul>'

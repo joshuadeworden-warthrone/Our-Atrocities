@@ -36,9 +36,9 @@ function loop(now) {
 }
 function frame() {
   const m = line.at(clock.t), { scene, local, at, i } = m;
-  if (shownScene !== scene) enter(scene, i);
+  if (shownScene !== scene) { told = ''; enter(scene, i); }
   const now = set.audio ? stage.shot(line, m) : stage.render(line, m, clock.playing);
-  if (now && now !== shownShot) { shownShot = now; tag(now.shot); }
+  if (now && now !== shownShot) { shownShot = now; tag(now.shot); if (clock.playing && set.describe) tell(scene, now.shot); }
   const cap = line.caption(scene, local), text = cap ? cap[2] : '';
   if (text !== shownCap) { shownCap = text; $('mu-caption').firstElementChild.textContent = text; }
   const name = $('mu-name'), o = began && !now?.shot.title ? Math.min(clamp((local - .3) / .6), clamp((4.4 - local) / .7)) : 0; name.style.opacity = o; name.hidden = !o;
@@ -46,7 +46,7 @@ function frame() {
   const claim = scene.data.claims.filter(c => c.line <= at).pop() || null; if (claim !== shownClaim) { shownClaim = claim; evidence(claim); }
   looking.follow(m, claim, now?.shot);
   const bar = $('mu-time'); if (document.activeElement !== bar || clock.playing || +bar.value !== clock.t) bar.value = clock.t;
-  bar.style.setProperty('--p', clock.t / line.total * 100 + '%'); const said = clockText(clock.t) + ' / ' + clockText(line.total); if ($('mu-clock').textContent !== said) { $('mu-clock').textContent = $('mu-dock-time').textContent = said; place(); bar.setAttribute('aria-valuetext', `${scene.data.title[lang()]}, ${clockText(clock.t)} ${tr('of', 'de')} ${clockText(line.total)}`); }
+  bar.style.setProperty('--p', clock.t / line.total * 100 + '%'); $('mu-frame').style.setProperty('--through', (clock.t / line.total).toFixed(4)); const said = clockText(clock.t) + ' / ' + clockText(line.total); if ($('mu-clock').textContent !== said) { $('mu-clock').textContent = $('mu-dock-time').textContent = said; place(); bar.setAttribute('aria-valuetext', `${scene.data.title[lang()]}, ${clockText(clock.t)} ${tr('of', 'de')} ${clockText(line.total)}`); }
   root.classList.toggle('is-waiting', clock.waiting);
   const n = Math.floor(at); all('.mu-line.is-now').forEach(l => { if (l.dataset.mark !== scene.id + '.' + n) l.classList.remove('is-now'); }); document.querySelector(`[data-mark="${scene.id}.${n}"]`)?.classList.add('is-now');
 }
@@ -55,7 +55,7 @@ function enter(scene, i) {
   stage.keep(set.audio ? [] : [scene, next]); if (clock.playing) sound(); now.ready.then(() => { stats.enter.push(Math.round(performance.now() - t0)); if (shownScene === scene) redraw(); });
   setTimeout(() => { if (shownScene === scene && began && next) { if (!set.audio) stage.set(next); clock.prepare(next); } }, before ? 1500 : 3000);  // the next scene, once this one is running
   const d = scene.data, l = lang(), ch = film.chapters.find(c => c.id === d.chapter);
-  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>${ruler(d.when, l, film.scenes.filter(s => s.when && s !== d).map(s => s.when), film.ruler)}`; $('mu-dock-name').textContent = d.title[l];
+  $('mu-name').innerHTML = `<span>${esc(ch.title[l])}</span><b>${esc(d.title[l])}</b>${ruler(d.when, l, film.scenes.filter(s => s.when && s !== d).map(s => s.when), film.ruler)}`; $('mu-dock-name').textContent = d.title[l]; $('mu-where').textContent = `${tr('Scene', 'Escena')} ${i + 1} ${tr('of', 'de')} ${line.scenes.length} · ${d.title[l]}`;
   if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: d.title[l], artist: film.title[l], album: tr('The Virtual Museum', 'El Museo Virtual'), artwork: [{ src: base + thumb(d), type: 'image/webp' }] });
   $('mu-care').hidden = !d.care; if (d.care) { $('mu-care').firstElementChild.textContent = d.care[l]; $('mu-hide').hidden = !d.shots.some(s => s.sensitive); }
   $('mu-now').innerHTML = `<div><p class="mu-kind">${esc(ch.title[l])} · ${tr('scene', 'escena')} ${scene.n + 1} ${tr('of', 'de')} ${film.scenes.length}</p><h2>${esc(d.title[l])}</h2><p>${esc(d.purpose[l])}</p>${d.related.length ? `<p class="mu-row">${d.related.map(r => `<a href="${base + esc(r[0])}">${esc(r[l === 'es' ? 2 : 1])}</a>`).join(' ')}</p>` : ''}</div>
@@ -67,18 +67,32 @@ function enter(scene, i) {
 }
 const thumb = d => { if (d.thumb) return d.thumb; const x = d.shots.find(s => s.type === 'photo' && !s.sensitive), p = film.pictures[x ? x.img : film.poster]; return (p.files.find(f => f[1] <= 480) || p.files[p.files.length - 1])[0]; };
 const cites = ids => (ids || []).map(k => `<a class="mu-cite" href="${esc(film.sources[k].url)}" target="_blank" rel="noopener" title="${esc(film.sources[k].title)}">${esc(film.sources[k].publisher)}</a>`).join(' ');
-const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Our reconstruction', 'Nuestra reconstrucción'), artwork: tr('Later artwork', 'Obra posterior'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
+const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Interpretation: our reconstruction', 'Interpretación: nuestra reconstrucción'), artwork: tr('Interpretation: later artwork', 'Interpretación: obra posterior'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
 function facts(shot) {  // what is on the screen, in words
   const l = lang();
   if (shot.type === 'photo') { const p = film.pictures[shot.img]; return { kind: p.kind, title: shot.label?.[l] || '', alt: p.alt[l], credit: `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}` }; }
   if (shot.type === 'footage') { const c = film.clips[shot.clip]; return { kind: c.kind, title: shot.label?.[l] || '', alt: c.alt[l], credit: `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.credit)}</a>, ${esc(c.license)}` }; }
   if (shot.type === 'map') return { kind: 'map', title: shot.marks.map(m => m.text[l]).join(', '), alt: tr('A map that moves to ', 'Un mapa que se desplaza hasta ') + shot.marks.map(m => m.text[l]).join(tr(' and ', ' y ')) + '.', credit: 'Natural Earth' };
-  const solid = ['model', 'sky'].includes(shot.type) && !ctx.flat(), d = film.drawings[['model', 'sky'].includes(shot.type) && !solid ? shot.alt : shot.name]; return { kind: d.kind, title: d.title[l], alt: d.alt[l], credit: tr('Our own work', 'Trabajo propio'), src: d.src };
+  const solid = ['model', 'sky'].includes(shot.type) && !ctx.flat(), d = film.drawings[['model', 'sky'].includes(shot.type) && !solid ? shot.alt : shot.name]; return { kind: d.kind, title: d.title[l], alt: d.alt[l], credit: tr('Our own work', 'Trabajo propio'), src: d.src, guess: d.guess?.[l] };
 }
 function tag(shot) {
-  const f = facts(shot), hard = shot.sensitive && !set.hard;
+  const f = facts(shot), hard = shot.sensitive && !set.hard, thing = shot.type === 'photo' && !hard && film.objects.find(o => o.img === shot.img), near = $('mu-closer');
+  near.hidden = !thing || !began; if (thing) { near.dataset.object = thing.id; near.setAttribute('aria-label', tr('Look closer: ', 'Mirar de cerca: ') + thing.title[lang()]); }
   $('mu-tag').innerHTML = `<b class="is-${f.kind}">${KINDS[f.kind]}</b> <span>${esc(f.title)}</span>`; $('mu-credit').innerHTML = `<b>${esc(f.title)}</b>${tr('Picture', 'Imagen')}: ${f.credit}`; $('mu-tell').textContent = f.alt; $('mu-hidden').hidden = !hard; if (hard) $('mu-hidden').textContent = tr('Picture hidden. It shows: ', 'Imagen oculta. Muestra: ') + f.alt;
 }
+/* ---------- The pictures, described aloud ---------- */
+// The film waits while a second voice says what is on the screen, and goes on by itself. Each picture is described once in a scene. Where the recording is missing the words are still shown under the film.
+const teller = new Audio(); let told = '';
+const telling = shot => shot.type === 'photo' ? shot.img : shot.type === 'footage' ? shot.clip : shot.type === 'map' ? null : ['model', 'sky'].includes(shot.type) && ctx.flat() ? shot.alt : shot.name;
+function tell(scene, shot) {
+  const k = telling(shot), n = k && timing.told?.[lang()]?.[k], key = scene.id + ' ' + k; if (!n || told.includes(key + '|') || shot.sensitive && !set.hard) return;
+  told += key + '|'; clock.wait(true); teller.muted = false; teller.src = `${base}assets/museum/${id}/${lang()}/told/${n.file}.mp3?v=${n.words}`; teller.volume = set.volume; teller.playbackRate = set.rate; teller.play().catch(() => clock.wait(false)); root.classList.add('is-telling');
+}
+// Phones let a sound start by itself only after it was started once by a touch, so the first touch starts it unheard.
+addEventListener('click', () => { const first = set.describe && !teller.src && Object.values(timing.told?.[lang()] || {})[0]; if (!first) return; teller.src = `${base}assets/museum/${id}/${lang()}/told/${first.file}.mp3?v=${first.words}`; teller.muted = true; teller.play().then(() => clock.waits || teller.pause(), () => {}); });
+function hush() { if (!clock.waits) return; teller.pause(); clock.wait(false); root.classList.remove('is-telling'); }
+for (const k of ['ended', 'error']) teller.addEventListener(k, () => { clock.wait(false); root.classList.remove('is-telling'); });
+
 const STRENGTH = { strong: tr('Strong evidence', 'Pruebas sólidas'), moderate: tr('Good evidence, some doubt', 'Buenas pruebas, alguna duda'), contested: tr('Contested', 'En disputa'), weak: tr('Weak evidence', 'Pruebas débiles'), unknown: tr('Unknown', 'Se desconoce') };
 const SHORT = { strong: tr('strong', 'sólidas'), moderate: tr('good, some doubt', 'buenas, con dudas'), contested: tr('contested', 'en disputa'), weak: tr('weak', 'débiles'), unknown: tr('unknown', 'se desconoce') };
 function evidence(c) {
@@ -99,6 +113,8 @@ function onchange(what) {
   if (what === 'play') { began = true; $('mu-poster').hidden = true; $('mu-end').hidden = true; }
   if (what === 'end') { $('mu-end').hidden = false; saved.mark = null; keep(); if (root.contains(document.activeElement)) $('mu-again').focus(); }
   if (what === 'scene-end') ask();
+  if (what === 'pause') root.classList.remove('is-quiet');
+  if (what === 'seek' || what === 'pause') hush();
   if (what === 'pause' || what === 'scene') remember();
   if (what === 'seek' && line) $('mu-end').hidden = true;
   if (['play', 'pause', 'end', 'scene-end'].includes(what)) sound(); if (what === 'play') { resume = false; awake(); }
@@ -129,9 +145,11 @@ function show(to, stay) {
   if (to !== mode && to !== 'watch') { if (mode === 'watch') { left = mark(); resume = clock.playing; } if (clock.playing) clock.pause(); }
   const back = to === 'watch' && mode !== 'watch' && !stay && resume;
   if (to !== mode && to === 'watch' && left && !stay) { const d = Math.abs((line.time(left) ?? clock.t) - clock.t); $('mu-return').hidden = d < 2; $('mu-return').textContent = tr('Back to where you were watching, ', 'Volver a donde estabas, ') + clockText(line.time(left) ?? 0); } else $('mu-return').hidden = true;
-  mode = to; document.body.dataset.mode = to; all('[role=tab]').forEach(b => { const on = b.dataset.mode === to; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); $('mu-lens').hidden = to !== 'investigate'; root.classList.toggle('has-lens', to === 'investigate'); stage.measure(); redraw();
+  $('mu-sources').setAttribute('aria-expanded', String(to === 'investigate' && looking.about === 'sources')); mode = to; document.body.dataset.mode = to; all('[role=tab]').forEach(b => { const on = b.dataset.mode === to; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !on; }); $('mu-lens').hidden = to !== 'investigate'; root.classList.toggle('has-lens', to === 'investigate'); stage.measure(); redraw();
   if (back && $('mu-return').hidden) { resume = false; clock.play(); }  // on from the very same place
 }
+// Opens the drawer beside the film without stopping it
+function beside(what) { const on = clock.playing; looking.turn(what); show('investigate'); if (on && !clock.playing) { left = null; clock.play(); } frame(); $('mu-lens').querySelector('.mu-lens-close').focus({ preventScroll: true }); }
 function paint() {
   const p = clock.playing, b = $('mu-play'); b.setAttribute('aria-label', p ? tr('Pause', 'Pausar') : tr('Play', 'Reproducir')); b.classList.toggle('is-on', p); root.classList.toggle('is-playing', p); const k = $('mu-dock-play'); k.classList.toggle('is-on', p); k.setAttribute('aria-label', b.getAttribute('aria-label')); $('mu-music').setAttribute('aria-pressed', String(set.music)); $('mu-audio').setAttribute('aria-pressed', String(set.audio)); root.classList.toggle('is-audio', set.audio); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
   $('mu-voice').setAttribute('aria-pressed', String(clock.speaks)); $('mu-cc').setAttribute('aria-pressed', String(set.captions)); $('mu-caption').hidden = !set.captions; $('mu-tell').hidden = !set.describe; $('mu-stage').classList.toggle('hide-hard', !set.hard);
@@ -148,7 +166,8 @@ const full = () => document.fullscreenElement ? document.exitFullscreen() : root
 const click = {
   play: toggle, prev: () => step(-1), next: () => step(1), cc: () => { set.captions = !set.captions; save(); }, full, again: () => { clock.seek(0); clock.play(); },
   voice: () => { const on = !clock.speaks; set.voice = on; clock.setVoice(on); save(); },
-  evidence: () => { show('investigate'); $('mu-lens').querySelector('.mu-lens-close').focus({ preventScroll: true }); }, unlens: () => { show('watch'); $('tab-watch').focus({ preventScroll: true }); },
+  evidence: () => { looking.turn('claims'); show('investigate'); $('mu-lens').querySelector('.mu-lens-close').focus({ preventScroll: true }); }, unlens: () => { show('watch'); (looking.about === 'sources' ? $('mu-sources') : $('tab-watch')).focus({ preventScroll: true }); },
+  sources: () => { if (mode === 'investigate' && looking.about === 'sources') return click.unlens(); beside('sources'); }, 'sources-too': () => { beside('sources'); $('mu-lens').scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); },
   music: () => { set.music = !set.music; music.turn(set.music); save(); }, 'dock-play': () => { $('mu-ask').hidden = true; clock.playing ? clock.pause() : clock.play(); }, 'dock-back': () => { root.scrollIntoView({ block: 'start', behavior: still() ? 'auto' : 'smooth' }); $('mu-play').focus({ preventScroll: true }); },
   audio: () => { set.audio = !set.audio; save(); shownScene = null; shownShot = null; stage.measure(); redraw(); say(set.audio ? tr('Sound only. The pictures are not loaded.', 'Solo sonido. Las imágenes no se cargan.') : tr('With pictures again.', 'De nuevo con imágenes.')); },
   help: () => $('mu-keys').showModal(), 'keys-close': () => $('mu-keys').close(),
@@ -162,14 +181,15 @@ for (const k in click) $('mu-' + k)?.addEventListener('click', click[k]);
 let touch = null, swiped = 0;  // on a touch screen a stroke across the picture goes to the next or the last scene; up and down still moves the page
 $('mu-stage').addEventListener('touchstart', e => { touch = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 $('mu-stage').addEventListener('touchend', e => { if (!touch || !began) return; const x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1]; touch = null; if (Math.abs(x) > 60 && Math.abs(x) > 2 * Math.abs(y)) { swiped = performance.now(); step(x < 0 ? 1 : -1); } }, { passive: true });
-$('mu-stage').addEventListener('click', e => { if (performance.now() - swiped < 500) return; if (began && !e.target.closest('button,a,.mu-ask,.mu-end,.mu-poster')) toggle(); });
+let slept = false; root.addEventListener('pointerdown', e => { slept = e.pointerType === 'touch' && root.classList.contains('is-quiet'); }, true);
+$('mu-stage').addEventListener('click', e => { if (performance.now() - swiped < 500 || slept) return; if (began && !e.target.closest('button,a,.mu-ask,.mu-end,.mu-poster')) toggle(); });
 $('mu-time').addEventListener('input', e => { began = true; $('mu-poster').hidden = true; $('mu-ask').hidden = true; clock.seek(+e.target.value); });
 $('mu-time').addEventListener('change', remember);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go],[data-journey],[data-object],[data-drop],[data-start]'); if (!b) return;
   if (b.dataset.drop) { saved.bookmarks = saved.bookmarks.filter((_, n) => n !== +b.dataset.drop); keep(); marks(); return; }
   if (b.dataset.object) { e.preventDefault(); if (clock.playing) clock.pause(); look(b.dataset.object, b); return; }
-  if (b.dataset.start) { e.preventDefault(); if (b.dataset.start === 'explore') return show('explore'); if (b.dataset.start === 'resume') { clock.play(); return; } choose(b.dataset.start, { scene: film.scenes[0].id, at: 0 }); clock.seek(0); show('watch', true); clock.play(); return; }
+  if (b.dataset.start) { e.preventDefault(); if (b.dataset.start === 'explore') return show('explore'); if (b.dataset.start === 'resume') { clock.play(); return; } if (b.dataset.start === 'described') { set.describe = true; $('set-describe').checked = true; save(); } choose(b.dataset.start === 'described' ? 'full' : b.dataset.start, { scene: film.scenes[0].id, at: 0 }); clock.seek(0); show('watch', true); clock.play(); return; }
   if (b.dataset.journey) { choose(b.dataset.journey); keep(); return; }
   e.preventDefault(); const [s, ...rest] = b.dataset.go.split('.'); go({ scene: s, at: parseFloat(rest.join('.')) || 0 }, mode === 'watch' && !b.closest('.mu-words-panel')); if (mode !== 'investigate' || !b.closest('.mu-claims')) root.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
 });
@@ -179,7 +199,7 @@ bind('rate', () => set.rate, v => { set.rate = +v; clock.setRate(set.rate); }); 
 bind('music', () => set.musicVolume, v => { set.musicVolume = +v; music.loud(+v); }); bind('still', () => still(), v => { set.still = v; }); bind('flat', () => set.flat, v => { set.flat = v; const t = clock.t; stage.keep([]); shownScene = null; clock.seek(t); });
 bind('hard', () => set.hard, v => { set.hard = v; shownShot = null; }); bind('each', () => set.each, v => { set.each = clock.stopEach = v; }); bind('describe', () => set.describe, v => { set.describe = v; });
 bind('journey', () => journey.id, v => { choose(v); keep(); }); $('set-lang').value = lang(); $('set-lang').addEventListener('change', e => { remember(); if (R.write(R.keys.lang, e.target.value)) location.reload(); });
-const keys = { ' ': toggle, k: toggle, j: () => clock.seek(clock.t - 10), l: () => clock.seek(clock.t + 10), n: click.next, p: click.prev, c: click.cc, m: click.voice, f: full, e: () => click.evidence(), b: click.bookmark, '?': click.help, a: click.audio, s: click.music };
+const keys = { ' ': toggle, k: toggle, j: () => clock.seek(clock.t - 10), l: () => clock.seek(clock.t + 10), n: click.next, p: click.prev, c: click.cc, m: click.voice, f: full, e: () => click.evidence(), b: click.bookmark, o: click.sources, d: () => { set.describe = !set.describe; $('set-describe').checked = set.describe; save(); say(set.describe ? tr('The pictures are described aloud.', 'Las imágenes se describen en voz alta.') : tr('Descriptions off.', 'Descripciones desactivadas.')); }, '?': click.help, a: click.audio, s: click.music };
 for (let n = 0; n < 10; n++) keys[n] = () => { const c = film.chapters[n - 1], s = c && line.scenes.find(x => x.data.chapter === c.id); if (s) { clock.seek(s.start + .001); remember(); } };  // 1 to 9: the chapters
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || look.box?.open || $('mu-keys').open || e.target.closest('input:not([type=range]),select,textarea,[contenteditable]')) return;
@@ -207,9 +227,11 @@ $('mu-chapters').addEventListener('toggle', () => { if ($('mu-chapters').open) {
 $('mu-chapter-list').addEventListener('click', e => { if (e.target.closest('[data-go]')) $('mu-chapters').open = false; });
 document.addEventListener('pointerdown', e => { for (const d of all('.mu-bar details[open]')) if (!d.contains(e.target)) d.open = false; });
 
-/* ---------- Cinema: in full screen the controls leave after three quiet seconds ---------- */
-let rest; const awake = () => { root.classList.remove('is-quiet'); clearTimeout(rest); rest = setTimeout(() => { if (clock.playing && (document.fullscreenElement === root || root.classList.contains('is-full')) && mode === 'watch' && !root.querySelector('.mu-bar details[open]') && !root.querySelector('.mu-bar :focus-visible')) root.classList.add('is-quiet'); }, 3000); };
-for (const k of ['pointermove', 'pointerdown', 'keydown', 'focusin']) root.addEventListener(k, awake);
+/* ---------- Cinema: while the film runs, the controls leave after three quiet seconds; a thin line keeps the place ---------- */
+let rest;
+const awake = () => { root.classList.remove('is-quiet'); clearTimeout(rest); rest = setTimeout(() => { if (clock.playing && !set.audio && !root.querySelector('.mu-bar details[open]') && !root.querySelector('.mu-bar :focus-visible')) root.classList.add('is-quiet'); }, 3000); };
+for (const k of ['pointermove', 'pointerdown', 'focusin']) root.addEventListener(k, awake);
+addEventListener('keydown', awake);  // the keys work from anywhere on the page
 
 /* ---------- The small player, while the film itself is out of sight ---------- */
 new IntersectionObserver(([x]) => { $('mu-dock').hidden = !began || x.isIntersecting; }, { rootMargin: '-80px 0px 0px 0px' }).observe(root);
@@ -228,7 +250,7 @@ document.addEventListener('click', e => {
 /* ---------- Files to take away, written when they are asked for ---------- */
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-take]'); if (!b) return;
-  try { const { takehome, hand } = await import('./takehome.js'); hand(takehome({ film, timing, lang, tr, esc, page: location.origin + location.pathname })[b.dataset.take](), id); say(tr('The file is ready.', 'El archivo está listo.')); } catch { say(tr('The file could not be made.', 'No se pudo crear el archivo.')); }
+  try { const { takehome, hand } = await import('./takehome.js'); hand(takehome({ film, timing, lang, tr, esc, facts, kinds: KINDS, page: location.origin + location.pathname })[b.dataset.take](), id); say(tr('The file is ready.', 'El archivo está listo.')); } catch { say(tr('The file could not be made.', 'No se pudo crear el archivo.')); }
 });
 
 /* ---------- Search in the words of the film ---------- */
