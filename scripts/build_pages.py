@@ -270,6 +270,11 @@ def write_mission(base):
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
     return build_mission.write(lambda path: site_header("", path), seo, ASSET_V)
 
+def write_academy(base):
+    import build_academy
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_academy.write({"header": lambda root: site_header(root, "academy.html"), "seo": seo, "version": ASSET_V})
+
 def with_seo(page_html, base, title, path, desc, jsonld=None):
     head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
     out, n = re.subn(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: head, page_html, count=1, flags=re.S)
@@ -694,7 +699,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -717,6 +722,7 @@ def main():
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
     print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
+    print(f"Wrote the Historical Literacy Academy: {len(write_academy(base))} pages")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
