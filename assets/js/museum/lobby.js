@@ -10,10 +10,15 @@ for (const film of all('[data-film]')) {  // kept in this browser only
   go.classList.add('primary'); film.querySelector('[data-enter]').classList.remove('primary');
 }
 
-const by = all('[data-by]'), cards = all('#mu-cards > li'), url = new URLSearchParams(location.search);
+const by = all('[data-by]'), cards = all('#mu-cards > li'), more = document.getElementById('mu-more'), url = new URLSearchParams(location.search);
+const FIRST = 4, film = c => c.querySelector('a').pathname, few = new Set(cards.filter((c, i) => i - cards.findIndex(x => film(x) === film(c)) < FIRST));  // the first scenes of every film; the rest on request
+let whole = few.size === cards.length;
 function sift() {
-  let n = 0; for (const c of cards) { c.hidden = !by.every(s => !s.value || c.dataset[s.dataset.by] === s.value); n += !c.hidden; }
+  const short = !whole && by.every(s => !s.value);
+  let n = 0; for (const c of cards) { const fits = by.every(s => !s.value || c.dataset[s.dataset.by] === s.value); n += fits; c.hidden = !fits || short && !few.has(c); }
+  document.getElementById('mu-more-row').hidden = !short;
   document.getElementById('mu-count').textContent = n + ' ' + (n === 1 ? tr('scene', 'escena') : tr('scenes', 'escenas')); document.getElementById('mu-none').hidden = n > 0;
 }
 for (const s of by) { const v = url.get(s.dataset.by); if ([...s.options].some(o => o.value === v)) s.value = v; s.addEventListener('change', () => { sift(); const q = new URLSearchParams(by.filter(x => x.value).map(x => [x.dataset.by, x.value])).toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '')); }); }
+more.addEventListener('click', () => { whole = true; sift(); cards.find(c => !few.has(c)).querySelector('a').focus(); });
 sift(); document.body.dataset.ready = 'yes';

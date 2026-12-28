@@ -1,0 +1,2915 @@
+{
+ "sources": {
+  "sun": {
+   "who": "NASA",
+   "title": "Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/"
+  },
+  "moon": {
+   "who": "NASA",
+   "title": "Moon Facts",
+   "url": "https://science.nasa.gov/moon/facts/"
+  },
+  "rocks": {
+   "who": "Smithsonian National Air and Space Museum",
+   "title": "Lunar Rocks",
+   "url": "https://airandspace.si.edu/explore/stories/lunar-rocks"
+  },
+  "braun": {
+   "who": "NASA",
+   "title": "Wernher von Braun",
+   "url": "https://www.nasa.gov/people/wernher-von-braun/"
+  },
+  "dora": {
+   "who": "M. Neufeld, Smithsonian National Air and Space Museum, 2020",
+   "title": "“Wonder Weapons” and Slave Labor",
+   "url": "https://airandspace.si.edu/stories/editorial/wonder-weapons-and-slave-labor"
+  },
+  "mercury": {
+   "who": "The Planetary Society",
+   "title": "Mercury, world of extremes",
+   "url": "https://www.planetary.org/worlds/mercury"
+  },
+  "bepi": {
+   "who": "European Space Agency, 2026",
+   "title": "BepiColombo safely in Mercury orbit despite unexpected challenge",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge"
+  },
+  "vulcan": {
+   "who": "University of Barcelona",
+   "title": "The story of Mercury and Vulcan, as told by Einstein",
+   "url": "https://serviastro.ub.edu/sites/serviastro/files/2019-10/mercurivulcaneng.pdf"
+  },
+  "nabu": {
+   "who": "Ancient Mesopotamian Gods and Goddesses, Oracc",
+   "title": "Nabu",
+   "url": "https://oracc.museum.upenn.edu/amgg/listofdeities/nabu/"
+  },
+  "marduk": {
+   "who": "Ancient Mesopotamian Gods and Goddesses, Oracc",
+   "title": "Marduk",
+   "url": "https://oracc.museum.upenn.edu/amgg/listofdeities/marduk/"
+  },
+  "nineveh": {
+   "who": "translated by R. Campbell Thompson, 1904",
+   "title": "Reports of the magicians and astrologers of Nineveh and Babylon",
+   "url": "https://sourcebooks.web.fordham.edu/ancient/bablylonian-astrology.asp"
+  },
+  "venus": {
+   "who": "NASA",
+   "title": "Venus: Facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  "maat": {
+   "who": "NASA Jet Propulsion Laboratory, 2023",
+   "title": "NASA’s Magellan Data Reveals Volcanic Activity on Venus",
+   "url": "https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/"
+  },
+  "mars": {
+   "who": "NASA",
+   "title": "Mars: Facts",
+   "url": "https://science.nasa.gov/mars/facts/"
+  },
+  "mariner": {
+   "who": "NASA",
+   "title": "Triumph of Mariner 4",
+   "url": "https://science.nasa.gov/mars/triumph-of-mariner-4"
+  },
+  "canals": {
+   "who": "M. Wills, JSTOR Daily, 2015",
+   "title": "The Canals of Mars",
+   "url": "https://daily.jstor.org/water-on-mars-canals"
+  },
+  "cheyava": {
+   "who": "NASA, 2025",
+   "title": "NASA Says Mars Rover Discovered Potential Biosignature Last Year",
+   "url": "https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/"
+  },
+  "jupiter": {
+   "who": "NASA",
+   "title": "Jupiter Facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  "spot": {
+   "who": "NASA, 2014",
+   "title": "Jupiter’s Great Red Spot is Smaller than Ever Measured",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/"
+  },
+  "saturn": {
+   "who": "NASA",
+   "title": "Saturn: Facts",
+   "url": "https://science.nasa.gov/saturn/facts/"
+  },
+  "satex": {
+   "who": "NASA",
+   "title": "Saturn: Exploration",
+   "url": "https://science.nasa.gov/saturn/exploration/"
+  },
+  "ringsnew": {
+   "who": "NASA, 2019",
+   "title": "Cassini Data Show Saturn’s Rings Relatively New",
+   "url": "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/"
+  },
+  "ringsold": {
+   "who": "Associated Press, PBS NewsHour, 2024",
+   "title": "Study suggests Saturn’s rings could be 4.5 billion years old",
+   "url": "https://www.pbs.org/newshour/world/study-suggests-saturns-rings-could-be-4-5-billion-years-old-just-like-the-planet"
+  },
+  "dio": {
+   "who": "Cassius Dio, translated by E. Cary",
+   "title": "Roman History 37.18",
+   "url": "https://lexundria.com/dio/37.18/cy"
+  },
+  "halley": {
+   "who": "NASA",
+   "title": "955 Years Ago: Halley’s Comet and the Battle of Hastings",
+   "url": "https://www.nasa.gov/history/955-years-ago-halleys-comet-and-the-battle-of-hastings"
+  },
+  "penn": {
+   "who": "C. Griffith, Expedition Magazine 61.1, Penn Museum, 2019",
+   "title": "Halley’s Comet",
+   "url": "https://www.penn.museum/sites/expedition?p=27793"
+  },
+  "panic": {
+   "who": "Science History Institute",
+   "title": "The Comet Panic of 1910, Revisited",
+   "url": "https://sciencehistory.org/stories/magazine/the-comet-panic-of-1910-revisited"
+  },
+  "bessel": {
+   "who": "American Museum of Natural History",
+   "title": "Friedrich Bessel and the Companion of Sirius",
+   "url": "https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/friedrich-bessel-sirius-b"
+  },
+  "siriusb": {
+   "who": "European Space Agency",
+   "title": "Weighing the Dog Star’s companion",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Weighing_the_Dog_Star_s_companion"
+  },
+  "sopdet": {
+   "who": "The Metropolitan Museum of Art",
+   "title": "Telling Time in Ancient Egypt",
+   "url": "https://www.metmuseum.org/ru/essays/telling-time-in-ancient-egypt"
+  },
+  "dogon": {
+   "who": "Chandra X-ray Center, 2000",
+   "title": "Sirius Matters: Alien Contact",
+   "url": "https://www.chandra.si.edu/chronicle/0400/sirius_part2.html"
+  },
+  "beek": {
+   "who": "W. van Beek and others, Current Anthropology 32 (1991)",
+   "title": "Dogon Restudied",
+   "url": "https://www.journals.uchicago.edu/doi/10.1086/203932"
+  },
+  "blew": {
+   "who": "NASA, 2022",
+   "title": "Hubble Sees Red Supergiant Star Betelgeuse Slowly Recovering",
+   "url": "https://science.nasa.gov/missions/hubble/hubble-sees-red-supergiant-star-betelgeuse-slowly-recovering-after-blowing-its-top"
+  },
+  "proto": {
+   "who": "A. Dupree and M. Montargès, 2025",
+   "title": "Betelgeuse, the Prototypical Red Supergiant",
+   "url": "https://arxiv.org/html/2507.15966v1"
+  },
+  "siwarha": {
+   "who": "NASA, 2025",
+   "title": "NASA Scientist Finds Predicted Companion Star to Betelgeuse",
+   "url": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/"
+  },
+  "hamacher": {
+   "who": "D. Hamacher, 2017",
+   "title": "Observations of red-giant variable stars by Aboriginal Australians",
+   "url": "https://arxiv.org/abs/1709.04634v1"
+  },
+  "nitv": {
+   "who": "NITV",
+   "title": "Stars that vary in brightness shine in the oral traditions of Aboriginal Australians",
+   "url": "https://www.sbs.com.au/nitv/article/stars-that-vary-in-brightness-shine-in-the-oral-traditions-of-aboriginal-australians/yvf4knfyr"
+  },
+  "chara": {
+   "who": "CHARA Array, Georgia State University",
+   "title": "Polaris",
+   "url": "https://chara.gsu.edu/photos-videos/image-gallery/polaris"
+  },
+  "cfapol": {
+   "who": "Center for Astrophysics, Harvard & Smithsonian",
+   "title": "Polaris, the North Star",
+   "url": "https://cfa.harvard.edu/news/polaris-north-star"
+  },
+  "polmass": {
+   "who": "N. Evans and others, 2024",
+   "title": "The Orbit and Dynamical Mass of Polaris",
+   "url": "https://arxiv.org/html/2407.09641v1"
+  },
+  "thuban": {
+   "who": "NASA",
+   "title": "TESS Shows Ancient North Star Undergoes Eclipses",
+   "url": "https://www.nasa.gov/universe/surprise-tess-shows-ancient-north-star-undergoes-eclipses/"
+  },
+  "hokupaa": {
+   "who": "Polynesian Voyaging Society, 1999",
+   "title": "Exploring the Night Sky",
+   "url": "https://archive.hokulea.com/hoonaauao/1999_exploring_night_sky.html"
+  },
+  "tess": {
+   "who": "NASA, 2025",
+   "title": "TESS Triples Size of Pleiades Star Cluster",
+   "url": "https://svs.gsfc.nasa.gov/14928"
+  },
+  "far": {
+   "who": "Center for Astrophysics, Harvard & Smithsonian",
+   "title": "How Far Are the Pleiades, Really?",
+   "url": "https://www.cfa.harvard.edu/news/how-far-are-pleiades-really"
+  },
+  "m42": {
+   "who": "NASA",
+   "title": "Messier 42 (The Orion Nebula)",
+   "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/?linkId=595021522"
+  },
+  "seds": {
+   "who": "SEDS Messier Catalog",
+   "title": "Orion Nebula",
+   "url": "https://seds.org/messier/m/m042.html"
+  },
+  "jumbo": {
+   "who": "Eos, American Geophysical Union, 2023",
+   "title": "Rogues’ Gallery Comes in Pairs",
+   "url": "https://eos.org/articles/rogues-gallery-comes-in-pairs"
+  },
+  "hearth": {
+   "who": "L. Schele and K. Villela, Mesoweb",
+   "title": "Creation, Cosmos, and the Imagery of Palenque and Copan",
+   "url": "https://mesoweb.org/pari/publications/RT10/Creation.pdf"
+  },
+  "m1": {
+   "who": "NASA",
+   "title": "Messier 1 (The Crab Nebula)",
+   "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1"
+  },
+  "crabwebb": {
+   "who": "NASA, 2024",
+   "title": "Investigating the Origins of the Crab Nebula With NASA’s Webb",
+   "url": "https://science.nasa.gov/missions/webb/investigating-the-origins-of-the-crab-nebula-with-nasas-webb/?rand=772114"
+  },
+  "chaco": {
+   "who": "US National Park Service",
+   "title": "Petroglyphs and Pictographs, Chaco Culture",
+   "url": "https://www.nps.gov/chcu/learn/historyculture/petroglyphs-pictographs.htm"
+  },
+  "krupp": {
+   "who": "E. C. Krupp, Journal of Skyscape Archaeology 1.2 (2015)",
+   "title": "Crab Supernova Rock Art",
+   "url": "https://indico.icranet.org/event/8/contributions/1916/attachments/414/912/CrabSupernovaRockArtKruppJournalofSkyscapeArchaeologyvol.1no.2wintersolstice2015.pdf"
+  },
+  "way": {
+   "who": "NASA, Imagine the Universe",
+   "title": "The Milky Way Galaxy",
+   "url": "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html"
+  },
+  "dark": {
+   "who": "F. Falchi and others, Science Advances 2 (2016)",
+   "title": "The new world atlas of artificial night sky brightness",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928945"
+  },
+  "eht": {
+   "who": "Event Horizon Telescope, 2022",
+   "title": "First Image of the Black Hole at the Heart of Our Galaxy",
+   "url": "https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy"
+  },
+  "fate": {
+   "who": "European Space Agency, 2025",
+   "title": "Hubble and Gaia revisit fate of our galaxy",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Hubble_and_Gaia_revisit_fate_of_our_galaxy"
+  },
+  "m31": {
+   "who": "NASA",
+   "title": "Messier 31 (The Andromeda Galaxy)",
+   "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/"
+  },
+  "catch": {
+   "who": "NASA",
+   "title": "Catch Andromeda Rising",
+   "url": "https://science.nasa.gov/solar-system/skywatching/night-sky-network/catch-andromeda-rising/"
+  },
+  "sufi": {
+   "who": "Science Museum, London",
+   "title": "Updating stars and observing the Andromeda Galaxy",
+   "url": "https://blog.sciencemuseum.org.uk/updating-stars-and-observing-the-andromeda-galaxy"
+  }
+ },
+ "records": [
+  {
+   "id": "moon",
+   "group": "near",
+   "name": {
+    "en": "The Moon",
+    "es": "La Luna"
+   },
+   "sub": {
+    "en": "The only other world anyone has walked on",
+    "es": "El único otro mundo que alguien ha pisado"
+   },
+   "lead": {
+    "en": "A ball of rock that lights our nights with borrowed sunlight. It has given almost every people a calendar.",
+    "es": "Una bola de roca que ilumina nuestras noches con luz prestada del Sol. Ha dado un calendario a casi todos los pueblos."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "384,400 km on average",
+      "es": "384 400 km de media"
+     },
+     "src": [
+      "moon"
+     ]
+    },
+    {
+     "what": {
+      "en": "Radius",
+      "es": "Radio"
+     },
+     "is": {
+      "en": "about 1,740 km",
+      "es": "unos 1740 km"
+     },
+     "src": [
+      "moon"
+     ]
+    },
+    {
+     "what": {
+      "en": "Round of the phases",
+      "es": "Ciclo de las fases"
+     },
+     "is": {
+      "en": "29 and a half days",
+      "es": "29 días y medio"
+     },
+     "src": [
+      "@sacred:moon"
+     ]
+    },
+    {
+     "what": {
+      "en": "Temperature",
+      "es": "Temperatura"
+     },
+     "is": {
+      "en": "127 °C in full sun, −173 °C in the dark",
+      "es": "127 °C a pleno sol, −173 °C en la oscuridad"
+     },
+     "src": [
+      "moon"
+     ]
+    },
+    {
+     "what": {
+      "en": "Pull",
+      "es": "Gravedad"
+     },
+     "is": {
+      "en": "one sixth of the earth’s",
+      "es": "una sexta parte de la terrestre"
+     },
+     "src": [
+      "moon"
+     ]
+    },
+    {
+     "what": {
+      "en": "Drift",
+      "es": "Alejamiento"
+     },
+     "is": {
+      "en": "about an inch farther away each year",
+      "es": "unos 2,5 cm más lejos cada año"
+     },
+     "src": [
+      "moon"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "In 1504 Columbus used a printed table of eclipses to frighten people in Jamaica into feeding his crew. The moon went dark on time. Knowing the sky was power, and he used it as a threat.",
+     "es": "En 1504 Colón usó una tabla impresa de eclipses para asustar a la gente de Jamaica y que alimentara a su tripulación. La Luna se oscureció a su hora. Conocer el cielo era poder, y él lo usó como amenaza.",
+     "src": [
+      "@moments:columbus-eclipse"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Muslims look for the first thin crescent to begin a month. Many Buddhists keep the full moon of May for the birth, the awakening and the death of the Buddha. Both are living practice.",
+     "es": "Los musulmanes buscan la primera luna fina para empezar el mes. Muchos budistas celebran en la luna llena de mayo el nacimiento, el despertar y la muerte de Buda. Ambas son prácticas vivas.",
+     "src": [
+      "@sacred:moon"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "Astronauts brought back 382 kg of rock and soil. The pale rock, up to 4.19 billion years old, floated up as a crust on an ocean of melted stone. Lava later filled the great basins, and we see it as the dark plains.",
+     "es": "Los astronautas trajeron 382 kg de roca y suelo. La roca clara, de hasta 4190 millones de años, flotó como corteza sobre un océano de piedra fundida. Después la lava llenó las grandes cuencas, y la vemos como llanuras oscuras.",
+     "src": [
+      "moon",
+      "rocks"
+     ]
+    },
+    {
+     "en": "The rocket that carried them was designed under Wernher von Braun, once an SS officer. His earlier rocket, the V-2, was built by prisoners of the Mittelbau-Dora camps. Of about 60,000 people sent there, an estimated 20,000 to 25,000 died.",
+     "es": "El cohete que los llevó se diseñó bajo la dirección de Wernher von Braun, que había sido oficial de las SS. Su cohete anterior, el V-2, lo construyeron prisioneros de los campos de Mittelbau-Dora. De unas 60 000 personas enviadas allí, se calcula que murieron entre 20 000 y 25 000.",
+     "src": [
+      "braun",
+      "dora"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Most researchers think that a body the size of Mars struck the young earth and that the moon formed from the debris. Craters near the poles that never see the sun hold ice. In 2020 water was also found in sunlit ground.",
+     "es": "La mayoría de los investigadores cree que un cuerpo del tamaño de Marte chocó con la Tierra joven y que la Luna se formó con los restos. Los cráteres cercanos a los polos que nunca ven el Sol guardan hielo. En 2020 se halló agua también en suelo iluminado.",
+     "src": [
+      "moon"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "How much water is there, and is it only in the cold shadows or spread over the whole surface? And did the young moon have a magnetic field of its own?",
+     "es": "¿Cuánta agua hay, y está solo en las sombras frías o repartida por toda la superficie? ¿Y tuvo la Luna joven un campo magnético propio?",
+     "src": [
+      "moon"
+     ]
+    }
+   ],
+   "voices": [
+    "moon/hilal",
+    "moon/vesak"
+   ],
+   "tests": [
+    "stops:echo",
+    "moments:moon-landing",
+    "moments:columbus-eclipse",
+    "records:crucifixion"
+   ],
+   "more": [],
+   "see": "moon",
+   "light": {
+    "en": "1.3 seconds",
+    "es": "1,3 segundos"
+   },
+   "far": 4.068750475321317e-08,
+   "also": "luna lunar",
+   "picture": {
+    "file": "assets/observatory/codex/moon.webp",
+    "width": 1280,
+    "height": 1216,
+    "url": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+    "credit": "Gregory H. Revera",
+    "license": "CC BY-SA 3.0",
+    "alt": {
+     "en": "The full moon with its dark plains and bright rays",
+     "es": "La Luna llena con sus llanuras oscuras y sus rayos brillantes"
+    },
+    "shows": {
+     "en": "Photographed from the earth on 22 October 2010.",
+     "es": "Fotografiada desde la Tierra el 22 de octubre de 2010."
+    }
+   }
+  },
+  {
+   "id": "sun",
+   "group": "near",
+   "name": {
+    "en": "The Sun",
+    "es": "El Sol"
+   },
+   "sub": {
+    "en": "The star we live by",
+    "es": "La estrella de la que vivimos"
+   },
+   "lead": {
+    "en": "A ball of hot hydrogen and helium, and the only star we can see as more than a point.",
+    "es": "Una bola de hidrógeno y helio calientes, y la única estrella que vemos como algo más que un punto."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 150 million km",
+      "es": "unos 150 millones de km"
+     },
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "1.4 million km, about 100 earths side by side",
+      "es": "1,4 millones de km, unas 100 Tierras en fila"
+     },
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "what": {
+      "en": "Surface",
+      "es": "Superficie"
+     },
+     "is": {
+      "en": "about 5,500 °C",
+      "es": "unos 5500 °C"
+     },
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "what": {
+      "en": "Core",
+      "es": "Núcleo"
+     },
+     "is": {
+      "en": "about 15 million °C",
+      "es": "unos 15 millones de °C"
+     },
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "what": {
+      "en": "Age",
+      "es": "Edad"
+     },
+     "is": {
+      "en": "about 4.5 billion years",
+      "es": "unos 4500 millones de años"
+     },
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "what": {
+      "en": "Share of the solar system’s mass",
+      "es": "Parte de la masa del sistema solar"
+     },
+     "is": {
+      "en": "99.8 percent",
+      "es": "99,8 por ciento"
+     },
+     "src": [
+      "sun"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Assyrian scribes noted an eclipse of the sun in their list of years, and that one line now dates much of the ancient Near East. Babylonians timed later eclipses so well that their clay still tells us how the earth’s turning slows.",
+     "es": "Los escribas asirios anotaron un eclipse de Sol en su lista de años, y esa sola línea fecha hoy buena parte del Oriente Próximo antiguo. Los babilonios cronometraron tan bien eclipses posteriores que su arcilla aún nos dice cómo se frena el giro de la Tierra.",
+     "src": [
+      "@records:assyria",
+      "@records:babylon"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Farmers in Neolithic Ireland let the midwinter sunrise into a tomb. King Akhenaten allowed no god beside the sun’s disk. The Inka honored Inti, and their feast was banned as pagan and later brought back. A sun can comfort, and a king can use it.",
+     "es": "Los campesinos del Neolítico irlandés dejaron entrar el amanecer del solsticio de invierno en una tumba. El rey Akenatón no permitió más dios que el disco del Sol. Los incas honraban a Inti, y su fiesta fue prohibida por pagana y después recuperada. Un sol puede consolar, y un rey puede servirse de él.",
+     "src": [
+      "@sacred:sun"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In 1925 Cecilia Payne read the sun’s light and found that it is mostly hydrogen. A senior astronomer persuaded her to call her own result almost certainly not real. She was right.",
+     "es": "En 1925 Cecilia Payne leyó la luz del Sol y halló que es sobre todo hidrógeno. Un astrónomo de más rango la convenció de que llamara casi con certeza irreal a su propio resultado. Tenía razón.",
+     "src": [
+      "@benches:payne"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Hydrogen fuses to helium in the core, and the energy needs about 170,000 years to work its way out of the inner layers. The sun is a little less than halfway through its life and should last another 5 billion years or so.",
+     "es": "En el núcleo el hidrógeno se funde en helio, y la energía tarda unos 170 000 años en salir de las capas interiores. El Sol no ha llegado del todo a la mitad de su vida y debería durar otros 5000 millones de años.",
+     "src": [
+      "sun"
+     ]
+    },
+    {
+     "en": "Its spots come and go in a round of about 11 years. A flare in March 1989 left about 6 million people in Quebec without power for nine hours.",
+     "es": "Sus manchas van y vienen en un ciclo de unos 11 años. Una erupción en marzo de 1989 dejó sin luz durante nueve horas a unos 6 millones de personas en Quebec.",
+     "src": [
+      "sun"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Why is the thin outer air of the sun, up to 2 million °C, so much hotter than the surface below it? NASA calls this a major unsolved puzzle.",
+     "es": "¿Por qué el tenue aire exterior del Sol, de hasta 2 millones de °C, está mucho más caliente que la superficie que tiene debajo? La NASA lo llama un gran enigma sin resolver.",
+     "src": [
+      "sun"
+     ]
+    }
+   ],
+   "voices": [
+    "sun/newgrange",
+    "sun/aten",
+    "sun/inti"
+   ],
+   "tests": [
+    "benches:payne",
+    "benches:shadow",
+    "records:assyria",
+    "records:babylon",
+    "moments:eclipse-1919"
+   ],
+   "more": [
+    "spanish-conquest-of-the-inca"
+   ],
+   "see": "sun",
+   "light": {
+    "en": "8 minutes",
+    "es": "8 minutos"
+   },
+   "far": 1.5780667731386417e-05,
+   "also": "solar star estrella",
+   "picture": {
+    "file": "assets/observatory/codex/sun.webp",
+    "width": 1280,
+    "height": 1222,
+    "url": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
+    "credit": "NASA/SDO (AIA)",
+    "license": "public domain",
+    "alt": {
+     "en": "The sun, with bright spots and loops of gas at its edge",
+     "es": "El Sol, con manchas brillantes y bucles de gas en el borde"
+    },
+    "shows": {
+     "en": "Photographed on 19 August 2010 by a satellite, in ultraviolet light that no eye can see. The orange is chosen, not real.",
+     "es": "Fotografiado el 19 de agosto de 2010 por un satélite, en luz ultravioleta que ningún ojo puede ver. El naranja es elegido, no real."
+    }
+   }
+  },
+  {
+   "id": "mercury",
+   "group": "near",
+   "name": {
+    "en": "Mercury",
+    "es": "Mercurio"
+   },
+   "sub": {
+    "en": "The small, fast one that hides near the sun",
+    "es": "El pequeño y rápido que se esconde junto al Sol"
+   },
+   "lead": {
+    "en": "The smallest planet and the closest to the sun, mostly a ball of metal with a thin shell of rock.",
+    "es": "El planeta más pequeño y el más cercano al Sol: sobre todo una bola de metal con una fina capa de roca."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "4,880 km",
+      "es": "4880 km"
+     },
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "what": {
+      "en": "Distance from the sun",
+      "es": "Distancia al Sol"
+     },
+     "is": {
+      "en": "58 million km on average",
+      "es": "58 millones de km de media"
+     },
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "what": {
+      "en": "Year",
+      "es": "Año"
+     },
+     "is": {
+      "en": "88 earth days",
+      "es": "88 días terrestres"
+     },
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "what": {
+      "en": "Sunrise to sunrise",
+      "es": "De amanecer a amanecer"
+     },
+     "is": {
+      "en": "176 earth days",
+      "es": "176 días terrestres"
+     },
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "what": {
+      "en": "Temperature",
+      "es": "Temperatura"
+     },
+     "is": {
+      "en": "from −180 to 430 °C",
+      "es": "de −180 a 430 °C"
+     },
+     "src": [
+      "mercury"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "It never strays far from the sun, so it can be seen only low in the dusk or the dawn. Scholars still found it in seventh-century Nineveh and reported it to the king: “Mercury is visible with Mars at sunset.”",
+     "es": "Nunca se aleja mucho del Sol, así que solo se ve bajo, al anochecer o al alba. Aun así, los sabios de la Nínive del siglo VII a. C. lo encontraban e informaban al rey: «Mercurio se ve con Marte al ponerse el Sol».",
+     "src": [
+      "nineveh"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In Mesopotamia this planet could stand for Nabu, scribe of the gods, lord of writing and wisdom. One report says that Mercury seen in the month of Iyyar brings a flood that does the fields good. That was a reading of signs. The planet has no such effect.",
+     "es": "En Mesopotamia este planeta podía representar a Nabu, escriba de los dioses y señor de la escritura y la sabiduría. Un informe dice que Mercurio visto en el mes de iyyar trae una crecida buena para los campos. Era una lectura de señales. El planeta no tiene ese efecto.",
+     "src": [
+      "nabu",
+      "nineveh"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "Its orbit slowly turns, and in 1859 Urbain Le Verrier showed that it turns a little too fast: 43 seconds of arc in a century are left over. Some looked for a hidden planet, Vulcan. It was never there. Einstein’s new theory of gravity gave exactly the missing 43.",
+     "es": "Su órbita gira despacio, y en 1859 Urbain Le Verrier mostró que gira un poco más de la cuenta: sobran 43 segundos de arco por siglo. Algunos buscaron un planeta oculto, Vulcano. Nunca estuvo allí. La nueva teoría de la gravedad de Einstein dio justo los 43 que faltaban.",
+     "src": [
+      "vulcan"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "The metal core takes up about half of the planet, against about 15 percent of ours, and part of it is still melted. Craters at the poles that never see the sun hold ice, on a world where lead can melt at noon.",
+     "es": "El núcleo de metal ocupa cerca de la mitad del planeta, frente a un 15 por ciento en el nuestro, y una parte sigue fundida. Los cráteres de los polos que nunca ven el Sol guardan hielo, en un mundo donde a mediodía puede fundirse el plomo.",
+     "src": [
+      "mercury"
+     ]
+    },
+    {
+     "en": "The European and Japanese mission BepiColombo went into orbit on 21 November 2026. Its measurements are to begin in April 2027.",
+     "es": "La misión europea y japonesa BepiColombo entró en órbita el 21 de noviembre de 2026. Sus mediciones deben empezar en abril de 2027.",
+     "src": [
+      "bepi"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Why is its core so large? A great collision may have torn off the outer rock, or the planet may simply have formed that way. The measurements so far speak against the collision.",
+     "es": "¿Por qué es tan grande su núcleo? Quizá un gran choque arrancó la roca exterior, o quizá el planeta se formó así. Las mediciones hechas hasta ahora hablan en contra del choque.",
+     "src": [
+      "mercury"
+     ]
+    }
+   ],
+   "voices": [],
+   "tests": [],
+   "more": [],
+   "see": "mercury",
+   "light": {
+    "en": "4 to 12 minutes",
+    "es": "De 4 a 12 minutos"
+   },
+   "far": 1.6351053312038936e-05,
+   "also": "planet planeta",
+   "picture": {
+    "file": "assets/observatory/codex/mercury.webp",
+    "width": 1040,
+    "height": 1040,
+    "url": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+    "credit": "NASA/Johns Hopkins APL/Arizona State University/Carnegie Institution",
+    "license": "public domain",
+    "alt": {
+     "en": "Mercury, grey and covered with craters",
+     "es": "Mercurio, gris y cubierto de cráteres"
+    },
+    "shows": {
+     "en": "Photographed by the spacecraft MESSENGER on 6 October 2008, close to the color an eye would see.",
+     "es": "Fotografiado por la nave MESSENGER el 6 de octubre de 2008, casi con el color que vería un ojo."
+    }
+   }
+  },
+  {
+   "id": "venus",
+   "group": "near",
+   "name": {
+    "en": "Venus",
+    "es": "Venus"
+   },
+   "sub": {
+    "en": "Evening star, morning star",
+    "es": "Lucero de la tarde, lucero del alba"
+   },
+   "lead": {
+    "en": "The brightest thing in our night after the moon: a world of our size, under clouds of acid, hot enough to melt lead.",
+    "es": "Lo más brillante de nuestra noche después de la Luna: un mundo de nuestro tamaño, bajo nubes de ácido y tan caliente que funde el plomo."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "12,104 km",
+      "es": "12 104 km"
+     },
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "what": {
+      "en": "Surface",
+      "es": "Superficie"
+     },
+     "is": {
+      "en": "about 467 °C",
+      "es": "unos 467 °C"
+     },
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "what": {
+      "en": "Air pressure",
+      "es": "Presión del aire"
+     },
+     "is": {
+      "en": "about 93 times ours",
+      "es": "unas 93 veces la nuestra"
+     },
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "what": {
+      "en": "Year",
+      "es": "Año"
+     },
+     "is": {
+      "en": "225 earth days",
+      "es": "225 días terrestres"
+     },
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "what": {
+      "en": "One turn",
+      "es": "Una vuelta sobre sí mismo"
+     },
+     "is": {
+      "en": "243 earth days",
+      "es": "243 días terrestres"
+     },
+     "src": [
+      "venus"
+     ]
+    },
+    {
+     "what": {
+      "en": "Round of its phases",
+      "es": "Ciclo de sus fases"
+     },
+     "is": {
+      "en": "584 days",
+      "es": "584 días"
+     },
+     "src": [
+      "venus"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Maya astronomers wrote five pages of tables that follow Venus through dawn, hiding and evening, with a correction that keeps the count true. In 1769 crews were sent around the world to time its passage across the sun. James Cook’s ship also carried secret orders to claim land.",
+     "es": "Los astrónomos mayas escribieron cinco páginas de tablas que siguen a Venus por el alba, la ausencia y la tarde, con una corrección que mantiene exacta la cuenta. En 1769 se enviaron expediciones por todo el mundo para cronometrar su paso ante el Sol. El barco de James Cook llevaba además órdenes secretas de tomar posesión de tierras.",
+     "src": [
+      "@sacred:venus",
+      "@records:tahiti"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In Sumer it was Inana, ruler of desire and of battle. The Latin name of the morning star, lucifer, came to be read as the devil’s own.",
+     "es": "En Súmer era Inana, señora del deseo y de la batalla. El nombre latino del lucero del alba, lucifer, acabó leyéndose como el del diablo.",
+     "src": [
+      "@sacred:venus"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In 1610 Galileo saw that Venus has phases like the moon, from thin and large to round and small. That can only be if it goes around the sun. His sight of it broke the old order of the heavens.",
+     "es": "En 1610 Galileo vio que Venus tiene fases como la Luna, de fina y grande a redonda y pequeña. Eso solo puede ser si gira alrededor del Sol. Lo que vio rompió el antiguo orden de los cielos.",
+     "src": [
+      "@benches:venus"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "The air is mostly carbon dioxide, which holds the heat in. The planet turns so slowly that its day is longer than its year. Thousands of volcanoes stand on it. In radar pictures of 1991, one vent on Maat Mons had doubled in size within eight months.",
+     "es": "El aire es sobre todo dióxido de carbono, que retiene el calor. El planeta gira tan despacio que su día dura más que su año. Tiene miles de volcanes. En imágenes de radar de 1991, una boca del Maat Mons había duplicado su tamaño en ocho meses.",
+     "src": [
+      "venus",
+      "maat"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "How active are its volcanoes? One changed vent is, in the words of a researcher, just one data point for an entire planet. And what are the dark streaks in the clouds? Some have asked about life there, and NASA finds no compelling evidence for it.",
+     "es": "¿Cuán activos son sus volcanes? Una sola boca cambiada es, según uno de los investigadores, un único dato para todo un planeta. ¿Y qué son las vetas oscuras de las nubes? Hay quien ha preguntado si allí hay vida, y la NASA no ve pruebas convincentes.",
+     "src": [
+      "maat",
+      "venus"
+     ]
+    }
+   ],
+   "voices": [
+    "venus/inana",
+    "venus/maya",
+    "venus/lucifer",
+    "bethlehem/close"
+   ],
+   "tests": [
+    "benches:venus",
+    "records:tahiti"
+   ],
+   "more": [
+    "film:galileo"
+   ],
+   "see": "venus",
+   "light": {
+    "en": "2 to 14 minutes",
+    "es": "De 2 a 14 minutos"
+   },
+   "far": 1.80622100539965e-05,
+   "also": "planet planeta evening star morning star lucero lucifer",
+   "picture": {
+    "file": "assets/observatory/codex/venus.webp",
+    "width": 1280,
+    "height": 1280,
+    "url": "https://commons.wikimedia.org/wiki/File:Venus_globe.jpg",
+    "credit": "NASA/JPL",
+    "license": "public domain",
+    "alt": {
+     "en": "Venus without its clouds, crossed by bright mountains and cracks",
+     "es": "Venus sin sus nubes, cruzado por montañas y grietas brillantes"
+    },
+    "shows": {
+     "en": "Not a photograph: a map made with radar by the spacecraft Magellan, which saw through the clouds. The color is chosen after pictures from Soviet landers.",
+     "es": "No es una fotografía: es un mapa hecho con radar por la nave Magallanes, que vio a través de las nubes. El color se eligió según imágenes de sondas soviéticas."
+    }
+   }
+  },
+  {
+   "id": "mars",
+   "group": "near",
+   "name": {
+    "en": "Mars",
+    "es": "Marte"
+   },
+   "sub": {
+    "en": "The red one",
+    "es": "El rojo"
+   },
+   "lead": {
+    "en": "A cold desert, half as wide as the earth, that once had rivers.",
+    "es": "Un desierto frío, de la mitad de ancho que la Tierra, que un día tuvo ríos."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Radius",
+      "es": "Radio"
+     },
+     "is": {
+      "en": "3,390 km",
+      "es": "3390 km"
+     },
+     "src": [
+      "mars"
+     ]
+    },
+    {
+     "what": {
+      "en": "Distance from the sun",
+      "es": "Distancia al Sol"
+     },
+     "is": {
+      "en": "228 million km on average",
+      "es": "228 millones de km de media"
+     },
+     "src": [
+      "mars"
+     ]
+    },
+    {
+     "what": {
+      "en": "Day",
+      "es": "Día"
+     },
+     "is": {
+      "en": "24.6 hours",
+      "es": "24,6 horas"
+     },
+     "src": [
+      "mars"
+     ]
+    },
+    {
+     "what": {
+      "en": "Year",
+      "es": "Año"
+     },
+     "is": {
+      "en": "687 earth days",
+      "es": "687 días terrestres"
+     },
+     "src": [
+      "mars"
+     ]
+    },
+    {
+     "what": {
+      "en": "Temperature",
+      "es": "Temperatura"
+     },
+     "is": {
+      "en": "from −153 to 20 °C",
+      "es": "de −153 a 20 °C"
+     },
+     "src": [
+      "mars"
+     ]
+    },
+    {
+     "what": {
+      "en": "Moons",
+      "es": "Lunas"
+     },
+     "is": {
+      "en": "2: Phobos and Deimos",
+      "es": "2: Fobos y Deimos"
+     },
+     "src": [
+      "mars"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Some nights it stops among the stars and runs backward for weeks. Tycho Brahe measured its places night after night, and those numbers, eight minutes of arc off the best circle, forced Johannes Kepler to give up circles.",
+     "es": "Algunas noches se detiene entre las estrellas y retrocede durante semanas. Tycho Brahe midió su lugar noche tras noche, y esos números, a ocho minutos de arco del mejor círculo, obligaron a Johannes Kepler a renunciar a los círculos.",
+     "src": [
+      "@benches:mars"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Egyptians called it the red one. Romans gave it the name of their god of war, because its color made them think of blood. A report to the king of Assyria warned that Mars on the path of the sun meant famine among the cattle.",
+     "es": "Los egipcios lo llamaban el rojo. Los romanos le dieron el nombre de su dios de la guerra, porque su color les hacía pensar en la sangre. Un informe al rey de Asiria avisaba de que Marte en el camino del Sol significaba hambre entre el ganado.",
+     "src": [
+      "mars",
+      "nineveh"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In 1877 Giovanni Schiaparelli drew fine lines on it and called them canali, channels. In English they became canals. The wealthy amateur Percival Lowell mapped hundreds and told the world that a dying people had dug them. In July 1965 the probe Mariner 4 flew past and saw craters. The lines had been a trick of the eye.",
+     "es": "En 1877 Giovanni Schiaparelli dibujó en él líneas finas y las llamó canali, cauces. En inglés se volvieron canales excavados. El rico aficionado Percival Lowell trazó cientos y contó al mundo que los había cavado un pueblo moribundo. En julio de 1965 la sonda Mariner 4 pasó de largo y vio cráteres. Las líneas habían sido un engaño de la vista.",
+     "src": [
+      "canals",
+      "mariner"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Old river valleys, deltas and lake beds show that water once ran here. Today the air is too thin for it to stay liquid for long, and most of the water left is ice. Olympus Mons is the largest volcano in the solar system.",
+     "es": "Antiguos valles fluviales, deltas y lechos de lagos muestran que aquí corrió el agua. Hoy el aire es demasiado tenue para que siga líquida mucho tiempo, y la mayor parte del agua que queda es hielo. El Olympus Mons es el mayor volcán del sistema solar.",
+     "src": [
+      "mars"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Did anything ever live here? In 2024 the rover Perseverance found a rock with spots of two minerals that microbes can make. Other causes are possible too, and the researchers say that they cannot rule them out.",
+     "es": "¿Vivió aquí algo alguna vez? En 2024 el vehículo Perseverance halló una roca con manchas de dos minerales que los microbios pueden formar. También caben otras causas, y los investigadores dicen que no pueden descartarlas.",
+     "src": [
+      "cheyava"
+     ]
+    }
+   ],
+   "voices": [],
+   "tests": [
+    "benches:mars"
+   ],
+   "more": [],
+   "see": "mars",
+   "light": {
+    "en": "3 to 22 minutes",
+    "es": "De 3 a 22 minutos"
+   },
+   "far": 2.6617993763784316e-05,
+   "also": "planet planeta red planet planeta rojo",
+   "picture": {
+    "file": "assets/observatory/codex/mars.webp",
+    "width": 1280,
+    "height": 1280,
+    "url": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg",
+    "credit": "ESA & MPS for OSIRIS Team MPS/UPD/LAM/IAA/RSSD/INTA/UPM/DASP/IDA",
+    "license": "CC BY-SA 3.0 IGO",
+    "alt": {
+     "en": "Mars, rust red with a dark band and a white pole",
+     "es": "Marte, rojo óxido con una franja oscura y un polo blanco"
+    },
+    "shows": {
+     "en": "Photographed by the spacecraft Rosetta on 24 February 2007 on its way to a comet.",
+     "es": "Fotografiado por la nave Rosetta el 24 de febrero de 2007, de camino a un cometa."
+    }
+   }
+  },
+  {
+   "id": "jupiter",
+   "group": "near",
+   "name": {
+    "en": "Jupiter",
+    "es": "Júpiter"
+   },
+   "sub": {
+    "en": "The giant that taught us that not everything circles us",
+    "es": "El gigante que nos enseñó que no todo gira a nuestro alrededor"
+   },
+   "lead": {
+    "en": "More than twice as heavy as all the other planets together, with no ground to stand on.",
+    "es": "Pesa más del doble que todos los demás planetas juntos y no tiene suelo que pisar."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Radius",
+      "es": "Radio"
+     },
+     "is": {
+      "en": "69,911 km, 11 times ours",
+      "es": "69 911 km, 11 veces el nuestro"
+     },
+     "src": [
+      "jupiter"
+     ]
+    },
+    {
+     "what": {
+      "en": "Day",
+      "es": "Día"
+     },
+     "is": {
+      "en": "9.9 hours, the shortest of any planet",
+      "es": "9,9 horas, el más corto de los planetas"
+     },
+     "src": [
+      "jupiter"
+     ]
+    },
+    {
+     "what": {
+      "en": "Year",
+      "es": "Año"
+     },
+     "is": {
+      "en": "about 12 earth years",
+      "es": "unos 12 años terrestres"
+     },
+     "src": [
+      "jupiter"
+     ]
+    },
+    {
+     "what": {
+      "en": "Known moons",
+      "es": "Lunas conocidas"
+     },
+     "is": {
+      "en": "115 (NASA, December 2026)",
+      "es": "115 (NASA, diciembre de 2026)"
+     },
+     "src": [
+      "jupiter"
+     ]
+    },
+    {
+     "what": {
+      "en": "Great Red Spot",
+      "es": "Gran Mancha Roja"
+     },
+     "is": {
+      "en": "about 16,500 km long in 2014",
+      "es": "unos 16 500 km de largo en 2014"
+     },
+     "src": [
+      "spot"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Because it takes twelve years to go around, it spends about a year in each sign of the zodiac. The scholars of Nineveh watched it closely: “When a halo surrounds the Moon and Jupiter stands within it, the King of Akkad will be besieged.”",
+     "es": "Como tarda doce años en dar la vuelta, pasa cerca de un año en cada signo del zodiaco. Los sabios de Nínive lo vigilaban: «Cuando un halo rodea la Luna y Júpiter está dentro de él, el rey de Acad será sitiado».",
+     "src": [
+      "jupiter",
+      "nineveh"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In Babylon it was the planet of Marduk, the city’s god. As Babylon grew powerful, so did he, until a great poem set him above all gods. The sky took the shape of the empire.",
+     "es": "En Babilonia era el planeta de Marduk, dios de la ciudad. A medida que Babilonia ganaba poder, lo ganaba él, hasta que un gran poema lo puso por encima de todos los dioses. El cielo tomó la forma del imperio.",
+     "src": [
+      "marduk"
+     ]
+    },
+    {
+     "en": "Astronomers since Kepler have wondered whether its meetings with Saturn were the star of Bethlehem. That is a later idea, and nothing proves it.",
+     "es": "Desde Kepler, los astrónomos se han preguntado si sus encuentros con Saturno fueron la estrella de Belén. Es una idea posterior, y nada la demuestra.",
+     "src": [
+      "@sacred:bethlehem"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In January 1610 Galileo saw small stars beside it that changed places from night to night. They were moons, and they circled Jupiter, not us. You can stand under that sky and watch them.",
+     "es": "En enero de 1610 Galileo vio junto a él unas estrellitas que cambiaban de sitio de una noche a otra. Eran lunas, y giraban alrededor de Júpiter, no de nosotros. Puedes ponerte bajo aquel cielo y mirarlas.",
+     "src": [
+      "@moments:galileo-first-night"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "It is made mostly of the same stuff as the sun. The probe Juno found that the storm of the Great Red Spot reaches some 350 to 500 km down, and that the core is large and not solid.",
+     "es": "Está hecho sobre todo de lo mismo que el Sol. La sonda Juno halló que la tormenta de la Gran Mancha Roja baja entre 350 y 500 km, y que el núcleo es grande y no es sólido.",
+     "src": [
+      "jupiter"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Why is the Great Red Spot shrinking? In the late 1800s it was about 41,000 km long, in 2014 about 16,500. Nobody can yet say why, or whether it will vanish.",
+     "es": "¿Por qué encoge la Gran Mancha Roja? A finales del siglo XIX medía unos 41 000 km de largo, y en 2014 unos 16 500. Nadie sabe decir aún por qué, ni si desaparecerá.",
+     "src": [
+      "spot"
+     ]
+    }
+   ],
+   "voices": [
+    "bethlehem/kepler",
+    "bethlehem/close"
+   ],
+   "tests": [
+    "moments:galileo-first-night"
+   ],
+   "more": [
+    "film:galileo"
+   ],
+   "see": "jupiter",
+   "light": {
+    "en": "33 to 54 minutes",
+    "es": "De 33 a 54 minutos"
+   },
+   "far": 8.175526656019469e-05,
+   "also": "planet planeta great red spot gran mancha roja",
+   "picture": {
+    "file": "assets/observatory/codex/jupiter.webp",
+    "width": 940,
+    "height": 940,
+    "url": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
+    "credit": "NASA, ESA, A. Simon (Goddard Space Flight Center)",
+    "license": "public domain",
+    "alt": {
+     "en": "Jupiter with its bands of cloud and the Great Red Spot",
+     "es": "Júpiter con sus franjas de nubes y la Gran Mancha Roja"
+    },
+    "shows": {
+     "en": "Photographed by the Hubble Space Telescope on 21 April 2014.",
+     "es": "Fotografiado por el telescopio espacial Hubble el 21 de abril de 2014."
+    }
+   }
+  },
+  {
+   "id": "saturn",
+   "group": "near",
+   "name": {
+    "en": "Saturn",
+    "es": "Saturno"
+   },
+   "sub": {
+    "en": "The slow one with the rings",
+    "es": "El lento de los anillos"
+   },
+   "lead": {
+    "en": "The farthest planet that people knew before the telescope, and the only one lighter than water.",
+    "es": "El planeta más lejano que se conocía antes del telescopio y el único más ligero que el agua."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Width at the equator",
+      "es": "Anchura en el ecuador"
+     },
+     "is": {
+      "en": "about 120,500 km",
+      "es": "unos 120 500 km"
+     },
+     "src": [
+      "saturn"
+     ]
+    },
+    {
+     "what": {
+      "en": "Day",
+      "es": "Día"
+     },
+     "is": {
+      "en": "10.7 hours",
+      "es": "10,7 horas"
+     },
+     "src": [
+      "saturn"
+     ]
+    },
+    {
+     "what": {
+      "en": "Year",
+      "es": "Año"
+     },
+     "is": {
+      "en": "about 29.4 earth years",
+      "es": "unos 29,4 años terrestres"
+     },
+     "src": [
+      "saturn"
+     ]
+    },
+    {
+     "what": {
+      "en": "Rings reach out to",
+      "es": "Los anillos se extienden"
+     },
+     "is": {
+      "en": "282,000 km from the planet",
+      "es": "hasta 282 000 km del planeta"
+     },
+     "src": [
+      "saturn"
+     ]
+    },
+    {
+     "what": {
+      "en": "Main rings are thick",
+      "es": "Grosor de los anillos principales"
+     },
+     "is": {
+      "en": "about 10 meters",
+      "es": "unos 10 metros"
+     },
+     "src": [
+      "saturn"
+     ]
+    },
+    {
+     "what": {
+      "en": "Confirmed moons",
+      "es": "Lunas confirmadas"
+     },
+     "is": {
+      "en": "274 (March 2025)",
+      "es": "274 (marzo de 2025)"
+     },
+     "src": [
+      "saturn"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "It needs almost thirty years for one round through the stars, so a person sees it come back twice, seldom three times. A report to the king of Assyria notes it standing inside the halo of the moon.",
+     "es": "Necesita casi treinta años para dar una vuelta entre las estrellas, así que una persona lo ve volver dos veces, rara vez tres. Un informe al rey de Asiria anota que estaba dentro del halo de la Luna.",
+     "src": [
+      "saturn",
+      "nineveh"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Saturday is Saturn’s day. The Roman historian Cassius Dio wrote that the custom of naming the days after seven planets came from Egypt and that Romans had already made it their own. The order of our week still follows that old list of planets.",
+     "es": "En inglés el sábado, Saturday, es el día de Saturno. El historiador romano Dion Casio escribió que la costumbre de llamar a los días como a siete planetas venía de Egipto y que los romanos ya la habían hecho suya. El orden de nuestra semana aún sigue aquella vieja lista de planetas.",
+     "src": [
+      "dio"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In July 1610 Galileo took the rings for two companions, a triple planet. Christiaan Huygens found the moon Titan in 1655 and understood the rings. In 1675 Jean-Dominique Cassini saw the dark gap in them. In January 2005 a probe with Huygens’s name landed on Titan.",
+     "es": "En julio de 1610 Galileo tomó los anillos por dos compañeros, un planeta triple. Christiaan Huygens halló la luna Titán en 1655 y entendió los anillos. En 1675 Jean-Dominique Cassini vio la división oscura que tienen. En enero de 2005 una sonda con el nombre de Huygens se posó en Titán.",
+     "src": [
+      "satex"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "The rings are pieces of ice and rock, spread wider than two thirds of the way to our moon, and in the main rings only about as thick as a house is high.",
+     "es": "Los anillos son trozos de hielo y roca, extendidos a más de dos tercios de la distancia a nuestra Luna, y los principales solo tienen el grosor de la altura de una casa.",
+     "src": [
+      "saturn"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "How old are the rings? From their weight, a team in 2019 said 10 to 100 million years, as young as the dinosaurs. In 2024 another team argued that the ice stays clean by itself and that the rings may be as old as the planet, 4.5 billion years. Both cannot be right.",
+     "es": "¿Qué edad tienen los anillos? Por su peso, un equipo dijo en 2019 que entre 10 y 100 millones de años, tan jóvenes como los dinosaurios. En 2024 otro equipo sostuvo que el hielo se mantiene limpio por sí solo y que podrían ser tan viejos como el planeta, 4500 millones de años. No pueden tener razón los dos.",
+     "src": [
+      "ringsnew",
+      "ringsold"
+     ]
+    }
+   ],
+   "voices": [
+    "bethlehem/kepler"
+   ],
+   "tests": [],
+   "more": [],
+   "see": "saturn",
+   "light": {
+    "en": "1.1 to 1.5 hours",
+    "es": "De 1,1 a 1,5 horas"
+   },
+   "far": 0.00015020153623849722,
+   "also": "planet planeta rings anillos",
+   "picture": {
+    "file": "assets/observatory/codex/saturn.webp",
+    "width": 1160,
+    "height": 620,
+    "url": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg",
+    "credit": "NASA/JPL/Space Science Institute",
+    "license": "public domain",
+    "alt": {
+     "en": "Saturn and its rings, seen almost from the side",
+     "es": "Saturno y sus anillos, vistos casi de lado"
+    },
+    "shows": {
+     "en": "Thirty pictures joined into one, taken by the spacecraft Cassini on 23 July 2008. Natural color.",
+     "es": "Treinta imágenes unidas en una, tomadas por la nave Cassini el 23 de julio de 2008. Color natural."
+    }
+   }
+  },
+  {
+   "id": "halley",
+   "group": "near",
+   "name": {
+    "en": "Halley’s Comet",
+    "es": "El cometa Halley"
+   },
+   "sub": {
+    "en": "The visitor that comes back once in a lifetime",
+    "es": "El visitante que vuelve una vez en la vida"
+   },
+   "lead": {
+    "en": "A small dark body of ice and dust that lights up when it nears the sun, every 74 to 79 years.",
+    "es": "Un cuerpo pequeño y oscuro de hielo y polvo que se enciende al acercarse al Sol, cada 74 a 79 años."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Comes back every",
+      "es": "Vuelve cada"
+     },
+     "is": {
+      "en": "74.4 to 79.3 years",
+      "es": "74,4 a 79,3 años"
+     },
+     "src": [
+      "halley"
+     ]
+    },
+    {
+     "what": {
+      "en": "Last near the sun",
+      "es": "Última vez junto al Sol"
+     },
+     "is": {
+      "en": "1986",
+      "es": "1986"
+     },
+     "src": [
+      "halley"
+     ]
+    },
+    {
+     "what": {
+      "en": "Next near the sun",
+      "es": "Próxima vez junto al Sol"
+     },
+     "is": {
+      "en": "28 July 2061",
+      "es": "28 de julio de 2061"
+     },
+     "src": [
+      "halley"
+     ]
+    },
+    {
+     "what": {
+      "en": "Closest to the sun",
+      "es": "Lo más cerca del Sol"
+     },
+     "is": {
+      "en": "inside the orbit of Venus",
+      "es": "por dentro de la órbita de Venus"
+     },
+     "src": [
+      "halley"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "The first sure sighting is in a Chinese chronicle, in 240 BCE. Babylonian tablets describe its visits of 164 and 87 BCE. Nobody then knew that it was one and the same.",
+     "es": "La primera observación segura está en una crónica china, en el 240 a. C. Unas tablillas babilónicas describen sus visitas del 164 y el 87 a. C. Nadie sabía entonces que era siempre el mismo.",
+     "src": [
+      "halley",
+      "penn"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In April 1066 it hung over England. The English saw a bad omen, William of Normandy a good one, and in October he won the crown at Hastings. The comet is stitched into the Bayeux Tapestry. The same light served both sides.",
+     "es": "En abril de 1066 apareció sobre Inglaterra. Los ingleses vieron un mal presagio, Guillermo de Normandía uno bueno, y en octubre ganó la corona en Hastings. El cometa está bordado en el Tapiz de Bayeux. La misma luz sirvió a los dos bandos.",
+     "src": [
+      "halley"
+     ]
+    },
+    {
+     "en": "In 1910 scientists found a poisonous gas in its tail, and a famous astronomer said it might end all life. Salesmen sold comet pills. The earth passed through the tail, and nothing happened.",
+     "es": "En 1910 los científicos hallaron un gas venenoso en su cola, y un astrónomo famoso dijo que podría acabar con toda la vida. Hubo quien vendió píldoras contra el cometa. La Tierra cruzó la cola y no pasó nada.",
+     "src": [
+      "panic",
+      "halley"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In 1705 Edmond Halley showed that the comets of 1531, 1607 and 1682 were one, and said that it would return in 1758. He did not live to see it. It came, some months late, held up by Jupiter and Saturn.",
+     "es": "En 1705 Edmond Halley mostró que los cometas de 1531, 1607 y 1682 eran uno solo y dijo que volvería en 1758. No vivió para verlo. Llegó con unos meses de retraso, frenado por Júpiter y Saturno.",
+     "src": [
+      "halley"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "In March 1986 five probes met it. The European probe Giotto passed within about 600 km of the solid heart. What it leaves behind meets us twice a year as shooting stars, in May and in October. It was farthest from the sun in December 2023 and is now on its way back.",
+     "es": "En marzo de 1986 salieron a su encuentro cinco sondas. La europea Giotto pasó a unos 600 km del corazón sólido. Lo que va dejando nos llega dos veces al año como estrellas fugaces, en mayo y en octubre. En diciembre de 2023 estuvo en su punto más lejano y ahora viene de vuelta.",
+     "src": [
+      "halley"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Was it also the comet that Greeks and Chinese may have seen in 467 BCE? The records are too short to say.",
+     "es": "¿Fue también el cometa que quizá vieron griegos y chinos en el 467 a. C.? Los registros son demasiado breves para saberlo.",
+     "src": [
+      "halley"
+     ]
+    }
+   ],
+   "voices": [],
+   "tests": [],
+   "more": [],
+   "see": "",
+   "light": {
+    "en": "About 5 hours",
+    "es": "Unas 5 horas"
+   },
+   "far": 0.0005513727279641037,
+   "also": "comet cometa 1P bayeux",
+   "picture": {
+    "file": "assets/observatory/codex/halley.webp",
+    "width": 1280,
+    "height": 889,
+    "url": "https://commons.wikimedia.org/wiki/File:Lspn_comet_halley.jpg",
+    "credit": "NASA/W. Liller",
+    "license": "public domain",
+    "alt": {
+     "en": "A comet with a bright head and a long, faint tail among the stars",
+     "es": "Un cometa de cabeza brillante y cola larga y tenue entre las estrellas"
+    },
+    "shows": {
+     "en": "Photographed on 8 March 1986, during its last visit.",
+     "es": "Fotografiado el 8 de marzo de 1986, durante su última visita."
+    }
+   }
+  },
+  {
+   "id": "sirius",
+   "group": "stars",
+   "name": {
+    "en": "Sirius",
+    "es": "Sirio"
+   },
+   "sub": {
+    "en": "The brightest star, with a dead one beside it",
+    "es": "La estrella más brillante, con otra muerta a su lado"
+   },
+   "lead": {
+    "en": "The brightest star of our night, partly because it is close. A star the size of the earth circles it.",
+    "es": "La estrella más brillante de nuestra noche, en parte porque está cerca. A su alrededor gira una estrella del tamaño de la Tierra."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "8.6 light-years",
+      "es": "8,6 años luz"
+     },
+     "src": [
+      "siriusb"
+     ]
+    },
+    {
+     "what": {
+      "en": "Mass",
+      "es": "Masa"
+     },
+     "is": {
+      "en": "about two suns",
+      "es": "unos dos soles"
+     },
+     "src": [
+      "siriusb"
+     ]
+    },
+    {
+     "what": {
+      "en": "Its companion’s mass",
+      "es": "Masa de su compañera"
+     },
+     "is": {
+      "en": "98 percent of the sun’s",
+      "es": "98 por ciento de la del Sol"
+     },
+     "src": [
+      "siriusb"
+     ]
+    },
+    {
+     "what": {
+      "en": "Its companion’s width",
+      "es": "Anchura de su compañera"
+     },
+     "is": {
+      "en": "about 12,000 km, less than the earth",
+      "es": "unos 12 000 km, menos que la Tierra"
+     },
+     "src": [
+      "siriusb"
+     ]
+    },
+    {
+     "what": {
+      "en": "Heat of the two surfaces",
+      "es": "Temperatura de las dos superficies"
+     },
+     "is": {
+      "en": "10,000 and 25,000 °C",
+      "es": "10 000 y 25 000 °C"
+     },
+     "src": [
+      "siriusb"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "In Egypt it vanished for about seventy days. Its return just before sunrise came near the first signs of the Nile’s flood and was likely tied to the New Year.",
+     "es": "En Egipto desaparecía unos setenta días. Su regreso justo antes del amanecer coincidía más o menos con las primeras señales de la crecida del Nilo, y es probable que marcara el Año Nuevo.",
+     "src": [
+      "sopdet"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Egyptians called it Sopdet, a goddess, and told of her beside Sah, our Orion.",
+     "es": "Los egipcios la llamaban Sopdet, una diosa, y la situaban junto a Sah, nuestro Orión.",
+     "src": [
+      "sopdet",
+      "@sacred:orion"
+     ]
+    },
+    {
+     "en": "It is often said that the Dogon of Mali knew of the invisible companion from old, even from visitors from space. The claim rests on the French ethnographer Marcel Griaule, who knew astronomy himself. In 1991 Walter van Beek and his colleagues reported that in their own work among the Dogon they had found no trace of it. The wonder should be the Dogon as they are, not a story told about them.",
+     "es": "Se dice a menudo que los dogones de Malí conocían desde antiguo a la compañera invisible, incluso por visitantes del espacio. La afirmación se apoya en el etnógrafo francés Marcel Griaule, que sabía de astronomía. En 1991 Walter van Beek y sus colegas contaron que en su propio trabajo entre los dogones no habían hallado rastro de ella. Lo admirable deberían ser los dogones tal como son, no un cuento sobre ellos.",
+     "src": [
+      "dogon",
+      "beek"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In 1844 Friedrich Bessel saw that Sirius sways and concluded that something unseen pulls at it every fifty years. In 1862 Alvan Clark, testing a new telescope, saw the faint companion in the glare.",
+     "es": "En 1844 Friedrich Bessel vio que Sirio se balancea y concluyó que algo invisible tira de ella cada cincuenta años. En 1862 Alvan Clark, probando un telescopio nuevo, vio la débil compañera entre el resplandor.",
+     "src": [
+      "bessel"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "The companion is a white dwarf, the burnt-out core of a star, with the weight of the sun pressed into the size of a planet. A thimbleful would weigh tons. Our sun is expected to end this way.",
+     "es": "La compañera es una enana blanca, el núcleo apagado de una estrella, con el peso del Sol apretado en el tamaño de un planeta. Un dedal pesaría toneladas. Se espera que nuestro Sol acabe así.",
+     "src": [
+      "siriusb",
+      "bessel"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Some ancient writers called Sirius reddish, and today it is white with a touch of blue. A real change in so short a time fits no theory of stars. Perhaps old words for color did not mean what ours do.",
+     "es": "Algunos autores antiguos llamaron rojiza a Sirio, y hoy es blanca con un punto de azul. Un cambio real en tan poco tiempo no encaja en ninguna teoría de las estrellas. Quizá las palabras antiguas para los colores no significaban lo que las nuestras.",
+     "src": [
+      "dogon"
+     ]
+    }
+   ],
+   "voices": [
+    "orion/sah"
+   ],
+   "tests": [
+    "stops:parallax"
+   ],
+   "more": [],
+   "see": "Sirius",
+   "light": {
+    "en": "8.6 years",
+    "es": "8,6 años"
+   },
+   "far": 8.6,
+   "also": "dog star estrella del perro sopdet",
+   "at": [
+    101.287,
+    -16.716
+   ],
+   "picture": {
+    "file": "assets/observatory/codex/sirius.webp",
+    "width": 369,
+    "height": 403,
+    "url": "https://commons.wikimedia.org/wiki/File:Sirius_A_and_B_Hubble_photo.jpg",
+    "credit": "NASA, ESA, H. Bond (STScI), M. Barstow (University of Leicester)",
+    "license": "public domain",
+    "alt": {
+     "en": "A dazzling star with rays, and a tiny dot at its lower left",
+     "es": "Una estrella deslumbrante con rayos y un punto diminuto abajo a la izquierda"
+    },
+    "shows": {
+     "en": "Photographed by the Hubble Space Telescope. The dot at the lower left is the dead star. The rays are made by the telescope.",
+     "es": "Fotografiada por el telescopio espacial Hubble. El punto de abajo a la izquierda es la estrella muerta. Los rayos los produce el telescopio."
+    }
+   }
+  },
+  {
+   "id": "pleiades",
+   "group": "stars",
+   "name": {
+    "en": "The Pleiades",
+    "es": "Las Pléyades"
+   },
+   "sub": {
+    "en": "Seven sisters, a thousand stars",
+    "es": "Siete hermanas, mil estrellas"
+   },
+   "lead": {
+    "en": "A young family of stars that were born together. The eye sees six or seven of them.",
+    "es": "Una familia joven de estrellas que nacieron juntas. El ojo ve seis o siete."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 440 light-years",
+      "es": "unos 440 años luz"
+     },
+     "src": [
+      "far"
+     ]
+    },
+    {
+     "what": {
+      "en": "Age",
+      "es": "Edad"
+     },
+     "is": {
+      "en": "about 100 million years",
+      "es": "unos 100 millones de años"
+     },
+     "src": [
+      "tess"
+     ]
+    },
+    {
+     "what": {
+      "en": "Stars",
+      "es": "Estrellas"
+     },
+     "is": {
+      "en": "about 1,000 in the cluster",
+      "es": "unas 1000 en el cúmulo"
+     },
+     "src": [
+      "tess"
+     ]
+    },
+    {
+     "what": {
+      "en": "Lost relatives",
+      "es": "Parientes perdidas"
+     },
+     "is": {
+      "en": "over 3,000 stars along 1,900 light-years",
+      "es": "más de 3000 estrellas a lo largo de 1900 años luz"
+     },
+     "src": [
+      "tess"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Each spring the sun hides them for weeks, and they return at the same time every year. The Greek farmer-poet Hesiod counted forty nights of hiding. Farmers high in the Andes still judge the coming rain by how clear they look in June, and measurements bear them out.",
+     "es": "Cada primavera el Sol las esconde durante semanas, y vuelven cada año por las mismas fechas. El poeta campesino griego Hesíodo contó cuarenta noches de ausencia. En los altos Andes los campesinos aún juzgan la lluvia que viene por lo claras que se ven en junio, y las mediciones les dan la razón.",
+     "src": [
+      "@sacred:pleiades"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "For Māori they are Matariki, whose return opens the year and remembers the dead. In Hawaiʻi, Makaliʻi opened months in which war was forbidden. In old India they were the wives of seven sages, and among the Kokatha sisters pursued by a hunter.",
+     "es": "Para los maoríes son Matariki, cuyo regreso abre el año y recuerda a los muertos. En Hawái, Makaliʻi abría meses en los que estaba prohibida la guerra. En la antigua India eran las esposas de siete sabios, y entre los kokatha, hermanas perseguidas por un cazador.",
+     "src": [
+      "@sacred:pleiades",
+      "nitv"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "How far are they? The Hipparcos satellite said 395 light-years, too near for everything else known about such stars. In 2014 radio telescopes across the world measured 448. That speaks against the satellite, and the argument went on for years.",
+     "es": "¿A qué distancia están? El satélite Hipparcos dijo 395 años luz, demasiado cerca para todo lo demás que se sabe de esas estrellas. En 2014, radiotelescopios de todo el mundo midieron 448. Eso habla en contra del satélite, y la discusión duró años.",
+     "src": [
+      "far"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "In 2025 a team followed stars that turn at the same pace as the Pleiades and found their scattered family: three times as many as we knew, drifting apart from the cloud where all were born.",
+     "es": "En 2025 un equipo siguió a estrellas que giran al mismo ritmo que las Pléyades y halló a su familia dispersa: el triple de las que conocíamos, alejándose de la nube donde nacieron todas.",
+     "src": [
+      "tess"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Where does the satellite’s number come from? The radio astronomers think that its data hold an error that has not been corrected. What the error is, they could not say for certain.",
+     "es": "¿De dónde sale el número del satélite? Los radioastrónomos creen que sus datos contienen un error sin corregir. Cuál es, no pudieron decirlo con certeza.",
+     "src": [
+      "far"
+     ]
+    }
+   ],
+   "voices": [
+    "pleiades/matariki",
+    "pleiades/makahiki",
+    "pleiades/andes",
+    "pleiades/hesiod",
+    "pleiades/krittika"
+   ],
+   "tests": [],
+   "more": [],
+   "see": "Alcyone",
+   "light": {
+    "en": "About 440 years",
+    "es": "Unos 440 años"
+   },
+   "far": 440,
+   "also": "seven sisters siete hermanas matariki makahiki subaru M45 star cluster cúmulo",
+   "at": [
+    56.75,
+    24.117
+   ],
+   "picture": {
+    "file": "assets/observatory/codex/pleiades.webp",
+    "width": 1280,
+    "height": 923,
+    "url": "https://commons.wikimedia.org/wiki/File:Pleiades_large.jpg",
+    "credit": "NASA, ESA, AURA/Caltech, Palomar Observatory",
+    "license": "public domain",
+    "alt": {
+     "en": "Bright blue stars wrapped in blue haze",
+     "es": "Estrellas azules y brillantes envueltas en una bruma azul"
+    },
+    "shows": {
+     "en": "Pictures from the Palomar telescope in California, joined into one and released in 2004. The haze is dust that the stars light up. The eye does not see it.",
+     "es": "Imágenes del telescopio de Palomar, en California, unidas en una y publicadas en 2004. La bruma es polvo que las estrellas iluminan. El ojo no la ve."
+    }
+   }
+  },
+  {
+   "id": "polaris",
+   "group": "stars",
+   "name": {
+    "en": "Polaris, the North Star",
+    "es": "Polaris, la Estrella Polar"
+   },
+   "sub": {
+    "en": "The star that stays, for now",
+    "es": "La estrella que se queda, por ahora"
+   },
+   "lead": {
+    "en": "It stands almost over the north pole, so the whole northern sky seems to turn around it. It was not always so and will not remain so.",
+    "es": "Está casi encima del polo norte, así que todo el cielo del norte parece girar a su alrededor. No siempre fue así ni lo seguirá siendo."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 446 light-years, still debated",
+      "es": "unos 446 años luz, aún en debate"
+     },
+     "src": [
+      "cfapol"
+     ]
+    },
+    {
+     "what": {
+      "en": "Mass",
+      "es": "Masa"
+     },
+     "is": {
+      "en": "about five suns",
+      "es": "unos cinco soles"
+     },
+     "src": [
+      "chara"
+     ]
+    },
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "46 suns",
+      "es": "46 soles"
+     },
+     "src": [
+      "chara"
+     ]
+    },
+    {
+     "what": {
+      "en": "Company",
+      "es": "Compañía"
+     },
+     "is": {
+      "en": "two more stars; the near one circles it in 30 years",
+      "es": "dos estrellas más; la cercana gira en 30 años"
+     },
+     "src": [
+      "cfapol"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "When the pyramids were built, the still point of the sky was near another star, Thuban. The earth’s axis sways once around in 26,000 years, and Polaris has its turn now. In Caesar’s Rome no bright star stood at the pole, though Shakespeare has him boast of one.",
+     "es": "Cuando se construyeron las pirámides, el punto quieto del cielo estaba cerca de otra estrella, Thuban. El eje de la Tierra se balancea una vez cada 26 000 años, y ahora le toca a Polaris. En la Roma de César no había ninguna estrella brillante en el polo, aunque Shakespeare lo hace presumir de una.",
+     "src": [
+      "thuban",
+      "@records:caesar"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In Hawaiʻi it is Hōkūpaʻa, the star that stays fixed, and voyagers steer by it today. In the United States people who fled slavery walked toward it at night. Josiah Henson, who did, wrote it down.",
+     "es": "En Hawái es Hōkūpaʻa, la estrella que queda fija, y los navegantes se guían hoy por ella. En Estados Unidos, quienes huían de la esclavitud caminaban de noche hacia ella. Josiah Henson lo hizo y lo dejó escrito.",
+     "src": [
+      "hokupaa",
+      "@records:henson"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "It is a Cepheid, a star that swells and shrinks on a steady beat. Henrietta Leavitt found that the beat of such stars tells their true brightness, and so their distance. Polaris is the nearest of them.",
+     "es": "Es una cefeida, una estrella que se hincha y se encoge con un latido regular. Henrietta Leavitt halló que el latido de esas estrellas revela su brillo verdadero, y con él su distancia. Polaris es la más cercana de todas.",
+     "src": [
+      "cfapol",
+      "@benches:leavitt"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Several telescopes joined as one have taken pictures of its face and found large bright and dark spots that change over the years.",
+     "es": "Varios telescopios unidos como uno solo han tomado imágenes de su cara y han hallado grandes manchas claras y oscuras que cambian con los años.",
+     "src": [
+      "chara"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "It shines more brightly than a star of its weight should, and its companion seems to be of another age. Perhaps two stars once merged. Its exact distance waits for the next data of the Gaia mission.",
+     "es": "Brilla más de lo que debería una estrella de su peso, y su compañera parece tener otra edad. Quizá dos estrellas se fundieron en una. Su distancia exacta espera los próximos datos de la misión Gaia.",
+     "src": [
+      "polmass"
+     ]
+    }
+   ],
+   "voices": [
+    "dipper/gourd"
+   ],
+   "tests": [
+    "records:henson",
+    "records:caesar",
+    "moments:pyramid-star",
+    "benches:leavitt",
+    "benches:spica"
+   ],
+   "more": [],
+   "see": "Polaris",
+   "light": {
+    "en": "About 446 years",
+    "es": "Unos 446 años"
+   },
+   "far": 446,
+   "also": "north star pole star estrella del norte",
+   "at": [
+    37.955,
+    89.264
+   ],
+   "picture": {
+    "file": "assets/observatory/codex/polaris.webp",
+    "width": 1280,
+    "height": 864,
+    "url": "https://commons.wikimedia.org/wiki/File:Polaris_alpha_ursae_minoris.jpg",
+    "credit": "NASA/HST",
+    "license": "public domain",
+    "alt": {
+     "en": "A chart that shows where Polaris stands, and two close pictures with its two companions",
+     "es": "Una carta que muestra dónde está Polaris y dos imágenes de cerca con sus dos compañeras"
+    },
+    "shows": {
+     "en": "On the left, where Polaris stands. On the right, Hubble’s pictures of its two companions. Released in 2006.",
+     "es": "A la izquierda, dónde está Polaris. A la derecha, las imágenes del Hubble de sus dos compañeras. Publicado en 2006."
+    }
+   }
+  },
+  {
+   "id": "betelgeuse",
+   "group": "stars",
+   "name": {
+    "en": "Betelgeuse",
+    "es": "Betelgeuse"
+   },
+   "sub": {
+    "en": "A giant near its end",
+    "es": "Una gigante cerca de su final"
+   },
+   "lead": {
+    "en": "The red shoulder of Orion, a star so large that in the sun’s place it would reach past Jupiter.",
+    "es": "El hombro rojo de Orión, una estrella tan grande que en el lugar del Sol llegaría más allá de Júpiter."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 550 to 720 light-years, not agreed",
+      "es": "entre unos 550 y 720 años luz, sin acuerdo"
+     },
+     "src": [
+      "proto"
+     ]
+    },
+    {
+     "what": {
+      "en": "Size",
+      "es": "Tamaño"
+     },
+     "is": {
+      "en": "past the orbit of Jupiter",
+      "es": "más allá de la órbita de Júpiter"
+     },
+     "src": [
+      "blew"
+     ]
+    },
+    {
+     "what": {
+      "en": "Beats every",
+      "es": "Late cada"
+     },
+     "is": {
+      "en": "about 400 days, and again about 2,100",
+      "es": "unos 400 días, y además unos 2100"
+     },
+     "src": [
+      "proto"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Its light rises and falls so much that the eye can follow it from year to year. Astronomers have measured that beat for almost 200 years.",
+     "es": "Su luz sube y baja tanto que el ojo puede seguirla de un año a otro. Los astrónomos llevan casi 200 años midiendo ese latido.",
+     "src": [
+      "blew"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In a tradition of the Kokatha people in Australia’s Great Victoria Desert, these stars are Nyeeruna, a hunter who chases the Yugarilya sisters, the Pleiades. Fire-magic fills his right hand, which is Betelgeuse. The eldest sister puts it out, he grows humble, and then it fills again. The researcher Duane Hamacher reads this as an old record of the star’s changing light, written down wrongly by earlier visitors.",
+     "es": "En una tradición del pueblo kokatha, del Gran Desierto de Victoria, en Australia, estas estrellas son Nyeeruna, un cazador que persigue a las hermanas Yugarilya, las Pléyades. La magia del fuego llena su mano derecha, que es Betelgeuse. La hermana mayor la apaga, él queda humillado, y luego vuelve a llenarse. El investigador Duane Hamacher lo lee como un antiguo registro de la luz cambiante de la estrella, mal anotado por visitantes anteriores.",
+     "src": [
+      "nitv",
+      "hamacher"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "In the winter of 2019 to 2020 it faded so far that people asked if it was about to explode. Telescopes showed another cause: it had thrown off a piece of its own surface, several moons heavy, which cooled to dust and hid part of the star.",
+     "es": "En el invierno de 2019 a 2020 se apagó tanto que la gente preguntó si iba a estallar. Los telescopios mostraron otra causa: había expulsado un trozo de su propia superficie, con el peso de varias lunas, que se enfrió hasta ser polvo y tapó parte de la estrella.",
+     "src": [
+      "blew",
+      "proto"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "It is a red supergiant, a heavy star grown huge in old age, and will one day end as a supernova. Nothing seen so far says that this is near.",
+     "es": "Es una supergigante roja, una estrella pesada que se ha hecho enorme al envejecer, y un día acabará como supernova. Nada de lo visto hasta ahora dice que eso esté cerca.",
+     "src": [
+      "blew"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "What makes the slow beat of 2,100 days? A small companion star is the favorite answer. In 2025 a team in Hawaiʻi reported a probable sight of it. It should stand clear again in November 2027. How far away the giant is, and so how large, is not settled either.",
+     "es": "¿Qué causa el latido lento de 2100 días? La respuesta preferida es una pequeña estrella compañera. En 2025 un equipo en Hawái comunicó que probablemente la había visto. Debería volver a verse separada en noviembre de 2027. Tampoco está resuelto a qué distancia está la gigante, ni por tanto su tamaño.",
+     "src": [
+      "siwarha",
+      "proto"
+     ]
+    }
+   ],
+   "voices": [
+    "orion/sah",
+    "orion/shepherd",
+    "orion/job"
+   ],
+   "tests": [
+    "stops:around"
+   ],
+   "more": [],
+   "see": "Betelgeuse",
+   "light": {
+    "en": "550 to 720 years",
+    "es": "De 550 a 720 años"
+   },
+   "far": 630,
+   "also": "orion supergiant supernova",
+   "at": [
+    88.793,
+    7.407
+   ],
+   "picture": {
+    "file": "assets/observatory/codex/betelgeuse.webp",
+    "width": 1280,
+    "height": 1280,
+    "url": "https://commons.wikimedia.org/wiki/File:Betelgeuse_captured_by_ALMA.jpg",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella",
+    "license": "CC BY 4.0",
+    "alt": {
+     "en": "A glowing, uneven orange disk",
+     "es": "Un disco naranja, brillante e irregular"
+    },
+    "shows": {
+     "en": "The face of the star, measured by the ALMA radio telescopes in Chile and released in 2017. The color is chosen.",
+     "es": "La cara de la estrella, medida por los radiotelescopios ALMA en Chile y publicada en 2017. El color es elegido."
+    }
+   }
+  },
+  {
+   "id": "orion-nebula",
+   "group": "clouds",
+   "name": {
+    "en": "The Orion Nebula",
+    "es": "La nebulosa de Orión"
+   },
+   "sub": {
+    "en": "Where stars are being born",
+    "es": "Donde nacen estrellas"
+   },
+   "lead": {
+    "en": "The misty spot below Orion’s belt is a cloud of glowing gas in which new stars are forming now.",
+    "es": "La mancha brumosa bajo el cinturón de Orión es una nube de gas brillante en la que se están formando estrellas ahora mismo."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 1,500 light-years",
+      "es": "unos 1500 años luz"
+     },
+     "src": [
+      "m42"
+     ]
+    },
+    {
+     "what": {
+      "en": "Brightness",
+      "es": "Brillo"
+     },
+     "is": {
+      "en": "magnitude 4, visible to the eye in the dark",
+      "es": "magnitud 4, visible a simple vista en la oscuridad"
+     },
+     "src": [
+      "m42"
+     ]
+    },
+    {
+     "what": {
+      "en": "Lit by",
+      "es": "Iluminada por"
+     },
+     "is": {
+      "en": "four young, heavy stars, the Trapezium",
+      "es": "cuatro estrellas jóvenes y pesadas, el Trapecio"
+     },
+     "src": [
+      "m42"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "You can see it without a telescope, as a star that will not come into focus. Galileo saw the small stars in it through his telescope in 1610 and again in 1617, and did not note the mist.",
+     "es": "Se ve sin telescopio, como una estrella que no se deja enfocar. Galileo vio sus estrellitas por el telescopio en 1610 y otra vez en 1617, y no anotó la bruma.",
+     "src": [
+      "seds"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "For Kʼicheʼ Maya people, as the anthropologists Barbara and Dennis Tedlock report, this spot is qʼaqʼ, fire. Three stars around it, Alnitak, Saiph and Rigel, are the three stones of a hearth. Linda Schele and others took the hearth in creation texts of the ancient Maya for the same one. That is their reading.",
+     "es": "Para los mayas quichés, según cuentan los antropólogos Barbara y Dennis Tedlock, esta mancha es qʼaqʼ, fuego. Tres estrellas a su alrededor, Alnitak, Saiph y Rigel, son las tres piedras de un hogar. Linda Schele y otros vieron en él el hogar de los textos mayas antiguos sobre la creación. Es su lectura.",
+     "src": [
+      "hearth"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "Nicolas-Claude Fabri de Peiresc saw the cloud in late 1610 and never published it, so the discovery long went to others. On 30 September 1880 Henry Draper made it the first nebula ever photographed.",
+     "es": "Nicolas-Claude Fabri de Peiresc vio la nube a finales de 1610 y nunca lo publicó, de modo que durante mucho tiempo el hallazgo se atribuyó a otros. El 30 de septiembre de 1880 Henry Draper la convirtió en la primera nebulosa fotografiada.",
+     "src": [
+      "seds"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Around many of its young stars telescopes see flat disks of dust. Planets may form in them. Our own solar system probably began in such a disk 4.5 billion years ago.",
+     "es": "Alrededor de muchas de sus estrellas jóvenes los telescopios ven discos planos de polvo. En ellos pueden formarse planetas. Es probable que nuestro sistema solar empezara en un disco así hace 4500 millones de años.",
+     "src": [
+      "m42"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "In 2023 the Webb telescope showed about 540 small bodies here, as light as planets, that seem to belong to no star. Some go in pairs. Theory did not expect that, and whether they are what they seem still has to be checked.",
+     "es": "En 2023 el telescopio Webb mostró aquí unos 540 cuerpos pequeños, ligeros como planetas, que no parecen pertenecer a ninguna estrella. Algunos van en parejas. La teoría no lo esperaba, y aún hay que comprobar si son lo que parecen.",
+     "src": [
+      "jumbo"
+     ]
+    }
+   ],
+   "voices": [
+    "orion/sah",
+    "orion/shepherd",
+    "orion/job"
+   ],
+   "tests": [
+    "stops:around"
+   ],
+   "more": [],
+   "see": "Ori",
+   "light": {
+    "en": "About 1,500 years",
+    "es": "Unos 1500 años"
+   },
+   "far": 1500,
+   "also": "M42 nebula trapezium",
+   "at": [
+    83.822,
+    -5.391
+   ],
+   "mark": {
+    "en": "Orion",
+    "es": "Orión"
+   },
+   "picture": {
+    "file": "assets/observatory/codex/orion-nebula.webp",
+    "width": 1280,
+    "height": 1280,
+    "url": "https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
+    "credit": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Orion Treasury Project Team",
+    "license": "public domain",
+    "alt": {
+     "en": "Glowing clouds of gas around a few bright stars",
+     "es": "Nubes de gas brillante alrededor de unas pocas estrellas luminosas"
+    },
+    "shows": {
+     "en": "Many pictures from the Hubble Space Telescope joined into one, released in 2006. The colors are stronger than an eye would see.",
+     "es": "Muchas imágenes del telescopio espacial Hubble unidas en una, publicada en 2006. Los colores son más fuertes de lo que vería un ojo."
+    }
+   }
+  },
+  {
+   "id": "crab",
+   "group": "clouds",
+   "name": {
+    "en": "The Crab Nebula",
+    "es": "La nebulosa del Cangrejo"
+   },
+   "sub": {
+    "en": "The remains of a star that people saw explode",
+    "es": "Los restos de una estrella que la gente vio estallar"
+   },
+   "lead": {
+    "en": "In 1054 a new star appeared. This cloud, still flying apart, is what is left of it.",
+    "es": "En 1054 apareció una estrella nueva. Esta nube, que sigue expandiéndose, es lo que queda de ella."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "about 6,500 light-years",
+      "es": "unos 6500 años luz"
+     },
+     "src": [
+      "m1"
+     ]
+    },
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "about 6 light-years",
+      "es": "unos 6 años luz"
+     },
+     "src": [
+      "m1"
+     ]
+    },
+    {
+     "what": {
+      "en": "At its heart",
+      "es": "En su corazón"
+     },
+     "is": {
+      "en": "a star that turns 30 times a second",
+      "es": "una estrella que gira 30 veces por segundo"
+     },
+     "src": [
+      "m1"
+     ]
+    },
+    {
+     "what": {
+      "en": "To see it",
+      "es": "Para verla"
+     },
+     "is": {
+      "en": "a small telescope is enough",
+      "es": "basta un telescopio pequeño"
+     },
+     "src": [
+      "m1"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "Court astronomers in China wrote down a guest star. They first saw it on 4 July 1054, and it was gone from sight on 6 April 1056. New stars were taken as signs for the ruler, so noting them was a duty.",
+     "es": "Los astrónomos de la corte china anotaron una estrella invitada. La vieron por primera vez el 4 de julio de 1054, y el 6 de abril de 1056 había desaparecido de la vista. Las estrellas nuevas se tenían por señales para el soberano, así que anotarlas era un deber.",
+     "src": [
+      "@records:guest-star"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "In Chaco Canyon, New Mexico, a painting shows a hand, a crescent and a star. The park says that it may be this explosion, and that other meanings have been suggested. The astronomer E. C. Krupp went through all such paintings and found the link unproven. The descendants of the people who painted it are the ones to ask.",
+     "es": "En el cañón del Chaco, en Nuevo México, una pintura muestra una mano, una media luna y una estrella. El parque dice que puede ser esta explosión y que se han propuesto otros significados. El astrónomo E. C. Krupp revisó todas las pinturas de este tipo y halló que la relación no está demostrada. A quienes habría que preguntar es a los descendientes de quienes la pintaron.",
+     "src": [
+      "chaco",
+      "krupp"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "John Bevis found the cloud in 1731. Charles Messier took it for Halley’s Comet and then began a list of such things that are not comets. This one is number one.",
+     "es": "John Bevis halló la nube en 1731. Charles Messier la tomó por el cometa Halley y después empezó una lista de cosas así que no son cometas. Esta es la número uno.",
+     "src": [
+      "m1"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "The core of the star fell in on itself and became a neutron star. It sweeps a beam past us 30 times a second, and its wind lights the cloud from inside.",
+     "es": "El núcleo de la estrella se derrumbó sobre sí mismo y se convirtió en una estrella de neutrones. Su haz nos barre 30 veces por segundo, y su viento ilumina la nube desde dentro.",
+     "src": [
+      "m1",
+      "crabwebb"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "What kind of explosion was it? It seemed too weak for the usual kind. New pictures by the Webb telescope allow two answers, and more work is needed to choose.",
+     "es": "¿Qué clase de explosión fue? Parecía demasiado débil para ser de las habituales. Las nuevas imágenes del telescopio Webb admiten dos respuestas, y hace falta más trabajo para elegir.",
+     "src": [
+      "crabwebb"
+     ]
+    }
+   ],
+   "voices": [],
+   "tests": [
+    "records:guest-star"
+   ],
+   "more": [],
+   "see": "Tau",
+   "light": {
+    "en": "About 6,500 years",
+    "es": "Unos 6500 años"
+   },
+   "far": 6500,
+   "also": "M1 supernova pulsar guest star 1054",
+   "at": [
+    83.633,
+    22.014
+   ],
+   "mark": {
+    "en": "Taurus",
+    "es": "Tauro"
+   },
+   "picture": {
+    "file": "assets/observatory/codex/crab.webp",
+    "width": 1280,
+    "height": 1280,
+    "url": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+    "credit": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+    "license": "public domain",
+    "alt": {
+     "en": "Orange and green threads of gas around a blue glow",
+     "es": "Hilos de gas naranjas y verdes alrededor de un resplandor azul"
+    },
+    "shows": {
+     "en": "Pictures from the Hubble Space Telescope joined into one, released in 2005. The colors stand for different gases.",
+     "es": "Imágenes del telescopio espacial Hubble unidas en una, publicada en 2005. Los colores representan gases distintos."
+    }
+   }
+  },
+  {
+   "id": "milky-way",
+   "group": "galaxies",
+   "name": {
+    "en": "The Milky Way",
+    "es": "La Vía Láctea"
+   },
+   "sub": {
+    "en": "Our galaxy, seen from inside",
+    "es": "Nuestra galaxia, vista desde dentro"
+   },
+   "lead": {
+    "en": "A flat wheel of about 100 billion stars. We live in it, so we see it as a band across the night.",
+    "es": "Una rueda plana de unos 100 000 millones de estrellas. Vivimos en ella, y por eso la vemos como una franja que cruza la noche."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Width",
+      "es": "Anchura"
+     },
+     "is": {
+      "en": "about 100,000 light-years",
+      "es": "unos 100 000 años luz"
+     },
+     "src": [
+      "way"
+     ]
+    },
+    {
+     "what": {
+      "en": "Stars",
+      "es": "Estrellas"
+     },
+     "is": {
+      "en": "about 100 billion",
+      "es": "unos 100 000 millones"
+     },
+     "src": [
+      "way"
+     ]
+    },
+    {
+     "what": {
+      "en": "From us to the middle",
+      "es": "De nosotros al centro"
+     },
+     "is": {
+      "en": "25,000 to 27,000 light-years",
+      "es": "entre 25 000 y 27 000 años luz"
+     },
+     "src": [
+      "way"
+     ]
+    },
+    {
+     "what": {
+      "en": "One round of the sun",
+      "es": "Una vuelta del Sol"
+     },
+     "is": {
+      "en": "about 250 million years",
+      "es": "unos 250 millones de años"
+     },
+     "src": [
+      "way"
+     ]
+    },
+    {
+     "what": {
+      "en": "Black hole in the middle",
+      "es": "Agujero negro del centro"
+     },
+     "is": {
+      "en": "4 million suns",
+      "es": "4 millones de soles"
+     },
+     "src": [
+      "eht"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "For most of history everybody could see it on a clear, dark night. Today the light of our own lamps hides it from more than a third of humanity.",
+     "es": "Durante casi toda la historia cualquiera podía verla en una noche clara y oscura. Hoy la luz de nuestras lámparas se la oculta a más de un tercio de la humanidad.",
+     "src": [
+      "dark"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Kamilaroi and Euahlayi people see an emu in its dark lanes. In the Andes it is Mayu, a river. In China it parts two lovers, the Weaver Girl and the Cowherd. The often repeated claim that it was the Egyptian goddess Nut has been tested and is less simple than it sounds.",
+     "es": "Los kamilaroi y los euahlayi ven un emú en sus franjas oscuras. En los Andes es Mayu, un río. En China separa a dos amantes, la Tejedora y el Pastor. La idea tan repetida de que era la diosa egipcia Nut se ha puesto a prueba y es menos simple de lo que parece.",
+     "src": [
+      "@sacred:milky-way"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "What sits in its middle was found out only in our own time. For decades two teams followed stars that race around a dark spot, and one of them, S2, gave its weight.",
+     "es": "Lo que hay en su centro no se ha sabido hasta nuestra época. Durante décadas dos equipos siguieron estrellas que corren alrededor de un punto oscuro, y una de ellas, S2, dio su peso.",
+     "src": [
+      "@stops:s2"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "In May 2022 the Event Horizon Telescope, eight observatories joined into one as wide as the earth, showed the glow around that dark spot. In our sky it is as large as a doughnut on the moon.",
+     "es": "En mayo de 2022 el Telescopio del Horizonte de Sucesos, ocho observatorios unidos en uno tan ancho como la Tierra, mostró el resplandor que rodea ese punto oscuro. En nuestro cielo es tan grande como una rosquilla en la Luna.",
+     "src": [
+      "eht"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Will it one day collide with Andromeda? For years the answer was yes. In 2025 a new study with better measurements gave even odds within the next 10 billion years.",
+     "es": "¿Chocará algún día con Andrómeda? Durante años la respuesta fue que sí. En 2025 un nuevo estudio con mejores mediciones lo dejó en mitad y mitad en los próximos 10 000 millones de años.",
+     "src": [
+      "fate"
+     ]
+    }
+   ],
+   "voices": [
+    "milky-way/emu",
+    "milky-way/mayu",
+    "milky-way/qixi",
+    "milky-way/nut"
+   ],
+   "tests": [
+    "stops:s2"
+   ],
+   "more": [],
+   "see": "Sgr",
+   "light": {
+    "en": "Up to tens of thousands of years",
+    "es": "Hasta decenas de miles de años"
+   },
+   "far": 26000,
+   "also": "galaxy galaxia black hole agujero negro sagittarius",
+   "at": [
+    266.417,
+    -29.008
+   ],
+   "mark": {
+    "en": "Sagittarius",
+    "es": "Sagitario"
+   },
+   "picture": {
+    "file": "assets/observatory/codex/milky-way.webp",
+    "width": 1280,
+    "height": 640,
+    "url": "https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg",
+    "credit": "ESO/S. Brunier",
+    "license": "CC BY 4.0",
+    "alt": {
+     "en": "The whole sky as one long picture, with the Milky Way across the middle",
+     "es": "Todo el cielo en una imagen alargada, con la Vía Láctea por el centro"
+    },
+    "shows": {
+     "en": "Photographs of the whole sky, north and south, joined into one in 2009.",
+     "es": "Fotografías de todo el cielo, norte y sur, unidas en una en 2009."
+    }
+   }
+  },
+  {
+   "id": "andromeda",
+   "group": "galaxies",
+   "name": {
+    "en": "The Andromeda Galaxy",
+    "es": "La galaxia de Andrómeda"
+   },
+   "sub": {
+    "en": "The galaxy next door",
+    "es": "La galaxia vecina"
+   },
+   "lead": {
+    "en": "A faint smudge in the autumn sky of the north, and a whole galaxy. Its light set out when our earliest ancestors were learning to make tools of stone.",
+    "es": "Una tenue mancha en el cielo de otoño del norte, y una galaxia entera. Su luz salió cuando nuestros primeros antepasados aprendían a hacer herramientas de piedra."
+   },
+   "facts": [
+    {
+     "what": {
+      "en": "Distance",
+      "es": "Distancia"
+     },
+     "is": {
+      "en": "2.5 million light-years",
+      "es": "2,5 millones de años luz"
+     },
+     "src": [
+      "m31"
+     ]
+    },
+    {
+     "what": {
+      "en": "Stars",
+      "es": "Estrellas"
+     },
+     "is": {
+      "en": "about a trillion",
+      "es": "alrededor de un billón"
+     },
+     "src": [
+      "catch"
+     ]
+    },
+    {
+     "what": {
+      "en": "In our sky",
+      "es": "En nuestro cielo"
+     },
+     "is": {
+      "en": "six times as wide as the full moon, most of it too faint for the eye",
+      "es": "seis veces más ancha que la luna llena, aunque casi toda es demasiado débil para el ojo"
+     },
+     "src": [
+      "m31"
+     ]
+    },
+    {
+     "what": {
+      "en": "Brightness",
+      "es": "Brillo"
+     },
+     "is": {
+      "en": "magnitude 3.4",
+      "es": "magnitud 3,4"
+     },
+     "src": [
+      "catch"
+     ]
+    }
+   ],
+   "seen": [
+    {
+     "en": "The first known report is from Persia. Around 964 Abd al-Rahman al-Sufi, who checked Ptolemy’s old star list against the real sky, noted a “little cloud” here.",
+     "es": "La primera noticia conocida viene de Persia. Hacia el 964, Abd al-Rahman al-Sufi, que comprobó con el cielo real la antigua lista de estrellas de Ptolomeo, anotó aquí una «nubecilla».",
+     "src": [
+      "sufi",
+      "m31"
+     ]
+    }
+   ],
+   "told": [
+    {
+     "en": "Al-Sufi drew it as a sprinkle of dots at the mouth of a great fish that lies across the figure of Andromeda. In his book the sky pictures of Greeks and of Arabs lie one over the other.",
+     "es": "Al-Sufi la dibujó como una lluvia de puntos en la boca de un gran pez tendido sobre la figura de Andrómeda. En su libro, las figuras celestes de los griegos y de los árabes están unas sobre otras.",
+     "src": [
+      "sufi"
+     ]
+    }
+   ],
+   "found": [
+    {
+     "en": "As late as 1920 Harlow Shapley and Heber Curtis argued in public whether it was a cloud in our own galaxy or another one. Then Edwin Hubble found a star in it that beats, and with Henrietta Leavitt’s rule he worked out how far away it is. She had died before anyone could tell her.",
+     "es": "Todavía en 1920 Harlow Shapley y Heber Curtis discutieron en público si era una nube de nuestra galaxia u otra distinta. Después Edwin Hubble halló en ella una estrella que late y, con la regla de Henrietta Leavitt, calculó a qué distancia está. Ella había muerto antes de que alguien pudiera contárselo.",
+     "src": [
+      "catch",
+      "@stops:lamp"
+     ]
+    }
+   ],
+   "now": [
+    {
+     "en": "Over ten years the Hubble telescope photographed most of its disk and counted 200 million single stars, all hotter than our sun. They are only a small part.",
+     "es": "Durante diez años el telescopio Hubble fotografió la mayor parte de su disco y contó 200 millones de estrellas una a una, todas más calientes que nuestro Sol. Son solo una pequeña parte.",
+     "src": [
+      "m31"
+     ]
+    }
+   ],
+   "open": [
+    {
+     "en": "Will it meet our galaxy? Of the futures that a team computed in 2025, about half end in a merger within 10 billion years. Only about two in a hundred bring a head-on crash in 4 to 5 billion.",
+     "es": "¿Se encontrará con nuestra galaxia? De los futuros que un equipo calculó en 2025, cerca de la mitad acaban en fusión en 10 000 millones de años. Solo unos dos de cada cien traen un choque frontal en 4000 o 5000 millones.",
+     "src": [
+      "fate"
+     ]
+    }
+   ],
+   "voices": [],
+   "tests": [
+    "stops:lamp",
+    "stops:hubble",
+    "benches:leavitt"
+   ],
+   "more": [],
+   "see": "And",
+   "light": {
+    "en": "2.5 million years",
+    "es": "2,5 millones de años"
+   },
+   "far": 2500000.0,
+   "also": "M31 galaxy galaxia nebula al-sufi",
+   "at": [
+    10.685,
+    41.269
+   ],
+   "mark": {
+    "en": "Andromeda",
+    "es": "Andrómeda"
+   },
+   "picture": {
+    "file": "assets/observatory/codex/andromeda.webp",
+    "width": 1280,
+    "height": 841,
+    "url": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_%28with_h-alpha%29.jpg",
+    "credit": "Adam Evans",
+    "license": "CC BY 2.0",
+    "alt": {
+     "en": "A bright, tilted spiral galaxy with two small ones near it",
+     "es": "Una galaxia espiral brillante e inclinada, con dos pequeñas cerca"
+    },
+    "shows": {
+     "en": "Photographed from the earth in September 2010, with long exposures. The two small spots beside it are galaxies too.",
+     "es": "Fotografiada desde la Tierra en septiembre de 2010, con exposiciones largas. Las dos manchas pequeñas de al lado también son galaxias."
+    }
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial codex)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -34,6 +34,26 @@ const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),tu
 const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
 
 const parts={
+ // The Celestial Codex: every record can be opened, says which kind of knowledge is which, numbers its sources and leads to places that exist; the list searches and keeps the order of the light; all of it can be read without JavaScript
+ async codex(){
+  const d=JSON.parse(read('data/observatory/codex.json')),v=await visit({path:'celestial-codex.html'}),p=v.page;await p.waitForSelector('html[data-codex]');
+  assert.equal(await p.locator('.cx-list li').count(),d.records.length,'every record stands in the list');
+  const far=await p.$$eval('.cx-list',l=>l.map(x=>[...x.children].map(y=>+y.dataset.far)));for(const list of far)assert.deepEqual(list,[...list].sort((a,b)=>a-b),'nearer light first');
+  assert.match(await p.textContent('[data-body=moon] [data-age]'),/^1\.[1-4] seconds$/);assert.match(await p.textContent('[data-body=sun] [data-age]'),/^8 minutes$/);
+  await p.fill('#cx-q','seven sisters');assert.deepEqual(await p.$$eval('.cx-list li:not([hidden]) a',a=>a.map(x=>x.getAttribute('href'))),['codex/pleiades.html']);
+  await p.fill('#cx-q','zzz');assert.ok(await p.isVisible('#cx-none'));await p.fill('#cx-q','jupiter');await p.click('.cx-list li:not([hidden]) a');await p.waitForSelector('html[data-codex]');assert.match(p.url(),/codex\/jupiter\.html$/);await v.close();
+  for(const r of d.records){
+   const w=await visit({path:`codex/${r.id}.html`,lang:'es',size:[390,800],kept:{place:{en:'New York',es:'Nueva York',lat:40.71,lon:-74.01,zone:'America/New_York'}}}),q=w.page;await q.waitForSelector('html[data-codex]');
+   assert.equal((await q.textContent('h1')).trim(),r.name.es);assert.ok(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${r.id} fits a phone`);
+   for(const k of ['facts','seen','told','found','now','open','sources'])assert.ok(await q.isVisible('#'+k),`${r.id} has ${k}`);
+   assert.ok(await q.evaluate(()=>[...document.querySelectorAll('.cx-src a')].every(a=>document.querySelector(a.hash))&&[...document.querySelectorAll('.cx-sources li')].every(l=>document.querySelector(`.cx-src a[href="#${l.id}"]`))),`${r.id}: every number has its source and every source is used`);
+   if(r.id==='halley')assert.equal(await q.textContent('#cx-where'),'');else assert.match(await q.textContent('#cx-where'),/^Desde Nueva York,/);
+   for(const u of await q.$$eval('main a[href]',a=>a.map(x=>x.getAttribute('href')).filter(h=>!/^(https?:|#)/.test(h)))){const f=new URL(u,'http://x/codex/').pathname.slice(1);assert.ok(existsSync(join(home,f)),`${r.id} leads to ${f}`);}
+   await w.close();}
+  const x=await visit({path:'codex/crab.html',javaScriptEnabled:false});assert.match(await x.page.textContent('main'),/About 6,500 years is how old its light is/);await x.close();
+  // each link into the sky finds its thing, and the Living Sky leads back to the record
+  const s=await visit(),t=s.page;for(const r of d.records.filter(r=>r.see)){await t.evaluate(h=>{location.hash=h;},'see='+encodeURIComponent(r.see));await t.waitForFunction(id=>document.querySelector(`#ob-more a[href="codex/${id}.html"]`),r.id,{timeout:8000}).catch(()=>assert.fail(`the sky does not lead back to ${r.id}`));}await s.close();
+ },
  // The Celestial Sanctuary: a light is found for a year, kept, changed, removed and brought back, all in this browser alone; a quiet time begins and ends; and the page can be read without the sky
  async celestial(){
   const NOW=()=>{const T=Date.UTC(2026,11,28,1),from=Date.now(),D=Date;globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super(T+D.now()-from);}static now(){return T+D.now()-from;}};};
