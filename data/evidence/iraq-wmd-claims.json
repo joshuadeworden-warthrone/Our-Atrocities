@@ -1,0 +1,182 @@
+{
+  "event": "iraq-wmd-claims",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Before the 2003 invasion, the U.S. government said Iraq had chemical and biological weapons.",
+      "label": "established",
+      "why": "The Secretary of State's speech to the UN Security Council is on the record, and the Senate Intelligence Committee quotes the same judgment from the October 2002 intelligence estimate.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Section on biological weapons",
+          "excerpt": "There can be no doubt that Saddam Hussein has biological weapons and the capability to rapidly produce more, many more.",
+          "shows": "Colin Powell at the UN, February 5, 2003."
+        },
+        {
+          "source": "s9",
+          "locator": "Section on chemical weapons",
+          "excerpt": "Our conservative estimate is that Iraq today has a stockpile of between 100 and 500 tons of chemical weapons agent.",
+          "shows": "The chemical weapons claim."
+        },
+        {
+          "source": "s1",
+          "locator": "Conclusion 1",
+          "excerpt": "The statement in the key judgments of the NIE that \"Baghdad has chemical and biological weapons\" overstated both what was known and what intelligence analysts judged about Iraq's chemical and biological weapons holdings.",
+          "find": "Baghdad has chemical and biological weapons",
+          "shows": "The intelligence estimate said the same. NIE is the National Intelligence Estimate."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Iraq had stockpiles of chemical and biological weapons when the United States invaded.",
+      "label": "disproven",
+      "why": "The Iraq Survey Group searched the country after the invasion and its head told the Senate it found no evidence of stocks and that Saddam Hussein had chosen not to have them. The presidential commission then called the prewar assessments wrong.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Section on chemical weapons",
+          "excerpt": "Our conservative estimate is that Iraq today has a stockpile of between 100 and 500 tons of chemical weapons agent.",
+          "shows": "The claim as made to the UN."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Senator Levin's questions to Charles Duelfer",
+          "excerpt": "On page 64 of your report you say that, ‘‘The Iraq Survey Group has not found evidence that Saddam Hussein possessed weapons of mass destruction stocks prior to the war.’’ Is that correct? Mr. DUELFER. That is correct.",
+          "find": "has not found evidence that Saddam Hussein possessed weapons of mass destruction stocks prior to the war",
+          "shows": "The Survey Group's finding, confirmed by its head under questioning."
+        },
+        {
+          "source": "s4",
+          "locator": "Overall Commission Finding",
+          "excerpt": "The failure was not merely that the Intelligence Community’s assessments were wrong.",
+          "shows": "The commission's verdict on the assessments."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Iraq was rebuilding its nuclear weapons program.",
+      "label": "disproven",
+      "why": "The October 2002 estimate said so. The Iraq Survey Group found the opposite: no attempt to rebuild after 1991 and no active program.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusion 1",
+          "excerpt": "The major key judgments in the NIE, particularly that Iraq \"is reconstituting its nuclear program,\"",
+          "find": "is reconstituting its nuclear program",
+          "shows": "The estimate's judgment, as the Senate committee quotes it. The excerpt is the opening of a longer sentence."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Charles Duelfer's answer to Senator Levin",
+          "excerpt": "But active nuclear weapons program, no, we found no evidence, nor do we judge that there was one.",
+          "shows": "The head of the Survey Group."
+        },
+        {
+          "source": "s3",
+          "locator": "Senator Levin, reading from page 7 of the Survey Group's report",
+          "excerpt": "‘‘Iraq did not possess a nuclear device, nor had it tried to reconstitute a capability to produce nuclear weapons after 1991.’’",
+          "find": "nor had it tried to reconstitute a capability to produce nuclear weapons after 1991",
+          "shows": "The report's own words, read into the record."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The prewar intelligence overstated what was actually known.",
+      "label": "established",
+      "why": "The Senate Intelligence Committee and the presidential commission each found it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusion 1",
+          "excerpt": "Intelligence reports did indicate that Iraq may have had a mobile biological weapons program, but most of the reporting was from a single human intelligence (HUMINT) source to whom the Intelligence Community (1C) never had direct access.",
+          "shows": "One example the committee gives of how thin the reporting was. \"1C\" is the scan's misreading of IC."
+        },
+        {
+          "source": "s1",
+          "locator": "Conclusion 1",
+          "excerpt": "but intelligence analysts did not have enough information to state with certainty that Iraq \"has\" these weapons.",
+          "shows": "The committee on the chemical and biological judgment. The excerpt is the end of a longer sentence."
+        },
+        {
+          "source": "s4",
+          "locator": "Overall Commission Finding",
+          "excerpt": "The Intelligence Community’s performance in assessing Iraq’s pre-war weapons of mass destruction programs was a major intelligence failure.",
+          "shows": "The commission's overall finding."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Officials pressured intelligence analysts to change their judgments.",
+      "label": "unproven",
+      "why": "Two inquiries looked for this and found no evidence of it. What is missing is any analyst's account or document showing a judgment changed under pressure. Both inquiries looked only at analysts, not at how officials used the intelligence in public.",
+      "evidence": [],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Conclusion 83",
+          "excerpt": "The Committee did not find any evidence that Administration officials attempted to coerce, influence or pressure analysts to change their judgments related to Iraq's weapons of mass destruction capabilities.",
+          "shows": "The Senate Intelligence Committee, 2004."
+        },
+        {
+          "source": "s4",
+          "locator": "Conclusion 26",
+          "excerpt": "No analytical judgments were changed in response to political pressure to reach a particular conclusion.",
+          "shows": "The presidential commission, 2005."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Officials knowingly misled the public about the threat from Iraq.",
+      "label": "contested",
+      "why": "The Senate Intelligence Committee's chairman, speaking for a 10 to 5 majority in 2008, said officials presented intelligence as fact when it was not. Against that, the main weapons claims matched what the intelligence estimate itself said, and the analysts stood by those judgments. No opened source settles what officials knew to be untrue.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Chairman Rockefeller's statement",
+          "excerpt": "In making the case for war, the Administration repeatedly presented intelligence as fact when in reality it was unsubstantiated, contradicted, or even non-existent.",
+          "shows": "The chairman's summary of the committee's finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Conclusions listed in the release",
+          "excerpt": "Statements by the President and the Vice President indicating that Saddam Hussein was prepared to give weapons of mass destruction to terrorist groups for attacks against the United States were contradicted by available intelligence information.",
+          "shows": "One statement the committee found was contradicted by the intelligence."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Conclusion 1",
+          "excerpt": "The statement in the key judgments of the NIE that \"Baghdad has chemical and biological weapons\" overstated both what was known and what intelligence analysts judged about Iraq's chemical and biological weapons holdings.",
+          "find": "Baghdad has chemical and biological weapons",
+          "shows": "The intelligence estimate itself made the weapons claim, so officials who repeated it were repeating the agencies."
+        },
+        {
+          "source": "s4",
+          "locator": "Conclusion 26",
+          "excerpt": "Indeed, these analysts reiterated their strong belief in the validity and soundness of their pre-war judgments at the time they were made.",
+          "shows": "The analysts believed their own judgments."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
