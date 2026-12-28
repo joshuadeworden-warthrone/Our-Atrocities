@@ -90,7 +90,7 @@ def page(ctx, found):
 {loading("Opening the sky", "Abriendo el cielo", "ob-stage")}
 <p class="ob-status" id="ob-status" role="status" hidden></p><p class="ob-sr" id="ob-tell" aria-live="polite"></p><noscript><p class="ob-status">The moving sky needs JavaScript. The stories, sources and explanations below can be read without it.</p></noscript>
 </section>
-<div class="ob-below"><section class="ob-intro"><p>{es("This is the real sky. Drag it, come closer, and choose any place and any night from 3000 BCE to the year 3000. People have watched this same sky for thousands of years: to pray, to plant, to find their way, to rule others, and to learn what is true.", "Este es el cielo real. Arrástralo, acércate y elige cualquier lugar y cualquier noche desde el 3000 a. C. hasta el año 3000. La gente lleva miles de años mirando este mismo cielo: para rezar, para sembrar, para orientarse, para mandar sobre otros y para saber qué es verdad.")}</p></section>
+<div class="ob-below"><section class="ob-intro"><p>{es("This is the real sky. Drag it, come closer, and choose any place and any night from 3000 BCE to the year 3000. People have watched this same sky for thousands of years: to pray, to plant, to find their way, to rule others, and to learn what is true.", "Este es el cielo real. Arrástralo, acércate y elige cualquier lugar y cualquier noche desde el 3000 a. C. hasta el año 3000. La gente lleva miles de años mirando este mismo cielo: para rezar, para sembrar, para orientarse, para mandar sobre otros y para saber qué es verdad.")}</p><p class="mu-row"><a class="ob-go" href="sky-lessons.html">{es("New to the sky? Start with a short lesson", "¿Empiezas con el cielo? Prueba una lección breve")}</a></p></section>
 <section aria-labelledby="ob-h-mom"><h2 id="ob-h-mom">{es("Nights that people wrote down", "Noches que alguien dejó escritas")}</h2><p>{es("Go to the place and the hour. The sky is computed from the orbits, not arranged to fit the story, so you can check the story against it.", "Ve al lugar y a la hora. El cielo se calcula a partir de las órbitas, no se arregla para que encaje con la historia, así que puedes comprobar la historia con él.")}</p><ol class="ob-moments">{cards}</ol></section>
 <section class="ob-journey" id="through"><div><h2>{es("Sky Through Time", "El cielo a través del tiempo")}</h2><p>{es("Did an eclipse stop a war? Could the sun have gone dark at Passover? Which star stood over Caesar’s Rome? Eleven old records, held against the computed sky, with what it proves and what it cannot.", "¿Paró un eclipse una guerra? ¿Pudo oscurecerse el Sol en la Pascua judía? ¿Qué estrella había sobre la Roma de César? Once registros antiguos frente al cielo calculado, con lo que demuestra y lo que no puede demostrar.")}</p>
 <p class="mu-row"><a class="ob-go" href="sky-through-time.html">{es("Test the records", "Poner a prueba los registros")}</a></p></div><a href="sky-through-time.html"><img src="assets/img/sky-through-time.webp" width="960" height="540" alt="" loading="lazy"></a></section>
@@ -110,6 +110,8 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="celestial-sanctuary.html">{es("Go under the sky", "Ir bajo el cielo")}</a></p></div></section>
 <section class="ob-journey" id="codex"><div><h2>{es("The Celestial Codex", "El Códice Celeste")}</h2><p>{es("The sun, the planets, stars, clouds and galaxies, in order of how old their light is. Each has a page that keeps apart what is measured, what was recorded, what people believed and what nobody knows yet.", "El Sol, los planetas, estrellas, nubes y galaxias, ordenados por la edad de su luz. Cada uno tiene una página que separa lo que está medido, lo que se anotó, lo que la gente creyó y lo que nadie sabe aún.")}</p>
 <p class="mu-row"><a class="ob-go" href="celestial-codex.html">{es("Open the Codex", "Abrir el Códice")}</a></p></div><a href="celestial-codex.html"><img src="assets/img/celestial-codex.webp" width="960" height="540" alt="" loading="lazy"></a></section>
+<section class="ob-journey" id="lessons"><a href="sky-lessons.html"><img src="assets/img/sky-lessons.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Sky Lessons", "Lecciones del cielo")}</h2><p>{es("Six short lessons for beginners. Find north from the stars, tell a planet from a star, read the moon, follow the sun for a year, and hold an old eclipse record against the sky.", "Seis lecciones breves para principiantes. Encuentra el norte por las estrellas, distingue un planeta de una estrella, lee la Luna, sigue al Sol durante un año y compara un antiguo registro de eclipse con el cielo.")}</p>
+<p class="mu-row"><a class="ob-go" href="sky-lessons.html">{es("Begin a lesson", "Empezar una lección")}</a></p></div></section>
 {journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
@@ -125,12 +127,13 @@ def search_index():
     from build_discovery import search_index as discovery
     from build_globe import search_index as globe
     from build_two_skies import search_index as skies
+    from build_lessons import search_index as lessons
     from build_laboratory import search_index as laboratory
     from build_beyond import search_index as beyond
     from build_celestial import search_index as celestial
     from build_codex import search_index as codex
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + skies() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + lessons() + through() + skies() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
@@ -138,11 +141,12 @@ def write(ctx):
     from build_discovery import write as discovery  # the fourth, Age of Discovery
     from build_globe import write as globe  # the Celestial Globe
     from build_two_skies import write as skies  # Two Skies
+    from build_lessons import write as lessons  # Sky Lessons
     from build_laboratory import write as laboratory  # the Sky Laboratory
     from build_beyond import write as beyond  # the fifth, Beyond Earth
     from build_celestial import write as celestial  # the sixth, the Celestial Sanctuary
     from build_codex import write as codex  # the Celestial Codex
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); skies(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); lessons(ctx); through(ctx); skies(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context

@@ -82,6 +82,20 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
 
+## Sky Lessons
+
+`sky-lessons.html` (`scripts/build_lessons.py`) holds six guided lessons for beginners, 29 steps in all: north, the turning sky, planets, the moon, the sun's year, and testing an old record.
+
+Each lesson in `data/observatory/lessons.json` has a place, a moment, steps, something to try outside, links onward and sources. Everything stands in the page as HTML, so it can be read without a script.
+
+- A step has a `goal`: pick a star or a body (`pick`), bring a measured number into a range (`what` with `is`/`by`, `min` or `max`), move the slider by an amount (`slid`), or answer a question (`ask`, the number of the right option). `lessons.js` decides when a step is done and needs no page.
+- `slide` is the slider: minutes, days, `starday` (the time in which the stars come round once, so that they stand still while a planet moves) or latitude. `solve` is where "Show me" takes it.
+- Hours are mean solar time at the place.
+- `node scripts/check_sky.mjs` solves every step with the computed sky, and tests the facts that the texts state.
+- Wrong answers get their own explanation. There is no score, and nothing is stored.
+- The match in the lesson on the Babylonian eclipse is not fully independent, because the clock rule for ancient times was drawn from old eclipse records. The lesson says so.
+- No teacher or astronomer has reviewed the lessons.
+
 ## Two Skies
 
 `two-skies.html` (`scripts/build_two_skies.py`) puts the heavens of two dates side by side: seven ready pairs, and two moments of the visitor's own.
