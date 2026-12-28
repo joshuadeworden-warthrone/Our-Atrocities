@@ -69,7 +69,7 @@
 
   function defaultState() {
     return { ask: '', q: '', types: [], from: DEFAULT_FROM, to: null, party: '', country: '', usstate: '', usrole: '', subject: '', conduct: '', legal: '', region: '', has: [], killed: 0, evidence: [], out: [], event: '', color: 'type', covert: false, section: '',
-      borders: window.OABorders ? window.OABorders.wanted() : null };
+      borders: window.OABorders ? window.OABorders.wanted() : null, recon: window.OARecon ? window.OARecon.spec() : '' };
   }
 
   // Region from the event's country (first listed); a few cross-border entries fall back to coordinates.
@@ -150,6 +150,7 @@
     s.out = (p.get('out') || '').split(',').filter(function (k) { return outWays().some(function (w) { return w[0] === k; }); });
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
     s.borders = window.OABorders && p.get('borders') ? window.OABorders.parse(p.get('borders')) : null;
+    s.recon = s.borders != null && p.get('recon') || '';
     s.covert = s.section === 'covert';
     sharedView = readView(p);
     return s;
@@ -232,6 +233,7 @@
     if (state.out.length) p.set('out', state.out.join(','));
     if (state.section) p.set('section', state.section);
     if (state.borders != null) p.set('borders', state.borders);
+    if (state.borders != null && state.recon) p.set('recon', state.recon);
     var h = p.toString();
     var url = location.pathname + location.search + (h ? '#' + h : ''), was = (history.state || {}).oa;
     if (opening) history[was === 'closed' ? 'replaceState' : 'pushState']({ oa: 'story' }, '', url);
@@ -875,10 +877,12 @@
   // The part of the window the panels leave free, in pixels. offsetLeft ignores a panel's sliding-in, so this is where it will end up.
   function freeArea() {
     var W = window.innerWidth, H = window.innerHeight, body = document.body.classList, a = { left: 0, right: W, top: 0, bottom: H };
+    var recon = body.contains('recon-open') && !body.contains('story-open') && $('oa-recon');
+    if (recon && W <= 900) { a.top = document.querySelector('.oa-mapbar').getBoundingClientRect().bottom; a.bottom = recon.getBoundingClientRect().top; return a; }
     if (W <= 700) return a;
     var at = function (el) { return el && !el.hidden && getComputedStyle(el).display !== 'none' ? el : null; };
     var bar = document.querySelector('.oa-mapbar'), line = at($('timeline')), foot = at(document.querySelector('.foot'));
-    var side = body.contains('story-open') ? at($('story')) : body.contains('cluster-open') ? at($('oa-cluster-tray')) : body.contains('filters-open') ? at($('filters')) : null;
+    var side = body.contains('story-open') ? at($('story')) : body.contains('cluster-open') ? at($('oa-cluster-tray')) : body.contains('recon-open') ? at($('oa-recon')) : body.contains('filters-open') ? at($('filters')) : null;
     a.top = bar ? bar.offsetTop + bar.offsetHeight : 0;
     a.bottom = line ? line.getBoundingClientRect().top : foot ? foot.getBoundingClientRect().top : H;
     if (side) a.right = Math.max(W * .3, side.offsetLeft);
@@ -1594,6 +1598,7 @@
       if (keep.section) p.set('section', keep.section);
       if (keep.color === 'party') p.set('color', 'party');
       if (state.borders != null) p.set('borders', state.borders);
+      if (state.borders != null && state.recon) p.set('recon', state.recon);
       history.replaceState(null, '', location.pathname + location.search + '#' + p.toString());
       askCache = { q: found.q, ids: {}, corrected: found.corrected };
       found.ids.forEach(function (id) { askCache.ids[id] = 1; });
@@ -1636,8 +1641,15 @@
         if (y == null && beforeOnly) onlyYear(false); else if (y != null && beforeOnly) setRange(y, y); else writeHash();
       },
       only: onlyYear,
-      changed: drawBorders
+      changed: drawBorders,
+      recon: function (spec) { state.recon = spec; writeHash(); centerGlobe(); },
+      show: function (features) { if (layer()) borderLayer.focus(features); if (window.OAAtlas) window.OAAtlas.focus(features); areaAsked = null; },
+      today: function (features) { if (layer()) borderLayer.today(features); if (window.OAAtlas) window.OAAtlas.today(features); },
+      fly: function (lat, lng) { if (window.OAAtlas && window.OAAtlas.mode() === 'map') return; if (globe) globe.pointOfView({ lat: lat, lng: lng }, 900); },
+      still: function () { if (globe) globe.controls().autoRotate = false; },
+      read: function (lng, lat) { openBorder(borderData && B.at(borderData, lng, lat), lng, lat, true); }
     });
+    if (state.borders != null && state.recon) B.reconstruction().then(function (r) { if (r) r.open(state.recon); });
     if (state.borders != null) B.set(state.borders, true);
     $('globe').addEventListener('pointermove', function (ev) {
       if (!borderData || !globe || ev.pointerType === 'touch') return;
@@ -1689,8 +1701,9 @@
     }
   }
   function modernAt(lng, lat) { return placeFeatures && placeFeatures.countries.find(function (f) { return featureContains(f, lng, lat); }); }
-  function openBorder(f, lng, lat) {
+  function openBorder(f, lng, lat, story) {
     if (tour.active || !borderData) return;
+    if (!story && window.OARecon && window.OARecon.isOpen()) { window.OARecon.place(lng, lat); return; }
     var B = window.OABorders, y = borderData.year, now = modernAt(lng, lat), when = B.format(y), t = window.OAPrefs && window.OAPrefs.t || String;
     if (!f && !now) return;
     if (window.OAAtlas) window.OAAtlas.closeCluster(false);
@@ -2370,6 +2383,7 @@
       if (tour.active) endTour();
       state = readHash(); refreshFilterOptions(); fitSectionToEvent(); syncControls(); renderLegend(); refreshColors(); update();
       if (window.OABorders && window.OABorders.wanted() !== state.borders) window.OABorders.set(state.borders, true);
+      if (window.OARecon && window.OARecon.spec() !== state.recon || !window.OARecon && state.recon && window.OABorders) { var spec = state.recon; window.OABorders.reconstruction().then(function (r) { if (r) r.open(spec); }); }
       var view = sharedView;
       if (state.event) openStory(state.event, { noFly: !!(view && view.at) }); else if (state.person) openPerson(state.person); else if (!$('story').hidden) closeStory();
       showTopics(!state.event && !state.person && !view);

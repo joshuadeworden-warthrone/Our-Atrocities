@@ -191,6 +191,8 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
         <button type="button" id="b-prev" aria-label="Go back to the previous border change" title="Previous border change">&#8249;</button>
         <input type="range" id="b-slide" aria-label="Year of the borders">
         <button type="button" id="b-next" aria-label="Go to the next border change" title="Next border change">&#8250;</button>
+        <button type="button" id="b-play" class="b-play" aria-pressed="false" aria-label="Play through time" title="Play through time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-play" d="M8 5l11 7-11 7z"/><path class="is-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button type="button" id="b-recon" class="b-recon" aria-expanded="false" aria-controls="oa-recon" aria-label="Historical Reconstruction"><span class="is-long">Historical Reconstruction</span><span class="is-short">Reconstruction</span></button>
         <label class="t-borders-only"><input type="checkbox" id="b-only"> Only records from this year</label>
       </div>
       <details class="t-borders-about"><summary>This map shows who controlled the land, not who had a right to it.</summary><p>It shows 1 January of the year you choose. Striped land was under military occupation or in dispute. Borders were often vague, and no map settles a dispute.</p><p id="b-status" role="status"></p></details>

@@ -511,14 +511,14 @@ body[data-atlas-view=list] .topics-pill,body[data-atlas-view=list] .otd-btn{disp
 @media(max-width:1440px){.oa-institution .topbar{gap:14px}.oa-institution .theia{flex:0 1 220px}}
 /* Panels on the right leave the timeline in the free space beside them, instead of covering it. */
 @media(min-width:901px){
- .oa-cluster-tray{top:141px}.oa-institution body.filters-open .first-hint,.oa-institution body.cluster-open .first-hint{display:none}
- .oa-institution body.filters-open{--oa-side:345px}.oa-institution body.cluster-open{--oa-side:calc(min(535px,44vw) + 18px)}
- .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body.cluster-open:not(.story-open) .timeline{left:215px;right:calc(var(--oa-side) + 22px);width:auto;max-width:800px;margin-inline:auto;transform:none}
+ .oa-cluster-tray{top:141px}.oa-institution body.filters-open .first-hint,.oa-institution body:is(.cluster-open,.recon-open) .first-hint{display:none}
+ .oa-institution body.filters-open{--oa-side:345px}.oa-institution body:is(.cluster-open,.recon-open){--oa-side:calc(min(535px,44vw) + 18px)}
+ .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body:is(.cluster-open,.recon-open):not(.story-open) .timeline{left:215px;right:calc(var(--oa-side) + 22px);width:auto;max-width:800px;margin-inline:auto;transform:none}
  .oa-institution body.filters-open:not(.story-open) .oa-atlas-list{right:calc(var(--oa-side) + 22px)}
 }
 @media(min-width:901px) and (max-width:1250px){
- .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body.cluster-open:not(.story-open) .timeline{left:24px}
- .oa-institution body.filters-open .otd-btn,.oa-institution body.cluster-open .otd-btn{display:none}
+ .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body:is(.cluster-open,.recon-open):not(.story-open) .timeline{left:24px}
+ .oa-institution body.filters-open .otd-btn,.oa-institution body:is(.cluster-open,.recon-open) .otd-btn{display:none}
 }
 /* Tablet header: the same order as on a phone, and Filters always within reach. */
 @media(min-width:651px) and (max-width:900px){
