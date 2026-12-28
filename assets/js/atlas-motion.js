@@ -99,12 +99,10 @@
           'float oaG=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(oaG),.62)*.74,oaK*(1.-smoothstep(0.,.55,length(oaD))));}');
       };
     }
-    job.ready = new Promise(function (done) {
-      new T3.TextureLoader().load(file + VERSION, function (tex) {
-        if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
-        tex.anisotropy = globe.renderer().capabilities.getMaxAnisotropy(); mesh.material.map = tex; mesh.material.needsUpdate = true; job.on = true; paint(); done(true);
-      }, undefined, function () { pictures.delete(key); group.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); done(false); });
-    });
+    job.ready = window.OATexture.load(file + VERSION, globe.renderer(), function (tex) {
+      if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace; tex.anisotropy = globe.renderer().capabilities.getMaxAnisotropy();
+    }).then(function (tex) { mesh.material.map = tex; mesh.material.needsUpdate = true; job.on = true; paint(); return true; },
+      function () { pictures.delete(key); group.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); return false; });
     pictures.set(key, job); group.add(mesh);
     return job;
   }
@@ -129,7 +127,7 @@
       var old = function (id) { var j = pictures.get(p.id + ':' + id); return j && j.on ? over : 0; };
       p.ground_images.forEach(function (g, i) {
         var job = pictures.get(p.id + ':' + i); if (!job) return;
-        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(500, 1600, alt * EARTH_KM);
+        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(260, 760, alt * EARTH_KM);
         job.calm.value.set(old(sides.left), old(sides.right), split * canvas.width);
       });
       if (p.lens) p.lens.pictures.forEach(function (x) {

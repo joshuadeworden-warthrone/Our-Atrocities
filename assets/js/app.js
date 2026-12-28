@@ -633,36 +633,37 @@
     // 16K on desktops whose graphics card supports it, 8K elsewhere. Lite mode keeps the small image.
     var sharpState = 0;
     function sharpTiles(alt) {
-      if (lite || sharpState || alt > 1.3) return;
+      // Not where a place's own sharper pictures cover the ground.
+      if (lite || sharpState || alt > 1.3 || alt < .08) return;
       var T3 = window.THREE, r = globe.renderer(), gm = globe.globeMaterial();
-      if (!T3 || !T3.TextureLoader || !r || !gm) return;
+      if (!T3 || !window.OATexture || !r || !gm) return;
       sharpState = 1;
       var max = r.capabilities ? r.capabilities.maxTextureSize : 4096;
       var url = max >= 16384 && window.innerWidth > 700 && (navigator.deviceMemory || 8) >= 4 ? 'assets/img/earth-blue-marble-16k.jpg'
         : max >= 8192 ? 'assets/img/earth-blue-marble-8k.jpg' : null;
       if (!url) return;
-      new T3.TextureLoader().load(url, function (tex) {
-        if(window.OAAtlas&&window.OAAtlas.layerOptions().base!=='photo'){tex.dispose();sharpState=0;return;}
+      window.OATexture.load(url, r, function (tex) {
         if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
         tex.anisotropy = r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1;
+      }).then(function (tex) {
+        if(window.OAAtlas&&window.OAAtlas.layerOptions().base!=='photo'){tex.dispose();sharpState=0;return;}
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
         if (old && old !== tex) old.dispose();
         sharpState = 2;
-      });
+      }, function () { sharpState = 0; });
     }
     // Once the globe is on screen, fetch what only makes it look better: the 4K Earth, the relief and the shine on the oceans.
     finishEarth = function () {
       finishEarth = function () {};
       if (lite) return;
       var T3 = window.THREE, gm = globe.globeMaterial();
-      if (!T3 || !T3.TextureLoader || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
-      new T3.TextureLoader().load('assets/img/earth-blue-marble.webp', function (tex) {
+      if (!T3 || !window.OATexture || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
+      window.OATexture.load('assets/img/earth-blue-marble.webp', globe.renderer(), function (tex) { if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace; }).then(function (tex) {
         // The reader may already have zoomed in to a sharper image or chosen the terrain base.
         if (sharpState === 2 || (window.OAAtlas && window.OAAtlas.layerOptions().base !== 'photo')) { tex.dispose(); return; }
-        if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
         if (old && old !== tex) old.dispose();
-      });
+      }, function () { /* the small Earth stays */ });
       globe.bumpImageUrl('assets/img/earth-topology.jpg');
       new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
         gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;

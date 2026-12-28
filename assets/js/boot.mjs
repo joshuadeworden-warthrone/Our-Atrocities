@@ -15,7 +15,7 @@ const load = (src) => new Promise(resolve => {
   document.body.appendChild(s);
 });
 // Ask for every script at once. They still run one after another, in the order below, but nobody waits for each trip.
-for (const name of ['shared-navigation', 'theia', 'research-tools', 'map-places', 'type-icons', 'atlas-ux', 'borders', 'atlas-motion', 'icons', 'claim-evidence', 'share-cards', 'cite', 'accountability', 'classification', 'lesson-lab', 'story', 'app']) {
+for (const name of ['shared-navigation', 'theia', 'research-tools', 'map-places', 'type-icons', 'atlas-ux', 'borders', 'textures', 'atlas-motion', 'icons', 'claim-evidence', 'share-cards', 'cite', 'accountability', 'classification', 'lesson-lab', 'story', 'app']) {
   const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = at(`assets/js/${name}.js`); document.head.appendChild(l);
 }
 await load('assets/js/shared-navigation.js');
@@ -27,6 +27,7 @@ if (!await load('assets/js/atlas-ux.js')) window.OAFail?.();
 try { window.THREE = await import('../vendor/three/three.module.min.js'); } catch(e) { console.warn('3D engine unavailable', e); }
 await Promise.all([load('assets/vendor/globe.gl.min.js'), load('assets/vendor/topojson-client.min.js')]);
 await load('assets/js/borders.js');
+await load('assets/js/textures.js');
 await load('assets/js/atlas-motion.js');
 if (window.THREE) await load('assets/js/icons.js');
 await load('assets/js/claim-evidence.js');
