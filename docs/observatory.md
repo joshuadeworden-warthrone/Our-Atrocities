@@ -62,6 +62,19 @@ What it does not know, and says on the page:
 - To add a record: open its sources, compute its sky first, write the text from the numbers, and say what the sky cannot tell. A record with only one possible reading belongs in the Living Sky's moments instead.
 
 
+## The Sky and Power
+
+`sky-and-power.html` (`scripts/build_power_sky.py`) tells of nine times that a question about the sky met a church, a court, a crowd or a state: Anaxagoras, Hypatia, the Maya books, the observatory of Istanbul, Bruno, the book of Copernicus, the Ming law and the eclipse of 1629, the astronomers of Pulkovo, and Maunakea. It uses the script and the layout of Sky Through Time (`through.js`, `through.css`); the page names its list in `data-list`.
+
+A case in `data/observatory/power.json` has `record` and `by` (what was said, and who says so; a summary is called one), `power` (who could decide), `story`, `readings` (one or two computed skies with `expect`), `shows` (what the evidence shows), `claim` with `rating` and `why`, `after`, `links` and `sources`.
+
+- `claim` is a sentence that people often repeat, and `rating` is one of the site's five ratings (`data/evidence-ratings.json`). It rates the sentence, not the event.
+- Where historians disagree, both are named. Where a source gave us no number, the text gives none.
+- The comet of 1577 is not drawn: the model has no comet orbits.
+- `width` is the covered part of the sun's width, as the forecasters of 1629 counted it; `hidden` is the covered part of its area.
+- Galileo has his own pages (`web/galileo.html`, the film, a bench in the Age of Discovery) and is only linked. If words about 1616 change, run `python3 scripts/build_network.py --check`.
+- `node scripts/build_og.js --sky-and-power` draws the pictures.
+
 ## The Sacred Sky
 
 `sacred-sky.html` takes one thing in the sky (the Pleiades, Orion, the Dipper, the Milky Way, Venus, the moon, the sun, the star of Bethlehem) and lets different peoples speak of it. `data/observatory/sacred.json` holds eight things and 25 voices; `scripts/build_sacred.py` writes them all into the page as plain HTML and stops when a text, a language or a source is missing. `assets/js/observatory/sacred.js` moves the sky; `voices.js` holds the parts that need no page, so `check_sky.mjs` measures every number in the texts with the same code.

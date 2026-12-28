@@ -56,6 +56,17 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  // At Sandusky in 1806 the sun was gone for four and a half minutes
  const s=next(M(1806,6,1),41.45,-82.7,1,1);assert.equal(s.kind,'total');near(s.full[1]-s.full[0],4.57/1440,.2,'Sandusky, 1806');assert.ok(cover(s.top,40.10,-84.63).part<1);console.log(`Sky Through Time: ${count} numbers in the texts agree.`);}
 
+// 7d. The Sky and Power: the same for its texts, and what they compare
+{const {stand,moments,measure}=await import('../assets/js/observatory/records.js'),{sunEclipse:next}=await import('../assets/js/observatory/events.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names,find=(n,tt)=>star(set,names.find(s=>s[1]===n)[0],tt),list=json('data/observatory/power.json'),by={hidden:.006,width:.004,height:.4,far:.01};let count=0;
+ const get=(c,x)=>{const r=list.find(r=>r.id===c),y=r.readings.find(y=>y.id===x);return [r,y,moments(r,y),stand(r,y)];};
+ for(const r of list)for(const x of r.readings)for(const [m,want] of Object.entries(x.expect)){assert.ok(x.measure.includes(m),`${r.id}/${x.id} shows ${m}`);const got=measure(m,moments(r,x),stand(r,x),{star:find,mark:x.mark});assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${r.id}/${x.id}: ${m} is ${got}, the text says ${want}`);count++;}
+ {const [,,d,p]=get('hypatia','noon');assert.equal(Math.round(90-measure('height_sun',d,p)),31,'the latitude of Alexandria');for(const k of [-20,20])assert.ok(measure('height_sun',d+k/1440,p)<measure('height_sun',d,p),'it is noon');}
+ assert.equal(Math.round(get('maya','return')[2]-get('maya','fire')[2]),2920,'five rounds of Venus');
+ {const [,,a]=get('copernicus','far'),[,,b,p]=get('copernicus','near'),q=measure('far_mars',a,p)/measure('far_mars',b,p);assert.ok(q>3.5&&q<4,'almost four times nearer: '+q);}
+ {const [,,d,p]=get('pulkovo','total'),e=next(d-.5,p.lat,p.lon,1,1);assert.equal(e.kind,'total');const s=(e.full[1]-e.full[0])*86400;assert.ok(s>105&&s<120,'almost two minutes: '+s);}
+ {const [,,d,p]=get('anaxagoras','ring');assert.equal(next(d-.5,p.lat,p.lon,1,1).kind,'ring');const deep=[];for(let t=M(-434,1,1);t<M(-427,1,1);){const e=next(t,37.97,23.72,1,60);if(!e){t+=50;continue;}t=e.top+10;if(e.big>.8)deep.push(calendar(e.top).year);}assert.deepEqual(deep,[-430],'the deep eclipse of those years over Athens');}
+ console.log(`The Sky and Power: ${list.length} cases, ${count} numbers agree.`);}
+
 // 8. The Sacred Sky: the same for its texts, and every line and name finds its star
 {const {when,measure,find,lines}=await import('../assets/js/observatory/voices.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con])=>({i,name,letter,con})),find_=(n,tt)=>star(set,find(names,n).i,tt),things=json('data/observatory/sacred.json'),by={height:1.2,bearing:1.2,apart:.06,lit:.3,low:.3};let count=0;const voices=things.flatMap(t=>t.voices);
  for(const v of voices){lines(names,v);for(const n of v.names)if(typeof n.at==='string'&&!['sun','moon','venus'].includes(n.at))find(names,n.at);for(const [m,want] of Object.entries(v.expect)){const got=measure(m,when(v),v.place,find_);assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${v.id}: ${m} is ${got}, the text says ${want}`);count++;}}

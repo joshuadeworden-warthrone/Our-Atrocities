@@ -1,0 +1,1318 @@
+[
+ {
+  "id": "anaxagoras",
+  "year": {
+   "en": "about 430 BCE",
+   "es": "hacia 430 a. C."
+  },
+  "place": {
+   "en": "Athens, Greece",
+   "es": "Atenas, Grecia",
+   "lat": 37.97,
+   "lon": 23.72
+  },
+  "title": {
+   "en": "The sun is a red-hot stone",
+   "es": "El Sol es una piedra al rojo"
+  },
+  "power": {
+   "en": "The city assembly",
+   "es": "La asamblea de la ciudad"
+  },
+  "record": {
+   "en": "The sun is a red-hot stone. In an eclipse one body screens another from us.",
+   "es": "El Sol es una piedra al rojo. En un eclipse, un cuerpo nos tapa a otro."
+  },
+  "by": {
+   "en": "What Anaxagoras taught, in our summary. Only pieces of his book survive",
+   "es": "Lo que enseñaba Anaxágoras, resumido por nosotros. De su libro solo quedan fragmentos"
+  },
+  "story": {
+   "en": "For most Greeks the sun was a god. Anaxagoras said it was a burning stone, and he is the first Greek known to have explained eclipses by one body standing in front of another. He was close to Pericles, the leading politician of Athens. Plutarch tells of a decree against people who did not believe in the gods or who taught about the heavens, and says it was aimed at Pericles through his friend. Anaxagoras left Athens for Lampsacus, where he died in honor.",
+   "es": "Para la mayoría de los griegos el Sol era un dios. Anaxágoras dijo que era una piedra ardiente, y es el primer griego del que se sabe que explicó los eclipses por un cuerpo que se pone delante de otro. Era cercano a Pericles, el político más importante de Atenas. Plutarco habla de un decreto contra quienes no creían en los dioses o enseñaban sobre los cielos, y dice que apuntaba a Pericles a través de su amigo. Anaxágoras dejó Atenas por Lámpsaco, donde murió con honores."
+  },
+  "readings": [
+   {
+    "id": "ring",
+    "name": {
+     "en": "17 February 478 BCE, Sparta",
+     "es": "17 de febrero del 478 a. C., Esparta"
+    },
+    "at": [
+     -477,
+     2,
+     17,
+     9,
+     59
+    ],
+    "note": {
+     "en": "The moon leaves only a thin ring of sun. Its shadow crossed the Peloponnese when Anaxagoras was in his early twenties. Two scholars think this eclipse gave him his idea of the size of the moon: as large as the Peloponnese.",
+     "es": "La Luna deja solo un fino anillo de Sol. Su sombra cruzó el Peloponeso cuando Anaxágoras tenía poco más de veinte años. Dos investigadores creen que este eclipse le dio su idea del tamaño de la Luna: tan grande como el Peloponeso."
+    },
+    "place": {
+     "en": "Sparta, Greece",
+     "es": "Esparta, Grecia",
+     "lat": 37.07,
+     "lon": 22.43
+    },
+    "measure": [
+     "hidden"
+    ],
+    "expect": {
+     "hidden": 0.895
+    },
+    "see": "sun",
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "cloak",
+    "name": {
+     "en": "3 August 431 BCE, Athens",
+     "es": "3 de agosto del 431 a. C., Atenas"
+    },
+    "at": [
+     -430,
+     8,
+     3,
+     15,
+     56
+    ],
+    "note": {
+     "en": "In an eclipse, Plutarch says, Pericles held his cloak before the eyes of a frightened helmsman and asked what the difference was, except that something larger than the cloak made this darkness. This is the deep eclipse of those years over Athens. That it was the day of the story is our guess.",
+     "es": "En un eclipse, cuenta Plutarco, Pericles puso su capa ante los ojos de un timonel asustado y le preguntó en qué se diferenciaba, salvo en que algo mayor que la capa causaba aquella oscuridad. Este es el eclipse profundo de aquellos años sobre Atenas. Que fuera el día del relato es suposición nuestra."
+    },
+    "measure": [
+     "hidden"
+    ],
+    "expect": {
+     "hidden": 0.833
+    },
+    "see": "sun",
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "shows": {
+   "en": "His explanation of eclipses was right, although he thought the earth was flat. The trial is less sure than the astronomy. Sources disagree on its date, from about 450 to 430 BCE, and the decree is told by Plutarch, who lived some five centuries later.",
+   "es": "Su explicación de los eclipses era correcta, aunque creía que la Tierra era plana. El juicio es menos seguro que la astronomía. Las fuentes discrepan en la fecha, entre 450 y 430 a. C., y el decreto lo cuenta Plutarco, que vivió unos cinco siglos después."
+  },
+  "claim": {
+   "en": "Athens made astronomy a crime.",
+   "es": "Atenas hizo de la astronomía un delito."
+  },
+  "rating": "contested",
+  "why": {
+   "en": "Plutarch himself ties the decree to a fight over Pericles. If it was real, the lecture on the sky was the charge and politics was the reason.",
+   "es": "El propio Plutarco une el decreto a una lucha en torno a Pericles. Si existió, la acusación fue la lección sobre el cielo y el motivo fue la política."
+  },
+  "after": {
+   "en": "The idea outlived the charge. Every eclipse prediction since then rests on it.",
+   "es": "La idea sobrevivió a la acusación. Toda predicción de eclipses se apoya en ella desde entonces."
+  },
+  "links": [
+   {
+    "url": "sky-lessons.html",
+    "name": {
+     "en": "Sky Lessons: test an old eclipse yourself",
+     "es": "Lecciones del cielo: pon a prueba un eclipse antiguo"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Patricia Curd, Stanford Encyclopedia of Philosophy",
+    "title": "Anaxagoras",
+    "url": "https://plato.stanford.edu/entries/anaxagoras/",
+    "for": {
+     "en": "His teaching, the trial and its disputed dates",
+     "es": "Su enseñanza, el juicio y sus fechas discutidas"
+    }
+   },
+   {
+    "who": "JSTOR Daily, on the work of Daniel Graham and Eric Hintz",
+    "title": "Anaxagoras and the Eclipse: The First to Get It Right",
+    "url": "https://daily.jstor.org/anaxagoras-and-the-eclipse-the-first-to-get-it-right",
+    "for": {
+     "en": "The eclipse of 478 BCE and the size of the moon",
+     "es": "El eclipse del 478 a. C. y el tamaño de la Luna"
+    }
+   },
+   {
+    "who": "Plutarch, translated by Bernadotte Perrin",
+    "title": "Life of Pericles, 32",
+    "url": "https://lexundria.com/plut_per/32/prr",
+    "for": {
+     "en": "The decree and its aim",
+     "es": "El decreto y su propósito"
+    }
+   }
+  ]
+ },
+ {
+  "id": "hypatia",
+  "year": {
+   "en": "415",
+   "es": "415"
+  },
+  "place": {
+   "en": "Alexandria, Egypt",
+   "es": "Alejandría, Egipto",
+   "lat": 31.2,
+   "lon": 29.9
+  },
+  "title": {
+   "en": "The teacher of Ptolemy’s sky",
+   "es": "La maestra del cielo de Ptolomeo"
+  },
+  "power": {
+   "en": "A Christian crowd, in a city split between governor and bishop",
+   "es": "Una multitud cristiana, en una ciudad dividida entre gobernador y obispo"
+  },
+  "record": {
+   "en": "She went further in literature and science than all the philosophers of her own time.",
+   "es": "Llegó más lejos en las letras y en la ciencia que todos los filósofos de su tiempo."
+  },
+  "by": {
+   "en": "Socrates Scholasticus, a Christian historian of her own century. Our summary",
+   "es": "Sócrates Escolástico, historiador cristiano de su mismo siglo. Resumen nuestro"
+  },
+  "story": {
+   "en": "Hypatia taught philosophy and mathematics in Alexandria. With her father Theon she most likely prepared an edition of Ptolemy’s Almagest, the great book of ancient astronomy. In 415 the governor Orestes and the bishop Cyril were enemies, and she was a friend of Orestes. A rumor blamed her for keeping them apart. A crowd led by Peter, a reader of the church, dragged her from her carriage and killed her.",
+   "es": "Hipatia enseñaba filosofía y matemáticas en Alejandría. Con su padre Teón preparó, muy probablemente, una edición del Almagesto de Ptolomeo, el gran libro de la astronomía antigua. En 415 el gobernador Orestes y el obispo Cirilo eran enemigos, y ella era amiga de Orestes. Un rumor la culpó de mantenerlos separados. Una multitud guiada por Pedro, lector de la iglesia, la sacó de su carruaje y la mató."
+  },
+  "readings": [
+   {
+    "id": "noon",
+    "name": {
+     "en": "Noon at the spring equinox, 415",
+     "es": "Mediodía del equinoccio de primavera, 415"
+    },
+    "at": [
+     415,
+     3,
+     20,
+     10,
+     8
+    ],
+    "note": {
+     "en": "The sun stands 59 degrees high. Take that from 90 and you have 31, the latitude of Alexandria. With this sum a city finds its own place on the round earth. It is the kind of astronomy that the Almagest teaches. We chose the moment; no source describes this day.",
+     "es": "El Sol está a 59 grados de altura. Réstalos de 90 y quedan 31, la latitud de Alejandría. Con esta cuenta una ciudad halla su lugar en la Tierra redonda. Es la clase de astronomía que enseña el Almagesto. El momento lo elegimos nosotros; ninguna fuente describe ese día."
+    },
+    "see": "sun",
+    "measure": [
+     "height_sun"
+    ],
+    "expect": {
+     "height_sun": 58.9
+    },
+    "fov": 70,
+    "close": 70,
+    "run": [
+     -300,
+     300
+    ]
+   }
+  ],
+  "shows": {
+   "en": "Socrates, himself a Christian, wrote that the murder brought great shame on Cyril and on the church of Alexandria. The historian Edward Watts sees a crowd that went out of control rather than a planned killing. Socrates does not say that she died for a discovery.",
+   "es": "Sócrates, cristiano él mismo, escribió que el asesinato cubrió de vergüenza a Cirilo y a la iglesia de Alejandría. El historiador Edward Watts ve una multitud fuera de control más que un crimen planeado. Sócrates no dice que muriera por un descubrimiento."
+  },
+  "claim": {
+   "en": "Hypatia was killed because she was a scientist, and ancient science died with her.",
+   "es": "A Hipatia la mataron por ser científica, y con ella murió la ciencia antigua."
+  },
+  "rating": "unproven",
+  "why": {
+   "en": "Her nearest witness gives politics and religious hatred as the reason. The story of science dying with her was told much later, and each century has made her a symbol of something else.",
+   "es": "Su testigo más cercano da como razón la política y el odio religioso. El relato de la ciencia que muere con ella es muy posterior, y cada siglo la ha hecho símbolo de otra cosa."
+  },
+  "after": {
+   "en": "The Almagest was not lost. It was translated into Arabic and later into Latin, and astronomers worked with it for more than a thousand years after her.",
+   "es": "El Almagesto no se perdió. Se tradujo al árabe y más tarde al latín, y los astrónomos trabajaron con él durante más de mil años después de ella."
+  },
+  "links": [
+   {
+    "url": "belief/paganism.html#the-killing-of-hypatia",
+    "name": {
+     "en": "The killing of Hypatia, in our record of pagan traditions",
+     "es": "El asesinato de Hipatia, en nuestro registro de las tradiciones paganas"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Socrates Scholasticus, Fordham University",
+    "title": "The Murder of Hypatia",
+    "url": "https://sourcebooks.web.fordham.edu/source/hypatia.asp",
+    "for": {
+     "en": "The nearest report of her life and death",
+     "es": "El relato más cercano de su vida y su muerte"
+    }
+   },
+   {
+    "who": "Aistė Čelkytė, Bryn Mawr Classical Review",
+    "title": "Review of Edward J. Watts, Hypatia",
+    "url": "https://bmcr.brynmawr.edu/?p=35746",
+    "for": {
+     "en": "Her work with Theon, the killing, and how her image changed",
+     "es": "Su trabajo con Teón, el asesinato y los cambios de su imagen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "maya",
+  "year": {
+   "en": "1562",
+   "es": "1562"
+  },
+  "place": {
+   "en": "Maní, Yucatán, Mexico",
+   "es": "Maní, Yucatán, México",
+   "lat": 20.39,
+   "lon": -89.39
+  },
+  "title": {
+   "en": "The books that knew Venus",
+   "es": "Los libros que conocían a Venus"
+  },
+  "power": {
+   "en": "The Franciscan mission, under Spanish rule",
+   "es": "La misión franciscana, bajo el dominio español"
+  },
+  "record": {
+   "en": "Because they contained nothing that was free of superstition or the wiles of the devil, we burned them all.",
+   "es": "Como no contenían nada libre de superstición o de engaños del demonio, los quemamos todos."
+  },
+  "by": {
+   "en": "Diego de Landa, the friar who ordered it, as the scholar Nikolai Grube quotes him in English",
+   "es": "Diego de Landa, el fraile que lo ordenó, según la cita en inglés del investigador Nikolai Grube. Traducción nuestra"
+  },
+  "story": {
+   "en": "Maya scribes kept books of the sky: tables of eclipses, and of the mornings and evenings when Venus comes and goes. In July 1562 the friar Diego de Landa had Maya books burned at Maní, during a violent hunt for people who still honored the old gods.",
+   "es": "Los escribas mayas tenían libros del cielo: tablas de eclipses y de las mañanas y tardes en que Venus aparece y desaparece. En julio de 1562 el fraile Diego de Landa hizo quemar libros mayas en Maní, durante una persecución violenta de quienes seguían honrando a los dioses antiguos."
+  },
+  "readings": [
+   {
+    "id": "fire",
+    "name": {
+     "en": "14 July 1562, after sunset",
+     "es": "14 de julio de 1562, tras la puesta del Sol"
+    },
+    "at": [
+     1562,
+     7,
+     15,
+     0,
+     45
+    ],
+    "note": {
+     "en": "Venus stands low in the west as the evening star. Mercury and Mars are beside it.",
+     "es": "Venus está baja en el oeste como lucero de la tarde. A su lado están Mercurio y Marte."
+    },
+    "see": "venus",
+    "ring": "venus",
+    "measure": [
+     "height_venus"
+    ],
+    "expect": {
+     "height_venus": 12
+    },
+    "fov": 62,
+    "close": 12,
+    "run": [
+     -40,
+     60
+    ]
+   },
+   {
+    "id": "return",
+    "name": {
+     "en": "2,920 days later, the same hour",
+     "es": "2920 días después, a la misma hora"
+    },
+    "at": [
+     1570,
+     7,
+     13,
+     0,
+     45
+    ],
+    "note": {
+     "en": "Venus is back in the same place. It repeats its round about every 584 days, and five rounds are almost exactly eight years. The Venus table in the Dresden Codex is built on this.",
+     "es": "Venus ha vuelto al mismo lugar. Repite su ciclo cada 584 días más o menos, y cinco ciclos son casi exactamente ocho años. Sobre esto se construye la tabla de Venus del Códice de Dresde."
+    },
+    "see": "venus",
+    "ring": "venus",
+    "measure": [
+     "height_venus"
+    ],
+    "expect": {
+     "height_venus": 12.2
+    },
+    "fov": 62,
+    "close": 12,
+    "run": [
+     -40,
+     60
+    ]
+   }
+  ],
+  "shows": {
+   "en": "Four Maya books from before the conquest are known today. The one in Dresden holds the Venus table and was bought in Vienna in 1739. Nobody knows how it left the Maya lands. How many books were burned at Maní we know only from later reports.",
+   "es": "Hoy se conocen cuatro libros mayas anteriores a la conquista. El de Dresde contiene la tabla de Venus y se compró en Viena en 1739. Nadie sabe cómo salió de las tierras mayas. Cuántos libros ardieron en Maní solo lo sabemos por informes posteriores."
+  },
+  "claim": {
+   "en": "All Maya knowledge of the sky was destroyed.",
+   "es": "Todo el saber maya sobre el cielo fue destruido."
+  },
+  "rating": "disproven",
+  "why": {
+   "en": "Most of the books are gone, and what they held cannot be counted. But four survive, and the Maya are not a lost people: millions speak Maya languages today.",
+   "es": "La mayoría de los libros ha desaparecido y no se puede contar lo que contenían. Pero cuatro sobreviven, y los mayas no son un pueblo perdido: millones de personas hablan hoy lenguas mayas."
+  },
+  "after": {
+   "en": "Landa’s own report on Yucatán later helped scholars read Maya writing. The man who burned the books left one of the keys to them.",
+   "es": "El propio informe de Landa sobre Yucatán ayudó más tarde a leer la escritura maya. Quien quemó los libros dejó una de sus llaves."
+  },
+  "links": [
+   {
+    "url": "belief/christianity.html#maya-books-burned-at-mani",
+    "name": {
+     "en": "The burning at Maní, and the people who were tortured",
+     "es": "La quema de Maní y las personas torturadas"
+    }
+   },
+   {
+    "url": "sacred-sky.html#venus/maya",
+    "name": {
+     "en": "The Sacred Sky: Venus of the Maya",
+     "es": "El cielo sagrado: la Venus de los mayas"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Nikolai Grube, University of Hamburg",
+    "title": "A ‘Priceless Mexican Book Written in Hieroglyphs’",
+    "url": "https://www.csmc.uni-hamburg.de/publications/aom/023-en.html",
+    "for": {
+     "en": "The burning, Landa’s words, the Venus table and the four books",
+     "es": "La quema, las palabras de Landa, la tabla de Venus y los cuatro libros"
+    }
+   },
+   {
+    "who": "Library of Congress",
+    "title": "The Dresden Codex",
+    "url": "https://www.loc.gov/item/2021667917/",
+    "for": {
+     "en": "What the book holds and how it came to Dresden",
+     "es": "Qué contiene el libro y cómo llegó a Dresde"
+    }
+   },
+   {
+    "who": "University of California, Santa Barbara",
+    "title": "An Ancient Mayan Copernicus",
+    "url": "https://news.ucsb.edu/2016/017062/ancient-mayan-copernicus",
+    "for": {
+     "en": "The Venus table as a record of observation",
+     "es": "La tabla de Venus como registro de observaciones"
+    }
+   }
+  ]
+ },
+ {
+  "id": "istanbul",
+  "year": {
+   "en": "1580",
+   "es": "1580"
+  },
+  "place": {
+   "en": "Istanbul, Turkey",
+   "es": "Estambul, Turquía",
+   "lat": 41.03,
+   "lon": 28.97
+  },
+  "title": {
+   "en": "The observatory that was torn down",
+   "es": "El observatorio que fue derribado"
+  },
+  "power": {
+   "en": "The sultan and his court",
+   "es": "El sultán y su corte"
+  },
+  "record": {
+   "en": "Taqi al-Din measured the sky with a mechanical clock, and gave the sun’s path more exactly than Copernicus or Tycho Brahe.",
+   "es": "Taqi al-Din midió el cielo con un reloj mecánico y dio el camino del Sol con más exactitud que Copérnico o Tycho Brahe."
+  },
+  "by": {
+   "en": "From the Biographical Encyclopedia of Astronomers. Our summary",
+   "es": "De la Biographical Encyclopedia of Astronomers. Resumen nuestro"
+  },
+  "story": {
+   "en": "Sultan Murad III gave his chief astronomer an observatory above the harbor of Istanbul. A bright comet came in November 1577, and Taqi al-Din read it as a good sign for the sultan. Plague and setbacks in war followed. On 22 January 1580 the state tore the observatory down.",
+   "es": "El sultán Murad III dio a su astrónomo jefe un observatorio sobre el puerto de Estambul. En noviembre de 1577 llegó un cometa brillante, y Taqi al-Din lo leyó como buena señal para el sultán. Siguieron la peste y reveses en la guerra. El 22 de enero de 1580 el Estado derribó el observatorio."
+  },
+  "readings": [
+   {
+    "id": "comet",
+    "name": {
+     "en": "12 November 1577, after sunset",
+     "es": "12 de noviembre de 1577, tras la puesta del Sol"
+    },
+    "at": [
+     1577,
+     11,
+     12,
+     16,
+     0
+    ],
+    "note": {
+     "en": "The evening on which the comet is first reported from Istanbul. A thin moon sets, with Saturn above it. We do not draw the comet: our sky holds no comet orbits, and we will not invent its place.",
+     "es": "La tarde en que se informa por primera vez del cometa desde Estambul. Se pone una Luna fina, con Saturno encima. No dibujamos el cometa: nuestro cielo no tiene órbitas de cometas y no inventaremos su lugar."
+    },
+    "see": "saturn",
+    "measure": [
+     "height_moon",
+     "height_saturn"
+    ],
+    "expect": {
+     "height_moon": 3.3,
+     "height_saturn": 11.3
+    },
+    "fov": 62,
+    "close": 26,
+    "run": [
+     -40,
+     60
+    ]
+   }
+  ],
+  "shows": {
+   "en": "The day of the end is well recorded. The reason is not. A poem of the time says that Taqi al-Din himself advised it. The historian Aydın Sayılı does not take that at its word: he blames the chief jurist and his circle, and a fatalism that plague and defeat had fed. Ekrem Buğra Ekinci rejects this. The main witness, he says, was born after the events and has the dates wrong. Others name politics and forecasts that failed.",
+   "es": "El día del final está bien registrado. El motivo no. Un poema de la época dice que lo aconsejó el propio Taqi al-Din. El historiador Aydın Sayılı no lo toma al pie de la letra: culpa al jurista mayor y a su círculo, y a un fatalismo alimentado por la peste y las derrotas. Ekrem Buğra Ekinci lo rechaza. El testigo principal, dice, nació después de los hechos y se equivoca en las fechas. Otros hablan de política y de pronósticos fallidos."
+  },
+  "claim": {
+   "en": "Religious men destroyed the observatory because they hated science.",
+   "es": "Hombres de religión destruyeron el observatorio porque odiaban la ciencia."
+  },
+  "rating": "contested",
+  "why": {
+   "en": "Historians still disagree about it, and hatred of science is more than any of them can prove. The same state had just paid for the building, and there were men of religion among its supporters. The court wanted forecasts, and a forecast that fails makes enemies.",
+   "es": "Los historiadores aún no están de acuerdo, y el odio a la ciencia es más de lo que ninguno puede probar. El mismo Estado acababa de pagar el edificio, y entre quienes lo habían apoyado había hombres de religión. La corte quería pronósticos, y un pronóstico que falla crea enemigos."
+  },
+  "after": {
+   "en": "Tycho Brahe measured the same comet and showed that it was farther away than the moon. So the heavens beyond the moon could change after all, against what scholars had taught since Aristotle.",
+   "es": "Tycho Brahe midió el mismo cometa y mostró que estaba más lejos que la Luna. Así que los cielos más allá de la Luna podían cambiar, contra lo que se enseñaba desde Aristóteles."
+  },
+  "links": [
+   {
+    "url": "age-of-discovery.html#arc",
+    "name": {
+     "en": "Age of Discovery: the great arc of Samarkand",
+     "es": "La era de los descubrimientos: el gran arco de Samarcanda"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "İhsan Fazlıoğlu, Biographical Encyclopedia of Astronomers, McGill University",
+    "title": "Taqī al-Dīn",
+    "url": "https://islamsci.mcgill.ca/RASI/BEA/Taqi_al-Din_BEA.htm",
+    "for": {
+     "en": "The building, its instruments and its end",
+     "es": "El edificio, sus instrumentos y su final"
+    }
+   },
+   {
+    "who": "Aydın Sayılı, Belleten",
+    "title": "ʿAlā al-Dīn al-Manṣūr’s Poems on the Istanbul Observatory",
+    "url": "https://dergipark.org.tr/en/download/article-file/3056304",
+    "for": {
+     "en": "The comet, the poem and the reports of why it ended",
+     "es": "El cometa, el poema y los relatos sobre el motivo del final"
+    }
+   },
+   {
+    "who": "Ekrem Buğra Ekinci, Daily Sabah, 2015",
+    "title": "Legends about Taqi al-Din and the demolished Ottoman observatory",
+    "url": "https://www.dailysabah.com/feature/2015/06/12/legends-about-taqi-al-din-and-the-demolished-ottoman-observatory",
+    "for": {
+     "en": "The case against the usual story",
+     "es": "Los argumentos contra el relato habitual"
+    }
+   },
+   {
+    "who": "Ralph Neuhäuser and others",
+    "title": "Tycho Brahe, Abū Maʿshar, and the comet beyond Venus",
+    "url": "https://arxiv.org/pdf/1607.05032",
+    "for": {
+     "en": "What Tycho Brahe showed with the same comet, and who had said it before",
+     "es": "Lo que Tycho Brahe mostró con el mismo cometa, y quién lo había dicho antes"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bruno",
+  "year": {
+   "en": "1600",
+   "es": "1600"
+  },
+  "place": {
+   "en": "Rome, Italy",
+   "es": "Roma, Italia",
+   "lat": 41.9,
+   "lon": 12.5
+  },
+  "title": {
+   "en": "Every star a sun",
+   "es": "Cada estrella, un sol"
+  },
+  "power": {
+   "en": "The Roman Inquisition",
+   "es": "La Inquisición romana"
+  },
+  "record": {
+   "en": "The stars are suns with earths of their own, and there is no end to such worlds.",
+   "es": "Las estrellas son soles con sus propias tierras, y esos mundos no tienen fin."
+  },
+  "by": {
+   "en": "What Giordano Bruno taught, in our summary",
+   "es": "Lo que enseñaba Giordano Bruno, resumido por nosotros"
+  },
+  "story": {
+   "en": "Bruno was a friar who had left his order, a philosopher and a follower of Copernicus. He was denounced in Venice in 1592 and tried in Rome for years. In January 1599 the judges laid eight statements before him to take back. In the end he refused, and he was burned alive on 17 February 1600.",
+   "es": "Bruno era un fraile que había dejado su orden, filósofo y seguidor de Copérnico. Lo denunciaron en Venecia en 1592 y lo juzgaron en Roma durante años. En enero de 1599 los jueces le presentaron ocho afirmaciones de las que debía retractarse. Al final se negó, y fue quemado vivo el 17 de febrero de 1600."
+  },
+  "readings": [
+   {
+    "id": "dawn",
+    "name": {
+     "en": "17 February 1600, before dawn",
+     "es": "17 de febrero de 1600, antes del amanecer"
+    },
+    "at": [
+     1600,
+     2,
+     17,
+     5,
+     0
+    ],
+    "note": {
+     "en": "The sky over Rome that morning. Venus shines in the southeast, with Saturn higher in the south. Bruno would have called Venus another earth. Its surface is hot enough to melt lead.",
+     "es": "El cielo de Roma aquella mañana. Venus brilla en el sudeste y Saturno está más alto, al sur. Bruno habría dicho que Venus era otra tierra. Su superficie está tan caliente que funde el plomo."
+    },
+    "see": "venus",
+    "measure": [
+     "height_venus",
+     "height_saturn"
+    ],
+    "expect": {
+     "height_venus": 14.3,
+     "height_saturn": 34.1
+    },
+    "fov": 66,
+    "close": 24,
+    "run": [
+     -60,
+     40
+    ]
+   },
+   {
+    "id": "pegasi",
+    "name": {
+     "en": "A faint star, October 1600",
+     "es": "Una estrella débil, octubre de 1600"
+    },
+    "at": [
+     1600,
+     10,
+     15,
+     20,
+     0
+    ],
+    "note": {
+     "en": "The marked star is 51 Pegasi, just visible to the eye. In 1995 it became the first star like our sun around which a planet was found. It crossed the sky of Rome every autumn of Bruno’s life.",
+     "es": "La estrella marcada es 51 Pegasi, apenas visible a simple vista. En 1995 fue la primera estrella parecida al Sol en la que se halló un planeta. Cruzó el cielo de Roma todos los otoños de la vida de Bruno."
+    },
+    "mark": "pegasi",
+    "measure": [
+     "height_mark"
+    ],
+    "expect": {
+     "height_mark": 66.7
+    },
+    "fov": 50,
+    "close": 16,
+    "run": [
+     -240,
+     240
+    ]
+   }
+  ],
+  "shows": {
+   "en": "The list of the eight statements is lost. He had been suspected over the Trinity since his days as a friar. The historian Alberto Martínez counts the many worlds as the charge made most often, by six witnesses. Others hold that his theology weighed more, and that Copernicus had nothing to do with it.",
+   "es": "La lista de las ocho afirmaciones se ha perdido. Ya de fraile se sospechaba de sus ideas sobre la Trinidad. El historiador Alberto Martínez cuenta los muchos mundos como la acusación más repetida, por seis testigos. Otros sostienen que pesó más su teología y que Copérnico no tuvo nada que ver."
+  },
+  "claim": {
+   "en": "Bruno died for saying that the earth moves.",
+   "es": "Bruno murió por decir que la Tierra se mueve."
+  },
+  "rating": "contested",
+  "why": {
+   "en": "The moving earth may have been among the eight statements, but no surviving paper proves it. In 1600 the Church had not yet ruled on Copernicus. That came sixteen years later.",
+   "es": "La Tierra en movimiento pudo estar entre las ocho afirmaciones, pero ningún papel conservado lo prueba. En 1600 la Iglesia aún no se había pronunciado sobre Copérnico. Lo hizo dieciséis años después."
+  },
+  "after": {
+   "en": "Bruno had no measurement to show; he argued from philosophy. Thousands of planets around other stars are known today. Whether anyone lives on them is still unknown.",
+   "es": "Bruno no tenía ninguna medición que mostrar; razonaba desde la filosofía. Hoy se conocen miles de planetas en torno a otras estrellas. Sigue sin saberse si alguien vive en ellos."
+  },
+  "links": [
+   {
+    "url": "beyond-earth.html",
+    "name": {
+     "en": "Beyond Earth: how far those suns are",
+     "es": "Más allá de la Tierra: a qué distancia están esos soles"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Dilwyn Knox, Stanford Encyclopedia of Philosophy",
+    "title": "Giordano Bruno",
+    "url": "https://plato.stanford.edu/entries/bruno/",
+    "for": {
+     "en": "His life, the trial and the lost list",
+     "es": "Su vida, el proceso y la lista perdida"
+    }
+   },
+   {
+    "who": "Alberto A. Martínez, Theologie und Naturwissenschaften",
+    "title": "Giordano Bruno",
+    "url": "https://www.theologie-naturwissenschaften.de/en/dialogue-between-theology-and-science/editorials/giordano-bruno-en/",
+    "for": {
+     "en": "The case that the many worlds were the heaviest charge",
+     "es": "El argumento de que los muchos mundos fueron la acusación más grave"
+    }
+   },
+   {
+    "who": "NASA Jet Propulsion Laboratory",
+    "title": "Exoplanet Anniversary: From Zero to Thousands in 20 Years",
+    "url": "https://www.jpl.nasa.gov/news/exoplanet-anniversary-from-zero-to-thousands-in-20-years/",
+    "for": {
+     "en": "The planet of 51 Pegasi",
+     "es": "El planeta de 51 Pegasi"
+    }
+   }
+  ]
+ },
+ {
+  "id": "copernicus",
+  "year": {
+   "en": "1616",
+   "es": "1616"
+  },
+  "place": {
+   "en": "Rome, Italy",
+   "es": "Roma, Italia",
+   "lat": 41.9,
+   "lon": 12.5
+  },
+  "title": {
+   "en": "A book suspended until corrected",
+   "es": "Un libro suspendido hasta corregirlo"
+  },
+  "power": {
+   "en": "The Congregation of the Index",
+   "es": "La Congregación del Índice"
+  },
+  "record": {
+   "en": "The teaching that the earth moves is false and against Scripture. The book of Copernicus is suspended until it is corrected.",
+   "es": "La doctrina de que la Tierra se mueve es falsa y contraria a la Escritura. El libro de Copérnico queda suspendido hasta que se corrija."
+  },
+  "by": {
+   "en": "Decree of the Index, 5 March 1616. Our summary",
+   "es": "Decreto del Índice, 5 de marzo de 1616. Resumen nuestro"
+  },
+  "story": {
+   "en": "Copernicus, a church canon, printed his book in 1543. For 73 years Catholics could read it. When Galileo argued in public that the earth really moves, Rome stepped in. In 1620 the censors published about a dozen changes. They turned what the book stated as fact into a way of calculating.",
+   "es": "Copérnico, canónigo de la Iglesia, imprimió su libro en 1543. Durante 73 años los católicos pudieron leerlo. Cuando Galileo defendió en público que la Tierra se mueve de verdad, Roma intervino. En 1620 los censores publicaron una docena de cambios. Convertían lo que el libro afirmaba como hecho en una manera de calcular."
+  },
+  "readings": [
+   {
+    "id": "far",
+    "name": {
+     "en": "The evening of the decree",
+     "es": "La tarde del decreto"
+    },
+    "at": [
+     1616,
+     3,
+     5,
+     18,
+     30
+    ],
+    "note": {
+     "en": "The horizon is taken away here, because Mars stands below it, beyond the sun. It is more than twice as far from us as the sun.",
+     "es": "Aquí quitamos el horizonte, porque Marte está debajo, al otro lado del Sol. Está a más del doble de la distancia del Sol."
+    },
+    "see": "mars",
+    "ring": "mars",
+    "measure": [
+     "far_mars"
+    ],
+    "expect": {
+     "far_mars": 2.34
+    },
+    "fov": 50,
+    "close": 20,
+    "run": [
+     -60,
+     60
+    ],
+    "layers": {
+     "ground": false,
+     "air": false
+    }
+   },
+   {
+    "id": "near",
+    "name": {
+     "en": "30 March 1619, midnight",
+     "es": "30 de marzo de 1619, medianoche"
+    },
+    "at": [
+     1619,
+     3,
+     29,
+     23,
+     12
+    ],
+    "note": {
+     "en": "Now the earth has passed between the sun and Mars. Mars is almost four times nearer than in 1616 and far brighter. If the earth moves, this needs no further explanation: we come near it and go away again.",
+     "es": "Ahora la Tierra ha pasado entre el Sol y Marte. Marte está casi cuatro veces más cerca que en 1616 y brilla mucho más. Si la Tierra se mueve, no hace falta más explicación: nos acercamos a él y volvemos a alejarnos."
+    },
+    "see": "mars",
+    "ring": "mars",
+    "measure": [
+     "far_mars"
+    ],
+    "expect": {
+     "far_mars": 0.634
+    },
+    "fov": 50,
+    "close": 20,
+    "run": [
+     -60,
+     60
+    ]
+   }
+  ],
+  "shows": {
+   "en": "Owen Gingerich spent decades finding the copies that survive. About 60 percent of those in Italy had been censored by hand, and none of those he saw in Spain and Portugal. The general ban on books about a moving earth fell in 1758. The book itself left the Index in 1835.",
+   "es": "Owen Gingerich pasó décadas localizando los ejemplares que quedan. Cerca del 60 por ciento de los de Italia habían sido censurados a mano, y ninguno de los que vio en España y Portugal. La prohibición general de los libros sobre la Tierra en movimiento cayó en 1758. El libro mismo salió del Índice en 1835."
+  },
+  "claim": {
+   "en": "The Church banned Copernicus as soon as his book appeared, everywhere.",
+   "es": "La Iglesia prohibió a Copérnico en cuanto apareció su libro, en todas partes."
+  },
+  "rating": "disproven",
+  "why": {
+   "en": "The ban came 73 years late, asked for changes, and was obeyed in some countries and ignored in others. It was still real censorship, and it silenced Galileo.",
+   "es": "La prohibición llegó 73 años tarde, pedía cambios, y se obedeció en unos países y se ignoró en otros. Fue censura real de todos modos, y silenció a Galileo."
+  },
+  "after": {
+   "en": "In 1616 the proof was not complete either. The yearly shift of the nearer stars, which had to be there if the earth went round the sun, was first measured in 1838.",
+   "es": "En 1616 la prueba tampoco estaba completa. El desplazamiento anual de las estrellas más cercanas, que debía existir si la Tierra giraba en torno al Sol, no se midió hasta 1838."
+  },
+  "links": [
+   {
+    "url": "web/galileo.html#doc-index-1616",
+    "name": {
+     "en": "The decree itself, and Galileo’s trial, document by document",
+     "es": "El decreto mismo y el proceso de Galileo, documento a documento"
+    }
+   },
+   {
+    "url": "museum/galileo.html",
+    "name": {
+     "en": "Film: Galileo and the moving earth",
+     "es": "Película: Galileo y la Tierra que se mueve"
+    }
+   },
+   {
+    "url": "age-of-discovery.html#venus",
+    "name": {
+     "en": "Age of Discovery: what Galileo saw of Venus",
+     "es": "La era de los descubrimientos: lo que Galileo vio de Venus"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Owen Gingerich, American Scientific Affiliation",
+    "title": "The Censorship of Copernicus’ De Revolutionibus",
+    "url": "https://www.asa3.org/ASA/PSCF/1981/JASA3-81Gingerich.html",
+    "for": {
+     "en": "The corrections and the copies that were changed",
+     "es": "Las correcciones y los ejemplares alterados"
+    }
+   },
+   {
+    "who": "Biblioteca Casanatense, Rome",
+    "title": "…that the Earth moves and the Sun stands still",
+    "url": "https://casanatense.cultura.gov.it/en/?p=258548",
+    "for": {
+     "en": "The decree of 1616, the changes of 1620 and the Index of 1758",
+     "es": "El decreto de 1616, los cambios de 1620 y el Índice de 1758"
+    }
+   }
+  ]
+ },
+ {
+  "id": "beijing",
+  "year": {
+   "en": "1629",
+   "es": "1629"
+  },
+  "place": {
+   "en": "Beijing, China",
+   "es": "Pekín, China",
+   "lat": 39.9,
+   "lon": 116.4
+  },
+  "title": {
+   "en": "When the sky was a state secret",
+   "es": "Cuando el cielo era secreto de Estado"
+  },
+  "power": {
+   "en": "The emperor and his Bureau of Astronomy",
+   "es": "El emperador y su Oficina de Astronomía"
+  },
+  "record": {
+   "en": "It is forbidden under pain of death to study mathematics without the king’s authorisation. This law is no longer observed.",
+   "es": "Está prohibido, bajo pena de muerte, estudiar matemáticas sin autorización del rey. Esta ley ya no se cumple."
+  },
+  "by": {
+   "en": "Matteo Ricci, a Jesuit in China, about 1600. Two remarks set together",
+   "es": "Matteo Ricci, jesuita en China, hacia 1600. Dos comentarios reunidos"
+  },
+  "story": {
+   "en": "In China the calendar belonged to the emperor, and signs in the sky could be read as judgments on his rule. When the Ming came to power in 1368 they outlawed the study of the heavens outside their own office. Posts there passed from father to son. By 1600 its eclipse forecasts had drifted. For the eclipse of June 1629 three schools gave their numbers beforehand: the Chinese, the Muslim and the European.",
+   "es": "En China el calendario era del emperador, y las señales del cielo podían leerse como juicios sobre su gobierno. Cuando los Ming llegaron al poder en 1368 prohibieron estudiar los cielos fuera de su propia oficina. Los puestos pasaban de padres a hijos. Hacia 1600 sus pronósticos de eclipses ya fallaban. Para el eclipse de junio de 1629 tres escuelas dieron sus cifras de antemano: la china, la musulmana y la europea."
+  },
+  "readings": [
+   {
+    "id": "test",
+    "name": {
+     "en": "21 June 1629, Beijing",
+     "es": "21 de junio de 1629, Pekín"
+    },
+    "at": [
+     1629,
+     6,
+     21,
+     3,
+     58
+    ],
+    "note": {
+     "en": "The moon covers about 17 percent of the sun’s width. The Bureau had said 34, the Muslim office 59, the Jesuits 20.",
+     "es": "La Luna cubre cerca del 17 por ciento del ancho del Sol. La Oficina había dicho 34, la escuela musulmana 59 y los jesuitas 20."
+    },
+    "measure": [
+     "width"
+    ],
+    "expect": {
+     "width": 0.167
+    },
+    "see": "sun",
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "shows": {
+   "en": "The Jesuit number was the best of the three for the depth. The Chinese Bureau was close on the hour. The report comes from Xu Guangqi, a convert who favored the Europeans, and it gives an observed depth of 30 percent, which is too much. A few months later the emperor gave him the reform of the calendar.",
+   "es": "La cifra jesuita fue la mejor de las tres en la profundidad. La Oficina china acertó casi la hora. El informe es de Xu Guangqi, un converso que favorecía a los europeos, y da una profundidad observada del 30 por ciento, que es demasiado. Unos meses después el emperador le encargó la reforma del calendario."
+  },
+  "claim": {
+   "en": "In China it was death to study the sky.",
+   "es": "En China estudiar el cielo se pagaba con la muerte."
+  },
+  "rating": "contested",
+  "why": {
+   "en": "The law existed, and in 1597 the scholar Xing Yunlu was locked up for practicing on his own. But Ricci already found it ignored. Historians describe such bans as a way to license knowledge rather than to end it.",
+   "es": "La ley existía, y en 1597 el erudito Xing Yunlu fue encarcelado por practicar por su cuenta. Pero Ricci ya la encontró en desuso. Los historiadores describen estas prohibiciones como un modo de dar licencia al saber, más que de acabar con él."
+  },
+  "after": {
+   "en": "The Jesuits who won in Beijing served the same Church that had forbidden the moving earth in Rome thirteen years before.",
+   "es": "Los jesuitas que ganaron en Pekín servían a la misma Iglesia que trece años antes había prohibido en Roma la Tierra en movimiento."
+  },
+  "links": [
+   {
+    "url": "celestial-globe.html",
+    "name": {
+     "en": "The Celestial Globe: the globe cast in Beijing",
+     "es": "El globo celeste: el globo fundido en Pekín"
+    }
+   },
+   {
+    "url": "two-skies.html",
+    "name": {
+     "en": "Two Skies: compare two dates",
+     "es": "Dos cielos: compara dos fechas"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Sperello di Serego Alighieri and Elisabetta Corsi",
+    "title": "The Eclipse of 21 June 1629 in Beijing in the Context of the Reform of the Chinese Calendar",
+    "url": "https://arxiv.org/abs/2006.16766v2",
+    "for": {
+     "en": "The three forecasts, the report and the modern numbers",
+     "es": "Los tres pronósticos, el informe y las cifras modernas"
+    }
+   },
+   {
+    "who": "Paper read in Prague in 2016; our copy names no author",
+    "title": "Doors Open and Shut: the Bureaucratic Insulation of the Astral Sciences in Imperial China",
+    "url": "https://core.ac.uk/download/47081295.pdf",
+    "for": {
+     "en": "The law of 1368, Ricci’s remarks and Xing Yunlu",
+     "es": "La ley de 1368, los comentarios de Ricci y Xing Yunlu"
+    }
+   },
+   {
+    "who": "Qiao Yang, Journal of Chinese History 9 (2025)",
+    "title": "Becoming An Astronomer in Late Medieval China",
+    "url": "https://www.cambridge.org/core/product/175166F3E9991B23E0C579163B43643A/core-reader",
+    "for": {
+     "en": "How far such bans were kept",
+     "es": "Hasta qué punto se cumplían esas prohibiciones"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pulkovo",
+  "year": {
+   "en": "1936",
+   "es": "1936"
+  },
+  "place": {
+   "en": "Ak-Bulak, Russia",
+   "es": "Ak-Bulak, Rusia",
+   "lat": 51.0,
+   "lon": 55.6
+  },
+  "title": {
+   "en": "The astronomers who disappeared",
+   "es": "Los astrónomos que desaparecieron"
+  },
+  "power": {
+   "en": "Stalin’s secret police",
+   "es": "La policía secreta de Stalin"
+  },
+  "record": {
+   "en": "Six of the observatory’s staff are reported to be in prison. One is believed to have been shot. We would be glad to see this refuted.",
+   "es": "Se informa de que seis miembros del observatorio están en prisión. Se cree que uno fue fusilado. Nos alegraría ver esto desmentido."
+  },
+  "by": {
+   "en": "The sense of a notice in the journal Nature, 1938. Our summary",
+   "es": "El sentido de una nota de la revista Nature, 1938. Resumen nuestro"
+  },
+  "story": {
+   "en": "On 19 June 1936 the moon’s shadow crossed the Soviet Union. Boris Gerasimovich, director of the Pulkovo Observatory near Leningrad, helped to organize the expeditions, and foreign astronomers came as guests. Arrests had already begun in March. On the night of 6 November the secret police took six of Pulkovo’s astronomers, and others soon after. Gerasimovich was arrested in June 1937 and shot.",
+   "es": "El 19 de junio de 1936 la sombra de la Luna cruzó la Unión Soviética. Borís Guerasimóvich, director del observatorio de Púlkovo, cerca de Leningrado, ayudó a organizar las expediciones, y vinieron astrónomos extranjeros como invitados. Las detenciones ya habían empezado en marzo. En la noche del 6 de noviembre la policía secreta se llevó a seis astrónomos de Púlkovo, y a otros poco después. Guerasimóvich fue detenido en junio de 1937 y fusilado."
+  },
+  "readings": [
+   {
+    "id": "total",
+    "name": {
+     "en": "19 June 1936, Ak-Bulak",
+     "es": "19 de junio de 1936, Ak-Bulak"
+    },
+    "at": [
+     1936,
+     6,
+     19,
+     4,
+     16
+    ],
+    "note": {
+     "en": "The sun is gone for almost two minutes. A Pulkovo team led by Gerasimovich and an American team stood here on the steppe.",
+     "es": "El Sol desaparece durante casi dos minutos. Aquí, en la estepa, estaban un equipo de Púlkovo dirigido por Guerasimóvich y otro de Estados Unidos."
+    },
+    "measure": [
+     "hidden"
+    ],
+    "expect": {
+     "hidden": 1
+    },
+    "see": "sun",
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   },
+   {
+    "id": "home",
+    "name": {
+     "en": "The same morning, Pulkovo",
+     "es": "La misma mañana, Púlkovo"
+    },
+    "at": [
+     1936,
+     6,
+     19,
+     4,
+     21
+    ],
+    "note": {
+     "en": "At home near Leningrad more than half of the sun is covered.",
+     "es": "En casa, cerca de Leningrado, se cubre más de la mitad del Sol."
+    },
+    "place": {
+     "en": "Pulkovo, Russia",
+     "es": "Púlkovo, Rusia",
+     "lat": 59.77,
+     "lon": 30.33
+    },
+    "measure": [
+     "hidden"
+    ],
+    "expect": {
+     "hidden": 0.577
+    },
+    "see": "sun",
+    "fov": 56,
+    "close": 2.2,
+    "run": [
+     -85,
+     85
+    ]
+   }
+  ],
+  "shows": {
+   "en": "Robert McCutcheon counted more than two dozen astronomers arrested between March 1936 and July 1937, of about 200 in the whole country. Contacts with foreigners were used as proof of “wrecking.” Quarrels inside the observatory also fed the charges. Of the first group taken at Pulkovo, two survived.",
+   "es": "Robert McCutcheon contó más de dos docenas de astrónomos detenidos entre marzo de 1936 y julio de 1937, de unos 200 en todo el país. Los contactos con extranjeros se usaron como prueba de «sabotaje». Las disputas dentro del observatorio también alimentaron las acusaciones. Del primer grupo detenido en Púlkovo sobrevivieron dos."
+  },
+  "claim": {
+   "en": "The eclipse, and the foreigners who came for it, caused the arrests.",
+   "es": "El eclipse, y los extranjeros que vinieron a verlo, causaron las detenciones."
+  },
+  "rating": "unproven",
+  "why": {
+   "en": "Foreign contacts were held against them, but the first arrests came before the eclipse, and the terror took people of every trade. What they had found in the sky does not appear as the reason in the sources we read.",
+   "es": "Los contactos extranjeros se usaron contra ellos, pero las primeras detenciones fueron anteriores al eclipse, y el terror se llevó a gente de todos los oficios. En las fuentes que leímos, el motivo no aparece como lo que habían hallado en el cielo."
+  },
+  "after": {
+   "en": "Nikolai Kozyrev was one of those taken in November 1936, with a sentence of ten years. He returned to astronomy after the camps. At Moscow’s astronomical institute the staff held together, and nobody was arrested.",
+   "es": "Nikolái Kózyrev fue uno de los detenidos en noviembre de 1936, con una condena de diez años. Volvió a la astronomía después de los campos. En el instituto astronómico de Moscú el personal se mantuvo unido y no hubo detenciones."
+  },
+  "links": [
+   {
+    "url": "events/great-terror.html",
+    "name": {
+     "en": "Our record of the Great Terror",
+     "es": "Nuestro registro del Gran Terror"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Robert A. McCutcheon, Slavic Review",
+    "title": "The 1936–1937 Purge of Soviet Astronomers (summary)",
+    "url": "https://www.cambridge.org/core/journals/slavic-review/article/19361937-purge-of-soviet-astronomers/B1BF7E84267C0CA6C879CE5BB0A29787",
+    "for": {
+     "en": "How many, and when",
+     "es": "Cuántos y cuándo"
+    }
+   },
+   {
+    "who": "MacTutor, University of St Andrews",
+    "title": "Trouble at the Pulkovo Observatory",
+    "url": "https://mathshistory.st-andrews.ac.uk/Extras/Pulkovo_Observatory",
+    "for": {
+     "en": "The nights of November 1936, the names and the sentences",
+     "es": "Las noches de noviembre de 1936, los nombres y las condenas"
+    }
+   },
+   {
+    "who": "A. I. Eremeeva, American Astronomical Society",
+    "title": "Political Repression Against Soviet Astronomers in the 1930s (summary)",
+    "url": "https://aasarchives.blob.core.windows.net/archives/BAAS/v25n4/aas183/abs/S103.html",
+    "for": {
+     "en": "Foreign contacts, the quarrels at Pulkovo, and Moscow",
+     "es": "Los contactos extranjeros, las disputas de Púlkovo y Moscú"
+    }
+   },
+   {
+    "who": "Nature 142 (1938)",
+    "title": "Russian Astronomers",
+    "url": "https://www.nature.com/articles/142388b0",
+    "for": {
+     "en": "What was known abroad",
+     "es": "Lo que se sabía en el extranjero"
+    }
+   }
+  ]
+ },
+ {
+  "id": "maunakea",
+  "year": {
+   "en": "2019",
+   "es": "2019"
+  },
+  "place": {
+   "en": "Maunakea, Hawaii, United States",
+   "es": "Maunakea, Hawái, Estados Unidos",
+   "lat": 19.82,
+   "lon": -155.47
+  },
+  "title": {
+   "en": "Whose mountain, whose sky",
+   "es": "De quién es la montaña, de quién el cielo"
+  },
+  "power": {
+   "en": "The state of Hawaii and its courts",
+   "es": "El estado de Hawái y sus tribunales"
+  },
+  "record": {
+   "en": "The mountain should be honored in its natural state. A telescope there is an allowed use of the summit.",
+   "es": "La montaña debe honrarse en su estado natural. Un telescopio allí es un uso permitido de la cumbre."
+  },
+  "by": {
+   "en": "The two sides before the Supreme Court of Hawaii, 2018, as reported by NPR. Our summary",
+   "es": "Las dos partes ante el Tribunal Supremo de Hawái, 2018, según NPR. Resumen nuestro"
+  },
+  "story": {
+   "en": "Maunakea is one of the best places on earth to see far into space, and it is sacred to many Native Hawaiians. Telescopes have stood there since the 1960s, and people have objected since then. In 2018 the court allowed the Thirty Meter Telescope by four votes to one. In July 2019 Hawaiian elders sat down on the road to the summit, and police arrested more than thirty. The telescope has not been built.",
+   "es": "Maunakea es uno de los mejores lugares de la Tierra para ver lejos en el espacio, y es sagrada para muchos hawaianos nativos. Hay telescopios allí desde los años sesenta, y desde entonces hay quien se opone. En 2018 el tribunal autorizó el Telescopio de Treinta Metros por cuatro votos contra uno. En julio de 2019 ancianos hawaianos se sentaron en la carretera de la cumbre y la policía detuvo a más de treinta. El telescopio no se ha construido."
+  },
+  "readings": [
+   {
+    "id": "night",
+    "name": {
+     "en": "The night after the arrests, 17 July 2019",
+     "es": "La noche tras las detenciones, 17 de julio de 2019"
+    },
+    "at": [
+     2019,
+     7,
+     18,
+     7,
+     30
+    ],
+    "note": {
+     "en": "Polaris stands 19 degrees up in the north, and Jupiter shines high in the south. From here a telescope can reach all of the northern sky and most of the southern. The air is dry and dark, which is why astronomers want this mountain.",
+     "es": "La Polar está a 19 grados sobre el norte y Júpiter brilla alto en el sur. Desde aquí un telescopio alcanza todo el cielo del norte y la mayor parte del cielo del sur. El aire es seco y oscuro: por eso los astrónomos quieren esta montaña."
+    },
+    "see_star": "Polaris",
+    "measure": [
+     "height_star",
+     "height_jupiter"
+    ],
+    "expect": {
+     "height_star": 19.2,
+     "height_jupiter": 48
+    },
+    "fov": 70,
+    "close": 30,
+    "run": [
+     -120,
+     240
+    ]
+   }
+  ],
+  "shows": {
+   "en": "Here nobody forbids a discovery. The question is who may decide about a place. The charges against most of the elders were dropped after a ruling on procedure. Since 2022 a new authority runs the mountain, with voting seats for Native Hawaiians. In October 2026 the project’s own manager said that its future is in the hands of the Hawaiian people, and that most of the Hawaiians he had spoken with opposed it.",
+   "es": "Aquí nadie prohíbe un descubrimiento. La cuestión es quién puede decidir sobre un lugar. Los cargos contra la mayoría de los ancianos se retiraron tras un fallo sobre el procedimiento. Desde 2022 una nueva autoridad dirige la montaña, con puestos con voto para hawaianos nativos. En octubre de 2026 el propio gerente del proyecto dijo que su futuro está en manos del pueblo hawaiano, y que la mayoría de los hawaianos con los que había hablado se oponía."
+  },
+  "claim": {
+   "en": "Maunakea is a fight of religion against science.",
+   "es": "Maunakea es una lucha de la religión contra la ciencia."
+  },
+  "rating": "contested",
+  "why": {
+   "en": "The mountain’s sacredness is at the heart of it. So are land, consent, the environment and a history of decisions made without the people who live there. Hawaiians themselves do not all agree.",
+   "es": "Lo sagrado de la montaña está en el centro. También lo están la tierra, el consentimiento, el medio ambiente y una historia de decisiones tomadas sin la gente que vive allí. Entre los propios hawaianos no todos opinan igual."
+  },
+  "after": {
+   "en": "The project has no other site left: in September 2026 it turned down an offer from La Palma in Spain. The mountain’s protectors say that they will resist any attempt to build. The question is open.",
+   "es": "Al proyecto no le queda otro lugar: en septiembre de 2026 rechazó una oferta de La Palma, en España. Los protectores de la montaña dicen que resistirán cualquier intento de construir. La cuestión sigue abierta."
+  },
+  "links": [
+   {
+    "url": "sacred-sky.html#pleiades/makahiki",
+    "name": {
+     "en": "The Sacred Sky: the stars that open the Hawaiian year",
+     "es": "El cielo sagrado: las estrellas que abren el año hawaiano"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "University of Hawaiʻi Maui College Library",
+    "title": "Maunakea",
+    "url": "https://maui.hawaii.libguides.com/maunakea",
+    "for": {
+     "en": "The mountain, the protectors and the arrests",
+     "es": "La montaña, los protectores y las detenciones"
+    }
+   },
+   {
+    "who": "NPR",
+    "title": "Hawaii’s Supreme Court OKs Construction Of Giant Telescope",
+    "url": "https://www.npr.org/2018/11/01/662603605/hawaiis-supreme-court-oks-construction-of-giant-telescope-despite-native-objec",
+    "for": {
+     "en": "The ruling and both sides",
+     "es": "El fallo y las dos partes"
+    }
+   },
+   {
+    "who": "Associated Press",
+    "title": "Hawaii stops prosecuting elders who protested telescope",
+    "url": "https://www.yahoo.com/news/hawaii-stops-prosecuting-elders-protested-035717432.html",
+    "for": {
+     "en": "The dropped charges and the new authority",
+     "es": "Los cargos retirados y la nueva autoridad"
+    }
+   },
+   {
+    "who": "West Hawaii Today, 18 October 2026",
+    "title": "The future of TMT is in the hands of the people of Hawaii",
+    "url": "https://www.westhawaiitoday.com/2026/10/18/hawaii-news/the-future-of-tmt-is-in-the-hands-of-the-people-of-hawaii/",
+    "for": {
+     "en": "Where the project stands",
+     "es": "En qué punto está el proyecto"
+    }
+   },
+   {
+    "who": "Physics World, 23 September 2026",
+    "title": "Thirty Meter Telescope rejects La Palma as alternative host site",
+    "url": "https://physicsworld.com/a/thirty-meter-telescope-rejects-la-palma-as-alternative-host-site/",
+    "for": {
+     "en": "The offer from Spain",
+     "es": "La oferta de España"
+    }
+   }
+  ]
+ }
+]

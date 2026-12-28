@@ -1,0 +1,7 @@
+/* The Sky and Power: what through.css does not have. The rating is told in words; the line beside it only repeats it. */
+.sp-power{padding:9px 0;border-block:1px solid #35332f}.sp-power b{display:block;color:var(--dim);font-weight:400;font-size:13.5px}
+.sp-claim{margin:24px 0;padding:16px 18px 6px;background:#211d16;border-left:3px solid var(--bronze)}.sp-claim h3{margin:0 0 4px;font:400 13.5px/1.4 var(--sans);color:var(--dim)}
+.sp-claim .sp-said{margin-bottom:10px;font:500 20px/1.35 var(--serif);color:var(--ivory)}.sp-rate b{color:var(--bronze-lit);font-weight:600}
+.sp-claim[data-rating=disproven]{border-left-style:double;border-left-width:6px}.sp-claim[data-rating=unproven],.sp-claim[data-rating=contested]{border-left-style:dashed}
+.sp-links{list-style:none;margin:0 0 6px;padding:0}.sp-links a{display:flex;align-items:center;min-height:44px;color:var(--bronze-lit)}
+.power-sky .tt-rail li{flex-basis:128px}
