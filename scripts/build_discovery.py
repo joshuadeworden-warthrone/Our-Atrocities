@@ -4,7 +4,7 @@ Every text and source of data/observatory/benches.json stands in the page as pla
 docs/observatory.md explains the data. scripts/build_observatory.py runs this.
 """
 import json
-from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, stamp, two
+from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, loading, stamp, two
 
 DATA = ROOT / "data/observatory/benches.json"
 
@@ -50,6 +50,7 @@ def page(ctx, found):
 <div class="tt-now"><p id="tt-at"></p><p id="tt-place"></p></div>
 <div class="tt-acts" id="ad-choices" role="group" aria-label="Settings of the instrument" data-es-label="Ajustes del instrumento"></div>
 <div class="tt-foot"><dl id="tt-numbers"></dl><div class="tt-time"><button type="button" id="tt-play" {label("Let it run", "Dejar que corra")}>{icon("play")}</button><input type="range" id="tt-slide" min="0" max="1" value="0" step="any" aria-label="Setting" data-es-label="Ajuste"></div></div>
+{loading("Setting up the instrument", "Preparando el instrumento", "tt-stage")}
 <p class="ob-status" id="tt-status" role="status" hidden></p><p class="ob-sr" id="tt-tell" aria-live="polite"></p><noscript><p class="ob-status">The instruments need JavaScript. Every discovery and its sources can be read without it.</p></noscript></section>
 <div class="tt-panel" id="tt-panel" tabindex="-1">{"".join(map(case, found))}</div></div>
 <div class="ob-below"><section aria-labelledby="tt-h-how"><h2 id="tt-h-how">{es("How the benches work", "Cómo funcionan las mesas")}</h2><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in HOW)}</dl>

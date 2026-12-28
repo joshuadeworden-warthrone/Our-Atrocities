@@ -1,5 +1,6 @@
 // The Sacred Sky: one thing in the sky, and what different peoples said of it. The words stand in the page (scripts/build_sacred.py); this file sets the sky of each voice, with its own lines and names.
 import { Scene } from './scene.js';
+import { follow, opened, failed } from './loading.js';
 import { calendar, unsure, yearOf } from './time.js';
 import { BODY, date, clock } from './words.js';
 import { rad, wrap } from './frames.js';
@@ -79,6 +80,6 @@ let last = 0; function frame(t) {
 }
 scene.onlost = () => { stage.classList.remove('ready'); }; scene.onback = () => { stage.classList.add('ready'); dirty = true; };
 try {
-  const [things] = await Promise.all([fetch('data/observatory/sacred.json' + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), scene.open()]); list = things; size(); choose(...asked(), true);
-  document.body.classList.add('tt-live'); stage.classList.add('ready'); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.sacredSky = { S, scene, list, figures };
-} catch (e) { console.error(e); document.body.dataset.failed = '1'; const p = $('tt-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. Every tradition and its sources can still be read. Load the page again to try once more.', 'No se pudo cargar el cielo. Todas las tradiciones y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
+  const [things] = await Promise.all([follow(fetch('data/observatory/sacred.json' + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })), scene.open()]); list = things; size(); choose(...asked(), true);
+  document.body.classList.add('tt-live'); opened(stage); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.sacredSky = { S, scene, list, figures };
+} catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('tt-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. Every tradition and its sources can still be read. Load the page again to try once more.', 'No se pudo cargar el cielo. Todas las tradiciones y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
