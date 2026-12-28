@@ -202,7 +202,8 @@
     "film:galileo/sep-galileo"
    ],
    "see": [
-    "scene:galileo/decree"
+    "scene:galileo/decree",
+    "power:copernicus"
    ]
   }
  ],
@@ -367,6 +368,13 @@
  },
  "power": [
   {
+   "ref": "power:copernicus",
+   "say": {
+    "en": "The case of his book: a ban that came seventy-three years late, and copies corrected by hand.",
+    "es": "El caso de su libro: una prohibición que llegó setenta y tres años tarde y ejemplares corregidos a mano."
+   }
+  },
+  {
    "ref": "scene:galileo/decree",
    "say": {
     "en": "The film’s scene on 1616, when his book was suspended.",
@@ -454,6 +462,13 @@
      "words": {
       "en": "Suspends the book of Copernicus until it is corrected",
       "es": "Suspende el libro de Copérnico hasta que se corrija"
+     }
+    },
+    {
+     "ref": "power:copernicus",
+     "words": {
+      "en": "suspended until it is corrected",
+      "es": "suspendido hasta que se corrija"
      }
     }
    ]

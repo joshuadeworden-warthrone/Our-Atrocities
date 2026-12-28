@@ -17,7 +17,7 @@ for(const f of pages){
  for(const [,to] of html.matchAll(/data-href="([^"#]+)/g))assert(existsSync(new URL(to,root)),`${f}: saved address ${to} exists`);
 }
 // The records link back.
-for(const [f,to] of [['museum/galileo.html','../web/galileo.html'],['observatory.html','web/galileo.html'],['age-of-discovery.html','web/galileo.html'],['codex/jupiter.html','../web/galileo.html'],['belief/christianity.html','web/galileo.html'],['history/italy.html','../web/galileo.html'],['web.html','web/galileo.html'],['age-of-discovery.html','web/kepler.html'],['codex/mars.html','../web/kepler.html'],['events/european-witch-trials.html','web/kepler.html'],['events/thirty-years-war.html','web/kepler.html']]){
+for(const [f,to] of [['museum/galileo.html','../web/galileo.html'],['observatory.html','web/galileo.html'],['age-of-discovery.html','web/galileo.html'],['codex/jupiter.html','../web/galileo.html'],['belief/christianity.html','web/galileo.html'],['history/italy.html','../web/galileo.html'],['web.html','web/galileo.html'],['age-of-discovery.html','web/kepler.html'],['codex/mars.html','../web/kepler.html'],['sky-and-power.html','web/bellarmine.html'],['sky-and-power.html','web/copernicus.html'],['events/european-witch-trials.html','web/kepler.html'],['events/thirty-years-war.html','web/kepler.html']]){
  const html=text(f),b=html.match(/<base href="([^"]+)"/);assert(html.includes(`href="${to}"`),`${f} links back`);
  assert(existsSync(new URL(to,new URL(b&&!/^http/.test(b[1])?new URL(b[1],new URL(f,root)):f,root))),`${f}: the link back resolves`);
 }
