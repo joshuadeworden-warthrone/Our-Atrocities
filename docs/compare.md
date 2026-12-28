@@ -19,5 +19,5 @@
 ## Not done
 
 - One comparison (Amritsar). It is not linked from any page or listed in the sitemap until the owner chooses its place.
-- Its sources are not yet in the record's own list. The majority report was read in part.
+- Its sources are not yet in the record's own list. Both reports' chapters on the shooting were read in full; the inquiry's appendices and evidence volumes were not.
 - No historian or native Spanish reader has reviewed it. Not tried on a real phone, in Safari or with a screen reader.
