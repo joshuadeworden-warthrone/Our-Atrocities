@@ -40,6 +40,29 @@
 .vault-day h3 a,.vault-door h3 a,.vault-side h3 a{color:var(--text);text-decoration:none}
 .vault-day h3 a:hover,.vault-door:hover h3 a,.vault-side:hover h3 a{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
 
+/* Secrets Exposed and the Claims Observatory, which live in the Vault, and the records by era. */
+.vault-kept{border-top:1px solid var(--line);padding:clamp(28px,3.2vw,46px) 0 clamp(34px,4vw,56px)}
+.vault-kept>h2{margin:0 0 20px}
+.vault-kept-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+.vault-kept-door{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:20px 22px;border:1px solid #443e36;border-radius:10px;background:#151412}
+.vault-kept-door:hover{border-color:var(--accent)}
+.vault-kept-door img{display:block;width:96px;height:96px;object-fit:contain}
+.vault-kept-door h3{font-size:26px;margin:0 0 6px}
+.vault-kept-door h3 a{color:var(--text);text-decoration:none}
+.vault-kept-door h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.vault-kept-door:hover h3 a{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
+.vault-kept-door p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.vault-kept-door b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.vault-kept-links{display:flex;flex-wrap:wrap;gap:0 5px;align-items:center}
+.vault-kept-links a{position:relative;z-index:1;margin-left:14px;padding:5px 0;text-underline-offset:4px}
+.vault-eras-title{font-size:20px;margin:30px 0 12px;scroll-margin-top:90px}
+.vault-eras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.vault-eras a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;min-height:48px;padding:12px 14px;border:1px solid #443e36;border-radius:8px;background:#151412;color:var(--text);font:600 14px/1.5 var(--sans);text-decoration:none}
+.vault-eras a:is(:hover,:focus-visible){border-color:var(--accent);background:#201d1a}
+.vault-eras small{font-weight:500;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vault-eras-all{margin:12px 0 0;font-size:14px}.vault-eras-all a{display:inline-block;padding:5px 0;text-underline-offset:4px}
+.theme-note.home-note{align-items:center;padding:14px 0 20px}
+.home-note img{flex:none;width:72px;height:72px;object-fit:contain}
 .vault-more{border-top:1px solid var(--line);padding:clamp(28px,3.2vw,46px) 0 clamp(34px,4vw,56px)}
 .vault-more>header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .vault-more>header h2{margin:0}
@@ -100,12 +123,13 @@
 .vault-browsing .vault>.vault-hero{margin-inline:var(--edge);padding:30px 0 22px;text-align:left}
 .vault-browsing .vault-intro,.vault-browsing .vault .vault-hero .searchbar{max-width:none}
 .vault-browsing .vault h1{font-size:clamp(32px,3.4vw,44px);margin:0 0 16px}
-.vault-browsing :is(.vault-wall,.vault-lead,.vault-sub,.vault-ask,.vault-counts,.vault-begin,.vault-more,.vault-records-head,.vault-pictures,.vault-intro .eyebrow){display:none}
+.vault-browsing :is(.vault-wall,.vault-lead,.vault-sub,.vault-ask,.vault-counts,.vault-begin,.vault-kept,.vault-more,.vault-records-head,.vault-pictures,.vault-intro .eyebrow){display:none}
 .vault-browsing .vault-home{display:inline-block;margin-top:12px;font-size:14px}
 
 @media(min-width:1251px){.library-immersive .library-top-tools>.library-categories{flex:1 1 auto}}
 @media(max-width:1150px){
 .vault-more-grid{grid-template-columns:minmax(0,1fr)}
+.vault-eras{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vault-sides{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
@@ -125,6 +149,12 @@
 .vault-door img{margin-bottom:11px}
 .vault-door h3{font-size:24px;margin-bottom:3px}
 .vault-more>header h2{font-size:25px}
+.vault-kept-doors{grid-template-columns:minmax(0,1fr)}
+.vault-kept-door{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px;align-items:start}
+.vault-kept-door img{width:64px;height:64px}
+.vault-kept-door h3{font-size:23px}
+.vault-kept-links a{margin-left:0;flex-basis:100%}
+.vault-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vault-themes summary{padding-inline:14px}#theme-list{padding-inline:10px}.vault-themes-note{padding-inline:14px}
 .theme-group ul{grid-template-columns:minmax(0,1fr);gap:6px}
 .vault-day{grid-template-columns:minmax(0,1fr)}
