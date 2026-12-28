@@ -122,18 +122,6 @@ const server = http.createServer((req, res) => {
     }, seen);
     await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, 'two-skies.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
   }
-  // Sky Lessons: the Big Dipper pointing to Polaris, as the first lesson ends its second step. Also the picture on the Observatory's page.
-  if (process.argv.includes('--sky-lessons')) {
-    const page = await openPage(); await page.setViewportSize({ width: 1700, height: 1100 }); await page.goto(`http://localhost:${port}/sky-lessons.html#north`); await page.waitForSelector('body[data-ready]'); await page.addStyleTag({ content: '.ls-top,.ls-deck,.ls-at{display:none!important}.tt-stage{position:fixed!important;inset:0;width:1200px;height:675px!important;z-index:99999}' });
-    await page.evaluate(() => { const l = skyLessons; l.enter(1); l.show(); l.scene.picked = null; l.S.lesson.look = { az: 14, alt: 50, fov: 52 }; l.S.lesson.steps[1].look = l.S.lesson.look; l.enter(1); l.scene.picked = { type: 'star', id: l.scene.data.names.find(s => s.name === 'Polaris').i }; }); await page.waitForTimeout(4000); const seen = 'data:image/png;base64,' + (await page.locator('#tt-stage').screenshot()).toString('base64');
-    const small = await page.evaluate(async src => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = 960; c.height = 540; c.getContext('2d').drawImage(i, 0, 0, 960, 540); return c.toDataURL('image/webp', .96).split(',')[1]; }, seen); fs.writeFileSync(path.join(out, '../img/sky-lessons.webp'), Buffer.from(small, 'base64'));
-    await page.setViewportSize({ width: 1200, height: 630 }); await page.evaluate(async (src) => {
-      document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;color:#f3ead9;background:#04060b}.og img{position:absolute;inset:-60px 0 auto;width:100%}.og::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04060bf2 4%,#04060b99 34%,#04060b00 62%)}.og div{position:absolute;z-index:1;left:64px;right:64px;bottom:44px}.og b{display:block;font:500 80px/1.02 "Source Serif 4",serif;letter-spacing:-.035em}.og span{display:block;margin:14px 0 24px;font:500 31px/1.3 "Source Serif 4",serif}.og i{font:600 21px/1 "OA Wordmark",serif;letter-spacing:.13em;text-transform:uppercase}</style>
-        <div class="og"><img alt=""><div><b>Sky Lessons</b><span>Six short lessons. You find it, the sky answers.</span><i>Our Atrocities</i></div></div>`;
-      const img = document.querySelector('.og img'); img.src = src; await Promise.all([document.fonts.load('500 80px "Source Serif 4"'), document.fonts.load('600 21px "OA Wordmark"'), img.decode()]);
-    }, seen);
-    await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, 'sky-lessons.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
-  }
   // The Sky and Power: the total eclipse of 1936 over the steppe, where the astronomers of Pulkovo stood. Also the picture on the Observatory's page.
   if (process.argv.includes('--sky-and-power')) {
     const page = await openPage(); await page.setViewportSize({ width: 1700, height: 1100 }); await page.goto(`http://localhost:${port}/sky-and-power.html#pulkovo`); await page.waitForSelector('body[data-ready]'); await page.addStyleTag({ content: '.tt-now,.tt-acts,.tt-foot{display:none!important}.tt-stage{position:fixed!important;inset:0;width:1200px;height:675px!important;z-index:99999}' });
