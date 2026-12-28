@@ -143,11 +143,11 @@
     $('oal-panel').innerHTML = '<h3>' + esc(T('What the map shows')) + '</h3>' + ROWS.map(function (r) {
       return '<label class="oal-row"><input type="checkbox" data-layer="' + r.id + '">' + mark(r.id) + '<span><b>' + esc(T(r.name)) + '</b> <em data-count="' + r.id + '"></em><small>' + esc(T(r.hint)) + '</small></span></label>';
     }).join('') + '<label class="oal-row is-years"><input type="checkbox" id="oal-years"><span><b>' + esc(T('Only places from the years on the timeline')) + '</b></span></label>' +
-      '<p id="oal-status" class="oa-layer-hint" role="status"></p><details id="oal-list"><summary></summary><ul></ul></details><p class="oa-layer-hint">' + esc(T('The two World Heritage layers hold only places on UNESCO’s list, and not all of them. An empty area does not mean that nothing happened there.')) + '</p>';
+      '<p id="oal-status" class="oa-layer-hint" role="status"></p><div id="oal-list"><button type="button" class="oal-now" aria-expanded="false" aria-controls="oal-places"></button><ul id="oal-places" hidden></ul></div><p class="oa-layer-hint">' + esc(T('The two World Heritage layers hold only places on UNESCO’s list, and not all of them. An empty area does not mean that nothing happened there.')) + '</p>';
     $('oal-panel').addEventListener('change', function (ev) {
       var k = ev.target.getAttribute('data-layer'); if (k) turn(k, ev.target.checked); else if (ev.target.id === 'oal-years') { byYears = ev.target.checked; choose(); }
     });
-    $('oal-list').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) { $('oa-layer-panel').open = false; card(b.getAttribute('data-key'), $('oa-layer-panel').querySelector('summary')); } });
+    $('oal-list').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b && b.className) { var open = $('oal-places').hidden; $('oal-places').hidden = !open; b.setAttribute('aria-expanded', String(open)); } else if (b) { $('oa-layer-panel').open = false; card(b.getAttribute('data-key'), $('oa-layer-panel').querySelector('summary')); } });
     ticks();
   }
   function ticks() {
@@ -158,7 +158,7 @@
     var v = view(), any = marked.some(function (k) { return on[k]; });
     marked.forEach(function (k) { var el = document.querySelector('[data-count=' + k + ']'); el.textContent = !on[k] || total[k] == null ? '' : !total[k] && byYears ? T('none from these years') : k === 'photos' && v && v.height > .9 ? T('Come closer to see them') : total[k] + (chosen.some(function (m) { return m.kind === k; }) ? '' : ' · ' + T('none in view')); });
     var box = $('oal-list'); box.hidden = !any;
-    box.querySelector('summary').textContent = T('In view now') + ': ' + chosen.length + (rest ? ' · ' + rest + ' ' + T('more when you come closer') : '');
+    box.querySelector('.oal-now').textContent = T('In view now') + ': ' + chosen.length + (rest ? ' · ' + rest + ' ' + T('more when you come closer') : '');
     box.querySelector('ul').innerHTML = chosen.map(function (m) { return '<li><button type="button" data-key="' + esc(m.key) + '">' + mark(m.kind) + '<span>' + esc(m.name) + '<small>' + esc(m.when) + '</small></span></button></li>'; }).join('') || '<li class="oa-layer-hint">' + esc(T('Nothing from these layers is in view. Turn the globe or zoom out.')) + '</li>';
   }
   function turn(k, yes) {

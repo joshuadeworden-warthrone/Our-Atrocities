@@ -22,8 +22,13 @@ const has = (page, kind, yes = true) => page.waitForFunction(([k, y]) => window.
 const layer = (page, id) => page.click(`#oal-panel label:has([data-layer=${id}])`);
 // No two tiles may cover each other, and every one must take the click meant for it.
 async function apart(page, most) {
-  await page.waitForTimeout(700);
-  const got = await page.evaluate(() => {
+  await page.waitForTimeout(700); let got;
+  // While the map still moves the marks only follow it, so give a slow machine time to come to rest.
+  for (let i = 0; i < 20; i++) { got = await look(page); if (got.n && !got.over && !got.lost.length) break; await page.waitForTimeout(500); }
+  assert(got.n > 0 && got.n <= most, `${got.n} marks`); assert.equal(got.over, 0, 'marks cover each other'); assert.deepEqual(got.lost, [], 'marks lie under the map'); assert.equal(got.small, 0, 'marks too small to press');
+}
+function look(page) {
+  return page.evaluate(() => {
     const t = [...document.querySelectorAll('.oal-mark:not(.is-away) .oal-tile')].map(e => ({ e, r: e.getBoundingClientRect() })); let over = 0, lost = [], small = 0;
     for (const [i, a] of t.entries()) {
       if (a.r.width < 24 || a.r.height < 24) small++;
@@ -35,7 +40,6 @@ async function apart(page, most) {
     for (const [i, a] of names.entries()) for (const b of names.slice(i + 1)) if (a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2) over++;
     return { n: t.length, over, lost, small };
   });
-  assert(got.n > 0 && got.n <= most, `${got.n} marks`); assert.equal(got.over, 0, 'marks cover each other'); assert.deepEqual(got.lost, [], 'marks lie under the map'); assert.equal(got.small, 0, 'marks too small to press');
 }
 
 function data() {
@@ -58,7 +62,8 @@ async function desktop() {
   // No memorial of the list can be seen from above North America: the panel says so.
   await layer(page, 'memorials'); await page.waitForFunction(() => /none in view/.test(document.querySelector('[data-count=memorials]').textContent));
   await layer(page, 'sites'); await has(page, 'sites'); await shot(page, 'layers-panel');
-  assert.equal(await page.locator('#oal-list li button').evaluateAll(b => b.length), await page.evaluate(() => OALayers.shown().length), 'the list in the panel names the same places');
+  assert.equal(await page.locator('#oal-places li button').evaluateAll(b => b.length), await page.evaluate(() => OALayers.shown().length), 'the list in the panel names the same places');
+  await page.click('#oal-list .oal-now'); assert(await page.locator('#oal-places li button').first().isVisible(), 'the list opens');
   // The records can be hidden and come back.
   await layer(page, 'events'); await page.waitForFunction(() => !document.querySelector('#globe .oa-cluster-anchor')); await layer(page, 'events'); await page.waitForFunction(() => document.querySelector('#globe .oa-cluster-anchor'));
   // The timeline starts in 1992: nothing ancient is left once it decides.
