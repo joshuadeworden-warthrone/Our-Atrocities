@@ -104,6 +104,15 @@ What is simplified, and said on the page:
 - **What is private.** Kept lights are the list `lights` in the Sanctuary's own saved data (`oa-sanctuary`, see `state.js`), so its copies, merging and erasing cover them. Nothing is saved before the visitor presses Keep. What they write never goes into an address, a request or Theia. The place is the one of the Living Sky (`oa-observatory`).
 - `node scripts/build_og.js --celestial` draws the pictures. `check_sky.mjs` part 11 checks every year since 1500 from four latitudes.
 
+## The Celestial Codex
+
+`celestial-codex.html` lists things in the sky in order of how old their light is, and each has a page in `codex/`. `scripts/build_codex.py` writes them all from `data/observatory/codex.json`, and `codex.js` adds how old the light is at this moment, where the thing stands over the visitor's place, and the search. Without JavaScript the pages are complete, with rounded ages.
+
+- **A record** has `facts` (measured), `seen` (records), `told` (belief, story, symbol), `found` (the history of the discovery), `now` (today's science) and `open` (what is not settled). The margin of the page names the kind of knowledge, so nothing may stand under the wrong one. Every statement has `src`: keys of `sources`, or `@benches:mars` and the like for a part of the Observatory that lists its own sources. The build stops when a statement has no source, a language is missing or a link leads nowhere.
+- **Links.** `voices`, `tests` and `more` lead to The Sacred Sky, to the parts where a visitor can test something, and to a film or a record of the archive. `see` is what `observatory.html#see=` finds; the constant `CODEX` in `app.js` leads back.
+- **Pictures** stand in `assets/observatory/codex/` with a small one (`-s`) for the list. `picture.shows` says when, by what, and what is not as an eye would see it (chosen colors, radar, many pictures joined). Credit and license were read on each file's page on Wikimedia Commons.
+- `node scripts/build_og.js --codex` draws the sharing pictures. Then run `build_observatory.py` again.
+
 ## A sky in a film
 
 ```json
@@ -128,9 +137,9 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 ## Tests
 
 - `node scripts/check_sky.mjs`: is the sky right? A second or two, no browser.
-- `node scripts/test_observatory.mjs`: does it answer? Mouse, keys, fingers, search, dates, layers, moments, Spanish, reduced motion, no graphics card, a graphics card that stops, no network, no JavaScript, the film's skies, the Sanctuary and Sky Through Time.
+- `node scripts/test_observatory.mjs`: does it answer? Mouse, keys, fingers, search, dates, layers, moments, Spanish, reduced motion, no graphics card, a graphics card that stops, no network, no JavaScript, the film's skies, the Sanctuary, the other experiences and every record of the Codex.
 
 ## Left for later
 
-- Six experiences are planned. Living Sky, the first film, Sky Through Time, The Sacred Sky and the first ten benches of Age of Discovery are done. Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the celestial globe and the laboratory. Age of Discovery still lacks China, India, the Maya and the Pacific.
+- Six experiences are planned. All six have a first version, with one film, and the Codex has sixteen records: Uranus, Neptune, the southern stars and much else are missing from it. The celestial globe and the rest of the laboratory are not begun. Age of Discovery still lacks China, India, the Maya and the Pacific.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.
