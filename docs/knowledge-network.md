@@ -1,6 +1,6 @@
 # The Historical Knowledge Network
 
-A subject page gathers everything the site has about one person: life, documents, film, sky, open questions, related discoveries. The first is Galileo, `web/galileo.html`.
+A subject page gathers everything the site has about one person: life, documents, film, sky, open questions, related discoveries. The first is Galileo, `web/galileo.html`. Copernicus, Kepler and Bellarmine follow, each with a link to the others.
 
 It stores names of records, not copies. `scripts/build_network.py` reads each record from the file its own section is built from, so a corrected title, claim or source is corrected on the subject page at the next build.
 
@@ -17,9 +17,15 @@ It stores names of records, not copies. `scripts/build_network.py` reads each re
 | `belief:christianity/<question>` | a question on a Belief & Power page | `data/belief.json` |
 | `history:Italy/<title>` | a turning point | `data/history.json` |
 | `event:hubble-space-telescope` | a record of the Evidence Vault | `data/events.json`, `data/good.json` |
+| `voice:bethlehem/kepler` | a voice of the Sacred Sky | `data/observatory/sacred.json` |
+| `subject:kepler` | another person's page | `data/network/` |
 | `doc:sentence` | a document on the subject's own page | `data/network/` |
 
-In `src`, a source is a key of the subject's own `sources`, or `film:galileo/sentence` for one that a film already lists.
+In `src`, a source is a key of the subject's own `sources`, `film:galileo/sentence` for one that a film already lists, or `subject:galileo/prohibition` for one that another person's page lists.
+
+A document belongs to one person. Another page shows it with `{"from": "galileo/certificate"}`: words, sources and saved address are the same.
+
+A picture is `picture:galileo/dialogue` from a film, or `subject:kepler/portrait` from the subject's own `pictures`, which need files, a credit, a license and a link.
 
 A link is a name, or `{"ref", "es", "say"}`. `es` gives a Spanish title where the record has an English one only; `say` is our line on why to go there.
 
@@ -28,10 +34,10 @@ A link is a name, or `{"ref", "es", "say"}`. `es` gives a Spanish title where th
 1. Write `data/network/<id>.json`, with `data/network/galileo.json` as the pattern. Open every source first.
 2. Under `facts`, list what two or more sections tell, with the exact words each uses.
 3. Under `missing`, say what the site does not have.
-4. Run `python3 scripts/build_network.py --check`, then `python3 scripts/build_pages.py`. The links back appear by themselves in the Museum, the Observatory, the Codex, Belief & Power and the country histories.
+4. Run `python3 scripts/build_network.py --check`, then `python3 scripts/build_pages.py`. The links back appear by themselves in the Museum, the Observatory, the Codex, Belief & Power, the country histories and the event records. A record that several people share links back to the first of them by `order`.
 5. Run `node scripts/test_network.mjs` with a server on port 8765.
 
-The page is laid out for a person who has a film and a sky. A subject without them needs those parts made optional first.
+`film`, `sky`, `claims`, `people` and `after` may be left out. `headings` gives the `sky` and `power` parts words of their own.
 
 ## When the build stops
 
