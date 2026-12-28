@@ -175,8 +175,7 @@ def home(ctx, c, loaded):
                 f'<h3 data-es="{e_(m["title"]["es"])}">{e_(m["title"]["en"])}</h3>{tag("p", m["learn"])}<p class="aca-cardgo">{go}</p></div></li>')
     cards = "".join(card(n, m) for n, m in enumerate(c["lessons"], 1))
     how = "".join(f"<div><dt>{es(a, b)}</dt><dd>{es(d, f)}</dd></div>" for a, b, d, f in HOW)
-    count = (f"All {total} lessons are open.", f"Las {total} lecciones están abiertas.") if len(open_) == total else \
-            (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
+    count = (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
             (f"{len(open_)} of the {total} lessons are open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones están abiertas. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.")
     desc = "Short lessons on real documents: how to judge a source, spot bias and propaganda, check a claim and reach your own conclusion. Free, with no account."
     return head(ctx, "Historical Literacy Academy", desc, "academy.html", "") + f'''<main class="aca aca-home" id="main">

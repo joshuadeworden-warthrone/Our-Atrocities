@@ -98,7 +98,7 @@
     },
     {
       "id": "how-propaganda-works",
-      "state": "open",
+      "state": "planned",
       "title": {
         "en": "How propaganda works",
         "es": "Cómo funciona la propaganda"
@@ -108,14 +108,13 @@
         "es": "Propaganda"
       },
       "learn": {
-        "en": "See how a false picture is built: what is staged, what is removed, who is told what to say, and who it is for.",
-        "es": "Mira cómo se construye una imagen falsa: qué se monta, qué se quita, a quién le dicen qué decir y para quién es."
-      },
-      "minutes": 12
+        "en": "Recognize the methods used to turn people against their neighbors, in real examples.",
+        "es": "Reconoce, en ejemplos reales, los métodos usados para volver a unas personas contra sus vecinos."
+      }
     },
     {
       "id": "how-a-false-story-spreads",
-      "state": "open",
+      "state": "planned",
       "title": {
         "en": "How a false story spreads",
         "es": "Cómo se difunde una historia falsa"
@@ -125,14 +124,13 @@
         "es": "Desinformación"
       },
       "learn": {
-        "en": "Trace a claim back to where it began, watch it harden as it is repeated, and see what finally exposed it.",
-        "es": "Sigue una afirmación hasta su origen, mira cómo se endurece al repetirse y qué la desmontó al final."
-      },
-      "minutes": 12
+        "en": "Trace a claim back to where it began, and see how forgeries and rumors were exposed.",
+        "es": "Sigue una afirmación hasta su origen y mira cómo se descubrieron falsificaciones y rumores."
+      }
     },
     {
       "id": "how-sure-can-we-be",
-      "state": "open",
+      "state": "planned",
       "title": {
         "en": "How sure can we be?",
         "es": "¿Qué tan seguros podemos estar?"
@@ -144,8 +142,7 @@
       "learn": {
         "en": "Rate claims yourself with this archive's five ratings, say what would change your mind, and compare.",
         "es": "Califica afirmaciones con las cinco calificaciones de este archivo, di qué te haría cambiar de opinión y compara."
-      },
-      "minutes": 12
+      }
     }
   ]
 }
