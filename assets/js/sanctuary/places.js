@@ -85,7 +85,7 @@ export const PLACE = {
     add(g, block(3.1, .16, 1.75, 2.1, .014), floor, 0, .0, .08); altarBlock(g, pale, 1.3);
     // Candles in two wall niches are only light here; the visitor's own candles stay the center.
     if (q) g.add(beam(V(2.7, 4.6, 1.9), V(-.7, .7, -.35), .16, .62, 0xa9bde8, .05));
-    return { fog: [0x0b0806, .05], sun: [0xa9bde8, 40, V(2.9, 4.7, 2.1), V(-.55, .8, -.3), .21], fill: [0x7f8088, 0x46342a, 2.1], air: q && motes(110, box([-1.8, .5, -1], [1.8, 2.8, 1.8]), 0xffd9a0, 11, .32), env: .85, draft: .22, bounce: [0xffc298, 2.2], views: { turn: .62, near: 1.35, far: 3.5, low: 1.42, high: 1.05 } };
+    return { fog: [0x0b0806, .05], sun: [0xa9bde8, 40, V(2.9, 4.7, 2.1), V(-.55, .8, -.3), .21], fill: [0x8a8a90, 0x4c3a30, 3], air: q && motes(110, box([-1.8, .5, -1], [1.8, 2.8, 1.8]), 0xffd9a0, 11, .32), env: .85, draft: .22, bounce: [0xffc298, 2.8], views: { turn: .62, near: 1.35, far: 3.5, low: 1.42, high: 1.05 } };
   },
 
   async ruin(g, tex, q) {

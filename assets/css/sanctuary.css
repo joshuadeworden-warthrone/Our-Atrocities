@@ -514,5 +514,5 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 @media(max-height:480px) and (orientation:landscape){.w-ways img{aspect-ratio:2.600}}
 @media(forced-colors:active){.w-ways [aria-pressed=true]{outline:3px solid Highlight}}
 @media(min-width:1001px) and (orientation:landscape){.s-now.is-welcome{left:16px;bottom:16px;transform:none;width:420px;max-height:calc(100% - 96px);padding:16px 24px 20px;border-bottom:1px solid var(--edge-line);border-radius:10px}.w-ways,.w-ways.is-six{grid-template-columns:1fr 1fr}.w-ways.is-six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.s-card .s-mean{margin:-8px 0 0;color:var(--dim);font-size:15px;line-height:1.45}.is-moving .s-card{visibility:hidden}
+.s-card .s-mean:empty{display:none}.s-card .s-tale{color:var(--pale)!important}.s-card .s-mean{margin:-8px 0 0;color:var(--dim);font-size:15px;line-height:1.45}.is-moving .s-card{visibility:hidden}
 @media(min-width:1001px) and (min-height:521px){.s-card[style]{width:300px}}

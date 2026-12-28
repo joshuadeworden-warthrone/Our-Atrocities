@@ -46188,7 +46188,7 @@
   {
     "status": "review",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -46201,6 +46201,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Rewritten from Stewart Gordon’s Cambridge history and the summary of John F. Richards’s chapter, as decided on December 27. Britannica (Tier 3, never opened) was removed. The circulating figure of 4.6 to 5 million deaths was removed and no toll is given. The start date changed from 1680 to 1681. Cited each sentence. It stays under review because it has no Tier 1 source."
       }
     ],
     "id": "mughal-maratha-wars",
@@ -46213,9 +46217,9 @@
       "precision": "regional"
     },
     "date": {
-      "start": "1680",
+      "start": "1681",
       "end": "1707",
-      "display": "1680 to 1707"
+      "display": "1681 to 1707"
     },
     "responsible": [
       {
@@ -46235,51 +46239,52 @@
       "subject": "war",
       "misconduct": [
         {
-          "kind": "starvation",
-          "quote": "stripped the land, and famine and plague followed"
+          "kind": "destruction",
+          "quote": "devastating Maharashtra’s countryside"
         }
       ]
     },
     "scale": {
       "killed": null,
       "affected": null,
-      "notes": "A figure of about 4.6 to 5 million deaths circulates, mostly from famine and plague in the war zone; it has no agreed scholarly source."
+      "notes": "No death toll is given. Figures of several million deaths circulate, but no scholarly source opened for this record supports one."
     },
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "Emperor Aurangzeb moved his court to the Deccan and spent his last 27 years fighting the Maratha kingdom and the Deccan sultanates. Armies of hundreds of thousands stripped the land, and famine and plague followed.",
-      "who_was_affected": "Peasants and townspeople of the Deccan.",
-      "what_the_records_show": "Mughal court histories and European company records describe the campaigns and the famine.",
+      "what_happened": "After the rebel Mughal prince Akbar took refuge with the Maratha king Sambhaji in 1681, Emperor Aurangzeb brought a major army into the Deccan [s1]. His goals were to conquer Bijapur and destroy Maratha power [s1]. The historian Stewart Gordon describes the Mughal strategy as steady pressure on forts, battle in the field, and devastating Maharashtra’s countryside [s1]. Bijapur and Golconda fell to the Mughals in 1686 and 1687 [s1]. Sambhaji was captured by Mughal troops, brought to Aurangzeb’s camp, tortured and executed [s1]. His brother Rajaram fled south to the fortress of Jinji, which the Mughals besieged for nine years and took in 1698 [s1]. Maratha bands raided Mughal camps and supply caravans throughout [s1]. In the years after 1700 the Mughals captured fort after fort, but Aurangzeb died in March 1707 leaving the Marathas unconquered [s1].",
+      "who_was_affected": "The people of the Maharashtra countryside bore the war: both sides collected taxes and tribute from them and foraged for food for men and animals [s1]. In 1703 and 1704 there was a severe famine in Maharashtra, with depopulation and migration [s1].",
+      "what_the_records_show": "Gordon writes that the war in Maharashtra was devastating to the countryside [s1]. The historian John Richards writes that Aurangzeb stayed in the Deccan year after year, fighting an endless war, while imperial officials faced enormous difficulties in defending their districts and collecting revenues [s2]. Neither passage read for this record gives a death toll [s1][s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": [
-        {
-          "question": "Death toll",
-          "positions": [
-            {
-              "view": "The 4.6 to 5 million figure comes from a modern compiler's estimate, not from primary records.",
-              "source_id": "s1"
-            }
-          ]
-        }
-      ]
+      "what_is_disputed": []
     },
     "sources": [
       {
         "id": "s1",
-        "tier": 3,
-        "title": "Aurangzeb",
-        "publisher": "Encyclopaedia Britannica",
-        "url": "https://www.britannica.com/biography/Aurangzeb",
+        "tier": 2,
+        "title": "Stewart Gordon, The Marathas 1600–1818 (The New Cambridge History of India, II.4), 1993, chapter “Family responses to invasion (1680–1719)”",
+        "publisher": "Cambridge University Press",
+        "url": "https://archive.org/stream/the-marathas-1600-1818-cambridge-history-of-india-vol.-2-part-4/The%20Marathas%201600-1818%20-%20Cambridge%20History%20of%20India%20%28Vol.2-Part%204%29_djvu.txt",
         "archived_url": "",
-        "checked": "2026-12-18",
-        "link_status": "not opened: britannica.com blocks this fetcher 2026-12-18"
+        "checked": "2026-12-27",
+        "link_status": "opened in part 2026-12-27: the passages on 1680 to 1707 cited here were read in an online full-text copy"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "John F. Richards, The Mughal Empire (The New Cambridge History of India, I.5), chapter 11, “The Deccan Wars”",
+        "publisher": "Cambridge University Press",
+        "url": "https://www.cambridge.org/core/books/abs/mughal-empire/deccan-wars/8EBE1DB47AAD56A621ACC304C13E2F85",
+        "archived_url": "",
+        "checked": "2026-12-27",
+        "link_status": "opened 2026-12-27: the chapter summary only; the full chapter is behind a paywall"
       }
     ],
     "review_notes": [
-      "Only source is Britannica (Tier 3, blocked from this environment). Tier 3 cannot carry numbers: add Tier 1 records and Tier 2 scholarship for every claim and figure before publishing.",
-      "Needs Tier 2 for any death figure; may not meet the bar for its own entry. Joshua to decide.",
-      "New parties 'Mughal Empire', 'Maratha Kingdom'."
+      "Stays under review by decision of December 27, 2026: it has no Tier 1 source. Candidates are the Mughal court histories (Khafi Khan, Saqi Mustaid Khan) and Niccolao Manucci’s Storia do Mogor.",
+      "Jadunath Sarkar’s figure of one lakh (100,000) men lost each year in the imperial camp was seen only in an excerpt on a personal page; read Sarkar’s Short History of Aurangzib itself before using it.",
+      "Read Richards’s chapter in full; only its summary was opened.",
+      "Sambhaji’s capture is dated February 1688 in the copy of Gordon read here; other accounts give 1689. Check before giving the date."
     ],
     "us_role": {
       "bucket": "none",
@@ -75602,14 +75607,14 @@
     ]
   },
   {
-    "status": "review",
+    "status": "published",
     "related": [
       "missing-children-secret-network-claims",
       "federal-indian-boarding-schools",
       "canada-residential-schools",
       "family-separation-2018"
     ],
-    "last_checked": "2026-12-24",
+    "last_checked": "2026-12-27",
     "changelog": [
       {
         "date": "2026-12-24",
@@ -75618,6 +75623,10 @@
       {
         "date": "2026-12-24",
         "change": "Added “Follow the money” and “How to help safely,” with seven more sources."
+      },
+      {
+        "date": "2026-12-27",
+        "change": "Checked the Cambodian, Ugandan and Lancet figures against their sources again; all three hold. The explanatory memorandum to Australia’s Modern Slavery Bill could not be found to read directly and stays described through van Doore. Published on the go-ahead of December 27."
       }
     ],
     "id": "orphanage-trafficking",
@@ -75654,8 +75663,8 @@
     "content_warning": true,
     "sections": {
       "what_happened": "Recruiters, often called child finders, go to poor villages and promise parents that their children will get schooling, food and health care [s1]. Some orphanages then use the children to raise money [s1]. In Nepal, researchers found that false records were made to show that a child's parents were dead, which is why these children are called “paper orphans” [s2][s3]. In Haiti, the charity Lumos found that orphanage directors paid child finders to bring children in [s4]. The U.S. State Department says some orphanages in Cambodia buy children from poor families and keep them malnourished in unclean conditions to attract donations [s5]. It says some children's homes in Nepal keep children destitute for the same reason [s6].",
-      "who_was_affected": "Children from poor families, and the parents who were misled. In Nepal, about 80 percent of the nearly 11,000 children in registered homes have at least one living parent [s6]. Haiti's government gave the same share, 80 percent, for an estimated 30,000 children in about 750 orphanages [s7]. A Cambodian government survey published in 2017 counted 16,579 children in 406 residential care institutions; it cites a study in which as many as 79 percent of residents aged 13 to 17 had a living parent [s8]. Having a living parent does not by itself mean that a child was trafficked. Poverty and lack of schooling also put children in homes.",
-      "what_the_records_show": "UNICEF says over 2 million children live in residential care worldwide, and that most have at least one living parent or close relative [s9]. That covers every kind of home, including small group homes. In its 2018 trafficking report, the U.S. State Department said orphanages have kept children in poor health to draw more sympathy and money, and that background checks on volunteers are rare [s1]. In December 2019 the UN General Assembly asked governments to prevent harm from volunteering in orphanages, including through tourism, because it can lead to trafficking [s10]. In Uganda, a 2015 survey of homes in selected districts found that 64 percent of the children had a living parent and that over 80 percent of the money for private homes came from abroad [s11]. An official there said some founders open homes to exploit children, not to help them [s12]. The Ugandan sources read for this record do not show children being starved on purpose.",
+      "who_was_affected": "The children come from poor families, whose parents are promised schooling, food and health care [s1]. In Nepal, about 80 percent of the nearly 11,000 children in registered homes have at least one living parent [s6]. Haiti's government gave the same share, 80 percent, for an estimated 30,000 children in about 750 orphanages [s7]. A Cambodian government survey published in 2017 counted 16,579 children in 406 residential care institutions; it cites a study in which as many as 79 percent of residents aged 13 to 17 had a living parent [s8].",
+      "what_the_records_show": "UNICEF says over 2 million children live in residential care worldwide, and that most have at least one living parent or close relative [s9]. In its 2018 trafficking report, the U.S. State Department said orphanages have kept children in poor health to draw more sympathy and money, and that background checks on volunteers are rare [s1]. In December 2019 the UN General Assembly asked governments to prevent harm from volunteering in orphanages, including through tourism, because it can lead to trafficking [s10]. In Uganda, a 2015 survey of homes in selected districts found that 64 percent of the children had a living parent and that over 80 percent of the money for private homes came from abroad [s11]. An official there said some founders open homes to exploit children, not to help them [s12]. Australia’s Modern Slavery Bill, introduced in June 2018, requires large companies to report on slavery risks in their supply chains, and its explanatory memorandum names the trafficking and exploitation of children in orphanages [s15].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -75910,8 +75919,8 @@
         "publisher": "Ministry of Social Affairs, Veterans and Youth Rehabilitation, Cambodia, via Better Care Network",
         "url": "https://bettercarenetwork.org/sites/default/files/Mapping-of-Residential-Care-in-Cambodia.pdf",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s9",
@@ -75940,8 +75949,8 @@
         "publisher": "Terre des Hommes Netherlands, via Better Care Network",
         "url": "https://bettercarenetwork.org/sites/default/files/Child-Care-Institutions-in-Selected-Districts-in-Uganda-and-the-Situation-of-Children-in-Care.pdf",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s12",
@@ -75960,8 +75969,8 @@
         "publisher": "PubMed Central",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7311356",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened in part; the passages cited here were read again 2026-12-27, not the whole document"
       },
       {
         "id": "s14",
@@ -75980,8 +75989,8 @@
         "publisher": "Griffith University",
         "url": "https://news.griffith.edu.au/2018/06/29/australian-law-set-to-tackle-orphanage-trafficking-in-travel-company-supply-chains/",
         "archived_url": "",
-        "checked": "2026-12-24",
-        "link_status": "opened and read; claims checked 2026-12-24"
+        "checked": "2026-12-27",
+        "link_status": "opened and read; claims checked 2026-12-27"
       },
       {
         "id": "s16",
@@ -76094,13 +76103,12 @@
         "link_status": "opened and read; claims checked 2026-12-24"
       }
     ],
-    "review_notes": [
-      "New record: waiting for Joshua to read it.",
-      "Read in full the long reports marked “opened in part” before publishing.",
-      "Read the explanatory memorandum to Australia’s Modern Slavery Bill 2018 itself; s15 describes it."
-    ],
+    "review_notes": [],
     "additions": [
-      "No photo was added: pictures of orphanages usually show children who can be recognized."
+      "No photo was added: pictures of orphanages usually show children who can be recognized.",
+      "Read the long reports in full; so far only the cited passages were read.",
+      "Read the explanatory memorandum to Australia’s Modern Slavery Bill 2018 itself (item 50); two articles by Kathryn van Doore describe it.",
+      "The Ugandan sources read for this record do not show children being starved on purpose; that claim is made only for Cambodia and Nepal."
     ],
     "verified_on": "",
     "context": [

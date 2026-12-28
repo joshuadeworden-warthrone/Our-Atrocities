@@ -38,7 +38,7 @@ vec2 rp=vOp.xz*17.;float rk=.03+.07*uDraft;vec3 lean=vec3(dn(rp+uTime*.21)-dn(rp
 };
 // Glass is clear where you look straight through it and catches the light where it curves away, so its edges are drawn and its middle is not. What shines on it stays bright.
 export const clear = (m, least, most) => {
-  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.);diffuseColor.a=clamp(mix(${least.toFixed(2)},${most.toFixed(2)},rim)+.7*max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)),0.,1.);\n#include <opaque_fragment>`); };
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.);diffuseColor.a=clamp(mix(${least.toFixed(2)},${most.toFixed(2)},rim)+min(.5,.8*max(totalSpecular.r,max(totalSpecular.g,totalSpecular.b))),0.,1.);\n#include <opaque_fragment>`); };
   m.customProgramCacheKey = () => `clear${least}-${most}`; m.clone = function () { return clear(T.MeshPhysicalMaterial.prototype.clone.call(this), least, most); }; return m;
 };
 export const M = {  // Shared by every piece, so ten candles cost no more than one.

@@ -103,6 +103,8 @@ export function altar(ui) {
 
   /* ---------- The catalogue ---------- */
   const ALL = DATA.shelves.flatMap(([id, , , names]) => names.map(n => { const [type, of] = n.split(':'); return { id, key: of ? `${type}-${of}` : type, type, of }; })), learnt = x => about(x).startsWith('sign:') ? ui.system(about(x).slice(5)) : DATA.learn.find(l => l.id === about(x));  // Null until the words on the ways of asking have arrived
+  const meaning = x => {  // The first words of its history, for the small card. The whole text and its sources are behind About this.
+    const l = learnt(x); if (!l?.text) return ''; const all = l.text[0].replace(/\[\d+\]/g, '').match(/.+?[.!?](?=\s|$)/g) || [l.text[0]]; return all[0].length < 60 && all[1] ? all[0] + all[1] : all[0]; };
   const context = x => faith(x) || say(DATA.things[x.type][3], DATA.things[x.type][4]), what = x => t(MORE[x.type] || USE[TYPES[x.type].does] || 'It stands on the altar. You can turn it, move it and change it.'), picture = (x, more) => el('img', { src: `assets/sanctuary/things/${x.key}.webp`, alt: '', width: 360, height: 360, loading: 'lazy', ...more });
   const go = v => { view = v; draw(); const p = ui.app.querySelector('.s-panel'); p.scrollTop = 0; p.querySelector('.s-view')?.focus({ preventScroll: true }); }, back = (word, to) => btn([icon('leave'), t(word)], () => go(to), { class: 's-link s-back' }), head = text => el('h3', { class: 's-view', tabindex: -1 }, text);
   const VIEW = {
@@ -135,7 +137,7 @@ export function altar(ui) {
     if (view && !S().session) return VIEW[view.at](view);
     const top = choice(t('What you are doing'), 'mode', [['use', t('Practice')], ['build', t('Build')]], building() ? 'build' : 'use', setMode, 'a-mode'), n = lights(), every = n.length > 0 && btn(t(n.every(o => o.on) ? 'Put out every candle' : 'Light every candle'), ui.every, { class: 's-link' });
     const ready = btn(t('Start from a ready-made altar'), ui.guided), kept = btn(t('Keep this altar, or open a saved one'), () => ui.open('keep'));
-    if (!building()) return [top, el('p', { class: 's-hint' }, t('Use what is on the altar. Nothing can be moved or removed by accident.')), onIt(), every && el('div', { class: 's-row' }, every), el('div', { class: 's-stack' }, ready, kept)];
+    if (!building()) return [top, el('p', { class: 's-hint' }, t('Use what is on the altar. Nothing can be moved or removed by accident.'), !ui.flat() && ' ' + t('To move a thing in the picture, tap it once and then drag it.')), onIt(), every && el('div', { class: 's-row' }, every), el('div', { class: 's-stack' }, ready, kept)];
     const tool = (name, label, pressed, go) => el('button', { type: 'button', 'aria-pressed': String(pressed), onclick: go }, icon(name), t(label)), looks = (label, name, all, now, go) => choice(t(label), name, all, now, go, 's-cloths');
     return [top, el('div', { class: 's-tools is-two', role: 'group', 'aria-label': t('Building tools') }, btn([icon('undo'), t('Undo')], undo, { disabled: !past.length }), btn([icon('redo'), t('Redo')], redo, { disabled: !ahead.length })),
       btn(t('Add something'), () => go({ at: 'add' }), { class: 's-act s-open-shelf' }), tools(), onIt(), every && el('div', { class: 's-row' }, every),
@@ -153,6 +155,6 @@ export function altar(ui) {
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
   function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
-  return { context, back(was) { past.pop(); put(was); }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
+  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
     esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }
