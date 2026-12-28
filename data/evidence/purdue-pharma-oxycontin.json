@@ -1,0 +1,148 @@
+{
+  "event": "purdue-pharma-oxycontin",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Purdue marketed OxyContin with false or misleading claims about its risks.",
+      "label": "established",
+      "why": "Purdue's company and three executives admitted it in a 2007 guilty plea, and a 2003 report to Congress records two earlier citations by the Food and Drug Administration.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Announcement of May 10, 2007",
+          "excerpt": "have admitted that Purdue fraudulently marketed OxyContin by falsely claiming that OxyContin was less addictive, less subject to abuse, and less likely to cause withdrawal symptoms than other pain medications",
+          "shows": "The admission."
+        },
+        {
+          "source": "s3",
+          "locator": "Section on FDA actions",
+          "excerpt": "Purdue has been cited twice by FDA for using potentially false or misleading medical journal advertisements for OxyContin",
+          "shows": "Earlier citations, reported by Congress's auditors. Line breaks in the report are closed up."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "OxyContin was less addictive and less open to abuse than other pain medicines, as Purdue's sales force told doctors.",
+      "label": "disproven",
+      "why": "Purdue admitted the claim was false and had no research behind it. The drug is in the class with the highest potential for abuse among legal drugs, and Purdue's own market research named abuse as its biggest drawback.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Statement of facts, point 1",
+          "excerpt": "Purdue sales representatives falsely told some health care providers that OxyContin had less euphoric effect and less abuse potential than short-acting opioids.",
+          "shows": "The claim, as prosecutors recorded it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Announcement of May 10, 2007",
+          "excerpt": "when there was no medical research to support these claims and without Food and Drug Administration approval of these claims",
+          "shows": "Nothing supported it."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of May 10, 2007",
+          "excerpt": "OxyContin is a Schedule II prescription pain relief medication, classified as having the highest potential for abuse of legally available drugs.",
+          "shows": "How the drug is classed."
+        },
+        {
+          "source": "s2",
+          "locator": "Statement of facts",
+          "excerpt": "Purdue’s market research found that “[t]he biggest negative of [OxyContin] was the abuse potential.”",
+          "shows": "What Purdue's own research found."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "In 2007 the Purdue Frederick Company pleaded guilty to a felony and three executives to misdemeanors, and they paid more than $600 million.",
+      "label": "well-documented",
+      "why": "The United States Attorney's announcement says so. The court's judgment has not been opened.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Announcement of May 10, 2007",
+          "excerpt": "Purdue and the three executives will pay a total of $634,515,475.",
+          "shows": "The amount."
+        },
+        {
+          "source": "s2",
+          "locator": "Passage on the pleas",
+          "excerpt": "The Purdue Frederick Company, Inc., pleaded guilty to felony misbranding OxyContin with the intent to defraud and mislead.",
+          "shows": "The company's plea. Line breaks are closed up."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Purdue Pharma admitted conspiring to defraud the United States and to pay kickbacks, and was sentenced in 2026.",
+      "label": "established",
+      "why": "The Justice Department announced the plea agreement in 2020, and the health department's inspector general reported the sentence in 2026.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"The Criminal Pleas\"",
+          "excerpt": "Purdue will admit that from May 2007 through at least March 2017, Purdue conspired to defraud the United States by impeding the lawful function of the DEA",
+          "shows": "The fraud Purdue agreed to admit."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Criminal Pleas\"",
+          "excerpt": "Purdue made payments to two doctors through Purdue’s doctor speaker program to induce those doctors to write more prescriptions of Purdue’s opioid products",
+          "shows": "The kickbacks."
+        },
+        {
+          "source": "s5",
+          "locator": "Opening",
+          "excerpt": "Opioid manufacturer Purdue Pharma LP (Purdue) was sentenced today in federal court in Newark, New Jersey, and ordered to pay criminal penalties of over $5 billion",
+          "shows": "The sentence, April 28, 2026."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Members of the Sackler family agreed to pay $225 million in a civil settlement and received no release from criminal liability.",
+      "label": "well-documented",
+      "why": "The Justice Department's announcement says both things. The settlement itself has not been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Third paragraph",
+          "excerpt": "Separately, the Sackler family has agreed to pay $225 million in damages to resolve its civil False Claims Act liability.",
+          "shows": "The payment."
+        },
+        {
+          "source": "s1",
+          "locator": "Fourth paragraph",
+          "excerpt": "The resolutions do not include the criminal release of any individuals, including members of the Sackler family",
+          "shows": "No criminal release."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Purdue's conduct fueled the opioid epidemic.",
+      "label": "unproven",
+      "why": "A federal agency said so when it announced the sentence. What is missing is any opened source that measures it: no figures on overdoses or deaths tied to Purdue's products have been read, and no court finding on deaths is among this record's sources.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Opening",
+          "excerpt": "ordered to pay criminal penalties of over $5 billion for its role in fueling the opioid epidemic",
+          "shows": "The agency's statement. It gives no figures."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
