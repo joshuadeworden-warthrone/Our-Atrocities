@@ -84,6 +84,17 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  degrees(90-measure('height_sun',B.noon(B.LONGEST,B.ALEXANDRIA),B.ALEXANDRIA,find_),B.shadow(0,'alexandria').angle,.15,'the bowl and the sun');assert.equal(64*48*127*19,38*24*32*254);
  console.log(`Age of Discovery: ${benches.length} benches, ${count} numbers agree.`);}
 
+// 9b. The Sky Laboratory: every number in its texts, every task solved by the way that the data names and by none of the starting positions, and the simple models held against the real sky
+{const L=await import('../assets/js/observatory/lab.js'),B=await import('../assets/js/observatory/bench.js'),list=json('data/observatory/experiments.json');let count=0,solved=0;
+ for(const x of list){const start={...Object.fromEntries(x.sliders.map(s=>[s.id,s.at])),choice:x.choices?.[0].id,on:[]},first=L.RUN[x.id](start);assert.equal(L.DONE[x.id].length,x.tasks.length,x.id);assert.ok(x.expect.length,x.id);
+  for(const e of x.expect){const s={...start,...e.set},got=e.key==='least'?L.least(s.tilt):L.RUN[x.id](s)[e.key];assert.ok(Math.abs(got-e.is)<=e.by,`${x.id} ${JSON.stringify(e.set)}: ${e.key} is ${got}, the text says ${e.is}`);count++;}
+  x.tasks.forEach((t,i)=>{for(const [k,v] of Object.entries(t.solve)){const s=x.sliders.find(q=>q.id===k);if(s)assert.ok(v>=s.from&&v<=s.to&&Math.abs((v-s.from)/s.step-Math.round((v-s.from)/s.step))<1e-6,`${x.id}: the slider ${k} cannot stand at ${v}`);}
+   const s={...start,...t.solve};assert.ok(L.DONE[x.id][i](s,L.RUN[x.id](s)),`${x.id}, task ${i+1}, is not solved`);assert.ok(!L.DONE[x.id][i](start,first),`${x.id}, task ${i+1}, is done before anybody begins`);solved++;});}
+ for(let year=1;year<=19;year++)assert.ok(L.eclipses({day:0,tilt:5.1,year}).count>=2,'no year without an eclipse');
+ for(let day=0;day<365;day+=13){const d=moment(2027,1,1)+day,n=B.noon(d,{lat:0,lon:0}),ahead=(Math.floor(d+.5)-n)*1440;assert.ok(Math.abs(L.late(day)-ahead)<.6,`the sundial's clock on day ${day}: ${L.late(day)}, the sky says ${ahead}`);
+  const dec=90-B.high('sun',n,{lat:0,lon:0}).alt;assert.ok(Math.abs(Math.abs(L.seasons({day,tilt:23.44,lat:0}).dec)-dec)<.5,'the sun of the seasons on day '+day);}
+ console.log(`The Sky Laboratory: ${list.length} experiments, ${count} numbers agree, ${solved} tasks can be solved.`);}
+
 // 10. Beyond Earth: every number in its texts, and the flight held against the rest of the Observatory
 {const F=await import('../assets/js/observatory/far.js'),{CENTER,ANDROMEDA}=await import('../assets/js/observatory/space.js'),stops=json('data/observatory/stops.json'),far=json('data/observatory/far.json');let count=0;const is=(got,want,by,why)=>assert.ok(Math.abs(got-want)<=by,`${why}: ${got}, not ${want}`);
  const run={cannon:F.cannon,echo:F.echo,voyager:F.voyager,parallax:(v,c)=>F.sway(v,far.stars[c]),transit:F.transit,around:(v,c)=>F.around(v,far.figures[c]),s2:(v,c)=>F.s2(v,+c),lamp:F.lamp,hubble:F.spread,relic:F.relic};

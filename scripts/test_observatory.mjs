@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial codex opening seeing unsure)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery laboratory beyond celestial codex opening seeing unsure)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -128,6 +128,28 @@ const parts={
   // without data, and without a script, every discovery can still be read
   v=await open({fails:true,routes:p=>p.route('**/benches.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
   v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
+ },
+ // The Sky Laboratory: guess, change, solve, and read the answer; every experiment at the ends of all its sliders; readable when nothing moves
+ async laboratory(){
+  const path='sky-laboratory.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},shown=p=>p.locator('.tt-case:visible'),answer=p=>p.evaluate(()=>document.querySelector('.tt-case:not([hidden]) .lab-answer').open);
+  const solve=(p,i)=>p.evaluate(i=>{const {S,put,tell}=skyLaboratory,s=S.x.tasks[i].solve;for(const k in s)if(k==='on'||k==='choice')S.set[k]=s[k];else put(k,s[k]);tell();},i);
+  let v=await open(),{page}=v;assert.equal(await shown(page).getAttribute('id'),'case-moon');assert.equal(await answer(page),false);await v.says('lab-now',/^Move the moon until it is full/);await v.says('lab-count',/Task 1 of 3/);
+  // a wrong guess is not corrected before the experiment has been done, or the answer opened
+  await page.click('.tt-case:visible .lab-guess label >> nth=0');assert.equal(await answer(page),false);
+  await page.focus('#lab-day');for(let i=0;i<118;i++)await page.keyboard.press('ArrowRight');await v.says('lab-now',/^Make a half moon/);await v.says('lab-news',/Task 1 done/);assert.match(await page.getAttribute('#lab-day','aria-valuetext'),/^14\.8$/);assert.match(await page.textContent('#tt-tell'),/full moon/);
+  await solve(page,1);await v.says('lab-now',/^Find the moon/);await solve(page,2);await v.says('lab-news',/All three done/);assert.equal(await answer(page),true);assert.match(await page.textContent('.tt-case:visible .lab-verdict'),/You guessed: “The earth’s shadow/);assert.equal(await page.locator('.tt-case:visible .lab-tasks .done').count(),3);
+  // buttons switch gases on and off; a light is read when every line has a partner and none is left over
+  await page.click('[data-case=lines]');assert.equal(new URL(page.url()).hash,'#lines');await page.click('[data-toggle=Hg]');await v.says('tt-numbers',/5 of 7/);await page.click('[data-toggle=Na]');await v.says('lab-now',/^Light 2/);await page.click('[data-toggle=Hg]');assert.equal(await page.getAttribute('[data-toggle=Hg]','aria-pressed'),'false');
+  await page.click('#lab-reset');await v.says('tt-numbers',/0 of 7/);await v.says('lab-now',/^Light 2/);
+  // it runs and stops; another experiment keeps what was set
+  await page.click('[data-case=loops]');await page.click('#tt-play');await page.waitForFunction(()=>skyLaboratory.S.set.day>120);await page.click('#tt-play');const day=await page.evaluate(()=>skyLaboratory.S.set.day);await page.click('[data-choice=still]');await v.says('tt-numbers',/never/);await page.click('[data-case=gravity]');await page.click('[data-case=loops]');assert.equal(await page.evaluate(()=>skyLaboratory.S.set.day),day);assert.equal(await page.getAttribute('[data-choice=still]','aria-pressed'),'true');
+  // every control at both ends and in the middle, together with the others at their starts and their ends
+  const sweep=async p=>{const bad=await p.evaluate(async()=>{const {S,list,choose,put,tell}=skyLaboratory,out=[];for(const x of list){choose(x);const sets=[];for(const s of x.sliders)for(const v of [s.from,(s.from+s.to)/2,s.to])sets.push([[s.id,v]]);for(const e of ['from','to'])sets.push(x.sliders.map(s=>[s.id,s[e]]));for(const c of x.choices||[null])for(const set of sets){for(const s of x.sliders)put(s.id,s.at);if(c)S.set.choice=c.id;if(x.toggles)S.set.on=x.toggles.map(t=>t.id);for(const [k,v] of set)put(k,v);tell();const m=/NaN|undefined|Infinity|∞/.exec(document.querySelector('#tt-view svg').outerHTML+document.getElementById('tt-numbers').textContent+document.getElementById('lab-sliders').textContent);if(m)out.push(`${x.id} ${c?.id||''} ${JSON.stringify(set)}: ${m[0]}`);}if(document.documentElement.scrollWidth>innerWidth)out.push(x.id+' is wider than the screen');}return out;});assert.deepEqual(bad,[]);};await sweep(page);await v.close();
+  // on a phone, in Spanish: the controls are large enough for a finger
+  v=await open({size:[390,844],lang:'es',hasTouch:true,hash:'#telescope'});assert.equal(await shown(v.page).getAttribute('id'),'case-telescope');await v.says('lab-now',/^Haz que aumente 20 veces/);for(const b of await v.page.locator('.lab-deck button:visible,#lab-sliders input,.lab-guess label:visible').all())assert.ok((await b.boundingBox()).height>=43.5);await sweep(v.page);await v.close();
+  // without data, and without a script, every question, answer and source can still be read
+  v=await open({fails:true,routes:p=>p.route('**/experiments.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await shown(v.page).count(),8);assert.equal(await v.page.locator('.lab-answer[open]').count(),8);await v.close();
  },
  // Beyond Earth: the flight, its stops, the experiment at each, and all of it readable when nothing moves
  async beyond(){
