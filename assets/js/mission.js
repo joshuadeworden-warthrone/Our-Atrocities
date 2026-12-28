@@ -57,7 +57,11 @@ if(art){
   line('Our Atrocities',820,900,32,'#a99e8e',500);
   art.setAttribute('aria-label',tr('Preview of your Guardian card','Vista previa de su tarjeta de Guardián')+(name?': '+name:''));
  };
- crest.onload=draw;crest.src='assets/img/guardians/emblem-1200.webp';
+ crest.onload=draw;
+ // The large emblem is only for the card, so it is fetched when a reader comes near it.
+ var fetchCrest=function(){if(!crest.src)crest.src='assets/img/guardians/emblem-1200.webp';};
+ if(window.IntersectionObserver){var near=new IntersectionObserver(function(list){if(list.some(function(x){return x.isIntersecting;})){near.disconnect();fetchCrest();}},{rootMargin:'600px'});near.observe(art);}else fetchCrest();
+ $('card-form').addEventListener('focusin',fetchCrest);
  $('card-form').addEventListener('input',function(){$('card-done').textContent='';draw();});
  $('card-form').addEventListener('submit',function(e){
   e.preventDefault();draw();

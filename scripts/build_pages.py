@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270201a"
+ASSET_V = "20270202a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -645,6 +645,8 @@ def main():
     build_icons.write(); print(f"Wrote data/control-center.json: {menu.write(events)} destinations")
     stamp_menus()
     stamp_moving()
+    import build_events_list
+    print(f"Wrote data/events-list.json: {build_events_list.write() // 1024} KB")
     # index.html is the Evidence Vault (the home page). atlas.html is the globe.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", lambda m: main_row("", "atlas.html"), atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)

@@ -5,6 +5,17 @@
  'use strict';
  var me=document.currentScript,base=me&&me.src?new URL('../../',me.src).href:document.baseURI,version=me&&me.src?new URL(me.src).search:'',more=null;
  var spanish=false;try{spanish=window.OAPrefs?window.OAPrefs.lang()==='es':JSON.parse(localStorage.getItem('oa-research-language'))==='es';}catch(e){}
+ // The emblem's turning Earth is 84 KB, so it waits until the page itself has loaded. Its first frame is already showing.
+ // Nobody who asked for less motion downloads it.
+ function turn(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('oa-reduce-motion'))return;
+  var strip=new Image();strip.fetchPriority='low';strip.src=base+'assets/img/logo-earth.webp';
+  (strip.decode?strip.decode():Promise.reject()).then(function(){document.documentElement.classList.add('oa-turning');},function(){});
+ }
+ function whenQuiet(){window.requestIdleCallback?requestIdleCallback(turn,{timeout:4000}):setTimeout(turn,600);}
+ // The Atlas goes on fetching its globe long after the load event, so there it waits for the globe (atlas-ux.js hides the loading note).
+ function settledPage(){var l=document.getElementById('oa-atlas-loading');if(!l||l.hidden){whenQuiet();return;}var o=new MutationObserver(function(){if(l.hidden){o.disconnect();whenQuiet();}});o.observe(l,{attributes:true,attributeFilter:['hidden']});}
+ if(document.readyState==='complete')settledPage();else addEventListener('load',settledPage);
  function box(){return document.querySelector('.cc');}
  function fetchMore(){
   if(!more)more=new Promise(function(done){
