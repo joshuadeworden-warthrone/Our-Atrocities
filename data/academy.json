@@ -132,7 +132,7 @@
     },
     {
       "id": "how-sure-can-we-be",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "How sure can we be?",
         "es": "¿Qué tan seguros podemos estar?"
@@ -144,7 +144,8 @@
       "learn": {
         "en": "Rate claims yourself with this archive's five ratings, say what would change your mind, and compare.",
         "es": "Califica afirmaciones con las cinco calificaciones de este archivo, di qué te haría cambiar de opinión y compara."
-      }
+      },
+      "minutes": 12
     }
   ]
 }
