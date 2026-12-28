@@ -194,12 +194,12 @@ function blend(base, mine, theirs) {  // Their list, without what this tab remov
 }
 
 export const store = {
-  data: null, kept: true, newer: false,  // kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
+  data: null, kept: true, newer: false, fresh: false,  // fresh: nothing was saved here when the page was opened. kept: false when the browser refuses to save. newer: what is saved comes from a later version of this page, so this tab must not touch it.
   passing: new Set(),  // Settings that are only for this visit
   pass(k, on = true) { on ? this.passing.add(k) : this.passing.delete(k); },
   seen: null, base: null,  // The saved text this tab read or wrote last, and what each part was then
   read() { let raw = null, s = null; try { raw = localStorage.getItem(KEY); s = JSON.parse(raw); } catch (e) {} if (!s || typeof s !== 'object' || Array.isArray(s)) s = null; this.newer = s?.v > V; if (this.newer) this.kept = false; return [raw, s]; },
-  load() { const [raw, s] = this.read(); this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
+  load() { const [raw, s] = this.read(); this.fresh = raw === null; this.data = clean(s); this.base = parts(this.data); this.seen = raw; return this.data; },
   sync() {  // Take in what another tab has saved since. Returns the names of the parts that changed here.
     const [raw, s] = this.read(); if (raw === this.seen || this.newer) return []; this.seen = raw;
     const D = this.data, B = this.base, theirs = clean(s), T = parts(theirs), M = parts(D), they = k => T[k] !== B[k], quiet = v => v.replace(/"(?:left|past)":[\d.]+,/g, ''), me = k => quiet(M[k]) !== quiet(B[k]), old = k => JSON.parse(B[k]), got = [];

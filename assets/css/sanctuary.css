@@ -501,3 +501,16 @@ html:has(.s-page){background:var(--soot,#0d0a08)}
 .now-page .s-review-list .s-find{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:30px;font-size:15px;max-width:none}
 @media(max-width:960px){.s-tabbed .s-library~[role=tabpanel]{grid-template-columns:repeat(2,minmax(0,1fr))}.s-source-list{columns:1}.now-page .s-review-list>ol,.s-review-more{grid-template-columns:1fr 1fr}.s-filter .s-all{margin-left:0}}
 @media(max-width:600px){.s-tabbed .s-library~[role=tabpanel]{grid-template-columns:minmax(0,1fr)}.is-shut>div>p:first-child{-webkit-line-clamp:2;line-clamp:2}.now-page .s-review-list>ol,.s-review-more{grid-template-columns:1fr}.s-tabs a{flex:1 1 30%;justify-content:space-between;padding-inline:12px}.s-theia div{flex-wrap:wrap}.s-theia button{flex:1 1 100%}}
+
+/* The guided first altar: one question, then three short steps, on the same sheet as a practice. */
+.is-welcome header{min-height:36px}.is-welcome header .s-link{margin:0}
+.w-ways{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0}.w-ways.is-six{grid-template-columns:repeat(6,minmax(0,1fr))}.w-ways.is-three{grid-template-columns:repeat(3,minmax(0,132px))}
+.w-ways button{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:1px solid #ffffff2e;border-radius:6px;background:#ffffff0a;overflow:hidden;text-align:left}
+.w-ways img{display:block;width:100%;height:auto;aspect-ratio:1.350;object-fit:cover;background:#231914}.is-six img,.is-three img{aspect-ratio:1}.w-ways b{padding:9px 11px 11px;font:500 16px/1.25 var(--serif);color:var(--pale)}
+.w-ways button:hover{border-color:var(--gold)}.w-ways [aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#d1ae7526}.w-ways [aria-pressed=true] b{color:#f0d6a6}
+.is-welcome .w-ready{margin-top:12px}.is-welcome .w-ready legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.is-welcome .s-hint{margin:8px 0 0}
+.s-tools.is-two{grid-template-columns:1fr 1fr}#s-app .s-panel>.s-more{margin-top:20px}.s-more::after{content:"+";margin-left:8px;color:var(--gold)}.s-more[aria-expanded=true]::after{content:"\2212"}.s-extra,.s-finer{display:grid;gap:18px}.s-finer{gap:10px}#s-app .s-panel>.s-extra{margin-top:12px}
+@media(max-width:640px){.w-ways{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.w-ways.is-six{grid-template-columns:repeat(3,minmax(0,1fr))}.w-ways.is-three{grid-template-columns:repeat(3,minmax(0,1fr))}.w-ways img{aspect-ratio:2.200}.is-six img,.is-three img{aspect-ratio:1.500}.w-ways b{padding:7px 9px 9px;font-size:15px}}
+@media(max-height:480px) and (orientation:landscape){.w-ways img{aspect-ratio:2.600}}
+@media(forced-colors:active){.w-ways [aria-pressed=true]{outline:3px solid Highlight}}
+@media(min-width:1001px) and (orientation:landscape){.s-now.is-welcome{left:16px;bottom:16px;transform:none;width:420px;max-height:calc(100% - 96px);padding:16px 24px 20px;border-bottom:1px solid var(--edge-line);border-radius:10px}.w-ways,.w-ways.is-six{grid-template-columns:1fr 1fr}.w-ways.is-six{grid-template-columns:repeat(3,minmax(0,1fr))}}
