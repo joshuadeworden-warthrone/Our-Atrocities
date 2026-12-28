@@ -129,7 +129,7 @@
       var old = function (id) { var j = pictures.get(p.id + ':' + id); return j && j.on ? over : 0; };
       p.ground_images.forEach(function (g, i) {
         var job = pictures.get(p.id + ':' + i); if (!job) return;
-        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(500, 1600, alt * EARTH_KM);
+        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(260, 760, alt * EARTH_KM);
         job.calm.value.set(old(sides.left), old(sides.right), split * canvas.width);
       });
       if (p.lens) p.lens.pictures.forEach(function (x) {
