@@ -94,6 +94,8 @@ def page(ctx, found):
 <section aria-labelledby="ob-h-mom"><h2 id="ob-h-mom">{es("Nights that people wrote down", "Noches que alguien dejó escritas")}</h2><p>{es("Go to the place and the hour. The sky is computed from the orbits, not arranged to fit the story, so you can check the story against it.", "Ve al lugar y a la hora. El cielo se calcula a partir de las órbitas, no se arregla para que encaje con la historia, así que puedes comprobar la historia con él.")}</p><ol class="ob-moments">{cards}</ol></section>
 <section class="ob-journey" id="through"><div><h2>{es("Sky Through Time", "El cielo a través del tiempo")}</h2><p>{es("Did an eclipse stop a war? Could the sun have gone dark at Passover? Which star stood over Caesar’s Rome? Eleven old records, held against the computed sky, with what it proves and what it cannot.", "¿Paró un eclipse una guerra? ¿Pudo oscurecerse el Sol en la Pascua judía? ¿Qué estrella había sobre la Roma de César? Once registros antiguos frente al cielo calculado, con lo que demuestra y lo que no puede demostrar.")}</p>
 <p class="mu-row"><a class="ob-go" href="sky-through-time.html">{es("Test the records", "Poner a prueba los registros")}</a></p></div><a href="sky-through-time.html"><img src="assets/img/sky-through-time.webp" width="960" height="540" alt="" loading="lazy"></a></section>
+<section class="ob-journey" id="two-skies"><a href="two-skies.html"><img src="assets/img/two-skies.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Two Skies", "Dos cielos")}</h2><p>{es("Put the heavens of two dates side by side. See the star that stood still over the pyramids, the cross that sank below Jerusalem, and the ten days that a pope took out of 1582. Or choose two nights of your own.", "Pon el cielo de dos fechas uno junto a otro. Mira la estrella que se quedaba quieta sobre las pirámides, la cruz que se hundió bajo Jerusalén y los diez días que un papa quitó de 1582. O elige dos noches tuyas.")}</p>
+<p class="mu-row"><a class="ob-go" href="two-skies.html">{es("Compare two skies", "Comparar dos cielos")}</a></p></div></section>
 <section class="ob-journey" id="sacred"><div><h2>{es("The Sacred Sky", "El cielo sagrado")}</h2><p>{es("The same seven stars are Matariki, who remembers the dead, a Greek farmer’s clock and the wives of seven sages. Choose a thing in the sky and see it as others have: 25 voices, each with its own names, on the real sky of its place.", "Las mismas siete estrellas son Matariki, que recuerda a los muertos, el reloj de un campesino griego y las esposas de siete sabios. Elige una cosa del cielo y mírala como la han visto otros: 25 voces, cada una con sus nombres, sobre el cielo real de su lugar.")}</p>
 <p class="mu-row"><a class="ob-go" href="sacred-sky.html">{es("See what they saw", "Mira lo que vieron")}</a></p></div><a href="sacred-sky.html"><img src="assets/img/sacred-sky.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="discovery"><a href="age-of-discovery.html"><img src="assets/img/age-of-discovery.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Age of Discovery", "La era de los descubrimientos")}</h2><p>{es("Measure the earth with a shadow, tell the hour with a star, catch Mars leaving its circle. Ten instruments work under your hand, from 240 BCE to 1925, and each tells what it proved, what it did not, and who paid for it.", "Mide la Tierra con una sombra, di la hora con una estrella, descubre a Marte saliéndose de su círculo. Diez instrumentos funcionan en tus manos, del 240 a. C. a 1925, y cada uno cuenta lo que probó, lo que no, y quién pagó por ello.")}</p>
@@ -122,23 +124,25 @@ def search_index():
     from build_sacred import search_index as sacred
     from build_discovery import search_index as discovery
     from build_globe import search_index as globe
+    from build_two_skies import search_index as skies
     from build_laboratory import search_index as laboratory
     from build_beyond import search_index as beyond
     from build_celestial import search_index as celestial
     from build_codex import search_index as codex
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + skies() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
     from build_sacred import write as sacred  # the third, The Sacred Sky
     from build_discovery import write as discovery  # the fourth, Age of Discovery
     from build_globe import write as globe  # the Celestial Globe
+    from build_two_skies import write as skies  # Two Skies
     from build_laboratory import write as laboratory  # the Sky Laboratory
     from build_beyond import write as beyond  # the fifth, Beyond Earth
     from build_celestial import write as celestial  # the sixth, the Celestial Sanctuary
     from build_codex import write as codex  # the Celestial Codex
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); skies(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context
