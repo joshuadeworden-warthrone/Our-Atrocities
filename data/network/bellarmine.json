@@ -162,6 +162,9 @@
     "treccani",
     "vatican",
     "bruno"
+   ],
+   "see": [
+    "power:bruno"
    ]
   },
   {
@@ -324,6 +327,13 @@
  },
  "power": [
   {
+   "ref": "power:bruno",
+   "say": {
+    "en": "The case of Giordano Bruno: what the record shows, and what is disputed about why he died.",
+    "es": "El caso de Giordano Bruno: lo que muestra el registro y lo que se discute sobre por qué murió."
+   }
+  },
+  {
    "ref": "scene:galileo/decree",
    "say": {
     "en": "The film’s scene on 1616, with the paper that nobody signed.",
@@ -397,14 +407,21 @@
       "en": "Suspends the book of Copernicus until it is corrected",
       "es": "Suspende el libro de Copérnico hasta que se corrija"
      }
+    },
+    {
+     "ref": "power:copernicus",
+     "words": {
+      "en": "suspended until it is corrected",
+      "es": "suspendido hasta que se corrija"
+     }
     }
    ]
   }
  ],
  "missing": [
   {
-   "en": "Giordano Bruno has no page or record here yet. The list of eight statements is lost. Some historians think that the moving Earth was probably on it, and others say that Copernicus had nothing to do with his death.",
-   "es": "Giordano Bruno aún no tiene página ni registro aquí. La lista de las ocho proposiciones se ha perdido. Algunos historiadores creen que probablemente incluía la Tierra en movimiento, y otros dicen que Copérnico no tuvo nada que ver con su muerte."
+   "en": "Giordano Bruno has a case in The Sky and Power but no page of his own here yet. The list of eight statements is lost. Some historians think that the moving Earth was probably on it, and others say that Copernicus had nothing to do with his death.",
+   "es": "Giordano Bruno tiene un caso en El cielo y el poder, pero aún no una página propia aquí. La lista de las ocho proposiciones se ha perdido. Algunos historiadores creen que probablemente incluía la Tierra en movimiento, y otros dicen que Copérnico no tuvo nada que ver con su muerte."
   },
   {
    "en": "What he did in other cases of the Inquisition is not told here.",

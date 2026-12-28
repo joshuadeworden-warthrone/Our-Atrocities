@@ -1,0 +1,148 @@
+{
+  "event": "guatemala-maya-genocide",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "More than 200,000 people were killed or disappeared in Guatemala's war.",
+      "label": "well-documented",
+      "why": "The figure is the truth commission's own estimate. The second source repeats the commission, so it is one finding, not two.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 2",
+          "excerpt": "the CEH estimates that the number of persons killed or disappeared as a result of the fratricidal confrontation reached a total of over 200,000",
+          "shows": "The commission's estimate."
+        },
+        {
+          "source": "s2",
+          "locator": "Background",
+          "excerpt": "A UN-backed truth commission found that some 200,000 people were killed or disappeared during Guatemala’s 36-year civil war (1960-1996).",
+          "shows": "Amnesty International repeating it."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "State forces and allied paramilitary groups did 93 percent of the violations the commission documented, and most victims were Maya.",
+      "label": "well-documented",
+      "why": "These are the commission's counts from the cases it registered. No second count has been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 15",
+          "excerpt": "state forces and related paramilitary groups were responsible for 93% of the violations documented by the CEH, including 92% of the arbitrary executions and 91% of forced disappearances",
+          "shows": "Who was responsible."
+        },
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 1",
+          "excerpt": "Eighty-three percent of fully identified victims were Mayan and seventeen percent were Ladino.",
+          "shows": "Who the victims were."
+        },
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 86",
+          "excerpt": "The CEH registered 626 massacres attributable to these forces.",
+          "shows": "The number of massacres."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Between 1981 and 1983, agents of the Guatemalan state committed acts of genocide against Maya groups.",
+      "label": "established",
+      "why": "The UN-backed truth commission concluded it in 1999 for four regions. In 2018 a Guatemalan court found unanimously that the army committed genocide against the Maya Ixil, even as it acquitted the man on trial. Ríos Montt's denial concerns his own guilt and is rated in claim 5.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 122",
+          "excerpt": "the CEH concludes that agents of the State of Guatemala, within the framework of counterinsurgency operations carried out between 1981 and 1983, committed acts of genocide against groups of Mayan people which lived in the four regions analysed",
+          "shows": "The commission's conclusion."
+        },
+        {
+          "source": "s9",
+          "locator": "Second paragraph",
+          "excerpt": "The court unanimously found that the State of Guatemala, and more specifically the Guatemalan army, committed genocide and crimes against humanity against the Maya Ixil population during the de facto government of Efraín Ríos Montt (1982-1983).",
+          "shows": "A court's finding, reported by trial monitors."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "A Guatemalan court convicted Efraín Ríos Montt of genocide on May 10, 2013, and the Constitutional Court overturned the conviction days later.",
+      "label": "well-documented",
+      "why": "Amnesty International reported both rulings. Neither court's ruling has been opened.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Opening",
+          "excerpt": "Guatemala’s Constitutional Court on Monday overturned the recent conviction and sentencing of former military ruler Efrain Rios Montt for genocide and crimes against humanity.",
+          "shows": "The conviction and its overturning, reported May 21, 2013."
+        },
+        {
+          "source": "s2",
+          "locator": "Background",
+          "excerpt": "Ríos Montt had been convicted and sentenced to 80 years for his role as the intellectual author of the killings of 1,771 individuals",
+          "shows": "The sentence and what it was for."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Ríos Montt himself was responsible for the genocide.",
+      "label": "contested",
+      "why": "A trial court found that he was and the conviction was then overturned. He told the court he ordered nothing. No final judgment on him is in the opened sources.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Background",
+          "excerpt": "Ríos Montt had been convicted and sentenced to 80 years for his role as the intellectual author of the killings of 1,771 individuals and the forced displacement of tens of thousands more from the Ixil triangle region",
+          "shows": "The trial court's finding."
+        }
+      ],
+      "against": [
+        {
+          "source": "s7",
+          "locator": "Ríos Montt's statement to the court",
+          "excerpt": "I never authorized, I never proposed, I never ordered acts against any ethnic or religious group.",
+          "shows": "His denial, in his own statement to the trial court."
+        },
+        {
+          "source": "s2",
+          "locator": "Opening",
+          "excerpt": "Guatemala’s Constitutional Court on Monday overturned the recent conviction and sentencing of former military ruler Efrain Rios Montt for genocide and crimes against humanity.",
+          "shows": "The conviction did not stand."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "United States military aid helped train Guatemalan officers in counterinsurgency, and that bore on the violations.",
+      "label": "established",
+      "why": "The truth commission found it, and the United States president said in Guatemala in 1999 that such support was wrong.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Conclusions, paragraph 13",
+          "excerpt": "military assistance was directed towards reinforcing the national intelligence apparatus and for training the officer corps in counterinsurgency techniques, key factors which had significant bearing on human rights violations during the armed confrontation",
+          "shows": "The commission's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Remarks of March 10, 1999",
+          "excerpt": "support for military forces or intelligence units which engage in violent and widespread repression of the kind described in the report was wrong, and the United States must not repeat that mistake",
+          "shows": "The president's acknowledgment."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

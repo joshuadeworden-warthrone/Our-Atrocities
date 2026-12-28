@@ -1,0 +1,168 @@
+{
+  "event": "armenian-genocide",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On April 24, 1915, Ottoman authorities arrested Armenian community leaders in Constantinople.",
+      "label": "established",
+      "why": "A United States presidential statement and the US Holocaust Memorial Museum's history agree. Nothing opened disputes the arrests.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "First paragraph",
+          "excerpt": "Beginning on April 24, 1915, with the arrest of Armenian intellectuals and community leaders in Constantinople by Ottoman authorities",
+          "shows": "The date and the arrests."
+        },
+        {
+          "source": "s10",
+          "locator": "Section \"World War I\"",
+          "excerpt": "Ottoman authorities arrested 240 Armenian leaders in Constantinople on April 24, 1915, and deported them east.",
+          "shows": "The number arrested, and that they were deported."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "In 1915 Armenians across the empire were deported and massacred on orders from the central government.",
+      "label": "established",
+      "why": "The United States ambassador reported it to Washington as it happened, and the museum's history says the same. Turkey's 2021 statement, opened for this rating, rejects the word genocide but does not deny the deaths.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Telegram 841, July 10, 1915",
+          "excerpt": "These measures are not in response to popular or fanatical demand, but are purely arbitrary and directed from Constantinople in the name of military necessity, often in districts where no military operations are likely to take place.",
+          "shows": "A report from the time that the orders came from the capital."
+        },
+        {
+          "source": "s5",
+          "locator": "Telegram 841, July 10, 1915",
+          "excerpt": "wholesale expulsions and deportations from one end of the Empire to the other accompanied by frequent instances of rape, pillage, and murder, turning into massacre",
+          "shows": "What the ambassador said was being done."
+        },
+        {
+          "source": "s10",
+          "locator": "Section \"Massacres and Deportations\"",
+          "excerpt": "Taking orders from the central government in Constantinople, regional officials implemented mass shootings and deportations, assisted by local civilians.",
+          "shows": "The same finding in a modern history."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "In 1919 an Ottoman military court found that leaders of the ruling party had organized massacres, and sentenced Talaat, Enver, Djemal and Dr. Nazim to death.",
+      "label": "well-documented",
+      "why": "The verdict was read in an English translation published by the Armenian National Institute. The Ottoman gazette that first printed it has not been opened, so it is not rated higher.",
+      "evidence": [
+        {
+          "source": "s12",
+          "locator": "Point 1 of the verdict",
+          "excerpt": "it is obvious that the massacres which took place in the Kaza of Boghazlayan (Ankara), the Sanjak of Yozgat, and the Vilayet of Trebizond, were organized and perpetrated by the leaders of the Ittihad and Terakki Party.",
+          "shows": "The court's finding on who organized the massacres."
+        },
+        {
+          "source": "s12",
+          "locator": "Sentences",
+          "excerpt": "Talaat, Enver, Djemal and Dr. Nazim are sentenced to death",
+          "shows": "The sentences. The four were not in the court's hands."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The destruction of the Armenians was genocide.",
+      "label": "established",
+      "why": "An association of genocide scholars resolved so without a dissenting vote, the museum's history describes it that way, and a cable from 1915 reports a plan against Armenians as a people. Turkey rejects the word; its statement is rated on its own in the next claim. No international court has tried the question, and this rating does not rest on one.",
+      "evidence": [
+        {
+          "source": "s11",
+          "locator": "Resolution of June 13, 1997",
+          "excerpt": "reaffirms that the mass murder of over a million Armenians in Turkey in 1915 is a case of genocide which conforms to the statutes of the United Nations Convention on the Prevention and Punishment of Genocide.",
+          "shows": "The scholars' finding, measured against the Genocide Convention."
+        },
+        {
+          "source": "s5",
+          "locator": "Telegram 841, quoting the consul at Harput",
+          "excerpt": "There seems to be a systematic plan to crush the Armenian race.",
+          "shows": "A report from 1915 that the target was the Armenians as a people."
+        },
+        {
+          "source": "s10",
+          "locator": "Opening paragraph",
+          "excerpt": "The Armenian genocide refers to the physical annihilation of ethnic Armenian Christian people living in the Ottoman Empire from spring 1915 through autumn 1916.",
+          "shows": "The museum's history calls it genocide."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Calling it genocide has no scholarly basis and is not supported by any evidence, as Turkey's Foreign Ministry said in 2021.",
+      "label": "disproven",
+      "why": "The ministry said it in answer to the United States president. The opened sources contradict both parts: genocide scholars have resolved that it was genocide, and reports from 1915 and an Ottoman court's own verdict are evidence of organized killing. The ministry also said the term has no legal basis. That part is not rated here; no court ruling on it has been opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Press Release No. 160, second paragraph",
+          "excerpt": "It is clear that the said statement does not have a scholarly and legal basis, nor is it supported by any evidence.",
+          "shows": "The ministry's statement, April 24, 2021."
+        }
+      ],
+      "against": [
+        {
+          "source": "s11",
+          "locator": "Resolution of June 13, 1997",
+          "excerpt": "reaffirms that the mass murder of over a million Armenians in Turkey in 1915 is a case of genocide",
+          "shows": "A scholarly basis: the resolution passed unanimously."
+        },
+        {
+          "source": "s5",
+          "locator": "Telegram 841, July 10, 1915",
+          "excerpt": "Reports from widely scattered districts indicate systematic attempt to uproot peaceful Armenian populations",
+          "shows": "Evidence from the time."
+        },
+        {
+          "source": "s12",
+          "locator": "Point 1 of the verdict",
+          "excerpt": "were organized and perpetrated by the leaders of the Ittihad and Terakki Party",
+          "shows": "Evidence from an Ottoman court."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "One and a half million Armenians were killed.",
+      "label": "contested",
+      "why": "Only the number is in question, not the killing. The United States House and president use 1.5 million. The museum's history gives at least 664,000 and possibly as many as 1.2 million, and says about 1.5 million Armenians lived in the empire.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "First clause",
+          "excerpt": "the killing of 1.5 million Armenians by the Ottoman Empire from 1915 to 1923",
+          "shows": "The House's figure, for 1915 to 1923."
+        },
+        {
+          "source": "s2",
+          "locator": "First paragraph",
+          "excerpt": "1½ million Armenians were deported, massacred, or marched to their deaths in a campaign of extermination",
+          "shows": "The president's figure."
+        }
+      ],
+      "against": [
+        {
+          "source": "s10",
+          "locator": "Opening paragraph",
+          "excerpt": "There were approximately 1.5 million Armenians living in the Empire. At least 664,000 and possibly as many as 1.2 million died during the genocide.",
+          "shows": "A lower range, for 1915 to 1916."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

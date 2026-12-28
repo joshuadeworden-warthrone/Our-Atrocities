@@ -4,7 +4,7 @@
  var root=$('desk-content'),params=new URLSearchParams(location.search),records=[],collections=[],sourceMap=new Map(),noteTimer=null;
  var tr=R.tr;
  function msg(text){var st=$('desk-status');if(st)st.textContent=text;}
- function get(path){return fetch(path).then(function(r){if(!r.ok)throw Error(path);return r.json();});}
+ function get(path){return fetch(path,/events\.json/.test(path)?{priority:'low'}:undefined).then(function(r){if(!r.ok)throw Error(path);return r.json();});}
  function optional(path){return get(path).catch(function(){return null;});}
  function asArray(x,k){return Array.isArray(x)?x:(x&&x[k])||[];}
  function lookup(){return Promise.all([get('data/events.json'),get('data/good.json'),optional('data/expansion.json'),optional('data/collections.json'),optional('data/current-patches.json')]).then(function(a){

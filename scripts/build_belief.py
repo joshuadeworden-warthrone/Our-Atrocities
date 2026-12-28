@@ -236,7 +236,7 @@ def main_page(data, records, profiles, header, seo, version):
     areas = "".join(f'<li id="area-{a["id"]}" class="is-{a["state"]}"><h3>{es(a["name"], a["es"])}</h3><p class="bp-area-state">{es(*STATES[a["state"]])}</p><p>{e_(a["text"])}</p>' + (f'<ul>' + "".join(f'<li><a href="{u}">{e_(n)}</a></li>' for n, u in a["links"]) + "</ul>" if a["links"] else "") + "</li>" for a in data["areas"])
     body = f"""<a class="skip" href="#main">Skip to content</a>{header}
 <main class="now-page bp-page" id="main">
-<section class="bp-hero" aria-labelledby="bp-title">{image(hero, "assets/img/belief-hero.webp", ' fetchpriority="high"')}
+<section class="bp-hero" aria-labelledby="bp-title">{image(hero, "assets/img/belief-hero.webp", ' srcset="assets/img/belief-hero-small.webp 800w, assets/img/belief-hero.webp 1920w" sizes="100vw" fetchpriority="high"')}
 <div class="bp-intro"><h1 id="bp-title" data-es="Creencia y poder">Belief &amp; Power</h1><p class="bp-line" data-es="Fe · Civilización · Conflicto · Humanidad">Faith · Civilization · Conflict · Humanity</p>
 <p class="now-lede" data-es="Las creencias de la humanidad, las instituciones que crearon y las consecuencias que dejaron.">Humanity’s beliefs, the institutions they created, and the consequences they left behind.</p>
 <a class="bp-door" href="sanctuary.html"><img src="assets/sanctuary/place-chamber.webp" alt="" width="132" height="88"><span><b data-es="Visitar el Santuario">Visit the Sanctuary</b><span data-es="Un lugar tranquilo para encender una vela, recordar y reflexionar.">A quiet place to light a candle, remember and reflect.</span></span></a></div>

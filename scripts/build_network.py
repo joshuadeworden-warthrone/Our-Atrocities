@@ -24,6 +24,7 @@ PLACES = {  # what each kind of record is called on a subject page, and what a v
     "benches": ({"en": "Age of Discovery", "es": "La era de los descubrimientos"}, {"en": "Use the instrument", "es": "Usa el instrumento"}),
     "stops": ({"en": "Beyond Earth", "es": "Más allá de la Tierra"}, {"en": "Fly there and measure", "es": "Vuela allí y mide"}),
     "records": ({"en": "Sky Through Time", "es": "El cielo a través del tiempo"}, {"en": "Test an old record", "es": "Pon a prueba un registro antiguo"}),
+    "power": ({"en": "The Sky and Power", "es": "El cielo y el poder"}, {"en": "Weigh the case", "es": "Sopesa el caso"}),
     "codex": ({"en": "Celestial Codex", "es": "Códice Celeste"}, {"en": "Read the record", "es": "Lee el registro"}),
     "belief": ({"en": "Belief & Power", "es": "Creencia y poder"}, {"en": "Read the answer", "es": "Lee la respuesta"}),
     "history": ({"en": "Country histories", "es": "Historias de países"}, {"en": "Read it in the country’s history", "es": "Léelo en la historia del país"}),
@@ -32,7 +33,7 @@ PLACES = {  # what each kind of record is called on a subject page, and what a v
     "subject": ({"en": "Person", "es": "Persona"}, {"en": "Open the page", "es": "Abre la página"}),
     "doc": ({"en": "Document", "es": "Documento"}, {"en": "Read it below", "es": "Léelo más abajo"}),
 }
-SKY = {"moments": "observatory.html#moment={}", "benches": "age-of-discovery.html#{}", "stops": "beyond-earth.html#{}", "records": "sky-through-time.html#{}"}
+SKY = {"moments": "observatory.html#moment={}", "benches": "age-of-discovery.html#{}", "stops": "beyond-earth.html#{}", "records": "sky-through-time.html#{}", "power": "sky-and-power.html#{}"}
 
 @lru_cache(None)
 def read(path): return json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -221,7 +222,7 @@ def page(ctx, s):
     body = "".join(f'<section class="kn-part" id="{k}" aria-labelledby="kn-h-{k}"><header><h2 id="kn-h-{k}">{es(*h)}</h2>{f"<p>{es(*say)}</p>" if say else ""}</header><div>{inner}</div></section>' for k, h, say, inner in parts)
     index = "".join(f'<li><a href="#{k}">{es(*h)}</a></li>' for k, h, *_ in parts if k not in ("agree", "missing"))
     title = f"{s['name']['en']}: life, documents" + (", film and sky" if "film" in s else " and the arguments around him")
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e_(title)} | Our Atrocities</title>{ctx["seo"](title, s["lead"]["en"], here)}<link rel="stylesheet" href="{root}assets/css/research.css?v={v}"><link rel="stylesheet" href="{root}assets/css/network.css?v={css}"></head>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e_(title)} | Our Atrocities</title><link rel="icon" href="{root}assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{root}assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">{ctx["seo"](title, s["lead"]["en"], here)}<link rel="stylesheet" href="{root}assets/css/research.css?v={v}"><link rel="stylesheet" href="{root}assets/css/network.css?v={css}"></head>
 <body class="kn-page"><!-- Written by scripts/build_network.py. Edit data/network/{s["id"]}.json, not this page. --><a class="skip" href="#main">Skip to content</a>{ctx["header"](root)}
 <main id="main" class="kn"><header class="kn-top"><div><p class="kn-up"><a href="{root}web.html">{es("Historical Web", "Red histórica")}</a></p><h1>{two(s["name"])}</h1><p class="kn-dates">{two(s["dates"])}</p><p class="kn-lead">{two(s["lead"])}</p>
 <nav aria-label="On this page" data-es-label="En esta página"><ul class="kn-index">{index}</ul></nav><p class="kn-act">{save(f"{here}#main", s["name"], {"en": s["dates"]["en"] + ". Everything here about him", "es": s["dates"]["es"] + ". Todo lo que hay aquí sobre él"}, ("Save this page", "Guardar esta página"))}<a href="{root}workspace.html#investigations">{es("Your research workspace", "Tu espacio de investigación")}</a></p></div>

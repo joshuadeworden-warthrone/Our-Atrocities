@@ -3,7 +3,7 @@
 Texts, facts and sources stand in data/observatory/codex.json, each paragraph with the sources it rests on. A source that begins with @ is a part of the Observatory that carries sources of its own.
 The pages are complete without JavaScript. assets/js/observatory/codex.js adds where the thing stands right now. docs/observatory.md explains the data. scripts/build_observatory.py runs this.
 """
-import json
+import json, pathlib
 from build_museum import foot as inside
 from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, stamp, two
 
@@ -65,14 +65,17 @@ def records():
 
 def head(ctx, title, say, url, root, css, version, image=None):
     files = json.dumps({"imports": {f"{root or './'}assets/js/observatory/{p.name}": f"{root or './'}assets/js/observatory/{p.name}?v={version}" for p in SCRIPTS}})
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e_(title)} | Our Atrocities</title>{ctx["seo"](title, say, url)}<link rel="stylesheet" href="{root}assets/css/research.css?v={ctx["version"]}">{"".join(f'<link rel="stylesheet" href="{root}assets/css/{n}.css?v={css}">' for n in ("observatory", "codex"))}<script type="importmap">{files}</script></head>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{e_(title)} | Our Atrocities</title><link rel="icon" href="{root}assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="{root}assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">{ctx["seo"](title, say, url)}<link rel="stylesheet" href="{root}assets/css/research.css?v={ctx["version"]}">{"".join(f'<link rel="stylesheet" href="{root}assets/css/{n}.css?v={css}">' for n in ("observatory", "codex"))}<script type="importmap">{files}</script></head>'''
 
 def foot(ctx, root, version):
     a = lambda url, en, sp: f'<a href="{root}{url}">{es(en, sp)}</a>'
     return f'''<p class="ob-foot">{a("observatory.html", "The Celestial Observatory", "El Observatorio Celeste")} {a("celestial-codex.html", "Celestial Codex", "Códice Celeste")} {a("sky-through-time.html", "Sky Through Time", "El cielo a través del tiempo")} {a("sacred-sky.html", "The Sacred Sky", "El cielo sagrado")} {a("age-of-discovery.html", "Age of Discovery", "La era de los descubrimientos")} {a("beyond-earth.html", "Beyond Earth", "Más allá de la Tierra")} {a("celestial-sanctuary.html", "Celestial Sanctuary", "Santuario Celeste")} {a("methodology.html", "How we weigh evidence", "Cómo evaluamos las pruebas")} <label>Language / Idioma <select id="cx-lang"><option value="en">English</option><option value="es">Español</option></select></label></p></main>{inside(root, ctx["footer"])}
 <script defer src="{root}assets/js/research-tools.js?v={ctx["version"]}"></script><script defer src="{root}assets/js/shared-navigation.js?v={ctx["version"]}"></script><script type="module" src="{root}assets/js/observatory/codex.js?v={version}"></script></body></html>'''
 
-def figure(r, root): p = r["picture"]; return f'<img src="{root}{p["file"]}" width="{p["width"]}" height="{p["height"]}" alt="{e_(p["alt"]["en"])}" data-es-alt="{e_(p["alt"]["es"])}">'
+def figure(r, root):
+    p = r["picture"]; cut = p["file"].replace(".webp", "-m.webp")  # scripts/make_page_pictures.py
+    sizes = f' srcset="{root}{cut} 800w, {root}{p["file"]} {p["width"]}w" sizes="100vw" fetchpriority="high"' if (ROOT / cut).exists() else ""
+    return f'<img src="{root}{p["file"]}"{sizes} width="{p["width"]}" height="{p["height"]}" alt="{e_(p["alt"]["en"])}" data-es-alt="{e_(p["alt"]["es"])}">'
 
 def small(r): return f'<img src="{r["picture"]["file"].replace(".webp", "-s.webp")}" width="208" height="156" alt="" loading="lazy">'
 

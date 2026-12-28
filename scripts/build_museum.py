@@ -134,6 +134,13 @@ def foot(root, footer): return re.sub(r'href="(?!https?:)', f'href="{root}', foo
 
 def seconds(f, journey, lang="en"): return sum(f["timing"][lang][s["id"]]["seconds"] for s in f["scenes"] if not journey.get("scenes") or s["id"] in journey["scenes"])
 
+FRAME = "(max-width:650px) 62vw, 100vw"  # the frame is cropped to a tall screen and darkened, so phones take the 800 px cut
+def frames(p, root=""):
+    """Every width of a film's opening picture, with the phone cut from scripts/make_page_pictures.py."""
+    cut = re.sub(r"-\d+\.webp$", "-800.webp", p["files"][0][0])
+    files = p["files"] + ([[cut, 800]] if (ROOT / cut).exists() else [])
+    return ", ".join(f"{root}{x[0]} {x[1]}w" for x in files)
+
 def small(p, width=960): return next((x for x in p["files"] if x[1] <= width), p["files"][-1])
 
 def exhibition(f, header, seo, version, footer, standards):
@@ -199,7 +206,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
 <p class="mu-hidden" id="mu-hidden" hidden></p>
 <p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button><button type="button" class="mu-closer" id="mu-closer" hidden>{icon(part("zoom-in"))}<span>{es("Look closer", "Mirar de cerca")}</span></button>
-<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
+<div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{frames(poster, root)}" sizes="{FRAME}" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
 <p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button><button type="button" class="mu-link" data-start="described">{es("Watch with the pictures described aloud", "Ver con las imágenes descritas en voz alta")}</button></p></div></div>
 <div class="mu-ask" id="mu-ask" hidden></div>
 <div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p>{related}</div></div>
@@ -251,7 +258,7 @@ def lobby(all_films, header, seo, version, footer):
     status = lambda f: es("Open", "Abierta") + (" · " + es("under review", "en revisión") if f["status"] != "published" else "")
     for f in all_films:
         p, j = f["pictures"][f["poster"]], f["journeys"]; page = f"museum/{f['id']}.html"
-        hall.append(f'<article class="mu-hall" data-film="{f["id"]}"><a class="mu-hall-pic" href="{page}" tabindex="-1" aria-hidden="true"><img src="{small(p)[0]}" srcset="{", ".join(f"{x[0]} {x[1]}w" for x in p["files"])}" sizes="100vw" alt=""{at_(f)} {"fetchpriority=high" if f is all_films[0] else "loading=lazy"}></a><div><p class="mu-state">{status(f)}</p><h2><a href="{page}">{two(f["title"])}</a></h2><p class="mu-big">{two(f["question"])}</p><p>{two(f["summary"])}</p><p class="mu-start"><a class="btn primary" data-enter href="{page}">{es("Enter the exhibition", "Entrar en la exposición")}</a><a class="btn" data-continue href="{page}" hidden></a></p><p class="mu-small">{minutes(seconds(f, j[0]))} {es("minutes, or", "minutos, o")} {minutes(seconds(f, j[1]))} {es("for the highlights", "para lo esencial")} · {two(f["period"])} · {len(f["objects"])} {es("objects and places", "objetos y lugares")} · {len(f["sources"])} {es("sources", "fuentes")} · English, español</p></div></article>')
+        hall.append(f'<article class="mu-hall" data-film="{f["id"]}"><a class="mu-hall-pic" href="{page}" tabindex="-1" aria-hidden="true"><img src="{small(p)[0]}" srcset="{frames(p)}" sizes="{FRAME}" alt=""{at_(f)} {"fetchpriority=high" if f is all_films[0] else "loading=lazy"}></a><div><p class="mu-state">{status(f)}</p><h2><a href="{page}">{two(f["title"])}</a></h2><p class="mu-big">{two(f["question"])}</p><p>{two(f["summary"])}</p><p class="mu-start"><a class="btn primary" data-enter href="{page}">{es("Enter the exhibition", "Entrar en la exposición")}</a><a class="btn" data-continue href="{page}" hidden></a></p><p class="mu-small">{minutes(seconds(f, j[0]))} {es("minutes, or", "minutos, o")} {minutes(seconds(f, j[1]))} {es("for the highlights", "para lo esencial")} · {two(f["period"])} · {len(f["objects"])} {es("objects and places", "objetos y lugares")} · {len(f["sources"])} {es("sources", "fuentes")} · English, español</p></div></article>')
         for s in f["scenes"]:
             when = s.get("when"); era = next((k for k, lo, hi, _ in PERIODS if when and lo <= when["from"] < hi), ""); region = s.get("region", ""); theme = s["theme"]
             if era and era not in eras: eras.append(era)

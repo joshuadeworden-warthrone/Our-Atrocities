@@ -7,7 +7,7 @@
 #tt-view svg{stroke:none;fill:none;stroke-width:1;position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
 #tt-view svg *{vector-effect:non-scaling-stroke}
 #tt-view .l{fill:none;stroke:#b89766;stroke-width:1.4}#tt-view .q{fill:none;stroke:#a5824c;stroke-width:1}#tt-view .thin{fill:none;stroke:#a5824c88;stroke-width:1}#tt-view .grid{fill:none;stroke:#b8976655;stroke-width:1}#tt-view .edge{fill:none;stroke:#d9c39a;stroke-width:1.8}
-#tt-view text{fill:#d9d3c4;font:500 15px/1 Inter,system-ui,sans-serif}#tt-view text.s{font-size:13.5px;fill:#b9b7b0}#tt-view text.big{font:500 25px/1 "Source Serif 4",Georgia,serif;fill:#f0d9a8;font-variant-numeric:lining-nums}#tt-view text.sign{font-size:18px;fill:#1a130a}
+#tt-view text{fill:#d9d3c4;font:500 15px/1 Inter,system-ui,sans-serif}#tt-view text.s{font-size:13.5px;fill:#b9b7b0}#tt-view text.big{font:500 25px/1 "Source Serif 4","Source Serif Stand-in","Source Serif Stand-in Times",Georgia,serif;fill:#f0d9a8;font-variant-numeric:lining-nums}#tt-view text.sign{font-size:18px;fill:#1a130a}
 #tt-view text.hour{font-size:14px}
 #tt-view .small text{font-size:13px}#tt-view .small text.s{font-size:12px}#tt-view .small text.big{font-size:20px}#tt-view .small text.sign{font-size:12px}#tt-place:empty{display:none}
 #tt-view .glow{fill:url(#glow)}#tt-view .sun{fill:#ffe9b0}#tt-view .star{fill:#eef3ff;stroke:#eef3ff55;stroke-width:6}#tt-view .point{fill:#d98b57}#tt-view .red{fill:#e58a5c}#tt-view .silver{fill:url(#metal)}#tt-view .brass,#tt-view .brassy{fill:url(#brass);stroke:#3a2a14;stroke-width:1}#tt-view .spot{fill:#ffe9b0}

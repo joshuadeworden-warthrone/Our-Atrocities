@@ -23,8 +23,10 @@
       return '<nav class="t-bar" aria-label="' + tr('On this page', 'En esta página') + '"><div>' + SECTIONS.map(function (s) { return '<a href="' + link(s[0]) + '"' + (s[0] === on ? ' aria-current="true"' : '') + '>' + s[1] + '</a>'; }).join('') + '</div><a class="btn primary" href="' + link('build') + '"' + (on === 'build' ? ' aria-current="page"' : '') + '>' + tr('Make an assignment', 'Crear una tarea') + '</a></nav>';
     }
     function hero(p, title, lead) {
-      document.querySelectorAll('.t-photo').forEach(function (x) { x.remove(); }); document.body.classList.toggle('is-lesson', !!p && p !== D.class.hero);
-      h.head(title, lead); if (!p) return;
+      // The front page's own picture stands in teachers.html already, so it is showing before this script runs.
+      var first = document.querySelector('.t-photo[data-first]'), keep = first && p === D.class.hero && first.querySelector('img').getAttribute('src') === p.src;
+      document.querySelectorAll('.t-photo').forEach(function (x) { if (x !== first || !keep) x.remove(); }); document.body.classList.toggle('is-lesson', !!p && p !== D.class.hero);
+      h.head(title, lead); if (!p || keep) return;
       document.querySelector('.desk-hero').insertAdjacentHTML('beforeend', '<figure class="t-photo"><div><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" style="' + spot(p) + '"></div><figcaption>' + esc(p.caption) + ' <a href="' + esc(h.safeURL(p.link)) + '" target="_blank" rel="noopener">' + esc(p.credit) + '</a></figcaption></figure>');
     }
 
@@ -98,7 +100,7 @@
     var sum = function (xs) { return xs.reduce(function (n, x) { return n + x[0]; }, 0); };
     function begin() {
       var S = D.class.start, c = D.cases[S.case], a = c.one[0].scan;
-      return '<section class="t-part bleed is-paperband t-begin" id="begin"><div class="t-desk"><img class="t-letter" src="' + esc(a.src) + '" alt="' + esc(a.alt) + '"><img class="t-snap" src="' + small(c.cover) + '" alt="' + esc(c.cover.alt) + '"></div><div class="t-about"><h2>' + tr('Start here', 'Empiece aquí') + '</h2><p class="t-big">' + tr('Ten minutes to prepare. One class to teach.', 'Diez minutos para prepararla. Una clase para darla.') + '</p><p>' + esc(S.lead) + '</p><div class="t-min">' + S.class.map(function (x) { return '<span style="flex:' + x[0] + '"><b>' + x[0] + '</b>' + esc(x[1]) + '</span>'; }).join('') + '</div><div class="t-act2"><a class="btn t-dark" href="' + link('start') + '">' + tr('Open the lesson', 'Abrir la lección') + '</a><a href="' + deck('start-here') + '" download>' + tr('Download the slides', 'Descargar las diapositivas') + '</a></div><p class="t-credit">' + esc(a.caption) + ' ' + esc(a.credit) + '. ' + esc(c.cover.caption) + ' ' + esc(c.cover.credit) + '.</p></div></section>';
+      return '<section class="t-part bleed is-paperband t-begin" id="begin"><div class="t-desk"><img class="t-letter" loading="lazy" src="' + esc(a.src) + '" alt="' + esc(a.alt) + '"><img class="t-snap" loading="lazy" src="' + small(c.cover) + '" alt="' + esc(c.cover.alt) + '"></div><div class="t-about"><h2>' + tr('Start here', 'Empiece aquí') + '</h2><p class="t-big">' + tr('Ten minutes to prepare. One class to teach.', 'Diez minutos para prepararla. Una clase para darla.') + '</p><p>' + esc(S.lead) + '</p><div class="t-min">' + S.class.map(function (x) { return '<span style="flex:' + x[0] + '"><b>' + x[0] + '</b>' + esc(x[1]) + '</span>'; }).join('') + '</div><div class="t-act2"><a class="btn t-dark" href="' + link('start') + '">' + tr('Open the lesson', 'Abrir la lección') + '</a><a href="' + deck('start-here') + '" download>' + tr('Download the slides', 'Descargar las diapositivas') + '</a></div><p class="t-credit">' + esc(a.caption) + ' ' + esc(a.credit) + '. ' + esc(c.cover.caption) + ' ' + esc(c.cover.credit) + '.</p></div></section>';
     }
     function start() {
       var S = D.class.start, id = S.case, c = D.cases[id], steps = function (xs) { return '<ol class="t-steps">' + xs.map(function (x) { return '<li><span class="t-dial" style="--p:' + x[0] / 45 + '"><b>' + x[0] + '</b>min</span><div><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p></div></li>'; }).join('') + '</ol>'; };
