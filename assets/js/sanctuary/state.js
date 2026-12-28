@@ -1,7 +1,7 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 5;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing. See needs().
+const KEY = 'oa-sanctuary', V = 6;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 const WAX = ['ivory', 'white', 'gold', 'red', 'blue', 'green', 'black'], METAL = ['brass', 'silver', 'bronze', 'copper'];
 // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
@@ -142,6 +142,14 @@ function folders(v) { const seen = new Set(); return list(v, MOST_FOLDERS).map(f
 export const EVERY = ['once', 'month', 'year', 'new', 'full'], MOST_REMINDERS = 100;
 export function reminder(r) { const d = day(r?.day), title = words(r?.title, 80).trim(); return d && title ? { id: newId(), title, day: d, every: one(r.every, EVERY, 'once'), text: words(r.text, 600) } : null; }
 
+// The lights of the Celestial Sanctuary (celestial-sanctuary.html): a star whose light set out when someone was here, or when something happened.
+// star: its number in the Hipparcos catalogue. of: a record of the archive, or nothing when only the visitor knows. A year below 1 is written as astronomers do. month and day are 0 when they are not known.
+export const MOST_LIGHTS = 200;
+export function light(l) {
+  const whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b ? v : 0, star = whole(l?.star, 1, 130000), year = Number.isInteger(l?.year) && l.year >= -3000 && l.year <= 3000 ? l.year : null; if (!star || year === null) return null;
+  const month = whole(l.month, 1, 12), of = typeof l.of === 'string' && /^[a-z0-9-]{1,80}$/.test(l.of) ? l.of : ''; return { id: newId(), star, of, name: words(l.name, 120), text: words(l.text, 600), year, month, day: month ? whole(l.day, 1, 31) : 0, when: day(l.when) };
+}
+
 // The first altar a visitor sees. It is our own arrangement and follows no tradition.
 export const FIRST = { cloth: 'red', things: [
   { type: 'pillar', x: -.52, z: -.12, on: true }, { type: 'pillar', x: -.36, z: -.21, on: true }, { type: 'taper', x: .4, z: -.2, on: true }, { type: 'taper', x: .58, z: -.13, on: true },
@@ -150,7 +158,7 @@ export const FIRST = { cloth: 'red', things: [
 
 // An open tab that still runs version 1 would drop the things in LATER as soon as it saves an altar. So what holds one of them is marked as version 2, which makes that tab stand back
 // and ask to be loaded again. The same goes for version 3 and a practice with something in EXTRA. Everything else stays version 1, so that such a tab can go on saving.
-// Version 4 is for a mark of the journal on something that older versions know. Pages, folders and reminders have keys of their own, which every version leaves alone.
+// Version 4 is for a mark of the journal on something that older versions know. Pages, folders, reminders and lights have keys of their own, which every version leaves alone. A file with lights says version 6, because opening a file replaces everything.
 const marked = o => !!o && MARKS.some(k => o[k]);
 const newer = a => !!a && ((a.surface || 'own') !== 'own' || (a.things || []).some(o => NEWER.includes(o.type) || CHANGED.some(k => o[k] != null)));
 const needs = s => [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
@@ -167,15 +175,15 @@ function cleaned(s) {
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
     spreads: list(s.spreads, MOST_SPREADS).map(spread).filter(x => x.places.length), readings: list(s.readings, MOST_READINGS).map(reading).filter(r => r && r.cards.length === r.spread.places.length), table: table(s.table),
     candles: candles(s.candles), cast: cast(s.cast), casts: list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c)),
-    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean),
+    entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean),
     calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
-const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS };
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS };
 export const BIGGEST = 2e7;  // The largest file we open. A browser keeps about five million characters, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
 const parts = s => Object.fromEntries(Object.entries(clean(s)).map(([k, v]) => [k, plain(v)]));
@@ -216,7 +224,7 @@ export const store = {
     return this.kept;
   },
   // A file says version 4 or more when it holds something that an older copy of this page would drop while opening it.
-  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles and settings.', ...D, v: D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
+  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles, lights and settings.', ...D, v: D.lights.length ? V : D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
   check(text) {  // Throws when the file is not ours
     if (text.length > BIGGEST) throw new Error('too big');
     const s = JSON.parse(text); if (!s || !(s.v >= 1 && s.v <= V) || !Array.isArray(s.things)) throw new Error('not ours'); return clean(s);

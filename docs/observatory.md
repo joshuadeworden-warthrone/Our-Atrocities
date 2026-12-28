@@ -94,6 +94,16 @@ What is simplified, and said on the page:
 
 `expect` works as for the benches, and `check_sky.mjs` measures every number. `node scripts/build_og.js --beyond` draws the pictures.
 
+## The Celestial Sanctuary
+
+`celestial-sanctuary.html` is the sky of tonight over the visitor's place with three doors: **Sit** (a time of quiet, at true speed or with the whole night passing), **Remember** (a year, and a star whose light set out then) and **Kept** (the lights a visitor has kept). `scripts/build_celestial.py` writes the page, `celestial.js` runs it, and `lights.js` works out the rest without a page. `#sit`, `#remember` and `#kept` open a door; `#event=<id>` finds the light for a record.
+
+- **Which star.** `lights.json` holds how sure the distance of each named star is, as `[star, light-years]`: the larger of the error in the 1997 Hipparcos catalogue and the difference between that and the newer distance in `stars.json`. Stars unsure by more than a tenth, or fainter than magnitude 4.6, are not used. `python3 -I scripts/build_star_lights.py <catalogue.csv>` writes it. A star answers for a year when its light set out within that error (at least 0.3 years) and half a year; among those that can rise at the place, the nearest in time, surest, brightest and named come first. When none fits the page says so and shows the closest. For the last few years it says when the light will arrive.
+- **The archive.** `light-events.json` is written with the page: the published records that have a candle in the Eternal Flame and a first year. Decades such as "1880s" are left out.
+- **The sky of a past night** is the middle of the night after that day. The page says that the hour is our choice and the weather unknown.
+- **What is private.** Kept lights are the list `lights` in the Sanctuary's own saved data (`oa-sanctuary`, see `state.js`), so its copies, merging and erasing cover them. Nothing is saved before the visitor presses Keep. What they write never goes into an address, a request or Theia. The place is the one of the Living Sky (`oa-observatory`).
+- `node scripts/build_og.js --celestial` draws the pictures. `check_sky.mjs` part 11 checks every year since 1500 from four latitudes.
+
 ## A sky in a film
 
 ```json

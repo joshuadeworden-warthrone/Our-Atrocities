@@ -98,4 +98,18 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  {const n=(f,k)=>file('data/observatory/'+f).length/k;assert.equal(n('far-stars.bin',11),10050);assert.equal(n('far-galaxies.bin',9),10042);}
  console.log(`Beyond Earth: ${stops.length} stops, ${count} numbers agree.`);}
 
+// 11. The Celestial Sanctuary: the star that is named for a year did send its light then, and it can be seen at the hour that is given
+{const T=await import('../assets/js/observatory/lights.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con,ly,hip])=>({i,name,letter,con,ly,hip,mag:set.mag[i]})),sure=json('data/observatory/lights.json'),list=T.answers(set,names,sure),at=moment(2026,12,28),year=T.yearsAt(at);let found=0,close=0;
+ assert.ok(Math.abs(T.yearsAt(moment(2000,7,2))-2000.5)<.003);assert.ok(list.length>500&&list.every(s=>s.give>=.1&&s.give<=s.ly*.1+.05&&s.mag<=4.6));
+ // five distances that Hipparcos measured well, against the parallaxes of its second reduction (van Leeuwen 2007): Vega 130.23, Altair 194.95, Pollux 96.54, Regulus 41.13, Spica 13.06 thousandths of an arcsecond
+ for(const [n,plx] of [['Vega',130.23],['Altair',194.95],['Pollux',96.54],['Regulus',41.13],['Spica',13.06]]){const s=list.find(x=>x.name===n),ly=3261.564/plx;assert.ok(Math.abs(s.ly-ly)<=s.give,`${n}: ${s.ly} and ${ly}`);}
+ for(const lat of [64.1,40.7,0,-33.9])for(let y=1500;y<=2026;y++){const want=T.wanted(y),r=T.lightOf(list,want,year,lat);if(r.kind==='now')for(const s of [r.star,...r.others]){assert.ok(Math.abs(year-s.ly-want.y)<=Math.max(s.give,.3)+.5+1e-9,`${y}: ${s.name||s.hip} at ${s.ly}`);assert.ok(90-Math.abs(lat-s.dec)>12);}
+  else if(r.kind==='later')assert.ok(y>2015&&r.comes>year,y+' is on its way');else if(r.kind==='near')assert.ok(Math.abs(year-r.star.ly-want.y)<9,`${y}: the closest is ${r.star.ly}`);else assert.fail(`${y} has no answer: ${r.kind}`);found++;if(r.kind==='now')close++;}
+ assert.ok(close/found>.9,'most years have their star: '+close/found);assert.equal(T.lightOf(list,T.wanted(800),year,40).kind,'none');assert.equal(T.lightOf(list,T.wanted(2030),year,40).kind,'ahead');
+ // it stands high, in the dark, when the page says it does; and by the pole in summer, where it never gets dark, there is still an answer
+ for(const p of [{lat:40.7,lon:-74},{lat:-33.9,lon:151.2},{lat:64.1,lon:-21.9}])for(const y of [2001,1986,1968,1945,1914,1865]){const s=T.lightOf(list,T.wanted(y),year,p.lat).star,h=T.showing(at,p,set,s.i);assert.ok(h.alt>=11&&T.sunUp(h.d,p)<-11.5,`${y} from ${p.lat}: ${s.name} ${JSON.stringify(h)}`);assert.ok(Math.abs(T.stands(h.d,p,set,s.i).alt-h.alt)<.01);}
+ {const p={lat:69.6,lon:18.9},[a,b]=T.night(moment(2026,6,21,12),p);assert.ok(b>a&&b-a<.1);}
+ const records=json('data/observatory/light-events.json'),events=new Map(json('data/events.json').map(e=>[e.id,e]));assert.ok(records.length>200);for(const [id,name,,y,m,d] of records){const e=events.get(id);assert.equal(e.status,'published',id);assert.equal(e.title,name);assert.ok(e.date.start.startsWith((y<0?'-':'')+String(Math.abs(y)).padStart(4,'0')+(m?'-'+String(m).padStart(2,'0'):'')+(d?'-'+String(d).padStart(2,'0'):'')),id);}
+ console.log(`The Celestial Sanctuary: ${list.length} stars, ${found} years asked, ${Math.round(close/found*100)}% have a star of their own; ${records.length} records.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));
