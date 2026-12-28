@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -34,6 +34,25 @@ const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),tu
 const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
 
 const parts={
+ // Age of Discovery: a bench is chosen, set, run and dragged; all ten draw in every setting; and the texts stand without data or script
+ async discovery(){
+  const path='age-of-discovery.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({bench:ageOfDiscovery.S.bench.id,choice:ageOfDiscovery.S.choice?.id,v:ageOfDiscovery.S.v}));
+  let v=await open(),{page}=v;assert.equal((await S(page)).bench,'shadow');await v.says('tt-at',/^June 26, 240 BCE, 09:30/);assert.equal(await page.locator('.tt-case:visible').count(),1);
+  // to noon with the keys, then Syene: the sun stands overhead
+  await page.focus('#tt-slide');for(let i=0;i<150;i++)await page.keyboard.press('ArrowRight');await v.says('tt-numbers',/one 48th/);await page.click('#ad-choices [data-choice=syene]');await v.says('tt-numbers',/almost none/);assert.equal(await page.getAttribute('#ad-choices [data-choice=syene]','aria-pressed'),'true');assert.match(await page.textContent('#tt-tell'),/Shadow: 0\.4/);
+  // it runs, it can be dragged, and the arrows move the instrument itself
+  await page.click('[data-case=venus]');assert.equal(new URL(page.url()).hash,'#venus');await page.click('#tt-play');await page.waitForFunction(()=>ageOfDiscovery.S.v>4);await page.click('#tt-play');const box=await page.locator('#tt-view').boundingBox(),was=(await S(page)).v,x=box.x+box.width/3,y=box.y+box.height/2;
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+box.width/3,y,{steps:5});await page.mouse.up();near((await S(page)).v-was,50,3,'a drag over a third of the picture');await page.focus('#tt-view');const mid=(await S(page)).v;await page.keyboard.press('ArrowLeft');assert.ok((await S(page)).v<mid);
+  // the sextant gives a latitude only when the sun touches the sea
+  await page.click('[data-case=sextant]');await v.says('tt-numbers',/not yet/);await page.evaluate(()=>ageOfDiscovery.setTo(50.12));await v.says('tt-numbers',/18\.3° north/);
+  // every bench draws at both ends and in the middle of its slider, in every setting
+  const sweep=async p=>{for(const [id,from,to,choices] of await p.evaluate(()=>ageOfDiscovery.list.map(b=>[b.id,b.slide.from,b.slide.to,b.choices.map(c=>c.id)]))){await p.click(`[data-case=${id}]`);for(const c of choices.length?choices:[null])for(const at of [from,(from+to)/2,to]){if(c)await p.click(`#ad-choices [data-choice=${c}]`);await p.evaluate(at=>ageOfDiscovery.setTo(at),at);await p.waitForTimeout(60);const bad=await p.evaluate(()=>/NaN|undefined|Infinity/.exec(document.querySelector('#tt-view svg').outerHTML)?.[0]||/NaN|undefined|Infinity|∞/.exec(document.getElementById('tt-numbers').textContent+document.getElementById('tt-at').textContent)?.[0]||'');assert.equal(bad,'',`${id} ${c} at ${at}`);}assert.equal(await p.locator('.tt-case:visible').getAttribute('id'),'case-'+id);}};await sweep(page);await v.close();
+  // on a phone, in Spanish, nothing is wider than the screen
+  v=await open({size:[390,844],lang:'es',hasTouch:true,hash:'#leavitt'});assert.equal((await S(v.page)).bench,'leavitt');await v.says('tt-at',/^Estrella 842/);await sweep(v.page);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await v.close();
+  // without data, and without a script, every discovery can still be read
+  v=await open({fails:true,routes:p=>p.route('**/benches.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
+ },
  // Sky Through Time: a record is chosen, tested, run and turned; its address leads back to it; and it can be read when nothing moves
  async through(){
   const path='sky-through-time.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({record:skyThroughTime.S.record.id,reading:skyThroughTime.S.reading.id,d:skyThroughTime.S.d,held:skyThroughTime.S.held,k:[skyThroughTime.scene.look.az,skyThroughTime.scene.look.fov]}));
