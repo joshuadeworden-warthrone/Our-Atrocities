@@ -146,6 +146,18 @@ const server = http.createServer((req, res) => {
     }, seen);
     await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, 'beyond-earth.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
   }
+  // The Celestial Sanctuary: the winter sky over New York, with one star ringed, as the page draws it. Also the picture on the Observatory's page.
+  if (process.argv.includes('--celestial')) {
+    const page = await openPage(); await page.setViewportSize({ width: 1700, height: 1100 }); await page.goto(`http://localhost:${port}/celestial-sanctuary.html`); await page.waitForSelector('body[data-ready]'); await page.addStyleTag({ content: '#cs-stage>:not(#cs-view){visibility:hidden!important}#cs-stage{position:fixed!important;inset:0;width:1200px;height:675px!important;z-index:99999}' });
+    await page.waitForTimeout(400); await page.evaluate(() => { const C = celestialSanctuary; Object.assign(C.S, { live: false, d: 9859.62, place: { en: 'New York', es: 'Nueva York', lat: 40.71, lon: -74.01, zone: 'America/New_York' } }); C.S.home = C.S.place; C.scene.set({ d: C.S.d, lat: 40.71, lon: -74.01 }); C.at({ az: 158, alt: 32, fov: 58 }, 'Rigel'); }); await page.waitForTimeout(1500); const seen = 'data:image/png;base64,' + (await page.locator('#cs-view').screenshot()).toString('base64');
+    const small = await page.evaluate(async src => { const i = new Image(); i.src = src; await i.decode(); const c = document.createElement('canvas'); c.width = 960; c.height = 540; c.getContext('2d').drawImage(i, 0, 0, 960, 540); return c.toDataURL('image/webp', .94).split(',')[1]; }, seen); fs.writeFileSync(path.join(out, '../img/celestial-sanctuary.webp'), Buffer.from(small, 'base64'));
+    await page.setViewportSize({ width: 1200, height: 630 }); await page.evaluate(async (src) => {
+      document.body.innerHTML = `<style>body{margin:0;overflow:hidden}.og{position:relative;width:1200px;height:630px;color:#f3ead9;background:#04060b}.og img{position:absolute;inset:-20px 0 auto;width:100%}.og::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#04060bf2 4%,#04060b99 34%,#04060b00 62%)}.og div{position:absolute;z-index:1;left:64px;right:64px;bottom:44px}.og b{display:block;font:500 80px/1.02 "Source Serif 4",serif;letter-spacing:-.035em}.og span{display:block;margin:14px 0 24px;font:500 31px/1.3 "Source Serif 4",serif}.og i{font:600 21px/1 "OA Wordmark",serif;letter-spacing:.13em;text-transform:uppercase}</style>
+        <div class="og"><img alt=""><div><b>Celestial Sanctuary</b><span>Quiet under the real sky, and starlight from a year you remember.</span><i>Our Atrocities</i></div></div>`;
+      const img = document.querySelector('.og img'); img.src = src; await Promise.all([document.fonts.load('500 80px "Source Serif 4"'), document.fonts.load('600 21px "OA Wordmark"'), img.decode()]);
+    }, seen);
+    await page.waitForTimeout(500); await page.screenshot({ path: path.join(out, 'celestial-sanctuary.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return;
+  }
   if (process.argv.includes('--belief')) { await drawBelief(); await b.close(); server.close(); return; }
   if (process.argv.includes('--site')) { const page = await openPage(); await drawSite(page, port); await page.screenshot({ path: path.join(out, 'site.jpg'), type: 'jpeg', quality: 86 }); await b.close(); server.close(); return; }
   await drawKillers(); await drawBelief();

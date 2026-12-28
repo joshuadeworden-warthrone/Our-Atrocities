@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -34,6 +34,36 @@ const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),tu
 const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
 
 const parts={
+ // The Celestial Sanctuary: a light is found for a year, kept, changed, removed and brought back, all in this browser alone; a quiet time begins and ends; and the page can be read without the sky
+ async celestial(){
+  const NOW=()=>{const T=Date.UTC(2026,11,28,1),from=Date.now(),D=Date;globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super(T+D.now()-from);}static now(){return T+D.now()-from;}};};
+  const open=async(o={})=>{const v=await visit({path:'celestial-sanctuary.html',reducedMotion:'reduce',init:NOW,kept:{place:{en:'New York'}},...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},saved=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('oa-sanctuary')));
+  let v=await open({kept:{place:{en:'New York',es:'Nueva York',lat:40.71,lon:-74.01,zone:'America/New_York'}}}),{page}=v;await v.says('cs-when',/^Now, 20:0/);assert.equal(await saved(page),null,'nothing is saved by looking');const l=await light(page,'#cs-stage');assert.ok(l.dots>60,'stars '+JSON.stringify(l));
+  // what is missing or wrong is said, and nothing goes into the address
+  const ask=async(o)=>{for(const [k,x] of Object.entries(o))k==='month'?await page.selectOption('#cs-f-month',x):await page.fill('#cs-f-'+k,x);await page.click('#cs-form .cs-go');};
+  await page.click('#cs-remember');assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Whose light?');await ask({name:'<b>Rosa</b>'});await v.says('cs-f-error',/A year is all/);assert.equal(await page.evaluate(()=>document.activeElement.id),'cs-f-year');await ask({year:'1968',month:'2',day:'30'});await v.says('cs-f-error',/no such day/);await ask({year:'2031',day:''});await v.says('cs-f-error',/not come yet/);
+  await ask({year:'1968',month:'4',day:'4',text:'Two\nlines'});await v.says('cs-star',/^Sheratan$/);await v.says('cs-light',/59 years, give or take less than a year.*around 1968\./);await v.says('cs-stands',/up in the \w+ now/);assert.equal(await page.locator('#cs-found b').count(),0,'words stay words');assert.equal(await page.evaluate(()=>celestialSanctuary.scene.data.byStar.get(celestialSanctuary.ring).name),'Sheratan');assert.equal(await saved(page),null,'nor by asking');
+  await page.click('#cs-more button');const other=await page.textContent('#cs-star');assert.notEqual(other,'Sheratan');await page.click('#cs-keep');await v.says('cs-count',/\(1\)/);let s=(await saved(page)).lights;assert.deepEqual([s.length,s[0].name,s[0].year,s[0].month,s[0].day,s[0].text,s[0].when],[1,'<b>Rosa</b>',1968,4,4,'Two\nlines','2026-12-27']);assert.ok(await page.isHidden('#cs-keep'));
+  // the sky of that night, and back
+  await page.click('#cs-day');await v.says('cs-when',/^April 5, 1968, 00:0/);await page.click('#cs-back');await v.says('cs-when',/^Now/);
+  // kept: after a reload it is there, it can be changed, removed and brought back
+  await page.reload();await page.waitForSelector('body[data-ready]');await page.click('#cs-kept');assert.equal(await page.textContent('.cs-light b'),'<b>Rosa</b>');await page.click('.cs-light');assert.equal(await page.evaluate(()=>celestialSanctuary.scene.data.names.find(n=>n.i===celestialSanctuary.ring).hip),s[0].star);
+  await page.click('#cs-lights button:has-text("Change")');await ask({name:'Rosa'});await v.says('cs-star',new RegExp('^'+other+'$'));await page.click('#cs-keep');s=(await saved(page)).lights;assert.deepEqual([s.length,s[0].name],[1,'Rosa']);await page.click('#cs-kept');await page.click('#cs-lights button:has-text("Remove")');assert.equal((await saved(page)).lights.length,0);assert.equal(await page.evaluate(()=>document.activeElement.id),'cs-undo');await page.click('#cs-undo');assert.equal((await saved(page)).lights.length,1);
+  // too near, too far, and a record of the archive, which has an address of its own
+  await page.click('#cs-remember');await page.click('#cs-again').catch(()=>{});await ask({year:'2021'});await v.says('cs-light',/on its way.*around 2030/);await page.click('#cs-again');await ask({year:'800'});await v.says('cs-star',/Too long ago/);assert.ok(await page.isHidden('#cs-keep'));await page.click('#cs-again');
+  await page.fill('#cs-f-q','my lai');await page.click('#cs-hits button');await v.says('cs-for',/My Lai.*March 16, 1968/);assert.equal(await page.getAttribute('#cs-record','href'),'events/my-lai-massacre.html');assert.ok(existsSync(join(home,'events/my-lai-massacre.html')));await page.click('#cs-day');await v.says('cs-stands',/sky over S/);assert.ok(!/Rosa|1968/.test(page.url()),'nothing written goes into the address');
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.cs-sheet:visible').count(),0);assert.equal(await page.evaluate(()=>document.activeElement.id),'cs-remember');await page.click('#cs-back');
+  // sitting: the rest of the page steps back, a star speaks, Escape ends it
+  await page.click('#cs-sit');await page.click('.cs-choice label:has([value=night]) >> nth=0');await page.click('#cs-sit-form .cs-go');assert.ok(await page.isHidden('.cs-bar'));const from=await page.evaluate(()=>celestialSanctuary.S.d);await v.says('cs-line',/light tonight left around \d{4}\./);assert.ok(await page.evaluate(d=>celestialSanctuary.S.d>d+.005,from),'the night passes');await page.keyboard.press('Escape');await page.waitForSelector('.cs-bar:visible');assert.equal(await page.evaluate(()=>celestialSanctuary.S.sit),null);
+  await page.click('#cs-sit');await page.click('#cs-sit-form .cs-go');await page.evaluate(()=>{celestialSanctuary.S.sit.past=299.8;});await v.says('cs-line',/That was 5 minutes/);await v.close();
+  // on a phone, in Spanish, by day: the coming night, and nothing wider than the screen
+  v=await open({size:[390,844],lang:'es',hasTouch:true,hash:'#event=my-lai-massacre',kept:{place:{en:'Auckland',es:'Auckland',lat:-36.85,lon:174.76,zone:'Pacific/Auckland'}}});await v.says('cs-light',/Su luz ha viajado/);await v.says('cs-stands',/Desde Auckland/);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const box=await v.page.locator('#cs-view').boundingBox(),sh=await v.page.locator('#cs-sheet-remember').boundingBox();assert.ok(box.y+box.height<=sh.y+2,'the sky stays in view above the sheet');await v.close();
+  // when the browser refuses to save, that is said and nothing is shown as kept
+  v=await open();await v.page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new Error('full');};});await v.page.click('#cs-remember');await v.page.fill('#cs-f-year','1990');await v.page.click('#cs-form .cs-go');await v.page.click('#cs-keep');await v.says('cs-note',/did not let us save/);assert.equal(await v.page.textContent('#cs-count'),'');await v.close();
+  // without data, and without a script
+  v=await open({fails:true,routes:p=>p.route('**/lights.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#cs-status'));assert.ok(await v.page.isVisible('.cs-stars'));await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.ok(await v.page.locator('.cs-stars tbody tr').count()>15);assert.ok(await v.page.isHidden('.cs-bar'));await v.close();
+ },
  // Age of Discovery: a bench is chosen, set, run and dragged; all ten draw in every setting; and the texts stand without data or script
  async discovery(){
   const path='age-of-discovery.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({bench:ageOfDiscovery.S.bench.id,choice:ageOfDiscovery.S.choice?.id,v:ageOfDiscovery.S.v}));
