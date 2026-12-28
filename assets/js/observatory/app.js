@@ -7,6 +7,8 @@ import { passes, phase, moonEclipse, sunEclipse } from './events.js';
 import { rad, wrap } from './frames.js';
 import { BODIES } from './bodies.js';
 import { star, heat } from './catalog.js';
+import { follow as count, opened, failed } from './loading.js';
+import { inView, margin, covered } from './seeing.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -24,7 +26,7 @@ const degrees = p => `${Math.abs(p.lat).toFixed(2)}° ${p.lat < 0 ? 'S' : 'N'}, 
 const n1 = (v, k = 1) => v.toLocaleString(ES ? 'es' : 'en', { minimumFractionDigits: k, maximumFractionDigits: k }), n0 = v => Math.round(v).toLocaleString(ES ? 'es' : 'en');
 
 let dirty = true, moved = 0, scene;
-scene = new Scene(view, { base: '', light, lang: L, flat: kept.flat === true, own: kept.layers || {}, redraw: () => { dirty = true; } });
+scene = new Scene(view, { base: '', light, lang: L, flat: kept.flat === true, own: { kinds: true, doubt: true, ...kept.layers }, redraw: () => { dirty = true; } });
 scene.look.az = place.lat < 0 ? 0 : 180; scene.look.fov = innerWidth < 640 ? 62 : 74;
 
 // ---- time
@@ -180,7 +182,7 @@ function take(x) { if (!x) return; shut(); if (x.m) { visit(x.m); view.focus({ p
 $('ob-q').addEventListener('input', look); $('ob-q').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const o = [...$('ob-hits').children]; if (!o.length) return; o[at]?.setAttribute('aria-selected', 'false'); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + o.length) % o.length; o[at].setAttribute('aria-selected', 'true'); o[at].scrollIntoView({ block: 'nearest' }); $('ob-q').setAttribute('aria-activedescendant', o[at].id); } else if (e.key === 'Enter') { e.preventDefault(); take(hits[Math.max(0, at)]); } });
 
 for (const box of all('[data-layer]')) { const k = box.dataset.layer; box.checked = k === 'day' ? !scene.layers.air : k === 'flat' ? kept.flat === true : !!scene.layers[k]; box.addEventListener('change', async () => {
-  if (k === 'flat') { keep({ flat: box.checked }); await scene.paintWith(box.checked); } else { scene.layers[k === 'day' ? 'air' : k] = k === 'day' ? !box.checked : box.checked; const { figures, names, way, ground, air, grid, equator, ecliptic } = scene.layers; keep({ layers: { figures, names, way, ground, air, grid, equator, ecliptic } }); } dirty = true; }); }
+  if (k === 'flat') { keep({ flat: box.checked }); await scene.paintWith(box.checked); } else { scene.layers[k === 'day' ? 'air' : k] = k === 'day' ? !box.checked : box.checked; const { figures, names, way, ground, air, grid, equator, ecliptic, kinds, doubt } = scene.layers; keep({ layers: { figures, names, way, ground, air, grid, equator, ecliptic, kinds, doubt } }); seeing(true); } dirty = true; }); }
 
 // ---- moments that people wrote down
 let told = null;
@@ -204,6 +206,16 @@ function say() {
   const y = yearOf(S.d), u = unsure(y), sure = $('ob-sure'); sure.textContent = u < 30 ? tr('For this date the sky’s turning is known to within a few seconds.', 'Para esta fecha, el giro del cielo se conoce con un margen de pocos segundos.') : tr(`For this date we do not know exactly how far the earth had turned. The clock may be off by about ${u < 90 ? Math.round(u) + ' seconds' : Math.round(u / 60) + ' minutes'}, so rising times and the place of an eclipse are uncertain by as much. The stars’ places among each other are not affected.`, `Para esta fecha no sabemos con exactitud cuánto había girado la Tierra. El reloj puede errar en unos ${u < 90 ? Math.round(u) + ' segundos' : Math.round(u / 60) + ' minutos'}, así que las horas de salida y el lugar de un eclipse son igual de inciertos. La posición de unas estrellas respecto a otras no cambia.`);
 }
 let spoke = 0;
+// The line that stays beside the sky: what kind of sky this is, which way it looks, and the names of what stands in it. Each name can be pressed
+let saw = '', looked = 0;
+function seeing(now) {
+  const box = $('ob-seeing'); box.hidden = !scene.layers.kinds; if (box.hidden || !scene.sky || !now && performance.now() - looked < 350) return; looked = performance.now(); const k = scene.look, sun = scene.sunAlt, close = k.fov < 12;
+  const hour = !scene.layers.air ? tr('The stars without daylight or air', 'Las estrellas sin luz del día ni aire') : scene.totality ? tr('A total eclipse of the sun', 'Un eclipse total de Sol') : sun > 0 ? tr('Daylight', 'Es de día') : sun > -6 ? tr('Dusk or dawn', 'Crepúsculo') : sun > -18 ? tr('Twilight', 'Crepúsculo, casi de noche') : tr('Full night', 'Noche cerrada');
+  const view_ = close ? tr(`${hour}, close up: a piece of sky ${k.fov < 10 ? n1(k.fov) : Math.round(k.fov)}° wide`, `${hour}, de cerca: un trozo de cielo de ${k.fov < 10 ? n1(k.fov) : Math.round(k.fov)}° de ancho`) : k.alt > 75 ? tr(`${hour}, looking straight up`, `${hour}, mirando hacia arriba`) : tr(`${hour}, looking ${wind(k.az, L)}`, `${hour}, mirando al ${wind(k.az, L)}`), list = inView(scene, innerWidth < 760 ? 3 : 5), old = scene.doubtful ? margin(S.d, L) : '';
+  const key = view_ + list.map(w => w.type + w.id).join() + old; if (key === saw) return; saw = key; dirty = true; $('ob-view-is').textContent = view_ + '.'; const ul = $('ob-view-has'), had = ul.contains(document.activeElement) ? document.activeElement.dataset.w : null; ul.textContent = '';
+  for (const w of list) { const li = make('li'), b = make('button', title(w)); b.type = 'button'; b.dataset.w = w.type + w.id; b.append(' ', make('small', w.type === 'figure' ? tr('constellation', 'constelación') : w.type === 'star' ? tr('star', 'estrella') : w.id === 'sun' ? tr('our star', 'nuestra estrella') : w.id === 'moon' ? tr('our moon', 'nuestra luna') : tr('planet', 'planeta'))); b.addEventListener('click', () => choose(w)); li.append(b); ul.append(li); if (b.dataset.w === had) b.focus({ preventScroll: true }); }
+  $('ob-view-none').hidden = !!list.length; const u = $('ob-view-old'); u.hidden = !old; if (old) u.textContent = tr(`Broken line: the clock of this century is unsure (${old}), so the whole sky may have been turned a little more or less.`, `Línea discontinua: el reloj de este siglo es incierto (${old}), así que todo el cielo pudo estar girado un poco más o un poco menos.`);
+}
 function top() { const c = local(S.place, S.d), t = `${spot(S.place)}`, w = `${date(c, L)}, ${clock(c)}`; if ($('ob-at').textContent !== t) $('ob-at').textContent = t; if ($('ob-date').textContent !== w) $('ob-date').textContent = w; const doubt = unsure(yearOf(S.d)); $('ob-doubt').hidden = doubt < 90; if (doubt >= 90) $('ob-doubt').textContent = tr(`give or take ${Math.round(doubt / 60)} min`, `unos ${Math.round(doubt / 60)} min de margen`); }
 
 // ---- buttons, sleep and the loop
@@ -221,9 +233,9 @@ scene.onback = () => { $('ob-status').hidden = true; dirty = true; };
 let last = 0, drawn = 0, slow = 0, fine = 0;
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (t - last) / 1000); last = t; if (!seen || document.hidden || !scene.sky && !scene.data) return;
-  run(dt); move(dt); const twinkle = !calm.matches && !scene.flat && scene.sunAlt < -4 && scene.look.fov > 8; if (!dirty && !(twinkle && t - drawn > 45)) { idle(t); return; }
+  run(dt); move(dt); const twinkle = !calm.matches && !scene.flat && scene.sunAlt < -4 && scene.look.fov > 8; if (!dirty && !(twinkle && t - drawn > 45)) { seeing(); idle(t); return; }
   if (t - drawn < 40 && dirty && (glide || spin || S.playing || fingers.size)) { if (dt > .034) slow++; else fine++; if (slow + fine > 50) { const s = scene.sharp || 1; if (slow > 25 && s > .5) { scene.sharp = s * .8; fit(); } slow = fine = 0; } } else if (dirty && dt > .06) slow++;
-  dirty = false; drawn = t; scene.set({ d: S.d, lat: S.place.lat, lon: S.place.lon }); scene.render(calm.matches ? 0 : t / 1000 % 1e4); top(); if (S.card && !$('ob-card').hidden) fill(); if (t - spoke > 4000 && (S.playing || S.live && t - spoke > 60000)) { spoke = t; say(); } idle(t);
+  dirty = false; drawn = t; scene.set({ d: S.d, lat: S.place.lat, lon: S.place.lon }); scene.covered = covered(view, '#ob-when', '#ob-view-is', '#ob-view-has', '.ob-head h1', '#ob-view-old'); scene.render(calm.matches ? 0 : t / 1000 % 1e4); top(); seeing(); if (S.card && !$('ob-card').hidden) fill(); if (t - spoke > 4000 && (S.playing || S.live && t - spoke > 60000)) { spoke = t; say(); } idle(t);
 }
 function idle(t) { if (!asleep && t - moved > 5200 && !open && !S.card && !stage.matches(':focus-within:has(:focus-visible)')) { asleep = 1; stage.classList.add('asleep'); } }
 
@@ -232,8 +244,8 @@ function asked() {  // the address names a night (#moment=) or a thing to look a
   const w = BODIES.includes(see) ? { type: 'body', id: see } : scene.data.figs.some(f => f.id === see) ? { type: 'figure', id: see } : (s => s && { type: 'star', id: s.i })(scene.data.names.find(s => plain(s.name || '') === plain(see))); if (w) { choose(w); aim(w, 45); }
 }
 (async () => {
-  try { const [m] = await Promise.all([fetch('data/observatory/moments.json' + new URL(import.meta.url).search).then(r => r.json()), scene.open()]); moments = m; } catch (e) { console.error(e); stage.classList.add('failed'); $('ob-status').hidden = false; $('ob-status').textContent = tr('The sky could not be fetched. Check your connection and load the page again.', 'No se pudo cargar el cielo. Revisa tu conexión y vuelve a cargar la página.'); return; }
-  Promise.all(['500 14px', 'italic 14px'].map(f => document.fonts?.load(f + ' "Source Serif 4"'))).then(() => { dirty = true; }); fit(); tonight(); scene.set({ d: S.d, lat: S.place.lat, lon: S.place.lon }); scene.look.az = best(); scene.look.alt = 26; bar(); top(); say(); stage.classList.add('ready'); moved = performance.now();
+  try { const [m] = await Promise.all([count(fetch('data/observatory/moments.json' + new URL(import.meta.url).search).then(r => r.json())), scene.open()]); moments = m; } catch (e) { console.error(e); failed(stage); stage.classList.add('failed'); $('ob-status').hidden = false; $('ob-status').textContent = tr('The sky could not be fetched. Check your connection and load the page again.', 'No se pudo cargar el cielo. Revisa tu conexión y vuelve a cargar la página.'); return; }
+  Promise.all(['500 14px', 'italic 14px'].map(f => document.fonts?.load(f + ' "Source Serif 4"'))).then(() => { dirty = true; }); fit(); tonight(); scene.set({ d: S.d, lat: S.place.lat, lon: S.place.lon }); scene.look.az = best(); scene.look.alt = 26; bar(); top(); say(); opened(stage); moved = performance.now();
   asked();
   requestAnimationFrame(frame); document.body.dataset.ready = 'yes';
 })();

@@ -27,7 +27,7 @@
 .ob-time button{background:none}.ob-time select{height:44px;border:0;background:transparent;padding:0 8px;border-radius:22px;max-width:190px}.ob-time select option,.ob-sheet option{background:var(--stone);color:var(--ivory)}
 .ob-time .ob-word{width:auto;padding:0 16px;border-radius:22px;color:var(--bronze-lit)}
 .ob-i-stop,.playing .ob-i-play{display:none}.playing .ob-i-stop{display:inline}
-.ob-head,.ob-tools,.ob-zoom,.ob-time{transition:opacity .5s ease}.asleep .ob-tools,.asleep .ob-zoom,.asleep .ob-time{opacity:0}.asleep .ob-head{opacity:.55}.asleep .ob-view{cursor:none}
+.ob-head,.ob-tools,.ob-zoom,.ob-time{transition:opacity .5s ease}.asleep .ob-tools,.asleep .ob-zoom,.asleep .ob-time{opacity:0}.asleep .ob-head{opacity:.8}.asleep .ob-view{cursor:none}
 .ob-card{left:max(22px,env(safe-area-inset-left));bottom:24px;width:min(330px,calc(100% - 44px));max-height:calc(100% - 132px);overflow:auto;overscroll-behavior:contain;padding:18px 20px 16px;background:#161513f2;border-top:2px solid var(--bronze);color:var(--ivory);font-size:14px;line-height:1.5}
 .ob-card h2{margin:0 34px 2px 0;font:500 25px/1.15 var(--serif);letter-spacing:-.015em}.ob-card p{margin:0 0 9px}.ob-card #ob-kind{color:var(--dim);margin:0 40px 1px 0;font-size:13px}
 .ob-x{position:absolute;right:6px;top:6px;background:none}
@@ -46,6 +46,13 @@
 .ob-checks{list-style:none;margin:0;padding:0}.ob-checks label{display:flex;gap:12px;align-items:center;min-height:42px;cursor:pointer}.ob-checks input{width:20px;height:20px;accent-color:var(--bronze);flex:none;margin:0}
 #ob-hits{list-style:none;margin:8px 0 0;padding:0}#ob-hits li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;min-height:44px;padding:9px 10px;cursor:pointer;border-radius:4px}#ob-hits b{font:500 17px/1.4 var(--serif)}#ob-hits span{color:var(--dim);font-size:13px}#ob-hits li:hover,#ob-hits [aria-selected=true]{background:#2a251c}
 .ob-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;margin:0;padding:16px 22px;max-width:88%;background:#161513f2;border-top:2px solid var(--bronze);color:var(--ivory)}
+.ob-load{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:20px;padding:20px;text-align:center;background:#04060b;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s;pointer-events:none}.loading .ob-load{opacity:1;visibility:visible;transition:none}
+.ob-load svg{width:clamp(132px,24vmin,210px)!important;height:auto!important;aspect-ratio:1}.ob-load p{margin:0;max-width:34ch;color:var(--ivory)}.ob-load b{display:block;font:500 clamp(20px,2vw,26px)/1.25 var(--serif)}.ob-load-slow{display:none;margin-top:8px;color:var(--dim);font-size:14px;line-height:1.5}.slow .ob-load-slow{display:block}
+.ob-load-ring path{stroke:#a5824c;stroke-width:1}.ob-load-way{stroke:#a5824c55;stroke-width:1.5}.ob-load-got{stroke:var(--bronze-lit);stroke-width:2.5;stroke-dasharray:calc(var(--got,0)*100) 200;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .4s ease}.ob-load-hand{transform-origin:60px 60px;animation:ob-round 6s linear infinite}.ob-load-hand path{stroke:var(--ivory);stroke-width:3}
+.ob-load-line{stroke:#6b8fbd66;stroke-width:.9}.ob-load-stars circle{fill:#fff6e2;stroke:none;opacity:clamp(.16,calc(var(--got,0)*7 - var(--n)),1);transition:opacity .5s ease}@keyframes ob-round{to{transform:rotate(360deg)}}
+.loading :is(.ob-tools,.ob-zoom,.ob-time,.ob-seeing,.tt-acts,.tt-foot){visibility:hidden}
+.ob-seeing{margin-top:4px;max-width:min(420px,46vw);font-size:14px;line-height:1.45;text-shadow:0 1px 6px #000d,0 0 2px #000}.ob-seeing p{margin:0;color:var(--ivory)}.ob-seeing #ob-view-old{margin-top:4px;color:var(--bronze-lit);font-size:13px}.ob-seeing ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 16px;margin:0;padding:0}.ob-seeing li{margin:0}
+.ob-head .ob-seeing button{display:inline-flex;align-items:baseline;gap:5px;min-height:32px;padding:3px 0;font:500 16px/1.3 var(--serif)}.ob-seeing button small{font:400 12.5px/1.3 var(--sans);color:var(--dim)}.ob-seeing button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .failed .ob-time,.failed .ob-tools,.failed .ob-zoom{display:none}
 .ob-stage.wide{position:fixed;inset:0;height:100dvh;z-index:1000}.ob-stage:fullscreen{height:100%}html.ob-wide{overflow:hidden}
 
@@ -63,13 +70,14 @@
 @media(max-width:760px){
  .ob-stage{scroll-margin-top:62px;height:calc(100svh - 62px - 46px - 40px)}
  .ob-head{left:14px;top:12px;max-width:calc(100% - 165px)}.ob-head h1{font-size:18px}.ob-head button{font-size:13px;padding:4px 0}
+ .ob-seeing{max-width:none;font-size:13px}.ob-seeing ul{gap:0 13px}.ob-head .ob-seeing button{font-size:15px;min-height:30px;padding:2px 0}.has-card .ob-seeing,.has-caption .ob-seeing{display:none}
  .ob-tools{right:8px;top:8px;gap:0}.ob-zoom{right:8px;bottom:84px}.ob-time{bottom:14px;max-width:calc(100% - 16px)}.ob-time select{max-width:148px;font-size:13px;padding:0 2px}.ob-time .ob-word{padding:0 12px}
  .ob-card,.ob-caption{left:0;right:0;bottom:0;width:auto;max-height:52%;padding-bottom:max(16px,env(safe-area-inset-bottom));z-index:3}.has-card .ob-zoom,.has-card .ob-time,.has-caption .ob-zoom{display:none}.has-caption .ob-time{bottom:calc(var(--low,0px) + 8px)}.ob-caption{max-height:46%}
  .ob-sheet,#ob-sheet-when{left:0;right:0;top:auto;bottom:0;width:auto;max-height:84%;padding-bottom:max(18px,env(safe-area-inset-bottom))}
  .ob-moments>li{grid-template-columns:1fr}.ob-moments details{padding:0 0 13px}.ob-moments a[data-moment]{grid-template-columns:82px 1fr;padding-bottom:6px}.ob-moments b,.ob-year{font-size:18px}
  .ob-trust,.ob-credits{grid-template-columns:1fr}#ob-words ul{columns:1}.ob-below section{margin-top:52px}.ob-foot label{margin-left:0}
 }
-@media(prefers-reduced-motion:reduce){.ob *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ob *{transition:none!important}.ob-load-hand{animation:none}}
 @media(forced-colors:active){.ob-stage button,.ob-time,.ob-card,.ob-sheet{border:1px solid ButtonText}}
 .ob-sheet form .btn{position:sticky;bottom:0;box-shadow:0 0 0 14px #161513}
 .ob-journey{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 40px;align-items:center}.ob-journey img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid #a5824c66}.ob-go{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--bronze-lit);border-radius:3px;color:var(--ivory);text-decoration:none;font-weight:500}.ob-go:hover{background:#a5824c33}

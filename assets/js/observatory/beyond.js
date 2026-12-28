@@ -1,5 +1,6 @@
 // Beyond Earth: one flight from the ground to the edge of what can be seen, with ten stops, and an experiment at each. The words stand in the page (scripts/build_beyond.py); space.js draws the space, far.js does the measuring, draw-far.js draws the experiments.
 import * as F from './far.js';
+import { follow, opened, failed } from './loading.js';
 import { Space, LOG, CENTER, ANDROMEDA, NEAR } from './space.js';
 import { draw, DEFS } from './draw-far.js';
 import { load, AU } from './orbits.js';
@@ -90,7 +91,7 @@ function frame(t) {
 }
 const image = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 try {
-  const v = stage.dataset.v || '', get = (p, as = 'json') => fetch('data/observatory/' + p + v).then(r => { if (!r.ok) throw new Error(r.status); return r[as](); }), [stops, orbits, far, stars, galaxies] = await Promise.all([get('stops.json'), get('orbits.json'), get('far.json'), get('far-stars.bin', 'arrayBuffer'), get('far-galaxies.bin', 'arrayBuffer')]);
+  const v = stage.dataset.v || '', get = (p, as = 'json') => follow(fetch('data/observatory/' + p + v).then(r => { if (!r.ok) throw new Error(r.status); return r[as](); })), [stops, orbits, far, stars, galaxies] = await Promise.all([get('stops.json'), get('orbits.json'), get('far.json'), get('far-stars.bin', 'arrayBuffer'), get('far-galaxies.bin', 'arrayBuffer')]);
   load(orbits); list = stops; const tt = even(now()); space = new Space(view, { stars, galaxies, far, pictures: {} }, tt); view.append(bench);
   const sun = space.earth.map(x => -x), noon = Math.atan2(sun[1], sun[0]) / rad; for (const s of list) if (s.view.sun !== undefined) s.view.lon = noon + s.view.sun;  // near the earth we look at its day side
   const star = (id, en, es, from, to) => ({ name: tr(en, es), from, to, unit: F.LY, at: () => F.spot(far.stars[id].slice(0, 3)) }), body = (n, en, es, from, to) => ({ name: tr(en, es), from, to, unit: AU, at: s => s.planets.find(p => p[0] === n)[1] }), place = (row, name, from, to) => ({ name, from, to, unit: F.LY, at: () => F.spot(row) });
@@ -100,6 +101,6 @@ try {
     { name: tr('We are here', 'Estamos aquí'), from: LOG + 4, to: LOG + 5.8, unit: 1, at: () => [0, 0, 0] }, { name: tr('Center of the Milky Way', 'Centro de la Vía Láctea'), from: LOG + 4, to: LOG + 5.5, unit: F.LY, at: () => CENTER }, { name: tr('Milky Way', 'Vía Láctea'), from: LOG + 6.2, to: LOG + 7.4, unit: F.LY, at: () => CENTER }, place(ANDROMEDA, tr('Andromeda Galaxy', 'Galaxia de Andrómeda'), LOG + 5.9, LOG + 7.2), place(NEAR[0].slice(1), tr('Triangulum Galaxy', 'Galaxia del Triángulo'), LOG + 6, LOG + 7), place(NEAR[1].slice(1), tr('Large Magellanic Cloud', 'Gran Nube de Magallanes'), LOG + 5, LOG + 5.9),
     { name: tr('Home', 'Casa'), from: LOG + 7.8, to: LOG + 10.9, unit: 1, at: () => [0, 0, 0] }, { name: tr('The oldest light', 'La luz más antigua'), from: LOG + 10.3, to: LOG + 13, at: () => c => ({ x: c.cx + c.F * F.edge()[0] * 1e9 / c.ly * .71, y: c.cy - c.F * F.edge()[0] * 1e9 / c.ly * .71 }) }];
   for (const [n, src] of [['earth', 'assets/img/earth-blue-marble-lite.jpg'], ['moon', 'assets/observatory/moon-half.webp']]) image(src).then(i => { if (i) { space.pictures[n] = i; dirty = true; } });
-  document.body.classList.add('tt-live'); stage.classList.add('ready'); mode_first(); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.beyondEarth = { S, list, space, go, mode, pick, setTo, show };
-} catch (e) { console.error(e); document.body.dataset.failed = '1'; const p = $('tt-status'); p.hidden = false; p.textContent = tr('Space could not be loaded. Every stop and its sources can still be read. Load the page again to try once more.', 'No se pudo cargar el espacio. Todas las paradas y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
+  document.body.classList.add('tt-live'); opened(stage); mode_first(); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.beyondEarth = { S, list, space, go, mode, pick, setTo, show };
+} catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('tt-status'); p.hidden = false; p.textContent = tr('Space could not be loaded. Every stop and its sources can still be read. Load the page again to try once more.', 'No se pudo cargar el espacio. Todas las paradas y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
 function mode_first() { const [stop, what] = asked(); open_(stop); mode('fly'); if (what) mode('measure'); say(); }
