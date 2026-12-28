@@ -186,11 +186,15 @@ html:not(.js) .verify{display:block;position:static;width:auto;height:auto;margi
 .oa-contrast .record-facts dl,.oa-contrast .record-facts dl>div,.oa-contrast .place-events a,.oa-contrast .record-menu a{border-color:#9b9285!important}
 .oa-contrast .record-facts dt,.oa-contrast .record-menu small{color:#fff}
 
+/* The person of the Historical Web in whose life this record stands. */
+.record-person{margin:0 0 26px;text-align:center}
+.record-person a{display:inline-flex;align-items:center;min-height:44px}
+
 @media print{
  @page{margin:16mm}
  .record-page,.record-page body{background:#fff!important}
  .record-page *{color:#111!important;background:none!important;box-shadow:none!important;text-shadow:none!important;border-color:#bbb!important}
- .verify,.site-header,.skip-link,.record-crumbs,.record-actions,.record-tools,.record-menu,.record-foot,.oa-reading-progress,.oa-claim-intro,.oa-claim-glyph,.oa-mini-web,.quiz,.reflect,.record-hint,.oa-source-view,.oa-citation-coverage,.oa-evidence-explainer,.settings,#ack,.person-card .read{display:none!important}
+ .verify,.record-person,.site-header,.skip-link,.record-crumbs,.record-actions,.record-tools,.record-menu,.record-foot,.oa-reading-progress,.oa-claim-intro,.oa-claim-glyph,.oa-mini-web,.quiz,.reflect,.record-hint,.oa-source-view,.oa-citation-coverage,.oa-evidence-explainer,.settings,#ack,.person-card .read{display:none!important}
  .record-main,.record-head,.record-text{max-width:none!important;padding:0!important;margin:0!important}
  .record-head:has(>.record-photo){grid-template-columns:1.6fr 1fr!important}
  .record-body{display:block!important}

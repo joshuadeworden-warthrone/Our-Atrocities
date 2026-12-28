@@ -1,0 +1,576 @@
+{
+ "id": "kepler",
+ "order": 3,
+ "status": "review",
+ "checked": "2026-12-28",
+ "kind": "person",
+ "name": {
+  "en": "Johannes Kepler",
+  "es": "Johannes Kepler"
+ },
+ "short": {
+  "en": "Kepler",
+  "es": "Kepler"
+ },
+ "also": [
+  "kepler",
+  "johannes kepler",
+  "juan kepler",
+  "keplero",
+  "katharina kepler"
+ ],
+ "dates": {
+  "en": "1571 to 1630",
+  "es": "1571 a 1630"
+ },
+ "lead": {
+  "en": "He found the paths the planets really follow. At the height of his work he left it to defend his mother, who was accused of witchcraft.",
+  "es": "Halló los caminos que los planetas siguen de verdad. En lo más alto de su carrera la dejó para defender a su madre, acusada de brujería."
+ },
+ "picture": "subject:kepler/portrait",
+ "caption": {
+  "en": "Engraved by Jacob van der Heyden, between 1601 and 1633.",
+  "es": "Grabado por Jacob van der Heyden, entre 1601 y 1633."
+ },
+ "pictures": {
+  "portrait": {
+   "alt": {
+    "en": "An engraved portrait of a bearded man in a wide ruffled collar.",
+    "es": "Retrato grabado de un hombre con barba y un amplio cuello rizado."
+   },
+   "credit": "Jacob van der Heyden, after the Strasbourg portrait",
+   "license": "Public domain",
+   "link": "https://commons.wikimedia.org/wiki/File:Johannes_Kepler,_van_der_Heyden.jpg",
+   "files": [
+    [
+     "assets/img/network/kepler-500.webp",
+     500,
+     707
+    ],
+    [
+     "assets/img/network/kepler-320.webp",
+     320,
+     452
+    ]
+   ]
+  }
+ },
+ "sources": {
+  "sep": {
+   "title": "Johannes Kepler",
+   "publisher": "Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/kepler/",
+   "kind": "Museum, university or heritage body"
+  },
+  "mactutor": {
+   "title": "Johannes Kepler",
+   "publisher": "MacTutor, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/",
+   "kind": "Museum, university or heritage body"
+  },
+  "rublack": {
+   "title": "The astronomer and the witch: how Kepler saved his mother from the stake",
+   "publisher": "University of Cambridge",
+   "url": "https://www.cam.ac.uk/research/news/the-astronomer-and-the-witch-how-kepler-saved-his-mother-from-the-stake",
+   "kind": "Museum, university or heritage body",
+   "author": "Ulinka Rublack",
+   "year": 2015
+  },
+  "trial": {
+   "title": "Kepler’s Trial, with a timeline",
+   "publisher": "University of Cambridge",
+   "url": "https://keplers-trial.hist.cam.ac.uk/",
+   "kind": "Museum, university or heritage body"
+  },
+  "defence": {
+   "title": "Extracts from Johannes Kepler’s legal defence of his mother, translated by Pamela Selwyn",
+   "publisher": "University of Cambridge",
+   "url": "https://keplers-trial.hist.cam.ac.uk/keplers-defence.pdf",
+   "kind": "Primary source",
+   "year": 1621,
+   "author": "Johannes Kepler",
+   "primary": true
+  },
+  "harmony": {
+   "title": "Quotations by Johannes Kepler: The Harmony of the World, translated by Aiton, Duncan and Field",
+   "publisher": "MacTutor, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/quotations/",
+   "kind": "Primary source",
+   "year": 1619,
+   "author": "Johannes Kepler",
+   "primary": true
+  },
+  "eight": {
+   "title": "Kepler applies the scientific method",
+   "publisher": "Case Western Reserve University",
+   "url": "https://astroweb.case.edu/ssm/gened/quothkepler.html",
+   "kind": "Primary source",
+   "year": 1609,
+   "author": "Johannes Kepler",
+   "primary": true
+  },
+  "letter": {
+   "title": "Galileo and Kepler: the Modern Scientist and the Mystic",
+   "publisher": "Bulgarian Journal of Physics",
+   "url": "https://www.bjp-bg.com/papers/bjp2017_3_205-220.pdf",
+   "kind": "Peer-reviewed study",
+   "author": "Ivan Todorov",
+   "year": 2017
+  }
+ },
+ "life": [
+  {
+   "when": {
+    "en": "1571",
+    "es": "1571"
+   },
+   "text": {
+    "en": "Born on December 27 in Weil der Stadt, the son of Katharina Guldenmann and Heinrich Kepler, a soldier for hire who later left the family.",
+    "es": "Nace el 27 de diciembre en Weil der Stadt, hijo de Katharina Guldenmann y de Heinrich Kepler, soldado a sueldo que más tarde abandonó a la familia."
+   },
+   "src": [
+    "trial",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "Until 1594",
+    "es": "Hasta 1594"
+   },
+   "text": {
+    "en": "Studied at Tübingen, where Michael Maestlin taught him the system of Copernicus. In 1594 he became a teacher of mathematics in Graz.",
+    "es": "Estudia en Tubinga, donde Michael Maestlin le enseña el sistema de Copérnico. En 1594 pasa a enseñar matemáticas en Graz."
+   },
+   "src": [
+    "sep",
+    "mactutor"
+   ],
+   "see": [
+    "subject:copernicus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1597",
+    "es": "1597"
+   },
+   "text": {
+    "en": "Married Barbara Müller, and wrote to Galileo to ask him to speak openly for Copernicus.",
+    "es": "Se casa con Barbara Müller y escribe a Galileo para pedirle que defienda abiertamente a Copérnico."
+   },
+   "src": [
+    "sep",
+    "letter"
+   ],
+   "see": [
+    "subject:galileo"
+   ]
+  },
+  {
+   "when": {
+    "en": "1600 and 1601",
+    "es": "1600 y 1601"
+   },
+   "text": {
+    "en": "Went to Prague to work with Tycho Brahe, who had measured the planets for decades. Tycho died in October 1601, and Kepler took his post as imperial mathematician.",
+    "es": "Va a Praga a trabajar con Tycho Brahe, que llevaba décadas midiendo los planetas. Tycho muere en octubre de 1601 y Kepler ocupa su puesto de matemático imperial."
+   },
+   "src": [
+    "sep"
+   ]
+  },
+  {
+   "when": {
+    "en": "1609",
+    "es": "1609"
+   },
+   "text": {
+    "en": "Published the New Astronomy. Planets move on ellipses, and faster when they are near the Sun.",
+    "es": "Publica la Nueva astronomía. Los planetas se mueven en elipses, y más deprisa cuando están cerca del Sol."
+   },
+   "src": [
+    "sep"
+   ],
+   "see": [
+    "benches:mars",
+    "codex:mars"
+   ]
+  },
+  {
+   "when": {
+    "en": "1610",
+    "es": "1610"
+   },
+   "text": {
+    "en": "Answered Galileo’s Starry Messenger in print and supported what he reported.",
+    "es": "Responde por escrito a El mensajero sideral de Galileo y respalda lo que contaba."
+   },
+   "src": [
+    "trial",
+    "sep"
+   ],
+   "see": [
+    "scene:galileo/three-stars"
+   ]
+  },
+  {
+   "when": {
+    "en": "1611 and 1612",
+    "es": "1611 y 1612"
+   },
+   "text": {
+    "en": "His wife and a son died. He moved to Linz, where the Lutheran church, his own, shut him out of communion.",
+    "es": "Mueren su esposa y un hijo. Se traslada a Linz, donde la Iglesia luterana, la suya, lo excluye de la comunión."
+   },
+   "src": [
+    "sep",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1615",
+    "es": "1615"
+   },
+   "text": {
+    "en": "His mother Katharina, a widow, was accused of witchcraft in Leonberg.",
+    "es": "Su madre, Katharina, viuda, es acusada de brujería en Leonberg."
+   },
+   "src": [
+    "trial",
+    "rublack"
+   ],
+   "see": [
+    {
+     "ref": "event:european-witch-trials",
+     "es": "Los juicios por brujería en Europa"
+    }
+   ]
+  },
+  {
+   "when": {
+    "en": "1618 and 1619",
+    "es": "1618 y 1619"
+   },
+   "text": {
+    "en": "Found his third law, which ties a planet’s year to its distance from the Sun, and printed it in The Harmony of the World.",
+    "es": "Halla su tercera ley, que une el año de un planeta con su distancia al Sol, y la imprime en La armonía del mundo."
+   },
+   "src": [
+    "sep",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1620 and 1621",
+    "es": "1620 y 1621"
+   },
+   "text": {
+    "en": "His mother was jailed on August 7, 1620, and chained to the floor for more than a year. He packed up his books, moved his family and took over her defense. She was freed in the autumn of 1621.",
+    "es": "Su madre es encarcelada el 7 de agosto de 1620 y pasa más de un año encadenada al suelo. Él guarda sus libros, traslada a su familia y se encarga de la defensa. Ella queda libre en el otoño de 1621."
+   },
+   "src": [
+    "rublack",
+    "defence"
+   ]
+  },
+  {
+   "when": {
+    "en": "1627 and 1628",
+    "es": "1627 y 1628"
+   },
+   "text": {
+    "en": "Published the Rudolphine Tables, built on Tycho’s numbers, and entered the service of the general Wallenstein.",
+    "es": "Publica las Tablas rudolfinas, basadas en las cifras de Tycho, y entra al servicio del general Wallenstein."
+   },
+   "src": [
+    "sep",
+    "mactutor"
+   ],
+   "see": [
+    {
+     "ref": "event:thirty-years-war",
+     "es": "La guerra de los Treinta Años"
+    }
+   ]
+  },
+  {
+   "when": {
+    "en": "1630",
+    "es": "1630"
+   },
+   "text": {
+    "en": "Died in Regensburg on November 15. His grave was destroyed in the war.",
+    "es": "Muere en Ratisbona el 15 de noviembre. Su tumba fue destruida en la guerra."
+   },
+   "src": [
+    "sep",
+    "mactutor"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "to-galileo",
+   "when": {
+    "en": "1597",
+    "es": "1597"
+   },
+   "title": {
+    "en": "Letter to Galileo",
+    "es": "Carta a Galileo"
+   },
+   "by": {
+    "en": "Johannes Kepler",
+    "es": "Johannes Kepler"
+   },
+   "excerpt": {
+    "en": "Have faith, Galileo, and go forth",
+    "es": "Ten fe, Galileo, y adelante"
+   },
+   "shows": {
+    "en": "Galileo had written that he agreed with Copernicus but dared not say so in print, for fear of ridicule. Kepler urged him to speak and offered to help him print in Germany. According to the study we read, Galileo did not answer.",
+    "es": "Galileo había escrito que estaba de acuerdo con Copérnico, pero que no se atrevía a publicarlo por miedo a las burlas. Kepler lo animó a hablar y le sugirió imprimir en Alemania. Según el estudio que leímos, Galileo no respondió."
+   },
+   "careful": {
+    "en": "We read the letter as quoted in a modern study, not in full.",
+    "es": "Leímos la carta tal como la cita un estudio moderno, no completa."
+   },
+   "src": [
+    "letter"
+   ]
+  },
+  {
+   "id": "eight-minutes",
+   "when": {
+    "en": "1609",
+    "es": "1609"
+   },
+   "title": {
+    "en": "New Astronomy: eight minutes",
+    "es": "Nueva astronomía: ocho minutos"
+   },
+   "by": {
+    "en": "Johannes Kepler",
+    "es": "Johannes Kepler"
+   },
+   "excerpt": {
+    "en": "those eight minutes pointed the road to a complete reformation in astronomy",
+    "es": "esos ocho minutos señalaron el camino a una reforma completa de la astronomía"
+   },
+   "shows": {
+    "en": "His best circle for Mars missed Tycho’s measurements by eight minutes of arc. He trusted the measurements and gave up the circle.",
+    "es": "Su mejor círculo para Marte se apartaba ocho minutos de arco de las mediciones de Tycho. Confió en las mediciones y renunció al círculo."
+   },
+   "careful": {
+    "en": "The page we link gives the passage without naming the translator.",
+    "es": "La página que enlazamos ofrece el pasaje sin nombrar al traductor."
+   },
+   "src": [
+    "eight"
+   ],
+   "open": "benches:mars"
+  },
+  {
+   "id": "harmony",
+   "when": {
+    "en": "1619",
+    "es": "1619"
+   },
+   "title": {
+    "en": "The Harmony of the World",
+    "es": "La armonía del mundo"
+   },
+   "by": {
+    "en": "Johannes Kepler",
+    "es": "Johannes Kepler"
+   },
+   "excerpt": {
+    "en": "let it await its reader for a hundred years",
+    "es": "que espere a su lector cien años"
+   },
+   "shows": {
+    "en": "From the introduction to the fifth book, where he sets out the third law. He writes as a believer who thinks that God waited six thousand years for someone to study his work.",
+    "es": "De la introducción al libro quinto, donde expone la tercera ley. Escribe como creyente, convencido de que Dios esperó seis mil años a que alguien estudiara su obra."
+   },
+   "src": [
+    "harmony"
+   ]
+  },
+  {
+   "id": "defense",
+   "when": {
+    "en": "1621",
+    "es": "1621"
+   },
+   "title": {
+    "en": "The defense of his mother",
+    "es": "La defensa de su madre"
+   },
+   "by": {
+    "en": "Johannes Kepler",
+    "es": "Johannes Kepler"
+   },
+   "excerpt": {
+    "en": "one cannot therefore conclude that she, Kepler, caused this by sorcery",
+    "es": "no por ello se puede concluir que ella, Kepler, lo causara por brujería"
+   },
+   "shows": {
+    "en": "People had fallen ill after drinking in her house or passing her in the street. He argues that one thing after another is not proof of a cause, and traces the rumors to one quarrel.",
+    "es": "Algunas personas habían enfermado después de beber en su casa o de cruzarse con ella. Él sostiene que el que una cosa siga a otra no prueba la causa, y sigue los rumores hasta una sola disputa."
+   },
+   "careful": {
+    "en": "He defended his mother, not everyone accused. He did not deny that witchcraft exists, and he argued that women make unreliable witnesses. The Stanford Encyclopedia dates his success to 1617. We follow the Cambridge historian who studied the trial.",
+    "es": "Defendió a su madre, no a todas las personas acusadas. No negó que la brujería existiera y alegó que las mujeres no son testigos fiables. La enciclopedia de Stanford sitúa su éxito en 1617. Seguimos a la historiadora de Cambridge que estudió el juicio."
+   },
+   "src": [
+    "defence",
+    "rublack",
+    "sep"
+   ]
+  }
+ ],
+ "headings": {
+  "sky": {
+   "title": {
+    "en": "Rebuild his work",
+    "es": "Reconstruye su trabajo"
+   },
+   "say": {
+    "en": "Try the circle that failed, then the path that fits.",
+    "es": "Prueba el círculo que falló y después el camino que encaja."
+   }
+  },
+  "power": {
+   "title": {
+    "en": "His mother on trial",
+    "es": "Su madre ante el tribunal"
+   },
+   "say": {
+    "en": "What a rumor could do when a court was ready to believe it.",
+    "es": "Lo que podía hacer un rumor cuando un tribunal estaba dispuesto a creerlo."
+   }
+  }
+ },
+ "sky": [
+  {
+   "ref": "benches:mars",
+   "say": {
+    "en": "Send Mars around the Sun and see the eight minutes for yourself.",
+    "es": "Haz girar Marte alrededor del Sol y comprueba tú mismo los ocho minutos."
+   }
+  },
+  {
+   "ref": "codex:mars",
+   "say": {
+    "en": "What Mars has been to people, before and after him.",
+    "es": "Lo que Marte ha sido para la gente, antes y después de él."
+   }
+  },
+  {
+   "ref": "voice:bethlehem/kepler",
+   "say": {
+    "en": "The sky of 7 BCE, a proposed star of Bethlehem that astronomers have discussed since Kepler. Nothing proves it.",
+    "es": "El cielo del 7 a. C., una propuesta para la estrella de Belén que los astrónomos discuten desde Kepler. Nada la demuestra."
+   }
+  }
+ ],
+ "power": [
+  {
+   "ref": "event:european-witch-trials",
+   "es": "Los juicios por brujería en Europa",
+   "say": {
+    "en": "The trials in which some 45,000 to 60,000 people were killed. Most of the accused were women. Katharina Kepler lived.",
+    "es": "Los juicios en los que murieron entre 45.000 y 60.000 personas. La mayoría de las personas acusadas eran mujeres. Katharina Kepler sobrevivió."
+   }
+  },
+  {
+   "ref": "event:thirty-years-war",
+   "es": "La guerra de los Treinta Años",
+   "say": {
+    "en": "The war that began while she stood accused and that destroyed his grave.",
+    "es": "La guerra que empezó mientras ella estaba acusada y que destruyó la tumba de él."
+   }
+  }
+ ],
+ "people": [
+  {
+   "ref": "subject:copernicus",
+   "say": {
+    "en": "Put the Sun near the middle. Kepler kept that and changed the paths.",
+    "es": "Puso el Sol cerca del centro. Kepler lo mantuvo y cambió los recorridos."
+   }
+  },
+  {
+   "ref": "subject:galileo",
+   "say": {
+    "en": "Wrote to him in 1597, and won his support in 1610.",
+    "es": "Le escribió en 1597 y obtuvo su apoyo en 1610."
+   }
+  }
+ ],
+ "after": [
+  {
+   "ref": "scene:galileo/copernicus",
+   "say": {
+    "en": "Before him: the Earth becomes a planet, still on circles.",
+    "es": "Antes de él: la Tierra se vuelve un planeta, todavía en círculos."
+   }
+  },
+  {
+   "ref": "scene:galileo/proof",
+   "say": {
+    "en": "After him: the proof that the Earth moves.",
+    "es": "Después de él: la prueba de que la Tierra se mueve."
+   }
+  }
+ ],
+ "facts": [
+  {
+   "what": {
+    "en": "The best circle for Mars was wrong by eight minutes of arc.",
+    "es": "El mejor círculo para Marte fallaba en ocho minutos de arco."
+   },
+   "told": [
+    {
+     "ref": "benches:mars",
+     "words": {
+      "en": "The best circle was wrong by 8 minutes",
+      "es": "El mejor círculo fallaba en 8 minutos"
+     }
+    },
+    {
+     "ref": "codex:mars",
+     "words": {
+      "en": "eight minutes of arc off the best circle",
+      "es": "a ocho minutos de arco del mejor círculo"
+     }
+    }
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "en": "Tycho Brahe, whose measurements Kepler used, has no page here yet. Neither do the people of his island who worked for him.",
+   "es": "Tycho Brahe, cuyas mediciones usó Kepler, aún no tiene página aquí. Tampoco la gente de su isla que trabajó para él."
+  },
+  {
+   "en": "Katharina Kepler deserves a page of her own. For now her story stands here, told mostly through her son’s papers.",
+   "es": "Katharina Kepler merece una página propia. Por ahora su historia está aquí, contada sobre todo a través de los papeles de su hijo."
+  },
+  {
+   "en": "The second and third laws, and his work on light and the eye, have no instrument on this site yet.",
+   "es": "La segunda y la tercera ley, y su trabajo sobre la luz y el ojo, aún no tienen instrumento en este sitio."
+  },
+  {
+   "en": "The documents are short excerpts with a link to the full text. You cannot yet read or enlarge the originals here.",
+   "es": "Los documentos son extractos breves con un enlace al texto completo. Aún no se pueden leer ni ampliar aquí los originales."
+  },
+  {
+   "en": "No historian has reviewed this page. The Spanish, including the quotations, is our own translation.",
+   "es": "Ningún historiador ha revisado esta página. El español, incluidas las citas, es traducción nuestra."
+  }
+ ]
+}
