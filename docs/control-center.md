@@ -14,7 +14,7 @@ Without JavaScript the menu still opens and reaches every place.
 ## What leads
 - `TOP` names the three places that stand largest: Evidence Vault, Atlas, Human Cost. `SAYS` holds the few words under each name; computers show them (1000 px and wider) and phones do not. `ASKS` holds the questions under Theia's line; each opens the Vault on her answer.
 - On a phone `fold()` in shared-navigation.js folds the four groups and the foot, so the menu fits one screen. One is open at a time, and the group of the current page starts open. Without JavaScript they all stand open.
-- The button reads Close while the menu is open. On a phone a swipe down from the top closes it too.
+- The button reads Close while the menu is open. Its emblem turns and its four panels step apart, so the gaps between them form a cross; closing plays it backwards. Without motion it changes at once. On a phone a swipe down from the top closes it too.
 - Pressing and holding a place for half a second pins it, or unpins a pinned one, with Undo. Customize does the same for the keyboard and screen readers.
 
 ## Keys
