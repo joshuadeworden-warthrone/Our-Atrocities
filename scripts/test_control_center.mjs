@@ -179,7 +179,9 @@ const PARTS = {
     }
   },
   async weight() {
-    const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = []; assert.ok(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => /control-center\.js|control-center\.json|theia-index|emblems/.test(r.name))), 'nothing personal is fetched before the menu is used');
+    const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = [];
+    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems/.test(n)).map(n => n.split('/').pop()));
+    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched");
     page.on('response', async r => { if (/control-center|theia|emblems/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 170000, `opening fetches under 170 KB ${JSON.stringify(got)}`);
     assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
   },
