@@ -48,7 +48,7 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 | Acts of humanity and resistance | the records of `data/good.json`, beside the events |
 | Museums and memorials, Archaeological sites | `layers.json`: places on UNESCO's World Heritage List, position and facts read on their own pages |
 | Historical sites from close up | the places of `places.json` |
-| Archival photographs | `data/card-photos.json`, without the pictures it marks as showing the dead or injured |
+| Photographs from the archive | `data/card-photos.json`, without the pictures it marks as showing the dead or injured |
 | Original documentaries | `layers.json`: scenes of the museum's films whose map names a place |
 | Civilizations, empires and their borders | a switch for “Borders by year” (`docs/borders.md`) |
 

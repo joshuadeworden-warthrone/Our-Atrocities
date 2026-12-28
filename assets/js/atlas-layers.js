@@ -22,7 +22,7 @@
     { id: 'memorials', name: 'Museums and memorials', hint: 'Places of memory on the World Heritage List.', rank: 4 },
     { id: 'sites', name: 'Archaeological sites', hint: 'Early cities, temples and tombs on the World Heritage List.', rank: 3 },
     { id: 'close', name: 'Historical sites from close up', hint: 'Travel from the globe down to the street.', rank: 6 },
-    { id: 'photos', name: 'Archival photographs', hint: 'Pictures from the records, once you come closer.', rank: 1 },
+    { id: 'photos', name: 'Photographs from the archive', hint: 'Pictures from the records, once you come closer.', rank: 1 },
     { id: 'films', name: 'Original documentaries', hint: 'Scenes of the museum’s films, at the place they speak about.', rank: 5 },
     { id: 'borders', name: 'Civilizations, empires and their borders', hint: 'Opens “Borders by year”. It shows who held the land, not who had a right to it.' }
   ];
