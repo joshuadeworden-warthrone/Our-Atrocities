@@ -57,10 +57,17 @@ async function layout() {
     await page.locator(`[data-view=${what === 'list' ? 'list' : 'map'}]`).click();
     if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel summary').click(); }
     await page.waitForTimeout(300);
-    const hit = await page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#oa-atlas-list' ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
+    const look = () => page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#oa-atlas-list' ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
+    let hit = await look(); for (let k = 0; hit.length && k < 20; k++) { await page.waitForTimeout(250); hit = await look(); } // a slow machine moves the timeline late. A real overlap stays, and fails
     if (what === 'layers') await page.locator('#oa-layer-panel summary').evaluate(e => e.parentElement.removeAttribute('open'));
     assert.deepEqual(hit, [], `${what} at ${width}x${height}`);
   }
+  // On a slow device the timeline can still be moving after the last resize timer. Here it takes a second on purpose.
+  await page.setViewportSize({ width: 1024, height: 768 }); await page.locator('[data-view=list]').click(); await page.waitForTimeout(300);
+  const slow = await page.addStyleTag({ content: '#timeline{transition:bottom 1s!important}' });
+  await page.setViewportSize({ width: 768, height: 1024 }); await page.waitForTimeout(1600);
+  const [listEnd, lineTop] = await page.evaluate(() => [document.querySelector('#oa-atlas-list').getBoundingClientRect().bottom, document.querySelector('#timeline').getBoundingClientRect().top]);
+  assert.ok(listEnd <= lineTop, `the list ends above a timeline that arrives late: ${listEnd} and ${lineTop}`); await slow.evaluate(e => e.remove());
   await page.locator('[data-view=map]').click();
   console.log('ok   the list and the Layers panel end where the timeline begins');
 
