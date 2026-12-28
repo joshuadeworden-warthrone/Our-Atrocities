@@ -1,0 +1,155 @@
+{
+  "event": "srebrenica-genocide",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "After taking Srebrenica on July 11, 1995, Bosnian Serb forces separated Bosnian Muslim men and boys from their families and killed them.",
+      "label": "established",
+      "why": "Two tribunal judgments and the tribunal's successor body describe the same events.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary",
+          "excerpt": "The VRS attack began on 6 July and by 11 July, they had entered Srebrenica Town.",
+          "shows": "The date the town fell. VRS is the Bosnian Serb army."
+        },
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary",
+          "excerpt": "Bosnian-Serb forces, primarily members of the VRS, systematically murdered several thousands Bosnian-Muslim men and boys, the vast majority over just a few days from 12 until 17 July 1995.",
+          "shows": "The killings and who carried them out."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica",
+          "excerpt": "The killings were systematic, with men and boys separated from their families, detained, and executed at multiple sites.",
+          "shows": "The separation and the executions."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Between 7,000 and 8,000 men and boys were killed.",
+      "label": "established",
+      "why": "The appeals judgment in the Krstić case gives this figure and the tribunal's successor body gives up to 8,000 killed or missing. The Mladić summary says only 'several thousands'. No opened source gives a lower total.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of the appeals judgment, background",
+          "excerpt": "Bosnian women, children and elderly were removed from the enclave, and between seven to eight thousand Bosnian Muslim men were systematically murdered.",
+          "shows": "The tribunal's figure."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica",
+          "excerpt": "Following the takeover, up to 8,000 Bosnian Muslim men and boys were killed or went missing, while around 30,000 women, children, and elderly were forcibly transferred.",
+          "find": "up to 8,000 Bosnian Muslim men and boys were killed or went missing",
+          "shows": "The upper figure, which counts the missing with the dead."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The killings were genocide.",
+      "label": "established",
+      "why": "The tribunal's Appeals Chamber ruled so in 2004 and a different trial chamber found the same in 2017. The International Court of Justice's 2007 judgment is in the record's sources but was not reopened for this rating.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary of the appeals judgment",
+          "excerpt": "The Appeals Chamber states unequivocally that the law condemns, in appropriate terms, the deep and lasting injury inflicted, and calls the massacre at Srebrenica by its proper name: genocide.",
+          "find": "calls the massacre at Srebrenica by its proper name: genocide",
+          "shows": "The 2004 ruling."
+        },
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary, Count 2",
+          "excerpt": "As explained in detail in the judgment, the Chamber found that the physical perpetrators intended to destroy the Bosnian Muslims in Srebrenica, a substantial part of the protected group.",
+          "shows": "The 2017 finding of the intent that makes it genocide."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica",
+          "excerpt": "The International Criminal Tribunal for the former Yugoslavia (ICTY) and the International Court of Justice (ICJ) both ruled that the events in Srebrenica constituted genocide.",
+          "shows": "Both courts."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Between 25,000 and 30,000 women, children and elderly people were forced out of the enclave.",
+      "label": "established",
+      "why": "The Mladić judgment summary gives about 25,000 and the tribunal's successor body gives around 30,000.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary",
+          "excerpt": "From 12 to 14 July 1995, the VRS and the Ministry of the Interior, known as the MUP, organized the transport of approximately 25,000 Bosnian Muslims, mostly women, children, and elderly, out of the Srebrenica enclave to territory under control of the Army of Bosnia Herzegovina, in convoys of buses and trucks.",
+          "shows": "About 25,000, and how they were moved."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica",
+          "excerpt": "Following the takeover, up to 8,000 Bosnian Muslim men and boys were killed or went missing, while around 30,000 women, children, and elderly were forcibly transferred.",
+          "find": "around 30,000 women, children, and elderly were forcibly transferred",
+          "shows": "Around 30,000."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Those responsible dug up the mass graves and reburied the bodies to hide the crime.",
+      "label": "established",
+      "why": "The Mladić judgment summary describes it and the tribunal's successor body says the same.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary",
+          "excerpt": "During several weeks in September and early October 1995, senior members of the VRS and the MUP attempted to conceal their crimes by exhuming their victims’ remains from several mass graves, and then reburying those remains in more remote areas in Zvornik and Bratunac municipalities.",
+          "shows": "When and how the graves were moved."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica",
+          "excerpt": "To hide the crimes, many bodies were later moved and reburied in secondary and tertiary mass graves.",
+          "shows": "The same finding."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Ratko Mladić was convicted of genocide at Srebrenica and sentenced to life in prison.",
+      "label": "established",
+      "why": "The trial judgment summary records the verdict and sentence, and the tribunal's successor body records that the appeal upheld them.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Disposition",
+          "excerpt": "For having committed these crimes, the Chamber sentences Mr. Mladić to life imprisonment.",
+          "shows": "The sentence."
+        },
+        {
+          "source": "s3",
+          "locator": "Srebrenica part of the summary",
+          "excerpt": "Accordingly, the Chamber found that the Accused intended to carry out the objective of the Srebrenica joint criminal enterprise through the commission of the crime of genocide and was a member of the Srebrenica JCE.",
+          "shows": "The finding against him on genocide at Srebrenica."
+        },
+        {
+          "source": "s4",
+          "locator": "About the 1995 Genocide in Srebrenica, on the Mladić case",
+          "excerpt": "The Appeals Chamber affirmed Mladić’s convictions for genocide, crimes against humanity and violations of the laws or customs of war, as well as the sentence of life imprisonment imposed by the Trial Chamber.",
+          "shows": "The appeal upheld it."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
