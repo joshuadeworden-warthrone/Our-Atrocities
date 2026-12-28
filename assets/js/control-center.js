@@ -23,7 +23,7 @@
   const LAYOUTS = {
     standard: { name: ['Standard', 'Estándar'], pins: [], density: 'comfortable', where: '' },
     researcher: { name: ['Researcher', 'Investigador'], pins: ['workspace', 'sources', 'collections', 'claims'], density: 'compact', where: 'research' },
-    explorer: { name: ['Explorer', 'Explorador'], pins: ['observatory', 'histories', 'belief', 'events'], density: 'comfortable', where: 'explore' },
+    explorer: { name: ['Explorer', 'Explorador'], pins: ['observatory', 'histories', 'belief', 'secrets'], density: 'comfortable', where: 'explore' },
     sanctuary: { name: ['Sanctuary', 'Santuario'], pins: ['altar', 'practice', 'journal', 'calendar', 'flame'], density: 'comfortable', where: 'sanctuary' },
     student: { name: ['Student', 'Estudiante'], pins: ['teachers', 'histories', 'collections', 'glossary'], density: 'comfortable', where: 'learn' },
   };

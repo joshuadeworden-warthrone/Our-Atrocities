@@ -116,6 +116,10 @@ function library(){
   t.bar=document.createElement('div');t.bar.className='library-out';t.bar.id='library-'+t.k;t.bar.setAttribute('role','group');t.bar.setAttribute('aria-label',t.title);after.after(t.bar);after=t.bar;
   t.bar.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var s=$('filter-'+t.k),v=b.dataset[t.k];s.value=s.value===v?'':v;render(true);var again=t.bar.querySelector('[data-'+t.k+'="'+v+'"]');if(again)again.focus();});
  });
+ // Secrets Exposed and the Claims Observatory live in the Vault: opened, each has its own heading above its records.
+ var homes={covert:['secrets','Secrets Exposed','Secretos revelados','Secret programs, interventions and cover-ups, and the records that brought them to light.','Programas secretos, intervenciones y encubrimientos, y los documentos que los sacaron a la luz.'],
+  claims:['claims','Claims Observatory','Observatorio de afirmaciones','Theories, allegations and mysteries, checked against the evidence. A record here does not mean the claim is true.','Teorías, acusaciones y misterios, contrastados con la evidencia. Que haya un registro aquí no significa que la afirmación sea cierta.']},homeNote=null;
+ if(page==='library'){homeNote=document.createElement('section');homeNote.className='theme-note home-note';homeNote.id='home-note';homeNote.hidden=true;homeNote.setAttribute('aria-labelledby','home-note-h');$('themes').before(homeNote);}
  // The seven questions, above the results when the Claims Observatory is open.
  var claimsNote=null;
  if(page==='library'){
@@ -254,6 +258,10 @@ function library(){
    themeNote.hidden=!c;
    themeBox.querySelectorAll('[data-theme-id]').forEach(function(a){if(c&&a.dataset.themeId===c.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
    if(c)themeNote.innerHTML='<span class="collection-symbol" aria-hidden="true">'+window.OAExhibitions.icon(c.id)+'</span><div><h2 id="theme-note-h">'+esc(themeName(c))+'</h2><p>'+esc(tr(c.description,c.description_es||c.description))+'</p><p class="theme-note-links"><a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+tr('Questions and primary sources for this theme','Preguntas y fuentes primarias de este tema')+'</a><button type="button">'+tr('Leave this theme','Salir de este tema')+'</button></p></div>';
+  }
+  if(homeNote){
+   var home=homes[f.category];homeNote.hidden=!home;
+   homeNote.innerHTML=home?'<img src="assets/img/emblems/'+home[0]+'-192.webp" alt="" width="96" height="96"><div><h2 id="home-note-h">'+tr(home[1],home[2])+'</h2><p>'+tr(home[3],home[4])+'</p><p class="theme-note-links"><a href="atlas.html#section='+f.category+'">'+tr('See them on the Atlas','Verlos en el Atlas')+'</a></p></div>':'';
   }
   if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
