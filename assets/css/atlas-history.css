@@ -143,6 +143,7 @@ body.story-open .oa-borders-now:not([hidden]){display:flex}
 }
 @media(min-width:901px) and (max-width:1180px){.oa-institution .timeline{right:132px}.oa-institution .first-hint{display:none}}
 @media(min-width:701px) and (max-width:900px){.oa-cluster-tray:not(.expanded){bottom:48px}}
+@media(min-width:901px) and (max-width:1000px){.oa-institution body.cluster-open .oa-atlas-status{display:none}}
 @media(max-width:900px){.oa-institution body.filters-open .timeline,.oa-institution body.cluster-open .timeline,.oa-institution body.cluster-open .legend,.oa-institution body.filters-open .oa-atlas-status,.oa-institution body.cluster-open .oa-atlas-status,.oa-institution body.filters-open .topics-pill,.oa-institution body.cluster-open .topics-pill,.oa-institution body.cluster-open .otd-btn,.oa-institution body.filters-open .otd-btn{display:none}}
 .oa-institution .oa-atlas-list{bottom:var(--oa-timeline-room,202px)}
 @media(min-width:651px){.oa-institution .oa-atlas-list{top:210px}}
