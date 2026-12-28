@@ -83,6 +83,17 @@ try{
   await page.goto('about:blank');await page.goto(base+old,{waitUntil:'commit'});await page.waitForURL(u=>u.href.startsWith(base+now.split('#')[0])&&(!now.includes('#')||u.hash===('#'+now.split('#')[1])),{timeout:15000,waitUntil:'commit'});
  }
  await page.goto('about:blank');await page.goto(base+'#main');await page.waitForTimeout(300);assert(!at(page).startsWith('atlas'),'the skip link stays on the Vault');
- await page.goto(base+'index.html?category=covert');assert(await page.locator('.vault-begin').isHidden(),'a filtered link opens on its results');
+ // Secrets Exposed and the Claims Observatory live here, with the records by era: each number is the number of records its link opens, and both still lead to the Atlas.
+ await page.goto('about:blank');await page.goto(base);
+ const doors=await page.locator('.vault-kept-door,.vault-eras li').evaluateAll(l=>l.map(e=>[e.querySelector('a').getAttribute('href'),Number(e.querySelector('b,small').textContent)]));
+ assert.deepEqual(doors.map(d=>d[0]),['category=covert','category=claims','period=ancient','period=early','period=1800','period=1900','period=cold','period=modern'].map(q=>'index.html?'+q));
+ for(const [href,n] of doors){
+  await page.goto(base+href);await page.waitForSelector('#library-results .event-card, #library-results article');
+  await page.waitForFunction(n=>parseInt(document.querySelector('#library-count').textContent)===n,n,{timeout:15000}).catch(async()=>assert.fail(`${href}: the front page says ${n}, the page ${await page.locator('#library-count').textContent()}`));
+  assert(await page.locator('.vault-begin').isHidden()&&await page.locator('.vault-kept').isHidden(),'a filtered link opens on its results');
+  const kind=href.split('category=')[1];assert.equal(await page.locator('#home-note').isVisible(),!!kind,href+': heading');
+  if(kind)assert.equal(await page.locator('#home-note a').getAttribute('href'),'atlas.html#section='+kind);
+ }
+ await page.click('[data-library-category="claims"]');await page.waitForFunction(()=>/Claims Observatory/.test(document.querySelector('#home-note').textContent));
  await page.close();console.log('Passed the Vault home page and the old links.');
 }finally{await browser.close();}

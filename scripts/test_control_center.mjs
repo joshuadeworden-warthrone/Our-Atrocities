@@ -98,7 +98,7 @@ const PARTS = {
     await page.check('[name=cc-layout][value=researcher]', {force: true}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).density, 'compact'); assert.ok(await page.evaluate(() => document.activeElement.value === 'researcher'), 'the keyboard stays on the choice');
     await page.click('.cc-add:has-text("Eternal Flame")'); await page.click('[aria-label="Move up: Eternal Flame"]'); await page.click('[aria-label="Unpin: Research workspace"]'); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims']);
     await page.check('[name=cc-words][value=no]', {force: true}); await page.uncheck('.cc-check input'); await page.click('.cc-mine-top button'); assert.equal(await page.locator('.cc-tile[title]').count(), await page.locator('.cc-tile').count(), 'icons alone still have names'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('.cc-tile')].every(a => a.textContent.trim())), 'and a screen reader still hears them');
-    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 21, 'permanent places are never taken away');
+    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 20, 'permanent places are never taken away');
     await customize(); const [file] = await Promise.all([page.waitForEvent('download'), page.click('.cc-chip:has-text("Save to a file")')]), path = await file.path(), kept = read(path); assert.equal(kept.kind, 'our-atrocities-control-center');
     await page.click('.cc-chip:has-text("Reset")'); assert.deepEqual((await saved()).pins, []);
     await page.setInputFiles('.cc-mine input[type=file]', {name: 'a.json', mimeType: 'application/json', buffer: fs.readFileSync(path)}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).words, false);
@@ -121,8 +121,8 @@ const PARTS = {
     }
   },
   async emblems() {
-    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 14); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
-    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 14); await page.context().close();
+    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 13); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
+    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 13); await page.context().close();
   },
   // It opens on the screen from any part of a page, and closing it leaves the page where it was.
   async scrolled() {
