@@ -1,0 +1,126 @@
+{
+  "event": "bp-deepwater-horizon",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On April 20, 2010, the Deepwater Horizon rig blew out and exploded, killing 11 workers.",
+      "label": "established",
+      "why": "Two Justice Department announcements, on two different companies' guilty pleas, give the same account.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Background paragraph",
+          "excerpt": "According to court documents, on April 20, 2010, while stationed at the Macondo well site in the Gulf of Mexico, the Deepwater Horizon rig experienced an uncontrolled blowout and related explosions and fire, which resulted in the deaths of 11 rig workers and the largest oil spill in U.S. history.",
+          "shows": "The date, the blowout and the deaths."
+        },
+        {
+          "source": "s1",
+          "locator": "Paragraph on the guilty plea",
+          "excerpt": "In its guilty plea today, BP admitted that, on April 20, 2010, the two highest-ranking BP supervisors onboard the Deepwater Horizon, known as BP’s “Well Site Leaders” or “company men,” negligently caused the deaths of 11 men and the resulting oil spill.",
+          "find": "negligently caused the deaths of 11 men and the resulting oil spill",
+          "shows": "BP's own admission of the same facts."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "BP's supervisors on the rig saw clear signs the well was not secure and went ahead anyway.",
+      "label": "established",
+      "why": "BP admitted it in its guilty plea, and the rig's owner admitted separately that its crew was acting at the BP supervisors' direction.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Paragraph on the guilty plea",
+          "excerpt": "The company also admitted that on that evening, the two well site leaders observed clear indications that the Macondo well was not secure and that oil and gas were flowing into the well, but chose not to take obvious and appropriate steps to prevent the blowout.",
+          "shows": "BP's admission."
+        },
+        {
+          "source": "s5",
+          "locator": "Background paragraph",
+          "excerpt": "In agreeing to plead guilty, Transocean Deepwater Inc. has admitted that members of its crew onboard the Deepwater Horizon, acting at the direction of BP’s “Well Site Leaders” or “company men,” were negligent in failing fully to investigate clear indications that the Macondo well was not secure and that oil and gas were flowing into the well.",
+          "shows": "The rig owner's admission."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "BP told Congress the well was leaking 5,000 barrels a day when it was leaking more than 60,000.",
+      "label": "well-documented",
+      "why": "BP admitted this when it pleaded guilty to obstructing Congress. The account comes from one source, the Justice Department's announcement of the plea.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Paragraph on obstruction of Congress",
+          "excerpt": "BP also admitted that the senior executive withheld documents, provided false and misleading information in response to the U.S. House of Representatives’ request for flow-rate information, manipulated internal estimates to understate the amount of oil flowing from the well and withheld data that contradicted BP’s public estimate of 5,000 barrels of oil per day.",
+          "find": "withheld data that contradicted BP’s public estimate of 5,000 barrels of oil per day",
+          "shows": "What BP admitted."
+        },
+        {
+          "source": "s1",
+          "locator": "Paragraph on obstruction of Congress",
+          "excerpt": "The Flow Rate Technical Group, consisting of government and independent scientists, later concluded that more than 60,000 barrels per day were leaking into the Gulf during the relevant time, contrary to BP’s representations to Congress.",
+          "shows": "The scientists' figure."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The blowout could have been prevented, and the failure was one of management at BP, Halliburton and Transocean.",
+      "label": "well-documented",
+      "why": "This is the national commission's conclusion, read here in a university's report of the commission's chapter. The commission's own report has not been opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Second paragraph, quoting the commission",
+          "excerpt": "\"Better management by BP, Halliburton and Transocean would almost certainly have prevented the blowout by improving the ability of individuals involved to identify the risks they faced, and to properly evaluate, communicate and address them.\"",
+          "find": "Better management by BP, Halliburton and Transocean would almost certainly have prevented the blowout",
+          "shows": "The commission's conclusion."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "More than three million barrels of oil went into the Gulf of Mexico.",
+      "label": "well-documented",
+      "why": "The Justice Department gives this figure. A higher figure of about 4.9 million barrels is often quoted, but no source opened for this record states it.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Background paragraph",
+          "excerpt": "The ensuing explosion and fire destroyed the Deepwater Horizon drilling rig, killing 11 men aboard and sending more than three million barrels of oil into the Gulf of Mexico over a period of nearly three months.",
+          "find": "sending more than three million barrels of oil into the Gulf of Mexico",
+          "shows": "The government's figure. The same paragraph misdates the blowout as April 10; it was April 20."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "BP paid $4 billion in criminal penalties and agreed to a civil settlement worth $20.8 billion.",
+      "label": "well-documented",
+      "why": "Each figure comes from the Justice Department's own announcement of it. Whether every payment has since been made has not been checked.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening paragraph",
+          "excerpt": "BP Exploration and Production Inc. pleaded guilty today to 14 criminal counts for its illegal conduct leading to and after the 2010 Deepwater Horizon disaster, and was sentenced to pay $4 billion in criminal fines and penalties, the largest criminal resolution in U.S. history, Attorney General Holder announced today.",
+          "shows": "The criminal sentence, January 29, 2013."
+        },
+        {
+          "source": "s7",
+          "locator": "Second paragraph",
+          "excerpt": "Taken together this global resolution of civil claims is worth $20.8 billion, and is the largest settlement with a single entity in the department’s history.",
+          "shows": "The civil settlement, October 5, 2015."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
