@@ -96,7 +96,7 @@
   }
 
   /* ---------- Theia's line ---------- */
-  const usual = [...body.children], found = el('div', { class: 'cc-found', id: 'cc-found', role: 'listbox', 'aria-label': tr('What Theia found', 'Lo que encontró Theia'), hidden: true }); body.append(found);
+  const usual = [...body.children, panel.querySelector('.cc-how')], found = el('div', { class: 'cc-found', id: 'cc-found', role: 'listbox', 'aria-label': tr('What Theia found', 'Lo que encontró Theia'), hidden: true }); body.append(found);
   for (const [k, v] of Object.entries({ role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'cc-found', 'aria-autocomplete': 'list' })) input.setAttribute(k, v);
   ask.append(el('kbd', { 'aria-hidden': 'true' }, /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'));
   let theia = null, turn = 0, timer, picked = 0;

@@ -3,7 +3,7 @@
 The menu on every page. It replaced "More" and is also Theia's command line.
 
 ## Where things are
-- `scripts/build_control_center.py` is the only list of destinations: `MAIN` (in the header), `GROUPS` (the four columns), `OWN` (a visitor's own things in the Sanctuary), `LESS` (the foot, for pages without an emblem of their own and for how we work). It writes the header and phone row into every page and `data/control-center.json` for the script. To add a page, add one line there and run `python3 scripts/build_pages.py`.
+- `scripts/build_control_center.py` is the only list of destinations: `MAIN` (the three in the header), `ROW` (the phone's sliding row), `GROUPS` (the four columns), `TRUST` (Methodology and Transparency), `OWN` (a visitor's own things in the Sanctuary), `LESS` (the foot, for pages without an emblem of their own). It writes the header and phone row into every page and `data/control-center.json` for the script. To add a page, add one line there and run `python3 scripts/build_pages.py`.
 - `assets/js/shared-navigation.js` opens and closes the menu and has the keys. It is on every page and small.
 - `assets/js/control-center.js` is everything personal. It is fetched when someone points at, focuses or opens the menu.
 - `assets/css/control-center.css` is the look, the header included. Icons: `docs/icons.md`.
@@ -12,7 +12,7 @@ The menu on every page. It replaced "More" and is also Theia's command line.
 Without JavaScript the menu still opens and reaches every place.
 
 ## What leads
-- `TOP` names the three places that stand largest: Evidence Vault, Atlas, Human Cost. `SAYS` holds the few words under each name; computers show them (1000 px and wider) and phones do not. `ASKS` holds the questions under Theia's line; each opens the Vault on her answer.
+- `MAIN` is Evidence Vault, Atlas and Human Cost, by the owner's wish the only links beside the button on a computer. Where the header has no room they stand largest in the menu. `TRUST` stands under the groups, outside the part that scrolls, so that it is always in sight. `SAYS` holds the few words under each name; computers show them (1000 px and wider) and phones do not. `ASKS` holds the questions under Theia's line; each opens the Vault on her answer.
 - On a phone `fold()` in shared-navigation.js folds the four groups and the foot, so the menu fits one screen. One is open at a time, and the group of the current page starts open. Without JavaScript they all stand open.
 - The button reads Close while the menu is open. Its emblem turns and its four panels step apart, so the gaps between them form a cross; closing plays it backwards. Without motion it changes at once. On a phone a swipe down from the top closes it too.
 - Pressing and holding a place for half a second pins it, or unpins a pinned one, with Undo. Customize does the same for the keyboard and screen readers.
@@ -33,4 +33,4 @@ There is one search. Commands and places are ranked with `Theia.rankList`, and r
 - Of `oa-sanctuary` the menu asks only whether it exists. It is never opened, so journals, readings, practices and altars cannot be searched, shown or sent.
 - Nothing is sent anywhere.
 
-The four main groups and the seven main pages cannot be removed by any setting.
+The four groups, the three main pages, Methodology and Transparency cannot be removed by any setting.
