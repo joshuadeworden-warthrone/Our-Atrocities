@@ -30,7 +30,8 @@ def load(lesson_id):
     events = read("events.json"); ev = next((e for e in (events if isinstance(events, list) else events["events"]) if e["id"] == x["record"]), None)
     if not ev or ev.get("status") != "published": stop(f'{x["record"]} is not a published record')
     sources = {s["id"]: s for s in ev["sources"]}
-    claims = {k["id"]: k for k in json.loads((ROOT / "data/evidence" / f'{x["record"]}.json').read_text(encoding="utf-8")).get("key_claims", [])}
+    rated = ROOT / "data/evidence" / f'{x["record"]}.json'  # a record with no rated claims has no such file: then every passage carries the day its source was read
+    claims = {k["id"]: k for k in json.loads(rated.read_text(encoding="utf-8")).get("key_claims", [])} if rated.exists() else {}
     for pid, p in x["passages"].items():
         s = sources.get(p["source"])
         if not s or "opened and read" not in s.get("link_status", ""): stop(f"passage {pid} quotes a source that is not marked opened and read")
@@ -175,7 +176,8 @@ def home(ctx, c, loaded):
                 f'<h3 data-es="{e_(m["title"]["es"])}">{e_(m["title"]["en"])}</h3>{tag("p", m["learn"])}<p class="aca-cardgo">{go}</p></div></li>')
     cards = "".join(card(n, m) for n, m in enumerate(c["lessons"], 1))
     how = "".join(f"<div><dt>{es(a, b)}</dt><dd>{es(d, f)}</dd></div>" for a, b, d, f in HOW)
-    count = (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
+    count = (f"All {total} lessons are open.", f"Las {total} lecciones están abiertas.") if len(open_) == total else \
+            (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
             (f"{len(open_)} of the {total} lessons are open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones están abiertas. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.")
     desc = "Short lessons on real documents: how to judge a source, spot bias and propaganda, check a claim and reach your own conclusion. Free, with no account."
     return head(ctx, "Historical Literacy Academy", desc, "academy.html", "") + f'''<main class="aca aca-home" id="main">

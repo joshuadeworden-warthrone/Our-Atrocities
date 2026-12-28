@@ -1,0 +1,140 @@
+{
+  "event": "minamata-disease",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Minamata disease is methylmercury poisoning, caused by eating fish and shellfish contaminated by waste from the Chisso chemical plant.",
+      "label": "established",
+      "why": "The Japanese government announced this cause in 1968 and its environment ministry still states it. A scholarly account and a 2023 court ruling name the same cause and the same company.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary",
+          "excerpt": "Minamata Disease was caused by the consumption of fish and shellfish contaminated by methylmercury compound discharged from a chemical plant",
+          "shows": "The government's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Background to the 2004 judgment",
+          "excerpt": "mercury contained in effluent from the Chisso Corporation’s factory contaminated the Shiranui Sea and then accumulated in the bodies of those who ate its fish and shellfish",
+          "shows": "The same cause, naming the company."
+        },
+        {
+          "source": "s4",
+          "locator": "Associated Press, September 27, 2023",
+          "excerpt": "was later linked to the consumption of seafood from the Minamata Bay on Japan’s southern main island of Kyushu, where Chisso dumped mercury compounds",
+          "shows": "The cause as reported in 2023."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "In 1959 Chisso's own doctors made cats sick with the plant's waste water, and the company kept the result to itself.",
+      "label": "well-documented",
+      "why": "One scholarly account opened today describes the experiment. The record's other source on it, a European Environment Agency chapter, could not be opened today, so the claim rests on one source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Events of 1959",
+          "excerpt": "When doctors at Chisso conducted the experiment of giving cats effluent to drink, the cats developed the same symptoms as sufferers from the “strange disease” and died. Chisso did not make this outcome public.",
+          "shows": "The experiment and the silence."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The national government and Kumamoto prefecture failed to stop the pollution when they could have, as Japan's Supreme Court found in 2004.",
+      "label": "well-documented",
+      "why": "A scholarly account reports the judgment and the years of inaction behind it, and a 2023 ruling again ordered both governments to pay. The judgment itself has not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "The 2004 judgment",
+          "excerpt": "The Supreme Court found the national and prefectural government authorities responsible for administrative malfeasance.",
+          "shows": "The finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Events of 1960 to 1969",
+          "excerpt": "However, it was 1969 before the national government began to apply this law to Minamata Bay.",
+          "shows": "A law passed in 1960 was not applied for nine years."
+        },
+        {
+          "source": "s4",
+          "locator": "Associated Press, September 27, 2023",
+          "excerpt": "ordered the government, Kumamoto and Chisso Corp., which is held responsible for the pollution, to pay 2.75 million yen ($18,400) each",
+          "shows": "A later court order against both governments and the company."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "By the end of March 2001, 2,955 people had been certified as Minamata disease patients.",
+      "label": "established",
+      "why": "The environment ministry gives the figure and a scholarly account repeats it. It counts only people the government certified (see the next claim).",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary",
+          "excerpt": "At the end of March 2001, 2,955 Minamata Disease patients have been certified, of which 2,265 patients have been located on Yatsushiro Sea coast.",
+          "shows": "The official count."
+        },
+        {
+          "source": "s3",
+          "locator": "Background to the 2004 judgment",
+          "excerpt": "To date 2,955 people (including 690 in Niigata and 490 in Kagoshima), have been recognized as victims of mercury poisoning",
+          "shows": "The same figure."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Many more people were harmed than the government certified.",
+      "label": "well-documented",
+      "why": "More than 16,000 applicants were refused, about 10,000 accepted a 1995 payment without certification, and courts have gone on recognizing people the government turned away. No source opened gives a total.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Background to the 2004 judgment",
+          "excerpt": "but 16,289 people were refused recognition",
+          "shows": "Applicants refused."
+        },
+        {
+          "source": "s3",
+          "locator": "The 1995 proposal",
+          "excerpt": "About 10,000 accepted, and legal proceedings were withdrawn in seven different courts.",
+          "shows": "People paid without being certified."
+        },
+        {
+          "source": "s4",
+          "locator": "Associated Press, September 27, 2023",
+          "excerpt": "The Osaka District Court recognized all 128 plaintiffs as Minamata disease victims",
+          "shows": "A court recognizing people the government had not."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Chisso's president and executives were found guilty on criminal charges in 1979, and the Supreme Court upheld the judgment in 1988.",
+      "label": "well-documented",
+      "why": "One scholarly account says so. The judgments have not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Background to the 2004 judgment",
+          "excerpt": "In 1979, the president and executives of Chisso Corporation were found guilty on criminal charges. That judgment was upheld by the Supreme Court in 1988.",
+          "shows": "The criminal case."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
