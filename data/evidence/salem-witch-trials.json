@@ -1,0 +1,155 @@
+{
+  "event": "salem-witch-trials",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Twenty people were executed in 1692: nineteen were hanged and Giles Corey was pressed to death.",
+      "label": "established",
+      "why": "The Massachusetts Archives, which holds the warrants, and a federal humanities magazine give the same count. Nothing opened disagrees.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening paragraph",
+          "excerpt": "After Bridget Bishop's execution on June 10, 1692, an additional eighteen individuals were hanged across three mass execution days on July 19, August 19, and September 22.",
+          "shows": "One hanging, then eighteen more: nineteen hanged."
+        },
+        {
+          "source": "s1",
+          "locator": "Note on the statement of Giles Corey",
+          "excerpt": "Giles Corey was the only person to be executed during the Salem Witch Trials who was not hanged",
+          "shows": "The twentieth death was not a hanging."
+        },
+        {
+          "source": "s4",
+          "locator": "First paragraph",
+          "excerpt": "In all, 19 were hanged, one pressed to death, and five others died in jail.",
+          "shows": "The same count from a second source."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "At least five more accused people died in jail.",
+      "label": "established",
+      "why": "The state archive and the humanities magazine both say so. The archive says five or more, so five is a minimum.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening paragraph",
+          "excerpt": "With another death by crushing on September 19, and five or more among those imprisoned, the death toll rose to at least twenty-five.",
+          "shows": "Five or more deaths in prison, and a total of at least twenty-five."
+        },
+        {
+          "source": "s4",
+          "locator": "First paragraph",
+          "excerpt": "In all, 19 were hanged, one pressed to death, and five others died in jail.",
+          "shows": "Five deaths in jail."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The special court accepted testimony about visions, called spectral evidence, and the accused had no lawyers.",
+      "label": "established",
+      "why": "The state archive says both things, and the magazine and a Smithsonian article describe the same kind of testimony.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Note on the warrant for jurors",
+          "excerpt": "In addition to forcing the accused to defend themselves without representation, Stoughton controversially allowed the admission of \"spectral evidence\" into the proceedings, much of which was used to convict the accused.",
+          "shows": "No lawyers, and spectral evidence admitted."
+        },
+        {
+          "source": "s2",
+          "locator": "Note on the summary of evidence against Sarah Good",
+          "excerpt": "nearly eighty accused were tried based on spectral evidence alone",
+          "shows": "How far the court relied on it."
+        },
+        {
+          "source": "s4",
+          "locator": "Passage on Rebecca Nurse and Martha Cory",
+          "excerpt": "which meant the court accepted testimony that disembodied spirits, or specters, were sent through dreams or visions by the accused with the help of Satan to harm the victims",
+          "shows": "What spectral evidence was."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "More than 200 people were accused of witchcraft.",
+      "label": "contested",
+      "why": "Only the number is in question. One source says more than 200 and the state archive says hundreds, but another counts more than 150 people formally accused. The sources may be counting different things: any accusation, or a formal one.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Opening paragraph",
+          "excerpt": "More than 200 people were accused of practicing witchcraft—the devil’s magic—and 20 were executed.",
+          "shows": "The higher count."
+        },
+        {
+          "source": "s2",
+          "locator": "Opening paragraph",
+          "excerpt": "Hundreds were accused, arrested, and imprisoned in jails across the colony.",
+          "shows": "The archive gives no exact number."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "First paragraph",
+          "excerpt": "Over the next year, more than 150 women, men, and children from Salem Village (present-day Danvers) and neighboring communities were formally accused of practicing witchcraft.",
+          "shows": "A lower count, of formal accusations."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The accusers' fits were caused by ergot, a fungus that grows on grain.",
+      "label": "unproven",
+      "why": "No opened source gives evidence for it. What is missing is any record from 1692 of poisoned grain or of ergot illness. The one source that mentions the idea says historians now treat it as a fringe view and that the causes are still debated.",
+      "evidence": [],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Section on explanations",
+          "excerpt": "Ultimately, the causes of the witch hunt remain subject to much debate.",
+          "shows": "No cause is settled, ergot included."
+        },
+        {
+          "source": "s3",
+          "locator": "Section on explanations",
+          "excerpt": "posited that the accusers suffered from ergotism, a condition caused by eating foods contaminated with the fungus ergot",
+          "shows": "The idea, which the article introduces as an early hypothesis now seen as fringe."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Massachusetts later held a day of fasting to repent for the trials, in 1697, and began paying the victims' families in 1711.",
+      "label": "well-documented",
+      "why": "The state archive says so. Only this one source was opened for it, so it is not rated higher.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Note on the deposition of Ann Putnam Jr.",
+          "excerpt": "the Massachusetts General Court ordered a day of fasting in Salem on January 14, 1697 to repent for the Trials",
+          "shows": "The fast day."
+        },
+        {
+          "source": "s9",
+          "locator": "Note on the order for payment of damages",
+          "excerpt": "The year 1711 saw the beginning of Massachusetts Bay issuing reparations for the Salem Witch Trials, with the General Court beginning to pardon survivors, and Governor Dudley enacting the above document, which authorized the first wave of compensation.",
+          "shows": "The payments."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
