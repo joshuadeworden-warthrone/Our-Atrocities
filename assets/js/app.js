@@ -1231,6 +1231,8 @@
     $('t-to').addEventListener('input', onInput);
     // The list and the Layers panel end where the timeline begins, however tall it is.
     if (window.ResizeObserver) new ResizeObserver(timelineRoom).observe($('timeline'));
+    // With reduced motion the timeline still moves through a transition of a hundredth of a millisecond, so on a slow device it arrives after the event.
+    $('timeline').addEventListener('transitionend', timelineRoom);
     window.addEventListener('resize', function () { timelineRoom(); setTimeout(timelineRoom, 200); }); timelineRoom();  // the width rules can apply a moment after the event
     $('t-eras').innerHTML = liveEras.map(function (er, i) {
       return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(er.name) + '" aria-label="' + esc(er.name) + '"><span class="era-full">' + esc(er.short) + '</span><span class="era-tight">' + esc(er.tight || er.short) + '</span></button>';
