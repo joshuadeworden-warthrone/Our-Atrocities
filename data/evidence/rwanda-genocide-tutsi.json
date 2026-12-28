@@ -1,0 +1,144 @@
+{
+  "event": "rwanda-genocide-tutsi",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The killing began on April 6, 1994, after the president's plane was shot down, and went on for about 100 days.",
+      "label": "established",
+      "why": "The UN's independent inquiry and a news report of the Human Rights Watch study agree.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Introduction",
+          "excerpt": "The systematic slaughter of men, women and children which took place over the course of about 100 days between April and July of 1994 will forever be remembered as one of the most abhorrent events of the twentieth century.",
+          "shows": "About 100 days, April to July."
+        },
+        {
+          "source": "s4",
+          "locator": "Paragraph 5",
+          "excerpt": "Its key finding disputes the notion that the genocide, which began on April 6, 1994, after Rwandan President Juvenal Habyarimana's plane was shot down by unknown assailants, was \"an explosion of rage...motivated by old tribal hatreds\".",
+          "find": "which began on April 6, 1994, after Rwandan President Juvenal Habyarimana's plane was shot down",
+          "shows": "The starting date and the plane."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "It was a genocide: the killers meant to destroy the Tutsi as a group.",
+      "label": "established",
+      "why": "The UN tribunal ruled so in its first judgment, the head of the government that oversaw the killing pleaded guilty to genocide, and the UN's own inquiry uses the word.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"Genocide Interpreted\"",
+          "excerpt": "The Chamber stated: “there was an intention to wipe out the Tutsi group in its entirety, since even newborn babies were not spared\".",
+          "shows": "The tribunal's finding on intent."
+        },
+        {
+          "source": "s3",
+          "locator": "Opening paragraph",
+          "excerpt": "Jean Kambanda, former Prime Minister of Rwanda, today pleaded guilty to the crime of genocide and other charges at his initial appearance before the Tribunal's Trial Chamber 1",
+          "shows": "The prime minister's own plea. The excerpt is part of a longer sentence."
+        },
+        {
+          "source": "s6",
+          "locator": "Introduction",
+          "excerpt": "Rwandans killed Rwandans, brutally decimating the Tutsi population of the country, but also targetting moderate Hutus.",
+          "shows": "The UN inquiry on who was killed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The death toll was about 800,000, as the United Nations says, rather than the lower figure of at least 500,000.",
+      "label": "contested",
+      "why": "Only the number is disputed. Both sources call it a genocide, and the genocide itself is rated Established above. The UN's independent inquiry gives about 800,000 dead. The Human Rights Watch study, built on four years of research in Rwanda, gives at least half a million.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Introduction",
+          "excerpt": "Approximately 800,000 people were killed during the 1994 genocide in Rwanda.",
+          "shows": "The UN inquiry's figure."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Paragraphs 2 and 3",
+          "excerpt": "The death toll mentioned in the report drawn up by the Paris-based International Federation of Human Rights Leagues and U.S.-based Human Rights Watch is well below estimates by others, including U.N officials who spoke of up to 800,000 slaughtered.",
+          "find": "is well below estimates by others",
+          "shows": "The study's figure, at least half a million, is lower."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The killing was organized by political and military leaders, not a spontaneous outburst of old hatreds.",
+      "label": "established",
+      "why": "The tribunal found it was organized by army members and political leaders, and the Human Rights Watch study reached the same conclusion from documents and interviews.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section \"Genocide Interpreted\"",
+          "excerpt": "Furthermore, the court found that the genocide was not organized only by members of the RAF, but also by the political leaders of the \"Hutu-power\" persuasion, and it was executed essentially by civilians including the armed militia and even ordinary citizens.",
+          "shows": "The tribunal. RAF is the Rwandan Armed Forces."
+        },
+        {
+          "source": "s4",
+          "locator": "Paragraph 6",
+          "excerpt": "It stemmed in fact from \"a deliberate choice by a modern political elite to incite fear and hatred to keep itself in power\".",
+          "shows": "The study's finding, as reported."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The United Nations was warned beforehand and failed to prevent or stop the killing.",
+      "label": "well-documented",
+      "why": "The UN's own independent inquiry found this. It is one source; the warning cable itself has not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Section \"The 11 January Cable\"",
+          "excerpt": "He had been ordered to register all Tutsi in Kigali, and suspected it was for their extermination.",
+          "shows": "What the UN force commander's informant reported on January 11, 1994, three months before the killing."
+        },
+        {
+          "source": "s6",
+          "locator": "Conclusions",
+          "excerpt": "The failure by the United Nations to prevent, and subsequently, to stop the genocide in Rwanda was a failure by the United Nations system as a whole.",
+          "shows": "The inquiry's conclusion."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "Jean Kambanda, prime minister during the killing, pleaded guilty to genocide.",
+      "label": "well-documented",
+      "why": "The tribunal's own announcement says so. The judgment and sentence are in this record's sources but were not reopened for this rating.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Section \"Kambanda Pleads Guilty\"",
+          "excerpt": "Kambanda pleaded guilty on all six counts of the charges against him.",
+          "shows": "The plea, on May 1, 1998."
+        },
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "Kambanda's confession of guilt before the Rwanda Tribunal in Arusha is the first time in history that an accused person has acknowledged and affirmed his or her guilt for the crime of genocide before an international criminal tribunal.",
+          "shows": "Why the plea mattered."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
