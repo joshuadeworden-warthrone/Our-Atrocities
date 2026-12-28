@@ -8,58 +8,38 @@
    "lng": 12.485702,
    "year": 1748,
    "wheel": 1748,
-   "altitude": 0.000165,
+   "altitude": 0.000145,
    "satellite": [
     {
      "file": "sat-a.webp",
      "km": 1500,
-     "bounds": [
-      3.425333,
-      35.161266,
-      21.528467,
-      48.635934
-     ]
+     "bounds": [3.435874, 35.148991, 21.53553, 48.623659]
     },
     {
      "file": "sat-b.webp",
-     "km": 260,
-     "bounds": [
-      10.907962,
-      40.730795,
-      14.045838,
-      43.066405
-     ]
+     "km": 560,
+     "bounds": [9.1071, 39.371054, 15.864304, 44.401596]
     },
     {
      "file": "sat-c.webp",
-     "km": 45,
-     "bounds": [
-      12.205353,
-      41.69648,
-      12.748447,
-      42.10072
-     ]
+     "km": 200,
+     "bounds": [11.279058, 40.988014, 13.692346, 42.784636]
     },
     {
      "file": "sat-d.webp",
-     "km": 12,
-     "bounds": [
-      12.404487,
-      41.844701,
-      12.549313,
-      41.952499
-     ]
+     "km": 64,
+     "bounds": [12.099576, 41.598865, 12.871828, 42.173785]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [12.401237, 41.823443, 12.570167, 41.949207]
     }
    ],
    "history": [
     {
      "file": "plan-1748.webp",
-     "bounds": [
-      12.471825,
-      41.875995,
-      12.499578,
-      41.896656
-     ],
+     "bounds": [12.471825, 41.875995, 12.499578, 41.896656],
      "caption": "Plan by Giambattista Nolli"
     }
    ],
@@ -69,7 +49,7 @@
     "title": "ESA WorldCover Sentinel-2 composite, 2021",
     "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
     "license": "CC BY 4.0",
-    "changes": "Cropped to nested squares, color matched to the NASA Blue Marble, open sea filled from it",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
     "link": "https://esa-worldcover.org/"
    },
    "editions": [
@@ -86,7 +66,13 @@
     "via": "Scan on Wikimedia Commons",
     "note": "Tinted like paper for the film. Nolli drew north about 13 degrees away from today's; the plan is turned to match the ground.",
     "fit": "Placed by four landmarks that still stand (the Colosseum, the Arch of Constantine, Santo Stefano Rotondo, the Temple of Hercules): each lands within about 8 meters."
-   }
+   },
+   "tone": {
+    "base": [0.2371, 0.2586, 0.1301],
+    "true": [0.4254, 0.4441, 0.3407],
+    "power": 1.743
+   },
+   "tint": [0.86, 0.79, 0.66]
   },
   "hiroshima": {
    "id": "hiroshima",
@@ -100,63 +86,38 @@
     {
      "file": "sat-a.webp",
      "km": 1500,
-     "bounds": [
-      124.289865,
-      27.657466,
-      140.619535,
-      41.132134
-     ]
+     "bounds": [124.289865, 27.657466, 140.619535, 41.132134]
     },
     {
      "file": "sat-b.webp",
-     "km": 260,
-     "bounds": [
-      131.039462,
-      33.226995,
-      133.869938,
-      35.562605
-     ]
+     "km": 560,
+     "bounds": [129.406495, 31.879529, 135.502905, 36.910071]
     },
     {
      "file": "sat-c.webp",
-     "km": 45,
-     "bounds": [
-      132.209755,
-      34.19268,
-      132.699645,
-      34.59692
-     ]
+     "km": 200,
+     "bounds": [131.366055, 33.496489, 133.543345, 35.293111]
     },
     {
      "file": "sat-d.webp",
-     "km": 12,
-     "bounds": [
-      132.389381,
-      34.340901,
-      132.520019,
-      34.448699
-     ]
+     "km": 64,
+     "bounds": [132.106334, 34.10734, 132.803066, 34.68226]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [132.378495, 34.331918, 132.530905, 34.457682]
     }
    ],
    "history": [
     {
      "file": "before.webp",
-     "bounds": [
-      132.429704,
-      34.373617,
-      132.475349,
-      34.411476
-     ],
+     "bounds": [132.429704, 34.373617, 132.475349, 34.411476],
      "caption": "1945, before the bombing"
     },
     {
      "file": "after.webp",
-     "bounds": [
-      132.429704,
-      34.373617,
-      132.475349,
-      34.411476
-     ],
+     "bounds": [132.429704, 34.373617, 132.475349, 34.411476],
      "caption": "August 1945, after the bombing"
     }
    ],
@@ -167,7 +128,7 @@
     "title": "ESA WorldCover Sentinel-2 composite, 2021",
     "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
     "license": "CC BY 4.0",
-    "changes": "Cropped to nested squares, color matched to the NASA Blue Marble, open sea filled from it",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
     "link": "https://esa-worldcover.org/"
    },
    "editions": [
@@ -182,7 +143,13 @@
     "via": "Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
     "fit": "Fitted by Claude to today's river banks (OpenStreetMap, through Overture Maps). Before to after: half of the check points agree within 4 m, nine in ten within 8 m. Against today's banks: half within 14 m, nine in ten within 48 m.",
     "note": "The second sheet is titled 6 August 1945, the day of the attack. The photographs may have been taken a day or more later."
-   }
+   },
+   "tone": {
+    "base": [0.1486, 0.2051, 0.0852],
+    "true": [0.3787, 0.423, 0.3329],
+    "power": 1.398
+   },
+   "tint": [0.6, 0.6, 0.585]
   }
  }
 }

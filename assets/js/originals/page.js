@@ -50,4 +50,4 @@ $('or-time').oninput = e => { const was = playing; if (was) stop(); t = +e.targe
 $('or-sound').onclick = e => { loud = !loud; sound.muted = !loud; e.target.setAttribute('aria-pressed', loud); e.target.textContent = loud ? 'Sound on' : 'Sound off'; };
 $('or-full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('or-stage').requestFullscreen?.(); addEventListener('resize', () => { size(); draw(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
 if (still) $('or-full').closest('.or-bar').previousElementSibling.dataset.still = '1';
-pick(editions[asked] ? asked : 'standard');
+pick(editions[asked] ? asked : 'prestige');

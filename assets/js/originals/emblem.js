@@ -58,10 +58,10 @@ function metal(tex, color, rough, extra = {}) {
   return m;
 }
 
-// The time wheel. Its band carries five thousand years, one stroke for each ten; the last arc is left blank, for the years nobody has written yet.
+// The time wheel. Its band carries fifty-six centuries, one stroke for each ten years, and closes on itself: after our own century comes 3500 BCE again.
 // Strokes and numerals are cut in the shader, so they stay sharp however close the camera comes.
-export const SECTOR = Math.PI * 2 / 11, FIRST = -3000, SPAN = 5000;
-export const yearAngle = y => (y - FIRST) / 500 * SECTOR;   // clockwise from the top, in radians
+export const FIRST = -3500, SPAN = 5600, CENTURY = Math.PI * 2 / 56;
+export const yearAngle = y => (y - FIRST) / 100 * CENTURY;   // clockwise from the top, in radians
 const BAND = { from: .985, to: 1.158 };
 function band(tex, years) {
   const m = new THREE.MeshStandardMaterial({ color: '#8d623a', metalness: 1, roughness: .42 });
@@ -70,19 +70,19 @@ function band(tex, years) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=position;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec3 vL; uniform sampler2D wear,years; uniform mat3 normalMatrix;
-      const float SEC=${SECTOR.toFixed(9)};
+      const float CEN=${CENTURY.toFixed(9)};
       float cutTo(float d,float w){ return 1.-smoothstep(-w*.55,w*.55,d); }
       // signed distance to the nearest engraved edge: negative inside a stroke
       float engraving(vec2 p){
         float lod=clamp(log2(length(fwidth(vL.xy))*3300.),0.,4.); float r=length(p), a=atan(p.y,p.x); a=mod(-a+1.5707963,6.2831853);
         float d=min(abs(r-1.146)-.0014,abs(r-.9975)-.0014); d=min(d,abs(r-1.139)-.0006);
-        float cen=SEC/5., dec=cen/10., yrs=a/dec;
-        if(yrs<505.||yrs>545.){
-          float n=floor(yrs+.5); if(n>549.)n=0.; float off=(yrs-floor(yrs+.5))*dec*r, m10=mod(n,10.), m5=mod(n,5.);
+        float cen=CEN, dec=cen/10., yrs=a/dec;
+        {
+          float n=floor(yrs+.5); if(n>559.)n=0.; float off=(yrs-floor(yrs+.5))*dec*r, m10=mod(n,10.), m5=mod(n,5.);
           float len=m10<.5?.046:m5<.5?.034:.022, wid=m10<.5?.0021:m5<.5?.0015:.0011;
-          if(n<500.5) d=min(d,max(abs(off)-wid,abs(r-(1.132-len*.5))-len*.5));
-          float c=floor(a/cen+.5); if(c>54.5)c=0.; float ca=(a/cen-floor(a/cen+.5))*cen*r;
-          if(c<=50.){ vec2 q=vec2(ca/.109+.5,(r-1.0415)/.02725+.5); if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){ vec2 cell=vec2(mod(c,8.),floor(c/8.)); float t=textureLod(years,vec2((cell.x+q.x)/8.,1.-(cell.y+1.-q.y)/7.),lod).r; d=min(d,-(t*255.-128.)/8.*.109/512.); } }
+          d=min(d,max(abs(off)-wid,abs(r-(1.132-len*.5))-len*.5));
+          float c=floor(a/cen+.5); if(c>55.5)c=0.; float ca=(a/cen-floor(a/cen+.5))*cen*r;
+          { vec2 q=vec2(ca/.109+.5,(r-1.0415)/.02725+.5); if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){ vec2 cell=vec2(mod(c,8.),floor(c/8.)); float t=textureLod(years,vec2((cell.x+q.x)/8.,1.-(cell.y+1.-q.y)/7.),lod).r; d=min(d,-(t*255.-128.)/8.*.109/512.); } }
         }
         return d;
       }
@@ -98,24 +98,58 @@ function band(tex, years) {
   return m;
 }
 
-// The flame: a small volume of glowing gas, marched through on one card that always faces the camera.
+// The flame of the emblem: the curled red tongues and gold lines of assets/img/logo-flame.webp, traced as curves and set in motion.
+// A tongue is a curve with a half-width at every point, a line of gold is a curve with a strength. x and y are in points of the traced picture.
+const TONGUES = [
+  [[470, 985, 190], [470, 850, 150], [520, 740, 100], [560, 660, 30]],
+  [[690, 985, 95], [790, 885, 92], [838, 785, 54], [846, 705, 22], [822, 640, 2]],
+  [[560, 985, 175], [610, 830, 176], [668, 700, 158], [676, 560, 134], [622, 455, 112], [570, 372, 78], [580, 300, 56], [630, 246, 30], [712, 224, 2]],
+  [[385, 985, 118], [342, 860, 96], [348, 770, 88], [402, 690, 74], [462, 625, 52], [508, 566, 30], [502, 518, 16], [455, 488, 2]],
+  [[420, 985, 84], [352, 900, 62], [318, 830, 36], [312, 760, 16], [336, 690, 2]],
+  [[512, 985, 112], [552, 868, 98], [640, 782, 76], [738, 722, 46], [792, 650, 20], [800, 570, 2]],
+  [[660, 985, 74], [738, 895, 60], [812, 836, 36], [846, 770, 16], [848, 700, 2]],
+];
+const LINES = [
+  [[478, 930, .5], [462, 830, .55], [490, 735, .6], [570, 668, .75], [680, 638, 1], [738, 582, 1], [738, 515, .8], [672, 446, .7], [600, 398, .8], [568, 340, .8], [592, 282, .6], [654, 240, .25]],
+  [[540, 940, 1.7], [556, 850, 1.6], [606, 785, 1.35], [694, 750, 1], [766, 694, .7], [797, 600, .3]],
+  [[452, 930, .8], [378, 842, .85], [340, 790, .8], [352, 715, .5], [410, 635, .3]],
+  [[452, 690, .3], [506, 616, .6], [532, 552, .45], [500, 508, .2]],
+  [[642, 930, .8], [706, 856, .95], [788, 822, .7], [834, 764, .5], [846, 700, .25]],
+  [[716, 402, .1], [782, 480, .32], [814, 570, .3], [806, 660, .2]],
+];
 function flame() {
-  const u = { time: { value: 0 }, power: { value: 1 }, eye: { value: new V3() }, aspect: { value: 1 }, steps: { value: 34 } };
+  const u = { time: { value: 0 }, power: { value: 1 }, eye: { value: new V3() } }, at = ([x, y, w]) => [(x - 562) * .00116, (900 - y) * .00116, w];
+  // each curve becomes short straight pieces, close enough together that no corner shows
+  const pieces = (c, n, scale) => { const k = new THREE.CatmullRomCurve3(c.map(q => { const [x, y, w] = at(q); return new V3(x, y, w * scale * .01); }), false, 'centripetal'); return k.getPoints(n).map(v => v.setZ(v.z * 100)); };
+  const list = p => p.map(v => `vec3(${v.x.toFixed(4)},${v.y.toFixed(4)},${Math.max(0, v.z).toFixed(4)})`).join(','), N = 16, L = 24, body = TONGUES.map(c => pieces(c, N, .00116)), lines = LINES.map(c => pieces(c, L, 1));
   const m = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
-    vertexShader: `varying vec3 vP; uniform vec3 eye; void main(){ vec3 f=normalize(vec3(eye.x,0.,eye.z)); vec3 r=normalize(cross(vec3(0.,1.,0.),f)); vP=r*position.x*1.5+vec3(0.,position.y*1.7+.62,0.)+f*.3; gl_Position=projectionMatrix*modelViewMatrix*vec4(vP,1.); }`,
-    fragmentShader: `varying vec3 vP; uniform vec3 eye; uniform float time,power; uniform float steps;
-      float hash(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-      float noise(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-      void main(){ vec3 d=normalize(vP-eye), p=vP-d*.02; float st=.85/steps, glow=0.,core=0.,soot=0.; p+=d*st*fract(sin(dot(gl_FragCoord.xy,vec2(12.9,78.2)))*43758.5);
-        for(float i=0.;i<steps;i++){ float y=p.y; if(y>-.02&&y<1.3){ vec3 q=p; float lift=smoothstep(0.,.9,y);
-            float s1=noise(vec3(0.,y*1.9-time*1.5,time*.35))-.5, s2=noise(vec3(7.,y*1.9-time*1.5,time*.35))-.5; q.x+=s1*.34*lift; q.z+=s2*.34*lift;
-            float n=noise(vec3(q.x*6.,q.y*3.2-time*2.5,q.z*6.))*.65+noise(vec3(q.x*13.,q.y*7.-time*4.4,q.z*13.))*.35;
-            float w=.262*pow(clamp(y/.16+.25,0.,1.),.6)*pow(clamp(1.-y/(.92),0.,1.),.82)+.004; float r=length(q.xz)/w; float dens=smoothstep(1.,.25,r+(n-.42)*(.75+1.2*lift));
-            glow+=dens*(1.-.45*lift); core+=dens*smoothstep(.75,.0,r)*smoothstep(.72,.05,y); soot+=dens*lift; }
-          p+=d*st; }
-        glow*=st*7.; core*=st*9.; float a=1.-exp(-glow*1.6);
-        vec3 c=mix(vec3(1.,.16,.018),vec3(1.,.46,.09),clamp(glow*.75,0.,1.)); c=mix(c,vec3(1.,.80,.42),clamp(core*.62,0.,1.)); c*=a*(1.5+2.6*clamp(core,0.,1.4)); float base=smoothstep(.0,.13,vP.y);
-        gl_FragColor=vec4(c*power*mix(.55,1.,base),a*.75*power); }` });
+    vertexShader: 'varying vec2 vP; uniform vec3 eye; void main(){ vec3 f=normalize(vec3(eye.x,0.,eye.z)), r=normalize(cross(vec3(0.,1.,0.),f)); vP=vec2(position.x*1.7,position.y*1.7+.5); gl_Position=projectionMatrix*modelViewMatrix*vec4(r*vP.x+vec3(0.,vP.y,0.)+f*.1,1.); }',
+    fragmentShader: `varying vec2 vP; uniform float time,power;
+      const vec3 B[${body.length * (N + 1)}]=vec3[](${body.map(list).join(',')}); const vec3 G[${lines.length * (L + 1)}]=vec3[](${lines.map(list).join(',')});
+      float hash(vec2 p){ p=fract(p*vec2(.3183,.3671)+.1); p*=17.; return fract(p.x*p.y*(p.x+p.y)); }
+      float noise(vec2 x){ vec2 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+      void main(){
+        // the fire leans, curls and licks; the foot stays in the bowl
+        float up=smoothstep(.0,.85,vP.y), t=time; vec2 p=vP;
+        p.x+=up*(.050*sin(vP.y*5.2-t*2.6)+.022*sin(vP.y*11.-t*4.7+1.)+.030*sin(t*.9)); p.y*=1.+up*(.045*sin(t*1.7)+.03*sin(t*3.9+vP.x*4.));
+        p+=(vec2(noise(vP*7.-vec2(0.,t*2.2)),noise(vP*7.+vec2(9.,-t*2.2)))-.5)*(.012+.030*up);
+        float px=length(fwidth(vP))*.9+.002; vec3 col=vec3(0.); float a=0.;
+        for(int k=0;k<${body.length};k++){
+          float d=1e3,w=0.,side=0.,run=0.;
+          for(int i=0;i<${N};i++){ vec3 q=B[k*${N + 1}+i],r=B[k*${N + 1}+i+1]; vec2 e=r.xy-q.xy; float h=clamp(dot(p-q.xy,e)/dot(e,e),0.,1.); vec2 g=p-q.xy-e*h; float rad=mix(q.z,r.z,h), l=length(g)-rad; if(l<d){ d=l; w=rad; side=(e.x*g.y-e.y*g.x)/(length(e)*max(rad,1e-3)); run=(float(i)+h)/${N}.; } }
+          float soft=px+.006+.012*up, on=smoothstep(soft,-soft,d); if(on<=0.) continue;
+          float deep=clamp(-d/max(w,.02),0.,1.), lick=noise(vec2(side*2.+float(k)*7.,run*7.-t*2.4)), heat=smoothstep(.75,.0,run);
+          vec3 c=mix(vec3(.050,.0004,.001),vec3(.40,.0035,.002),smoothstep(.0,.62,deep)*(.62+.6*lick));
+          c+=vec3(.62,.040,.002)*pow(deep,1.8)*heat*(.40+.6*lick);
+          c+=vec3(.34,.012,.012)*exp(-pow((deep-.10)/.055,2.))*smoothstep(-.2,-.9,side)*.8;   // the lit edge of a fold
+          col=mix(col,c,on); a=max(a,on); }
+        float gold=0.,halo=0.;
+        for(int k=0;k<${lines.length};k++){ float d=1e3,w=0.,run=0.;
+          for(int i=0;i<${L};i++){ vec3 q=G[k*${L + 1}+i],r=G[k*${L + 1}+i+1]; vec2 e=r.xy-q.xy; float h=clamp(dot(p-q.xy,e)/dot(e,e),0.,1.), l=length(p-q.xy-e*h); if(l<d){ d=l; w=mix(q.z,r.z,h); run=(float(i)+h)/${L}.; } }
+          float pulse=.72+.5*noise(vec2(run*6.-t*2.1,float(k)*5.)); float ends=smoothstep(1.,.72,run); gold+=w*pulse*(.35+.65*ends)*exp(-pow(d/((.0045+.0062*w)*(.45+.55*ends)),2.)); halo+=w*pulse*exp(-d/(.030+.022*w)); }
+        float foot=exp(-dot((p-vec2(-.01,.06))*vec2(1.,.75),(p-vec2(-.01,.06))*vec2(1.,.75))/.009);
+        col+=a*(vec3(.62,.045,.002)*halo*.75+vec3(2.0,.74,.13)*gold+vec3(1.9,.70,.05)*foot*(.75+.3*noise(vec2(t*3.,2.))));
+        float base=smoothstep(-.035,.03,vP.y); gl_FragColor=vec4(col*a*base*power*1.1,a*base*min(1.,power*1.5)); }` });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); mesh.frustumCulled = false; mesh.renderOrder = 5; return { mesh, u };
 }
 
@@ -137,11 +171,11 @@ export async function emblem(renderer, base, light) {
   mesh(lid(UPPER, 4, Math.round(150 * q), Math.round(72 * q)), gold); mesh(lid(LOWER, 3, Math.round(150 * q), Math.round(60 * q)), gold);
 
   const turned = (pts, n, m, parent, seg = Math.round(160 * q)) => { const g = new THREE.LatheGeometry(smooth(pts, n), seg), c = new Float32Array(g.attributes.position.count * 3).fill(1); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return mesh(g, m, parent); };
-  // The torch grows out of the upper lid: a waisted neck, a bead, and a shallow bowl.
+  // The torch grows out of the upper lid as in the emblem: a low collar, a groove, and a round rim that holds the fire.
   const torch = new THREE.Group(); torch.position.set(0, 1.33, .1); eye.add(torch);
-  turned([[.30, 0], [.235, .055], [.19, .10], [.178, .135], [.2, .158], [.225, .172], [.2, .19], [.182, .21], [.2, .245], [.262, .285], [.318, .315], [.34, .338], [.332, .362], [.3, .366], [.27, .345], [.17, .315], [0, .3]], 90, gold, torch);
-  const fire = flame(); fire.mesh.position.set(0, .3, 0); torch.add(fire.mesh);
-  const glow = new THREE.PointLight('#ff9a3c', 0, 9, 1.7); glow.position.set(0, .72, .3); torch.add(glow);
+  turned([[.40, -.03], [.335, .005], [.296, .035], [.284, .06], [.300, .078], [.306, .098], [.294, .116], [.286, .124], [.322, .136], [.362, .16], [.376, .19], [.364, .222], [.330, .243], [.292, .24], [.255, .215], [.15, .19], [0, .18]], 90, gold, torch);
+  const fire = flame(); fire.mesh.position.set(0, .215, 0); torch.add(fire.mesh);
+  const glow = new THREE.PointLight('#ff7a2c', 0, 9, 1.7); glow.position.set(0, .58, .42); torch.add(glow);
 
   // The wheel, seen from the front: gold rims, a bronze band between them, a bevel falling away to the Earth.
   const wheel = new THREE.Group(); wheel.position.z = -.03;

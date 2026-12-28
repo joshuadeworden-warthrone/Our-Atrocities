@@ -64,7 +64,7 @@ export async function opening({ base = '', place, edition, light = false, canvas
     // the light crosses the metal slowly while the camera draws back
     scene.environmentRotation.set(.12 * Math.sin(t * .13), mix(-1.15, .1, soft(0, T.hero * 1.05, t)) + t * .012, 0); scene.environmentIntensity = mix(.75, 1, soft(0, T.hero * .8, t)) * (calm ? .62 : 1) * dawn; key.intensity = mix(2.6, 1.7, arrive) * (calm ? .6 : 1) * dawn;
     const lit = soft(T.macro * .5, T.hero * .92, t) * ed.torch, beat = 1 + .10 * Math.sin(t * 7.3) * Math.sin(t * 3.1) + .06 * Math.sin(t * 12.7 + 1.3); E.glow.intensity = 5.5 * lit * beat;
-    E.fire.mesh.visible = show && lit > .01; const f = E.fire.u; f.time.value = t * (calm ? .62 : 1); f.power.value = lit; f.eye.value.copy(camera.position).sub(E.torch.position).sub(E.fire.mesh.position); f.steps.value = light ? 22 : 38;
+    E.fire.mesh.visible = show && lit > .01; const f = E.fire.u; f.time.value = t * (calm ? .62 : 1); f.power.value = lit; f.eye.value.copy(camera.position).sub(E.torch.position).sub(E.fire.mesh.position);
     const on = ed.title ? soft(mix(T.macro, T.hero, .74), T.hero, t) * (1 - soft(T.push + (T.handover - T.push) * .22, T.push + (T.handover - T.push) * .55, t)) : 0; name.mesh.visible = show && on > .002; name.mat.opacity = on;
     // the Earth, in its own coordinates
     const la = s.lat * RAD, lo = s.lng * RAD, out = new V3(Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)), east = new V3(-Math.sin(lo), Math.cos(lo), 0), north = new V3().crossVectors(out, east), u = G.u;
@@ -75,9 +75,9 @@ export async function opening({ base = '', place, edition, light = false, canvas
     const face = soft(T.hero, T.handover, t), sun = new V3(mix(-.70, -.42, face), mix(.36, .40, face), mix(.50, .80, face)).normalize(); earthward(sun, east, north, out, u.sun.value);
     u.tanY.value = Math.tan(s.fov * RAD / 2); u.aspect.value = w / h; u.light.value = dawn * mix(.55, 1, arrive) * (calm ? .8 : 1); u.calm.value = calm * soft(T.hero, T.ground, t); G.reveal(alt);
     // The historical picture. It opens like an eye over the place; in the remembrance edition it only comes up, quietly, and never spreads from the point.
-    const km = alt * 6371, first = place.history.length ? soft(T.history, mix(T.history, T.ground, .85), t) : 0, second = place.history.length > 1 ? soft(T.second || T.ground, (T.second || T.ground) + 2.8, t) : 0, span = Math.max(1.5, place.altitude * 6371 * 1.5);
-    u.hw.value.set(calm ? first : first > 0 ? 1 : 0, second); u.hEdge.value = span * .7; u.hOpen.value.set(calm ? 1e4 : first * span * 1.9, 1e4); const open = [first, second];
-    u.haze.value = 0; const near = s.pos.distanceTo(s.aim);
+    const km = alt * 6371, first = place.history.length ? soft(mix(T.history, T.ground, .16), mix(T.history, T.ground, .96), t) : 0, second = place.history.length > 1 ? soft(T.second || T.ground, (T.second || T.ground) + 2.8, t) : 0, span = Math.max(1.5, place.altitude * 6371 * 1.5);
+    u.hw.value.set(calm ? first : first > 0 ? 1 : 0, second); u.hEdge.value = span * 1.1; u.hOpen.value.set(calm ? 1e4 : first * span * 2.6, 1e4); const open = [first, second];
+    u.age.value = place.history.length ? soft(mix(T.handover, T.history, .8), mix(T.history, T.ground, .42), t) : 0; u.haze.value = 0; const near = s.pos.distanceTo(s.aim);
     glass.draw(scene, camera, { focus: t < T.hero ? near : 10, blur: show ? mix(.052, 0, soft(T.macro * .8, T.hero * .86, t)) * (S.wide ? 1 : .8) : 0, glow: mix(.05, .085, arrive) * (calm ? .7 : 1), exposure: 1, black: 1 - soft(-.05, Math.min(.9, T.macro * .5), t), grain: calm ? .026 : .017, time: t, edge: mix(.42, .26, arrive), tone: calm * .42 });
     return { ...s, alt, km, open };
   }

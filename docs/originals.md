@@ -16,6 +16,7 @@ State: a prototype for review. `originals-opening.html` shows it. The page is no
 | Focus, glow, film tone | `lens.js` |
 | Words on the picture | `titles.js` |
 | Sound | `scripts/build_originals_sound.py`, computed, no samples |
+| Satellite ground of a place | `scripts/build_originals_ground.py` |
 | A film file | `node scripts/film_originals.mjs <edition> <place> 1920x1080 out.mp4` |
 | Tests | `node scripts/test_originals.mjs` |
 
@@ -23,8 +24,10 @@ The same second always gives the same picture. That is why seeking, filming and 
 
 ## What is true in it
 
-- **The wheel** carries 5,000 years, 3000 BCE to 2000 CE, one stroke for ten years. The last arc is blank. The strokes that pass at the start are those around the year of the film (`wheel`).
-- **The ground** is real: NASA Blue Marble, then four nested squares of the Sentinel-2 composite of 2021 (1500, 260, 45 and 12 km wide), each at its exact bounds. Colors are matched so that one leads into the next, and open sea without satellite data is filled from the Blue Marble or the water beside it. So the city seen before the historical picture is the city of today, and must not be called anything else.
+- **The wheel** carries fifty-six centuries, 3500 BCE to the end of our own, one stroke for ten years, all the way around: where our century ends, 3500 BCE begins again. The strokes that pass at the start are those around the year of the film (`wheel`).
+- **The fire** has the shape and colors of the flame in the site's emblem (`assets/img/logo-flame.webp`), traced as curves in `emblem.js` and set in motion.
+- **The ground** is real: NASA Blue Marble, then five nested squares of the Sentinel-2 composite of 2021 (1500, 560, 200, 64 and 14 km wide), each at its exact bounds. All five went through one and the same color change, so no square shows against the next. The change from the colors of the Blue Marble to the satellite's own happens for the whole view at once, by height (`tone`, `close` in `earth.js`). Open sea without satellite data has the sea color of the Blue Marble. So the city seen before the historical picture is the city of today, and must not be called anything else.
+- **Before the historical picture comes**, all of the ground takes its tone (`tint`), and the sheet has soft edges, so that no edge is seen.
 - **The historical picture** lies on the ground at its own bounds. How well it fits is written in `pictures.fit` and shown on the page.
 - **The light, the emblem and the turning speed of the Earth** are staged.
 
@@ -40,7 +43,7 @@ At `handover` the camera looks at the center of the Earth from 2.2 Earth radii a
 
 ## Adding a place
 
-Add it to `places.json` with `lat`, `lng`, `wheel` (the year the wheel shows), `altitude` (where the camera ends, in Earth radii), the four satellite squares and one or two historical pictures with their bounds, source and license. The tests check that every square holds the place and is square on the ground.
+Add it to `places.json` with `lat`, `lng`, `wheel` (the year the wheel shows), `altitude` (where the camera ends, in Earth radii), the five satellite squares with their `tone`, a `tint` and one or two historical pictures with their bounds, source and license. The tests check that every square holds the place and is square on the ground.
 
 ## Not checked
 
