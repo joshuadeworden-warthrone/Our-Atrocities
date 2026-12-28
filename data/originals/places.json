@@ -1,0 +1,168 @@
+{
+ "about": "Places the Originals opening can travel to. bounds are [west, south, east, north] in degrees. altitude is where the camera ends, in Earth radii.",
+ "places": {
+  "rome": {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.8986,
+   "lng": 12.4769,
+   "year": 1633,
+   "wheel": 1633,
+   "altitude": 0.00036,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [
+      3.425333,
+      35.161266,
+      21.528467,
+      48.635934
+     ]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 260,
+     "bounds": [
+      10.907962,
+      40.730795,
+      14.045838,
+      43.066405
+     ]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 45,
+     "bounds": [
+      12.205353,
+      41.69648,
+      12.748447,
+      42.10072
+     ]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 12,
+     "bounds": [
+      12.404487,
+      41.844701,
+      12.549313,
+      41.952499
+     ]
+    }
+   ],
+   "history": [],
+   "when": "June 22, 1633",
+   "spot": "The convent of Santa Maria sopra Minerva, where Galileo was made to renounce his work",
+   "record": "museum/galileo.html",
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to nested squares, color matched to the NASA Blue Marble, open sea filled from it",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [
+    "short",
+    "standard",
+    "prestige"
+   ]
+  },
+  "hiroshima": {
+   "id": "hiroshima",
+   "name": "Hiroshima",
+   "lat": 34.3948,
+   "lng": 132.4547,
+   "year": 1945,
+   "wheel": 1945,
+   "altitude": 0.00031,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [
+      124.289865,
+      27.657466,
+      140.619535,
+      41.132134
+     ]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 260,
+     "bounds": [
+      131.039462,
+      33.226995,
+      133.869938,
+      35.562605
+     ]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 45,
+     "bounds": [
+      132.209755,
+      34.19268,
+      132.699645,
+      34.59692
+     ]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 12,
+     "bounds": [
+      132.389381,
+      34.340901,
+      132.520019,
+      34.448699
+     ]
+    }
+   ],
+   "history": [
+    {
+     "file": "before.webp",
+     "bounds": [
+      132.429704,
+      34.373617,
+      132.475349,
+      34.411476
+     ],
+     "caption": "1945, before the bombing"
+    },
+    {
+     "file": "after.webp",
+     "bounds": [
+      132.429704,
+      34.373617,
+      132.475349,
+      34.411476
+     ],
+     "caption": "August 1945, after the bombing"
+    }
+   ],
+   "when": "August 6, 1945",
+   "spot": "Below the explosion, near Shima Hospital",
+   "record": "events/hiroshima-nagasaki.html",
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to nested squares, color matched to the NASA Blue Marble, open sea filled from it",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [
+    "remembrance"
+   ],
+   "pictures": {
+    "title": "Hiroshima, Pre-Strike Mosaic and Post Strike Mosaic",
+    "maker": "United States Army Air Forces",
+    "date": "1945",
+    "license": "Public domain (work of the United States government)",
+    "link": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg",
+    "via": "Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+    "fit": "Fitted by Claude to today's river banks (OpenStreetMap, through Overture Maps). Before to after: half of the check points agree within 4 m, nine in ten within 8 m. Against today's banks: half within 14 m, nine in ten within 48 m.",
+    "note": "The second sheet is titled 6 August 1945, the day of the attack. The photographs may have been taken a day or more later."
+   }
+  }
+ }
+}
