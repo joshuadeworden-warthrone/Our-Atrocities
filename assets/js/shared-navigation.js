@@ -14,12 +14,14 @@
   return more;
  }
  var phone=window.matchMedia('(max-width:650px)'),stilled=[];
+ // The sheet begins under the header, and always on the screen.
+ function place(cc){cc.style.setProperty('--cc-top',Math.max(0,Math.min(innerHeight/3,Math.round((cc.closest('header')||cc.parentElement).getBoundingClientRect().bottom)))+'px');}
  // On a phone the menu is a sheet over the page, so the page behind it can be neither scrolled nor reached.
  function sheet(cc,on){
   stilled.forEach(function(e){e.inert=false;});stilled=[];
   document.documentElement.classList.toggle('cc-lock',on);
   if(!on)return;
-  var head=cc.closest('header')||cc.parentElement;cc.style.setProperty('--cc-top',Math.round(head.getBoundingClientRect().bottom)+'px');
+  place(cc);
   for(var at=cc;at&&at!==document.body;at=at.parentElement)Array.prototype.forEach.call(at.parentElement.children,function(e){if(e!==at&&!e.inert&&!/SCRIPT|STYLE/.test(e.tagName)){e.inert=true;stilled.push(e);}});
  }
  function close(back){var cc=box();if(!cc||!cc.open)return;cc.open=false;if(back)cc.querySelector('summary').focus({preventScroll:true});}
@@ -45,7 +47,7 @@
   lid.addEventListener('click',function(e){e.preventDefault();if(cc.open)close();else open();});
   cc.addEventListener('toggle',function(){sheet(cc,cc.open&&phone.matches);if(!cc.open&&window.OAControl&&window.OAControl.on)window.OAControl.hide();});
   phone.addEventListener('change',function(){sheet(cc,cc.open&&phone.matches);});
-  addEventListener('resize',function(){if(cc.open&&phone.matches)cc.style.setProperty('--cc-top',Math.round((cc.closest('header')||cc).getBoundingClientRect().bottom)+'px');});
+  addEventListener('resize',function(){if(cc.open&&phone.matches)place(cc);});
   cc.addEventListener('keydown',function(e){if(e.key==='Escape'&&cc.open&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();close(true);}});
   document.addEventListener('pointerdown',function(e){if(cc.open&&!cc.contains(e.target))close();});
   // Leaving the panel with Tab closes it, so nothing is left open over the page.

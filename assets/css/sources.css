@@ -7,16 +7,16 @@
 .src-proof,.src-most,.src-lists,.src-check{padding-block:clamp(40px,4.6vw,72px)}
 
 /* The opening: scanned documents in three columns that run off the top and bottom. */
-.src-hero{position:relative;display:grid;grid-template-columns:minmax(330px,.62fr) minmax(0,1fr);gap:clamp(28px,4vw,70px);grid-template-rows:minmax(0,1fr);align-items:center;height:clamp(500px,41vw,740px);background:#0a0f17;border-bottom:1px solid var(--line);overflow:hidden}
+.src-hero{position:relative;display:grid;grid-template-columns:minmax(330px,.62fr) minmax(0,1fr);gap:clamp(28px,4vw,70px);grid-template-rows:minmax(0,1fr);align-items:center;height:clamp(500px,41vw,740px);background:#0f0f0e;border-bottom:1px solid var(--line);overflow:hidden}
 .src-page .now-intro{max-width:none}
 .src-page h1{font-size:clamp(52px,5.9vw,94px);line-height:.95}
 .src-find{margin:26px 0 20px;max-width:440px}
 .src-find label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
 .src-find div{display:flex;gap:8px}
 .src-find .theia-input-wrap{flex:1}
-.src-find input{width:100%;min-width:0;height:48px;padding:0 15px;border:1px solid #4a5767;border-radius:8px;background:#0b111a;font-size:15px}
-.src-find input::placeholder{color:#9aa5b3}
-.src-find button{height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--accent);color:#10151b;font-size:15px;font-weight:600}
+.src-find input{width:100%;min-width:0;height:48px;padding:0 15px;border:1px solid #5c554b;border-radius:8px;background:#11100f;font-size:15px}
+.src-find input::placeholder{color:#aca395}
+.src-find button{height:48px;padding:0 20px;border:0;border-radius:8px;background:var(--accent);color:#161413;font-size:15px;font-weight:600}
 .src-find button:hover{background:#e2c48f}
 .src-page .now-note{font-size:12px;max-width:440px}
 .now-note a{color:inherit}
@@ -28,7 +28,7 @@
 .src-wall img{display:block;width:100%;max-width:none;height:auto;filter:brightness(.88);transition:filter .2s}
 .src-wall a:hover img,.src-wall a:focus-visible img{filter:none}
 /* Sticks to the bottom of the opening, so a document that runs off it keeps its label. */
-.src-wall span{position:sticky;bottom:0;align-self:end;padding:44px 13px 11px;background:linear-gradient(#0a0f1700,#0a0f17ed 60%);font-size:13px;line-height:1.35}
+.src-wall span{position:sticky;bottom:0;align-self:end;padding:44px 13px 11px;background:linear-gradient(#0f0f0e00,#0f0f0eed 60%);font-size:13px;line-height:1.35}
 .src-wall b{font:500 22px/1.1 var(--serif);font-variant-numeric:lining-nums;color:#f0d6a6;margin-right:5px}
 .src-wall a:hover span{text-decoration:underline;text-underline-offset:3px}
 .src-wall a:focus-visible{outline-offset:-4px}
@@ -51,7 +51,7 @@
 .src-proof li a:hover{color:#f1d4a8}
 .src-proof li span{color:var(--muted)}
 
-.src-most{background:#0c121b;border-block:1px solid var(--line)}
+.src-most{background:#121210;border-block:1px solid var(--line)}
 .src-page .src-legend{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 22px;font-size:14px}
 .src-legend li{display:flex;align-items:center;gap:8px}
 .src-legend i,.src-title i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
@@ -78,7 +78,7 @@
 .src-links{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:auto!important}
 .src-page .src-wiki{margin-top:34px;max-width:46em;font-size:15px;color:var(--muted)}
 
-.src-check{background:#0c121b;border-block:1px solid var(--line)}
+.src-check{background:#121210;border-block:1px solid var(--line)}
 .src-check ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,2.6vw,42px);margin-top:26px!important;counter-reset:step}
 .src-check li{counter-increment:step;display:grid;grid-template-rows:auto 1fr;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
 .src-check li::before{content:counter(step);grid-row:1/3;font:500 44px/.95 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}

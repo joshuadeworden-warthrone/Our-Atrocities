@@ -1,6 +1,6 @@
 /* The Sacred Sky: the room of Sky Through Time (through.css), with voices in place of readings */
 .sacred .tt-rail li{flex-basis:150px}
-.ss-what{padding-bottom:4px;color:#d0d3da}
+.ss-what{padding-bottom:4px;color:#dad2c6}
 .ss-voices{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #35332f}.ss-voices>li{border-bottom:1px solid #35332f}
 .ss-voices h3{margin:0;font:inherit}.ss-voices h3 button{display:grid;gap:1px;width:100%;min-height:56px;padding:11px 0;border:0;background:none;text-align:left;cursor:pointer;font-size:14px;line-height:1.4;color:var(--dim)}
 .ss-voices button b{font:500 19px/1.25 var(--serif);color:var(--ivory)}.ss-voices button:hover b,.ss-voices [aria-expanded=true] b{color:var(--bronze-lit)}
