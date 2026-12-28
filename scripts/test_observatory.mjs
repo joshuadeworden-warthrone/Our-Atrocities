@@ -281,8 +281,8 @@ const parts={
   for(const [t,id,lat] of await page.evaluate(()=>sacredSky.list.flatMap(t=>t.voices.map(v=>[t.id,v.id,v.place.lat])))){if((await S(page)).thing!==t)await page.click(`[data-case=${t}]`);if((await S(page)).voice!==id)await page.click(`[data-voice=${id}]`);await page.waitForFunction(lat=>sacredSky.scene.at.lat===lat,lat);assert.ok(await page.isVisible(`#voice-${id}`));await page.waitForFunction(()=>[...document.querySelectorAll('#tt-numbers dd')].every(e=>e.textContent));}
   await v.close();
   v=await open({hash:'#milky-way/mayu',lang:'es',size:[390,780],hasTouch:true});await v.says('tt-numbers',/Los ojos de la llama/);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'nothing sticks out on a phone');assert.equal(await v.page.locator('.tt-case:visible h2').textContent(),'La Vía Láctea');await v.close();
-  v=await open({fails:true,routes:p=>p.route('**/sacred.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.ss-voice:visible').count(),25,'without the sky every people can be read');await v.close();
-  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.ss-voice:visible').count(),25);await v.context.close();
+  v=await open({fails:true,routes:p=>p.route('**/sacred.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.ss-voice:visible').count(),35,'without the sky every people can be read');await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.ss-voice:visible').count(),35);await v.context.close();
  },
  // Mouse: dragging turns the sky under the hand, the wheel zooms on what lies under it, and the page itself never grows or scrolls
  async move(){

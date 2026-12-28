@@ -83,6 +83,18 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  {const p=get('maya').place,back=y=>{for(let k=0;k<30;k++){const mid=M(y,9,8)+k-p.lon/360,dawn=crossing('sun',mid,p,-7,true);if(measure('height_venus',dawn,p,find_)>5)return k;}};const gap=Math.abs(back(907)-back(899));assert.ok(gap<=3,'Venus after eight years: '+gap);}
  // 7 BCE: Jupiter and Saturn met in May, October and December, never closer than most of a degree
  {const met=[];let a=9,b=9;for(let d=M(-6,3,1);d<M(-5,2,1);d++){const c=measure('apart_jupiter_saturn',d,{lat:0,lon:0});if(b<a&&b<=c){met.push(calendar(d-1).month);assert.ok(b>.9);}a=b;b=c;}assert.deepEqual(met.filter((m,i)=>m!==met[i-1]),[5,10,12]);}
+ // A star's first dawn: at least 2 degrees up while the sun is still so far down. Day of the year from the given date
+ const back=(what,p,y,m,d,down)=>{for(let k=0;k<60;k++){const day=M(y,m,d)+k-p.lon/360,dawn=crossing('sun',day,p,-down,true);if(measure('height_'+what,dawn,p,find_)>=2)return calendar(dawn+p.lon/360);}},peak=(what,d,p)=>{let h=-90;for(let k=0;k<288;k++)h=Math.max(h,measure('height_'+what,d+k/288,p,find_));return h;},on=(c,m,d,by,why)=>assert.ok(c&&c.month===m&&Math.abs(c.day-d)<=by,`${why}: ${c&&c.month+'/'+c.day}`);
+ // Southern Africa, Arabia, India: when each people's star comes back
+ on(back('Alcyone',get('isilimela').place,2027,5,25,10),6,7,2,'isiLimela returns');on(back('Canopus',get('naka').place,2027,5,15,10),6,1,2,'Nanga returns');on(back('Canopus',{lat:-29.32,lon:27.48},2027,5,5,10),5,20,2,'Naka returns in Sotho country');on(back('Canopus',get('suhayl').place,2027,8,10,10),8,25,2,'Suhayl returns');
+ {const p=get('agastya').place;on(back('Canopus',p,550,8,1,8),8,12,1,'Agastya returns, at the earliest');on(back('Canopus',p,550,8,1,12),8,16,1,'Agastya returns, at the latest');}
+ const deg=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`);
+ // Korea: four degrees over the sea at Jeju, nothing at Seoul
+ {const d=M(1411,9,14);deg(peak('Canopus',d,get('noinseong').place),4.3,.3,'The Old Man from Jeju');deg(peak('Canopus',d,{lat:37.55,lon:126.98}),0,.3,'The Old Man from Seoul');}
+ // Hawaii: overhead today, nearly four degrees off around 1200. Wyoming: the seven stars at their highest at midnight
+ {const p=get('hokulea').place;deg(90-peak('Arcturus',M(2027,5,30),p),.9,.4,'Hokulea overhead');deg(90-peak('Arcturus',M(1200,5,30),p),3.8,.3,'Hokulea around 1200');const v=get('kiowa');deg(peak('Alcyone',when(v)-.5,v.place),measure('height_Alcyone',when(v),v.place,find_),.4,'the sisters over the rock');}
+ // Homer: Arcturus sinks in the northwest while the Bear stands north, and she never sets
+ {const v=get('odysseus'),t=when(v);deg(measure('bearing_Arcturus',t,v.place,find_),309,2,'Arcturus');deg(measure('bearing_Dubhe',t,v.place,find_),2,2,'the Bear');assert.ok(measure('low_Alkaid',t,v.place,find_)>5);}
  console.log(`The Sacred Sky: ${voices.length} voices, ${count} numbers agree.`);}
 
 // 9. Age of Discovery: every number in its texts, and the instruments held against the sky that the rest of the Observatory draws
