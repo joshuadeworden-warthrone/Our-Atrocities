@@ -137,6 +137,9 @@ def main():
     flagged = {i for i, e in events.items() if e.get("claim_evidence")}
     rated = {i for i, e in events.items() if e.get("claim_ratings")}
     labels, label_probs = labels_match()
+    # Every record's rated list and "not rated yet" line link to this explanation; a merge once dropped it.
+    if 'id="claim-ratings"' not in (ROOT / "methodology.html").read_text(encoding="utf-8"):
+        label_probs.append('methodology.html has lost its section id="claim-ratings", which every record page links to')
     for p in label_probs: print(f"  {p}")
     bad = len(label_probs)
     for i in sorted(flagged | rated | set(files)):

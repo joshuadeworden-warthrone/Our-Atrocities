@@ -87,7 +87,8 @@ ico = lambda name, root: icon(name, root, VERSION, "ico ico-now" if name == "now
 GEMS = hashlib.sha1(b"".join((ROOT / "assets/img/emblems" / f"{k}-96.webp").read_bytes() for k in sorted(WEB))).hexdigest()[:8]
 gem = lambda name, root: f'<img class="cc-gem" src="{root}assets/img/emblems/{name}-96.webp?v={GEMS}" alt="" width="48" height="48" loading="lazy" decoding="async">'
 # The launcher wears the Control Center's own emblem. It is on every page, so it loads at once with the header.
-symbol = lambda root: f'<img class="cc-symbol" src="{root}assets/img/emblems/control-96.webp?v={GEMS}" alt="" width="32" height="32">'
+# One file shown four times, a quarter each, so that the four panels can move by themselves.
+symbol = lambda root: '<span class="cc-symbol">' + f'<img src="{root}assets/img/emblems/control-96.webp?v={GEMS}" alt="" width="32" height="32">' * 4 + '</span>'
 both = lambda en, es, tag="span", more="": f'<{tag}{more} data-es="{e_(es)}">{e_(en)}</{tag}>'
 
 def link(p, root, current, cls=""):
@@ -103,7 +104,7 @@ def nav(cls, label, root="", current=""):
     groups = "".join(f'<div class="cc-group" role="group" aria-label="{en}" data-es-label="{es}">{both(en, es, "p", chr(32) + "class=" + chr(34) + "cc-h" + chr(34))}{"".join(link(p, root, current, "cc-tile") for p in items)}</div>' for en, es, items in GROUPS)
     asks = "".join(f'<a href="{root}index.html?q={quote(en)}" data-es-ask="{quote(q)}">{both(en, es)}</a>' for en, es, q in ASKS)
     less = "".join(f'<a href="{root}{p[1]}" data-cc="{p[0]}"{" aria-current=" + chr(34) + "page" + chr(34) if p[1] == current else ""} data-es="{e_(p[3])}">{e_(p[2])}</a>' for p in LESS)
-    return (f'<nav class="{cls}" aria-label="{label}">{main}<details class="cc"><summary class="cc-launch">{symbol(root)}{ico("close", root)}<span class="cc-word">{both("Control Center", "Centro de control", "span", " class=" + chr(34) + "cc-wide" + chr(34))}{both("Menu", "Menú", "span", " class=" + chr(34) + "cc-narrow" + chr(34))}{both("Close", "Cerrar", "span", " class=" + chr(34) + "cc-shut" + chr(34))}</span></summary>'
+    return (f'<nav class="{cls}" aria-label="{label}">{main}<details class="cc"><summary class="cc-launch">{symbol(root)}<span class="cc-word">{both("Control Center", "Centro de control", "span", " class=" + chr(34) + "cc-wide" + chr(34))}{both("Menu", "Menú", "span", " class=" + chr(34) + "cc-narrow" + chr(34))}{both("Close", "Cerrar", "span", " class=" + chr(34) + "cc-shut" + chr(34))}</span></summary>'
             f'<div class="cc-panel"><i class="cc-grip" aria-hidden="true"></i><form class="cc-ask" role="search" action="{root}index.html"><span class="theia-eye" aria-hidden="true"></span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Ask Theia" data-es-hint="Pregunta a Theia" aria-label="Ask Theia, or name a page to open" data-es-label="Pregunta a Theia, o nombra una página"></form>'
             f'<div class="cc-body"><div class="cc-asks">{asks}</div><div class="cc-main">{copies}</div><div class="cc-own" hidden></div><div class="cc-groups">{groups}</div></div><div class="cc-less">{less}</div></div></details></nav>')
 
