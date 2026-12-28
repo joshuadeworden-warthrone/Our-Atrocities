@@ -1,0 +1,40 @@
+{
+  "about": "The five ratings a claim can have, in order. The same keys are used for a whole record (evidence_strength), for an allegation in a Claims record (claims[].label) and for a main claim in an ordinary record (key_claims[].label in data/evidence/). Evidence standard, sections 5, 10 and 22.",
+  "ratings": [
+    {
+      "key": "established",
+      "en": "Established",
+      "es": "Establecido",
+      "means_en": "Supported by strong and converging evidence.",
+      "means_es": "Respaldado por pruebas sólidas y coincidentes."
+    },
+    {
+      "key": "well-documented",
+      "en": "Well documented",
+      "es": "Bien documentado",
+      "means_en": "Credible documentation supports the finding.",
+      "means_es": "Lo respalda documentación fiable."
+    },
+    {
+      "key": "contested",
+      "en": "Contested",
+      "es": "Disputado",
+      "means_en": "Significant disagreement remains about the interpretation or facts.",
+      "means_es": "Sigue habiendo un desacuerdo importante sobre los hechos o su interpretación."
+    },
+    {
+      "key": "unproven",
+      "en": "Unproven",
+      "es": "No probado",
+      "means_en": "Insufficient evidence to establish the claim.",
+      "means_es": "No hay pruebas suficientes para darlo por cierto."
+    },
+    {
+      "key": "disproven",
+      "en": "Disproven",
+      "es": "Refutado",
+      "means_en": "Reliable evidence contradicts the claim.",
+      "means_es": "Pruebas fiables lo contradicen."
+    }
+  ]
+}

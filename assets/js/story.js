@@ -41,6 +41,25 @@
     no: ['Not checked independently.', 'The main facts come from one side, or there is nothing yet to check.']
   };
   var CLAIM_LABELS = { established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven' };
+  // What each rating means, in the words of data/evidence-ratings.json (scripts/check_claim_evidence.py keeps the two the same).
+  var CLAIM_MEANS = {
+    established: 'Supported by strong and converging evidence.',
+    'well-documented': 'Credible documentation supports the finding.',
+    contested: 'Significant disagreement remains about the interpretation or facts.',
+    unproven: 'Insufficient evidence to establish the claim.',
+    disproven: 'Reliable evidence contradicts the claim.'
+  };
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longDate(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
+    return m ? MONTHS[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : String(d || '');
+  }
+  // Link straight to the passage where the browser supports text fragments; others open the page.
+  function passageURL(url, find) {
+    if (!/^https?:\/\//i.test(String(url || ''))) return '';
+    if (!find || /\.pdf($|[?#])/i.test(url)) return url;
+    return url.split('#')[0] + '#:~:text=' + encodeURIComponent(find).replace(/-/g, '%2D').replace(/,/g, '%2C').replace(/&/g, '%26');
+  }
   var EVIDENCE = [
     ['established', 'Established'],
     ['well-documented', 'Well documented'],
@@ -308,6 +327,47 @@
       });
       return h;
     }
+    // The main claims of a record, each with its own rating and the passages behind it (docs/evidence-standard.md, section 22).
+    // The list lives in data/evidence/<id>.json. A record page gets it from the build (e.key_claims); the Atlas panel
+    // shows a waiting line that assets/js/claim-evidence.js fills. Everything opens and closes without JavaScript.
+    function ratedPassage(e, x) {
+      var srcs = e.sources || [], i = srcs.findIndex(function (q) { return q.id === x.source; }), q = srcs[i] || {};
+      var url = passageURL(q.url, x.find);
+      return '<li><blockquote' + (url ? ' cite="' + esc(q.url) + '"' : '') + '><p>' + esc(x.excerpt) + '</p></blockquote>' +
+        '<p class="oa-rated-src"><cite>' + esc(q.title || 'Source not found') + '</cite>' + (i !== -1 ? sourceRef(e, q.id) : '') +
+        '<span>' + (q.publisher ? esc(q.publisher) + ' · ' : '') + esc(x.locator || '') + ' · Tier ' + esc(q.tier || '—') + ', ' + esc(TIER_NAMES[q.tier] || 'Unclassified') + '</span></p>' +
+        (x.shows ? '<p class="oa-rated-shows"><b>What it shows</b> ' + esc(x.shows) + '</p>' : '') +
+        (url ? '<p class="oa-rated-open"><a href="' + esc(url) + '" target="_blank" rel="noopener">Read it in the source<span class="oa-visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>' : '') + '</li>';
+    }
+    function ratedList(e, list, fileDate) {
+      list = (list || []).filter(function (c) { return c && c.claim && CLAIM_LABELS[c.label]; });
+      if (!list.length) return '';
+      var n = {}, order = Object.keys(CLAIM_LABELS);
+      list.forEach(function (c) { n[c.label] = (n[c.label] || 0) + 1; });
+      var h = '<p class="oa-rated-count"><span>' + list.length + '</span> <span>' + (list.length === 1 ? 'main claim rated' : 'main claims rated') + '</span>: ' +
+        order.filter(function (k) { return n[k]; }).map(function (k) { return '<span class="oa-rated-n label-' + k + '"><span>' + n[k] + '</span> <span>' + CLAIM_LABELS[k].toLowerCase() + '</span></span>'; }).join(', ') + '</p>';
+      return h + '<ol class="oa-rated-list">' + list.map(function (c) {
+        var ev = c.evidence || [], ag = c.against || [], total = ev.length + ag.length, id = 'rated-' + esc(c.id);
+        var forTitle = c.label === 'unproven' || c.label === 'disproven' ? 'What is offered for it' : 'What supports it';
+        return '<li class="oa-rated-item label-' + esc(c.label) + '" id="' + id + '" tabindex="-1">' +
+          '<p class="oa-rated-claim"><span class="verdict-chip label-' + esc(c.label) + '" title="' + esc(CLAIM_MEANS[c.label]) + '">' + esc(CLAIM_LABELS[c.label]) + '</span> <b>' + esc(c.claim) + '</b></p>' +
+          (c.why ? '<p class="oa-rated-why"><span class="claim-label">Why this rating</span>' + esc(c.why) + '</p>' : '') +
+          (total ? '<details class="oa-rated-proof"><summary><span>See the evidence</span> <small><span>' + total + '</span> <span>' + (total === 1 ? 'passage' : 'passages') + '</span></small></summary>' +
+            (ev.length ? '<h4>' + forTitle + '</h4><ul>' + ev.map(function (x) { return ratedPassage(e, x); }).join('') + '</ul>' : '') +
+            (ag.length ? '<h4>What goes against it</h4><ul class="is-against">' + ag.map(function (x) { return ratedPassage(e, x); }).join('') + '</ul>' : '') +
+            '<p class="oa-rated-checked"><span>Checked against the sources on</span> ' + esc(longDate(c.checked || fileDate)) + '. <span>Passages are copied word for word.</span> ' +
+            '<a href="events/' + esc(e.id) + '.html#' + id + '">Link to this claim</a></p></details>' : '') + '</li>';
+      }).join('') + '</ol>';
+    }
+    function ratedHtml(e) {
+      var how = ' <a href="methodology.html#claim-ratings">How claims are rated</a>';
+      if (isTheory(e) || e.record || (e.claims || []).some(function (c) { return c.label; })) return '';   // these rate their allegations already
+      if (!e.claim_ratings) return '<p class="oa-rated-none"><span>The main claims in this record have not been rated one by one yet. The rating at the top is for the record as a whole.</span>' + how + '</p>';
+      var list = ratedList(e, e.key_claims, e.key_claims_checked);
+      return '<h3>The main claims, rated</h3><div class="oa-rated" data-rated="' + esc(e.id) + '">' +
+        '<p class="oa-rated-lede"><span>Each main claim in this record has its own rating, with the passages it rests on. One claim can be weaker or stronger than the record as a whole.</span>' + how + '</p>' +
+        (list || '<p class="oa-rated-wait"><span>Loading the ratings…</span> <a href="events/' + esc(e.id) + '.html#the-main-claims-rated">Open them on the record page</a></p>') + '</div>';
+    }
     // The story in parts, so the Atlas panel and the Evidence Vault's record page show the same words in their own order.
     function storyParts(e) {
       var s = e.sections || {};
@@ -328,6 +388,7 @@
       ['what_happened', 'who_was_affected', 'what_the_records_show'].forEach(function (k) {
         if (s[k]) h += '<h3>' + title(k) + '</h3><p data-claim-section="' + k + '">' + cited(e, s[k]) + '</p>';
       });
+      h += ratedHtml(e);
       // Optional extra sections: [{title, text, items, after}] with inline [sN] citations (e.g. the Holocaust's "Why it can feel unknown").
       (e.context || []).filter(function (c) { return c.title && c.text; }).forEach(function (c) {
         h += '<h3>' + esc(c.title) + '</h3><p>' + cited(e, c.text) + '</p>';
@@ -492,7 +553,7 @@
         text: theory && e.theory && e.theory.claim ? 'The claim: ' + e.theory.claim.replace(/([^.!?])$/, '$1.') + (e.evidence_strength === 'disproven' ? ' The available record contradicts it.' : ' The available record does not establish it.') : sec.what_happened || teaser(e),
         facts: facts, sources: sourceNames(e), credit: m && m.credit, place: { lat: e.location.lat, lng: e.location.lng } };
     }
-    return { study: study, usRole: usRole, typeColor: typeColor, sourceRef: sourceRef, cited: cited, usRoleHtml: usRoleHtml, linkList: linkList, nowHtml: nowHtml, figureHtml: figureHtml, personCard: personCard, peopleFor: peopleFor, quizHtml: quizHtml, reflectHtml: reflectHtml, learningHtml: learningHtml, bindLearning: bindLearning, saveStudy: saveStudy, storyHead: storyHead, teaser: teaser, siteBase: siteBase, reportUrl: reportUrl, share: share, killedShort: killedShort, eventCardData: eventCardData, storyParts: storyParts, storyHtml: storyHtml };
+    return { study: study, usRole: usRole, typeColor: typeColor, sourceRef: sourceRef, cited: cited, usRoleHtml: usRoleHtml, linkList: linkList, nowHtml: nowHtml, figureHtml: figureHtml, personCard: personCard, peopleFor: peopleFor, quizHtml: quizHtml, reflectHtml: reflectHtml, learningHtml: learningHtml, bindLearning: bindLearning, saveStudy: saveStudy, storyHead: storyHead, teaser: teaser, siteBase: siteBase, reportUrl: reportUrl, share: share, killedShort: killedShort, eventCardData: eventCardData, storyParts: storyParts, storyHtml: storyHtml, ratedList: ratedList };
   }
-  root.OAStory = { create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
+  root.OAStory = { CLAIM_LABELS: CLAIM_LABELS, CLAIM_MEANS: CLAIM_MEANS, create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
 })(typeof window !== 'undefined' ? window : globalThis);
