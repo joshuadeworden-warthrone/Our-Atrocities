@@ -30,6 +30,10 @@ if __name__ == "__main__":
     earth = Image.open(ROOT / "assets/img/earth-blue-marble.jpg").convert("RGB")  # the globe: full size, and the small one shown first
     earth.save(ROOT / "assets/img/earth-blue-marble.webp", quality=80, method=6)
     earth.resize((2048, 1024), Image.LANCZOS).save(ROOT / "assets/img/earth-blue-marble-lite.webp", quality=74, method=6)
+    # The browser's tab icon, 256 colors: every page carries it. In full color it was 44 KB.
+    icon = Image.open(ROOT / "assets/img/favicon-192.png")
+    if icon.mode != "P":
+        icon.convert("RGBA").quantize(256, method=Image.Quantize.FASTOCTREE).save(ROOT / "assets/img/favicon-192.png", optimize=True)
     strip = Image.open(ROOT / "assets/img/logo-earth.webp")
     strip.crop((0, 0, strip.width // 96, strip.height)).save(ROOT / "assets/img/logo-earth-still.webp", quality=90, method=6)
     print("assets/img/logo-earth-still.webp:", (ROOT / "assets/img/logo-earth-still.webp").stat().st_size, "bytes")

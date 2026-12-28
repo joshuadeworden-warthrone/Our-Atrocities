@@ -38,6 +38,27 @@ To add one: write its entry in both languages, cut `assets/atlas/<id>/city.webp`
 
 There is no 3D model and no documentary for either city. Show neither until there is a real one, and never a reconstruction as evidence.
 
+## Atlas Layers
+
+The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.js`, `assets/css/atlas-layers.css`; places: `data/atlas/layers.json`. Nothing of it is asked for until the panel opens or a shared link names a layer, and the list of photographs waits until that layer is on.
+
+| Layer | Where it comes from |
+|---|---|
+| Historical events | the records already on the map; the only layer that is on at first |
+| Acts of humanity and resistance | the records of `data/good.json`, beside the events |
+| Museums and memorials, Archaeological sites | `layers.json`: places on UNESCO's World Heritage List, position and facts read on their own pages |
+| Historical sites from close up | the places of `places.json` |
+| Photographs from the archive | `data/card-photos.json`, without the pictures it marks as showing the dead or injured |
+| Original documentaries | `layers.json`: scenes of the museum's films whose map names a place |
+| Civilizations, empires and their borders | a switch for “Borders by year” (`docs/borders.md`) |
+
+- Each layer has its own shape, not only its own color. A mark is a button on a stem, and the stem ends on the place.
+- Marks never shrink. When the map rests, `choose()` finds which ones have room, moves some aside for the records, and lets the rest wait until the reader is closer. The panel says how many wait. At most 50 stand on a large screen and 24 on a phone; at most 12 and 5 of them are photographs, and those only from nearby.
+- “Only places from the years on the timeline” uses `from` and `to`, or the year of the borders if they are on. These two numbers are rounded for that purpose; what the reader sees is `when`. The switch is off at first, because the timeline starts in 1992 and would hide nearly every ancient place.
+- “In view now” in the panel lists the same places as text, for a keyboard or a screen reader.
+- “Share view” adds `layers=memorials.sites`, `noevents` and `years` to the link.
+- To add a place: open its page, take position and facts from there and not from memory, write your own sentence in both languages, and give `source` and `listed`. An unlisted place needs a source of the same weight and a change to the hint under the layer. Then run `node scripts/test_atlas_layers.mjs`.
+
 ## Links and other pages
 
 `atlas.html#travel=<place>` opens the Atlas and travels there. From code: `OAMotion.travel({ place, year, from, pace, speed })`. It resolves to true on arrival and sends `oa-arrived`. `from` and `speed` let another scene hand over a camera that is already moving. Paces are `short`, `standard`, `prestige` and `remembrance`.

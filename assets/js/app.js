@@ -184,6 +184,7 @@
     if (at.length === 3 && at.every(isFinite) && p.get('at') && Math.abs(at[0]) <= 90 && at[2] > 0) v.at = { lat: at[0], lng: ((at[1] + 540) % 360) - 180, altitude: Math.max(.13, Math.min(4, at[2])) };
     if (['map', 'list'].indexOf(p.get('view')) !== -1) v.mode = p.get('view');
     if (p.get('group')) v.group = p.get('group').split(',');
+    if (p.get('layers')) v.layers = p.get('layers').split('.');
     if (p.get('map')) v.set = { labels: o.indexOf('nolabels') === -1, borders: o.indexOf('noborders') === -1, markers: o.indexOf('icons') !== -1,
       layers: { precision: o.indexOf('nospots') === -1, base: o.indexOf('terrain') !== -1 ? 'terrain' : 'photo', density: ['detailed', 'compact'].find(function (x) { return o.indexOf(x) !== -1; }) || 'balanced', names: ['fewer', 'more'].find(function (x) { return o.indexOf(x) !== -1; }) || 'balanced' } };
     return Object.keys(v).length ? v : null;
@@ -202,6 +203,7 @@
       if (!o.precision) set.push('nospots'); if (o.base === 'terrain') set.push('terrain'); if (o.density !== 'balanced') set.push(o.density); if (o.names !== 'balanced') set.push(o.names);
     }
     if (set.length) p.set('map', set.join('.'));
+    var layers = window.OALayers && window.OALayers.share(); if (layers) p.set('layers', layers);
     return location.href.split('#')[0] + '#' + p.toString().replace(/%2C/g, ',');
   }
   function applyView(v) {
@@ -214,6 +216,7 @@
       if (globe) globe.polygonStrokeColor(globe.polygonStrokeColor());
     }
     A.showMode(v.mode || 'globe');
+    if (v.layers) layersReady().then(function (l) { l.set(v.layers); }).catch(function () {});
     if (v.group) { var members = v.group.map(function (id) { return shown.find(function (e) { return e.id === id; }); }).filter(Boolean); if (members.length) A.openCluster(members, null); }
     if (v.at) {
       flight++;
@@ -626,6 +629,7 @@
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
         if(window.OAMotion)window.OAMotion.moved(pov);
+        if(window.OALayers)window.OALayers.moved();
         if(!window.OAAtlas||window.OAAtlas.layerOptions().base==='photo')sharpTiles(pov.altitude);
       });
     }
@@ -703,6 +707,52 @@
       settle: function () { settledMarkers = null; updateAtlasLabels(); scheduleMarkerSeparation(); }
     });
   }
+  // Atlas Layers (atlas-layers.js) are asked for when the Layers panel first opens, or by a shared link.
+  var eventsOff = false, layersIn = null;
+  function layersReady() {
+    if (layersIn) return layersIn;
+    var own = document.querySelector('script[src*="assets/js/app.js"]'), v = own && (/\?.*$/.exec(own.getAttribute('src')) || [''])[0] || '';
+    var add = function (el) { return new Promise(function (ok, no) { el.onload = ok; el.onerror = no; document.head.appendChild(el); }); };
+    var css = document.createElement('link'), js = document.createElement('script');
+    css.rel = 'stylesheet'; css.href = 'assets/css/atlas-layers.css' + v; js.src = 'assets/js/atlas-layers.js' + v;
+    layersIn = Promise.all([add(css), add(js)]).then(function () { return window.OALayers.start(layersHost); }).then(function () { return window.OALayers; });
+    layersIn.catch(function () { layersIn = null; $('oal-panel').innerHTML = '<p class="oa-layer-hint">' + esc(window.OAPrefs && window.OAPrefs.lang() === 'es' ? 'No se pudieron cargar las capas. Cierra el panel y ábrelo de nuevo.' : 'The layers could not be loaded. Close the panel and open it again.') + '</p>'; });
+    return layersIn;
+  }
+  var layersHost = {
+    globe: function () { return globe; },
+    mode: function () { return window.OAAtlas.mode(); },
+    flat: function () { return window.OAAtlas.flatView(); },
+    years: function () { return state.borders != null ? { from: state.borders, to: state.borders } : { from: state.from, to: state.to }; },
+    shown: function () { return shown; },
+    good: function () { return events.filter(isGood); },
+    record: function (id) { return events.find(function (e) { return e.id === id; }); },
+    credit: function (id, src) { return (media[id] || []).find(function (m) { return m.src === src; }); },
+    borders: function () { return state.borders; },
+    toggleBorders: function () { $('t-borders').click(); },
+    placesReady: function () { return window.OAMotion && window.OAMotion.ready ? window.OAMotion.ready() : Promise.resolve(); },
+    places: function () { return window.OAMotion ? window.OAMotion.places() : []; },
+    travel: function (id) { window.OAMotion.travel({ place: id, pace: 'standard' }); },
+    events: function (on) { eventsOff = !on; window.OAAtlas.events(on); renderClustered(true); },
+    clear: function () { if (tour.active) endTour(true); if (!$('story').hidden) closeStory(); window.OAAtlas.closeGroup(); showTopics(false); },
+    open: function (id) { openStory(id, { keep: true }); },
+    // Brings a place to a point of the screen, without coming closer.
+    show: function (at, to) {
+      if (window.OAAtlas.mode() === 'map') {
+        var svg = $('oa-map-svg'), scale = Math.max(2.2, window.OAAtlas.flatView().scale); window.OAAtlas.setFlat(at.lat, at.lng, scale);
+        var m = svg.getScreenCTM(), r = svg.getBoundingClientRect(); window.OAAtlas.setFlat(at.lat + (to.y - r.top - r.height / 2) / m.d * .36, at.lng - (to.x - r.left - r.width / 2) / m.a * .36, scale); return;
+      }
+      if (!globe) return; flight++; globe.controls().autoRotate = false; if (window.OAMotion) window.OAMotion.stop();
+      var alt = globe.pointOfView().altitude, disc = globeDisc(), deg = Math.min(alt * Math.tan(globe.camera().fov * Math.PI / 360) * 2 / window.innerHeight * 180 / Math.PI, 70 / disc.r);
+      var lat = Math.max(-80, Math.min(80, at.lat + (to.y - disc.y) * deg));
+      globe.pointOfView({ lat: lat, lng: at.lng - (to.x - disc.x) * deg / Math.max(.3, Math.cos(lat * Math.PI / 180)), altitude: alt }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
+    },
+    near: function (at) {
+      if (window.OAAtlas.mode() === 'map') { window.OAAtlas.setFlat(at.lat, at.lng, window.OAAtlas.flatView().scale * 2.2); return; }
+      if (!globe) return; flight++; globe.controls().autoRotate = false; if (window.OAMotion) window.OAMotion.stop();
+      globe.pointOfView(framing({ location: at }, Math.max(.16, globe.pointOfView().altitude * .45)), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
+    }
+  };
   // The lowest the camera may go over a place, in Earth radii.
   function lowest(p) { return window.OAMotion ? window.OAMotion.floor(p.lat, p.lng) : .13; }
   // Spread out markers that share the same spot (many records sit in Washington, DC).
@@ -840,6 +890,7 @@
   function renderClustered(force) {
     if(!globe)return;
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'lesson':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
+    if(eventsOff&&!tour.active)data={singles:markerList.filter(function(e){return e.id===state.event;}),clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
     var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons+closeUp;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
@@ -1034,7 +1085,7 @@
       return;
     }
     awaited = '';
-    if (!tour.active && !inSection(e)) {
+    if (!tour.active && !inSection(e) && !(opts && opts.keep)) {
       var sec = isGood(e) ? 'good' : isTheory(e) ? 'claims' : isCovert(e) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
       if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
     }
@@ -1699,6 +1750,7 @@
       year: function (y) {
         state.borders = y;
         if (y == null && beforeOnly) onlyYear(false); else if (y != null && beforeOnly) setRange(y, y); else writeHash();
+        if (window.OALayers) window.OALayers.changed();
       },
       only: onlyYear,
       changed: drawBorders,
@@ -2328,6 +2380,7 @@
     shown = tour.active ? lessonEvents() : events.filter(matches);
     if (globe) setNodes(shown);
     if (window.OAAtlas) window.OAAtlas.update(shown,state.event);
+    if (window.OALayers) window.OALayers.changed();
     if (tour.active) markLessonStops();
     renderHistogram();
     if (state.color !== "party") renderLegend();
@@ -2393,6 +2446,7 @@
         if(k==='rotate'){controls.autoRotate=!controls.autoRotate;b.setAttribute('aria-pressed',String(controls.autoRotate));}
       }
     });
+    if ($('oa-layer-panel')) $('oa-layer-panel').addEventListener('toggle', function () { if (this.open) layersReady().catch(function () {}); });
     if (!TEXT_VIEW) {
       try {
         setupGlobe();
