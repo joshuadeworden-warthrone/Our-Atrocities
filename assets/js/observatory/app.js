@@ -116,6 +116,8 @@ function closer() {
 const when = d => { const c = local(S.place, d), h = local(S.place, S.d); return clock(c) + (c.day !== h.day ? ` (${c.day} ${MONTHS[L][c.month - 1].slice(0, 3)})` : ''); };
 const day = d => { const c = local(S.place, d); return `${date(c, L)}, ${clock(c)}`; };
 let filled = 0, sums = null;
+// What has a page in the Celestial Codex. A constellation leads to the thing in it that has one
+const CODEX = { ...Object.fromEntries(['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'].map(k => [k, k])), Sirius: 'sirius', Betelgeuse: 'betelgeuse', Polaris: 'polaris', Alcyone: 'pleiades', Ori: 'orion-nebula', Tau: 'crab', Sgr: 'milky-way', And: 'andromeda' };
 function fill(fresh) {
   const w = S.card; if (!w) return; const v = scene.spot(w), h = stand(v), b = w.type === 'body' ? scene.all[w.id] : null, up = h.alt > -.3;
   $('ob-where').textContent = up ? tr(`${Math.max(0, Math.round(h.alt))}° above the horizon, in the ${wind(h.az, L)}`, `${Math.max(0, Math.round(h.alt))}° sobre el horizonte, al ${wind(h.az, L)}`) : tr('Below the horizon now', 'Ahora bajo el horizonte');
@@ -137,6 +139,7 @@ function fill(fresh) {
     row(tr('Brightness', 'Brillo'), `${tr('magnitude', 'magnitud')} ${n1(set.mag[w.id], 2)}`); if (s?.ly) row(tr('Distance', 'Distancia'), `${s.ly < 100 ? n1(s.ly) : n0(s.ly)} ${tr('light years', 'años luz')}`); row(tr('Surface', 'Superficie'), tr(`about ${warm} °C`, `unos ${warm} °C`)); if (s?.hip) row('Hipparcos', String(s.hip));
     if (s?.ly && s.ly < 2100) { const y = yearOf(S.d) - s.ly; if (y > -3000) more.append(make('p', tr(`The light you see left it around ${year(Math.round(y), L)}.`, `La luz que ves salió de ella hacia ${ES && y > 0 ? 'el año ' : ''}${year(Math.round(y), L)}.`))); }
   }
+  const page = CODEX[w.type === 'star' ? scene.data.byStar.get(w.id)?.name : w.id]; if (page) { const x = make('a', tr('Read about it in the Codex', 'Léelo en el Códice'), 'ob-jump'); x.href = `codex/${page}.html`; more.append(x); }
 }
 $('ob-shut').addEventListener('click', () => { choose(null); view.focus({ preventScroll: true }); }); $('ob-closer').addEventListener('click', closer); $('ob-follow').addEventListener('click', () => { follow(!S.follow); if (S.follow) aim(S.card); });
 
@@ -224,11 +227,15 @@ function frame(t) {
 }
 function idle(t) { if (!asleep && t - moved > 5200 && !open && !S.card && !stage.matches(':focus-within:has(:focus-visible)')) { asleep = 1; stage.classList.add('asleep'); } }
 
+function asked() {  // the address names a night (#moment=) or a thing to look at (#see=)
+  const q = new URLSearchParams(location.hash.slice(1)), m = moments.find(x => x.id === q.get('moment')), see = q.get('see'); if (m) { if (m !== told) visit(m); return; } if (!see) return;
+  const w = BODIES.includes(see) ? { type: 'body', id: see } : scene.data.figs.some(f => f.id === see) ? { type: 'figure', id: see } : (s => s && { type: 'star', id: s.i })(scene.data.names.find(s => plain(s.name || '') === plain(see))); if (w) { choose(w); aim(w, 45); }
+}
 (async () => {
   try { const [m] = await Promise.all([fetch('data/observatory/moments.json' + new URL(import.meta.url).search).then(r => r.json()), scene.open()]); moments = m; } catch (e) { console.error(e); stage.classList.add('failed'); $('ob-status').hidden = false; $('ob-status').textContent = tr('The sky could not be fetched. Check your connection and load the page again.', 'No se pudo cargar el cielo. Revisa tu conexión y vuelve a cargar la página.'); return; }
   Promise.all(['500 14px', 'italic 14px'].map(f => document.fonts?.load(f + ' "Source Serif 4"'))).then(() => { dirty = true; }); fit(); tonight(); scene.set({ d: S.d, lat: S.place.lat, lon: S.place.lon }); scene.look.az = best(); scene.look.alt = 26; bar(); top(); say(); stage.classList.add('ready'); moved = performance.now();
-  const q = new URLSearchParams(location.hash.slice(1)), m = moments.find(x => x.id === q.get('moment')), see = q.get('see'); if (m) visit(m); else if (see) { const w = BODIES.includes(see) ? { type: 'body', id: see } : scene.data.figs.some(f => f.id === see) ? { type: 'figure', id: see } : (s => s && { type: 'star', id: s.i })(scene.data.names.find(s => plain(s.name || '') === plain(see))); if (w) { choose(w); aim(w, 45); } }
+  asked();
   requestAnimationFrame(frame); document.body.dataset.ready = 'yes';
 })();
-window.addEventListener('hashchange', () => { const m = moments.find(x => '#moment=' + x.id === location.hash); if (m && m !== told) visit(m); });
+window.addEventListener('hashchange', asked);
 export { scene, S, setTime, choose, closer, visit };
