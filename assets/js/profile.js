@@ -1,4 +1,4 @@
-/* A person's profile (people/<id>.html) and the Remembrance Wall. The words are already in the page, written by scripts/build_people.py.
+/* A person's profile (people/<id>.html) and the wall of names (people/names.html). The words are already in the page, written by scripts/build_people.py.
    This adds the content note, the way back, the menu that follows the reader, and Spanish headings. It loads in the head, before anything is drawn. */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
 
     var back = document.getElementById('pf-back'), from = document.referrer;
     if (from.indexOf(document.baseURI + 'people/index.html?') === 0) back.href = from;
-    if (from.indexOf(document.baseURI + 'remembrance.html') === 0) { back.href = 'remembrance.html'; back.lastElementChild.textContent = spanish ? 'Muro del recuerdo' : 'Remembrance Wall'; }
+    if (from.indexOf(document.baseURI + 'people/names.html') === 0) { back.href = 'people/names.html'; back.lastElementChild.textContent = spanish ? 'Muro de nombres' : 'Wall of names'; }
 
     var ack = document.getElementById('ack');
     if (ack) ack.addEventListener('click', function () {

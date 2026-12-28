@@ -165,7 +165,7 @@
     const pins = el('ul', { class: 'cc-pins' }), redo = to => { keep(); custom(to); };
     mine.pins.forEach((id, n) => { const p = place(id), step = (d, icon, word) => el('button', { type: 'button', id: `cc-${icon}-${id}`, 'aria-label': `${word}: ${called(p)}`, disabled: !mine.pins[n + d], onclick: () => { mine.pins.splice(n, 1); mine.pins.splice(n + d, 0, id); say(`${called(p)}: ${n + d + 1} ${tr('of', 'de')} ${mine.pins.length}`); redo(mine.pins[n + 2 * d] ? `cc-${icon}-${id}` : `cc-${icon === 'collapse' ? 'expand' : 'collapse'}-${id}`); } }, ico(icon));
       pins.append(el('li', {}, ico(p.icon), el('span', {}, called(p)), step(-1, 'collapse', tr('Move up', 'Subir')), step(1, 'expand', tr('Move down', 'Bajar')), el('button', { type: 'button', 'aria-label': `${tr('Unpin', 'Quitar')}: ${called(p)}`, onclick: () => { mine.pins.splice(n, 1); say(`${called(p)}: ${tr('unpinned', 'quitado')}`); redo('cc-custom-h'); } }, ico('close')))); });
-    const full = mine.pins.length >= MOST, rest = DATA.places.filter(p => !mine.pins.includes(p.id));
+    const full = mine.pins.length >= MOST, rest = DATA.places.filter(p => !p.quiet && !mine.pins.includes(p.id));
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
       let x; try { x = JSON.parse(await file.files[0].text()); } catch { x = null; }
       if (!x || x.kind !== 'our-atrocities-control-center') { say(''); note.textContent = tr('That is not a Control Center file. Choose one you saved here.', 'No es un archivo del Centro de control. Elige uno guardado aquí.'); return; }

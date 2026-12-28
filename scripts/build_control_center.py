@@ -52,7 +52,6 @@ OWN = [  # A visitor's own things. They can be pinned and asked for; the Sanctua
     ("tarot", "sanctuary.html#inside=cards", "Tarot and oracles", "Tarot y oráculos", "tarot", "cards reading runes i ching pendulum cartas runas pendulo"),
 ]
 LESS = [  # The quiet row at the foot
-    ("wall", "remembrance.html", "Remembrance Wall", "Muro del recuerdo", "wall", "names memorial nombres"),
     ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina"),
     ("glossary", "glossary.html", "Glossary", "Glosario", "glossary", "terms words definitions terminos definiciones"),
     ("methodology", "methodology.html", "Methodology", "Metodología", "classification", "evidence standard how we check metodo"),
@@ -60,6 +59,9 @@ LESS = [  # The quiet row at the foot
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
     ("about", "about.html", "About Our Mission", "Nuestra misión", "people", "about mission support donate acerca donar"),
+]
+QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
+    ("wall", "people/names.html", "Wall of names", "Muro de nombres", "wall", "remembrance wall memorial names human cost muro del recuerdo nombres"),
 ]
 # A few words on what each place is. Computers show them; a phone has no room.
 SAYS = {
@@ -79,7 +81,7 @@ SAYS = {
 # Questions to try, under Theia's line. Each opens the Vault on Theia's answer.
 # Spanish questions are not all understood yet, so there each one looks for its subject.
 ASKS = [("What happened at My Lai?", "¿Qué pasó en My Lai?", "My Lai"), ("How many people died in the Holocaust?", "¿Cuántas personas murieron en el Holocausto?", "Holocausto"), ("What was MKUltra?", "¿Qué fue MKUltra?", "MKUltra")]
-ALL = MAIN + [p for g in GROUPS for p in g[2]] + OWN + LESS
+ALL = MAIN + [p for g in GROUPS for p in g[2]] + OWN + LESS + QUIET
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
 ico = lambda name, root: icon(name, root, VERSION, "ico ico-now" if name == "now" else "ico")
@@ -125,7 +127,7 @@ def data(events):
             m = re.fullmatch(r"(\d{4})-(\d\d-\d\d)", when)
             if m and not (kind == "ended" and start == end): days.setdefault(m[2], []).append([ev["id"], ev["title"], int(m[1]), kind])
     films = sorted((load(f"museum/{p.name}") for p in (ROOT / "data" / "museum").glob("*.json")), key=lambda f: f.get("order", 0))
-    return {"places": [dict(zip(("id", "href", "en", "es", "icon", "find"), p)) for p in ALL],
+    return {"places": [dict(zip(("id", "href", "en", "es", "icon", "find"), p)) | ({"quiet": True} if p in QUIET else {}) for p in ALL],
             "films": {f["id"]: [f["title"]["en"], f["title"]["es"]] for f in films},
             "lessons": {k: t["title"] for k, t in load("tours.json").items() if isinstance(t, dict) and t.get("title")},
             "days": {k: sorted(v, key=lambda x: x[2]) for k, v in sorted(days.items())}, "changed": changed}

@@ -1,5 +1,5 @@
 {
- "_note": "Written by hand. The Eternal Flame in the Sanctuary. scripts/build_sanctuary.py joins it with the Remembrance Wall and the event records into assets/sanctuary/flame.json. Rules: docs/evidence-standard.md, section 19.",
+ "_note": "Written by hand. The Eternal Flame in the Sanctuary. scripts/build_sanctuary.py joins it with the wall of names and the event records into assets/sanctuary/flame.json. Rules: docs/evidence-standard.md, section 19.",
  "days": [
   {"on": "01-27", "name": "Holocaust Remembrance Day", "es": "Día en memoria de las víctimas del Holocausto", "event": "holocaust", "text": "The United Nations keeps this day for the victims of the Holocaust.", "source": ["International Day of Commemoration in memory of the victims of the Holocaust", "United Nations", "https://www.un.org/en/node/61977"]},
   {"on": "03-21", "name": "Sharpeville", "es": "Sharpeville", "event": "anti-apartheid-protests", "text": "On this day in 1960, police in Sharpeville, South Africa, shot into a peaceful demonstration and killed 69 people. The United Nations made it the day against racial discrimination.", "source": ["International Day for the Elimination of Racial Discrimination", "South African Government", "https://www.gov.za/news/events/commemorative-events/international-day-elimination-racial-discrimination-2021"]},

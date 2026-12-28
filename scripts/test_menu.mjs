@@ -7,9 +7,9 @@ import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://localhost:8765/';
 const MAIN=['Evidence Vault','Atlas of Humanity','Human Cost','Historical Web','Virtual Museum','Sanctuary','Now'];
 const GRID=['Research workspace','Research sources','Claims Observatory','Secrets Exposed','Teach This History','Country histories','Thematic collections','Celestial Observatory','Belief & Power','Power and Accountability','Eternal Flame','Stolen Lives','Acts of Humanity'];
-const LESS=['Remembrance Wall','Gaza timeline','Glossary','Methodology','Transparency','Corrections','Report a mistake','About Our Mission'];
+const LESS=['Gaza timeline','Glossary','Methodology','Transparency','Corrections','Report a mistake','About Our Mission'];
 const person=JSON.parse(fs.readFileSync('data/people.json','utf8')).people[0].id;
-const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&f!=='library.html'),'people/index.html',`people/${person}.html`,'serial-killers/zodiac.html','belief/christianity.html','museum/origins-of-belief.html','museum/galileo.html','history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];
+const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!['library.html','remembrance.html'].includes(f)),'people/index.html','people/names.html',`people/${person}.html`,'serial-killers/zodiac.html','belief/christianity.html','museum/origins-of-belief.html','museum/galileo.html','history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];
 const browser=await chromium.launch(),queue=[...pages];let checked=0;
 await Promise.all([0,1,2,3].map(async()=>{
  const page=await browser.newPage();
