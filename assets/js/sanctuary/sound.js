@@ -18,17 +18,24 @@ const MAKE = {
   rain(to, parts) { for (const [t, f, v] of [['highpass', 1400, .05], ['bandpass', 500, .05]]) { const h = hiss('white'); chain(h, filter(t, f, .4), filter('lowpass', 7000), gain(v), to); h.start(); parts.push(h); } },
   fire(to, parts, timers) { const h = hiss('brown'); chain(h, filter('lowpass', 260), gain(.5), to); h.start(); parts.push(h);
     const pop = () => { const t = ctx.currentTime, s = hissBit(), g = gain(0); chain(s, filter('bandpass', 900 + Math.random() * 3200, 3), g, to); g.gain.setValueAtTime(.05 + Math.random() ** 3 * .3, t); g.gain.exponentialRampToValueAtTime(.0004, t + .02 + Math.random() * .05); s.start(t, Math.random() * .8, .1); timers.next = setTimeout(pop, 60 + Math.random() ** 2 * 900); }; pop(); },
+  stream(to, parts) { for (const [f, q, v, s] of [[420, .8, .34, .13], [950, 1.4, .13, .31], [2100, 2.2, .045, .47]]) { const h = hiss('brown'), p = filter('bandpass', f, q), g = gain(v), o = ctx.createOscillator(), m = gain(f * .22), o2 = ctx.createOscillator(), m2 = gain(v * .3); chain(h, p, g, to); o.frequency.value = s * 3.1; o2.frequency.value = s; chain(o, m, p.frequency); chain(o2, m2, g.gain); for (const x of [h, o, o2]) { x.start(); parts.push(x); } } },
+  birds(to, parts, timers) {  // Short whistles that slide up or down, now and then, each time a little different. They copy no kind of bird.
+    const call = () => { const t0 = ctx.currentTime + .05, low = 2300 + Math.random() * 1900, n = 1 + Math.random() * 4 | 0, p = ctx.createStereoPanner(), far = gain(.25 + Math.random() * .75); p.pan.value = Math.random() * 1.6 - .8; chain(far, p, to);
+      for (let i = 0; i < n; i++) { const t = t0 + i * (.13 + Math.random() * .09), d = .06 + Math.random() * .09, o = ctx.createOscillator(), g = gain(0); o.frequency.setValueAtTime(low * (.9 + Math.random() * .25), t); o.frequency.exponentialRampToValueAtTime(low * (.95 + Math.random() * .5), t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + d * .3); g.gain.linearRampToValueAtTime(0, t + d); chain(o, g, far); o.start(t); o.stop(t + d + .02); }
+      timers.next = setTimeout(call, 900 + Math.random() ** 2 * 7000); }; call(); },
   night(to, parts) { const h = hiss('brown'); chain(h, filter('lowpass', 420), gain(.14), to); h.start(); parts.push(h);
     for (const [f, rate, v, pan] of [[4150, 14, .012, -.6], [4480, 11.5, .009, .55], [3890, 16, .006, .1]]) { const o = ctx.createOscillator(), g = gain(0), trill = ctx.createOscillator(), tg = gain(v), slow = ctx.createOscillator(), sg = gain(1), call = gain(0), p = ctx.createStereoPanner(); o.frequency.value = f; trill.frequency.value = rate; slow.frequency.value = .21 + rate / 90; p.pan.value = pan; chain(o, g, call, p, to); chain(trill, tg, g.gain); chain(slow, sg, call.gain); for (const x of [o, trill, slow]) { x.start(); parts.push(x); } } }
 };
 let bit; function hissBit() { if (!bit) { bit = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = bit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(); s.buffer = bit; return s; }
 
-export function play(kind) {  // 'none' stops
-  if (now?.kind === kind) return; if (kind === 'none' && !ctx) return;
-  wake(); const old = now; now = null;
-  if (old) { old.gain.gain.setTargetAtTime(0, ctx.currentTime, .5); setTimeout(() => { clearTimeout(old.timers.next); old.parts.forEach(p => { try { p.stop(); } catch (e) {} }); old.gain.disconnect(); }, 2500); }
-  if (!MAKE[kind]) return;
-  now = { kind, gain: gain(0), parts: [], timers: {} }; now.gain.connect(out); MAKE[kind](now.gain, now.parts, now.timers); now.gain.gain.setTargetAtTime(1, ctx.currentTime, .9);
+const start = (kind, v, slow = .9) => { const n = { kind, gain: gain(0), parts: [], timers: {} }; n.gain.connect(out); MAKE[kind](n.gain, n.parts, n.timers); n.gain.gain.setTargetAtTime(v, ctx.currentTime, slow); return n; };
+const stop = n => { n.gain.gain.setTargetAtTime(0, ctx.currentTime, .5); setTimeout(() => { clearTimeout(n.timers.next); n.parts.forEach(p => { try { p.stop(); } catch (e) {} }); n.gain.disconnect(); }, 2500); };
+export function play(kind, mix) {  // 'none' stops. 'mix' plays several at once, each as loud as mix says, and is called again whenever one of them changes.
+  if (kind === 'none' && !ctx || now?.kind === kind && kind !== 'mix') return;
+  const want = kind === 'mix' ? Object.entries(mix || {}).filter(([k, v]) => MAKE[k] && v > 0) : MAKE[kind] ? [[kind, 1]] : []; if (!want.length && !now) return;
+  wake(); const old = now?.all || new Map(), all = new Map();
+  for (const [k, v] of want) { const n = kind === 'mix' && now?.kind === 'mix' && old.get(k); if (n) { old.delete(k); n.gain.gain.setTargetAtTime(v * v, ctx.currentTime, .15); } all.set(k, n || start(k, kind === 'mix' ? v * v : 1)); }
+  old.forEach(stop); now = all.size ? { kind, all } : null;
 }
 export function bell() { wake(); const t = ctx.currentTime + .02; for (const [r, v, d] of [[.5, .16, 5], [1, .3, 4.2], [1.19, .13, 3], [1.5, .1, 2.4], [2, .16, 2], [2.52, .06, 1.2], [3.01, .05, .8], [4.17, .03, .5]]) { const o = ctx.createOscillator(), g = gain(0); o.frequency.value = 784 * r * (1 + (Math.random() - .5) * .002); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); chain(o, g, out); o.start(t); o.stop(t + d); } }
 // A metal bowl that is struck: low, and long in dying away, with two notes so close together that they beat.
@@ -46,4 +53,4 @@ let air = null; export function breathe(way, long) {
 }
 export const back = () => { if (now && ctx.state !== 'running') ctx.resume().catch(() => {}); };  // A phone stops the sound for a call or a locked screen, and does not start it again by itself
 export const hush = () => { play('none'); };
-export const state = () => ({ kind: now?.kind || 'none', running: ctx?.state || 'off' });
+export const state = () => ({ kind: now?.kind || 'none', all: [...now?.all.keys() || []], running: ctx?.state || 'off' });

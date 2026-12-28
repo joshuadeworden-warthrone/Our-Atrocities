@@ -240,7 +240,8 @@
      "en": "We can study the paint. We can estimate its age. We cannot ask what it meant.",
      "es": "Podemos estudiar la pintura. Podemos calcular su edad. No podemos preguntar qué significaba.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.9
     },
     {
      "en": "Our species is about 300,000 years old. Writing is a little over 5,000.",
@@ -256,7 +257,8 @@
      "src": [
       "sapiens",
       "writing"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "This film asks one question. How can we know what people believed, before anyone wrote it down?",
@@ -395,7 +397,8 @@
      "es": "En el peldaño más alto, el más difícil de alcanzar, puso la religión y la vida espiritual.",
      "src": [
       "ladder"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "Many archaeologists now think he gave up too soon. Ritual is something people do, and doing leaves traces.",
@@ -494,7 +497,8 @@
      "src": [
       "panga",
       "mpg"
-     ]
+     ],
+     "rest": 0.9
     },
     {
      "en": "The soil shows that the pit was dug on purpose, and that the body was covered soon after death.",
@@ -516,7 +520,8 @@
      "es": "Es el entierro humano más antiguo hallado hasta ahora en África.",
      "src": [
       "panga"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "It shows care. It does not tell us where anyone thought the child had gone.",
@@ -672,7 +677,8 @@
      "es": "Sobre el pecho había dos astas de ciervo que tocaban las manos.",
      "src": [
       "qafzeh11"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "Those who studied the grave are sure that this was no accident. They call it an offering.",
@@ -829,7 +835,8 @@
      "es": "Es probable que buena parte la llevaran abejas que anidan en el suelo.",
      "src": [
       "shanidar"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "Yet the cave still matters. Several Neanderthals were placed here, close together, and on purpose.",
@@ -870,14 +877,27 @@
      "type": "photo",
      "img": "shanidar-dig",
      "from": [
-      0.55,
-      0.6,
-      0.9
+      0.5,
+      0.5,
+      1
      ],
-     "to": [
-      0.62,
-      0.55,
-      0.6
+     "path": [
+      {
+       "at": 1.3,
+       "see": [
+        0.58,
+        0.72,
+        0.5
+       ]
+      },
+      {
+       "at": 2.3,
+       "see": [
+        0.52,
+        0.5,
+        0.86
+       ]
+      }
      ]
     },
     {
@@ -1104,6 +1124,25 @@
       "en": "Blombos Cave, South Africa",
       "es": "Cueva de Blombos, Sudáfrica"
      }
+    },
+    {
+     "at": 4,
+     "type": "photo",
+     "img": "blombos-ochre",
+     "from": [
+      0.5,
+      0.72,
+      2
+     ],
+     "to": [
+      0.5,
+      0.74,
+      1.6
+     ],
+     "label": {
+      "en": "The same lines, drawn",
+      "es": "Las mismas líneas, dibujadas"
+     }
     }
    ],
    "claims": [
@@ -1201,7 +1240,8 @@
      "es": "Otros pusieron a prueba esa teoría y la encontraron insuficiente.",
      "src": [
       "trance-against"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "The horses are real. So was the lamplight that they were drawn by. The reason is still ours to look for.",
@@ -1478,7 +1518,8 @@
      "es": "Jill Cook, del Museo Británico, lo llama la prueba más antigua conocida de creencia religiosa. También dice que es imposible conocer su historia.",
      "src": [
       "lion-bm"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "A god. A spirit. A masked dancer. A hero in a tale. The ivory fits them all.",
@@ -1696,7 +1737,8 @@
      "es": "Junto a ellos había dieciséis lanzas de marfil. La más larga mide casi dos metros y medio.",
      "src": [
       "sunghir"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "At that age they can hardly have earned such a burial. The researchers think that their standing was given to them.",
@@ -1897,7 +1939,8 @@
      "src": [
       "gobekli-unesco",
       "gobekli-faq"
-     ]
+     ],
+     "rest": 0.4
     },
     {
      "en": "On the stone are vultures, scorpions, foxes and snakes. Some pillars have arms and hands, as if they were beings themselves.",
@@ -1921,7 +1964,8 @@
      "src": [
       "gobekli-dai",
       "banning"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "Perhaps temple or house is our question, and was never theirs.",
@@ -2034,7 +2078,7 @@
      "type": "model",
      "name": "gobekli",
      "alt": "gobekli-plan",
-     "turn": "dip"
+     "turn": "rebuild"
     },
     {
      "at": 4,
@@ -2054,7 +2098,7 @@
       "en": "Stone enclosure, Göbekli Tepe",
       "es": "Recinto de piedra, Göbekli Tepe"
      },
-     "turn": "dip"
+     "turn": "rebuild"
     },
     {
      "at": 5,
@@ -2176,7 +2220,8 @@
      "es": "En Ain Ghazal, en Jordania, la gente tomó el cráneo de alguien que había muerto y le dio un rostro nuevo de yeso.",
      "src": [
       "skulls"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "For decades these were called the heads of honored forefathers. Then the bones were examined with care. There were men, women and children.",
@@ -2218,16 +2263,37 @@
       0.5,
       2
      ],
-     "to": [
-      0.5,
-      0.5,
-      1.72
-     ],
      "label": {
       "en": "Plastered skull from Ain Ghazal",
       "es": "Cráneo modelado de Ain Ghazal"
      },
-     "sensitive": true
+     "sensitive": true,
+     "path": [
+      {
+       "at": 0.6,
+       "see": [
+        0.58,
+        0.62,
+        0.95
+       ]
+      },
+      {
+       "at": 1.1,
+       "see": [
+        0.5,
+        0.5,
+        1.8
+       ]
+      },
+      {
+       "at": 1.5,
+       "see": [
+        0.24,
+        0.32,
+        0.75
+       ]
+      }
+     ]
     },
     {
      "at": 2,
@@ -2237,11 +2303,6 @@
       0.5,
       0.45,
       1.7
-     ],
-     "to": [
-      0.5,
-      0.42,
-      1.25
      ],
      "label": {
       "en": "Seated Woman of Çatalhöyük",
@@ -2267,6 +2328,24 @@
        },
        "at": 3.35,
        "side": "r"
+      }
+     ],
+     "path": [
+      {
+       "at": 3.05,
+       "see": [
+        0.5,
+        0.19,
+        0.8
+       ]
+      },
+      {
+       "at": 3.33,
+       "see": [
+        0.5,
+        0.5,
+        1.5
+       ]
       }
      ]
     },
@@ -2413,7 +2492,8 @@
      "es": "En los días más cortos del año, justo después del amanecer, la luz entra por esa abertura.",
      "src": [
       "newgrange-hi"
-     ]
+     ],
+     "rest": 0.9
     },
     {
      "en": "It crosses the floor and reaches the chamber where the dead were laid. For seventeen minutes, the room is lit.",
@@ -2421,7 +2501,8 @@
      "src": [
       "newgrange-hi",
       "newgrange-rte"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "The opening was rebuilt in the twentieth century, and one archaeologist has doubted it. Others who studied the stones say that the light was planned.",
@@ -2494,7 +2575,7 @@
      "type": "model",
      "name": "newgrange",
      "alt": "newgrange-section",
-     "turn": "dip"
+     "turn": "rebuild"
     },
     {
      "at": 3.55,
@@ -2644,7 +2725,8 @@
      "en": "Then, for the first time, somebody wrote.",
      "es": "Entonces, por primera vez, alguien escribió.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.5
     },
     {
      "en": "This clay carries a Sumerian hymn in praise of the temple at Kesh. Versions of it were already being copied around 2500 BCE.",
@@ -2794,15 +2876,36 @@
       0.5,
       1.9
      ],
-     "to": [
-      0.45,
-      0.42,
-      0.9
-     ],
      "label": {
       "en": "Inscribed oracle bone, Shang China",
       "es": "Hueso oracular inscrito, China Shang"
-     }
+     },
+     "path": [
+      {
+       "at": 4.35,
+       "see": [
+        0.4,
+        0.36,
+        0.72
+       ]
+      },
+      {
+       "at": 4.8,
+       "see": [
+        0.4,
+        0.72,
+        0.72
+       ]
+      },
+      {
+       "at": 5.4,
+       "see": [
+        0.5,
+        0.5,
+        1.9
+       ]
+      }
+     ]
     }
    ],
    "claims": [
@@ -2923,7 +3026,8 @@
      "es": "Esta es la tierra de los paakantji, los mutthi mutthi y los ngyimpaa. Para ellos no son muestras. Son antepasados.",
      "src": [
       "mungo"
-     ]
+     ],
+     "rest": 0.9
     },
     {
      "en": "Scientists took the two away. Mungo Lady came home in 1992. Mungo Man came home in 2017.",
@@ -2994,14 +3098,46 @@
       0.6,
       0.6
      ],
-     "to": [
-      0.6,
-      0.5,
-      0.95
-     ],
      "label": {
       "en": "Lake Mungo, Australia",
       "es": "Lago Mungo, Australia"
+     },
+     "path": [
+      {
+       "at": 3.1,
+       "see": [
+        0.3,
+        0.5,
+        0.95
+       ]
+      },
+      {
+       "at": 4.1,
+       "see": [
+        0.62,
+        0.5,
+        0.7
+       ]
+      }
+     ]
+    },
+    {
+     "at": 4.6,
+     "type": "photo",
+     "img": "cueva-manos",
+     "from": [
+      0.62,
+      0.55,
+      0.4
+     ],
+     "to": [
+      0.6,
+      0.52,
+      0.32
+     ],
+     "label": {
+      "en": "Cueva de las Manos, Argentina",
+      "es": "Cueva de las Manos, Argentina"
      }
     }
    ],
@@ -3204,13 +3340,15 @@
      "en": "So how can we know what people believed, before anyone wrote it down?",
      "es": "¿Cómo podemos saber, entonces, en qué creía la gente antes de que alguien lo escribiera?",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.7
     },
     {
      "en": "Often, we cannot. We can know what they did.",
      "es": "A menudo, no podemos. Podemos saber qué hicieron.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.6
     },
     {
      "en": "They dug a grave for a child. They spent weeks on a figure that no one had ever seen. They built a room for the sun.",
@@ -3219,14 +3357,16 @@
       "panga",
       "lion-bm",
       "newgrange-hi"
-     ]
+     ],
+     "rest": 0.7
     },
     {
      "en": "Some of what we say today will turn out to be wrong, like the flowers of Shanidar. We will be glad to know it.",
      "es": "Algo de lo que hoy decimos resultará equivocado, como las flores de Shanidar. Nos alegrará saberlo.",
      "src": [
       "shanidar"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "Somebody stood here, and placed a hand on the stone. We may never know why. We know that it mattered enough to do.",
@@ -3462,7 +3602,11 @@
    "src": [
     "newgrange-hi",
     "newgrange-rte"
-   ]
+   ],
+   "guess": {
+    "en": "The shape of each stone and the color of the light. The path of the light follows published measurements.",
+    "es": "La forma de cada piedra y el color de la luz. El camino de la luz sigue medidas publicadas."
+   }
   },
   "newgrange-section": {
    "kind": "diagram",
@@ -3499,7 +3643,11 @@
    "src": [
     "gobekli-plan",
     "gobekli-faq"
-   ]
+   ],
+   "guess": {
+    "en": "The shape of each stone, the height of the wall, the evening light and the fire. The carved animals are left out.",
+    "es": "La forma de cada piedra, la altura del muro, la luz del atardecer y el fuego. Faltan los animales tallados."
+   }
   },
   "gobekli-plan": {
    "kind": "diagram",

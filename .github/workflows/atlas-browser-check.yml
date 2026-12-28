@@ -18,7 +18,10 @@ jobs:
           node scripts/test_institution.mjs
           node scripts/test_archive_stats.mjs
           node scripts/test_theia_ranking.mjs
+          node scripts/test_theia_research.mjs
           node scripts/test_atlas_history.mjs data
+          node scripts/test_reconstruction.mjs data
+          python scripts/build_powers.py --check
           python3 scripts/check_claims_records.py
           python3 scripts/check_claim_evidence.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
@@ -39,6 +42,8 @@ jobs:
           node scripts/test_atlas_browser.mjs
           node scripts/test_atlas_history.mjs browser
           node scripts/test_atlas_loading.mjs
+          node scripts/test_atlas_view.mjs
+          node scripts/test_reconstruction.mjs browser
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
@@ -170,7 +175,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs data welcome altar
+          node scripts/test_sanctuary.mjs data welcome drawn today altar
   sanctuary-places:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -237,7 +242,7 @@ jobs:
       - name: Check that the page and its data agree
         run: |
           python3 scripts/build_observatory.py
-          git diff --exit-code --stat -- observatory.html sky-through-time.html sacred-sky.html age-of-discovery.html beyond-earth.html celestial-sanctuary.html celestial-codex.html codex data/observatory/light-events.json
+          git diff --exit-code --stat -- observatory.html sky-through-time.html sacred-sky.html age-of-discovery.html celestial-globe.html sky-laboratory.html beyond-earth.html celestial-sanctuary.html celestial-codex.html codex data/observatory/light-events.json
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1

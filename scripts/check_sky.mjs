@@ -84,6 +84,31 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  degrees(90-measure('height_sun',B.noon(B.LONGEST,B.ALEXANDRIA),B.ALEXANDRIA,find_),B.shadow(0,'alexandria').angle,.15,'the bowl and the sun');assert.equal(64*48*127*19,38*24*32*254);
  console.log(`Age of Discovery: ${benches.length} benches, ${count} numbers agree.`);}
 
+// 9b. The Sky Laboratory: every number in its texts, every task solved by the way that the data names and by none of the starting positions, and the simple models held against the real sky
+{const L=await import('../assets/js/observatory/lab.js'),B=await import('../assets/js/observatory/bench.js'),list=json('data/observatory/experiments.json');let count=0,solved=0;
+ for(const x of list){const start={...Object.fromEntries(x.sliders.map(s=>[s.id,s.at])),choice:x.choices?.[0].id,on:[]},first=L.RUN[x.id](start);assert.equal(L.DONE[x.id].length,x.tasks.length,x.id);assert.ok(x.expect.length,x.id);
+  for(const e of x.expect){const s={...start,...e.set},got=e.key==='least'?L.least(s.tilt):L.RUN[x.id](s)[e.key];assert.ok(Math.abs(got-e.is)<=e.by,`${x.id} ${JSON.stringify(e.set)}: ${e.key} is ${got}, the text says ${e.is}`);count++;}
+  x.tasks.forEach((t,i)=>{for(const [k,v] of Object.entries(t.solve)){const s=x.sliders.find(q=>q.id===k);if(s)assert.ok(v>=s.from&&v<=s.to&&Math.abs((v-s.from)/s.step-Math.round((v-s.from)/s.step))<1e-6,`${x.id}: the slider ${k} cannot stand at ${v}`);}
+   const s={...start,...t.solve};assert.ok(L.DONE[x.id][i](s,L.RUN[x.id](s)),`${x.id}, task ${i+1}, is not solved`);assert.ok(!L.DONE[x.id][i](start,first),`${x.id}, task ${i+1}, is done before anybody begins`);solved++;});}
+ for(let year=1;year<=19;year++)assert.ok(L.eclipses({day:0,tilt:5.1,year}).count>=2,'no year without an eclipse');
+ for(let day=0;day<365;day+=13){const d=moment(2027,1,1)+day,n=B.noon(d,{lat:0,lon:0}),ahead=(Math.floor(d+.5)-n)*1440;assert.ok(Math.abs(L.late(day)-ahead)<.6,`the sundial's clock on day ${day}: ${L.late(day)}, the sky says ${ahead}`);
+  const dec=90-B.high('sun',n,{lat:0,lon:0}).alt;assert.ok(Math.abs(Math.abs(L.seasons({day,tilt:23.44,lat:0}).dec)-dec)<.5,'the sun of the seasons on day '+day);}
+ console.log(`The Sky Laboratory: ${list.length} experiments, ${count} numbers agree, ${solved} tasks can be solved.`);}
+
+// 9c. The Celestial Globe: every number in its texts, its simple sun and stars held against the real sky, and the mirror between outside and inside
+{const G=await import('../assets/js/observatory/globe.js'),B=await import('../assets/js/observatory/bench.js'),list=json('data/observatory/globes.json'),bin=file('data/observatory/stars-1.bin'),set=unpack(bin.buffer.slice(bin.byteOffset,bin.byteOffset+bin.byteLength)),sky_=json('data/observatory/stars.json');let count=0;
+ const id=n=>sky_.names.find(x=>x[1]===n)[0],of=(i,year)=>G.spot(mul(G.century(year),star(set,i,G.spread(year)))),near=(a,b)=>Math.abs((a-b+540)%360-180);
+ const figure=(f,s)=>[...new Set(sky_.figures[f].pairs)].map(i=>G.course(of(i,s.year),s));
+ const value=(e,s)=>e.sun?G.daylight(s)[e.key]:e.twelve?(e.key==='never'?G.TWELVE.filter(f=>figure(f,s).every(c=>c.never)).length:Math.min(...figure(e.key,s).map(c=>c.now))):(p=>p[e.key]??G.course(p,s)[e.key])(of(id(e.star),s.year));
+ for(const x of list)for(const e of x.expect){const s={...x.start,...e.set},got=e.to?value(e,{...s,...e.to})-value(e,s):value(e,s);assert.ok(Math.abs(got-e.is)<=e.by,`${x.id} ${JSON.stringify(e)}: it is ${got}`);count++;}
+ for(let day=0;day<365;day+=7){const d=moment(2027,1,1,12)+day,real=B.ofDate(fromEarth('sun',d),d),ours=G.sun(day+.5);assert.ok(Math.abs(real.dec-ours.dec)<.1&&near(real.ra,ours.ra)<.15,`the globe's sun on day ${day}: ${JSON.stringify(ours)}, the sky says ${JSON.stringify(real)}`);}
+ for(const n of ['Sirius','Polaris','Canopus','Vega','Antares'])for(const year of [-2000,150,1085,2027]){const d=moment(year,1,1),real=B.ofDate(star(set,id(n),d),d),ours=of(id(n),year);assert.ok(Math.abs(real.dec-ours.dec)<.03&&near(real.ra,ours.ra)*Math.cos(real.dec*rad)<.03,`${n} in ${year}: ${JSON.stringify(ours)}, the sky says ${JSON.stringify(real)}`);}
+ // two stars left and right of each other in the southern sky change places when the visitor climbs inside
+ const s={lat:40,day:15,hour:22},[l,r]=['Betelgeuse','Rigel'].map(n=>mul(G.stand(s),mul(G.century(2027),star(set,id(n),0)))),out=G.eye(180,20),within=G.eye(180,30);
+ assert.ok(G.outside(l,out)[0]>G.outside(r,out)[0]&&G.inside(l,within)[0]<G.inside(r,within)[0],'the globe is the mirror of the sky');
+ assert.equal(G.OLD.length,50);for(const f of [...G.OLD,...G.TWELVE])assert.ok(sky_.figures[f],f);
+ console.log(`The Celestial Globe: ${list.length} globes, ${count} numbers agree.`);}
+
 // 10. Beyond Earth: every number in its texts, and the flight held against the rest of the Observatory
 {const F=await import('../assets/js/observatory/far.js'),{CENTER,ANDROMEDA}=await import('../assets/js/observatory/space.js'),stops=json('data/observatory/stops.json'),far=json('data/observatory/far.json');let count=0;const is=(got,want,by,why)=>assert.ok(Math.abs(got-want)<=by,`${why}: ${got}, not ${want}`);
  const run={cannon:F.cannon,echo:F.echo,voyager:F.voyager,parallax:(v,c)=>F.sway(v,far.stars[c]),transit:F.transit,around:(v,c)=>F.around(v,far.figures[c]),s2:(v,c)=>F.s2(v,+c),lamp:F.lamp,hubble:F.spread,relic:F.relic};

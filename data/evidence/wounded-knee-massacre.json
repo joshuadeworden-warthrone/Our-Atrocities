@@ -1,0 +1,126 @@
+{
+  "event": "wounded-knee-massacre",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On December 29, 1890, the 7th Cavalry killed Lakota men, women and children of Big Foot's band at Wounded Knee.",
+      "label": "established",
+      "why": "Congress said so in its 1990 resolution, and a historian's account agrees.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Resolved clause (1)",
+          "excerpt": "the Congress, on the occasion of the one hundredth anniversary of the Wounded Knee Massacre of December 29, 1890, hereby acknowledges the historical significance of this event as the last armed conflict of the Indian wars period resulting in the tragic death and injury of approximately 350-375 Indian men, women, and children of Chief Big Foot's band of Minneconjou Sioux",
+          "shows": "The date, the band and who the dead and injured were."
+        },
+        {
+          "source": "s4",
+          "locator": "Opening paragraph",
+          "excerpt": "Today, 29 December 2015 marks the 125th anniversary of the Wounded Knee Massacre of 1890, when the US Seventh Cavalry killed the Lakota Chief Big Foot and more than two hundred of his followers in South Dakota, ostensibly for their adherence to the Ghost Dance religion.",
+          "find": "the US Seventh Cavalry killed the Lakota Chief Big Foot",
+          "shows": "A historian names the regiment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "More than 250 people, and possibly 300, were killed.",
+      "label": "contested",
+      "why": "The sources opened for this rating do not agree: a historian writes more than 200, a news fact check about 300, and Congress counted 350 to 375 killed or injured together. The record's own figure comes from a reference work, which cannot carry a rating. A count from the burial records or a scholarly study is needed.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Answer, first paragraph",
+          "excerpt": "A United States president has never formally apologized for the 1890 Wounded Knee Massacre that resulted in the deaths of about 300 Native American men, women and children in southwestern South Dakota, most of whom were unarmed.",
+          "find": "resulted in the deaths of about 300 Native American men, women and children",
+          "shows": "About 300 dead."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Paragraph 3",
+          "excerpt": "More than 200 Lakota men, women, and children died that day.",
+          "shows": "A historian gives a lower floor."
+        },
+        {
+          "source": "s1",
+          "locator": "Resolved clause (1)",
+          "excerpt": "resulting in the tragic death and injury of approximately 350-375 Indian men, women, and children of Chief Big Foot's band of Minneconjou Sioux",
+          "shows": "Congress's figure joins the dead and the injured, so it is not a death toll."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The Army's own commanding general called it a massacre and removed the regiment's colonel, but a court of inquiry cleared him.",
+      "label": "well-documented",
+      "why": "One historian's account, published by a university press, says so. The court of inquiry's record has not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paragraph 4",
+          "excerpt": "Rather than praise the Seventh Cavalry for following his orders, however, Miles condemned Wounded Knee as “the most abominable military blunder and a horrible massacre of women and children.” He relieved the Seventh Cavalry’s colonel, James W. Forsyth, from command and instituted a military court of inquiry.",
+          "find": "the most abominable military blunder and a horrible massacre of women and children",
+          "shows": "General Miles's words and what he did."
+        },
+        {
+          "source": "s4",
+          "locator": "Paragraph 5",
+          "excerpt": "Based primarily on testimony from Forsyth’s own officers, the court exonerated the colonel.",
+          "shows": "The outcome of the inquiry."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Twenty soldiers received the Medal of Honor for Wounded Knee, and in 2025 the Secretary of Defense said they would keep them.",
+      "label": "well-documented",
+      "why": "A historian gives the number of medals and a news fact check reports the 2025 decision. No Army or Defense Department record has been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paragraph 5",
+          "excerpt": "The War Department restored Forsyth to his command, awarded 20 Medals of Honor to his troops, and erected a monument to honor the soldiers killed at Wounded Knee.",
+          "shows": "Twenty medals."
+        },
+        {
+          "source": "s3",
+          "locator": "Answer, fourth paragraph",
+          "excerpt": "On Sept. 26, 2025, Defense Secretary Pete Hegseth announced that 20 U.S. soldiers would keep their medals.",
+          "find": "announced that 20 U.S. soldiers would keep their medals",
+          "shows": "The 2025 decision."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "In 1990 Congress expressed its deep regret to the descendants of the victims and survivors.",
+      "label": "established",
+      "why": "The resolution itself is the record, and a news account reports it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Resolved clause (1)",
+          "excerpt": "and hereby expresses its deep regret on behalf of the United States to the descendants of the victims and survivors",
+          "shows": "The words of the resolution."
+        },
+        {
+          "source": "s3",
+          "locator": "Answer, second paragraph",
+          "excerpt": "In 1990, the Democratic-led Congress passed a resolution expressing “deep regret” for the killings on behalf of the United States to the descendants of the victims and their tribal communities.",
+          "find": "passed a resolution expressing “deep regret”",
+          "shows": "A news account of the same resolution."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

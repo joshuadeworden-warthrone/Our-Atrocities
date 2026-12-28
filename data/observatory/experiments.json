@@ -1,0 +1,1558 @@
+[
+ {
+  "id": "moon",
+  "title": {
+   "en": "Make a half moon",
+   "es": "Haz una media luna"
+  },
+  "topic": {
+   "en": "Phases of the moon",
+   "es": "Fases de la Luna"
+  },
+  "ask": {
+   "en": "Why does the moon change its shape through the month?",
+   "es": "¿Por qué cambia de forma la Luna a lo largo del mes?"
+  },
+  "guesses": [
+   {
+    "en": "The earth’s shadow covers part of it",
+    "es": "La sombra de la Tierra tapa una parte"
+   },
+   {
+    "en": "We see its lit half from different sides",
+    "es": "Vemos su mitad iluminada desde distintos lados"
+   },
+   {
+    "en": "It gives off more light on some days",
+    "es": "Unos días da más luz que otros"
+   }
+  ],
+  "right": 1,
+  "sliders": [
+   {
+    "id": "day",
+    "name": {
+     "en": "Days since new moon",
+     "es": "Días desde la luna nueva"
+    },
+    "from": 0,
+    "to": 29.5,
+    "step": 0.1,
+    "at": 3,
+    "show": "days"
+   },
+   {
+    "id": "hour",
+    "name": {
+     "en": "Hour of the day",
+     "es": "Hora del día"
+    },
+    "from": 0,
+    "to": 23.9,
+    "step": 0.1,
+    "at": 20,
+    "show": "hour"
+   }
+  ],
+  "run": "day",
+  "tasks": [
+   {
+    "text": {
+     "en": "Move the moon until it is full.",
+     "es": "Mueve la Luna hasta que esté llena."
+    },
+    "solve": {
+     "day": 14.8
+    }
+   },
+   {
+    "text": {
+     "en": "Make a half moon that you could see in the evening, between 6 and 11 p.m.",
+     "es": "Haz una media luna que se vea por la noche, entre las 18 y las 23 h."
+    },
+    "solve": {
+     "day": 7.4,
+     "hour": 20
+    }
+   },
+   {
+    "text": {
+     "en": "Find the moon in broad daylight, high in the sky between 9 a.m. and 3 p.m.",
+     "es": "Encuentra la Luna a plena luz del día, alta en el cielo entre las 9 y las 15 h."
+    },
+    "solve": {
+     "day": 22,
+     "hour": 9.2
+    }
+   }
+  ],
+  "found": {
+   "en": "One half of the moon is always lit, the half that faces the sun. What changes is how much of that half is turned to us. The earth’s shadow has nothing to do with it: at half moon the shadow points somewhere else. It touches the moon only at some full moons, and that is an eclipse.",
+   "es": "Una mitad de la Luna está siempre iluminada: la que mira al Sol. Lo que cambia es cuánto de esa mitad está vuelta hacia nosotros. La sombra de la Tierra no tiene nada que ver: en la media luna apunta hacia otro lado. Solo toca la Luna en algunas lunas llenas, y eso es un eclipse."
+  },
+  "how": {
+   "en": "Anaxagoras, who taught in Athens in the 400s BCE, wrote that the sun puts the brightness into the moon, and explained both kinds of eclipse as one body standing in front of another. He was not the first Greek to see that moonlight is borrowed.",
+   "es": "Anaxágoras, que enseñó en Atenas en el siglo V a. C., escribió que el Sol pone el brillo en la Luna y explicó las dos clases de eclipse como un cuerpo que se pone delante de otro. No fue el primer griego en ver que la luz de la Luna es prestada."
+  },
+  "price": {
+   "en": "Athens charged him with impiety. For Plutarch, who wrote five centuries later, the aim was his friend Pericles, the leading politician. Anaxagoras ended his life in exile in Lampsacus. The date of the trial is disputed.",
+   "es": "Atenas lo acusó de impiedad. Según Plutarco, que escribió cinco siglos después, el blanco era su amigo Pericles, el político más poderoso. Anaxágoras acabó sus días en el exilio, en Lámpsaco. La fecha del juicio se discute."
+  },
+  "limit": {
+   "en": "The moon goes around at an even speed here, on a circle in the plane of the earth’s orbit, and its face is drawn as people in the north see it. You stand on the equator on a day when the sun rises at 6. Sizes and distances are not to scale.",
+   "es": "Aquí la Luna gira a velocidad constante, en un círculo y en el plano de la órbita de la Tierra, y su cara está dibujada como se ve en el norte. Estás en el ecuador, un día en que el Sol sale a las 6. Los tamaños y las distancias no están a escala."
+  },
+  "expect": [
+   {
+    "set": {
+     "day": 14.77
+    },
+    "key": "lit",
+    "is": 100,
+    "by": 0.1
+   },
+   {
+    "set": {
+     "day": 7.38
+    },
+    "key": "lit",
+    "is": 50,
+    "by": 0.5
+   },
+   {
+    "set": {
+     "day": 0
+    },
+    "key": "lit",
+    "is": 0,
+    "by": 0.1
+   }
+  ],
+  "more": [
+   {
+    "url": "observatory.html",
+    "name": {
+     "en": "See tonight’s moon in the Living Sky",
+     "es": "Mira la Luna de esta noche en el Cielo Vivo"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "An Ancient Greek Philosopher Was Exiled for Claiming the Moon Was a Rock, Not a God",
+    "who": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/science-nature/ancient-greek-philosopher-was-exiled-claiming-moon-was-rock-not-god-180972447/",
+    "for": {
+     "en": "the borrowed light, the phases and the exile",
+     "es": "la luz prestada, las fases y el exilio"
+    }
+   },
+   {
+    "title": "Anaxagoras",
+    "who": "Patricia Curd, Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/anaxagoras/",
+    "for": {
+     "en": "the eclipses, the charge, and how unsure its date is",
+     "es": "los eclipses, la acusación y lo insegura que es su fecha"
+    }
+   }
+  ]
+ },
+ {
+  "id": "seasons",
+  "title": {
+   "en": "Take summer away",
+   "es": "Quita el verano"
+  },
+  "topic": {
+   "en": "Seasons",
+   "es": "Estaciones"
+  },
+  "ask": {
+   "en": "Why is summer warmer than winter?",
+   "es": "¿Por qué hace más calor en verano que en invierno?"
+  },
+  "guesses": [
+   {
+    "en": "The earth is nearer to the sun",
+    "es": "La Tierra está más cerca del Sol"
+   },
+   {
+    "en": "The sun stands higher, and for longer",
+    "es": "El Sol está más alto, y durante más tiempo"
+   },
+   {
+    "en": "The sun itself burns hotter",
+    "es": "El propio Sol arde con más fuerza"
+   }
+  ],
+  "right": 1,
+  "sliders": [
+   {
+    "id": "day",
+    "name": {
+     "en": "Day of the year",
+     "es": "Día del año"
+    },
+    "from": 0,
+    "to": 364,
+    "step": 1,
+    "at": 171,
+    "show": "date"
+   },
+   {
+    "id": "tilt",
+    "name": {
+     "en": "Tilt of the earth’s axis",
+     "es": "Inclinación del eje de la Tierra"
+    },
+    "from": 0,
+    "to": 98,
+    "step": 0.1,
+    "at": 23.4,
+    "show": "deg"
+   },
+   {
+    "id": "lat",
+    "name": {
+     "en": "Where you stand",
+     "es": "Dónde estás"
+    },
+    "from": -90,
+    "to": 90,
+    "step": 1,
+    "at": 40,
+    "show": "lat"
+   }
+  ],
+  "run": "day",
+  "tasks": [
+   {
+    "text": {
+     "en": "Go to the day when the earth is nearest to the sun. Which season is it at 40° north?",
+     "es": "Ve al día en que la Tierra está más cerca del Sol. ¿Qué estación es a 40° norte?"
+    },
+    "solve": {
+     "day": 3
+    }
+   },
+   {
+    "text": {
+     "en": "Set the axis upright, with no tilt, and run the year.",
+     "es": "Pon el eje derecho, sin inclinación, y haz correr el año."
+    },
+    "solve": {
+     "tilt": 0
+    }
+   },
+   {
+    "text": {
+     "en": "Bring the real tilt back and find a place where the sun does not set.",
+     "es": "Vuelve a la inclinación real y encuentra un lugar donde el Sol no se ponga."
+    },
+    "solve": {
+     "tilt": 23.4,
+     "day": 171,
+     "lat": 75
+    }
+   }
+  ],
+  "found": {
+   "en": "The earth is nearest to the sun at the start of January, in the middle of the northern winter. The tilt makes the seasons: the half that leans toward the sun gets longer days and a higher sun. With an upright axis the day lasts 12 hours everywhere, all year, and summer is gone.",
+   "es": "La Tierra está más cerca del Sol a principios de enero, en pleno invierno del norte. Las estaciones las hace la inclinación: la mitad que se inclina hacia el Sol tiene días más largos y un Sol más alto. Con el eje derecho, el día dura 12 horas en todas partes y todo el año, y el verano desaparece."
+  },
+  "how": {
+   "en": "Milutin Milanković worked out how much sunlight each latitude receives as the tilt and the orbit slowly change, over 600,000 years. The tilt swings between 22.1 and 24.5 degrees. When it is small, cool summers may leave snow lying in the far north, and ice sheets can grow.",
+   "es": "Milutin Milanković calculó cuánta luz solar recibe cada latitud a medida que cambian poco a poco la inclinación y la órbita, a lo largo de 600.000 años. La inclinación oscila entre 22,1 y 24,5 grados. Cuando es pequeña, los veranos frescos pueden dejar nieve en el extremo norte, y las capas de hielo pueden crecer."
+  },
+  "price": {
+   "en": "He did much of this as a prisoner. Austria-Hungary interned him, a Serb, on his honeymoon in 1914. After his wife won his release from the camp he had to report to the authorities in Budapest every week, and was allowed to work in the library of the Hungarian Academy of Sciences. Cores from the sea floor supported his idea in 1976, 18 years after his death.",
+   "es": "Buena parte la hizo como prisionero. Austria-Hungría lo internó, por serbio, durante su luna de miel en 1914. Cuando su esposa logró sacarlo del campo, tuvo que presentarse cada semana ante las autoridades en Budapest, y le permitieron trabajar en la biblioteca de la Academia Húngara de Ciencias. Los sondeos del fondo marino respaldaron su idea en 1976, 18 años después de su muerte."
+  },
+  "limit": {
+   "en": "The sunlight is counted at the top of the air. Clouds, sea and ice, which make real weather, are left out, and so is the bending of light that lengthens the day by some minutes. That is also why the warmest weeks come later than the longest day.",
+   "es": "La luz solar se cuenta en lo alto de la atmósfera. Faltan las nubes, el mar y el hielo, que hacen el tiempo real, y también la curvatura de la luz, que alarga el día unos minutos. Por eso, además, las semanas más cálidas llegan después del día más largo."
+  },
+  "expect": [
+   {
+    "set": {
+     "day": 171,
+     "tilt": 23.4,
+     "lat": 40
+    },
+    "key": "hours",
+    "is": 14.8,
+    "by": 0.1
+   },
+   {
+    "set": {
+     "day": 171,
+     "tilt": 0,
+     "lat": 40
+    },
+    "key": "hours",
+    "is": 12,
+    "by": 0.001
+   },
+   {
+    "set": {
+     "day": 3
+    },
+    "key": "far",
+    "is": 147.1,
+    "by": 0.1
+   },
+   {
+    "set": {
+     "day": 184
+    },
+    "key": "far",
+    "is": 152.1,
+    "by": 0.1
+   },
+   {
+    "set": {
+     "day": 171,
+     "tilt": 23.4,
+     "lat": 75
+    },
+    "key": "hours",
+    "is": 24,
+    "by": 0.001
+   }
+  ],
+  "more": [
+   {
+    "url": "age-of-discovery.html#arc",
+    "name": {
+     "en": "Measure the tilt in Samarkand",
+     "es": "Mide la inclinación en Samarcanda"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "What Causes the Seasons?",
+    "who": "NASA Space Place",
+    "url": "https://spaceplace.nasa.gov/seasons/en",
+    "for": {
+     "en": "nearest in January, and the tilt as the cause",
+     "es": "más cerca en enero, y la inclinación como causa"
+    }
+   },
+   {
+    "title": "Milutin Milankovitch",
+    "who": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/milutin-milankovitch",
+    "for": {
+     "en": "the swing of the tilt, the cool summers and the study of 1976",
+     "es": "la oscilación de la inclinación, los veranos frescos y el estudio de 1976"
+    }
+   },
+   {
+    "title": "This World War I Prisoner of War Solved the Mystery of the Ice Ages",
+    "who": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/science-nature/this-world-war-i-prisoner-of-war-solved-the-mystery-of-the-ice-ages-180984927/",
+    "for": {
+     "en": "the arrest, the camp and the library",
+     "es": "la detención, el campo y la biblioteca"
+    }
+   }
+  ]
+ },
+ {
+  "id": "eclipses",
+  "title": {
+   "en": "A year without eclipses",
+   "es": "Un año sin eclipses"
+  },
+  "topic": {
+   "en": "Eclipses",
+   "es": "Eclipses"
+  },
+  "ask": {
+   "en": "The moon passes the sun every month. Why is there no eclipse every month?",
+   "es": "La Luna pasa junto al Sol cada mes. ¿Por qué no hay un eclipse cada mes?"
+  },
+  "guesses": [
+   {
+    "en": "The moon is often too small to cover the sun",
+    "es": "La Luna suele ser demasiado pequeña para tapar el Sol"
+   },
+   {
+    "en": "The eclipses happen, but by day",
+    "es": "Los eclipses ocurren, pero de día"
+   },
+   {
+    "en": "Its path is tilted, so it mostly passes above or below",
+    "es": "Su camino está inclinado: casi siempre pasa por encima o por debajo"
+   }
+  ],
+  "right": 2,
+  "sliders": [
+   {
+    "id": "day",
+    "name": {
+     "en": "Day of the year",
+     "es": "Día del año"
+    },
+    "from": 0,
+    "to": 365,
+    "step": 0.25,
+    "at": 100,
+    "show": "days"
+   },
+   {
+    "id": "tilt",
+    "name": {
+     "en": "Tilt of the moon’s path",
+     "es": "Inclinación del camino de la Luna"
+    },
+    "from": 0,
+    "to": 30,
+    "step": 0.1,
+    "at": 5.1,
+    "show": "deg"
+   },
+   {
+    "id": "year",
+    "name": {
+     "en": "Which year, of 19",
+     "es": "Qué año, de 19"
+    },
+    "from": 1,
+    "to": 19,
+    "step": 1,
+    "at": 1,
+    "show": "plain"
+   }
+  ],
+  "run": "day",
+  "tasks": [
+   {
+    "text": {
+     "en": "Keep the real tilt of 5.1° and stop on an eclipse.",
+     "es": "Conserva la inclinación real, 5,1°, y detente en un eclipse."
+    },
+    "solve": {
+     "tilt": 5.1,
+     "day": 236.25,
+     "year": 1
+    }
+   },
+   {
+    "text": {
+     "en": "Lay the moon’s path flat. How many eclipses are there now?",
+     "es": "Pon plano el camino de la Luna. ¿Cuántos eclipses hay ahora?"
+    },
+    "solve": {
+     "tilt": 0
+    }
+   },
+   {
+    "text": {
+     "en": "Now build a year without a single eclipse.",
+     "es": "Ahora construye un año sin un solo eclipse."
+    },
+    "solve": {
+     "tilt": 20,
+     "year": 5
+    }
+   }
+  ],
+  "found": {
+   "en": "The moon’s path leans 5 degrees against the sun’s. At most new moons its shadow misses the earth. Only twice a year, when the sun stands near a point where the two paths cross, does it hit. With a flat path every new moon and every full moon would bring an eclipse, about 25 a year. With the real tilt no year is without one.",
+   "es": "El camino de la Luna está inclinado 5 grados respecto al del Sol. En casi todas las lunas nuevas su sombra no toca la Tierra. Solo dos veces al año, cuando el Sol está cerca de un punto donde se cruzan los dos caminos, acierta. Con un camino plano, cada luna nueva y cada luna llena traerían un eclipse, unos 25 al año. Con la inclinación real ningún año se queda sin uno."
+  },
+  "how": {
+   "en": "In Mesopotamia scribes wrote down eclipses for centuries. They found that one returns after 18 years, 11 days and 8 hours, a rhythm now called the saros. They could tell when a lunar eclipse was due, and when a solar one was possible, though not where it would be seen.",
+   "es": "En Mesopotamia los escribas anotaron eclipses durante siglos. Hallaron que un eclipse vuelve al cabo de 18 años, 11 días y 8 horas, un ritmo que hoy se llama saros. Podían decir cuándo tocaba un eclipse de Luna y cuándo era posible uno de Sol, aunque no dónde se vería."
+  },
+  "price": {
+   "en": "Kings paid for this watch because an eclipse was read as a threat to the king’s life. To turn the danger away, a substitute could be set on the throne while it lasted. Fear of an omen gave us one of the longest series of observations in history.",
+   "es": "Los reyes pagaban esta vigilancia porque un eclipse se leía como una amenaza para la vida del rey. Para desviar el peligro se podía sentar en el trono a un sustituto mientras duraba. El miedo a un presagio nos dejó una de las series de observaciones más largas de la historia."
+  },
+  "limit": {
+   "en": "The moon moves evenly here, at its middle distance. We count a solar eclipse when the moon’s shadow or half-shadow touches any part of the earth, and a lunar one when the moon enters the dark shadow. These years are models, not dates: real eclipses are in Sky Through Time.",
+   "es": "Aquí la Luna se mueve de manera uniforme y a su distancia media. Contamos un eclipse de Sol cuando la sombra o la penumbra de la Luna toca cualquier parte de la Tierra, y uno de Luna cuando la Luna entra en la sombra oscura. Estos años son modelos, no fechas: los eclipses reales están en El cielo a través del tiempo."
+  },
+  "expect": [
+   {
+    "set": {
+     "tilt": 0
+    },
+    "key": "count",
+    "is": 25,
+    "by": 1
+   },
+   {
+    "set": {
+     "tilt": 5.1
+    },
+    "key": "least",
+    "is": 2,
+    "by": 1
+   }
+  ],
+  "more": [
+   {
+    "url": "sky-through-time.html",
+    "name": {
+     "en": "Eclipses that people wrote down",
+     "es": "Eclipses que la gente anotó"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "2017 Eclipse and the Moon’s Orbit",
+    "who": "NASA Scientific Visualization Studio",
+    "url": "https://science.nasa.gov/svs/2017-eclipse-and-the-moons-orbit-3/",
+    "for": {
+     "en": "the tilt, the shadow that misses, and the two seasons a year",
+     "es": "la inclinación, la sombra que falla y las dos temporadas al año"
+    }
+   },
+   {
+    "title": "Eclipses were once associated with the death of kings",
+    "who": "Queen’s University, Canada",
+    "url": "https://www.queensu.ca/gazette/stories/eclipses-were-once-associated-death-kings-attempting-predict-played-key-role-birth",
+    "for": {
+     "en": "the omens, the substitute king, the saros and what could be foretold",
+     "es": "los presagios, el rey sustituto, el saros y lo que se podía anunciar"
+    }
+   }
+  ]
+ },
+ {
+  "id": "loops",
+  "title": {
+   "en": "Make a planet turn back",
+   "es": "Haz retroceder un planeta"
+  },
+  "topic": {
+   "en": "Motion of the planets",
+   "es": "Movimiento de los planetas"
+  },
+  "ask": {
+   "en": "Every two years Mars seems to stop, go backward for weeks, and go on. What happens?",
+   "es": "Cada dos años Marte parece pararse, retrocede durante semanas y sigue. ¿Qué ocurre?"
+  },
+  "guesses": [
+   {
+    "en": "Mars really turns around on its path",
+    "es": "Marte da realmente la vuelta en su camino"
+   },
+   {
+    "en": "Another planet pulls it back",
+    "es": "Otro planeta tira de él hacia atrás"
+   },
+   {
+    "en": "The earth overtakes it on the inside",
+    "es": "La Tierra lo adelanta por dentro"
+   }
+  ],
+  "right": 2,
+  "sliders": [
+   {
+    "id": "day",
+    "name": {
+     "en": "Days",
+     "es": "Días"
+    },
+    "from": 0,
+    "to": 800,
+    "step": 1,
+    "at": 60,
+    "show": "days"
+   },
+   {
+    "id": "size",
+    "name": {
+     "en": "Its distance from the sun, earth = 1",
+     "es": "Su distancia al Sol, Tierra = 1"
+    },
+    "from": 1.3,
+    "to": 10,
+    "step": 0.01,
+    "at": 1.52,
+    "show": "au"
+   }
+  ],
+  "run": "day",
+  "choices": [
+   {
+    "id": "moves",
+    "name": {
+     "en": "The earth moves",
+     "es": "La Tierra se mueve"
+    }
+   },
+   {
+    "id": "still",
+    "name": {
+     "en": "Hold the earth still",
+     "es": "Detén la Tierra"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "text": {
+     "en": "Find a day on which Mars goes backward.",
+     "es": "Encuentra un día en que Marte retroceda."
+    },
+    "solve": {
+     "day": 390,
+     "size": 1.52,
+     "choice": "moves"
+    }
+   },
+   {
+    "text": {
+     "en": "Hold the earth still. Does the planet still turn back?",
+     "es": "Detén la Tierra. ¿Retrocede todavía el planeta?"
+    },
+    "solve": {
+     "choice": "still"
+    }
+   },
+   {
+    "text": {
+     "en": "Let the earth move again, and move the planet out until it goes backward for more than four months.",
+     "es": "Deja que la Tierra se mueva otra vez y aleja el planeta hasta que retroceda más de cuatro meses."
+    },
+    "solve": {
+     "choice": "moves",
+     "size": 5.6
+    }
+   }
+  ],
+  "found": {
+   "en": "No planet turns around. The earth is on the faster, inner track, and while it overtakes Mars, Mars slides backward against the stars, like a slower car seen from yours. Hold the earth still and the loops are gone. The farther the planet, the longer it goes backward, and the smaller its loop.",
+   "es": "Ningún planeta da la vuelta. La Tierra va por la pista interior, más rápida, y mientras adelanta a Marte, Marte se desliza hacia atrás ante las estrellas, como un coche más lento visto desde el tuyo. Detén la Tierra y los lazos desaparecen. Cuanto más lejos está el planeta, más tiempo retrocede y más pequeño es su lazo."
+  },
+  "how": {
+   "en": "Astronomers had long drawn the loops with circles riding on circles, around an earth at rest. Copernicus let the earth move, in a book printed in 1543, and the loops explained themselves. They did not prove him right: the old circles foretold the planets about as well.",
+   "es": "Los astrónomos dibujaron durante siglos los lazos con círculos montados sobre círculos, alrededor de una Tierra inmóvil. Copérnico dejó que la Tierra se moviera, en un libro impreso en 1543, y los lazos se explicaron solos. No demostraban que tuviera razón: los viejos círculos anunciaban los planetas más o menos igual de bien."
+  },
+  "price": {
+   "en": "In March 1616 the Roman Congregation of the Index prohibited the book “until corrected”. Four years later it listed ten corrections, made so that the moving earth would sound like a mere device for calculating.",
+   "es": "En marzo de 1616 la Congregación romana del Índice prohibió el libro «hasta que se corrija». Cuatro años después publicó diez correcciones, pensadas para que la Tierra en movimiento sonara a simple recurso de cálculo."
+  },
+  "limit": {
+   "en": "Both planets run evenly on circles in one plane. The real Mars runs on an ellipse, so its backward stretch lasts from about 60 to 80 days, and its tilted path draws loops and zigzags.",
+   "es": "Los dos planetas van de manera uniforme por círculos en un mismo plano. El Marte real va por una elipse, así que su retroceso dura entre unos 60 y 80 días, y su camino inclinado dibuja lazos y zigzags."
+  },
+  "expect": [
+   {
+    "set": {
+     "size": 1.524,
+     "choice": "moves"
+    },
+    "key": "back",
+    "is": 73,
+    "by": 1.5
+   },
+   {
+    "set": {
+     "size": 5.203,
+     "choice": "moves"
+    },
+    "key": "back",
+    "is": 121,
+    "by": 2
+   },
+   {
+    "set": {
+     "size": 1.524,
+     "choice": "still"
+    },
+    "key": "back",
+    "is": 0,
+    "by": 0.001
+   },
+   {
+    "set": {
+     "size": 1.524,
+     "choice": "moves"
+    },
+    "key": "every",
+    "is": 780,
+    "by": 3
+   }
+  ],
+  "more": [
+   {
+    "url": "age-of-discovery.html#mars",
+    "name": {
+     "en": "Then find out why the circle is wrong",
+     "es": "Descubre después por qué el círculo falla"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Retrograde Motion of Mars",
+    "who": "HyperPhysics, Georgia State University",
+    "url": "https://hyperphysics.gsu.edu/hbase/solar/retromars.html",
+    "for": {
+     "en": "the earth overtaking Mars, and about two months every two years",
+     "es": "la Tierra que adelanta a Marte, y unos dos meses cada dos años"
+    }
+   },
+   {
+    "title": "Nicolaus Copernicus",
+    "who": "Sheila Rabin, Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/archives/Spr2016/entries/copernicus/",
+    "for": {
+     "en": "the book of 1543 and what it explained",
+     "es": "el libro de 1543 y lo que explicó"
+    }
+   },
+   {
+    "title": "Copernicus Is Canceled",
+    "who": "University of Michigan",
+    "url": "https://early-astronomy.web.itd.umich.edu/western_copernicus_canceled.php",
+    "for": {
+     "en": "the decree of 1616 and the corrections of 1620",
+     "es": "el decreto de 1616 y las correcciones de 1620"
+    }
+   }
+  ]
+ },
+ {
+  "id": "gravity",
+  "title": {
+   "en": "Throw a planet",
+   "es": "Lanza un planeta"
+  },
+  "topic": {
+   "en": "Gravity",
+   "es": "Gravedad"
+  },
+  "ask": {
+   "en": "The earth goes around the sun at 30 km a second. Push it to 45. What happens?",
+   "es": "La Tierra gira alrededor del Sol a 30 km por segundo. Empújala hasta 45. ¿Qué ocurre?"
+  },
+  "guesses": [
+   {
+    "en": "It goes around faster on the same circle",
+    "es": "Gira más deprisa por el mismo círculo"
+   },
+   {
+    "en": "It goes around on a larger circle",
+    "es": "Gira por un círculo más grande"
+   },
+   {
+    "en": "It leaves and never comes back",
+    "es": "Se va y no vuelve nunca"
+   }
+  ],
+  "right": 2,
+  "sliders": [
+   {
+    "id": "speed",
+    "name": {
+     "en": "Speed of the push, km a second",
+     "es": "Velocidad del empujón, km por segundo"
+    },
+    "from": 0,
+    "to": 60,
+    "step": 0.1,
+    "at": 22,
+    "show": "kms"
+   },
+   {
+    "id": "mass",
+    "name": {
+     "en": "Mass of the star, sun = 1",
+     "es": "Masa de la estrella, Sol = 1"
+    },
+    "from": 0.2,
+    "to": 3,
+    "step": 0.01,
+    "at": 1,
+    "show": "plain2"
+   },
+   {
+    "id": "time",
+    "name": {
+     "en": "Years since the push",
+     "es": "Años desde el empujón"
+    },
+    "from": 0,
+    "to": 5,
+    "step": 0.01,
+    "at": 0.3,
+    "show": "years"
+   }
+  ],
+  "run": "time",
+  "tasks": [
+   {
+    "text": {
+     "en": "Push the planet so that it goes around the sun on a circle.",
+     "es": "Empuja el planeta para que gire en círculo alrededor del Sol."
+    },
+    "solve": {
+     "mass": 1,
+     "speed": 29.8
+    }
+   },
+   {
+    "text": {
+     "en": "Make it leave the sun for good, with as small a push as you can: under 43 km a second.",
+     "es": "Haz que se vaya del Sol para siempre con el menor empujón posible: menos de 43 km por segundo."
+    },
+    "solve": {
+     "mass": 1,
+     "speed": 42.3
+    }
+   },
+   {
+    "text": {
+     "en": "Make the star twice as heavy as the sun, and find the circle again.",
+     "es": "Haz la estrella dos veces más pesada que el Sol y vuelve a encontrar el círculo."
+    },
+    "solve": {
+     "mass": 2,
+     "speed": 42.1
+    }
+   }
+  ],
+  "found": {
+   "en": "Gravity bends every path. Too slow, and the planet dives toward the star; 29.8 km a second makes a circle at the earth’s distance; more makes a longer and longer oval. At 42.1, which is 1.41 times the circle’s speed, the path never closes. The dots stand equally far apart in time: near the star the planet hurries, far out it dawdles.",
+   "es": "La gravedad curva todos los caminos. Si va demasiado lento, el planeta cae hacia la estrella; con 29,8 km por segundo hace un círculo a la distancia de la Tierra; con más, un óvalo cada vez más largo. A 42,1, que es 1,41 veces la velocidad del círculo, el camino no se cierra nunca. Los puntos están separados por tiempos iguales: cerca de la estrella el planeta corre, lejos se demora."
+  },
+  "how": {
+   "en": "Isaac Newton showed in 1687 that one pull, weaker with the square of the distance, makes all these paths. Émilie du Châtelet put his Principia into French and added a commentary. She finished it shortly before she died in 1749, days after giving birth. It is still the leading French translation.",
+   "es": "Isaac Newton mostró en 1687 que una sola fuerza, más débil con el cuadrado de la distancia, produce todos estos caminos. Émilie du Châtelet tradujo sus Principia al francés y añadió un comentario. Lo terminó poco antes de morir en 1749, días después de dar a luz. Sigue siendo la principal traducción francesa."
+  },
+  "price": {
+   "en": "The Royal Society had promised to print Newton’s book, but a costly History of Fishes had emptied its purse. Edmond Halley raised the money and paid much of it himself. Du Châtelet’s translation waited ten years for its printing, until 1759.",
+   "es": "La Royal Society había prometido imprimir el libro de Newton, pero una costosa Historia de los peces le había vaciado la caja. Edmond Halley reunió el dinero y puso buena parte de su bolsillo. La traducción de Du Châtelet esperó diez años a ser impresa, hasta 1759."
+  },
+  "limit": {
+   "en": "One star and one planet, nothing else: no other planets, and the star does not move, though a real one is pulled a little too. The push is always sideways, at the earth’s distance of 150 million km.",
+   "es": "Una estrella y un planeta, nada más: sin otros planetas, y la estrella no se mueve, aunque a una real también la arrastra un poco. El empujón es siempre de lado, a la distancia de la Tierra, 150 millones de km."
+  },
+  "expect": [
+   {
+    "set": {
+     "speed": 29.8,
+     "mass": 1
+    },
+    "key": "ecc",
+    "is": 0,
+    "by": 0.002
+   },
+   {
+    "set": {
+     "mass": 1
+    },
+    "key": "leave",
+    "is": 42.1,
+    "by": 0.05
+   },
+   {
+    "set": {
+     "mass": 1
+    },
+    "key": "round",
+    "is": 29.8,
+    "by": 0.05
+   },
+   {
+    "set": {
+     "mass": 2
+    },
+    "key": "round",
+    "is": 42.1,
+    "by": 0.05
+   },
+   {
+    "set": {
+     "speed": 29.78,
+     "mass": 1
+    },
+    "key": "years",
+    "is": 1,
+    "by": 0.005
+   }
+  ],
+  "more": [
+   {
+    "url": "beyond-earth.html#cannon",
+    "name": {
+     "en": "Newton’s cannon, above the earth",
+     "es": "El cañón de Newton, sobre la Tierra"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Circular and escape velocities",
+    "who": "David Jeffery, University of Nevada, Las Vegas",
+    "url": "https://www.physics.unlv.edu/~jeffery/astro/orbit/orbit_velocity_circular_escape.html",
+    "for": {
+     "en": "the two speeds",
+     "es": "las dos velocidades"
+    }
+   },
+   {
+    "title": "The fishy blunder that nearly prevented Newton’s masterpiece from being published",
+    "who": "The Royal Society",
+    "url": "https://royalsociety.org/news/2012/the-fishy-blunder-that-nearly-prevented-newtons-masterpiece-from-being-published/",
+    "for": {
+     "en": "the fishes and Halley’s money",
+     "es": "los peces y el dinero de Halley"
+    }
+   },
+   {
+    "title": "Émilie du Châtelet",
+    "who": "Karen Detlefsen and Andrew Janiak, Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/emilie-du-chatelet/",
+    "for": {
+     "en": "her translation, her death and the printing of 1759",
+     "es": "su traducción, su muerte y la impresión de 1759"
+    }
+   }
+  ]
+ },
+ {
+  "id": "telescope",
+  "title": {
+   "en": "Build a telescope",
+   "es": "Construye un telescopio"
+  },
+  "topic": {
+   "en": "Telescope optics",
+   "es": "Óptica del telescopio"
+  },
+  "ask": {
+   "en": "What shows you finer detail on a planet?",
+   "es": "¿Qué te muestra detalles más finos en un planeta?"
+  },
+  "guesses": [
+   {
+    "en": "More magnification",
+    "es": "Más aumento"
+   },
+   {
+    "en": "A wider front lens",
+    "es": "Una lente delantera más ancha"
+   },
+   {
+    "en": "A longer tube",
+    "es": "Un tubo más largo"
+   }
+  ],
+  "right": 1,
+  "sliders": [
+   {
+    "id": "wide",
+    "name": {
+     "en": "Width of the front lens, mm",
+     "es": "Ancho de la lente delantera, mm"
+    },
+    "from": 10,
+    "to": 200,
+    "step": 1,
+    "at": 25,
+    "show": "mm"
+   },
+   {
+    "id": "long",
+    "name": {
+     "en": "Its focal length, mm",
+     "es": "Su distancia focal, mm"
+    },
+    "from": 300,
+    "to": 2000,
+    "step": 10,
+    "at": 600,
+    "show": "mm"
+   },
+   {
+    "id": "eye",
+    "name": {
+     "en": "Focal length of the eyepiece, mm",
+     "es": "Distancia focal del ocular, mm"
+    },
+    "from": 5,
+    "to": 60,
+    "step": 1,
+    "at": 40,
+    "show": "mm"
+   }
+  ],
+  "choices": [
+   {
+    "id": "jupiter",
+    "name": {
+     "en": "Jupiter",
+     "es": "Júpiter"
+    }
+   },
+   {
+    "id": "saturn",
+    "name": {
+     "en": "Saturn",
+     "es": "Saturno"
+    }
+   },
+   {
+    "id": "double",
+    "name": {
+     "en": "Two close stars",
+     "es": "Dos estrellas juntas"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "text": {
+     "en": "Make it magnify 20 times, as Galileo’s best telescopes of 1609 and 1610 did.",
+     "es": "Haz que aumente 20 veces, como los mejores telescopios de Galileo de 1609 y 1610."
+    },
+    "solve": {
+     "long": 600,
+     "eye": 30
+    }
+   },
+   {
+    "text": {
+     "en": "Magnify more than 150 times with a front lens under 30 mm. Do you see more, or only something bigger?",
+     "es": "Aumenta más de 150 veces con una lente delantera de menos de 30 mm. ¿Ves más, o solo más grande?"
+    },
+    "solve": {
+     "wide": 25,
+     "long": 1000,
+     "eye": 6
+    }
+   },
+   {
+    "text": {
+     "en": "Split the two close stars.",
+     "es": "Separa las dos estrellas juntas."
+    },
+    "solve": {
+     "choice": "double",
+     "wide": 130,
+     "long": 1000,
+     "eye": 8
+    }
+   }
+  ],
+  "found": {
+   "en": "The eyepiece makes the picture bigger, but it cannot add what the front lens did not catch. Light spreads when it passes an opening, and the narrower the opening the wider it spreads. So a wide lens shows finer detail, and gathers more light. Blow up a small lens’s picture and you get a bigger blur.",
+   "es": "El ocular agranda la imagen, pero no puede añadir lo que la lente delantera no recogió. La luz se abre al pasar por una abertura, y cuanto más estrecha es, más se abre. Por eso una lente ancha muestra detalles más finos y recoge más luz. Amplía la imagen de una lente pequeña y tendrás un borrón más grande."
+  },
+  "how": {
+   "en": "William Herschel built wide mirrors to catch faint light, and his sister Caroline Herschel ground and polished them, copied the catalogues and did the calculations. She found eight comets herself.",
+   "es": "William Herschel construyó espejos anchos para recoger luz débil, y su hermana Caroline Herschel los talló y pulió, copió los catálogos e hizo los cálculos. Ella misma encontró ocho cometas."
+  },
+  "price": {
+   "en": "In 1787 King George III granted her 50 pounds a year as her brother’s assistant. She was the first woman in Britain to be paid for work in science. It was a king’s favor, and it paid for work she had long been doing without wages.",
+   "es": "En 1787 el rey Jorge III le concedió 50 libras al año como ayudante de su hermano. Fue la primera mujer en Gran Bretaña que cobró por trabajar en la ciencia. Era un favor del rey, y pagaba un trabajo que llevaba mucho tiempo haciendo sin sueldo."
+  },
+  "limit": {
+   "en": "The lens is perfect here. A real single lens also bends each color differently and draws colored edges. We hold the blur of the air at one arcsecond, a good night. The close pair stands 2 arcseconds apart and is made up for this bench.",
+   "es": "Aquí la lente es perfecta. Una lente simple real dobla además cada color de forma distinta y dibuja bordes de colores. Fijamos el temblor del aire en un segundo de arco, una buena noche. La pareja de estrellas está separada 2 segundos de arco y es inventada para esta mesa."
+  },
+  "expect": [
+   {
+    "set": {
+     "long": 600,
+     "eye": 30
+    },
+    "key": "times",
+    "is": 20,
+    "by": 0.001
+   },
+   {
+    "set": {
+     "wide": 25
+    },
+    "key": "fine",
+    "is": 4.62,
+    "by": 0.02
+   },
+   {
+    "set": {
+     "wide": 25
+    },
+    "key": "light",
+    "is": 13,
+    "by": 1
+   }
+  ],
+  "more": [
+   {
+    "url": "museum/galileo.html",
+    "name": {
+     "en": "Film: Galileo and the moving earth",
+     "es": "Película: Galileo y la Tierra que se mueve"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Telescope",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/indepth/Telescope.html",
+    "for": {
+     "en": "magnification from the two focal lengths, and the colored edges",
+     "es": "el aumento a partir de las dos distancias focales, y los bordes de colores"
+    }
+   },
+   {
+    "title": "Resolution and Sensitivity",
+    "who": "CSIRO Australia Telescope National Facility",
+    "url": "https://www.atnf.csiro.au/resources/education/senior-astrophysics/observing/resolution-sensitivity/",
+    "for": {
+     "en": "the finest detail that a width allows",
+     "es": "el detalle más fino que permite un ancho"
+    }
+   },
+   {
+    "title": "Caroline Herschel: the first paid female astronomer",
+    "who": "Royal Museums Greenwich",
+    "url": "https://www.rmg.co.uk/stories/space-astronomy/caroline-herschel-first-paid-female-astronomer",
+    "for": {
+     "en": "the mirrors, the comets and the salary",
+     "es": "los espejos, los cometas y el sueldo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lines",
+  "title": {
+   "en": "Read a light",
+   "es": "Lee una luz"
+  },
+  "topic": {
+   "en": "Spectra",
+   "es": "Espectros"
+  },
+  "ask": {
+   "en": "How can anybody know what a star is made of, without going there?",
+   "es": "¿Cómo puede alguien saber de qué está hecha una estrella sin ir allí?"
+  },
+  "guesses": [
+   {
+    "en": "From its color alone",
+    "es": "Solo por su color"
+   },
+   {
+    "en": "From thin lines in its light",
+    "es": "Por finas líneas en su luz"
+   },
+   {
+    "en": "From pieces that fell to earth",
+    "es": "Por trozos caídos a la Tierra"
+   }
+  ],
+  "right": 1,
+  "sliders": [
+   {
+    "id": "speed",
+    "name": {
+     "en": "Speed away from us, km a second",
+     "es": "Velocidad con que se aleja, km por segundo"
+    },
+    "from": 0,
+    "to": 20000,
+    "step": 100,
+    "at": 0,
+    "show": "kms0"
+   }
+  ],
+  "choices": [
+   {
+    "id": "lamp",
+    "name": {
+     "en": "Light 1",
+     "es": "Luz 1"
+    }
+   },
+   {
+    "id": "sun",
+    "name": {
+     "en": "Light 2",
+     "es": "Luz 2"
+    }
+   },
+   {
+    "id": "galaxy",
+    "name": {
+     "en": "Light 3",
+     "es": "Luz 3"
+    }
+   }
+  ],
+  "toggles": [
+   {
+    "id": "H",
+    "name": {
+     "en": "Hydrogen",
+     "es": "Hidrógeno"
+    }
+   },
+   {
+    "id": "He",
+    "name": {
+     "en": "Helium",
+     "es": "Helio"
+    }
+   },
+   {
+    "id": "Na",
+    "name": {
+     "en": "Sodium",
+     "es": "Sodio"
+    }
+   },
+   {
+    "id": "Ca",
+    "name": {
+     "en": "Calcium",
+     "es": "Calcio"
+    }
+   },
+   {
+    "id": "Hg",
+    "name": {
+     "en": "Mercury",
+     "es": "Mercurio"
+    }
+   },
+   {
+    "id": "Ne",
+    "name": {
+     "en": "Neon",
+     "es": "Neón"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "text": {
+     "en": "Light 1 comes from a street lamp. Switch on gases until every line has a partner.",
+     "es": "La luz 1 viene de una farola. Enciende gases hasta que cada línea tenga pareja."
+    },
+    "solve": {
+     "choice": "lamp",
+     "on": [
+      "Hg",
+      "Na"
+     ],
+     "speed": 0
+    }
+   },
+   {
+    "text": {
+     "en": "Light 2 is sunlight, with dark lines. Which three gases took them out?",
+     "es": "La luz 2 es la del Sol, con líneas oscuras. ¿Qué tres gases las quitaron?"
+    },
+    "solve": {
+     "choice": "sun",
+     "on": [
+      "H",
+      "Na",
+      "Ca"
+     ],
+     "speed": 0
+    }
+   },
+   {
+    "text": {
+     "en": "Light 3 comes from a galaxy. Its lines fit nothing, until you let it move away.",
+     "es": "La luz 3 viene de una galaxia. Sus líneas no encajan con nada hasta que dejas que se aleje."
+    },
+    "solve": {
+     "choice": "galaxy",
+     "on": [
+      "H",
+      "Ca"
+     ],
+     "speed": 9000
+    }
+   }
+  ],
+  "found": {
+   "en": "Each gas gives out, and swallows, light of its own colors and no others. The pattern of lines names it, in a lamp or in a star. When the source rushes away, the whole pattern moves toward red and keeps its order, so the same lines also tell a speed.",
+   "es": "Cada gas emite, y también absorbe, luz de sus propios colores y de ningún otro. El dibujo de las líneas dice su nombre, en una lámpara o en una estrella. Cuando la fuente se aleja deprisa, todo el dibujo se corre hacia el rojo sin perder su orden, así que las mismas líneas dicen también una velocidad."
+  },
+  "how": {
+   "en": "Joseph Fraunhofer, testing his glass in 1814, found dark lines in sunlight and counted 574. He did not know what they were. In the late 1850s Gustav Kirchhoff and Robert Bunsen showed that they are the marks of chemical elements in the sun’s atmosphere.",
+   "es": "Joseph Fraunhofer, al probar su vidrio en 1814, encontró líneas oscuras en la luz del Sol y contó 574. No sabía qué eran. A finales de la década de 1850, Gustav Kirchhoff y Robert Bunsen mostraron que son las marcas de elementos químicos en la atmósfera del Sol."
+  },
+  "price": {
+   "en": "Fraunhofer was an orphan bound to a harsh master, who gave him no lamp to read by. The house fell on him, and the Bavarian elector who watched the rescue became his patron. His institute kept its glassmaking secret to protect a monopoly. Work at furnaces with poisonous lead oxide probably helped to kill him, at 39.",
+   "es": "Fraunhofer era un huérfano sujeto a un maestro duro, que no le daba lámpara para leer. La casa se le cayó encima, y el elector de Baviera, que vio el rescate, se hizo su protector. Su instituto guardaba en secreto la fabricación del vidrio para proteger un monopolio. El trabajo en hornos con óxido de plomo, venenoso, probablemente contribuyó a matarlo a los 39 años."
+  },
+  "limit": {
+   "en": "Only the strongest lines of each gas are drawn, all equally thin. Real sunlight holds thousands of lines, most of them from iron and other metals. Light 3 is a made-up galaxy with the lines and the speed that real ones have. Colors on a screen are only close to the true ones.",
+   "es": "Solo se dibujan las líneas más fuertes de cada gas, todas igual de finas. La luz real del Sol tiene miles de líneas, la mayoría de hierro y otros metales. La luz 3 es una galaxia inventada, con las líneas y la velocidad que tienen las reales. Los colores de una pantalla solo se acercan a los verdaderos."
+  },
+  "expect": [
+   {
+    "set": {
+     "speed": 9000
+    },
+    "key": "shift",
+    "is": 1.03,
+    "by": 0.0002
+   }
+  ],
+  "more": [
+   {
+    "url": "age-of-discovery.html#payne",
+    "name": {
+     "en": "How Cecilia Payne read the sun",
+     "es": "Cómo leyó el Sol Cecilia Payne"
+    }
+   },
+   {
+    "url": "beyond-earth.html#hubble",
+    "name": {
+     "en": "What the moving lines revealed",
+     "es": "Lo que revelaron las líneas que se mueven"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Handbook of Basic Atomic Spectroscopic Data",
+    "who": "National Institute of Standards and Technology",
+    "url": "https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data/basic-atomic-spectroscopic-data-handbook",
+    "for": {
+     "en": "the places of all lines",
+     "es": "el lugar de todas las líneas"
+    }
+   },
+   {
+    "title": "The Glassmaker Who Sparked Astrophysics",
+    "who": "Nautilus",
+    "url": "https://nautil.us/the-glassmaker-who-sparked-astrophysics-234827",
+    "for": {
+     "en": "Fraunhofer’s life, the 574 lines, the secrecy, and Kirchhoff and Bunsen",
+     "es": "la vida de Fraunhofer, las 574 líneas, el secreto, y Kirchhoff y Bunsen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sundial",
+  "title": {
+   "en": "Set a sundial right",
+   "es": "Ajusta un reloj de sol"
+  },
+  "topic": {
+   "en": "Sundials",
+   "es": "Relojes de sol"
+  },
+  "ask": {
+   "en": "A stick stands straight up and its shadow tells the hour. Will the same marks work all year?",
+   "es": "Un palo está derecho y su sombra dice la hora. ¿Servirán las mismas marcas todo el año?"
+  },
+  "guesses": [
+   {
+    "en": "Yes, the sun returns to the same places each day",
+    "es": "Sí, el Sol vuelve cada día a los mismos lugares"
+   },
+   {
+    "en": "No, unless the stick leans like the earth’s axis",
+    "es": "No, a menos que el palo se incline como el eje de la Tierra"
+   },
+   {
+    "en": "No, a sundial works only in summer",
+    "es": "No, un reloj de sol solo sirve en verano"
+   }
+  ],
+  "right": 1,
+  "sliders": [
+   {
+    "id": "lean",
+    "name": {
+     "en": "Angle of the pointer",
+     "es": "Ángulo de la varilla"
+    },
+    "from": 20,
+    "to": 90,
+    "step": 0.5,
+    "at": 60,
+    "show": "deg"
+   },
+   {
+    "id": "lat",
+    "name": {
+     "en": "Latitude of the place",
+     "es": "Latitud del lugar"
+    },
+    "from": 20,
+    "to": 60,
+    "step": 0.5,
+    "at": 33.5,
+    "show": "lat"
+   },
+   {
+    "id": "day",
+    "name": {
+     "en": "Day of the year",
+     "es": "Día del año"
+    },
+    "from": 0,
+    "to": 364,
+    "step": 1,
+    "at": 110,
+    "show": "date"
+   },
+   {
+    "id": "hour",
+    "name": {
+     "en": "Hour by the sun",
+     "es": "Hora según el Sol"
+    },
+    "from": 6,
+    "to": 18,
+    "step": 0.1,
+    "at": 9,
+    "show": "hour"
+   }
+  ],
+  "run": "hour",
+  "tasks": [
+   {
+    "text": {
+     "en": "Leave the pointer upright, at 90°, and find an hour that the dial misses by more than 30 minutes.",
+     "es": "Deja la varilla derecha, a 90°, y encuentra una hora en que el reloj falle por más de 30 minutos."
+    },
+    "solve": {
+     "lean": 90,
+     "day": 171,
+     "hour": 9,
+     "lat": 33.5
+    }
+   },
+   {
+    "text": {
+     "en": "Stay in Damascus, at 33.5° north, and lean the pointer until the dial is right at every hour.",
+     "es": "Quédate en Damasco, a 33,5° norte, e inclina la varilla hasta que el reloj acierte a todas horas."
+    },
+    "solve": {
+     "lean": 33.5,
+     "lat": 33.5
+    }
+   },
+   {
+    "text": {
+     "en": "Your dial is right, yet a clock disagrees. Find the time of year when they are more than 16 minutes apart.",
+     "es": "Tu reloj de sol acierta, pero un reloj mecánico no coincide. Encuentra la época del año en que se separan más de 16 minutos."
+    },
+    "solve": {
+     "lean": 33.5,
+     "lat": 33.5,
+     "day": 306
+    }
+   }
+  ],
+  "found": {
+   "en": "Lean the pointer at the angle of your latitude and it lies along the earth’s axis. Then the sun circles it evenly, and one set of lines serves all year. What remains is not the dial’s fault: the sun itself runs up to 16 minutes ahead of an even clock and 14 behind, because the axis is tilted and the orbit is not a circle.",
+   "es": "Inclina la varilla según tu latitud y quedará paralela al eje de la Tierra. Entonces el Sol gira a su alrededor de manera uniforme y las mismas líneas sirven todo el año. Lo que queda no es culpa del reloj: el propio Sol se adelanta hasta 16 minutos a un reloj uniforme y se atrasa 14, porque el eje está inclinado y la órbita no es un círculo."
+  },
+  "how": {
+   "en": "Ibn al-Shatir, head timekeeper of the Umayyad Mosque in Damascus, made such a dial for one of its minarets in 1371: marble, two meters by one, with a pointer aimed at the pole of the sky. It showed equal hours, and the hours of prayer. An exact copy from the 1800s stands there; pieces of the original are in the National Museum in Damascus.",
+   "es": "Ibn al-Shatir, jefe de los encargados del tiempo en la mezquita omeya de Damasco, hizo un reloj así para uno de sus alminares en 1371: de mármol, de dos metros por uno, con una varilla dirigida al polo del cielo. Mostraba horas iguales y las horas de oración. Allí hay una copia exacta del siglo XIX; fragmentos del original están en el Museo Nacional de Damasco."
+  },
+  "price": {
+   "en": "A mosque paid astronomers to keep the hours of prayer, and that steady post gave them time for the planets as well. The leaning pointer is still usually credited to Europe.",
+   "es": "Una mezquita pagaba a astrónomos para que guardaran las horas de oración, y ese puesto fijo les daba tiempo también para los planetas. La varilla inclinada se sigue atribuyendo por lo general a Europa."
+  },
+  "limit": {
+   "en": "This is a plain level dial, not a copy of Ibn al-Shatir’s, which carries many more lines. Its hour lines are drawn for a pointer along the earth’s axis. “A clock” means one set to the mean time of the place; your time zone and summer time add more.",
+   "es": "Este es un reloj horizontal sencillo, no una copia del de Ibn al-Shatir, que lleva muchas más líneas. Sus líneas de las horas están trazadas para una varilla paralela al eje de la Tierra. «Un reloj mecánico» significa uno puesto a la hora media del lugar; tu huso horario y el horario de verano añaden más diferencia."
+  },
+  "expect": [
+   {
+    "set": {
+     "lean": 33.5,
+     "lat": 33.5,
+     "day": 171,
+     "hour": 9
+    },
+    "key": "off",
+    "is": 0,
+    "by": 0.01
+   },
+   {
+    "set": {
+     "lean": 33.5,
+     "lat": 33.5,
+     "day": 20,
+     "hour": 15
+    },
+    "key": "off",
+    "is": 0,
+    "by": 0.01
+   },
+   {
+    "set": {
+     "day": 306
+    },
+    "key": "clock",
+    "is": 16.4,
+    "by": 0.3
+   },
+   {
+    "set": {
+     "day": 42
+    },
+    "key": "clock",
+    "is": -14.2,
+    "by": 0.3
+   }
+  ],
+  "more": [
+   {
+    "url": "age-of-discovery.html#shadow",
+    "name": {
+     "en": "The shadow that measured the earth",
+     "es": "La sombra que midió la Tierra"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ibn al-Shāṭir",
+    "who": "David A. King, Biographical Encyclopedia of Astronomers",
+    "url": "https://ismi.mpiwg-berlin.mpg.de/biography/Ibn_al-Shatir_BEA.htm",
+    "for": {
+     "en": "his post, the dial, its pointer, the copy and the pieces",
+     "es": "su cargo, el reloj, la varilla, la copia y los fragmentos"
+    }
+   },
+   {
+    "title": "Ibn Al Shatir’s Influence on Modern Astronomy",
+    "who": "P. Bin Abbas and J. I. Daoud, International Islamic University Malaysia",
+    "url": "https://core.ac.uk/download/300404568.pdf",
+    "for": {
+     "en": "the year 1371",
+     "es": "el año 1371"
+    }
+   },
+   {
+    "title": "The Equation of Time",
+    "who": "U.S. Naval Observatory",
+    "url": "https://aa.usno.navy.mil/faq/eqtime",
+    "for": {
+     "en": "why the sun and the clock differ",
+     "es": "por qué difieren el Sol y el reloj"
+    }
+   }
+  ]
+ }
+]

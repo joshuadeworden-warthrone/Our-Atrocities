@@ -218,7 +218,8 @@
      "en": "Go outside on a clear night and wait an hour.",
      "es": "Sal una noche despejada y espera una hora.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 1.0
     },
     {
      "en": "The stars have moved. Everything you can see tells you that the sky is turning, and that you are standing still.",
@@ -246,7 +247,8 @@
      "src": [
       "messenger",
       "sep-galileo"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "What he saw did not prove that the Earth moves. It showed that the old answer could not be the whole truth.",
@@ -615,7 +617,8 @@
      "es": "Pero las nuevas tablas apenas eran mejores que las viejas, y nadie podía sentir que la Tierra se moviera.",
      "src": [
       "psu-helio"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "Someone added a preface without a name. It told readers that the idea need not be true, only useful. The author was not Copernicus.",
@@ -659,11 +662,6 @@
       0.41,
       1.9
      ],
-     "to": [
-      0.52,
-      0.41,
-      1.5
-     ],
      "notes": [
       {
        "x": 0.52,
@@ -678,7 +676,25 @@
      "label": {
       "en": "In the middle: Sol, the Sun",
       "es": "En el centro: Sol"
-     }
+     },
+     "path": [
+      {
+       "at": 3.2,
+       "see": [
+        0.52,
+        0.408,
+        0.75
+       ]
+      },
+      {
+       "at": 4.15,
+       "see": [
+        0.5,
+        0.48,
+        2.2
+       ]
+      }
+     ]
     }
    ],
    "claims": [
@@ -797,7 +813,8 @@
      "es": "En la parte oscura había puntos brillantes. Crecían y se unían a la luz. En la Tierra, escribió, el amanecer hace lo mismo: ilumina las cumbres antes que los valles.",
      "src": [
       "messenger"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "If he was right, the Moon was not a perfect light in the sky. It was a place, with ground on it.",
@@ -998,7 +1015,8 @@
      "es": "Las tomó por estrellas corrientes, muy lejos detrás del planeta.",
      "src": [
       "messenger"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "Today we can work out what was there. One of his two eastern stars was really two moons, Io and Europa, too close together for his telescope to part.",
@@ -1178,7 +1196,8 @@
      "es": "El 10 de enero había dos, ambas al este. El 11, otra vez dos. Las estrellas corrientes no hacen eso.",
      "src": [
       "messenger"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "He decided that they were moving around Jupiter, as Venus and Mercury move around the Sun. On the 13th he saw a fourth.",
@@ -1428,7 +1447,8 @@
      "en": "What did this prove? Less than people often say, and still a great deal.",
      "es": "¿Qué demostró esto? Menos de lo que se suele decir, y aun así mucho.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.6
     },
     {
      "en": "It proved that not everything in the sky circles the Earth. Four things circle Jupiter.",
@@ -1661,7 +1681,8 @@
      "es": "Pero había una tercera respuesta. El astrónomo danés Tycho Brahe hacía girar los planetas alrededor del Sol, y el Sol alrededor de una Tierra en reposo. Eso da exactamente las mismas fases.",
      "src": [
       "venus"
-     ]
+     ],
+     "rest": 0.5
     },
     {
      "en": "So the telescope had ruled out one system and left two. A careful person could still say: the Earth may be standing still.",
@@ -1825,7 +1846,8 @@
      "es": "En febrero de 1616, los asesores de la Inquisición romana dieron su respuesta. Un Sol en reposo era necio y absurdo en filosofía, y formalmente herético.",
      "src": [
       "fantoli"
-     ]
+     ],
+     "rest": 0.7
     },
     {
      "en": "Galileo was told to give the idea up. In March the book of Copernicus was suspended until it was corrected. The decree does not name Galileo.",
@@ -1850,18 +1872,31 @@
      "img": "galileo",
      "from": [
       0.5,
-      0.2,
-      0.8
-     ],
-     "to": [
-      0.5,
-      0.22,
-      1.1
+      0.24,
+      1.15
      ],
      "label": {
       "en": "Galileo, painted late in his life",
       "es": "Galileo, pintado en sus últimos años"
-     }
+     },
+     "path": [
+      {
+       "at": 0.45,
+       "see": [
+        0.44,
+        0.2,
+        0.7
+       ]
+      },
+      {
+       "at": 1.1,
+       "see": [
+        0.5,
+        0.25,
+        1.1
+       ]
+      }
+     ]
     },
     {
      "at": 1.5,
@@ -1870,18 +1905,31 @@
      "from": [
       0.5,
       0.4,
-      0.9
-     ],
-     "to": [
-      0.5,
-      0.4,
-      1.5
+      1.2
      ],
      "turn": "dip",
      "label": {
       "en": "Copernicus’s page",
       "es": "La página de Copérnico"
-     }
+     },
+     "path": [
+      {
+       "at": 2.35,
+       "see": [
+        0.52,
+        0.41,
+        0.85
+       ]
+      },
+      {
+       "at": 3.1,
+       "see": [
+        0.5,
+        0.48,
+        2.2
+       ]
+      }
+     ]
     }
    ],
    "claims": [
@@ -1992,7 +2040,8 @@
      "src": [
       "sep-galileo",
       "sentence"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "On June 22, 1633, it found him vehemently suspected of heresy. He was sixty-nine. The book was banned, and he had to reject the moving Earth aloud.",
@@ -2000,14 +2049,16 @@
      "src": [
       "sentence",
       "sep-galileo"
-     ]
+     ],
+     "rest": 1.0
     },
     {
      "en": "Ten cardinals were named as judges. Seven signed the sentence.",
      "es": "Diez cardenales figuraban como jueces. Siete firmaron la sentencia.",
      "src": [
       "sentence"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "He lived out his days under house arrest, and died in January 1642.",
@@ -2023,19 +2074,24 @@
      "type": "photo",
      "img": "dialogue",
      "from": [
-      0.25,
-      0.55,
-      0.5
-     ],
-     "to": [
-      0.3,
       0.5,
-      0.95
+      0.5,
+      1.05
      ],
      "label": {
       "en": "The Dialogue, 1632",
       "es": "El Diálogo, 1632"
-     }
+     },
+     "path": [
+      {
+       "at": 0.62,
+       "see": [
+        0.26,
+        0.66,
+        0.52
+       ]
+      }
+     ]
     },
     {
      "at": 1,
@@ -2046,16 +2102,37 @@
       0.5,
       1
      ],
-     "to": [
-      0.76,
-      0.4,
-      0.5
-     ],
      "turn": "dip",
      "label": {
       "en": "Imagined by a painter in 1857",
       "es": "Imaginado por un pintor en 1857"
-     }
+     },
+     "path": [
+      {
+       "at": 1.6,
+       "see": [
+        0.24,
+        0.5,
+        0.55
+       ]
+      },
+      {
+       "at": 2.1,
+       "see": [
+        0.8,
+        0.36,
+        0.5
+       ]
+      },
+      {
+       "at": 2.75,
+       "see": [
+        0.55,
+        0.5,
+        1
+       ]
+      }
+     ]
     },
     {
      "at": 3,
@@ -2178,7 +2255,8 @@
      "en": "The proof came slowly, and from other people.",
      "es": "La prueba llegó despacio, y de otras personas.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.6
     },
     {
      "en": "In 1729 James Bradley’s report was read in London. Every star traces a tiny loop each year, as it must if the Earth is moving.",
@@ -2347,13 +2425,15 @@
      "src": [
       "jesuits",
       "sentence"
-     ]
+     ],
+     "rest": 0.6
     },
     {
      "en": "The question is what happens when an office decides which answers may be printed.",
      "es": "La pregunta es qué ocurre cuando una oficina decide qué respuestas se pueden imprimir.",
      "src": [],
-     "own": true
+     "own": true,
+     "rest": 0.9
     },
     {
      "en": "The moons are still there. Ordinary binoculars will show you one or two of them. Look, write down what you see, and look again tomorrow.",
@@ -2369,19 +2449,24 @@
      "type": "photo",
      "img": "dialogue",
      "from": [
-      0.72,
-      0.5,
-      0.62
-     ],
-     "to": [
-      0.72,
-      0.5,
-      0.8
+      0.74,
+      0.45,
+      0.6
      ],
      "label": {
       "en": "Banned in 1633",
       "es": "Prohibido en 1633"
-     }
+     },
+     "path": [
+      {
+       "at": 0.55,
+       "see": [
+        0.5,
+        0.5,
+        1.05
+       ]
+      }
+     ]
     },
     {
      "at": 1,
@@ -2566,7 +2651,11 @@
    },
    "src": [
     "messenger"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "mars-loop": {
    "kind": "reconstruction",
@@ -2580,7 +2669,11 @@
    },
    "src": [
     "psu-geo"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "moon-1609": {
    "kind": "reconstruction",
@@ -2594,7 +2687,11 @@
    },
    "src": [
     "sep-galileo"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "jupiter-first": {
    "kind": "reconstruction",
@@ -2609,7 +2706,11 @@
    "src": [
     "moons",
     "messenger"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "jupiter-nights": {
    "kind": "reconstruction",
@@ -2624,7 +2725,11 @@
    "src": [
     "moons",
     "messenger"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "jupiter-system": {
    "kind": "reconstruction",
@@ -2638,7 +2743,11 @@
    },
    "src": [
     "moons"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "venus-months": {
    "kind": "reconstruction",
@@ -2652,7 +2761,11 @@
    },
    "src": [
     "venus"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "way-out": {
    "kind": "reconstruction",
@@ -2666,7 +2779,11 @@
    },
    "src": [
     "messenger"
-   ]
+   ],
+   "guess": {
+    "en": "The positions are calculated for the date. The brightness, the colors and the sharpness are ours, and far clearer than anything Galileo saw.",
+    "es": "Las posiciones están calculadas para la fecha. El brillo, los colores y la nitidez son nuestros, y mucho más claros que lo que vio Galileo."
+   }
   },
   "night-turns": {
    "kind": "diagram",
@@ -2810,7 +2927,8 @@
      320,
      444
     ]
-   ]
+   ],
+   "paper": true
   },
   "starry-page": {
    "file": "starry-page",
@@ -2838,7 +2956,8 @@
      320,
      479
     ]
-   ]
+   ],
+   "paper": true
   },
   "copernicus-page": {
    "file": "copernicus-page",
@@ -2866,7 +2985,8 @@
      320,
      467
     ]
-   ]
+   ],
+   "paper": true
   },
   "telescopes": {
    "file": "telescopes",
@@ -2950,7 +3070,8 @@
      320,
      233
     ]
-   ]
+   ],
+   "paper": true
   },
   "banti": {
    "file": "banti",

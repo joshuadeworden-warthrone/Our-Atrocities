@@ -24,7 +24,7 @@ export class Clock {
   seek(time) {
     this.t = Math.min(Math.max(0, time), this.line.total);
     const m = this.line.at(this.t); this.load(m.scene); this.last = performance.now(); this.held = 0;
-    if (this.speaks) { this.setTime(m.local); if (this.playing) this.speak(); }
+    if (this.speaks) { this.setTime(m.local); if (this.playing && !this.waits) this.speak(); }
     this.onchange('seek');
   }
   setTime(s) {
@@ -33,6 +33,10 @@ export class Clock {
     else { if (this.later) el.removeEventListener('loadedmetadata', this.later); this.later = () => { this.later = null; go(); }; el.addEventListener('loadedmetadata', this.later, { once: true }); }
   }
   speak() { const p = this.el.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') this.mute('blocked'); }); }
+  wait(on) {  // the film holds its breath, picture and voice, and stays 'playing'
+    if (!!this.waits === on) return; this.waits = on; this.last = performance.now(); if (!this.speaks || !this.playing) return;
+    if (on) this.el.pause(); else this.speak();
+  }
   mute(why) { this.failed = true; this.el.pause(); this.waiting = false; this.last = performance.now(); this.onnotice(why); }
   play() {
     if (this.t >= this.line.total - .05) this.seek(0);
@@ -51,6 +55,7 @@ export class Clock {
   }
   tick(now) {
     if (!this.playing) return this.t;
+    if (this.waits) { this.last = now; return this.t; }
     const dt = Math.min(.25, Math.max(0, (now - this.last) / 1000)); this.last = now;
     const s = this.scene, el = this.el;
     if (this.speaks && !el.ended) {
