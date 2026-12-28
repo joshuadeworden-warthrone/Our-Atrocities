@@ -486,3 +486,14 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **The Codex names the kind of knowledge in the margin.** Measured, written down, believed, found out, today's science and not yet known stand apart on every page of `codex/`, and every statement has its source beside it. A number that measurers disagree on is given as a range. A picture says when its colors were chosen or when it is no photograph. Written by `scripts/build_codex.py` from `data/observatory/codex.json`.
 - **A place is the visitor's own business.** The browser is asked only when the visitor presses the button, the answer is rounded to about ten kilometers, and it stays in `localStorage` under `oa-observatory`.
 - Tests: `node scripts/check_sky.mjs` and `node scripts/test_observatory.mjs`.
+
+## 22. The Historical Knowledge Network (Dec 28 2026)
+
+A subject page (`web/galileo.html`) is written by `scripts/build_network.py` from `data/network/`. How it works and how to add a subject is in [knowledge-network.md](knowledge-network.md). The rules:
+
+- **One record, read in many places.** A subject page takes titles, claims, evidence labels, pictures and sources from the record they belong to. It never keeps its own version of them. What stands in `data/network/` is only what no other section says: the steps of a life, excerpts of documents, and a line on why each link matters.
+- **A fact told in several places is held together.** The subject lists each place and the words it uses. When the words change, the build stops until someone has compared them. Two places may use different words where both are right; the page then says why.
+- **An excerpt says who wrote it, when, and what it does not prove.** Words spoken under threat are named as that. An unsigned or disputed paper is named as that. The link goes to the full text.
+- **Gaps are on the page.** What the site does not have about a subject stands under "Not here yet".
+- **The links go both ways.** Each record a subject leans on links back to it. The builders ask `build_network.back()`, so no link is typed by hand.
+- Test: `node scripts/test_network.mjs`.

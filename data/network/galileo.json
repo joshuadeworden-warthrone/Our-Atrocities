@@ -1,0 +1,901 @@
+{
+ "id": "galileo",
+ "order": 1,
+ "status": "review",
+ "checked": "2026-12-28",
+ "kind": "person",
+ "name": {
+  "en": "Galileo Galilei",
+  "es": "Galileo Galilei"
+ },
+ "short": {
+  "en": "Galileo",
+  "es": "Galileo"
+ },
+ "also": [
+  "Galilei",
+  "Galilée",
+  "Galileo affair",
+  "caso Galileo",
+  "processo a Galileo",
+  "heliocentrism",
+  "heliocentrismo",
+  "Inquisition trial 1633",
+  "juicio de Galileo"
+ ],
+ "dates": {
+  "en": "1564 to 1642",
+  "es": "1564 a 1642"
+ },
+ "lead": {
+  "en": "He pointed a small telescope at the sky and wrote down what he saw. Then he was told which conclusions he could print. Everything on this site about Galileo starts here.",
+  "es": "Apuntó al cielo un pequeño telescopio y anotó lo que vio. Después le dijeron qué conclusiones podía imprimir. Todo lo que hay en este sitio sobre Galileo empieza aquí."
+ },
+ "picture": "picture:galileo/galileo",
+ "caption": {
+  "en": "Galileo in old age, painted by Justus Sustermans.",
+  "es": "Galileo anciano, pintado por Justus Sustermans."
+ },
+ "sources": {
+  "mactutor": {
+   "title": "Galileo Galilei",
+   "publisher": "MacTutor, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Galileo/",
+   "kind": "Museum, university or heritage body"
+  },
+  "christina": {
+   "title": "Letter to the Grand Duchess Christina of Tuscany",
+   "publisher": "Fordham University Modern History Sourcebook",
+   "url": "https://sourcebooks.fordham.edu/mod/galileo-tuscany.asp",
+   "kind": "Primary source",
+   "year": 1615,
+   "author": "Galileo Galilei",
+   "primary": true
+  },
+  "index-1616": {
+   "title": "Decree of the Congregation of the Index against Copernicanism, in Latin and in the translation of Maurice Finocchiaro",
+   "publisher": "Interdisciplinary Encyclopedia of Religion and Science",
+   "url": "https://inters.org/decree-against-copernicanism-1616",
+   "kind": "Primary source",
+   "year": 1616,
+   "primary": true
+  },
+  "prohibition": {
+   "title": "The Prohibition of the Heliocentric Theory, with the special injunction and Bellarmine’s certificate",
+   "publisher": "Tel Aviv University",
+   "url": "https://www.tau.ac.il/education/muse/museum/galileo/prohibition_helioce.html",
+   "kind": "Primary source",
+   "year": 1616,
+   "primary": true
+  },
+  "abjuration": {
+   "title": "The Crime of Galileo: Indictment and Abjuration of 1633",
+   "publisher": "Fordham University Modern History Sourcebook",
+   "url": "https://sourcebooks.web.fordham.edu/mod/1630galileo.asp",
+   "kind": "Primary source",
+   "year": 1633,
+   "primary": true
+  }
+ },
+ "life": [
+  {
+   "when": {
+    "en": "1564",
+    "es": "1564"
+   },
+   "text": {
+    "en": "Born in Pisa on February 15, the son of Giulia Ammannati and Vincenzo Galilei, a court musician of modest means.",
+    "es": "Nace en Pisa el 15 de febrero, hijo de Giulia Ammannati y de Vincenzo Galilei, músico de corte de medios modestos."
+   },
+   "src": [
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    {
+     "ref": "history:Italy/Galileo and the Scientific Revolution",
+     "es": "Galileo y la Revolución Científica"
+    }
+   ]
+  },
+  {
+   "when": {
+    "en": "About 1580",
+    "es": "Hacia 1580"
+   },
+   "text": {
+    "en": "Sent to the University of Pisa to become a doctor. He turned to mathematics and left without a degree.",
+    "es": "Lo envían a la Universidad de Pisa para ser médico. Se vuelca en las matemáticas y se marcha sin título."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1592",
+    "es": "1592"
+   },
+   "text": {
+    "en": "Appointed professor of mathematics at Padua, in the Republic of Venice, after three years of teaching at Pisa.",
+    "es": "Es nombrado profesor de matemáticas en Padua, en la República de Venecia, tras tres años de enseñanza en Pisa."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1600 to 1606",
+    "es": "1600 a 1606"
+   },
+   "text": {
+    "en": "He and Marina Gamba had three children, Virginia, Livia and Vincenzo. The two never married.",
+    "es": "Él y Marina Gamba tienen tres hijos, Virginia, Livia y Vincenzo. Nunca se casaron."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1609",
+    "es": "1609"
+   },
+   "text": {
+    "en": "Heard of a new Dutch spyglass and built better ones. That autumn he turned one to the Moon.",
+    "es": "Oye hablar de un nuevo catalejo holandés y construye otros mejores. Ese otoño apunta uno a la Luna."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "film:galileo/messenger"
+   ],
+   "see": [
+    "scene:galileo/telescope",
+    "object:galileo/telescope"
+   ]
+  },
+  {
+   "when": {
+    "en": "January 7, 1610",
+    "es": "7 de enero de 1610"
+   },
+   "text": {
+    "en": "Saw three small stars beside Jupiter. Within days he understood that they were moons.",
+    "es": "Ve tres estrellitas junto a Júpiter. En unos días comprende que son lunas."
+   },
+   "src": [
+    "film:galileo/messenger"
+   ],
+   "see": [
+    "moments:galileo-first-night",
+    "scene:galileo/three-stars",
+    "codex:jupiter"
+   ]
+  },
+  {
+   "when": {
+    "en": "March 1610",
+    "es": "Marzo de 1610"
+   },
+   "text": {
+    "en": "Published The Starry Messenger and named the moons after the Medici family, who then brought him to Florence as court mathematician.",
+    "es": "Publica El mensajero sideral y da a las lunas el nombre de los Médici, que lo llevan a Florencia como matemático de la corte."
+   },
+   "src": [
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "doc:messenger",
+    "scene:galileo/wandering"
+   ]
+  },
+  {
+   "when": {
+    "en": "Autumn 1610",
+    "es": "Otoño de 1610"
+   },
+   "text": {
+    "en": "Followed Venus through its phases, which Ptolemy’s order of the planets could not produce.",
+    "es": "Sigue las fases de Venus, que el orden de los planetas de Ptolomeo no podía producir."
+   },
+   "src": [
+    "film:galileo/venus",
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "benches:venus",
+    "scene:galileo/venus",
+    "codex:venus"
+   ]
+  },
+  {
+   "when": {
+    "en": "1611",
+    "es": "1611"
+   },
+   "text": {
+    "en": "Jesuit astronomers in Rome confirmed what he had seen and gave a banquet for him.",
+    "es": "Astrónomos jesuitas de Roma confirman lo que había visto y le ofrecen un banquete."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "film:galileo/jesuits"
+   ],
+   "see": [
+    "scene:galileo/center"
+   ]
+  },
+  {
+   "when": {
+    "en": "1613 to 1614",
+    "es": "1613 a 1614"
+   },
+   "text": {
+    "en": "In print, he openly supported Copernicus for the first time. His daughters entered a convent near Florence. As they were born outside marriage, he believed they should never marry.",
+    "es": "Apoya abiertamente a Copérnico por primera vez en un libro. Sus hijas entran en un convento cerca de Florencia. Como habían nacido fuera del matrimonio, creía que nunca debían casarse."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "1615",
+    "es": "1615"
+   },
+   "text": {
+    "en": "Argued, in a letter that passed from hand to hand, that the Bible does not teach astronomy.",
+    "es": "Sostiene, en una carta que pasa de mano en mano, que la Biblia no enseña astronomía."
+   },
+   "src": [
+    "christina",
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "doc:christina"
+   ]
+  },
+  {
+   "when": {
+    "en": "1616",
+    "es": "1616"
+   },
+   "text": {
+    "en": "The Church suspended the book of Copernicus. Cardinal Bellarmine told Galileo to give up the idea. What exactly he was ordered is still disputed.",
+    "es": "La Iglesia suspende el libro de Copérnico. El cardenal Belarmino ordena a Galileo que abandone la idea. Qué se le ordenó exactamente sigue en disputa."
+   },
+   "src": [
+    "index-1616",
+    "film:galileo/fantoli",
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "doc:index-1616",
+    "doc:injunction",
+    "doc:certificate",
+    "scene:galileo/decree"
+   ]
+  },
+  {
+   "when": {
+    "en": "1623",
+    "es": "1623"
+   },
+   "text": {
+    "en": "Maffeo Barberini, a friend and supporter, became Pope Urban VIII. Galileo felt free to begin a book on the two world systems.",
+    "es": "Maffeo Barberini, amigo y protector, se convierte en el papa Urbano VIII. Galileo se siente libre para empezar un libro sobre los dos sistemas del mundo."
+   },
+   "src": [
+    "film:galileo/sep-galileo"
+   ]
+  },
+  {
+   "when": {
+    "en": "1632",
+    "es": "1632"
+   },
+   "text": {
+    "en": "Published the Dialogue. The Inquisition stopped its sale and called him to Rome.",
+    "es": "Publica el Diálogo. La Inquisición detiene su venta y lo llama a Roma."
+   },
+   "src": [
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "doc:dialogue"
+   ]
+  },
+  {
+   "when": {
+    "en": "June 22, 1633",
+    "es": "22 de junio de 1633"
+   },
+   "text": {
+    "en": "Found “vehemently suspected of heresy.” He knelt and swore that he rejected the moving Earth. The prison sentence was changed to house arrest.",
+    "es": "Declarado «vehementemente sospechoso de herejía». De rodillas, juró que rechazaba que la Tierra se mueve. La pena de prisión se cambió por arresto domiciliario."
+   },
+   "src": [
+    "film:galileo/sentence",
+    "abjuration",
+    "film:galileo/sep-galileo"
+   ],
+   "see": [
+    "doc:sentence",
+    "doc:abjuration",
+    "scene:galileo/trial",
+    {
+     "ref": "belief:christianity/Did the Church punish Galileo for science?",
+     "es": "¿Castigó la Iglesia a Galileo por la ciencia?"
+    }
+   ]
+  },
+  {
+   "when": {
+    "en": "1634 to 1638",
+    "es": "1634 a 1638"
+   },
+   "text": {
+    "en": "His daughter Virginia died. Under guard, he wrote his last book, on motion and the strength of materials. It was smuggled out of Italy and printed in Holland.",
+    "es": "Muere su hija Virginia. Bajo vigilancia escribe su último libro, sobre el movimiento y la resistencia de los materiales. Sale de Italia de contrabando y se imprime en Holanda."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  },
+  {
+   "when": {
+    "en": "January 8, 1642",
+    "es": "8 de enero de 1642"
+   },
+   "text": {
+    "en": "Died in his villa at Arcetri, near Florence, still under house arrest. He got a proper tomb only in 1737.",
+    "es": "Muere en su villa de Arcetri, cerca de Florencia, aún bajo arresto domiciliario. Solo en 1737 tuvo una tumba digna."
+   },
+   "src": [
+    "film:galileo/sep-galileo",
+    "mactutor"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "messenger",
+   "when": {
+    "en": "March 1610",
+    "es": "Marzo de 1610"
+   },
+   "title": {
+    "en": "The Starry Messenger",
+    "es": "El mensajero sideral"
+   },
+   "by": {
+    "en": "Galileo Galilei",
+    "es": "Galileo Galilei"
+   },
+   "picture": "picture:galileo/starry-page",
+   "excerpt": {
+    "en": "three little stars, small but very bright, were near the planet",
+    "es": "tres estrellitas, pequeñas pero muy brillantes, estaban cerca del planeta"
+   },
+   "shows": {
+    "en": "What he saw on the first night, in his own words. He adds that he took them for fixed stars.",
+    "es": "Lo que vio la primera noche, con sus propias palabras. Añade que las tomó por estrellas fijas."
+   },
+   "src": [
+    "film:galileo/messenger"
+   ]
+  },
+  {
+   "id": "christina",
+   "when": {
+    "en": "1615",
+    "es": "1615"
+   },
+   "title": {
+    "en": "Letter to the Grand Duchess Christina",
+    "es": "Carta a la gran duquesa Cristina"
+   },
+   "by": {
+    "en": "Galileo Galilei",
+    "es": "Galileo Galilei"
+   },
+   "excerpt": {
+    "en": "the intention of the Holy Ghost is to teach us how one goes to heaven",
+    "es": "la intención del Espíritu Santo es enseñarnos cómo se va al cielo"
+   },
+   "shows": {
+    "en": "The sentence ends: “not how heaven goes.” Galileo says that he heard it from a churchman of very high rank. He asks that faith and measurement not be used to settle each other’s questions.",
+    "es": "La frase termina: «no cómo va el cielo». Galileo dice que la oyó de un eclesiástico de muy alto rango. Pide que la fe y la medición no se usen para resolver cada una las cuestiones de la otra."
+   },
+   "src": [
+    "christina"
+   ]
+  },
+  {
+   "id": "injunction",
+   "when": {
+    "en": "February 26, 1616",
+    "es": "26 de febrero de 1616"
+   },
+   "title": {
+    "en": "The special injunction",
+    "es": "El precepto especial"
+   },
+   "by": {
+    "en": "Files of the Inquisition",
+    "es": "Archivos de la Inquisición"
+   },
+   "excerpt": {
+    "en": "henceforth not to hold, teach, or defend in any way whatever",
+    "es": "en adelante no sostenerla, enseñarla ni defenderla de ningún modo"
+   },
+   "shows": {
+    "en": "The strictest version of what he was ordered. The judges of 1633 relied on it.",
+    "es": "La versión más estricta de lo que se le ordenó. Los jueces de 1633 se apoyaron en ella."
+   },
+   "careful": {
+    "en": "The paper is not signed. Historians still discuss what happened in that room.",
+    "es": "El papel no está firmado. Los historiadores aún discuten qué ocurrió en aquella sala."
+   },
+   "src": [
+    "prohibition"
+   ]
+  },
+  {
+   "id": "index-1616",
+   "when": {
+    "en": "March 5, 1616",
+    "es": "5 de marzo de 1616"
+   },
+   "title": {
+    "en": "The decree against the moving Earth",
+    "es": "El decreto contra la Tierra en movimiento"
+   },
+   "by": {
+    "en": "Congregation of the Index, Rome",
+    "es": "Congregación del Índice, Roma"
+   },
+   "excerpt": {
+    "en": "the false Pythagorean doctrine, altogether contrary to the Holy Scripture, that the earth moves",
+    "es": "la falsa doctrina pitagórica, del todo contraria a la Sagrada Escritura, de que la Tierra se mueve"
+   },
+   "shows": {
+    "en": "Suspends the book of Copernicus until it is corrected and bans a book by the friar Paolo Antonio Foscarini outright. It does not name Galileo.",
+    "es": "Suspende el libro de Copérnico hasta que se corrija y prohíbe por completo uno del fraile Paolo Antonio Foscarini. No nombra a Galileo."
+   },
+   "src": [
+    "index-1616"
+   ]
+  },
+  {
+   "id": "certificate",
+   "when": {
+    "en": "May 26, 1616",
+    "es": "26 de mayo de 1616"
+   },
+   "title": {
+    "en": "Cardinal Bellarmine’s certificate",
+    "es": "El certificado del cardenal Belarmino"
+   },
+   "by": {
+    "en": "Robert Bellarmine",
+    "es": "Roberto Belarmino"
+   },
+   "excerpt": {
+    "en": "the above-mentioned Galileo has not abjured in our hands",
+    "es": "el mencionado Galileo no ha abjurado en nuestras manos"
+   },
+   "shows": {
+    "en": "Written to stop rumors that he had been punished. It says that he was only told of the Church’s declaration, and does not mention an order not to teach.",
+    "es": "Escrito para acallar el rumor de que había sido castigado. Dice que solo se le comunicó la declaración de la Iglesia y no menciona una orden de no enseñar."
+   },
+   "src": [
+    "prohibition",
+    "film:galileo/sentence"
+   ]
+  },
+  {
+   "id": "dialogue",
+   "when": {
+    "en": "1632",
+    "es": "1632"
+   },
+   "title": {
+    "en": "Dialogue on the two chief world systems",
+    "es": "Diálogo sobre los dos máximos sistemas del mundo"
+   },
+   "by": {
+    "en": "Galileo Galilei",
+    "es": "Galileo Galilei"
+   },
+   "picture": "picture:galileo/dialogue",
+   "shows": {
+    "en": "The book that brought the trial. Its title page says that both systems are discussed without deciding, and that it was printed with permission.",
+    "es": "El libro que provocó el juicio. Su portada dice que se discuten ambos sistemas sin decidir y que se imprimió con permiso."
+   },
+   "careful": {
+    "en": "We show the opening pages only. We have no transcription of the book yet.",
+    "es": "Mostramos solo las primeras páginas. Aún no tenemos una transcripción del libro."
+   },
+   "src": [
+    "film:galileo/sep-galileo"
+   ],
+   "open": "object:galileo/dialogue"
+  },
+  {
+   "id": "sentence",
+   "when": {
+    "en": "June 22, 1633",
+    "es": "22 de junio de 1633"
+   },
+   "title": {
+    "en": "The sentence",
+    "es": "La sentencia"
+   },
+   "by": {
+    "en": "The Roman Inquisition",
+    "es": "La Inquisición romana"
+   },
+   "excerpt": {
+    "en": "vehemently suspected of heresy, namely, of having believed and held the doctrine",
+    "es": "vehementemente sospechoso de herejía, es decir, de haber creído y sostenido la doctrina"
+   },
+   "shows": {
+    "en": "Names the reason, bans the book and orders prison “during our pleasure.” Seven of the ten judges signed.",
+    "es": "Nombra el motivo, prohíbe el libro y ordena prisión «mientras nos plazca». Firmaron siete de los diez jueces."
+   },
+   "src": [
+    "film:galileo/sentence"
+   ]
+  },
+  {
+   "id": "abjuration",
+   "when": {
+    "en": "June 22, 1633",
+    "es": "22 de junio de 1633"
+   },
+   "title": {
+    "en": "The words he had to say",
+    "es": "Las palabras que tuvo que decir"
+   },
+   "by": {
+    "en": "Read aloud by Galileo",
+    "es": "Leídas en voz alta por Galileo"
+   },
+   "excerpt": {
+    "en": "I abjure with sincere heart and unfeigned faith, I curse and detest the said errors",
+    "es": "abjuro con corazón sincero y fe no fingida, maldigo y detesto dichos errores"
+   },
+   "shows": {
+    "en": "He also had to promise to report anyone else suspected of heresy.",
+    "es": "También tuvo que prometer que denunciaría a cualquier otro sospechoso de herejía."
+   },
+   "careful": {
+    "en": "A text spoken under threat of punishment. It is not evidence of what he thought. The online copy says that its printed source has not been found.",
+    "es": "Un texto dicho bajo amenaza de castigo. No es prueba de lo que pensaba. La copia en línea dice que no se ha hallado su fuente impresa."
+   },
+   "src": [
+    "abjuration"
+   ]
+  },
+  {
+   "id": "settele",
+   "when": {
+    "en": "August 16, 1820",
+    "es": "16 de agosto de 1820"
+   },
+   "title": {
+    "en": "Rome lets the Earth move",
+    "es": "Roma deja que la Tierra se mueva"
+   },
+   "by": {
+    "en": "The Holy Office, under Pope Pius VII",
+    "es": "El Santo Oficio, bajo el papa Pío VII"
+   },
+   "excerpt": {
+    "en": "no obstacles exist for those who sustain Copernicus’ affirmation regarding the earth’s movement",
+    "es": "no hay obstáculos para quienes sostienen la afirmación de Copérnico sobre el movimiento de la Tierra"
+   },
+   "shows": {
+    "en": "A priest and professor, Giuseppe Settele, had been refused permission to print a textbook, and appealed to the pope.",
+    "es": "A un sacerdote y profesor, Giuseppe Settele, le habían negado el permiso para imprimir un manual, y apeló al papa."
+   },
+   "src": [
+    "film:galileo/settele"
+   ]
+  }
+ ],
+ "film": "film:galileo",
+ "sky": [
+  {
+   "ref": "moments:galileo-first-night",
+   "say": {
+    "en": "Stand in Padua at the hour he looked. Step on a day at a time and watch the moons change places.",
+    "es": "Ponte en Padua a la hora en que miró. Avanza día a día y mira cómo las lunas cambian de sitio."
+   }
+  },
+  {
+   "ref": "benches:venus",
+   "say": {
+    "en": "Follow Venus through that winter, beside what Ptolemy’s order would allow.",
+    "es": "Sigue a Venus durante aquel invierno, junto a lo que permitiría el orden de Ptolomeo."
+   }
+  },
+  {
+   "ref": "codex:jupiter",
+   "say": {
+    "en": "What is known about Jupiter today, and where it stands right now.",
+    "es": "Lo que se sabe hoy de Júpiter y dónde está ahora mismo."
+   }
+  },
+  {
+   "ref": "codex:venus",
+   "say": {
+    "en": "What is known about Venus today, and who else watched it.",
+    "es": "Lo que se sabe hoy de Venus y quién más lo observó."
+   }
+  },
+  {
+   "ref": "codex:saturn",
+   "say": {
+    "en": "He took its rings for two companions. See what they turned out to be.",
+    "es": "Tomó sus anillos por dos compañeros. Mira lo que resultaron ser."
+   }
+  }
+ ],
+ "claims": {
+  "sky": [
+   "claim:galileo/telescope/0",
+   "claim:galileo/three-stars/0",
+   "claim:galileo/wandering/0",
+   "claim:galileo/center/1",
+   "claim:galileo/venus/0",
+   "claim:galileo/venus/1"
+  ],
+  "power": [
+   "claim:galileo/decree/0",
+   "claim:galileo/decree/1",
+   "claim:galileo/trial/0",
+   "claim:galileo/trial/1",
+   "claim:galileo/who-decides/1",
+   "claim:galileo/who-decides/0"
+  ]
+ },
+ "power": [
+  {
+   "ref": "belief:christianity/Did the Church punish Galileo for science?",
+   "es": "¿Castigó la Iglesia a Galileo por la ciencia?",
+   "say": {
+    "en": "The question as our page on Christianity answers it, among the disputes of that faith.",
+    "es": "La pregunta, tal como la responde nuestra página sobre el cristianismo, entre las controversias de esa fe."
+   }
+  },
+  {
+   "ref": "scene:galileo/decree",
+   "say": {
+    "en": "The film’s scene on 1616, with a disputed document.",
+    "es": "La escena de la película sobre 1616, con un documento en disputa."
+   }
+  },
+  {
+   "ref": "scene:galileo/who-decides",
+   "say": {
+    "en": "What changed by 1820 and 1992, and the legend of “and yet it moves.”",
+    "es": "Lo que cambió hasta 1820 y 1992, y la leyenda de «y sin embargo se mueve»."
+   }
+  }
+ ],
+ "after": [
+  {
+   "ref": "scene:galileo/copernicus",
+   "say": {
+    "en": "Before him: Copernicus made the Earth a planet in 1543.",
+    "es": "Antes de él: Copérnico hizo de la Tierra un planeta en 1543."
+   }
+  },
+  {
+   "ref": "benches:mars",
+   "say": {
+    "en": "In his own time: Kepler found that Mars does not move in a circle.",
+    "es": "En su propio tiempo: Kepler halló que Marte no se mueve en círculo."
+   }
+  },
+  {
+   "ref": "scene:galileo/proof",
+   "say": {
+    "en": "After him: the proof that the Earth moves, found by other people.",
+    "es": "Después de él: la prueba de que la Tierra se mueve, hallada por otras personas."
+   }
+  },
+  {
+   "ref": "stops:parallax",
+   "say": {
+    "en": "1838: Bessel measures a star that sways because we move.",
+    "es": "1838: Bessel mide una estrella que se mece porque nosotros nos movemos."
+   }
+  },
+  {
+   "ref": "event:hubble-space-telescope",
+   "es": "El telescopio espacial Hubble",
+   "say": {
+    "en": "Since 1990: a telescope above the air, in our archive of what people built for everyone.",
+    "es": "Desde 1990: un telescopio por encima del aire, en nuestro archivo de lo que la gente construyó para todos."
+   }
+  }
+ ],
+ "facts": [
+  {
+   "what": {
+    "en": "He was born on February 15, 1564.",
+    "es": "Nació el 15 de febrero de 1564."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/trial",
+     "words": {
+      "en": "born on February 15, 1564",
+      "es": "nació el 15 de febrero de 1564"
+     }
+    },
+    {
+     "ref": "history:Italy/Galileo and the Scientific Revolution",
+     "es": "Galileo y la Revolución Científica",
+     "words": {
+      "en": "1564 to 1642"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "In the first hour of the night of January 7, 1610, he saw two small stars east of Jupiter and one west.",
+    "es": "En la primera hora de la noche del 7 de enero de 1610 vio dos estrellitas al este de Júpiter y una al oeste."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/three-stars",
+     "words": {
+      "en": "two to the east and one to the west",
+      "es": "dos al este y una al oeste"
+     }
+    },
+    {
+     "ref": "moments:galileo-first-night",
+     "words": {
+      "en": "two to the east, one to the west",
+      "es": "dos al este y una al oeste"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "One of those stars was two moons, Io and Europa, too close together for his telescope.",
+    "es": "Una de esas estrellas eran dos lunas, Ío y Europa, demasiado juntas para su telescopio."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/three-stars",
+     "words": {
+      "en": "too close together for his telescope to part",
+      "es": "demasiado juntas para que su telescopio las separara"
+     }
+    },
+    {
+     "ref": "moments:galileo-first-night",
+     "words": {
+      "en": "stood so close together that he took them for one",
+      "es": "estaban tan juntas que las tomó por una sola"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "The phases of Venus broke Ptolemy’s order. They did not prove that the Earth moves.",
+    "es": "Las fases de Venus rompieron el orden de Ptolomeo. No demostraron que la Tierra se mueve."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/venus",
+     "words": {
+      "en": "do not fit Ptolemy’s order of the planets",
+      "es": "no encajan con el orden de los planetas de Ptolomeo"
+     }
+    },
+    {
+     "ref": "benches:venus",
+     "words": {
+      "en": "The phases do not prove that the earth moves",
+      "es": "Las fases no prueban que la Tierra se mueva"
+     }
+    },
+    {
+     "ref": "codex:venus",
+     "words": {
+      "en": "broke the old order of the heavens",
+      "es": "rompió el antiguo orden de los cielos"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "In 1633 the Inquisition found him “vehemently suspected of heresy.”",
+    "es": "En 1633 la Inquisición lo declaró «vehementemente sospechoso de herejía»."
+   },
+   "told": [
+    {
+     "ref": "scene:galileo/trial",
+     "words": {
+      "en": "vehemently suspected of heresy",
+      "es": "vehementemente sospechoso de herejía"
+     }
+    },
+    {
+     "ref": "belief:christianity/Did the Church punish Galileo for science?",
+     "es": "¿Castigó la Iglesia a Galileo por la ciencia?",
+     "words": {
+      "en": "vehemently suspected of heresy"
+     }
+    }
+   ]
+  },
+  {
+   "what": {
+    "en": "He was sentenced to prison and held under house arrest until he died.",
+    "es": "Fue condenado a prisión y vivió bajo arresto domiciliario hasta su muerte."
+   },
+   "told": [
+    {
+     "ref": "belief:christianity/Did the Church punish Galileo for science?",
+     "es": "¿Castigó la Iglesia a Galileo por la ciencia?",
+     "words": {
+      "en": "sentenced him to prison at its pleasure"
+     }
+    },
+    {
+     "ref": "scene:galileo/trial",
+     "words": {
+      "en": "lived out his days under house arrest",
+      "es": "Vivió el resto de sus días bajo arresto domiciliario"
+     }
+    },
+    {
+     "ref": "benches:venus",
+     "words": {
+      "en": "kept him under guard until he died",
+      "es": "lo mantuvo bajo vigilancia hasta su muerte"
+     }
+    }
+   ],
+   "note": {
+    "en": "These sound different, and all three are right. The sentence says prison. It was soon changed to house arrest.",
+    "es": "Suenan distintas y las tres son correctas. La sentencia dice prisión. Pronto se cambió por arresto domiciliario."
+   }
+  }
+ ],
+ "missing": [
+  {
+   "en": "Copernicus, Kepler, Tycho Brahe and Cardinal Bellarmine have no page of their own here yet. Neither does the Index of banned books, which held many more titles than these.",
+   "es": "Copérnico, Kepler, Tycho Brahe y el cardenal Belarmino aún no tienen página propia aquí. Tampoco el Índice de libros prohibidos, que contenía muchos más títulos que estos."
+  },
+  {
+   "en": "The documents are short excerpts with a link to the full text. You cannot yet read or enlarge the originals here.",
+   "es": "Los documentos son extractos breves con un enlace al texto completo. Aún no se pueden leer ni ampliar aquí los originales."
+  },
+  {
+   "en": "His sunspots and his experiments on falling bodies have no place on this site yet.",
+   "es": "Sus manchas solares y sus experimentos sobre la caída de los cuerpos aún no tienen lugar en este sitio."
+  },
+  {
+   "en": "No historian has reviewed this page. The Spanish, including the quotations, is our own translation.",
+   "es": "Ningún historiador ha revisado esta página. El español, incluidas las citas, es traducción nuestra."
+  }
+ ]
+}

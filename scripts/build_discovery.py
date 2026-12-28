@@ -24,6 +24,8 @@ def benches():
 
 def case(b):
     sources = "".join(f'<li><a href="{e_(s["url"])}" rel="noopener" lang="en">{e_(s["title"])}</a>, {e_(s["who"])}: {two(s["for"])}.</li>' for s in b["sources"])
+    from build_network import back
+    home = back(f"benches:{b['id']}"); b = b | {"more": b["more"] + [{"url": home[0], "name": {"en": home[1], "es": home[2]}}]} if home else b
     more = f'<ul class="ad-more">{"".join(f"""<li><a href="{e_(m["url"])}">{two(m["name"])}</a></li>""" for m in b["more"])}</ul>' if b["more"] else ""
     part = lambda en, sp, k: f'<h3>{es(en, sp)}</h3><p>{two(b[k])}</p>'
     return f'''<article class="tt-case" id="case-{b["id"]}" aria-labelledby="tt-h-{b["id"]}"><p class="tt-where">{two(b["year"])}, {two(b["place"])}</p><h2 id="tt-h-{b["id"]}">{two(b["title"])}</h2><p>{two(b["story"])}</p>

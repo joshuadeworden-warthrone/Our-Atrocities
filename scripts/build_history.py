@@ -131,8 +131,9 @@ def outcomes(h, harms):
         rows.append(f'<li><p class="ch-when">{e_(ev["date"]["display"])}</p><h3>{link(ev)} {review(ev)}</h3><ul>{said}</ul></li>')
     return rows, left
 
-def story(h, lanes, tps, sources):
+def story(h, lanes, tps, sources, country=""):
     """Turning points and records together, period by period."""
+    from build_network import back
     num = {s["id"]: i + 1 for i, s in enumerate(sources)}
     seen, out = {}, []
     for k in LANES:
@@ -146,7 +147,7 @@ def story(h, lanes, tps, sources):
             ev = h.by_id.get(t.get("event")); m = h.photo(ev) if ev else None
             if m and re.match(r"(map|chart|graph|diagram|bar chart)\b", m["alt"], re.I): m = None
             cite = "".join(f' <a class="ch-cite" href="#src-{num[s]}" aria-label="Source {num[s]}">[{num[s]}]</a>' for s in [t.get("source")] + t.get("also", []) if s in num)
-            told.append(f'<li id="t{n}"{"" if m else " class=no-photo"}><p class="ch-year">{e_(t["year"])}</p><div><h4>{e_(t["title"])}</h4><p>{e_(t["text"])}{cite}</p>' + (f'<p class="ch-more"><a href="../events/{e_(ev["id"])}.html">{es("Read the record", "Leer el registro")}: {e_(ev["title"])}</a></p>' if ev else "") + "</div>"
+            told.append(f'<li id="t{n}"{"" if m else " class=no-photo"}><p class="ch-year">{e_(t["year"])}</p><div><h4>{e_(t["title"])}</h4><p>{e_(t["text"])}{cite}</p>' + (f'<p class="ch-more"><a href="../events/{e_(ev["id"])}.html">{es("Read the record", "Leer el registro")}: {e_(ev["title"])}</a></p>' if ev else "") + (f'<p class="ch-more"><a href="{home[0]}">{es(*home[1:])}</a></p>' if (home := back(f"history:{country}/{t['title']}", "../")) else "") + "</div>"
                         + (f'<figure><img src="{e_(small(m["src"]))}" alt="{e_(m["alt"])}" loading="lazy"><figcaption>{credit(m)}</figcaption></figure>' if m else "") + "</li>")
         rows = "".join(f'<li><p class="ch-when">{e_(ev["date"]["display"])}</p><div class="is-{k}"><h4>{link(ev)} {review(ev)}</h4><p>{e_(opening((ev["sections"]["what_happened"] or ""), 170))}</p></div></li>' for ev, k in evs)
         many_here = len(evs) > 10
@@ -229,7 +230,7 @@ def country_page(h, name, tools):
 <div class="ch-do"><a class="btn primary" href="../atlas.html#country={e_(name.replace(" ", "%20"))}&amp;from=all">{es("See it on the globe", "Ver en el globo")}</a><a class="btn" href="index.html?a={e_(name.replace(" ", "%20"))}#compare">{es("Compare with another country", "Comparar con otro país")}</a>{cite(name + ": country history", path)}</div></section>
 {answered(h, harms, name, state=not own)}
 {crossing_section(h, name, c)}
-<section class="ch-story" id="story" aria-labelledby="story-h"><h2 id="story-h">{es("The history, in order", "La historia, en orden")}</h2>{missing}{story(h, c, tps, sources)}</section>
+<section class="ch-story" id="story" aria-labelledby="story-h"><h2 id="story-h">{es("The history, in order", "La historia, en orden")}</h2>{missing}{story(h, c, tps, sources, name)}</section>
 {source_list(sources)}
 {pager(h.names, name)}"""
     return document(tools, f"{name}: country history", h.summary(name), body, path)
