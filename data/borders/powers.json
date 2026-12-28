@@ -1,0 +1,232 @@
+{
+ "about": "Powers a reader can follow through time. \"names\" are names on the border maps. Land is counted when its ruler, or the state itself, has one of these names. \"cores\" are the ruling states that the source also lists as part of their own empire.",
+ "powers": [
+  {
+   "id": "achaemenid",
+   "title": "Achaemenid Persia",
+   "names": [
+    "Achaemenid Empire"
+   ],
+   "note": ""
+  },
+  {
+   "id": "rome",
+   "title": "Rome and Byzantium",
+   "names": [
+    "Roman Republic",
+    "Roman Empire",
+    "Western Roman Empire",
+    "Eastern Roman Empire",
+    "Byzantine Empire"
+   ],
+   "note": "The western and eastern empires are counted together after 395."
+  },
+  {
+   "id": "caliphates",
+   "title": "The early caliphates",
+   "names": [
+    "Rashidun Caliphate",
+    "Umayyad Caliphate",
+    "Abbasid Caliphate"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mongol",
+   "title": "The Mongol Empire and its successors",
+   "names": [
+    "Mongol Empire",
+    "Yuan Dynasty",
+    "Golden Horde",
+    "Ilkhanate",
+    "Chagatai Khanate"
+   ],
+   "note": "From 1294 the source draws four separate states. They are counted together here."
+  },
+  {
+   "id": "mali",
+   "title": "Mali Empire",
+   "names": [
+    "Mali Empire"
+   ],
+   "note": ""
+  },
+  {
+   "id": "ottoman",
+   "title": "Ottoman Empire",
+   "names": [
+    "Ottoman Empire",
+    "Ottoman Tripolitania"
+   ],
+   "note": "Land the source gives to Egypt’s rulers from 1805 is not counted."
+  },
+  {
+   "id": "inca",
+   "title": "Inca Empire",
+   "names": [
+    "Inca Empire"
+   ],
+   "note": ""
+  },
+  {
+   "id": "mughal",
+   "title": "Mughal Empire",
+   "names": [
+    "Mughal Empire"
+   ],
+   "note": ""
+  },
+  {
+   "id": "spain",
+   "title": "Spain and its empire",
+   "names": [
+    "Spanish Empire",
+    "First Spanish Republic",
+    "Second Spanish Republic",
+    "Spanish Nationalists",
+    "Francoist Spain",
+    "Spain"
+   ],
+   "note": "From 1582 to 1639 this includes Portugal, which had the same king."
+  },
+  {
+   "id": "portugal",
+   "title": "Portugal and its empire",
+   "names": [
+    "Kingdom of Portugal",
+    "Portuguese Empire",
+    "Portuguese colonies",
+    "Portuguese Republic",
+    "Estado Novo",
+    "Portugal"
+   ],
+   "note": "From 1911 to 1945 the source draws the colonies as part of Portugal itself."
+  },
+  {
+   "id": "france",
+   "title": "France and its empire",
+   "names": [
+    "Kingdom of France",
+    "New France",
+    "First French colonial empire",
+    "French First Republic",
+    "French Directory",
+    "French Consulate",
+    "French Louisiana",
+    "First French Empire",
+    "Bourbon Kingdom of France",
+    "French Second Republic",
+    "Second French Empire",
+    "French Empire",
+    "French Third Republic",
+    "French India",
+    "Vichy France",
+    "Free French",
+    "French Mandate for Syria and Lebanon",
+    "French Indochina",
+    "French Fourth Republic",
+    "France",
+    "New Caledonia"
+   ],
+   "note": ""
+  },
+  {
+   "id": "britain",
+   "title": "Britain and its empire",
+   "names": [
+    "Kingdom of Great Britain",
+    "British Empire",
+    "British colonies and dominions",
+    "United Kingdom",
+    "Colony of Natal"
+   ],
+   "note": "Canada, Australia and South Africa leave the total when the source draws them as separate states."
+  },
+  {
+   "id": "russia",
+   "title": "Russia and the Soviet Union",
+   "names": [
+    "Grand Principality of Moscow",
+    "Tsardom of Russia",
+    "Russian Empire",
+    "Russian Republic",
+    "Russian State",
+    "Soviet republics",
+    "Union of Soviet Socialist Republics",
+    "Soviet Union",
+    "Russia"
+   ],
+   "note": ""
+  },
+  {
+   "id": "qing",
+   "title": "Qing Empire",
+   "names": [
+    "Later Jin Dynasty",
+    "Qing Dynasty"
+   ],
+   "note": ""
+  },
+  {
+   "id": "germany",
+   "title": "Germany from 1871",
+   "names": [
+    "German Empire",
+    "German Africa",
+    "Weimar Republic",
+    "Nazi Germany",
+    "West Germany",
+    "East Germany",
+    "Germany"
+   ],
+   "note": "East and West Germany are counted together. Land under Allied rule from 1946 to 1949 is not counted."
+  },
+  {
+   "id": "japan",
+   "title": "Japan from 1868",
+   "names": [
+    "Empire of Japan",
+    "Japan"
+   ],
+   "note": "Japan’s own land is counted while it was under Allied occupation, from 1946 to 1952."
+  },
+  {
+   "id": "us",
+   "title": "United States",
+   "names": [
+    "United States of America",
+    "United States"
+   ],
+   "note": "In 1941 to 1945 this includes places held during the war, such as Greenland and Iceland."
+  }
+ ],
+ "cores": [
+  "Kingdom of Spain",
+  "United Kingdom",
+  "Kingdom of Great Britain",
+  "Kingdom of Portugal"
+ ],
+ "held_about": "Colonies and territories that the older source lists with no ruler. \"Historical Reconstruction\" shows them as part of the power named here, not as states of their own.",
+ "held": {
+  "Belgian Congo": "Belgium",
+  "Greenland": "Denmark",
+  "Netherlands Antilles": "Netherlands",
+  "Dutch Gold Coast": "Netherlands",
+  "New Netherland": "Dutch Republic",
+  "New Sweden": "Swedish Empire",
+  "Danish Gold Coast": "Denmark",
+  "Danish India": "Denmark",
+  "France Antarctique": "Kingdom of France",
+  "First French colonial empire": "France",
+  "French Louisiana": "France",
+  "French India": "France",
+  "French Indochina": "France",
+  "New Caledonia": "France",
+  "French Mandate for Syria and Lebanon": "France",
+  "German Africa": "German Empire",
+  "English Colonial Empire": "British Empire",
+  "Colony of Natal": "British Empire",
+  "New Hebrides": "United Kingdom and France",
+  "Ottoman Tripolitania": "Ottoman Empire"
+ }
+}

@@ -1,0 +1,116 @@
+{
+  "event": "japanese-american-incarceration",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Under Executive Order 9066, signed on February 19, 1942, about 120,000 people of Japanese ancestry were removed from the West Coast and detained without individual review.",
+      "label": "established",
+      "why": "The congressional commission's report and the Justice Department's own later account describe the same removal and confinement.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary, opening paragraph",
+          "excerpt": "On February 19, 1942, ten weeks after the Pearl Harbor attack, President Franklin D. Roosevelt signed Executive Order 9066, which gave to the Secretary of War and the military commanders to whom he delegated authority, the power to exclude any and all persons, citizens and aliens, from designated areas in order to provide security against sabotage, espionage and fifth column activity.",
+          "shows": "The order, its date and what it allowed."
+        },
+        {
+          "source": "s1",
+          "locator": "Summary, second page",
+          "excerpt": "120,000 people without individual review, and exclusion was continued virtually without regard for their demonstrated loyalty to the United States.",
+          "shows": "The number, and that no one's case was reviewed. The excerpt begins in the middle of a sentence."
+        },
+        {
+          "source": "s4",
+          "locator": "Paragraph 1",
+          "excerpt": "Following the attack on Pearl Harbor, the United States uprooted more than 100,000 people of Japanese descent, most of them American citizens, and confined them in internment camps.",
+          "find": "uprooted more than 100,000 people of Japanese descent",
+          "shows": "The Justice Department's account, in 2011, of the same removal."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The removal and detention were not justified by military necessity.",
+      "label": "established",
+      "why": "The commission Congress set up found this after reviewing the record, and the Justice Department later said its own lawyer had known of a naval intelligence report that undercut the security case. In 1944 the Supreme Court had accepted the government's claim of necessity in Korematsu; no source opened here defends that claim today.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary, conclusions",
+          "excerpt": "The promulgation of Executive Order 9066 was not justified by military necessity, and the decisions which followed from it—detention, ending detention and ending exclusion—were not driven by analysis of military conditions.",
+          "shows": "The commission's finding."
+        },
+        {
+          "source": "s4",
+          "locator": "Paragraph 1",
+          "excerpt": "The Ringle Report, from the Office of Naval Intelligence, found that only a small percentage of Japanese Americans posed a potential security threat, and that the most dangerous were already known or in custody.",
+          "find": "only a small percentage of Japanese Americans posed a potential security threat",
+          "shows": "A wartime intelligence report, independent of the commission, pointed the same way."
+        },
+        {
+          "source": "s2",
+          "locator": "Section 2(a), statement of the Congress",
+          "excerpt": "As the Commission documents, these actions were carried out without adequate security reasons and without any acts of espionage or sabotage documented by the Commission, and were motivated largely by racial prejudice, wartime hysteria, and a failure of political leadership.",
+          "shows": "Congress adopted the commission's finding in law. This repeats the commission and is not a separate inquiry."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "No act of espionage or sabotage by a Japanese American on the West Coast was ever documented.",
+      "label": "well-documented",
+      "why": "This is the commission's finding. The 1988 law repeats it, so it counts as one source. It is a statement that nothing was found, which only the commission's own review supports here.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Summary, second page (two words misread in the scan's text layer are corrected)",
+          "excerpt": "All this was done despite the fact that not a single documented act of espionage, sabotage or fifth column activity was committed by an American citizen of Japanese ancestry or by a resident Japanese alien on the West Coast.",
+          "shows": "The commission's finding."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "In 1988 Congress apologized on behalf of the nation and ordered $20,000 paid to each surviving person.",
+      "label": "well-documented",
+      "why": "The law itself says so, and it is the record of the act. It is one source, so the rating is not higher. Whether and when each payment was made has not been checked.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Section 2(a), statement of the Congress",
+          "excerpt": "For these fundamental violations of the basic civil liberties and constitutional rights of these individuals of Japanese ancestry, the Congress apologizes on behalf of the Nation.",
+          "shows": "The apology."
+        },
+        {
+          "source": "s2",
+          "locator": "Section 105(a)(1)",
+          "excerpt": "the Attorney General shall, subject to the availability of funds appropriated to the Fund for such purpose, pay out of the Fund to each eligible individual the sum of $20,000, unless such individual refuses, in the manner described in paragraph (4), to accept the payment.",
+          "shows": "The payment the law ordered."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The government's lawyer kept from the Supreme Court an intelligence report that undercut the case for removal.",
+      "label": "well-documented",
+      "why": "The Justice Department said this about its own office in 2011. The report and the court filings themselves have not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Paragraph 1",
+          "excerpt": "But the Solicitor General did not inform the Court of the report, despite warnings from Department of Justice attorneys that failing to alert the Court “might approximate the suppression of evidence.”",
+          "find": "the Solicitor General did not inform the Court of the report",
+          "shows": "The department's own admission."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

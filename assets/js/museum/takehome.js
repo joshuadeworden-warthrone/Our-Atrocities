@@ -3,13 +3,15 @@ import { Timeline, clockText } from './timeline.js';
 import { SORTS } from './lens.js';
 
 const stampText = s => new Date(Math.max(0, s) * 1000).toISOString().slice(11, 23);
-export function takehome({ film, timing, lang, tr, esc, page }) {
+// The transcript holds everything a viewer would hear and see: each picture is described where it appears.
+export function takehome({ film, timing, lang, tr, esc, page, facts, kinds }) {
   const l = lang(), line = new Timeline(film, timing, l, null), title = film.title[l], S = film.sources, order = Object.keys(S), num = k => order.indexOf(k) + 1, sort = c => SORTS[c.sort][l === 'es' ? 1 : 0];
   const cite = k => { const s = S[k]; return `${s.author ? s.author.replace(/\.$/, '') + '. ' : ''}${s.title}. ${s.publisher}${s.year ? ', ' + s.year : ''}. ${s.url}`; };
   const top = `${title}\nOur Atrocities, ${tr('The Virtual Museum', 'El Museo Virtual')}\n${page}\n${tr('Sources checked', 'Fuentes comprobadas')}: ${film.checked}\n`, bibliography = order.map((k, n) => `[${n + 1}] ${cite(k)}`).join('\n');
+  const script = d => { const once = new Set(), seen = n => d.shots.filter(s => Math.ceil(s.at) === n).map(facts).filter(f => !once.has(f.alt) && once.add(f.alt)).map(f => `(${tr('On the screen', 'En pantalla')}: ${kinds[f.kind]}. ${f.alt})`); return d.lines.flatMap((x, n) => [...seen(n), x[l] + (x.src.length ? ' [' + x.src.map(num).join(', ') + ']' : '')]).concat(seen(d.lines.length)).join('\n'); };
   return {
-    transcript: () => ['transcript.txt', 'text/plain', `${top}\n${tr('A number in brackets is the source of that line. A line without one is our own question or comment.', 'Un número entre corchetes es la fuente de esa línea. Una línea sin número es una pregunta o un comentario nuestro.')}\n\n`
-      + line.scenes.map(s => `${clockText(s.start)}  ${s.data.title[l]}${s.data.when ? ' (' + s.data.when.text[l] + ')' : ''}\n${s.data.lines.map(x => x[l] + (x.src.length ? ' [' + x.src.map(num).join(', ') + ']' : '')).join('\n')}\n`).join('\n') + `\n${tr('Sources', 'Fuentes')}\n${bibliography}\n`],
+    transcript: () => ['transcript.txt', 'text/plain', `${top}\n${tr('A number in brackets is the source of that line. A line without one is our own question or comment. What is on the screen stands in parentheses.', 'Un número entre corchetes es la fuente de esa línea. Una línea sin número es una pregunta o un comentario nuestro. Entre paréntesis se dice qué se ve.')}\n\n`
+      + line.scenes.map(s => `${clockText(s.start)}  ${s.data.title[l]}${s.data.when ? ' (' + s.data.when.text[l] + ')' : ''}\n${script(s.data)}\n`).join('\n') + `\n${tr('Sources', 'Fuentes')}\n${bibliography}\n`],
     subtitles: () => ['subtitles.vtt', 'text/vtt', `WEBVTT\nLanguage: ${l}\n\n` + line.scenes.flatMap(s => s.captions.map(([a, b, text]) => `${stampText(s.start + a)} --> ${stampText(s.start + b)}\n${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}\n`)).join('\n')],
     sources: () => ['sources.txt', 'text/plain', `${top}\n${bibliography}\n`],
     ris: () => ['sources.ris', 'application/x-research-info-systems', order.map(k => { const s = S[k]; return ['TY  - ' + (s.kind === 'Peer-reviewed study' ? 'JOUR' : 'ELEC'), s.author && 'AU  - ' + s.author, 'TI  - ' + s.title, (s.kind === 'Peer-reviewed study' ? 'JO  - ' : 'PB  - ') + s.publisher, s.year && 'PY  - ' + s.year, 'UR  - ' + s.url, 'ER  - '].filter(Boolean).join('\r\n'); }).join('\r\n\r\n') + '\r\n'],

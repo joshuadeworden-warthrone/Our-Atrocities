@@ -70,7 +70,7 @@
   const TOOLS = [
     ['[data-story].record', [['cite', 'Cite this record', 'Citar este registro', '[data-cite-title]'], ['save', 'Save this record', 'Guardar este registro', '[data-oa-save="record"][aria-pressed="false"]'], ['sources', 'See its sources', 'Ver sus fuentes', '.record-sources', 'show'], ['place', 'See it on the Atlas', 'Verlo en el Atlas', '.record-go[href*="atlas.html"]']]],
     ['#oa-canvas-tools', [['layers', 'Map layers', 'Capas del mapa', '#oa-layer-panel:not([open])>summary'], ['borders', 'Borders by year', 'Fronteras por año', '#t-borders'], ['filter', 'Filters', 'Filtros', '#toggle-filters'], ['flat-map', 'Flat map', 'Mapa plano', '[data-view="map"][aria-pressed="false"]'], ['globe', 'Globe', 'Globo', '[data-view="globe"][aria-pressed="false"]'], ['today', 'On this day', 'Un día como hoy', '#otd-btn']]],
-    ['#mu-stage', [['play', 'Play or pause', 'Reproducir o pausar', '#mu-play'], ['chapters', 'Chapters', 'Capítulos', '#mu-chapters:not([open])>summary'], ['transcript', 'Transcript', 'Transcripción', '#script', 'show'], ['lens', 'Examine the evidence', 'Examinar las pruebas', '#tab-investigate']]],
+    ['#mu-stage', [['play', 'Play or pause', 'Reproducir o pausar', '#mu-poster [data-start="full"],#mu-play'], ['chapters', 'Chapters', 'Capítulos', '#mu-chapters:not([open])>summary'], ['transcript', 'Transcript', 'Transcripción', '#script', 'show'], ['lens', 'Examine the evidence', 'Examinar las pruebas', '#tab-investigate']]],
     ['#s-enter', [['altar', 'My altar', 'Mi altar', '#inside=altar'], ['calendar', 'My calendar', 'Mi calendario', '#inside=calendar'], ['journal', 'My journal', 'Mi diario', '#inside=journal'], ['practice', 'Guided practice', 'Práctica guiada', '#inside=practice']]],
     ['#ob-stage', [['clock', 'Choose a time', 'Elegir la hora', '#ob-when'], ['constellation', 'What to show', 'Qué mostrar', '#ob-layers'], ['lens', 'Find in the sky', 'Buscar en el cielo', '#ob-find']]],
   ];
@@ -78,7 +78,7 @@
     const set = TOOLS.find(t => document.querySelector(t[0])); if (!set) return [];
     return set[1].map(([icon, en, sp, to, how]) => {
       if (/^#inside=/.test(to)) return { icon, name: tr(en, sp), href: here + to };
-      const target = document.querySelector(to); if (!target || !target.getClientRects().length || target.disabled || target.closest('[inert]')) return null;
+      const target = [...document.querySelectorAll(to)].find(e => e.getClientRects().length && !e.disabled && !e.closest('[inert]')); if (!target) return null;  // the first one that can be used now
       return { icon, name: tr(en, sp), run() { nav.close(); if (how !== 'show') { target.focus({ preventScroll: true }); target.click(); return; } if (target.tagName === 'DETAILS') target.open = true; if (!target.hasAttribute('tabindex')) target.tabIndex = -1; target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); } };
     }).filter(Boolean).slice(0, 4);
   }

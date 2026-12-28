@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "today",
+  "year": {
+   "en": "Now",
+   "es": "Hoy"
+  },
+  "title": {
+   "en": "Your own globe",
+   "es": "Tu propio globo"
+  },
+  "sub": {
+   "en": "The sky as an object",
+   "es": "El cielo como objeto"
+  },
+  "place": {
+   "en": "set for where you may be",
+   "es": "ajustado para donde puedas estar"
+  },
+  "look": {
+   "skin": "night",
+   "figures": "all",
+   "stars": 4.6
+  },
+  "start": {
+   "lat": 40.7,
+   "day": 0,
+   "hour": 21,
+   "year": 2027,
+   "az": 155,
+   "up": 18
+  },
+  "story": {
+   "en": "A celestial globe shows the whole sky at once, also the half that is under your feet right now. The flat ring is your horizon. What is above it is up, what is below it is hidden. The upright ring runs north and south, and the globe turns inside it once a day. The bright band that leans across is the yearly path of the sun.",
+   "es": "Un globo celeste muestra todo el cielo a la vez, también la mitad que ahora mismo está bajo tus pies. El anillo plano es tu horizonte. Lo que está por encima ha salido; lo de abajo está oculto. El anillo vertical va de norte a sur, y el globo gira dentro de él una vez al día. La banda clara inclinada es el camino anual del Sol."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "Climb inside",
+     "es": "Entra dentro"
+    },
+    "say": {
+     "en": "Now you stand in the middle and look out. Left and right have changed places: this is the sky as you see it. Every globe shows it mirrored, because you look at the stars from behind.",
+     "es": "Ahora estás en el centro y miras hacia fuera. Izquierda y derecha se han cambiado: así ves el cielo. Todo globo lo muestra en espejo, porque miras las estrellas desde atrás."
+    },
+    "set": {
+     "side": "in",
+     "star": "Betelgeuse",
+     "day": 15,
+     "hour": 22
+    }
+   },
+   {
+    "name": {
+     "en": "Go to the North Pole",
+     "es": "Ve al Polo Norte"
+    },
+    "say": {
+     "en": "The globe stands upright. Turn it: no star rises or sets. Half the sky is always there, and the other half never.",
+     "es": "El globo está derecho. Gíralo: ninguna estrella sale ni se pone. Media bóveda está siempre, y la otra media nunca."
+    },
+    "set": {
+     "lat": 90,
+     "side": "out"
+    }
+   },
+   {
+    "name": {
+     "en": "Go to the equator",
+     "es": "Ve al ecuador"
+    },
+    "say": {
+     "en": "The globe lies on its side. Turn it: every star comes up once a day and stays for twelve hours. Nobody sees more stars than people who live here.",
+     "es": "El globo está tumbado. Gíralo: cada estrella sale una vez al día y se queda doce horas. Nadie ve más estrellas que quienes viven aquí."
+    },
+    "set": {
+     "lat": 0,
+     "side": "out"
+    }
+   }
+  ],
+  "limit": {
+   "en": "The stars are placed from modern measurements, down to the faintest that are easy to see from a town’s edge. The lines between them are one modern way to draw the Western figures; old globes carried pictures. There is no air here, so rising and setting come a few minutes off the real ones.",
+   "es": "Las estrellas están situadas con mediciones modernas, hasta las más débiles que se ven bien desde las afueras de un pueblo. Las líneas entre ellas son una forma moderna de dibujar las figuras occidentales; los globos antiguos llevaban imágenes. Aquí no hay aire, así que las salidas y puestas difieren unos minutos de las reales."
+  },
+  "price": {
+   "en": "The 88 figures on this globe are the official ones of modern astronomy. They were agreed on in 1922: the Greek figures that Ptolemy recorded, and later European ones. Other peoples joined the same stars in other ways, and no official list holds theirs.",
+   "es": "Las 88 figuras de este globo son las oficiales de la astronomía moderna. Se acordaron en 1922: las figuras griegas que recogió Ptolomeo y otras europeas posteriores. Otros pueblos unieron las mismas estrellas de otras maneras, y ninguna lista oficial recoge las suyas."
+  },
+  "sources": [
+   {
+    "title": "Celestial globe, how it works",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/multimedia/CelestialGlobeBis.html",
+    "for": {
+     "en": "the rings, the mirrored figures, and how a rising time was found",
+     "es": "los anillos, las figuras en espejo y cómo se hallaba la hora de salida"
+    }
+   },
+   {
+    "title": "The Constellations",
+    "who": "International Astronomical Union",
+    "url": "https://www.iau.org/Iau/Science/What-we-do/The-Constellations",
+    "for": {
+     "en": "the 88 official figures",
+     "es": "las 88 figuras oficiales"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "star": "Betelgeuse",
+    "set": {
+     "lat": 0
+    },
+    "key": "hours",
+    "is": 12,
+    "by": 0.01
+   },
+   {
+    "star": "Rigel",
+    "set": {
+     "lat": 0
+    },
+    "key": "hours",
+    "is": 12,
+    "by": 0.01
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "The sky by its peoples: The Sacred Sky",
+     "es": "El cielo de cada pueblo: El cielo sagrado"
+    },
+    "url": "sacred-sky.html"
+   }
+  ]
+ },
+ {
+  "id": "farnese",
+  "year": {
+   "en": "About 150 CE",
+   "es": "Hacia 150 d. C."
+  },
+  "title": {
+   "en": "The marble sky",
+   "es": "El cielo de mármol"
+  },
+  "sub": {
+   "en": "The Farnese Atlas",
+   "es": "El Atlas Farnesio"
+  },
+  "place": {
+   "en": "Naples, Italy",
+   "es": "Nápoles, Italia"
+  },
+  "look": {
+   "skin": "marble",
+   "figures": "old",
+   "stars": 0
+  },
+  "start": {
+   "lat": 40.85,
+   "day": 79,
+   "hour": 12,
+   "year": 150,
+   "az": 160,
+   "up": 12
+  },
+  "story": {
+   "en": "A marble Titan kneels under a globe 26 inches wide. About forty figures of the Greek sky stand out from the stone, heroes, animals and things. There is not one star on it. The statue was carved around 150 CE and is thought to copy an older Greek one.",
+   "es": "Un titán de mármol se arrodilla bajo un globo de 66 centímetros. Unas cuarenta figuras del cielo griego sobresalen de la piedra: héroes, animales y objetos. No lleva ni una sola estrella. La estatua se talló hacia el 150 d. C. y se cree que copia otra griega más antigua."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "Find the spring point",
+     "es": "Busca el punto de primavera"
+    },
+    "say": {
+     "en": "The sun sits where its path crosses the equator: the first day of spring. In 150 CE that was 7° short of the first star of the Ram.",
+     "es": "El Sol está donde su camino cruza el ecuador: el primer día de la primavera. En el 150 d. C. quedaba a 7° de la primera estrella del Carnero."
+    },
+    "set": {
+     "year": 150,
+     "day": 79,
+     "hour": 12,
+     "star": "Mesarthim",
+     "az": 150,
+     "up": 20,
+     "side": "out"
+    }
+   },
+   {
+    "name": {
+     "en": "Same day, our century",
+     "es": "El mismo día, nuestro siglo"
+    },
+    "say": {
+     "en": "The globe has slid under its rings. The same star now stands 34° from the spring point. That slow slide is how a globe can be dated.",
+     "es": "El globo se ha deslizado bajo sus anillos. La misma estrella está ahora a 34° del punto de primavera. Con ese lento deslizamiento se puede fechar un globo."
+    },
+    "set": {
+     "year": 2027,
+     "day": 79,
+     "hour": 12,
+     "star": "Mesarthim",
+     "az": 150,
+     "up": 20,
+     "side": "out"
+    }
+   },
+   {
+    "name": {
+     "en": "The year 125 BCE",
+     "es": "El año 125 a. C."
+    },
+    "say": {
+     "en": "One astronomer read the carving as a sky of 125 BCE, give or take 55 years, and saw the lost star list of Hipparchus in it. From here to 150 CE the star moves less than 4°.",
+     "es": "Un astrónomo leyó en la talla un cielo del 125 a. C., con 55 años de margen, y vio en ella la lista perdida de Hiparco. De aquí al 150 d. C. la estrella se mueve menos de 4°."
+    },
+    "set": {
+     "year": -124,
+     "day": 79,
+     "hour": 12,
+     "star": "Mesarthim",
+     "az": 150,
+     "up": 20,
+     "side": "out"
+    }
+   }
+  ],
+  "limit": {
+   "en": "Whether the globe preserves Hipparchus’s stars is disputed. The figures are carved without stars, and earlier attempts to date it were spread over six centuries. An older study found the marble too coarse for such a measurement. The Bears are lost to damage, and Atlas’s hands and neck cover other figures. We draw lines, not the carved pictures.",
+   "es": "Se discute si el globo conserva las estrellas de Hiparco. Las figuras están talladas sin estrellas, y los intentos anteriores de fecharlo se repartían por seis siglos. Un estudio más antiguo halló el mármol demasiado tosco para medirlo así. Las Osas se perdieron por daños, y las manos y el cuello de Atlas tapan otras figuras. Dibujamos líneas, no las imágenes talladas."
+  },
+  "price": {
+   "en": "In the myth Atlas does not carry the sky as an honor. It is his punishment for having fought on the losing side against Zeus. Rome took Greek knowledge the same way it took Greek statues, by copying and by carrying off: Cicero tells of a globe of Archimedes that a Roman general brought home from the sack of Syracuse in 212 BCE.",
+   "es": "En el mito, Atlas no sostiene el cielo como un honor. Es su castigo por haber luchado en el bando vencido contra Zeus. Roma tomó el saber griego igual que las estatuas griegas, copiando y llevándoselas: Cicerón habla de un globo de Arquímedes que un general romano se trajo del saqueo de Siracusa en el 212 a. C."
+  },
+  "sources": [
+   {
+    "title": "The Farnese Atlas",
+    "who": "Linda Hall Library",
+    "url": "https://www.lindahall.org/about/news/scientist-of-the-day/the-farnese-atlas/",
+    "for": {
+     "en": "size, figures, damage, and the trouble with its date",
+     "es": "medidas, figuras, daños y el problema de su fecha"
+    }
+   },
+   {
+    "title": "The Epoch of the Constellations on the Farnese Atlas",
+    "who": "Bradley E. Schaefer, Louisiana State University",
+    "url": "https://www.phys.lsu.edu/farnese/",
+    "for": {
+     "en": "the claim of 125 BCE and Hipparchus",
+     "es": "la propuesta del 125 a. C. y de Hiparco"
+    }
+   },
+   {
+    "title": "Ancient Constellations, translated by Hugh Thurston",
+    "who": "Georg Thiele, at Florida State University",
+    "url": "https://people.sc.fsu.edu/~dduke/thiele.pdf",
+    "for": {
+     "en": "why the marble is too coarse to measure",
+     "es": "por qué el mármol es demasiado tosco para medir"
+    }
+   },
+   {
+    "title": "Spheres and Planetaria: sources",
+    "who": "New York University",
+    "url": "https://math.nyu.edu/Archimedes/Sphere/SphereSources.html",
+    "for": {
+     "en": "Cicero on the globes taken from Syracuse",
+     "es": "Cicerón sobre los globos llevados de Siracusa"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "star": "Mesarthim",
+    "set": {
+     "year": 150
+    },
+    "key": "long",
+    "is": 7.4,
+    "by": 0.1
+   },
+   {
+    "star": "Mesarthim",
+    "set": {
+     "year": 2027
+    },
+    "key": "long",
+    "is": 33.6,
+    "by": 0.1
+   },
+   {
+    "star": "Mesarthim",
+    "set": {
+     "year": -124
+    },
+    "key": "long",
+    "is": 3.6,
+    "by": 0.1
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "Try it: the sky that slides",
+     "es": "Pruébalo: el cielo que se desliza"
+    },
+    "url": "age-of-discovery.html#spica"
+   }
+  ]
+ },
+ {
+  "id": "valencia",
+  "year": {
+   "en": "1080 or 1085",
+   "es": "1080 o 1085"
+  },
+  "title": {
+   "en": "One dot decides the date",
+   "es": "Un punto decide la fecha"
+  },
+  "sub": {
+   "en": "The globe of al-Sahli",
+   "es": "El globo de al-Sahli"
+  },
+  "place": {
+   "en": "Valencia, al-Andalus",
+   "es": "Valencia, al-Ándalus"
+  },
+  "look": {
+   "skin": "brass",
+   "figures": "old",
+   "stars": 4.6
+  },
+  "start": {
+   "lat": 39.47,
+   "day": 15,
+   "hour": 22,
+   "year": 1085,
+   "az": 150,
+   "up": 22
+  },
+  "story": {
+   "en": "Ibrahim ibn Said al-Sahli made this globe with his son Muhammad for a minister named Abu Isa ibn Labbun. It is a hollow brass ball 22 centimeters wide with 1,015 stars, each a dot in a ring, larger for the brighter ones. Museo Galileo in Florence, which keeps it, believes it to be the oldest Arab celestial globe in the world.",
+   "es": "Ibrahim ibn Said al-Sahli hizo este globo con su hijo Muhammad para un ministro llamado Abu Isa ibn Labbun. Es una bola hueca de latón de 22 centímetros con 1015 estrellas, cada una un punto dentro de un anillo, mayor cuanto más brillante. El Museo Galileo de Florencia, que lo guarda, cree que es el globo celeste árabe más antiguo del mundo."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "From outside: a left-handed hero",
+     "es": "Desde fuera: un héroe zurdo"
+    },
+    "say": {
+     "en": "Al-Sufi, a Persian astronomer of the tenth century, drew every figure twice: as seen from the ground, and mirrored for globes. On a globe, Perseus holds his sword in his left hand.",
+     "es": "Al-Sufi, astrónomo persa del siglo X, dibujó cada figura dos veces: vista desde el suelo y en espejo para los globos. En un globo, Perseo lleva la espada en la mano izquierda."
+    },
+    "set": {
+     "year": 1085,
+     "day": 330,
+     "hour": 22,
+     "star": "Mirfak",
+     "side": "out",
+     "az": 200,
+     "up": 45
+    }
+   },
+   {
+    "name": {
+     "en": "From inside: the same hero",
+     "es": "Desde dentro: el mismo héroe"
+    },
+    "say": {
+     "en": "The same stars from the middle. This is al-Sufi’s other drawing, the one to take outdoors.",
+     "es": "Las mismas estrellas desde el centro. Este es el otro dibujo de al-Sufi, el que se lleva al aire libre."
+    },
+    "set": {
+     "year": 1085,
+     "day": 330,
+     "hour": 22,
+     "star": "Mirfak",
+     "side": "in"
+    }
+   },
+   {
+    "name": {
+     "en": "Can the sky settle the date?",
+     "es": "¿Puede el cielo decidir la fecha?"
+    },
+    "say": {
+     "en": "No. In five years the stars slide by seven hundredths of a degree, on this ball a tenth of a millimeter. Only the writing can tell.",
+     "es": "No. En cinco años las estrellas se deslizan siete centésimas de grado, en esta bola una décima de milímetro. Solo la escritura puede decirlo."
+    },
+    "set": {
+     "year": 1080,
+     "day": 330,
+     "hour": 22,
+     "star": "Mirfak",
+     "side": "out",
+     "az": 200,
+     "up": 45
+    }
+   }
+  ],
+  "limit": {
+   "en": "The date is written in letters that stand for numbers, and the last one can be read with or without its dot: the year 473 of the Islamic calendar, which is 1080, or 478, which is 1085. The museum gives 1085. The globe names 47 of the 48 figures. Its stand and rings are later. We draw modern lines, not its engraved figures.",
+   "es": "La fecha está escrita con letras que valen números, y la última puede leerse con o sin punto: el año 473 del calendario islámico, es decir 1080, o el 478, que es 1085. El museo da 1085. El globo nombra 47 de las 48 figuras. Su pie y sus anillos son posteriores. Dibujamos líneas modernas, no sus figuras grabadas."
+  },
+  "price": {
+   "en": "It was made for a man of power in a small Muslim state of Spain, in the very years when those states were falling, one to the next Christian king and one to the next Muslim dynasty. Castile took Toledo in 1085, and its soldiers set Toledo’s former ruler on the throne of Valencia. These small courts fought each other, and also competed in learning and the arts: Toledo was known for its astronomy.",
+   "es": "Se hizo para un hombre poderoso de un pequeño Estado musulmán de España, justo en los años en que esos Estados iban cayendo, unos ante reyes cristianos y otros ante dinastías musulmanas. Castilla tomó Toledo en 1085, y sus soldados sentaron al antiguo rey de Toledo en el trono de Valencia. Estas pequeñas cortes luchaban entre sí, y también competían en saber y en artes: Toledo era conocida por su astronomía."
+  },
+  "sources": [
+   {
+    "title": "Celestial globe, inventory 2712",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/object/CelestialGlobe_n14.html",
+    "for": {
+     "en": "the maker, the size and the date of 1085",
+     "es": "el autor, las medidas y la fecha de 1085"
+    }
+   },
+   {
+    "title": "Islamicate Celestial Globes: Their History, Construction, and Use",
+    "who": "Emilie Savage-Smith and Andrea P. A. Belloli, Smithsonian Institution, 1985",
+    "url": "https://repository.si.edu/items/0d9cfccc-b8c0-44b6-a132-dd055de3aeaf",
+    "for": {
+     "en": "the globes of the Islamic world, their makers and their dates",
+     "es": "los globos del mundo islámico, sus autores y sus fechas"
+    }
+   },
+   {
+    "title": "Islamicate Celestial Globes, full text",
+    "who": "United States Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf",
+    "for": {
+     "en": "the unclear last letter, 1,015 stars, 47 figures, the minister",
+     "es": "la última letra dudosa, las 1015 estrellas, las 47 figuras, el ministro"
+    }
+   },
+   {
+    "title": "Celestial globes",
+    "who": "History of Science Museum, Oxford",
+    "url": "https://hsm.ox.ac.uk/files/celestialglobes",
+    "for": {
+     "en": "the view from outside, and al-Sufi’s two drawings of each figure",
+     "es": "la vista desde fuera y los dos dibujos de cada figura de al-Sufi"
+    }
+   },
+   {
+    "title": "Thieves of Pleasure",
+    "who": "National Endowment for the Humanities",
+    "url": "https://www.neh.gov/humanities/2009/marchapril/feature/thieves-pleasure",
+    "for": {
+     "en": "the small states, Toledo in 1085, and the throne of Valencia",
+     "es": "los pequeños Estados, Toledo en 1085 y el trono de Valencia"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "star": "Mirfak",
+    "set": {
+     "year": 1080
+    },
+    "to": {
+     "year": 1085
+    },
+    "key": "long",
+    "is": 0.07,
+    "by": 0.006
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "Try it: the astrolabe",
+     "es": "Pruébalo: el astrolabio"
+    },
+    "url": "age-of-discovery.html#astrolabe"
+   }
+  ]
+ },
+ {
+  "id": "santucci",
+  "year": {
+   "en": "1588 to 1593",
+   "es": "1588 a 1593"
+  },
+  "title": {
+   "en": "A cage for the universe",
+   "es": "Una jaula para el universo"
+  },
+  "sub": {
+   "en": "Santucci’s armillary sphere",
+   "es": "La esfera armilar de Santucci"
+  },
+  "place": {
+   "en": "Florence, Italy",
+   "es": "Florencia, Italia"
+  },
+  "look": {
+   "skin": "gold",
+   "figures": "old",
+   "stars": 4.6,
+   "rings": true
+  },
+  "start": {
+   "lat": 43.77,
+   "day": 171,
+   "hour": 12,
+   "year": 1593,
+   "az": 130,
+   "up": 16,
+   "rings": true
+  },
+  "story": {
+   "en": "Take away the skin of a globe and keep its circles, and you have an armillary sphere. Antonio Santucci built one 3.7 meters high for Ferdinand I de’ Medici, grand duke of Tuscany. It took five years. Gilded rings turn around a small painted earth in the middle, the universe as Aristotle and Ptolemy had taught it.",
+   "es": "Quítale la piel a un globo y quédate con sus círculos: eso es una esfera armilar. Antonio Santucci construyó una de 3,7 metros de alto para Fernando I de Médici, gran duque de Toscana. Tardó cinco años. Unos anillos dorados giran en torno a una pequeña Tierra pintada en el centro: el universo tal como lo habían enseñado Aristóteles y Ptolomeo."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "The longest day",
+     "es": "El día más largo"
+    },
+    "say": {
+     "en": "The sun rides high on its band and stays above the ring of the horizon for 15 hours and 16 minutes.",
+     "es": "El Sol va alto en su banda y permanece sobre el anillo del horizonte 15 horas y 16 minutos."
+    },
+    "set": {
+     "day": 171,
+     "hour": 12,
+     "rings": true,
+     "side": "out",
+     "az": 130,
+     "up": 16,
+     "star": ""
+    }
+   },
+   {
+    "name": {
+     "en": "The shortest day",
+     "es": "El día más corto"
+    },
+    "say": {
+     "en": "Half a year later it crosses low in the south, for 8 hours and 44 minutes. Nothing in the machine moved but the sun along its band.",
+     "es": "Medio año después cruza bajo por el sur, durante 8 horas y 44 minutos. En la máquina solo se ha movido el Sol por su banda."
+    },
+    "set": {
+     "day": 354,
+     "hour": 12,
+     "rings": true,
+     "side": "out",
+     "az": 130,
+     "up": 16,
+     "star": ""
+    }
+   },
+   {
+    "name": {
+     "en": "Put the skin back on",
+     "es": "Vuelve a ponerle la piel"
+    },
+    "say": {
+     "en": "The same rings, now with the stars. A globe and an armillary sphere are one instrument, dressed and undressed.",
+     "es": "Los mismos anillos, ahora con las estrellas. El globo y la esfera armilar son un mismo instrumento, vestido y desnudo."
+    },
+    "set": {
+     "rings": false,
+     "side": "out",
+     "az": 130,
+     "up": 16
+    }
+   }
+  ],
+  "limit": {
+   "en": "Santucci’s sphere also carries the spheres of the planets, which we leave out. It was repaired in the nineteenth century, and today it is incomplete and some parts do not belong together. Our rings show only the circles that it shares with a globe.",
+   "es": "La esfera de Santucci lleva también las esferas de los planetas, que aquí omitimos. Se reparó en el siglo XIX, y hoy está incompleta y con piezas que no se corresponden. Nuestros anillos muestran solo los círculos que comparte con un globo."
+  },
+  "price": {
+   "en": "Copernicus had put the sun in the middle in print in 1543, 45 years before work began. The largest and most costly model of the universe still had the earth there. A prince’s money made the old order look solid and golden, whether or not anybody meant it as an answer. For telling the hour or the seasons, it works just as well: the rings cannot tell which of the two is moving.",
+   "es": "Copérnico había puesto el Sol en el centro, en letra impresa, en 1543, 45 años antes de empezar la obra. El modelo del universo más grande y costoso seguía teniendo allí la Tierra. El dinero de un príncipe hizo que el viejo orden pareciera sólido y dorado, fuera o no esa la intención. Para saber la hora o las estaciones funciona igual de bien: los anillos no pueden decir cuál de los dos se mueve."
+  },
+  "sources": [
+   {
+    "title": "Armillary sphere, inventory 714",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/object/ArmillarySphere_n04.html",
+    "for": {
+     "en": "dates, size, patron, repairs, and the earth in the middle",
+     "es": "fechas, medidas, mecenas, reparaciones y la Tierra en el centro"
+    }
+   },
+   {
+    "title": "Florence, 1588-93: Santucci’s sphere",
+    "who": "University of Oxford",
+    "url": "https://www.cabinet.ox.ac.uk/node/935",
+    "for": {
+     "en": "the sphere at the Medici court",
+     "es": "la esfera en la corte de los Médici"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "sun": true,
+    "set": {
+     "day": 171,
+     "lat": 43.77
+    },
+    "key": "hours",
+    "is": 15.27,
+    "by": 0.02
+   },
+   {
+    "sun": true,
+    "set": {
+     "day": 354,
+     "lat": 43.77
+    },
+    "key": "hours",
+    "is": 8.73,
+    "by": 0.02
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "Film: Galileo and the moving Earth",
+     "es": "Película: Galileo y la Tierra que se mueve"
+    },
+    "url": "museum/galileo.html"
+   }
+  ]
+ },
+ {
+  "id": "blaeu",
+  "year": {
+   "en": "1602",
+   "es": "1602"
+  },
+  "title": {
+   "en": "Twelve new pictures in the south",
+   "es": "Doce figuras nuevas en el sur"
+  },
+  "sub": {
+   "en": "Willem Blaeu’s globe",
+   "es": "El globo de Willem Blaeu"
+  },
+  "place": {
+   "en": "Amsterdam, the Netherlands",
+   "es": "Ámsterdam, Países Bajos"
+  },
+  "look": {
+   "skin": "paper",
+   "figures": "south",
+   "stars": 4.6
+  },
+  "start": {
+   "lat": 52.37,
+   "day": 15,
+   "hour": 22,
+   "year": 1602,
+   "az": 165,
+   "up": -38
+  },
+  "story": {
+   "en": "Ptolemy’s 48 figures leave a hole around the southern pole, because he never saw those stars. Dutch ships did. On the first Dutch voyage to the East Indies, from 1595, the pilot Pieter Keyser measured southern stars, probably mostly during months in Madagascar. Frederick de Houtman went on with it. Twelve new figures came of it: a crane, a peacock, a toucan, a flying fish. Blaeu put them on his globe of 1602.",
+   "es": "Las 48 figuras de Ptolomeo dejan un hueco alrededor del polo sur, porque él nunca vio esas estrellas. Los barcos holandeses sí. En el primer viaje holandés a las Indias Orientales, desde 1595, el piloto Pieter Keyser midió estrellas australes, probablemente sobre todo durante unos meses en Madagascar. Frederick de Houtman siguió con ello. De ahí salieron doce figuras nuevas: una grulla, un pavo real, un tucán, un pez volador. Blaeu las puso en su globo de 1602."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "The twelve, from below",
+     "es": "Las doce, desde abajo"
+    },
+    "say": {
+     "en": "The twelve new figures, in red, fill the hole around the southern pole.",
+     "es": "Las doce figuras nuevas, en rojo, llenan el hueco en torno al polo sur."
+    },
+    "set": {
+     "lat": 52.37,
+     "side": "out",
+     "az": 165,
+     "up": -38,
+     "zoom": 1.2,
+     "star": ""
+    }
+   },
+   {
+    "name": {
+     "en": "Wait for them in Amsterdam",
+     "es": "Espéralas en Ámsterdam"
+    },
+    "say": {
+     "en": "Turn the globe as long as you like: none of the twelve ever comes above the ring. The people who bought this globe could not see what was new on it.",
+     "es": "Gira el globo cuanto quieras: ninguna de las doce sube nunca por encima del anillo. Quienes compraban este globo no podían ver lo que tenía de nuevo."
+    },
+    "set": {
+     "lat": 52.37,
+     "side": "out",
+     "az": 0,
+     "up": 8,
+     "star": ""
+    }
+   },
+   {
+    "name": {
+     "en": "See them from Madagascar",
+     "es": "Míralas desde Madagascar"
+    },
+    "say": {
+     "en": "The globe tips over. At eight in the evening in mid-November, the crane, the phoenix and the toucan stand high.",
+     "es": "El globo se inclina. A las ocho de la tarde, a mediados de noviembre, la grulla, el fénix y el tucán están altos."
+    },
+    "set": {
+     "lat": -15.4,
+     "day": 319,
+     "hour": 20,
+     "side": "out",
+     "az": 160,
+     "up": 25,
+     "star": ""
+    }
+   }
+  ],
+  "limit": {
+   "en": "Who drew the twelve is not settled: the mapmaker Petrus Plancius, who had asked Keyser for the stars, may have shaped them, and they already stood on a globe of his in 1598. Keyser died near Bantam in 1596 and his notes are lost. Of the 303 usable stars in Houtman’s list, 135 match Keyser’s count and 107 were already in Ptolemy’s.",
+   "es": "No está claro quién dibujó las doce: quizá les dio forma el cartógrafo Petrus Plancius, que había encargado las estrellas a Keyser, y ya figuraban en un globo suyo de 1598. Keyser murió cerca de Bantam en 1596 y sus notas se perdieron. De las 303 estrellas utilizables de la lista de Houtman, 135 coinciden con las de Keyser y 107 ya estaban en la de Ptolomeo."
+  },
+  "price": {
+   "en": "The merchants who paid wanted Portugal’s spice trade, and the stars were to guide their ships. In Aceh, on Sumatra, 29 of Houtman’s crew were killed in 1599 and the sultan held him for 26 months. He learned Malay there, went on measuring, and printed his stars at the back of a Malay and Malagasy dictionary. The people of Madagascar and Sumatra had lived under these stars all along. Our sources do not say what anyone there called them.",
+   "es": "Los mercaderes que pagaban querían el comercio portugués de las especias, y las estrellas debían guiar sus barcos. En Aceh, en Sumatra, 29 hombres de Houtman murieron en 1599 y el sultán lo retuvo 26 meses. Allí aprendió malayo, siguió midiendo e imprimió sus estrellas al final de un diccionario de malayo y malgache. Los pueblos de Madagascar y Sumatra habían vivido siempre bajo esas estrellas. Nuestras fuentes no dicen cómo las llamaba nadie allí."
+  },
+  "sources": [
+   {
+    "title": "Celestial globe by Willem Janszoon Blaeu",
+    "who": "Australian National Maritime Museum",
+    "url": "https://collections.sea.museum/objects/43228",
+    "for": {
+     "en": "the globe of 1602",
+     "es": "el globo de 1602"
+    }
+   },
+   {
+    "title": "Frederick de Houtman",
+    "who": "Linda Hall Library",
+    "url": "https://www.lindahall.org/frederick-de-houtman/",
+    "for": {
+     "en": "the voyages, the twelve figures and the dictionary",
+     "es": "los viajes, las doce figuras y el diccionario"
+    }
+   },
+   {
+    "title": "Pieter Dirkszoon Keyser and the Mapping of the Southern Sky",
+    "who": "New Netherland Institute",
+    "url": "https://newnetherlandinstitute.org/content/pieter-dirkszoon-keyser-and-the-mapping-of-the-southern-sky/",
+    "for": {
+     "en": "Madagascar, 135 stars, and the purpose",
+     "es": "Madagascar, las 135 estrellas y el propósito"
+    }
+   },
+   {
+    "title": "Early Star Charts of the Dutch East India Company",
+    "who": "arXiv 2302.12992",
+    "url": "https://arxiv.org/pdf/2302.12992",
+    "for": {
+     "en": "Aceh, the 303 stars and who measured them",
+     "es": "Aceh, las 303 estrellas y quién las midió"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "twelve": true,
+    "set": {
+     "lat": 52.37,
+     "year": 1602
+    },
+    "key": "never",
+    "is": 12,
+    "by": 0
+   },
+   {
+    "twelve": true,
+    "set": {
+     "lat": -15.4,
+     "year": 1602,
+     "day": 319,
+     "hour": 20
+    },
+    "key": "Gru",
+    "is": 40,
+    "by": 25
+   },
+   {
+    "twelve": true,
+    "set": {
+     "lat": -15.4,
+     "year": 1602,
+     "day": 319,
+     "hour": 20
+    },
+    "key": "Phe",
+    "is": 50,
+    "by": 25
+   },
+   {
+    "twelve": true,
+    "set": {
+     "lat": -15.4,
+     "year": 1602,
+     "day": 319,
+     "hour": 20
+    },
+    "key": "Tuc",
+    "is": 40,
+    "by": 20
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "What the sextant could not say",
+     "es": "Lo que el sextante no podía decir"
+    },
+    "url": "age-of-discovery.html#sextant"
+   }
+  ]
+ },
+ {
+  "id": "lahore",
+  "year": {
+   "en": "1656 or 1657",
+   "es": "1656 o 1657"
+  },
+  "title": {
+   "en": "A ball without a seam",
+   "es": "Una bola sin costura"
+  },
+  "sub": {
+   "en": "The globe of Diya al-Din Muhammad",
+   "es": "El globo de Diya al-Din Muhammad"
+  },
+  "place": {
+   "en": "Lahore, Mughal India",
+   "es": "Lahore, India mogol"
+  },
+  "look": {
+   "skin": "brass",
+   "figures": "old",
+   "stars": 4.6
+  },
+  "start": {
+   "lat": 31.55,
+   "day": 15,
+   "hour": 20,
+   "year": 1657,
+   "az": 150,
+   "up": 20
+  },
+  "story": {
+   "en": "A family of instrument makers in Lahore served the Mughal court for generations. Their workshop cast hollow metal spheres in a single piece, by the lost-wax method. The Smithsonian’s study calls them the only known hollow cast spheres without a seam. This one, by Diya al-Din Muhammad, is 13 centimeters wide, engraved and inlaid with silver.",
+   "es": "Una familia de fabricantes de instrumentos de Lahore sirvió a la corte mogola durante generaciones. Su taller fundía esferas huecas de metal de una sola pieza, con el método de la cera perdida. El estudio del Smithsonian las llama las únicas esferas huecas fundidas sin costura que se conocen. Esta, de Diya al-Din Muhammad, mide 13 centímetros, está grabada y lleva plata incrustada."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "Ask it when Sirius rises",
+     "es": "Pregúntale cuándo sale Sirio"
+    },
+    "say": {
+     "en": "This was a globe’s daily work. Set the place, put the sun on its day, and turn until the star touches the ring. On January 16 Sirius comes up in the southeast, 21 minutes past 5 in the afternoon.",
+     "es": "Este era el trabajo diario de un globo. Fija el lugar, pon el Sol en su día y gira hasta que la estrella toque el anillo. El 16 de enero, Sirio sale por el sureste a las 5 y 21 minutos de la tarde."
+    },
+    "set": {
+     "lat": 31.55,
+     "day": 15,
+     "hour": 17.36,
+     "year": 1657,
+     "star": "Sirius",
+     "side": "out",
+     "az": 110,
+     "up": 14
+    }
+   },
+   {
+    "name": {
+     "en": "When is it highest?",
+     "es": "¿Cuándo está más alta?"
+    },
+    "say": {
+     "en": "Turn on until it stands under the upright ring: 42° up, 20 minutes before 11 at night.",
+     "es": "Sigue girando hasta que quede bajo el anillo vertical: a 42° de altura, 20 minutos antes de las 11 de la noche."
+    },
+    "set": {
+     "lat": 31.55,
+     "day": 15,
+     "hour": 22.66,
+     "year": 1657,
+     "star": "Sirius",
+     "side": "out",
+     "az": 160,
+     "up": 14
+    }
+   },
+   {
+    "name": {
+     "en": "Shorter days",
+     "es": "Días más cortos"
+    },
+    "say": {
+     "en": "Put the sun on the shortest day, December 21. In Lahore it stays up 9 hours and 56 minutes, more than two hours longer than in Amsterdam.",
+     "es": "Pon el Sol en el día más corto, el 21 de diciembre. En Lahore permanece arriba 9 horas y 56 minutos, más de dos horas más que en Ámsterdam."
+    },
+    "set": {
+     "lat": 31.55,
+     "day": 354,
+     "hour": 12,
+     "year": 1657,
+     "star": "",
+     "side": "out",
+     "az": 150,
+     "up": 16
+    }
+   }
+  ],
+  "limit": {
+   "en": "The hours here are sun hours, twelve when the sun stands highest, without air or time zones. We use today’s calendar for the days. A globe of this size could be read only to about a degree, so the minutes in these texts are ours, not the maker’s. The museum’s page does not say how this particular ball was cast.",
+   "es": "Las horas son horas de Sol, las doce cuando está más alto, sin aire ni husos horarios. Para los días usamos el calendario actual. Un globo de este tamaño solo podía leerse con precisión de un grado, más o menos, así que los minutos de estos textos son nuestros, no del autor. La página del museo no dice cómo se fundió esta bola en concreto."
+  },
+  "price": {
+   "en": "The museum that keeps this globe says astrologers used such globes to look for the right hour to buy a house or set out on a journey. The heights it gives are real; that they foretell anything has never been shown. It was bought in Bombay for 8 pounds in 1881 or 1882, when Britain ruled India and sent buyers there for its museums.",
+   "es": "El museo que guarda este globo dice que los astrólogos usaban globos así para buscar la hora propicia de comprar una casa o salir de viaje. Las alturas que da son reales; que anuncien algo no se ha demostrado nunca. Se compró en Bombay por 8 libras en 1881 o 1882, cuando el Reino Unido gobernaba la India y enviaba allí compradores para sus museos."
+  },
+  "sources": [
+   {
+    "title": "Celestial sphere, IS.2324-1883",
+    "who": "Victoria and Albert Museum, London",
+    "url": "https://collections.vam.ac.uk/item/O17091/celestial-sphere-celestial-sphere-ziya-al-din",
+    "for": {
+     "en": "the maker, the date, its use by astrologers and its purchase",
+     "es": "el autor, la fecha, el uso por astrólogos y la compra"
+    }
+   },
+   {
+    "title": "Islamicate Celestial Globes, full text",
+    "who": "United States Government Publishing Office",
+    "url": "https://www.govinfo.gov/content/pkg/GOVPUB-SI-PURL-gpo20712/pdf/GOVPUB-SI-PURL-gpo20712.pdf",
+    "for": {
+     "en": "the spheres without a seam",
+     "es": "las esferas sin costura"
+    }
+   },
+   {
+    "title": "Celestial globe, how it works",
+    "who": "Museo Galileo, Florence",
+    "url": "https://catalogue.museogalileo.it/multimedia/CelestialGlobeBis.html",
+    "for": {
+     "en": "the rings, the mirrored figures, and how a rising time was found",
+     "es": "los anillos, las figuras en espejo y cómo se hallaba la hora de salida"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "star": "Sirius",
+    "set": {
+     "day": 15,
+     "hour": 17.36,
+     "year": 1657
+    },
+    "key": "now",
+    "is": 0,
+    "by": 0.3
+   },
+   {
+    "star": "Sirius",
+    "set": {
+     "day": 15,
+     "year": 1657
+    },
+    "key": "rise",
+    "is": 17.35,
+    "by": 0.02
+   },
+   {
+    "star": "Sirius",
+    "set": {
+     "day": 15,
+     "year": 1657
+    },
+    "key": "high",
+    "is": 42.2,
+    "by": 0.3
+   },
+   {
+    "star": "Sirius",
+    "set": {
+     "day": 15,
+     "year": 1657
+    },
+    "key": "top",
+    "is": 22.66,
+    "by": 0.02
+   },
+   {
+    "sun": true,
+    "set": {
+     "day": 354
+    },
+    "key": "hours",
+    "is": 9.94,
+    "by": 0.01
+   },
+   {
+    "sun": true,
+    "set": {
+     "day": 354,
+     "lat": 52.37
+    },
+    "key": "hours",
+    "is": 7.44,
+    "by": 0.01
+   }
+  ],
+  "more": []
+ },
+ {
+  "id": "beijing",
+  "year": {
+   "en": "1673",
+   "es": "1673"
+  },
+  "title": {
+   "en": "The globe that was carried off",
+   "es": "El globo que se llevaron"
+  },
+  "sub": {
+   "en": "The bronze globe of the Beijing observatory",
+   "es": "El globo de bronce del observatorio de Pekín"
+  },
+  "place": {
+   "en": "Beijing, China",
+   "es": "Pekín, China"
+  },
+  "look": {
+   "skin": "bronze",
+   "figures": "all",
+   "stars": 4.6
+  },
+  "start": {
+   "lat": 39.9,
+   "day": 79,
+   "hour": 21,
+   "year": 1673,
+   "az": 150,
+   "up": 18
+  },
+  "story": {
+   "en": "On the roof of the old observatory in Beijing stands a bronze globe about 1.8 meters wide with 1,888 stars. It was finished in 1673 for the Kangxi emperor. The Jesuit Ferdinand Verbiest designed it after the instruments of Tycho Brahe, Chinese craftsmen made it, and it carries the Chinese figures of the sky.",
+   "es": "En la azotea del antiguo observatorio de Pekín hay un globo de bronce de unos 1,8 metros con 1888 estrellas. Se terminó en 1673 para el emperador Kangxi. Lo diseñó el jesuita Ferdinand Verbiest según los instrumentos de Tycho Brahe, lo hicieron artesanos chinos, y lleva las figuras chinas del cielo."
+  },
+  "looks": [
+   {
+    "name": {
+     "en": "The pole of the sky",
+     "es": "El polo del cielo"
+    },
+    "say": {
+     "en": "Everything turns around one point, 40° up in the north. Near it stands Polaris, in 1673 still 2.5° away from the pole. It has come closer since.",
+     "es": "Todo gira en torno a un punto, a 40° de altura en el norte. Cerca está la Polar, en 1673 todavía a 2,5° del polo. Desde entonces se ha acercado."
+    },
+    "set": {
+     "year": 1673,
+     "star": "Polaris",
+     "side": "out",
+     "az": 25,
+     "up": 42
+    }
+   },
+   {
+    "name": {
+     "en": "The same stars, from the roof",
+     "es": "Las mismas estrellas, desde la azotea"
+    },
+    "say": {
+     "en": "From inside: the northern sky on a spring evening in Beijing, as the astronomers on the roof saw it.",
+     "es": "Desde dentro: el cielo del norte una noche de primavera en Pekín, como lo veían los astrónomos en la azotea."
+    },
+    "set": {
+     "year": 1673,
+     "star": "Polaris",
+     "side": "in",
+     "day": 79,
+     "hour": 21
+    }
+   }
+  ],
+  "limit": {
+   "en": "The figures drawn here are the Western ones, not the Chinese ones that the real globe carries. We have no set of Chinese figures that we could draw with a checked source for each, so we say it instead of guessing. The number of its stars differs a little between authors.",
+   "es": "Las figuras dibujadas aquí son las occidentales, no las chinas que lleva el globo real. No tenemos un conjunto de figuras chinas que podamos dibujar con una fuente comprobada para cada una, así que lo decimos en vez de adivinar. El número de sus estrellas varía un poco según los autores."
+  },
+  "price": {
+   "en": "In 1900 eight powers sent troops into Beijing against the Boxer rising. German soldiers took this globe and other instruments, and they were put on show in Potsdam. The Treaty of Versailles had to order them back: article 131 gave Germany twelve months and the bill for the journey. China had refused to sign that treaty. The globe came home in 1921.",
+   "es": "En 1900 ocho potencias enviaron tropas a Pekín contra el levantamiento de los bóxers. Soldados alemanes se llevaron este globo y otros instrumentos, que se expusieron en Potsdam. El Tratado de Versalles tuvo que ordenar su devolución: el artículo 131 dio a Alemania doce meses y la factura del viaje. China se había negado a firmar ese tratado. El globo volvió en 1921."
+  },
+  "sources": [
+   {
+    "title": "Celestial Globe",
+    "who": "Macau Ricci Institute Journal",
+    "url": "https://mrijournal.riccimac.org/index.php/en/issues/issue-12/303-mrij12-ai-2-en",
+    "for": {
+     "en": "1673, the size, 1,888 stars and the Chinese figures",
+     "es": "1673, las medidas, las 1888 estrellas y las figuras chinas"
+    }
+   },
+   {
+    "title": "Beijing Ancient Observatory",
+    "who": "China Daily",
+    "url": "https://govt.chinadaily.com.cn/s/201912/23/WS5e007787498e1ed196a6b61d/beijing-ancient-observatory.html",
+    "for": {
+     "en": "the globe taken in 1900 and returned in 1921",
+     "es": "el globo llevado en 1900 y devuelto en 1921"
+    }
+   },
+   {
+    "title": "The Beijing Observatory",
+    "who": "Museum of the History of Science, Oxford",
+    "url": "https://www.mhs.ox.ac.uk/heaven/onex8.html",
+    "for": {
+     "en": "the instruments on show in Potsdam",
+     "es": "los instrumentos expuestos en Potsdam"
+    }
+   },
+   {
+    "title": "Tycho’s instruments in Beijing",
+    "who": "Museum of the History of Science, Oxford",
+    "url": "https://www.mhs.ox.ac.uk/tycho/beijing.html",
+    "for": {
+     "en": "Verbiest’s model",
+     "es": "el modelo de Verbiest"
+    }
+   },
+   {
+    "title": "The Treaty of Versailles, articles 128 to 134",
+    "who": "Office of the Historian, United States Department of State",
+    "url": "https://history.state.gov/historicaldocuments/frus1919Parisv13/ch13subch2",
+    "for": {
+     "en": "article 131",
+     "es": "el artículo 131"
+    }
+   },
+   {
+    "title": "Chinese Astronomical Instruments, 5 July 1920",
+    "who": "Hansard, House of Commons",
+    "url": "https://api.parliament.uk/historic-hansard/commons/1920/jul/05/chinese-astronomical-instruments",
+    "for": {
+     "en": "that China had not signed",
+     "es": "que China no había firmado"
+    }
+   }
+  ],
+  "expect": [
+   {
+    "star": "Polaris",
+    "set": {
+     "year": 1673
+    },
+    "key": "dec",
+    "is": 87.5,
+    "by": 0.1
+   },
+   {
+    "star": "Polaris",
+    "set": {
+     "year": 2027
+    },
+    "key": "dec",
+    "is": 89.4,
+    "by": 0.1
+   }
+  ],
+  "more": [
+   {
+    "name": {
+     "en": "Chinese astronomers and the guest star of 1054",
+     "es": "Los astrónomos chinos y la estrella invitada de 1054"
+    },
+    "url": "sky-through-time.html"
+   }
+  ]
+ }
+]

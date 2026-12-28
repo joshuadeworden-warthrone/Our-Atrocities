@@ -11,6 +11,11 @@ const MORE = { beads: 'Count on them, one bead at a time.', note: 'Write on it. 
 const FINISH = { ivory: 'Ivory', white: 'White', gold: 'Gold', red: 'Red', blue: 'Blue', green: 'Green', black: 'Black', brass: 'Brass', silver: 'Silver', bronze: 'Bronze', copper: 'Copper', clay: 'Clay', glass: 'Glass', brown: 'Brown', clear: 'Clear', rose: 'Rose', violet: 'Violet', smoke: 'Smoky', gray: 'Gray', dark: 'Dark', pale: 'Pale', wood: 'Wood', stone: 'Stone', quartz: 'Quartz' }, HOLDS = { none: 'Nothing', bread: 'Bread', fruit: 'Fruit', grain: 'Grain', petals: 'Petals', herbs: 'Dried herbs', seeds: 'Seeds', salt: 'Salt' };
 const TOP = { own: 'As the place has it', marble: 'Marble', slate: 'Slate', oak: 'Oak', walnut: 'Walnut' }, STANDS = ['tray', 'step'];
 
+export async function shrink(file) {  // A small square picture, made on the visitor's device. The file itself is not kept and nothing is sent.
+  const img = await createImageBitmap(file), c = document.createElement('canvas'), k = Math.min(1, 440 / Math.min(img.width, img.height)); c.width = c.height = Math.round(Math.min(img.width, img.height) * k); c.getContext('2d').drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k); img.close();
+  let url, q = .86; do { url = c.toDataURL('image/jpeg', q); q -= .1; } while (url.length > MOST_PHOTO && q > .1); if (url.length > MOST_PHOTO) throw new Error('too big'); return url;
+}
+
 export function altar(ui) {
   const { el, btn, icon, iconBtn, choice, DATA, save, draw, toast, say, live, learn, find, called, nameOf, faith, about, told, spot, use, relay } = ui, S = ui.state, room = ui.room;
   let mode = 'use', grid = false, several = false, view = null, shown = 'all', extra = false, finer = false; const group = new Set(), past = [], ahead = [];
@@ -60,10 +65,8 @@ export function altar(ui) {
     const had = o[k]; if (attempt(() => { v === usual ? delete o[k] : o[k] = v; if (k !== 'size') return; if (settle(list(), o) && !list().some((a, i) => list().some((b, j) => j > i && touching(a, b)))) return; had == null ? delete o[k] : o[k] = had; return false; }, 'There is no room for it at that size.')) done([o, ...list().filter(b => k === 'size' && b !== o)]); else draw();
   }
   const pick = (label, all, value, go) => el('label', { class: 's-field' }, label, el('select', { onchange: e => go(e.target.value) }, all.map(([v, name]) => el('option', { value: v, selected: String(v) === String(value) }, name))));
-  async function photo(o, file) {  // Made small here, on the visitor's device. The file itself is not kept and nothing is sent.
-    try {
-      const img = await createImageBitmap(file), c = document.createElement('canvas'), k = Math.min(1, 440 / Math.min(img.width, img.height)); c.width = c.height = Math.round(Math.min(img.width, img.height) * k); c.getContext('2d').drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k); img.close();
-      let url, q = .86; do { url = c.toDataURL('image/jpeg', q); q -= .1; } while (url.length > MOST_PHOTO && q > .1); if (url.length > MOST_PHOTO || !find(o.id)) throw new Error('too big'); keep(snap()); o.photo = url; done([o]); toast(t('The photograph is in the frame. It stays in this browser.'));
+  async function photo(o, file) {
+    try { const url = await shrink(file); if (!find(o.id)) return; keep(snap()); o.photo = url; done([o]); toast(t('The photograph is in the frame. It stays in this browser.'));
     } catch (e) { toast(t('That picture could not be opened, so nothing was changed.')); }
   }
   const moves = (go, spin) => el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => go(-.06, 0)), iconBtn('back', t('Back'), () => go(0, -.06)), iconBtn('forward', t('Forward'), () => go(0, .06)), iconBtn('right', t('Right'), () => go(.06, 0)), iconBtn('tl', t('Turn left'), () => spin(-15)), iconBtn('tr', t('Turn right'), () => spin(15)));
@@ -155,6 +158,6 @@ export function altar(ui) {
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
   function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
-  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
+  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, top: () => !view || !!S().session, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
     esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }
