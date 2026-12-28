@@ -113,6 +113,7 @@ function onchange(what) {
   if (what === 'play') { began = true; $('mu-poster').hidden = true; $('mu-end').hidden = true; }
   if (what === 'end') { $('mu-end').hidden = false; saved.mark = null; keep(); if (root.contains(document.activeElement)) $('mu-again').focus(); }
   if (what === 'scene-end') ask();
+  if (what === 'pause') root.classList.remove('is-quiet');
   if (what === 'seek' || what === 'pause') hush();
   if (what === 'pause' || what === 'scene') remember();
   if (what === 'seek' && line) $('mu-end').hidden = true;
@@ -229,7 +230,8 @@ document.addEventListener('pointerdown', e => { for (const d of all('.mu-bar det
 /* ---------- Cinema: while the film runs, the controls leave after three quiet seconds; a thin line keeps the place ---------- */
 let rest;
 const awake = () => { root.classList.remove('is-quiet'); clearTimeout(rest); rest = setTimeout(() => { if (clock.playing && !set.audio && !root.querySelector('.mu-bar details[open]') && !root.querySelector('.mu-bar :focus-visible')) root.classList.add('is-quiet'); }, 3000); };
-for (const k of ['pointermove', 'pointerdown', 'keydown', 'focusin']) root.addEventListener(k, awake);
+for (const k of ['pointermove', 'pointerdown', 'focusin']) root.addEventListener(k, awake);
+addEventListener('keydown', awake);  // the keys work from anywhere on the page
 
 /* ---------- The small player, while the film itself is out of sight ---------- */
 new IntersectionObserver(([x]) => { $('mu-dock').hidden = !began || x.isIntersecting; }, { rootMargin: '-80px 0px 0px 0px' }).observe(root);
