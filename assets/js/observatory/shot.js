@@ -50,7 +50,11 @@ export async function build(ctx) {
       const corner = (t, font, color, right, wide, step) => { g.font = font; g.fillStyle = color; g.textAlign = right ? 'right' : 'left'; const rows = ['']; for (const w of t.split(' ')) { const more = (rows.at(-1) + ' ' + w).trim(); if (rows.at(-1) && g.measureText(more).width > wide) rows.push(w); else rows[rows.length - 1] = more; } rows.reverse().forEach((r, n) => g.fillText(r, right ? W - 10 : 10, H - 10 - n * step)); };
       if (shot.clock !== false) corner(lines.shift(), '500 13px "Source Serif 4",Georgia,serif', '#f0dcb4', !lines.length && !shot.eyepiece, W * (shot.eyepiece ? .26 : .9), 16); if (lines.length) corner(lines[0], '400 11px Inter,system-ui,sans-serif', '#b9c2ce', true, W * .27, 13.5); g.restore(); return;
     }
-    lines.reverse().forEach((t, i) => { const n = lines.length > 1 && !i ? 1 : 0; g.textAlign = 'right'; const px = Math.max(n ? 11 : 13, (n ? 25 : 34) * k); g.font = n ? `400 ${px}px Inter,system-ui,sans-serif` : `500 ${px}px "Source Serif 4",Georgia,serif`; g.fillStyle = n ? '#b9c2ce' : '#f0dcb4'; g.fillText(t, W - 40 * k, H - 40 * k - i * Math.max(18, 42 * k)); });
+    // Under the picture's label: the player's controls and the subtitle need the foot of the screen.
+    let y = Math.max(44, 66 * k); g.textAlign = 'left';
+    lines.forEach((t, i) => { const small = i > 0, px = Math.max(small ? 11 : 13, (small ? 25 : 34) * k), wide = shot.eyepiece ? (W - H) / 2 : W * .5, rows = ['']; g.font = small ? `400 ${px}px Inter,system-ui,sans-serif` : `500 ${px}px "Source Serif 4",Georgia,serif`; g.fillStyle = small ? '#b9c2ce' : '#f0dcb4';
+      for (const w of t.split(' ')) { const more = (rows.at(-1) + ' ' + w).trim(); if (rows.at(-1) && g.measureText(more).width > wide) rows.push(w); else rows[rows.length - 1] = more; }
+      for (const r of rows) g.fillText(r, Math.max(10, 26 * k), y += px * 1.3); });
     g.restore();
   }
 }
