@@ -64,6 +64,46 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - Lines are drawn only where a source tells which stars belong together. For Sah, the True Shepherd and Kesil no source does, so there is a name and no figure.
 - The rules for living peoples are in `docs/evidence-standard.md`, section 21.
 - `node scripts/build_og.js --sacred` draws the pictures.
+
+## Age of Discovery
+
+`age-of-discovery.html` holds ten benches, each an instrument or a measurement that visitors do themselves: a bowl sundial, the rings that showed the sky sliding, the gears from Antikythera, an astrolabe, the great arc of Samarkand, Mars on a circle and an ellipse, the phases of Venus, a sextant, Leavitt's beating stars and Payne's spectra. `data/observatory/benches.json` holds their texts; `scripts/build_discovery.py` writes them into the page as plain HTML. `bench.js` does the measuring and needs no page, `draw-bench.js` draws the instruments as SVG for the room they have (so no graphics card is needed), and `discovery.js` runs the page.
+
+- A bench has `story`, `do` (what to try), `found` (what it showed), `limit` (what it did not), `price` (who paid, who was left out or harmed), `slide`, `choices`, `expect`, `more` and `sources`. Everything is in both languages, and the build stops if a part is missing.
+- `expect` lists the numbers that the text relies on: at slider position `v`, `key` must be `is`, give or take `by`. With `v` -1 it is a value over the whole slider, such as the largest miss. `check_sky.mjs` measures them all.
+- What is simplified: the pin and slot swing the moon by an even 5 degrees; the start of the gears (1 January 100 BCE) is our choice; Kepler's ellipse is the one that fits the computed Mars of 1604 to 1606 best; the beating stars have their real periods and brightness but a curve of ours; one pressure stands for all stars. The page says so under "What it did not".
+- On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
+- `node scripts/build_og.js --discovery` draws the pictures.
+
+## Beyond Earth
+
+`beyond-earth.html` is one flight from 300 km above the ground to the edge of what can be seen, with ten stops and an experiment at each: Newton's cannon, a laser echo from the moon, Voyager 1, the parallax of 61 Cygni, the shadows of TRAPPIST-1, a constellation from the side, the star S2, Hubble's lamp in Andromeda, his 24 nebulae, and the oldest light. `data/observatory/stops.json` holds the texts (built like a bench of Age of Discovery, plus `view`: distance as the power of ten in meters, and the side it is seen from); `scripts/build_beyond.py` writes them into the page as plain HTML. `space.js` draws space on an ordinary canvas, so no graphics card is needed; `far.js` measures and needs no page; `draw-far.js` draws the experiments as SVG; `beyond.js` runs the page. `#s2` leads to a stop, `#s2/try` to its experiment.
+
+What stands where:
+
+- **Stars:** the 10,050 of the HYG catalogue that have a usable distance and are bright to the eye or near to us (`far-stars.bin`, 11 bytes each: right ascension, declination, distance, true brightness, color). **Galaxies:** 10,042 of the OpenNGC catalogue, placed by their redshift (`far-galaxies.bin`, 9 bytes each). `far.json` holds the stars that are named or belong to a figure. `python3 -I scripts/build_far_data.py <hyg.csv> <NGC.csv>` writes all three.
+- **Distances of neighbors:** Triangulum Galaxy 840 kpc (arXiv 2304.00037), Large Magellanic Cloud 49.59 kpc (Pietrzynski 2019), Small Magellanic Cloud 62.44 kpc (Graczyk 2020). The edge and the age use the Planck 2018 numbers.
+- **Voyager 1** flies a straight, even line through two dated distances: 40.1 times earth to sun on February 14, 1990, and one light-day from the earth on November 18, 2026, 10:16 UT.
+
+What is simplified, and said on the page:
+
+- The Milky Way from outside is a drawing after measured arms, and the shapes of the near galaxies are drawn. Planets are dots much larger than life.
+- Galaxies placed by redshift stand a little nearer or farther than they are, because they also move on their own. The dark wedges are where our own galaxy hides what lies behind.
+- The cannon knows no air. The dip of a TRAPPIST-1 planet is worked out from its published size, with an evenly bright star. The figures turn as if the stars stood still.
+- Space is shown at one moment; the light that we see from far away is old.
+
+`expect` works as for the benches, and `check_sky.mjs` measures every number. `node scripts/build_og.js --beyond` draws the pictures.
+
+## The Celestial Sanctuary
+
+`celestial-sanctuary.html` is the sky of tonight over the visitor's place with three doors: **Sit** (a time of quiet, at true speed or with the whole night passing), **Remember** (a year, and a star whose light set out then) and **Kept** (the lights a visitor has kept). `scripts/build_celestial.py` writes the page, `celestial.js` runs it, and `lights.js` works out the rest without a page. `#sit`, `#remember` and `#kept` open a door; `#event=<id>` finds the light for a record.
+
+- **Which star.** `lights.json` holds how sure the distance of each named star is, as `[star, light-years]`: the larger of the error in the 1997 Hipparcos catalogue and the difference between that and the newer distance in `stars.json`. Stars unsure by more than a tenth, or fainter than magnitude 4.6, are not used. `python3 -I scripts/build_star_lights.py <catalogue.csv>` writes it. A star answers for a year when its light set out within that error (at least 0.3 years) and half a year; among those that can rise at the place, the nearest in time, surest, brightest and named come first. When none fits the page says so and shows the closest. For the last few years it says when the light will arrive.
+- **The archive.** `light-events.json` is written with the page: the published records that have a candle in the Eternal Flame and a first year. Decades such as "1880s" are left out.
+- **The sky of a past night** is the middle of the night after that day. The page says that the hour is our choice and the weather unknown.
+- **What is private.** Kept lights are the list `lights` in the Sanctuary's own saved data (`oa-sanctuary`, see `state.js`), so its copies, merging and erasing cover them. Nothing is saved before the visitor presses Keep. What they write never goes into an address, a request or Theia. The place is the one of the Living Sky (`oa-observatory`).
+- `node scripts/build_og.js --celestial` draws the pictures. `check_sky.mjs` part 11 checks every year since 1500 from four latitudes.
+
 ## A sky in a film
 
 ```json
@@ -92,5 +132,5 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 
 ## Left for later
 
-- Six experiences are planned. Living Sky, the first film, Sky Through Time and The Sacred Sky are done. More of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
+- Six experiences are planned. Living Sky, the first film, Sky Through Time, The Sacred Sky and the first ten benches of Age of Discovery are done. Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the celestial globe and the laboratory. Age of Discovery still lacks China, India, the Maya and the Pacific.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.

@@ -74,4 +74,42 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  {const met=[];let a=9,b=9;for(let d=M(-6,3,1);d<M(-5,2,1);d++){const c=measure('apart_jupiter_saturn',d,{lat:0,lon:0});if(b<a&&b<=c){met.push(calendar(d-1).month);assert.ok(b>.9);}a=b;b=c;}assert.deepEqual(met.filter((m,i)=>m!==met[i-1]),[5,10,12]);}
  console.log(`The Sacred Sky: ${voices.length} voices, ${count} numbers agree.`);}
 
+// 9. Age of Discovery: every number in its texts, and the instruments held against the sky that the rest of the Observatory draws
+{const B=await import('../assets/js/observatory/bench.js'),{measure,find}=await import('../assets/js/observatory/voices.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con])=>({i,name,letter,con})),find_=(n,tt)=>star(set,find(names,n).i,tt),benches=json('data/observatory/benches.json'),degrees=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`);let count=0;
+ const run={shadow:B.shadow,spica:v=>B.spica(v,find_),gears:B.gears,astrolabe:(v,c)=>B.astrolabe(v,c,find_),arc:B.arc,mars:(v,c)=>{const r=B.mars(v);return {...r,gap:c==='circle'?r.byCircle:r.byEllipse};},venus:B.venus,sextant:B.sextant,leavitt:B.pulse,payne:v=>{const r=B.heat(v);return {...r,oneIn:1/r.H};}},most=(b,c,k)=>{let m=0;for(let v=b.slide.from;v<=b.slide.to;v++)m=Math.max(m,Math.abs(run[b.id](v,c)[k]));return m;};
+ for(const b of benches)for(const x of b.expect){const got=x.v>=0||b.id==='spica'||x.key!=='worst'&&b.id!=='arc'?run[b.id](x.v,x.choice)[x.key]:x.key==='worst'?most(b,x.choice,b.id==='venus'?'ptolemy':'gap'):B.tilt()[x.key];assert.ok(Math.abs(got-x.is)<=x.by,`${b.id} ${x.choice||''} at ${x.v}: ${x.key} is ${got}, the text says ${x.is}`);count++;}
+ // The brass tells the hour at which the star does stand at that height, and in the east. The air lifts a low star a little, which the brass does not know
+ for(const c of ['aldebaran','rigel','sirius'])for(const v of [5,20,35]){const r=B.astrolabe(v,c,find_);degrees(measure('height_'+B.STARS[c][0],r.d,B.BAGHDAD,find_),v,.3,`the astrolabe and ${c}`);const az=measure('bearing_'+B.STARS[c][0],r.d,B.BAGHDAD,find_);assert.ok(az>0&&az<180,c+' is rising');}
+ // The bowl: the same shadow as the sun's own height gives. The wheels: 254 turns of the moon in 19 years, exactly, from teeth alone
+ degrees(90-measure('height_sun',B.noon(B.LONGEST,B.ALEXANDRIA),B.ALEXANDRIA,find_),B.shadow(0,'alexandria').angle,.15,'the bowl and the sun');assert.equal(64*48*127*19,38*24*32*254);
+ console.log(`Age of Discovery: ${benches.length} benches, ${count} numbers agree.`);}
+
+// 10. Beyond Earth: every number in its texts, and the flight held against the rest of the Observatory
+{const F=await import('../assets/js/observatory/far.js'),{CENTER,ANDROMEDA}=await import('../assets/js/observatory/space.js'),stops=json('data/observatory/stops.json'),far=json('data/observatory/far.json');let count=0;const is=(got,want,by,why)=>assert.ok(Math.abs(got-want)<=by,`${why}: ${got}, not ${want}`);
+ const run={cannon:F.cannon,echo:F.echo,voyager:F.voyager,parallax:(v,c)=>F.sway(v,far.stars[c]),transit:F.transit,around:(v,c)=>F.around(v,far.figures[c]),s2:(v,c)=>F.s2(v,+c),lamp:F.lamp,hubble:F.spread,relic:F.relic};
+ for(const s of stops){assert.ok(s.expect.length,s.id);for(const x of s.expect){is(run[s.id](x.v,x.choice)[x.key],x.is,x.by,`${s.id} ${x.choice||''} at ${x.v}, ${x.key}`);count++;}}
+ // a ball on a round path keeps its height, and one thrown a little faster comes back to the mountain
+ {const c=F.cannon(4,'earth').circle,r=F.cannon(c+1e-6,'earth');assert.equal(r.fate,'orbits');const far_=r.path.map(p=>Math.hypot(...p));is(Math.max(...far_)/Math.min(...far_),1,1e-3,'a round path');assert.equal(F.cannon(c*Math.SQRT2+.01,'earth').fate,'leaves');}
+ // the star S2 obeys Kepler: the sweep from the dark point is the same in every year, although it is a hundred times faster at its nearest
+ {let fast=0,slow=9e9;for(let y=2002.5;y<2018;y+=.5){const s=F.s2(y).speed;fast=Math.max(fast,s);slow=Math.min(slow,s);}assert.ok(fast/slow>8,'S2 hurries past');}
+ // the center of the Milky Way lies 27,000 light-years off, Andromeda two and a half million; light from the edge started 13.8 billion years ago
+ is(Math.hypot(...CENTER)/1000,26.7,.4,'the center of the Milky Way');is(ANDROMEDA[2]/1e6,2.5,.08,'Andromeda');is(F.edge()[0],45.2,.4,'the edge, in billions of light-years');is(F.edge()[1],13.79,.04,'its age, in billions of years');
+ // the lists hold what the page says they hold
+ {const n=(f,k)=>file('data/observatory/'+f).length/k;assert.equal(n('far-stars.bin',11),10050);assert.equal(n('far-galaxies.bin',9),10042);}
+ console.log(`Beyond Earth: ${stops.length} stops, ${count} numbers agree.`);}
+
+// 11. The Celestial Sanctuary: the star that is named for a year did send its light then, and it can be seen at the hour that is given
+{const T=await import('../assets/js/observatory/lights.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con,ly,hip])=>({i,name,letter,con,ly,hip,mag:set.mag[i]})),sure=json('data/observatory/lights.json'),list=T.answers(set,names,sure),at=moment(2026,12,28),year=T.yearsAt(at);let found=0,close=0;
+ assert.ok(Math.abs(T.yearsAt(moment(2000,7,2))-2000.5)<.003);assert.ok(list.length>500&&list.every(s=>s.give>=.1&&s.give<=s.ly*.1+.05&&s.mag<=4.6));
+ // five distances that Hipparcos measured well, against the parallaxes of its second reduction (van Leeuwen 2007): Vega 130.23, Altair 194.95, Pollux 96.54, Regulus 41.13, Spica 13.06 thousandths of an arcsecond
+ for(const [n,plx] of [['Vega',130.23],['Altair',194.95],['Pollux',96.54],['Regulus',41.13],['Spica',13.06]]){const s=list.find(x=>x.name===n),ly=3261.564/plx;assert.ok(Math.abs(s.ly-ly)<=s.give,`${n}: ${s.ly} and ${ly}`);}
+ for(const lat of [64.1,40.7,0,-33.9])for(let y=1500;y<=2026;y++){const want=T.wanted(y),r=T.lightOf(list,want,year,lat);if(r.kind==='now')for(const s of [r.star,...r.others]){assert.ok(Math.abs(year-s.ly-want.y)<=Math.max(s.give,.3)+.5+1e-9,`${y}: ${s.name||s.hip} at ${s.ly}`);assert.ok(90-Math.abs(lat-s.dec)>12);}
+  else if(r.kind==='later')assert.ok(y>2015&&r.comes>year,y+' is on its way');else if(r.kind==='near')assert.ok(Math.abs(year-r.star.ly-want.y)<9,`${y}: the closest is ${r.star.ly}`);else assert.fail(`${y} has no answer: ${r.kind}`);found++;if(r.kind==='now')close++;}
+ assert.ok(close/found>.9,'most years have their star: '+close/found);assert.equal(T.lightOf(list,T.wanted(800),year,40).kind,'none');assert.equal(T.lightOf(list,T.wanted(2030),year,40).kind,'ahead');
+ // it stands high, in the dark, when the page says it does; and by the pole in summer, where it never gets dark, there is still an answer
+ for(const p of [{lat:40.7,lon:-74},{lat:-33.9,lon:151.2},{lat:64.1,lon:-21.9}])for(const y of [2001,1986,1968,1945,1914,1865]){const s=T.lightOf(list,T.wanted(y),year,p.lat).star,h=T.showing(at,p,set,s.i);assert.ok(h.alt>=11&&T.sunUp(h.d,p)<-11.5,`${y} from ${p.lat}: ${s.name} ${JSON.stringify(h)}`);assert.ok(Math.abs(T.stands(h.d,p,set,s.i).alt-h.alt)<.01);}
+ {const p={lat:69.6,lon:18.9},[a,b]=T.night(moment(2026,6,21,12),p);assert.ok(b>a&&b-a<.1);}
+ const records=json('data/observatory/light-events.json'),events=new Map(json('data/events.json').map(e=>[e.id,e]));assert.ok(records.length>200);for(const [id,name,,y,m,d] of records){const e=events.get(id);assert.equal(e.status,'published',id);assert.equal(e.title,name);assert.ok(e.date.start.startsWith((y<0?'-':'')+String(Math.abs(y)).padStart(4,'0')+(m?'-'+String(m).padStart(2,'0'):'')+(d?'-'+String(d).padStart(2,'0'):'')),id);}
+ console.log(`The Celestial Sanctuary: ${list.length} stars, ${found} years asked, ${Math.round(close/found*100)}% have a star of their own; ${records.length} records.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));

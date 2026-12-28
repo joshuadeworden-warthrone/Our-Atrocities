@@ -10,6 +10,7 @@ scripts/build_pages.py runs this.
 import hashlib, json, re
 from html import escape
 from pathlib import Path
+from build_icons import ICONS
 from build_museum_audio import fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,7 +162,9 @@ def exhibition(f, header, seo, version, footer, standards):
     take = lambda *ways: '<p class="mu-row">' + " ".join(f'<button type="button" class="btn" data-take="{k}">{es(en, sp)}</button>' for k, en, sp in ways) + "</p>"
     key = lambda k, en, sp: f'<div><dt><kbd>{k}</kbd></dt><dd>{es(en, sp)}</dd></div>'
     poster, longest, best = f["pictures"][f["poster"]], minutes(seconds(f, f["journeys"][0])), minutes(seconds(f, f["journeys"][1]))
-    icon = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">{d}</svg>'
+    # The site's line icons (data/icons.json), written into the page because the player shows and hides their parts.
+    part = lambda name, cls="": f'<g{cls and f' class="{cls}"'}>{ICONS[name]["svg"]}</g>'
+    icon = lambda d: f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
     button = lambda id_, en, sp, inner, more="": f'<button type="button" id="mu-{id_}" aria-label="{en}" data-es-label="{sp}" title="{en}"{more}>{inner}</button>'
     drawn = [f"drawings-{f['drawn']}"] if f.get("drawn") else []; names = SCRIPTS + drawn; v = "?v=" + stamp(*(ROOT / f"assets/js/museum/{s}.js" for s in names)); base = "./../assets/js/museum/"
     maps = {f"{base}{s}.js": f"{base}{s}.js{v}" for s in names}
@@ -186,23 +189,23 @@ def exhibition(f, header, seo, version, footer, standards):
 <p class="mu-caption" id="mu-caption" aria-hidden="true"><span></span></p>
 <div class="mu-bar" role="group" aria-label="Film controls" data-es-label="Controles de la película">
 <div class="mu-line-of-time"><div class="mu-peek" id="mu-peek" aria-hidden="true" hidden></div><div class="mu-ticks" id="mu-ticks" aria-hidden="true"></div><input type="range" id="mu-time" min="0" max="1" step="0.1" value="0" aria-label="Place in the film" data-es-label="Lugar en la película"></div>
-{button("prev", "Previous scene", "Escena anterior", icon('<path d="M6 5h2v14H6zM19 5v14L9 12z"/>'))}{button("play", "Play", "Reproducir", icon('<path class="is-play" d="M7 4.5v15L20 12z"/><path class="is-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'))}{button("next", "Next scene", "Escena siguiente", icon('<path d="M16 5h2v14h-2zM5 5v14l10-7z"/>'))}
+{button("prev", "Previous scene", "Escena anterior", icon(part("previous")))}{button("play", "Play", "Reproducir", icon(part("play", "is-play") + part("pause", "is-pause")))}{button("next", "Next scene", "Escena siguiente", icon(part("next")))}
 <span class="mu-clock" id="mu-clock"></span><span class="mu-gap"></span>
-<details class="mu-settings mu-chapters" id="mu-chapters"><summary aria-label="Chapters" data-es-label="Capítulos" title="Chapters">{icon('<path d="M4 5h3v3H4zM9 5.5h11v2H9zM4 10.5h3v3H4zM9 11h11v2H9zM4 16h3v3H4zM9 16.5h11v2H9z"/>')}</summary><div><ol id="mu-chapter-list"></ol></div></details>
-{button("bookmark", "Bookmark this moment", "Marcar este momento", icon('<path d="M6 3h12v18l-6-4.5L6 21zM8 5v12l4-3 4 3V5z"/>'))}{button("cc", "Subtitles", "Subtítulos", "<b>CC</b>", ' aria-pressed="true"')}{button("voice", "Voice", "Voz", icon('<path d="M4 9v6h4l5 4V5L8 9z"/><path class="is-wave" d="M15.5 8.5a5 5 0 0 1 0 7M17.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'), ' aria-pressed="true"')}
-<details class="mu-settings" id="mu-settings"><summary aria-label="Settings" data-es-label="Ajustes" title="Settings">{icon('<path d="M10 3h4l.6 2.6 1.7 1 2.6-.8 2 3.4-2 1.8v2l2 1.8-2 3.4-2.6-.8-1.7 1L14 21h-4l-.6-2.6-1.7-1-2.6.8-2-3.4 2-1.8v-2l-2-1.8 2-3.4 2.6.8 1.7-1zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>')}</summary><div>
+<details class="mu-settings mu-chapters" id="mu-chapters"><summary aria-label="Chapters" data-es-label="Capítulos" title="Chapters">{icon(part("chapters"))}</summary><div><ol id="mu-chapter-list"></ol></div></details>
+{button("bookmark", "Bookmark this moment", "Marcar este momento", icon(part("save")))}{button("cc", "Subtitles", "Subtítulos", "<b>CC</b>", ' aria-pressed="true"')}{button("voice", "Voice", "Voz", icon('<path class="is-wave" d="'.join(ICONS["volume"]["svg"].rsplit('<path d="', 1))), ' aria-pressed="true"')}
+<details class="mu-settings" id="mu-settings"><summary aria-label="Settings" data-es-label="Ajustes" title="Settings">{icon(part("settings"))}</summary><div>
 <label>{es("Journey", "Recorrido")}<select id="set-journey">{"".join(f'<option value="{x["id"]}" data-es="{e_(x["title"]["es"])}">{e_(x["title"]["en"])}</option>' for x in f["journeys"])}</select></label>
 <label>{es("Speed", "Velocidad")}<select id="set-rate">{option([("0.75", "0.75×"), ("1", "1×"), ("1.25", "1.25×"), ("1.5", "1.5×")])}</select></label><label>{es("Volume", "Volumen")}<input type="range" id="set-volume" min="0" max="1" step="0.05"></label><label>{es("Quiet sound under the voice", "Sonido suave bajo la voz")}<input type="range" id="set-music" min="0" max="1" step="0.05"></label>
 <p class="mu-switches"><button type="button" class="btn" id="mu-music" aria-pressed="true">{es("Quiet sound", "Sonido suave")}</button><button type="button" class="btn" id="mu-audio" aria-pressed="false">{es("Listen only", "Solo escuchar")}</button><button type="button" class="btn" id="mu-help">{es("Keyboard", "Teclado")}</button></p>
 {tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures in words", "Describir las imágenes con palabras")}{tick("each", "Stop after every scene", "Parar tras cada escena")}
 <label>Language / Idioma<select id="set-lang">{option([("en", "English"), ("es", "Español")])}</select></label><button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
-{button("full", "Full screen", "Pantalla completa", icon('<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>'))}
+{button("full", "Full screen", "Pantalla completa", icon(part("fullscreen")))}
 </div>
 <aside class="mu-lens" id="mu-lens" aria-label="Evidence" data-es-label="Pruebas" hidden><button type="button" class="mu-lens-close" id="mu-unlens">{es("Close, and go on with the film", "Cerrar y seguir con la película")}</button><div class="mu-lens-body"></div></aside>
 <p class="mu-tell" id="mu-tell" aria-live="polite" hidden></p>
 <div class="mu-care" id="mu-care" hidden><p></p><button type="button" class="mu-link" id="mu-hide">{es("Hide the picture", "Ocultar la imagen")}</button><button type="button" class="mu-link" id="mu-skip">{es("Skip this scene", "Saltar esta escena")}</button></div>
 </section>
-<div class="mu-dock" id="mu-dock" role="group" aria-label="Small player" data-es-label="Reproductor pequeño" hidden><button type="button" id="mu-dock-play" aria-label="Play">{icon('<path class="is-play" d="M7 4.5v15L20 12z"/><path class="is-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>')}</button><b id="mu-dock-name"></b><span id="mu-dock-time"></span><button type="button" class="mu-link" id="mu-dock-back">{es("Back to the film", "Volver a la película")}</button></div>
+<div class="mu-dock" id="mu-dock" role="group" aria-label="Small player" data-es-label="Reproductor pequeño" hidden><button type="button" id="mu-dock-play" aria-label="Play">{icon(part("play", "is-play") + part("pause", "is-pause"))}</button><b id="mu-dock-name"></b><span id="mu-dock-time"></span><button type="button" class="mu-link" id="mu-dock-back">{es("Back to the film", "Volver a la película")}</button></div>
 <dialog class="mu-keys" id="mu-keys" aria-labelledby="mu-keys-h"><h2 id="mu-keys-h">{es("Keyboard", "Teclado")}</h2><dl>{key("K", "Play or pause", "Reproducir o pausar")}{key("J / L", "Ten seconds back or on", "Diez segundos atrás o adelante")}{key("P / N", "Previous or next scene", "Escena anterior o siguiente")}{key("1–9", "Go to a chapter", "Ir a un capítulo")}{key("C", "Subtitles", "Subtítulos")}{key("M", "Voice", "Voz")}{key("S", "Quiet sound", "Sonido suave")}{key("A", "Listen only", "Solo escuchar")}{key("F", "Full screen", "Pantalla completa")}{key("E", "Evidence for this moment", "Pruebas de este momento")}{key("B", "Bookmark", "Marcar")}{key("?", "This list", "Esta lista")}</dl><button type="button" class="btn primary" id="mu-keys-close">{es("Close", "Cerrar")}</button></dialog>
 <p class="mu-under"><span id="mu-credit"></span><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
 <noscript><p class="mu-under">The film needs JavaScript. Everything it says is written below, with every source.</p></noscript>
