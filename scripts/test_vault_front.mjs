@@ -23,6 +23,11 @@ try{
   assert(await page.locator('.vault-begin').isHidden(),'a search shows its results under the search box');
   assert(await page.locator('#library-query').evaluate(e=>e===document.activeElement),'typing is not interrupted');
   await page.waitForFunction(()=>/tuskegee/i.test(document.querySelector('.record-card h3')?.textContent||''));
+  // The results come first: the themes close and wait under them, and go back to their place when the search is cleared.
+  const below=()=>page.evaluate(()=>!!(document.querySelector('#library-results').compareDocumentPosition(document.querySelector('#themes'))&Node.DOCUMENT_POSITION_FOLLOWING));
+  assert(await below(),`the themes come after the results at ${width}`);assert.equal(await page.locator('#themes').evaluate(d=>d.open),false,'the themes are closed during a search');
+  await page.fill('#library-query','');await page.waitForFunction(()=>!location.search);assert(!await below(),'without a search the themes stand above the records');
+  await page.fill('#library-query','Tuskegee');await page.waitForFunction(()=>/tuskegee/i.test(document.querySelector('.record-card h3')?.textContent||''));
   await page.click('.vault-home');await page.waitForSelector('.vault-begin',{state:'visible'});assert.equal(at(page),'index.html');
   assert.deepEqual(errors,[]);await page.close();
  }
