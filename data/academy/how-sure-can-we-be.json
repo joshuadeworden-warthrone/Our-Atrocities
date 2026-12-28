@@ -1,0 +1,670 @@
+{
+ "id": "how-sure-can-we-be",
+ "record": "iraq-wmd-claims",
+ "content": {
+  "en": "Claims made before a war and what was found afterwards. No violence is described",
+  "es": "Afirmaciones hechas antes de una guerra y lo que se halló después. No se describe violencia"
+ },
+ "scene": [
+  {
+   "en": "New York, February 5, 2003. The U.S. Secretary of State tells the United Nations Security Council that Iraq has weapons of mass destruction. That year the United States invades Iraq.",
+   "es": "Nueva York, 5 de febrero de 2003. El secretario de Estado de Estados Unidos dice ante el Consejo de Seguridad de las Naciones Unidas que Irak tiene armas de destrucción masiva. Ese año, Estados Unidos invade Irak."
+  },
+  {
+   "en": "Afterwards a search team, a Senate committee and a presidential commission go through what was claimed and what was known.",
+   "es": "Después, un equipo de búsqueda, un comité del Senado y una comisión presidencial repasan lo que se afirmó y lo que se sabía."
+  },
+  {
+   "en": "This archive gives every main claim one of five ratings. In this last lesson you do the rating, then compare with ours. Where you differ, you may be the one who is right.",
+   "es": "Este archivo da a cada afirmación principal una de cinco calificaciones. En esta última lección calificas tú, y luego comparas con la nuestra. Donde no coincidas, puede que quien acierte seas tú."
+  }
+ ],
+ "questions": [
+  {
+   "en": "What exactly is being claimed?",
+   "es": "¿Qué se afirma exactamente?"
+  },
+  {
+   "en": "What supports it, what stands against it, and how good is each?",
+   "es": "¿Qué la apoya, qué hay en contra, y qué tan bueno es cada cosa?"
+  },
+  {
+   "en": "What would change your mind?",
+   "es": "¿Qué te haría cambiar de opinión?"
+  }
+ ],
+ "passages": {
+  "bio": {
+   "source": "s9",
+   "from": {
+    "claim": "k1",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "Secretary of State Colin Powell, speaking to the United Nations Security Council, February 5, 2003",
+    "es": "Secretario de Estado Colin Powell, ante el Consejo de Seguridad de las Naciones Unidas, 5 de febrero de 2003"
+   },
+   "parts": [
+    {
+     "en": "There can be no doubt that Saddam Hussein has biological weapons and the capability to rapidly produce more, many more.",
+     "es": "No puede haber duda de que Sadam Husein tiene armas biológicas y la capacidad de producir rápidamente más, muchas más."
+    }
+   ]
+  },
+  "tons": {
+   "source": "s9",
+   "from": {
+    "claim": "k1",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "Secretary of State Colin Powell, speaking to the United Nations Security Council, February 5, 2003",
+    "es": "Secretario de Estado Colin Powell, ante el Consejo de Seguridad de las Naciones Unidas, 5 de febrero de 2003"
+   },
+   "parts": [
+    {
+     "en": "Our conservative estimate is that Iraq today has a stockpile of between 100 and 500 tons of chemical weapons agent.",
+     "es": "Nuestra estimación prudente es que Irak tiene hoy un arsenal de entre 100 y 500 toneladas de agente para armas químicas."
+    }
+   ]
+  },
+  "search": {
+   "source": "s3",
+   "from": {
+    "claim": "k2",
+    "side": "against",
+    "n": 0
+   },
+   "who": {
+    "en": "The report of the Iraq Survey Group, which searched Iraq after the invasion. Read aloud at a Senate hearing in 2004, where the group’s head answered “That is correct”",
+    "es": "Informe del Grupo de Investigación sobre Irak, que registró Irak tras la invasión. Leído en voz alta en una audiencia del Senado en 2004, donde el jefe del grupo respondió «Es correcto»"
+   },
+   "parts": [
+    {
+     "en": "The Iraq Survey Group has not found evidence that Saddam Hussein possessed weapons of mass destruction stocks prior to the war.",
+     "es": "El Grupo de Investigación sobre Irak no ha hallado pruebas de que Sadam Husein poseyera arsenales de armas de destrucción masiva antes de la guerra."
+    }
+   ]
+  },
+  "single": {
+   "source": "s1",
+   "from": {
+    "claim": "k4",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "U.S. Senate Intelligence Committee, conclusions of its 2004 report on the prewar intelligence",
+    "es": "Comité de Inteligencia del Senado de Estados Unidos, conclusiones de su informe de 2004 sobre la inteligencia previa a la guerra"
+   },
+   "parts": [
+    {
+     "en": "Intelligence reports did indicate that Iraq may have had a mobile biological weapons program,",
+     "es": "Los informes de inteligencia sí indicaban que Irak podía haber tenido un programa móvil de armas biológicas,"
+    },
+    {
+     "en": "but most of the reporting was from a single human intelligence (HUMINT) source",
+     "es": "pero la mayor parte de la información procedía de una sola fuente de inteligencia humana (HUMINT)"
+    }
+   ]
+  },
+  "certain": {
+   "source": "s1",
+   "from": {
+    "claim": "k4",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "U.S. Senate Intelligence Committee, conclusions of its 2004 report on the prewar intelligence",
+    "es": "Comité de Inteligencia del Senado de Estados Unidos, conclusiones de su informe de 2004 sobre la inteligencia previa a la guerra"
+   },
+   "parts": [
+    {
+     "en": "intelligence analysts did not have enough information to state with certainty that Iraq \"has\" these weapons.",
+     "es": "los analistas de inteligencia no tenían información suficiente para afirmar con certeza que Irak «tiene» estas armas."
+    }
+   ]
+  },
+  "failure": {
+   "source": "s4",
+   "from": {
+    "claim": "k4",
+    "side": "evidence",
+    "n": 2
+   },
+   "who": {
+    "en": "The presidential commission on intelligence about weapons of mass destruction, report of March 31, 2005",
+    "es": "La comisión presidencial sobre la inteligencia acerca de las armas de destrucción masiva, informe del 31 de marzo de 2005"
+   },
+   "parts": [
+    {
+     "en": "The Intelligence Community’s performance in assessing Iraq’s pre-war weapons of mass destruction programs was a major intelligence failure.",
+     "es": "La actuación de la Comunidad de Inteligencia al evaluar los programas iraquíes de armas de destrucción masiva antes de la guerra fue un gran fracaso de inteligencia."
+    }
+   ]
+  },
+  "asfact": {
+   "source": "s5",
+   "from": {
+    "claim": "k6",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "The chairman of the Senate Intelligence Committee, presenting its later reports, June 5, 2008",
+    "es": "El presidente del Comité de Inteligencia del Senado, al presentar sus informes posteriores, 5 de junio de 2008"
+   },
+   "parts": [
+    {
+     "en": "In making the case for war, the Administration repeatedly presented intelligence as fact when in reality it was unsubstantiated, contradicted, or even non-existent.",
+     "es": "Al defender la guerra, el Gobierno presentó repetidamente la inteligencia como un hecho cuando en realidad carecía de fundamento, estaba contradicha o ni siquiera existía."
+    }
+   ]
+  },
+  "stood": {
+   "source": "s4",
+   "from": {
+    "claim": "k6",
+    "side": "against",
+    "n": 1
+   },
+   "who": {
+    "en": "The presidential commission on intelligence about weapons of mass destruction, report of March 31, 2005",
+    "es": "La comisión presidencial sobre la inteligencia acerca de las armas de destrucción masiva, informe del 31 de marzo de 2005"
+   },
+   "parts": [
+    {
+     "en": "these analysts reiterated their strong belief in the validity and soundness of their pre-war judgments at the time they were made.",
+     "es": "estos analistas reiteraron su firme convicción de que sus juicios previos a la guerra eran válidos y sólidos en el momento en que se hicieron."
+    }
+   ]
+  },
+  "nopress": {
+   "source": "s1",
+   "from": {
+    "claim": "k5",
+    "side": "against",
+    "n": 0
+   },
+   "who": {
+    "en": "U.S. Senate Intelligence Committee, conclusions of its 2004 report on the prewar intelligence",
+    "es": "Comité de Inteligencia del Senado de Estados Unidos, conclusiones de su informe de 2004 sobre la inteligencia previa a la guerra"
+   },
+   "parts": [
+    {
+     "en": "The Committee did not find any evidence that Administration officials attempted to coerce, influence or pressure analysts to change their judgments related to Iraq's weapons of mass destruction capabilities.",
+     "es": "El Comité no halló ninguna prueba de que funcionarios del Gobierno intentaran coaccionar, influir o presionar a los analistas para que cambiaran sus juicios sobre las capacidades iraquíes de armas de destrucción masiva."
+    }
+   ]
+  },
+  "nochange": {
+   "source": "s4",
+   "from": {
+    "claim": "k5",
+    "side": "against",
+    "n": 1
+   },
+   "who": {
+    "en": "The presidential commission on intelligence about weapons of mass destruction, report of March 31, 2005",
+    "es": "La comisión presidencial sobre la inteligencia acerca de las armas de destrucción masiva, informe del 31 de marzo de 2005"
+   },
+   "parts": [
+    {
+     "en": "No analytical judgments were changed in response to political pressure to reach a particular conclusion.",
+     "es": "No se cambió ningún juicio analítico en respuesta a presiones políticas para llegar a una conclusión determinada."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "kind": "choose",
+   "question": 0,
+   "passage": "bio",
+   "link": "k1",
+   "say": {
+    "en": "The five ratings, in this archive’s words. Established: supported by strong and converging evidence. Well documented: credible documentation supports the finding. Contested: significant disagreement remains. Unproven: insufficient evidence to establish the claim. Disproven: reliable evidence contradicts the claim. Now the first claim to rate: “Before the 2003 invasion, the U.S. government said Iraq had chemical and biological weapons.”",
+    "es": "Las cinco calificaciones, con las palabras de este archivo. Establecido: respaldado por pruebas sólidas y coincidentes. Bien documentado: lo respalda documentación fiable. Disputado: sigue habiendo un desacuerdo importante. No probado: no hay pruebas suficientes para darlo por cierto. Refutado: pruebas fiables lo contradicen. Ahora, la primera afirmación que vas a calificar: «Antes de la invasión de 2003, el gobierno de Estados Unidos dijo que Irak tenía armas químicas y biológicas»."
+   },
+   "ask": {
+    "en": "How would you rate that claim?",
+    "es": "¿Cómo calificarías esa afirmación?"
+   },
+   "options": [
+    {
+     "right": true,
+     "text": {
+      "en": "Established",
+      "es": "Establecido"
+     },
+     "reply": {
+      "en": "This archive agrees. The speech is on the record, and a Senate committee quotes the same judgment from the intelligence estimate. Notice what you rated: that it was said. Whether it was true is a different claim, and it gets its own rating.",
+      "es": "Este archivo coincide. El discurso consta, y un comité del Senado cita el mismo juicio de la estimación de inteligencia. Fíjate en qué calificaste: que se dijo. Si era verdad es otra afirmación, y lleva su propia calificación."
+     }
+    },
+    {
+     "text": {
+      "en": "Contested",
+      "es": "Disputado"
+     },
+     "reply": {
+      "en": "Nobody disputes that this was said. Read the claim again, slowly. It is about what the government said, not about what Iraq had.",
+      "es": "Nadie discute que esto se dijo. Lee otra vez la afirmación, despacio. Trata de lo que dijo el gobierno, no de lo que tenía Irak."
+     }
+    },
+    {
+     "text": {
+      "en": "Disproven",
+      "es": "Refutado"
+     },
+     "reply": {
+      "en": "You have rated a different claim: that Iraq had the weapons. This one says only that the government said so, and the speech is on the record. Before you rate anything, pin down exactly what is claimed.",
+      "es": "Has calificado otra afirmación: que Irak tenía las armas. Esta solo dice que el gobierno lo dijo, y el discurso consta. Antes de calificar nada, precisa exactamente qué se afirma."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 1,
+   "passage": "single",
+   "target": 1,
+   "say": {
+    "en": "Before rating whether it was true, look at what one of the claims rested on. A Senate committee went back through the intelligence.",
+    "es": "Antes de calificar si era verdad, mira en qué se apoyaba una de las afirmaciones. Un comité del Senado repasó la inteligencia."
+   },
+   "ask": {
+    "en": "Tap the words that should lower your confidence.",
+    "es": "Toca las palabras que deberían rebajar tu confianza."
+   },
+   "miss": {
+    "en": "Those words say what the reports pointed to. Look for how many people it all came from.",
+    "es": "Esas palabras dicen a qué apuntaban los informes. Busca de cuántas personas venía todo."
+   },
+   "reply": {
+    "en": "Yes. Many reports, one person behind most of them. Ten reports from one source are one source. Count sources, not pages.",
+    "es": "Sí. Muchos informes, una sola persona detrás de la mayoría. Diez informes de una fuente son una fuente. Cuenta fuentes, no páginas."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "tons",
+   "then": "search",
+   "link": "k2",
+   "say": {
+    "en": "Now the claim itself: “Iraq had stockpiles of chemical and biological weapons when the United States invaded.” Here is the claim as it was made. Rate it, and you will see what was found afterwards.",
+    "es": "Ahora la afirmación misma: «Irak tenía arsenales de armas químicas y biológicas cuando Estados Unidos invadió». Aquí está tal como se hizo. Califícala, y verás qué se halló después."
+   },
+   "ask": {
+    "en": "How would you rate it?",
+    "es": "¿Cómo la calificarías?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Contested",
+      "es": "Disputado"
+     },
+     "reply": {
+      "en": "Contested needs serious evidence on both sides. On one side is an estimate made before anyone could look. On the other, below, is a search of the country afterwards. This archive rates it Disproven.",
+      "es": "Disputado exige pruebas serias de ambos lados. De un lado hay una estimación hecha antes de que nadie pudiera mirar. Del otro, abajo, un registro del país hecho después. Este archivo la califica como Refutada."
+     }
+    },
+    {
+     "text": {
+      "en": "Unproven",
+      "es": "No probado"
+     },
+     "reply": {
+      "en": "Close, and worth getting exactly right. Unproven fits when the evidence is missing. Here people went and looked, below, and what they found contradicts the claim. That is Disproven.",
+      "es": "Cerca, y vale la pena afinarlo. No probado encaja cuando faltan pruebas. Aquí alguien fue y miró, abajo, y lo que halló contradice la afirmación. Eso es Refutado."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "Disproven",
+      "es": "Refutado"
+     },
+     "reply": {
+      "en": "This archive agrees. The team that searched Iraq found no stocks, below, and a presidential commission then called the prewar assessments wrong. The difference from Unproven matters: nobody merely failed to prove it. They looked, and reliable evidence says otherwise.",
+      "es": "Este archivo coincide. El equipo que registró Irak no halló arsenales, abajo, y una comisión presidencial dijo después que las evaluaciones previas a la guerra estaban equivocadas. La diferencia con No probado importa: no es que nadie lograra probarlo. Miraron, y pruebas fiables dicen lo contrario."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "certain",
+   "then": "failure",
+   "link": "k4",
+   "say": {
+    "en": "Next claim: “The prewar intelligence overstated what was actually known.” One inquiry’s finding is here. A second will appear after you answer.",
+    "es": "Siguiente afirmación: «La inteligencia previa a la guerra exageró lo que de verdad se sabía». Aquí está la conclusión de una investigación. Una segunda aparecerá cuando respondas."
+   },
+   "ask": {
+    "en": "How would you rate it?",
+    "es": "¿Cómo la calificarías?"
+   },
+   "options": [
+    {
+     "right": true,
+     "text": {
+      "en": "Established",
+      "es": "Establecido"
+     },
+     "reply": {
+      "en": "This archive agrees, because of what appears below: a second inquiry, set up separately, reached the same finding. Established asks for evidence that converges from more than one direction.",
+      "es": "Este archivo coincide, por lo que aparece abajo: una segunda investigación, organizada por separado, llegó a la misma conclusión. Establecido pide pruebas que coincidan desde más de una dirección."
+     }
+    },
+    {
+     "text": {
+      "en": "Well documented",
+      "es": "Bien documentado"
+     },
+     "reply": {
+      "en": "A fair rating on the one passage you had. Now read the second inquiry, below. With two separate bodies reaching the same finding, this archive goes one step up, to Established.",
+      "es": "Una calificación justa con el único pasaje que tenías. Ahora lee la segunda investigación, abajo. Con dos organismos distintos que llegan a la misma conclusión, este archivo sube un escalón, a Establecido."
+     }
+    },
+    {
+     "text": {
+      "en": "Contested",
+      "es": "Disputado"
+     },
+     "reply": {
+      "en": "Contested needs a serious voice on the other side. In the sources this archive opened, both inquiries, below and above, say the same thing.",
+      "es": "Disputado exige una voz seria del otro lado. En las fuentes que este archivo abrió, las dos investigaciones, arriba y abajo, dicen lo mismo."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "asfact",
+   "then": "stood",
+   "link": "k6",
+   "say": {
+    "en": "A harder one: “Officials knowingly misled the public about the threat from Iraq.” Read one voice, rate, and another will appear.",
+    "es": "Una más difícil: «Los funcionarios engañaron a sabiendas al público sobre la amenaza de Irak». Lee una voz, califica, y aparecerá otra."
+   },
+   "ask": {
+    "en": "How would you rate it?",
+    "es": "¿Cómo la calificarías?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Established",
+      "es": "Establecido"
+     },
+     "reply": {
+      "en": "The passage is strong, and it comes from a committee chairman. But he spoke for a 10 to 5 majority, and the claim says “knowingly”. Read the second voice, below: the analysts stood by their judgments. This archive rates it Contested.",
+      "es": "El pasaje es fuerte, y viene del presidente de un comité. Pero hablaba por una mayoría de 10 contra 5, y la afirmación dice «a sabiendas». Lee la segunda voz, abajo: los analistas sostuvieron sus juicios. Este archivo la califica como Disputada."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "Contested",
+      "es": "Disputado"
+     },
+     "reply": {
+      "en": "This archive agrees. One side: officials presented intelligence as fact when it was not. The other, below: the main weapons claims matched what the analysts themselves believed. The word that keeps it open is “knowingly”. No source this archive opened settles what officials knew to be untrue.",
+      "es": "Este archivo coincide. De un lado: los funcionarios presentaron la inteligencia como un hecho cuando no lo era. Del otro, abajo: las principales afirmaciones sobre armas coincidían con lo que creían los propios analistas. La palabra que lo deja abierto es «a sabiendas». Ninguna fuente que este archivo abrió resuelve qué sabían los funcionarios que era falso."
+     }
+    },
+    {
+     "text": {
+      "en": "Disproven",
+      "es": "Refutado"
+     },
+     "reply": {
+      "en": "Nothing here contradicts it. The passage you just read supports it. Disproven needs reliable evidence against, and the second voice, below, is only a reason for doubt.",
+      "es": "Nada aquí la contradice. El pasaje que acabas de leer la apoya. Refutado exige pruebas fiables en contra, y la segunda voz, abajo, es solo un motivo de duda."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "nopress",
+   "then": "nochange",
+   "link": "k5",
+   "say": {
+    "en": "And the closest call: “Officials pressured intelligence analysts to change their judgments.” Two inquiries looked for it. Here is the first.",
+    "es": "Y la más ajustada: «Los funcionarios presionaron a los analistas de inteligencia para que cambiaran sus juicios». Dos investigaciones lo buscaron. Aquí está la primera."
+   },
+   "ask": {
+    "en": "How would you rate it?",
+    "es": "¿Cómo la calificarías?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Disproven",
+      "es": "Refutado"
+     },
+     "reply": {
+      "en": "You can defend that. Two inquiries looked and found nothing, and the second, below, says flatly that no judgment was changed. This archive stops one step short, at Unproven. Its reason: both inquiries looked only at analysts, and not finding evidence is weaker than finding evidence against. If you weigh the second passage more heavily than this archive did, say so and say why. That is what rating is.",
+      "es": "Puedes defenderlo. Dos investigaciones buscaron y no hallaron nada, y la segunda, abajo, dice sin rodeos que no se cambió ningún juicio. Este archivo se queda un escalón antes, en No probado. Su razón: las dos investigaciones solo miraron a los analistas, y no hallar pruebas es más débil que hallar pruebas en contra. Si das más peso al segundo pasaje que este archivo, dilo y di por qué. En eso consiste calificar."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "Unproven",
+      "es": "No probado"
+     },
+     "reply": {
+      "en": "This archive agrees, and admits it is a close call. Two inquiries looked and found no evidence. What is missing is any analyst’s account or document showing a judgment changed under pressure. The second passage, below, goes further than the first, and a careful reader could lean toward Disproven.",
+      "es": "Este archivo coincide, y admite que es ajustado. Dos investigaciones buscaron y no hallaron pruebas. Lo que falta es el relato de algún analista o un documento que muestre un juicio cambiado bajo presión. El segundo pasaje, abajo, va más lejos que el primero, y un lector cuidadoso podría inclinarse por Refutado."
+     }
+    },
+    {
+     "text": {
+      "en": "Established",
+      "es": "Establecido"
+     },
+     "reply": {
+      "en": "Read the passage again. It says the committee did not find evidence of pressure. That is the opposite of support.",
+      "es": "Lee otra vez el pasaje. Dice que el comité no halló pruebas de presión. Eso es lo contrario de un apoyo."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "nopress",
+   "say": {
+    "en": "A rating is a statement about the evidence so far. So the last question is always the same. Take the claim you just rated, that officials pressured analysts, which this archive calls Unproven.",
+    "es": "Una calificación es una afirmación sobre las pruebas hasta ahora. Por eso la última pregunta es siempre la misma. Toma la afirmación que acabas de calificar, que los funcionarios presionaron a los analistas, que este archivo llama No probada."
+   },
+   "ask": {
+    "en": "What would change that rating?",
+    "es": "¿Qué cambiaría esa calificación?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Many more people saying it happened",
+      "es": "Mucha más gente diciendo que ocurrió"
+     },
+     "reply": {
+      "en": "How many people say a thing is not evidence for it. Ask what any of them saw or hold.",
+      "es": "Cuánta gente dice una cosa no es prueba de ella. Pregunta qué vio o qué tiene en la mano cada uno."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "An analyst’s own account, or a document, showing a judgment changed under pressure",
+      "es": "El relato de un analista, o un documento, que muestre un juicio cambiado bajo presión"
+     },
+     "reply": {
+      "en": "Yes. That is the kind of evidence the claim is missing, and one good piece of it would move the rating. If you cannot say what would change your mind about a claim, you are not rating it. You are defending it.",
+      "es": "Sí. Esa es la clase de prueba que le falta a la afirmación, y una sola pieza buena movería la calificación. Si no puedes decir qué te haría cambiar de opinión sobre una afirmación, no la estás calificando. La estás defendiendo."
+     }
+    },
+    {
+     "text": {
+      "en": "Nothing. Two inquiries have settled it",
+      "es": "Nada. Dos investigaciones lo han resuelto"
+     },
+     "reply": {
+      "en": "Then you would have rated it Disproven. Even then a rating stays open to new evidence. Both inquiries looked only at analysts.",
+      "es": "Entonces la habrías calificado como Refutada. Aun así, una calificación sigue abierta a pruebas nuevas. Las dos investigaciones solo miraron a los analistas."
+     }
+    }
+   ]
+  }
+ ],
+ "learned": [
+  [
+   {
+    "en": "Pin down the claim before you rate it.",
+    "es": "Precisa la afirmación antes de calificarla."
+   },
+   {
+    "en": "“They said it” was Established. “It was true” was Disproven.",
+    "es": "«Lo dijeron» quedó Establecido. «Era verdad» quedó Refutado."
+   }
+  ],
+  [
+   {
+    "en": "Count sources, not reports.",
+    "es": "Cuenta fuentes, no informes."
+   },
+   {
+    "en": "Most of the reporting on one program came from a single person.",
+    "es": "La mayor parte de la información sobre un programa venía de una sola persona."
+   }
+  ],
+  [
+   {
+    "en": "Unproven and Disproven are different.",
+    "es": "No probado y Refutado son cosas distintas."
+   },
+   {
+    "en": "One means the evidence is missing. The other means someone looked and found the opposite.",
+    "es": "Uno significa que faltan pruebas. El otro, que alguien miró y halló lo contrario."
+   }
+  ],
+  [
+   {
+    "en": "Agreement from separate inquiries raises a rating.",
+    "es": "Que coincidan investigaciones separadas sube una calificación."
+   },
+   {
+    "en": "Two bodies each found the intelligence overstated.",
+    "es": "Dos organismos concluyeron, cada uno, que la inteligencia exageraba."
+   }
+  ],
+  [
+   {
+    "en": "Say what would change your mind.",
+    "es": "Di qué te haría cambiar de opinión."
+   },
+   {
+    "en": "A rating describes the evidence so far. Name the evidence that would move it.",
+    "es": "Una calificación describe las pruebas hasta ahora. Nombra la prueba que la movería."
+   }
+  ]
+ ],
+ "doubt": [
+  {
+   "en": "The ratings here are this archive’s own judgments. They are not an official verdict, and on the claim about pressure a careful reader could differ.",
+   "es": "Las calificaciones son juicios de este archivo. No son un veredicto oficial, y en la afirmación sobre la presión un lector cuidadoso podría discrepar."
+  },
+  {
+   "en": "You rated each claim on one or two short passages. The archive’s ratings rest on more than is shown here. Read the full record before you settle.",
+   "es": "Calificaste cada afirmación con uno o dos pasajes breves. Las calificaciones del archivo se apoyan en más de lo que aquí se muestra. Lee el registro completo antes de decidir."
+  },
+  {
+   "en": "Every source in this lesson is American and official. No Iraqi voice and no United Nations inspector is quoted.",
+   "es": "Todas las fuentes de esta lección son estadounidenses y oficiales. No se cita ninguna voz iraquí ni a ningún inspector de las Naciones Unidas."
+  },
+  {
+   "en": "The search team’s report is quoted as it was read aloud at a Senate hearing. We did not open the report itself.",
+   "es": "El informe del equipo de búsqueda se cita tal como se leyó en una audiencia del Senado. No abrimos el informe mismo."
+  },
+  {
+   "en": "The 2008 statement was made for a committee majority of 10 to 5. The minority’s views are not quoted here.",
+   "es": "La declaración de 2008 se hizo en nombre de una mayoría del comité de 10 contra 5. Las opiniones de la minoría no se citan aquí."
+  },
+  {
+   "en": "The Spanish wording of every quotation is our own translation. The English is the original.",
+   "es": "La versión en español de cada cita es traducción nuestra. El inglés es el original."
+  },
+  {
+   "en": "No historian or teacher has reviewed this lesson yet.",
+   "es": "Ningún historiador ni docente ha revisado todavía esta lección."
+  }
+ ],
+ "next": [
+  {
+   "url": "events/iraq-wmd-claims.html",
+   "name": {
+    "en": "Read the full record",
+    "es": "Lee el registro completo"
+   },
+   "why": {
+    "en": "All six rated claims, with every passage for and against.",
+    "es": "Las seis afirmaciones calificadas, con cada pasaje a favor y en contra."
+   }
+  },
+  {
+   "url": "methodology.html#claim-ratings",
+   "name": {
+    "en": "How this archive rates a claim",
+    "es": "Cómo califica este archivo una afirmación"
+   },
+   "why": {
+    "en": "The rules behind the five ratings.",
+    "es": "Las reglas detrás de las cinco calificaciones."
+   }
+  },
+  {
+   "url": "workspace.html#cases",
+   "name": {
+    "en": "Be the investigator",
+    "es": "Investiga tú"
+   },
+   "why": {
+    "en": "Use all eight skills on cases where the documents arrive one at a time.",
+    "es": "Usa las ocho destrezas en casos donde los documentos llegan uno por uno."
+   }
+  }
+ ],
+ "uses": {
+  "s1": {
+   "en": "the Senate committee’s findings on the intelligence",
+   "es": "las conclusiones del comité del Senado sobre la inteligencia"
+  },
+  "s3": {
+   "en": "what the search of Iraq found",
+   "es": "lo que halló el registro de Irak"
+  },
+  "s4": {
+   "en": "the presidential commission’s findings",
+   "es": "las conclusiones de la comisión presidencial"
+  },
+  "s5": {
+   "en": "the committee chairman’s statement of 2008",
+   "es": "la declaración del presidente del comité en 2008"
+  },
+  "s9": {
+   "en": "the claims as they were made at the United Nations",
+   "es": "las afirmaciones tal como se hicieron en las Naciones Unidas"
+  }
+ }
+}
