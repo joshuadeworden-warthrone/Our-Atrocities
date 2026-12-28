@@ -42,7 +42,14 @@ GROUPS = [  # The four panels of the launcher
     ("Remembrance", "Recordar", [
         ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
         ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
-        ("humanity", "progress.html", "Acts of Humanity", "Actos de humanidad", "humanity", "progress repair good progreso reparacion")]),
+        ("humanity", "progress.html", "Acts of Humanity", "Actos de humanidad", "humanity", "progress repair good progreso reparacion"),
+        ("about", "about.html", "Our Mission", "Nuestra misión", "mission", "about mission who we are guardians acerca guardianes")]),
+]
+INSIDE = [  # The pages inside Our Mission. They are listed there; here they can be pinned and asked for
+    ("support", "support.html", "Support Our Mission", "Apoyar nuestra misión", "mission", "donate donation contribute give money fund donar donacion contribuir apoyo"),
+    ("guardians", "guardians.html", "Guardians of History", "Guardianes de la Historia", "mission", "community join member card emblem comunidad unirse tarjeta"),
+    ("giving", "give-to-humanity.html", "Give to Humanity", "Dar a la humanidad", "mission", "charity charities check caridad organizaciones ayuda"),
+    ("funding", "funding.html", "Funding and Independence", "Financiación e independencia", "mission", "money financial transparency policy editorial dinero finanzas politica"),
 ]
 OWN = [  # A visitor's own things. They can be pinned and asked for; the Sanctuary's page offers them too
     ("altar", "sanctuary.html#inside=altar", "My altar", "Mi altar", "altar", "altar personal candles velas"),
@@ -58,7 +65,6 @@ LESS = [  # The quiet row at the foot
     ("transparency", "transparency.html", "Transparency", "Transparencia", "lens", "coverage verification cobertura"),
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
     ("report", "report.html", "Report a mistake", "Informar de un error", "contested", "error wrong contact contacto"),
-    ("about", "about.html", "About Our Mission", "Nuestra misión", "people", "about mission support donate acerca donar"),
 ]
 QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
     ("wall", "people/names.html", "Wall of names", "Muro de nombres", "wall", "remembrance wall memorial names human cost muro del recuerdo nombres"),
@@ -77,11 +83,12 @@ SAYS = {
     "accountability": ("What leaders did and answered for", "Lo que hicieron los líderes"),
     "flame": ("Light a candle to remember", "Enciende una vela para recordar"), "stolen": ("The victims of serial killers", "Víctimas de asesinos en serie"),
     "humanity": ("Rescue, repair and progress", "Rescate, reparación y progreso"),
+    "about": ("Why we exist, and how to help", "Por qué existimos y cómo ayudar"),
 }
 # Questions to try, under Theia's line. Each opens the Vault on Theia's answer.
 # Spanish questions are not all understood yet, so there each one looks for its subject.
 ASKS = [("What happened at My Lai?", "¿Qué pasó en My Lai?", "My Lai"), ("How many people died in the Holocaust?", "¿Cuántas personas murieron en el Holocausto?", "Holocausto"), ("What was MKUltra?", "¿Qué fue MKUltra?", "MKUltra")]
-ALL = MAIN + [p for g in GROUPS for p in g[2]] + OWN + LESS + QUIET
+ALL = MAIN + [p for g in GROUPS for p in g[2]] + INSIDE + OWN + LESS + QUIET
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
 ico = lambda name, root: icon(name, root, VERSION, "ico ico-now" if name == "now" else "ico")

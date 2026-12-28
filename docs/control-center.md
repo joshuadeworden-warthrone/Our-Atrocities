@@ -3,7 +3,7 @@
 The menu on every page. It replaced "More" and is also Theia's command line.
 
 ## Where things are
-- `scripts/build_control_center.py` is the only list of destinations: `MAIN` (in the header), `GROUPS` (the four columns), `OWN` (a visitor's own things in the Sanctuary), `LESS` (the foot, for pages without an emblem of their own and for how we work), `QUIET` (views inside a page, such as the wall of names in Human Cost: not listed, but Theia's line finds them and an old pin keeps working). It writes the header and phone row into every page and `data/control-center.json` for the script. To add a page, add one line there and run `python3 scripts/build_pages.py`.
+- `scripts/build_control_center.py` is the only list of destinations: `MAIN` (in the header), `GROUPS` (the four columns), `OWN` (a visitor's own things in the Sanctuary), `LESS` (the foot, for pages without an emblem of their own and for how we work), `QUIET` (views inside a page, such as the wall of names in Human Cost: not listed, but Theia's line finds them and an old pin keeps working), `INSIDE` (pages reached from Our Mission: they can be found and pinned, but the menu does not list them). It writes the header and phone row into every page and `data/control-center.json` for the script. To add a page, add one line there and run `python3 scripts/build_pages.py`.
 - `assets/js/shared-navigation.js` opens and closes the menu and has the keys. It is on every page and small.
 - `assets/js/control-center.js` is everything personal. It is fetched when someone points at, focuses or opens the menu.
 - `assets/css/control-center.css` is the look, the header included. Icons: `docs/icons.md`.
