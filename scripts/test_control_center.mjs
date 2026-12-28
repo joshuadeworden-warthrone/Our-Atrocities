@@ -24,6 +24,9 @@ const PARTS = {
     for (const [n, x] of Object.entries(read('data/emblems.json'))) assert.ok(fs.existsSync(`assets/img/emblems/masters/${n}.png`) && (x.master_only || fs.existsSync(`assets/img/emblems/${n}-96.webp`)), `emblem ${n}`); assert.ok(!/emblems\/(verified|offering)/.test(fs.readFileSync('index.html', 'utf8')), 'the checkmark is only for verified evidence');
     const used = new Set(); for (const f of ['atlas.html', 'index.html', 'events/my-lai-massacre.html', 'museum/galileo.html']) for (const m of fs.readFileSync(f, 'utf8').matchAll(/icons\.svg\?v=\w+#([\w-]+)/g)) used.add(m[1]);
     for (const m of fs.readFileSync('assets/js/control-center.js', 'utf8').matchAll(/icon: '([\w-]+)'|ico\('([\w-]+)'\)/g)) used.add(m[1] || m[2]); for (const n of used) assert.ok(icons[n], `icon ${n} is drawn`);
+    // The Sanctuary's own names, through the short map in ui.js.
+    const rooms = fs.readdirSync('assets/js/sanctuary').map(f => fs.readFileSync('assets/js/sanctuary/' + f, 'utf8')).join('\n'), map = Object.fromEntries([...rooms.match(/, ICON = \{(.+?)\};/)[1].matchAll(/([\w]+): '([\w-]+)'/g)].map(m => [m[1], m[2]]));
+    const called = [...rooms.matchAll(/icon(?:Btn)?\((?:[^'()\n]*\? )?'([\w-]+)'(?: : '([\w-]+)')?/g)].flatMap(m => [m[1], m[2]]).filter(Boolean); assert.ok(called.length > 40); for (const n of [...called, ...Object.keys(map)]) assert.ok(icons[map[n] || n], `the Sanctuary's icon ${n} is drawn`);
     for (const id of Object.keys(data.films)) assert.ok(fs.existsSync(`museum/${id}.html`), id);
     for (const p of data.places.filter(p => /#inside=/.test(p.href))) assert.match(fs.readFileSync('assets/js/sanctuary/ui.js', 'utf8'), new RegExp(`inside=\\([^)]*${p.href.split('=')[1]}`), p.id);
   },

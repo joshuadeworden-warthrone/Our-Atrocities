@@ -11,7 +11,7 @@
     feed: { w: 1080, h: 1350, label: 'Feed post', hint: 'Instagram, Threads' },
     story: { w: 1080, h: 1920, label: 'Story', hint: 'Instagram, TikTok, WhatsApp' }
   };
-  var INK = '#f6f2ea', SOFT = '#ccd3de', MUTED = '#97a1b1', GOLD = '#d9b67c', BACK = '#090c13', LINE = '#2a3342';
+  var INK = '#f6f2ea', SOFT = '#d9d2c6', MUTED = '#a89f91', GOLD = '#d9b67c', BACK = '#0d0c0b', LINE = '#37322a';
   var SERIF = '"OA Card Serif", Georgia, serif', SANS = '"OA Card Sans", system-ui, sans-serif', WORDMARK = '"OA Wordmark", Georgia, serif';
 
   function esc(s) {
@@ -182,7 +182,7 @@
       });
     });
     var m = project(at.lng, at.lat);
-    g.fillStyle = 'rgba(9,12,19,.35)'; g.beginPath(); g.arc(m[0], m[1], 30, 0, 7); g.fill();
+    g.fillStyle = 'rgba(13,12,11,.35)'; g.beginPath(); g.arc(m[0], m[1], 30, 0, 7); g.fill();
     g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.arc(m[0], m[1], 30, 0, 7); g.stroke();
     g.fillStyle = color; g.beginPath(); g.arc(m[0], m[1], 10, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke();
   }
@@ -212,7 +212,7 @@
     var q = make(0, 'M'); q.addData(url); q.make();
     var n = q.getModuleCount(), cell = Math.floor(size / (n + 6)), inner = cell * n, pad = Math.round((size - inner) / 2);
     g.fillStyle = '#fff'; g.beginPath(); if (g.roundRect) g.roundRect(x, y, size, size, 10); else g.rect(x, y, size, size); g.fill();
-    g.fillStyle = '#0a0d14';
+    g.fillStyle = '#0e0d0c';
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(x + pad + c * cell, y + pad + r * cell, cell, cell);
   }
 
@@ -249,7 +249,7 @@
     // Facts sit at a fixed height, so a row of cards lines up.
     var fx = p.facts, facts = tall ? d.facts : d.facts.slice(0, 2), start = tall ? t.x : edge + 58, room = tall ? t.w : 850 - start, gap = fx.value * 1.5, vs = fx.value, widths, sum;
     // Under the words on a tall card; beside the name on a wide one, after a thin rule.
-    g.fillStyle = tall ? LINE : '#4a5566'; if (tall) g.fillRect(t.x, fx.y - fx.label * 2, room, 1); else g.fillRect(start - 30, fx.y - 14, 1, 52);
+    g.fillStyle = tall ? LINE : '#5a544a'; if (tall) g.fillRect(t.x, fx.y - fx.label * 2, room, 1); else g.fillRect(start - 30, fx.y - 14, 1, 52);
     // Each column takes the width its words need; if they need too much, all of them get smaller together.
     do {
       widths = facts.map(function (x) {
@@ -295,7 +295,7 @@
       // A checked claim leads with the verdict, so the image cannot pass for the claim itself.
       var vw = g.measureText(d.verdict.toUpperCase()).width + p.kicker * 1.4;
       g.fillStyle = d.verdictColor; g.fillRect(t.x, y - p.kicker * 1.22, vw, p.kicker * 1.74);
-      g.fillStyle = '#0b0e15'; g.fillText(d.verdict.toUpperCase(), t.x + p.kicker * 0.7, y);
+      g.fillStyle = '#0f0e0d'; g.fillText(d.verdict.toUpperCase(), t.x + p.kicker * 0.7, y);
       g.fillStyle = MUTED; if (g.measureText(kick).width <= t.w - vw - 10) g.fillText(kick, t.x + vw + p.kicker * 0.8, y);
     } else {
       g.fillStyle = d.color; g.fillRect(t.x, y - p.kicker * 0.84, p.kicker * 0.32, p.kicker);
@@ -319,11 +319,11 @@
       var sl = lines(g, d.sources.length ? 'Sources include ' + d.sources.join(', ') : 'Every claim links to its source', tw).slice(0, 3);
       if (sl.length === 3) sl[2] = clip(g, sl[2], tw);
       sl.forEach(function (l, i) { g.fillText(l, t.x, fy + p.meta * (1.45 + i * 1.12)); });
-      if (parts.photo && d.credit) { font(g, 500, p.credit, SANS); g.fillStyle = '#7d8797'; g.fillText(clip(g, 'Photo: ' + d.credit, t.w), t.x, p.foot + qs + p.credit * 2.1); }
+      if (parts.photo && d.credit) { font(g, 500, p.credit, SANS); g.fillStyle = '#8e8579'; g.fillText(clip(g, 'Photo: ' + d.credit, t.w), t.x, p.foot + qs + p.credit * 2.1); }
     } else {
       if (parts.photo && d.credit) {
         // Two lines if needed: the license comes last and must stay readable.
-        font(g, 500, p.credit, SANS); g.fillStyle = 'rgba(236,239,244,.86)'; g.textAlign = 'right';
+        font(g, 500, p.credit, SANS); g.fillStyle = 'rgba(244,238,228,.86)'; g.textAlign = 'right';
         var cl = lines(g, 'Photo: ' + d.credit, 300);
         if (cl.length > 3) cl = [cl[0], cl[1], clip(g, cl.slice(2).join(' '), 300)];
         cl.forEach(function (l, i) { g.fillText(l, f.w - 24, 608 - (cl.length - 1 - i) * 17); });

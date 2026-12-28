@@ -6,6 +6,7 @@ docs/observatory.md explains the parts. scripts/build_pages.py runs this.
 import hashlib, json
 from html import escape
 from pathlib import Path
+from build_icons import ICONS
 
 ROOT = Path(__file__).resolve().parents[1]
 e_ = lambda s: escape(str(s), quote=True)
@@ -14,11 +15,10 @@ two = lambda t: es(t["en"], t["es"])
 label = lambda en, sp: f'aria-label="{e_(en)}" data-es-label="{e_(sp)}" title="{e_(en)}"'
 SCRIPTS = sorted((ROOT / "assets/js/observatory").glob("*.js"))
 DATA = ["orbits.json", "stars-1.bin", "stars-2.bin", "stars.json", "moments.json"]
-ICON = {
-    "find": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', "layers": '<path d="m12 4 8.5 4.5L12 13 3.5 8.5zM4 12.6l8 4.2 8-4.2M4 16.4l8 4.2 8-4.2"/>',
-    "full": '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', "play": '<path class="ob-i-play" d="M7 4.5v15l12.5-7.5z"/><path class="ob-i-stop" d="M8 5v14M16 5v14"/>', "back": '<path d="M18 5.5v13L8.5 12zM6 5.5v13"/>', "fwd": '<path d="M6 5.5v13l9.5-6.5zM18 5.5v13"/>',
-    "in": '<path d="M12 5v14M5 12h14"/>', "out": '<path d="M5 12h14"/>', "shut": '<path d="m6 6 12 12M18 6 6 18"/>'}
-icon = lambda n: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[n]}</svg>'
+# The site's line icons (data/icons.json), written into the page because the play button shows one of two.
+ICON = {"full": "fullscreen", "back": "previous", "fwd": "next", "in": "zoom-in", "out": "zoom-out", "shut": "close"}
+drawn = lambda n: f'<g class="ob-i-play">{ICONS["play"]["svg"]}</g><g class="ob-i-stop">{ICONS["pause"]["svg"]}</g>' if n == "play" else ICONS[ICON.get(n, n)]["svg"]
+icon = lambda n: f'<svg viewBox="0 0 24 24" aria-hidden="true">{drawn(n)}</svg>'
 LAYERS = [("figures", "Constellation lines", "Líneas de las constelaciones"), ("names", "Names", "Nombres"), ("way", "Milky Way", "Vía Láctea"), ("ground", "Horizon and ground", "Horizonte y suelo"), ("day", "See the stars through daylight and air", "Ver las estrellas a través del día y del aire"),
           ("ecliptic", "Path of the sun and planets", "Camino del Sol y los planetas"), ("grid", "Height and direction", "Altura y dirección"), ("equator", "Turning of the sky", "Giro del cielo"), ("flat", "Draw without 3D", "Dibujar sin 3D")]
 SOURCES = [
