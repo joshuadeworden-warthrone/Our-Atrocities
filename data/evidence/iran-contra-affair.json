@@ -1,0 +1,192 @@
+{
+  "event": "iran-contra-affair",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Reagan administration secretly sold arms to Iran in 1985 and 1986, with the president's approval.",
+      "label": "established",
+      "why": "The independent counsel's report traces the sales and the president's decision to go ahead, and Reagan told the country in 1987 that he had approved a shipment.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "National Security Council meeting of January 7, 1986",
+          "excerpt": "It was very clear that President Reagan wanted to go forward.",
+          "shows": "The president's decision, against the objection of two cabinet members."
+        },
+        {
+          "source": "s5",
+          "locator": "Opening of the chapter",
+          "excerpt": "In the Iran initiative, President Reagan chose to proceed in the utmost secrecy, disregarding the Administration's public policy prohibiting arms sales to nations supporting terrorism.",
+          "shows": "The independent counsel's finding on secrecy."
+        },
+        {
+          "source": "s6",
+          "locator": "Address of March 4, 1987",
+          "excerpt": "I did approve it; I just can't say specifically when.",
+          "shows": "Reagan on approving an arms shipment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The United States did not trade arms for hostages, as Reagan told the public in November 1986.",
+      "label": "disproven",
+      "why": "Reagan withdrew the statement himself four months later, and a presidential finding from December 1985 described a missile shipment as an arms-for-hostages deal.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Address of March 4, 1987",
+          "excerpt": "A few months ago I told the American people I did not trade arms for hostages.",
+          "shows": "The claim, in Reagan's own later words."
+        }
+      ],
+      "against": [
+        {
+          "source": "s6",
+          "locator": "Address of March 4, 1987",
+          "excerpt": "My heart and my best intentions still tell me that's true, but the facts and the evidence tell me it is not.",
+          "shows": "Reagan takes it back."
+        },
+        {
+          "source": "s6",
+          "locator": "Address of March 4, 1987",
+          "excerpt": "what began as a strategic opening to Iran deteriorated, in its implementation, into trading arms for hostages",
+          "shows": "What the Tower board found, as Reagan reported it."
+        },
+        {
+          "source": "s4",
+          "locator": "Events of November 21, 1986",
+          "excerpt": "clearly stated that the HAWK shipment was an arms-for-hostages deal",
+          "shows": "The 1985 finding, which Poindexter destroyed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Money from the Iran arms sales was diverted to the Contra rebels in Nicaragua.",
+      "label": "established",
+      "why": "The attorney general and the president announced it on November 25, 1986, a memorandum by Oliver North describing it was found, and a company in the operation pleaded guilty to diverting the proceeds.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Events of November 25, 1986",
+          "excerpt": "proceeds from the Iran arms sales had been diverted to support the contras",
+          "shows": "The public announcement."
+        },
+        {
+          "source": "s4",
+          "locator": "North's memorandum of April 1986",
+          "excerpt": "explicitly described how proceeds from the Iran arms sales could be used to support the contras in Nicaragua",
+          "shows": "The document found by Justice Department lawyers."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for Albert Hakim",
+          "excerpt": "pleaded guilty to a corporate felony of theft of government property in diverting Iran arms sales proceeds to the Nicaraguan contras and other activities",
+          "shows": "A guilty plea for the diversion."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Officials lied to Congress about the operations and destroyed records.",
+      "label": "established",
+      "why": "The independent counsel's report describes false briefings and the destruction of documents, and several officials pleaded guilty to withholding information from Congress or to false statements. Two convictions on these matters were later overturned for a reason that did not go to the facts (see the next claim).",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Briefings of November 21, 1986",
+          "excerpt": "Casey and Poindexter's presentations the next day were incorrect, misleading, and at times criminally false.",
+          "shows": "The briefings to Congress."
+        },
+        {
+          "source": "s4",
+          "locator": "Events of November 21, 1986",
+          "excerpt": "North returned to his offices in the early evening of November 21 and shredded stacks of memoranda and messages.",
+          "shows": "Records destroyed."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for Robert C. McFarlane",
+          "excerpt": "Pleaded guilty March 11, 1988, to four misdemeanor counts of withholding information from Congress.",
+          "shows": "A guilty plea."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for Richard V. Secord",
+          "excerpt": "He pleaded guilty November 8, 1989, to one felony count of false statements to Congress.",
+          "shows": "Another guilty plea."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Fourteen people were charged and eleven convicted. Two convictions were overturned on appeal, and President Bush pardoned six people in December 1992.",
+      "label": "well-documented",
+      "why": "The independent counsel's own summary gives these counts. The court judgments and the pardon proclamation have not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Opening paragraph",
+          "excerpt": "14 persons were charged with criminal offenses. Eleven persons were convicted, but two convictions were overturned on appeal.",
+          "shows": "The counts."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for John M. Poindexter",
+          "excerpt": "reversed the convictions on the ground that Poindexter's immunized testimony may have influenced the trial testimony of witnesses",
+          "shows": "Why one conviction was overturned."
+        },
+        {
+          "source": "s3",
+          "locator": "Opening paragraph",
+          "excerpt": "On December 24, 1992, President Bush pardoned Caspar W. Weinberger, Duane R. Clarridge, Clair E. George, Elliott Abrams, Alan D. Fiers, Jr., and Robert C. McFarlane.",
+          "shows": "The six pardons."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "President Reagan knew that money from the arms sales was going to the Contras.",
+      "label": "unproven",
+      "why": "The independent counsel looked for proof and found none. What is missing is any direct evidence: the one man who could give it denied telling the president, and the records that might have shown it were destroyed. The independent counsel still doubted that Reagan was unaware, and Reagan denied knowing.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Section on the diversion",
+          "excerpt": "it was doubtful that President Reagan would tolerate the successive Iranian affronts during 1986 unless he knew that the arms sales continued to supply funds to the contras",
+          "shows": "The independent counsel's doubt."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Section on the diversion",
+          "excerpt": "No direct evidence was developed that the President authorized or was informed of the profiteering on the Iran arms sales or of the diversion of proceeds to aid the contras.",
+          "shows": "No direct evidence."
+        },
+        {
+          "source": "s5",
+          "locator": "Section on the diversion",
+          "excerpt": "Only Poindexter could supply direct evidence, and he denied passing on this information. The wide destruction of records by North eliminated any possible documentary proof.",
+          "shows": "Why the question stays open."
+        },
+        {
+          "source": "s6",
+          "locator": "Address of March 4, 1987",
+          "excerpt": "As I told the Tower board, I didn't know about any diversion of funds to the contras.",
+          "shows": "Reagan's denial."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
