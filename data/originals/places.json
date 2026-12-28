@@ -4,11 +4,11 @@
   "rome": {
    "id": "rome",
    "name": "Rome",
-   "lat": 41.8986,
-   "lng": 12.4769,
-   "year": 1633,
-   "wheel": 1633,
-   "altitude": 0.00036,
+   "lat": 41.886325,
+   "lng": 12.485702,
+   "year": 1748,
+   "wheel": 1748,
+   "altitude": 0.000165,
    "satellite": [
     {
      "file": "sat-a.webp",
@@ -51,10 +51,20 @@
      ]
     }
    ],
-   "history": [],
-   "when": "June 22, 1633",
-   "spot": "The convent of Santa Maria sopra Minerva, where Galileo was made to renounce his work",
-   "record": "museum/galileo.html",
+   "history": [
+    {
+     "file": "plan-1748.webp",
+     "bounds": [
+      12.471825,
+      41.875995,
+      12.499578,
+      41.896656
+     ],
+     "caption": "Plan by Giambattista Nolli"
+    }
+   ],
+   "when": "1748",
+   "spot": "Between the Colosseum, the Circus Maximus and the Tiber",
    "ground": {
     "title": "ESA WorldCover Sentinel-2 composite, 2021",
     "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
@@ -66,7 +76,17 @@
     "short",
     "standard",
     "prestige"
-   ]
+   ],
+   "pictures": {
+    "title": "Nuova Pianta di Roma, plate 8 of 12",
+    "maker": "Giambattista Nolli",
+    "date": "1748",
+    "license": "Public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Nolli-Nuova_Pianta_di_Roma_(1748)_08-12.JPG",
+    "via": "Scan on Wikimedia Commons",
+    "note": "Tinted like paper for the film. Nolli drew north about 13 degrees away from today's; the plan is turned to match the ground.",
+    "fit": "Placed by four landmarks that still stand (the Colosseum, the Arch of Constantine, Santo Stefano Rotondo, the Temple of Hercules): each lands within about 8 meters."
+   }
   },
   "hiroshima": {
    "id": "hiroshima",
