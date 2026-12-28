@@ -153,6 +153,8 @@ const PARTS = {
     const paths = ['about.html', 'index.html', 'events/my-lai-massacre.html', 'web.html', 'now.html', 'history/china.html', 'observatory.html', 'sanctuary.html', 'museum.html', 'teachers.html', 'workspace.html', 'people/index.html'];
     for (const size of [[390, 844], [844, 390], [1280, 800]]) for (const path of size[0] === 390 ? paths : paths.slice(0, 3)) {
       const page = await visit(path, {size, hasTouch: size[0] < 900}); await page.click('#ack', {timeout: 500}).catch(() => {});
+      // Some pages are written by script, and a web font that arrives late changes their height: the browser then moves the scroll position to keep the text in place. So wait until the page has kept its height for half a second.
+      await page.evaluate(async () => { for (let same = 0, was = 0; same < 5;) { await document.fonts.ready; await new Promise(done => setTimeout(done, 100)); const now = document.documentElement.scrollHeight; same = now === was ? same + 1 : 0; was = now; } });
       for (const part of [.4, 1]) {
         await page.evaluate(part => scrollTo({top: (document.documentElement.scrollHeight - innerHeight) * part, behavior: 'instant'}), part); await page.waitForTimeout(200); const from = await page.evaluate(() => scrollY); assert.ok(from > 100, `${path} scrolls`);
         await page.click('.cc-launch'); await page.waitForSelector('.cc[open]'); await page.waitForTimeout(400);
