@@ -1,4 +1,4 @@
-// Real-browser checks for the main claims that carry their own rating (ratedHtml in assets/js/story.js, evidence standard section 22):
+// Real-browser checks for the main claims that carry their own rating (ratedHtml in assets/js/story.js, evidence standard section 23):
 // the record page on a computer and a phone, the Atlas panel, a link to one claim, Spanish, and records that are not rated yet.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_claim_ratings.mjs
 // Set OA_SHOTS=<folder> to also save screenshots.

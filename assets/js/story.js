@@ -327,7 +327,7 @@
       });
       return h;
     }
-    // The main claims of a record, each with its own rating and the passages behind it (docs/evidence-standard.md, section 22).
+    // The main claims of a record, each with its own rating and the passages behind it (docs/evidence-standard.md, section 23).
     // The list lives in data/evidence/<id>.json. A record page gets it from the build (e.key_claims); the Atlas panel
     // shows a waiting line that assets/js/claim-evidence.js fills. Everything opens and closes without JavaScript.
     function ratedPassage(e, x) {

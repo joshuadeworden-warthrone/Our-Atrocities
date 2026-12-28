@@ -263,7 +263,7 @@
     });
   }
 
-  // Main claims with their own ratings (docs/evidence-standard.md, section 22). On a record page the list is already in the
+  // Main claims with their own ratings (docs/evidence-standard.md, section 23). On a record page the list is already in the
   // page; in the Atlas panel story.js leaves a waiting line, filled here from the same file. h.ratedList is story.js's renderer.
   function openRated(root) {
     var m = /^#(rated-[\w-]+)$/.exec(location.hash); if (!m) return;

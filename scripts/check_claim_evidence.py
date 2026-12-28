@@ -9,7 +9,7 @@ For every event with "claim_evidence": true, and every file in data/evidence/, t
 - the [sN] markers inside a claim's text are the same sources its evidence cites, and every source exists;
 - every piece of evidence has a locator and a non-empty excerpt.
 
-It also checks the main claims that carry their own rating ("key_claims" in the same file, section 22;
+It also checks the main claims that carry their own rating ("key_claims" in the same file, section 23;
 the event has "claim_ratings": true):
 - each has an id (k1, k2 ...), a claim, a label from data/evidence-ratings.json and a "why";
 - every passage, for or against, names one of the event's own sources, that source is Tier 1 or 2 and its
@@ -78,7 +78,7 @@ def check(ev, data):
 
 
 def check_rated(ev, data, labels):
-    """The main claims of a record, each with its own rating (section 22)."""
+    """The main claims of a record, each with its own rating (section 23)."""
     probs, seen = [], set()
     srcs = {s["id"]: s for s in ev.get("sources", [])}
     kc = data.get("key_claims")

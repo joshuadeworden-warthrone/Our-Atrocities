@@ -16,7 +16,7 @@ const iconSet = createHash('sha1').update(readFileSync(new URL('data/icons.json'
 const ico = name => `<svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=${iconSet}#${name}"/></svg>`;
 
 const events = Story.merge(data('events'), data('expansion', []), data('good', null), data('current-patches', null));
-// Main claims with their own ratings (data/evidence/<id>.json, evidence standard section 22) are written into the page itself.
+// Main claims with their own ratings (data/evidence/<id>.json, evidence standard section 23) are written into the page itself.
 for (const e of events) {
   if (!e.claim_ratings) continue;
   const proof = data(`evidence/${e.id}`, null);
