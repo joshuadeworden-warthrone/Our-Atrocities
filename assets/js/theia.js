@@ -79,6 +79,8 @@
     'country countries real true long exposed exposes expose start started starts begin began cause caused causes reason reasons explain mean means exactly really ever number').split(' ');
   var STOPSET = {}; STOP.forEach(function (w) { STOPSET[w] = 1; });
 
+  // The site's own address, so that Theia finds her files from pages in folders too (the Control Center loads her there).
+  var BASE = (function () { try { return new URL('../../', document.currentScript.src).href; } catch (e) { return ''; } })();
   var $ = function (id) { return document.getElementById(id); };
   var events = [], byId = {}, docs = [], df = {}, avgLen = {}, ready = null;
   var profiles = []; // Belief & Power profiles and their dark chapters, searched by profileHits
@@ -152,7 +154,7 @@
   }
   function load() {
     if (ready) return ready;
-    var get = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    var get = function (u) { return fetch(BASE + u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     // The prebuilt index (scripts/build_theia_index.py) is one small file; the full data files are the fallback.
     ready = Promise.all([get('data/theia-index.json'),get('data/expansion.json')]).then(function (rs) { var ix=rs[0], extra=rs[1]||[];
       if (ix && ix.events) {
