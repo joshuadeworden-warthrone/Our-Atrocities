@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +46,7 @@ jobs:
           node scripts/test_atlas_history.mjs browser
           node scripts/test_atlas_loading.mjs
           node scripts/test_atlas_view.mjs
+          node scripts/test_atlas_motion.mjs
           node scripts/test_reconstruction.mjs browser
       - name: Check that the main pages stay light and steady while they load
         run: |
@@ -97,6 +98,19 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sources.log 2>&1 &
           sleep 1
           node scripts/test_sources.mjs
+  # The second half of the page tests. They ran in the job above until it neared its time limit; every test file is still run.
+  browser-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
       - name: Exercise About Our Mission
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-11.log 2>&1 &

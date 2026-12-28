@@ -149,6 +149,7 @@
       f.geometry.coordinates.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (p, i) { sheet.ctx[i ? 'lineTo' : 'moveTo']((p[0] + 180) * sheet.k, (90 - p[1]) * sheet.k); }); sheet.ctx.closePath(); }); });
     }
     var base = null, spot = null, lines = {};
+    var linesOn = true, fine = false;   // from close up the dashes are longer than the bays they follow, so they go
     ['plain', 'dashed', 'hover', 'focus', 'today'].forEach(function (name) {
       lines[name] = new T3.LineSegments(new T3.BufferGeometry(), new T3.LineBasicMaterial({ color: name === 'hover' || name === 'focus' ? '#ffd993' : name === 'today' ? '#8fd0ff' : '#f3e6cc', transparent: true, opacity: name === 'plain' ? .72 : 1, depthWrite: false }));
       lines[name].frustumCulled = false; group.add(lines[name]);
@@ -210,7 +211,9 @@
         spot.texture.needsUpdate = true; set('focus', outline(features, .005));
       },
       today: function (features) { set('today', features ? outline(features, .0055) : new Float32Array(0)); },
-      lines: function (on) { lines.plain.visible = lines.dashed.visible = on; }
+      lines: function (on) { linesOn = on; lines.plain.visible = on; lines.dashed.visible = on && !fine; },
+      // From close up the colors and lines give way to the ground itself. They are far too coarse for a city.
+      fade: function (k) { if (base) base.mesh.material.opacity = k; if (spot) spot.mesh.material.opacity = k; group.visible = k > .01; fine = k < .6; lines.dashed.visible = linesOn && !fine; }
     };
   }
 

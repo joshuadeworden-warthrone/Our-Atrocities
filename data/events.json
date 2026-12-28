@@ -22844,6 +22844,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "In March 1951 Iran nationalized the assets of the Anglo-Iranian Oil Company, which led to a dispute with Britain [s3]. In 1953 the CIA planned and carried out a covert operation, TPAJAX, to overthrow Prime Minister Mohammad Mosaddeq; British intelligence provided part of the financing and its network in Iran [s3] [s4]. The CIA used propaganda to turn public opinion against Mosaddeq, gave Gen. Fazlollah Zahedi and his military colleagues at least $50,000 before the coup, and its agents harassed religious leaders to turn them against him [s4]. A first joint U.S.-British attempt collapsed; on August 19, 1953, pro-Shah police, military units and crowds paid by the coup organizers overthrew Mosaddeq [s1] [s3].",
@@ -59251,6 +59252,7 @@
       "notes": "Purdue's role in opioid deaths is not a court finding here; national overdose data needs its own source. Purdue's earlier 2007 guilty plea for misbranding also needs a source."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "Purdue Pharma, maker of the opioid OxyContin, agreed in October 2020 to plead guilty to a conspiracy to defraud the United States, including misleading the Drug Enforcement Administration about its controls against diversion, and to two conspiracies to violate the Anti-Kickback Statute by paying doctors and an electronic health records company to boost OxyContin prescriptions. [s1]",
@@ -59319,6 +59321,16 @@
         "archived_url": "",
         "checked": "2026-12-22",
         "link_status": "opened and read; claims checked 2026-12-22"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Alpert, Evans, Lieber and Powell, \"Origins of the Opioid Crisis and Its Enduring Impacts\" (NBER Working Paper 26500, 2019; Quarterly Journal of Economics, 2022)",
+        "publisher": "National Bureau of Economic Research",
+        "url": "https://www.nber.org/papers/w26500",
+        "archived_url": "",
+        "checked": "2026-12-28",
+        "link_status": "opened and read; the abstract and publication note, for the rated main claims, 2026-12-28"
       }
     ],
     "us_role": {
@@ -60119,6 +60131,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "On April 13, 1919, troops under Brigadier-General Reginald Dyer opened fire on a crowd gathered in the Jallianwala Bagh in Amritsar, giving no warning, and kept firing until their ammunition was nearly exhausted [s1].",
@@ -60772,6 +60785,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "For well over 100 years the Canadian government ran a residential school system that took Indigenous children from their families; most schools had closed by the 1980s and the last federally supported schools operated into the late 1990s [s1]. At least 150,000 First Nation, Métis and Inuit students passed through the system [s1].",

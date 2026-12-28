@@ -524,7 +524,7 @@
   }
   function atlasZoom(factor,x,y){
     if(currentMode==='map')zoomFlat(factor,x,y);
-    else if(currentMode==='globe'&&callbacks.zoom)callbacks.zoom(factor);
+    else if(currentMode==='globe'&&callbacks.zoom)callbacks.zoom(factor,x,y);
   }
   // A phone screen is taller than it is wide. Fitting the whole world across it makes every marker too small to tap,
   // so there the map fills the height and the reader drags it sideways.
@@ -642,7 +642,7 @@
     progressCleanup=function(){target.removeEventListener('scroll',update);window.removeEventListener('resize',update);progressCleanup=null;};
     requestAnimationFrame(update);
   }
-  globalThis.OAAtlas={placeLabels:placeLabels,summaryLine:summaryLine,markOpenGroup:markOpenGroup,groupKey:groupKey,quietTips:quietTips,
+  globalThis.OAAtlas={closeGroup:function(){if(ui.tray&&!ui.tray.hidden)closeCluster(false);},placeLabels:placeLabels,summaryLine:summaryLine,markOpenGroup:markOpenGroup,groupKey:groupKey,quietTips:quietTips,
     globeCenter:function(){return callbacks.center?callbacks.center():null;},look:function(){return callbacks.view?callbacks.view():null;},
     openGroup:function(){return ui.tray&&!ui.tray.hidden?ui.clusterRecords:null;},
     flatView:function(){return {lat:flatCenter.lat,lng:flatCenter.lng,scale:flatScale};},

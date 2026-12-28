@@ -1,0 +1,151 @@
+{
+  "event": "amritsar-massacre-1919",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On April 13, 1919, troops under General Dyer fired without warning on an unarmed crowd in the Jallianwala Bagh.",
+      "label": "established",
+      "why": "The Secretary of State for War said so in the House of Commons in 1920, and a historian's account agrees.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "At Amritsar the crowd was neither armed nor attacking.",
+          "shows": "The government's minister on the crowd."
+        },
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "one tremendous fact stands out—I mean the slaughter of nearly 400 persons and the wounding of probably three or four times as many, at the Jallian Wallah Bagh on 13th April",
+          "shows": "The date and the place."
+        },
+        {
+          "source": "s3",
+          "locator": "Opening",
+          "excerpt": "There was no word of warning to the crowd, not a gesture.",
+          "shows": "No warning."
+        },
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "The crowd of fifteen thousand or more that had gathered on 13 April 1919 was unarmed and peaceable",
+          "shows": "The crowd, in a historian's account."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "379 people were killed.",
+      "label": "well-documented",
+      "why": "This is the official figure, which the government gave Parliament. No count was made at the scene, and a historian says the exact number is hard to be sure of. Higher Indian estimates exist but none has been opened, so they are not rated.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "after 379 persons, which is about the number gathered together in this Chamber to-day, had been killed, and when most certainly 1,200 or more had been wounded",
+          "shows": "The figure given to Parliament."
+        },
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "The official estimate was that 379 people had been killed and more than one thousand injured. But it was hard to be sure of the exact figure.",
+          "shows": "It is an official estimate."
+        },
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "‘without counting or inspecting the casualties’",
+          "shows": "Dyer's own words on leaving the scene."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Dyer faced \"a revolutionary army,\" as he said in his defense.",
+      "label": "disproven",
+      "why": "The government's own minister answered the claim in Parliament: an army is armed and this crowd was not. He allowed that some carried sticks. A historian's account calls the crowd unarmed and peaceable.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "\"I was confronted,\" says General Dyer, \"by a revolutionary army.\"",
+          "shows": "Dyer's claim, as quoted to Parliament."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "What is the chief characteristic of an army? Surely it is that it is armed. This crowd was unarmed.",
+          "shows": "The minister's answer."
+        },
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "The crowd was unarmed, except with bludgeons. It was not attacking anybody or anything.",
+          "shows": "What the crowd had and was doing."
+        },
+        {
+          "source": "s3",
+          "locator": "Second paragraph",
+          "excerpt": "The crowd of fifteen thousand or more that had gathered on 13 April 1919 was unarmed and peaceable",
+          "shows": "A historian's account."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Dyer meant the shooting to frighten the whole Punjab, not only to break up the meeting.",
+      "label": "well-documented",
+      "why": "A historian quotes Dyer's own statements. The inquiry record they come from has not been opened.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Third paragraph",
+          "excerpt": "‘it was no longer a question merely of dispersing the crowd; but one of producing a sufficient moral effect, from a military point of view, not only on those who were present but more specially throughout the Punjab.’",
+          "shows": "Dyer's stated purpose."
+        },
+        {
+          "source": "s3",
+          "locator": "Third paragraph",
+          "excerpt": "‘I think it quite possible that I could have dispersed the crowd without firing but they would have come back again and laughed.’",
+          "shows": "He thought he could have cleared the ground without firing."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The British government condemned the shooting, and Dyer was removed from his post and placed on half-pay.",
+      "label": "well-documented",
+      "why": "The minister said both things in the House of Commons. It is one source; the Army Council's own decision has not been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "It is an extraordinary event, a monstrous event, an event which stands in singular and sinister isolation.",
+          "shows": "The government's judgment."
+        },
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "he was removed from his appointment by the Commander-in-Chief in India",
+          "shows": "His removal."
+        },
+        {
+          "source": "s1",
+          "locator": "Churchill's speech",
+          "excerpt": "For these reasons the Cabinet found themselves in agreement with the conclusions of the Army Council",
+          "shows": "The Cabinet's agreement."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

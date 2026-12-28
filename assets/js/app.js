@@ -189,6 +189,7 @@
     return Object.keys(v).length ? v : null;
   }
   function viewLink() {
+    var here = window.OAMotion && window.OAMotion.here(); if (here) return location.href.split('#')[0] + '#travel=' + here;
     var A = window.OAAtlas, p = new URLSearchParams(location.hash.replace(/^#/, '')), mode = A ? A.mode() : 'globe', at = null, set = [];
     if (mode === 'map') { var f = A.flatView(); at = [f.lat, f.lng, 2.3 / f.scale]; }
     else if (globe) { var g = globe.pointOfView(); at = [g.lat, g.lng, g.altitude]; }
@@ -585,7 +586,7 @@
             updateAtlasLabels();
           }
           modernPolygons = countries.concat(states);
-          globe.polygonsData(borderData ? [] : modernPolygons)
+          globe.polygonsData(borderData || closeUp ? [] : modernPolygons)
             .polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
             .polygonCapColor(function (d) {
               if (d !== hovered) return 'rgba(0,0,0,0)';
@@ -624,6 +625,7 @@
         if (!labelTimer) labelTimer = setTimeout(function () { labelTimer = null; updateAtlasLabels(); }, 60);
         var z = Math.max(0.75, Math.min(1.35, 1.6 - pov.altitude * 0.35));
         $('globe').style.setProperty('--zoom', z.toFixed(2));
+        if(window.OAMotion)window.OAMotion.moved(pov);
         if(!window.OAAtlas||window.OAAtlas.layerOptions().base==='photo')sharpTiles(pov.altitude);
       });
     }
@@ -631,36 +633,37 @@
     // 16K on desktops whose graphics card supports it, 8K elsewhere. Lite mode keeps the small image.
     var sharpState = 0;
     function sharpTiles(alt) {
-      if (lite || sharpState || alt > 1.3) return;
+      // Not where a place's own sharper pictures cover the ground.
+      if (lite || sharpState || alt > 1.3 || alt < .08) return;
       var T3 = window.THREE, r = globe.renderer(), gm = globe.globeMaterial();
-      if (!T3 || !T3.TextureLoader || !r || !gm) return;
+      if (!T3 || !window.OATexture || !r || !gm) return;
       sharpState = 1;
       var max = r.capabilities ? r.capabilities.maxTextureSize : 4096;
       var url = max >= 16384 && window.innerWidth > 700 && (navigator.deviceMemory || 8) >= 4 ? 'assets/img/earth-blue-marble-16k.jpg'
         : max >= 8192 ? 'assets/img/earth-blue-marble-8k.jpg' : null;
       if (!url) return;
-      new T3.TextureLoader().load(url, function (tex) {
-        if(window.OAAtlas&&window.OAAtlas.layerOptions().base!=='photo'){tex.dispose();sharpState=0;return;}
+      window.OATexture.load(url, r, function (tex) {
         if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
         tex.anisotropy = r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1;
+      }).then(function (tex) {
+        if(window.OAAtlas&&window.OAAtlas.layerOptions().base!=='photo'){tex.dispose();sharpState=0;return;}
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
         if (old && old !== tex) old.dispose();
         sharpState = 2;
-      });
+      }, function () { sharpState = 0; });
     }
     // Once the globe is on screen, fetch what only makes it look better: the 4K Earth, the relief and the shine on the oceans.
     finishEarth = function () {
       finishEarth = function () {};
       if (lite) return;
       var T3 = window.THREE, gm = globe.globeMaterial();
-      if (!T3 || !T3.TextureLoader || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
-      new T3.TextureLoader().load('assets/img/earth-blue-marble.webp', function (tex) {
+      if (!T3 || !window.OATexture || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
+      window.OATexture.load('assets/img/earth-blue-marble.webp', globe.renderer(), function (tex) { if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace; }).then(function (tex) {
         // The reader may already have zoomed in to a sharper image or chosen the terrain base.
         if (sharpState === 2 || (window.OAAtlas && window.OAAtlas.layerOptions().base !== 'photo')) { tex.dispose(); return; }
-        if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
         var old = gm.map; gm.map = tex; gm.needsUpdate = true;
         if (old && old !== tex) old.dispose();
-      });
+      }, function () { /* the small Earth stays */ });
       globe.bumpImageUrl('assets/img/earth-topology.jpg');
       new T3.TextureLoader().load('assets/img/earth-water.png', function (tex) {
         gm.specularMap = tex; gm.specular = new T3.Color('#5f7a9c'); gm.shininess = 18; gm.needsUpdate = true;
@@ -680,8 +683,28 @@
     ['topics', 'tour'].forEach(function (id) { panels.observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
     centerGlobe(true);
   }
-  function plat(e) { return e._lat != null ? e._lat : e.location.lat; }
-  function plng(e) { return e._lng != null ? e._lng : e.location.lng; }
+  // Records that share a spot are fanned out so each can be seen from afar. From close up every marker stands on its true place.
+  var closeUp = false;
+  function plat(e) { return e._lat != null && !closeUp ? e._lat : e.location.lat; }
+  function plng(e) { return e._lng != null && !closeUp ? e._lng : e.location.lng; }
+  // Atlas in Motion (atlas-motion.js) carries the camera from the whole Earth to one street.
+  function startMotion() {
+    var M = window.OAMotion; if (!M || TEXT_VIEW) return;
+    M.start(globe, {
+      close: function (on) { closeUp = on; settledMarkers = null; if (!globe) return; globe.htmlAltitude(on ? 0 : .01); renderClustered(true); globe.polygonsData(on || borderData ? [] : modernPolygons); },
+      fade: function (k) { if (borderLayer) borderLayer.fade(k); },
+      year: function (y) { if (window.OABorders && window.OABorders.wanted() !== y) window.OABorders.set(y); },
+      // Shows the records of that year when the place's own record would otherwise be out of sight. True if it changed anything.
+      only: function (id, y) { var e = events.find(function (x) { return x.id === id; }); if (!e || $('b-only').checked || matches(e)) return false; $('b-only').click(); return $('b-only').checked; },
+      count: function (y) { return events.filter(inSection).filter(function (e) { var a = startYear(e), b = endYear(e); return a != null && a <= y && b >= y; }).length; },
+      clear: function () { if (tour.active) endTour(true); if (!$('story').hidden) closeStory(); if (window.OAAtlas) window.OAAtlas.closeGroup(); showTopics(false); },
+      open: function (id) { openStory(id, { noFly: true }); },
+      stop: function () { flight++; if (globe) globe.controls().autoRotate = false; },
+      settle: function () { settledMarkers = null; updateAtlasLabels(); scheduleMarkerSeparation(); }
+    });
+  }
+  // The lowest the camera may go over a place, in Earth radii.
+  function lowest(p) { return window.OAMotion ? window.OAMotion.floor(p.lat, p.lng) : .13; }
   // Spread out markers that share the same spot (many records sit in Washington, DC).
   function spreadPositions() {
     var groups = {};
@@ -818,9 +841,9 @@
     if(!globe)return;
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'lesson':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
-    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons;
+    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons+closeUp;
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
-    if(window.OAIcons && use3DIcons) {
+    if(window.OAIcons && use3DIcons && !closeUp) {
       var keys={}; data.singles.forEach(function(e){keys[iconKey(e)]=1;});
       window.OAIcons.prune(function(o){return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)]===o;});
       globe.objectsData(data.singles);
@@ -1189,7 +1212,7 @@
     awaited = '';
     $('story').hidden = true;
     if (state.person) { state.person = ''; }
-    if (wasOpen && !tour.active) flyOut();
+    if (wasOpen && !tour.active && !(window.OAMotion && window.OAMotion.here())) flyOut();   // opened from close to the ground: stay there
     if (tour.active) $('tour').hidden = false;
     state.event = ''; showArea(null); writeHash(); if(globe)renderClustered(true); if(window.OAAtlas)window.OAAtlas.update(shown,'');
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
@@ -1729,7 +1752,7 @@
     if (globe) {
       if (data) layer();
       if (borderLayer) { borderLayer.draw(data); if (data) borderLayer.lines(bordersVisible); }
-      globe.polygonsData(data ? [] : modernPolygons);
+      globe.polygonsData(data || closeUp ? [] : modernPolygons);
     }
     if (window.OAAtlas) {
       if (!modernLabels.length) modernLabels = atlasLabels;
@@ -2351,11 +2374,17 @@
         if(typeof globe.pathsData==='function')globe.pathsData(historical?historical.paths:[]).pathPoints(function(r){return r;}).pathPointLat(function(p){return p[1];}).pathPointLng(function(p){return p[0];}).pathPointAlt(.009).pathColor(function(){return '#ddb479';}).pathStroke(null);
         renderClustered(true);updateAtlasLabels();
       },
-      zoom:function(factor){if(!globe)return;var p=globe.pointOfView();globe.controls().autoRotate=false;
-        globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude/factor))},0);
+      zoom:function(factor,x,y){if(!globe)return;if(window.OAMotion)window.OAMotion.stop();var p=globe.pointOfView();globe.controls().autoRotate=false;
+        // From nearby, the spot under the pointer stays under the pointer.
+        if(factor>1&&p.altitude<.6&&Number.isFinite(x)&&Number.isFinite(y)){
+          var disc=globeDisc(),deg=p.altitude*Math.tan(globe.camera().fov*Math.PI/360)*2/window.innerHeight*180/Math.PI,k=1-1/factor;
+          p.lat=Math.max(-85,Math.min(85,p.lat-(y-disc.y)*deg*k));p.lng+=(x-disc.x)*deg*k/Math.max(.1,Math.cos(p.lat*Math.PI/180));
+        }
+        globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(lowest(p),Math.min(4,p.altitude/factor))},0);
       },
       action:function(k,b){if(!globe)return;var p=globe.pointOfView(), controls=globe.controls();
-        if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(.13,Math.min(4,p.altitude*(k==='plus'?.65:1.5)))},350);
+        if(window.OAMotion&&k!=='labels'&&k!=='borders'&&k!=='markers')window.OAMotion.stop();
+        if(k==='plus'||k==='minus')globe.pointOfView({lat:p.lat,lng:p.lng,altitude:Math.max(lowest(p),Math.min(4,p.altitude*(p.altitude<.13?(k==='plus'?.5:2):k==='plus'?.65:1.5)))},350);
         if(k==='home')globe.pointOfView({lat:39,lng:-98,altitude:2.3},650);
         if(k==='labels'){labelsVisible=!labelsVisible;b.setAttribute('aria-pressed',String(labelsVisible));updateAtlasLabels();}
         if(k==='borders'){bordersVisible=!bordersVisible;b.setAttribute('aria-pressed',String(bordersVisible));globe.polygonStrokeColor(globe.polygonStrokeColor());if(borderLayer&&borderData)borderLayer.lines(bordersVisible);}
@@ -2388,6 +2417,7 @@
       }
     }
     setupBorders();
+    startMotion();
     fitSectionToEvent();
     syncControls();
     update();
@@ -2417,6 +2447,8 @@
     if (lessonLink) startTour(lessonLink, true);
     window.addEventListener('hashchange', function () {
       knownHash = location.hash;
+      var trip = /[#&]travel=([\w-]+)/.exec(location.hash);
+      if (trip && window.OAMotion) { writeHash(); window.OAMotion.travel({ place: trip[1], pace: 'standard' }); return; }
       var link = lessonFromHash();
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
