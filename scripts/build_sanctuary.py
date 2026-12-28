@@ -185,7 +185,7 @@ def search_index():
     return out
 
 def flame():
-    """assets/sanctuary/flame.json: who a candle can be lit for. The people and communities come from the Remembrance Wall, the events from the records, the days from data/sanctuary-flame.json."""
+    """assets/sanctuary/flame.json: who a candle can be lit for. The people and communities come from the wall of names, the events from the records, the days from data/sanctuary-flame.json."""
     days, cfg, folk = read("sanctuary-flame.json")["days"], read("people-groups.json"), {p["id"]: p for p in read("people.json")["people"]}
     events, faces = {e["id"]: e for e in read("events.json")}, read("portraits.json")
     titles, told = {**{e["id"]: e["title"] for e in read("good.json")}, **{i: e["title"] for i, e in events.items()}}, chapters()
@@ -495,7 +495,7 @@ def write(header, seo, version):
 <section class="s-learn-list s-label-list" id="labels" aria-labelledby="labels-h"><header><h2 id="labels-h" data-es="Qué significan nuestras etiquetas">What our labels mean</h2><p data-es="Cada entrada de arriba tiene una. Una práctica guiada o una tirada tiene dos: lo que es en su tradición, y que en esta página es una simulación.">Every entry above has one. A guided practice or a casting has two: what it is in its tradition, and that on this page it is a simulation.</p></header><dl>{"".join(f"<div><dt>{es(k[0], k[1])}</dt><dd>{es(k[2], k[3])}</dd></div>" for k in data["kinds"].values())}</dl><p class="s-find">{es("Theia, the search on our front page, finds everything on this page. It never sees what you make inside.", "Theia, el buscador de nuestra portada, encuentra todo lo de esta página. Nunca ve lo que haces dentro.")} <a href="index.html">{es("Ask Theia", "Preguntar a Theia")}</a></p></section>
 {review(data["review"], total)}
 <section class="s-later" aria-labelledby="later-h"><header><h2 id="later-h" data-es="Lo que aún falta">Still missing</h2><p data-es="Lo que sabemos que no está hecho.">What we know is not done.</p></header><ul>{later}</ul></section>
-<section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html" data-tx>Belief &amp; Power</a> <a href="remembrance.html" data-tx>Remembrance Wall</a></p></div><div><p><a href="report.html" data-es="Avisar de un error">Report a mistake</a></p>{LANGUAGE}</div></section>
+<section class="now-how"><h2 data-es="Más">More</h2><div><p><a href="belief.html" data-tx>Belief &amp; Power</a> <a href="people/names.html" data-tx>Wall of names</a></p></div><div><p><a href="report.html" data-es="Avisar de un error">Report a mistake</a></p>{LANGUAGE}</div></section>
 </div></main>
 <div id="s-app" hidden></div><dialog id="s-learn" aria-labelledby="s-learn-h"></dialog><dialog id="s-research" aria-labelledby="s-research-h"></dialog>
 <script type="application/json" id="s-data">{app}</script>"""

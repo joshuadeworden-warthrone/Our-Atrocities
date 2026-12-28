@@ -62,9 +62,22 @@ What it does not know, and says on the page:
 - To add a record: open its sources, compute its sky first, write the text from the numbers, and say what the sky cannot tell. A record with only one possible reading belongs in the Living Sky's moments instead.
 
 
+## The Sky and Power
+
+`sky-and-power.html` (`scripts/build_power_sky.py`) tells of nine times that a question about the sky met a church, a court, a crowd or a state: Anaxagoras, Hypatia, the Maya books, the observatory of Istanbul, Bruno, the book of Copernicus, the Ming law and the eclipse of 1629, the astronomers of Pulkovo, and Maunakea. It uses the script and the layout of Sky Through Time (`through.js`, `through.css`); the page names its list in `data-list`.
+
+A case in `data/observatory/power.json` has `record` and `by` (what was said, and who says so; a summary is called one), `power` (who could decide), `story`, `readings` (one or two computed skies with `expect`), `shows` (what the evidence shows), `claim` with `rating` and `why`, `after`, `links` and `sources`.
+
+- `claim` is a sentence that people often repeat, and `rating` is one of the site's five ratings (`data/evidence-ratings.json`). It rates the sentence, not the event.
+- Where historians disagree, both are named. Where a source gave us no number, the text gives none.
+- The comet of 1577 is not drawn: the model has no comet orbits.
+- `width` is the covered part of the sun's width, as the forecasters of 1629 counted it; `hidden` is the covered part of its area.
+- Galileo has his own pages (`web/galileo.html`, the film, a bench in the Age of Discovery) and is only linked. If words about 1616 change, run `python3 scripts/build_network.py --check`.
+- `node scripts/build_og.js --sky-and-power` draws the pictures.
+
 ## The Sacred Sky
 
-`sacred-sky.html` takes one thing in the sky (the Pleiades, Orion, the Dipper, the Milky Way, Venus, the moon, the sun, the star of Bethlehem) and lets different peoples speak of it. `data/observatory/sacred.json` holds eight things and 25 voices; `scripts/build_sacred.py` writes them all into the page as plain HTML and stops when a text, a language or a source is missing. `assets/js/observatory/sacred.js` moves the sky; `voices.js` holds the parts that need no page, so `check_sky.mjs` measures every number in the texts with the same code.
+`sacred-sky.html` takes one thing in the sky (the Pleiades, Orion, the Dipper, the Milky Way, Canopus, Arcturus, Venus, the moon, the sun, the star of Bethlehem) and lets different peoples speak of it. `data/observatory/sacred.json` holds ten things and 35 voices; `scripts/build_sacred.py` writes them all into the page as plain HTML and stops when a text, a language or a source is missing. `assets/js/observatory/sacred.js` moves the sky; `voices.js` holds the parts that need no page, so `check_sky.mjs` measures every number in the texts with the same code.
 
 A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of an old text; `claim`, a later idea that is tested), `living`, `people`, `when`, `title`, `text`, `see` (what the computed sky shows), `limit` (what to keep in mind), `quote`, `place`, `at` (year, month, day, hour, minute by the sun of the place; -699 is 700 BCE), `aim` (a star, a body, `north`, or right ascension and declination), `fov`, `slide` (`minute` runs through the night, `day` through the year at one hour), `expect` (the numbers shown, with the values the text relies on), `names` and `lines` (stars by name, or letter and constellation).
 
@@ -81,6 +94,20 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - What is simplified: the pin and slot swing the moon by an even 5 degrees; the start of the gears (1 January 100 BCE) is our choice; Kepler's ellipse is the one that fits the computed Mars of 1604 to 1606 best; the beating stars have their real periods and brightness but a curve of ours; one pressure stands for all stars. The page says so under "What it did not".
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
+
+## Sky Lessons
+
+`sky-lessons.html` (`scripts/build_lessons.py`) holds six guided lessons for beginners, 29 steps in all: north, the turning sky, planets, the moon, the sun's year, and testing an old record.
+
+Each lesson in `data/observatory/lessons.json` has a place, a moment, steps, something to try outside, links onward and sources. Everything stands in the page as HTML, so it can be read without a script.
+
+- A step has a `goal`: pick a star or a body (`pick`), bring a measured number into a range (`what` with `is`/`by`, `min` or `max`), move the slider by an amount (`slid`), or answer a question (`ask`, the number of the right option). `lessons.js` decides when a step is done and needs no page.
+- `slide` is the slider: minutes, days, `starday` (the time in which the stars come round once, so that they stand still while a planet moves) or latitude. `solve` is where "Show me" takes it.
+- Hours are mean solar time at the place.
+- `node scripts/check_sky.mjs` solves every step with the computed sky, and tests the facts that the texts state.
+- Wrong answers get their own explanation. There is no score, and nothing is stored.
+- The match in the lesson on the Babylonian eclipse is not fully independent, because the clock rule for ancient times was drawn from old eclipse records. The lesson says so.
+- No teacher or astronomer has reviewed the lessons.
 
 ## Two Skies
 

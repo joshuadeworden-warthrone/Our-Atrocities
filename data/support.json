@@ -1,0 +1,22 @@
+{
+ "_note": "What support.html, guardians.html, give-to-humanity.html and funding.html may say about money. Written into the pages by scripts/build_mission.py. Nothing here opens payments: the contribution form has no payment code, and the build stops if 'open' is turned on before every requirement is met and a payment address is set. See docs/support.md.",
+ "open": false,
+ "checkout": "",
+ "manage": "",
+ "requirements": [
+  {"id": "recipient", "met": false, "en": "The legal recipient is named on this page.", "es": "El destinatario legal figura en esta página."},
+  {"id": "fundraising-law", "met": false, "en": "Fundraising registrations are confirmed wherever they are required.", "es": "Los registros para recaudar fondos están confirmados donde se exigen."},
+  {"id": "tax", "met": false, "en": "Tax status is settled, and every receipt states it correctly.", "es": "La situación fiscal está resuelta y cada recibo la indica bien."},
+  {"id": "payments", "met": false, "en": "A payment company is chosen, and its fees are shown before anyone pays.", "es": "Se ha elegido una empresa de pagos y sus comisiones se muestran antes de pagar."},
+  {"id": "accounts", "met": false, "en": "Bookkeeping can track a gift made for one purpose until it is spent on it.", "es": "La contabilidad puede seguir una aportación con destino concreto hasta que se gasta en él."},
+  {"id": "cancel", "met": false, "en": "Receipts, refunds and cancelling a monthly gift have been tested from start to finish.", "es": "Se han probado de principio a fin los recibos, los reembolsos y la cancelación de aportaciones mensuales."}
+ ],
+ "suggested": {"once": [10, 25, 50, 100, 250], "monthly": [5, 15, 30, 75, 150], "start": {"once": 25, "monthly": 15}},
+ "purposes": [
+  {"id": "general", "en": "General Operating Fund", "es": "Fondo operativo general", "en_note": "Used where the archive needs it most.", "es_note": "Se usa donde el archivo más lo necesita."},
+  {"id": "truth", "en": "Preserve the Truth", "es": "Preservar la verdad", "en_note": "Research, records and saved copies of sources.", "es_note": "Investigación, registros y copias de las fuentes."},
+  {"id": "educate", "en": "Educate Humanity", "es": "Educar a la humanidad", "en_note": "Lessons, translation and the museum.", "es_note": "Lecciones, traducción y el museo."},
+  {"id": "remember", "en": "Remember Every Life", "es": "Recordar cada vida", "en_note": "Research into the people behind the numbers.", "es_note": "Investigación sobre las personas detrás de las cifras."},
+  {"id": "protect", "en": "Protect the Future", "es": "Proteger el futuro", "en_note": "Hosting, backups, security and accessibility.", "es_note": "Alojamiento, copias de seguridad, protección y accesibilidad."}
+ ]
+}

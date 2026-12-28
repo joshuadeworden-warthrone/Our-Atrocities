@@ -5,7 +5,7 @@ import { bodies } from './bodies.js';
 import { cover, moonShadow } from './events.js';
 import { even } from './time.js';
 
-export const MARKS = { crab: [83.633, 22.015], leonids: [153.8, 21.8] };  // right ascension and declination of 2000, degrees: the Crab Nebula, and roughly where the Leonid meteors seem to come from
+export const MARKS = { crab: [83.633, 22.015], leonids: [153.8, 21.8], pegasi: [344.3666, 20.7688] };  // right ascension and declination of 2000, degrees: the Crab Nebula, and roughly where the Leonid meteors seem to come from; and the star 51 Pegasi
 export const markAt = name => place(MARKS[name][0] * rad, MARKS[name][1] * rad);
 export const AGES = [-2999, 3000];
 
@@ -30,6 +30,8 @@ export function measure(what, d, p, { star, mark } = {}) {
   if (what === 'shadow') return moonShadow(d);
   const s = sky(d, p.lat, p.lon), all = bodies(s.tt, standing(s)), [kind, of] = what.split('_');
   if (kind === 'crossing') { const g = apart(all.sun.at, all.venus.at), R = all.sun.size, r = all.venus.size; return g > R + r ? 0 : g > R - r ? 1 : 2; }  // off the sun, on its edge, inside
+  if (kind === 'far') return all[of].dist;  // in distances of the sun
+  if (kind === 'width') { const g = apart(all.sun.at, all.moon.at), r = all.sun.size; return Math.max(0, Math.min(1, (r + all.moon.size - g) / 2 / r)); }  // how much of the sun's width is covered: the old forecasts counted in this way
   if (kind === 'pole') return apart(poles(even(d)).equator, star(of, s.tt)) / rad;
   const v = of === 'mark' ? markAt(mark) : of === 'star' ? star('Polaris', s.tt) : all[of].at;
   return kind === 'height' ? horizon(mul(s.turn, v)).alt : apart(v, markAt(mark)) / rad;

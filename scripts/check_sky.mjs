@@ -56,6 +56,17 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  // At Sandusky in 1806 the sun was gone for four and a half minutes
  const s=next(M(1806,6,1),41.45,-82.7,1,1);assert.equal(s.kind,'total');near(s.full[1]-s.full[0],4.57/1440,.2,'Sandusky, 1806');assert.ok(cover(s.top,40.10,-84.63).part<1);console.log(`Sky Through Time: ${count} numbers in the texts agree.`);}
 
+// 7d. The Sky and Power: the same for its texts, and what they compare
+{const {stand,moments,measure}=await import('../assets/js/observatory/records.js'),{sunEclipse:next}=await import('../assets/js/observatory/events.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names,find=(n,tt)=>star(set,names.find(s=>s[1]===n)[0],tt),list=json('data/observatory/power.json'),by={hidden:.006,width:.004,height:.4,far:.01};let count=0;
+ const get=(c,x)=>{const r=list.find(r=>r.id===c),y=r.readings.find(y=>y.id===x);return [r,y,moments(r,y),stand(r,y)];};
+ for(const r of list)for(const x of r.readings)for(const [m,want] of Object.entries(x.expect)){assert.ok(x.measure.includes(m),`${r.id}/${x.id} shows ${m}`);const got=measure(m,moments(r,x),stand(r,x),{star:find,mark:x.mark});assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${r.id}/${x.id}: ${m} is ${got}, the text says ${want}`);count++;}
+ {const [,,d,p]=get('hypatia','noon');assert.equal(Math.round(90-measure('height_sun',d,p)),31,'the latitude of Alexandria');for(const k of [-20,20])assert.ok(measure('height_sun',d+k/1440,p)<measure('height_sun',d,p),'it is noon');}
+ assert.equal(Math.round(get('maya','return')[2]-get('maya','fire')[2]),2920,'five rounds of Venus');
+ {const [,,a]=get('copernicus','far'),[,,b,p]=get('copernicus','near'),q=measure('far_mars',a,p)/measure('far_mars',b,p);assert.ok(q>3.5&&q<4,'almost four times nearer: '+q);}
+ {const [,,d,p]=get('pulkovo','total'),e=next(d-.5,p.lat,p.lon,1,1);assert.equal(e.kind,'total');const s=(e.full[1]-e.full[0])*86400;assert.ok(s>105&&s<120,'almost two minutes: '+s);}
+ {const [,,d,p]=get('anaxagoras','ring');assert.equal(next(d-.5,p.lat,p.lon,1,1).kind,'ring');const deep=[];for(let t=M(-434,1,1);t<M(-427,1,1);){const e=next(t,37.97,23.72,1,60);if(!e){t+=50;continue;}t=e.top+10;if(e.big>.8)deep.push(calendar(e.top).year);}assert.deepEqual(deep,[-430],'the deep eclipse of those years over Athens');}
+ console.log(`The Sky and Power: ${list.length} cases, ${count} numbers agree.`);}
+
 // 8. The Sacred Sky: the same for its texts, and every line and name finds its star
 {const {when,measure,find,lines}=await import('../assets/js/observatory/voices.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con])=>({i,name,letter,con})),find_=(n,tt)=>star(set,find(names,n).i,tt),things=json('data/observatory/sacred.json'),by={height:1.2,bearing:1.2,apart:.06,lit:.3,low:.3};let count=0;const voices=things.flatMap(t=>t.voices);
  for(const v of voices){lines(names,v);for(const n of v.names)if(typeof n.at==='string'&&!['sun','moon','venus'].includes(n.at))find(names,n.at);for(const [m,want] of Object.entries(v.expect)){const got=measure(m,when(v),v.place,find_);assert.ok(Math.abs(got-want)<=by[m.split('_')[0]],`${v.id}: ${m} is ${got}, the text says ${want}`);count++;}}
@@ -72,6 +83,18 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  {const p=get('maya').place,back=y=>{for(let k=0;k<30;k++){const mid=M(y,9,8)+k-p.lon/360,dawn=crossing('sun',mid,p,-7,true);if(measure('height_venus',dawn,p,find_)>5)return k;}};const gap=Math.abs(back(907)-back(899));assert.ok(gap<=3,'Venus after eight years: '+gap);}
  // 7 BCE: Jupiter and Saturn met in May, October and December, never closer than most of a degree
  {const met=[];let a=9,b=9;for(let d=M(-6,3,1);d<M(-5,2,1);d++){const c=measure('apart_jupiter_saturn',d,{lat:0,lon:0});if(b<a&&b<=c){met.push(calendar(d-1).month);assert.ok(b>.9);}a=b;b=c;}assert.deepEqual(met.filter((m,i)=>m!==met[i-1]),[5,10,12]);}
+ // A star's first dawn: at least 2 degrees up while the sun is still so far down. Day of the year from the given date
+ const back=(what,p,y,m,d,down)=>{for(let k=0;k<60;k++){const day=M(y,m,d)+k-p.lon/360,dawn=crossing('sun',day,p,-down,true);if(measure('height_'+what,dawn,p,find_)>=2)return calendar(dawn+p.lon/360);}},peak=(what,d,p)=>{let h=-90;for(let k=0;k<288;k++)h=Math.max(h,measure('height_'+what,d+k/288,p,find_));return h;},on=(c,m,d,by,why)=>assert.ok(c&&c.month===m&&Math.abs(c.day-d)<=by,`${why}: ${c&&c.month+'/'+c.day}`);
+ // Southern Africa, Arabia, India: when each people's star comes back
+ on(back('Alcyone',get('isilimela').place,2027,5,25,10),6,7,2,'isiLimela returns');on(back('Canopus',get('naka').place,2027,5,15,10),6,1,2,'Nanga returns');on(back('Canopus',{lat:-29.32,lon:27.48},2027,5,5,10),5,20,2,'Naka returns in Sotho country');on(back('Canopus',get('suhayl').place,2027,8,10,10),8,25,2,'Suhayl returns');
+ {const p=get('agastya').place;on(back('Canopus',p,550,8,1,8),8,12,1,'Agastya returns, at the earliest');on(back('Canopus',p,550,8,1,12),8,16,1,'Agastya returns, at the latest');}
+ const deg=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`);
+ // Korea: four degrees over the sea at Jeju, nothing at Seoul
+ {const d=M(1411,9,14);deg(peak('Canopus',d,get('noinseong').place),4.3,.3,'The Old Man from Jeju');deg(peak('Canopus',d,{lat:37.55,lon:126.98}),0,.3,'The Old Man from Seoul');}
+ // Hawaii: overhead today, nearly four degrees off around 1200. Wyoming: the seven stars at their highest at midnight
+ {const p=get('hokulea').place;deg(90-peak('Arcturus',M(2027,5,30),p),.9,.4,'Hokulea overhead');deg(90-peak('Arcturus',M(1200,5,30),p),3.8,.3,'Hokulea around 1200');const v=get('kiowa');deg(peak('Alcyone',when(v)-.5,v.place),measure('height_Alcyone',when(v),v.place,find_),.4,'the sisters over the rock');}
+ // Homer: Arcturus sinks in the northwest while the Bear stands north, and she never sets
+ {const v=get('odysseus'),t=when(v);deg(measure('bearing_Arcturus',t,v.place,find_),309,2,'Arcturus');deg(measure('bearing_Dubhe',t,v.place,find_),2,2,'the Bear');assert.ok(measure('low_Alkaid',t,v.place,find_)>5);}
  console.log(`The Sacred Sky: ${voices.length} voices, ${count} numbers agree.`);}
 
 // 9. Age of Discovery: every number in its texts, and the instruments held against the sky that the rest of the Observatory draws
@@ -103,6 +126,19 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  const rome=at('two-giants')[0].place,d=M(1623,7,16,20),gap=P.measure('gap:jupiter:saturn',d,rome,find);assert.ok(gap<P.measure('gap:jupiter:saturn',P.day(at('two-giants')[1]),rome,find),'1623 was closer than 2020');assert.equal(Math.round(P.measure('from:jupiter',d,rome,find)),13,'and 13 degrees from the sun');
  for(const p of list)for(const s of p.sides)assert.ok(s.look.see||Number.isFinite(s.look.az),p.id);assert.deepEqual(P.read(P.write({at:[-2559,4,5,21,30],place:PLACES[1]}),PLACES),{at:[-2559,4,5,21,30],place:PLACES[1]});for(const bad of ['','1,2,3','2027,13,1,0,0,0,0','2027,1,1,0,0,95,0','4000,1,1,0,0,0,0','2027,1.5,1,0,0,0,0'])assert.equal(P.read(bad,PLACES),null,bad);
  assert.equal(P.still(M(2027,1,1),names.map(([i,name,,,,,])=>({i,name,mag:set.mag[i]})),(i,tt)=>star(set,i,tt)).name,'Polaris');console.log(`Two Skies: ${list.length} pairs, ${count} numbers agree.`);}
+
+// 7c. Sky Lessons: every step can be done, is not done before it is begun, and "Show me" does it; the facts that the texts state
+{const X=await import('../assets/js/observatory/lessons.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names,find=(n,tt)=>star(set,names.find(s=>s[1]===n)[0],tt),list=json('data/observatory/lessons.json');let steps=0;const close=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a}, not ${b}`);
+ const val=(id,i,what,v)=>{const l=list.find(x=>x.id===id),s=l.steps[i-1],{d,place}=X.stand(l,s,v??s.slide?.solve);return X.measure(what,d,place,find);};
+ for(const l of list)for(const [i,s] of l.steps.entries()){const at=`${l.id}, step ${i+1}`;steps++;assert.ok(!X.done(l,s,{v:X.start(s)},find),at+' is done before it is begun');
+  if(s.slide){const {from,to,step,solve}=s.slide;assert.ok(solve>=from&&solve<=to&&X.start(s)>=from&&X.start(s)<=to&&Math.abs((solve-from)/step-Math.round((solve-from)/step))<1e-6,at+' can be reached with the slider');assert.ok(X.done(l,s,{v:solve},find),at+' is solved');}
+  else if(s.goal.pick)for(const n of s.goal.pick){assert.ok(X.done(l,s,{picked:n},find));if(l.layers.ground!==false){const {d,place}=X.stand(l,s);assert.ok(X.measure('up:'+n,d,place,find)>5,`${at}: ${n} is up`);}}
+  else assert.deepEqual(s.options.map((_,k)=>X.done(l,s,{answer:k},find)),s.options.map((_,k)=>k===s.goal.ask),at);
+  for(const n of [...(s.mark||[]),...(s.line||[]),...(s.goal.pick||[])])assert.ok(['moon','sun','mars','venus'].includes(n)||names.some(x=>x[1]===n),`${at}: ${n}`);}
+ const l0=list[0],{d:d0,place:p0}=X.stand(l0,l0.steps[0]),gap=(a,b)=>X.measure(`gap:${a}:${b}`,d0,p0,find)/60;close(gap('Dubhe','Polaris')/gap('Merak','Dubhe'),5.3,.2,'five times as far');close(X.measure('pole:Polaris',d0,p0,find),.6,.05,'Polaris off the pole');close(val('north',3,'up:Polaris',40.7),40.7,.8,'the height of the pole is the latitude');
+ close(val('sun-year',1,'up:sun'),72.7,.3,'the noon sun in June');close(val('sun-year',2,'up:sun'),25.8,.3,'and in December');assert.ok(Math.sin(72.7*rad)/Math.sin(25.8*rad)>2,'more than twice the ground');close(val('sun-year',5,'az:sun'),90,2,'the equinox sun rises in the east');
+ close(val('moon',5,'lit:moon'),1,.01);assert.ok(val('moon',5,'up:moon')>60,'the full moon is high at midnight');assert.ok(val('moon',3,'az:moon')<100,'and in the east at dusk');const w=list.find(x=>x.id==='wanderers'),turnAt=v=>{const {d,place}=X.stand(w,w.steps[1],v);return X.measure('drift:mars',d,place,find);};assert.ok(turnAt(20)>0&&turnAt(85)<0&&turnAt(165)>0,'Mars goes on, back and on');close((X.stand(w,w.steps[2],128).d-X.stand(w,w.steps[1],47).d)/30.4,2.7,.2,'nearly three months');
+ for(const n of ['venus','mercury','jupiter','mars'])assert.ok(val('old-record',2,'up:'+n)>10,n);assert.ok(val('old-record',3,'up:saturn')<-20,'Saturn is below the horizon');console.log(`Sky Lessons: ${list.length} lessons, ${steps} steps can be done.`);}
 
 // 9c. The Celestial Globe: every number in its texts, its simple sun and stars held against the real sky, and the mirror between outside and inside
 {const G=await import('../assets/js/observatory/globe.js'),B=await import('../assets/js/observatory/bench.js'),list=json('data/observatory/globes.json'),bin=file('data/observatory/stars-1.bin'),set=unpack(bin.buffer.slice(bin.byteOffset,bin.byteOffset+bin.byteLength)),sky_=json('data/observatory/stars.json');let count=0;
