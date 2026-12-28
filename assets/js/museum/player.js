@@ -67,7 +67,7 @@ function enter(scene, i) {
 }
 const thumb = d => { if (d.thumb) return d.thumb; const x = d.shots.find(s => s.type === 'photo' && !s.sensitive), p = film.pictures[x ? x.img : film.poster]; return (p.files.find(f => f[1] <= 480) || p.files[p.files.length - 1])[0]; };
 const cites = ids => (ids || []).map(k => `<a class="mu-cite" href="${esc(film.sources[k].url)}" target="_blank" rel="noopener" title="${esc(film.sources[k].title)}">${esc(film.sources[k].publisher)}</a>`).join(' ');
-const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Our reconstruction', 'Nuestra reconstrucción'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
+const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Our reconstruction', 'Nuestra reconstrucción'), artwork: tr('Later artwork', 'Obra posterior'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
 function facts(shot) {  // what is on the screen, in words
   const l = lang();
   if (shot.type === 'photo') { const p = film.pictures[shot.img]; return { kind: p.kind, title: shot.label?.[l] || '', alt: p.alt[l], credit: `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}` }; }

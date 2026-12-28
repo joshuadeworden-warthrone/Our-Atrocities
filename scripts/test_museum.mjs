@@ -2,7 +2,7 @@
 // only in the browser, and the exhibition still works without 3D, without sound, without pictures and without JavaScript.
 // It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
 // The parts play the first film; scripts/test_observatory.mjs looks at the one with a sky.
-// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys lens more files lobby touch fail devices class memory theia)
+// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys lens more files lobby touch solid fail devices class memory theia)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
@@ -59,7 +59,7 @@ const parts={
   await page.click('#mu-play');await v.until(t=>oaMuseum.clock.t>t+.5,b.t);
   for(const [scene,at] of [['lion-man',3.4],['caves',1.2],['newgrange',2.6]]){await page.evaluate(([scene,at])=>oaMuseum.go({scene,at},true),[scene,at]);await page.waitForFunction(()=>!oaMuseum.clock.waiting&&!oaMuseum.clock.el.seeking&&oaMuseum.clock.el.readyState>2);await page.waitForTimeout(400);
    const m=await page.evaluate(()=>oaMuseum.clock.tick(performance.now())&&({...oaMuseum.mark(),gap:Math.abs(oaMuseum.line.at(oaMuseum.clock.t).scene.start+oaMuseum.clock.el.currentTime-oaMuseum.clock.t)}));assert.equal(m.scene,scene);assert.ok(m.at>=at-.02&&m.at<at+.5,`a jump while playing lands on its line: ${m.at} for ${at}`);assert.ok(m.gap<.3,'and the voice is there too: '+m.gap);}
-  await page.evaluate(()=>oaMuseum.clock.seek(oaMuseum.line.total-1));await page.waitForSelector('#mu-end:not([hidden])');assert.equal((await v.now()).playing,false,'the film ends');
+  await page.evaluate(()=>oaMuseum.clock.seek(oaMuseum.line.total-1));await page.waitForSelector('#mu-end:not([hidden])');assert.equal((await v.now()).playing,false,'the film ends');assert.ok(await page.locator('#mu-end .mu-related a').isVisible(),'and offers another');await page.waitForTimeout(700);assert.ok(page.url().includes(film.id),'but never opens it by itself');
   console.log('  worst gap between voice and picture',s.worst.toFixed(3)+' s over',s.n,'frames');await v.close();
  },
  // Every way of moving about.
@@ -151,7 +151,7 @@ const parts={
  },
  // The front page: find a scene by time, region and theme, and go on where you stopped.
  async lobby(){
-  const v=await visit({path:'museum.html'}),{page}=v,seen=()=>page.locator('#mu-cards>li:visible').count(),all=FILMS.reduce((n,f)=>n+f.scenes.length,0);assert.equal(await seen(),all);
+  const v=await visit({path:'museum.html'}),{page}=v,seen=()=>page.locator('#mu-cards>li:visible').count(),all=FILMS.reduce((n,f)=>n+f.scenes.length,0);assert.ok(await seen()<all,'a short list first');assert.equal(new Set(await page.locator('#mu-cards>li:visible a').evaluateAll(x=>x.map(a=>a.pathname))).size,FILMS.length,'with scenes from every film');await page.click('#mu-more');assert.equal(await seen(),all);assert.ok(await page.isHidden('#mu-more'));assert.ok(await page.evaluate(()=>document.activeElement.closest('#mu-cards')),'and the focus goes on to the first new scene');
   for(const k of ['era','region','theme'])for(const o of await page.locator(`[data-by=${k}] option`).evaluateAll(x=>x.map(o=>o.value).filter(Boolean))){await page.selectOption(`[data-by=${k}]`,o);const n=await seen();assert.ok(n>0,`${k} ${o} leads somewhere`);assert.ok((await page.textContent('#mu-count')).startsWith(n+' '));await page.selectOption(`[data-by=${k}]`,'');}
   const theme=film.scenes[2].theme;await page.selectOption('[data-by=theme]',theme);assert.ok(page.url().includes('theme='));const n=await seen();await page.reload();await page.waitForSelector('body[data-ready]');assert.equal(await seen(),n,'the choice is in the address');
   for(const i of await page.locator('main img').all())assert.ok(await i.evaluate(i=>{i.loading='eager';return i.decode().then(()=>i.naturalWidth>0,()=>false);}),await i.getAttribute('src'));assert.equal(await page.locator('#mu-cards>li').filter({hasNot:page.locator('img')}).count(),0,'every scene has a picture');
@@ -166,6 +166,13 @@ const parts={
   const i=film.scenes.findIndex(s=>s.id==='caves');await swipe(300,80);assert.equal((await v.now()).scene,film.scenes[i+1].id,'to the next scene');await swipe(80,300);assert.equal((await v.now()).scene,'caves','and back');await swipe(100,130,10,200);assert.equal((await v.now()).scene,'caves','a stroke down only moves the page');
   await page.click('#mu-full');assert.ok(await page.evaluate(()=>{const r=document.querySelector('.is-full')?.getBoundingClientRect();return r&&r.width===innerWidth&&r.height>=innerHeight-1;}),'the film fills the phone');await page.click('#mu-full');assert.equal(await page.locator('.is-full').count(),0,'and lets go');
   await page.click('#mu-evidence');await page.waitForSelector('.mu-case');const r=await page.evaluate(()=>({wide:document.documentElement.scrollWidth-innerWidth,under:document.getElementById('mu-lens').getBoundingClientRect().top>=document.getElementById('mu-stage').getBoundingClientRect().bottom-1}));assert.ok(r.wide<=0&&r.under,JSON.stringify(r));await v.close();
+  for(const path of FILMS.map(f=>`museum/${f.id}.html`))for(const lang of ['en','es']){const e=await visit({path,lang,size:[320,640],state:{settings:{voice:false}}}),p=e.page;await p.waitForSelector('body[data-ready]');await p.evaluate(()=>{oaMuseum.clock.setVoice(false);oaMuseum.clock.seek(oaMuseum.line.total-.3);oaMuseum.clock.play();});await p.waitForSelector('#mu-end:not([hidden])');
+   assert.ok(await p.evaluate(()=>{const s=document.getElementById('mu-stage').getBoundingClientRect();return [...document.querySelectorAll('#mu-end .mu-big,#mu-end a,#mu-end button')].every(x=>{const r=x.getBoundingClientRect();return r.top>=s.top&&r.bottom<=s.bottom&&r.left>=s.left&&r.right<=s.right;});}),'the last card fits the narrowest phone: '+path+' '+lang);await e.close();}
+ },
+ // A scene in three dimensions is drawn as large as the picture, also when it is ready only after the stage was measured.
+ async solid(){
+  for(const [id,at] of [['gobekli',3.4],['newgrange',2.9]]){const v=await visit({hash:`#scene=${id}&at=${at}`,size:[1000,700]});await v.page.waitForSelector('.is-model canvas');
+   const c=await v.page.evaluate(()=>{const c=[...document.querySelectorAll('.is-model:not([hidden]) .mu-model>canvas')].find(c=>c.clientWidth);return{drawn:c.width,shown:c.clientWidth*devicePixelRatio,shape:c.width/c.height-c.clientWidth/c.clientHeight};});assert.ok(c.drawn>=c.shown-2&&Math.abs(c.shape)<.02,id+' '+JSON.stringify(c));await v.context.close();}
  },
  // What happens when something is missing.
  async fail(){
