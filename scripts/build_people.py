@@ -1,8 +1,9 @@
-"""Write people/<id>.html, the profile of each person in Human Cost, and remembrance.html, the Remembrance Wall. It also fills the parts of
+"""Write people/<id>.html, the profile of each person in Human Cost, and people/names.html, the wall of names:
+the second view of Human Cost. remembrance.html, its address until December 2026, leads there. It also fills the parts of
 people/index.html that come from data (the jump menu).
 
 Everything shown comes from data/people.json (docs/evidence-standard.md, section 9), data/portraits.json and data/people-groups.json (the ten
-sections, and the lines on the Wall). A part a profile does not have yet is left out, and the page says what is still missing.
+sections, and the lines on the wall). A part a profile does not have yet is left out, and the page says what is still missing.
 scripts/build_pages.py runs this.
 """
 import json, re
@@ -116,7 +117,7 @@ def write(H):
     out = ROOT / "people"
     for p in H["people"]: (out / f"{p['id']}.html").write_text(profile(p), encoding="utf-8")
 
-    # The Remembrance Wall. Alphabetical by last name, no counts and no reactions: nobody here is ranked against anybody else.
+    # The wall of names. Alphabetical by last name, no counts and no reactions: nobody here is ranked against anybody else.
     last = lambda w: re.sub(r"[^a-z ]", "", (w.get("sort") or (w.get("name") or folk[w["id"]]["name"]).split(" (")[0].split()[-1]).lower())
     wall = []
     for w in sorted(cfg["wall"], key=lambda w: (last(w), w.get("name") or folk[w["id"]]["name"])):
@@ -127,18 +128,25 @@ def write(H):
     places = "".join(f'<li><a href="events/{e_(c["event"])}.html">{e_(c["name"])}</a></li>' for c in cfg["communities"])
     desc = "The people in this archive who have died, by name, with a line about who each of them was."
     page = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Remembrance Wall | Our Atrocities</title><meta name="description" content="{desc}">
-{H["seo_head"](base, "Remembrance Wall", desc, "remembrance.html", f"{base}assets/og/site.jpg", "website")}
+<html lang="en"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wall of names, Human Cost | Our Atrocities</title><meta name="description" content="{desc}">
+{H["seo_head"](base, "Wall of names", desc, "people/names.html", f"{base}assets/og/site.jpg", "website")}
 <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="stylesheet" href="assets/css/research.css{v}"><link rel="stylesheet" href="assets/css/profile.css{v}"><script src="assets/js/profile.js{v}"></script></head>
-<body class="wall-page"><!-- Written by scripts/build_people.py. Edit that file or data/people-groups.json, not this one. --><a class="skip" href="#main">Skip to content</a>{H["header"]}
-<main class="container" id="main"><header class="wall-head"><h1 data-es="Muro del recuerdo">Remembrance Wall</h1><p data-es="Quiénes fueron, antes de lo que les hicieron.">Who they were, before what was done to them.</p></header>
+<body class="wall-page"><!-- Written by scripts/build_people.py. Edit that file or data/people-groups.json, not this one. --><a class="skip" href="people/names.html#main">Skip to content</a>{H["header"]}
+<main class="container" id="main"><header class="wall-head"><nav class="hc-views" aria-label="Human Cost"><a href="people/index.html" data-es="Historias">Stories</a><a href="people/names.html" aria-current="page" data-es="Muro de nombres">Wall of names</a></nav><h1 data-es="Muro de nombres">Wall of names</h1><p data-es="Quiénes fueron, antes de lo que les hicieron.">Who they were, before what was done to them.</p></header>
 <ol class="wall">{"".join(wall)}</ol>
 <section class="wall-unnamed"><h2 data-es="Y todos los que no podemos nombrar">And everyone we cannot name</h2><p>Most of the people in this archive left no name in the records we have. They belonged to families and places like these.</p><ul>{places}</ul></section>
-<section class="wall-how"><p>The names are in alphabetical order. Nobody is ranked, and the page counts no visits or reactions. Only people who have died are here, and each line comes from the story it opens.</p><p><a href="sanctuary.html#flame">Light a candle at the Eternal Flame</a> <a href="report.html">Ask us to change or remove a name</a> <a href="people/index.html">Back to Human Cost</a></p><details><summary>Photo credits</summary><ul>{credits}</ul></details></section>
+<section class="wall-how"><p>The names are in alphabetical order. Nobody is ranked, and the page counts no visits or reactions. Only people who have died are here, and each line comes from the story it opens.</p><p><a href="sanctuary.html#flame">Light a candle at the Eternal Flame</a> <a href="report.html">Ask us to change or remove a name</a></p><details><summary>Photo credits</summary><ul>{credits}</ul></details></section>
 </main>{H["footer"]}<script defer src="assets/js/shared-navigation.js{v}"></script></body></html>
 """
-    (ROOT / "remembrance.html").write_text(page, encoding="utf-8")
+    (out / "names.html").write_text(page, encoding="utf-8")
+    (ROOT / "remembrance.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wall of names | Our Atrocities</title>
+<!-- Written by scripts/build_people.py. The Remembrance Wall is now a view inside Human Cost. Old links go there. -->
+<script>location.replace('people/names.html'+location.search+location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0;url=people/names.html"></noscript>
+<meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body><p>The Remembrance Wall is now the wall of names, inside Human Cost. <a href="people/names.html">Open the wall of names</a>.</p></body></html>
+""", encoding="utf-8")
 
     index = out / "index.html"; html = index.read_text(encoding="utf-8")
     jump = "".join(f'<a href="people/index.html#{g["id"]}">{es(g["name"], g["es"])}</a>' for g in cfg["groups"])

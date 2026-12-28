@@ -109,7 +109,7 @@ const PARTS = {
     await page.check('[name=cc-layout][value=researcher]', {force: true}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).density, 'compact'); assert.ok(await page.evaluate(() => document.activeElement.value === 'researcher'), 'the keyboard stays on the choice');
     await page.click('.cc-add:has-text("Eternal Flame")'); await page.click('[aria-label="Move up: Eternal Flame"]'); await page.click('[aria-label="Unpin: Research workspace"]'); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims']);
     await page.check('[name=cc-words][value=no]', {force: true}); await page.uncheck('.cc-check input'); await page.click('.cc-mine-top button'); assert.equal(await page.locator('.cc-tile[title]').count(), await page.locator('.cc-tile').count(), 'icons alone still have names'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('.cc-tile')].every(a => a.textContent.trim())), 'and a screen reader still hears them');
-    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 22, 'permanent places are never taken away');
+    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 23, 'permanent places are never taken away');
     await customize(); const [file] = await Promise.all([page.waitForEvent('download'), page.click('.cc-chip:has-text("Save to a file")')]), path = await file.path(), kept = read(path); assert.equal(kept.kind, 'our-atrocities-control-center');
     await page.click('.cc-chip:has-text("Reset")'); assert.deepEqual((await saved()).pins, []);
     await page.setInputFiles('.cc-mine input[type=file]', {name: 'a.json', mimeType: 'application/json', buffer: fs.readFileSync(path)}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).words, false);
@@ -132,17 +132,17 @@ const PARTS = {
     }
   },
   async emblems() {
-    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 17); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
-    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 17); await page.context().close();
+    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 18); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
+    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 18); await page.context().close();
   },
   // Three places lead, a phone shows the whole menu on one screen, and only computers say what each place is.
   async focus() {
     let page = await visit('methodology.html', {size: [390, 844], hasTouch: true}); await open(page); assert.deepEqual(await names(page, '.cc-top'), ['Evidence Vault', 'Atlas of Humanity', 'Human Cost']);
     const fits = () => page.evaluate(() => { const p = document.querySelector('.cc-panel'); return p.scrollHeight <= p.clientHeight + 1; }), shown = () => names(page, '.cc-group .cc-tile'); assert.equal(await page.locator('.cc-tile small:visible').count(), 0);
     await page.click('.cc-less .cc-fold'); assert.ok(await fits(), 'one screen'); assert.deepEqual(await shown(), [], 'the groups start folded');
-    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
+    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity', 'Our Mission']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
     await page.click('.cc-fold:has-text("Research")'); assert.equal((await shown()).length, 5, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
-    await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 17, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 19); assert.deepEqual(page.errors, []); await page.context().close();
+    await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 18, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 20); assert.deepEqual(page.errors, []); await page.context().close();
     page = await visit('power.html', {size: [390, 844]}); await open(page); assert.ok((await shown()).includes('Power and Accountability'), 'the group of this page starts open'); await page.context().close();
     page = await visit('about.html'); const word = () => page.locator('.cc-word>span').evaluateAll(a => a.filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility === 'visible').map(e => e.textContent)), width = () => page.locator('.cc-launch').evaluate(e => e.offsetWidth), was = await width();
     assert.deepEqual(await word(), ['Control Center']); await open(page); assert.deepEqual(await word(), ['Close']); assert.equal(await width(), was, 'nothing beside the button moves'); await page.click('.cc-launch'); assert.ok(!await page.evaluate(() => document.querySelector('.cc').open), 'the same button closes');
@@ -206,8 +206,8 @@ const PARTS = {
   },
   async weight() {
     const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = [];
-    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems/.test(n)).map(n => n.split('/').pop()));
-    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched");
+    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems\/.*-96/.test(n)).map(n => n.split('/').pop()));
+    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched (the menu's are the 96s; this page has pictures of its own at 192)");
     page.on('response', async r => { if (/control-center|theia|emblems/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 170000, `opening fetches under 170 KB ${JSON.stringify(got)}`);
     assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
   },

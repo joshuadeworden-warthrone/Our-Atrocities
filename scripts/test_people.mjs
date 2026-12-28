@@ -1,4 +1,4 @@
-// Human Cost: the ten sections, every personal profile and the Remembrance Wall.
+// Human Cost: the ten sections, every personal profile and the wall of names.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_people.mjs
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
@@ -18,7 +18,7 @@ for(const p of people){
  for(const d of p.documents||[]){assert(existsSync(new URL(d.src,root)),d.src);for(const k of ['kind','title','alt','text','credit','link','license'])assert(d[k],`${p.id}: ${d.title} has ${k}`);}
 }
 const byId=Object.fromEntries(people.map(p=>[p.id,p]));
-for(const w of cfg.wall)assert(/died|killed|[–-] ?\D*\d{4}|disappeared|death/i.test(byId[w.id].life+' '+byId[w.id].summary+' '+w.years),`${w.id}: the Wall is only for people who have died`);
+for(const w of cfg.wall)assert(/died|killed|[–-] ?\D*\d{4}|disappeared|death/i.test(byId[w.id].life+' '+byId[w.id].summary+' '+w.years),`${w.id}: the wall is only for people who have died`);
 
 const browser=await chromium.launch({args:['--no-sandbox'],ignoreDefaultArgs:['--hide-scrollbars']});
 const wide=page=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth);
@@ -54,10 +54,12 @@ async function profile(width){
  await done();
 }
 async function wall(width){
- const {page,done}=await visit(width);await page.goto(base+'remembrance.html');
+ const {page,done}=await visit(width);await page.goto(base+'people/index.html');await page.click('.hc-views a:not([aria-current])');await page.waitForURL(/people\/names\.html$/);assert.equal(await page.textContent('.hc-views [aria-current]'),'Wall of names');
  assert.equal(await page.locator('.wall>li').count(),cfg.wall.length);assert(await wide(page),`wall at ${width}`);
  assert.equal(await page.locator('.wall img').count(),cfg.wall.filter(w=>portraits[w.id]).length);
- await page.locator('.wall a').first().click();await page.waitForSelector('#pf-back');assert.match(await page.getAttribute('#pf-back','href'),/remembrance/);await done();
+ await page.locator('.wall a').first().click();await page.waitForSelector('#pf-back');assert.match(await page.getAttribute('#pf-back','href'),/people\/names\.html/);
+ // The address it had until December 2026 still opens it.
+ await page.goto(base+'remembrance.html');await page.waitForURL(/people\/names\.html$/);assert.equal(await page.locator('.wall>li').count(),cfg.wall.length);assert.equal(await page.locator('.cc-less [data-cc=wall]').count(),0,'not in the menu');await done();
 }
 async function everyProfile(){
  const context=await browser.newContext({viewport:{width:320,height:640}}),list=people.slice();
@@ -69,5 +71,5 @@ async function spanish(){
  await page.goto(base+'people/index.html');await page.waitForSelector('.person');assert.equal(await page.textContent('.people-jump a'),'Sobrevivientes');assert.match(await page.textContent('#survivors h2'),/Sobrevivientes/);await done();
 }
 try{await Promise.all([sections(1366),sections(390),profile(1366),profile(390),wall(1366),wall(390),everyProfile(),spanish()]);
- console.log(`Passed Human Cost: ${people.length} profiles, ${cfg.groups.length} sections, ${cfg.wall.length} names on the Wall.`);}
+ console.log(`Passed Human Cost: ${people.length} profiles, ${cfg.groups.length} sections, ${cfg.wall.length} names on the wall.`);}
 finally{await browser.close();}

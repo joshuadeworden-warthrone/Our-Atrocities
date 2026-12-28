@@ -78,6 +78,9 @@ export function statements(e, Story) {
   group('What happened to those responsible', (a.fates || []).map(x => say(x.text, [], x.name)));
   if (a.after) group('What changed afterward', [a.after.changed.map(x => say(x.text, [], x.when)).flat(), (a.after.never || []).map(t => say(t, [], 'Never put right')).flat(), say(a.after.today, [], 'Protections today')]);
   group(good ? 'Limits and debates' : 'What is disputed', (s.what_is_disputed || []).filter(d => d.question).map(d => (d.positions || []).map((p, i) => say(p.view, [p.source_id], i ? '' : d.question)).flat()));
+  // The rated main claims cite sources too (docs/evidence-standard.md section 23); each is a row, labelled with its rating.
+  const RATED = {established: 'Established', 'well-documented': 'Well documented', contested: 'Contested', unproven: 'Unproven', disproven: 'Disproven'};
+  group('The main claims, rated', (e.key_claims || []).map(c => ({label: 'Rated ' + (RATED[c.label] || c.label), text: c.claim, ids: [...new Set([...(c.evidence || []), ...(c.against || [])].map(x => x.source))]})));
   group('Historical background', say(rec.background));
   group('Where the claim came from', say(rec.origins));
   if (!e.record && e.theory) {

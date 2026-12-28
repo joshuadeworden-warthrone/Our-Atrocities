@@ -1,0 +1,141 @@
+{
+  "event": "watergate-cover-up",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On June 17, 1972, five men were caught breaking into the Democratic National Committee's headquarters.",
+      "label": "well-documented",
+      "why": "The Nixon Library's list of trial tapes and the Supreme Court's opinion confirm the break-in, the burglars and the charges that followed. The date and the number of men come from one scholarly account, so the rating is not higher.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "That was President Richard Nixon's first assessment of the Watergate break-in on June 20, 1972, three days after five men were apprehended for unlawfully entering Democratic National Committee headquarters.",
+          "shows": "Five men, and the date by count: three days before June 20."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Smoking Gun and Deep Throat\"",
+          "excerpt": "By the end of January, all had either pleaded guilty or, in the case of Liddy and burglar James McCord, been convicted.",
+          "shows": "The burglars and two organizers pleaded guilty or were convicted."
+        },
+        {
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "Haldeman and Nixon discuss the progress of the FBI's investigation especially the tracing of the source of money found on the burglars.",
+          "shows": "The National Archives' own summary of a tape from six days later speaks of the burglars and the FBI's investigation."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "President Nixon approved a plan to have the CIA block the FBI's investigation.",
+      "label": "established",
+      "why": "The Nixon Library's summary of the June 23, 1972 tape, which was played in open court, describes the plan, and a university research center that publishes the tapes says Nixon agreed to it. The full transcript was not read for this rating.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "They propose having the CIA ask the FBI to halt their investigation of the Watergate break-in by claiming that the break-in was a national security operation.",
+          "shows": "The National Archives' summary of the tape. \"They\" are Nixon and his chief of staff, H. R. Haldeman."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The Smoking Gun and Deep Throat\"",
+          "excerpt": "Nixon agreed to let Haldeman and another aide, John Erlichman, instruct the CIA to thwart the FBI investigation.",
+          "shows": "What Nixon agreed to. The source spells Ehrlichman's name this way."
+        },
+        {
+          "source": "s1",
+          "locator": "Closing passage on Butterfield's testimony",
+          "excerpt": "After he lost a long legal struggle to keep his tapes from Watergate investigators, a transcript of one of them, the so-called “smoking gun,” revealed that he had illegally obstructed the FBI’s investigation into the Watergate break in.",
+          "find": "revealed that he had illegally obstructed the FBI’s investigation",
+          "shows": "What the tape showed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "No one in the White House was involved in the break-in, as Nixon said in August 1972.",
+      "label": "disproven",
+      "why": "Nixon said it at a news conference. A grand jury later indicted his chief of staff and other aides for conspiracy to obstruct justice and named Nixon himself as a coconspirator, and the tape of June 23, 1972 records him and his chief of staff planning to halt the FBI's investigation. An indictment is a charge, not a conviction; the tape is what settles it.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Answer to question 2",
+          "excerpt": "I can say categorically that his investigation indicates that no one in the White House Staff, no one in this Administration, presently employed, was involved in this very bizarre incident.",
+          "shows": "Nixon's statement, August 29, 1972."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Entry for June 23, 1972, conversation 741-2",
+          "excerpt": "They propose having the CIA ask the FBI to halt their investigation of the Watergate break-in by claiming that the break-in was a national security operation.",
+          "shows": "The President and his chief of staff, six days after the break-in."
+        },
+        {
+          "source": "s6",
+          "locator": "Opinion of the Court, part I",
+          "excerpt": "Although he was not designated as such in the indictment, the grand jury named the President, among others, as an unindicted coconspirator.",
+          "shows": "The grand jury named Nixon."
+        },
+        {
+          "source": "s6",
+          "locator": "Footnote 3",
+          "excerpt": "Each had occupied either a position of responsibility on the White House staff or the Committee for the Re-election of the President.",
+          "shows": "Who the seven indicted men were."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The Supreme Court ruled unanimously that Nixon had to hand over the tapes.",
+      "label": "established",
+      "why": "The Court's opinion is the record of the ruling, and a second account gives the date and the vote.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Syllabus, point 5",
+          "excerpt": "the President's generalized assertion of privilege must yield to the demonstrated, specific need for evidence in a pending criminal trial and the fundamental demands of due process of law in the fair administration of criminal justice.",
+          "shows": "The holding. The excerpt is the end of a longer sentence."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"The tapes: Nixon's last line of defense\"",
+          "excerpt": "On July 24, 1974, the Supreme Court ruled unanimously in U.S. v. Nixon that executive privilege does not cover the recordings pertinent to the Watergate investigation.",
+          "shows": "The date, and that the ruling was unanimous."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Nixon resigned on August 9, 1974, and President Ford pardoned him a month later.",
+      "label": "well-documented",
+      "why": "The pardon proclamation is the record of both facts. It is one source, so the rating is not higher.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "First paragraph",
+          "excerpt": "His term in office continued until his resignation on August 9, 1974.",
+          "shows": "The resignation."
+        },
+        {
+          "source": "s5",
+          "locator": "Operative paragraph",
+          "excerpt": "Now, Therefore, I, Gerald R. Ford, President of the United States, pursuant to the pardon power conferred upon me by Article II, Section 2, of the Constitution, have granted and by these presents do grant a full, free, and absolute pardon unto Richard Nixon for all offenses against the United States which he, Richard Nixon, has committed or may have committed or taken part in during the period from January 20, 1969 through August 9, 1974.",
+          "find": "a full, free, and absolute pardon unto Richard Nixon",
+          "shows": "The pardon, dated September 8, 1974."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

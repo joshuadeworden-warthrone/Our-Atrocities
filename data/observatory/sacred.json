@@ -401,6 +401,167 @@
      "en": "They do not move away from the eastern quarter.",
      "es": "No se apartan de la región oriental."
     }
+   },
+   {
+    "id": "isilimela",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Xhosa",
+     "es": "Xhosa"
+    },
+    "when": {
+     "en": "Kept into our time",
+     "es": "Se conserva hasta nuestro tiempo"
+    },
+    "title": {
+     "en": "IsiLimela, the stars that count a man’s years",
+     "es": "IsiLimela, las estrellas que cuentan los años de un hombre"
+    },
+    "text": {
+     "en": "People watched for isiLimela to come back to the dawn in June, and the month was named after it. It stood for new life. The coming-out of the young men who had passed through initiation was set by these stars, and a man counted his years of manhood from then.",
+     "es": "La gente esperaba que isiLimela volviera al alba en junio, y el mes llevaba su nombre. Representaba la vida nueva. La salida de los jóvenes que habían pasado la iniciación se fijaba por estas estrellas, y el hombre contaba desde entonces sus años de adulto."
+    },
+    "see": {
+     "en": "20 June, about an hour before sunrise: isiLimela stands ten degrees up in the northeast. In our model it can first be made out about 7 June.",
+     "es": "20 de junio, poco antes de salir el Sol: isiLimela está a diez grados en el noreste. En nuestro modelo se distingue por primera vez hacia el 7 de junio."
+    },
+    "place": {
+     "en": "Eastern Cape, South Africa",
+     "es": "Cabo Oriental, Sudáfrica",
+     "lat": -31.6,
+     "lon": 28.8
+    },
+    "at": [
+     2027,
+     6,
+     20,
+     6,
+     0
+    ],
+    "aim": "Alcyone",
+    "fov": 40,
+    "slide": {
+     "unit": "minute",
+     "from": -45,
+     "to": 50
+    },
+    "expect": {
+     "height_Alcyone": 10.6,
+     "height_sun": -12.3
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "isiLimela",
+      "es": "isiLimela"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "African Ethnoastronomy",
+      "who": "Astronomical Society of Southern Africa, from a book by P. G. Alcock",
+      "url": "https://assa.saao.ac.za/astronomy-in-south-africa/ethnoastronomy/",
+      "for": {
+       "en": "the watch in June, the initiation and the counting of years",
+       "es": "la espera en junio, la iniciación y la cuenta de los años"
+      }
+     },
+     {
+      "title": "South African star myths",
+      "who": "Royal Museums Greenwich",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/south-african-star-myths",
+      "for": {
+       "en": "the years counted from June",
+       "es": "los años contados desde junio"
+      }
+     }
+    ],
+    "limit": {
+     "en": "What happens in the initiation itself is not for outsiders, so we say nothing of it. Both sources were written by astronomers and museums, not by Xhosa elders.",
+     "es": "Lo que ocurre en la iniciación no es para extraños, así que no decimos nada de ello. Las dos fuentes son de astrónomos y museos, no de mayores xhosa."
+    }
+   },
+   {
+    "id": "kiowa",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Kiowa",
+     "es": "Kiowa"
+    },
+    "when": {
+     "en": "Told in 1897, and today",
+     "es": "Contado en 1897, y hoy"
+    },
+    "title": {
+     "en": "Seven sisters over the rock",
+     "es": "Siete hermanas sobre la roca"
+    },
+    "text": {
+     "en": "Seven girls fled from bears and climbed on a low rock. They begged it to save them, and it grew until it pushed them into the sky. The claws of the bears left their marks down its sides. The Kiowa call it Tso ai. A Kiowa soldier, I-See-Many-Camp-Fire-Places, told it so in 1897.",
+     "es": "Siete niñas huían de unos osos y subieron a una roca baja. Le rogaron que las salvara, y la roca creció hasta empujarlas al cielo. Las garras de los osos dejaron sus marcas en los lados. Los kiowa la llaman Tso ai. Así lo contó en 1897 un soldado kiowa, I-See-Many-Camp-Fire-Places."
+    },
+    "see": {
+     "en": "The story says that in winter, in the middle of the night, the seven stars stand right over the rock. On 20 November at midnight they stand 69 degrees up, as high as they ever climb here.",
+     "es": "El relato dice que en invierno, a medianoche, las siete estrellas están justo sobre la roca. El 20 de noviembre a medianoche están a 69 grados, lo más alto que llegan aquí."
+    },
+    "place": {
+     "en": "Tso ai, Devils Tower, Wyoming, USA",
+     "es": "Tso ai, Torre del Diablo, Wyoming, Estados Unidos",
+     "lat": 44.59,
+     "lon": -104.71
+    },
+    "at": [
+     1895,
+     11,
+     20,
+     23,
+     50
+    ],
+    "aim": "Alcyone",
+    "fov": 44,
+    "slide": {
+     "unit": "minute",
+     "from": -300,
+     "to": 300
+    },
+    "expect": {
+     "height_Alcyone": 69.1
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "the seven sisters",
+      "es": "las siete hermanas"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "First Stories",
+      "who": "US National Park Service, Devils Tower",
+      "url": "https://home.nps.gov/deto/learn/historyculture/first-stories.htm",
+      "for": {
+       "en": "the telling of 1897, with those of other nations",
+       "es": "el relato de 1897, junto a los de otras naciones"
+      }
+     },
+     {
+      "title": "A Return to a Sacred Place",
+      "who": "Dennis W. Zotigh (Kiowa), National Museum of the American Indian, 2025",
+      "url": "https://www.smithsonianmag.com/blogs/national-museum-american-indian/2025/12/05/a-return-to-a-sacred-place/",
+      "for": {
+       "en": "the name Tso ai, the other telling, the return of 2025",
+       "es": "el nombre Tso ai, la otra versión, el regreso de 2025"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Kiowa writers today also tell that the sisters became the Big Dipper. More than a dozen nations have their own story of this place, and it is holy to many. In 2025 Kiowa dancers and singers came back to it.",
+     "es": "Autores kiowa de hoy cuentan también que las hermanas se convirtieron en la Osa Mayor. Más de una docena de naciones tienen su propio relato de este lugar, y para muchas es sagrado. En 2025 volvieron a él bailarines y cantores kiowa."
+    }
    }
   ]
  },
@@ -960,6 +1121,106 @@
      "en": "The courage was real and is well recorded. The map in the song is a later story until someone finds an older source.",
      "es": "El valor fue real y está bien documentado. El mapa de la canción es un relato posterior, mientras no aparezca una fuente más antigua."
     }
+   },
+   {
+    "id": "nash",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Bedouin of the Syrian desert",
+     "es": "Beduinos del desierto sirio"
+    },
+    "when": {
+     "en": "Written down in modern times, names over a thousand years old",
+     "es": "Recogido en época moderna, con nombres de más de mil años"
+    },
+    "title": {
+     "en": "Naʿsh and his mourning daughters",
+     "es": "Naʿsh y sus hijas de luto"
+    },
+    "text": {
+     "en": "Here there is no bear. The stars are the Banāt Naʿsh, the daughters of Naʿsh. They accuse al-Jaday, the North Star, of having killed their father. Two stars step between them, al-Farqadān: it was Suhayl who did it, they say. So the daughters go round the pole for ever and never reach him.",
+     "es": "Aquí no hay osa. Las estrellas son las Banāt Naʿsh, las hijas de Naʿsh. Acusan a al-Jaday, la Estrella Polar, de haber matado a su padre. Dos estrellas se interponen, al-Farqadān: fue Suhayl, dicen. Así las hijas giran para siempre alrededor del polo y nunca lo alcanzan."
+    },
+    "see": {
+     "en": "An evening in April. Move the slider: they circle the North Star, and the two that stand between always stay between.",
+     "es": "Una noche de abril. Mueve el control: giran en torno a la Estrella Polar, y las dos que se interponen quedan siempre en medio."
+    },
+    "place": {
+     "en": "Syrian desert",
+     "es": "Desierto sirio",
+     "lat": 33.5,
+     "lon": 39.0
+    },
+    "at": [
+     2027,
+     4,
+     20,
+     21,
+     0
+    ],
+    "aim": "north",
+    "fov": 96,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 420
+    },
+    "expect": {
+     "height_Alkaid": 54.4,
+     "height_Polaris": 33.2
+    },
+    "names": [
+     {
+      "at": "Alkaid",
+      "en": "the daughters of Naʿsh",
+      "es": "las hijas de Naʿsh"
+     },
+     {
+      "at": "Polaris",
+      "en": "al-Jaday",
+      "es": "al-Jaday"
+     },
+     {
+      "at": "Kochab",
+      "en": "al-Farqadān",
+      "es": "al-Farqadān"
+     }
+    ],
+    "lines": [
+     [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Dubhe"
+     ],
+     [
+      "Megrez",
+      "Alioth",
+      "Mizar",
+      "Alkaid"
+     ],
+     [
+      "Kochab",
+      "Pherkad"
+     ]
+    ],
+    "sources": [
+     {
+      "title": "Our Arabic Heritage in the Celestial Vault",
+      "who": "Roland Laffitte, Muslim Heritage",
+      "url": "https://muslimheritage.com/our-arabic-heritage-in-the-celestial-vault/",
+      "for": {
+       "en": "the story, the names and al-Ṣūfī’s book of 964",
+       "es": "el relato, los nombres y el libro de al-Ṣūfī del 964"
+      }
+     }
+    ],
+    "limit": {
+     "en": "One telling among several. In others these stars are gazelles that leap from a lion. Many star names that we use, such as Dubhe, are Arabic too, but translate the Greek bear and not this older sky.",
+     "es": "Es una versión entre varias. En otras, estas estrellas son gacelas que saltan ante un león. Muchos nombres de estrellas que usamos, como Dubhe, también son árabes, pero traducen la osa griega y no este cielo más antiguo."
+    }
    }
   ]
  },
@@ -1330,6 +1591,620 @@
     "quote": {
      "en": "Nut and the Milky Way are linked, but they are not synonymous.",
      "es": "Nut y la Vía Láctea están unidas, pero no son lo mismo."
+    }
+   },
+   {
+    "id": "ashes",
+    "kind": "belief",
+    "living": false,
+    "people": {
+     "en": "ǀXam of the Karoo",
+     "es": "ǀXam del Karoo"
+    },
+    "when": {
+     "en": "Told in 1878",
+     "es": "Contado en 1878"
+    },
+    "title": {
+     "en": "The girl who threw ashes",
+     "es": "La muchacha que lanzó ceniza"
+    },
+    "text": {
+     "en": "A girl, angry with her mother, threw roasted roots and wood ash into the sky. The roots became stars and the ash the Milky Way, so that people could find their way home by night. ǀHanǂkassʼo told it to Lucy Lloyd in Cape Town. He had it from his mother, ǀXabbi-an.",
+     "es": "Una muchacha, enfadada con su madre, lanzó al cielo raíces asadas y ceniza de leña. Las raíces se hicieron estrellas y la ceniza la Vía Láctea, para que la gente pudiera volver a casa de noche. ǀHanǂkassʼo se lo contó a Lucy Lloyd en Ciudad del Cabo. Lo sabía por su madre, ǀXabbi-an."
+    },
+    "see": {
+     "en": "A moonless night in his own country, eleven days after he began the story. The bright part of the ash climbs in the east.",
+     "es": "Una noche sin luna en su tierra, once días después de empezar el relato. La parte brillante de la ceniza sube por el este."
+    },
+    "place": {
+     "en": "Vanwyksvlei, Karoo, South Africa",
+     "es": "Vanwyksvlei, Karoo, Sudáfrica",
+     "lat": -30.35,
+     "lon": 21.82
+    },
+    "at": [
+     1878,
+     5,
+     30,
+     22,
+     0
+    ],
+    "aim": "Shaula",
+    "fov": 104,
+    "slide": {
+     "unit": "minute",
+     "from": -180,
+     "to": 300
+    },
+    "expect": {
+     "height_Shaula": 54,
+     "height_moon": -77
+    },
+    "names": [],
+    "lines": [],
+    "sources": [
+     {
+      "title": "The new maiden who threw !huin into the sky",
+      "who": "The Digital Bleek and Lloyd, University of Cape Town",
+      "url": "https://digitalbleeklloyd.uct.ac.za/metadata/stories/Lucy_Lloyd__xam_notebooks/story_658/index.html",
+      "for": {
+       "en": "the story, its teller, his mother and the date",
+       "es": "el relato, quién lo contó, su madre y la fecha"
+      }
+     },
+     {
+      "title": "ǀHanǂkassʼo",
+      "who": "The Digital Bleek and Lloyd, University of Cape Town",
+      "url": "https://digitalbleeklloyd.uct.ac.za/users/entityR9.html",
+      "for": {
+       "en": "his life",
+       "es": "su vida"
+      }
+     },
+     {
+      "title": "Specimens of Bushman Folklore",
+      "who": "W. H. I. Bleek and L. C. Lloyd, 1911",
+      "url": "https://sacred-texts.com/afr/sbf/sbf09.htm",
+      "for": {
+       "en": "the words quoted, and the way home by night",
+       "es": "las palabras citadas y el camino a casa de noche"
+      }
+     }
+    ],
+    "limit": {
+     "en": "We have this through a colony’s archive. ǀHanǂkassʼo had first come to Cape Town as a prisoner, for stock theft. On his way back in 1877 his wife died after an assault by police, and their baby died too.",
+     "es": "Lo conocemos por el archivo de una colonia. ǀHanǂkassʼo llegó por primera vez a Ciudad del Cabo como preso, por robo de ganado. Cuando volvía en 1877, su esposa murió tras una agresión de la policía, y murió también su bebé."
+    },
+    "quote": {
+     "en": "The Milky Way gently glows; while it feels that it is wood ashes.",
+     "es": "La Vía Láctea brilla suavemente, porque siente que es ceniza de leña."
+    }
+   }
+  ]
+ },
+ {
+  "id": "canopus",
+  "title": {
+   "en": "Canopus",
+   "es": "Canopo"
+  },
+  "sub": {
+   "en": "The star of the south",
+   "es": "La estrella del sur"
+  },
+  "what": {
+   "en": "The second brightest star of the night, about 310 light years away and far brighter than the sun. It stands so far south that Europe hardly sees it, and in the old Greek stories it has almost no part. Farther south its return at dawn opens a season.",
+   "es": "La segunda estrella más brillante de la noche, a unos 310 años luz y mucho más luminosa que el Sol. Está tan al sur que Europa apenas la ve, y casi no aparece en los antiguos relatos griegos. Más al sur, su regreso al alba abre una estación."
+  },
+  "voices": [
+   {
+    "id": "naka",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Venda, Sotho and Tswana",
+     "es": "Venda, sotho y tswana"
+    },
+    "when": {
+     "en": "Remembered from old custom",
+     "es": "Recordado de una vieja costumbre"
+    },
+    "title": {
+     "en": "A cow for the first to see it",
+     "es": "Una vaca para quien la vea primero"
+    },
+    "text": {
+     "en": "In May people looked for the horn star before dawn: Naka in Sotho, Nanga in Venda. The first Venda to see it climbed a hill, blew an antelope’s horn and received a cow. A Sotho chief called his healers, who threw the bones to judge the season ahead. The star meant winter and the browning of the grass.",
+     "es": "En mayo la gente buscaba antes del alba la estrella del cuerno: Naka en sotho, Nanga en venda. El primer venda que la veía subía a una colina, tocaba un cuerno de antílope y recibía una vaca. El jefe sotho llamaba a sus curanderos, que lanzaban los huesos para juzgar la estación siguiente. La estrella anunciaba el invierno y la hierba seca."
+    },
+    "see": {
+     "en": "In our model the Venda country sees it about 1 June. Sotho country lies farther south and sees it twelve days earlier, about 20 May.",
+     "es": "En nuestro modelo, en tierra venda se ve hacia el 1 de junio. La tierra sotho está más al sur y la ve doce días antes, hacia el 20 de mayo."
+    },
+    "place": {
+     "en": "Thohoyandou, Limpopo, South Africa",
+     "es": "Thohoyandou, Limpopo, Sudáfrica",
+     "lat": -22.95,
+     "lon": 30.48
+    },
+    "at": [
+     2027,
+     6,
+     5,
+     5,
+     40
+    ],
+    "aim": "Canopus",
+    "fov": 50,
+    "slide": {
+     "unit": "minute",
+     "from": -20,
+     "to": 45
+    },
+    "expect": {
+     "height_Canopus": 2.9,
+     "height_sun": -12.6
+    },
+    "names": [
+     {
+      "at": "Canopus",
+      "en": "Nanga, the horn star",
+      "es": "Nanga, la estrella del cuerno"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "African Ethnoastronomy",
+      "who": "Astronomical Society of Southern Africa, from a book by P. G. Alcock",
+      "url": "https://assa.saao.ac.za/astronomy-in-south-africa/ethnoastronomy/",
+      "for": {
+       "en": "the names, the horn, the cow and the bones",
+       "es": "los nombres, el cuerno, la vaca y los huesos"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The bones were a way to take counsel, and nothing shows that they or the star foretold the weather. This source was written by an astronomer from older reports, not by the peoples themselves.",
+     "es": "Los huesos eran una forma de pedir consejo, y nada muestra que ellos o la estrella predijeran el tiempo. Esta fuente la escribió un astrónomo a partir de informes antiguos, no los propios pueblos."
+    }
+   },
+   {
+    "id": "suhayl",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Arabs of the desert and the Gulf",
+     "es": "Árabes del desierto y del Golfo"
+    },
+    "when": {
+     "en": "Names older than 531, and watched for today",
+     "es": "Nombres anteriores al 531, y se espera aún hoy"
+    },
+    "title": {
+     "en": "Suhayl, who fled south",
+     "es": "Suhayl, el que huyó al sur"
+    },
+    "text": {
+     "en": "Suhayl was to marry al-Jawzāʾ. By the morning after the wedding she was dead, and he fled far to the south. One of his sisters, al-ʿAbūr, crossed the river of the sky to be near him: she is our Sirius. The other, al-Ghumayṣāʾ, our Procyon, stayed behind and wept until her eyes grew dim. In the Gulf people still wait for Suhayl in late August, when the worst of the heat begins to break.",
+     "es": "Suhayl iba a casarse con al-Jawzāʾ. A la mañana siguiente de la boda ella estaba muerta, y él huyó muy al sur. Una de sus hermanas, al-ʿAbūr, cruzó el río del cielo para estar cerca de él: es nuestra Sirio. La otra, al-Ghumayṣāʾ, nuestra Proción, se quedó y lloró hasta que se le apagaron los ojos. En el Golfo la gente aún espera a Suhayl a finales de agosto, cuando empieza a ceder lo peor del calor."
+    },
+    "see": {
+     "en": "30 August before dawn: Suhayl low in the south, the sisters on the two banks of the Milky Way. Tradition gives 24 August for the first sight. Our model says about the 25th.",
+     "es": "30 de agosto, antes del alba: Suhayl baja en el sur, las hermanas en las dos orillas de la Vía Láctea. La tradición da el 24 de agosto para la primera vista. Nuestro modelo dice que hacia el 25."
+    },
+    "place": {
+     "en": "Al Ain, United Arab Emirates",
+     "es": "Al Ain, Emiratos Árabes Unidos",
+     "lat": 24.2,
+     "lon": 55.76
+    },
+    "at": [
+     2027,
+     8,
+     30,
+     4,
+     50
+    ],
+    "aim": "Sirius",
+    "fov": 92,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 30
+    },
+    "expect": {
+     "height_Canopus": 3.5,
+     "height_sun": -12.1
+    },
+    "names": [
+     {
+      "at": "Canopus",
+      "en": "Suhayl",
+      "es": "Suhayl"
+     },
+     {
+      "at": "Sirius",
+      "en": "al-ʿAbūr",
+      "es": "al-ʿAbūr"
+     },
+     {
+      "at": "Procyon",
+      "en": "al-Ghumayṣāʾ",
+      "es": "al-Ghumayṣāʾ"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Whose stars? Our heritage of Arabian astronomy",
+      "who": "Danielle Adams, The Planetary Society, 2018",
+      "url": "https://www.planetary.org/articles/whose-stars-arabian-astronomy",
+      "for": {
+       "en": "the legend, and the names in poems from before 531",
+       "es": "la leyenda, y los nombres en poemas anteriores al 531"
+      }
+     },
+     {
+      "title": "For centuries, Arabs have looked to Suhail as a harbinger of change",
+      "who": "Gulf News",
+      "url": "https://gulfnews.com/world/gulf/saudi/suhail-star-rises-over-arabian-peninsula-marking-the-end-of-summers-heat-1.500243488",
+      "for": {
+       "en": "24 August, the end of the heat, and that the star does not cause it",
+       "es": "el 24 de agosto, el fin del calor, y que la estrella no lo causa"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The poems prove the age of the names. How old the story is, nobody knows. The star marks the season and does not make it: the head of the Jeddah Astronomical Society calls its role symbolic.",
+     "es": "Los poemas prueban la edad de los nombres. Nadie sabe lo antiguo que es el relato. La estrella señala la estación, no la produce: el presidente de la Sociedad Astronómica de Yeda llama simbólico a su papel."
+    }
+   },
+   {
+    "id": "agastya",
+    "kind": "text",
+    "living": true,
+    "people": {
+     "en": "Varāhamihira, astronomer of India",
+     "es": "Varāhamihira, astrónomo de la India"
+    },
+    "when": {
+     "en": "Sixth century",
+     "es": "Siglo VI"
+    },
+    "title": {
+     "en": "Agastya clears the waters",
+     "es": "Agastya aclara las aguas"
+    },
+    "text": {
+     "en": "The sage Agastya drank the ocean and held down the Vindhya mountains. He is also a star, and when he returns after the rains the muddied waters run clear, as good people are made clean again after bad company. The king pours out an offering to him at the first red of dawn: flowers, fruit, cloth, cooked rice.",
+     "es": "El sabio Agastya se bebió el océano y contuvo los montes Vindhya. Es también una estrella, y cuando vuelve tras las lluvias las aguas turbias se aclaran, como la gente buena se limpia tras una mala compañía. El rey le vierte una ofrenda con el primer rojo del alba: flores, fruta, tela, arroz cocido."
+    },
+    "see": {
+     "en": "The book says that Ujjain sees him return when the sun enters the 24th degree of Leo, in the middle of August by the calendar of the time. Our model finds him between 12 and 16 August.",
+     "es": "El libro dice que Ujjain lo ve volver cuando el Sol entra en el grado 24 de Leo, a mediados de agosto según el calendario de entonces. Nuestro modelo lo encuentra entre el 12 y el 16 de agosto."
+    },
+    "place": {
+     "en": "Ujjain, India",
+     "es": "Ujjain, India",
+     "lat": 23.18,
+     "lon": 75.78
+    },
+    "at": [
+     550,
+     8,
+     20,
+     4,
+     50
+    ],
+    "aim": "Canopus",
+    "fov": 52,
+    "slide": {
+     "unit": "minute",
+     "from": -20,
+     "to": 45
+    },
+    "expect": {
+     "height_Canopus": 4.6,
+     "height_sun": -11.1
+    },
+    "names": [
+     {
+      "at": "Canopus",
+      "en": "Agastya",
+      "es": "Agastya"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Brihat Samhita, chapter 12",
+      "who": "Varahamihira, translated by N. Chidambaram Iyer, 1884",
+      "url": "https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc226730.html",
+      "for": {
+       "en": "all that is told here, in our summary",
+       "es": "todo lo que aquí se cuenta, en nuestro resumen"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The Sanskrit words can also be read as the sun entering Virgo. Leo is the reading of an old commentator, and it is the one that fits the sky. The waters clear because the rains end.",
+     "es": "Las palabras en sánscrito también pueden leerse como el Sol que entra en Virgo. Leo es la lectura de un comentarista antiguo, y es la que encaja con el cielo. Las aguas se aclaran porque terminan las lluvias."
+    }
+   },
+   {
+    "id": "noinseong",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Joseon Korea",
+     "es": "La Corea de Joseon"
+    },
+    "when": {
+     "en": "From 1411, and Jeju today",
+     "es": "Desde 1411, y Jeju hoy"
+    },
+    "title": {
+     "en": "The Old Man star that Seoul could not see",
+     "es": "La estrella del Anciano que Seúl no podía ver"
+    },
+    "text": {
+     "en": "Noinseong, the star of the Old Man, stands for a long life. From 1411 the court in Seoul honored it once a year, at the autumn equinox. To see it, people went to Jeju in the far south, and the scholar Yi Ji-ham is said to have climbed Mount Halla three times for it. Jeju still shows the star to visitors in winter.",
+     "es": "Noinseong, la estrella del Anciano, representa una vida larga. Desde 1411 la corte de Seúl la honraba una vez al año, en el equinoccio de otoño. Para verla había que ir a Jeju, en el extremo sur, y se cuenta que el erudito Yi Ji-ham subió tres veces al monte Halla por ella. Jeju todavía enseña la estrella a los visitantes en invierno."
+    },
+    "see": {
+     "en": "From the south of Jeju it climbs four degrees over the sea. In Seoul, at its highest, it only touched the horizon: the king honored a star that hills and haze hid from him.",
+     "es": "Desde el sur de Jeju sube cuatro grados sobre el mar. En Seúl, en su punto más alto, solo rozaba el horizonte: el rey honraba una estrella que los montes y la bruma le ocultaban."
+    },
+    "place": {
+     "en": "Seogwipo, Jeju, Korea",
+     "es": "Seogwipo, Jeju, Corea",
+     "lat": 33.25,
+     "lon": 126.56
+    },
+    "at": [
+     1411,
+     9,
+     20,
+     5,
+     0
+    ],
+    "aim": "Canopus",
+    "fov": 44,
+    "slide": {
+     "unit": "minute",
+     "from": -150,
+     "to": 20
+    },
+    "expect": {
+     "height_Canopus": 3.8,
+     "height_sun": -11.6
+    },
+    "names": [
+     {
+      "at": "Canopus",
+      "en": "Noinseong, the Old Man",
+      "es": "Noinseong, el Anciano"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "노인성 (Noinseong)",
+      "who": "Academy of Korean Studies, in Korean",
+      "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EB%85%B8%EC%9D%B8%EC%84%B1(%E8%80%81%E4%BA%BA%E6%98%9F)",
+      "for": {
+       "en": "the star, the altar and the change of 1411",
+       "es": "la estrella, el altar y el cambio de 1411"
+      }
+     },
+     {
+      "title": "노인성, 겨울에 제주 서귀포 밤하늘서 관측 가능한 특별한 별",
+      "who": "Segye Ilbo, 2023, in Korean",
+      "url": "https://www.segye.com/newsView/20230213518295",
+      "for": {
+       "en": "Jeju, Yi Ji-ham and the winter evenings",
+       "es": "Jeju, Yi Ji-ham y las noches de invierno"
+      }
+     }
+    ],
+    "limit": {
+     "en": "That seeing the star lengthens life is a wish, not a finding. We read both Korean sources through a translation.",
+     "es": "Que ver la estrella alargue la vida es un deseo, no un hallazgo. Leímos las dos fuentes coreanas traducidas."
+    }
+   }
+  ]
+ },
+ {
+  "id": "arcturus",
+  "title": {
+   "en": "Arcturus",
+   "es": "Arturo"
+  },
+  "sub": {
+   "en": "A star to steer by",
+   "es": "Una estrella para navegar"
+  },
+  "what": {
+   "en": "The brightest star of the northern half of the sky, an old orange giant only 37 light years away. It moves fast for a star: in two thousand years it has shifted by more than the width of the moon.",
+   "es": "La estrella más brillante de la mitad norte del cielo, una vieja gigante naranja a solo 37 años luz. Para ser una estrella se mueve deprisa: en dos mil años se ha desplazado más que el ancho de la Luna."
+  },
+  "voices": [
+   {
+    "id": "hokulea",
+    "kind": "practice",
+    "living": true,
+    "people": {
+     "en": "Hawaiian voyagers",
+     "es": "Navegantes hawaianos"
+    },
+    "when": {
+     "en": "Since 1975, from the knowledge of ancestors",
+     "es": "Desde 1975, con el saber de los antepasados"
+    },
+    "title": {
+     "en": "Hōkūleʻa, the star overhead",
+     "es": "Hōkūleʻa, la estrella en lo alto"
+    },
+    "text": {
+     "en": "A star that passes straight overhead tells a navigator the latitude. For Hawaiʻi that star is Arcturus, Hōkūleʻa, the star of gladness. The artist Herb Kawainui Kāne dreamed of it growing brighter until he woke, and so the voyaging canoe that he helped to build received its name.",
+     "es": "Una estrella que pasa justo por lo alto le dice al navegante su latitud. Para Hawái esa estrella es Arturo, Hōkūleʻa, la estrella de la alegría. El artista Herb Kawainui Kāne soñó que brillaba cada vez más hasta despertarlo, y así recibió su nombre la canoa de travesía que ayudó a construir."
+    },
+    "see": {
+     "en": "Off Hilo on an evening in late May: Hōkūleʻa stands 89 degrees up, one degree from the top of the sky.",
+     "es": "Frente a Hilo, una noche de finales de mayo: Hōkūleʻa está a 89 grados, a uno solo del punto más alto del cielo."
+    },
+    "place": {
+     "en": "Off Hilo, Hawaiʻi",
+     "es": "Frente a Hilo, Hawái",
+     "lat": 19.7,
+     "lon": -155.0
+    },
+    "at": [
+     2027,
+     5,
+     30,
+     21,
+     40
+    ],
+    "aim": "Arcturus",
+    "fov": 70,
+    "slide": {
+     "unit": "minute",
+     "from": -150,
+     "to": 150
+    },
+    "expect": {
+     "height_Arcturus": 89.1,
+     "height_sun": -37
+    },
+    "names": [
+     {
+      "at": "Arcturus",
+      "en": "Hōkūleʻa",
+      "es": "Hōkūleʻa"
+     }
+    ],
+    "lines": [],
+    "sources": [
+     {
+      "title": "Founding the Polynesian Voyaging Society; Building and Naming Hōkūleʻa",
+      "who": "Herb Kawainui Kāne, 1991, Polynesian Voyaging Society",
+      "url": "https://archive.hokulea.com/ike/kalai_waa/kane_building_hokulea.html",
+      "for": {
+       "en": "the name, the dream and the star overhead",
+       "es": "el nombre, el sueño y la estrella en lo alto"
+      }
+     }
+    ],
+    "limit": {
+     "en": "The sky shifts slowly. Around the year 1200 the star passed nearly four degrees from the point above Hilo, so the stars overhead that old navigators used were not all the same as today’s.",
+     "es": "El cielo se desplaza despacio. Hacia el año 1200 la estrella pasaba a casi cuatro grados del punto sobre Hilo, así que las estrellas en lo alto que usaban los antiguos navegantes no eran todas las mismas de hoy."
+    },
+    "quote": {
+     "en": "As a zenith star for Hawai‘i it would be a star of gladness if it led to landfall.",
+     "es": "Como estrella del cenit de Hawái, sería una estrella de alegría si llevaba a tierra."
+    }
+   },
+   {
+    "id": "odysseus",
+    "kind": "text",
+    "living": false,
+    "people": {
+     "en": "Homer’s Greeks",
+     "es": "Los griegos de Homero"
+    },
+    "when": {
+     "en": "About 700 BCE",
+     "es": "Hacia el 700 a. C."
+    },
+    "title": {
+     "en": "Keep the Bear on your left",
+     "es": "Deja la Osa a tu izquierda"
+    },
+    "text": {
+     "en": "Odysseus sails home on a raft and does not sleep. He watches the Pleiades, and Boötes, who sets late, the figure in which Arcturus shines, and the Bear, who turns in her place. The goddess Calypso has told him how to hold his course. On the eighteenth day he sees land.",
+     "es": "Odiseo navega a casa en una balsa y no duerme. Mira las Pléyades, y a Bootes, que se pone tarde, la figura en la que brilla Arturo, y a la Osa, que gira en su sitio. La diosa Calipso le ha dicho cómo mantener el rumbo. Al decimoctavo día ve tierra."
+    },
+    "see": {
+     "en": "Both are up together on September evenings: the Pleiades rising in the east as Arcturus sinks in the northwest. The Bear stands due north. With her on the left hand he sails east.",
+     "es": "Las dos se ven a la vez en las noches de septiembre: las Pléyades salen por el este mientras Arturo baja por el noroeste. La Osa está justo al norte. Con ella a la izquierda, navega hacia el este."
+    },
+    "place": {
+     "en": "The Ionian Sea, chosen by us",
+     "es": "El mar Jónico, elegido por nosotros",
+     "lat": 38.0,
+     "lon": 18.0
+    },
+    "at": [
+     -699,
+     9,
+     20,
+     20,
+     0
+    ],
+    "aim": "north",
+    "fov": 116,
+    "slide": {
+     "unit": "minute",
+     "from": -60,
+     "to": 300
+    },
+    "expect": {
+     "height_Alcyone": 9.9,
+     "height_Arcturus": 7.8
+    },
+    "names": [
+     {
+      "at": "Alcyone",
+      "en": "the Pleiades",
+      "es": "las Pléyades"
+     },
+     {
+      "at": "Arcturus",
+      "en": "Boötes",
+      "es": "Bootes"
+     },
+     {
+      "at": "Alioth",
+      "en": "the Bear",
+      "es": "la Osa"
+     }
+    ],
+    "lines": [
+     [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Dubhe"
+     ],
+     [
+      "Megrez",
+      "Alioth",
+      "Mizar",
+      "Alkaid"
+     ]
+    ],
+    "sources": [
+     {
+      "title": "Odyssey, book 5, lines 270 to 280",
+      "who": "Homer, translated by A. T. Murray, 1919",
+      "url": "https://cts.perseids.org/read/greekLit/tlg0012/tlg002/perseus-eng3/5.192-6.211",
+      "for": {
+       "en": "the words quoted here, and the voyage",
+       "es": "las palabras citadas aquí y el viaje"
+      }
+     }
+    ],
+    "limit": {
+     "en": "Homer names no month and no place on a map. The poem shows that Greeks knew how to steer by stars, not that this voyage was made.",
+     "es": "Homero no nombra ni el mes ni un lugar en el mapa. El poema muestra que los griegos sabían guiarse por las estrellas, no que este viaje se hiciera."
+    },
+    "quote": {
+     "en": "For this star Calypso, the beautiful goddess, had bidden him to keep on the left hand as he sailed over the sea.",
+     "es": "Pues Calipso, la bella diosa, le había mandado dejar esta estrella a mano izquierda mientras navegaba por el mar."
     }
    }
   ]
