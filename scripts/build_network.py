@@ -24,6 +24,7 @@ PLACES = {  # what each kind of record is called on a subject page, and what a v
     "benches": ({"en": "Age of Discovery", "es": "La era de los descubrimientos"}, {"en": "Use the instrument", "es": "Usa el instrumento"}),
     "stops": ({"en": "Beyond Earth", "es": "Más allá de la Tierra"}, {"en": "Fly there and measure", "es": "Vuela allí y mide"}),
     "records": ({"en": "Sky Through Time", "es": "El cielo a través del tiempo"}, {"en": "Test an old record", "es": "Pon a prueba un registro antiguo"}),
+    "power": ({"en": "The Sky and Power", "es": "El cielo y el poder"}, {"en": "Weigh the case", "es": "Sopesa el caso"}),
     "codex": ({"en": "Celestial Codex", "es": "Códice Celeste"}, {"en": "Read the record", "es": "Lee el registro"}),
     "belief": ({"en": "Belief & Power", "es": "Creencia y poder"}, {"en": "Read the answer", "es": "Lee la respuesta"}),
     "history": ({"en": "Country histories", "es": "Historias de países"}, {"en": "Read it in the country’s history", "es": "Léelo en la historia del país"}),
@@ -32,7 +33,7 @@ PLACES = {  # what each kind of record is called on a subject page, and what a v
     "subject": ({"en": "Person", "es": "Persona"}, {"en": "Open the page", "es": "Abre la página"}),
     "doc": ({"en": "Document", "es": "Documento"}, {"en": "Read it below", "es": "Léelo más abajo"}),
 }
-SKY = {"moments": "observatory.html#moment={}", "benches": "age-of-discovery.html#{}", "stops": "beyond-earth.html#{}", "records": "sky-through-time.html#{}"}
+SKY = {"moments": "observatory.html#moment={}", "benches": "age-of-discovery.html#{}", "stops": "beyond-earth.html#{}", "records": "sky-through-time.html#{}", "power": "sky-and-power.html#{}"}
 
 @lru_cache(None)
 def read(path): return json.loads((ROOT / path).read_text(encoding="utf-8"))
