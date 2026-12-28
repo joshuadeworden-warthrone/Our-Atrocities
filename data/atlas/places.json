@@ -1,0 +1,363 @@
+{
+ "about": "Places the Atlas can show from close up. docs/atlas-in-motion.md explains every field. A place is added only when its pictures are real, licensed and lined up with the ground.",
+ "places": [
+  {
+   "id": "hiroshima",
+   "name": "Hiroshima",
+   "region": "Japan",
+   "lat": 34.3946,
+   "lng": 132.4548,
+   "altitude": 0.00063,
+   "year": 1945,
+   "record": "hiroshima-nagasaki",
+   "pace": "remembrance",
+   "point": {
+    "text": "The marker is the hypocenter, the spot on the ground under the explosion.",
+    "source": "https://www.hiroshimapeacemedia.jp/?p=101616",
+    "publisher": "Hiroshima Peace Media Center"
+   },
+   "note": "These pictures show a destroyed city. They were chosen because no dead or injured people can be made out in them.",
+   "ground_images": [
+    {
+     "file": "assets/atlas/hiroshima/sat-a.webp",
+     "km": 1500,
+     "bounds": [
+      124.289865,
+      27.657466,
+      140.619535,
+      41.132134
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-b.webp",
+     "km": 560,
+     "bounds": [
+      129.406495,
+      31.879529,
+      135.502905,
+      36.910071
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-c.webp",
+     "km": 200,
+     "bounds": [
+      131.366055,
+      33.496489,
+      133.543345,
+      35.293111
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-d.webp",
+     "km": 64,
+     "bounds": [
+      132.106334,
+      34.10734,
+      132.803066,
+      34.68226
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-e.webp",
+     "km": 14,
+     "bounds": [
+      132.378495,
+      34.331918,
+      132.530905,
+      34.457682
+     ]
+    }
+   ],
+   "tone": {
+    "base": [
+     0.1486,
+     0.2051,
+     0.0852
+    ],
+    "true": [
+     0.3787,
+     0.423,
+     0.3329
+    ],
+    "power": 1.398
+   },
+   "ground_credit": {
+    "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+    "license": "CC BY 4.0",
+    "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+   },
+   "lens": {
+    "bounds": [
+     132.429704,
+     34.373617,
+     132.475349,
+     34.411476
+    ],
+    "left": "before",
+    "right": "after",
+    "fit": "Claude lined the photographs up with today's river banks (OpenStreetMap). The two photographs agree with each other to about 4 meters at half of the check points and 8 meters at nine in ten. Against today's banks, the difference is about 14 meters at half of them and 48 meters at nine in ten.",
+    "pictures": [
+     {
+      "id": "before",
+      "label": "Before the bombing, 1945",
+      "short": "1945, before",
+      "file": "assets/atlas/hiroshima/before.webp",
+      "kind": "Aerial photographs, joined, looking straight down",
+      "date": "1945. The sheet is titled “Pre-Strike Mosaic” and gives no day.",
+      "alt": "Aerial view of Hiroshima in 1945 before the bombing: seven river channels, streets and dense blocks of houses around the castle.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces. Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg"
+     },
+     {
+      "id": "after",
+      "label": "After the bombing, August 1945",
+      "short": "August 1945, after",
+      "file": "assets/atlas/hiroshima/after.webp",
+      "kind": "Aerial photographs, joined, looking straight down",
+      "date": "August 1945. The sheet is titled “6 August 1945”, the day of the attack. The photographs may be a day or more later.",
+      "alt": "The same view after the bombing: the rivers, bridges and a few concrete buildings remain, and the blocks of houses are gone. Smoke drifts over the north.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces. Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg"
+     },
+     {
+      "id": "today",
+      "label": "From space, 2021",
+      "short": "2021, from space",
+      "file": null,
+      "kind": "Satellite picture, 10 meters to a dot",
+      "date": "2021",
+      "alt": "Satellite picture of the rebuilt city.",
+      "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+      "license": "CC BY 4.0",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+     }
+    ]
+   },
+   "spots": [
+    {
+     "name": "Hypocenter",
+     "lat": 34.3946,
+     "lng": 132.4548
+    },
+    {
+     "name": "Aioi Bridge",
+     "lat": 34.3966,
+     "lng": 132.4526
+    },
+    {
+     "name": "Industrial Promotion Hall, now the A-Bomb Dome",
+     "short": "A-Bomb Dome",
+     "lat": 34.3956,
+     "lng": 132.4535
+    },
+    {
+     "name": "Hiroshima Castle",
+     "lat": 34.4027,
+     "lng": 132.4592
+    }
+   ],
+   "look": {
+    "file": "assets/atlas/hiroshima/ground.webp",
+    "width": 3000,
+    "height": 1662,
+    "start": 0.58,
+    "label": "After the bombing, a bridge 4,400 feet from the hypocenter",
+    "kind": "Photograph, one frame. The white border of the print was cut off and the picture made smaller. Nothing was added.",
+    "where": "The caption on the print reads “View of a Hiroshima bridge 4,400 feet east of X”, about 1.3 kilometers east of the hypocenter. It does not name the bridge or give the day the picture was taken. The print is stamped 26 June 1946.",
+    "alt": "Photograph from a height over ruined Hiroshima: a streetcar comes off a damaged bridge, people walk and pull a cart along the road, and beyond the river burned blocks reach to the hills.",
+    "maker": "United States Army",
+    "date": "After August 1945. The print is stamped 26 June 1946.",
+    "license": "No copyright restriction known for government issued photographs (Library of Congress)",
+    "credit": "Official U.S. Army photo, New York World-Telegram & Sun Collection, Library of Congress",
+    "source": "https://www.loc.gov/item/2017658388/"
+   }
+  },
+  {
+   "id": "nagasaki",
+   "name": "Nagasaki",
+   "region": "Japan",
+   "lat": 32.773757,
+   "lng": 129.863237,
+   "altitude": 0.00024,
+   "year": 1945,
+   "record": "hiroshima-nagasaki",
+   "pace": "remembrance",
+   "point": {
+    "text": "The marker is the monument at the hypocenter, the spot on the ground under the explosion. Its position comes from OpenStreetMap.",
+    "source": "https://www.soumu.go.jp/main_sosiki/daijinkanbou/sensai/virtual/memorialsite/nagasaki_nagasaki_006/index.html",
+    "publisher": "Japan's Ministry of Internal Affairs and Communications"
+   },
+   "note": "These pictures show a destroyed city. They were chosen because no dead or injured people can be made out in them.",
+   "ground_images": [
+    {
+     "file": "assets/atlas/nagasaki/sat-a.webp",
+     "km": 1500,
+     "bounds": [
+      121.850372,
+      26.036423,
+      137.876102,
+      39.511091
+     ]
+    },
+    {
+     "file": "assets/atlas/nagasaki/sat-b.webp",
+     "km": 560,
+     "bounds": [
+      126.871768,
+      30.258486,
+      132.854706,
+      35.289028
+     ]
+    },
+    {
+     "file": "assets/atlas/nagasaki/sat-c.webp",
+     "km": 200,
+     "bounds": [
+      128.794855,
+      31.875446,
+      130.931619,
+      33.672068
+     ]
+    },
+    {
+     "file": "assets/atlas/nagasaki/sat-d.webp",
+     "km": 64,
+     "bounds": [
+      129.521355,
+      32.486297,
+      130.205119,
+      33.061217
+     ]
+    },
+    {
+     "file": "assets/atlas/nagasaki/sat-e.webp",
+     "km": 14,
+     "bounds": [
+      129.78845,
+      32.710875,
+      129.938024,
+      32.836639
+     ]
+    }
+   ],
+   "tone": {
+    "base": [
+     0.1515,
+     0.2046,
+     0.0881
+    ],
+    "true": [
+     0.3756,
+     0.426,
+     0.335
+    ],
+    "power": 1.361
+   },
+   "ground_credit": {
+    "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+    "license": "CC BY 4.0",
+    "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+   },
+   "lens": {
+    "bounds": [
+     129.852641,
+     32.767417,
+     129.87078,
+     32.778938
+    ],
+    "left": "before",
+    "right": "after",
+    "fit": "Claude lined the photographs up with today's river, railway, bridges and roads (OpenStreetMap). The two photographs agree with each other to about 2 meters at half of the check points. Against today's map, the difference is about 11 meters at half of 28 check points and 31 meters at the worst one, near the cathedral hill.",
+    "pictures": [
+     {
+      "id": "before",
+      "label": "Before the bombing",
+      "short": "Before",
+      "file": "assets/atlas/nagasaki/before.webp",
+      "kind": "Aerial photograph, looking straight down",
+      "date": "Not dated. The caption says only that it was taken before the bombing of August 9, 1945.",
+      "alt": "Aerial view of the Urakami valley in Nagasaki before the bombing: a river, a railway, a sports ground, schools and hillsides packed with small houses.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces, from the U.S. Strategic Bombing Survey. National Archives, 342-FH-3A03644",
+      "source": "https://catalog.archives.gov/id/204836756"
+     },
+     {
+      "id": "after",
+      "label": "After the bombing",
+      "short": "After",
+      "file": "assets/atlas/nagasaki/after.webp",
+      "kind": "Aerial photograph, looking straight down",
+      "date": "Not dated. Taken after August 9, 1945. The print reached the Air Forces archive on July 13, 1946. The rings and numbers on it were drawn by the Survey: the rings are 1,000 feet apart, around the place it took for the center.",
+      "alt": "The same view after the bombing: the river, the railway, the roads and the shells of a few concrete buildings remain, and nearly every house is gone.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces, from the U.S. Strategic Bombing Survey. National Archives, 342-FH-3A03645",
+      "source": "https://catalog.archives.gov/id/204836753"
+     },
+     {
+      "id": "today",
+      "label": "From space, 2021",
+      "short": "2021, from space",
+      "file": null,
+      "kind": "Satellite picture, 10 meters to a dot",
+      "date": "2021",
+      "alt": "Satellite picture of the rebuilt city.",
+      "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+      "license": "CC BY 4.0",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+     }
+    ]
+   },
+   "spots": [
+    {
+     "name": "Hypocenter",
+     "lat": 32.773757,
+     "lng": 129.863237
+    },
+    {
+     "name": "Urakami Cathedral",
+     "short": "Cathedral",
+     "lat": 32.776164,
+     "lng": 129.868401
+    },
+    {
+     "name": "Shiroyama National School",
+     "short": "Shiroyama School",
+     "lat": 32.77415,
+     "lng": 129.85775
+    },
+    {
+     "name": "Nagasaki Medical College",
+     "short": "Medical College",
+     "lat": 32.7724,
+     "lng": 129.8686
+    }
+   ],
+   "look": {
+    "file": "assets/atlas/nagasaki/ground.webp",
+    "width": 3000,
+    "height": 2413,
+    "start": 0.35,
+    "label": "After the bombing, looking toward Urakami Cathedral",
+    "kind": "Photograph, one frame. The border of the print and the number at its foot were cut off, and the picture was made smaller. Nothing was added.",
+    "where": "The caption reads “A general view of wreckage in residential area just east of ground zero” and points out the ruins of the Urakami Roman Catholic Cathedral in the left background. It does not give the day.",
+    "alt": "Photograph from a height over the ruined Urakami valley: burned ground where houses stood, a cleared road with a few people and a cart, bare trees, and the broken walls of the cathedral below terraced hills.",
+    "maker": "U.S. Strategic Bombing Survey",
+    "date": "After August 9, 1945. The print reached the Air Forces archive on August 2, 1946.",
+    "license": "Public domain, work of the United States government",
+    "credit": "U.S. Strategic Bombing Survey. National Archives, 342-FH-3A03677",
+    "source": "https://catalog.archives.gov/id/204836852"
+   }
+  }
+ ]
+}
