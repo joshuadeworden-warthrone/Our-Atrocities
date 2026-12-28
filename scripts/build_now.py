@@ -69,7 +69,7 @@ def draw_map():
     for g in topo["objects"]["countries"]["geometries"]:
         for polygon in ([g["arcs"]] if g["type"] == "Polygon" else g["arcs"]): path += [ring(r) for r in polygon]
     (ROOT / "assets" / "img" / "now-map.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH:.1f} {HEIGHT}" width="{WIDTH * 5:.0f}" height="{HEIGHT * 5}"><path fill="#1b2634" stroke="#0a0f17" stroke-width=".35" stroke-linejoin="round" d="{"".join(path)}"/></svg>\n', encoding="utf-8")
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH:.1f} {HEIGHT}" width="{WIDTH * 5:.0f}" height="{HEIGHT * 5}"><path fill="#282520" stroke="#0f0f0e" stroke-width=".35" stroke-linejoin="round" d="{"".join(path)}"/></svg>\n', encoding="utf-8")
 
 def spread(points, gap):
     """Move marks that would cover each other apart, a little at a time, until every pair is at least gap away."""
