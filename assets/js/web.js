@@ -225,17 +225,17 @@
       if (x < -40 || y < -40 || x > W + 40 || y > H + 40) return;
       if (!dim && (r > 6 || n === hover || lane)) { ctx.globalAlpha = n === hover || n.id === focusId ? .3 : .13; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, 7); ctx.fill(); }
       ctx.globalAlpha = dim ? .22 : 1; shapePath(ctx, n.kind, x, y, r);
-      if (n.kind === 'person') { ctx.fillStyle = '#0a0e15'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, r * .36); ctx.stroke(); }
+      if (n.kind === 'person') { ctx.fillStyle = '#0e0e0d'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, r * .36); ctx.stroke(); }
       else { ctx.fillStyle = col; ctx.fill(); }
     });
     labels(near, lane); ctx.globalAlpha = 1;
   }
   function disc(g, x, y, r) { // a branch: how many entries it holds
-    ctx.globalAlpha = g.count ? 1 : .6; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#121926'; ctx.fill(); ctx.setLineDash(g.count ? [] : [3, 4]); ctx.lineWidth = g === hover ? 2.6 : 1.5; ctx.strokeStyle = g === hover ? '#ecc987' : MEANS[base(g.group)] ? MEANS[base(g.group)][3] : '#97896D'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = g.count ? 1 : .6; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#1a1916'; ctx.fill(); ctx.setLineDash(g.count ? [] : [3, 4]); ctx.lineWidth = g === hover ? 2.6 : 1.5; ctx.strokeStyle = g === hover ? '#ecc987' : MEANS[base(g.group)] ? MEANS[base(g.group)][3] : '#97896D'; ctx.stroke(); ctx.setLineDash([]);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#f3f0e9'; ctx.font = '500 ' + Math.round(r * .72) + 'px "Source Serif 4",Georgia,serif'; ctx.fillText(g.count, x, y + 1);
   }
   function labels(near, lane) {
-    ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#070a10';
+    ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0a0a09';
     var write = function (text, x, y, align, alpha) { ctx.textAlign = align; ctx.globalAlpha = alpha * .9; ctx.lineWidth = 4; ctx.strokeText(text, x, y); ctx.globalAlpha = alpha; ctx.fillStyle = '#f3f0e9'; ctx.fillText(text, x, y); };
     if (focusId) {
       shown.forEach(function (n) {
@@ -252,7 +252,7 @@
       });
       var c = byId[focusId]; ctx.font = '500 ' + (W < 600 ? 16 : 20) + 'px "Source Serif 4",Georgia,serif';
       var name = clip(c.name, Math.min(W * .42, 340)), wide = ctx.measureText(name).width, cy = sy(c.y) + radius(c) + 24;
-      ctx.globalAlpha = .82; ctx.fillStyle = '#0a0e15'; ctx.fillRect(sx(c.x) - wide / 2 - 9, cy - 15, wide + 18, 30);
+      ctx.globalAlpha = .82; ctx.fillStyle = '#0e0e0d'; ctx.fillRect(sx(c.x) - wide / 2 - 9, cy - 15, wide + 18, 30);
       write(name, sx(c.x), cy, 'center', 1); return;
     }
     var used = [], pick = shown.slice().sort(function (a, b) { return (b === hover) - (a === hover) || !!near[b.id] - !!near[a.id] || b.d - a.d; });
@@ -266,7 +266,7 @@
       if (left < 2) continue;
       var box = [left - 4, y - size * .75, left + w + 4, y + size * .75];
       if (used.some(function (u) { return u[0] < box[2] && u[2] > box[0] && u[1] < box[3] && u[3] > box[1]; })) continue;
-      used.push(box); count++; ctx.globalAlpha = .74; ctx.fillStyle = '#0a0e15'; ctx.fillRect(left - 3, box[1], w + 6, box[3] - box[1]); write(text, left, y, 'left', 1);
+      used.push(box); count++; ctx.globalAlpha = .74; ctx.fillStyle = '#0e0e0d'; ctx.fillRect(left - 3, box[1], w + 6, box[3] - box[1]); write(text, left, y, 'left', 1);
     }
   }
   function resize() {

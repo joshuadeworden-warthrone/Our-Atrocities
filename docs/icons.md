@@ -27,5 +27,8 @@ In Python use `icon()` from build_icons.py, or `ico()` from build_control_center
 - `published` is for records that have been published. There is no checkmark for anything unchecked.
 - Draw icons only for things the site can do.
 
+## In the Sanctuary and the Observatory
+Their controls use this set too. The Sanctuary's `icon()` (assets/js/sanctuary/ui.js) takes them from the same file; its short map `ICON` says which of its own names stands for which icon. The Observatory's pages and the museum's player have the drawings in the page, because their play buttons show one of two.
+
 ## Not in this set
-The Sanctuary's own controls, the Observatory's instruments and the Atlas's record markers keep their own drawings.
+The Atlas's record markers, the instruments in Age of Discovery, and the cards, signs and altar things of the Sanctuary keep their own drawings.

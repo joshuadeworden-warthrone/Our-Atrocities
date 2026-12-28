@@ -173,7 +173,8 @@
  .cc-less :is(a,button){min-height:40px;font-size:13px}
  .cc-tools{width:100%;margin:0;border-top:1px solid var(--cc-line);justify-content:space-between}
  .cc-body::after{content:"";display:block}
- html.cc-lock,html.cc-lock body{overflow:hidden!important}
+ /* Only html: with the body locked too, the header would stop sticking and the sheet would open far above a page that has been scrolled. */
+ html.cc-lock{overflow:hidden!important}
  /* The foot scrolls with the rest, so a small phone keeps its room for the pages. */
  .cc-panel{display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
  .cc-body{overflow:visible}.cc-ask{position:sticky;top:0;z-index:2;background:var(--cc-ground)}
