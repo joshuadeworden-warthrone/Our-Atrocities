@@ -98,7 +98,7 @@
     },
     {
       "id": "how-propaganda-works",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "How propaganda works",
         "es": "Cómo funciona la propaganda"
@@ -108,9 +108,10 @@
         "es": "Propaganda"
       },
       "learn": {
-        "en": "Recognize the methods used to turn people against their neighbors, in real examples.",
-        "es": "Reconoce, en ejemplos reales, los métodos usados para volver a unas personas contra sus vecinos."
-      }
+        "en": "See how a false picture is built: what is staged, what is removed, who is told what to say, and who it is for.",
+        "es": "Mira cómo se construye una imagen falsa: qué se monta, qué se quita, a quién le dicen qué decir y para quién es."
+      },
+      "minutes": 12
     },
     {
       "id": "how-a-false-story-spreads",
