@@ -52,7 +52,7 @@ async function zooms(){
  await page.keyboard.down('Control');await page.mouse.wheel(0,-60);await page.keyboard.up('Control');await still(page);assert(await zoomOf(page)>1.2,'control and wheel zoom');
  await page.click('[data-do=ink]');assert(await page.locator('#rd-stage.is-ink').count());await context.close();
  const phone=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await phone.newPage();await p.goto(base+`documents/${docs[1].id}.html`);await still(p);
- await p.evaluate(()=>document.querySelector('.rd-desk').scrollIntoView());const b=await p.locator('#rd-stage').boundingBox(),cx=b.x+b.width/2,cy=b.y+b.height/2,cdp=await phone.newCDPSession(p),two=(g,type)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:cx-g,y:cy,id:1},{x:cx+g,y:cy,id:2}]});
+ await p.evaluate(()=>document.querySelector('.rd-desk').scrollIntoView({behavior:'instant'}));await still(p);const b=await p.locator('#rd-stage').boundingBox(),cx=b.x+b.width/2,cy=b.y+b.height/2,cdp=await phone.newCDPSession(p),two=(g,type)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:cx-g,y:cy,id:1},{x:cx+g,y:cy,id:2}]});
  await two(20,'touchStart');for(const g of [30,45,60])await two(g,'touchMove');await two(0,'touchEnd');assert(await zoomOf(p)>2,'two fingers zoom');
  // On a phone the scan stays above while the text moves under it.
  await p.locator('.rd-means').nth(6).scrollIntoViewIfNeeded();const top=await p.locator('.rd-scan').boundingBox();assert(top.y>=0&&top.y+top.height<844*.65,'the scan stays on view and leaves room for the text');await phone.close();
