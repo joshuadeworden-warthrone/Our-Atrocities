@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://127.0.0.1:8765/',cfg=JSON.parse(readFileSync(new URL('../data/support.json',import.meta.url)));
+for(const f of ['about.html','support.html','guardians.html','give-to-humanity.html','funding.html','index.html','atlas.html'])assert(!/ko-fi\.com|buy\.stripe|donate\.stripe|paypal\.(com|me)/i.test(readFileSync(new URL('../'+f,import.meta.url),'utf8')),f+' takes no money while contributions are closed');
 const PAGES=['support.html','guardians.html','give-to-humanity.html','funding.html'];
 const browser=await chromium.launch({args:['--no-sandbox']});
 try{

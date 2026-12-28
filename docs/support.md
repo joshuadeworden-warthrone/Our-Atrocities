@@ -12,7 +12,7 @@ Four pages inside Our Mission (`about.html`), each with one job:
 `scripts/build_mission.py` writes all four (run by `build_pages.py`). Look: `assets/css/mission.css`. Script: `assets/js/mission.js`. Amounts, purposes and requirements: `data/support.json`.
 
 ## Payments are off
-There is no payment code on the site. The form adds up a contribution on the page, and its button is disabled. Nothing typed there is stored or sent, and `scripts/test_mission.mjs` checks this.
+There is no payment code on the site, and no link to a donation page elsewhere. The owner had the Ko-fi button (ko-fi.com/ouratrocities) taken off Our Mission on 2026-12-28 until payments open. The form adds up a contribution on the page, and its button is disabled. Nothing typed there is stored or sent, and `scripts/test_mission.mjs` checks this.
 
 `"open": true` in `data/support.json` stops the build on purpose. Changing one word must not be enough to take money. To open:
 1. Meet every entry in `requirements`, and set each one's `met` to true. The owner decides this, with an accountant or lawyer where it says so.

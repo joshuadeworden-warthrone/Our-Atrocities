@@ -120,7 +120,7 @@ a:hover>.abt-frame img,a.abt-frame:hover img{filter:brightness(1.12)}
 .abt-support{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px var(--gap);align-items:start}
 .abt-page .abt-support h2{font-size:clamp(38px,4.8vw,76px);line-height:1}
 .abt-support div>p:first-child{font-size:17px}
-.abt-support .abt-actions{margin:20px 0 14px}
+.abt-support .abt-links{margin:20px 0 14px}
 .abt-page .abt-small{font-size:13px;color:var(--muted)}
 .abt-support .now-language{margin-top:26px}
 
