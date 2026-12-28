@@ -1,0 +1,160 @@
+{
+ "about": "Places the Atlas can show from close up. docs/atlas-in-motion.md explains every field. A place is added only when its pictures are real, licensed and lined up with the ground.",
+ "places": [
+  {
+   "id": "hiroshima",
+   "name": "Hiroshima",
+   "region": "Japan",
+   "lat": 34.3946,
+   "lng": 132.4548,
+   "altitude": 0.00063,
+   "year": 1945,
+   "record": "hiroshima-nagasaki",
+   "pace": "remembrance",
+   "point": {
+    "text": "The marker is the hypocenter, the spot on the ground under the explosion.",
+    "source": "https://www.hiroshimapeacemedia.jp/?p=101616",
+    "publisher": "Hiroshima Peace Media Center"
+   },
+   "note": "These pictures show a destroyed city. They were chosen because no dead or injured people can be made out in them.",
+   "ground_images": [
+    {
+     "file": "assets/atlas/hiroshima/sat-a.webp",
+     "km": 1500,
+     "bounds": [
+      124.289865,
+      27.657466,
+      140.619535,
+      41.132134
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-b.webp",
+     "km": 260,
+     "bounds": [
+      131.039462,
+      33.226995,
+      133.869938,
+      35.562605
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-c.webp",
+     "km": 45,
+     "bounds": [
+      132.209755,
+      34.19268,
+      132.699645,
+      34.59692
+     ]
+    },
+    {
+     "file": "assets/atlas/hiroshima/sat-d.webp",
+     "km": 12,
+     "bounds": [
+      132.389381,
+      34.340901,
+      132.520019,
+      34.448699
+     ]
+    }
+   ],
+   "ground_credit": {
+    "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+    "license": "CC BY 4.0",
+    "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+   },
+   "lens": {
+    "bounds": [
+     132.429704,
+     34.373617,
+     132.475349,
+     34.411476
+    ],
+    "left": "before",
+    "right": "after",
+    "fit": "Claude lined the photographs up with today's river banks (OpenStreetMap). The two photographs agree with each other to about 4 meters at half of the check points and 8 meters at nine in ten. Against today's banks, the difference is about 14 meters at half of them and 48 meters at nine in ten.",
+    "pictures": [
+     {
+      "id": "before",
+      "label": "Before the bombing, 1945",
+      "short": "1945, before",
+      "file": "assets/atlas/hiroshima/before.webp",
+      "kind": "Aerial photographs, joined, looking straight down",
+      "date": "1945. The sheet is titled “Pre-Strike Mosaic” and gives no day.",
+      "alt": "Aerial view of Hiroshima in 1945 before the bombing: seven river channels, streets and dense blocks of houses around the castle.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces. Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg"
+     },
+     {
+      "id": "after",
+      "label": "After the bombing, August 1945",
+      "short": "August 1945, after",
+      "file": "assets/atlas/hiroshima/after.webp",
+      "kind": "Aerial photographs, joined, looking straight down",
+      "date": "August 1945. The sheet is titled “6 August 1945”, the day of the attack. The photographs may be a day or more later.",
+      "alt": "The same view after the bombing: the rivers, bridges and a few concrete buildings remain, and the blocks of houses are gone. Smoke drifts over the north.",
+      "maker": "United States Army Air Forces",
+      "license": "Public domain, work of the United States government",
+      "credit": "U.S. Army Air Forces. Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+      "source": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg"
+     },
+     {
+      "id": "today",
+      "label": "From space, 2021",
+      "short": "2021, from space",
+      "file": null,
+      "kind": "Satellite picture, 10 meters to a dot",
+      "date": "2021",
+      "alt": "Satellite picture of the rebuilt city.",
+      "maker": "ESA WorldCover, from Copernicus Sentinel-2",
+      "license": "CC BY 4.0",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "source": "https://registry.opendata.aws/esa-worldcover-vito-composites/"
+     }
+    ]
+   },
+   "spots": [
+    {
+     "name": "Hypocenter",
+     "lat": 34.3946,
+     "lng": 132.4548
+    },
+    {
+     "name": "Aioi Bridge",
+     "lat": 34.3966,
+     "lng": 132.4526
+    },
+    {
+     "name": "Industrial Promotion Hall, now the A-Bomb Dome",
+     "short": "A-Bomb Dome",
+     "lat": 34.3956,
+     "lng": 132.4535
+    },
+    {
+     "name": "Hiroshima Castle",
+     "lat": 34.4027,
+     "lng": 132.4592
+    }
+   ],
+   "look": {
+    "file": "assets/atlas/hiroshima/ground.webp",
+    "width": 3000,
+    "height": 1662,
+    "start": 0.58,
+    "label": "After the bombing, a bridge 4,400 feet from the hypocenter",
+    "kind": "Photograph, one frame. The white border of the print was cut off and the picture made smaller. Nothing was added.",
+    "where": "The caption on the print reads “View of a Hiroshima bridge 4,400 feet east of X”, about 1.3 kilometers east of the hypocenter. It does not name the bridge or give the day the picture was taken. The print is stamped 26 June 1946.",
+    "alt": "Photograph from a height over ruined Hiroshima: a streetcar comes off a damaged bridge, people walk and pull a cart along the road, and beyond the river burned blocks reach to the hills.",
+    "maker": "United States Army",
+    "date": "After August 1945. The print is stamped 26 June 1946.",
+    "license": "No copyright restriction known for government issued photographs (Library of Congress)",
+    "credit": "Official U.S. Army photo, New York World-Telegram & Sun Collection, Library of Congress",
+    "source": "https://www.loc.gov/item/2017658388/"
+   }
+  }
+ ]
+}
