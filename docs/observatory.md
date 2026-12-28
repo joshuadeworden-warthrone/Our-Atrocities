@@ -64,6 +64,17 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - Lines are drawn only where a source tells which stars belong together. For Sah, the True Shepherd and Kesil no source does, so there is a name and no figure.
 - The rules for living peoples are in `docs/evidence-standard.md`, section 21.
 - `node scripts/build_og.js --sacred` draws the pictures.
+
+## Age of Discovery
+
+`age-of-discovery.html` holds ten benches, each an instrument or a measurement that visitors do themselves: a bowl sundial, the rings that showed the sky sliding, the gears from Antikythera, an astrolabe, the great arc of Samarkand, Mars on a circle and an ellipse, the phases of Venus, a sextant, Leavitt's beating stars and Payne's spectra. `data/observatory/benches.json` holds their texts; `scripts/build_discovery.py` writes them into the page as plain HTML. `bench.js` does the measuring and needs no page, `draw-bench.js` draws the instruments as SVG for the room they have (so no graphics card is needed), and `discovery.js` runs the page.
+
+- A bench has `story`, `do` (what to try), `found` (what it showed), `limit` (what it did not), `price` (who paid, who was left out or harmed), `slide`, `choices`, `expect`, `more` and `sources`. Everything is in both languages, and the build stops if a part is missing.
+- `expect` lists the numbers that the text relies on: at slider position `v`, `key` must be `is`, give or take `by`. With `v` -1 it is a value over the whole slider, such as the largest miss. `check_sky.mjs` measures them all.
+- What is simplified: the pin and slot swing the moon by an even 5 degrees; the start of the gears (1 January 100 BCE) is our choice; Kepler's ellipse is the one that fits the computed Mars of 1604 to 1606 best; the beating stars have their real periods and brightness but a curve of ours; one pressure stands for all stars. The page says so under "What it did not".
+- On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
+- `node scripts/build_og.js --discovery` draws the pictures.
+
 ## A sky in a film
 
 ```json
@@ -92,5 +103,5 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 
 ## Left for later
 
-- Six experiences are planned. Living Sky, the first film, Sky Through Time and The Sacred Sky are done. More of Age of Discovery, Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the instruments and the laboratory.
+- Six experiences are planned. Living Sky, the first film, Sky Through Time, The Sacred Sky and the first ten benches of Age of Discovery are done. Beyond Earth and Celestial Sanctuary are not begun, nor are the Celestial Codex, the celestial globe and the laboratory. Age of Discovery still lacks China, India, the Maya and the Pacific.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.

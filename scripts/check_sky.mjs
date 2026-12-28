@@ -74,4 +74,14 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
  {const met=[];let a=9,b=9;for(let d=M(-6,3,1);d<M(-5,2,1);d++){const c=measure('apart_jupiter_saturn',d,{lat:0,lon:0});if(b<a&&b<=c){met.push(calendar(d-1).month);assert.ok(b>.9);}a=b;b=c;}assert.deepEqual(met.filter((m,i)=>m!==met[i-1]),[5,10,12]);}
  console.log(`The Sacred Sky: ${voices.length} voices, ${count} numbers agree.`);}
 
+// 9. Age of Discovery: every number in its texts, and the instruments held against the sky that the rest of the Observatory draws
+{const B=await import('../assets/js/observatory/bench.js'),{measure,find}=await import('../assets/js/observatory/voices.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names.map(([i,name,letter,con])=>({i,name,letter,con})),find_=(n,tt)=>star(set,find(names,n).i,tt),benches=json('data/observatory/benches.json'),degrees=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`);let count=0;
+ const run={shadow:B.shadow,spica:v=>B.spica(v,find_),gears:B.gears,astrolabe:(v,c)=>B.astrolabe(v,c,find_),arc:B.arc,mars:(v,c)=>{const r=B.mars(v);return {...r,gap:c==='circle'?r.byCircle:r.byEllipse};},venus:B.venus,sextant:B.sextant,leavitt:B.pulse,payne:v=>{const r=B.heat(v);return {...r,oneIn:1/r.H};}},most=(b,c,k)=>{let m=0;for(let v=b.slide.from;v<=b.slide.to;v++)m=Math.max(m,Math.abs(run[b.id](v,c)[k]));return m;};
+ for(const b of benches)for(const x of b.expect){const got=x.v>=0||b.id==='spica'||x.key!=='worst'&&b.id!=='arc'?run[b.id](x.v,x.choice)[x.key]:x.key==='worst'?most(b,x.choice,b.id==='venus'?'ptolemy':'gap'):B.tilt()[x.key];assert.ok(Math.abs(got-x.is)<=x.by,`${b.id} ${x.choice||''} at ${x.v}: ${x.key} is ${got}, the text says ${x.is}`);count++;}
+ // The brass tells the hour at which the star does stand at that height, and in the east. The air lifts a low star a little, which the brass does not know
+ for(const c of ['aldebaran','rigel','sirius'])for(const v of [5,20,35]){const r=B.astrolabe(v,c,find_);degrees(measure('height_'+B.STARS[c][0],r.d,B.BAGHDAD,find_),v,.3,`the astrolabe and ${c}`);const az=measure('bearing_'+B.STARS[c][0],r.d,B.BAGHDAD,find_);assert.ok(az>0&&az<180,c+' is rising');}
+ // The bowl: the same shadow as the sun's own height gives. The wheels: 254 turns of the moon in 19 years, exactly, from teeth alone
+ degrees(90-measure('height_sun',B.noon(B.LONGEST,B.ALEXANDRIA),B.ALEXANDRIA,find_),B.shadow(0,'alexandria').angle,.15,'the bowl and the sun');assert.equal(64*48*127*19,38*24*32*254);
+ console.log(`Age of Discovery: ${benches.length} benches, ${count} numbers agree.`);}
+
 console.log('The sky agrees. Largest differences, in arcseconds (the full moon is about 1,870 wide):');for(const [k,w] of Object.entries(worst))console.log(' ',k.padEnd(18),Object.entries(w).map(([n,v])=>`${n} ${v.toFixed(0)}`).join(', '));

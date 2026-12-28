@@ -301,8 +301,11 @@ function library(){
   back.back=false;try{sessionStorage.setItem(RETURN,JSON.stringify(back));}catch(e){}
   var link=back.card&&Array.from(document.querySelectorAll('.record-card h3 a')).find(function(a){return a.getAttribute('href')===back.record;});
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  window.scrollTo({top:link?link.closest('.record-card').getBoundingClientRect().top+scrollY-back.top:back.y,behavior:'instant'});
+  var card=link&&link.closest('.record-card'),place=function(){window.scrollTo({top:card?card.getBoundingClientRect().top+scrollY-back.top:back.y,behavior:'instant'});};
+  place();
   if(link)link.focus({preventScroll:true});
+  // After its own Back button the browser is still moving the page too, and shifts it by 15 to 60 pixels right after this. So the card is held in its place for half a second, or until the visitor moves.
+  if(card){var until=performance.now()+500,stop=function(){until=0;};['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true});});requestAnimationFrame(function hold(){if(performance.now()>until)return;if(Math.abs(card.getBoundingClientRect().top-back.top)>1)place();requestAnimationFrame(hold);});}
   if('scrollRestoration' in history)setTimeout(function(){history.scrollRestoration='auto';},500);
  }
  render(false).then(function(){if(askedForThemes)toThemes();returnToCard();});
