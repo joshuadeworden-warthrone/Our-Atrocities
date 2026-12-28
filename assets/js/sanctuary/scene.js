@@ -5,7 +5,7 @@ import { air, rainfall, motes, flicker } from './effects.js';
 import { PLACE, TOP } from './places.js';
 import { build, drop, cloth, known, look, lid, LID } from './things.js';
 import { hall } from './hall.js';
-import { shade as hourly, clock, HOUR, FIXED } from './hours.js';
+import { shade as hourly, clock, HOUR, FIXED, TINT, FROM, tinted } from './hours.js';
 
 const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
 
@@ -86,7 +86,7 @@ export class Room {
     this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
-    const [, , from, to, wide] = p.sun; this.sun.position.copy(from); this.sun.target.position.copy(to); this.sun.angle = wide; this.sun.penumbra = .75;
+    this.aimSun(); this.sun.penumbra = .75;
     this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
@@ -108,9 +108,17 @@ export class Room {
     if (this.weather) this.scene.add(this.weather);
     this.setLight(this.dim); this.changed();
   }
+  // The visitor's own light: its color, where it falls from, and how bright the candles are. A place with a real sky, a real sunrise or only a fire keeps its light, and there only the candles change.
+  setMood({ tint = 'own', from = 'place', glow = .5 }) { this.tint = tint; this.from = from; this.glow = .3 + glow * 1.4; if (this.at) { this.aimSun(); this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
+  aimSun() {
+    const p = this.at, [, , at, to, wide] = p.sun, way = !FIXED.includes(p.name) && FROM[this.from]; this.sunward = 1; this.sun.position.copy(at); this.sun.target.position.copy(to); this.sun.angle = wide;
+    if (way) { const far = 2.7; this.sun.target.position.set(0, TOP, 0); this.sun.position.set(...way).setLength(far).add(this.sun.target.position); this.sun.angle = .52; this.sunward = 46 / p.sun[1]; }  // Nearer than the place's own light, so that no wall stands in between, and strong enough to be seen beside the candles
+    this.sun.target.updateMatrixWorld(); this.gl.shadowMap.needsUpdate = true;
+  }
   // The light of the day. place: as the place was built. clock: the hour of the visitor's own clock. The change takes a few seconds, or none when movement is turned off.
   setHour(h) { this.hour = h; if (this.at) { this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
-  aimed() {
+  aimed() { const g = this.toned(); if (TINT[this.tint] && !FIXED.includes(this.at.name)) { tinted(g.sun, this.tint, .75); tinted(g.fill, this.tint, .6); } return g; }
+  toned() {
     const p = this.at, own = { sun: new T.Color(p.sun[0]), power: p.sun[1], fill: new T.Color(p.fill[0]), ground: new T.Color(p.fill[1]), fk: p.fill[2], fog: new T.Color(p.fog[0]), near: 0 }, d = this.painted?.find(o => o.userData.dome)?.userData.dome; if (d) ['top', 'low', 'glow'].forEach((k, i) => { own[k] = new T.Color(d[i]); });
     if (this.hour === 'place' || FIXED.includes(p.name)) return own; const s = hourly(this.hour === 'clock' ? clock() : HOUR[this.hour]);
     return { sun: s.sun, power: own.power * s.sk, fill: s.fill, ground: s.ground.lerp(own.ground, .5), fk: own.fk * s.fk, fog: p.open ? s.low.clone().lerp(s.top, .12) : own.fog.clone(), near: 1, ...(d ? { top: s.top, low: s.low, glow: s.glow } : {}) };
@@ -118,7 +126,7 @@ export class Room {
   paint(k) {  // Move the light some way toward where it is going. Returns true while it still changes.
     const to = this.goal ??= this.aimed(); let now = this.tones, far = 0; if (!now) { now = this.tones = {}; k = 1; for (const [n, v] of Object.entries(to)) now[n] = v.isColor ? v.clone() : v; }
     else for (const [n, v] of Object.entries(to)) if (v.isColor) { now[n].lerp(v, k); far = Math.max(far, Math.abs(now[n].r - v.r), Math.abs(now[n].g - v.g), Math.abs(now[n].b - v.b)); } else { now[n] += (v - now[n]) * k; far = Math.max(far, Math.abs(now[n] - v) / Math.max(1, Math.abs(v))); }
-    const b = .16 + this.dim * 1.68; this.sun.color.copy(now.sun); this.sun.intensity = now.power * b; this.fill.color.copy(now.fill); this.fill.groundColor.copy(now.ground); this.fill.intensity = now.fk * b; this.scene.fog.color.copy(now.fog); this.scene.background.copy(now.fog);
+    const b = .16 + this.dim * 1.68; this.sun.color.copy(now.sun); this.sun.intensity = now.power * b * (this.sunward || 1); this.fill.color.copy(now.fill); this.fill.groundColor.copy(now.ground); this.fill.intensity = now.fk * b * ((this.sunward || 1) === 1 ? 1 : .65); this.scene.fog.color.copy(now.fog); this.scene.background.copy(now.fog);
     for (const o of this.painted) { const u = o.userData; if (u.dome) { o.material.uniforms.a.value.copy(now.top); o.material.uniforms.b.value.copy(now.low); o.material.uniforms.c.value.copy(now.glow); } else { u.own ??= o.material.color.clone(); o.material.color.copy(u.own).lerp(new T.Color(u.ridge[0]).multiply(now.fill).lerp(now.low || now.fog, .18 + .8 * u.ridge[1]), now.near); } }
     return far > .004;
   }
@@ -217,7 +225,7 @@ export class Room {
     const lit = []; let busy = false;
     if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
-      if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f }); } }
+      if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f * (this.glow || 1) }); } }
     if (busy && this.still) this.changed();
     const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
     groups.sort((a, b) => b.p - a.p); const share = .92 / (1 + lit.length * .1);

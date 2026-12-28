@@ -17,4 +17,7 @@ export function shade(h) {  // The light at any hour, between the two moments ne
   const i = K.findIndex(k => k.at > h) - 1, a = K[i < 0 ? K.length - 2 : i], b = K[i < 0 ? K.length - 1 : i + 1], f = T.MathUtils.smoothstep(h, a.at, b.at), out = {};
   for (const k of ['sun', 'fill', 'ground', 'top', 'low', 'glow']) out[k] = new T.Color(a[k]).lerp(new T.Color(b[k]), f); for (const k of ['sk', 'fk']) out[k] = a[k] + (b[k] - a[k]) * f; return out;
 }
+// The visitor's own color for the light that falls into a place, and where it falls from: a direction seen from the altar.
+export const TINT = { white: 0xffffff, warm: 0xffd2a0, amber: 0xffa24d, rose: 0xff9fae, violet: 0xb79cff, moon: 0x9fbcff, green: 0xa9dcae }, FROM = { left: [-.8, .75, .45], right: [.8, .75, .45], front: [.12, .7, 1], back: [-.1, .95, -.75], above: [.05, 1, .12] };
+export function tinted(c, tint, much) { if (!TINT[tint]) return c; const to = new T.Color(TINT[tint]), l = x => x.r * .3 + x.g * .59 + x.b * .11; return c.lerp(to.multiplyScalar(l(c) / l(to)), much); }  // As bright as before, in another color
 export const clock = (d = new Date()) => d.getHours() + d.getMinutes() / 60;
