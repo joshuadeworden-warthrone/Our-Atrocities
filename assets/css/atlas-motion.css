@@ -78,3 +78,4 @@ body.story-open :is(.oam-ladder,.oam-dock,.oam-lens,.oam-spots,.oam-places),body
 @media(prefers-reduced-motion:reduce){#oam *{transition-duration:.01ms!important}}
 @media(max-width:700px) and (max-height:640px){.oam-year{display:none}}
 @media(max-width:1100px) and (max-height:900px){body.cluster-open .oam-year{display:none}}
+#oam .oam-around{margin:0 0 11px;font-size:12.5px;line-height:1.4;color:var(--muted)}

@@ -68,7 +68,7 @@
     return mesh;
   }
   // Each picture is asked for once. A picture that fails is asked for again the next time it is needed.
-  function picture(key, file, bounds, order, lensSide, tone) {
+  function picture(key, file, bounds, order, lensSide, tone, around) {
     var have = pictures.get(key); if (have) return have;
     var T3 = window.THREE, mesh = sheet(bounds), job = { mesh: mesh, on: false, ready: null };
     mesh.renderOrder = order;   // below zero: above the Earth, below the borders and the outlines
@@ -84,12 +84,18 @@
       // satellite's own close in. The squares share it, so that none of them shows as a square.
       // High up the open sea is left to the globe, whose own sea catches the light.
       job.near = { value: 0 }; job.far = { value: 1 };
+      // Around the old photographs the satellite picture gives up some of its color and light, more the closer it is to them, so that the
+      // photographs fade into it. It keeps enough color to be told from them: it is today's city. Only on a side of the line that shows one. `rect` is their place in this square.
+      job.calm = { value: new T3.Vector3() };
+      var w = bounds[2] - bounds[0], h = bounds[3] - bounds[1], rect = around ? [(around[0] - bounds[0]) / w, (around[1] - bounds[1]) / h, (around[2] - bounds[0]) / w, (around[3] - bounds[1]) / h] : [0, 0, 1, 1];
       mesh.material.onBeforeCompile = function (s) {
-        s.uniforms.oaNear = job.near; s.uniforms.oaFar = job.far; s.uniforms.oaBase = { value: new T3.Vector3().fromArray(tone.base) }; s.uniforms.oaTrue = { value: new T3.Vector3().fromArray(tone.true) };
-        s.fragmentShader = 'uniform float oaNear;uniform float oaFar;uniform vec3 oaBase;uniform vec3 oaTrue;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' +
+        s.uniforms.oaCalm = job.calm; s.uniforms.oaRect = { value: new T3.Vector4().fromArray(rect) }; s.uniforms.oaNear = job.near; s.uniforms.oaFar = job.far; s.uniforms.oaBase = { value: new T3.Vector3().fromArray(tone.base) }; s.uniforms.oaTrue = { value: new T3.Vector3().fromArray(tone.true) };
+        s.fragmentShader = 'uniform vec3 oaCalm;uniform vec4 oaRect;uniform float oaNear;uniform float oaFar;uniform vec3 oaBase;uniform vec3 oaTrue;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' +
           'vec2 oaE=min(vMapUv,1.-vMapUv);diffuseColor.a*=smoothstep(0.,.16,oaE.x)*smoothstep(0.,.16,oaE.y);' +
           'vec3 oaC=diffuseColor.rgb,oaOwn=pow(oaTrue*pow(max(pow(oaC,vec3(1./2.2)),vec3(.004))/oaBase,vec3(' + (1 / tone.power).toFixed(4) + ')),vec3(2.2));oaOwn=pow(oaOwn,vec3(1.28))*1.12;' +
-          'float oaSea=smoothstep(1.2,2.1,oaC.b/max(oaC.r,1e-4))*smoothstep(.09,.035,oaC.g);diffuseColor.rgb=mix(oaC,mix(oaOwn,oaC*1.5,oaSea),oaNear);diffuseColor.a*=1.-oaSea*oaFar;');
+          'float oaSea=smoothstep(1.2,2.1,oaC.b/max(oaC.r,1e-4))*smoothstep(.09,.035,oaC.g);diffuseColor.rgb=mix(oaC,mix(oaOwn,oaC*1.5,oaSea),oaNear);diffuseColor.a*=1.-oaSea*oaFar;' +
+          'float oaK=gl_FragCoord.x<oaCalm.z?oaCalm.x:oaCalm.y;if(oaK>0.){vec2 oaS=oaRect.zw-oaRect.xy,oaD=max(max(oaRect.xy-vMapUv,vMapUv-oaRect.zw),0.)/min(oaS.x,oaS.y);' +
+          'float oaG=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(oaG),.62)*.74,oaK*(1.-smoothstep(0.,.55,length(oaD))));}');
       };
     }
     job.ready = new Promise(function (done) {
@@ -103,7 +109,7 @@
   }
   function byHeight(from, to, x) { return smooth(Math.log(from), Math.log(to), Math.log(x)); }
   // Each square comes up while the ground it covers fills the view.
-  function squares(p, upTo) { return p.ground_images.slice(0, upTo).map(function (g, i) { return picture(p.id + ':' + i, g.file, g.bounds, -10 + i, false, p.tone).ready; }); }
+  function squares(p, upTo) { return p.ground_images.slice(0, upTo).map(function (g, i) { return picture(p.id + ':' + i, g.file, g.bounds, -10 + i, false, p.tone, p.lens && p.lens.bounds).ready; }); }
   function lensPictures(p) {
     return p.lens.pictures.filter(function (x) { return x.file; }).map(function (x) { return picture(p.id + ':' + x.id, x.file, p.lens.bounds, -4, true).ready; });
   }
@@ -117,14 +123,17 @@
       if (alt < .02 && near.lens) lensPictures(near);
     }
     var canvas = globe.renderer().domElement, ratio = canvas.width / Math.max(1, canvas.clientWidth);
+    var over = 1 - smooth(.0016, .0024, alt);   // how strongly the old photographs show
     places.forEach(function (p) {
+      var old = function (id) { var j = pictures.get(p.id + ':' + id); return j && j.on ? over : 0; };
       p.ground_images.forEach(function (g, i) {
         var job = pictures.get(p.id + ':' + i); if (!job) return;
         var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(500, 1600, alt * EARTH_KM);
+        job.calm.value.set(old(sides.left), old(sides.right), split * canvas.width);
       });
       if (p.lens) p.lens.pictures.forEach(function (x) {
         var job = pictures.get(p.id + ':' + x.id); if (!job) return;
-        var o = job.on ? 1 - smooth(.0016, .0024, alt) : 0, left = sides.left === x.id, right = sides.right === x.id;
+        var o = job.on ? over : 0, left = sides.left === x.id, right = sides.right === x.id;
         job.mesh.visible = p === near && o > 0 && (left || right); job.mesh.material.opacity = o;
         job.edge.value = split * canvas.width; job.side.value = left && right ? 0 : left ? -1 : 1;
       });
@@ -267,8 +276,9 @@
     var p = near, options = function (now) { return p.lens.pictures.map(function (x) { return '<option value="' + x.id + '"' + (x.id === now ? ' selected' : '') + '>' + esc(x.label) + '</option>'; }).join(''); };
     dock.innerHTML = '<header><div><h2>' + esc(p.name) + '</h2><p>' + esc(p.region) + '</p></div><button type="button" class="oam-x" data-do="leave">' + esc(T('Back to the globe')) + '</button></header>' +
       '<div class="oam-sides"><label><span>' + esc(T('Left of the line')) + '</span><select id="oam-left">' + options(sides.left) + '</select></label><label><span>' + esc(T('Right of the line')) + '</span><select id="oam-right">' + options(sides.right) + '</select></label></div>' +
+      '<p class="oam-around">' + esc(T('Around the photographs: today’s city from space, 2021.')) + '</p>' +
       '<div class="oam-do">' + (p.look ? '<button type="button" class="is-main" data-do="look">' + esc(T(p.look.degrees ? 'Look around from the ground' : 'See it from the ground')) + '</button>' : '') + '<button type="button" data-do="record">' + esc(T('Read the record')) + '</button><button type="button" data-do="share">' + esc(T('Copy link')) + '</button></div>' +
-      '<details><summary>' + esc(T('About these pictures')) + '</summary><p>' + esc(p.note) + '</p><p>' + esc(p.lens.fit) + '</p><p>' + esc(p.point.text) + ' <a href="' + esc(p.point.source) + '" target="_blank" rel="noopener">' + esc(p.point.publisher) + '</a></p>' +
+      '<details><summary>' + esc(T('About these pictures')) + '</summary><p>' + esc(p.note) + '</p><p>' + esc(p.lens.fit) + ' ' + esc(T('The edges of the photographs fade into the satellite picture of 2021, which is paler and darker near them.')) + '</p><p>' + esc(p.point.text) + ' <a href="' + esc(p.point.source) + '" target="_blank" rel="noopener">' + esc(p.point.publisher) + '</a></p>' +
       p.lens.pictures.map(function (x) { return '<p>' + credit(x) + '</p>'; }).join('') + '</details>';
     names();
   }
