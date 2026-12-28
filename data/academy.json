@@ -47,7 +47,7 @@
     },
     {
       "id": "what-else-was-happening",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "What else was happening?",
         "es": "¿Qué más estaba pasando?"
@@ -57,9 +57,10 @@
         "es": "Contexto"
       },
       "learn": {
-        "en": "Place a document in its own time before you judge it by ours.",
-        "es": "Sitúa un documento en su propio tiempo antes de juzgarlo desde el nuestro."
-      }
+        "en": "Ask what people believed and feared at the time, whether that still held, and what their own day thought was right.",
+        "es": "Pregunta qué creía y temía la gente de entonces, si eso seguía siendo así y qué consideraba correcto su propia época."
+      },
+      "minutes": 12
     },
     {
       "id": "read-the-exact-words",

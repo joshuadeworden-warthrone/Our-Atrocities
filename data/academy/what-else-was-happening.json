@@ -1,0 +1,615 @@
+{
+ "id": "what-else-was-happening",
+ "record": "mkultra",
+ "content": {
+  "en": "Secret drug tests on people who did not know, and one death, with no graphic detail",
+  "es": "Pruebas secretas de drogas en personas que no lo sabían, y una muerte, sin detalles gráficos"
+ },
+ "scene": [
+  {
+   "en": "Washington, 1953. The CIA begins a secret program called MKUltra. Over the next years it gives LSD and other drugs to people who are never told.",
+   "es": "Washington, 1953. La CIA inicia un programa secreto llamado MKUltra. En los años siguientes da LSD y otras drogas a personas a las que nunca se lo dice."
+  },
+  {
+   "en": "Two easy answers are waiting. One says: they were monsters. The other says: it was a different time. Neither one has looked at the time.",
+   "es": "Hay dos respuestas fáciles esperando. Una dice: eran monstruos. La otra dice: era otra época. Ninguna de las dos ha mirado la época."
+  },
+  {
+   "en": "Context means asking what else was happening. It takes three questions.",
+   "es": "Contexto significa preguntar qué más estaba pasando. Hacen falta tres preguntas."
+  }
+ ],
+ "questions": [
+  {
+   "en": "What did the people involved believe and fear?",
+   "es": "¿Qué creían y temían las personas implicadas?"
+  },
+  {
+   "en": "Did that still hold when the thing was done?",
+   "es": "¿Seguía siendo así cuando se hizo?"
+  },
+  {
+   "en": "What did people at the time think was right?",
+   "es": "¿Qué consideraba correcto la gente de la época?"
+  }
+ ],
+ "passages": {
+  "fear": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "U.S. Senate committee report, reprinted in the record of the 1977 hearing",
+    "es": "Informe de una comisión del Senado de EE. UU., reimpreso en el acta de la audiencia de 1977"
+   },
+   "parts": [
+    {
+     "en": "The late 1940s and early 1950s were marked by concern over the threat posed by the activities of the Soviet Union, the People's Republic of China, and other Communist bloc countries.",
+     "es": "El final de la década de 1940 y el comienzo de la de 1950 estuvieron marcados por la preocupación ante la amenaza que suponían las actividades de la Unión Soviética, la República Popular China y otros países del bloque comunista."
+    }
+   ]
+  },
+  "terrified": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "A CIA officer who worked with LSD, looking back, quoted in the Senate committee report",
+    "es": "Un funcionario de la CIA que trabajó con LSD, al recordar, citado en el informe de la comisión del Senado"
+   },
+   "parts": [
+    {
+     "en": "[It] is awfully hard in this day and age to reproduce how frightening all of this was to us at the time",
+     "es": "Es terriblemente difícil, hoy en día, reproducir lo aterrador que todo esto era para nosotros en aquel momento"
+    }
+   ]
+  },
+  "turn": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "U.S. Senate committee report, reprinted in the record of the 1977 hearing",
+    "es": "Informe de una comisión del Senado de EE. UU., reimpreso en el acta de la audiencia de 1977"
+   },
+   "parts": [
+    {
+     "en": "Fears that countries hostile to the United States would use chemical and biological agents against Americans or America's allies led to the development of a defensive program designed to discover techniques for American intelligence agencies to detect and counteract chemical and biological agents.",
+     "es": "El temor a que países hostiles a Estados Unidos usaran agentes químicos y biológicos contra estadounidenses o contra los aliados de Estados Unidos llevó a crear un programa defensivo, pensado para descubrir técnicas con las que los servicios de inteligencia estadounidenses pudieran detectar y contrarrestar agentes químicos y biológicos."
+    },
+    {
+     "en": "The defensive orientation soon became secondary",
+     "es": "La orientación defensiva pronto pasó a segundo plano"
+    },
+    {
+     "en": "as the possible use of these agents to obtain information from, or gain control over, enemy agents became apparent.",
+     "es": "cuando se hizo evidente el posible uso de estos agentes para obtener información de agentes enemigos o para controlarlos."
+    }
+   ]
+  },
+  "willing": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "CIA papers quoted in the Senate committee report",
+    "es": "Documentos de la CIA citados en el informe de la comisión del Senado"
+   },
+   "parts": [
+    {
+     "en": "develop means for the control of the activities and mental capacities of individuals whether willing or not",
+     "es": "desarrollar medios para controlar las actividades y las capacidades mentales de las personas, lo quisieran o no"
+    }
+   ]
+  },
+  "continued": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "Senator Walter Huddleston questions Admiral Stansfield Turner, Director of Central Intelligence, Senate hearing, August 3, 1977",
+    "es": "El senador Walter Huddleston pregunta al almirante Stansfield Turner, Director de Inteligencia Central, audiencia del Senado, 3 de agosto de 1977"
+   },
+   "parts": [
+    {
+     "en": "The project continued for some time after it was learned that, in fact, foreign powers did not have such a drug as was at first feared, didn't it?",
+     "es": "El proyecto continuó durante algún tiempo después de saberse que, en realidad, las potencias extranjeras no tenían una droga como la que se temió al principio, ¿no es así?"
+    },
+    {
+     "en": "That is my understanding. Yes, sir.",
+     "es": "Eso es lo que tengo entendido. Sí, señor."
+    }
+   ]
+  },
+  "ig-list": {
+   "source": "s12",
+   "read": "2026-12-28",
+   "who": {
+    "en": "CIA Inspector General, secret report to the Director, July 26, 1963",
+    "es": "Inspector General de la CIA, informe secreto al Director, 26 de julio de 1963"
+   },
+   "note": {
+    "en": "The report lists what it calls the sensitive aspects of the program. These are three of the four.",
+    "es": "El informe enumera lo que llama los aspectos delicados del programa. Estos son tres de los cuatro."
+   },
+   "parts": [
+    {
+     "en": "Some MKULTRA activities raise questions of legality implicit in the original charter.",
+     "es": "Algunas actividades de MKULTRA plantean cuestiones de legalidad implícitas en el mandato original."
+    },
+    {
+     "en": "A final phase of the testing of MKULTRA products places the rights and interests of U. S. citizens in jeopardy.",
+     "es": "Una fase final de las pruebas de los productos de MKULTRA pone en peligro los derechos y los intereses de ciudadanos de EE. UU."
+    },
+    {
+     "en": "Public disclosure of some aspects of MKULTRA activity could induce serious adverse reaction in U. S. public opinion",
+     "es": "La divulgación pública de algunos aspectos de la actividad de MKULTRA podría provocar una grave reacción adversa en la opinión pública de EE. UU."
+    }
+   ]
+  },
+  "ig-unethical": {
+   "source": "s12",
+   "read": "2026-12-28",
+   "who": {
+    "en": "CIA Inspector General, secret report to the Director, July 26, 1963",
+    "es": "Inspector General de la CIA, informe secreto al Director, 26 de julio de 1963"
+   },
+   "parts": [
+    {
+     "en": "The concepts involved in manipulating human behavior are found by many people both within and outside the Agency to be distasteful and unethical.",
+     "es": "Muchas personas, dentro y fuera de la Agencia, consideran desagradables y contrarios a la ética los conceptos que implica manipular la conducta humana."
+    }
+   ]
+  },
+  "ig-risk": {
+   "source": "s12",
+   "read": "2026-12-28",
+   "who": {
+    "en": "CIA Inspector General, secret report to the Director, July 26, 1963",
+    "es": "Inspector General de la CIA, informe secreto al Director, 26 de julio de 1963"
+   },
+   "parts": [
+    {
+     "en": "Weighing possible benefits of such testing against the risks of compromise and of resulting damage to CIA has led the Inspector General to recommend termination of this phase of the MKULTRA program.",
+     "es": "Sopesar los posibles beneficios de tales pruebas frente a los riesgos de que se descubran y del daño consiguiente para la CIA ha llevado al Inspector General a recomendar que se ponga fin a esta fase del programa MKULTRA."
+    }
+   ]
+  },
+  "discontinued": {
+   "source": "s1",
+   "from": {
+    "claim": "k1",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "Admiral Stansfield Turner, Director of Central Intelligence, to the Senate, 1977",
+    "es": "Almirante Stansfield Turner, Director de Inteligencia Central, ante el Senado, 1977"
+   },
+   "parts": [
+    {
+     "en": "As a result of that report's recommendations, unwitting testing of drugs on U.S. citizens was subsequently discontinued.",
+     "es": "Como resultado de las recomendaciones de ese informe, las pruebas de drogas en ciudadanos de EE. UU. sin su conocimiento se suspendieron después."
+    }
+   ]
+  },
+  "rights": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "U.S. Senate committee report, reprinted in the record of the 1977 hearing",
+    "es": "Informe de una comisión del Senado de EE. UU., reimpreso en el acta de la audiencia de 1977"
+   },
+   "parts": [
+    {
+     "en": "These programs resulted in substantial violations of the rights of individuals within the United States.",
+     "es": "Estos programas dieron lugar a violaciones sustanciales de los derechos de personas dentro de Estados Unidos."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "kind": "choose",
+   "question": 0,
+   "passage": "fear",
+   "link": "k2",
+   "say": {
+    "en": "In November 1953 a CIA officer put LSD in a scientist’s drink without telling him. The scientist, Frank Olson, died about a week later. A Senate committee later wrote the history of such tests. It did not begin with the tests. It began with this.",
+    "es": "En noviembre de 1953 un funcionario de la CIA puso LSD en la bebida de un científico sin decírselo. El científico, Frank Olson, murió una semana después. Una comisión del Senado escribió más tarde la historia de esas pruebas. No empezó por las pruebas. Empezó por esto."
+   },
+   "ask": {
+    "en": "Why would an account of the tests start with what people feared?",
+    "es": "¿Por qué empezaría un relato de las pruebas por lo que la gente temía?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Because the fear makes the tests acceptable",
+      "es": "Porque el miedo hace aceptables las pruebas"
+     },
+     "reply": {
+      "en": "That is a verdict, and the committee has not reached one yet. It is setting out what the people who decided believed. Keep the two apart.",
+      "es": "Eso es un veredicto, y la comisión aún no ha llegado a ninguno. Está exponiendo lo que creían quienes decidieron. Mantén separadas las dos cosas."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "Because you cannot understand a decision without knowing what the people who made it believed",
+      "es": "Porque no se puede entender una decisión sin saber qué creían quienes la tomaron"
+     },
+     "reply": {
+      "en": "Yes. Context comes first because it tells you what the choice looked like from inside. It does not yet tell you whether the choice was right.",
+      "es": "Sí. El contexto va primero porque te dice cómo se veía la decisión desde dentro. Todavía no te dice si la decisión fue correcta."
+     }
+    },
+    {
+     "text": {
+      "en": "Because the background matters more than what was done",
+      "es": "Porque el trasfondo importa más que lo que se hizo"
+     },
+     "reply": {
+      "en": "The background is there to explain the act, not to replace it. A man was drugged without his knowledge. Context helps you understand that. It does not push it aside.",
+      "es": "El trasfondo está para explicar el acto, no para sustituirlo. Drogaron a un hombre sin que lo supiera. El contexto te ayuda a entenderlo. No lo aparta."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 0,
+   "passage": "terrified",
+   "say": {
+    "en": "The committee also lets a CIA officer describe what it called the climate of the times.",
+    "es": "La comisión también deja que un funcionario de la CIA describa lo que llamó el clima de la época."
+   },
+   "ask": {
+    "en": "Before you lean on this, what should you notice about who is describing the climate?",
+    "es": "Antes de apoyarte en esto, ¿qué deberías notar sobre quién describe el clima?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Nothing. He was there, so he knows",
+      "es": "Nada. Él estuvo allí, así que lo sabe"
+     },
+     "reply": {
+      "en": "He was there, and that counts. But he is also explaining his own work, years later. Lesson 1: ask what the speaker stands to gain.",
+      "es": "Estuvo allí, y eso cuenta. Pero también está explicando su propio trabajo, años después. Lección 1: pregunta qué puede ganar quien habla."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "He took part, and he is looking back, so check his picture of the time against others",
+      "es": "Participó y habla mirando atrás, así que compara su imagen de la época con otras"
+     },
+     "reply": {
+      "en": "Yes. Context is a claim like any other, and it has a source. Here the committee, which had no reason to protect him, describes the same fear in its own words: {q:fear}",
+      "es": "Sí. El contexto es una afirmación como cualquier otra, y tiene una fuente. Aquí la comisión, que no tenía motivo para protegerlo, describe el mismo miedo con sus propias palabras: {q:fear}"
+     }
+    },
+    {
+     "text": {
+      "en": "He worked for the CIA, so the fear was made up",
+      "es": "Trabajaba para la CIA, así que el miedo era inventado"
+     },
+     "reply": {
+      "en": "A stake is a reason to check, not proof of a lie. The committee that investigated the CIA describes the same fear. On this point he is corroborated.",
+      "es": "Tener un interés es una razón para comprobar, no una prueba de mentira. La comisión que investigó a la CIA describe el mismo miedo. En este punto está corroborado."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 1,
+   "passage": "turn",
+   "target": 1,
+   "say": {
+    "en": "Context is not one fixed backdrop. It moves, and a program can outlive the reason it began. The committee sums up the whole story in two sentences.",
+    "es": "El contexto no es un telón de fondo fijo. Se mueve, y un programa puede durar más que la razón por la que empezó. La comisión resume toda la historia en dos frases."
+   },
+   "ask": {
+    "en": "Tap the words where the purpose changes.",
+    "es": "Toca las palabras donde cambia el propósito."
+   },
+   "miss": {
+    "en": "Those words describe a purpose. Look for the words that say one purpose gave way.",
+    "es": "Esas palabras describen un propósito. Busca las palabras que dicen que un propósito cedió su lugar."
+   },
+   "reply": {
+    "en": "Yes. The program began as defense against a feared weapon. It became a search for a weapon of its own. The same report quotes the new aim from CIA papers: to {q:willing}.",
+    "es": "Sí. El programa empezó como defensa contra un arma temida. Se convirtió en la búsqueda de un arma propia. El mismo informe cita el nuevo objetivo de documentos de la CIA: {q:willing}."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "continued",
+   "say": {
+    "en": "In 1977 a senator put one question to the head of the CIA.",
+    "es": "En 1977 un senador le hizo una pregunta al jefe de la CIA."
+   },
+   "ask": {
+    "en": "The fear explains how the program began. What does this exchange do to that explanation?",
+    "es": "El miedo explica cómo empezó el programa. ¿Qué le hace este intercambio a esa explicación?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Nothing. A good reason at the start covers everything after",
+      "es": "Nada. Una buena razón al principio cubre todo lo que vino después"
+     },
+     "reply": {
+      "en": "A reason covers only the time it was believed. Once the agency learned the feared drug did not exist, that reason was gone, and the program went on.",
+      "es": "Una razón solo cubre el tiempo en que se creyó. Cuando la agencia supo que la droga temida no existía, esa razón desapareció, y el programa siguió."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "It sets a limit: the fear cannot explain what was done after the fear was known to be mistaken",
+      "es": "Le pone un límite: el miedo no puede explicar lo que se hizo después de saberse que el miedo era un error"
+     },
+     "reply": {
+      "en": "Yes. Always date the context and date the act, then check that they overlap. An explanation that fits 1953 may not fit 1960.",
+      "es": "Sí. Ponle fecha al contexto y ponle fecha al acto, y comprueba que coinciden. Una explicación que sirve para 1953 puede no servir para 1960."
+     }
+    },
+    {
+     "text": {
+      "en": "It shows the fear was a lie from the beginning",
+      "es": "Muestra que el miedo fue mentira desde el principio"
+     },
+     "reply": {
+      "en": "It does not say that. The senator says the drug was “at first feared”. A fear can be sincere and still turn out to be wrong.",
+      "es": "No dice eso. El senador dice que la droga «se temió al principio». Un miedo puede ser sincero y aun así resultar equivocado."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 2,
+   "passage": "ig-list",
+   "target": 2,
+   "say": {
+    "en": "People often say: it was a different time, and nobody then thought it was wrong. That is a claim about the past, and it can be checked against a document from the past. In 1963 the CIA’s own inspector reported on the program in secret.",
+    "es": "A menudo se dice: era otra época, y entonces nadie pensaba que estuviera mal. Esa es una afirmación sobre el pasado, y se puede comprobar con un documento del pasado. En 1963 el propio inspector de la CIA informó en secreto sobre el programa."
+   },
+   "ask": {
+    "en": "Tap the line that shows what he expected ordinary Americans of 1963 to think.",
+    "es": "Toca la línea que muestra lo que él esperaba que pensaran los estadounidenses corrientes de 1963."
+   },
+   "miss": {
+    "en": "That line is about law or about rights. Look for the line about how the public would react.",
+    "es": "Esa línea trata de la ley o de los derechos. Busca la línea sobre cómo reaccionaría el público."
+   },
+   "reply": {
+    "en": "Yes. He expected the public of his own day to object. He also wrote: {q:ig-unethical} So the standards of the time are in the record, and they did not approve.",
+    "es": "Sí. Esperaba que el público de su propia época se opusiera. También escribió: {q:ig-unethical} Así que las normas de la época constan en el registro, y no lo aprobaban."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "ig-risk",
+   "link": "k1",
+   "after": {
+    "en": "The head of the CIA told the Senate in 1977: {q:discontinued}",
+    "es": "El jefe de la CIA dijo al Senado en 1977: {q:discontinued}"
+   },
+   "say": {
+    "en": "The inspector recommended ending the tests on Americans who did not know they were being tested. Read his reason closely. A document’s context includes who it was written for. This one was written for the Director.",
+    "es": "El inspector recomendó poner fin a las pruebas en estadounidenses que no sabían que los estaban probando. Lee su razón con atención. El contexto de un documento incluye para quién se escribió. Este se escribió para el Director."
+   },
+   "ask": {
+    "en": "What reason does he give?",
+    "es": "¿Qué razón da?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "The harm done to the people tested",
+      "es": "El daño causado a las personas sometidas a las pruebas"
+     },
+     "reply": {
+      "en": "He names that harm elsewhere in the report, but it is not the reason in this sentence. Read what the risks are risks to.",
+      "es": "Menciona ese daño en otra parte del informe, pero no es la razón en esta frase. Lee para quién son los riesgos."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "The danger to the CIA if the tests became known",
+      "es": "El peligro para la CIA si las pruebas llegaban a conocerse"
+     },
+     "reply": {
+      "en": "Yes. He weighs benefits against “damage to CIA”. The report tells you what the agency worried about in 1963, and that is context too.",
+      "es": "Sí. Sopesa los beneficios frente al «daño consiguiente para la CIA». El informe te dice qué le preocupaba a la agencia en 1963, y eso también es contexto."
+     }
+    },
+    {
+     "text": {
+      "en": "The tests had stopped being useful",
+      "es": "Las pruebas habían dejado de ser útiles"
+     },
+     "reply": {
+      "en": "He does not say so. He weighs “possible benefits” against the risk of being found out, and the risk wins.",
+      "es": "No dice eso. Sopesa los «posibles beneficios» frente al riesgo de ser descubiertos, y gana el riesgo."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "rights",
+   "label": {
+    "en": "Explain, or excuse?",
+    "es": "¿Explicar o excusar?"
+   },
+   "say": {
+    "en": "You now know three things. The fear was real. The purpose changed and the program outlasted the fear. People at the time called it unethical. The Senate committee reached this conclusion.",
+    "es": "Ahora sabes tres cosas. El miedo era real. El propósito cambió y el programa duró más que el miedo. Gente de la época lo llamó contrario a la ética. La comisión del Senado llegó a esta conclusión."
+   },
+   "ask": {
+    "en": "What is the context for?",
+    "es": "¿Para qué sirve el contexto?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "To show we should not judge the past at all",
+      "es": "Para mostrar que no debemos juzgar el pasado en absoluto"
+     },
+     "reply": {
+      "en": "The past judged itself. The inspector of 1963 and the senators of 1977 both did. Context lets you judge fairly. It does not forbid judging.",
+      "es": "El pasado se juzgó a sí mismo. Lo hicieron el inspector de 1963 y los senadores de 1977. El contexto te permite juzgar con justicia. No prohíbe juzgar."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "To explain why it happened, which is not the same as showing it was right",
+      "es": "Para explicar por qué ocurrió, que no es lo mismo que mostrar que estuvo bien"
+     },
+     "reply": {
+      "en": "Yes. To explain is not to excuse. Context tells you how a thing became possible. Whether it was right is a second question, and here the people of the time had already answered it.",
+      "es": "Sí. Explicar no es excusar. El contexto te dice cómo algo llegó a ser posible. Si estuvo bien es una segunda pregunta, y aquí la gente de la época ya la había respondido."
+     }
+    },
+    {
+     "text": {
+      "en": "Nothing. It is only ever an excuse",
+      "es": "Para nada. Nunca es más que una excusa"
+     },
+     "reply": {
+      "en": "Without the context you could not tell the first purpose from the later one, or see when the fear stopped applying. Context made your judgment sharper, not softer.",
+      "es": "Sin el contexto no podrías distinguir el primer propósito del posterior, ni ver cuándo dejó de valer el miedo. El contexto afinó tu juicio, no lo ablandó."
+     }
+    }
+   ]
+  }
+ ],
+ "learned": [
+  [
+   {
+    "en": "Find out what people believed before you judge what they did.",
+    "es": "Averigua qué creía la gente antes de juzgar lo que hizo."
+   },
+   {
+    "en": "The fear of a Soviet or Chinese mind-control drug was real. It tells you what the choice looked like from inside.",
+    "es": "El miedo a una droga soviética o china de control mental era real. Te dice cómo se veía la decisión desde dentro."
+   }
+  ],
+  [
+   {
+    "en": "Context has a source too.",
+    "es": "El contexto también tiene una fuente."
+   },
+   {
+    "en": "The climate of the times was described by a man who took part. Check it as you would any other claim.",
+    "es": "El clima de la época lo describió un hombre que participó. Compruébalo como cualquier otra afirmación."
+   }
+  ],
+  [
+   {
+    "en": "Date the context and date the act.",
+    "es": "Ponle fecha al contexto y ponle fecha al acto."
+   },
+   {
+    "en": "The program outlasted the fear that began it. An explanation only covers the time it was true.",
+    "es": "El programa duró más que el miedo que lo inició. Una explicación solo cubre el tiempo en que fue cierta."
+   }
+  ],
+  [
+   {
+    "en": "“It was a different time” can be checked.",
+    "es": "«Era otra época» se puede comprobar."
+   },
+   {
+    "en": "Look for what people then said. In 1963 the CIA’s own inspector wrote that many found it unethical.",
+    "es": "Busca lo que dijo la gente de entonces. En 1963 el propio inspector de la CIA escribió que muchos lo consideraban contrario a la ética."
+   }
+  ],
+  [
+   {
+    "en": "To explain is not to excuse.",
+    "es": "Explicar no es excusar."
+   },
+   {
+    "en": "Context tells you how something became possible. Whether it was right is a separate question.",
+    "es": "El contexto te dice cómo algo llegó a ser posible. Si estuvo bien es otra pregunta."
+   }
+  ]
+ ],
+ "doubt": [
+  {
+   "en": "Most MKUltra files were destroyed in 1973. What you read comes from the papers that survived and from what officials later told the Senate.",
+   "es": "La mayoría de los archivos de MKUltra se destruyeron en 1973. Lo que leíste viene de los papeles que sobrevivieron y de lo que los funcionarios dijeron después al Senado."
+  },
+  {
+   "en": "Every voice in this lesson is an official one: the CIA, its inspector, senators. You read no one who was tested.",
+   "es": "Todas las voces de esta lección son oficiales: la CIA, su inspector, senadores. No leíste a nadie a quien sometieron a las pruebas."
+  },
+  {
+   "en": "The inspector’s report is public only in part. Some lines are still blacked out.",
+   "es": "El informe del inspector solo es público en parte. Algunas líneas siguen tachadas."
+  },
+  {
+   "en": "We read the Senate record as a scanned copy turned into text by a machine. We checked each quotation by eye, but a scan can hide small errors.",
+   "es": "Leímos el acta del Senado en una copia escaneada que una máquina convirtió en texto. Revisamos cada cita a ojo, pero un escaneo puede ocultar pequeños errores."
+  },
+  {
+   "en": "The Spanish wording of every quotation is our own translation. The English is the original.",
+   "es": "La versión en español de cada cita es traducción nuestra. El inglés es el original."
+  },
+  {
+   "en": "No historian or teacher has reviewed this lesson yet.",
+   "es": "Ningún historiador ni docente ha revisado todavía esta lección."
+  }
+ ],
+ "next": [
+  {
+   "url": "events/mkultra.html",
+   "name": {
+    "en": "Read the full record",
+    "es": "Lee el registro completo"
+   },
+   "why": {
+    "en": "Who was tested, what came out, and what is still disputed about Frank Olson’s death.",
+    "es": "A quiénes sometieron a pruebas, qué salió a la luz y qué se sigue discutiendo sobre la muerte de Frank Olson."
+   }
+  },
+  {
+   "url": "workspace.html#cases",
+   "name": {
+    "en": "Be the investigator",
+    "es": "Investiga tú"
+   },
+   "why": {
+    "en": "Cases where the documents arrive one at a time and you decide where you stand.",
+    "es": "Casos en los que los documentos llegan uno por uno y tú decides qué piensas."
+   }
+  },
+  {
+   "url": "methodology.html#claim-ratings",
+   "name": {
+    "en": "How this archive rates a claim",
+    "es": "Cómo califica este archivo una afirmación"
+   },
+   "why": {
+    "en": "What separates Established from Contested.",
+    "es": "Qué separa Establecido de Disputado."
+   }
+  }
+ ],
+ "uses": {
+  "s1": {
+   "en": "the Senate’s history of the tests, the 1977 questions and answers",
+   "es": "la historia de las pruebas escrita por el Senado, las preguntas y respuestas de 1977"
+  },
+  "s12": {
+   "en": "what the CIA’s own inspector wrote in 1963",
+   "es": "lo que escribió el propio inspector de la CIA en 1963"
+  }
+ }
+}
