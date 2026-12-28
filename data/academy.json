@@ -64,7 +64,7 @@
     },
     {
       "id": "read-the-exact-words",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "Read the exact words",
         "es": "Lee las palabras exactas"
@@ -76,7 +76,8 @@
       "learn": {
         "en": "Notice soft words for hard things, sentences with no one doing the deed, and what is left unsaid.",
         "es": "Fíjate en las palabras suaves para cosas duras, en las frases donde nadie hace nada y en lo que se calla."
-      }
+      },
+      "minutes": 12
     },
     {
       "id": "whose-voice-is-missing",
