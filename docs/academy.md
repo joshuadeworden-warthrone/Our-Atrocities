@@ -20,11 +20,11 @@
 - Never ask a visitor to play a victim or someone who harmed them.
 - The Spanish wording of a quotation is our translation: the page says so and shows the English beside it.
 - Nothing is kept beyond the visit: answers live in `sessionStorage` so that changing the language keeps the place. If finished lessons are ever remembered between visits, they must go into the workspace backup (docs/classroom.md).
-- Cases ("Be the investigator") are practice for these skills. Do not build a lesson on the documents of a case, or the lesson gives the case away. Bloody Sunday, Wounded Knee, MKUltra and the Armenian genocide have no case.
+- Cases ("Be the investigator") are practice for these skills. Do not build a lesson on the documents of a case, or the lesson gives the case away. Bloody Sunday, Wounded Knee, MKUltra, the Armenian genocide and Myall Creek have no case.
 
 ## Not done
 
-- Four of the eight lessons are not written. Lesson 1 is on Bloody Sunday, lesson 2 on Wounded Knee, lesson 3 on MKUltra, lesson 4 on the Armenian genocide.
+- Three of the eight lessons are not written. Lesson 1 is on Bloody Sunday, lesson 2 on Wounded Knee, lesson 3 on MKUltra, lesson 4 on the Armenian genocide, lesson 5 on Myall Creek.
 - No historian, teacher or native Spanish reader has reviewed the lessons. Not tried on a real phone, in Safari or with a screen reader.
 
 Test: `python3 -m http.server 8765`, then `node scripts/test_academy.mjs`.

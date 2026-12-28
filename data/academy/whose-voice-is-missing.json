@@ -1,0 +1,603 @@
+{
+ "id": "whose-voice-is-missing",
+ "record": "myall-creek-massacre",
+ "content": {
+  "en": "The killing of Aboriginal men, women and children, described in a judge’s words",
+  "es": "La matanza de hombres, mujeres y niños aborígenes, descrita con las palabras de un juez"
+ },
+ "scene": [
+  {
+   "en": "Myall Creek, New South Wales, June 10, 1838. Armed stockmen kill about thirty Wirrayaraay men, women and children who are camped at a cattle station.",
+   "es": "Myall Creek, Nueva Gales del Sur, 10 de junio de 1838. Vaqueros armados matan a unos treinta hombres, mujeres y niños wirrayaraay que acampan en una estancia ganadera."
+  },
+  {
+   "en": "Two trials follow, and seven men are hanged. The court record is long and detailed. It is why this massacre is known when most are not.",
+   "es": "Siguen dos juicios, y ahorcan a siete hombres. El acta judicial es larga y detallada. Por ella se conoce esta masacre cuando la mayoría no se conocen."
+  },
+  {
+   "en": "Now ask who is speaking in that record, and who is not. It takes three questions.",
+   "es": "Ahora pregunta quién habla en ese registro y quién no. Hacen falta tres preguntas."
+  }
+ ],
+ "questions": [
+  {
+   "en": "Whose words made this record?",
+   "es": "¿Con palabras de quién se hizo este registro?"
+  },
+  {
+   "en": "Who could not speak, and what stopped them?",
+   "es": "¿Quién no pudo hablar, y qué se lo impidió?"
+  },
+  {
+   "en": "What traces of them remain, and in whose words?",
+   "es": "¿Qué rastros quedan de ellos, y en palabras de quién?"
+  }
+ ],
+ "passages": {
+  "judge": {
+   "source": "s3",
+   "from": {
+    "claim": "k2",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "Judge William Burton, passing sentence on the seven men, Supreme Court of New South Wales, December 1838",
+    "es": "Juez William Burton, al dictar sentencia contra los siete hombres, Tribunal Supremo de Nueva Gales del Sur, diciembre de 1838"
+   },
+   "parts": [
+    {
+     "en": "Men, women, children, even babes hanging at their mothers' breasts, not less than 30 altogether of these unfortunate defenceless blacks, who were quietly reposing by their evening fire, believing themselves safe in the friendship of one of you, were suddenly surrounded by a party of horsemen",
+     "es": "Hombres, mujeres, niños, incluso criaturas colgadas del pecho de sus madres, no menos de 30 en total de estos desdichados negros indefensos, que descansaban tranquilamente junto a su fuego del anochecer, creyéndose a salvo en la amistad de uno de ustedes, fueron rodeados de pronto por un grupo de jinetes"
+    }
+   ]
+  },
+  "anderson": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "National Museum of Australia, “Myall Creek massacre”",
+    "es": "Museo Nacional de Australia, «Myall Creek massacre»"
+   },
+   "parts": [
+    {
+     "en": "George Anderson, hut keeper at Myall Creek station, later described the terror of the Wirrayaraay people as they were led away and slaughtered.",
+     "es": "George Anderson, encargado de la cabaña en la estancia de Myall Creek, describió después el terror de los wirrayaraay cuando se los llevaron y los mataron."
+    }
+   ]
+  },
+  "names": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "National Museum of Australia, “Myall Creek massacre”",
+    "es": "Museo Nacional de Australia, «Myall Creek massacre»"
+   },
+   "parts": [
+    {
+     "en": "Some of the names",
+     "es": "Algunos de los nombres"
+    },
+    {
+     "en": "that the stockmen gave the Wirrayaraay people",
+     "es": "que los vaqueros dieron a los wirrayaraay"
+    },
+    {
+     "en": "have survived in the court depositions: Old Joey, King Sandy, Sandy, Martha, Charley, Heppita, Tommy, and Daddy.",
+     "es": "han sobrevivido en las declaraciones ante el tribunal: Old Joey, King Sandy, Sandy, Martha, Charley, Heppita, Tommy y Daddy."
+    }
+   ]
+  },
+  "davey": {
+   "source": "s4",
+   "from": {
+    "claim": "k5",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "Towards Truth, a database of law and policy affecting First Nations people in New South Wales",
+    "es": "Towards Truth, base de datos sobre leyes y políticas que afectan a los pueblos originarios de Nueva Gales del Sur"
+   },
+   "parts": [
+    {
+     "en": "The remaining four men were eventually released after the Attorney General admitted the evidence of Davey, an Aboriginal teenager who witnessed the massacre, could not be used",
+     "es": "Los cuatro hombres restantes quedaron finalmente en libertad después de que el Fiscal General admitiera que el testimonio de Davey, un adolescente aborigen que presenció la masacre, no podía usarse"
+    }
+   ]
+  },
+  "vanished": {
+   "source": "s1",
+   "from": {
+    "claim": "k5",
+    "side": "against",
+    "n": 0
+   },
+   "who": {
+    "en": "National Museum of Australia, “Myall Creek massacre”",
+    "es": "Museo Nacional de Australia, «Myall Creek massacre»"
+   },
+   "parts": [
+    {
+     "en": "this never took place – Yintayintin disappeared under mysterious circumstances and the four surviving perpetrators walked free in February 1839.",
+     "es": "esto nunca tuvo lugar: Yintayintin desapareció en circunstancias misteriosas y los cuatro perpetradores restantes quedaron libres en febrero de 1839."
+    }
+   ]
+  },
+  "silent": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "National Museum of Australia, “Myall Creek massacre”",
+    "es": "Museo Nacional de Australia, «Myall Creek massacre»"
+   },
+   "parts": [
+    {
+     "en": "The defendants’ counsel had advised his clients to remain silent during the trial",
+     "es": "El abogado de los acusados había aconsejado a sus clientes guardar silencio durante el juicio"
+    }
+   ]
+  },
+  "shroud": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "National Museum of Australia, “Myall Creek massacre”",
+    "es": "Museo Nacional de Australia, «Myall Creek massacre»"
+   },
+   "parts": [
+    {
+     "en": "Conspiracies of silence usually shrouded massacres of First Nations people and perpetrators were rarely punished.",
+     "es": "Las conspiraciones de silencio solían encubrir las masacres de personas de los pueblos originarios, y rara vez se castigaba a los perpetradores."
+    }
+   ]
+  },
+  "munro": {
+   "source": "s1",
+   "read": "2026-12-28",
+   "who": {
+    "en": "Uncle Lyall Munro, Gamilaraay elder, 2013, quoted by the National Museum of Australia",
+    "es": "Uncle Lyall Munro, anciano gamilaraay, 2013, citado por el Museo Nacional de Australia"
+   },
+   "parts": [
+    {
+     "en": "Right across Australia, there were massacres. What makes Myall Creek real is that people were hanged, see. That was the difference.",
+     "es": "Por toda Australia hubo masacres. Lo que hace real a Myall Creek es que ahorcaron a gente, ¿ves? Esa fue la diferencia."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "kind": "choose",
+   "question": 0,
+   "passage": "judge",
+   "link": "k2",
+   "say": {
+    "en": "This is the fullest description of the killing in the record of the trials.",
+    "es": "Esta es la descripción más completa de la matanza en el acta de los juicios."
+   },
+   "ask": {
+    "en": "Whose voice is it?",
+    "es": "¿De quién es la voz?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "A survivor’s",
+      "es": "La de un sobreviviente"
+     },
+     "reply": {
+      "en": "Read the last words: “the friendship of one of you”. The speaker is addressing the men who did it. In the parts of the trial record we read, no survivor speaks.",
+      "es": "Lee las últimas palabras: «la amistad de uno de ustedes». Quien habla se dirige a los hombres que lo hicieron. En las partes del acta que leímos no habla ningún sobreviviente."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "A British judge’s, speaking to the men he is sentencing",
+      "es": "La de un juez británico, que habla a los hombres a los que condena"
+     },
+     "reply": {
+      "en": "Yes. And the judge was not there. He knew it from witnesses, and the main one was a station worker. The museum writes: {q:anderson} So the terror of the Wirrayaraay reaches you through a hut keeper and then a judge.",
+      "es": "Sí. Y el juez no estuvo allí. Lo supo por testigos, y el principal era un trabajador de la estancia. El museo escribe: {q:anderson} Así que el terror de los wirrayaraay te llega a través de un encargado de cabaña y luego de un juez."
+     }
+    },
+    {
+     "text": {
+      "en": "A newspaper’s",
+      "es": "La de un periódico"
+     },
+     "reply": {
+      "en": "Newspapers printed it, but they were reporting a speech. Look at who is being spoken to: “one of you”.",
+      "es": "Los periódicos lo publicaron, pero reproducían un discurso. Mira a quién se le habla: «uno de ustedes»."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 0,
+   "passage": "names",
+   "target": 1,
+   "say": {
+    "en": "The court papers do preserve something of the people who were killed.",
+    "es": "Los papeles del tribunal sí conservan algo de las personas a las que mataron."
+   },
+   "ask": {
+    "en": "Tap the words that tell you whose names these are.",
+    "es": "Toca las palabras que te dicen de quién son estos nombres."
+   },
+   "miss": {
+    "en": "Those words say where the names survived or what they are. Look for who chose them.",
+    "es": "Esas palabras dicen dónde sobrevivieron los nombres o cuáles son. Busca quién los eligió."
+   },
+   "reply": {
+    "en": "Yes. These are the names the stockmen used. The names these people called themselves are not in the record. Even when the silenced appear in a source, check whose words they appear in.",
+    "es": "Sí. Estos son los nombres que usaban los vaqueros. Los nombres con que estas personas se llamaban a sí mismas no están en el registro. Incluso cuando los silenciados aparecen en una fuente, comprueba en palabras de quién aparecen."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "davey",
+   "then": "vanished",
+   "link": "k5",
+   "say": {
+    "en": "One Aboriginal person saw the massacre and lived: a teenager who worked at the station. Two sources say what became of his evidence. They even give him different names. Read the first, answer, and the second will appear.",
+    "es": "Una persona aborigen vio la masacre y vivió: un adolescente que trabajaba en la estancia. Dos fuentes dicen qué fue de su testimonio. Hasta le dan nombres distintos. Lee la primera, responde, y aparecerá la segunda."
+   },
+   "ask": {
+    "en": "According to this source, why is his account not in the trial?",
+    "es": "Según esta fuente, ¿por qué su relato no está en el juicio?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "He refused to speak",
+      "es": "Se negó a hablar"
+     },
+     "reply": {
+      "en": "Nothing here says he refused. Read what the Attorney General admitted.",
+      "es": "Nada aquí dice que se negara. Lee lo que admitió el Fiscal General."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "The court could not use what he said",
+      "es": "El tribunal no podía usar lo que él dijera"
+     },
+     "reply": {
+      "en": "Yes. This source points to the rules that restricted Aboriginal people from giving evidence in court. The second source, below, says he disappeared before the trial. This archive rates the reason as Contested. Both accounts agree on the result: the one Aboriginal eyewitness was never heard, and four men went free.",
+      "es": "Sí. Esta fuente remite a las normas que restringían que las personas aborígenes declararan ante un tribunal. La segunda fuente, abajo, dice que desapareció antes del juicio. Este archivo califica la razón como Disputada. Los dos relatos coinciden en el resultado: al único testigo ocular aborigen nunca se le escuchó, y cuatro hombres quedaron libres."
+     }
+    },
+    {
+     "text": {
+      "en": "He was too young to remember",
+      "es": "Era demasiado joven para recordar"
+     },
+     "reply": {
+      "en": "The source calls him a teenager and a witness. It does not question his memory. It says his evidence “could not be used”.",
+      "es": "La fuente lo llama adolescente y testigo. No pone en duda su memoria. Dice que su testimonio «no podía usarse»."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "silent",
+   "say": {
+    "en": "The accused men did not speak at the trial either.",
+    "es": "Los acusados tampoco hablaron en el juicio."
+   },
+   "ask": {
+    "en": "Is that the same kind of silence?",
+    "es": "¿Es el mismo tipo de silencio?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Yes. Neither side was heard, so the record is balanced",
+      "es": "Sí. No se oyó a ninguna de las dos partes, así que el registro está equilibrado"
+     },
+     "reply": {
+      "en": "It is not balanced. The accused had lawyers who spoke for them and could have spoken themselves. The people who were killed could not speak, and the one Aboriginal witness was not heard.",
+      "es": "No está equilibrado. Los acusados tenían abogados que hablaban por ellos y habrían podido hablar ellos mismos. Las personas asesinadas no podían hablar, y al único testigo aborigen no se le escuchó."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "No. The accused chose silence on advice. The witness had no choice",
+      "es": "No. Los acusados eligieron callar por consejo. El testigo no tuvo elección"
+     },
+     "reply": {
+      "en": "Yes. When a voice is missing, ask whether it was withheld or shut out. A silence someone chose protects them. A silence forced on someone protects somebody else.",
+      "es": "Sí. Cuando falta una voz, pregunta si se calló o si la dejaron fuera. Un silencio elegido protege a quien calla. Un silencio impuesto protege a otro."
+     }
+    },
+    {
+     "text": {
+      "en": "No. The accused had nothing to say",
+      "es": "No. Los acusados no tenían nada que decir"
+     },
+     "reply": {
+      "en": "Their lawyer told them to stay silent, which suggests they had things to say that would not have helped them.",
+      "es": "Su abogado les dijo que callaran, lo que sugiere que tenían cosas que decir que no les habrían ayudado."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 1,
+   "passage": "shroud",
+   "say": {
+    "en": "Myall Creek is in the record because three men reported it and a governor ordered an inquiry. The museum says that was rare.",
+    "es": "Myall Creek está en el registro porque tres hombres lo denunciaron y un gobernador ordenó una investigación. El museo dice que eso era raro."
+   },
+   "ask": {
+    "en": "Someone tells you: “If there had been other massacres, there would be records of them.” What is wrong with that?",
+    "es": "Alguien te dice: «Si hubiera habido otras masacres, habría registros de ellas». ¿Qué falla ahí?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Nothing. No record means it did not happen",
+      "es": "Nada. Si no hay registro, no ocurrió"
+     },
+     "reply": {
+      "en": "That only works if someone was free and willing to write it down. Here the people who could write were often the people with reason to hide it.",
+      "es": "Eso solo vale si alguien era libre de escribirlo y quería hacerlo. Aquí quienes podían escribir eran muchas veces quienes tenían motivos para ocultarlo."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "The people who made the records were the ones with reason to stay silent",
+      "es": "Quienes hacían los registros eran los que tenían motivos para callar"
+     },
+     "reply": {
+      "en": "Yes. A gap in the record is evidence about who kept the record. It is not proof that nothing happened, and it is not proof that something did. It tells you where to look harder.",
+      "es": "Sí. Un vacío en el registro es una prueba sobre quién llevaba el registro. No demuestra que no pasó nada, ni tampoco que pasó algo. Te dice dónde mirar con más cuidado."
+     }
+    },
+    {
+     "text": {
+      "en": "Records from the 1830s are never reliable",
+      "es": "Los registros de la década de 1830 nunca son fiables"
+     },
+     "reply": {
+      "en": "That throws away too much. The court record of this case is detailed and was tested at two trials. The problem is what was never written, not what was.",
+      "es": "Eso descarta demasiado. El acta judicial de este caso es detallada y se puso a prueba en dos juicios. El problema es lo que nunca se escribió, no lo que sí."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "munro",
+   "say": {
+    "en": "The Wirrayaraay were a clan of the Gamilaraay nation. Here, at last, is a Gamilaraay voice.",
+    "es": "Los wirrayaraay eran un clan de la nación gamilaraay. Aquí, por fin, hay una voz gamilaraay."
+   },
+   "ask": {
+    "en": "What kind of source is this for what happened in 1838?",
+    "es": "¿Qué clase de fuente es esta para lo que ocurrió en 1838?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "An eyewitness account",
+      "es": "Un relato de testigo ocular"
+     },
+     "reply": {
+      "en": "He is speaking in 2013, 175 years later. Check the date before you decide what a source can tell you.",
+      "es": "Habla en 2013, 175 años después. Mira la fecha antes de decidir qué puede decirte una fuente."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "A voice from the community on what the event means, not a witness to it",
+      "es": "Una voz de la comunidad sobre lo que significa el hecho, no un testigo de él"
+     },
+     "reply": {
+      "en": "Yes. It tells you something no court paper can: how the people whose relatives were killed understand it now. It does not fill the silence of 1838, and it should not be used as if it did.",
+      "es": "Sí. Te dice algo que ningún papel judicial puede: cómo lo entiende hoy la gente a cuyos parientes mataron. No llena el silencio de 1838, y no debe usarse como si lo hiciera."
+     }
+    },
+    {
+     "text": {
+      "en": "Too late to be worth anything",
+      "es": "Demasiado tardía para valer algo"
+     },
+     "reply": {
+      "en": "Late for the facts of the day, yes. But on what the event means to Gamilaraay people there is no better source than a Gamilaraay elder.",
+      "es": "Tardía para los hechos de aquel día, sí. Pero sobre lo que el hecho significa para el pueblo gamilaraay no hay mejor fuente que un anciano gamilaraay."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "label": {
+    "en": "What to do about a silence",
+    "es": "Qué hacer con un silencio"
+   },
+   "passage": "names",
+   "say": {
+    "en": "You have to write a paragraph about Myall Creek. The record you have holds no words from the people who were killed. You have the names the stockmen gave them.",
+    "es": "Tienes que escribir un párrafo sobre Myall Creek. El registro que tienes no guarda palabras de las personas asesinadas. Tienes los nombres que les dieron los vaqueros."
+   },
+   "ask": {
+    "en": "What do you do about the missing voices?",
+    "es": "¿Qué haces con las voces que faltan?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Write what they must have felt, to give them a voice",
+      "es": "Escribir lo que debieron de sentir, para darles voz"
+     },
+     "reply": {
+      "en": "That is your voice with their names on it. It is one more outsider speaking for them. Invented words are not evidence, however kindly meant.",
+      "es": "Esa es tu voz con los nombres de ellos. Es un extraño más hablando por ellos. Las palabras inventadas no son prueba, por buena que sea la intención."
+     }
+    },
+    {
+     "text": {
+      "en": "Leave them out, since there is no source",
+      "es": "Dejarlas fuera, ya que no hay fuente"
+     },
+     "reply": {
+      "en": "Then your paragraph repeats the silence of the court and no reader will know it is there.",
+      "es": "Entonces tu párrafo repite el silencio del tribunal y ningún lector sabrá que existe."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "Say who could not speak and why, and use the traces without inventing words",
+      "es": "Decir quién no pudo hablar y por qué, y usar los rastros sin inventar palabras"
+     },
+     "reply": {
+      "en": "Yes. Name the silence as a fact: the court record holds no Wirrayaraay account, and the one Aboriginal witness was never heard. Then use what did survive and say whose words it survives in.",
+      "es": "Sí. Nombra el silencio como un hecho: el acta judicial no contiene ningún relato wirrayaraay, y al único testigo aborigen nunca se le escuchó. Después usa lo que sí sobrevivió y di en palabras de quién sobrevive."
+     }
+    }
+   ]
+  }
+ ],
+ "learned": [
+  [
+   {
+    "en": "Ask whose words made the record.",
+    "es": "Pregunta con palabras de quién se hizo el registro."
+   },
+   {
+    "en": "The fullest account of the killing is a judge’s, built on a station worker’s. No one who was attacked speaks in it.",
+    "es": "El relato más completo de la matanza es de un juez, apoyado en el de un trabajador de la estancia. En él no habla nadie a quien atacaron."
+   }
+  ],
+  [
+   {
+    "en": "The silenced may appear, in someone else’s words.",
+    "es": "Los silenciados pueden aparecer, en palabras de otro."
+   },
+   {
+    "en": "The names that survive are the names the stockmen gave.",
+    "es": "Los nombres que sobreviven son los que les dieron los vaqueros."
+   }
+  ],
+  [
+   {
+    "en": "Ask whether a silence was chosen or forced.",
+    "es": "Pregunta si un silencio fue elegido o impuesto."
+   },
+   {
+    "en": "The accused kept silent on advice. The Aboriginal witness was never heard.",
+    "es": "Los acusados callaron por consejo. Al testigo aborigen nunca se le escuchó."
+   }
+  ],
+  [
+   {
+    "en": "A gap tells you about the record keeper.",
+    "es": "Un vacío te habla de quien llevaba el registro."
+   },
+   {
+    "en": "No record is not proof of no event when those who could write had reason not to.",
+    "es": "Que no haya registro no prueba que no hubo hecho cuando quienes podían escribir tenían motivos para no hacerlo."
+   }
+  ],
+  [
+   {
+    "en": "Name the silence. Do not fill it.",
+    "es": "Nombra el silencio. No lo rellenes."
+   },
+   {
+    "en": "Say who could not speak and why. Use the traces. Invent nothing.",
+    "es": "Di quién no pudo hablar y por qué. Usa los rastros. No inventes nada."
+   }
+  ]
+ ],
+ "doubt": [
+  {
+   "en": "This lesson has the same gap it describes. Every passage but one was written by a court, a museum or a database. The one Gamilaraay voice is from 2013.",
+   "es": "Esta lección tiene el mismo vacío que describe. Todos los pasajes menos uno los escribió un tribunal, un museo o una base de datos. La única voz gamilaraay es de 2013."
+  },
+  {
+   "en": "We have not looked for Gamilaraay accounts of Myall Creek beyond the one the museum quotes. They may exist, in oral history or in writing.",
+   "es": "No hemos buscado relatos gamilaraay de Myall Creek más allá del que cita el museo. Pueden existir, en la historia oral o por escrito."
+  },
+  {
+   "en": "Why the witness was not heard is Contested in this archive. The governor’s despatch that might settle it has not been opened.",
+   "es": "Por qué no se escuchó al testigo está Disputado en este archivo. El despacho del gobernador que podría resolverlo no se ha abierto."
+  },
+  {
+   "en": "We read the rules on Aboriginal evidence only as one source describes them. We did not open the laws themselves.",
+   "es": "Las normas sobre el testimonio aborigen las leímos solo como las describe una fuente. No abrimos las leyes mismas."
+  },
+  {
+   "en": "The Spanish wording of every quotation is our own translation. The English is the original.",
+   "es": "La versión en español de cada cita es traducción nuestra. El inglés es el original."
+  },
+  {
+   "en": "No historian, teacher or Gamilaraay reader has reviewed this lesson yet.",
+   "es": "Ningún historiador, docente ni lector gamilaraay ha revisado todavía esta lección."
+  }
+ ],
+ "next": [
+  {
+   "url": "events/myall-creek-massacre.html",
+   "name": {
+    "en": "Read the full record",
+    "es": "Lee el registro completo"
+   },
+   "why": {
+    "en": "The two trials, the verdicts and the question that is still open.",
+    "es": "Los dos juicios, los veredictos y la pregunta que sigue abierta."
+   }
+  },
+  {
+   "url": "workspace.html#cases",
+   "name": {
+    "en": "Be the investigator",
+    "es": "Investiga tú"
+   },
+   "why": {
+    "en": "Cases where the documents arrive one at a time and you decide where you stand.",
+    "es": "Casos en los que los documentos llegan uno por uno y tú decides qué piensas."
+   }
+  },
+  {
+   "url": "methodology.html#claim-ratings",
+   "name": {
+    "en": "How this archive rates a claim",
+    "es": "Cómo califica este archivo una afirmación"
+   },
+   "why": {
+    "en": "What Contested means when two careful sources disagree.",
+    "es": "Qué significa Disputado cuando dos fuentes cuidadosas no coinciden."
+   }
+  }
+ ],
+ "uses": {
+  "s1": {
+   "en": "the museum’s account, the names, and an elder’s words",
+   "es": "el relato del museo, los nombres y las palabras de un anciano"
+  },
+  "s3": {
+   "en": "the judge’s words at sentencing",
+   "es": "las palabras del juez al dictar sentencia"
+  },
+  "s4": {
+   "en": "what became of the witness’s evidence",
+   "es": "qué fue del testimonio del testigo"
+  }
+ }
+}

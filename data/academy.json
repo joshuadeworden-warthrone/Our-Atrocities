@@ -81,7 +81,7 @@
     },
     {
       "id": "whose-voice-is-missing",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "Whose voice is missing?",
         "es": "¿Qué voz falta?"
@@ -93,7 +93,8 @@
       "learn": {
         "en": "Ask who kept the records, who could not, and how that tilts what survives.",
         "es": "Pregunta quién guardó los registros, quién no pudo y cómo eso inclina lo que ha llegado hasta hoy."
-      }
+      },
+      "minutes": 12
     },
     {
       "id": "how-propaganda-works",
