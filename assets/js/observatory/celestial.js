@@ -1,6 +1,7 @@
 // The Celestial Sanctuary: the real sky of tonight, a time of quiet under it, and lights for those who are remembered. The words that never change stand in the page (scripts/build_celestial.py).
 // What a visitor writes here is kept only in this browser, with the other private things of the Sanctuary (../sanctuary/state.js). It never goes into an address, a request or Theia.
 import { Scene } from './scene.js';
+import { follow, opened, failed } from './loading.js';
 import { calendar, moment, now } from './time.js';
 import { PLACES, guess, local, moment_, civil } from './places.js';
 import { date, clock, wind, year as yearWord, MONTHS } from './words.js';
@@ -176,8 +177,8 @@ let last = 0, shown = '', drawn = 0; function frame(t) {
 scene.onlost = () => stage.classList.remove('ready'); scene.onback = () => { stage.classList.add('ready'); dirty = true; };
 const door = () => { const m = /^#(sit|remember|kept)$/.exec(location.hash), e = /^#event=([a-z0-9-]{1,80})$/.exec(location.hash), r = e && events.find(x => x.id === e[1]); if (m && S.open !== m[1]) show(m[1]); if (r) { if (S.open !== 'remember') show('remember'); find({ name: r.name, text: '', year: r.year, month: r.month, day: r.day, of: r.id, where: { en: r.place, es: r.place, lat: r.lat, lon: r.lon, zone: null } }); } }; addEventListener('hashchange', door);
 try {
-  const got = f => fetch(`data/observatory/${f}${stage.dataset.v}`).then(r => { if (!r.ok) throw new Error(`${f} ${r.status}`); return r.json(); }), [sure, records] = await Promise.all([got('lights.json'), got('light-events.json'), scene.open()]);
+  const got = f => follow(fetch(`data/observatory/${f}${stage.dataset.v}`).then(r => { if (!r.ok) throw new Error(`${f} ${r.status}`); return r.json(); })), [sure, records] = await Promise.all([got('lights.json'), got('light-events.json'), scene.open()]);
   list = answers(scene.data.set, scene.data.names, sure); events = records.map(([id, name, years_, year, month, day, lat, lon, place_, country]) => ({ id, name, years: years_, year, month, day, lat, lon, place: place_, find: plain(`${name} ${years_} ${place_} ${country}`) })); store.load();
-  size(); tonight(); place(); Object.assign(scene.look, { az: best(), alt: phone.matches ? 30 : 26, fov: wide() }); counts(); document.body.classList.add('cs-live'); stage.classList.add('ready'); if (!store.kept || store.newer) $('cs-full').hidden = false;
+  size(); tonight(); place(); Object.assign(scene.look, { az: best(), alt: phone.matches ? 30 : 26, fov: wide() }); counts(); document.body.classList.add('cs-live'); opened(stage); if (!store.kept || store.newer) $('cs-full').hidden = false;
   requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.celestialSanctuary = { S, scene, list, events, store, look, at: (to, name) => { go(to); ring = name ? scene.data.names.find(x => x.name === name).i : null; }, get ring() { return ring; } }; door();
-} catch (e) { console.error(e); document.body.dataset.failed = '1'; const p = $('cs-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. The stars and the years of their light can be read below. Load the page again to try once more.', 'No se pudo cargar el cielo. Más abajo puedes leer las estrellas y los años de su luz. Vuelve a cargar la página para intentarlo otra vez.'); }
+} catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('cs-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. The stars and the years of their light can be read below. Load the page again to try once more.', 'No se pudo cargar el cielo. Más abajo puedes leer las estrellas y los años de su luz. Vuelve a cargar la página para intentarlo otra vez.'); }

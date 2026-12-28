@@ -20,6 +20,7 @@ jobs:
           node scripts/test_theia_ranking.mjs
           node scripts/test_atlas_history.mjs data
           python3 scripts/check_claims_records.py
+          python3 scripts/check_claim_evidence.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
@@ -140,6 +141,11 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-2.log 2>&1 &
           sleep 1
           OA_SHOTS=claim-evidence-screens node scripts/test_claim_evidence_browser.mjs
+      - name: Exercise the rating on each main claim
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-ratings.log 2>&1 &
+          sleep 1
+          node scripts/test_claim_ratings.mjs
       - name: Keep evidence screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -164,7 +170,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs data altar
+          node scripts/test_sanctuary.mjs data welcome altar
   sanctuary-places:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -238,3 +244,26 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Exercise the Celestial Observatory
         run: node scripts/test_observatory.mjs
+  # The Historical Knowledge Network: a subject page reads the records of the other sections and must agree with them.
+  network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check that every name leads somewhere and that shared facts still agree
+        run: |
+          python3 scripts/build_network.py --check
+          python3 scripts/build_network.py
+          git diff --exit-code --stat -- web
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the subject pages
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node scripts/test_network.mjs

@@ -5,7 +5,7 @@ Also writes data/observatory/light-events.json: the published records for which 
 data/observatory/lights.json comes from scripts/build_star_lights.py. docs/observatory.md explains both. scripts/build_observatory.py runs this.
 """
 import json, re
-from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, stamp
+from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, loading, stamp
 
 SURE, EVENTS = ROOT / "data/observatory/lights.json", ROOT / "data/observatory/light-events.json"
 SHOWN = "Rigil Kentaurus,Sirius,Procyon,Altair,Vega,Fomalhaut,Pollux,Arcturus,Capella,Castor,Aldebaran,Regulus,Alioth,Alphard,Alkaid,Achernar,Alnair,Bellatrix,Spica,Shaula,Polaris,Acrux".split(",")
@@ -64,6 +64,7 @@ def page(ctx):
 <p class="cs-line" id="cs-line" aria-hidden="true"></p><button type="button" id="cs-back" hidden>{es("Back to tonight", "Volver a esta noche")}</button><button type="button" id="cs-end" hidden>{es("End", "Terminar")}</button>
 <div class="cs-bar" role="group" aria-label="What to do here" data-es-label="Qué hacer aquí">{door("sit", "Sit", "Sentarse")}{door("remember", "Remember", "Recordar")}{door("kept", "Kept", "Guardadas", '<span id="cs-count"></span>')}</div>
 {sheet("place", "Place", "Lugar", where)}{sheet("sit", "Sit", "Sentarse", sit)}{sheet("remember", "Remember", "Recordar", remember)}{sheet("kept", "Kept lights", "Luces guardadas", kept)}
+{loading("Opening the sky", "Abriendo el cielo", "cs-stage")}
 <p class="ob-status" id="cs-status" role="status" hidden></p><p class="ob-sr" id="cs-tell" aria-live="polite"></p><noscript><p class="ob-status">The sky needs JavaScript. The stars and the years of their light can be read below.</p></noscript></section>
 <div class="ob-below" id="cs-below" tabindex="-1"><section class="ob-intro"><p>{es("This is the sky over you tonight. Sit under it for a while. Or give a year, and find a star whose light set out then and reaches us only now.", "Este es el cielo que tienes encima esta noche. Siéntate un rato bajo él. O da un año y encuentra una estrella cuya luz salió entonces y nos llega ahora.")}</p></section>
 <section aria-labelledby="cs-h-how"><h2 id="cs-h-how">{es("What is true here", "Qué es verdad aquí")}</h2><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in HOW)}</dl>

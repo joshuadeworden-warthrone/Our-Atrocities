@@ -905,6 +905,7 @@
     bindPeople(el);
     // Sentence-level evidence loads after the story shows; the text reads the same without it.
     if (window.OAClaims && e.claim_evidence) window.OAClaims.enhance(e, el, { cited: cited, sourceRef: sourceRef });
+    if (window.OAClaims && window.OAClaims.rate) window.OAClaims.rate(e, el, { ratedList: story.ratedList });
     if (!opts || !opts.noFly) flyTo(e);
   }
 

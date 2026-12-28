@@ -58,6 +58,7 @@
     function open() { return !el.classList.contains('is-noted') || el.classList.contains('is-read'); }
     function begin() {
       if (window.OAClaims && data.claim_evidence) window.OAClaims.enhance(data, el, { cited: S.cited, sourceRef: S.sourceRef });
+      if (window.OAClaims && window.OAClaims.rate) window.OAClaims.rate(data, el, null);
       if (wantsClaim) { wantsClaim = false; plainAddress(); }
       update();
     }

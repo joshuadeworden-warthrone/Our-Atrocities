@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial codex)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond celestial codex opening seeing unsure)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -34,6 +34,32 @@ const near=(a,b,by,why)=>assert.ok(Math.abs(a-b)<=by,`${why}: ${a} and ${b}`),tu
 const light=async(page,where)=>{const png=(await page.locator(where).screenshot()).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/png;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let sum=0,most=0,dots=0;for(let k=0;k<d.length;k+=4){const v=(d[k]+d[k+1]+d[k+2])/3;sum+=v;if(v>most)most=v;if(v>110)dots++;}return {mean:sum/d.length*4,most,dots};},png);};
 
 const parts={
+ // Nobody is shown an empty sky: on every moving page a picture stands in its place from the first moment, counts what has arrived, says when it is slow, and goes only once the sky is drawn
+ async opening(){
+  for(const [path,stage,file] of [['observatory.html','ob-stage','stars.json'],['sky-through-time.html','tt-stage','stars.json'],['sacred-sky.html','tt-stage','sacred.json'],['age-of-discovery.html','tt-stage','benches.json'],['beyond-earth.html','tt-stage','far-galaxies.bin'],['celestial-sanctuary.html','cs-stage','lights.json']]){
+   let free;const gate=new Promise(r=>free=r),es=path==='sacred-sky.html',v=await visit({path,fails:true,lang:es?'es':'en',init:es?()=>{const set=window.setTimeout;window.setTimeout=(f,t,...a)=>set(f,t===10000?50:t,...a);}:undefined,routes:p=>p.route(new RegExp(file.replace('.','\\.')),async r=>{await gate;await r.continue().catch(()=>{});})}),p=v.page;
+   const got=()=>p.evaluate(()=>+getComputedStyle(document.querySelector('.ob-load')).getPropertyValue('--got')||0);await p.waitForSelector('.ob-load',{state:'visible'});await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.ob-load')).getPropertyValue('--got')>0);const part=await got();assert.ok(part>0&&part<1,`${path}: ${part} has arrived`);
+   assert.match(await p.textContent('.ob-load b'),es?/^Abriendo el cielo$/:/^(Opening|Computing|Setting|Placing) /);if(es)await p.waitForSelector('.ob-load-slow',{state:'visible'});else assert.ok(!await p.isVisible('.ob-load-slow'));
+   assert.ok(!await p.evaluate(id=>document.getElementById(id).classList.contains('ready'),stage));free();await p.waitForSelector(`#${stage}.ready:not(.loading)`);await p.waitForSelector('.ob-load',{state:'hidden'});assert.equal(await got(),1,path);assert.deepEqual(v.errors,[],path);await v.close();}
+  const v=await visit({path:'sky-through-time.html',fails:true,routes:p=>p.route(/stars\.json/,r=>r.abort())}),p=v.page;await p.waitForSelector('body[data-failed]');await p.waitForSelector('.ob-load',{state:'hidden'});assert.ok(await p.isVisible('#tt-status'),'a sky that cannot come says so');await v.close();
+  const n=await visit({fails:true,javaScriptEnabled:false});assert.ok(!await n.page.isVisible('.ob-load'),'without JavaScript nothing pretends to load');await n.close();
+ },
+ // A line that stays says what is in view, its names can be pressed, and it can be turned off for good
+ async seeing(){
+  const v=await visit({kept:{place:{en:'Cairo',es:'El Cairo',lat:30.04,lon:31.24,zone:'Africa/Cairo'}}}),p=v.page;await p.evaluate(()=>{sky.setTime(9500.2);sky.scene.look.az=180;sky.scene.look.alt=30;});await p.waitForSelector('#ob-view-has button');
+  await p.evaluate(()=>{const s=sky.scene,o=s.data.figs.find(f=>f.id==='Ori'),u=s.seen(o.at);s.look.az=Math.atan2(u[0],u[1])*180/Math.PI;s.look.alt=Math.asin(u[2])*180/Math.PI;s.look.fov=45;});
+  const up=await p.evaluate(()=>sky.scene.look.alt>10);assert.ok(up,'Orion is up');await v.says('ob-view-has',/Orion constellation/);await v.says('ob-view-is',/^Full night, looking (south|east|west|northeast|southeast|southwest)/);assert.match(await p.textContent('#ob-view-has'),/(Rigel|Betelgeuse) star/);
+  await p.click('#ob-view-has button:has-text("Orion")');assert.equal(await v.card(),'figure:Ori');await p.click('#ob-shut');await p.evaluate(()=>{sky.scene.look.fov=3;sky.setTime(sky.S.d);});await v.says('ob-view-is',/close up: a piece of sky 3\.0° wide/);
+  await p.click('#ob-layers');await p.uncheck('[data-layer=kinds]');await p.waitForSelector('#ob-seeing',{state:'hidden'});await p.reload();await p.waitForSelector('body[data-ready]');await p.waitForTimeout(500);assert.ok(!await p.isVisible('#ob-seeing'),'the choice is kept');await v.close();
+  const s=await visit({lang:'es',size:[390,780],hasTouch:true});await s.says('ob-view-is',/mirando (al|hacia)/);const box=await s.page.locator('#ob-seeing').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390,'it fits a phone');await s.close();
+ },
+ // How unsure an old sky is stands in the sky and beside its numbers; a recent sky has no such mark
+ async unsure(){
+  const v=await visit({hash:'#moment=babylon-eclipse'}),p=v.page;await v.until(()=>sky.S.d<-7e5);await v.still();await p.evaluate(()=>{sky.scene.look.fov=20;sky.setTime(sky.S.d);});await v.until(()=>sky.scene.doubtful===true);await p.click('#ob-cap-shut');await v.says('ob-view-old',/± [45] min/);
+  await p.evaluate(()=>{sky.setTime(9000);});await v.until(()=>!sky.scene.doubtful);await p.waitForSelector('#ob-view-old',{state:'hidden'});await v.close();
+  const t=await visit({path:'sky-through-time.html',hash:'#assyria'}),q=t.page;await q.waitForSelector('body[data-ready]');assert.match(await q.textContent('#tt-basis'),/possibility 1 of 3\. The sky agrees with the record\./);await t.says('tt-numbers',/Sun covered96%9\d% to 9\d%, as the clock is unsure/);const deep=(await q.textContent('.tt-deep dd')).match(/^(\d+)% to (\d+)%$/);assert.ok(deep&&+deep[1]<96&&+deep[2]>96,'the best number lies between the ends: '+deep);
+  await q.click('[data-case="carolina"],[data-case]:has-text("1831")');await t.says('tt-basis',/possibility 1 of/);assert.equal(await q.locator('.tt-range:not(:empty)').count(),0,'a clock that is known to the second needs no range');await t.close();
+ },
  // The Celestial Codex: every record can be opened, says which kind of knowledge is which, numbers its sources and leads to places that exist; the list searches and keeps the order of the light; all of it can be read without JavaScript
  async codex(){
   const d=JSON.parse(read('data/observatory/codex.json')),v=await visit({path:'celestial-codex.html'}),p=v.page;await p.waitForSelector('html[data-codex]');

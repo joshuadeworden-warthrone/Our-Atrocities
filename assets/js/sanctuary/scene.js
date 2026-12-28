@@ -5,6 +5,7 @@ import { air, rainfall, motes, flicker } from './effects.js';
 import { PLACE, TOP } from './places.js';
 import { build, drop, cloth, known, look, lid, LID } from './things.js';
 import { hall } from './hall.js';
+import { shade as hourly, clock, HOUR, FIXED } from './hours.js';
 
 const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
 
@@ -47,8 +48,11 @@ export class Room {
     this.sun = new T.SpotLight(0xffffff, 0, 40, .3, .7, 1.2); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .02; this.sun.shadow.radius = 4; this.scene.add(this.sun, this.sun.target);
     this.fill = new T.HemisphereLight(0xffffff, 0x222222, 0); this.scene.add(this.fill); this.bounce = new T.PointLight(0xffffff, 0, 12, 1.4); this.bounce.position.set(0, 2.1, 2.6); this.scene.add(this.bounce);
     this.ring = new T.Mesh(new T.RingGeometry(.97, 1, 72).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xf0cf94, transparent: true, opacity: .85, depthWrite: false, side: T.DoubleSide })); this.ring.visible = false; this.ring.position.y = .006; this.altar.add(this.ring);
+    // Where a thing that is being moved will stand: a soft warm light on the altar under it
+    this.landing = new T.Mesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -6, uniforms: { uFull: { value: 0 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'varying vec2 vUv;uniform float uFull;void main(){float d=length(vUv-.5)*2.;float edge=smoothstep(.10,.0,abs(d-.62)),in_=smoothstep(.62,.0,d),out_=smoothstep(1.,.62,d)*step(.62,d);float a=(edge*.7+in_*.5+out_*.55)*uFull;gl_FragColor=vec4(vec3(1.,.76,.42)*a,a);}' })); this.landing.visible = false; this.landing.renderOrder = 2; this.altar.add(this.landing); this.raised = 0;
     this.ray = new T.Raycaster(); this.top = new T.Plane(new T.Vector3(0, 1, 0), -TOP); this.wind = new T.Vector2(); this.push = new T.Vector2();
-    this.reflections(); this.textures = new Map(); this.dim = .5; this.setQuality(quality);
+    this.hour = 'place'; this.reflections(); this.textures = new Map(); this.dim = .5; this.setQuality(quality);
     // A phone takes the graphics card away from pages it has put aside, and gives it back later. three.js then loads everything again, except what was drawn on the card itself.
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.gone = true; this.pause(); this.events.dispatchEvent(new Event('lost')); });
     canvas.addEventListener('webglcontextrestored', () => { this.gone = false; this.reflections(); this.changed(true); if (this.running) { this.running = false; this.start(); } this.events.dispatchEvent(new Event('back')); });
@@ -82,8 +86,8 @@ export class Room {
     this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
-    const [c, power, from, to, wide] = p.sun; this.sun.color.setHex(c); this.sun.userData.power = power; this.sun.position.copy(from); this.sun.target.position.copy(to); this.sun.angle = wide; this.sun.penumbra = .75;
-    this.fill.color.setHex(p.fill[0]); this.fill.groundColor.setHex(p.fill[1]); this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
+    const [, , from, to, wide] = p.sun; this.sun.position.copy(from); this.sun.target.position.copy(to); this.sun.angle = wide; this.sun.penumbra = .75;
+    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
@@ -98,13 +102,27 @@ export class Room {
     if (this.weather) { drop(this.weather); this.weather = null; }
     if (!this.at?.open) kind = 'clear';
     const [c, thick] = this.at.fog, f = kind === 'mist' ? 1.45 : kind === 'rain' ? 1.5 : 1;
-    this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c);
+    this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c); this.tones = null;
     if (kind === 'rain') this.weather = rainfall(this.rich() ? 900 : 350);
     if (kind === 'mist') this.weather = motes(this.rich() ? 34 : 14, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
     if (this.weather) this.scene.add(this.weather);
     this.setLight(this.dim); this.changed();
   }
-  setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.sun.intensity = this.sun.userData.power * k; this.fill.intensity = p.fill[2] * k; this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
+  // The light of the day. place: as the place was built. clock: the hour of the visitor's own clock. The change takes a few seconds, or none when movement is turned off.
+  setHour(h) { this.hour = h; if (this.at) { this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
+  aimed() {
+    const p = this.at, own = { sun: new T.Color(p.sun[0]), power: p.sun[1], fill: new T.Color(p.fill[0]), ground: new T.Color(p.fill[1]), fk: p.fill[2], fog: new T.Color(p.fog[0]), near: 0 }, d = this.painted?.find(o => o.userData.dome)?.userData.dome; if (d) ['top', 'low', 'glow'].forEach((k, i) => { own[k] = new T.Color(d[i]); });
+    if (this.hour === 'place' || FIXED.includes(p.name)) return own; const s = hourly(this.hour === 'clock' ? clock() : HOUR[this.hour]);
+    return { sun: s.sun, power: own.power * s.sk, fill: s.fill, ground: s.ground.lerp(own.ground, .5), fk: own.fk * s.fk, fog: p.open ? s.low.clone().lerp(s.top, .12) : own.fog.clone(), near: 1, ...(d ? { top: s.top, low: s.low, glow: s.glow } : {}) };
+  }
+  paint(k) {  // Move the light some way toward where it is going. Returns true while it still changes.
+    const to = this.goal ??= this.aimed(); let now = this.tones, far = 0; if (!now) { now = this.tones = {}; k = 1; for (const [n, v] of Object.entries(to)) now[n] = v.isColor ? v.clone() : v; }
+    else for (const [n, v] of Object.entries(to)) if (v.isColor) { now[n].lerp(v, k); far = Math.max(far, Math.abs(now[n].r - v.r), Math.abs(now[n].g - v.g), Math.abs(now[n].b - v.b)); } else { now[n] += (v - now[n]) * k; far = Math.max(far, Math.abs(now[n] - v) / Math.max(1, Math.abs(v))); }
+    const b = .16 + this.dim * 1.68; this.sun.color.copy(now.sun); this.sun.intensity = now.power * b; this.fill.color.copy(now.fill); this.fill.groundColor.copy(now.ground); this.fill.intensity = now.fk * b; this.scene.fog.color.copy(now.fog); this.scene.background.copy(now.fog);
+    for (const o of this.painted) { const u = o.userData; if (u.dome) { o.material.uniforms.a.value.copy(now.top); o.material.uniforms.b.value.copy(now.low); o.material.uniforms.c.value.copy(now.glow); } else { u.own ??= o.material.color.clone(); o.material.color.copy(u.own).lerp(new T.Color(u.ridge[0]).multiply(now.fill).lerp(now.low || now.fog, .18 + .8 * u.ridge[1]), now.near); } }
+    return far > .004;
+  }
+  setLight(v) { this.dim = v; const k = .16 + v * 1.68, p = this.at; if (!p) return; this.goal = this.aimed(); this.paint(0); this.bounce.intensity = p.bounce[1] * k; this.scene.environmentIntensity = p.env * (.45 + v * 1.1); this.changed(); }
   setQuality(q) {
     this.level = q; const low = q === 'low', full = q === 'high'; this.ratio = this.best = low ? 1 : q === 'balanced' || q === 'auto' && this.modest ? 1.5 : 2; this.fixed = q !== 'auto'; this.plainer = this.capped = this.trying = false; this.first = null; this.good = 0; this.wait = 8;
     // Simple: no shadows from the candles. Balanced and Automatic: the brightest group of candles throws shadows. Full: the two brightest, and finer ones.
@@ -113,7 +131,7 @@ export class Room {
   }
   setSurface(kind = 'own') { if (this.surface === kind) return; if (this.lidded) { drop(this.lidded); this.lidded = null; } this.surface = kind; if (kind !== 'own') { this.lidded = lid(kind); this.altar.add(this.lidded); } this.raise(); }
   raise() { const base = this.lidded ? LID : 0; if (this.cloth) this.cloth.position.y = base; this.lift = base + (this.cloth ? .0045 : 0); this.level_(); this.changed(true); }  // Everything stands on the cloth, on the top that was chosen, or on the altar itself.
-  level_() { const all = [...this.items.values()].map(g => g.userData.o); for (const g of this.items.values()) { const on = under(all, g.userData.o); g.position.y = this.lift + (on ? top(on) : 0); } this.ring.position.y = this.lift + .003; if (this.lines) this.lines.position.y = this.lift + .002; }  // What stands on a tray or a step is higher up.
+  level_() { const all = [...this.items.values()].map(g => g.userData.o); for (const g of this.items.values()) { const on = under(all, g.userData.o); g.position.y = this.lift + (on ? top(on) : 0) + (this.held && (g.userData.o.id === this.held || on?.id === this.held) ? this.raised : 0); } this.ring.position.y = this.lift + .003; if (this.lines) this.lines.position.y = this.lift + .002; }  // What stands on a tray or a step is higher up.
   // Fine lines on the altar while someone builds with the grid on, by cells of the same size as the steps things move in
   grid(cell) {
     if (this.lines) { drop(this.lines); this.lines = null; } if (cell) { const p = [], X = TABLE.w / 2, Z = TABLE.d / 2; for (let x = 0; x <= X + .001; x += cell) for (const s of x ? [-1, 1] : [1]) p.push(s * x, 0, -Z, s * x, 0, Z); for (let z = 0; z <= Z + .001; z += cell) for (const s of z ? [-1, 1] : [1]) p.push(-X, 0, s * z, X, 0, s * z);
@@ -141,8 +159,11 @@ export class Room {
     const g = this.items.get(o.id); if (!g) return; const u = g.userData;
     if (u.look !== look(o)) { drop(g); this.items.delete(o.id); this.add(o); if (this.chosen === o.id) this.choose(o.id); return; }  // Another symbol, size or material is another model
     if (how === 'ring') u.act?.(); if (u.on !== o.on) u.set?.(o.on, this.still); if (o.color) u.color?.(o.color); if (how === 'text') u.text?.(o.text);
-    g.position.x = o.x; g.position.z = o.z; g.rotation.y = -o.turn * Math.PI / 180; this.level_(); if (this.chosen === o.id) this.choose(o.id); this.halos(); u.busy = true; this.changed(true);
+    g.position.x = o.x; g.position.z = o.z; g.rotation.y = -o.turn * Math.PI / 180; this.level_(); if (this.chosen === o.id) this.choose(o.id); this.halos(); if (this.held) this.land(); u.busy = true; this.changed(true);
   }
+  // A thing in the hand is lifted a little, with what stands on it, and the light under it shows where it will stand. Null sets it down.
+  hold(id) { const g = id && this.items.get(id); this.held = g ? id : null; this.raised = g ? .035 : 0; this.landing.visible = !!g; this.landing.material.uniforms.uFull.value = +!!g; this.level_(); if (g) this.land(); this.changed(true); }
+  land() { const g = this.items.get(this.held); if (!g) return; this.landing.position.set(g.position.x, g.position.y - this.raised + .002, g.position.z); this.landing.scale.setScalar(reach(g.userData.o) * 3.8); if (this.chosen === this.held) this.ring.visible = false; }
   // Several chosen at once each get a ring of their own.
   select(ids) { this.picked = new Set(ids); for (const h of this.rings || []) h.removeFromParent(); this.rings = [...this.picked].map(id => { const h = new T.Mesh(this.ring.geometry, this.ring.material); h.userData = { shared: true, id }; this.altar.add(h); return h; }); this.halos(); this.changed(); }
   halos() { for (const h of this.rings || []) { const g = this.items.get(h.userData.id); h.visible = !!g; if (g) { h.position.set(g.position.x, g.position.y + .003, g.position.z); h.scale.setScalar(reach(g.userData.o) * 1.06); } } }
@@ -170,6 +191,9 @@ export class Room {
   point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
   onTop(x, y) { this.point(x, y); const v = new T.Vector3(); return this.ray.ray.intersectPlane(this.top, v) ? { x: v.x, z: v.z } : null; }
   where(id) { const g = this.items.get(id); if (!g) return null; const b = new T.Box3().setFromObject(g), v = new T.Vector3(g.position.x, TOP + .1, g.position.z).project(this.cam), r = this.canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, b }; }
+  edges(id) {  // The box that a thing fills on the page
+    const g = this.items.get(id); if (!g) return null; const b = new T.Box3(), v = new T.Vector3(), r = this.canvas.getBoundingClientRect(), out = { l: Infinity, r: -Infinity, t: Infinity, b: -Infinity }; g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) b.expandByObject(o); }); if (b.isEmpty()) return null;
+    for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.min.x : b.max.x, i & 2 ? b.min.y : b.max.y, i & 4 ? b.min.z : b.max.z).project(this.cam); const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height; out.l = Math.min(out.l, x); out.r = Math.max(out.r, x); out.t = Math.min(out.t, y); out.b = Math.max(out.b, y); } return out; }
   stir(dx, dy) { if (!this.still) { this.push.x += T.MathUtils.clamp(dx * .0016, -.16, .16); this.push.y += T.MathUtils.clamp(dy * .0008, -.08, .08); } }
 
   sharp() { const most = this.fixed ? Infinity : Math.sqrt(MOST_PIXELS / Math.max(1, this.canvas.clientWidth * this.canvas.clientHeight)); return Math.min(devicePixelRatio || 1, this.ratio, most); }
@@ -186,7 +210,8 @@ export class Room {
     this.cam.position.set(aim.x + Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, aim.z + Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + n.seat * 12; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
-    this.burn(dt, t); this.gl.render(this.scene, this.cam);
+    if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
+    this.burn(dt, t); this.gl.render(this.scene, this.cam); this.after?.();
   }
   burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
     const lit = []; let busy = false;
