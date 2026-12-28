@@ -38,6 +38,7 @@ jobs:
           node scripts/test_atlas_browser.mjs
           node scripts/test_atlas_history.mjs browser
           node scripts/test_atlas_loading.mjs
+          node scripts/test_atlas_view.mjs
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &

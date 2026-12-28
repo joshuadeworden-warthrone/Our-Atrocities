@@ -45,7 +45,7 @@ body.story-open .oa-borders-now:not([hidden]){display:flex}
 .oa-institution .node-anchor.kind-policy .node,.oa-cluster-anchor.kind-policy .oa-cluster-button{border-radius:5px;outline:1.5px solid var(--c,#e3c99c);outline-offset:3px}
 .oa-institution .node-anchor.kind-several .node,.oa-cluster-anchor.kind-several .oa-cluster-button{border-radius:5px;transform:translate(-50%,-50%) rotate(45deg) scale(.9)}
 .kind-several .oa-node-symbol,.kind-several .oa-cluster-number{transform:rotate(-45deg)}
-.oa-institution .node-anchor.kind-none .node,.oa-cluster-anchor.kind-none .oa-cluster-button{border-style:dotted;background:#1b191699;box-shadow:none}
+.oa-cluster-anchor.kind-none .oa-cluster-button{border-style:dotted;background:#1b191699;box-shadow:none}
 .oa-institution .node-anchor.kind-none .node{background:color-mix(in srgb,var(--c) 20%,#151413b3)}
 .oa-institution .node-anchor.kind-uncertain .node::before{content:"";position:absolute;inset:-13px;border-radius:50%;background:radial-gradient(circle,transparent 45%,color-mix(in srgb,var(--c) 38%,transparent) 55%,transparent 72%);pointer-events:none}
 .oa-institution body.oa-hide-precision .node-anchor.kind-uncertain .node::before{display:none}
@@ -84,3 +84,65 @@ body.story-open .oa-borders-now:not([hidden]){display:flex}
  .t-head .t-borders-btn~*{margin-left:0}
 }
 @media(max-width:360px){.t-head{gap:6px}.t-head .t-range{font-size:13px}.t-head .t-all{padding-inline:7px;font-size:11px}}
+
+/* ---------- The marker's line: how sure the spot is (assets/js/map-places.js) ---------- */
+.oa-institution .node-anchor[data-spot=region] .node,.oa-institution .node-anchor[data-spot=approximate] .node,.oa-kind-mark[data-spot=region],.oa-kind-mark[data-spot=approximate]{border-style:dashed}
+.oa-institution .node-anchor[data-spot=representative] .node,.oa-kind-mark[data-spot=representative]{border-style:dotted}
+.oa-kind-mark[data-spot=approximate]{box-shadow:0 0 0 3px #e0c69b33}
+.oa-institution .node-anchor[data-spot=approximate] .node::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--c) 60%,transparent);background:none;pointer-events:none}
+.oa-spot-region{stroke-dasharray:3.2 1.8}.oa-spot-approximate{stroke-dasharray:2 1.6}.oa-spot-representative{stroke-dasharray:.9 1.5}
+.oa-institution body.oa-hide-precision .node-anchor .node{border-style:solid}.oa-institution body.oa-hide-precision .node-anchor .node::before{display:none}
+.oa-hide-precision .oa-flat-pin{stroke-dasharray:none}
+
+/* Markers: flat rims and a small shadow, no glow. The open group and the open record keep a plain ring. */
+.oa-institution .node-anchor .node{box-shadow:inset 0 1px 0 #ffffff40,0 0 0 1.5px #0b0b0ad9,0 2px 5px #0009}
+.oa-institution .node-anchor.active .node,.oa-institution .node-anchor .node:hover,.oa-institution .node-anchor .node:focus-visible{filter:none;scale:1.1;box-shadow:0 0 0 1.5px #0b0b0a,0 2px 6px #000b}
+.oa-cluster-anchor .oa-cluster-button,.oa-cluster-anchor .oa-cluster-button:hover,.oa-cluster-anchor .oa-cluster-button:focus-visible{box-shadow:0 0 0 1.5px #0b0b0ad9,0 2px 6px #000a}
+.oa-cluster-anchor.is-open .oa-cluster-button{outline:2px solid #fff;outline-offset:6px}
+.oa-flat-cluster-halo{fill:none;stroke:none}
+#oa-flat-markers .is-open .oa-flat-cluster{stroke:#fff;stroke-width:2.6}
+
+/* Once something is chosen its pop-up name goes, and no other opens until the pointer moves on. */
+.oa-tips-off .oa-cluster-anchor .oa-cluster-peek,.oa-tips-off .node-anchor:not(.active) .node-label,.oa-tips-off .float-tooltip-kap,.oa-tips-off .oa-border-tip,.oa-cluster-anchor.is-open .oa-cluster-peek{opacity:0!important}
+
+/* Place names */
+.oa-geographic-label{padding:0;background:none;transform:none;width:0;height:0}
+.oa-geographic-label span{position:absolute;left:0;top:var(--up,0px);transform:translate(-50%,-50%);font-size:var(--size,12px);line-height:1.2;white-space:nowrap}
+.oa-geographic-label.is-state{font-size:inherit}
+.oa-map-label{stroke-width:3px;vector-effect:non-scaling-stroke}
+
+/* Rows of records: a photograph, what the record itself says, and how strong its evidence is */
+.oa-record-row .oa-row-thumb{position:relative;flex:0 0 88px;width:88px;height:88px;margin:2px 0 0;border-radius:7px;overflow:hidden;background:#1f1c18;border:1px solid #4a443b}
+.oa-row-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.oa-record-row .oa-row-thumb .oa-row-symbol,.oa-cluster-tray .oa-row-thumb .oa-row-symbol{position:absolute;left:4px;bottom:4px;width:26px;height:26px;margin:0;border:1px solid var(--c);border-radius:6px;background:#141210f0}
+.oa-row-thumb .oa-type-icon{width:16px;height:16px}
+.oa-record-row .oa-row-thumb.is-bare .oa-row-symbol{inset:0;width:100%;height:100%;border:0;background:none}
+.oa-row-thumb.is-bare .oa-type-icon{width:34px;height:34px}
+.oa-record-row .oa-row-type{font-size:11px}
+.oa-row-copy .oa-row-description{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:13px;line-height:1.45}
+.oa-record-row .oa-row-evidence{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.oa-ev{--e:#c9c1b4;font:600 11.5px/1 var(--sans,system-ui);font-style:normal;padding:4px 8px;border-radius:4px;color:var(--e);border:1px solid color-mix(in srgb,var(--e) 45%,transparent)}
+.oa-ev.is-established{--e:#a5dcb4}.oa-ev.is-well-documented{--e:#a9cbe8}.oa-ev.is-contested{--e:#f0c56e}.oa-ev.is-unproven{--e:#d5c3ef}.oa-ev.is-disproven{--e:#f5a79b}
+.oa-ev.is-published{border-color:transparent;padding-inline:2px;font-weight:500}.oa-ev.is-review{--e:#f0c56e;border-style:dashed}
+.oa-record-row .oa-row-precision{display:flex!important;align-items:center;gap:6px;margin-top:7px;font-size:11.5px!important}
+.oa-row-precision i{flex:none;width:10px;height:10px;border:1.6px solid #aab9c9;border-radius:50%}
+.oa-row-precision.is-region i,.oa-row-precision.is-approximate i{border-style:dashed}.oa-row-precision.is-representative i{border-style:dotted}.oa-row-precision.is-exact i{background:#aab9c9}
+.oa-record-row[aria-current=true]{background:#2f2a22;box-shadow:inset 3px 0 0 #e0a458}
+.oa-photo-credits{padding:12px 16px;font-size:12px;color:#c9c1b4}.oa-photo-credits summary{cursor:pointer}.oa-photo-credits ul{margin:8px 0 0;padding-left:18px}.oa-photo-credits li{margin:4px 0}.oa-photo-credits a{color:#ecd3a4}
+.oa-cluster-tray.expanded .oa-photo-credits{grid-column:1/-1}
+
+/* ---------- The timeline never covers another control, whatever is open ---------- */
+.t-eras{container-type:inline-size}.t-eras .era-tight{display:none!important}
+@container (max-width:600px){.t-eras .era-full{display:none!important}.t-eras .era-tight{display:block!important}}
+@media(min-width:901px){
+ .oa-institution .timeline{left:258px;right:258px;width:auto;max-width:800px;margin-inline:auto;transform:none}
+ .oa-cluster-tray:not(.expanded){bottom:46px}
+ .oa-institution body.filters-open:not(.story-open) .timeline,.oa-institution body.cluster-open:not(.story-open) .timeline{left:24px}
+ .oa-institution body.filters-open .otd-btn,.oa-institution body.cluster-open .otd-btn,.oa-institution body.cluster-open .legend{display:none}
+ .oa-institution body.cluster-open .oa-atlas-list{right:calc(var(--oa-side) + 22px)}
+}
+@media(min-width:901px) and (max-width:1180px){.oa-institution .timeline{right:132px}.oa-institution .first-hint{display:none}}
+@media(min-width:701px) and (max-width:900px){.oa-cluster-tray:not(.expanded){bottom:48px}}
+@media(max-width:900px){.oa-institution body.filters-open .timeline,.oa-institution body.cluster-open .timeline,.oa-institution body.cluster-open .legend,.oa-institution body.filters-open .oa-atlas-status,.oa-institution body.cluster-open .oa-atlas-status,.oa-institution body.filters-open .topics-pill,.oa-institution body.cluster-open .topics-pill,.oa-institution body.cluster-open .otd-btn,.oa-institution body.filters-open .otd-btn{display:none}}
+/* The borders panel makes the timeline taller, so the map buttons stand in two columns to leave it room. */
+@media(min-width:651px) and (max-height:900px),(min-width:651px) and (max-width:1250px){.oa-borders-on .oa-map-control{display:grid;grid-template-columns:repeat(2,43px)}}

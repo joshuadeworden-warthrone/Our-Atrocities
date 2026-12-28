@@ -19,7 +19,17 @@
   // A law or a worldwide subject could be marked anywhere, so its marker's spot says little.
   function wide(e) { return ['policy', 'several', 'none'].indexOf(kind(e)) !== -1; }
   function uncertain(e) { return kind(e) === 'uncertain' || (e.location || {}).precision === 'approximate'; }
+  // How sure the marker's spot is. The marker's line says it, whatever its shape.
+  var SPOTS = {
+    exact: ['Exact spot', 'The sources name this spot.'],
+    region: ['Town or region', 'The sources name the town or region, not the spot inside it.'],
+    representative: ['Stands for a wider place', 'The marker stands for a whole country, system or movement.'],
+    approximate: ['Approximate', 'The marker is near the place. We do not say how near.']
+  };
+  var BY_SPOT = { exact: 'exact', city: 'region', region: 'region', regional: 'region', representative: 'representative' };
+  function spot(e) { return kind(e) === 'none' ? 'representative' : uncertain(e) ? 'approximate' : BY_SPOT[(e.location || {}).precision] || 'approximate'; }
   window.OAPlaces = {
+    SPOTS: SPOTS, spot: spot,
     KINDS: KINDS, load: function (data) { records = data && data.records || {}; }, kind: kind, wide: wide, uncertain: uncertain,
     label: function (e) { return T(KINDS[kind(e)][0]); }, text: function (e) { return T(KINDS[kind(e)][1]); },
     areas: function (e) { return entry(e).areas || []; }
