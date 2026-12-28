@@ -115,7 +115,7 @@
     },
     {
       "id": "how-a-false-story-spreads",
-      "state": "planned",
+      "state": "open",
       "title": {
         "en": "How a false story spreads",
         "es": "Cómo se difunde una historia falsa"
@@ -125,9 +125,10 @@
         "es": "Desinformación"
       },
       "learn": {
-        "en": "Trace a claim back to where it began, and see how forgeries and rumors were exposed.",
-        "es": "Sigue una afirmación hasta su origen y mira cómo se descubrieron falsificaciones y rumores."
-      }
+        "en": "Trace a claim back to where it began, watch it harden as it is repeated, and see what finally exposed it.",
+        "es": "Sigue una afirmación hasta su origen, mira cómo se endurece al repetirse y qué la desmontó al final."
+      },
+      "minutes": 12
     },
     {
       "id": "how-sure-can-we-be",
