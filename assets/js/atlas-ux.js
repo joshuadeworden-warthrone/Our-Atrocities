@@ -453,7 +453,7 @@
     ui.tools.querySelectorAll('[data-map-action]').forEach(function(b){b.disabled=mode==='list'||(mode==='map'&&['rotate','markers'].includes(b.dataset.mapAction));});
     if(mode==='map')renderFlat();
     if(mode==='list')renderList(true);
-    if(callbacks.mode)callbacks.mode(mode,ui.tools);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);$('oa-layer-panel').hidden=mode==='list';
+    if(callbacks.mode)callbacks.mode(mode,ui.tools);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);$('oa-layer-panel').hidden=mode==='list';if(window.OALayers)window.OALayers.moved();
   }
   function update(records, selected){
     currentRecords=records;ui.selected=selected;if(ui.tray&&!ui.tray.hidden){var ids=new Set(records.map(function(e){return e.id;}));if(ui.clusterRecords.some(function(e){return !ids.has(e.id);}))closeCluster(false);}
@@ -542,7 +542,7 @@
     flatCenter={lat:90-(y+h/2)*180/500,lng:(x+w/2)*360/1000-180};
   }
   function renderFlatViewport(){
-    var v=flatView(),svg=$('oa-map-svg');if(svg)svg.setAttribute('viewBox',[v.x,v.y,v.w,v.h].join(' '));
+    var v=flatView(),svg=$('oa-map-svg');if(svg){svg.setAttribute('viewBox',[v.x,v.y,v.w,v.h].join(' '));if(window.OALayers)window.OALayers.moved();}
   }
   function queueFlatRender(){
     if(flatRenderFrame)return;flatRenderFrame=requestAnimationFrame(function(){flatRenderFrame=0;if(currentMode==='map')renderFlat();});
@@ -586,7 +586,7 @@
     if(!world.childNodes.length && flatFeatures.length)world.innerHTML=flatFeatures.map(function(f,i){return '<path d="'+pathGeometry(f)+'" data-place="'+esc(f.properties.name||'')+'" data-place-kind="'+esc(f.properties.kind||'country')+'" class="oa-world-path" tabindex="-1"><title>'+esc(f.properties.name||'')+'</title></path>';}).join('');
       $('oa-flat-historical').innerHTML=historicalLayer?historicalLayer.paths.map(function(r){return '<path d="'+historicalPath(r)+'" class="oa-historical-path"/>';}).join(''):'';
     var show=ui.tools.querySelector('[data-map-action="labels"]').getAttribute('aria-pressed')==='true';$('oa-flat-world').classList.toggle('oa-hide-borders',ui.tools.querySelector('[data-map-action="borders"]').getAttribute('aria-pressed')!=='true');
-    var c=cluster(currentRecords,2.25/flatScale,ui.selected,layerOptions.density);ui.flatClusterMap={};
+    var c=cluster(ui.noEvents?currentRecords.filter(function(e){return e.id===ui.selected;}):currentRecords,2.25/flatScale,ui.selected,layerOptions.density);ui.flatClusterMap={};
     var matrix=svg.getScreenCTM(),v=flatView(),pixelScale=matrix&&Math.abs(matrix.a)>0?Math.abs(matrix.a):1;
     var units=innerWidth<=650?Math.max(6/flatScale,8.5/pixelScale):6/flatScale; // never too small to tap on a phone
     var entries=c.singles.map(function(e){return {id:e.id,p:proj(e.location.lat,e.location.lng),r:units*1.15,e:e,priority:e.id===ui.selected?3:1};}).concat(c.clusters.map(function(g,i){ui.flatClusterMap[i]=g;return {id:g.id,p:proj(g.location.lat,g.location.lng),r:units*1.8,g:g,i:i,priority:2};}));
@@ -648,6 +648,7 @@
     flatView:function(){return {lat:flatCenter.lat,lng:flatCenter.lng,scale:flatScale};},
     setFlat:function(lat,lng,scale){flatCenter={lat:lat,lng:lng};flatScale=Math.max(1,Math.min(16,scale));flatMovedByReader=true;if(currentMode==='map')renderFlat();},
     setLayers:function(o){Object.keys(o).forEach(function(k){layerOptions[k]=o[k];});$('oa-layer-density').value=layerOptions.density;$('oa-layer-names').value=layerOptions.names;$('oa-layer-base').value=layerOptions.base;$('oa-layer-precision').checked=layerOptions.precision;document.body.classList.toggle('oa-hide-precision',!layerOptions.precision);if(callbacks.layers)callbacks.layers(layerOptions,historicalLayer);if(currentMode==='map')renderFlat();},
+    events:function(on){ui.noEvents=!on;if(currentMode==='map')renderFlat();},
     markerGate:markerGate,suppressGeography:suppressGeography,bindMarker:bindMarker,install:install,cluster:cluster,separateMarkers:separateMarkers,separateGlobeMarkers:separateGlobeMarkers,geographicLabels:geographicLabels,connect:function(c){callbacks=c||{};},update:update,ready:ready,fail:fail,showMode:showMode,openCluster:openCluster,closeCluster:closeCluster,clusterSummary:clusterSummary,markerIcon:markerIcon,clusterRing:clusterRing,groupLabel:groupLabel,features:setFeatures,today:setToday,focus:setFocus,history:setHistory,parseHistorical:parseHistorical,selectHistoricalDate:selectHistoricalDate,layerOptions:function(){return layerOptions;},historicalLayer:function(){return historicalLayer;},enrichStory:enrichStory,mode:function(){return currentMode;}};
   if(typeof document!=='undefined')install();
 })();
