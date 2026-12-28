@@ -1,0 +1,140 @@
+{
+  "event": "slavery-united-states",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The United States recognized slavery in its Constitution and laws, from the colonies of 1619 to 1865.",
+      "label": "established",
+      "why": "The House of Representatives said so in its 2008 apology, and the National Archives summarizes the Supreme Court ruling that the Constitution treated enslaved people as property.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "H. Res. 194, first clause",
+          "excerpt": "Whereas millions of Africans and their descendants were enslaved in the United States and the 13 American colonies from 1619 through 1865",
+          "shows": "The span, in the House's words. Line breaks in the printed record are closed up."
+        },
+        {
+          "source": "s3",
+          "locator": "H. Res. 194, last clause before the resolution",
+          "excerpt": "this country, which legally recognized slavery through its Constitution and its laws",
+          "shows": "The House on the law."
+        },
+        {
+          "source": "s11",
+          "locator": "Syllabus, point 6",
+          "excerpt": "The only two clauses in the Constitution which point to this race, treat them as persons whom it was morally lawful to deal in as articles of property and to hold as slaves.",
+          "shows": "How the Supreme Court read the Constitution in 1857."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The Thirteenth Amendment, ratified December 6, 1865, abolished slavery.",
+      "label": "established",
+      "why": "The National Archives, which holds the amendment, gives the date, and the House's 2008 resolution says the same of the year.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Opening",
+          "excerpt": "Passed by Congress on January 31, 1865, and ratified on December 6, 1865, the 13th Amendment abolished slavery in the United States.",
+          "shows": "The date and the effect."
+        },
+        {
+          "source": "s3",
+          "locator": "H. Res. 194, sixth clause",
+          "excerpt": "Whereas slavery was not officially abolished until the passage of the 13th Amendment to the United States Constitution in 1865 after the end of the Civil War",
+          "shows": "The House's statement."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The 1860 census counted 3,953,760 enslaved people.",
+      "label": "well-documented",
+      "why": "The Census Bureau's own history gives the number. The 1860 returns themselves have not been opened, and no second source was read.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Closing list",
+          "excerpt": "The 1860 Census was the last to count slaves, finding the enslaved population had peaked at 3,953,760.",
+          "shows": "The count."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "About 388,000 Africans were shipped directly to North America, out of about 12.5 million shipped to the Americas.",
+      "label": "well-documented",
+      "why": "These are estimates from the Trans-Atlantic Slave Trade Database, reported by a historian. The database itself has not been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Passage on the database",
+          "excerpt": "according to the Trans-Atlantic Slave Trade Database, 12.5 million Africans were shipped to the New World. 10.7 million survived the dreaded Middle Passage, disembarking in North America, the Caribbean and South America.",
+          "shows": "The totals."
+        },
+        {
+          "source": "s1",
+          "locator": "Passage on the database",
+          "excerpt": "And how many of these 10.7 million Africans were shipped directly to North America? Only about 388,000.",
+          "shows": "The number for North America."
+        },
+        {
+          "source": "s1",
+          "locator": "Passage on the database",
+          "excerpt": "While the editors are careful to say that all of their figures are estimates",
+          "shows": "The figures are estimates."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "From 1662, Virginia law made a child enslaved or free according to the mother's condition.",
+      "label": "well-documented",
+      "why": "The text of the act was read in a state encyclopedia's transcription of the printed statutes. It is one source.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Act of December 1662",
+          "excerpt": "all children borne in this country shalbe held bond or free only according to the condition of the mother",
+          "shows": "The law, in its original spelling."
+        },
+        {
+          "source": "s9",
+          "locator": "Context",
+          "excerpt": "This was a reversal of the usual common law presumption that the status of the child was determined by the father.",
+          "shows": "What the law changed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "The Confederacy's vice president said in 1861 that slavery was the cause of secession and the cornerstone of the new government.",
+      "label": "well-documented",
+      "why": "The speech was read in a published text. It is one source, so it is not rated higher.",
+      "evidence": [
+        {
+          "source": "s16",
+          "locator": "Corner Stone Speech, March 21, 1861",
+          "excerpt": "This was the immediate cause of the late rupture and present revolution.",
+          "shows": "Alexander Stephens, speaking of slavery."
+        },
+        {
+          "source": "s16",
+          "locator": "Corner Stone Speech, March 21, 1861",
+          "excerpt": "its foundations are laid, its corner-stone rests, upon the great truth that the negro is not equal to the white man; that slavery, subordination to the superior race, is his natural and normal condition",
+          "shows": "The words that gave the speech its name."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
