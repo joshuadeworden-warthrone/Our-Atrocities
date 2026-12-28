@@ -1,0 +1,88 @@
+{
+  "event": "magdalene-laundries",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "More than 10,000 women and girls entered the Magdalen laundries between 1922 and 1996.",
+      "label": "well-documented",
+      "why": "The figure was given in the Dáil debate on the state's own report. The report is in this record's sources but was not reopened for this rating, and the same debate notes that the route of entry is not recorded for almost half of the women.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Dáil debate, February 19, 2013",
+          "excerpt": "More than 10,000 women are known to have entered the laundries from the foundation of the State in 1922 until the closure of the last laundry in 1996.",
+          "shows": "The figure and the years."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The Irish state was directly involved in more than a quarter of admissions.",
+      "label": "well-documented",
+      "why": "The Taoiseach said so in the Dáil, reporting the state inquiry's finding. It is one source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "The Taoiseach's statement",
+          "excerpt": "We now know that the State itself was directly involved in over a quarter of all admissions to the Magdalen laundries, be it through the social services, reformatories, psychiatric institutions, county homes, the prison and probation service and industrial schools.",
+          "shows": "The share, and the routes."
+        },
+        {
+          "source": "s1",
+          "locator": "The Taoiseach's statement",
+          "excerpt": "In all five areas there was found to be direct State involvement.",
+          "shows": "The inquiry found state involvement in every area it examined."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "On February 19, 2013, the Taoiseach apologized to the women on behalf of the state.",
+      "label": "well-documented",
+      "why": "The official record of the Dáil debate has his words. It is the record of the act itself, and it is one source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "The Taoiseach's statement",
+          "excerpt": "Therefore, I, as Taoiseach, on behalf of the State, the Government and our citizens, deeply regret and apologise unreservedly to all those women for the hurt that was done to them and for any stigma they suffered as a result of the time they spent in a Magdalen laundry.",
+          "shows": "The apology."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The state has fully investigated what happened in the laundries.",
+      "label": "contested",
+      "why": "The government set up an inquiry under Dr. McAleese and acted on its report. The UN Committee against Torture said in 2017 that this was not an independent, thorough and effective investigation and that its 2011 recommendations had not been carried out.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "The Taoiseach's statement",
+          "excerpt": "Dr. McAleese set out to investigate five areas in particular: the routes by which the women entered the laundries; regulations of the workplace and State inspections; State funding of and financial assistance to the laundries; the routes by which the girls and women left the laundries; and death registrations, burials and exhumations.",
+          "shows": "What the state's inquiry covered."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Report of the committee's 2017 findings",
+          "excerpt": "UNCAT said it “deeply regrets” that the State “has not undertaken an independent, thorough, and effective investigation” into the laundries.",
+          "shows": "The UN committee's view. UNCAT is the UN Committee against Torture."
+        },
+        {
+          "source": "s5",
+          "locator": "Report of the committee's 2017 findings",
+          "excerpt": "The committee said its 2011 recommendations, calling on the State to investigate allegations of ill-treatment at the Magdalene Laundries, to prosecute perpetrators and ensure victims obtained redress, “have not been implemented”.",
+          "shows": "Its earlier recommendations had not been carried out."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

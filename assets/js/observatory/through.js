@@ -1,4 +1,4 @@
-// Sky Through Time: a record on one side, the computed sky on the other. The words stand in the page (scripts/build_through.py); this file sets the sky, measures it and lets the event run.
+// Sky Through Time and The Sky and Power: a record on one side, the computed sky on the other. The words stand in the page (scripts/build_through.py, scripts/build_power_sky.py), which also names its list; this file sets the sky, measures it and lets the event run.
 import { Scene } from './scene.js';
 import { follow, opened, failed } from './loading.js';
 import { calendar, unsure, yearOf } from './time.js';
@@ -26,7 +26,7 @@ const named = name => scene.data.names.find(s => s.name === name), starAt = (nam
 const ages = () => S.reading.run === 'ages', aim = () => {
   const r = S.reading, k = scene.look, fov = S.near ? r.close : r.fov, still = r.north || r.see_star;
   if (still) return { az: 0, alt: Math.max(S.p.lat, S.near ? 0 : fov * .3), fov };
-  const u = scene.seen(r.mark ? markAt(r.mark) : scene.all[r.see].at), alt = Math.asin(Math.max(-1, Math.min(1, u[2]))) / rad; return { az: wrap(Math.atan2(u[0], u[1]) / rad, 360), alt: S.near || fov < 12 ? alt - fov * .1 : Math.max(Math.min(alt, 90 - fov * .3) - fov * .16, fov * .17), fov: fov ?? k.fov };
+  const u = scene.seen(r.mark ? markAt(r.mark) : scene.all[r.see].at), alt = Math.asin(Math.max(-1, Math.min(1, u[2]))) / rad; return { az: wrap(Math.atan2(u[0], u[1]) / rad, 360), alt: S.near || fov < 12 || !scene.layers.ground ? alt - fov * .1 : Math.max(Math.min(alt, 90 - fov * .3) - fov * .16, fov * .17), fov: fov ?? k.fov };
 };
 function look(jump) { const k = scene.look, to = aim(); if (jump || calm.matches) { Object.assign(k, to); glide = null; } else glide = { a: { az: k.az, alt: k.alt, fov: k.fov }, t: 0 }; S.held = true; $('tt-back').hidden = true; dirty = true; }
 function move(dt) {
@@ -47,11 +47,13 @@ slide.addEventListener('input', () => { if (S.playing) play(false); S.at = null;
 const part = (m, v) => m === 'hidden' && v > .9995 ? '100%' : WORDS[m](v)[1];
 const VERDICT = { agrees: ['The sky agrees with the record', 'El cielo confirma el registro'], open: ['The sky cannot settle the question', 'El cielo no puede decidir la cuestión'], fails: ['The sky says otherwise than the story', 'El cielo dice otra cosa que el relato'] };
 const up = v => { const a = Math.round(Math.abs(v)); return a < 1 ? tr('on the horizon', 'en el horizonte') : v >= -.3 ? tr(`${a}° up`, `a ${a}° de altura`) : tr(`${a}° below the horizon`, `${a}° bajo el horizonte`); };
+const MARK = { crab: [tr('The marked place', 'El lugar marcado'), tr('where the Crab Nebula is', 'donde está la nebulosa del Cangrejo')], leonids: [tr('The meteors’ point', 'El punto de los meteoros'), tr('the meteors’ point', 'el punto de los meteoros')], pegasi: ['51 Pegasi', '51 Pegasi'] };  // in the numbers, and in the sky
 const WORDS = {
   hidden: v => [tr('Sun covered', 'Sol cubierto'), v > .9995 ? tr('all of it', 'entero') : v > .985 ? `${n(Math.min(99.9, v * 100), 1)}%` : `${n(v * 100)}%`], shadow: v => [tr('Moon in the earth’s shadow', 'Luna en la sombra de la Tierra'), v >= 1 ? tr('all of it', 'entera') : `${n(v * 100)}%`],
-  crossing: v => [tr('Venus', 'Venus'), [tr('beside the sun', 'junto al Sol'), tr('on the sun’s edge', 'en el borde del Sol'), tr('inside the sun', 'dentro del Sol')][v]], height_moon: v => [BODY.moon[L], up(v)], height_star: v => ['Polaris', up(v)],
-  height_mark: v => [S.reading.mark === 'crab' ? tr('The marked place', 'El lugar marcado') : tr('The meteors’ point', 'El punto de los meteoros'), up(v)], apart_moon: v => [tr('From the moon', 'Distancia a la Luna'), `${n(v, 1)}°`], pole_Polaris: v => [tr('Polaris, from the still point', 'La Polar, del punto quieto'), `${n(v, 1)}°`], pole_Thuban: v => [tr('Thuban, from the still point', 'Thuban, del punto quieto'), `${n(v, 1)}°`],
+  crossing: v => [tr('Venus', 'Venus'), [tr('beside the sun', 'junto al Sol'), tr('on the sun’s edge', 'en el borde del Sol'), tr('inside the sun', 'dentro del Sol')][v]], width: v => [tr('Of the sun’s width, covered', 'Del ancho del Sol, cubierto'), `${n(v * 100)}%`], far_mars: v => [tr('Mars is away', 'Marte está a'), tr(`${n(v, 1)} times the sun’s distance`, `${n(v, 1)} veces la distancia del Sol`)], height_star: v => ['Polaris', up(v)],
+  height_mark: v => [MARK[S.reading.mark][0], up(v)], apart_moon: v => [tr('From the moon', 'Distancia a la Luna'), `${n(v, 1)}°`], pole_Polaris: v => [tr('Polaris, from the still point', 'La Polar, del punto quieto'), `${n(v, 1)}°`], pole_Thuban: v => [tr('Thuban, from the still point', 'Thuban, del punto quieto'), `${n(v, 1)}°`],
 };
+for (const b of ['sun', 'moon', 'venus', 'jupiter', 'saturn']) WORDS['height_' + b] = v => [BODY[b][L], up(v)];
 const figures = () => S.reading.measure.map(m => [m, measure(m, S.d, S.p, { star: starAt, mark: S.reading.mark })]);
 const shown = new Map(), blur = () => ages() || S.reading.even ? 0 : unsure(yearOf(S.d));
 function sure(m) {  // the same number at both ends of the doubt about the clock, when that makes a difference that shows
@@ -68,10 +70,10 @@ function choose(record, reading = record.readings[0], quiet) {
   const fresh = S.record !== record; Object.assign(S, { record, reading, p: stand(record, reading), at: null }); if (S.playing) play(false); if (fresh) S.near = false;
   for (const a of all('.tt-case')) a.hidden = a.id !== 'case-' + record.id; const mine = $('case-' + record.id);
   for (const b of all('[data-reading]', mine)) { const on = b.dataset.reading === reading.id; b.setAttribute('aria-pressed', on); b.nextElementSibling.hidden = !on; } for (const a of all('[data-case]')) { const on = a.dataset.case === record.id; if (on) { a.setAttribute('aria-current', 'true'); const o = a.closest('ol'); o.scrollTo({ left: a.parentElement.offsetLeft - o.clientWidth / 2 + a.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth' }); } else a.removeAttribute('aria-current'); }
-  Object.assign(scene.layers, PLAIN, reading.layers); scene.picked = reading.mark ? { type: 'mark', at: markAt(reading.mark) } : reading.see_star ? { type: 'star', id: named(reading.see_star).i } : null;
+  Object.assign(scene.layers, PLAIN, reading.layers); scene.picked = reading.mark ? { type: 'mark', at: markAt(reading.mark) } : reading.see_star ? { type: 'star', id: named(reading.see_star).i } : reading.ring ? { type: 'body', id: reading.ring } : null;
   const span = ages() ? AGES : reading.run; slide.min = span[0]; slide.max = span[1]; slide.step = ages() ? 1 : .25; slide.value = ages() ? reading.at[0] : 0; S.d = moments(record, reading); slide.setAttribute('aria-valuetext', stamp());
   $('tt-near').hidden = reading.close >= reading.fov; near(); rows(); const m = unsure(yearOf(S.d)) / 60; $('tt-doubt').hidden = ages() || m < 1; $('tt-doubt').textContent = tr(`The clock of that time is unsure by about ${n(m)} minutes`, `El reloj de esa época tiene una duda de unos ${n(m)} minutos`);
-  const mine_ = record.readings.indexOf(reading) + 1; $('tt-basis').firstElementChild.textContent = tr(`A computed sky: possibility ${mine_} of ${record.readings.length}.`, `Un cielo calculado: posibilidad ${mine_} de ${record.readings.length}.`); $('tt-basis').lastElementChild.textContent = VERDICT[record.verdict][ES ? 1 : 0] + '.';
+  const mine_ = record.readings.indexOf(reading) + 1; $('tt-basis').firstElementChild.textContent = record.verdict ? tr(`A computed sky: possibility ${mine_} of ${record.readings.length}.`, `Un cielo calculado: posibilidad ${mine_} de ${record.readings.length}.`) : record.readings.length > 1 ? tr(`A computed sky: ${mine_} of ${record.readings.length}.`, `Un cielo calculado: ${mine_} de ${record.readings.length}.`) : tr('A computed sky.', 'Un cielo calculado.'); $('tt-basis').lastElementChild.textContent = record.verdict ? VERDICT[record.verdict][ES ? 1 : 0] + '.' : '';
   $('tt-place').textContent = S.p[L]; scene.set({ d: S.d, lat: S.p.lat, lon: S.p.lon }); look(fresh); if (!quiet) { history.replaceState(null, '', `#${record.id}${reading === record.readings[0] ? '' : '/' + reading.id}`); say(); }
 }
 function near() { $('tt-near').setAttribute('aria-pressed', S.near); $('tt-near').textContent = S.near ? tr('Wide view', 'Vista amplia') : tr('Look closer', 'Ver de cerca'); }
@@ -88,7 +90,7 @@ const size = () => { const w = view.clientWidth, h = view.clientHeight; if (w &&
 function notes() {  // the date, and what the mark and the still point are
   const g = scene.pen, k = scene.look, m = k.axes(), small = scene.w < 600; g.save(); g.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0); g.shadowColor = 'rgba(2,4,9,.95)'; g.shadowBlur = 6; g.textBaseline = 'middle'; g.font = `500 ${small ? 13 : 15}px "Source Serif 4",Georgia,serif`; g.fillStyle = '#e6c88f';
   const at = (v, text) => { const p = k.project(v, m); if (!p) return; const w = g.measureText(text).width, x = Math.max(8, Math.min(scene.w - w - 8, p[0] - w / 2)); g.fillText(text, x, p[1] + 30); };
-  if (S.reading.mark) { const u = scene.seen(markAt(S.reading.mark)); if (u[2] > 0 || !scene.layers.ground) at(u, S.reading.mark === 'crab' ? tr('where the Crab Nebula is', 'donde está la nebulosa del Cangrejo') : tr('the meteors’ point', 'el punto de los meteoros')); }
+  if (S.reading.mark) { const u = scene.seen(markAt(S.reading.mark)); if (u[2] > 0 || !scene.layers.ground) at(u, MARK[S.reading.mark][1]); }
   if (S.reading.see_star) at(scene.seen(scene.spot(scene.picked)), 'Polaris'); if (S.reading.near_star) at(scene.seen(starAt(S.reading.near_star.star, scene.sky.tt)), S.reading.near_star[L]);
   if (S.reading.north) { const u = unit(mul(scene.sky.turn, poles(scene.sky.tt).equator)), p = k.project(u, m); if (p) { g.strokeStyle = '#e6c88f'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p[0] - 9, p[1]); g.lineTo(p[0] + 9, p[1]); g.moveTo(p[0], p[1] - 9); g.lineTo(p[0], p[1] + 9); g.stroke(); at(u, tr('the still point', 'el punto quieto')); } }
   g.restore();
@@ -98,6 +100,6 @@ let last = 0; function frame(t) {
 }
 scene.onlost = () => { stage.classList.remove('ready'); }; scene.onback = () => { stage.classList.add('ready'); dirty = true; };
 try {
-  const [records] = await Promise.all([follow(fetch('data/observatory/records.json' + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })), scene.open()]); list = records; size(); choose(...asked(), true);
+  const [records] = await Promise.all([follow(fetch(`data/observatory/${stage.dataset.list || 'records.json'}` + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })), scene.open()]); list = records; size(); choose(...asked(), true);
   document.body.classList.add('tt-live'); opened(stage); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.skyThroughTime = { S, scene, list, figures };
 } catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('tt-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. The records and their sources can still be read. Load the page again to try once more.', 'No se pudo cargar el cielo. Los registros y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }

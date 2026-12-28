@@ -41,6 +41,16 @@ const PARTS = {
     for (let i = 0; i < 80 && await page.evaluate(() => document.querySelector('.cc').open); i++) { assert.ok(await page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.width > 0 && r.height > 0; }), 'every stop is visible'); await page.keyboard.press('Tab'); } await shut('Tab past the end');
     await page.goto(base + 'index.html'); await page.keyboard.press('/'); assert.ok(await page.evaluate(() => document.activeElement.matches('.theia-input-wrap input')), 'a page with its own Theia bar keeps the slash key'); assert.deepEqual(page.errors, []);
   },
+  // The emblem's four panels turn and step apart as the menu opens, and come back as it closes. Without motion they change at once.
+  async button() {
+    const look = page => page.evaluate(() => { const s = document.querySelector('.cc-symbol'), m = e => { const t = new DOMMatrix(getComputedStyle(e).transform); return [Math.round(Math.atan2(t.b, t.a) * 180 / Math.PI), t.e, t.f]; }; return JSON.stringify([m(s)[0], ...[...s.children].map(e => m(e).slice(1))]); });
+    const rest = '[0,[0,0],[0,0],[0,0],[0,0]]', apart = '[135,[-1.5,-1.5],[1.5,-1.5],[1.5,1.5],[-1.5,1.5]]';
+    const page = await visit('about.html', {reducedMotion: 'no-preference'}); assert.equal(await look(page), rest);
+    const flip = (page, to) => page.evaluate(to => { document.querySelector('.cc').open = to; return document.querySelector('.cc-symbol').getAnimations({subtree: true}).filter(a => a.transitionProperty === 'transform').length; }, to);
+    for (const [to, end] of [[true, apart], [false, rest]]) { assert.equal(await flip(page, to), 5, 'the emblem and its four panels move'); await page.waitForFunction(() => !document.querySelector('.cc-symbol').getAnimations({subtree: true}).length); assert.equal(await look(page), end); }
+    const still = await visit('about.html'); assert.equal(await flip(still, true), 0, 'nothing moves for a device that asks for no motion'); assert.equal(await look(still), apart);
+    const chosen = await visit('about.html', {reducedMotion: 'no-preference'}); await chosen.evaluate(() => document.documentElement.classList.add('oa-reduce-motion')); assert.equal(await flip(chosen, true), 0, 'nor for a visitor who chose it here'); assert.equal(await look(chosen), apart);
+  },
   async plain() {
     const context = await browser.newContext({javaScriptEnabled: false, viewport: {width: 1440, height: 900}}), page = await context.newPage(); await page.goto(base + 'methodology.html'); await page.click('.cc-launch');
     assert.ok(await page.isVisible('.cc-panel a[href="observatory.html"]'), 'the menu works without JavaScript'); assert.ok(!await page.isVisible('.cc-own'));
@@ -99,7 +109,7 @@ const PARTS = {
     await page.check('[name=cc-layout][value=researcher]', {force: true}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).density, 'compact'); assert.ok(await page.evaluate(() => document.activeElement.value === 'researcher'), 'the keyboard stays on the choice');
     await page.click('.cc-add:has-text("Eternal Flame")'); await page.click('[aria-label="Move up: Eternal Flame"]'); await page.click('[aria-label="Unpin: Research workspace"]'); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims']);
     await page.check('[name=cc-words][value=no]', {force: true}); await page.uncheck('.cc-check input'); await page.click('.cc-mine-top button'); assert.equal(await page.locator('.cc-tile[title]').count(), await page.locator('.cc-tile').count(), 'icons alone still have names'); assert.ok(await page.evaluate(() => [...document.querySelectorAll('.cc-tile')].every(a => a.textContent.trim())), 'and a screen reader still hears them');
-    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 20, 'permanent places are never taken away');
+    await page.reload(); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip span'), [] .concat(await names(page, '.cc-own .cc-chip span'))); assert.deepEqual((await saved()).pins, ['sources', 'collections', 'flame', 'claims'], 'kept after leaving'); assert.equal(await page.locator('.cc-tile').count(), 23, 'permanent places are never taken away');
     await customize(); const [file] = await Promise.all([page.waitForEvent('download'), page.click('.cc-chip:has-text("Save to a file")')]), path = await file.path(), kept = read(path); assert.equal(kept.kind, 'our-atrocities-control-center');
     await page.click('.cc-chip:has-text("Reset")'); assert.deepEqual((await saved()).pins, []);
     await page.setInputFiles('.cc-mine input[type=file]', {name: 'a.json', mimeType: 'application/json', buffer: fs.readFileSync(path)}); await page.waitForFunction(() => document.querySelectorAll('.cc-pins li').length === 4); assert.equal((await saved()).words, false);
@@ -122,21 +132,36 @@ const PARTS = {
     }
   },
   async emblems() {
-    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 13); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
-    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 13); await page.context().close();
+    let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 18); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
+    page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 18); await page.context().close();
   },
   // Three places lead, a phone shows the whole menu on one screen, and only computers say what each place is.
   async focus() {
     let page = await visit('methodology.html', {size: [390, 844], hasTouch: true}); await open(page); assert.deepEqual(await names(page, '.cc-top'), ['Evidence Vault', 'Atlas of Humanity', 'Human Cost']);
     const fits = () => page.evaluate(() => { const p = document.querySelector('.cc-panel'); return p.scrollHeight <= p.clientHeight + 1; }), shown = () => names(page, '.cc-group .cc-tile'); assert.equal(await page.locator('.cc-tile small:visible').count(), 0);
     await page.click('.cc-less .cc-fold'); assert.ok(await fits(), 'one screen'); assert.deepEqual(await shown(), [], 'the groups start folded');
-    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
-    await page.click('.cc-fold:has-text("Research")'); assert.equal((await shown()).length, 4, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
-    await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 13, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 20); assert.deepEqual(page.errors, []); await page.context().close();
+    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity', 'Our Mission']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
+    await page.click('.cc-fold:has-text("Research")'); assert.equal((await shown()).length, 5, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
+    await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 18, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 20); assert.deepEqual(page.errors, []); await page.context().close();
     page = await visit('power.html', {size: [390, 844]}); await open(page); assert.ok((await shown()).includes('Power and Accountability'), 'the group of this page starts open'); await page.context().close();
     page = await visit('about.html'); const word = () => page.locator('.cc-word>span').evaluateAll(a => a.filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility === 'visible').map(e => e.textContent)), width = () => page.locator('.cc-launch').evaluate(e => e.offsetWidth), was = await width();
     assert.deepEqual(await word(), ['Control Center']); await open(page); assert.deepEqual(await word(), ['Close']); assert.equal(await width(), was, 'nothing beside the button moves'); await page.click('.cc-launch'); assert.ok(!await page.evaluate(() => document.querySelector('.cc').open), 'the same button closes');
     await open(page); await page.click('.cc-asks a >> nth=0'); await page.waitForURL(/index\.html\?q=/); await page.waitForFunction(() => /What happened/.test(document.querySelector('#theia-answer')?.textContent), null, {timeout: 30000}); await page.context().close();
+  },
+  // On a slow connection the list of places arrives after the menu has opened: what was typed by then stays, and is answered.
+  async slow() {
+    const page = await visit('about.html'); let send; const held = new Promise(r => { send = r; }); await page.route(/data\/control-center\.json/, async r => { await held; await r.continue(); }); await page.reload();
+    await page.click('.cc-launch'); await page.waitForFunction(() => window.OAControl && document.querySelector('.cc').open); await page.fill('.cc-ask input', 'my lai'); send(); await page.waitForFunction(() => OAControl.on);
+    assert.equal(await page.inputValue('.cc-ask input'), 'my lai', 'words typed before the list arrives are kept'); await page.waitForSelector('#cc-found a[href$="events/my-lai-massacre.html"]'); assert.deepEqual(page.errors, []); await page.context().close();
+  },
+  // Computers keep three links beside the button. Methodology and Transparency never scroll out of sight, and leave when Theia answers.
+  async trust() {
+    for (const [lang, size] of [['en', [1366, 620]], ['es', [1366, 620]], ['en', [390, 844]], ['es', [390, 844]]]) {
+      const page = await visit('about.html', {lang, size, hasTouch: size[0] < 900}); if (size[0] > 900) assert.equal(await page.locator('.cc-link:visible').count(), 3, `${lang}: three links`); await open(page); await page.waitForTimeout(150);
+      const seen = await page.locator('.cc-trust').evaluateAll(a => a.map(e => { const b = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)) && b.bottom <= innerHeight; })); assert.deepEqual(seen, [true, true], `${lang} ${size}: both in sight`);
+      if (size[0] > 900) assert.deepEqual(await page.locator('.cc-group:nth-child(3) .cc-tile').evaluateAll(a => a.slice(0, 2).map(e => e.dataset.cc)), ['observatory', 'sanctuary']);
+      await page.fill('.cc-ask input', 'my lai'); await page.waitForSelector('#cc-found [role=option]'); assert.equal(await page.locator('.cc-trust:visible').count(), 0); assert.deepEqual(page.errors, []); await page.context().close();
+    }
   },
   async hold() {
     // With a mouse: hold, undo, hold again on the pinned place. A short press still opens the page.
@@ -181,8 +206,8 @@ const PARTS = {
   },
   async weight() {
     const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = [];
-    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems/.test(n)).map(n => n.split('/').pop()));
-    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched");
+    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems\/.*-96/.test(n)).map(n => n.split('/').pop()));
+    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched (the menu's are the 96s; this page has pictures of its own at 192)");
     page.on('response', async r => { if (/control-center|theia|emblems/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 170000, `opening fetches under 170 KB ${JSON.stringify(got)}`);
     assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
   },
