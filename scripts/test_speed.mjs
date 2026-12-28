@@ -34,12 +34,16 @@ const PAGES = [
 const failures = [];
 const show = process.argv.includes('--show');
 
+const look = p => p.evaluate(() => ({moved: window.oaMoved, what: window.oaWhat, later: [...document.querySelectorAll('img[loading=lazy]')].map(i => i.currentSrc)}));
+
 async function visit([page, limit, picture]) {
   const context = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, serviceWorkers: 'block'});
-  const p = await context.newPage(), wrong = [], seen = new Map();
+  const p = await context.newPage(), wrong = [], seen = new Map(), coming = new Set();
   p.on('pageerror', e => wrong.push(`error on the page: ${e.message}`));
   p.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400) wrong.push(`missing: ${r.url().slice(base.length)}`); });
   p.on('request', r => { if (r.url().startsWith(base)) seen.set(decodeURIComponent(r.url().slice(base.length).split(/[?#]/)[0]) || 'index.html', r.resourceType()); });
+  p.on('request', r => { if (r.resourceType() === 'image') coming.add(r); });
+  for (const end of ['requestfinished', 'requestfailed']) p.on(end, r => coming.delete(r));
   await p.addInitScript(() => {
     let total = 0, first = 0, last = 0; window.oaMoved = 0; window.oaWhat = [];
     new PerformanceObserver(list => { for (const e of list.getEntries()) if (!e.hadRecentInput) {
@@ -53,7 +57,13 @@ async function visit([page, limit, picture]) {
   await p.goto(base + page, {waitUntil: 'load', timeout: 60000});
   await p.waitForLoadState('networkidle', {timeout: 30000}).catch(() => {});
   await p.waitForTimeout(500);
-  const {moved, what, later} = await p.evaluate(() => ({moved: window.oaMoved, what: window.oaWhat, later: [...document.querySelectorAll('img[loading=lazy]')].map(i => i.currentSrc)}));
+  // A lazy picture has no currentSrc until it has arrived. Read too early, it would be counted as one of the first pictures.
+  let read;
+  for (let i = 0; i < 100; i++) {
+    if (!coming.size) { read = await look(p); if (!coming.size) break; }
+    await p.waitForTimeout(100);
+  }
+  const {moved, what, later} = read || await look(p);
   // Pictures further down are fetched as a reader gets near them, at a distance the browser chooses.
   for (const url of later) if (url.startsWith(base)) seen.delete(decodeURIComponent(url.slice(base.length).split('?')[0]));
   const kb = [...seen.keys()].reduce((n, f) => n + weigh(f), 0) / 1024;
