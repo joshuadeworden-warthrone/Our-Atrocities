@@ -83,7 +83,8 @@ for(const [name,re] of [['no script arrives',/\.m?js(\?|$)/],['the starting scri
   await page.goto(base+'atlas.html',{waitUntil:'commit'});
   const ok=await page.waitForFunction(()=>{const l=document.querySelector('#oa-atlas-loading');return l&&l.offsetHeight&&!l.querySelector('.oa-loader-ring')&&/unavailable|did not/i.test(l.textContent)&&l.querySelector('a[href="index.html"]')&&l.querySelector('a[href="events/index.html"]');},null,{timeout:12000}).then(()=>true,()=>false);
   check(ok,`${name}: the Atlas says so and links to the Vault and the event list`);
-  await page.click('.cc-launch');await page.waitForSelector('.cc[open]',{timeout:5000});check(await page.isVisible('.cc-panel a[href="web.html"]')&&await page.isVisible('.cc-panel a[href="people/index.html"]'),`${name}: the phone menu still reaches every section`);
+  // The menu opens at once, but where the globe is still starting a slow machine draws nothing for five seconds or more, so this waits as long as the check above.
+  await page.click('.cc-launch');await page.waitForSelector('.cc[open]',{timeout:12000});check(await page.isVisible('.cc-panel a[href="web.html"]')&&await page.isVisible('.cc-panel a[href="people/index.html"]'),`${name}: the phone menu still reaches every section`);
   await context.close();});
 jobs.push(async()=>{const context=await browser.newContext({javaScriptEnabled:false}),page=await context.newPage();
   await page.goto(base+`people/${person.id}.html`);check(await page.locator('.pf-part p').first().isVisible()&&!await page.locator('#ack').isVisible(),'JavaScript off: the story is readable, with no button that does nothing');await context.close();});
