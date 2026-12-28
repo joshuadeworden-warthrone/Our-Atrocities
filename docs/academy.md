@@ -1,0 +1,28 @@
+# The Historical Literacy Academy
+
+`academy.html` lists the lessons. Each open lesson has a page in `academy/`. The lessons teach how to investigate, not what happened: judging a source, comparing accounts, context, close reading, bias, propaganda, false stories, and reaching a conclusion.
+
+- **The list** is `data/academy.json`. A lesson is `open` or `planned`. A planned lesson is only named, and the page says it is not written yet. Never mark a lesson open before its file is complete.
+- **A lesson** is `data/academy/<id>.json`. It names one published record (`record`) and takes every quotation from that record's sources.
+  - `passages`: each has its `source` (an id in the record, marked "opened and read"), `who` said it, and `parts` (the words, with our Spanish translation). A passage gives either `from` (its place in a rated claim of `data/evidence/<record>.json`: claim, side, number) or `read` (the day the source was opened for this lesson). `gap` is the number of the part before which words were left out; the page shows […].
+  - `steps`: `weigh` (how much weight, asked without a right answer; `again` points back at an earlier weigh step and shows both answers), `choose` (exactly one best answer, and a reply for every option) and `mark` (tap one part of the passage; `target` is its number). `then` and `after` show only after the best answer. `link` leads to a rated claim of the record. `{q:passage-id}` inside a text is replaced with the passage's own words in quotation marks.
+  - `learned`, `doubt` (what the lesson left out or could have wrong; every lesson has it), `next`, and `uses` (what each source was used for; it must list exactly the sources quoted).
+- **Build**: `scripts/build_academy.py`, run by `scripts/build_pages.py`. It stops when a quoted passage is no longer word for word in the rated claim it names, when a source is not marked opened and read, or when a text lacks one language. `python3 scripts/build_academy.py --check` checks without writing.
+- **Pages**: `assets/js/academy.js` and `assets/css/academy.css`. Without scripts a lesson shows every step, every answer and its explanation at once.
+
+## Rules
+
+- Quote word for word, from a source that was opened. If a source has a stake in the matter, say so in `doubt`.
+- A step asks for judgment before it explains. Never score. A reply to a wrong answer says why, without scolding.
+- Never ask a visitor to play a victim or someone who harmed them.
+- The Spanish wording of a quotation is our translation: the page says so and shows the English beside it.
+- Nothing is kept beyond the visit: answers live in `sessionStorage` so that changing the language keeps the place. If finished lessons are ever remembered between visits, they must go into the workspace backup (docs/classroom.md).
+- Cases ("Be the investigator") are practice for these skills. Do not build a lesson on the documents of a case, or the lesson gives the case away. Bloody Sunday has no case.
+
+## Not done
+
+- Seven of the eight lessons are not written.
+- The Academy is not in the menu. Theia opens it by name (it is in `QUIET` in `scripts/build_control_center.py`). A place in the menu needs the owner's choice and an emblem.
+- No historian, teacher or native Spanish reader has reviewed lesson 1. Not tried on a real phone, in Safari or with a screen reader.
+
+Test: `python3 -m http.server 8765`, then `node scripts/test_academy.mjs`.
