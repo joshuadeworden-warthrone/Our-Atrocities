@@ -5,7 +5,7 @@
 .theia-toggle { display: none; align-items: center; gap: 8px; border-radius: 999px; }
 .theia-form {
   display: flex; align-items: center; gap: 10px; padding: 0 12px;
-  height: 38px; border-radius: 999px; background: rgba(13, 18, 32, 0.92);
+  height: 38px; border-radius: 999px; background: rgba(19,18,17, 0.92);
   border: 1px solid #3a3424; box-shadow: 0 0 0 0 rgba(240, 200, 90, 0);
   transition: box-shadow .25s ease, border-color .25s ease;
 }
@@ -41,7 +41,7 @@
 .ask-chip {
   position: fixed; bottom: 206px; left: 50%; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px;
   max-width: calc(100vw - 24px); padding: 5px 6px 5px 12px; border-radius: 999px; font-size: 13px; white-space: nowrap;
-  background: rgba(13, 18, 32, 0.94); border: 1px solid #6b5a28; box-shadow: 0 6px 24px rgba(0,0,0,.45);
+  background: rgba(19,18,17, 0.94); border: 1px solid #6b5a28; box-shadow: 0 6px 24px rgba(0,0,0,.45);
 }
 .ask-chip[hidden] { display: none; }
 .ask-chip .theia-eye { width: 18px; height: 11px; }

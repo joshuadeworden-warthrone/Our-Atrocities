@@ -430,7 +430,7 @@
     var P = window.OAPrefs || {}, lite = P.lite ? P.lite() : false;
     globe = Globe({ rendererConfig: { antialias: !lite, powerPreference: lite ? 'low-power' : 'high-performance' } })($('globe'))
       .globeImageUrl('assets/img/earth-blue-marble-lite.jpg')   // the small image first, so the globe shows early; finishEarth() sharpens it
-      .backgroundColor('#080B11')
+      .backgroundColor('#0b0b0a')
       .atmosphereColor('#8099B6')
       .atmosphereAltitude(0.12)
       .htmlLat(function (e) { return plat(e); })

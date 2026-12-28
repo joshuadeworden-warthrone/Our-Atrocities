@@ -24,6 +24,9 @@ const PARTS = {
     for (const [n, x] of Object.entries(read('data/emblems.json'))) assert.ok(fs.existsSync(`assets/img/emblems/masters/${n}.png`) && (x.master_only || fs.existsSync(`assets/img/emblems/${n}-96.webp`)), `emblem ${n}`); assert.ok(!/emblems\/(verified|offering)/.test(fs.readFileSync('index.html', 'utf8')), 'the checkmark is only for verified evidence');
     const used = new Set(); for (const f of ['atlas.html', 'index.html', 'events/my-lai-massacre.html', 'museum/galileo.html']) for (const m of fs.readFileSync(f, 'utf8').matchAll(/icons\.svg\?v=\w+#([\w-]+)/g)) used.add(m[1]);
     for (const m of fs.readFileSync('assets/js/control-center.js', 'utf8').matchAll(/icon: '([\w-]+)'|ico\('([\w-]+)'\)/g)) used.add(m[1] || m[2]); for (const n of used) assert.ok(icons[n], `icon ${n} is drawn`);
+    // The Sanctuary's own names, through the short map in ui.js.
+    const rooms = fs.readdirSync('assets/js/sanctuary').map(f => fs.readFileSync('assets/js/sanctuary/' + f, 'utf8')).join('\n'), map = Object.fromEntries([...rooms.match(/, ICON = \{(.+?)\};/)[1].matchAll(/([\w]+): '([\w-]+)'/g)].map(m => [m[1], m[2]]));
+    const called = [...rooms.matchAll(/icon(?:Btn)?\((?:[^'()\n]*\? )?'([\w-]+)'(?: : '([\w-]+)')?/g)].flatMap(m => [m[1], m[2]]).filter(Boolean); assert.ok(called.length > 40); for (const n of [...called, ...Object.keys(map)]) assert.ok(icons[map[n] || n], `the Sanctuary's icon ${n} is drawn`);
     for (const id of Object.keys(data.films)) assert.ok(fs.existsSync(`museum/${id}.html`), id);
     for (const p of data.places.filter(p => /#inside=/.test(p.href))) assert.match(fs.readFileSync('assets/js/sanctuary/ui.js', 'utf8'), new RegExp(`inside=\\([^)]*${p.href.split('=')[1]}`), p.id);
   },
@@ -120,6 +123,21 @@ const PARTS = {
   async emblems() {
     let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 14); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
     page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 14); await page.context().close();
+  },
+  // It opens on the screen from any part of a page, and closing it leaves the page where it was.
+  async scrolled() {
+    const paths = ['about.html', 'index.html', 'events/my-lai-massacre.html', 'web.html', 'now.html', 'history/china.html', 'observatory.html', 'sanctuary.html', 'museum.html', 'teachers.html', 'workspace.html', 'people/index.html'];
+    for (const size of [[390, 844], [844, 390], [1280, 800]]) for (const path of size[0] === 390 ? paths : paths.slice(0, 3)) {
+      const page = await visit(path, {size, hasTouch: size[0] < 900}); await page.click('#ack', {timeout: 500}).catch(() => {});
+      for (const part of [.4, 1]) {
+        await page.evaluate(part => scrollTo({top: (document.documentElement.scrollHeight - innerHeight) * part, behavior: 'instant'}), part); await page.waitForTimeout(200); const from = await page.evaluate(() => scrollY); assert.ok(from > 100, `${path} scrolls`);
+        await page.click('.cc-launch'); await page.waitForSelector('.cc[open]'); await page.waitForTimeout(400);
+        const r = await page.evaluate(() => { const box = q => document.querySelector(q).getBoundingClientRect(), p = box('.cc-panel'), l = box('.cc-launch'), ask = document.querySelector('.cc-ask'), t = ask.getBoundingClientRect(); return {panel: p.top >= 0 && p.bottom <= innerHeight + 1 && p.height > innerHeight * .5, launcher: l.top >= 0 && l.bottom <= innerHeight, seen: t.top >= p.top && t.top < innerHeight && ask.contains(document.elementFromPoint(t.x + t.width / 2, t.y + t.height / 2)), y: scrollY}; });
+        assert.deepEqual(r, {panel: true, launcher: true, seen: true, y: from}, `${path} ${size} at ${part}`);
+        await page.click('.cc-launch'); await page.waitForSelector('.cc:not([open])', {state: 'attached'}); assert.equal(await page.evaluate(() => scrollY), from, `${path}: the page stays where it was`);
+      }
+      await page.context().close();
+    }
   },
   // The names beside the launcher must fit in a wide system font too: not everyone has Inter.
   async room() {

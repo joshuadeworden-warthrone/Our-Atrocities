@@ -1,12 +1,12 @@
 /* Shared institutional foundations. Components may define semantic state colors. */
 :root{
- --oa-background:#080b11;
- --oa-surface:#111722;
- --oa-raised:#151e2a;
- --oa-border:#394654;
+ --oa-background:#0b0b0a;
+ --oa-surface:#181715;
+ --oa-raised:#1f1d1a;
+ --oa-border:#4a443b;
  --oa-gold:#d1ae75;
  --oa-ink:#f3f0e9;
- --oa-muted:#b2bac5;
+ --oa-muted:#c1b8ab;
  --oa-focus:#f3d5a3;
  --oa-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
  --oa-sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;

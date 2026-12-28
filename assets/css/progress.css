@@ -1,6 +1,6 @@
 /* Acts of Humanity (progress.html, written by scripts/build_progress.py). Loaded after now.css, which holds the shared parts. */
 .act-page{--harm:#e2776b;--c:var(--accent)}
-.act-frame{display:block;overflow:hidden;border-radius:10px;background:#111a25}
+.act-frame{display:block;overflow:hidden;border-radius:10px;background:#1b1916}
 .act-frame img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .2s}
 .act-frame:hover img{filter:brightness(1.12)}
 .act-page .now-photo img{transition:filter .2s}
@@ -9,18 +9,18 @@
 .now-from .now-review{margin-right:6px}
 
 /* The photo runs to the right edge and fades into the page where the words are. */
-.act-hero{position:relative;display:grid;align-items:center;min-height:clamp(480px,43vw,720px);background:#0b0d10;border-bottom:1px solid var(--line);overflow:hidden}
+.act-hero{position:relative;display:grid;align-items:center;min-height:clamp(480px,43vw,720px);background:#0d0d0c;border-bottom:1px solid var(--line);overflow:hidden}
 .act-hero>img{position:absolute;right:0;top:0;height:100%;width:68%;object-fit:cover;object-position:50% 22%;-webkit-mask:linear-gradient(90deg,#0000,#000 38%);mask:linear-gradient(90deg,#0000,#000 38%);transform:scale(1.09);transform-origin:0 60%}
 .act-page .now-intro{max-width:min(46%,600px)}
 .act-page h1{font-size:clamp(54px,7vw,112px);line-height:.95}
 .act-page .now-lede{max-width:23em}
 .act-page .now-note{margin-top:18px}
-.act-page .act-caption{position:absolute;right:var(--edge);bottom:14px;max-width:430px;padding:6px 10px;border-radius:6px;background:#0b0d10d9;font-size:12px;line-height:1.45;color:#c4ccd6}
+.act-page .act-caption{position:absolute;right:var(--edge);bottom:14px;max-width:430px;padding:6px 10px;border-radius:6px;background:#0d0d0cd9;font-size:12px;line-height:1.45;color:#d2cabe}
 .act-caption a,.act-page figcaption a{color:inherit}
 
 .act-shelves,.act-changed,.act-when,.act-waits,.act-ends,.act-people,.act-limits{padding-block:clamp(40px,4.6vw,72px)}
 /* The collections: every picture opens its acts in the list below. */
-.act-shelves{background:#0c121b;border-bottom:1px solid var(--line)}
+.act-shelves{background:#121210;border-bottom:1px solid var(--line)}
 .act-shelves>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(16px,1.8vw,30px);margin-top:24px}
 .act-shelves li{display:flex;flex-direction:column}
 .act-shelf{flex:1;color:inherit;text-decoration:none}
@@ -44,7 +44,7 @@
 .act-change+.act-change{border-top:1px solid var(--line);padding-top:24px}
 .act-change figure{margin:0}.act-change .act-frame{aspect-ratio:4/3}
 
-.act-when{background:#0c121b;border-block:1px solid var(--line)}
+.act-when{background:#121210;border-block:1px solid var(--line)}
 .act-page header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
 .act-page header p{color:var(--muted);font-size:15px}
 .act-key i{display:inline-block;width:12px;height:12px;border:2px solid var(--accent);border-radius:50%;margin:0 4px 0 14px;vertical-align:-1px}
@@ -67,7 +67,7 @@
 .act-lane .now-tip{left:26px}.act-lane .now-tip.is-left{left:auto;right:26px}.act-lane .now-tip.is-up{top:auto;bottom:0}
 .act-lane li:hover>.now-tip,.now-pin:focus-visible+.now-tip{visibility:visible;opacity:1}
 .act-lane .now-tip img{display:block;width:100%;height:122px;object-fit:cover}
-.act-ruler{grid-template-columns:repeat(var(--decades),minmax(0,1fr));gap:0;margin-left:calc(clamp(150px,15vw,230px) + 18px);border-top:1px solid #465363;padding-top:8px}
+.act-ruler{grid-template-columns:repeat(var(--decades),minmax(0,1fr));gap:0;margin-left:calc(clamp(150px,15vw,230px) + 18px);border-top:1px solid #575147;padding-top:8px}
 .act-ruler span{font-size:12.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 
 .act-waits>ol>li,.act-axis{display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1.25fr);gap:0 clamp(18px,2.4vw,40px);align-items:center}
@@ -76,7 +76,7 @@
 .act-axis p{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--muted)}
 .act-axis p>*:not(span){margin-left:12px}.act-axis p>:first-child{margin-left:0!important}
 .act-axis i{width:24px;height:8px;border-radius:4px;background:var(--harm)}
-.act-axis s{width:24px;border-top:2px dotted #a2adba}
+.act-axis s{width:24px;border-top:2px dotted #b4aa9c}
 .act-axis u{width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .act-axis div{position:relative;height:18px}
 .act-axis div span{position:absolute;transform:translateX(-50%);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -90,8 +90,8 @@
 .act-line{position:relative;height:44px;background:linear-gradient(90deg,#ffffff24 1px,#0000 1px) 13.6364% 0/18.5185% 100% repeat-x}
 .act-line i,.act-line s,.act-line u,.act-line em{position:absolute;top:50%}
 .act-line i{left:var(--from);width:max(8px,calc(var(--to) - var(--from)));height:8px;margin-top:-4px;border-radius:4px;background:var(--harm)}
-.act-line s{left:var(--to);width:calc(var(--answer) - var(--to));border-top:2px dotted #a2adba;margin-top:-1px}
-.act-line u{left:var(--answer);width:14px;height:14px;margin:-7px 0 0 -3px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #080c12}
+.act-line s{left:var(--to);width:calc(var(--answer) - var(--to));border-top:2px dotted #b4aa9c;margin-top:-1px}
+.act-line u{left:var(--answer);width:14px;height:14px;margin:-7px 0 0 -3px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #0c0c0b}
 .act-line.is-same u{margin-left:6px}
 .act-line em{left:var(--answer);margin:9px 0 0 4px;transform:translateX(-50%);font:600 12.5px/1 var(--sans);color:#f0d6a6;font-variant-numeric:tabular-nums}
 
@@ -101,7 +101,7 @@
 .act-ended{color:var(--muted);font-size:16px}
 .act-ended b{font:500 clamp(52px,5vw,80px)/1 var(--serif);letter-spacing:-.03em;color:#f0d6a6;font-variant-numeric:lining-nums}
 .act-tally{display:flex;gap:2px;margin:12px 0 16px}
-.act-tally>*{flex:1;height:18px;border-radius:2px;background:var(--accent);text-decoration:none}.act-tally s{background:#263241}
+.act-tally>*{flex:1;height:18px;border-radius:2px;background:var(--accent);text-decoration:none}.act-tally s{background:#353029}
 .act-endings h3{font-size:clamp(22px,1.9vw,28px);line-height:1.2}
 .act-endings li>p:not([class]){font-size:16px;line-height:1.5;margin:7px 0 14px;text-wrap:pretty}
 .act-endings h4{font:600 13px/1.4 var(--sans);color:var(--muted)}
@@ -110,7 +110,7 @@
 .act-lessons h3{font-size:20px;line-height:1.25}
 .act-lessons p:not([class]){font-size:15px;line-height:1.5;margin:6px 0 8px;text-wrap:pretty}
 
-.act-people{background:#0c121b;border-block:1px solid var(--line)}
+.act-people{background:#121210;border-block:1px solid var(--line)}
 .act-people ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px clamp(16px,1.7vw,28px)}
 .act-people .act-frame{aspect-ratio:4/5;margin-bottom:13px}
 .act-people h3{font-size:20px;line-height:1.22}
