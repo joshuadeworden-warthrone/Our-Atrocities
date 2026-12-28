@@ -1,7 +1,7 @@
 // What the visitor has set up in the Sanctuary. Everything stays in this browser (localStorage) and nothing is sent anywhere.
 // clean() is the only way in: saved data and imported files both pass through it, so a damaged or hostile file cannot reach the page.
 import { CARDS, whole } from './deck.js';
-const KEY = 'oa-sanctuary', V = 6;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary. See needs().
+const KEY = 'oa-sanctuary', V = 7;  // Version 2 knows the things in LATER, version 3 the parts of a practice in EXTRA, version 4 the marks of the journal, version 5 the things in NEWER and what can be changed about a thing, version 6 the lights of the Celestial Sanctuary, version 7 the things in NEWEST. See needs().
 export const TABLE = { w: 1.9, d: .78 }, MOST = 24, MOST_SAVED = 40;
 const WAX = ['ivory', 'white', 'gold', 'red', 'blue', 'green', 'black'], METAL = ['brass', 'silver', 'bronze', 'copper'];
 // r: how much room it takes on the altar, in meters. does: what it can do. text: it carries the visitor's own words. of: which one it is, by its id under "which" in data/sanctuary.json.
@@ -15,15 +15,16 @@ export const TYPES = {
   artifact: { r: .085, fixed: true, of: ['cone', 'kiddush', 'lota', 'lamp', 'shell', 'stupa'] }, deck: { r: .085, fixed: true, does: 'cards' },
   lantern: { r: .08, does: 'light', more: true, finish: ['black', 'brass', 'copper'] }, candelabra: { r: .13, does: 'light', more: true, finish: METAL }, brazier: { r: .13, does: 'light', more: true, finish: ['bronze', 'black', 'copper'] }, memorial: { r: .055, does: 'light', text: 80, more: true, finish: WAX },
   chalice: { r: .06, does: 'fill', more: true, finish: ['silver', 'brass', 'copper', 'glass'] }, plate: { r: .12, more: true, finish: ['clay', 'silver', 'brass', 'wood'], holds: ['none', 'bread', 'fruit', 'grain', 'petals'] }, cauldron: { r: .11, does: 'fill', more: true, finish: ['black', 'bronze', 'copper'] }, singing: { r: .09, does: 'ring', more: true, finish: ['bronze', 'brass', 'silver'] },
-  wand: { r: .13, does: 'trace', more: true, finish: ['wood', 'dark', 'pale'] }, athame: { r: .12, does: 'trace', more: true },
-  branch: { r: .13, more: true, finish: ['green', 'silver', 'gold'] }, seashell: { r: .07, more: true, finish: ['pale', 'rose', 'brown'] }, feather: { r: .12, more: true, finish: ['white', 'gray', 'brown', 'black'] }, herbs: { r: .11, more: true, finish: ['green', 'violet', 'silver'] }, seeds: { r: .075, more: true, finish: ['gold', 'red', 'dark', 'white'] },
-  oracle: { r: .085, fixed: true, does: 'oracle', more: true }, runes: { r: .11, does: 'runes', more: true, finish: ['gray', 'pale', 'wood'] }, coins: { r: .07, does: 'iching', more: true }, pendulum: { r: .08, does: 'pendulum', more: true, finish: ['brass', 'silver', 'quartz'] }, mirror: { r: .1, does: 'cover', lean: true, more: true, finish: ['dark', 'silver'] },
+  wand: { r: .13, does: 'trace', more: true, finish: ['wood', 'dark', 'pale'] }, athame: { r: .12, does: 'trace', more: true }, broom: { r: .17, does: 'sweep', more: true, finish: ['wood', 'dark', 'pale'] }, mortar: { r: .075, does: 'grind', more: true, finish: ['stone', 'pale', 'bronze', 'wood'], holds: ['none', 'herbs', 'seeds', 'petals'] },
+  branch: { r: .13, more: true, finish: ['green', 'silver', 'gold'] }, seashell: { r: .07, more: true, finish: ['pale', 'rose', 'brown'] }, feather: { r: .12, more: true, finish: ['white', 'gray', 'brown', 'black'] }, herbs: { r: .11, more: true, finish: ['green', 'violet', 'silver'] }, seeds: { r: .075, more: true, finish: ['gold', 'red', 'dark', 'white'] }, jar: { r: .05, more: true, holds: ['herbs', 'seeds', 'petals', 'salt', 'none'] },
+  oracle: { r: .085, fixed: true, does: 'oracle', more: true }, runes: { r: .11, does: 'runes', more: true, finish: ['gray', 'pale', 'wood'] }, coins: { r: .07, does: 'iching', more: true }, pendulum: { r: .08, does: 'pendulum', more: true, finish: ['brass', 'silver', 'quartz'] }, mirror: { r: .1, does: 'cover', lean: true, more: true, finish: ['dark', 'silver'] }, key: { r: .07, does: 'key', more: true, finish: ['black', 'brass', 'silver'] },
   armillary: { r: .1, does: 'sky', more: true, finish: METAL }, astrolabe: { r: .085, does: 'sky', lean: true, more: true, finish: METAL }, sundial: { r: .09, does: 'sky', more: true, finish: ['stone', 'brass', 'bronze'] }, moonglobe: { r: .08, does: 'sky', more: true },
   lectern: { r: .15, does: 'study', more: true, finish: ['wood', 'dark', 'pale'] }, scroll: { r: .13, does: 'texts', more: true }, quill: { r: .09, does: 'write', more: true, finish: ['white', 'gray', 'brown', 'black'] },
   frame: { r: .1, text: 80, photo: true, lean: true, more: true, finish: ['brass', 'silver', 'wood', 'black'] }, plaque: { r: .11, text: 120, lean: true, more: true, finish: ['brass', 'bronze', 'stone', 'dark'] },
   tray: { r: .2, high: .012, more: true, finish: ['wood', 'dark', 'brass', 'silver'] }, step: { r: .14, high: .07, more: true, finish: ['stone', 'dark', 'wood', 'pale'] }
 };
 const LATER = ['symbol', 'artifact', 'deck'];  // Things that version 1 of this file does not know and would throw away
+const NEWEST = ['broom', 'mortar', 'jar', 'key'];  // Things that version 6 does not know and would throw away
 const NEWER = Object.keys(TYPES).filter(k => TYPES[k].more), CHANGED = ['size', 'lean', 'finish'];  // And what version 4 does not know: these things, and these parts of any thing
 // surface: what the top of the altar is made of. own: the top that the place brings.
 export const SIZES = [.7, .8, .9, 1, 1.1, 1.2, 1.3, 1.4], LEANS = [-20, -10, 0, 10, 20, 30, 40], SURFACES = ['own', 'marble', 'slate', 'oak', 'walnut'], MOST_PHOTO = 60000;
@@ -161,7 +162,8 @@ export const FIRST = { cloth: 'red', things: [
 // Version 4 is for a mark of the journal on something that older versions know. Pages, folders, reminders and lights have keys of their own, which every version leaves alone. A file with lights says version 6, because opening a file replaces everything.
 const marked = o => !!o && MARKS.some(k => o[k]);
 const newer = a => !!a && ((a.surface || 'own') !== 'own' || (a.things || []).some(o => NEWER.includes(o.type) || CHANGED.some(k => o[k] != null)));
-const needs = s => [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
+const newest = a => !!a && (a.things || []).some(o => NEWEST.includes(o.type));
+const needs = s => [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newest) ? 7 : [s, s.session?.before, ...(s.saved || []), ...(s.rituals || []).map(r => r.altar), s.draft?.altar].some(newer) ? 5 : [...['saved', 'rituals', 'notes', 'readings', 'casts'].flatMap(k => s[k] || []), s.draft, s.table, s.cast].some(marked) ? 4 : [...(s.rituals || []), s.draft, s.session?.ritual].some(r => r && EXTRA.some(k => r[k])) ? 3 : [s.things, s.session?.before?.things, ...(s.saved || []).map(a => a.things)].flat().some(o => LATER.includes(o?.type)) ? 2 : 1;
 
 export function clean(s) { const out = cleaned(s); out.v = needs(out); return out; }
 function cleaned(s) {
@@ -224,7 +226,7 @@ export const store = {
     return this.kept;
   },
   // A file says version 4 or more when it holds something that an older copy of this page would drop while opening it.
-  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles, lights and settings.', ...D, v: D.lights.length ? V : D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
+  export() { const D = this.data; return JSON.stringify({ about: 'Our Atrocities, the Sanctuary. Your altar, practices, readings, journal, reminders, candles, lights and settings.', ...D, v: D.lights.length ? Math.max(6, needs(D)) : D.entries.length || D.folders.length || D.reminders.length ? Math.max(4, needs(D)) : needs(D) }, null, 1); },
   check(text) {  // Throws when the file is not ours
     if (text.length > BIGGEST) throw new Error('too big');
     const s = JSON.parse(text); if (!s || !(s.v >= 1 && s.v <= V) || !Array.isArray(s.things)) throw new Error('not ours'); return clean(s);

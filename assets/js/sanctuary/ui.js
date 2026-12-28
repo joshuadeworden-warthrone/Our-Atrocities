@@ -39,7 +39,7 @@ const find = id => S.things.find(o => o.id === id);
 const spot = o => { const z = o.z < -.13 ? 'back' : o.z > .13 ? 'front' : 'middle', x = o.x < -.32 ? 'left' : o.x > .32 ? 'right' : 'middle'; return t(z === 'middle' && x === 'middle' ? 'center' : `${z} ${x}`); };
 const doing = o => { const d = TYPES[o.type].does; return d === 'light' ? t(o.on ? (o.type === 'incense' ? 'burning' : 'lit') : 'not lit') : d === 'fill' ? t(o.on ? 'full' : 'empty') : d === 'open' ? t(o.on ? 'open' : 'closed') : d === 'cover' && o.on ? t('covered') : ''; };
 const action = o => { const d = TYPES[o.type].does; return d === 'light' ? t(o.on ? 'Put out' : 'Light') : d === 'fill' ? t(o.on ? 'Empty' : 'Fill with water') : d === 'open' ? t(o.on ? 'Close it' : 'Open') : d === 'cover' ? t(o.on ? 'Uncover it' : 'Cover it') : t(DOING[d] || ''); };
-const DOING = { ring: 'Ring', cards: 'Open the cards', trace: 'Trace a circle', oracle: 'Open the cards', runes: 'Open the runes', iching: 'Throw the coins', pendulum: 'Try the pendulum', texts: 'Open the texts', study: 'Open the research', write: 'Write a new page', sky: 'Look at the sky today' };
+const DOING = { ring: 'Ring', cards: 'Open the cards', trace: 'Trace a circle', sweep: 'Sweep', grind: 'Turn the pestle', key: 'Read how it moves', oracle: 'Open the cards', runes: 'Open the runes', iching: 'Throw the coins', pendulum: 'Try the pendulum', texts: 'Open the texts', study: 'Open the research', write: 'Write a new page', sky: 'Look at the sky today' };
 const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [faith(o), doing(o), spot(o)].filter(Boolean).join(', ');
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
@@ -67,10 +67,11 @@ addEventListener('storage', e => { if (e.key === 'oa-sanctuary' || e.key === nul
 function change(o, how) { room?.sync(o, how); save(); if (how !== 'text') draw(); }
 const relay = () => { room?.setSurface(S.surface); room?.setCloth(S.cloth); room?.setThings(S.things); chosen = null; room?.choose(null); save(); };
 // Some things open another part of the Sanctuary. During a practice they do not, so that nobody is taken out of it.
-const LEADS = { cards: () => { cards.tarot(); to('cards'); }, oracle: () => { cards.see('oracle'); to('cards'); }, runes: () => { cards.see('runes'); to('cards'); }, iching: () => { cards.see('iching'); to('cards'); }, pendulum: () => { cards.see('pendulum'); to('cards'); }, texts: () => { cards.see('iching', 'all'); to('cards'); }, study: () => { bench.study(); to('altar'); }, write: () => book.write({ kind: 'reflection' }), sky: o => almanac(o.type, { el, btn, iconBtn, dialog: $('#s-learn'), about: () => learn(about(o)), calendar: () => to('calendar') }) };
+const LEADS = { cards: () => { cards.tarot(); to('cards'); }, oracle: () => { cards.see('oracle'); to('cards'); }, runes: () => { cards.see('runes'); to('cards'); }, iching: () => { cards.see('iching'); to('cards'); }, pendulum: () => { cards.see('pendulum'); to('cards'); }, key: () => { cards.see('pendulum'); to('cards'); }, texts: () => { cards.see('iching', 'all'); to('cards'); }, study: () => { bench.study(); to('altar'); }, write: () => book.write({ kind: 'reflection' }), sky: o => almanac(o.type, { el, btn, iconBtn, dialog: $('#s-learn'), about: () => learn(about(o)), calendar: () => to('calendar') }) };
 function to(name) { panel = null; open(name); }
+const MOVES = ['ring', 'trace', 'sweep', 'grind'];  // What a thing does by itself, with a sound or a line of light, and is then as it was
 function act(o) {
-  const d = TYPES[o.type].does; if (!d) return; if (d === 'ring' || d === 'trace') { sound.level(S.volume, S.mute); if (d === 'ring') o.type === 'singing' ? sound.gong() : sound.bell(); return change(o, 'ring'); }
+  const d = TYPES[o.type].does; if (!d) return; if (MOVES.includes(d)) { sound.level(S.volume, S.mute); if (d === 'ring') o.type === 'singing' ? sound.gong() : sound.bell(); else if (d !== 'trace') sound[d](); return change(o, 'ring'); }
   if (LEADS[d]) { if (S.session && d !== 'sky') return; if (d === 'pendulum') room?.sync(o, 'ring'); return LEADS[d](o); } o.on = !o.on; change(o); toast(`${called(o)}: ${doing(o) || t('uncovered')}`);
 }
 function choose(id, focus) { chosen = id; if (room?.look.on && room.look.on !== id) room.near(null); room?.choose(id); draw(); if (id && focus) $(`[data-thing="${id}"] .s-thing-name, .s-card .s-act, .s-card textarea`, app)?.focus({ preventScroll: false }); }
