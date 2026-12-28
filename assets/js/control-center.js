@@ -225,5 +225,5 @@
   panel.addEventListener('touchcancel', () => { panel.style.transition = ''; settle(); });
 
   const control = window.OAControl = { on: false, show() { mineBox?.remove(); mineBox = null; clear(); front(true); paint(); body.scrollTop = 0; }, hide() { letGo(); toast.hidden = true; mineBox?.remove(); mineBox = null; clear(); front(true); } };
-  control.ready = fetch(`${base}data/control-center.json${nav.version}`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { Object.assign(DATA, d); mine = clean(read(KEY, {})); control.on = true; if (cc.open) control.show(); });
+  control.ready = fetch(`${base}data/control-center.json${nav.version}`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { Object.assign(DATA, d); mine = clean(read(KEY, {})); control.on = true; if (!cc.open) return; const typed = input.value; control.show(); if (typed) { input.value = typed; look(); } });
 })();

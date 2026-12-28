@@ -54,7 +54,9 @@
 /* The four groups, one for each panel of the launcher. Their names are set in the serif of the site's headings, over a line of gold that fades. */
 .cc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
 .cc-group{display:flex;flex-direction:column;gap:2px;min-width:0}
-.cc-group .cc-h{margin:0 8px 6px;padding:0 0 8px;color:var(--cc-bright);font:600 16.5px/1.2 var(--cc-serif);border-bottom:1px solid;border-image:linear-gradient(90deg,#deb363b0,#deb36300) 1}
+.cc-group .cc-h{margin:0 8px 6px;padding:0 0 8px;color:var(--cc-bright);font:600 21px/1.2 var(--cc-serif);border-bottom:1px solid;border-image:linear-gradient(90deg,#deb363,#deb36300) 1}
+/* The four titles are lit from above, like the emblems under them. */
+@supports (-webkit-background-clip:text) or (background-clip:text){@media(forced-colors:none){.cc-group .cc-h,.cc-group .cc-fold b{background:linear-gradient(#fbeccb,#e8c37a 60%,#cf9c48) text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.cc-group .cc-h:has(.cc-fold){background:none}}}
 .cc-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:86px;padding:12px 6px 8px;border-radius:10px;color:var(--cc-text);font-weight:500;text-align:center;overflow-wrap:break-word;transition:background-color .15s,color .15s}
 .cc-tile .ico{width:30px;height:30px;color:var(--cc-gold);transition:color .15s}
 /* The sculpted emblem, or the line icon in the compact size. */
@@ -196,7 +198,7 @@
  .cc-asks{flex-wrap:nowrap;margin:0 -10px 10px;padding:0 10px;overflow-x:auto;scrollbar-width:none}.cc-asks::-webkit-scrollbar{display:none}.cc-asks a{min-height:40px;border-radius:20px}
  .cc-own{gap:6px;margin-bottom:8px;padding-bottom:8px}.cc-own>:only-child:has(.cc-quick)>.cc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cc-ask input{height:48px}
  .cc-panel .cc-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 13px;border-radius:9px;background:var(--cc-raised);text-align:left}
- .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}.cc-group .cc-fold b{font:600 15px/1.15 var(--cc-serif)}
+ .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}.cc-group .cc-fold b{font:600 18px/1.2 var(--cc-serif)}
  .cc-fold::after{content:"";flex:none;width:7px;height:7px;margin-top:-4px;border:solid var(--cc-gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
  .cc-panel .cc-fold[aria-expanded=true]{background:#deb3631c}.cc-fold[aria-expanded=true] b{color:var(--cc-bright)}.cc-fold[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
  .cc-folds :is(.cc-groups,.cc-less) .cc-h{padding:0;grid-column:auto}.cc-folds .cc-go:nth-child(n+3){display:none}

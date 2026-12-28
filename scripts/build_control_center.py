@@ -21,24 +21,24 @@ MAIN = [  # The three places a newcomer should see first: in the header on a com
 ]
 ROW = ("vault", "atlas", "people", "web", "museum", "sanctuary", "now")  # The row under the header on a phone, which slides sideways
 GROUPS = [  # The four panels of the launcher
-    ("Seek the Truth", "Buscar la verdad", [
+    ("Research", "Investigar", [
         ("workspace", "workspace.html", "Research workspace", "Espacio de investigación", "workspace", "saved records research notes projects boards saved collections guardados notas proyectos"),
         ("sources", "research.html", "Research sources", "Fuentes", "sources", "primary sources bibliography archives libraries fuentes primarias archivos"),
         ("claims", "index.html?category=claims", "Claims Observatory", "Observatorio de afirmaciones", "claims", "conspiracy theories allegations myths teorias mitos"),
         ("secrets", "index.html?category=covert", "Secrets Exposed", "Secretos revelados", "secrets", "covert cover-ups declassified encubiertas desclasificados"),
         ("now", "now.html", "Now", "Ahora", "now", "current ongoing today news developing court actualidad")]),
-    ("Learn from History", "Aprender de la historia", [
+    ("Education", "Aprender", [
         ("teachers", TEACHERS, "Teach This History", "Enseñar esta historia", "education", "education teachers lessons classroom students maestros lecciones clase"),
         ("histories", "history/index.html", "Country histories", "Historias por país", "histories", "nations countries paises"),
         ("web", "web.html", "Historical Web", "Red histórica", "web", "connections links network conexiones"),
         ("collections", "index.html#themes", "Thematic collections", "Colecciones temáticas", "collections", "themes temas"),
         ("accountability", "power.html", "Power and Accountability", "Poder y rendición de cuentas", "accountability", "leaders presidents officials justices lideres presidentes")]),
-    ("Explore the Unknown", "Explorar lo desconocido", [
+    ("Exploration", "Explorar", [
         ("observatory", "observatory.html", "Celestial Observatory", "Observatorio celeste", "observatory", "sky stars planets astronomy moon night cielo estrellas planetas luna"),
         ("sanctuary", "sanctuary.html", "Sanctuary", "Santuario", "sanctuary", "reflect reflection quiet religion rezar reflexion"),
         ("museum", "museum.html", "Virtual Museum", "Museo Virtual", "museum", "exhibitions documentary documentaries film films exposiciones documental peliculas"),
         ("belief", "belief.html", "Belief & Power", "Creencia y poder", "belief", "religion religions faith traditions religiones tradiciones")]),
-    ("Remember Every Life", "Recordar cada vida", [
+    ("Remembrance", "Recordar", [
         ("flame", "sanctuary.html#flame", "Eternal Flame", "Llama eterna", "flame", "candle light vela"),
         ("stolen", "serial-killers.html", "Stolen Lives", "Vidas robadas", "stolen", "serial killers murder victims asesinos"),
         ("humanity", "progress.html", "Acts of Humanity", "Actos de humanidad", "humanity", "progress repair good progreso reparacion")]),

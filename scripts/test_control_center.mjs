@@ -140,13 +140,19 @@ const PARTS = {
     let page = await visit('methodology.html', {size: [390, 844], hasTouch: true}); await open(page); assert.deepEqual(await names(page, '.cc-top'), ['Evidence Vault', 'Atlas of Humanity', 'Human Cost']);
     const fits = () => page.evaluate(() => { const p = document.querySelector('.cc-panel'); return p.scrollHeight <= p.clientHeight + 1; }), shown = () => names(page, '.cc-group .cc-tile'); assert.equal(await page.locator('.cc-tile small:visible').count(), 0);
     await page.click('.cc-less .cc-fold'); assert.ok(await fits(), 'one screen'); assert.deepEqual(await shown(), [], 'the groups start folded');
-    await page.click('.cc-fold:has-text("Remember Every Life")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remember Every Life")', 'aria-expanded'), 'true');
-    await page.click('.cc-fold:has-text("Seek the Truth")'); assert.equal((await shown()).length, 5, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
+    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
+    await page.click('.cc-fold:has-text("Research")'); assert.equal((await shown()).length, 5, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
     await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 17, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 19); assert.deepEqual(page.errors, []); await page.context().close();
     page = await visit('power.html', {size: [390, 844]}); await open(page); assert.ok((await shown()).includes('Power and Accountability'), 'the group of this page starts open'); await page.context().close();
     page = await visit('about.html'); const word = () => page.locator('.cc-word>span').evaluateAll(a => a.filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility === 'visible').map(e => e.textContent)), width = () => page.locator('.cc-launch').evaluate(e => e.offsetWidth), was = await width();
     assert.deepEqual(await word(), ['Control Center']); await open(page); assert.deepEqual(await word(), ['Close']); assert.equal(await width(), was, 'nothing beside the button moves'); await page.click('.cc-launch'); assert.ok(!await page.evaluate(() => document.querySelector('.cc').open), 'the same button closes');
     await open(page); await page.click('.cc-asks a >> nth=0'); await page.waitForURL(/index\.html\?q=/); await page.waitForFunction(() => /What happened/.test(document.querySelector('#theia-answer')?.textContent), null, {timeout: 30000}); await page.context().close();
+  },
+  // On a slow connection the list of places arrives after the menu has opened: what was typed by then stays, and is answered.
+  async slow() {
+    const page = await visit('about.html'); let send; const held = new Promise(r => { send = r; }); await page.route(/data\/control-center\.json/, async r => { await held; await r.continue(); }); await page.reload();
+    await page.click('.cc-launch'); await page.waitForFunction(() => window.OAControl && document.querySelector('.cc').open); await page.fill('.cc-ask input', 'my lai'); send(); await page.waitForFunction(() => OAControl.on);
+    assert.equal(await page.inputValue('.cc-ask input'), 'my lai', 'words typed before the list arrives are kept'); await page.waitForSelector('#cc-found a[href$="events/my-lai-massacre.html"]'); assert.deepEqual(page.errors, []); await page.context().close();
   },
   // Computers keep three links beside the button. Methodology and Transparency never scroll out of sight, and leave when Theia answers.
   async trust() {
