@@ -1,0 +1,1551 @@
+[
+ {
+  "id": "north",
+  "title": {
+   "en": "Find north without a compass",
+   "es": "Encuentra el norte sin brújula"
+  },
+  "minutes": 5,
+  "place": {
+   "en": "New York",
+   "es": "Nueva York",
+   "lat": 40.71,
+   "lon": -74.01
+  },
+  "at": [
+   2027,
+   4,
+   15,
+   21,
+   0
+  ],
+  "look": {
+   "az": 12,
+   "alt": 52,
+   "fov": 78
+  },
+  "layers": {},
+  "learn": {
+   "en": "Find Polaris from the Big Dipper, and read your latitude from it.",
+   "es": "Encontrar la Polar a partir de la Osa Mayor y leer en ella tu latitud."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "You look north on a spring evening. Seven bright stars make a big ladle, the Big Dipper, high above. They are part of Ursa Major. Tap any one of them.",
+     "es": "Miras al norte una tarde de primavera. Siete estrellas brillantes forman un gran cazo, en lo alto. Son parte de la Osa Mayor. Toca una de ellas."
+    },
+    "goal": {
+     "pick": [
+      "Dubhe",
+      "Merak",
+      "Phecda",
+      "Megrez",
+      "Alioth",
+      "Mizar",
+      "Alkaid"
+     ]
+    },
+    "after": {
+     "en": "That is one of the seven. Others have seen a plough, a wagon or a bear in them. The stars are the same for everybody. The picture is not.",
+     "es": "Es una de las siete. Otros han visto en ellas un arado, un carro o una osa. Las estrellas son las mismas para todos. El dibujo, no."
+    }
+   },
+   {
+    "say": {
+     "en": "Find Dubhe and Merak, the two stars at the end of the ladle’s bowl. Go from Merak to Dubhe and on, about five times as far again. Tap the star you reach.",
+     "es": "Busca Dubhe y Merak, las dos estrellas del borde del cazo. Ve de Merak a Dubhe y sigue unas cinco veces esa distancia. Toca la estrella a la que llegas."
+    },
+    "goal": {
+     "pick": [
+      "Polaris"
+     ]
+    },
+    "after": {
+     "en": "Polaris. Below it, on the horizon, is north. It is not very bright, so people use the ladle to find it.",
+     "es": "La Polar. Debajo de ella, en el horizonte, está el norte. No es muy brillante, por eso se usa el cazo para encontrarla."
+    },
+    "line": [
+     "Merak",
+     "Polaris"
+    ],
+    "mark": [
+     "Dubhe",
+     "Merak"
+    ]
+   },
+   {
+    "say": {
+     "en": "Now travel. Move the slider south until Polaris sits on the horizon.",
+     "es": "Ahora viaja. Mueve el control hacia el sur hasta que la Polar toque el horizonte."
+    },
+    "goal": {
+     "what": "up:Polaris",
+     "is": 0,
+     "by": 1.5
+    },
+    "after": {
+     "en": "You are at the equator. The height of the pole above your horizon is your latitude: about 41° in New York, 0° here. South of here Polaris never rises.",
+     "es": "Estás en el ecuador. La altura del polo sobre tu horizonte es tu latitud: unos 41° en Nueva York, 0° aquí. Más al sur, la Polar no sale nunca."
+    },
+    "slide": {
+     "unit": "lat",
+     "from": -20,
+     "to": 60,
+     "step": 0.1,
+     "at": 40.7,
+     "solve": 0
+    },
+    "rows": [
+     {
+      "what": "up:Polaris",
+      "name": {
+       "en": "Height of Polaris",
+       "es": "Altura de la Polar"
+      }
+     }
+    ],
+    "look": {
+     "az": 0,
+     "alt": 27,
+     "fov": 74
+    },
+    "mark": [
+     "Polaris"
+    ]
+   },
+   {
+    "say": {
+     "en": "Back in New York. Let five hours of the night go by, and watch what does not move.",
+     "es": "De vuelta en Nueva York. Deja pasar cinco horas de la noche y mira qué no se mueve."
+    },
+    "goal": {
+     "slid": 300
+    },
+    "after": {
+     "en": "Everything turns around Polaris. It is itself a little off the true pole, about 0.6°, so it draws a circle too, a very small one.",
+     "es": "Todo gira alrededor de la Polar. Ella misma está un poco apartada del polo verdadero, unos 0,6°, así que también traza un círculo, muy pequeño."
+    },
+    "slide": {
+     "unit": "min",
+     "from": 0,
+     "to": 540,
+     "step": 1,
+     "at": 0,
+     "solve": 300
+    },
+    "rows": [
+     {
+      "what": "up:Polaris",
+      "name": {
+       "en": "Height of Polaris",
+       "es": "Altura de la Polar"
+      }
+     },
+     {
+      "what": "up:Dubhe",
+      "name": {
+       "en": "Height of Dubhe",
+       "es": "Altura de Dubhe"
+      }
+     }
+    ],
+    "look": {
+     "az": 0,
+     "alt": 40,
+     "fov": 84
+    },
+    "mark": [
+     "Polaris",
+     "Dubhe"
+    ]
+   },
+   {
+    "say": {
+     "en": "What makes Polaris so useful?",
+     "es": "¿Por qué es tan útil la Polar?"
+    },
+    "goal": {
+     "ask": 1
+    },
+    "options": [
+     {
+      "text": {
+       "en": "It is the brightest star.",
+       "es": "Es la estrella más brillante."
+      },
+      "reply": {
+       "en": "No. Many stars are brighter. Sirius is the brightest in the night sky.",
+       "es": "No. Muchas estrellas brillan más. La más brillante de la noche es Sirio."
+      }
+     },
+     {
+      "text": {
+       "en": "It stands almost above the earth’s north pole.",
+       "es": "Está casi encima del polo norte de la Tierra."
+      },
+      "reply": {
+       "en": "Yes. The earth turns under it, so it alone seems to stand still. That is luck, and it will not last: the axis sways, and 4,500 years ago another star had that place.",
+       "es": "Sí. La Tierra gira debajo de ella, y por eso solo ella parece quieta. Es casualidad y no durará: el eje se balancea, y hace 4500 años otra estrella ocupaba ese lugar."
+      }
+     },
+     {
+      "text": {
+       "en": "It is the closest star.",
+       "es": "Es la estrella más cercana."
+      },
+      "reply": {
+       "en": "No. Polaris is hundreds of light years away. The closest star is the sun.",
+       "es": "No. La Polar está a cientos de años luz. La estrella más cercana es el Sol."
+      }
+     }
+    ]
+   }
+  ],
+  "outside": {
+   "en": "On a clear night north of the equator, find the ladle, then Polaris. Hold a fist at arm’s length: it covers roughly 10°. Count fists from the horizon up to Polaris, and you have your latitude.",
+   "es": "En una noche clara, al norte del ecuador, busca el cazo y luego la Polar. Un puño con el brazo estirado cubre unos 10°. Cuenta puños del horizonte a la Polar y tendrás tu latitud."
+  },
+  "more": [
+   {
+    "url": "two-skies.html#pole-star",
+    "name": {
+     "en": "The pole star of the pyramids beside ours",
+     "es": "La estrella polar de las pirámides junto a la nuestra"
+    }
+   },
+   {
+    "url": "codex/polaris.html",
+    "name": {
+     "en": "Polaris in the Codex",
+     "es": "La Polar en el Códice"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "NASA",
+    "title": "What is the North Star and How Do You Find It?",
+    "url": "https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/",
+    "for": {
+     "en": "Finding Polaris, and why it stands still",
+     "es": "Cómo encontrar la Polar, y por qué está quieta"
+    }
+   },
+   {
+    "who": "Daniel V. Schroeder, Weber State University",
+    "title": "Understanding Astronomy: Motion of the Stars",
+    "url": "https://physics.weber.edu/schroeder/ua/starmotion.html",
+    "for": {
+     "en": "15 degrees an hour, four minutes a night, and the pole’s height",
+     "es": "15 grados por hora, cuatro minutos por noche, y la altura del polo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "turning",
+  "title": {
+   "en": "Who is turning?",
+   "es": "¿Quién gira?"
+  },
+  "minutes": 5,
+  "place": {
+   "en": "Mexico City",
+   "es": "Ciudad de México",
+   "lat": 19.43,
+   "lon": -99.13
+  },
+  "at": [
+   2027,
+   1,
+   10,
+   19,
+   0
+  ],
+  "look": {
+   "az": 140,
+   "alt": 42,
+   "fov": 104
+  },
+  "layers": {},
+  "learn": {
+   "en": "See the sky move in an hour, a night and a season, and say why.",
+   "es": "Ver moverse el cielo en una hora, una noche y una estación, y decir por qué."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "A January evening in Mexico City. Orion has risen in the east, with three stars in a short row for a belt. Tap Betelgeuse, the reddish star on one side of the belt.",
+     "es": "Una tarde de enero en Ciudad de México. Orión ha salido por el este, con tres estrellas en fila como cinturón. Toca Betelgeuse, la estrella rojiza a un lado del cinturón."
+    },
+    "goal": {
+     "pick": [
+      "Betelgeuse"
+     ]
+    },
+    "after": {
+     "en": "Betelgeuse. Remember how high it stands.",
+     "es": "Betelgeuse. Recuerda a qué altura está."
+    },
+    "look": {
+     "az": 100,
+     "alt": 28,
+     "fov": 70
+    }
+   },
+   {
+    "say": {
+     "en": "Let the night run until Betelgeuse is due south, at its highest.",
+     "es": "Deja correr la noche hasta que Betelgeuse esté justo al sur, en lo más alto."
+    },
+    "goal": {
+     "what": "az:Betelgeuse",
+     "is": 180,
+     "by": 9
+    },
+    "after": {
+     "en": "That took a little over three and a half hours. The whole sky moves about 15° an hour, a full circle in just under a day.",
+     "es": "Han pasado algo más de tres horas y media. Todo el cielo se mueve unos 15° por hora, un círculo completo en algo menos de un día."
+    },
+    "slide": {
+     "unit": "min",
+     "from": 0,
+     "to": 480,
+     "step": 1,
+     "at": 0,
+     "solve": 215
+    },
+    "rows": [
+     {
+      "what": "up:Betelgeuse",
+      "name": {
+       "en": "Height of Betelgeuse",
+       "es": "Altura de Betelgeuse"
+      }
+     }
+    ],
+    "mark": [
+     "Betelgeuse"
+    ],
+    "look": {
+     "az": 150,
+     "alt": 50,
+     "fov": 110
+    }
+   },
+   {
+    "say": {
+     "en": "From what you have just seen alone, which is turning, the sky or the earth?",
+     "es": "Solo por lo que acabas de ver, ¿qué gira, el cielo o la Tierra?"
+    },
+    "goal": {
+     "ask": 2
+    },
+    "options": [
+     {
+      "text": {
+       "en": "The sky, plainly.",
+       "es": "El cielo, es evidente."
+      },
+      "reply": {
+       "en": "It looks that way, and most people believed it for thousands of years. But a turning earth would look exactly the same.",
+       "es": "Lo parece, y casi todo el mundo lo creyó durante miles de años. Pero una Tierra que gira se vería exactamente igual."
+      }
+     },
+     {
+      "text": {
+       "en": "The earth, plainly.",
+       "es": "La Tierra, es evidente."
+      },
+      "reply": {
+       "en": "It is the earth. But this view does not show it: a turning sky would look exactly the same.",
+       "es": "Es la Tierra. Pero esta vista no lo demuestra: un cielo que girase se vería exactamente igual."
+      }
+     },
+     {
+      "text": {
+       "en": "This view cannot tell.",
+       "es": "Esta vista no puede decirlo."
+      },
+      "reply": {
+       "en": "Yes. Both would look the same from here. It took other evidence to show that the earth turns, and in Galileo’s time defending a moving earth could cost you your freedom.",
+       "es": "Sí. Desde aquí, las dos cosas se verían igual. Hicieron falta otras pruebas para mostrar que gira la Tierra, y en tiempos de Galileo defender que se movía podía costarte la libertad."
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "Now keep the clock at seven in the evening and let whole days go by, until Betelgeuse is due south at that hour.",
+     "es": "Ahora deja el reloj en las siete de la tarde y haz pasar días enteros, hasta que Betelgeuse esté al sur a esa hora."
+    },
+    "goal": {
+     "what": "az:Betelgeuse",
+     "is": 180,
+     "by": 12
+    },
+    "after": {
+     "en": "Not quite two months later, the same star is over three and a half hours further on at the same hour. Each star rises about four minutes earlier every day, because the earth also moves around the sun. That is why each season has its own stars.",
+     "es": "Casi dos meses después, la misma estrella va más de tres horas y media adelantada a la misma hora. Cada estrella sale unos cuatro minutos antes cada día, porque la Tierra también se mueve alrededor del Sol. Por eso cada estación tiene sus estrellas."
+    },
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 120,
+     "step": 1,
+     "at": 0,
+     "solve": 55
+    },
+    "rows": [
+     {
+      "what": "up:Betelgeuse",
+      "name": {
+       "en": "Height of Betelgeuse",
+       "es": "Altura de Betelgeuse"
+      }
+     }
+    ],
+    "mark": [
+     "Betelgeuse"
+    ],
+    "look": {
+     "az": 150,
+     "alt": 50,
+     "fov": 110
+    }
+   },
+   {
+    "say": {
+     "en": "In the middle of June nobody sees Orion at night. Where is it?",
+     "es": "A mediados de junio nadie ve Orión de noche. ¿Dónde está?"
+    },
+    "goal": {
+     "ask": 0
+    },
+    "options": [
+     {
+      "text": {
+       "en": "In the daytime sky, near the sun.",
+       "es": "En el cielo de día, cerca del Sol."
+      },
+      "reply": {
+       "en": "Yes. It is up while the sun is up, and daylight hides it.",
+       "es": "Sí. Está sobre el horizonte a la vez que el Sol, y la luz del día lo oculta."
+      }
+     },
+     {
+      "text": {
+       "en": "Farther away from us.",
+       "es": "Más lejos de nosotros."
+      },
+      "reply": {
+       "en": "No. Its stars are hundreds of light years away. Our own small circle around the sun changes nothing about that.",
+       "es": "No. Sus estrellas están a cientos de años luz. Nuestro pequeño círculo alrededor del Sol no cambia nada en eso."
+      }
+     },
+     {
+      "text": {
+       "en": "Under the horizon, all day and all night.",
+       "es": "Bajo el horizonte, todo el día y toda la noche."
+      },
+      "reply": {
+       "en": "No. It rises and sets each day as always, but together with the sun.",
+       "es": "No. Sale y se pone cada día como siempre, pero a la vez que el Sol."
+      }
+     }
+    ]
+   }
+  ],
+  "outside": {
+   "en": "Pick a bright star beside a roof or a tree and note the time. Stand in the same spot the next night. It will be there about four minutes earlier.",
+   "es": "Elige una estrella brillante junto a un tejado o un árbol y apunta la hora. Ponte en el mismo sitio la noche siguiente. Estará ahí unos cuatro minutos antes."
+  },
+  "more": [
+   {
+    "url": "museum/galileo.html",
+    "name": {
+     "en": "Film: Galileo and the moving earth",
+     "es": "Película: Galileo y la Tierra que se mueve"
+    }
+   },
+   {
+    "url": "celestial-globe.html",
+    "name": {
+     "en": "Turn the whole sky by hand",
+     "es": "Gira todo el cielo con la mano"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "Daniel V. Schroeder, Weber State University",
+    "title": "Understanding Astronomy: Motion of the Stars",
+    "url": "https://physics.weber.edu/schroeder/ua/starmotion.html",
+    "for": {
+     "en": "15 degrees an hour, four minutes a night, and the pole’s height",
+     "es": "15 grados por hora, cuatro minutos por noche, y la altura del polo"
+    }
+   }
+  ]
+ },
+ {
+  "id": "wanderers",
+  "title": {
+   "en": "Tell a planet from a star",
+   "es": "Distingue un planeta de una estrella"
+  },
+  "minutes": 6,
+  "place": {
+   "en": "New York",
+   "es": "Nueva York",
+   "lat": 40.71,
+   "lon": -74.01
+  },
+  "at": [
+   2026,
+   11,
+   25,
+   23,
+   0
+  ],
+  "look": {
+   "see": "Regulus",
+   "fov": 36
+  },
+  "layers": {
+   "air": false,
+   "ground": false
+  },
+  "learn": {
+   "en": "Know a planet by its wandering, and see the puzzle that took 2,000 years.",
+   "es": "Reconocer un planeta por su vagar, y ver el enigma que duró 2000 años."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "The daylight and the ground are taken away here, so that we can watch the same stars for months. Two bright points beside the star Regulus are not stars. One is Jupiter. The reddish one is Mars. Tap Mars.",
+     "es": "Aquí hemos quitado la luz del día y el suelo, para poder mirar las mismas estrellas durante meses. Dos puntos brillantes junto a la estrella Regulus no son estrellas. Uno es Júpiter. El rojizo es Marte. Toca Marte."
+    },
+    "goal": {
+     "pick": [
+      "mars"
+     ]
+    },
+    "after": {
+     "en": "Mars. In one night you could hardly tell. Planet comes from a Greek word for wanderer, and wandering takes time.",
+     "es": "Marte. En una sola noche casi no se nota. Planeta viene de una palabra griega que significa errante, y errar lleva tiempo."
+    },
+    "mark": [
+     "Regulus"
+    ],
+    "under": true
+   },
+   {
+    "say": {
+     "en": "Let the nights go by until Mars stops moving among the stars.",
+     "es": "Deja pasar las noches hasta que Marte deje de moverse entre las estrellas."
+    },
+    "goal": {
+     "what": "drift:mars",
+     "is": 0,
+     "by": 0.07,
+     "before": 80
+    },
+    "after": {
+     "en": "Around 11 January 2027 Mars stands still. Watch what it does next.",
+     "es": "Hacia el 11 de enero de 2027, Marte se detiene. Mira lo que hace después."
+    },
+    "slide": {
+     "unit": "starday",
+     "from": 0,
+     "to": 170,
+     "step": 1,
+     "at": 0,
+     "solve": 47
+    },
+    "rows": [
+     {
+      "what": "drift:mars",
+      "name": {
+       "en": "Mars, among the stars",
+       "es": "Marte, entre las estrellas"
+      }
+     },
+     {
+      "what": "gap:mars:Regulus",
+      "name": {
+       "en": "From Regulus",
+       "es": "Distancia a Regulus"
+      }
+     }
+    ],
+    "trail": "mars",
+    "mark": [
+     "Regulus"
+    ],
+    "under": true
+   },
+   {
+    "say": {
+     "en": "Go on until it has turned back and stops a second time.",
+     "es": "Sigue hasta que haya dado la vuelta y se detenga por segunda vez."
+    },
+    "goal": {
+     "what": "drift:mars",
+     "is": 0,
+     "by": 0.07,
+     "after": 90
+    },
+    "after": {
+     "en": "For nearly three months Mars went backward. Mars did not turn. The earth is faster and overtook it, as a train you pass seems to slide back. Before that was understood, astronomers explained the loop with circles upon circles, and predicted it quite well.",
+     "es": "Durante casi tres meses, Marte fue hacia atrás. Marte no dio la vuelta. La Tierra es más rápida y lo adelantó, igual que un tren al que adelantas parece deslizarse hacia atrás. Antes de entenderlo, los astrónomos explicaban el lazo con círculos sobre círculos, y lo predecían bastante bien."
+    },
+    "slide": {
+     "unit": "starday",
+     "from": 0,
+     "to": 170,
+     "step": 1,
+     "at": 47,
+     "solve": 128
+    },
+    "rows": [
+     {
+      "what": "drift:mars",
+      "name": {
+       "en": "Mars, among the stars",
+       "es": "Marte, entre las estrellas"
+      }
+     },
+     {
+      "what": "gap:mars:Regulus",
+      "name": {
+       "en": "From Regulus",
+       "es": "Distancia a Regulus"
+      }
+     }
+    ],
+    "trail": "mars",
+    "mark": [
+     "Regulus"
+    ],
+    "under": true
+   },
+   {
+    "say": {
+     "en": "The golden line is the sun’s path through the year. You want to find a planet tonight. Where do you look?",
+     "es": "La línea dorada es el camino del Sol a lo largo del año. Quieres encontrar un planeta esta noche. ¿Dónde miras?"
+    },
+    "goal": {
+     "ask": 0
+    },
+    "options": [
+     {
+      "text": {
+       "en": "Near that line.",
+       "es": "Cerca de esa línea."
+      },
+      "reply": {
+       "en": "Yes. The planets circle the sun on nearly the same flat plane as the earth, so they all keep close to one line.",
+       "es": "Sí. Los planetas giran alrededor del Sol casi en el mismo plano que la Tierra, así que todos siguen de cerca una misma línea."
+      }
+     },
+     {
+      "text": {
+       "en": "Near Polaris.",
+       "es": "Cerca de la Polar."
+      },
+      "reply": {
+       "en": "No. No planet ever gets there. They all stay near the sun’s path.",
+       "es": "No. Ningún planeta llega nunca allí. Todos se quedan cerca del camino del Sol."
+      }
+     },
+     {
+      "text": {
+       "en": "Anywhere.",
+       "es": "En cualquier parte."
+      },
+      "reply": {
+       "en": "No. The planets keep to a narrow band along the sun’s path.",
+       "es": "No. Los planetas se mantienen en una franja estrecha a lo largo del camino del Sol."
+      }
+     }
+    ],
+    "layers": {
+     "ecliptic": true
+    },
+    "look": {
+     "see": "Regulus",
+     "fov": 80
+    }
+   },
+   {
+    "say": {
+     "en": "A friend photographs a bright point that is on no star chart. What is the best first question?",
+     "es": "Un amigo fotografía un punto brillante que no está en ningún mapa de estrellas. ¿Cuál es la mejor primera pregunta?"
+    },
+    "goal": {
+     "ask": 1
+    },
+    "options": [
+     {
+      "text": {
+       "en": "What does it want to tell us?",
+       "es": "¿Qué quiere decirnos?"
+      },
+      "reply": {
+       "en": "That question has been asked for thousands of years. It is a question of belief. A photograph cannot answer it.",
+       "es": "Esa pregunta se ha hecho durante miles de años. Es una pregunta de creencia. Una fotografía no puede responderla."
+      }
+     },
+     {
+      "text": {
+       "en": "Which planets were near there that night?",
+       "es": "¿Qué planetas estaban ahí esa noche?"
+      },
+      "reply": {
+       "en": "Yes. Star charts leave out the planets because they move. Look up the date first, then think of rarer things.",
+       "es": "Sí. Los mapas de estrellas omiten los planetas porque se mueven. Primero mira la fecha y después piensa en cosas más raras."
+      }
+     },
+     {
+      "text": {
+       "en": "Is it a new star?",
+       "es": "¿Es una estrella nueva?"
+      },
+      "reply": {
+       "en": "It might be, but bright new stars are very rare and planets are always about. Rule out the common thing first.",
+       "es": "Podría ser, pero las estrellas nuevas brillantes son muy raras y planetas hay siempre. Descarta primero lo corriente."
+      }
+     }
+    ]
+   }
+  ],
+  "outside": {
+   "en": "Look for a bright point that does not twinkle much. Sketch it with two stars beside it. Sketch again a week or two later. If it has moved, you have found a wanderer yourself.",
+   "es": "Busca un punto brillante que no titile mucho. Dibújalo con dos estrellas al lado. Vuelve a dibujarlo una o dos semanas después. Si se ha movido, has encontrado tú mismo un errante."
+  },
+  "more": [
+   {
+    "url": "sky-laboratory.html#loops",
+    "name": {
+     "en": "Experiment: make a planet turn back",
+     "es": "Experimento: haz retroceder un planeta"
+    }
+   },
+   {
+    "url": "age-of-discovery.html#mars",
+    "name": {
+     "en": "Eight minutes of Mars",
+     "es": "Ocho minutos de Marte"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "NASA, Astronomy Picture of the Day",
+    "title": "Mars in the Loop",
+    "url": "https://science.nasa.gov/image-article/apod-2018-november-8-mars-in-the-loop/",
+    "for": {
+     "en": "Why Mars seems to go backward",
+     "es": "Por qué Marte parece ir hacia atrás"
+    }
+   }
+  ]
+ },
+ {
+  "id": "moon",
+  "title": {
+   "en": "Read the moon",
+   "es": "Lee la Luna"
+  },
+  "minutes": 6,
+  "place": {
+   "en": "New York",
+   "es": "Nueva York",
+   "lat": 40.71,
+   "lon": -74.01
+  },
+  "at": [
+   2027,
+   1,
+   8,
+   18,
+   0
+  ],
+  "look": {
+   "az": 178,
+   "alt": 34,
+   "fov": 128
+  },
+  "layers": {
+   "figures": false
+  },
+  "close": "moon",
+  "learn": {
+   "en": "Say from the moon’s shape where the sun is, and catch a story that cannot be true.",
+   "es": "Decir por la forma de la Luna dónde está el Sol, y descubrir un relato que no puede ser cierto."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "It is six in the evening, a good hour after sunset. A thin moon stands in the southwest. Tap it.",
+     "es": "Son las seis de la tarde, algo más de una hora después de ponerse el Sol. Hay una luna fina en el suroeste. Tócala."
+    },
+    "goal": {
+     "pick": [
+      "moon"
+     ]
+    },
+    "after": {
+     "en": "Its bright side points to where the sun went down.",
+     "es": "Su lado brillante apunta hacia donde se puso el Sol."
+    },
+    "hold": {
+     "unit": "day",
+     "from": 0,
+     "to": 29,
+     "step": 1,
+     "at": 2,
+     "solve": 2
+    },
+    "look": {
+     "az": 232,
+     "alt": 18,
+     "fov": 52
+    }
+   },
+   {
+    "say": {
+     "en": "Stay at six in the evening and let days go by until the moon is half lit.",
+     "es": "Quédate a las seis de la tarde y deja pasar días hasta que la Luna esté medio iluminada."
+    },
+    "goal": {
+     "what": "lit:moon",
+     "is": 0.5,
+     "by": 0.07,
+     "before": 12
+    },
+    "after": {
+     "en": "One week after the new moon it is half lit and stands in the south at sunset, a quarter of the sky from the sun. It will set around midnight.",
+     "es": "Una semana después de la luna nueva, está medio iluminada y se ve al sur cuando se pone el Sol, a un cuarto de cielo de él. Se pondrá hacia medianoche."
+    },
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 29,
+     "step": 1,
+     "at": 2,
+     "solve": 7
+    },
+    "rows": [
+     {
+      "what": "lit:moon",
+      "name": {
+       "en": "Lit part",
+       "es": "Parte iluminada"
+      }
+     },
+     {
+      "what": "up:moon",
+      "name": {
+       "en": "Height of the moon",
+       "es": "Altura de la Luna"
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "Go on until it is full.",
+     "es": "Sigue hasta que esté llena."
+    },
+    "goal": {
+     "what": "lit:moon",
+     "min": 0.985
+    },
+    "after": {
+     "en": "The full moon rises in the east around the time the sun goes down in the west. The two stand opposite each other, with us in between. So we see the whole sunlit side.",
+     "es": "La luna llena sale por el este más o menos cuando el Sol se pone por el oeste. Están uno frente a otro, con nosotros en medio. Por eso vemos toda la cara iluminada."
+    },
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 29,
+     "step": 1,
+     "at": 7,
+     "solve": 13
+    },
+    "rows": [
+     {
+      "what": "lit:moon",
+      "name": {
+       "en": "Lit part",
+       "es": "Parte iluminada"
+      }
+     },
+     {
+      "what": "up:moon",
+      "name": {
+       "en": "Height of the moon",
+       "es": "Altura de la Luna"
+      }
+     }
+    ],
+    "look": {
+     "az": 118,
+     "alt": 36,
+     "fov": 128
+    }
+   },
+   {
+    "say": {
+     "en": "What makes the dark part of a half moon dark?",
+     "es": "¿Por qué está oscura la parte oscura de una media luna?"
+    },
+    "goal": {
+     "ask": 2
+    },
+    "options": [
+     {
+      "text": {
+       "en": "The earth’s shadow.",
+       "es": "La sombra de la Tierra."
+      },
+      "reply": {
+       "en": "Many people think so. But at half moon the sun, the earth and the moon form a corner, and our shadow points elsewhere. It reaches the moon only in a lunar eclipse.",
+       "es": "Mucha gente lo cree. Pero con media luna, el Sol, la Tierra y la Luna forman una esquina, y nuestra sombra apunta a otra parte. Solo llega a la Luna en un eclipse lunar."
+      }
+     },
+     {
+      "text": {
+       "en": "Clouds on the moon.",
+       "es": "Nubes en la Luna."
+      },
+      "reply": {
+       "en": "No. The moon has no clouds.",
+       "es": "No. En la Luna no hay nubes."
+      }
+     },
+     {
+      "text": {
+       "en": "It is night there.",
+       "es": "Allí es de noche."
+      },
+      "reply": {
+       "en": "Yes. One half of the moon always lies in sunlight. The shape changes because we see that half from different sides.",
+       "es": "Sí. Una mitad de la Luna siempre recibe la luz del Sol. La forma cambia porque vemos esa mitad desde distintos lados."
+      }
+     }
+    ],
+    "hold": {
+     "unit": "day",
+     "from": 0,
+     "to": 29,
+     "step": 1,
+     "at": 7,
+     "solve": 7
+    }
+   },
+   {
+    "say": {
+     "en": "Someone testifies: “It was midnight in New York, and the full moon was just rising.” What does the sky say?",
+     "es": "Alguien declara: «Era medianoche en Nueva York y la luna llena acababa de salir». ¿Qué dice el cielo?"
+    },
+    "goal": {
+     "ask": 0
+    },
+    "options": [
+     {
+      "text": {
+       "en": "That cannot have been so.",
+       "es": "No pudo ser así."
+      },
+      "reply": {
+       "en": "Right. A full moon rises near sunset and stands at its highest around midnight. The witness may be wrong about the hour, the shape or the night. That is a reason to ask again, not proof of a lie.",
+       "es": "Exacto. Una luna llena sale hacia la puesta del Sol y está en lo más alto hacia medianoche. El testigo puede equivocarse en la hora, la forma o la noche. Es motivo para volver a preguntar, no la prueba de una mentira."
+      }
+     },
+     {
+      "text": {
+       "en": "That happens every month.",
+       "es": "Eso pasa todos los meses."
+      },
+      "reply": {
+       "en": "No. The moon that rises around midnight is the shrinking half moon, about a week after full.",
+       "es": "No. La luna que sale hacia medianoche es la media luna menguante, una semana después de la llena."
+      }
+     },
+     {
+      "text": {
+       "en": "Only in winter.",
+       "es": "Solo en invierno."
+      },
+      "reply": {
+       "en": "No. In every season a full moon stands opposite the sun, so at New York it rises near sunset.",
+       "es": "No. En cualquier estación, la luna llena está frente al Sol, así que en Nueva York sale hacia la puesta del Sol."
+      }
+     }
+    ],
+    "at": [
+     2027,
+     1,
+     22,
+     0,
+     0
+    ],
+    "look": {
+     "az": 180,
+     "alt": 46,
+     "fov": 120
+    }
+   }
+  ],
+  "outside": {
+   "en": "Look at the moon at the same hour on three evenings. Draw its shape and its place. It moves east by about 12° a day, more than a fist at arm’s length.",
+   "es": "Mira la Luna a la misma hora tres tardes seguidas. Dibuja su forma y su lugar. Se mueve hacia el este unos 12° al día, más que un puño con el brazo estirado."
+  },
+  "more": [
+   {
+    "url": "sky-laboratory.html#moon",
+    "name": {
+     "en": "Experiment: make a half moon",
+     "es": "Experimento: haz una media luna"
+    }
+   },
+   {
+    "url": "codex/moon.html",
+    "name": {
+     "en": "The moon in the Codex",
+     "es": "La Luna en el Códice"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "OpenStax, Astronomy 2e",
+    "title": "Phases and Motions of the Moon",
+    "url": "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon",
+    "for": {
+     "en": "The phases, the hours of rising, and the mistake about the shadow",
+     "es": "Las fases, las horas de salida y el error de la sombra"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sun-year",
+  "title": {
+   "en": "Follow the sun for a year",
+   "es": "Sigue al Sol durante un año"
+  },
+  "minutes": 6,
+  "place": {
+   "en": "New York",
+   "es": "Nueva York",
+   "lat": 40.71,
+   "lon": -74.01
+  },
+  "at": [
+   2027,
+   1,
+   1,
+   12,
+   0
+  ],
+  "look": {
+   "az": 180,
+   "alt": 38,
+   "fov": 104
+  },
+  "layers": {
+   "figures": false
+  },
+  "learn": {
+   "en": "Read the season from the noon sun, and say what does not cause it.",
+   "es": "Leer la estación en el Sol de mediodía, y decir qué no la causa."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "It is noon in New York on 1 January. Let the days go by until the noon sun is as high as it ever gets.",
+     "es": "Es mediodía en Nueva York, el 1 de enero. Deja pasar los días hasta que el Sol de mediodía esté lo más alto posible."
+    },
+    "goal": {
+     "what": "up:sun",
+     "min": 72.3
+    },
+    "after": {
+     "en": "Around 21 June, 73° up. That is the summer solstice, the longest day in the north.",
+     "es": "Hacia el 21 de junio, a 73° de altura. Es el solsticio de verano, el día más largo en el norte."
+    },
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 364,
+     "step": 1,
+     "at": 0,
+     "solve": 171
+    },
+    "rows": [
+     {
+      "what": "up:sun",
+      "name": {
+       "en": "Height of the noon sun",
+       "es": "Altura del Sol a mediodía"
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "Now find the day when it is lowest.",
+     "es": "Ahora busca el día en que está más bajo."
+    },
+    "goal": {
+     "what": "up:sun",
+     "max": 26.2
+    },
+    "after": {
+     "en": "Around 21 December, only 26° up. The same sunlight is spread over more than twice as much ground at noon as in June, and the day is short. That is winter.",
+     "es": "Hacia el 21 de diciembre, a solo 26°. A mediodía, la misma luz se reparte sobre más del doble de suelo que en junio, y el día es corto. Eso es el invierno."
+    },
+    "slide": {
+     "unit": "day",
+     "from": 0,
+     "to": 364,
+     "step": 1,
+     "at": 171,
+     "solve": 354
+    },
+    "rows": [
+     {
+      "what": "up:sun",
+      "name": {
+       "en": "Height of the noon sun",
+       "es": "Altura del Sol a mediodía"
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "Why is it cold in New York in January?",
+     "es": "¿Por qué hace frío en Nueva York en enero?"
+    },
+    "goal": {
+     "ask": 1
+    },
+    "options": [
+     {
+      "text": {
+       "en": "The earth is then farthest from the sun.",
+       "es": "La Tierra está entonces más lejos del Sol."
+      },
+      "reply": {
+       "en": "The opposite is true. The earth is closest to the sun in January. And while New York freezes, Sydney has summer.",
+       "es": "Es al revés. La Tierra está más cerca del Sol en enero. Y mientras Nueva York se hiela, en Sídney es verano."
+      }
+     },
+     {
+      "text": {
+       "en": "The north is then tilted away from the sun.",
+       "es": "El norte está entonces inclinado hacia el lado contrario del Sol."
+      },
+      "reply": {
+       "en": "Yes. The earth’s axis leans always the same way. On one side of the orbit the north leans toward the sun, on the other away from it.",
+       "es": "Sí. El eje de la Tierra se inclina siempre hacia el mismo lado. En una parte de la órbita, el norte mira hacia el Sol, y en la otra, hacia el lado contrario."
+      }
+     },
+     {
+      "text": {
+       "en": "The sun gives less light in winter.",
+       "es": "El Sol da menos luz en invierno."
+      },
+      "reply": {
+       "en": "No. The sun shines the same. Less of its light falls on each piece of ground in the north.",
+       "es": "No. El Sol brilla igual. Es menor la luz que cae sobre cada trozo de suelo en el norte."
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "It is noon on 21 June. Travel south until the sun stands straight overhead.",
+     "es": "Es mediodía del 21 de junio. Viaja hacia el sur hasta que el Sol esté justo encima de ti."
+    },
+    "goal": {
+     "what": "up:sun",
+     "min": 88.9
+    },
+    "after": {
+     "en": "You are at about 23.4° north, the tropic. An upright stick has no shadow here at this moment. In Egypt a place near this line helped Eratosthenes to measure the earth, over 2,200 years ago.",
+     "es": "Estás a unos 23,4° norte, en el trópico. Un palo vertical no da sombra aquí en este momento. En Egipto, un lugar cerca de esta línea ayudó a Eratóstenes a medir la Tierra, hace más de 2200 años."
+    },
+    "at": [
+     2027,
+     6,
+     21,
+     12,
+     0
+    ],
+    "slide": {
+     "unit": "lat",
+     "from": -10,
+     "to": 60,
+     "step": 0.1,
+     "at": 40.7,
+     "solve": 23.4
+    },
+    "rows": [
+     {
+      "what": "up:sun",
+      "name": {
+       "en": "Height of the noon sun",
+       "es": "Altura del Sol a mediodía"
+      }
+     }
+    ],
+    "look": {
+     "az": 180,
+     "alt": 58,
+     "fov": 110
+    }
+   },
+   {
+    "say": {
+     "en": "On the day of the March equinox, where does the sun rise?",
+     "es": "El día del equinoccio de marzo, ¿por dónde sale el Sol?"
+    },
+    "goal": {
+     "ask": 0
+    },
+    "options": [
+     {
+      "text": {
+       "en": "Due east, nearly everywhere on earth.",
+       "es": "Justo por el este, en casi toda la Tierra."
+      },
+      "reply": {
+       "en": "Yes. Only at the poles does it do something else: there it circles along the horizon.",
+       "es": "Sí. Solo en los polos hace otra cosa: allí da vueltas a lo largo del horizonte."
+      }
+     },
+     {
+      "text": {
+       "en": "In the northeast.",
+       "es": "Por el noreste."
+      },
+      "reply": {
+       "en": "That is its place in June.",
+       "es": "Ese es su sitio en junio."
+      }
+     },
+     {
+      "text": {
+       "en": "In the southeast.",
+       "es": "Por el sureste."
+      },
+      "reply": {
+       "en": "That is its place in December.",
+       "es": "Ese es su sitio en diciembre."
+      }
+     }
+    ],
+    "at": [
+     2027,
+     3,
+     20,
+     6,
+     15
+    ],
+    "look": {
+     "az": 90,
+     "alt": 14,
+     "fov": 70
+    }
+   }
+  ],
+  "outside": {
+   "en": "Mark the tip of a post’s shadow at noon once a week. Never look at the sun itself. After two months you will have drawn part of the year.",
+   "es": "Marca la punta de la sombra de un poste a mediodía una vez por semana. No mires nunca al Sol. En dos meses habrás dibujado parte del año."
+  },
+  "more": [
+   {
+    "url": "sky-laboratory.html#seasons",
+    "name": {
+     "en": "Experiment: take summer away",
+     "es": "Experimento: quita el verano"
+    }
+   },
+   {
+    "url": "age-of-discovery.html#shadow",
+    "name": {
+     "en": "The shadow that measured the earth",
+     "es": "La sombra que midió la Tierra"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "NASA Space Place",
+    "title": "What Causes the Seasons?",
+    "url": "https://spaceplace.nasa.gov/seasons/en",
+    "for": {
+     "en": "The tilt, and that the earth is closest in January",
+     "es": "La inclinación, y que la Tierra está más cerca en enero"
+    }
+   }
+  ]
+ },
+ {
+  "id": "old-record",
+  "title": {
+   "en": "Question an old record",
+   "es": "Interroga un registro antiguo"
+  },
+  "minutes": 6,
+  "place": {
+   "en": "Babylon, Iraq",
+   "es": "Babilonia, Irak",
+   "lat": 32.54,
+   "lon": 44.42
+  },
+  "at": [
+   -135,
+   4,
+   15,
+   8,
+   23
+  ],
+  "look": {
+   "see": "sun",
+   "fov": 78
+  },
+  "layers": {
+   "figures": false
+  },
+  "learn": {
+   "en": "Hold a written record against the sky, and say what a match does not prove.",
+   "es": "Comparar un registro escrito con el cielo, y decir qué no prueba una coincidencia."
+  },
+  "steps": [
+   {
+    "say": {
+     "en": "Two clay tablets from Babylon say that the sun was eclipsed after sunrise and became entirely dark. The day is 15 April, 136 BCE. Move through the morning until it happens.",
+     "es": "Dos tablillas de arcilla de Babilonia dicen que el Sol se eclipsó después del amanecer y se oscureció por completo. El día es el 15 de abril de 136 a. C. Recorre la mañana hasta que ocurra."
+    },
+    "goal": {
+     "what": "hidden",
+     "min": 0.9995
+    },
+    "after": {
+     "en": "The computed sky goes dark over Babylon. The record can be true. One caution: the rule for the clock of that time was itself drawn from old eclipse records, so this check is not fully independent.",
+     "es": "El cielo calculado se oscurece sobre Babilonia. El registro puede ser cierto. Una advertencia: la regla para la hora de aquella época salió ella misma de viejos registros de eclipses, así que la comprobación no es del todo independiente."
+    },
+    "slide": {
+     "unit": "min",
+     "from": -80,
+     "to": 80,
+     "step": 1,
+     "at": -80,
+     "solve": 0
+    },
+    "rows": [
+     {
+      "what": "hidden",
+      "name": {
+       "en": "Sun covered",
+       "es": "Sol cubierto"
+      }
+     },
+     {
+      "what": "up:sun",
+      "name": {
+       "en": "Height of the sun",
+       "es": "Altura del Sol"
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "The tablets name the planets that came out: Venus, Mercury, Jupiter and Mars. Check one. Tap Venus, the brightest point near the sun.",
+     "es": "Las tablillas nombran los planetas que aparecieron: Venus, Mercurio, Júpiter y Marte. Comprueba uno. Toca Venus, el punto más brillante cerca del Sol."
+    },
+    "goal": {
+     "pick": [
+      "venus"
+     ]
+    },
+    "after": {
+     "en": "It is there, and so are the other three. A detail that can be checked is worth more than a dramatic sentence.",
+     "es": "Ahí está, y también los otros tres. Un detalle que se puede comprobar vale más que una frase dramática."
+    },
+    "hold": {
+     "unit": "min",
+     "from": -80,
+     "to": 80,
+     "step": 1,
+     "at": 0,
+     "solve": 0
+    },
+    "look": {
+     "see": "sun",
+     "fov": 92
+    }
+   },
+   {
+    "say": {
+     "en": "The tablets do not name Saturn. What is the best explanation?",
+     "es": "Las tablillas no nombran Saturno. ¿Cuál es la mejor explicación?"
+    },
+    "goal": {
+     "ask": 1
+    },
+    "options": [
+     {
+      "text": {
+       "en": "The scribes were careless.",
+       "es": "Los escribas fueron descuidados."
+      },
+      "reply": {
+       "en": "Check before you blame them. Saturn was below the horizon.",
+       "es": "Compruébalo antes de culparlos. Saturno estaba bajo el horizonte."
+      }
+     },
+     {
+      "text": {
+       "en": "It had not risen or had set.",
+       "es": "No estaba sobre el horizonte."
+      },
+      "reply": {
+       "en": "Yes. In the computed sky Saturn is below the horizon. What a record leaves out can speak for it too.",
+       "es": "Sí. En el cielo calculado, Saturno está bajo el horizonte. Lo que un registro omite también puede hablar a su favor."
+      }
+     },
+     {
+      "text": {
+       "en": "They kept it secret.",
+       "es": "Lo mantuvieron en secreto."
+      },
+      "reply": {
+       "en": "There is no evidence for that, and a simpler reason is at hand: it was below the horizon.",
+       "es": "No hay pruebas de eso, y existe una razón más sencilla: estaba bajo el horizonte."
+      }
+     }
+    ],
+    "hold": {
+     "unit": "min",
+     "from": -80,
+     "to": 80,
+     "step": 1,
+     "at": 0,
+     "solve": 0
+    },
+    "look": {
+     "see": "sun",
+     "fov": 92
+    },
+    "rows": [
+     {
+      "what": "up:saturn",
+      "name": {
+       "en": "Height of Saturn",
+       "es": "Altura de Saturno"
+      }
+     }
+    ]
+   },
+   {
+    "say": {
+     "en": "The sky agrees with the tablets. What has been shown?",
+     "es": "El cielo coincide con las tablillas. ¿Qué se ha demostrado?"
+    },
+    "goal": {
+     "ask": 2
+    },
+    "options": [
+     {
+      "text": {
+       "en": "That the eclipse was a message to the king.",
+       "es": "Que el eclipse era un mensaje para el rey."
+      },
+      "reply": {
+       "en": "No. The scribes may have believed so. The sky can confirm what they saw, never what it meant.",
+       "es": "No. Puede que los escribas lo creyeran. El cielo puede confirmar lo que vieron, nunca lo que significaba."
+      }
+     },
+     {
+      "text": {
+       "en": "That everything on the tablets is true.",
+       "es": "Que todo lo que dicen las tablillas es verdad."
+      },
+      "reply": {
+       "en": "No. Each statement needs its own test.",
+       "es": "No. Cada afirmación necesita su propia prueba."
+      }
+     },
+     {
+      "text": {
+       "en": "That people in Babylon could have seen this, that morning.",
+       "es": "Que en Babilonia se pudo ver esto aquella mañana."
+      },
+      "reply": {
+       "en": "Yes, that and no more. It is still a lot. Because the place and the hour are known, records like this one show how much the turning earth has slowed.",
+       "es": "Sí, eso y nada más. Aun así es mucho. Como se conocen el lugar y la hora, registros como este muestran cuánto se ha frenado el giro de la Tierra."
+      }
+     }
+    ],
+    "hold": {
+     "unit": "min",
+     "from": -80,
+     "to": 80,
+     "step": 1,
+     "at": 0,
+     "solve": 0
+    }
+   }
+  ],
+  "outside": {
+   "en": "Take a sentence about the sky from a novel, a diary or an old newspaper: a date, a place, a moon. Set the Living Sky to it and see whether it fits.",
+   "es": "Toma una frase sobre el cielo de una novela, un diario o un periódico antiguo: una fecha, un lugar, una luna. Pon ahí el Cielo Vivo y mira si encaja."
+  },
+  "more": [
+   {
+    "url": "sky-through-time.html",
+    "name": {
+     "en": "Ten more records to test",
+     "es": "Otros diez registros que poner a prueba"
+    }
+   },
+   {
+    "url": "methodology.html",
+    "name": {
+     "en": "How we weigh evidence",
+     "es": "Cómo evaluamos las pruebas"
+    }
+   }
+  ],
+  "sources": [
+   {
+    "who": "M. Zawilski, Journal for Occultation Astronomy 2023-2",
+    "title": "Ancient Reports of Eclipses and Occultations",
+    "url": "https://www.iota-es.de/JOA/JOA2023_2.pdf",
+    "for": {
+     "en": "What the tablets say",
+     "es": "Lo que dicen las tablillas"
+    }
+   },
+   {
+    "who": "F. Espenak, EclipseWise",
+    "title": "Total Solar Eclipse of −135 April 15",
+    "url": "https://eclipsewise.com/solar/SEprime/-0199--0100/SE-0135Apr15Tprime.html",
+    "for": {
+     "en": "The eclipse, computed independently",
+     "es": "El eclipse, calculado por otra vía"
+    }
+   }
+  ]
+ }
+]
