@@ -91,6 +91,8 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="age-of-discovery.html">{es("Try the instruments", "Prueba los instrumentos")}</a></p></div></section>
 <section class="ob-journey" id="beyond"><div><h2>{es("Beyond Earth", "Más allá de la Tierra")}</h2><p>{es("Fly from the ground to the edge of what can be seen, past ten thousand real stars and ten thousand real galaxies. Stop ten times and find out for yourself how anybody can know such distances.", "Vuela desde el suelo hasta el borde de lo que se puede ver, entre diez mil estrellas reales y diez mil galaxias reales. Detente diez veces y descubre por ti mismo cómo se pueden saber esas distancias.")}</p>
 <p class="mu-row"><a class="ob-go" href="beyond-earth.html">{es("Start the flight", "Empezar el vuelo")}</a></p></div><a href="beyond-earth.html"><img src="assets/img/beyond-earth.webp" width="960" height="540" alt="" loading="lazy"></a></section>
+<section class="ob-journey" id="celestial"><a href="celestial-sanctuary.html"><img src="assets/img/celestial-sanctuary.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Celestial Sanctuary", "Santuario Celeste")}</h2><p>{es("Sit in quiet under the sky of tonight. Or give the year of someone you remember, and find a star whose light set out then and reaches us only now. What you keep stays with you.", "Siéntate en silencio bajo el cielo de esta noche. O da el año de alguien a quien recuerdas y encuentra una estrella cuya luz salió entonces y nos llega ahora. Lo que guardes se queda contigo.")}</p>
+<p class="mu-row"><a class="ob-go" href="celestial-sanctuary.html">{es("Go under the sky", "Ir bajo el cielo")}</a></p></div></section>
 {journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
@@ -105,15 +107,17 @@ def search_index():
     from build_sacred import search_index as sacred
     from build_discovery import search_index as discovery
     from build_beyond import search_index as beyond
+    from build_celestial import search_index as celestial
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + beyond()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + beyond() + celestial()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
     from build_sacred import write as sacred  # the third, The Sacred Sky
     from build_discovery import write as discovery  # the fourth, Age of Discovery
     from build_beyond import write as beyond  # the fifth, Beyond Earth
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); beyond(ctx); return found
+    from build_celestial import write as celestial  # the sixth, the Celestial Sanctuary
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); beyond(ctx); celestial(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context
