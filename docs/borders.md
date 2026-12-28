@@ -18,6 +18,27 @@ Two other sources were looked at and refused. CShapes 2.0 may not be used on a s
 3. **The same rule for every state.** Land counts as occupied when an international body or most states said so, whichever power held it.
 4. **No name beats a wrong name.** Where the source is blank, the panel says "No state is recorded here" and adds that this does not mean nobody lived there.
 
+## Historical Reconstruction
+
+The panel opened from the "Borders by year" row. `assets/js/reconstruction.js` runs it and loads only when a reader opens it or presses Play. `node scripts/test_reconstruction.mjs` checks it.
+
+| Part | What it shows | Where it comes from |
+|---|---|---|
+| Who ruled | One color for each ruling power | The border maps |
+| How it was held | Ruled itself, part of a larger power, occupied, in dispute | The border maps, with the notes in `notes.json` |
+| Political system | Closed autocracy, electoral autocracy, electoral democracy, liberal democracy, from 1900 | V-Dem Country-Year Dataset v16, "Regimes of the World" |
+| Follow an empire | Land held over time | Measured on the border maps by `scripts/build_powers.py` |
+| The history of one place | Every state recorded at that spot since 500 BCE | The border maps |
+
+- **Land held from outside gets no rating of its own.** Coloring a colony like the state that ruled it would hide what the rule was.
+- **A name we cannot match stays "Not rated".** `regimes-1900-1945.txt` lists the matches. Never fill a gap by hand.
+- **What counts as one power** is our choice, written in `powers.json` and named on screen. It says nothing about whether one state was the rightful heir of another.
+- **How sure the map is** appears for every year. Cliopatria's authors say it "does not currently encode possible border uncertainty and territorial disputes", so the older the map, the softer its lines. The width of a soft line is not a measured margin.
+- **Years are those of the source's maps.** It draws a new map every few years or decades, so a change may have come earlier or later.
+- The address keeps the panel: `#borders=1683&recon=power~follow:ottoman~place:44.8,20.5~today`.
+
+`assets/borders/regimes.json` is adapted from V-Dem, which is under CC BY-SA 4.0. That file is under CC BY-SA 4.0 too, and carries its credit. The license covers that data file, not the rest of the site.
+
 ## What it leaves out
 
 - **Native nations and many other peoples.** The source records states. Cherokee land in 1838 is drawn as the United States. The map says so on screen for the years concerned.
@@ -35,8 +56,13 @@ Two other sources were looked at and refused. CShapes 2.0 may not be used on a s
 | `data/borders/notes.json` | The note and sources behind each occupation or dispute |
 | `data/borders/corrections-before-1946.txt` | Names corrected in the older source |
 | `data/borders/cautions.json` | Warnings shown for a span of years |
+| `data/borders/powers.json` | Names that count as one power, for following it through time |
+| `data/borders/regimes-1900-1945.txt` | Which V-Dem country rates which state on the older maps |
 | `assets/borders/` | Built files. Never edit them |
 | `scripts/build_borders.py` | Builds them, and with `--check` compares every independence date with the Factbook |
+| `scripts/build_powers.py` | Measures the land each power held. Run it after `build_borders.py`; `--check` says if it is out of date |
+| `scripts/build_regimes.py` | Matches V-Dem's ratings to the names on the maps |
 | `assets/js/borders.js` | Draws them |
+| `assets/js/reconstruction.js` | The Historical Reconstruction panel |
 
 To change a date after 1945, edit `since-1946.txt`, run the build command at the top of the script, then `node scripts/test_atlas_history.mjs`.

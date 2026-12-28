@@ -23,6 +23,15 @@
     for (var h = 7, i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
     return HUES[h % HUES.length];
   }
+  // Historical Reconstruction can color the land by something other than who ruled it.
+  var paint = null;
+  function fill(f, flat) {
+    var own = paint && paint(f.properties);
+    if (own) return flat ? own.flat : own.globe;
+    return flat ? 'hsl(' + f.properties.hue + ' 27% 31%)' : 'hsla(' + f.properties.hue + ',52%,56%,.36)';
+  }
+  // How far the outlines can be trusted: 0 today's surveyed shapes, then 1, 2 and 3 for older and vaguer maps. Older lines are drawn softer.
+  function vague(y) { return y >= 1946 ? 0 : y >= 1800 ? 1 : y >= 1500 ? 2 : 3; }
   function fmt(y) { return y < 0 ? -y + ' BCE' : String(y); }
   function parse(text) {
     var m = String(text).trim().match(/^(-?\d{1,4})\s*(bce?|a\.?\s?c\.?|ce|ad)?$/i);
@@ -140,8 +149,8 @@
       f.geometry.coordinates.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (p, i) { sheet.ctx[i ? 'lineTo' : 'moveTo']((p[0] + 180) * sheet.k, (90 - p[1]) * sheet.k); }); sheet.ctx.closePath(); }); });
     }
     var base = null, spot = null, lines = {};
-    ['plain', 'dashed', 'hover', 'focus'].forEach(function (name) {
-      lines[name] = new T3.LineSegments(new T3.BufferGeometry(), new T3.LineBasicMaterial({ color: name === 'hover' || name === 'focus' ? '#ffd993' : '#f3e6cc', transparent: true, opacity: name === 'plain' ? .72 : 1, depthWrite: false }));
+    ['plain', 'dashed', 'hover', 'focus', 'today'].forEach(function (name) {
+      lines[name] = new T3.LineSegments(new T3.BufferGeometry(), new T3.LineBasicMaterial({ color: name === 'hover' || name === 'focus' ? '#ffd993' : name === 'today' ? '#8fd0ff' : '#f3e6cc', transparent: true, opacity: name === 'plain' ? .72 : 1, depthWrite: false }));
       lines[name].frustumCulled = false; group.add(lines[name]);
     });
     var hatch = document.createElement('canvas'); hatch.width = hatch.height = 12;
@@ -177,9 +186,15 @@
         base.mesh.visible = true; base.clear();
         data.features.forEach(function (f) {
           trace(base, f);
-          base.ctx.fillStyle = 'hsla(' + f.properties.hue + ',52%,56%,.36)'; base.ctx.fill('evenodd');
+          base.ctx.fillStyle = fill(f); base.ctx.fill('evenodd');
           if (f.properties.status) { base.ctx.fillStyle = base.hatch; base.ctx.fill('evenodd'); }
         });
+        var soft = vague(data.year);
+        lines.plain.material.opacity = [.72, .5, .34, .22][soft];
+        if (soft) {
+          base.ctx.strokeStyle = 'rgba(243,230,204,.3)'; base.ctx.lineJoin = 'round'; base.ctx.lineWidth = base.k * [0, .3, .6, .9][soft];
+          data.features.forEach(function (f) { base.ctx.beginPath(); f.geometry.coordinates.forEach(function (poly) { poly.forEach(function (ring) { ring.forEach(function (p, i) { base.ctx[!i || edge(ring[i - 1], p) ? 'moveTo' : 'lineTo']((p[0] + 180) * base.k, (90 - p[1]) * base.k); }); }); }); base.ctx.stroke(); });
+        }
         base.texture.needsUpdate = true;
         set('plain', outline(data.features.filter(function (f) { return !f.properties.status; }), .0035));
         set('dashed', outline(data.features.filter(function (f) { return f.properties.status; }), .0038, true));
@@ -194,6 +209,7 @@
         features.forEach(function (f) { trace(spot, f); spot.ctx.fill('evenodd'); });
         spot.texture.needsUpdate = true; set('focus', outline(features, .005));
       },
+      today: function (features) { set('today', features ? outline(features, .0055) : new Float32Array(0)); },
       lines: function (on) { lines.plain.visible = lines.dashed.visible = on; }
     };
   }
@@ -224,6 +240,16 @@
     $('b-prev').addEventListener('click', function () { step(-1); });
     $('b-next').addEventListener('click', function () { step(1); });
     $('b-only').addEventListener('change', function () { h.only(this.checked, wanted); });
+    $('b-play').addEventListener('click', function () { reconstruction().then(function (r) { if (r) r.play(); }); });
+    $('b-recon').addEventListener('click', function () { reconstruction().then(function (r) { if (r) r.toggle(); }); });
+  }
+  // The panel, its play button and its data load only when a reader asks for them.
+  var asked = null;
+  function reconstruction() {
+    if (!asked) asked = new Promise(function (done, fail) {
+      var s = document.createElement('script'); s.src = 'assets/js/reconstruction.js' + VERSION; s.onload = function () { done(window.OARecon); }; s.onerror = fail; document.head.appendChild(s);
+    }).catch(function () { asked = null; $('b-status').textContent = T('Historical Reconstruction could not be loaded. Check your connection and try again.'); return null; });
+    return asked;
   }
   function step(way) {
     var next = way > 0 ? changes.find(function (y) { return y > wanted; }) : changes.filter(function (y) { return y < wanted; }).pop();
@@ -244,16 +270,17 @@
   function set(y, quiet) {
     wanted = y == null ? null : clamp(y); show();
     if (!quiet && hooks) hooks.year(wanted);
-    if (wanted == null) { current = null; point(null); if (hooks) hooks.changed(null); return Promise.resolve(null); }
+    if (wanted == null) { current = null; point(null); if (hooks) hooks.changed(null); tell(null); return Promise.resolve(null); }
     var asked = wanted;
     $('b-status').textContent = T('Loading borders…');
     return year(asked).then(function (data) {
       if (wanted !== asked) return null;
       current = data; show(); point(null);
       $('b-status').innerHTML = cautions(asked) + creditHtml(data);
-      hooks.changed(data); return data;
+      hooks.changed(data); tell(data); return data;
     }).catch(function () { if (wanted === asked) $('b-status').textContent = T('These borders could not be loaded. Check your connection and try again.'); return null; });
   }
+  function tell(data) { document.dispatchEvent(new CustomEvent('oa-borders', { detail: data })); }
   // The name under the pointer.
   function point(f, x, y) {
     if (!tip) { tip = document.createElement('div'); tip.className = 'oa-border-tip'; tip.hidden = true; document.body.appendChild(tip); }
@@ -262,5 +289,7 @@
     tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, x + 14) + 'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12) + 'px';
   }
 
-  window.OABorders = { connect: connect, set: set, year: year, shapes: shapes, start: start, wanted: function () { return wanted; }, current: function () { return current; }, at: at, contains: contains, edge: edge, globeLayer: globeLayer, title: title, creditHtml: creditHtml, noteHtml: noteHtml, cautions: cautions, point: point, format: fmt, parse: parse, status: STATUS, first: -500 };
+  window.OABorders = { hooks: function () { return hooks; }, fill: fill, vague: vague, json: json, reconstruction: reconstruction, changes: function () { return changes; },
+    paint: function (fn) { paint = fn; if (current) hooks.changed(current); },
+    connect: connect, set: set, year: year, shapes: shapes, start: start, wanted: function () { return wanted; }, current: function () { return current; }, at: at, contains: contains, edge: edge, globeLayer: globeLayer, title: title, creditHtml: creditHtml, noteHtml: noteHtml, cautions: cautions, point: point, format: fmt, parse: parse, status: STATUS, first: -500 };
 })();
