@@ -114,6 +114,23 @@
       "minutes": 12
     },
     {
+      "id": "how-hatred-is-taught",
+      "state": "open",
+      "title": {
+        "en": "How hatred is taught",
+        "es": "Cómo se enseña el odio"
+      },
+      "skill": {
+        "en": "Hate propaganda",
+        "es": "Propaganda de odio"
+      },
+      "learn": {
+        "en": "See how people are turned against their neighbors: a name that shuts them out, a fear, a duty, and no one allowed to answer.",
+        "es": "Mira cómo se vuelve a unas personas contra sus vecinos: un nombre que los deja fuera, un miedo, un deber, y nadie a quien se deje responder."
+      },
+      "minutes": 12
+    },
+    {
       "id": "how-a-false-story-spreads",
       "state": "open",
       "title": {

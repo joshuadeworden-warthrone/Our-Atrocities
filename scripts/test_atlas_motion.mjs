@@ -23,10 +23,11 @@ const shot = (page, name) => shots ? page.screenshot({ path: `${shots}/${name}.j
 const inRange = page => page.evaluate(() => document.querySelector('#oa-atlas-status-text').textContent);
 
 function data() {
-  const es = JSON.parse(readFileSync('data/atlas/es.json', 'utf8')), names = new Set(['name', 'id', 'file', 'source', 'record', 'pace', 'maker', 'publisher', 'license', 'credit', 'left', 'right', 'about']);
+  const es = JSON.parse(readFileSync('data/atlas/es.json', 'utf8')), names = new Set(['name', 'id', 'file', 'source', 'record', 'pace', 'maker', 'publisher', 'license', 'credit', 'left', 'right', 'about', 'profile']);
   const { places } = JSON.parse(readFileSync('data/atlas/places.json', 'utf8')), records = JSON.parse(readFileSync('data/events-list.json', 'utf8'));
   for (const p of places) {
     assert(records.some(r => r.id === p.record), p.id + ': its record exists');
+    if (p.profile) assert(existsSync(p.profile), p.profile);
     for (const x of [...p.lens.pictures, p.look].filter(Boolean)) {
       for (const k of ['label', 'kind', 'credit', 'license', 'source']) assert(x[k], `${p.id}, ${x.id || 'look'}: ${k} is given`);
       assert(/^https:/.test(x.source)); if (x.file) { assert(existsSync(x.file), x.file); assert(x.alt, 'alt text'); }

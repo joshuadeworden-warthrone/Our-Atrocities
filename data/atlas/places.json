@@ -3,6 +3,7 @@
  "places": [
   {
    "id": "hiroshima",
+   "profile": "places/hiroshima.html",
    "name": "Hiroshima",
    "region": "Japan",
    "lat": 34.3946,
@@ -181,6 +182,7 @@
   },
   {
    "id": "nagasaki",
+   "profile": "places/nagasaki.html",
    "name": "Nagasaki",
    "region": "Japan",
    "lat": 32.773757,
