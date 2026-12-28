@@ -214,7 +214,9 @@ const parts={
  // Phone, tablet, a phone on its side, and Spanish: nothing runs off the page and nothing stays in English.
  async devices(){
   await Promise.all([[390,844,'es'],[320,640,'en'],[820,1180,'es'],[844,390,'en'],[1920,1080,'es']].map(async([w,h,lang])=>{
-   const small=w<900,v=await visit({size:[w,h],lang,hasTouch:small,isMobile:small}),{page}=v,at=`${w}x${h} ${lang}`;await page.click('[data-start=full]');await v.until(()=>oaMuseum.clock.t>1);await page.click('#mu-play');
+   const small=w<900,v=await visit({size:[w,h],lang,hasTouch:small,isMobile:small}),{page}=v,at=`${w}x${h} ${lang}`;await page.click('[data-start=full]');await v.until(()=>oaMuseum.clock.t>1);
+   // The key, not the button: the controls leave after three quiet seconds, and a slow machine takes longer than that to get here.
+   await page.keyboard.press('k');await v.until(()=>!oaMuseum.clock.playing);
    for(const [scene,k] of [['hands',.5],['panga',3],['newgrange',2],['why',4.8]]){await page.evaluate(([scene,at])=>oaMuseum.go({scene,at}),[scene,k]);await v.until(t=>document.getElementById('mu-now').textContent.includes(t),film.scenes.find(s=>s.id===scene).title[lang]);await page.waitForTimeout(250);  // a slow machine draws the scene late
     const r=await page.evaluate(()=>{const s=document.getElementById('mu-stage'),b=s.getBoundingClientRect();return {wide:document.documentElement.scrollWidth-innerWidth,ratio:b.width/b.height,fits:oaMuseum.stage.width===s.clientWidth&&oaMuseum.stage.height===s.clientHeight,bar:[...document.querySelectorAll('.mu-bar>button')].filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().top))};});
     assert.ok(r.wide<=0,at+': fits the width');near(r.ratio,16/9,.02,at+': the shape of the film');assert.ok(r.fits,at+': the picture knows its size');assert.ok(new Set(r.bar).size===1,at+': the controls stand in one row '+r.bar);}

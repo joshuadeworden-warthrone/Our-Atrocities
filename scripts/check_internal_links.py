@@ -29,7 +29,7 @@ def parts(page, cache={}):
 SKY = ["data/observatory/*.json", "assets/js/observatory/*.js"]
 # Pages that read the address themselves and draw or open the part it names: where those names are written
 DRAWN = {"people/index.html": ["data/people-groups.json"], "workspace.html": ["assets/js/workspace.js"], "sanctuary.html": ["assets/js/sanctuary/ui.js"],
-         **dict.fromkeys(["beyond-earth.html", "sky-laboratory.html", "age-of-discovery.html", "sky-through-time.html", "sacred-sky.html", "celestial-globe.html", "two-skies.html"], SKY)}
+         **dict.fromkeys(["beyond-earth.html", "sky-laboratory.html", "age-of-discovery.html", "sky-through-time.html", "sacred-sky.html", "celestial-globe.html", "two-skies.html", "sky-and-power.html", "sky-lessons.html"], SKY)}
 
 
 def drawn(page, name, cache={}):

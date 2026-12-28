@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270201a"
+ASSET_V = "20270202a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -188,7 +188,7 @@ def write_timeline(base):
     seo = seo_head(base, title, desc, "gaza-timeline.html", og_image(base, "west-bank-settler-violence"))
     return build_timeline.build(site_header(""), seo, ASSET_V)
 
-FOOTER = '<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>'
+FOOTER = '<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Support</a><a href="report.html">Report a mistake</a><a href="corrections.html">Corrections</a></nav></footer>'
 
 def write_now(base):
     import build_now
@@ -229,7 +229,7 @@ def write_network(base):
     return build_network.write(network_context(base))
 
 def write_people(base, people, by_id):
-    """The personal profiles, the Remembrance Wall and the Human Cost jump menu."""
+    """The personal profiles, the wall of names and the Human Cost jump menu."""
     import build_people
     return build_people.write({"header": site_header("", "people/index.html"), "footer": FOOTER, "base": base, "version": ASSET_V,
                                "seo_head": seo_head, "og_image": og_image, "describe": describe, "events": by_id, "people": people})
@@ -262,8 +262,13 @@ def write_sources(base):
 
 def write_about(base):
     import build_about
-    seo = seo_head(base, "About Our Mission", "Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.", "about.html", f"{base}assets/og/site.jpg", "website")
+    seo = seo_head(base, "Our Mission", "Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.", "about.html", f"{base}assets/og/site.jpg", "website")
     return build_about.write(site_header("", "about.html"), seo, ASSET_V)
+
+def write_mission(base):
+    import build_mission
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_mission.write(lambda path: site_header("", path), seo, ASSET_V)
 
 def with_seo(page_html, base, title, path, desc, jsonld=None):
     head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
@@ -373,7 +378,7 @@ def record_page(ev, base, desc, body, jsonld):
 <main id="main" class="record-main">
 {body}
 </main>
-<footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="about.html#support">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
+<footer class="record-foot"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="methodology.html">Methodology</a><a href="transparency.html">Transparency</a><a href="research.html">Research sources</a><a href="support.html">Donate</a><a href="https://github.com/joshuadeworden-warthrone/Our-Atrocities/issues/new?template=suggest-event.yml">Suggest an event</a></nav></footer>
 </body></html>
 """
 
@@ -438,7 +443,7 @@ def hist_page(title, desc, body, canonical, root="../", script="", dated=""):
 <main class="container" id="main">
 {body}{cite_button(title, canonical, dated)}
 </main>
-<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}about.html#support">Support</a><a href="{root}report.html">Report a mistake</a><a href="{root}corrections.html">Corrections</a></nav></footer>
+<footer class="footer"><span>Our Atrocities · Independent, evidence-led public archive</span><nav aria-label="Footer"><a href="{root}methodology.html">Methodology</a><a href="{root}transparency.html">Transparency</a><a href="{root}research.html">Research sources</a><a href="{root}support.html">Support</a><a href="{root}report.html">Report a mistake</a><a href="{root}corrections.html">Corrections</a></nav></footer>
 <script defer src="{root}assets/js/shared-navigation.js?v={ASSET_V}"></script><script defer src="{root}assets/js/cite.js?v={ASSET_V}"></script>{script}
 </body></html>
 """
@@ -689,7 +694,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}remembrance.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -702,7 +707,7 @@ def main():
     museum = [f["id"] for f in write_museum(base)]; print(f"Wrote museum.html and {len(museum)} exhibition")
     print(f"Wrote observatory.html with {len(write_observatory(base))} moments")
     print(f"Wrote web/: {len(write_network(base))} subjects")  # after every part it links to
-    print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and remembrance.html")
+    print(f"Wrote people/: {len(people)} profiles, {write_people(base, people, by_id)} of them full, and the wall of names")
     print(f"Wrote power.html: {write_power(base)} people")
     print(f"Wrote history/: {len(histories)} country and state histories")
     print(f"Wrote serial-killers.html and {len(killers) - 1} case pages")
@@ -711,6 +716,7 @@ def main():
     print(f"Wrote sanctuary.html: the history of {things} things on the altar and {rituals} guided practices")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
+    print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")

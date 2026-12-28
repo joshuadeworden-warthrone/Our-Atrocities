@@ -13,7 +13,7 @@ Targets, on a middling phone: the main content shows within 2.5 seconds, a tap a
 
 ## What checks it
 
-- `node scripts/test_speed.mjs` opens 20 main pages at phone size. It fails if a page grows past its limit, moves while loading, has an error or asks for a missing file. It also checks that the Vault draws exactly the same from the short list as from the whole archive. Add `--show` to see the figures. If a page has to grow for a good reason, raise its limit in that file.
+- `node scripts/test_speed.mjs` opens 24 main pages at phone size. It fails if a page grows past its limit, moves while loading, has an error or asks for a missing file. It also checks that the Vault draws exactly the same from the short list as from the whole archive. Add `--show` to see the figures. If a page has to grow for a good reason, raise its limit in that file.
 - `python3 scripts/check_internal_links.py` checks every link inside the site.
 - `python3 scripts/build_events_list.py --check` fails if the short list is out of date.
 
