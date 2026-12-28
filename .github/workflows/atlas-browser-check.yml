@@ -18,6 +18,7 @@ jobs:
           node scripts/test_institution.mjs
           node scripts/test_archive_stats.mjs
           node scripts/test_theia_ranking.mjs
+          node scripts/test_theia_research.mjs
           node scripts/test_atlas_history.mjs data
           python3 scripts/check_claims_records.py
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
