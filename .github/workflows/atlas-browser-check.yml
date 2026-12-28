@@ -237,7 +237,7 @@ jobs:
       - name: Check that the page and its data agree
         run: |
           python3 scripts/build_observatory.py
-          git diff --exit-code --stat -- observatory.html sky-through-time.html sacred-sky.html age-of-discovery.html beyond-earth.html celestial-sanctuary.html celestial-codex.html codex data/observatory/light-events.json
+          git diff --exit-code --stat -- observatory.html sky-through-time.html sacred-sky.html age-of-discovery.html sky-laboratory.html beyond-earth.html celestial-sanctuary.html celestial-codex.html codex data/observatory/light-events.json
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1

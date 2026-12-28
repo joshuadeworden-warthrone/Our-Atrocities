@@ -82,6 +82,20 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
 
+## The Sky Laboratory
+
+`sky-laboratory.html` (`scripts/build_laboratory.py`) holds eight experiments: phases, seasons, eclipses, the loops of the planets, gravity, the telescope, spectra and the sundial. Age of Discovery asks what one instrument showed at one moment in history; the laboratory lets visitors change the cause and see what disappears.
+
+Each experiment in `data/observatory/experiments.json` has a question with guesses, two to four sliders (and choices or switches), three tasks, the answer, how people found out, power and price, what the model leaves out, and sources. All of it stands in the page as HTML.
+
+- `lab.js` does the reckoning and needs no page. `RUN` gives what comes out, `DONE` says when a task is solved. `draw-lab.js` draws (SVG), `laboratory.js` turns the controls.
+- A task counts when the sliders have rested there for about half a second, so that passing by is not enough.
+- A wrong guess is not corrected at once. The answer opens when all three tasks are done, or when the visitor opens it.
+- Guesses and finished tasks are kept nowhere. They are gone when the page is closed.
+- These are models, simple on purpose: even circles in the phases, eclipses and loops, one star and one planet for gravity, a perfect lens. `limit` says so in each. The close pair of stars and Light 3 are made up, and the texts say that.
+- `expect` holds the numbers that the texts state, and `solve` one way to do each task. `node scripts/check_sky.mjs` tests both, that no task is done at the start, and that the seasons and the sundial's clock agree with the real sky of 2027.
+- A new experiment needs an entry in the JSON, `RUN`, `DONE`, a drawing and its readings (`READ` in `laboratory.js`). The build stops if a text is missing in one language.
+
 ## Beyond Earth
 
 `beyond-earth.html` is one flight from 300 km above the ground to the edge of what can be seen, with ten stops and an experiment at each: Newton's cannon, a laser echo from the moon, Voyager 1, the parallax of 61 Cygni, the shadows of TRAPPIST-1, a constellation from the side, the star S2, Hubble's lamp in Andromeda, his 24 nebulae, and the oldest light. `data/observatory/stops.json` holds the texts (built like a bench of Age of Discovery, plus `view`: distance as the power of ten in meters, and the side it is seen from); `scripts/build_beyond.py` writes them into the page as plain HTML. `space.js` draws space on an ordinary canvas, so no graphics card is needed; `far.js` measures and needs no page; `draw-far.js` draws the experiments as SVG; `beyond.js` runs the page. `#s2` leads to a stop, `#s2/try` to its experiment.
@@ -148,5 +162,6 @@ Measured compressed: 12 KB for the page, 47 KB of scripts, 145 KB of data before
 
 ## Left for later
 
+- The laboratory has eight experiments. The armillary sphere, the celestial globe and a mechanical model of the solar system are still missing.
 - Six experiences are planned. All six have a first version, with one film, and the Codex has sixteen records: Uranus, Neptune, the southern stars and much else are missing from it. The celestial globe and the rest of the laboratory are not begun. Age of Discovery still lacks China, India, the Maya and the Pacific.
 - No real phone, Safari, screen reader or graphics card has been tried. No astronomer or historian has read it. The Spanish is our own.
