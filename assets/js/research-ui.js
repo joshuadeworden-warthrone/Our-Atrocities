@@ -156,7 +156,6 @@ function library(){
   var askedForThemes=location.hash==='#themes';
   addEventListener('hashchange',function(){if(location.hash==='#themes')toThemes();});
  }
- var index=new Map(evs.map(function(e){return [e.id,searchText(e)];}));
 
  collections.forEach(function(c){option($('filter-collection'),c.id,themeName(c));});
  var cases=murders.cases.map(murderRecord);
@@ -278,7 +277,7 @@ function library(){
     if(window.Theia.ask)read=await (window.Theia.research||window.Theia.ask)($('library-query').value,scope);
     var ids=read?read.ids:await window.Theia.searchScoped($('library-query').value,scope);ids.forEach(function(id,i){searchRanks.set(id,i);});
     results=results.filter(function(e){return searchRanks.has(e.id);});
-   }catch(err){results=results.filter(function(e){return q.split(/\s+/).every(function(w){return index.get(e.id).includes(w);});});}
+   }catch(err){var full=new Map(asArray(await get('data/events.json'),'events').map(function(e){return [e.id,e];}));results=results.filter(function(e){var text=searchText(full.get(e.id)||e);return q.split(/\s+/).every(function(w){return text.includes(w);});});}
    if(version!==renderVersion)return;
   }
   var sort=$('library-sort').value;
@@ -539,10 +538,12 @@ function transparency(){
  $('research-queue').innerHTML='<p class="small">'+todo.length+' subjects still to research. None is presented as a verified new record until separately researched.</p>'+todo.map(function(q){var near=links(q.related);return row(q,esc(q.scope)+(q.source_lead?' · <a href="'+esc(q.source_lead)+'" target="_blank" rel="noopener">Source lead ↗</a>':' · Source discovery needed')+(near?'<br><span class="small">Related records: '+near+'</span>':''));}).join('')+
   (done.length?'<h3 id="agenda-done">Now in the archive</h3><p class="small">'+done.length+' subjects from this agenda have a record of their own.</p>'+done.map(function(q){return row(q,links(q.records));}).join(''):'');
 }
-if(!sendLeaderLinksOn())Promise.all([get('data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),page==='people'?get('data/leaders.json'):Promise.resolve(null),page==='people'?get('data/people-tags.json'):Promise.resolve(null),['library','collections','now','progress'].includes(page)?get('data/vault-tags.json'):Promise.resolve(null),page==='people'?get('data/people-groups.json',true):Promise.resolve(null),page==='library'?get('data/serial-killers.json'):Promise.resolve(null),page==='transparency'?get('data/archive-stats.json'):Promise.resolve(null)]).then(function(r){
+// The Vault's list needs only the light copy of the records, a fifth of the size (scripts/build_events_list.py). Theia reads the full texts when someone searches.
+var LIGHT=page==='library';
+if(!sendLeaderLinksOn())Promise.all([get(LIGHT?'data/events-list.json':'data/events.json',true),get('data/good.json',true),get('data/expansion.json'),get('data/people.json'),get('data/collections.json'),get('data/research-queue.json'),get('data/current-patches.json'),get('data/portraits.json'),get('data/collection-guides.json'),['library','collections','now','progress','transparency'].includes(page)?get('data/media.json'):Promise.resolve(null),page==='people'?get('data/leaders.json'):Promise.resolve(null),page==='people'?get('data/people-tags.json'):Promise.resolve(null),['library','collections','now','progress'].includes(page)?get('data/vault-tags.json'):Promise.resolve(null),page==='people'?get('data/people-groups.json',true):Promise.resolve(null),page==='library'?get('data/serial-killers.json'):Promise.resolve(null),page==='transparency'?get('data/archive-stats.json'):Promise.resolve(null)]).then(function(r){
  var seen=new Set();evs=asArray(r[0],'events').concat(asArray(r[1],'events'),asArray(r[2],'events')).filter(function(e){if(!e||!e.id||!e.type||seen.has(e.id))return false;seen.add(e.id);return true;});
  var patches=r[6]&&(r[6].patches||r[6])||{};evs.forEach(function(e){var p=patches[e.id];if(!p)return;if(p.current)e.current=p.current;if(p.court)e.court=p.court;if(p.sources_add){e.sources=e.sources||[];p.sources_add.forEach(function(s){if(!e.sources.some(function(x){return x.id===s.id;}))e.sources.push(s);});}});
  people=asArray(r[3],'people');collections=asArray(r[4],'collections');queue=asArray(r[5],'queue');portraits=r[7]||{};guides=r[8]||{};media=(r[9]&&r[9].events)||{};window.__oaLeaders=r[10];window.__oaPeopleTags=r[11];window.__oaPeopleGroups=r[13];stats=r[15]&&r[15].citations?r[15]:null;if(r[14]&&r[14].cases)murders=r[14];if(r[12]&&r[12].justice)tags=r[12];
  if(['library','now','progress'].includes(page))library();else if(page==='collections')showCollections();else if(page==='people')showPeople();else if(page==='transparency')transparency();
-}).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
+}).catch(function(e){var target=$('library-results')||$('collection-grid')||$('people-grid')||$('transparency-content');var waiting=$('collection-detail');if(waiting)waiting.hidden=true;if(target)target.innerHTML='<p class="empty">Archive data could not be loaded. <a href="events/index.html">Open the original text index</a> or try refreshing.</p>';console.error(e);});
 })();

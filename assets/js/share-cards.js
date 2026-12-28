@@ -66,7 +66,7 @@
   var emblem = once(function () { return image('assets/img/logo-still.webp'); });
   // The Earth's surface, read once as pixels, for cards that have no photo.
   var earth = once(function () {
-    return image('assets/img/earth-blue-marble-lite.jpg').then(function (im) {
+    return image('assets/img/earth-blue-marble-lite.webp').then(function (im) {
       var c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
       var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); return g.getImageData(0, 0, c.width, c.height);
     });

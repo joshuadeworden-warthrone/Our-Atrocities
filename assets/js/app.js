@@ -96,6 +96,27 @@
     if (ln > 60) return la > 0 ? 'East & Southeast Asia' : 'Oceania & Pacific';
     return la < 12 && ln < 52 ? 'Sub-Saharan Africa' : 'Middle East & North Africa';
   }
+
+  /* ---------- Light records first, the full texts after ----------
+     The map, the lists and the filters need only data/events-list.json (scripts/build_events_list.py), a fifth of the whole
+     archive. The full texts follow once the map is up and are put on the same objects. Whatever shows a whole record
+     goes through withRecords(). A link that opens a record or a lesson fetches the whole archive at once instead. */
+  var wholeHere = !!window.OA_WHOLE, filling = null, allRecords = [], patches = null, awaited = '';
+  function fillRecords() {
+    if (wholeHere) return Promise.resolve();
+    return filling || (filling = getMain('data/events.json', { priority: 'low' }).then(function (main) {
+      var byId = {}; allRecords.forEach(function (e) { byId[e.id] = e; });
+      main.forEach(function (e) { if (byId[e.id]) Object.assign(byId[e.id], e); });
+      Story.patch(allRecords, patches); wholeHere = true;
+    }).catch(function (err) { filling = null; throw err; }));
+  }
+  // key says what is being waited for, so a reader who has moved on is not pulled back.
+  function withRecords(key, go, fail) {
+    if (wholeHere) { go(); return true; }
+    awaited = key;
+    fillRecords().then(function () { if (awaited === key) { awaited = ''; go(); } }, function () { if (awaited === key) { awaited = ''; fail(); } });
+    return false;
+  }
   var hasChildren = {};
   function outWays() { return window.OAResearch ? window.OAResearch.cameOut : []; } // how a secret came out
   function hasFeature(e, k) {
@@ -488,7 +509,7 @@
     if (typeof Globe !== 'function') throw new Error('Globe library missing');
     var P = window.OAPrefs || {}, lite = P.lite ? P.lite() : false;
     globe = Globe({ rendererConfig: { antialias: !lite, powerPreference: lite ? 'low-power' : 'high-performance' } })($('globe'))
-      .globeImageUrl('assets/img/earth-blue-marble-lite.jpg')   // the small image first, so the globe shows early; finishEarth() sharpens it
+      .globeImageUrl('assets/img/earth-blue-marble-lite.webp')   // the small image first, so the globe shows early; finishEarth() sharpens it
       .backgroundColor('#0b0b0a')
       .atmosphereColor('#8099B6')
       .atmosphereAltitude(0.12)
@@ -632,8 +653,8 @@
       finishEarth = function () {};
       if (lite) return;
       var T3 = window.THREE, gm = globe.globeMaterial();
-      if (!T3 || !T3.TextureLoader || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.jpg').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
-      new T3.TextureLoader().load('assets/img/earth-blue-marble.jpg', function (tex) {
+      if (!T3 || !T3.TextureLoader || !gm) { globe.globeImageUrl('assets/img/earth-blue-marble.webp').bumpImageUrl('assets/img/earth-topology.jpg'); return; }
+      new T3.TextureLoader().load('assets/img/earth-blue-marble.webp', function (tex) {
         // The reader may already have zoomed in to a sharper image or chosen the terrain base.
         if (sharpState === 2 || (window.OAAtlas && window.OAAtlas.layerOptions().base !== 'photo')) { tex.dispose(); return; }
         if (T3.SRGBColorSpace) tex.colorSpace = T3.SRGBColorSpace;
@@ -976,7 +997,20 @@
     if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
-    if (TEXT_VIEW) { location.href = 'events/' + encodeURIComponent(id) + '.html'; return; }   // from a personal story to the record page
+    var recordPage = function () { location.href = 'events/' + encodeURIComponent(id) + '.html'; };
+    if (TEXT_VIEW) { recordPage(); return; }   // from a personal story to the record page
+    if (!wholeHere) {
+      rememberOpener();
+      var wait = $('story');
+      wait.classList.remove('is-static', 'gated'); wait.innerHTML = storyHead(e) + '<p class="notes" role="status">Loading this record…</p>';
+      // The review date is not in the short list, and the buttons belong to the whole record.
+      wait.querySelectorAll('.oa-provenance,.oa-provenance-note,.oa-story-actions').forEach(function (x) { x.remove(); });
+      wait.setAttribute('data-story', e.id); wait.hidden = false; wait.scrollTop = 0; wait.focus();
+      wait.querySelector('.close').addEventListener('click', closeStory);
+      withRecords('story:' + id, function () { if (!wait.hidden) openStory(id, opts); }, recordPage);
+      return;
+    }
+    awaited = '';
     if (!tour.active && !inSection(e)) {
       var sec = isGood(e) ? 'good' : isTheory(e) ? 'claims' : isCovert(e) ? 'covert' : isNow(e) && state.section === 'now' ? 'now' : '';
       if (state.section !== sec) { state.section = sec; state.covert = sec === 'covert'; syncControls(); renderLegend(); refreshColors(); update(); showTopics(false); }
@@ -1152,6 +1186,7 @@
   }
   function closeStory() {
     var wasOpen = !$('story').hidden;
+    awaited = '';
     $('story').hidden = true;
     if (state.person) { state.person = ''; }
     if (wasOpen && !tour.active) flyOut();
@@ -1844,6 +1879,7 @@
     w.document.open(); w.document.write(html); w.document.close();
   }
   function openLessons() {
+    if (!wholeHere) { withRecords('lessons', openLessons, function () { location.href = 'teachers.html'; }); return; }
     closeAboutPanel();
     if (tour.active) endTour();
     renderLessons();
@@ -1942,6 +1978,7 @@
   function startTour(name, resume) {
     var def = tours[name];
     if (!def) return;
+    if (!wholeHere) { withRecords('lesson:' + name, function () { startTour(name, resume); }, function () { location.href = 'teachers.html'; }); return; }
     if (tour.active) endTour(true);
     closeAboutPanel();
     $('lessons').hidden = true;
@@ -2298,7 +2335,7 @@
       cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';showArea(null);state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);$('filters').classList.remove('open');document.body.classList.remove('filters-open');$('toggle-filters').setAttribute('aria-expanded','false');showTopics(false); },
 
       photo:function(e){ return photoHidden[e.id]?null:(media[e.id]||[])[0]||e.image||null; },
-      photosReady:function(){ return rowPhotos(); },
+      photosReady:function(){ return Promise.all([rowPhotos(), photosIn]); },
       center:function(){ return globe?globeDisc():null; },
       view:function(){ return globe?globe.pointOfView():null; },
       look:function(v){ if(globe){flight++;globe.pointOfView(v,0);} },
@@ -2310,7 +2347,7 @@
       mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
       layers:function(options,historical){
         if(!globe)return;var P=window.OAPrefs||{};
-        if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.jpg':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.jpg':'assets/img/earth-blue-marble.jpg'));}
+        if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.jpg':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.webp':'assets/img/earth-blue-marble.webp'));}
         if(typeof globe.pathsData==='function')globe.pathsData(historical?historical.paths:[]).pathPoints(function(r){return r;}).pathPointLat(function(p){return p[1];}).pathPointLng(function(p){return p[0];}).pathPointAlt(.009).pathColor(function(){return '#ddb479';}).pathStroke(null);
         renderClustered(true);updateAtlasLabels();
       },
@@ -2400,31 +2437,36 @@
     });
   }
 
+  function getMain(u, opts) { return fetch(u, opts).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   // Start every data request at once; nothing waits on anything else.
-  var getOpt = function (u, dflt) { return fetch(u).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
+  var getOpt = function (u, dflt, opts) { return fetch(u, opts).then(function (r) { return r.ok ? r.json() : dflt; }).catch(function () { return dflt; }); };
   var pending = {
     tours: getOpt('data/tours.json', {}), places: getOpt('data/places.json', null),
-    learning: getOpt('data/learning.json', {}), where: getOpt('data/map-places.json', null), admin: getOpt('data/map-admin.json', null), media: getOpt('data/media.json', {}),
+    learning: getOpt('data/learning.json', {}), where: getOpt('data/map-places.json', null), admin: getOpt('data/map-admin.json', null), media: getOpt('data/media.json', {}, { priority: 'low' }),
     expansion: getOpt('data/expansion.json', []), good: getOpt('data/good.json', null), patches: getOpt('data/current-patches.json', null), people: getOpt('data/people.json', null), portraits:getOpt('data/portraits.json', {}),
-    events: fetch('data/events.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    events: getMain(wholeHere ? 'data/events.json' : 'data/events-list.json')
   };
-  Promise.all([pending.tours, pending.places, pending.learning, pending.media, pending.where, pending.admin])
+  // Photographs are only for lists and records, so the map does not wait for them.
+  var photosIn = pending.media.then(function (m) { media = m.events || {}; });
+  Promise.all([pending.tours, pending.places, pending.learning, pending.where, pending.admin])
     .then(function (res) {
-      if (window.OAPlaces) window.OAPlaces.load(res[4]);
-      provinces = (res[5] && res[5].records) || {};
+      if (window.OAPlaces) window.OAPlaces.load(res[3]);
+      provinces = (res[4] && res[4].records) || {};
       tours = res[0] || {};
       var pl = res[1]; if (pl) places = { aliases: pl.aliases || {}, states: pl.states || {}, countries: pl.countries || {} };
-      learning = (res[2] && res[2].events) || {}; media = (res[3] && res[3].events) || {};
+      learning = (res[2] && res[2].events) || {};
       return pending.events;
     })
     .then(function (main) {
       return Promise.all([pending.good, pending.patches, pending.people, pending.expansion, pending.portraits]).then(function (extra) {
         people = (extra[2] && (extra[2].people || (Array.isArray(extra[2]) ? extra[2] : []))) || [];
         people.forEach(function(p){if(extra[4]&&extra[4][p.id])p.portrait=extra[4][p.id];});
-        return Story.merge(main, extra[3], extra[0], extra[1]);
+        patches = extra[1];
+        return allRecords = Story.merge(main, extra[3], extra[0], patches);
       });
     })
     .then(init)
+    .then(function () { fillRecords().catch(function () {}); })   // a failure is met when a record is opened
     .catch(function (err) {
       if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the Evidence Vault or try refreshing.');
       document.body.insertAdjacentHTML('beforeend', '<p class="noscript">Could not load the event data (' + esc(err.message) +

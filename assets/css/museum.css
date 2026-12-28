@@ -1,5 +1,9 @@
 /* The Virtual Museum: museum.html and museum/<exhibition>.html (scripts/build_museum.py, assets/js/museum/). Colors and type come from research.css. */
 @font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+/* Shown for the moment before Source Serif 4 arrives: Georgia or Times, resized to the same width, so the words do not move when it does.
+   Widths: @capsizecss/metrics 4.5 (Source Serif 4 .479, Georgia .4458, Times New Roman .4063 of the em). */
+@font-face{font-family:"Source Serif Stand-in";src:local("Georgia");size-adjust:107.4%;ascent-override:96.5%;descent-override:31.2%;line-gap-override:0%}
+@font-face{font-family:"Source Serif Stand-in Times";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");size-adjust:117.9%;ascent-override:87.9%;descent-override:28.4%;line-gap-override:0%}
 .mu{max-width:none;margin:0;padding:0 0 60px;--edge:max(4vw,calc((100vw - 1290px)/2))}
 .mu h1,.mu h2,.mu-big{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
 .mu h2{font-size:clamp(23px,2.2vw,30px);margin:38px 0 14px}
