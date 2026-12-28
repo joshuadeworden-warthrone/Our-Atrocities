@@ -28,7 +28,7 @@ const NEWER = Object.keys(TYPES).filter(k => TYPES[k].more), CHANGED = ['size', 
 // surface: what the top of the altar is made of. own: the top that the place brings.
 export const SIZES = [.7, .8, .9, 1, 1.1, 1.2, 1.3, 1.4], LEANS = [-20, -10, 0, 10, 20, 30, 40], SURFACES = ['own', 'marble', 'slate', 'oak', 'walnut'], MOST_PHOTO = 60000;
 export const PLACES = ['chamber', 'ruin', 'woodland', 'sky', 'plain', 'garden', 'temple', 'study', 'newgrange'], OPEN = ['ruin', 'woodland', 'sky', 'garden'], CLOTHS = ['none', 'red', 'black', 'ivory', 'blue', 'green'];
-export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'];
+export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night'], WEATHER = ['clear', 'mist', 'rain'], QUALITY = ['auto', 'low', 'balanced', 'high'], HOURS = ['place', 'clock', 'dawn', 'day', 'dusk', 'night'];
 
 // A guided practice is a list of steps. The parts and the things a step can do are fixed, so a saved or imported practice can only ask for these.
 export const PARTS = ['prepare', 'open', 'words', 'act', 'quiet', 'close'], QUIET = [0, 1, 3, 5, 10, 20], MOST_RITUALS = 40, MOST_STEPS = 20, MOST_NOTES = 200;
@@ -168,7 +168,7 @@ function cleaned(s) {
   s = s && typeof s === 'object' ? s : {};
   return { v: 1, place: one(s.place, PLACES, 'chamber'), surface: 'own', ...altar(s.things ? s : FIRST),
     light: num(s.light, 0, 1, .5), sound: one(s.sound, SOUNDS, 'none'), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
-    weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
+    weather: one(s.weather, WEATHER, 'clear'), hour: one(s.hour, HOURS, 'place'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true,
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...marks(a) })),
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000), ...marks(n) })),

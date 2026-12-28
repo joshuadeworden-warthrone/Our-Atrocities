@@ -69,8 +69,9 @@ export function altar(ui) {
   const moves = (go, spin) => el('div', { class: 's-moves', role: 'group', 'aria-label': t('Move') }, iconBtn('left', t('Left'), () => go(-.06, 0)), iconBtn('back', t('Back'), () => go(0, -.06)), iconBtn('forward', t('Forward'), () => go(0, .06)), iconBtn('right', t('Right'), () => go(.06, 0)), iconBtn('tl', t('Turn left'), () => spin(-15)), iconBtn('tr', t('Turn right'), () => spin(15)));
   function controls(o) {  // The same in the list and on the small card over the picture
     const T = TYPES[o.type], out = use(o), kinds = [];
-    if (!ui.flat()) out.push(btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' }));
-    if (!building()) return [...out, el('div', { class: 's-row' }, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' }))];
+    const closer = !ui.flat() && btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' });
+    if (!building()) return [...out, el('div', { class: 's-row' }, closer, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' }))];
+    if (closer) out.push(closer);
     if (T.of) out.push(el('div', { class: 's-one-of' }, o.type === 'symbol' && ui.sign(o.of), pick(t(o.type === 'symbol' ? 'Symbol' : 'Object'), T.of.map(k => [k, `${called({ type: o.type, of: k })} (${faith({ type: o.type, of: k })})`]), o.of, v => { set(o, 'of', v); live(`${called(o)}, ${faith(o)}`); })));
     if (T.colors) out.push(choice(t('Color'), 'color-' + o.id, T.colors.map(c => [c, t(c[0].toUpperCase() + c.slice(1))]), o.color, v => { keep(snap()); o.color = v; done([o]); }));
     if (T.holds) kinds.push(pick(t('What is on it'), T.holds.map(h => [h, t(HOLDS[h])]), o.holds, v => set(o, 'holds', v)));
@@ -152,6 +153,6 @@ export function altar(ui) {
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
   function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
-  return { start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
+  return { context, back(was) { past.pop(); put(was); }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
     esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }

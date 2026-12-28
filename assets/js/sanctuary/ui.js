@@ -1,5 +1,5 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
-import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, MOST_SAVED, BIGGEST } from './state.js';
+import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, MOST_SAVED, BIGGEST } from './state.js';
 import * as sound from './sound.js';
 import { t, speak, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
@@ -134,6 +134,7 @@ const PANELS = {
       asked?.erase && ask('This removes your altar, saved altars, journal, practices, readings, castings, reminders, candles, lights in the sky, reflections, notes and settings from this browser. It cannot be undone.', 'Yes, erase everything', 'Keep it', () => { clearTimeout(saveTimer); S = store.erase(); asked = null; bench.reset(); settings(); show(true); clearTimeout(saveTimer); toast(t('Everything has been erased')); })))]],
   light: ['Light and sound', () => [
     !S.flat && range(t('Room light'), S.light, v => { S.light = v; room?.setLight(v); save(); }),
+    !S.flat && !hall.on() && el('div', {}, ['sky', 'newgrange'].includes(S.place) ? el('p', { class: 's-hint' }, t(S.place === 'sky' ? 'This place has the real night sky, so it keeps its own light.' : 'This place has its own sunrise, so it keeps its own light.')) : [choice(t('Time of day'), 'hour', HOURS.map(h => [h, t({ place: 'As the place has it', clock: 'By your clock', dawn: 'Dawn', day: 'Day', dusk: 'Dusk', night: 'Night' }[h])]), S.hour, v => { S.hour = v; save(); room?.setHour(v); draw(); }), S.hour === 'clock' && el('p', { class: 's-hint s-after' }, t('It follows the clock of your device and changes slowly while you are here.'))]),
     choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')]], S.sound, v => { S.sound = v; sound.level(S.volume, S.mute); sound.play(v); save(); }),
     range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
     !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right'], ['seat', 'Seated at the altar'], ['film', 'A slow walk']].map(([k, n]) => btn(t(n), () => { room?.view(k); if (k === 'film' && still()) toast(t('Movement is turned off, so the view stays in one place.')); }))), el('p', { class: 's-hint' }, t('A slow walk moves the view gently by itself until you touch the picture.'))),
@@ -169,7 +170,7 @@ let drawing; function draw() {
   if (!guide || !was || guide.outerHTML !== was.outerHTML || !was.contains(a)) { const had = was?.contains(a) && [...was.querySelectorAll('button,input,textarea')].indexOf(a); was?.remove(); if (guide) { app.insertBefore(guide, $('.s-toast', app)); guide.scrollTop = y1 || 0; if (had !== false && had >= 0) $('.s-next', guide)?.focus({ preventScroll: true }); } }
   app.classList.toggle('has-guide', !!guide); app.classList.toggle('in-hall', inHall); app.classList.toggle('is-hushed', inHall && !!guide); app.querySelectorAll('.s-bar').forEach(b => { b.hidden = !!guide || table || b.classList.contains('is-hall') !== inHall; }); const way = $('.s-way', app); const home = inHall || cards.casting(), to = t(home ? 'Your altar' : 'The Eternal Flame'); way.hidden = !!guide || table && !cards.casting(); way.replaceChildren(icon(home ? 'altar' : 'flame'), el('span', {}, to)); way.setAttribute('aria-label', to);
   const broad = wide === 'altar' && bench.wide(); app.classList.toggle('has-wide', broad); p.hidden = !wide; if (wide) { p.setAttribute('aria-label', t(PANELS[wide][0])); p.replaceChildren(el('header', {}, el('h2', { tabindex: -1 }, t(PANELS[wide][0])), !(S.flat && wide === first) && iconBtn('close', t('Close'), () => open(wide))), S.flat && wide === first ? el('p', { class: trouble ? 's-warn' : 's-hint' }, t(trouble || (inHall && 'You are using the Eternal Flame without 3D. Everything works the same way.') || 'You are using the Sanctuary without 3D. The picture is of the place, not of your altar. Your altar is the list on this page, and everything works the same way.')) : '', ...PANELS[wide][1]().filter(Boolean)); p.scrollTop = y; } else p.replaceChildren();
-  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.setAttribute('aria-label', o ? called(o) : t('Your candles')); card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, called(o)), el('span', {}, faith(o) || doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), ...bench.controls(o), which(o) && mixed() || ''] : []));
+  const card = $('.s-card', app), had = card.contains(document.activeElement); card.hidden = !(o || held) || !!wide; card.setAttribute('aria-label', o ? called(o) : t('Your candles')); card.replaceChildren(...(held ? held : o && !wide ? [el('header', {}, el('h2', {}, called(o)), el('span', {}, doing(o)), iconBtn('close', t('Close'), () => { choose(null); $('#s-canvas').focus(); })), el('p', { class: 's-mean' }, bench.context(o)), ...bench.controls(o), which(o) && mixed() || ''] : []));
   app.querySelectorAll('.s-bar [data-panel]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.panel === wide || b.dataset.panel === 'journal' && wide === 'keep')));
   const m = $('.s-mute', app); m.replaceChildren(icon(S.mute ? 'off' : 'on')); m.title = t(S.mute ? 'Unmute' : 'Mute'); m.setAttribute('aria-label', m.title);
   ritual.sit.paint(); const under = table || ritual.sit.covers(), seen3 = !S.flat && !under; canvas.tabIndex = seen3 ? 0 : -1; seen3 ? canvas.removeAttribute('aria-hidden') : canvas.setAttribute('aria-hidden', 'true'); awake();  // A picture that is covered or turned off is no stop for the keyboard
@@ -177,10 +178,16 @@ let drawing; function draw() {
   if (at >= 0) { const now = path.isConnected && !path.hidden ? path : null, list = now ? [...now.querySelectorAll(all)] : [], same = list.filter(e => [e.tagName, e.getAttribute('aria-label') || e.value || e.textContent, e.name || ''].join('|') === key), best = same.sort((q, r) => Math.abs(list.indexOf(q) - at) - Math.abs(list.indexOf(r) - at))[0] || list[Math.min(at, list.length - 1)]; best?.focus({ preventScroll: true }); }
   else if (title && !p.hidden) ($(title, p) || $('h2', p)).focus({ preventScroll: true });  // What was fetched has arrived, and the heading that was being read is a new one.
 }
+// On a wide screen the card of a thing stands beside it and follows it. While building it is larger and keeps its place in the corner.
+function beside() {
+  const c = $('.s-card', app), wide = innerWidth > 1000 && innerHeight > 520; if (c.hidden || !room || !chosen || !wide || bench.building() || hall.on()) { if (c.style.left) c.style.cssText = ''; return; }
+  const e = room.edges(chosen); if (!e) return; const w = c.offsetWidth, h = c.offsetHeight, right = e.r + 22 + w < innerWidth - 12, x = right ? e.r + 22 : Math.max(12, e.l - 22 - w), y = Math.min(innerHeight - h - 104, Math.max(76, (e.t + e.b) / 2 - h / 2)), at = `${Math.round(x)},${Math.round(y)}`;
+  if (c.dataset.at !== at || !c.style.left) { c.dataset.at = at; c.style.left = `${Math.round(x)}px`; c.style.top = `${Math.round(y)}px`; c.style.bottom = 'auto'; }
+}
 function aside() {  // Move the altar into the part of the picture that a panel leaves free
   if (!room) return; const p = $('.s-panel', app), c = $('.s-card', app), side = !matchMedia('(max-width:1000px) and (orientation:portrait),(max-width:640px)').matches; let x = 0, y = 0;
   if (inside && !app.classList.contains('is-quiet')) { if (!p.hidden) side ? x = p.offsetWidth / 2 : y = p.offsetHeight / 2; else if (!c.hidden) side ? x = hall.on() ? -c.offsetWidth / 2 : 0 : y = c.offsetHeight / 2.2; const g = $('.s-now', app); if (g) g.matches('.is-welcome') && innerWidth > 1000 && innerWidth > innerHeight ? x = -g.offsetWidth / 2 : y = g.offsetHeight / 2.3; }  // The first altar has its words at the side when there is room, so that nobody sets something down behind them.
-  room.leave(x, y);
+  room.leave(x, y); room.after = beside; beside();
 }
 
 // The guided first altar (welcome.js), fetched the first time it is needed. step: where to begin, the opening question if nothing is said.
@@ -216,7 +223,7 @@ const saving = !!navigator.connection?.saveData, modest = saving || (navigator.d
 // The files of the room name each other one after another. Asking for all of them at once saves a phone several trips.
 function ahead() { for (const u of ahead.done ? [] : DATA.room) document.head.append(el('link', { rel: 'modulepreload', href: u })); ahead.done = true; }
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
-function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
+function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setHour(s.hour); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
 let opening, gone; function openRoom() {
   if (room || S.flat) return Promise.resolve(!!room);
   return opening ??= (async () => {
@@ -235,7 +242,7 @@ async function go(p) {
   try { if (await room.setPlace(p, S.weather)) stage.classList.remove('is-changing'); } catch (e) { stage.classList.remove('is-changing'); toast(t('That place did not load. Check your connection and try again.')); if (room.at && !hall.on() && room.at.name !== 'hall') { S.place = room.at.name; save(); draw(); } }
 }
 function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setSurface(S.surface); room.setCloth(S.cloth); bench.lines(); bench.tidy(); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); steady(); } }
-function settings() { sound.level(S.volume, S.mute); sound.play(S.sound); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
+function settings() { sound.level(S.volume, S.mute); sound.play(S.sound); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setHour(S.hour); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
 /* ---------- Coming in and leaving ---------- */
 // Between the visitor's room and the hall. Each keeps its own things; nothing on the altar changes.
@@ -264,22 +271,24 @@ document.addEventListener('fullscreenchange', () => { const b = $('.s-fullscreen
 
 /* ---------- Hands on the picture ---------- */
 const hush = () => app.classList.contains('is-quiet') || !!S.session || !!start?.on();  // Then a tap uses a thing and opens no card.
+// What a hand may move: anything while building or in the first altar, and otherwise only the thing that was chosen first. Never during a practice.
+const loose = o => !S.session && !app.classList.contains('is-quiet') && (bench.building() || !!start?.on() || chosen === o.id);
 const canvas = $('#s-canvas'), hands = new Map(); let hold = null;
 canvas.addEventListener('pointerdown', e => {
   if (!inside || !room) return; canvas.setPointerCapture(e.pointerId); hands.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (hands.size === 2) { const [a, b] = [...hands.values()]; hold = { pinch: Math.hypot(a.x - b.x, a.y - b.y), far: room.look.far }; return; }
   if (hall.on()) { hold = { light: room.pickLight(e.clientX, e.clientY), x: e.clientX, y: e.clientY, turn: room.look.turn, up: room.look.up, moved: false }; return; }
-  const id = room.pick(e.clientX, e.clientY), p = room.onTop(e.clientX, e.clientY), o = id && find(id); hold = { id, x: e.clientX, y: e.clientY, turn: room.look.turn, up: room.look.up, dx: o && p ? o.x - p.x : 0, dz: o && p ? o.z - p.z : 0, moved: false, ...(o && bench.building() ? { was: bench.snap() } : {}) };
+  const id = room.pick(e.clientX, e.clientY), p = room.onTop(e.clientX, e.clientY), o = id && find(id); hold = { id, x: e.clientX, y: e.clientY, turn: room.look.turn, up: room.look.up, dx: o && p ? o.x - p.x : 0, dz: o && p ? o.z - p.z : 0, moved: false, ...(o && loose(o) ? { was: bench.snap() } : {}) };
 });
 canvas.addEventListener('pointermove', e => {
   if (!inside || !room) return; const was = hands.get(e.pointerId); room.stir(e.movementX, e.movementY); if (!was) { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = (hall.on() ? room.pickLight(e.clientX, e.clientY) : room.pick(e.clientX, e.clientY)) ? 'pointer' : 'grab'; return; }
   was.x = e.clientX; was.y = e.clientY; if (!hold) return;
   if (hold.pinch) { if (hands.size === 2) { const [a, b] = [...hands.values()]; room.aim({ far: hold.far * hold.pinch / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }); } return; }
   if (!hold.moved && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < 7) return; hold.moved = true; canvas.style.cursor = 'grabbing';
-  const o = hold.was && find(hold.id); if (o) { if (chosen !== o.id && !hush() && !bench.several()) { chosen = o.id; room.choose(o.id); } const p = room.onTop(e.clientX, e.clientY); if (p) bench.drag(o, p.x + hold.dx, p.z + hold.dz); }
+  const o = hold.was && find(hold.id); if (o) { if (chosen !== o.id && !hush() && !bench.several()) { chosen = o.id; room.choose(o.id); } if (room.held !== o.id && !bench.several()) { room.hold(o.id); app.classList.add('is-moving'); } const p = room.onTop(e.clientX, e.clientY); if (p) bench.drag(o, p.x + hold.dx, p.z + hold.dz); }
   else room.aim({ turn: hold.turn - (e.clientX - hold.x) * .0032, up: hold.up - (e.clientY - hold.y) * .0026 });
 });
-const lift = e => { hands.delete(e.pointerId); if (!hold || !inside) return; const h = hold; if (h.pinch) { if (!hands.size) hold = null; return; } hold = null; canvas.style.cursor = ''; if (h.moved) { if (h.was) { bench.keep(h.was); save(); draw(); } return; } if (e.type === 'pointercancel') return;
+const lift = e => { hands.delete(e.pointerId); if (!hold || !inside) return; const h = hold; if (h.pinch) { if (!hands.size) hold = null; return; } hold = null; canvas.style.cursor = ''; if (h.moved) { if (h.was) { const o = find(h.id); room.hold(null); if (chosen) room.choose(chosen); app.classList.remove('is-moving'); bench.keep(h.was); save(); draw(); if (o && !bench.building()) toast(`${called(o)}: ${spot(o)}`, () => bench.back(h.was)); } return; } if (e.type === 'pointercancel') return;
   if (hall.on()) { if (!hall.busy() && !app.classList.contains('is-quiet')) hall.touch(h.light); return; }
   const o = h.id && find(h.id); if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);

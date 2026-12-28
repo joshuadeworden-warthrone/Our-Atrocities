@@ -36,11 +36,16 @@ vec2 rp=vOp.xz*17.;float rk=.03+.07*uDraft;vec3 lean=vec3(dn(rp+uTime*.21)-dn(rp
   };
   m.customProgramCacheKey = () => 'ripple'; return m;
 };
+// Glass is clear where you look straight through it and catches the light where it curves away, so its edges are drawn and its middle is not. What shines on it stays bright.
+export const clear = (m, least, most) => {
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `float rim=pow(1.-abs(dot(normalize(normal),normalize(vViewPosition))),2.);diffuseColor.a=clamp(mix(${least.toFixed(2)},${most.toFixed(2)},rim)+.7*max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b)),0.,1.);\n#include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => `clear${least}-${most}`; m.clone = function () { return clear(T.MeshPhysicalMaterial.prototype.clone.call(this), least, most); }; return m;
+};
 export const M = {  // Shared by every piece, so ten candles cost no more than one.
   brass: worn(mat(0xb98a42, .3, 1), 'metal'), bronze: worn(mat(0x6e4f30, .42, 1), 'metal'), silver: worn(mat(0xb9b6ae, .26, 1), 'metal'), wick: mat(0x16110d, 1), ash: mat(0x8d8780, 1), stick: mat(0x4a2f20, .95),
   grip: worn(mat(0x2a150c, .45), 'wood'), leather: worn(mat(0x3c1013, .52), 'clay'), page: mat(0xd9ccb0, .9), river: worn(mat(0x5c5a57, .62), 'stone'), clay: worn(mat(0x23201f, .5), 'clay'), stem: mat(0x32462a, .8), leaf: mat(0x3a5230, .75, 0, { side: T.DoubleSide }),
   terra: worn(mat(0x7d4526, .82), 'clay'), oil: mat(0x4a3108, .12, 0, { shadowSide: T.DoubleSide }), wood: worn(mat(0x4b2413, .42), 'wood'), gilt: worn(mat(0xc99a45, .27, 1), 'metal'), copper: worn(mat(0x9a5230, .33, 1), 'metal'), enamel: mat(0x1d3a72, .3), shell: mat(0xcdb59a, .55, 0, { side: T.DoubleSide }), facets: worn(mat(0xc99a45, .27, 1, { flatShading: true }), 'metal'),
-  glass: new T.MeshPhysicalMaterial({ color: 0xd8c79c, roughness: .1, metalness: 0, transparent: true, opacity: .42, clearcoat: 1, envMapIntensity: 1.8, side: T.DoubleSide, depthWrite: false }),
+  glass: clear(new T.MeshPhysicalMaterial({ color: 0xd8c79c, roughness: .06, metalness: 0, transparent: true, opacity: .42, clearcoat: 1, envMapIntensity: 1.8, side: T.DoubleSide, depthWrite: false }), .07, .62),
   paper: mat(0xdccfb3, .88, 0, { side: T.DoubleSide }), wax: mat(0x7c1519, .38), water: ripple(new T.MeshPhysicalMaterial({ color: 0x1b2326, roughness: .05, metalness: 0, transparent: true, opacity: .72, clearcoat: 1 })),
   quartz: new T.MeshPhysicalMaterial({ color: 0xdfe4ea, roughness: .08, metalness: 0, transparent: true, opacity: .62, flatShading: true, clearcoat: 1, envMapIntensity: 2.4, side: T.DoubleSide })
 };
@@ -69,12 +74,13 @@ export function rough(geo, by, scale = 30, seed = 1) {
 }
 
 // Wax lets light through: the top of a burning candle shines from inside, less and less further down.
+// Near a flame the wax is melted and shines like water; further down it is dull, a little cloudy, and paler where its edge lets light through.
 const waxMat = (color, tall) => {
   const m = mat(color, .42), glow = { value: 0 };
   m.onBeforeCompile = s => {
     s.uniforms.uGlow = glow;
-    s.vertexShader = 'varying float vTall;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTall=position.y;');
-    s.fragmentShader = 'varying float vTall;uniform float uGlow;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\nfloat dep=max(${tall.toFixed(3)}-vTall,0.);totalEmissiveRadiance+=uGlow*(vec3(1.5,.55,.14)*exp(-dep*42.)*1.05+vec3(.9,.25,.05)*exp(-dep*13.)*.3);`);
+    s.vertexShader = 'varying float vTall;varying vec3 vOp;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTall=position.y;vOp=position;');
+    s.fragmentShader = 'varying float vTall;varying vec3 vOp;uniform float uGlow;\n' + GRAIN + '\n' + s.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nfloat dep=max(${tall.toFixed(3)}-vTall,0.),milk=d3(vOp*55.);diffuseColor.rgb*=.93+.13*milk;roughnessFactor=mix(roughnessFactor*(.82+.4*milk),.1,uGlow*exp(-dep*170.));`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\nfloat thin=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.5);totalEmissiveRadiance+=diffuseColor.rgb*thin*(.035+uGlow*.22*exp(-dep*9.));totalEmissiveRadiance+=uGlow*(vec3(1.5,.55,.14)*exp(-dep*42.)*1.05+vec3(.9,.25,.05)*exp(-dep*13.)*.3);`);
   };
   m.customProgramCacheKey = () => 'wax' + tall;
   m.userData.glow = glow;
@@ -100,11 +106,18 @@ export function candle(g, geo, color, top, size) {
     } };
 }
 
+// Wax that has run down the side and set there: a few narrow ridges, each ending in a small bead.
+function runs(geo, list) {
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z); if (r < .03) continue; let k = 0;
+    for (const [a, end, w] of list) { let d = Math.abs(Math.atan2(z, x) - a); d = Math.min(d, 2 * Math.PI - d); const bead = Math.exp(-(((y - end) / .006) ** 2)); if (y > end - .008) k = Math.max(k, Math.exp(-((d / (w * (1 + .5 * bead))) ** 2)) * (y > end ? .0021 + .0013 * bead : .0034 * bead)); } p.setXYZ(i, x * (1 + k / r), y, z * (1 + k / r)); }
+  geo.computeVertexNormals(); return geo;
+}
+
 export const MAKE = {
   pillar(g, o) {
     const top = .185;
     g.add(mesh(lathe([[0, 0], [.052, 0], [.054, .004], [.05, .009], [.044, .011], [0, .011]]), M.bronze));
-    candle(g, rough(lathe([[0, .011], [.034, .011], [.0355, .02], [.035, .09], [.0345, .17], [.034, .19], [.0325, .1935], [.030, .191], [.026, .1865], [.012, .1845], [0, .184]], 48), .0005, 60, 3), WAXES[o.finish] || 0xe2d2ae, top, 1.05);
+    candle(g, runs(rough(lathe([[0, .011], [.034, .011], [.0355, .02], ...Array.from({ length: 34 }, (_, i) => [.0355 - .0012 * i / 33, .026 + i * .0046]), [.034, .19], [.0325, .1935], [.030, .191], [.026, .1865], [.012, .1845], [0, .184]], 84), .0005, 60, 3), [[1.25, .128, .11], [1.62, .151, .08], [2.5, .098, .1], [-.4, .137, .1], [-2.2, .115, .11]]), WAXES[o.finish] || 0xe2d2ae, top, 1.05);
   },
   taper(g, o) {
     g.add(mesh(lathe([[0, 0], [.05, 0], [.052, .004], [.047, .009], [.03, .013], [.014, .02], [.0085, .032], [.0085, .042], [.0155, .05], [.017, .056], [.0155, .062], [.008, .07], [.007, .088], [.013, .096], [.026, .1], [.028, .104], [.025, .105], [.014, .104], [.0135, .124], [.0148, .127], [.0148, .13], [.0118, .13], [.0118, .112], [0, .112]]), M.brass));
