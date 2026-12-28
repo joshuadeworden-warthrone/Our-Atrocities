@@ -5,7 +5,7 @@ import { angle, next, season, moon } from './moon.js';
 import { dayOf } from './flame.js';
 import { t, lang, EN, local } from './words.js';
 
-const FIRST = 2000, LAST = 2050, two = n => String(n).padStart(2, '0'), key = d => [d.getFullYear(), two(d.getMonth() + 1), two(d.getDate())].join('-'), at = k => new Date(k + 'T12:00');
+const FIRST = 2000, LAST = 2050, two = n => String(n).padStart(2, '0'); export const key = d => [d.getFullYear(), two(d.getMonth() + 1), two(d.getDate())].join('-'); const at = k => new Date(k + 'T12:00');
 const PHASE = [[0, 'New moon'], [90, 'First quarter'], [180, 'Full moon'], [270, 'Last quarter']], SEASON = [['March equinox', 'Day and night are about equally long everywhere. Spring begins in the northern half of the world and autumn in the southern.'], ['June solstice', 'The longest day in the northern half of the world and the shortest in the southern.'], ['September equinox', 'Day and night are about equally long everywhere. Autumn begins in the northern half of the world and spring in the southern.'], ['December solstice', 'The shortest day in the northern half of the world and the longest in the southern.']];
 const OFTEN = { once: 'Once', month: 'Every month', year: 'Every year', new: 'At every new moon', full: 'At every full moon' };
 
@@ -14,6 +14,10 @@ export function falls(r, y, m) {  // The days of one month on which a reminder c
   const from = +new Date(y, m, 1), to = +new Date(y, m + 1, 1), last = new Date(y, m + 1, 0).getDate(), [Y, M, D] = r.day.split('-').map(Number);
   const days = r.every === 'new' || r.every === 'full' ? phases(from, to).filter(p => p.goal === (r.every === 'new' ? 0 : 180)).map(p => key(new Date(p.ms))) : r.every === 'month' || (M === m + 1 && (r.every === 'year' || Y === y)) ? [`${y}-${two(m + 1)}-${two(Math.min(D, last))}`] : [];
   return days.filter(d => d >= r.day);
+}
+// The dates of someone the visitor remembers, in one month. The 29th of February comes on the 28th in a year without one.
+export function marks(p, y, m) {
+  const last = new Date(y, m + 1, 0).getDate(); return [['born', 'Born on this day'], ['died', 'Died on this day']].filter(([k]) => p[k].day && p[k].month === m + 1 && y >= p[k].year).map(([k, text]) => ({ day: `${y}-${two(m + 1)}-${two(Math.min(p[k].day, last))}`, small: p[k].year && p[k].year < y ? `${t(text)}, ${p[k].year}` : t(text), of: k }));
 }
 export function when(x, y, seasons = [0, 1, 2, 3].map(k => key(new Date(season(y, k))))) {  // The day of a year on which something from the list falls, or null when it has not been worked out
   if (x.on) return x.on.startsWith('season:') ? seasons[+x.on.slice(7)] : key(dayOf(x.on, new Date(y, 0, 1)));
@@ -41,8 +45,9 @@ export function calendar(ui) {
       if (!off('remember')) for (const x of D.remember) for (const d of all(x)) put(d, { id: 'r' + x.on, kind: 'memory', x, name: nameOf(x), small: t('Remembrance') });
     }
     for (const r of S().reminders) for (const d of falls(r, y, m)) put(d, { id: r.id, kind: 'mine', r, name: r.title, small: t('Your reminder') });
+    if (!off('people')) for (const p of S().people) for (const x of marks(p, y, m)) put(x.day, { id: x.of + p.id, kind: 'person', p, name: p.name, small: x.small });
     if (!off('pages')) for (const p of ui.pages()) put(p.when, { id: 'p' + p.id, kind: 'page', p, name: p.title, small: t('In your journal') });
-    const order = ['sky', 'faith', 'memory', 'mine', 'page']; return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : order.indexOf(a.kind) - order.indexOf(b.kind) || a.name.localeCompare(b.name, lang));
+    const order = ['sky', 'faith', 'memory', 'person', 'mine', 'page']; return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : order.indexOf(a.kind) - order.indexOf(b.kind) || a.name.localeCompare(b.name, lang));
   }
   function disc(a) {  // The moon as it is lit at that angle, seen from the northern half of the world
     const N = 'http://www.w3.org/2000/svg', s = document.createElementNS(N, 'svg'), put = (tag, o) => { const e = document.createElementNS(N, tag); for (const k in o) e.setAttribute(k, o[k]); s.append(e); }, b = a > 180 ? 360 - a : a, x = Math.abs(Math.cos(b * Math.PI / 180)) * 9;
@@ -73,6 +78,7 @@ export function calendar(ui) {
   function more(e) {
     const write = btn(t('Write about this day'), () => ui.write({ when: e.day, title: e.name }), { class: 's-link' }), x = e.x;
     if (e.kind === 'page') return [btn(t('Open the page'), () => e.p.open(), { class: 's-link' })];
+    if (e.kind === 'person') return [el('div', { class: 's-row' }, btn(t('Open their page'), () => ui.people(e.p.id), { class: 's-link' }), write)];
     if (e.kind === 'mine') return [e.r.text && el('p', { class: 's-prose s-pre' }, e.r.text), el('p', { class: 's-hint' }, t(OFTEN[e.r.every])), el('div', { class: 's-row' }, btn(t('Edit'), () => edit(e.r), { class: 's-link' }), btn(t('Delete'), () => { const l = S().reminders, i = l.indexOf(e.r); if (i < 0) return; l.splice(i, 1); open = null; save(); draw(); toast(t('Reminder deleted'), () => { S().reminders.splice(i, 0, e.r); save(); draw(); }); }, { class: 's-link' }), write)];
     if (e.kind === 'memory') return [el('p', { class: 's-prose', lang: EN(x.text) }, x.text), el('div', { class: 's-row' }, x.event && el('a', { class: 's-link', href: `events/${x.event}.html`, target: '_blank' }, t('The full record, with every source')), el('a', { class: 's-link', href: x.source[2], target: '_blank', rel: 'noopener' }, `${t('Source')}: ${x.source[1]}`), write)];
     return [(x?.text || e.text) && el('p', { class: 's-prose', lang: x ? EN(x.text) : null }, x ? cite(x.text) : e.text), x?.eve && el('p', { class: 's-hint' }, `${t('It begins at sunset the evening before')}, ${date(key(new Date(+at(e.day) - 864e5)), { weekday: 'long', month: 'long', day: 'numeric' })}.`), el('div', { class: 's-row' }, D && btn(t('How the date is found, and sources'), () => found(e), { class: 's-link' }), write)];
@@ -96,7 +102,7 @@ export function calendar(ui) {
       return [
         el('div', { class: 's-when' }, iconBtn('leave', t('Month before'), () => turn(-1), { disabled: y === FIRST && !m }), select(t('Month'), m, Array.from({ length: 12 }, (_, i) => [i, new Date(2023, i, 1).toLocaleDateString(lang, { month: 'long' })]), v => jump(y, v)), select(t('Year'), y, Array.from({ length: LAST - FIRST + 1 }, (_, i) => [FIRST + i, FIRST + i]), v => jump(v, m)), iconBtn('next', t('Month after'), () => turn(1), { disabled: y === LAST && m === 11 })),
         grid(all),
-        el('div', { class: 's-row s-under' }, btn(t('Today'), () => pick(now()), { class: 's-link' }), btn(t('Choose what to show'), () => go('choose'), { class: 's-link' }), btn(t('Set a reminder'), () => edit(), { class: 's-link' })),
+        el('div', { class: 's-row s-under' }, btn(t('Today'), () => pick(now()), { class: 's-link' }), btn(t('Choose what to show'), () => go('choose'), { class: 's-link' }), btn(t('Set a reminder'), () => edit(), { class: 's-link' }), btn(t('People you remember'), () => ui.people(), { class: 's-link' })),
         !D && (failed ? el('div', {}, el('p', { class: 's-warn' }, t('The holy days did not load. The moon and your own days still work.')), btn(t('Try again'), () => { failed = false; load(); draw(); }, { class: 's-link' })) : el('p', { class: 's-hint' }, t('Fetching the holy days'))),
         list(all),
         D && (y < D.from || y > D.until) && el('p', { class: 's-hint' }, `${t('Holy days that move, such as Easter, Eid or Diwali, are missing here. We have worked them out only for')} ${D.from}–${D.until}.`),
@@ -107,7 +113,7 @@ export function calendar(ui) {
       const some = D ? T.filter(x => D.faiths[x.id]?.how) : [], none = D ? T.filter(x => D.faiths[x.id]?.none) : [], ids = some.map(x => x.id), full = ids.every(id => !off(id));
       return [back(), head(t('Choose what to show')), el('section', {}, el('h4', { class: 's-kind' }, t('The sky')), tick('moon', t('The moon')), tick('seasons', t('Solstices and equinoxes'))),
         D ? el('section', {}, el('h4', { class: 's-kind' }, t('Traditions')), some.map(x => tick(x.id, nameOf(x))), btn(t(full ? 'Show none of them' : 'Show all of them'), () => { const h = S().calendar.hide.filter(x => !ids.includes(x)); S().calendar.hide = full ? [...h, ...ids] : h; save(); draw(); }, { class: 's-link' })) : el('p', { class: 's-hint' }, t(failed ? 'The holy days did not load. The moon and your own days still work.' : 'Fetching the holy days')),
-        el('section', {}, el('h4', { class: 's-kind' }, t('Other days')), tick('remember', t('Days of remembrance'), t('For people harmed in the events on this site')), tick('pages', t('Pages in your journal'))),
+        el('section', {}, el('h4', { class: 's-kind' }, t('Other days')), tick('remember', t('Days of remembrance'), t('For people harmed in the events on this site')), tick('people', t('People you remember'), t('Their dates, here and when you enter')), tick('pages', t('Pages in your journal'))),
         none.length > 0 && el('section', {}, el('h3', {}, t('Traditions without dates here')), none.map(x => [el('h4', { class: 's-kind' }, nameOf(x)), el('p', { class: 's-hint', lang: EN(D.faiths[x.id].none) }, D.faiths[x.id].none)])),
         el('p', { class: 's-hint' }, t('What you choose is kept in this browser. We do not see it. Every tradition here keeps more days than we list.'))];
     },
@@ -119,7 +125,7 @@ export function calendar(ui) {
 
   return {
     PANELS: { calendar: ['Days and moon', () => { if (!D && !failed) load(); return VIEW[view](); }] },
-    due: () => { const d = now(), [y, m] = d.split('-').map(Number); return S().reminders.filter(r => falls(r, y, m - 1).includes(d)); },
+    due: () => { const d = now(), [y, m] = d.split('-').map(Number); return [...S().reminders.filter(r => falls(r, y, m - 1).includes(d)), ...(off('people') ? [] : S().people.flatMap(p => marks(p, y, m - 1).filter(x => x.day === d).map(x => ({ title: `${p.name} (${x.small.toLowerCase()})` }))))]; },
     today() { view = 'month'; shown = null; day = now(); open = null; }, moved() { if (form?.of && !S().reminders.includes(form.of)) form.of = null; open = null; },
     reset() { view = 'month'; shown = day = open = form = null; failed = false; }, esc() { if (view === 'month') return false; go('month', 'h2'); return true; }
   };

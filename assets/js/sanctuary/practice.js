@@ -93,6 +93,7 @@ export function practices(ui) {
   /* ---------- Choosing one ---------- */
   const VIEW = {
     list: () => [
+      el('section', { class: 's-soon s-day' }, el('p', {}, el('b', {}, t('Today')), t('A question, someone to remember and a quiet moment. Skip any of it.')), btn(t('Begin today’s session'), ui.today, { class: 's-act' })),
       el('p', { class: 's-hint' }, t('Follow a practice step by step, at your own pace. You can pause, skip or stop at any point.')),
       el('section', {}, el('h3', {}, t('Meditation')), el('div', { class: 's-stack' }, btn(t('Sit for a while'), () => go('sit'))), el('p', { class: 's-hint s-after' }, t('A breath to follow, chimes, or something to look at. Or none of it.'))),
       el('section', {}, el('h3', {}, t('Of our own')), el('ul', { class: 's-things' }, P.rituals.filter(r => !r.for).map(r => row(title(r), count(r), () => go('ritual', r.id))))),

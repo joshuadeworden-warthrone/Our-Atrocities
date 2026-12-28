@@ -172,7 +172,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs data welcome altar
+          node scripts/test_sanctuary.mjs data welcome drawn today altar
   sanctuary-places:
     runs-on: ubuntu-latest
     timeout-minutes: 20
