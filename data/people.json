@@ -6544,12 +6544,16 @@
       "portrait_note": "No portrait of Johannes Junius is known to us."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-28",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-28",
+          "change": "Read the Torryburn session minutes of 1704 in the 1820 printing (Tier 1). They give the date of her jailing (July 28, 1704), her accuser, her confessions and her death by August 29. Cited each sentence. Published."
         }
       ],
       "id": "lilias-adie",
@@ -6557,7 +6561,7 @@
       "event": "european-witch-trials",
       "country": "United Kingdom",
       "role": "Woman who would not name new names",
-      "life": "died in prison in Torryburn, Scotland, 1704",
+      "life": "died in prison in Torryburn, Scotland, August 1704",
       "location": {
         "name": "Torryburn, Fife, Scotland",
         "lat": 56.06,
@@ -6565,10 +6569,10 @@
       },
       "summary": "Lilias Adie died in prison before she could be tried as a witch. Under pressure to accuse other women, she gave only names that her jailers already had.",
       "story": [
-        "Lilias Adie was an old and frail woman from Torryburn, a village on the coast of Fife. [s2] In 1704 she was accused of witchcraft, held for weeks and tortured, and she confessed. [s1] [s3]",
-        "Her questioners wanted more names. She said that the other women had been “masked like gentlewomen,” so that she could not tell who they were, and she named only people already known to them. Two of those, Elspeth Williamson and Agnes Currie, were in prison at the time. [s1] [s3] The historian Louise Yeoman sees courage in that. [s1]",
-        "She died in prison before a trial. It is believed that she may have taken her own life. [s1] She was buried on the shore, below the high-tide mark, under a heavy stone that was meant to keep her there. [s2] [s3]",
-        "In the 1800s collectors dug up her bones. Her skull went to a university museum in St Andrews, was photographed, and has since been lost. [s1] In 2019 people from the area held a service at her grave and asked for help in finding her remains. [s2]"
+        "Lilias Adie was an old and frail woman from Torryburn, a village on the coast of Fife [s2]. The minutes of the church session record that she was accused of witchcraft by Jean Neilson and locked up at about ten at night on July 28, 1704 [s5]. She was held for weeks and tortured, and she confessed [s1] [s3]. The minutes record her confession to the minister and elders on July 29, and again before the whole congregation on August 20 [s5].",
+        "Her questioners wanted more names [s1]. She said that the other women had been “masked like gentlewomen,” so that she could not tell who they were, and she named only people already known to them [s1] [s3]. Two of those, Elspeth Williamson and Agnes Currie, were in prison at the time [s1] [s3]. The historian Louise Yeoman sees courage in that [s1].",
+        "She died in prison before a trial [s1]. The minutes of August 29, 1704 record words that she spoke “some hours before her death” [s5]. It is believed that she may have taken her own life [s1]. She was buried on the shore, below the high-tide mark, under a heavy stone that was meant to keep her there [s2] [s3]. The printed minutes end with the note that she “was buried within the seamark at Torryburn” [s5].",
+        "In the 1800s collectors dug up her bones [s1]. Her skull went to a university museum in St Andrews, was photographed, and has since been lost [s1]. In 2019 people from the area held a service at her grave and asked for help in finding her remains [s2]."
       ],
       "quotes": [
         {
@@ -6586,9 +6590,9 @@
       ],
       "timeline": [
         {
-          "date": "1704",
-          "text": "Accused, jailed and tortured. She dies in prison and is buried on the shore.",
-          "source_id": "s3"
+          "date": "1704-07-28",
+          "text": "Accused and jailed. She dies in prison a month later and is buried on the shore.",
+          "source_id": "s5"
         },
         {
           "date": "1852",
@@ -6641,15 +6645,25 @@
           "archived_url": "",
           "checked": "2026-12-26",
           "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s5",
+          "tier": 1,
+          "title": "Minutes and Proceedings of the Session of Torryburn, in Fifeshire, concerning Witchcraft, with the Confession of Lillias Adie (1704), printed in David Webster, A Collection of Rare and Curious Tracts on Witchcraft (Edinburgh, 1820)",
+          "publisher": "Project Gutenberg",
+          "url": "https://www.gutenberg.org/files/41928/41928-h/41928-h.htm",
+          "archived_url": "",
+          "checked": "2026-12-28",
+          "link_status": "opened and read in part 2026-12-28: the session minutes of July 29 to August 29, 1704, in the 1820 printing"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
-      "review_notes": [
-        "Read the Torryburn kirk session record of 1704 itself."
+      "review_notes": [],
+      "additions": [
+        "Compare the 1820 printing with the manuscript session record."
       ],
-      "additions": [],
       "verified_on": "2026-12-26",
       "themes": [
         "witch",
@@ -6672,12 +6686,16 @@
       "portrait_note": "Her face has been reconstructed by computer from photographs of her skull. That is an artist’s estimate, so we link to it and do not show it as a portrait."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-28",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-28",
+          "change": "Added the Canton of Glarus’s own parliamentary agenda with the government’s report of June 10, 2008 (Tier 1) and a local report of the unanimous vote of August 27, 2008, with the wording of the decision. The other sources rest on the check of December 26. Cited each sentence. Published."
         }
       ],
       "id": "anna-goldi",
@@ -6696,7 +6714,7 @@
         "Anna Göldi was born poor in 1734 and went to work as a maid in her teens. [s2] She came to serve in the house of Johann Jakob Tschudi, a doctor and magistrate in Glarus. He apparently had a sexual relationship with her, and feared that it would become known. [s1]",
         "His eight-year-old daughter was said to be spitting out pins. Göldi was dismissed and then accused of bewitching the child. [s1] [s2] Under torture she said that the devil had helped her. [s3]",
         "On June 13, 1782 she was beheaded with a sword. She was 48. [s2] The court recorded her crime as poisoning, although the girl had not died and the law did not allow death for that. [s1] [s2]",
-        "Walter Hauser, a local lawyer and journalist, worked for years to clear her name. In 2008 the government of Glarus said that the church council that tried her had no legal authority and had decided on her guilt in advance, and parliament cleared her. [s1] [s3] Since 2014 two lamps have burned day and night on the courthouse in her memory. [s3]"
+        "Walter Hauser, a local lawyer and journalist, worked for years to clear her name [s1]. In 2008 the government of Glarus said that the church council that tried her had no legal authority and had decided on her guilt in advance [s1]. Its report of June 10, 2008 went before the cantonal parliament [s4]. On August 27, 2008 the parliament agreed unanimously and without debate to declare her not guilty and to recognize that she was the victim of a “Justizmord”, a judicial murder [s5]. Since 2014 two lamps have burned day and night on the courthouse in her memory [s3]."
       ],
       "quotes": [
         {
@@ -6720,7 +6738,7 @@
         {
           "date": "2008-08-27",
           "text": "Parliament clears her name.",
-          "source_id": "s1"
+          "source_id": "s5"
         },
         {
           "date": "2014-06",
@@ -6763,13 +6781,35 @@
           "archived_url": "",
           "checked": "2026-12-26",
           "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Sitzung des Landrates am 25. Juni 2008: agenda item 11, “Rehabilitation von Anna Göldi (Bericht des Regierungsrates vom 10.6.2008)”",
+          "publisher": "Kanton Glarus",
+          "url": "https://www.gl.ch/public-newsroom.html/31/news/2755/newsarchive/govisShortLink_raw",
+          "archived_url": "",
+          "checked": "2026-12-28",
+          "link_status": "opened and read 2026-12-28: the agenda only, in German"
+        },
+        {
+          "id": "s5",
+          "tier": 2,
+          "title": "Rehabilitation von Anna Göldi, by Edi Huber (August 28, 2008)",
+          "publisher": "glarus24.ch",
+          "url": "https://www.glarus24.ch/artikel/rehabilitation-von-anna-goeldi-1-244603",
+          "archived_url": "",
+          "checked": "2026-12-28",
+          "link_status": "opened and read 2026-12-28, in German"
         }
       ],
       "content_warning": true,
       "evidence_strength": "established",
       "family_wishes": "",
       "review_notes": [],
-      "additions": [],
+      "additions": [
+        "Read the government’s report of June 10, 2008 itself."
+      ],
       "verified_on": "2026-12-26",
       "themes": [
         "witch",
@@ -7060,12 +7100,16 @@
       "portrait_note": "No picture of Tituba was made in her lifetime. The well-known ones are inventions of the 1800s."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-28",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-28",
+          "change": "Added the UN human rights office’s statement of February 8, 2013 (Tier 1), which confirms her age, the date and place, and the accusation. The other sources rest on the check of December 26. Published."
         }
       ],
       "id": "kepari-leniata",
@@ -7082,7 +7126,7 @@
       "summary": "Kepari Leniata was 20 and had two children. Relatives of a boy who had died blamed her and burned her alive. Nine years later no one had been punished.",
       "story": [
         "Kepari Leniata was 20 and the mother of two. [s1] A six-year-old boy had died in the hospital at Mount Hagen, and his relatives said that she had killed him by sorcery. [s1]",
-        "On February 6, 2013 they tortured her and burned her alive in front of hundreds of people. Police officers were there, and were outnumbered. [s1] [s2]",
+        "On February 6, 2013 they tortured her and burned her alive in front of hundreds of people [s1] [s2]. Police officers were there, and were outnumbered [s1]. Two days later the UN human rights office said that it was “deeply disturbed” and that attempts by law enforcement officials to intervene had failed [s4]. It urged the government to bring the attackers to justice and called the killing part of a “growing pattern” of attacks on people accused of sorcery [s4].",
         "Her body lay unclaimed in the morgue. Ruth Kissam, who was not related to her, saw her name on a notice there. She fought for months for the right to bury her, and did. She also adopted Kepari’s daughter. [s3]",
         "That May, parliament ended a law that had allowed a lighter sentence for attackers who said that their victim was a sorcerer. [s2] In January 2022 the people who killed her had still not been brought to justice. [s1]"
       ],
@@ -7099,6 +7143,11 @@
           "date": "2013-02-06",
           "text": "Killed in Mount Hagen.",
           "source_id": "s1"
+        },
+        {
+          "date": "2013-02-08",
+          "text": "The UN human rights office urges Papua New Guinea to bring her killers to justice.",
+          "source_id": "s4"
         },
         {
           "date": "2013-05",
@@ -7141,6 +7190,16 @@
           "archived_url": "",
           "checked": "2026-12-26",
           "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "UN urges Papua New Guinea to take action after woman burned alive for witchcraft (statement of the spokesperson of the UN human rights office, February 8, 2013)",
+          "publisher": "UN News",
+          "url": "https://news.un.org/en/story/2013/02/431552",
+          "archived_url": "",
+          "checked": "2026-12-28",
+          "link_status": "opened and read; claims checked 2026-12-27"
         }
       ],
       "content_warning": true,
@@ -7264,12 +7323,16 @@
       "portrait_note": "We do not show or link to the video of her death."
     },
     {
-      "status": "review",
-      "last_checked": "2026-12-26",
+      "status": "published",
+      "last_checked": "2026-12-28",
       "changelog": [
         {
           "date": "2026-12-26",
           "change": "Written from the sources listed; each source was opened and the facts and quotes checked against it."
+        },
+        {
+          "date": "2026-12-28",
+          "change": "Added the Gazette of India notification of the 2021 Padma awards (Tier 1), which lists her Padma Shri. The other sources rest on the check of December 26. Published."
         }
       ],
       "id": "chhutni-mahato",
@@ -7288,7 +7351,7 @@
         "Chhutni Mahato was married at 14. [s1] In August 1995 a girl in the family fell ill, and a village meeting declared Mahato a witch and fined her 500 rupees. [s2] [s3] By her account she was then abused and humiliated for days. [s1] She believes that relatives wanted her family’s land. [s1]",
         "Some villagers helped her to get away at night with her children. [s1] Her husband left her. [s1] [s3]",
         "She did not hide. From 1996 she worked with a legal aid group in Jharkhand, performed in street plays about witch-hunting, and helped other accused women to find shelter and go to the police. [s1] Reports say that she has helped from more than 100 to more than 150 women. [s2] [s3]",
-        "In 2021 India gave her the Padma Shri, one of its highest civilian honors. [s1] [s2] She says that the law against witch-hunting, passed in 2001, has not worked as well as it should. [s1]"
+        "In 2021 India gave her the Padma Shri, one of its highest civilian honors [s1] [s2]. The official notification lists her under social work, for Jharkhand [s4]. She says that the law against witch-hunting, passed in 2001, has not worked as well as it should [s1]."
       ],
       "quotes": [
         {
@@ -7318,7 +7381,7 @@
         {
           "date": "2021",
           "text": "Receives the Padma Shri.",
-          "source_id": "s1"
+          "source_id": "s4"
         }
       ],
       "sources": [
@@ -7351,6 +7414,16 @@
           "archived_url": "",
           "checked": "2026-12-26",
           "link_status": "opened and read; claims checked 2026-12-26"
+        },
+        {
+          "id": "s4",
+          "tier": 1,
+          "title": "Notification No. 192-Pres/2021, Padma awards for 2021 (The Gazette of India, Extraordinary, November 9, 2021)",
+          "publisher": "President’s Secretariat, Government of India",
+          "url": "https://www.padmaawards.gov.in/Document/pdf/notifications/PadmaAwards/2021.pdf",
+          "archived_url": "",
+          "checked": "2026-12-28",
+          "link_status": "opened and read in part 2026-12-28: the list of Padma Shri awards"
         }
       ],
       "content_warning": true,

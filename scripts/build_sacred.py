@@ -4,7 +4,7 @@ Every text and source of data/observatory/sacred.json stands in the page as plai
 docs/observatory.md explains the data. scripts/build_observatory.py runs this.
 """
 import json
-from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, stamp, two
+from build_observatory import ROOT, SCRIPTS, VERSION_OF, e_, es, icon, label, loading, stamp, two
 
 DATA = ROOT / "data/observatory/sacred.json"
 KIND = {"practice": ("A living tradition", "Una tradición viva"), "belief": ("What was believed", "Lo que se creía"), "text": ("Words of an old text", "Palabras de un texto antiguo"), "claim": ("A later idea, put to the test", "Una idea posterior, puesta a prueba")}
@@ -55,6 +55,7 @@ def page(ctx, found):
 <div class="tt-now"><p id="tt-at"></p><p id="tt-place"></p><p id="tt-doubt" hidden></p></div>
 <div class="tt-acts"><button type="button" id="ss-west" aria-pressed="false">{es("Today’s names", "Nombres de hoy")}</button><button type="button" id="tt-back" hidden>{es("Look back", "Volver a mirar")}</button></div>
 <div class="tt-foot"><dl id="tt-numbers"></dl><div class="tt-time"><button type="button" id="tt-play" {label("Let time run", "Dejar correr el tiempo")}>{icon("play")}</button><input type="range" id="tt-slide" min="0" max="1" value="0" step="any" aria-label="Time" data-es-label="Tiempo"></div></div>
+{loading("Opening the sky", "Abriendo el cielo", "tt-stage")}
 <p class="ob-status" id="tt-status" role="status" hidden></p><p class="ob-sr" id="tt-tell" aria-live="polite"></p><noscript><p class="ob-status">The moving sky needs JavaScript. Every tradition and its sources can be read without it.</p></noscript></section>
 <div class="tt-panel" id="tt-panel" tabindex="-1">{"".join(map(thing, found))}</div></div>
 <div class="ob-below"><section aria-labelledby="tt-h-how"><h2 id="tt-h-how">{es("How we tell it", "Cómo lo contamos")}</h2><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in HOW)}</dl>

@@ -43,6 +43,13 @@ What it does not know, and says on the page:
 - **Twilight, the glow of the air and the corona** are drawings of what an eye would see, not measurements.
 - Comets, satellites, novae and stars that change their brightness are not in it.
 
+**The doubt is drawn.** When the clock of a century is unsure by enough to see, `labels.js` draws a broken line through the chosen thing, the sun and the moon (or a planet or bright star): one standard error of the earth's turning to either side. Only the turning is unsure, so everything moves along the circle around the pole and keeps its place among the stars. In Sky Through Time every number gets the values at both ends of that doubt (`range` in `records.js`), and an eclipse also how deep it may have been at its deepest (`depth`). The words above that sky say that it is computed, which of the proposed skies it is, and what the record as a whole can bear.
+
+## Opening, and what you are seeing
+
+- `loading()` in `build_observatory.py` puts a picture in the sky's place on all six moving pages. It is plain HTML with one short script, so it shows before anything else has arrived. `loading.js` counts the files: wrap every fetch that a sky waits for in `follow()`, and call `opened(stage)` instead of adding the class `ready` by hand. After ten seconds it says that it is slow.
+- `seeing.js` lists what stands in the view. The Living Sky keeps that list beside the sky, and the layer `kinds` writes under each name what it is. Films and the other pages leave both off unless they ask for them.
+
 ## Sky Through Time
 
 `sky-through-time.html` holds eleven old records against the sky of their day. `scripts/build_through.py` writes it (through `build_observatory.py`) from `data/observatory/records.json`; `assets/js/observatory/through.js` runs it, `records.js` does its measuring and `eye.js` turns the view.

@@ -6,11 +6,12 @@ import { hidden } from './events.js';
 import { unpack, figures, star } from './catalog.js';
 import { Look, faintest } from './look.js';
 import { labels } from './labels.js';
+import { follow } from './loading.js';
 
 const VERSION = new URL(import.meta.url).search, DARK = [[-90, 6.5], [-18, 6.5], [-14, 5.9], [-11, 4.7], [-8, 2.9], [-6, 1.4], [-3, -1.2], [0, -3], [6, -4.4], [90, -4.6]];
 const between = (t, x) => { for (let i = 1; i < t.length; i++) if (x <= t[i][0]) { const [a, p] = t[i - 1], [b, q] = t[i]; return p + (q - p) * (x - a) / (b - a); } return t.at(-1)[1]; };
 let shared = null;
-const fetched = (base, file, as) => fetch(base + file + VERSION).then(r => { if (!r.ok) throw new Error(file + ' ' + r.status); return r[as](); });
+const fetched = (base, file, as) => follow(fetch(base + file + VERSION).then(r => { if (!r.ok) throw new Error(file + ' ' + r.status); return r[as](); }));
 export const catalog = base => shared ||= Promise.all([fetched(base, 'data/observatory/orbits.json', 'json'), fetched(base, 'data/observatory/stars-1.bin', 'arrayBuffer'), fetched(base, 'data/observatory/stars.json', 'json')]).then(([o, s, n]) => {
   orbits(o); const set = unpack(s), figs = figures(n, set), names = n.names.map(([i, name, letter, con, ly, hip]) => ({ i, name, letter, con, ly, hip, mag: set.mag[i] })); return { set, figs, names, byStar: new Map(names.map(x => [x.i, x])) };
 }).catch(e => { shared = null; throw e; });
@@ -18,7 +19,7 @@ export const catalog = base => shared ||= Promise.all([fetched(base, 'data/obser
 export class Scene {
   constructor(el, { base = '', light = false, flat = false, lang = 'en', redraw = () => {}, own = {} } = {}) {
     Object.assign(this, { el, base, light, lang, redraw, wantFlat: flat }); this.look = new Look(); this.look.widest = 130;
-    this.layers = { figures: true, names: true, way: true, ground: true, air: true, grid: false, equator: false, ecliptic: false, ...own }; this.picked = null; this.at = { d: 0, lat: 40, lon: 0 };
+    this.layers = { figures: true, names: true, way: true, ground: true, air: true, grid: false, equator: false, ecliptic: false, kinds: false, doubt: false, ...own }; this.picked = null; this.at = { d: 0, lat: 40, lon: 0 };
     this.canvas = document.createElement('canvas'); this.top = document.createElement('canvas'); this.canvas.className = 'ob-sky'; this.top.className = 'ob-names'; for (const c of [this.canvas, this.top]) c.setAttribute('aria-hidden', 'true'); el.append(this.canvas, this.top); this.pen = this.top.getContext('2d');
   }
   async open() {

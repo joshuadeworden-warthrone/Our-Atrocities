@@ -31,7 +31,8 @@ export function altarBlock(g, m, per, top = m) {
   // Cut stone is finished with mouldings: two rounded steps under the top, and one above the foot, each catching its own line of light and shadow.
   add(g, block(1.96, .045, .86, per, .02), m, 0, TOP - .122, -.01); add(g, block(1.87, .04, .79, per, .018), m, 0, TOP - .164, -.015); add(g, block(1.9, .05, .82, per, .022), m, 0, .185, -.01);
 }
-export const sky = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, c: { value: new T.Color(glow) }, m: { value: at.clone().normalize() } },
+export const sky = (top, low, glow, at) => { const o = dome(top, low, glow, at); o.userData.dome = [top, low, glow]; return o; };  // hours.js gives it the colors of another time of day
+const dome = (top, low, glow, at) => new T.Mesh(new T.SphereGeometry(60, 48, 24), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new T.Color(top) }, b: { value: new T.Color(low) }, c: { value: new T.Color(glow) }, m: { value: at.clone().normalize() } },
   vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader: `varying vec3 d;uniform vec3 a,b,c,m;void main(){vec3 n=normalize(d);float h=smoothstep(-.02,.42,n.y);float k=max(dot(n,m),0.);vec3 o=mix(b,a,h)+c*(pow(k,6.)*.35+pow(k,60.)*.6);gl_FragColor=vec4(o,1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` }));
 
@@ -57,7 +58,7 @@ export function hills(g, near, air, y0, tall) {
   for (let k = 0; k < 4; k++) {
     const R = 17 + k * 8, n = 160, geo = new T.PlaneGeometry(1, 1, n, 1), pos = geo.attributes.position;
     for (let i = 0; i <= n; i++) { const a = Math.PI * 1.1 * (i / n) - Math.PI * .05, y = y0 + (k * .55 + (Math.sin(a * 5 + k * 2) + Math.sin(a * 11 + k) * .5 + Math.sin(a * 27 + k * 5) * .16 + Math.sin(a * 61) * .05) * (.34 + k * .24)) * tall; pos.setXYZ(i, -Math.cos(a) * R, y, -Math.sin(a) * R); pos.setXYZ(i + n + 1, -Math.cos(a) * R, -9, -Math.sin(a) * R); }
-    const m = new T.MeshBasicMaterial({ color: new T.Color(near).lerp(new T.Color(air), (k / 3.2) ** 1.2), fog: false, side: T.DoubleSide }), o = new T.Mesh(geo, m); o.frustumCulled = false; g.add(o);
+    const m = new T.MeshBasicMaterial({ color: new T.Color(near).lerp(new T.Color(air), (k / 3.2) ** 1.2), fog: false, side: T.DoubleSide }), o = new T.Mesh(geo, m); o.frustumCulled = false; o.userData.ridge = [near, (k / 3.2) ** 1.2]; g.add(o);
   }
 }
 
@@ -84,7 +85,7 @@ export const PLACE = {
     add(g, block(3.1, .16, 1.75, 2.1, .014), floor, 0, .0, .08); altarBlock(g, pale, 1.3);
     // Candles in two wall niches are only light here; the visitor's own candles stay the center.
     if (q) g.add(beam(V(2.7, 4.6, 1.9), V(-.7, .7, -.35), .16, .62, 0xa9bde8, .05));
-    return { fog: [0x0b0806, .05], sun: [0xa9bde8, 26, V(2.9, 4.7, 2.1), V(-.55, .8, -.3), .21], fill: [0x6a6f7c, 0x33241a, .8], air: q && motes(110, box([-1.8, .5, -1], [1.8, 2.8, 1.8]), 0xffd9a0, 11, .32), env: .5, draft: .22, bounce: [0xffb888, .8], views: { turn: .62, near: 1.35, far: 3.5, low: 1.42, high: 1.05 } };
+    return { fog: [0x0b0806, .05], sun: [0xa9bde8, 40, V(2.9, 4.7, 2.1), V(-.55, .8, -.3), .21], fill: [0x8a8a90, 0x4c3a30, 3], air: q && motes(110, box([-1.8, .5, -1], [1.8, 2.8, 1.8]), 0xffd9a0, 11, .32), env: .85, draft: .22, bounce: [0xffc298, 2.8], views: { turn: .62, near: 1.35, far: 3.5, low: 1.42, high: 1.05 } };
   },
 
   async ruin(g, tex, q) {

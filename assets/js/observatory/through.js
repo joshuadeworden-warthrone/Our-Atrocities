@@ -1,11 +1,13 @@
 // Sky Through Time: a record on one side, the computed sky on the other. The words stand in the page (scripts/build_through.py); this file sets the sky, measures it and lets the event run.
 import { Scene } from './scene.js';
+import { follow, opened, failed } from './loading.js';
 import { calendar, unsure, yearOf } from './time.js';
 import { BODY, date, clock, year } from './words.js';
 import { rad, wrap, mul, poles, unit } from './frames.js';
 import { star } from './catalog.js';
 import { eye } from './eye.js';
-import { stand, key, age, moments, measure, markAt, AGES } from './records.js';
+import { covered } from './seeing.js';
+import { stand, key, age, moments, measure, range, depth, markAt, AGES } from './records.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
@@ -15,7 +17,7 @@ const stage = $('tt-stage'), view = $('tt-view'), slide = $('tt-slide'), calm = 
 const n = (v, k = 0) => v.toLocaleString(ES ? 'es' : 'en', { minimumFractionDigits: k, maximumFractionDigits: k });
 const S = { record: null, reading: null, p: null, d: 0, near: false, held: true, playing: false }; let dirty = true, scene, list = [], glide = null;
 
-const PLAIN = { figures: false, names: true, way: true, ground: true, air: true, grid: false, equator: false, ecliptic: false };
+const PLAIN = { figures: false, names: true, way: true, ground: true, air: true, grid: false, equator: false, ecliptic: false, kinds: true, doubt: true };
 scene = new Scene(view, { base: '', light, lang: L, own: PLAIN, redraw: () => { dirty = true; } });
 const hands = eye(view, scene, { moved: () => { S.held = false; glide = null; $('tt-back').hidden = false; }, wake: () => { dirty = true; } });
 const named = name => scene.data.names.find(s => s.name === name), starAt = (name, tt) => star(scene.data.set, named(name).i, tt);
@@ -42,6 +44,8 @@ function run(dt) { if (!S.playing) return; S.at = Math.min(+slide.max, (S.at ?? 
 slide.addEventListener('input', () => { if (S.playing) play(false); S.at = null; setAt(read()); }); slide.addEventListener('change', say);
 
 // ---- the numbers, in words
+const part = (m, v) => m === 'hidden' && v > .9995 ? '100%' : WORDS[m](v)[1];
+const VERDICT = { agrees: ['The sky agrees with the record', 'El cielo confirma el registro'], open: ['The sky cannot settle the question', 'El cielo no puede decidir la cuestión'], fails: ['The sky says otherwise than the story', 'El cielo dice otra cosa que el relato'] };
 const up = v => { const a = Math.round(Math.abs(v)); return a < 1 ? tr('on the horizon', 'en el horizonte') : v >= -.3 ? tr(`${a}° up`, `a ${a}° de altura`) : tr(`${a}° below the horizon`, `${a}° bajo el horizonte`); };
 const WORDS = {
   hidden: v => [tr('Sun covered', 'Sol cubierto'), v > .9995 ? tr('all of it', 'entero') : v > .985 ? `${n(Math.min(99.9, v * 100), 1)}%` : `${n(v * 100)}%`], shadow: v => [tr('Moon in the earth’s shadow', 'Luna en la sombra de la Tierra'), v >= 1 ? tr('all of it', 'entera') : `${n(v * 100)}%`],
@@ -49,8 +53,14 @@ const WORDS = {
   height_mark: v => [S.reading.mark === 'crab' ? tr('The marked place', 'El lugar marcado') : tr('The meteors’ point', 'El punto de los meteoros'), up(v)], apart_moon: v => [tr('From the moon', 'Distancia a la Luna'), `${n(v, 1)}°`], pole_Polaris: v => [tr('Polaris, from the still point', 'La Polar, del punto quieto'), `${n(v, 1)}°`], pole_Thuban: v => [tr('Thuban, from the still point', 'Thuban, del punto quieto'), `${n(v, 1)}°`],
 };
 const figures = () => S.reading.measure.map(m => [m, measure(m, S.d, S.p, { star: starAt, mark: S.reading.mark })]);
-const shown = new Map(); function count() { for (const [m, v] of figures()) { const [name, text] = WORDS[m](v), row = shown.get(m); if (row.text !== text) { row.text = text; row.dd.textContent = text; } row.dt.textContent = name; } }
-function rows() { const dl = $('tt-numbers'); dl.textContent = ''; shown.clear(); for (const m of S.reading.measure) { const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); box.append(dt, dd); dl.append(box); shown.set(m, { dt, dd }); } }
+const shown = new Map(), blur = () => ages() || S.reading.even ? 0 : unsure(yearOf(S.d));
+function sure(m) {  // the same number at both ends of the doubt about the clock, when that makes a difference that shows
+  const b = blur(); if (b < 30) return ''; const [lo, hi] = range(m, S.d, S.p, b, { star: starAt, mark: S.reading.mark }).map(v => part(m, v)); return lo === hi ? '' : tr(`${lo} to ${hi}, as the clock is unsure`, `de ${lo} a ${hi}, porque el reloj es incierto`);
+}
+let counted = 0; function count() { const now = performance.now(), fresh = now - counted > 120; if (fresh) counted = now; else setTimeout(() => { dirty = true; }, 130); for (const [m, v] of figures()) { const [name, text] = WORDS[m](v), row = shown.get(m); if (row.text !== text) { row.text = text; row.dd.textContent = text; } row.dt.textContent = name; if (fresh) { const t = sure(m); if (row.small.textContent !== t) { row.small.textContent = t; if (t) row.dd.after(row.small); else row.small.remove(); } } } }
+function rows() { const dl = $('tt-numbers'); dl.textContent = ''; shown.clear(); for (const m of S.reading.measure) { const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), small = document.createElement('dd'); small.className = 'tt-range'; box.append(dt, dd); dl.append(box); shown.set(m, { dt, dd, small }); }
+  const b = blur(); if (b >= 30 && S.reading.measure.includes('hidden')) { const [lo, hi] = depth(S.record, S.reading, b).map(v => part('hidden', v)); if (lo !== hi) { const box = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = tr('At its deepest, somewhere from', 'En lo más profundo, entre'); dd.textContent = tr(`${lo} to ${hi}`, `${lo} y ${hi}`); box.className = 'tt-deep'; box.append(dt, dd); dl.append(box); } }
+}
 function say() { $('tt-tell').textContent = `${stamp()}. ${figures().map(([m, v]) => WORDS[m](v).join(': ')).join('. ')}.`; }
 
 // ---- choosing a record and a reading of it
@@ -61,6 +71,7 @@ function choose(record, reading = record.readings[0], quiet) {
   Object.assign(scene.layers, PLAIN, reading.layers); scene.picked = reading.mark ? { type: 'mark', at: markAt(reading.mark) } : reading.see_star ? { type: 'star', id: named(reading.see_star).i } : null;
   const span = ages() ? AGES : reading.run; slide.min = span[0]; slide.max = span[1]; slide.step = ages() ? 1 : .25; slide.value = ages() ? reading.at[0] : 0; S.d = moments(record, reading); slide.setAttribute('aria-valuetext', stamp());
   $('tt-near').hidden = reading.close >= reading.fov; near(); rows(); const m = unsure(yearOf(S.d)) / 60; $('tt-doubt').hidden = ages() || m < 1; $('tt-doubt').textContent = tr(`The clock of that time is unsure by about ${n(m)} minutes`, `El reloj de esa época tiene una duda de unos ${n(m)} minutos`);
+  const mine_ = record.readings.indexOf(reading) + 1; $('tt-basis').firstElementChild.textContent = tr(`A computed sky: possibility ${mine_} of ${record.readings.length}.`, `Un cielo calculado: posibilidad ${mine_} de ${record.readings.length}.`); $('tt-basis').lastElementChild.textContent = VERDICT[record.verdict][ES ? 1 : 0] + '.';
   $('tt-place').textContent = S.p[L]; scene.set({ d: S.d, lat: S.p.lat, lon: S.p.lon }); look(fresh); if (!quiet) { history.replaceState(null, '', `#${record.id}${reading === record.readings[0] ? '' : '/' + reading.id}`); say(); }
 }
 function near() { $('tt-near').setAttribute('aria-pressed', S.near); $('tt-near').textContent = S.near ? tr('Wide view', 'Vista amplia') : tr('Look closer', 'Ver de cerca'); }
@@ -83,10 +94,10 @@ function notes() {  // the date, and what the mark and the still point are
   g.restore();
 }
 let last = 0; function frame(t) {
-  requestAnimationFrame(frame); const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; if (!S.record || scene.lost) return; run(dt); if (dirty || S.playing) scene.set({ d: S.d, lat: S.p.lat, lon: S.p.lon }); move(dt); if (!dirty) return; dirty = false; scene.render(calm.matches ? 0 : t / 1000); notes(); $('tt-at').textContent = stamp(); count();
+  requestAnimationFrame(frame); const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; if (!S.record || scene.lost) return; run(dt); if (dirty || S.playing) scene.set({ d: S.d, lat: S.p.lat, lon: S.p.lon }); move(dt); if (!dirty) return; dirty = false; scene.covered = covered(view, '.tt-now', '.tt-foot'); scene.render(calm.matches ? 0 : t / 1000); notes(); $('tt-at').textContent = stamp(); count();
 }
 scene.onlost = () => { stage.classList.remove('ready'); }; scene.onback = () => { stage.classList.add('ready'); dirty = true; };
 try {
-  const [records] = await Promise.all([fetch('data/observatory/records.json' + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), scene.open()]); list = records; size(); choose(...asked(), true);
-  document.body.classList.add('tt-live'); stage.classList.add('ready'); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.skyThroughTime = { S, scene, list, figures };
-} catch (e) { console.error(e); document.body.dataset.failed = '1'; const p = $('tt-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. The records and their sources can still be read. Load the page again to try once more.', 'No se pudo cargar el cielo. Los registros y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
+  const [records] = await Promise.all([follow(fetch('data/observatory/records.json' + (stage.dataset.v || '')).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })), scene.open()]); list = records; size(); choose(...asked(), true);
+  document.body.classList.add('tt-live'); opened(stage); requestAnimationFrame(frame); document.body.dataset.ready = '1'; window.skyThroughTime = { S, scene, list, figures };
+} catch (e) { console.error(e); document.body.dataset.failed = '1'; failed(stage); const p = $('tt-status'); p.hidden = false; p.textContent = tr('The sky could not be loaded. The records and their sources can still be read. Load the page again to try once more.', 'No se pudo cargar el cielo. Los registros y sus fuentes se pueden leer igualmente. Vuelve a cargar la página para intentarlo otra vez.'); }
