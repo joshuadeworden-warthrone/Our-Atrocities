@@ -40,7 +40,8 @@
      Away from the places with their own pictures the old limit holds, because the picture of the Earth has nothing more to
      show. Over such a place each sharper square lets the camera come closer, as long as the square fills the view. */
   function steps(p) {
-    return p.ground_images.map(function (g) { return { half: g.km * .34, low: g.km * .36 }; }).concat([{ half: 1.9, low: p.altitude * EARTH_KM * .3 }]);
+    var b = p.lens && p.lens.bounds, half = b ? Math.min(b[3] - b[1], (b[2] - b[0]) * Math.cos(p.lat * RAD)) * EARTH_KM * RAD * .45 : 1.9;
+    return p.ground_images.map(function (g) { return { half: g.km * .34, low: g.km * .36 }; }).concat([{ half: half, low: p.altitude * EARTH_KM * .3 }]);
   }
   function floor(lat, lng) {
     var best = FAR_FLOOR;
@@ -128,7 +129,7 @@
       var old = function (id) { var j = pictures.get(p.id + ':' + id); return j && j.on ? over : 0; };
       p.ground_images.forEach(function (g, i) {
         var job = pictures.get(p.id + ':' + i); if (!job) return;
-        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(500, 1600, alt * EARTH_KM);
+        var o = job.on ? 1 - byHeight(g.km * 1.15, g.km * 3.2, alt * EARTH_KM) : 0; job.mesh.visible = p === near && o > 0; job.mesh.material.opacity = o; job.near.value = 1 - byHeight(14, 420, alt * EARTH_KM); job.far.value = byHeight(260, 760, alt * EARTH_KM);
         job.calm.value.set(old(sides.left), old(sides.right), split * canvas.width);
       });
       if (p.lens) p.lens.pictures.forEach(function (x) {
