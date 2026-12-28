@@ -45,7 +45,6 @@
 
 /* A lesson: its head */
 .aca-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(28px,5vw,80px);align-items:end;padding-block:clamp(34px,4.5vw,72px) clamp(28px,3vw,48px);border-bottom:1px solid var(--rule)}
-.aca-top.no-photo{grid-template-columns:minmax(0,1fr)}
 .aca .aca-crumb{font-size:14px;margin-bottom:22px}
 .aca-crumb a{display:inline-block;padding:6px 0;color:var(--muted)}
 .aca-top h1{font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.04em;margin:12px 0 20px}

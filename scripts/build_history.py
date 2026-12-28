@@ -333,12 +333,17 @@ def front_page(h, state_lanes, counts, tools):
             entry.update(url=f"{slug(n)}.html", about=h.summary(n), n=[len(c[k]) for k in LANES], own=len(own), marked=sum(bool(h.tags.get(i) or h.answers.get(i)) for i in own), how=how, cross={o: [[ev["id"] for ev in v["by"]], [ev["id"] for ev in v["from"]]] for o, v in cross.items()})
         data[n] = entry
     blob = json.dumps({"lanes": [[k, *l[:2]] for k, l in LANES.items()], "how": {k: v for k, v in OUTCOMES.items()}, "titles": titles, "countries": data, "map": cfg["map"], "compare": cfg["compare"]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # The country chosen at first, as choose() in assets/js/history.js writes it, so the page does not grow once the script runs.
+    c = data[cfg["map"]]; cross = list(c["cross"]); the = lambda n: ("the " if re.match("United|Netherlands|Philippines|Democratic|Dominican|Marshall", n) else "") + n
+    chosen = (f'<h2>{e_(cfg["map"])}</h2><p>{e_(c["about"])}</p><ul class="now-tally ch-tally">' + "".join(f'<li class="is-{k}"><span><b>{n}</b> {e_(LANES[k][0])}</span></li>' for k, n in zip(LANES, c["n"]) if n) + "</ul>"
+        + (f'<p class="ch-meets">Its history crosses {e_(", ".join(map(the, cross[:6])))}{f" and {len(cross) - 6} more" if len(cross) > 6 else ""}.</p>' if cross else "")
+        + f'<a class="btn primary" href="{e_(c["url"])}">Open this history</a>')
     options = "".join(f"<option>{e_(n)}</option>" for n in names)
     us = sum("United States" in records.places(ev) or "United States" in records.parties(ev)[0] for ev in h.events if records.counted(ev)); total = sum(map(records.counted, h.events))
     body = f"""<section class="ch-top" aria-labelledby="ch-title"><div class="ch-map" id="ch-map">{world(h)}</div>
 <div class="now-intro"><h1 id="ch-title" data-es="Historias por país">Country Histories</h1><p class="now-lede" data-es="Lo que hizo cada país, lo que le hicieron y si alguien respondió por ello.">What each country did, what was done to it, and whether anyone answered for it.</p>
 <form class="ch-find" id="ch-find" role="search"><label for="ch-go" data-es="Vaya a un país o estado">Go to a country or state</label><div><input id="ch-go" list="ch-names" autocomplete="off" placeholder="Rwanda, Alabama…"><button class="btn primary" data-es="Abrir">Open</button></div><datalist id="ch-names">{options}{"".join(f"<option>{e_(s)}</option>" for s in sorted(h.states) if s != "Georgia")}<option>Georgia (U.S. state)</option></datalist></form></div>
-<div class="ch-read" id="ch-read" aria-live="polite" hidden></div></section>
+<div class="ch-read" id="ch-read" aria-live="polite">{chosen}</div></section>
 <section class="ch-faced" aria-labelledby="faced-h"><header><h2 id="faced-h" data-es="Cómo han enfrentado su pasado los países">How countries have faced their past</h2><p data-es="Seis respuestas distintas, y lo que cada una dejó sin resolver.">Six different answers.</p></header><ul>{"".join(faced)}</ul></section>
 <section class="ch-compare" id="compare" aria-labelledby="compare-h" hidden><header><h2 id="compare-h" data-es="Compare dos países">Put two countries side by side</h2><p data-es="Más registros significa más investigación aquí, no un país peor.">More records means more research here, not a worse country.</p></header>
 <div class="ch-picks"><label><span class="sr">First country</span><select id="ch-a">{options}</select></label><label><span class="sr">Second country</span><select id="ch-b">{options}</select></label></div><div id="ch-pair" aria-live="polite"></div></section>

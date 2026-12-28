@@ -1,5 +1,5 @@
 // The Sanctuary: saved data, every thing on the altar, every place, the doors, privacy, and what happens when 3D or the network fails.
-// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar build welcome drawn today places practice own tarot signs flame research tabs doors devices library spanish sit layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
+// Run: python3 -m http.server 8765 (repo root), then node scripts/test_sanctuary.mjs   (or name parts: data altar build welcome drawn today places practice own tarot signs flame research tabs doors devices library spanish sit sheet layout journal calendar). The site check runs them in two jobs; add a new part to one of them.
 import assert from 'node:assert/strict';
 import {readFileSync,statSync,writeFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -786,6 +786,29 @@ const PARTS={
   const s=clean({sit:{minutes:1e9,pace:'0-99',look:'<b>',hue:'x',chime:-1,sound:'http://x',guide:'eval',word:'a'.repeat(900)},session:{ritual:{steps:[{part:'quiet'}]},quiet:45,left:9e9,sit:{past:-4,pace:'4-6'}}});
   assert.deepEqual([s.sit.minutes,s.sit.pace,s.sit.look,s.sit.hue,s.sit.chime,s.sit.sound,s.sit.guide,s.sit.word.length],[5,'none','altar','gold',0,'none','none',60]);assert.deepEqual([s.session.quiet,s.session.left,s.session.sit.past,s.session.sit.pace,s.session.paused],[45,2700,0,'4-6',true]);
  },
+ // On a phone a panel is a sheet: tall at first, lower or away when it is drawn down, and never in the way of what it changes.
+ async sheet(){
+  await inTurn(['still','moving'].map(motion=>async()=>{
+   const {page,errors,enter,panel,context}=await visit({size:[390,664],hasTouch:true,state:{motion}});await enter();
+   const at=()=>page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),p=document.querySelector('.s-panel');return {top:Math.round(r('.s-panel').top),seen:p.hidden?0:Math.round(r('.s-panel').bottom-r('.s-panel>header').bottom),open:!p.hidden,runs:Sanctuary.room.running,wide:p.scrollWidth-p.clientWidth};});
+   const rests=()=>page.waitForFunction(()=>{const p=document.querySelector('.s-panel');return !p.style.transform&&!p.getAnimations().length;}),drag=async by=>{const b=await page.locator('.s-panel>header h2').boundingBox(),x=b.x+30,y=b.y+20;await page.mouse.move(x,y);await page.mouse.down();for(let i=1;i<=6;i++)await page.mouse.move(x,y+by*i/6);await page.waitForTimeout(150);await page.mouse.up();await rests();};
+   for(const n of ['practice','cards','altar','place','light','calendar']){await panel(n);await rests();const a=await at();assert(a.top<=66&&a.seen>=410,`${n} opens with room to read (${a.seen} of 664)`);assert(a.wide<=1,`${n} does not scroll sideways`);}
+   // Drawn down it stands lower, and further down it goes away.
+   await panel('practice');await rests();await page.waitForFunction(()=>!Sanctuary.room.running);  // Hardly any of the picture is in sight, so it rests.
+   await drag(240);let a=await at();assert(a.open&&a.top>250&&a.top<300,`the lower size begins at ${a.top}`);assert(a.runs,'the picture is in sight again');assert.equal(await page.getAttribute('.s-size','aria-label'),'Make this panel taller');
+   await drag(-240);a=await at();assert(a.top<=66,'drawn up again');await page.click('.s-panel>header h2');await rests();assert((await at()).top>250,'a tap on the top changes the size');
+   await page.focus('.s-size');await page.keyboard.press('Enter');await rests();assert((await at()).top<=66);assert.equal(await page.evaluate(()=>document.activeElement.className),'s-icon s-size','the keyboard keeps its place');
+   await drag(520);assert(!(await at()).open,'drawn all the way down it closes');assert.equal(await page.evaluate(()=>document.activeElement.dataset.panel),'practice');
+   // Parts of a long panel are one press away.
+   await panel('practice');await rests();await page.click('.s-jump button:has-text("Start from an intention")');await page.waitForFunction(()=>{const h=[...document.querySelectorAll('.s-panel h3')].find(e=>/intention/.test(e.textContent)).getBoundingClientRect(),p=document.querySelector('.s-panel').getBoundingClientRect();return h.top>=document.querySelector('.s-panel>header').getBoundingClientRect().bottom-1&&h.bottom<p.bottom;});
+   // Choosing a place lowers the sheet once, so that the place can be seen. After that it stays as the visitor puts it.
+   await panel('place');await rests();await page.check('[name=place][value=garden]',{force:true});await page.waitForFunction(()=>document.querySelector('#s-app').classList.contains('is-low'));await rests();assert.match(await page.textContent('.s-here'),/\w{3}/);
+   await page.click('.s-size');await rests();await page.check('[name=place][value=study]',{force:true});await page.waitForTimeout(400);assert((await at()).top<=66,'it steps down only once');
+   // A row of choices keeps its place when the panel is drawn again.
+   await panel('light');await rests();await page.evaluate(()=>{const b=document.querySelector('[name=sound][value=birds]');b.closest('div').scrollLeft=9999;b.click();});await page.waitForFunction(()=>Sanctuary.state.sound==='birds');assert(await page.evaluate(()=>{const b=document.querySelector('[name=sound][value=birds]').parentNode.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;}));
+   assert.deepEqual(errors,[]);await context.close();}));
+  const {page,enter,panel,context}=await visit({});await enter();await panel('light');assert(await page.isHidden('.s-size')&&await page.isHidden('.s-jump'),'a large screen has no sheet');await context.close();
+ },
  async layout(){
   await inTurn([[1440,900],[1024,768],[820,1180],[390,844],[320,600],[844,390]].map(size=>async()=>{
    const {page,errors,panel,context}=await visit({size,state:{flat:true}}),at=size.join('x');
@@ -804,7 +827,7 @@ const PARTS={
    // Which symbol it is can be chosen at every size.
    await panel('altar');await toBuild(page);for(const stage of ['building','the catalogue','one thing']){
     if(stage==='the catalogue')await page.click('.s-open-shelf');if(stage==='one thing'){await page.click('.c-see >> nth=0');await page.waitForSelector('.s-prose ol a');}
-    assert.deepEqual(await page.evaluate(()=>{const p=document.querySelector('.s-panel'),r=e=>e.getBoundingClientRect(),out=[];if(p.scrollWidth>p.clientWidth+1)out.push('scrolls sideways');for(const e of p.querySelectorAll('button,.a-mode label,.c-shelves label')){const b=r(e);if(b.width&&(b.height<43.5||b.width<30))out.push('small: '+e.textContent);if(b.right>r(p).right+1)out.push('cut: '+e.textContent);}return out;}),[],`the altar, ${stage}, at ${at}`);}await page.click('.s-back');await page.click('.s-back');await fetchThing(page,'symbol-ankh');await page.locator('.s-things .is-on select').first().selectOption('torii');const pick=await page.evaluate(()=>{const p=document.querySelector('.s-panel'),b=document.querySelector('.s-things .is-on select').getBoundingClientRect(),i=document.querySelector('.s-sign').getBoundingClientRect();return b.height>=44&&b.width>=120&&b.right<=innerWidth&&i.width>=40&&p.scrollWidth<=p.clientWidth+1;});assert(pick,`the choice of symbol at ${at}`);
+    assert.deepEqual(await page.evaluate(()=>{const p=document.querySelector('.s-panel'),r=e=>e.getBoundingClientRect(),out=[];if(p.scrollWidth>p.clientWidth+1)out.push('scrolls sideways');for(const e of p.querySelectorAll('button,.a-mode label,.c-shelves label')){const b=r(e);if(b.width&&(b.height<43.5||b.width<30))out.push('small: '+e.textContent);const row=e.closest('.s-choice>div,.s-jump'),slides=row&&/auto|scroll/.test(getComputedStyle(row).overflowX)&&b.right-r(row).left+row.scrollLeft<=row.scrollWidth+1;if(b.right>r(p).right+1&&!slides)out.push('cut: '+e.textContent);}return out;}),[],`the altar, ${stage}, at ${at}`);}await page.click('.s-back');await page.click('.s-back');await fetchThing(page,'symbol-ankh');await page.locator('.s-things .is-on select').first().selectOption('torii');const pick=await page.evaluate(()=>{const p=document.querySelector('.s-panel'),b=document.querySelector('.s-things .is-on select').getBoundingClientRect(),i=document.querySelector('.s-sign').getBoundingClientRect();return b.height>=44&&b.width>=120&&b.right<=innerWidth&&i.width>=40&&p.scrollWidth<=p.clientWidth+1;});assert(pick,`the choice of symbol at ${at}`);
    // The table: nothing leaves the screen, and every button can be pressed.
    await panel('cards');await toTarot(page);await page.check('[name=spread][value=celtic]',{force:true});await page.click('button:has-text("Shuffle the cards")');
    for(const stage of ['pile','pick','laid','one']){if(stage==='pick')await page.click('button:has-text("Choose the cards yourself")');if(stage==='laid')await page.click('button:has-text("Deal them for me")');if(stage==='one')await page.click('.s-tc >> nth=9');

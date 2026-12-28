@@ -32,6 +32,8 @@ jobs:
           python scripts/check_accountability.py
           python scripts/build_icons.py --check
           python scripts/build_emblems.py --check
+          python scripts/build_events_list.py --check
+          python scripts/check_internal_links.py
           node scripts/check_classification.mjs
       - name: Install browser test dependencies
         run: |
@@ -45,6 +47,11 @@ jobs:
           node scripts/test_atlas_loading.mjs
           node scripts/test_atlas_view.mjs
           node scripts/test_reconstruction.mjs browser
+      - name: Check that the main pages stay light and steady while they load
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-speed.log 2>&1 &
+          sleep 1
+          node scripts/test_speed.mjs
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
@@ -195,7 +202,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-places.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs build places practice own
+          node scripts/test_sanctuary.mjs build places practice own sheet
   sanctuary-more:
     runs-on: ubuntu-latest
     timeout-minutes: 20

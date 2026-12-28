@@ -76,15 +76,13 @@
   }
 
   /* ---------- layout ---------- */
-  function seeded(n) { return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
-  function layoutWhole() {
-    var rnd = seeded(41), deg = {}, i, j;
-    shownLinks = graph.links.filter(linkOn);
-    shownLinks.forEach(function (l) { deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1; });
-    shown = graph.nodes.filter(function (n) { return deg[n.id]; });
-    var pts = shown.map(function (n, k) { var a = k * 2.39996, r = 24 * Math.sqrt(k + 1); return { n: n, x: Math.cos(a) * r + rnd(), y: Math.sin(a) * r + rnd(), vx: 0, vy: 0, d: deg[n.id] }; });
-    var at = {}; pts.forEach(function (p) { at[p.n.id] = p; });
-    var springs = shownLinks.map(function (l) { return [at[l.a], at[l.b]]; });
+  // Finds a place for every entry: they push each other apart while each connection pulls its two ends together. It is pure
+  // arithmetic (d: how many connections each entry has, s: pairs of entries), so it runs beside the page, in a worker, and
+  // the page keeps answering. On a phone it takes more than a second. The same input always gives the same map.
+  function settle(d, s) {
+    var seed = 41, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, i, j;
+    var pts = d.map(function (n, k) { var a = k * 2.39996, r = 24 * Math.sqrt(k + 1); return { x: Math.cos(a) * r + rnd(), y: Math.sin(a) * r + rnd(), vx: 0, vy: 0, d: n }; });
+    var springs = s.map(function (l) { return [pts[l[0]], pts[l[1]]]; });
     for (var step = 0, heat = 1; step < 170; step++, heat *= .977) {
       for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {
         var p = pts[i], q = pts[j], dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy + 30;
@@ -98,8 +96,30 @@
       });
       pts.forEach(function (p) { p.vx -= p.x * .012 * heat; p.vy -= p.y * .019 * heat; p.x += p.vx; p.y += p.vy; p.vx *= .62; p.vy *= .62; });
     }
-    pts.forEach(function (p) { p.n.tx = p.x; p.n.ty = p.y; p.n.r = 3.8 + Math.min(11, Math.sqrt(p.d) * 1.3); p.n.d = p.d; });
-    hidden = 0;
+    return pts.map(function (p) { return [p.x, p.y]; });
+  }
+  var settled = {}, helper = null, asked = 0, working = false, whole = [0, 0];
+  // Calls back with the places: at once when they are known already, or when no worker can be had.
+  function places(d, s, back) {
+    var key = d.join() + '|' + s.join(), here = function () { back(settled[key] = settle(d, s)); };
+    if (settled[key]) { back(settled[key]); return; }
+    try { if (!helper) helper = new Worker(URL.createObjectURL(new Blob(['var settle=' + settle + ';onmessage=function(e){postMessage([e.data[0],settle(e.data[1],e.data[2])]);};'], { type: 'text/javascript' }))); } catch (e) { here(); return; }
+    var turn = asked;
+    helper.onmessage = function (e) { if (e.data[0] === asked) back(settled[key] = e.data[1]); };
+    helper.onerror = function () { if (turn === asked) here(); };
+    helper.postMessage([turn, d, s]);
+  }
+  function layoutWhole(done) {
+    var links = graph.links.filter(linkOn), deg = {}, at = {};
+    links.forEach(function (l) { deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1; });
+    var nodes = graph.nodes.filter(function (n) { return deg[n.id]; }), d = nodes.map(function (n, k) { at[n.id] = k; return deg[n.id]; });
+    whole = [nodes.length, links.length]; heading(); // the count answers at once, while the places are being worked out
+    places(d, links.map(function (l) { return [at[l.a], at[l.b]]; }), function (xy) {
+      done(function () {
+        shown = nodes; shownLinks = links; hidden = 0;
+        nodes.forEach(function (n, k) { n.tx = xy[k][0]; n.ty = xy[k][1]; n.r = 3.8 + Math.min(11, Math.sqrt(d[k]) * 1.3); n.d = d[k]; });
+      });
+    });
   }
   /* ---------- branches: groups of entries that open with a click ---------- */
   function branchOf(l, id) {
@@ -173,9 +193,14 @@
     home = { x: (xs[0] + xs[xs.length - 1]) / 2, y: (ys[0] + ys[ys.length - 1]) / 2, k: Math.min(W / w, H / h) };
   }
   function relayout(animate) {
+    asked++; working = !focusId;
+    if (focusId) { arrange(animate, layoutFocus); return; }
+    layoutWhole(function (put) { working = false; arrange(animate, put); });
+  }
+  function arrange(animate, put) {
     var before = {}; shown.forEach(function (n) { before[n.id] = [n.x, n.y, cam.k]; });
     var from = cam;
-    if (focusId) layoutFocus(); else layoutWhole();
+    put();
     fitCamera();
     var go = animate && !calm.matches && Object.keys(before).length;
     shown.forEach(function (n) {
@@ -185,7 +210,8 @@
     });
     cam = { x: home.x, y: home.y, k: home.k };
     tween = go ? performance.now() : null; hover = null; tip.hidden = true;
-    draw(); heading();
+    if (path && !focusId) { var lit = shown.filter(function (n) { return path.on[n.id]; }); if (lit.length) lookAt(lit); }
+    draw(); heading(); stage.dataset.ready = 'true';
   }
 
   /* ---------- drawing ---------- */
@@ -413,7 +439,7 @@
     if (pair && !picking) { $('web-heading').textContent = 'One connection, and the evidence for it'; return; }
     if (picking) { $('web-heading').textContent = picking.length ? 'From ' + byId[picking[0]].name + '. Now choose the second point.' : 'Choose the first point.'; return; }
     if (path && !focusId) { $('web-heading').textContent = 'The path you traced'; return; }
-    $('web-heading').textContent = focusId && shown.some(function (n) { return n.group; }) ? (group_ ? groupName() + '. ' : '') + 'Click a branch to open it.' : focusId && group_ ? groupName() + ', ' + plural(shown.length - 1, 'entry on the map', 'entries on the map') : focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(shown.length, 'entry', 'entries') + ', ' + plural(shownLinks.length, 'sourced connection', 'sourced connections') + (sifted() ? ' that match' : '') + '. Click any point or line.';
+    $('web-heading').textContent = focusId && shown.some(function (n) { return n.group; }) ? (group_ ? groupName() + '. ' : '') + 'Click a branch to open it.' : focusId && group_ ? groupName() + ', ' + plural(shown.length - 1, 'entry on the map', 'entries on the map') : focusId ? (hidden ? 'Showing ' + (shown.length - 1) + ' of ' + (shown.length - 1 + hidden) + ' connected entries. The panel lists all.' : plural(shown.length - 1, 'connected entry', 'connected entries')) : plural(whole[0], 'entry', 'entries') + ', ' + plural(whole[1], 'sourced connection', 'sourced connections') + (sifted() ? ' that match' : '') + '. Click any point or line.';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-open],[data-trace],[data-more],[data-review],[data-link]'); if (!b) return;
@@ -436,7 +462,7 @@
   }
   function setReview(on) { showReview = on; legend(); index(); relayout(true); renderPanel(); record(false); }
   function readAddress(first) {
-    var q = new URLSearchParams(location.hash.slice(1)); if (q.get('web')) return; // a topic web is open: assets/js/topic-webs.js
+    var q = new URLSearchParams(location.hash.slice(1)); if (q.get('web')) { stage.dataset.ready = 'true'; return; } // a topic web is open: assets/js/topic-webs.js
     var id = q.get('node'); showReview = q.get('review') === '1'; trail = byId[q.get('from')] && byId[q.get('to')] ? [q.get('from'), q.get('to')] : null;
     var pick = function (name, from) { var on = {}; (q.get(name) || '').split(',').forEach(function (k) { if (Object.prototype.hasOwnProperty.call(from, k)) on[k] = 1; }); return on; }, y = /^(-?\d+)to(-?\d+)$/.exec(q.get('years') || ''), two = (q.get('link') || '').split('~'), g = (q.get('group') || '').split('.');
     onMeans = pick('means', MEANS); onProof = pick('proof', PROOF); off = pick('hide', KINDS); years = y ? [+y[1], +y[2]] : null; mode = { time: 1, list: 1 }[q.get('view')] ? q.get('view') : 'map';
@@ -588,8 +614,8 @@
     var g = x[0]; details = x[1].records; graph = g; g.nodes.forEach(function (n) { byId[n.id] = n; touching[n.id] = []; });
     g.links.forEach(function (l) { touching[l.a].push(l); touching[l.b].push(l); });
     wireBoxes(); $('web-examples').innerHTML = 'Or try ' + EXAMPLES.map(function (x, i) { return byId[x[0]] && byId[x[1]] ? '<button type="button" data-ex="' + i + '">' + esc(x[2]) + '</button>' : ''; }).join('');
-    legend(); directory(); resize(); readAddress(true); stage.dataset.ready = 'true';
+    legend(); directory(); resize(); readAddress(true);
     if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else window.addEventListener('resize', resize);
-    window.OAWeb = { route: route, graph: g, still: function () { return tween === null && !frame; }, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
+    window.OAWeb = { route: route, graph: g, still: function () { return tween === null && !frame && !working; }, at: function (id) { var n = byId[id], r = canvas.getBoundingClientRect(); return [r.left + sx(n.tx), r.top + sy(n.ty)]; } };
   }).catch(function (e) { console.error(e); $('web-heading').textContent = 'The web could not load.'; panel.innerHTML = '<h2>The web could not load</h2><p class="web-about">Check your connection and reload the page. Every record is still in the <a href="index.html">Evidence Vault</a>.</p>'; });
 })();

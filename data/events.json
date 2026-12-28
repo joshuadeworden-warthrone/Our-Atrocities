@@ -235,6 +235,7 @@
       "notes": "About 3,500 Creeks also died in Alabama and on their removal west (NPS)."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "Congress passed the Indian Removal Act in 1830. In December 1835 U.S. officials signed the Treaty of New Echota with a small group of Cherokees, none of them elected Cherokee officials; the Senate ratified it on May 23, 1836, by one vote. Starting in May 1838, federal troops and state militias rounded Cherokee families into stockades and forced them west to Indian Territory. All survivors had arrived by March 1839.",
@@ -4152,6 +4153,7 @@
       "notes": "CEH: over 200,000 killed or disappeared in the war; 83 percent of fully identified victims were Maya; state forces responsible for 93 percent of documented violations."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "During Guatemala's civil war, the army carried out counterinsurgency campaigns in the highlands. The truth commission registered 626 massacres by state forces, and in the Ixil region 70 to 90 percent of villages were razed. Army-created civil patrols took part in the violence. The worst came in 1981 to 1983, including under General Efraín Ríos Montt.",
@@ -7418,6 +7420,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "On April 24, 1915, Ottoman authorities arrested about 240 Armenian community leaders in Constantinople and deported them east [s10]. Over the following months the ruling Committee of Union and Progress (CUP) ordered the deportation of Armenians from across Anatolia to holding camps in the desert regions to the south, in today's Syria and Iraq, enforced by agents of its Special Organization and by local officials [s10]. Most Armenian men of fighting age were murdered, along with thousands of women and children, and many more died of starvation, dehydration, exposure or disease on the way [s10]. US Ambassador Henry Morgenthau relayed consular reports to Washington as it happened, including the Harput consul's finding of 'a systematic plan to crush the Armenian race' (July 10, 1915) [s5]. The US House dates the killing from 1915 to 1923 [s6].",
@@ -7514,8 +7517,8 @@
         "publisher": "US Department of State, Office of the Historian (FRUS 1915 Supplement)",
         "url": "https://history.state.gov/historicaldocuments/frus1915Supp/d1400",
         "archived_url": "https://web.archive.org/web/20251215073832/https://history.state.gov/historicaldocuments/frus1915Supp/d1400",
-        "checked": "2026-12-18",
-        "link_status": "second read; quote exact. The date line (July 10, 1915) is not in the fetched text; the next FRUS document was received July 14, 1915, consistent with it 2026-12-18"
+        "checked": "2026-12-28",
+        "link_status": "opened and read; telegram 841 of July 10, 1915, with the Harput consul's report, 2026-12-28"
       },
       {
         "id": "s6",
@@ -7524,8 +7527,8 @@
         "publisher": "US Government Publishing Office (govinfo)",
         "url": "https://www.govinfo.gov/content/pkg/BILLS-116hres296eh/html/BILLS-116hres296eh.htm",
         "archived_url": "https://web.archive.org/web/20261215174640/https://www.govinfo.gov/content/pkg/BILLS-116hres296eh/html/BILLS-116hres296eh.htm",
-        "checked": "2026-12-18",
-        "link_status": "second read; claims checked 2026-12-18"
+        "checked": "2026-12-28",
+        "link_status": "opened and read; the preamble clauses and the resolution, 2026-12-28"
       },
       {
         "id": "s7",
@@ -7564,8 +7567,8 @@
         "publisher": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
         "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
         "archived_url": "https://web.archive.org/web/20261221072600/https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
-        "checked": "2026-12-18",
-        "link_status": "second read; claims checked 2026-12-18"
+        "checked": "2026-12-28",
+        "link_status": "opened and read; the opening, the World War I section and the section on massacres and deportations, 2026-12-28"
       },
       {
         "id": "s11",
@@ -7584,8 +7587,8 @@
         "publisher": "Armenian National Institute (translation by Haigazn K. Kazarian, Armenian Review, 1971)",
         "url": "https://www.armenian-genocide.org/Affirmation.237/current_category.50/affirmation_detail.html",
         "archived_url": "https://web.archive.org/web/20261110220704/https://www.armenian-genocide.org/Affirmation.237/current_category.50/affirmation_detail.html",
-        "checked": "2026-12-18",
-        "link_status": "second read; claims checked 2026-12-18"
+        "checked": "2026-12-28",
+        "link_status": "opened and read; the five points of the verdict and the sentences, in English translation, 2026-12-28"
       },
       {
         "id": "s13",
@@ -74848,6 +74851,7 @@
       "notes": "The Massachusetts Archives counts 30 convictions [s5]."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "In early 1692 three women of Salem Village, Sarah Good, Sarah Osborne and Tituba, were accused of bewitching young girls [s4]. Tituba confessed and said there were other witches, and the accusations spread [s3]. Governor William Phips set up a special Court of Oyer and Terminer on 27 May 1692 under William Stoughton [s2]. It accepted 'spectral evidence,' meaning testimony about visions, and the accused had no lawyers [s2]. Bridget Bishop was hanged on 10 June, and eighteen more people were hanged on 19 July, 19 August and 22 September [s1]. Giles Corey was crushed to death under weights on 19 September after two days [s1]. Phips dissolved the court in October [s2]. The court that replaced it did not allow spectral evidence and convicted 3 of 56 defendants, and by May 1693 Phips had pardoned everyone still held [s3].",

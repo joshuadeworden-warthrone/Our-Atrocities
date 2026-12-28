@@ -138,3 +138,7 @@ html:has(.teachers){overflow-x:clip}
 
 /* The letter has to fit one page. */
 @media print{#paper .p-letter{font-size:10.5pt;line-height:1.36}#paper .p-letter :is(p,li,ul){font-size:inherit;line-height:inherit;margin-block:0 5pt}#paper .p-letter h1{font-size:19pt;margin:4pt 0 8pt}#paper .p-letter h2{font-size:12.5pt;margin:9pt 0 4pt}#paper .p-letter .p-lines,#paper .p-letter .p-line{margin-top:14pt}}
+
+.t-inside .t-photo[data-first]{display:none}
+/* The footer waits below the screen until the page is filled in, so it does not jump. */
+#desk-content:has(>p:only-child){min-height:100vh}

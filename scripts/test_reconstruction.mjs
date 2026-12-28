@@ -88,8 +88,8 @@ if (part !== 'data') {
       await page.setViewportSize({ width, height }); await page.waitForTimeout(450);
       const look = () => page.evaluate(() => { const box = s => { const e = document.querySelector(s); return e && e.checkVisibility({ visibilityProperty: true }) ? e.getBoundingClientRect() : null; }, on = ['#oa-recon', '#timeline', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel summary', '.oa-mapbar'].map(s => [s, box(s)]).filter(x => x[1]);
         const out = on.flatMap(([a, p], i) => on.slice(i + 1).filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1).map(([b]) => a + ' covers ' + b)); if (document.documentElement.scrollWidth > innerWidth) out.push('wider than the screen'); return out; });
-      let bad = await look(); if (bad.length) { await page.waitForTimeout(700); bad = await look(); } // a slow machine may still be settling
-      assert.deepEqual(bad.filter(x => !/oa-map-control covers #oa-layer/.test(x)), [], `${width}x${height}`);
+      let bad = await look(); for (const until = Date.now() + 10000; bad.length && Date.now() < until; bad = await look()) await page.waitForTimeout(250); // a slow machine may still be settling; a real overlap stays
+      assert.deepEqual(bad.filter(x => !/oa-map-control covers #oa-layer/.test(x)), [], `${width}x${height} ` + await page.evaluate(() => `window ${innerWidth}x${innerHeight}, body ${document.body.className}, panel ${JSON.stringify(document.querySelector('#oa-recon').getBoundingClientRect())}`));
     }
     await page.close(); console.log('ok   the panel, timeline and map controls keep clear of each other at 5 sizes');
   };

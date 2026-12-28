@@ -22,25 +22,35 @@
 <meta name="twitter:description" content="A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.">
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/site.jpg">
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20270201a">
-<link rel="stylesheet" href="assets/css/theia.css?v=20270201a">
-<link rel="stylesheet" href="assets/css/institution.css?v=20270201a">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20270201a">
-<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270201a">
+<link rel="stylesheet" href="assets/css/site.css?v=20270203a">
+<link rel="stylesheet" href="assets/css/theia.css?v=20270203a">
+<link rel="stylesheet" href="assets/css/institution.css?v=20270203a">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20270203a">
+<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270203a">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
 <link rel="preload" href="assets/vendor/topojson-client.min.js" as="script">
-<link rel="preload" href="assets/img/earth-blue-marble-lite.jpg" as="image" crossorigin>
-<link rel="preload" href="data/events.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/img/earth-blue-marble-lite.webp" as="image" crossorigin>
 <link rel="preload" href="data/good.json" as="fetch" crossorigin>
 <link rel="preload" href="data/people.json" as="fetch" crossorigin>
 <link rel="preload" href="data/tours.json" as="fetch" crossorigin>
-<link rel="preload" href="data/media.json" as="fetch" crossorigin>
 <link rel="preload" href="data/map-places.json" as="fetch" crossorigin>
 <link rel="preload" href="data/places.json" as="fetch" crossorigin>
+<link rel="preload" href="data/map-admin.json" as="fetch" crossorigin>
+<link rel="preload" href="data/learning.json" as="fetch" crossorigin>
+<link rel="preload" href="data/current-patches.json" as="fetch" crossorigin>
+<link rel="preload" href="data/portraits.json" as="fetch" crossorigin>
+<link rel="preload" href="data/expansion.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/vendor/countries-110m.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/vendor/us-states-10m.json" as="fetch" crossorigin>
 <script>
 /* Runs before anything is drawn, so the first paint is already the right view. */
-(function(){var h=document.documentElement,n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+(function(){
+/* The map needs only the light list of records. A link that opens a record or a lesson needs the whole archive (app.js). */
+window.OA_WHOLE=!!window.OA_START||/[#&](event|person|lesson|lessons|ask|q)\b/.test(location.hash);
+var d=document.createElement('link');d.rel='preload';d.as='fetch';d.crossOrigin='anonymous';d.href=window.OA_WHOLE?'data/events.json':'data/events-list.json';document.head.appendChild(d);
+var h=document.documentElement,n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
 h.classList.add('oa-js');
 if(/[?&]view=text\b/.test(location.search))h.classList.add('text-view');
 else if(n.type==='reload')h.classList.add('oa-fresh');   /* a refresh returns to the globe (app.js), so keep the story from flashing up first */
@@ -49,7 +59,7 @@ window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(wi
 h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
 l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
 </script>
-<script src="assets/js/prefs.js?v=20270201a"></script>
+<script src="assets/js/prefs.js?v=20270203a"></script>
 </head>
 <body>
 <a class="skip-link" href="index.html">Skip to the Evidence Vault</a>
@@ -280,22 +290,22 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
 </noscript>
 
 <script>setTimeout(function(){OAFail();},25000);</script>
-<script type="module" src="assets/js/boot.mjs?v=20270201a" onerror="OAFail()"></script>
+<script type="module" src="assets/js/boot.mjs?v=20270203a" onerror="OAFail()"></script>
 <script nomodule>document.documentElement.className+=' oa-basic';</script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20270201a"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20270201a"></script>
-<script nomodule src="assets/js/map-places.js?v=20270201a"></script>
-<script nomodule src="assets/js/type-icons.js?v=20270201a"></script>
-<script nomodule src="assets/js/borders.js?v=20270201a"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20270201a"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20270201a"></script>
-<script nomodule src="assets/js/share-cards.js?v=20270201a"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20270201a"></script>
-<script nomodule src="assets/js/event-web.js?v=20270201a"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20270201a"></script>
-<script nomodule src="assets/js/classification.js?v=20270201a"></script>
-<script nomodule src="assets/js/story.js?v=20270201a"></script>
-<script nomodule src="assets/js/app.js?v=20270201a"></script>
-<script nomodule src="assets/js/theia.js?v=20270201a"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20270203a"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20270203a"></script>
+<script nomodule src="assets/js/map-places.js?v=20270203a"></script>
+<script nomodule src="assets/js/type-icons.js?v=20270203a"></script>
+<script nomodule src="assets/js/borders.js?v=20270203a"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20270203a"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20270203a"></script>
+<script nomodule src="assets/js/share-cards.js?v=20270203a"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20270203a"></script>
+<script nomodule src="assets/js/event-web.js?v=20270203a"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20270203a"></script>
+<script nomodule src="assets/js/classification.js?v=20270203a"></script>
+<script nomodule src="assets/js/story.js?v=20270203a"></script>
+<script nomodule src="assets/js/app.js?v=20270203a"></script>
+<script nomodule src="assets/js/theia.js?v=20270203a"></script>
 </body>
 </html>

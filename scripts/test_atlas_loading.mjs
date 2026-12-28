@@ -10,7 +10,7 @@ for(const name of early)assert.ok(boot.includes(`load('assets/js/${name}.js')`),
 
 const gl=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
 const browser=await chromium.launch({args:gl}),noGL=await chromium.launch({args:['--no-sandbox','--disable-gpu','--disable-3d-apis']});
-const LATER=/earth-blue-marble\.jpg|earth-water|earth-topology|data\/history\.json/;
+const LATER=/earth-blue-marble\.webp|earth-water|earth-topology|data\/history\.json/;
 const ready=p=>p.waitForFunction(()=>window.OAAtlas&&document.querySelector('#oa-atlas-loading').hidden,null,{timeout:45000});
 const run=async(name,b,fn)=>{const c=await b.newContext({viewport:{width:1280,height:800}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
   try{await fn(p);assert.deepEqual(errors,[]);console.log('Passed:',name);}catch(e){e.message=`${name}: ${e.message}`;throw e;}finally{await c.close();}};
@@ -28,7 +28,7 @@ try{await Promise.all([
     await p.goto(base+'atlas.html');await ready(p);await p.waitForLoadState('networkidle').catch(e=>{throw new Error(`${e.message} Still open: ${[...open].map(r=>r.url()).join(', ')||'nothing'}`);});
     assert.deepEqual([...seen].filter(([,q])=>q.size>1).map(([f])=>f),[],'the same file was fetched under two addresses');
     assert.deepEqual(tooSoon,[],'these should wait until the globe is on screen');
-    for(const f of ['earth-blue-marble.jpg','earth-water.png','earth-topology.jpg','history.json']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
+    for(const f of ['earth-blue-marble.webp','earth-water.png','earth-topology.jpg','history.json']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
   }),
   run('a place opened before the histories arrive gets its history when they do',browser,async p=>{
     let go;const gate=new Promise(r=>{go=r;});await p.route('**/data/history.json',async r=>{await gate;await r.continue();});

@@ -73,6 +73,7 @@ def build(header, seo, version):
     cited = [c for p in places for c in p["cited"].values()]
     tiers = Counter(c["r"] for c in cited)
     out = lambda url, text, cls="": f'<a{cls} href="{e_(url)}" target="_blank" rel="noopener">{e_(text)}</a>'
+    wall = lambda src: next(p for p in (small(src).replace("assets/photos/", "assets/img/sources-wall/"), small(src)) if (ROOT / p).exists())  # scripts/make_page_pictures.py makes the lighter cut
     small = lambda src: re.sub(r"^(assets/photos/.+)\.webp$", r"\1-small.webp", src)
     def scan(rid):
         """The scanned document in a record: the first picture that is one."""
@@ -84,7 +85,7 @@ def build(header, seo, version):
     def sheet(n):
         m = scan(n["id"])
         w, h = photos[m["src"]]["w"], photos[m["src"]]["h"]
-        return f'<li><a href="events/{e_(n["id"])}.html" title="{e_(titles[n["id"]])}"><img src="{e_(small(m["src"]))}" width="{w}" height="{h}" alt="{e_(m["alt"])}"{f""" style="width:{n["zoom"]}%" """ if n.get("zoom") else ""}><span><b>{e_(n["year"])}</b> {e_(n["name"])}</span></a></li>'
+        return f'<li><a href="events/{e_(n["id"])}.html" title="{e_(titles[n["id"]])}"><img src="{e_(wall(m["src"]))}" width="{w}" height="{h}" alt="{e_(m["alt"])}"{f""" style="width:{n["zoom"]}%" """ if n.get("zoom") else ""}><span><b>{e_(n["year"])}</b> {e_(n["name"])}</span></a></li>'
     hero = "".join(f'<ul>{"".join(sheet(n) for n in column)}</ul>' for column in cfg["hero"])
     credits = ", ".join(out(scan(n["id"])["link"], n["year"]) for n in sorted((n for column in cfg["hero"] for n in column), key=lambda n: n["year"]))
 

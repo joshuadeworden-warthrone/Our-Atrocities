@@ -120,10 +120,8 @@
     return out.slice(0, 3);
   }
   // The archive as the site shows it: every data file joined into one list. Later files never replace an earlier record.
-  function merge(main, expansion, good, patches) {
-    var all = main.concat(expansion || []), seen = {};
-    all.forEach(function (e) { seen[e.id] = 1; });
-    (good && (Array.isArray(good) ? good : good.events) || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
+  // Later findings kept in data/current-patches.json. Safe to run twice on the same records.
+  function patch(all, patches) {
     patches = patches || {};
     if (patches.patches) patches = patches.patches;
     all.forEach(function (e) {
@@ -135,6 +133,12 @@
         pt.sources_add.forEach(function (src) { if (!e.sources.some(function (x) { return x.id === src.id; })) e.sources.push(src); });
       }
     });
+  }
+  function merge(main, expansion, good, patches) {
+    var all = main.concat(expansion || []), seen = {};
+    all.forEach(function (e) { seen[e.id] = 1; });
+    (good && (Array.isArray(good) ? good : good.events) || []).forEach(function (e) { if (!seen[e.id]) { if (!e.kind) e.kind = 'positive'; all.push(e); seen[e.id] = 1; } });
+    patch(all, patches);
     return all;
   }
 
@@ -555,5 +559,5 @@
     }
     return { study: study, usRole: usRole, typeColor: typeColor, sourceRef: sourceRef, cited: cited, usRoleHtml: usRoleHtml, linkList: linkList, nowHtml: nowHtml, figureHtml: figureHtml, personCard: personCard, peopleFor: peopleFor, quizHtml: quizHtml, reflectHtml: reflectHtml, learningHtml: learningHtml, bindLearning: bindLearning, saveStudy: saveStudy, storyHead: storyHead, teaser: teaser, siteBase: siteBase, reportUrl: reportUrl, share: share, killedShort: killedShort, eventCardData: eventCardData, storyParts: storyParts, storyHtml: storyHtml, ratedList: ratedList };
   }
-  root.OAStory = { CLAIM_LABELS: CLAIM_LABELS, CLAIM_MEANS: CLAIM_MEANS, create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
+  root.OAStory = { CLAIM_LABELS: CLAIM_LABELS, CLAIM_MEANS: CLAIM_MEANS, create: create, CLASS_NOTE: CLASS_NOTE, merge: merge, patch: patch, TYPES: TYPES, COURT_STAGES: COURT_STAGES, NOW_STATUS: NOW_STATUS, THEORY_LEVELS: THEORY_LEVELS, EVIDENCE: EVIDENCE, TIER_NAMES: TIER_NAMES, US_ROLES: US_ROLES, US_ROLE: US_ROLE, typeInfo: typeInfo, evidenceLabel: evidenceLabel, esc: esc, fmt: fmt, isTheory: isTheory, isGood: isGood, killedText: killedText, amountText: amountText, initials: initials, personEvents: personEvents, sourceNames: sourceNames };
 })(typeof window !== 'undefined' ? window : globalThis);
