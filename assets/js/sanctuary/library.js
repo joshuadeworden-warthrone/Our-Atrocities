@@ -40,12 +40,14 @@ export function library() {
   const show = id => panels.forEach((p, i) => { const on = ids[i] === id; p.hidden = !on; tabs[i].setAttribute('aria-selected', on); tabs[i].tabIndex = on ? 0 : -1; });
   const keep = hash => history.replaceState(history.state, '', hash);  // the address changes, and Back still leaves the page
   // #days opens a tab. #about-candle opens the tab of that entry and the entry. #candle-1 does the same and goes to that source.
+  // After the browser's own jump. On arrival it jumps once more when the page has loaded, so this waits for that, unless the visitor has begun to move the page.
+  const settled = f => { if (document.readyState === 'complete') return setTimeout(f); const moves = ['wheel', 'touchmove', 'keydown']; let moved = false; const own = () => { moved = true; }; moves.forEach(k => addEventListener(k, own, { once: true, passive: true })); addEventListener('load', () => setTimeout(() => { moves.forEach(k => removeEventListener(k, own)); if (!moved) f(); }), { once: true }); };
   const go = hash => {
     const id = hash.slice(1); if (!/^[\w-]+$/.test(id)) return false;
-    if (ids.includes(id)) { show(id); setTimeout(() => lib.scrollIntoView()); return true; }  // after the browser's own jump, so that the tabs stay in view
+    if (ids.includes(id)) { show(id); settled(() => lib.scrollIntoView()); return true; }  // so that the tabs stay in view
     const e = document.getElementById(id), p = e?.closest('[role=tabpanel]'); if (!p) return false;
     const a = e.closest('article'), row = a || e.closest('li'); show(p.id); if (row?.hidden) choose.get(p)(''); if (a) open(a, true);
-    setTimeout(() => e.scrollIntoView()); return true;
+    settled(() => e.scrollIntoView()); return true;
   };
   tabs.forEach((a, i) => {
     a.addEventListener('click', e => { e.preventDefault(); show(ids[i]); keep(a.hash); });
