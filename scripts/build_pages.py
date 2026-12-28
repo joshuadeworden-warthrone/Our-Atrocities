@@ -3,7 +3,7 @@
 Every page can be read in full by search engines and by readers without JavaScript.
 Run from the repository root:  python3 scripts/build_pages.py  (needs Node for scripts/render_records.mjs)
 """
-import html, json, pathlib, re, subprocess
+import html, json, pathlib, re, subprocess, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270114a"
+ASSET_V = "20270115a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -57,29 +57,17 @@ def cited(ev, text):
     """Escape text and turn inline markers like [s3] into numbered source references."""
     return re.sub(r"\s*\[(s\d+)\]", lambda m: ref(ev, m.group(1)), e_(text))
 
-# The header menu for every page. This is the only place it is written: change a name or the order here, then run this script.
-NAV_LINKS = [("index.html", "Evidence Vault"), ("atlas.html", "Atlas of Humanity"), ("web.html", "Historical Web"), ("people/index.html", "Human Cost"), ("now.html", "Now")]
-TEACHERS = "teachers.html" if (ROOT / "teachers.html").exists() else "workspace.html#teach"
-MORE_LINKS = [("museum.html", "Virtual Museum"), ("observatory.html", "Celestial Observatory"), ("workspace.html", "Research workspace"), ("progress.html", "Acts of Humanity"), ("belief.html", "Belief &amp; Power"), ("power.html", "Power and Accountability"), ("serial-killers.html", "Stolen Lives"), ("history/index.html", "Country histories"),
-              (TEACHERS, "Teach This History"), ("methodology.html", "Methodology"), ("transparency.html", "Transparency"),
-              ("research.html", "Research sources"), ("about.html", "About Our Mission")]
-
-def menu_links(root="", current=""):
-    """The main links, then More. Narrow screens hide the main links in the header and show the copies at the top of the menu (class nav-main)."""
-    def links(items, cls=""):
-        return "".join(f'<a{cls} href="{root}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in items)
-    copies = links(NAV_LINKS, ' class="nav-main"')
-    return links(NAV_LINKS), ('<summary><span class="nav-wide">More</span><span class="nav-narrow">Menu</span></summary><div>'
-        f'<p class="nav-group nav-main">Main pages</p>{copies}<p class="nav-group nav-main">More</p>{links(MORE_LINKS)}</div>')
+# The header menu for every page. The destinations are written in scripts/build_control_center.py: change a name or the order there, then run this script.
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_control_center as menu
 
 def site_nav(root="", current=""):
-    main, more = menu_links(root, current)
-    return f'<nav class="site-nav" aria-label="Main navigation">{main}<details class="nav-more">{more}</details></nav>'
+    return menu.nav("site-nav", "Main navigation", root, current)
 
 def main_row(root="", current=""):
     """The main pages as one row under the header, which phones slide sideways (styles at the end of brand.css).
     The short script runs before the row is drawn: it brings the current page into view (again when the phone is turned) and tells the fades which side has more."""
-    links = "".join(f'<a href="{root}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in NAV_LINKS)
+    links = menu.row(root, current)
     return (f'<!-- row:start --><nav class="main-row" aria-label="Main pages"><div>{links}</div></nav><script>(function(n){{var r=n.firstChild,c=r.querySelector("[aria-current]"),w=0;'
             'function f(){var m=r.scrollWidth-r.clientWidth;n.classList.toggle("more-left",r.scrollLeft>4);n.classList.toggle("more-right",r.scrollLeft<m-4)}'
             'function s(){if(c&&r.clientWidth!==w)r.scrollLeft=c.offsetLeft-(r.clientWidth-c.offsetWidth)/2;w=r.clientWidth;f()}'
@@ -93,8 +81,7 @@ def site_header(root, current="", tools=""):
             f'{site_nav(root, current)}{tools}</div></header>{main_row(root, current)}')
 
 def atlas_nav():
-    main, more = menu_links("", "atlas.html")
-    return f'<nav class="oa-institution-nav" aria-label="Research navigation">{main}<details class="oa-nav-more">{more}</details></nav>'
+    return menu.nav("oa-institution-nav", "Research navigation", "", "atlas.html")
 
 def stamp_menus():
     """Write the menu into the pages kept by hand, so no page can carry its own version."""
@@ -259,7 +246,7 @@ def write_belief(base):
 def write_sanctuary(base):
     import build_sanctuary
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/sanctuary.jpg", "website")
-    return build_sanctuary.write(site_header("", "belief.html"), seo, ASSET_V)
+    return build_sanctuary.write(site_header("", "sanctuary.html"), seo, ASSET_V)
 
 def write_sources(base):
     import build_sources
@@ -352,7 +339,7 @@ def vault_front(page_html, events, people):
     return page_html
 
 # The same Settings button as the Atlas header, so it is there from the first paint.
-SETTINGS_BUTTON = re.search(r'<button type="button" id="open-settings".*?</button>', (ROOT / "atlas.html").read_text(encoding="utf-8"), re.S).group(0)
+SETTINGS_BUTTON = re.sub(r"icons\.svg\?v=\w+", f"icons.svg?v={menu.VERSION}", re.search(r'<button type="button" id="open-settings".*?</button>', (ROOT / "atlas.html").read_text(encoding="utf-8"), re.S).group(0))
 
 def record_page(ev, base, desc, body, jsonld):
     """events/<id>.html: one record's reading page in the Evidence Vault. body comes from scripts/render_records.mjs."""
@@ -618,6 +605,8 @@ def main():
     people_path = ROOT / "data" / "people.json"
     people = json.loads(people_path.read_text(encoding="utf-8")).get("people", []) if people_path.exists() else []
     base = site_url()
+    import build_icons
+    build_icons.write(); print(f"Wrote data/control-center.json: {menu.write(events)} destinations")
     stamp_menus()
     stamp_moving()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe.
@@ -626,6 +615,7 @@ def main():
     atlas_html = re.sub(r"<!-- nav:start -->.*?<!-- nav:end -->", lambda m: f"<!-- nav:start -->{atlas_nav()}<!-- nav:end -->", atlas_html, count=1, flags=re.S)
     template = with_seo(atlas_html, base, "Atlas of Humanity: a documented world map", "atlas.html",
                         "A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.")
+    template = re.sub(r"icons\.svg\?v=\w+", f"icons.svg?v={menu.VERSION}", template)
     atlas_path.write_text(template, encoding="utf-8")
     home_path = ROOT / "index.html"
     home = with_seo(home_path.read_text(encoding="utf-8"), base, "Our Atrocities: documented history, with the evidence", "",
@@ -651,7 +641,7 @@ def main():
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": ev["title"], "description": desc,
               "dateModified": ev.get("last_checked"), "about": {"@type": "Event", "name": ev["title"], "startDate": str(ev["date"].get("start")),
               "location": {"@type": "Place", "name": ev["location"].get("name")}}, "image": og_image(base, ev["id"])}
-        (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]].replace('<span>Verify this</span></a></div>', '<span>Verify this</span></a>' + (f'<a class="record-go" href="sanctuary.html#flame=event:{e_(ev["id"])}"><span class="record-ico ico-candle" aria-hidden="true"></span><span>Light a candle</span></a>' if ev["id"] in lit else '') + '</div>', 1), ld), encoding="utf-8")
+        (OUT / f"{ev['id']}.html").write_text(record_page(ev, base, desc, bodies[ev["id"]].replace('<span>Verify this</span></a></div>', '<span>Verify this</span></a>' + (f'<a class="record-go" href="sanctuary.html#flame=event:{e_(ev["id"])}">{menu.ico("stolen", "")}<span>Light a candle</span></a>' if ev["id"] in lit else '') + '</div>', 1), ld), encoding="utf-8")
     pdir = ROOT / "people"; pdir.mkdir(exist_ok=True)
     GOOD_IDS.update(e["id"] for e in (g if isinstance(g, list) else g.get("events", []))) if good_path.exists() else None
     leaders_path = ROOT / "data" / "leaders.json"

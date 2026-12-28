@@ -28,12 +28,11 @@ try{
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'true');
  await page.locator('#otd [data-close]').click();
  assert.equal(await page.locator('#otd-btn').getAttribute('aria-expanded'),'false');
- assert.ok(await page.locator('.oa-nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'atlas More chevron proportional');
  // History document cards expose a single-line summary.
  await page.locator('#topics-open').click();await visible('.topic-card .teaser');
  assert.ok(await page.locator('.topic-card .teaser').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'history teaser is one line');
  await page.locator('#topics-close').click();
- console.log('Passed single-search atlas, document summaries, proportional More chevron and On This Day share layout.');
+ console.log('Passed single-search atlas, document summaries, On This Day share layout.');
  // A visible cluster must win against the underlying polygon/3D object, without any second click.
  const candidates=page.locator('.oa-cluster-anchor:not(.behind) .oa-cluster-button');
  let marker=null;
@@ -144,7 +143,6 @@ try{
  await checkLibraryControls();
  await visible('.record-card .record-summary');
  assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'single-line catalogue description');
- assert.ok(await page.locator('.site-nav .nav-more summary').evaluate(el=>parseFloat(getComputedStyle(el,'::after').width)<parseFloat(getComputedStyle(el).fontSize)*.65),'research More chevron proportional');
  assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
@@ -228,7 +226,7 @@ try{
  await page.locator('[data-facet="theme"][data-value="genocide"]').click();
  assert.equal(await page.locator('.person').count(),[...stories,...exposers].filter(p=>p.themes.includes('genocide')).length);
  assert.ok(page.url().includes('theme=genocide'));
- assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'More has no visible primary-link duplicates');
+ assert.equal(await page.evaluate(()=>{const n=document.querySelector('.site-nav'),shown=e=>getComputedStyle(e).display!=='none',primary=Array.from(n.children).filter(e=>e.tagName==='A'&&shown(e)).map(e=>e.href);return Array.from(n.querySelectorAll('details a')).filter(e=>shown(e)&&primary.includes(e.href)).length;}),0,'the Control Center has no visible primary-link duplicates');
  // Links made before the split still open the right people, with their filters.
  for(const [old,want] of [['#presidents','#presidents'],['?role=president,world&sort=bad','role=president%2Cworld'],['?filter=justices','role=justice'],['?has=portrait','has=portrait']]){
   await open('people/index.html'+old);await page.waitForURL(u=>u.pathname.endsWith('/power.html'));await visible('.now-card:not([hidden])');assert.ok(page.url().includes(want),old+' became '+page.url());

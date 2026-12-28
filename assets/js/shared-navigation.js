@@ -1,21 +1,71 @@
-/* Closes the More menu with Escape or a click elsewhere, and lets "/" go to Theia. The menu itself is written into every page
-   by scripts/build_pages.py (MORE_LINKS); scripts must not add, remove or reorder its links. */
+/* The header on every page: opens and closes the Control Center, and gives Theia her keys ("/" and Ctrl+K or Command+K).
+   The menu itself is written into every page by scripts/build_control_center.py and works without this file. What is personal in it
+   comes from control-center.js, which is fetched only when someone reaches for the menu. */
 (function(){
  'use strict';
- function init(){
-  document.querySelectorAll('.site-nav,.oa-institution-nav').forEach(function(nav){
-   var menu=nav.querySelector('details');if(!menu||menu.dataset.ready)return;menu.dataset.ready='true';
-   menu.addEventListener('keydown',function(e){if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();}});
-   document.addEventListener('pointerdown',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false;});
+ var me=document.currentScript,base=me&&me.src?new URL('../../',me.src).href:document.baseURI,version=me&&me.src?new URL(me.src).search:'',more=null;
+ var spanish=false;try{spanish=window.OAPrefs?window.OAPrefs.lang()==='es':JSON.parse(localStorage.getItem('oa-research-language'))==='es';}catch(e){}
+ function box(){return document.querySelector('.cc');}
+ function fetchMore(){
+  if(!more)more=new Promise(function(done){
+   var s=document.createElement('script');s.src=base+'assets/js/control-center.js'+version;
+   s.onload=function(){done(window.OAControl.ready);};s.onerror=function(){more=null;done();};document.head.appendChild(s);
   });
+  return more;
  }
- // "/" goes to Theia on every page, as it does on the Atlas (theia.js looks after that one).
+ var phone=window.matchMedia('(max-width:650px)'),stilled=[];
+ // On a phone the menu is a sheet over the page, so the page behind it can be neither scrolled nor reached.
+ function sheet(cc,on){
+  stilled.forEach(function(e){e.inert=false;});stilled=[];
+  document.documentElement.classList.toggle('cc-lock',on);
+  if(!on)return;
+  var head=cc.closest('header')||cc.parentElement;cc.style.setProperty('--cc-top',Math.round(head.getBoundingClientRect().bottom)+'px');
+  for(var at=cc;at&&at!==document.body;at=at.parentElement)Array.prototype.forEach.call(at.parentElement.children,function(e){if(e!==at&&!e.inert&&!/SCRIPT|STYLE/.test(e.tagName)){e.inert=true;stilled.push(e);}});
+ }
+ function close(back){var cc=box();if(!cc||!cc.open)return;cc.open=false;if(back)cc.querySelector('summary').focus({preventScroll:true});}
+ // Opens the Control Center once its personal part is there, or after a moment without it. ask: go straight to Theia's line.
+ function open(ask){
+  var cc=box();if(!cc||cc.closest('[inert]')||!cc.getClientRects().length)return false;
+  var show=function(){if(!cc.open){if(window.OAControl)window.OAControl.show();cc.open=true;}if(ask){var i=cc.querySelector('.cc-ask input');i.focus({preventScroll:true});i.select();}};
+  var waited=false,go=function(){if(!waited){waited=true;show();}};
+  if(window.OAControl&&window.OAControl.on)go();else{fetchMore().then(go);setTimeout(go,350);}
+  return true;
+ }
+ function init(){
+  var cc=box();if(!cc||cc.dataset.ready)return;cc.dataset.ready='true';
+  if(spanish){
+   var nav=cc.parentElement;nav.classList.add('nav-es');
+   document.querySelectorAll('.cc [data-es],.cc-link [data-es],.main-row [data-es]').forEach(function(e){e.textContent=e.dataset.es;});
+   cc.querySelectorAll('[data-es-label]').forEach(function(e){e.setAttribute('aria-label',e.dataset.esLabel);});
+   cc.querySelectorAll('[data-es-hint]').forEach(function(e){e.placeholder=e.dataset.esHint;});
+   nav.lang='es';
+  }
+  var lid=cc.querySelector('summary');
+  lid.addEventListener('pointerenter',fetchMore,{once:true});lid.addEventListener('focus',fetchMore,{once:true});
+  lid.addEventListener('click',function(e){e.preventDefault();if(cc.open)close();else open();});
+  cc.addEventListener('toggle',function(){sheet(cc,cc.open&&phone.matches);if(!cc.open&&window.OAControl&&window.OAControl.on)window.OAControl.hide();});
+  phone.addEventListener('change',function(){sheet(cc,cc.open&&phone.matches);});
+  addEventListener('resize',function(){if(cc.open&&phone.matches)cc.style.setProperty('--cc-top',Math.round((cc.closest('header')||cc).getBoundingClientRect().bottom)+'px');});
+  cc.addEventListener('keydown',function(e){if(e.key==='Escape'&&cc.open&&!e.defaultPrevented){e.preventDefault();e.stopPropagation();close(true);}});
+  document.addEventListener('pointerdown',function(e){if(cc.open&&!cc.contains(e.target))close();});
+  // Leaving the panel with Tab closes it, so nothing is left open over the page.
+  cc.addEventListener('focusout',function(e){if(cc.open&&!phone.matches&&e.relatedTarget&&!cc.contains(e.relatedTarget))close();});
+  // A place on this same page: get out of its way.
+  cc.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&a.href.split('#')[0]===location.href.split('#')[0])close();});
+  addEventListener('pageshow',function(e){if(e.persisted)close();});
+ }
  document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='k'){
+   if(document.querySelector('dialog[open]'))return;
+   var cc=box();if(cc&&cc.open&&cc.contains(document.activeElement)&&document.activeElement.type==='search'){e.preventDefault();close(true);return;}
+   if(open(true))e.preventDefault();return;
+  }
+  // "/" goes to the page's own Theia bar, as it does on the Atlas (theia.js looks after that one). A page without one opens the Control Center.
   if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||document.getElementById('theia-q')||document.querySelector('dialog[open]'))return;
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;
   var bar=Array.prototype.find.call(document.querySelectorAll('.theia-input-wrap input'),function(i){return i.getClientRects().length;});
-  if(bar){e.preventDefault();bar.focus();}
+  if(bar){e.preventDefault();bar.focus();}else if(open(true))e.preventDefault();
  });
- window.OANavigation={init:init};
+ window.OANavigation={init:init,open:open,close:close,base:base,version:version,spanish:spanish};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

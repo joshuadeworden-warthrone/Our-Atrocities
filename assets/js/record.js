@@ -95,7 +95,18 @@
       var box = body.getBoundingClientRect(), pct = Math.round(100 * Math.max(0, Math.min(1, (innerHeight - box.top) / Math.max(1, box.height)))), current = lines[0];
       meter.setAttribute('aria-valuenow', pct); meter.firstElementChild.style.width = pct + '%'; meter.lastElementChild.textContent = pct + '% through article';
       lines.forEach(function (x) { if (x[1].getBoundingClientRect().top <= 140) current = x; });
+      keepPlace(current && current !== lines[0] ? current[1].id : '', pct);
       lines.forEach(function (x) { if (x === current) x[0].setAttribute('aria-current', 'location'); else x[0].removeAttribute('aria-current'); });
+    }
+    // Where the reader stopped, so the Control Center can offer to go on. One record, in this browser only, and nothing at all when they
+    // turned those suggestions off. Reading to the end clears it.
+    var LAST = 'oa-last-read', kept = '';
+    function keepPlace(at, pct) {
+      if (!at || kept === (pct > 97 ? 'done' : at)) return;
+      var own = R.read('oa-control-center', {}), was = R.read(LAST, null);
+      if (own && own.suggest === false) return;
+      if (pct > 97) { kept = 'done'; if (was && was.id === id) try { localStorage.removeItem(LAST); } catch (e) {} return; }
+      kept = at; R.write(LAST, { id: id, title: data.card.title, at: at, when: Date.now() });
     }
     var due = false;
     function soon() { if (!due) { due = true; requestAnimationFrame(function () { due = false; update(); }); } }
