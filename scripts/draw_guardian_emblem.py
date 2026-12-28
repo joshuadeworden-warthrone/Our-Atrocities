@@ -174,43 +174,11 @@ def light(size, simple=False, seed=1914):
     alpha = np.clip(nd.gaussian_filter(body.astype(np.float32), .7) * 1.6 - .3, 0, 1)
     return Image.fromarray((np.dstack([rgb, alpha]) * 255 + .5).astype(np.uint8), "RGBA")
 
-def ground(w, h, cx, cy, r, warm=1.0):
-    """Black stone with a low red light behind the emblem."""
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32); q = np.hypot(x - cx, (y - cy) * .92) / r
-    lit = np.exp(-q * q * 1.6)[..., None] * np.array([.030, .0036, .002], np.float32) * warm + np.exp(-q * q * 5)[..., None] * np.array([.040, .008, .003], np.float32) * warm
-    noise = np.random.default_rng(7).standard_normal((h, w)).astype(np.float32); stone = nd.gaussian_filter(noise, 2.2) * 2.2 + nd.gaussian_filter(noise, 26) * 22
-    base = np.array([.0040, .0034, .0030], np.float32) * (1 + .35 * stone[..., None])
-    rgb = np.clip(base + lit * (1 + .10 * stone[..., None]), 0, 1) ** (1 / 2.2) + noise[..., None] * .004  # the grain keeps the dark from banding
-    return Image.fromarray((np.clip(rgb, 0, 1) * 255 + .5).astype(np.uint8))
-
-def put(back, im, size, cx, cy):
-    im = im.resize((size, size), Image.LANCZOS); soft = Image.new("RGBA", back.size); soft.paste((0, 0, 0, 190), (int(cx - size / 2), int(cy - size / 2 + size * .02)), im.getchannel("A"))
-    small = soft.resize((back.width // 8, back.height // 8)); arr = nd.gaussian_filter(np.asarray(small.getchannel("A"), np.float32), size / 260)
-    shade = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).resize(back.size, Image.BICUBIC); back.paste((0, 0, 0), (0, 0), shade)
-    back.paste(im, (int(cx - size / 2), int(cy - size / 2)), im); return back
-
-def artwork(full):
-    full.resize((1024, 1024), Image.LANCZOS).save(OUT / "emblem.png")
-    badge = put(ground(1024, 1024, 512, 480, 520), full, 860, 512, 512); badge.save(OUT / "badge.png"); badge.resize((800, 800), Image.LANCZOS).save(OUT / "badge.webp", quality=84, method=6)
-    for name, w, h in (("desktop", 3840, 2160), ("phone", 1440, 3120)):
-        wide = w > h
-        size = int(h * .80) if wide else int(w * 1.02)
-        shield = put(ground(w, h, w / 2, h * .46, h * .62 if wide else w * .95), full, size, w / 2, h * .5 if wide else h * .56)
-        big = int(h * 1.36) if wide else int(w * 2.1)
-        k = full.resize((big, big), Image.LANCZOS) if big != full.width else full
-        close = ground(w, h, w * .5, h * .4, h * .7 if wide else w); cy = h * .6 + big * .046 if wide else h * .60
-        close = put(close, k, big, w / 2, cy); a = np.asarray(close, np.float32); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-        d = np.hypot((xx - w / 2) / (w * (.62 if wide else .78)), (yy - h * (.46 if wide else .5)) / (h * (.72 if wide else .50))); close = Image.fromarray((a * np.clip(1.12 - d ** 2.4, .02, 1)[..., None]).astype(np.uint8))
-        for key, im in (("shield", shield), ("eye", close)):
-            im.save(OUT / f"{key}-{name}.jpg", quality=86, progressive=True)
-            if wide: im.resize((800, 450), Image.LANCZOS).save(OUT / f"{key}-preview.webp", quality=82, method=6)
-
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     full, small = light(2048), light(1024, True)
     keep = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if keep: full.save(keep / "guardian-2048.png"); small.save(keep / "guardian-small-1024.png")
-    artwork(full)
     for size in (1200, 600): full.resize((size, size), Image.LANCZOS).save(OUT / f"emblem-{size}.webp", quality=88, alpha_quality=90, method=6)
     for size in (192, 96, 48): small.resize((size, size), Image.LANCZOS).save(OUT / f"emblem-{size}.webp", quality=90, alpha_quality=95, method=6)
 

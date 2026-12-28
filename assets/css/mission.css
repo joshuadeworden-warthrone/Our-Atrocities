@@ -109,7 +109,14 @@
 .mis-page .mis-sub{margin-top:22px;font-size:18px;max-width:33em;color:#dcd4c9}
 .mis-do{background:#121110}
 .mis-do ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gap);margin-top:clamp(28px,3vw,48px)}
-.mis-do li p:not(.abt-links){margin-top:10px;font-size:17px;color:#dcd4c9}
+.mis-do li{display:flex;flex-direction:column}
+.mis-do li p{margin:10px 0 24px;font-size:17px;color:#dcd4c9}.mis-do p a{color:#e6c68d}
+.mis-ways{display:grid;grid-auto-rows:1fr;gap:10px;margin-top:auto}
+.mis-ways a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center;min-height:88px;padding:14px 18px 14px 14px;color:var(--text);text-decoration:none;background:linear-gradient(100deg,#241a10,#181512 62%);border:1px solid #4a3d2a;border-radius:10px;transition:border-color .18s,background-color .18s}
+.mis-ways a:hover,.mis-ways a:focus-visible{border-color:#d2ac6a;background:linear-gradient(100deg,#35240f,#1f1a14 62%)}
+.mis-ways img{display:block;width:56px;height:56px}
+.mis-ways b{display:block;font:500 20px/1.2 var(--serif);color:#f0d6a4}
+.mis-ways small{display:block;margin-top:4px;font-size:14.5px;line-height:1.35;color:var(--muted)}
 .mis-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px var(--gap);align-items:center}
 .mis-card>div>p{margin-top:14px;font-size:17px;color:#dcd4c9}
 .mis-card form{margin-top:24px;display:grid;gap:16px;justify-items:start}
@@ -119,11 +126,6 @@
 .mis-page .mis-card .mis-fine{margin:0}
 .mis-card canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 70px #000b}
 #card-done{font-size:15px;color:#a9cfb6}
-.mis-art{background:#121110}
-.mis-art header{max-width:820px;margin-bottom:clamp(28px,3vw,48px)}.mis-art header p{margin-top:14px;font-size:17px;color:#dcd4c9}
-.mis-art ul{display:grid;grid-template-columns:minmax(0,9fr) repeat(2,minmax(0,16fr));gap:30px clamp(16px,1.8vw,30px)}
-.mis-art img{display:block;width:100%;height:auto}
-.mis-art h3{margin-top:14px}.mis-art .abt-links{display:grid;margin-top:4px}
 .mis-later,.mis-rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px var(--gap)}
 .mis-later p{font-size:17px;color:#dcd4c9}
 .mis-later dl{margin:22px 0 14px}.mis-later dl>div{padding:14px 0;border-top:1px solid var(--border)}
@@ -146,7 +148,7 @@
 .mis-needs li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px}
 .mis-needs b{color:#e2887c;font-weight:600;font-size:15px}.mis-needs .is-met b{color:#8dc3a2}
 
-@media(max-width:1000px){.mis-give form{grid-template-columns:minmax(0,1fr)}.mis-sum{position:static}.mis-art ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mis-art .mis-badge{grid-column:1/-1}.mis-badge img{max-width:320px}}
+@media(max-width:1000px){.mis-give form{grid-template-columns:minmax(0,1fr)}.mis-sum{position:static}}
 @media(max-width:760px){
  .mis-buried,.mis-duty,.mis-belong,.mis-crest,.mis-do ul,.mis-card,.mis-later,.mis-rules,.mis-check ol,.mis-family ul{grid-template-columns:minmax(0,1fr)}
  .mis-duty:nth-child(even) figure{order:0}
@@ -160,4 +162,3 @@
  .mis-belong img{width:min(74%,320px)}
  .mis-page .mis-hero .btn{flex:1 1 100%}
 }
-@media(max-width:480px){.mis-art ul{grid-template-columns:minmax(0,1fr)}}

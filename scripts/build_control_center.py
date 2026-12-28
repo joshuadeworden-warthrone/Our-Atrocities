@@ -47,7 +47,7 @@ GROUPS = [  # The four panels of the launcher
 ]
 INSIDE = [  # The pages inside Our Mission. They are listed there; here they can be pinned and asked for
     ("support", "support.html", "Support Our Mission", "Apoyar nuestra misión", "mission", "donate donation contribute give money fund donar donacion contribuir apoyo"),
-    ("guardians", "guardians.html", "Guardians of History", "Guardianes de la Historia", "mission", "community join member card emblem wallpaper comunidad unirse tarjeta"),
+    ("guardians", "guardians.html", "Guardians of History", "Guardianes de la Historia", "mission", "community join member card emblem comunidad unirse tarjeta"),
     ("giving", "give-to-humanity.html", "Give to Humanity", "Dar a la humanidad", "mission", "charity charities check caridad organizaciones ayuda"),
     ("funding", "funding.html", "Funding and Independence", "Financiación e independencia", "mission", "money financial transparency policy editorial dinero finanzas politica"),
 ]

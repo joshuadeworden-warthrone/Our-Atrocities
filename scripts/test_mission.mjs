@@ -56,7 +56,7 @@ try{
  await page.locator('#educate h3').scrollIntoViewIfNeeded();await bar.waitFor({state:'visible'});await bar.click();await bar.waitFor({state:'hidden'});await page.close();
 
  // The card
- const g=await browser.newPage({viewport:{width:1300,height:900},acceptDownloads:true});await g.goto(base+'guardians.html');await g.waitForFunction(()=>document.getElementById('card-art').getContext('2d').getImageData(430,470,1,1).data[0]>0);
+ const g=await browser.newPage({viewport:{width:1300,height:900},acceptDownloads:true});await g.goto(base+'guardians.html');assert.deepEqual(await g.locator('.mis-ways a').evaluateAll(a=>a.map(e=>e.getAttribute('href'))),['index.html','people/index.html','research.html','index.html?category=claims','teachers.html','workspace.html']);await g.waitForFunction(()=>document.getElementById('card-art').getContext('2d').getImageData(430,470,1,1).data[0]>0);
  const look=()=>g.evaluate(()=>document.getElementById('card-art').toDataURL().length),before=await look();await g.fill('#card-name','Ana García');await g.selectOption('#card-part','Teacher');assert.notEqual(await look(),before);
  const [file]=await Promise.all([g.waitForEvent('download'),g.click('#card-form button')]);assert.equal(file.suggestedFilename(),'guardian-of-history-card.png');assert.equal(readFileSync(await file.path()).readUInt32BE(16),1600);
  assert.equal(await g.evaluate(()=>JSON.stringify({...localStorage}).includes('Ana')),false,'the name is not kept');

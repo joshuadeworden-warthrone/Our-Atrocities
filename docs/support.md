@@ -31,4 +31,4 @@ The site has no accounts and is not to have any. A payment company can still giv
 - Photographs are real, credited, and only resized or trimmed.
 
 ## The Guardians insignia
-`scripts/draw_guardian_emblem.py` draws the emblem, the badge and the wallpapers into `assets/img/guardians/`. It needs numpy, scipy and pillow, and is not part of the build. Everyone has the same insignia. The card is drawn in the visitor's browser and the name is not kept.
+`scripts/draw_guardian_emblem.py` draws the emblem into `assets/img/guardians/`. It needs numpy, scipy and pillow, and is not part of the build. Everyone has the same insignia. The card is drawn in the visitor's browser and the name is not kept.

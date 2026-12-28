@@ -4,6 +4,7 @@ What may be said about money comes from data/support.json, and every count from 
 About (assets/css/now.css); their own are in assets/css/mission.css and their script is assets/js/mission.js. How it all fits: docs/support.md.
 scripts/build_pages.py runs this.
 """
+from build_control_center import ALL, SAYS, gem
 from build_now import ROOT, e_, es, read
 
 OUT_LINK = ' target="_blank" rel="noopener"'
@@ -21,6 +22,11 @@ def h(level, en, spanish, more=""): return f'<h{level}{more} data-es="{e_(spanis
 def a(href, en, spanish, cls="", more=""): return f'<a{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} href="{e_(href)}"{OUT_LINK if href.startswith("http") else ""}{more} data-es="{e_(spanish)}">{en}</a>'
 def credit(m): return f'<a href="{e_(m["link"])}"{OUT_LINK}>{e_(m["credit"])}</a>'
 def language(): return '<label class="now-language">Language / Idioma <select id="now-language"><option value="en">English</option><option value="es">Español</option></select></label>'
+
+def ways(*keys):
+    """Two places to go, each with its emblem, its name and the few words the menu says about it."""
+    found = {d[0]: d for d in ALL}
+    return '<div class="mis-ways">' + "".join(f'<a href="{e_(found[k][1])}">{gem(found[k][4], "").replace("cc-gem", "mis-gem")}<span><b data-es="{e_(found[k][3])}">{e_(found[k][2])}</b><small data-es="{e_(SAYS[k][1])}">{e_(SAYS[k][0])}</small></span></a>' for k in keys) + "</div>"
 
 def family(here):
     """The three things that must never be mixed up, each in a few words. At the foot of all of their pages."""
@@ -96,8 +102,6 @@ def support(cfg, stats, waiting, people):
 {family("support.html")}</main><a class="mis-bar btn primary" href="#contribute" hidden data-es="Elegir una contribución">Choose a contribution</a>"""
 
 def guardians():
-    papers = [("eye", "The Eye", "El ojo"), ("shield", "The Shield", "El escudo")]
-    wall = "".join(f'<li><img src="assets/img/guardians/{k}-preview.webp" width="800" height="450" alt="" loading="lazy"><h3 data-es="{e_(s)}">{t}</h3><p class="abt-links"><a href="assets/img/guardians/{k}-desktop.jpg" download="guardians-of-history-{k}-computer.jpg" data-es="Computadora, 3840 × 2160">Computer, 3840 × 2160</a><a href="assets/img/guardians/{k}-phone.jpg" download="guardians-of-history-{k}-phone.jpg" data-es="Teléfono, 1440 × 3120">Phone, 1440 × 3120</a></p></li>' for k, t, s in papers)
     parts = [("", "No description", "Sin descripción"), ("Reader", "Reader", "Lector/a"), ("Teacher", "Teacher", "Docente"), ("Student", "Student", "Estudiante"), ("Researcher", "Researcher", "Investigador/a"), ("Translator", "Translator", "Traductor/a"), ("Keeper of Family History", "Keeper of family history", "Guardián de la historia familiar"), ("Supporter", "Supporter", "Colaborador/a")]
     later = [("Receipts, and a summary of each year", "Recibos y un resumen de cada año", "Sent by email. No account to make.", "Por correo electrónico. Sin crear una cuenta."),
              ("Contribution history, and changing or stopping a monthly gift", "Historial de contribuciones y cambiar o detener una aportación mensual", "Through a private link sent to your email address by the payment company.", "Mediante un enlace privado que la empresa de pagos envía a su correo."),
@@ -109,17 +113,15 @@ def guardians():
 {p("A voluntary community of people who help keep the record of humanity. It is free. There is nothing to sign up for, and everyone carries the same emblem.", "Una comunidad voluntaria de personas que ayudan a conservar el registro de la humanidad. Es gratuita. No hay que inscribirse, y todos llevan el mismo emblema.", "mis-sub")}
 <p class="abt-actions">{a("#card", "Make your Guardian card", "Crear su tarjeta de Guardián", "btn primary")}</p></div></section>
 <section class="mis-do" aria-labelledby="do-h">{h(2, "What a Guardian does", "Qué hace un Guardián", ' id="do-h"')}<ul>
-<li>{h(3, "Remember the past", "Recordar el pasado")}{p("Learn one person’s name and story. Light a candle for them.", "Aprenda el nombre y la historia de una persona. Encienda una vela por ella.")}<p class="abt-links">{a("people/index.html", "Human Cost", "El costo humano")}{a("sanctuary.html#flame", "Eternal Flame", "Llama eterna")}</p></li>
-<li>{h(3, "Defend the truth", "Defender la verdad")}{p("Read the sources. Tell us when a record is wrong, and what proves it.", "Lea las fuentes. Díganos cuándo un registro está equivocado y qué lo demuestra.")}<p class="abt-links">{a("report.html", "Report a mistake", "Informar de un error")}{a("research.html", "Research sources", "Fuentes")}</p></li>
-<li>{h(3, "Protect the future", "Proteger el futuro")}{p("Teach it to someone younger. Write down what your own family remembers.", "Enséñelo a alguien más joven. Escriba lo que recuerda su propia familia.")}<p class="abt-links">{a("teachers.html", "Teach This History", "Enseñar esta historia")}{a("workspace.html", "Research workspace", "Espacio de investigación")}</p></li></ul></section>
+<li>{h(3, "Remember the past", "Recordar el pasado")}{p("Read what happened. Then learn the name and story of one person who lived it.", "Lea lo que ocurrió. Después, conozca el nombre y la historia de una persona que lo vivió.")}{ways("vault", "people")}</li>
+<li>{h(3, "Defend the truth", "Defender la verdad")}<p>{es("Follow a claim back to its source. If a record is wrong, tell us, and show us what proves it.", "Siga una afirmación hasta su fuente. Si un registro está equivocado, díganoslo y muéstrenos qué lo demuestra.")} {a("report.html", "Report a mistake", "Informar de un error")}</p>{ways("sources", "claims")}</li>
+<li>{h(3, "Protect the future", "Proteger el futuro")}{p("Teach it to someone younger. Write down what your own family remembers.", "Enséñelo a alguien más joven. Escriba lo que recuerda su propia familia.")}{ways("teachers", "workspace")}</li></ul></section>
 <section class="mis-card" id="card" aria-labelledby="card-h"><div>{h(2, "Your Guardian card", "Su tarjeta de Guardián", ' id="card-h"')}{p("The card is drawn on your own device. Your name is not saved or sent anywhere.", "La tarjeta se dibuja en su propio dispositivo. Su nombre no se guarda ni se envía.")}
 <form id="card-form"><p><label for="card-name" data-es="Nombre en la tarjeta">Name on the card</label><input id="card-name" maxlength="40" autocomplete="off"></p>
 <p><label for="card-part" data-es="Cómo participa (opcional)">How you take part (optional)</label><select id="card-part">{"".join(f'<option value="{e_(v)}" data-es="{e_(s)}">{t}</option>' for v, t, s in parts)}</select></p>
 {p("You choose this yourself. It is not a rank, and it carries no privileges.", "Lo elige usted. No es un rango y no da ningún privilegio.", "mis-fine")}
 <button class="btn primary" type="submit" data-es="Descargar la tarjeta">Download the card</button> <span id="card-done" role="status"></span></form></div>
 <canvas id="card-art" width="1600" height="1000" role="img" aria-label="Preview of your Guardian card"></canvas></section>
-<section class="mis-art" aria-labelledby="art-h"><header>{h(2, "The emblem and the artwork", "El emblema y las ilustraciones", ' id="art-h"')}{p("Drawn for this community. Use them freely for yourself, but not to speak in the name of Our Atrocities.", "Creados para esta comunidad. Úselos libremente para usted, pero no para hablar en nombre de Our Atrocities.")}</header>
-<ul><li class="mis-badge"><img src="assets/img/guardians/badge.webp" width="800" height="800" alt="The emblem on black, for a profile picture" loading="lazy"><h3 data-es="Insignia">Insignia</h3><p class="abt-links"><a href="assets/img/guardians/badge.png" download="guardian-of-history-profile.png" data-es="Foto de perfil">Profile picture</a><a href="assets/img/guardians/emblem.png" download="guardian-of-history-emblem.png" data-es="Fondo transparente">Transparent background</a></p></li>{wall}</ul></section>
 <section class="mis-later" aria-labelledby="later-h">{h(2, "If you also choose to give", "Si además decide contribuir", ' id="later-h"')}<div>{p("Giving never changes your standing here. These begin when contributions open, and none of them needs an account.", "Dar nunca cambia su lugar aquí. Esto empezará cuando se abran las contribuciones, y nada requiere una cuenta.")}<dl>{"".join(f"<div><dt data-es={chr(34)}{e_(bs)}{chr(34)}>{b}</dt><dd data-es={chr(34)}{e_(ds)}{chr(34)}>{d}</dd></div>" for b, bs, d, ds in later)}</dl>
 <p class="abt-links">{a("support.html", "Support Our Mission", "Apoyar nuestra misión")}{a("funding.html#privacy", "How supporters’ privacy is protected", "Cómo se protege la privacidad")}</p></div></section>
 {family("guardians.html")}</main>"""
