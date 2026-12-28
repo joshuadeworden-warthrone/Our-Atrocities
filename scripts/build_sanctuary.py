@@ -144,7 +144,7 @@ def research(traditions):
             parts.append({"name": "What each date rests on", "text": [], "items": [[f"{m['when']}: {m['title']}", m["text"], EVIDENCE[m["evidence"]][0]] for m in p["chronology"]]})
             entry_ = {"state": "done" if p["status"] == "published" else "full", "parts": parts, "sources": listed(p["sources"]), "links": [[here, f"{p['name']}, in nine parts"]]}
         elif p:
-            here = f"belief/{p['id']}.html"; parts = [{"name": q["name"], "text": q["text"], "items": [[z["name"], z["link"], EVIDENCE[z["proof"]][0]] for z in q.get("pairs", [])], "links": [[f"{here}#{slug(c['title'])}", f"{c['title']}, {c['when'][0].lower() + c['when'][1:]}"] for c in q.get("chapters", [])]} for q in p["parts"]]
+            here = f"belief/{p['id']}.html"; parts = [{"name": q["name"], "text": q["text"], "items": [[z["name"], z["link"], EVIDENCE[z["proof"]][0]] for z in q.get("pairs", [])] + [[z["name"], f'{z["text"]} {z["shows"]}', EVIDENCE[z["proof"]][0]] for z in q.get("entries", [])], "links": [[f"{here}#{slug(c['title'])}", f"{c['title']}, {c['when'][0].lower() + c['when'][1:]}"] for c in q.get("chapters", [])]} for q in p["parts"]]
             used = set(re.findall(r"\[(s\d+)\]", json.dumps(parts))); entry_ = {"state": "done" if p["status"] == "published" else "theme", "parts": parts, "sources": listed(s for s in p["sources"] if s["id"] in used), "links": [[here, p["title"]]]}
         else:
             parts = [{"name": n, "text": [x[k]]} for n, k in (("Background", "background"), ("What people do", "practice"), ("Sacred texts", "texts"), ("Days", "days"))]

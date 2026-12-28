@@ -696,6 +696,66 @@
    ]
   },
   {
+   "id": "witches",
+   "name": "Witchcraft",
+   "es": "Brujería",
+   "text": {
+    "background": "Witchcraft today is something people take up by choice, and it is not one religion. Wicca, which Gerald Gardner made public in 1951, is its best-known religious form, and there are others that are not Wiccan.[1][2] Historians have shown that the people once tried as witches were not practicing an older religion.[1]",
+    "practice": "About three in four practice alone.[4] Many begin with an altar at home, state a clear intention, and use a quiet exercise called grounding to steady themselves. Some watch the moon and light a candle when it is dark.[2]",
+    "texts": "There is no scripture. Witches in a coven may keep a Book of Shadows, a collection of rites that passes from teacher to student and is traditionally copied by hand.[3] People who practice alone often learn from published guides instead.[4]",
+    "days": "Many witches keep the Wheel of the Year, eight festivals that come from Wicca, and many follow the moon.[6][2] Others keep neither. The Wheel’s days stand under Modern Paganism in the calendar.",
+    "altar": "We set out a few plain things: a candle, a bowl of water, a stone, flowers. Nothing has to be bought, and some witches say that no tools are needed at all.[5] At home, use what you already have.",
+    "care": "Covens are private, and an initiation belongs to the people who give it.[3] We show no initiation and no rite of a coven. Nothing here promises a result, acts on another person or takes the place of medical care. Hoodoo, Vodou, Santería and brujería are traditions of their own, and we do not offer them as witchcraft."
+   },
+   "links": [
+    [
+     "belief/witches.html",
+     "Witches today"
+    ],
+    [
+     "belief/witchcraft.html",
+     "Witchcraft and esotericism"
+    ],
+    [
+     "belief/paganism.html",
+     "Paganism, then and now"
+    ]
+   ],
+   "page": true,
+   "sources": [
+    [
+     "Lecture on modern pagan witchcraft, by Ronald Hutton (2025)",
+     "Gresham College",
+     "https://www.gresham.ac.uk/sites/default/files/transcript/2025-04-28_1425_Hutton-T.pdf"
+    ],
+    [
+     "What do Pagans do?",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/what-do-pagans-do"
+    ],
+    [
+     "Paganism glossary",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/paganism-glossary-terms"
+    ],
+    [
+     "Scott Cunningham and Solitary Paganism, by Helen A. Berger (2025)",
+     "Center for the Study of World Religions, Harvard Divinity School",
+     "https://cswr.hds.harvard.edu/news/2025/04/scott-cunningham-and-solitary-paganism"
+    ],
+    [
+     "How Modern Witches Enchant TikTok, by Chris Miller (2022)",
+     "Religions",
+     "https://mdpi.com/2077-1444/13/2/118"
+    ],
+    [
+     "Cycles of celebration",
+     "Pluralism Project, Harvard University",
+     "https://pluralism.org/cycles-of-celebration"
+    ]
+   ]
+  },
+  {
    "id": "yoruba",
    "name": "Yoruba religion",
    "es": "Religión yoruba",
@@ -1453,6 +1513,396 @@
    ]
   },
   {
+   "id": "wheel-yule",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Yule: the longest night",
+   "es": "Yule: la noche más larga",
+   "intention": "To keep a light through the longest night.",
+   "about": [
+    "Yule is the winter solstice, around December 21, when the nights are longest. It is also where the light starts to grow again, and some Pagans stay up all night to greet it.[3]"
+   ],
+   "here": "We keep one candle and a few minutes, not a whole night. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.18
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Let it be dark",
+     "text": "At home, turn the lamps down first."
+    },
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Name what you carried through the dark",
+     "text": "You can write it down.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 3
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "wheel-imbolc",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Imbolc: candles",
+   "es": "Imbolc: velas",
+   "intention": "To begin something.",
+   "about": [
+    "Imbolc is kept on or near February 2, a day dedicated to Brighid. Candles are often lit, and it is a time of new beginnings and of forming wishes for the year to come.[3]"
+   ],
+   "here": "We name no goddess and bless nothing. A wish written here is a note to yourself, and it promises nothing. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "taper",
+     "x": -0.2,
+     "z": -0.18
+    },
+    {
+     "type": "taper",
+     "x": 0.2,
+     "z": -0.18
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "Light the candles",
+     "text": "",
+     "do": "light:taper"
+    },
+    {
+     "part": "words",
+     "title": "Write what you want to begin",
+     "text": "One thing is enough.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "wheel-ostara",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Ostara: day and night in balance",
+   "es": "Ostara: el día y la noche en equilibrio",
+   "intention": "To notice the balance of light and dark.",
+   "about": [
+    "The spring equinox, around March 21, is named for the Germanic goddess Ostara and celebrates the balance between the light and the dark.[3]"
+   ],
+   "here": "We work out the equinox for your own clock. The steps are ours. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.18
+    },
+    {
+     "type": "bowl",
+     "x": 0.32,
+     "z": 0.08
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "Something that is growing",
+     "text": "A flower or a green leaf, if there is one near you.",
+     "do": "place:flowers"
+    },
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Name one thing you hold too tightly, and one you neglect",
+     "text": "",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "wheel-beltane",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Beltane: flowers",
+   "es": "Beltane: flores",
+   "intention": "To welcome the warm half of the year.",
+   "about": [
+    "Beltane falls around the first of May. Many Pagans dance around a maypole, then feast, and baskets of flowers are sometimes exchanged.[3]"
+   ],
+   "here": "A maypole needs other people and open ground, so here there are only flowers. At home, give some to someone. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "bowl",
+     "x": 0.32,
+     "z": 0.08
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "Set out flowers",
+     "text": "",
+     "do": "place:flowers"
+    },
+    {
+     "part": "act",
+     "title": "Pour fresh water",
+     "text": "",
+     "do": "fill"
+    },
+    {
+     "part": "words",
+     "title": "Name what is flourishing",
+     "text": "In you, or around you.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    }
+   ]
+  },
+  {
+   "id": "wheel-litha",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Litha: the longest day",
+   "es": "Litha: el día más largo",
+   "intention": "To mark the height of the light.",
+   "about": [
+    "Litha is the summer solstice, the day of the longest light. It is often kept with all-night vigils and bonfires, as the crest of the summer and the forerunner of the harvest.[3]"
+   ],
+   "here": "A candle stands in for the bonfire. If you can, go outside while it is still light. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.18
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Look at the light",
+     "text": "Out of a window, or outdoors."
+    },
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Name what is at its height",
+     "text": "",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "wheel-lughnasadh",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Lughnasadh: the first harvest",
+   "es": "Lughnasadh: la primera cosecha",
+   "intention": "To honor what has ripened, and to share it.",
+   "about": [
+    "Lughnasad, also called Lammas, is the summer harvest festival on the first of August. People who follow Irish traditions often honor the god Lugh, and the fruits of the harvest are honored and shared.[3]"
+   ],
+   "here": "We name no god. The sharing happens at your own table, not on this page. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.18
+    },
+    {
+     "type": "plate",
+     "x": -0.3,
+     "z": 0.08
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Name what your work has brought in",
+     "text": "Small things count.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Share something",
+     "text": "At home, bread or fruit, with whoever is there."
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "wheel-mabon",
+   "for": "paganism",
+   "kind": "contemporary",
+   "title": "Mabon: the autumn balance",
+   "es": "Mabon: el equilibrio del otoño",
+   "intention": "To give thanks as the dark returns.",
+   "about": [
+    "The fall equinox, called Mabon, is on or around September 21, again a day when dark and light balance. In many traditions it is a harvest festival.[3]"
+   ],
+   "here": "We work out the equinox for your own clock. The steps are ours. The date fits the northern half of the world. South of the equator the seasons are the other way around, and many people there turn the Wheel by half a year.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.18
+    },
+    {
+     "type": "bowl",
+     "x": 0.32,
+     "z": 0.08
+    }
+   ],
+   "steps": [
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Give thanks for three things",
+     "text": "",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "act",
+     "title": "Set down a stone",
+     "text": "For what you will not carry into winter.",
+     "do": "place:stone",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit quietly",
+     "text": "Pay attention to what comes to mind.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
    "id": "morning",
    "for": "shinto",
    "kind": "contemporary",
@@ -1558,6 +2008,191 @@
      "part": "close",
      "title": "Serve someone",
      "text": "The same code asks for service to others. Who could use your help today?"
+    }
+   ]
+  },
+  {
+   "id": "first-altar",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "A first altar",
+   "es": "Un primer altar",
+   "intention": "To make a small place of your own.",
+   "about": [
+    "The Pluralism Project reports that many Pagans begin by building an altar at home, and that it may hold natural objects, photographs of the dead and things of personal meaning.[2] A study of witches online found some who say that no tools are needed at all.[5]"
+   ],
+   "here": "This is one plain way to begin, written by us from those descriptions. It belongs to no coven and no lineage, and no arrangement is wrong.",
+   "safety": "At home, never leave a flame burning alone. A shelf, a windowsill or a box that closes will do, and nobody has to know.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "pillar",
+     "x": 0,
+     "z": -0.2
+    },
+    {
+     "type": "bowl",
+     "x": -0.3,
+     "z": 0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Choose the place",
+     "text": "Here it is this table. At home it can be a shelf, a windowsill or a box that closes."
+    },
+    {
+     "part": "act",
+     "title": "Something from the ground",
+     "text": "A stone you picked up is enough.",
+     "do": "place:stone"
+    },
+    {
+     "part": "act",
+     "title": "Water",
+     "text": "Plain water from the tap.",
+     "do": "fill"
+    },
+    {
+     "part": "act",
+     "title": "Something that grew",
+     "text": "A flower, a leaf, or a twig that had already fallen.",
+     "do": "place:flowers"
+    },
+    {
+     "part": "act",
+     "title": "Light",
+     "text": "One candle. At home an electric one is just as good.",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Say why you are here",
+     "text": "In your own words, aloud or not. You can write them down.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Stay a minute",
+     "text": "Look at what you have made.",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Leave it as it is, or put out the light. You can change all of it tomorrow.",
+     "do": "out",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "grounding",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "Grounding",
+   "es": "Arraigo",
+   "intention": "To come back to where you are.",
+   "about": [
+    "The Pluralism Project describes grounding as a meditation that connects a person with the energy of the Earth, and says that Pagans use it to keep their balance in body and feeling.[2]"
+   ],
+   "here": "The steps and the words below are ours. They say what you can notice, and make no claim about energy.",
+   "safety": "If attention to your body is hard for you, keep your eyes open or stop. This is not care.",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "stone",
+     "x": 0,
+     "z": 0
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Sit or stand",
+     "text": "With your feet on the floor if you can. Any position that is comfortable will do."
+    },
+    {
+     "part": "act",
+     "title": "Notice your weight",
+     "text": "Where your body meets the chair, the bed or the ground."
+    },
+    {
+     "part": "act",
+     "title": "Breathe as you are",
+     "text": "Do not change your breath. Only follow it."
+    },
+    {
+     "part": "quiet",
+     "title": "Stay with the ground",
+     "text": "Some people picture roots. You do not have to picture anything.",
+     "minutes": 3
+    },
+    {
+     "part": "close",
+     "title": "Come back",
+     "text": "Look around, and name three things that you can see."
+    }
+   ]
+  },
+  {
+   "id": "moon-candle",
+   "for": "witches",
+   "kind": "contemporary",
+   "title": "A candle for the moon",
+   "es": "Una vela para la luna",
+   "intention": "To mark where the month is.",
+   "about": [
+    "Pagans watch the waxing and waning of the moon, and some light a candle when it is dark.[2] What each phase means differs from one witch to the next."
+   ],
+   "here": "The moon on this page is worked out from astronomy, and we give its phases no meaning. Any night will do.",
+   "safety": "",
+   "cloth": "none",
+   "set": [
+    {
+     "type": "moonglobe",
+     "x": 0,
+     "z": -0.2
+    },
+    {
+     "type": "pillar",
+     "x": 0.3,
+     "z": 0.05
+    }
+   ],
+   "steps": [
+    {
+     "part": "prepare",
+     "title": "Find the moon",
+     "text": "Look outside if you can. The calendar here shows tonight’s phase."
+    },
+    {
+     "part": "act",
+     "title": "Light one candle",
+     "text": "",
+     "do": "light:pillar"
+    },
+    {
+     "part": "words",
+     "title": "Look back over the month",
+     "text": "One thing that began, and one that ended. You can write them down.",
+     "do": "write",
+     "optional": true
+    },
+    {
+     "part": "quiet",
+     "title": "Sit with it",
+     "text": "",
+     "minutes": 1
+    },
+    {
+     "part": "close",
+     "title": "Close",
+     "text": "Put out the light, or leave it.",
+     "do": "out",
+     "optional": true
     }
    ]
   },
