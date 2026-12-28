@@ -82,6 +82,18 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
 
+## Two Skies
+
+`two-skies.html` (`scripts/build_two_skies.py`) puts the heavens of two dates side by side: seven ready pairs, and two moments of the visitor's own.
+
+Each pair in `data/observatory/pairs.json` has two sides (place, local date and hour, where to look), a question, what changed, what did not, what is unsure, and sources. All of it stands in the page as HTML.
+
+- `pairs.js` measures and needs no page. A row's `what` is a kind and a name, such as `pole:Thuban` or `gap:jupiter:saturn`. `expect` holds the number for each side. `node scripts/check_sky.mjs` compares them with the computed sky, and tests the statements about 1100, 1582 and 1623 in the texts.
+- `two-skies.js` runs the engine of the Living Sky twice (`Scene`, one shared star catalogue). A hand on one sky moves the other by the same angles until "Move together" is switched off. The slider turns both by the same hours.
+- The table "Both skies in words" says what stands in both, for a screen reader or a device that cannot draw.
+- A pair of one's own is written into the address (`#own/year,month,day,hour,minute,latitude,longitude/...`, the year counted as astronomers do), and nowhere else.
+- The hour of old dates is unsure, and the page writes by how much. The constellation lines are today's Western ones on both sides.
+
 ## The Celestial Globe
 
 `celestial-globe.html` (`scripts/build_globe.py`) is one globe to turn by hand, in the dress of seven: the visitor's own, the Farnese Atlas, al-Sahli's of 1080 or 1085, Santucci's armillary sphere, Blaeu's of 1602, one from Lahore and the bronze one of Beijing.

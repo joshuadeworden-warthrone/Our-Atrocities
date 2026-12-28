@@ -95,6 +95,15 @@ near(phase(M(2024,1,1),180),M(2024,1,25,17,54),2,'full moon of January 2024');ne
   const dec=90-B.high('sun',n,{lat:0,lon:0}).alt;assert.ok(Math.abs(Math.abs(L.seasons({day,tilt:23.44,lat:0}).dec)-dec)<.5,'the sun of the seasons on day '+day);}
  console.log(`The Sky Laboratory: ${list.length} experiments, ${count} numbers agree, ${solved} tasks can be solved.`);}
 
+// 7b. Two Skies: every number of both sides of every pair, the statements in the texts, and the address of a pair of one's own
+{const P=await import('../assets/js/observatory/pairs.js'),{PLACES,moment_}=await import('../assets/js/observatory/places.js'),buf=file('data/observatory/stars-1.bin'),set=unpack(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength)),names=json('data/observatory/stars.json').names,find=(n,tt)=>star(set,names.find(s=>s[1]===n)[0],tt),list=json('data/observatory/pairs.json'),by={pole:.06,top:.06,from:.1,gap:.05,rise:.1,tilt:.01,lit:.006,up:.06};let count=0;
+ for(const p of list)for(const r of p.rows)p.sides.forEach((s,i)=>{const got=P.measure(r.what,P.day(s),s.place,find);assert.ok(Math.abs(got-r.expect[i])<=by[r.what.split(':')[0]],`${p.id}, side ${i+1}: ${r.what} is ${got}, the data says ${r.expect[i]}`);count++;});
+ const at=id=>list.find(p=>p.id===id).sides,[old,late]=at('ten-days').map(P.day);near(late-old,1,1e-9,'one night between 4 and 15 October 1582');
+ const J=at('southern-cross')[0].place,foot=y=>P.measure('top:Acrux',M(y,5,1),J,find);assert.ok(foot(1050)>0&&foot(1150)<0,'the foot of the cross leaves Jerusalem about 1100');
+ const rome=at('two-giants')[0].place,d=M(1623,7,16,20),gap=P.measure('gap:jupiter:saturn',d,rome,find);assert.ok(gap<P.measure('gap:jupiter:saturn',P.day(at('two-giants')[1]),rome,find),'1623 was closer than 2020');assert.equal(Math.round(P.measure('from:jupiter',d,rome,find)),13,'and 13 degrees from the sun');
+ for(const p of list)for(const s of p.sides)assert.ok(s.look.see||Number.isFinite(s.look.az),p.id);assert.deepEqual(P.read(P.write({at:[-2559,4,5,21,30],place:PLACES[1]}),PLACES),{at:[-2559,4,5,21,30],place:PLACES[1]});for(const bad of ['','1,2,3','2027,13,1,0,0,0,0','2027,1,1,0,0,95,0','4000,1,1,0,0,0,0','2027,1.5,1,0,0,0,0'])assert.equal(P.read(bad,PLACES),null,bad);
+ assert.equal(P.still(M(2027,1,1),names.map(([i,name,,,,,])=>({i,name,mag:set.mag[i]})),(i,tt)=>star(set,i,tt)).name,'Polaris');console.log(`Two Skies: ${list.length} pairs, ${count} numbers agree.`);}
+
 // 9c. The Celestial Globe: every number in its texts, its simple sun and stars held against the real sky, and the mirror between outside and inside
 {const G=await import('../assets/js/observatory/globe.js'),B=await import('../assets/js/observatory/bench.js'),list=json('data/observatory/globes.json'),bin=file('data/observatory/stars-1.bin'),set=unpack(bin.buffer.slice(bin.byteOffset,bin.byteOffset+bin.byteLength)),sky_=json('data/observatory/stars.json');let count=0;
  const id=n=>sky_.names.find(x=>x[1]===n)[0],of=(i,year)=>G.spot(mul(G.century(year),star(set,i,G.spread(year)))),near=(a,b)=>Math.abs((a-b+540)%360-180);
