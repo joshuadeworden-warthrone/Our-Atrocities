@@ -1,0 +1,856 @@
+{
+ "id": "amritsar",
+ "record": "amritsar-massacre-1919",
+ "read": "2026-12-28",
+ "title": {
+  "en": "The shooting at Amritsar, 1919",
+  "es": "Los disparos de Amritsar, 1919"
+ },
+ "scene": [
+  {
+   "en": "On April 13, 1919, soldiers under General Reginald Dyer fired on a crowd in the Jallianwala Bagh, a walled open ground in Amritsar, India, then under British rule. They fired 1,650 rounds in about ten minutes.",
+   "es": "El 13 de abril de 1919, soldados al mando del general Reginald Dyer dispararon contra una multitud en el Jallianwala Bagh, un terreno abierto y cercado de Amritsar, en la India bajo dominio británico. Hicieron 1.650 disparos en unos diez minutos."
+  },
+  {
+   "en": "Within a year, the people below had put their accounts in print. They agree on more than you might expect, and they part ways where it matters most.",
+   "es": "En menos de un año, las personas de abajo tenían publicadas sus versiones. Coinciden en más de lo que cabría esperar y se separan donde más importa."
+  }
+ ],
+ "content": {
+  "en": "describes the killing of a crowd",
+  "es": "describe la matanza de una multitud"
+ },
+ "accounts": [
+  {
+   "id": "dyer",
+   "name": {
+    "en": "General Dyer",
+    "es": "El general Dyer"
+   },
+   "who": {
+    "en": "The officer who gave the order",
+    "es": "El oficial que dio la orden"
+   },
+   "when": {
+    "en": "His report of August 1919, and his answers to the official committee",
+    "es": "Su informe de agosto de 1919 y sus respuestas al comité oficial"
+   },
+   "knew": {
+    "en": "He was there and commanded the soldiers.",
+    "es": "Estuvo allí y mandaba a los soldados."
+   },
+   "stake": {
+    "en": "His conduct was being judged.",
+    "es": "Se estaba juzgando su conducta."
+   }
+  },
+  {
+   "id": "majority",
+   "name": {
+    "en": "The committee’s majority",
+    "es": "La mayoría del comité"
+   },
+   "who": {
+    "en": "Lord Hunter, president, and four members of the official inquiry",
+    "es": "Lord Hunter, presidente, y cuatro miembros de la investigación oficial"
+   },
+   "when": {
+    "en": "Report printed in 1920",
+    "es": "Informe impreso en 1920"
+   },
+   "knew": {
+    "en": "They were not there. They questioned officers and officials, Dyer among them.",
+    "es": "No estuvieron allí. Interrogaron a oficiales y funcionarios, entre ellos Dyer."
+   },
+   "stake": {
+    "en": "They were judging an officer of the government that had appointed them.",
+    "es": "Juzgaban a un oficial del gobierno que los había nombrado."
+   }
+  },
+  {
+   "id": "minority",
+   "name": {
+    "en": "The committee’s minority",
+    "es": "La minoría del comité"
+   },
+   "who": {
+    "en": "Its three Indian members: C. H. Setalvad, Jagat Narayan and Sultan Ahmed Khan",
+    "es": "Sus tres miembros indios: C. H. Setalvad, Jagat Narayan y Sultan Ahmed Khan"
+   },
+   "when": {
+    "en": "Printed in 1920, in the same volume as the majority’s report",
+    "es": "Impreso en 1920, en el mismo volumen que el informe de la mayoría"
+   },
+   "knew": {
+    "en": "They were not there. They heard the same evidence as the majority and signed a report of their own.",
+    "es": "No estuvieron allí. Oyeron las mismas pruebas que la mayoría y firmaron un informe propio."
+   },
+   "stake": {
+    "en": "They were appointed by the same government, and chose to disagree with their colleagues in print.",
+    "es": "Los nombró el mismo gobierno, y decidieron discrepar de sus colegas por escrito."
+   }
+  },
+  {
+   "id": "congress",
+   "name": {
+    "en": "The Congress inquiry",
+    "es": "La investigación del Congreso"
+   },
+   "who": {
+    "en": "M. K. Gandhi, C. R. Das, Abbas Tyabji and M. R. Jayakar, for the Indian National Congress",
+    "es": "M. K. Gandhi, C. R. Das, Abbas Tyabji y M. R. Jayakar, por el Congreso Nacional Indio"
+   },
+   "when": {
+    "en": "Report published on March 25, 1920",
+    "es": "Informe publicado el 25 de marzo de 1920"
+   },
+   "knew": {
+    "en": "They were not there. They collected statements from people in Amritsar and visited the ground.",
+    "es": "No estuvieron allí. Reunieron declaraciones de gente de Amritsar y visitaron el lugar."
+   },
+   "stake": {
+    "en": "They were critics of the government, and called for Dyer to be brought to justice.",
+    "es": "Eran críticos del gobierno y pidieron que Dyer respondiera ante la justicia."
+   }
+  },
+  {
+   "id": "witness",
+   "name": {
+    "en": "Girdhari Lal",
+    "es": "Girdhari Lal"
+   },
+   "who": {
+    "en": "An Amritsar businessman who watched from a house overlooking the ground",
+    "es": "Un empresario de Amritsar que miraba desde una casa que daba al terreno"
+   },
+   "when": {
+    "en": "Statement No. 1 of the Congress inquiry, printed in 1920",
+    "es": "Declaración n.º 1 de la investigación del Congreso, impresa en 1920"
+   },
+   "knew": {
+    "en": "He saw it through binoculars, then walked the ground looking for a friend.",
+    "es": "Lo vio con prismáticos y después recorrió el terreno buscando a un amigo."
+   },
+   "stake": {
+    "en": "It was his own city, and he had friends there that day. His statement was collected by the government’s critics.",
+    "es": "Era su propia ciudad, y aquel día tenía amigos allí. Su declaración la recogieron los críticos del gobierno."
+   }
+  }
+ ],
+ "sources": {
+  "s-hunter": {
+   "title": "Report; Disorders Inquiry Committee 1919-1920",
+   "publisher": "Superintendent Government Printing, Calcutta, 1920 (Internet Archive)",
+   "url": "https://archive.org/stream/ape9901.0001.001.umich.edu/ape9901.0001.001.umich.edu_djvu.txt"
+  },
+  "s-congress": {
+   "title": "Congress Report on the Punjab Disorders, March 25, 1920",
+   "publisher": "Collected Works of Mahatma Gandhi, vol. 20 (Citizens for Justice and Peace)",
+   "url": "https://cjp.org.in/wp-content/uploads/2018/04/congress-report-on-jallianwala-punjab-disorders.pdf"
+  },
+  "s-evidence": {
+   "title": "Report of the Commissioners appointed by the Punjab Sub-Committee of the Indian National Congress, Evidence",
+   "publisher": "K. Santanam, Lahore, 1920 (Internet Archive)",
+   "url": "https://archive.org/stream/dli.csl.3936/3936_djvu.txt"
+  }
+ },
+ "questions": [
+  {
+   "id": "knew",
+   "ask": {
+    "en": "Did the crowd know that meetings were banned?",
+    "es": "¿Sabía la multitud que las reuniones estaban prohibidas?"
+   },
+   "pairs": "ppcpccpapp",
+   "passages": {
+    "dyer": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 190",
+     "text": {
+      "en": "It was being well issued and news spread very rapidly in places like that under prevailing conditions. At the same time there may have been a good many who had not heard the proclamation.",
+      "es": "Se estaba difundiendo bien, y en lugares así las noticias corrían muy deprisa en aquellas condiciones. Al mismo tiempo, puede que hubiera bastantes que no habían oído la proclama."
+     },
+     "key": {
+      "en": "there may have been a good many who had not heard",
+      "es": "puede que hubiera bastantes que no habían oído"
+     },
+     "says": {
+      "en": "Well announced, but a good many may not have heard",
+      "es": "Bien anunciada, pero puede que bastantes no la oyeran"
+     },
+     "via": {
+      "en": "His answer, as printed in the minority report.",
+      "es": "Su respuesta, tal como la imprime el informe de la minoría."
+     }
+    },
+    "majority": {
+     "source": "s-congress",
+     "where": "Government of India despatch, paragraph 19, reprinted with the Congress report",
+     "text": {
+      "en": "They think it distinctly improbable that the crowd would have dispersed without being fired on, as most of those present had assembled in direct defiance of a proclamation.",
+      "es": "Consideran claramente improbable que la multitud se hubiera dispersado sin disparar contra ella, ya que la mayoría de los presentes se había reunido en abierto desafío a una proclama."
+     },
+     "key": {
+      "en": "most of those present had assembled in direct defiance",
+      "es": "la mayoría de los presentes se había reunido en abierto desafío"
+     },
+     "says": {
+      "en": "Most knew, and came in defiance",
+      "es": "La mayoría lo sabía y acudió como desafío"
+     },
+     "via": {
+      "en": "Summed up by the Government of India, not in the majority’s own words.",
+      "es": "Resumido por el Gobierno de la India, no con las palabras de la mayoría."
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 185",
+     "text": {
+      "en": "the proclamation was insufficiently promulgated, important portions of the town having been left out.",
+      "es": "la proclama no se difundió lo suficiente, pues se dejaron fuera partes importantes de la ciudad."
+     },
+     "key": {
+      "en": "insufficiently promulgated",
+      "es": "no se difundió lo suficiente"
+     },
+     "says": {
+      "en": "Not announced widely enough",
+      "es": "No se anunció lo suficiente"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 58",
+     "text": {
+      "en": "There is abundant evidence to show that very few citizens knew anything about the proclamation.",
+      "es": "Hay abundantes pruebas de que muy pocos ciudadanos sabían algo de la proclama."
+     },
+     "key": {
+      "en": "very few citizens knew anything",
+      "es": "muy pocos ciudadanos sabían algo"
+     },
+     "says": {
+      "en": "Very few knew",
+      "es": "Muy pocos lo sabían"
+     }
+    },
+    "witness": {
+     "source": "s-evidence",
+     "where": "Statement 1, pp. 9 and 10",
+     "text": {
+      "en": "Just then the information about the proclamation flashed through my mind, and I drove back to the city at once […] they consisted of many villagers, who had come to Amritsar to see the Baisakhi fair.",
+      "es": "Justo entonces me vino a la mente la noticia de la proclama y volví en coche a la ciudad de inmediato […] entre ellos había muchos aldeanos que habían venido a Amritsar a ver la feria de Baisakhi."
+     },
+     "key": {
+      "en": "many villagers, who had come to Amritsar to see the Baisakhi fair",
+      "es": "muchos aldeanos que habían venido a Amritsar a ver la feria de Baisakhi"
+     },
+     "says": {
+      "en": "He knew. Many in the crowd were visiting villagers",
+      "es": "Él lo sabía. Muchos en la multitud eran aldeanos de visita"
+     }
+    }
+   },
+   "notes": {
+    "majority-minority": {
+     "en": "Both groups heard the same evidence and drew opposite conclusions from it.",
+     "es": "Ambos grupos oyeron las mismas pruebas y sacaron conclusiones opuestas."
+    },
+    "dyer-majority": {
+     "en": "Dyer is more careful than the men judging him: he allows that a good many may not have heard.",
+     "es": "Dyer es más prudente que quienes lo juzgan: admite que puede que bastantes no la oyeran."
+    }
+   },
+   "shows": {
+    "en": "Everyone accepts that the ban was read out that morning. They differ on how many people it reached. The minority report gives something to check: a map of the route, 8,000 to 10,000 people within hearing in a city of 160,000 or more, and 87 villagers among the 379 dead then counted.",
+    "es": "Todos aceptan que la prohibición se leyó aquella mañana. Difieren en a cuánta gente llegó. El informe de la minoría ofrece algo que se puede comprobar: un mapa del recorrido, entre 8.000 y 10.000 personas que pudieron oírla en una ciudad de 160.000 o más, y 87 aldeanos entre los 379 muertos contados entonces."
+   },
+   "why": {
+    "en": "“Defiance” is a judgment about what people were thinking. The route and the numbers are things that can be counted.",
+    "es": "«Desafío» es un juicio sobre lo que la gente pensaba. El recorrido y las cifras son cosas que se pueden contar."
+   }
+  },
+  {
+   "id": "warning",
+   "ask": {
+    "en": "Was the crowd warned before the soldiers fired?",
+    "es": "¿Se avisó a la multitud antes de disparar?"
+   },
+   "pairs": "aaaaaaaaaa",
+   "claim": "k1",
+   "passages": {
+    "dyer": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 190",
+     "text": {
+      "en": "No : at the time it did not occur to me. I merely felt that my orders had not been obeyed, that martial law was flouted, and that it was my duty to immediately disperse it by rifle fire.",
+      "es": "No: en aquel momento no se me ocurrió. Solo sentí que no se habían obedecido mis órdenes, que se burlaba la ley marcial y que era mi deber dispersarla de inmediato con fuego de fusil."
+     },
+     "key": {
+      "en": "at the time it did not occur to me",
+      "es": "en aquel momento no se me ocurrió"
+     },
+     "says": {
+      "en": "No warning. He did not think of it",
+      "es": "Sin aviso. No se le ocurrió"
+     },
+     "via": {
+      "en": "Asked whether he should have told the crowd to leave first. As printed in the minority report.",
+      "es": "Le preguntaron si debió pedir antes a la multitud que se fuera. Tal como lo imprime el informe de la minoría."
+     }
+    },
+    "majority": {
+     "source": "s-hunter",
+     "where": "Majority report, paragraph 38",
+     "text": {
+      "en": "Without giving the crowd any warning to disperse, which he considered unnecessary as they were in breach of his proclamation, he ordered his troops to fire",
+      "es": "Sin dar a la multitud ningún aviso para que se dispersara, cosa que consideró innecesaria porque incumplían su proclama, ordenó disparar a sus soldados"
+     },
+     "key": {
+      "en": "Without giving the crowd any warning to disperse",
+      "es": "Sin dar a la multitud ningún aviso para que se dispersara"
+     },
+     "says": {
+      "en": "No warning. He thought it unnecessary",
+      "es": "Sin aviso. Lo creyó innecesario"
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 186",
+     "text": {
+      "en": "without giving any warning or asking the people to disperse, immediately opened fire at the people in the meeting",
+      "es": "sin dar ningún aviso ni pedir a la gente que se dispersara, abrió fuego de inmediato contra las personas reunidas"
+     },
+     "key": {
+      "en": "without giving any warning",
+      "es": "sin dar ningún aviso"
+     },
+     "says": {
+      "en": "No warning",
+      "es": "Sin aviso"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 60",
+     "text": {
+      "en": "Q. When you got into the Bagh, what did you do? A. I opened fire. Q. At once? A. Immediately.",
+      "es": "P. Cuando entró en el Bagh, ¿qué hizo? R. Abrí fuego. P. ¿En seguida? R. De inmediato."
+     },
+     "key": {
+      "en": "I opened fire. Q. At once? A. Immediately.",
+      "es": "Abrí fuego. P. ¿En seguida? R. De inmediato."
+     },
+     "says": {
+      "en": "He fired at once",
+      "es": "Disparó en seguida"
+     },
+     "via": {
+      "en": "The Congress report prints Dyer’s own answers to Lord Hunter.",
+      "es": "El informe del Congreso imprime las respuestas del propio Dyer a Lord Hunter."
+     }
+    },
+    "witness": {
+     "source": "s-evidence",
+     "where": "Statement 1, p. 9",
+     "text": {
+      "en": "Immediately an order was given to fire. No warning was given to the people to disperse.",
+      "es": "De inmediato se dio la orden de disparar. No se dio ningún aviso a la gente para que se dispersara."
+     },
+     "key": {
+      "en": "No warning was given",
+      "es": "No se dio ningún aviso"
+     },
+     "says": {
+      "en": "No warning",
+      "es": "Sin aviso"
+     }
+    }
+   },
+   "notes": {},
+   "shows": {
+    "en": "All five agree. The man who gave the order, the people who judged him, his strongest critics and a witness in a nearby house say the same thing. This is as firm as an account of an event gets.",
+    "es": "Los cinco coinciden. Quien dio la orden, quienes lo juzgaron, sus críticos más duros y un testigo en una casa cercana dicen lo mismo. Es lo más firme que puede llegar a ser el relato de un hecho."
+   },
+   "why": {
+    "en": "Agreement counts for more when the people agreeing want different things. Notice, though, that three of these accounts rest partly on Dyer’s own answers, so they are not five separate proofs. The witness is the independent one.",
+    "es": "Coincidir vale más cuando quienes coinciden quieren cosas distintas. Pero fíjate: tres de estos relatos se apoyan en parte en las respuestas del propio Dyer, así que no son cinco pruebas separadas. El independiente es el testigo."
+   }
+  },
+  {
+   "id": "threat",
+   "ask": {
+    "en": "Did the crowd threaten the soldiers?",
+    "es": "¿Amenazó la multitud a los soldados?"
+   },
+   "pairs": "ppppaapapp",
+   "claim": "k3",
+   "passages": {
+    "dyer": {
+     "source": "s-congress",
+     "where": "The Hunter report, p. 187, and the Congress report, p. 61",
+     "text": {
+      "en": "Q. No question of having your forces attacked entered into your consideration at all? A. No. […] I thought they were trying to assault me and my force suddenly.",
+      "es": "P. ¿No entró en absoluto en su consideración que sus fuerzas pudieran ser atacadas? R. No. […] Pensé que intentaban atacarnos de repente a mí y a mi fuerza."
+     },
+     "key": {
+      "en": "I thought they were trying to assault me",
+      "es": "Pensé que intentaban atacarnos"
+     },
+     "says": {
+      "en": "He gave both answers: no, and yes",
+      "es": "Dio las dos respuestas: no, y sí"
+     },
+     "via": {
+      "en": "Two answers to the same committee. The first is printed in the minority report, the second in the Congress report.",
+      "es": "Dos respuestas al mismo comité. La primera la imprime el informe de la minoría; la segunda, el del Congreso."
+     }
+    },
+    "majority": {
+     "source": "s-hunter",
+     "where": "Majority report, on General Dyer’s action",
+     "text": {
+      "en": "General Dyer does not suggest the existence of such an emergency from anything observed by him in the demeanour of the crowd prior to his giving the order to fire.",
+      "es": "el general Dyer no da a entender que existiera tal emergencia por nada que observara en el comportamiento de la multitud antes de dar la orden de disparar."
+     },
+     "key": {
+      "en": "does not suggest the existence of such an emergency",
+      "es": "no da a entender que existiera tal emergencia"
+     },
+     "says": {
+      "en": "His own report described no emergency",
+      "es": "Su propio informe no describía ninguna emergencia"
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 189",
+     "text": {
+      "en": "the meeting which was not engaged in doing any violence",
+      "es": "la reunión, que no estaba cometiendo ninguna violencia"
+     },
+     "key": {
+      "en": "not engaged in doing any violence",
+      "es": "no estaba cometiendo ninguna violencia"
+     },
+     "says": {
+      "en": "The meeting was not violent",
+      "es": "La reunión no era violenta"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 59, and its conclusion",
+     "text": {
+      "en": "The audience included many boys and children, and some men had come with infants in their arms. The people had no lathis with them. […] No provocation whatever was given to the military authorities",
+      "es": "Entre el público había muchos muchachos y niños, y algunos hombres habían venido con bebés en brazos. La gente no llevaba lathis. […] No se dio provocación alguna a las autoridades militares"
+     },
+     "key": {
+      "en": "No provocation whatever was given",
+      "es": "No se dio provocación alguna"
+     },
+     "says": {
+      "en": "No provocation at all",
+      "es": "Ninguna provocación"
+     },
+     "via": {
+      "en": "A lathi is a long stick used as a weapon.",
+      "es": "Un lathi es un palo largo que se usa como arma."
+     }
+    },
+    "witness": {
+     "source": "s-evidence",
+     "where": "Statement 1, p. 9",
+     "text": {
+      "en": "They were all looking towards the meeting from the top roof of the house. I took binoculars from Mr. Sita Ram to see who was speaking.",
+      "es": "Todos miraban hacia la reunión desde la azotea de la casa. Le tomé los prismáticos al señor Sita Ram para ver quién hablaba."
+     },
+     "key": {
+      "en": "to see who was speaking",
+      "es": "para ver quién hablaba"
+     },
+     "says": {
+      "en": "He describes a meeting and a speaker, and no threat",
+      "es": "Describe una reunión y un orador, y ninguna amenaza"
+     }
+    }
+   },
+   "notes": {
+    "dyer-majority": {
+     "en": "The majority noticed that the emergency was missing from Dyer’s own written report. Leaving something out can be evidence too.",
+     "es": "La mayoría advirtió que en el informe escrito del propio Dyer no aparecía la emergencia. Una omisión también puede ser una prueba."
+    },
+    "dyer-congress": {
+     "en": "The Congress report prints Dyer’s claim of an assault, then rejects it.",
+     "es": "El informe del Congreso imprime la afirmación de Dyer sobre un ataque y después la rechaza."
+    }
+   },
+   "shows": {
+    "en": "Nobody but Dyer speaks of an attack, and he also told the committee that he had not thought of one. The hardest conflict on this question is inside a single account.",
+    "es": "Nadie salvo Dyer habla de un ataque, y él también dijo al comité que no había pensado en ello. El conflicto más duro de esta pregunta está dentro de un solo relato."
+   },
+   "why": {
+    "en": "Compare a person with themselves, not only with others. When someone gives two answers, ask which one was given first, and which one helps them.",
+    "es": "Compara a una persona consigo misma, no solo con las demás. Cuando alguien da dos respuestas, pregunta cuál dio primero y cuál le conviene."
+   }
+  },
+  {
+   "id": "without",
+   "ask": {
+    "en": "Could the crowd have been cleared without shooting?",
+    "es": "¿Se podía haber despejado a la multitud sin disparar?"
+   },
+   "pairs": "caasccsass",
+   "passages": {
+    "dyer": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 190",
+     "text": {
+      "en": "I think it quite possible that I could have dispersed them perhaps even without firing. […] I could disperse them for some time ; then they would all come back and laugh at me, and I considered I would be making myself a fool.",
+      "es": "Creo muy posible que hubiera podido dispersarlos quizá incluso sin disparar. […] Podía dispersarlos por un tiempo; después volverían todos y se reirían de mí, y consideré que haría el ridículo."
+     },
+     "key": {
+      "en": "I could have dispersed them perhaps even without firing",
+      "es": "hubiera podido dispersarlos quizá incluso sin disparar"
+     },
+     "says": {
+      "en": "Quite possibly, but they would have laughed at him",
+      "es": "Muy posiblemente, pero se habrían reído de él"
+     },
+     "via": {
+      "en": "His answer, as printed in the minority report.",
+      "es": "Su respuesta, tal como la imprime el informe de la minoría."
+     }
+    },
+    "majority": {
+     "source": "s-congress",
+     "where": "Government of India despatch, paragraph 19, reprinted with the Congress report",
+     "text": {
+      "en": "They think it distinctly improbable that the crowd would have dispersed without being fired on",
+      "es": "Consideran claramente improbable que la multitud se hubiera dispersado sin disparar contra ella"
+     },
+     "key": {
+      "en": "distinctly improbable",
+      "es": "claramente improbable"
+     },
+     "says": {
+      "en": "Distinctly improbable",
+      "es": "Claramente improbable"
+     },
+     "via": {
+      "en": "Summed up by the Government of India, not in the majority’s own words.",
+      "es": "Resumido por el Gobierno de la India, no con las palabras de la mayoría."
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 190",
+     "text": {
+      "en": "General Dyer also admits that it was quite possible that he could have dispersed them, without firing.",
+      "es": "El general Dyer también admite que era muy posible que hubiera podido dispersarlos sin disparar."
+     },
+     "key": {
+      "en": "quite possible that he could have dispersed them, without firing",
+      "es": "muy posible que hubiera podido dispersarlos sin disparar"
+     },
+     "says": {
+      "en": "Yes, as Dyer himself admitted",
+      "es": "Sí, como admitió el propio Dyer"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 61",
+     "text": {
+      "en": "“he could have dispersed them, perhaps even without firing”. But he fired, because “they would all have come back and laughed at him and he would have made a fool of himself”.",
+      "es": "«podría haberlos dispersado, quizá incluso sin disparar». Pero disparó, porque «todos habrían vuelto y se habrían reído de él, y él habría hecho el ridículo»."
+     },
+     "key": {
+      "en": "he could have dispersed them, perhaps even without firing",
+      "es": "podría haberlos dispersado, quizá incluso sin disparar"
+     },
+     "says": {
+      "en": "Yes, in Dyer’s own words",
+      "es": "Sí, en palabras del propio Dyer"
+     }
+    },
+    "witness": null
+   },
+   "notes": {
+    "dyer-majority": {
+     "en": "Look closely: the committee’s majority defends the shooting on a point that Dyer himself gave up.",
+     "es": "Mira bien: la mayoría del comité defiende los disparos en un punto que el propio Dyer había cedido."
+    },
+    "dyer-minority": {
+     "en": "They agree, but the minority is repeating Dyer. That is one source heard twice, not two.",
+     "es": "Coinciden, pero la minoría repite a Dyer. Es una sola fuente oída dos veces, no dos."
+    },
+    "minority-congress": {
+     "en": "They agree because both quote the same man. That is one source heard twice, not two.",
+     "es": "Coinciden porque ambos citan al mismo hombre. Es una sola fuente oída dos veces, no dos."
+    }
+   },
+   "shows": {
+    "en": "The majority knew what Dyer had said and doubted it. In their report they write that they hold their view “notwithstanding what General Dyer said in his evidence.”",
+    "es": "La mayoría sabía lo que Dyer había dicho y lo puso en duda. En su informe escriben que mantienen su opinión «pese a lo que el general Dyer dijo en su declaración»."
+   },
+   "why": {
+    "en": "Nobody can know for certain what a crowd would have done. What can be known is that no one asked it to leave.",
+    "es": "Nadie puede saber con certeza qué habría hecho una multitud. Lo que sí se puede saber es que nadie le pidió que se fuera."
+   }
+  },
+  {
+   "id": "reason",
+   "ask": {
+    "en": "Why did the shooting go on as people ran?",
+    "es": "¿Por qué siguieron los disparos mientras la gente huía?"
+   },
+   "pairs": "pacppcpppp",
+   "claim": "k4",
+   "passages": {
+    "dyer": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 187",
+     "text": {
+      "en": "It was no longer a question of merely dispersing the crowd ; but one of producing a sufficient moral effect, from a military point of view, not only on those who were present, but more especially throughout the Punjab.",
+      "es": "Ya no se trataba solo de dispersar a la multitud, sino de producir un efecto moral suficiente, desde el punto de vista militar, no solo en los presentes, sino sobre todo en todo el Punyab."
+     },
+     "key": {
+      "en": "producing a sufficient moral effect",
+      "es": "producir un efecto moral suficiente"
+     },
+     "says": {
+      "en": "To make an impression on the whole Punjab",
+      "es": "Para impresionar a todo el Punyab"
+     },
+     "via": {
+      "en": "His own report of August 25, 1919, as quoted in the minority report.",
+      "es": "Su propio informe del 25 de agosto de 1919, citado en el informe de la minoría."
+     }
+    },
+    "majority": {
+     "source": "s-congress",
+     "where": "Government of India despatch, paragraph 19, reprinted with the Congress report",
+     "text": {
+      "en": "General Dyer, in the opinion of the Committee, committed a grave error, though they consider that he honestly believed […] that he was called upon to take this step in the discharge of his duty.",
+      "es": "El general Dyer, a juicio del Comité, cometió un grave error, aunque consideran que creía sinceramente […] que debía dar ese paso en cumplimiento de su deber."
+     },
+     "key": {
+      "en": "committed a grave error, though they consider that he honestly believed",
+      "es": "cometió un grave error, aunque consideran que creía sinceramente"
+     },
+     "says": {
+      "en": "A grave error, honestly made",
+      "es": "Un grave error, cometido de buena fe"
+     },
+     "via": {
+      "en": "Summed up by the Government of India, not in the majority’s own words.",
+      "es": "Resumido por el Gobierno de la India, no con las palabras de la mayoría."
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 189",
+     "text": {
+      "en": "in his view, they were rebels and he was “going to give them a lesson” and “punish them” and “make a wide impression”",
+      "es": "a su juicio, eran rebeldes y él iba a «darles una lección», «castigarlos» y «causar una amplia impresión»"
+     },
+     "key": {
+      "en": "going to give them a lesson",
+      "es": "darles una lección"
+     },
+     "says": {
+      "en": "To punish and to teach a lesson",
+      "es": "Para castigar y dar una lección"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 63",
+     "text": {
+      "en": "There can be no doubt that General Dyer’s plan was to kill the largest number, and if the number was 1,000 and not more, the fault was not his.",
+      "es": "No puede haber duda de que el plan del general Dyer era matar al mayor número posible, y si el número fue 1.000 y no más, no fue por culpa suya."
+     },
+     "key": {
+      "en": "plan was to kill the largest number",
+      "es": "plan del general Dyer era matar al mayor número posible"
+     },
+     "says": {
+      "en": "To kill as many as possible",
+      "es": "Para matar a cuantos pudiera"
+     }
+    },
+    "witness": {
+     "source": "s-evidence",
+     "where": "Statement 1, p. 10",
+     "text": {
+      "en": "The worst part of the whole thing was, that the firing was directed towards the gates through which the people were running out.",
+      "es": "Lo peor de todo fue que los disparos se dirigían hacia las puertas por las que la gente salía corriendo."
+     },
+     "key": {
+      "en": "directed towards the gates",
+      "es": "se dirigían hacia las puertas"
+     },
+     "says": {
+      "en": "He does not say why, but he saw where they aimed",
+      "es": "No dice por qué, pero vio adónde apuntaban"
+     }
+    }
+   },
+   "notes": {
+    "majority-minority": {
+     "en": "Both condemn the shooting. They part over the man: an honest mistake, or a punishment.",
+     "es": "Ambos condenan los disparos. Se separan al juzgar al hombre: un error de buena fe o un castigo."
+    },
+    "dyer-congress": {
+     "en": "Dyer describes a purpose, to frighten. The Congress report claims a different one, to kill as many as possible.",
+     "es": "Dyer describe un propósito: atemorizar. El informe del Congreso afirma otro: matar a cuantos pudiera."
+    },
+    "dyer-minority": {
+     "en": "The minority builds its finding out of Dyer’s own words.",
+     "es": "La minoría construye su conclusión con las palabras del propio Dyer."
+    }
+   },
+   "shows": {
+    "en": "No one denies that the firing went on after people began to run. The conflict is about what was in one man’s mind. The strongest evidence of that is what he wrote himself, four months later, in his report to the army.",
+    "es": "Nadie niega que los disparos siguieran cuando la gente empezó a huir. El conflicto es sobre lo que pensaba un hombre. La prueba más fuerte es lo que él mismo escribió, cuatro meses después, en su informe al ejército."
+   },
+   "why": {
+    "en": "Sources can agree on what was done and conflict on what it meant. Keep the two apart. “Kill the largest number” goes further than the words quoted from Dyer.",
+    "es": "Las fuentes pueden coincidir en lo que se hizo y chocar en lo que significó. Sepáralo. «Matar al mayor número» va más allá de las palabras citadas de Dyer."
+   }
+  },
+  {
+   "id": "dead",
+   "ask": {
+    "en": "How many people were killed?",
+    "es": "¿Cuántas personas murieron?"
+   },
+   "pairs": "ssssaccppa",
+   "claim": "k2",
+   "passages": {
+    "dyer": null,
+    "majority": {
+     "source": "s-congress",
+     "where": "Government of India despatch, paragraph 19, reprinted with the Congress report",
+     "text": {
+      "en": "the dead being estimated at 379 and the wounded at three times that number.",
+      "es": "se estima que los muertos fueron 379 y los heridos, el triple."
+     },
+     "key": {
+      "en": "estimated at 379",
+      "es": "fueron 379"
+     },
+     "says": {
+      "en": "379",
+      "es": "379"
+     },
+     "via": {
+      "en": "Summed up by the Government of India, not in the majority’s own words.",
+      "es": "Resumido por el Gobierno de la India, no con las palabras de la mayoría."
+     }
+    },
+    "minority": {
+     "source": "s-hunter",
+     "where": "Minority report, chapter IV, p. 186",
+     "text": {
+      "en": "the casualties have now been ascertained to be at least 379 killed and about 1,200 wounded.",
+      "es": "se ha comprobado ya que las víctimas fueron al menos 379 muertos y unos 1.200 heridos."
+     },
+     "key": {
+      "en": "at least 379 killed",
+      "es": "al menos 379 muertos"
+     },
+     "says": {
+      "en": "At least 379",
+      "es": "Al menos 379"
+     }
+    },
+    "congress": {
+     "source": "s-congress",
+     "where": "Chapter on Amritsar, p. 62",
+     "text": {
+      "en": "The exact figure will never be known, but, after careful investigation, we consider that Lala Girdhari Lal’s computation of 1,000 is by no means an exaggerated calculation.",
+      "es": "La cifra exacta nunca se sabrá, pero, tras una investigación cuidadosa, consideramos que el cálculo de 1.000 de Lala Girdhari Lal no es en modo alguno exagerado."
+     },
+     "key": {
+      "en": "computation of 1,000 is by no means an exaggerated",
+      "es": "el cálculo de 1.000 de Lala Girdhari Lal no es en modo alguno exagerado"
+     },
+     "says": {
+      "en": "About 1,000, and never to be known exactly",
+      "es": "Unos 1.000, y nunca se sabrá con exactitud"
+     }
+    },
+    "witness": {
+     "source": "s-congress",
+     "where": "Statement 1, quoted on p. 62",
+     "text": {
+      "en": "I think there must have been over 1,000 dead bodies in the garden then.",
+      "es": "Creo que debía de haber entonces más de 1.000 cadáveres en el jardín."
+     },
+     "key": {
+      "en": "over 1,000 dead bodies",
+      "es": "más de 1.000 cadáveres"
+     },
+     "says": {
+      "en": "Over 1,000",
+      "es": "Más de 1.000"
+     }
+    }
+   },
+   "notes": {
+    "congress-witness": {
+     "en": "They agree because the Congress report takes its figure from this witness. That is one estimate, not two.",
+     "es": "Coinciden porque el informe del Congreso toma su cifra de este testigo. Es una sola estimación, no dos."
+    },
+    "minority-congress": {
+     "en": "“At least” leaves the door open. The minority report also records an official admitting that there might be more.",
+     "es": "«Al menos» deja la puerta abierta. El informe de la minoría también recoge que un funcionario admitió que podía haber más."
+    }
+   },
+   "shows": {
+    "en": "The two figures were reached in different ways. The 379 came from official inquiries, which asked for the names of the dead and did not begin until months later. The 1,000 is an estimate by a man who walked the ground that evening.",
+    "es": "Las dos cifras se obtuvieron de maneras distintas. Los 379 salieron de investigaciones oficiales, que pidieron los nombres de los muertos y no empezaron hasta meses después. Los 1.000 son la estimación de un hombre que recorrió el terreno aquella tarde."
+   },
+   "why": {
+    "en": "A list of names comes out too low if some families never report. An estimate by eye, among the dead and the wounded, can go wrong in either direction. This archive uses 379 as the official count and says that the true number is not known.",
+    "es": "Una lista de nombres se queda corta si algunas familias nunca informan. Un cálculo a simple vista, entre muertos y heridos, puede fallar en ambos sentidos. Este archivo usa 379 como recuento oficial y dice que el número real no se conoce."
+   }
+  }
+ ],
+ "silent": {
+  "without": {
+   "en": "In the part of his statement that we read, he does not say.",
+   "es": "En la parte de su declaración que leímos, no lo dice."
+  },
+  "dead": {
+   "en": "In the answers that we read, he gives no number.",
+   "es": "En las respuestas que leímos, no da ninguna cifra."
+  }
+ },
+ "doubt": [
+  {
+   "en": "The majority’s report was read in part. Three of its passages here come from the Government of India’s summary of it, and each one says so.",
+   "es": "El informe de la mayoría se leyó en parte. Tres de sus pasajes proceden del resumen que hizo el Gobierno de la India, y cada uno lo dice."
+  },
+  {
+   "en": "Dyer’s answers were spoken, and these reports print them in slightly different words. His full evidence, in its own volume, has not been opened.",
+   "es": "Las respuestas de Dyer fueron orales, y estos informes las imprimen con palabras algo distintas. Su declaración completa, en un volumen aparte, no se ha abierto."
+  },
+  {
+   "en": "Some words were read from scanned pages. Scanning errors in letters and spacing were corrected; nothing else was changed.",
+   "es": "Algunas palabras se leyeron en páginas escaneadas. Se corrigieron errores de escaneo en letras y espacios; no se cambió nada más."
+  },
+  {
+   "en": "The families of the dead and the soldiers who fired are missing here.",
+   "es": "Faltan aquí las familias de los muertos y los soldados que dispararon."
+  },
+  {
+   "en": "Where two accounts agree or conflict is our reading. No historian has reviewed it.",
+   "es": "Dónde coinciden o chocan dos relatos es nuestra lectura. Ningún historiador la ha revisado."
+  }
+ ]
+}

@@ -270,6 +270,11 @@ def write_mission(base):
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
     return build_mission.write(lambda path: site_header("", path), seo, ASSET_V)
 
+def write_compare(base):
+    import build_compare
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, og_image(base, "amritsar-massacre-1919"), "website")
+    return build_compare.write({"header": lambda root: site_header(root, "workspace.html"), "seo": seo, "version": ASSET_V})
+
 def write_academy(base):
     import build_academy
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
@@ -723,6 +728,7 @@ def main():
     print(f"Wrote about.html: {write_about(base)} translated lines")
     print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
     print(f"Wrote the Historical Literacy Academy: {len(write_academy(base))} pages")
+    print(f"Wrote compare/: {len(write_compare(base))} evidence comparison")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")

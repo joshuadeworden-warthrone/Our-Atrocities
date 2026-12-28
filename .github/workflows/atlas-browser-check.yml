@@ -25,6 +25,7 @@ jobs:
           python3 scripts/check_claims_records.py
           python3 scripts/check_claim_evidence.py
           python3 scripts/build_academy.py --check
+          python3 scripts/build_compare.py --check
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
@@ -118,6 +119,7 @@ jobs:
           node scripts/test_about.mjs
           node scripts/test_mission.mjs
           node scripts/test_academy.mjs
+          node scripts/test_compare.mjs
       - name: Exercise the Evidence Vault record pages
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
