@@ -690,6 +690,29 @@
    }
   }
  ],
+ "people": [
+  {
+   "ref": "subject:copernicus",
+   "say": {
+    "en": "Wrote the book that Galileo defended.",
+    "es": "Escribió el libro que Galileo defendió."
+   }
+  },
+  {
+   "ref": "subject:kepler",
+   "say": {
+    "en": "Urged him to speak in 1597, and backed what he saw in 1610.",
+    "es": "Lo animó a hablar en 1597 y respaldó lo que vio en 1610."
+   }
+  },
+  {
+   "ref": "subject:bellarmine",
+   "say": {
+    "en": "Told him to give up the moving Earth in 1616.",
+    "es": "Le dijo en 1616 que abandonara la idea de la Tierra en movimiento."
+   }
+  }
+ ],
  "after": [
   {
    "ref": "scene:galileo/copernicus",
@@ -882,8 +905,8 @@
  ],
  "missing": [
   {
-   "en": "Copernicus, Kepler, Tycho Brahe and Cardinal Bellarmine have no page of their own here yet. Neither does the Index of banned books, which held many more titles than these.",
-   "es": "Copérnico, Kepler, Tycho Brahe y el cardenal Belarmino aún no tienen página propia aquí. Tampoco el Índice de libros prohibidos, que contenía muchos más títulos que estos."
+   "en": "Tycho Brahe has no page of his own here yet. Neither does the Index of banned books, which held many more titles than these.",
+   "es": "Tycho Brahe aún no tiene página propia aquí. Tampoco el Índice de libros prohibidos, que contenía muchos más títulos que estos."
   },
   {
    "en": "The documents are short excerpts with a link to the full text. You cannot yet read or enlarge the originals here.",
