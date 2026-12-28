@@ -17,7 +17,7 @@ for(const f of pages){
  for(const [,to] of html.matchAll(/data-href="([^"#]+)/g))assert(existsSync(new URL(to,root)),`${f}: saved address ${to} exists`);
 }
 // The records link back.
-for(const [f,to] of [['museum/galileo.html','../web/galileo.html'],['observatory.html','web/galileo.html'],['age-of-discovery.html','web/galileo.html'],['codex/jupiter.html','../web/galileo.html'],['belief/christianity.html','web/galileo.html'],['history/italy.html','../web/galileo.html'],['web.html','web/galileo.html']]){
+for(const [f,to] of [['museum/galileo.html','../web/galileo.html'],['observatory.html','web/galileo.html'],['age-of-discovery.html','web/galileo.html'],['codex/jupiter.html','../web/galileo.html'],['belief/christianity.html','web/galileo.html'],['history/italy.html','../web/galileo.html'],['web.html','web/galileo.html'],['age-of-discovery.html','web/kepler.html'],['codex/mars.html','../web/kepler.html'],['events/european-witch-trials.html','web/kepler.html'],['events/thirty-years-war.html','web/kepler.html']]){
  const html=text(f),b=html.match(/<base href="([^"]+)"/);assert(html.includes(`href="${to}"`),`${f} links back`);
  assert(existsSync(new URL(to,new URL(b&&!/^http/.test(b[1])?new URL(b[1],new URL(f,root)):f,root))),`${f}: the link back resolves`);
 }
@@ -42,6 +42,15 @@ try{
  // Spanish: nothing of ours stays in English.
  const s=await open({},'es');assert.equal(await s.getAttribute('html','lang'),'es');assert.equal(await s.textContent('#kn-h-life'),'Su vida');assert.match(await s.textContent('#doc-sentence blockquote'),/vehementemente/);assert.equal(await s.locator('#doc-sentence .kn-save').textContent(),'Guardar');
  await s.locator('#kn-lang').selectOption('en');await s.waitForFunction(()=>document.querySelector('#kn-h-life')?.textContent==='His life');await s.context().close();
+ // The people around him: each page fits a phone, shows its portrait, leaves out the parts it does not have, and leads to the others.
+ for(const [id,people,has] of [['copernicus',3,true],['kepler',2,true],['bellarmine',2,false]]){
+  const q=await open({viewport:{width:390,height:844}});await q.goto(base+`web/${id}.html`);await q.waitForFunction(()=>document.documentElement.dataset.network==='ready');
+  assert(await q.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' fits a phone');assert(await q.evaluate(()=>document.querySelector('.kn-top img').naturalWidth>0),id+' has a portrait');
+  assert.equal(await q.locator('#film').count(),0);assert.equal(await q.locator('#sky').count(),has?1:0);assert.equal(await q.locator('#people .kn-doors li').count(),people);await q.context().close();
+ }
+ // A document that two people share is one document: saved on one page, it shows as saved on the other.
+ const d=await open();await d.goto(base+'web/bellarmine.html');await d.click('#doc-certificate .kn-save');await d.goto(base+'web/galileo.html');await d.waitForFunction(()=>document.documentElement.dataset.network==='ready');
+ assert.equal(await d.getAttribute('#doc-certificate .kn-save','aria-pressed'),'true');await d.context().close();
  // Without JavaScript the page is complete, and no button is shown that would do nothing.
  const c=await browser.newContext({javaScriptEnabled:false}),n=await c.newPage();await n.goto(base+'web/galileo.html');assert.equal(await n.locator('.kn-save:visible').count(),0);assert(await n.locator('#documents blockquote').count()>5);await c.close();
  assert.deepEqual(errors,[]);console.log('Knowledge Network: links both ways, saving, languages, widths and no-JavaScript reading pass');
