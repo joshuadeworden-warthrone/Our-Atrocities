@@ -1,0 +1,487 @@
+{
+ "id": "annie-davis-letter",
+ "record": "slavery-united-states",
+ "lang": "en",
+ "kind": {
+  "en": "Handwritten letter",
+  "es": "Carta manuscrita"
+ },
+ "date": {
+  "en": "August 25, 1864",
+  "es": "25 de agosto de 1864"
+ },
+ "title": {
+  "en": "Annie Davis asks if she is free",
+  "es": "Annie Davis pregunta si es libre"
+ },
+ "who": {
+  "en": "Annie Davis, to President Abraham Lincoln",
+  "es": "Annie Davis, al presidente Abraham Lincoln"
+ },
+ "why": {
+  "en": "An enslaved woman in Maryland wrote to the president for a plain answer. Her letter was filed.",
+  "es": "Una mujer esclavizada de Maryland escribió al presidente para pedirle una respuesta clara. Su carta se archivó."
+ },
+ "scene": [
+  {
+   "en": "The Emancipation Proclamation was twenty months old when Annie Davis wrote this. It freed people only in places that were in rebellion. Maryland had stayed in the Union, so the proclamation did not reach her.",
+   "es": "La Proclamación de Emancipación tenía veinte meses cuando Annie Davis escribió esto. Solo liberaba a quienes estaban en lugares en rebelión. Maryland había permanecido en la Unión, así que la proclamación no la alcanzaba."
+  }
+ ],
+ "read_as": "plain",
+ "pages": [
+  {
+   "src": "assets/documents/annie-davis-letter-1.webp",
+   "small": "assets/documents/annie-davis-letter-1-small.webp",
+   "w": 1943,
+   "h": 3150,
+   "name": {
+    "en": "The letter",
+    "es": "La carta"
+   },
+   "alt": {
+    "en": "A letter in brown ink on lined paper, folded once, signed Annie Davis",
+    "es": "Carta en tinta marrón sobre papel rayado, doblada una vez, firmada Annie Davis"
+   },
+   "lines": [
+    {
+     "t": "Belair Aug 25th/1864",
+     "box": [
+      36.27,
+      5.94,
+      58.97,
+      7.94
+     ]
+    },
+    {
+     "t": "Mr president",
+     "box": [
+      12.97,
+      14.06,
+      48.33,
+      7.5
+     ]
+    },
+    {
+     "t": "It is my",
+     "box": [
+      50.66,
+      19.06,
+      34.45,
+      5.19
+     ]
+    },
+    {
+     "t": "Desire to be free. to go",
+     "box": [
+      8.31,
+      22.38,
+      85.92,
+      4.5
+     ]
+    },
+    {
+     "t": "to see my people on",
+     "box": [
+      7.7,
+      26.56,
+      77.41,
+      4.69
+     ]
+    },
+    {
+     "t": "the eastern shore. my",
+     "box": [
+      7.7,
+      30.75,
+      82.98,
+      4.56
+     ]
+    },
+    {
+     "t": "mistress wont let me",
+     "box": [
+      8.11,
+      35.0,
+      87.34,
+      4.75
+     ]
+    },
+    {
+     "t": "you will please let me",
+     "box": [
+      6.08,
+      39.06,
+      89.36,
+      4.81
+     ]
+    },
+    {
+     "t": "know if we are free. and",
+     "box": [
+      8.92,
+      43.25,
+      86.52,
+      4.75
+     ]
+    },
+    {
+     "t": "what i can do. I write",
+     "box": [
+      8.92,
+      47.5,
+      86.52,
+      4.13
+     ]
+    },
+    {
+     "t": "to you for advice. please",
+     "box": [
+      8.41,
+      51.57,
+      87.03,
+      4.69
+     ]
+    },
+    {
+     "t": "send me word this",
+     "box": [
+      8.41,
+      55.63,
+      79.23,
+      4.5
+     ]
+    },
+    {
+     "t": "week. or as soon as possible",
+     "box": [
+      9.73,
+      59.38,
+      85.21,
+      5.13
+     ]
+    },
+    {
+     "t": "and oblidge.",
+     "box": [
+      16.01,
+      64.38,
+      54.1,
+      4.0
+     ]
+    },
+    {
+     "t": "Annie Davis",
+     "box": [
+      26.55,
+      67.5,
+      50.15,
+      4.25
+     ]
+    },
+    {
+     "t": "Belair Harford",
+     "box": [
+      29.58,
+      71.57,
+      54.2,
+      4.31
+     ]
+    },
+    {
+     "t": "County. M D.",
+     "box": [
+      35.66,
+      75.75,
+      48.63,
+      4.88
+     ]
+    },
+    {
+     "t": "Belair Harford",
+     "box": [
+      31.61,
+      86.57,
+      54.71,
+      5.19
+     ]
+    },
+    {
+     "t": "Co",
+     "box": [
+      54.91,
+      92.38,
+      9.73,
+      3.75
+     ]
+    }
+   ]
+  },
+  {
+   "src": "assets/documents/annie-davis-letter-2.webp",
+   "small": "assets/documents/annie-davis-letter-2-small.webp",
+   "w": 1929,
+   "h": 3150,
+   "name": {
+    "en": "The back",
+    "es": "El reverso"
+   },
+   "alt": {
+    "en": "The back of the letter, with a clerk’s notes in black and red ink and the word file in pencil",
+    "es": "Reverso de la carta, con anotaciones de un funcionario en tinta negra y roja y la palabra file a lápiz"
+   },
+   "lines": [
+    {
+     "t": "Bel Air, Md. Aug. 25/64",
+     "box": [
+      11.02,
+      4.37,
+      56.53,
+      4.5
+     ],
+     "hand": 1
+    },
+    {
+     "t": "D 304. C.T. 1864.",
+     "box": [
+      7.35,
+      8.0,
+      57.14,
+      4.37
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Annie Davis",
+     "box": [
+      19.18,
+      11.25,
+      31.53,
+      4.12
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Enquires if she is free",
+     "box": [
+      11.43,
+      18.62,
+      53.57,
+      7.12
+     ],
+     "hand": 1
+    },
+    {
+     "t": "file",
+     "box": [
+      29.8,
+      36.98,
+      18.88,
+      11.0
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Rec'd A.G.O. Sept 7th 1864",
+     "box": [
+      7.35,
+      91.34,
+      56.63,
+      4.75
+     ],
+     "hand": 1
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "page": 0,
+   "from": 0,
+   "to": 0,
+   "en": "Bel Air, August 25, 1864",
+   "es": "Bel Air, 25 de agosto de 1864"
+  },
+  {
+   "page": 0,
+   "from": 1,
+   "to": 5,
+   "en": "Mr. President, it is my desire to be free, to go to see my people on the Eastern Shore.",
+   "es": "Señor presidente: es mi deseo ser libre, para ir a ver a mi gente en la costa oriental."
+  },
+  {
+   "page": 0,
+   "from": 5,
+   "to": 6,
+   "en": "My mistress won’t let me.",
+   "es": "Mi ama no me deja."
+  },
+  {
+   "page": 0,
+   "from": 7,
+   "to": 9,
+   "en": "Will you please let me know if we are free, and what I can do?",
+   "es": "Por favor, hágame saber si somos libres y qué puedo hacer."
+  },
+  {
+   "page": 0,
+   "from": 9,
+   "to": 13,
+   "en": "I write to you for advice. Please send me word this week, or as soon as possible, and oblige.",
+   "es": "Le escribo para pedirle consejo. Por favor, mándeme noticias esta semana, o lo antes posible, y se lo agradeceré."
+  },
+  {
+   "page": 0,
+   "from": 14,
+   "to": 18,
+   "en": "Annie Davis, Bel Air, Harford County, Maryland",
+   "es": "Annie Davis, Bel Air, condado de Harford, Maryland"
+  },
+  {
+   "page": 1,
+   "from": 0,
+   "to": 3,
+   "en": "Bel Air, Maryland, August 25, 1864. File D 304, Colored Troops, 1864. Annie Davis. Asks whether she is free.",
+   "es": "Bel Air, Maryland, 25 de agosto de 1864. Expediente D 304, Tropas de Color, 1864. Annie Davis. Pregunta si es libre."
+  },
+  {
+   "page": 1,
+   "from": 4,
+   "to": 4,
+   "en": "File.",
+   "es": "Archívese."
+  },
+  {
+   "page": 1,
+   "from": 5,
+   "to": 5,
+   "en": "Received by the Adjutant General’s Office, September 7, 1864.",
+   "es": "Recibido en la Oficina del Ayudante General el 7 de septiembre de 1864."
+  }
+ ],
+ "notes": [
+  {
+   "page": 0,
+   "box": [
+    8.11,
+    39.06,
+    87.34,
+    8.94
+   ],
+   "ask": {
+    "en": "Was she free?",
+    "es": "¿Era libre?"
+   },
+   "say": {
+    "en": "No. The proclamation covered only places in rebellion, and Maryland was not one of them. The state’s new constitution ended slavery there that November.",
+    "es": "No. La proclamación solo abarcaba lugares en rebelión, y Maryland no lo era. La nueva constitución del estado puso fin allí a la esclavitud ese noviembre."
+   },
+   "source": "docsteach"
+  },
+  {
+   "page": 0,
+   "box": [
+    7.7,
+    30.75,
+    87.74,
+    9.0
+   ],
+   "ask": {
+    "en": "Who is “my mistress”?",
+    "es": "¿Quién es «mi ama»?"
+   },
+   "say": {
+    "en": "The woman who held her in slavery. The letter does not name her. It tells us what slavery meant in one line: Annie Davis needed someone’s leave to see her own people.",
+    "es": "La mujer que la tenía esclavizada. La carta no dice su nombre. En una línea explica qué era la esclavitud: Annie Davis necesitaba permiso para ver a los suyos."
+   }
+  },
+  {
+   "page": 0,
+   "box": [
+    55.93,
+    71.57,
+    30.4,
+    4.31
+   ],
+   "ask": {
+    "en": "Can we be sure of every word?",
+    "es": "¿Podemos estar seguros de cada palabra?"
+   },
+   "say": {
+    "en": "Not here. The National Archives’ own transcript reads this as “Thaford”. We read “Harford”, because Bel Air is in Harford County and her H has a long first stroke. Look closely and decide for yourself.",
+    "es": "Aquí no. La transcripción de los propios Archivos Nacionales dice «Thaford». Nosotros leemos «Harford», porque Bel Air está en el condado de Harford y su H tiene un primer trazo largo. Mire de cerca y decida usted."
+   },
+   "source": "docsteach"
+  },
+  {
+   "page": 1,
+   "box": [
+    11.43,
+    18.62,
+    53.57,
+    7.12
+   ],
+   "ask": {
+    "en": "How did the government sum her up?",
+    "es": "¿Cómo la resumió el gobierno?"
+   },
+   "say": {
+    "en": "In five words, by a clerk: “Enquires if she is free”. The question was understood. Compare his line with her letter and ask what he left out.",
+    "es": "En cinco palabras, escritas por un funcionario: «Enquires if she is free» (pregunta si es libre). La pregunta se entendió. Compare su línea con la carta y piense qué dejó fuera."
+   }
+  },
+  {
+   "page": 1,
+   "box": [
+    29.8,
+    36.98,
+    18.88,
+    11.0
+   ],
+   "ask": {
+    "en": "Did anyone answer?",
+    "es": "¿Le respondió alguien?"
+   },
+   "say": {
+    "en": "The word in pencil is “file”. Historians who searched the War Department’s copies of letters sent found no reply to Annie Davis.",
+    "es": "La palabra a lápiz es «file» (archivar). Los historiadores que revisaron las copias de cartas enviadas por el Departamento de Guerra no hallaron respuesta a Annie Davis."
+   },
+   "source": "freedmen"
+  }
+ ],
+ "doubt": [
+  {
+   "en": "The spelling is hers. Where a capital or a full stop is unclear, we chose the likelier reading.",
+   "es": "La ortografía es la suya. Donde una mayúscula o un punto no están claros, elegimos la lectura más probable."
+  },
+  {
+   "en": "We do not know what became of Annie Davis. The sources we opened do not say.",
+   "es": "No sabemos qué fue de Annie Davis. Las fuentes que abrimos no lo dicen."
+  }
+ ],
+ "holder": {
+  "name": "U.S. National Archives",
+  "name_es": "Archivos Nacionales de EE. UU."
+ },
+ "naid": "4662543",
+ "url": "https://catalog.archives.gov/id/4662543",
+ "rights": {
+  "en": "The National Archives lists this item as unrestricted: it may be copied and shown freely.",
+  "es": "Los Archivos Nacionales indican que esta pieza no tiene restricciones: puede copiarse y mostrarse libremente."
+ },
+ "cite": "Letter from Annie Davis to President Abraham Lincoln, August 25, 1864; Records of the Adjutant General’s Office, Record Group 94; National Archives Building, Washington, DC. National Archives Identifier 4662543.",
+ "sources": {
+  "docsteach": {
+   "title": "Letter from Annie Davis to Abraham Lincoln",
+   "who": "DocsTeach, National Archives",
+   "url": "https://docsteach.org/document/letter-from-annie-davis-to-abraham-lincoln/",
+   "read": "2026-12-28"
+  },
+  "freedmen": {
+   "title": "Maryland Slave to the President, August 25, 1864",
+   "who": "Freedmen and Southern Society Project, University of Maryland",
+   "url": "https://www.freedmen.umd.edu/adavis.htm",
+   "read": "2026-12-28"
+  }
+ }
+}

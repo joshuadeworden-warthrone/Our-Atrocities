@@ -1,0 +1,86 @@
+{
+ "_note": "The documents of the Historical Document Reader, in order. Keep the ids here; scripts/build_documents.py fills in the rest from data/documents/.",
+ "documents": [
+  {
+   "id": "annie-davis-letter",
+   "record": "slavery-united-states",
+   "title": {
+    "en": "Annie Davis asks if she is free",
+    "es": "Annie Davis pregunta si es libre"
+   },
+   "who": {
+    "en": "Annie Davis, to President Abraham Lincoln",
+    "es": "Annie Davis, al presidente Abraham Lincoln"
+   },
+   "date": {
+    "en": "August 25, 1864",
+    "es": "25 de agosto de 1864"
+   },
+   "kind": {
+    "en": "Handwritten letter",
+    "es": "Carta manuscrita"
+   },
+   "why": {
+    "en": "An enslaved woman in Maryland wrote to the president for a plain answer. Her letter was filed.",
+    "es": "Una mujer esclavizada de Maryland escribió al presidente para pedirle una respuesta clara. Su carta se archivó."
+   },
+   "lang": "en",
+   "small": "assets/documents/annie-davis-letter-1-small.webp",
+   "pages": 2
+  },
+  {
+   "id": "executive-order-9066",
+   "record": "japanese-american-incarceration",
+   "title": {
+    "en": "The order that never says who",
+    "es": "La orden que nunca dice a quién"
+   },
+   "who": {
+    "en": "President Franklin D. Roosevelt, Executive Order 9066",
+    "es": "Presidente Franklin D. Roosevelt, Orden Ejecutiva 9066"
+   },
+   "date": {
+    "en": "February 19, 1942",
+    "es": "19 de febrero de 1942"
+   },
+   "kind": {
+    "en": "Typed government order",
+    "es": "Orden de gobierno mecanografiada"
+   },
+   "why": {
+    "en": "About 120,000 people of Japanese ancestry were forced from their homes under these three pages. The pages never mention them.",
+    "es": "Unas 120 000 personas de ascendencia japonesa fueron expulsadas de sus hogares con estas tres páginas. Las páginas nunca las mencionan."
+   },
+   "lang": "en",
+   "small": "assets/documents/executive-order-9066-1-small.webp",
+   "pages": 3
+  },
+  {
+   "id": "himmler-posen-speech",
+   "record": "holocaust",
+   "title": {
+    "en": "Himmler says it aloud",
+    "es": "Himmler lo dice en voz alta"
+   },
+   "who": {
+    "en": "Heinrich Himmler, head of the SS, to SS generals in Posen (Poznań)",
+    "es": "Heinrich Himmler, jefe de las SS, a generales de las SS en Posen (Poznań)"
+   },
+   "date": {
+    "en": "October 4, 1943",
+    "es": "4 de octubre de 1943"
+   },
+   "kind": {
+    "en": "Typed speech, in German",
+    "es": "Discurso mecanografiado, en alemán"
+   },
+   "why": {
+    "en": "In a closed room, the head of the SS explained that “evacuation” meant extermination. These are pages from his own typed copy.",
+    "es": "A puerta cerrada, el jefe de las SS explicó que «evacuación» significaba exterminio. Estas son páginas de su propia copia mecanografiada."
+   },
+   "lang": "de",
+   "small": "assets/documents/himmler-posen-speech-1-small.webp",
+   "pages": 4
+  }
+ ]
+}

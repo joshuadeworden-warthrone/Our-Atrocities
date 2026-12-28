@@ -72,6 +72,7 @@ QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line
     ("academy", "academy.html", "Historical Literacy Academy", "Academia de Alfabetización Histórica", "education", "learn lessons course source evaluation sourcing bias propaganda misinformation critical thinking who is speaking aprender lecciones curso fuentes sesgo propaganda desinformacion pensamiento critico"),
     ("place-hiroshima", "places/hiroshima.html", "Hiroshima: Site Profile", "Hiroshima: perfil del lugar", "atlas", "hiroshima place city before and after aerial photographs atomic bomb dome hypocenter lugar ciudad antes y despues fotografias aereas bomba atomica cupula hipocentro"),
     ("place-nagasaki", "places/nagasaki.html", "Nagasaki: Site Profile", "Nagasaki: perfil del lugar", "atlas", "nagasaki place city before and after aerial photographs atomic bomb urakami cathedral hypocenter lugar ciudad antes y despues fotografias aereas bomba atomica catedral hipocentro"),
+    ("documents", "documents.html", "Historical Document Reader", "Lector de documentos históricos", "find", "read original papers letters scans primary sources archive transcription transcribe translate translation zoom annotate handwriting leer documentos originales cartas manuscritos transcripcion traduccion"),
 ]
 # A few words on what each place is. Computers show them; a phone has no room.
 SAYS = {
