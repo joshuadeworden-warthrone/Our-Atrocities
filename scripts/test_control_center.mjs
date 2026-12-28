@@ -126,7 +126,8 @@ const PARTS = {
     for (const path of ['about.html', 'events/my-lai-massacre.html']) for (const lang of ['en', 'es']) {
       const page = await visit(path, {lang}); await page.addStyleTag({content: ':root{--cc-font:"DejaVu Sans",Verdana,sans-serif!important}'});
       for (const width of [1920, 1760, 1600, 1440, 1439, 1366, 1360, 1300, 1280, 1240, 1239, 1180, 700, 390, 320]) {
-        await page.setViewportSize({width, height: 800}); await page.waitForTimeout(60);
+        // The width rules only take hold with the next frame, which a busy machine can draw late.
+        await page.setViewportSize({width, height: 800}); await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
         const r = await page.evaluate(() => { const h = document.querySelector('.site-header'), all = [...h.querySelectorAll('.wordmark,#open-settings,.site-nav>*')].filter(e => e.getClientRects().length).map(e => [e.id || e.className, e.getBoundingClientRect()]).sort((a, b) => a[1].left - b[1].left); return {page: document.documentElement.scrollWidth <= innerWidth, apart: all.every(([, b], i) => !i || b.left >= all[i - 1][1].right), where: innerWidth + ': ' + all.map(([n, b]) => `${n} ${Math.round(b.left)}-${Math.round(b.right)}`).join(', ')}; });
         assert.ok(r.page && r.apart, `${path} ${lang} at ${width}px: ${JSON.stringify(r)}`);
       }
