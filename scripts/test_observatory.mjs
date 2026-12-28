@@ -47,7 +47,8 @@ const parts={
  // A line that stays says what is in view, its names can be pressed, and it can be turned off for good
  async seeing(){
   const v=await visit({kept:{place:{en:'Cairo',es:'El Cairo',lat:30.04,lon:31.24,zone:'Africa/Cairo'}}}),p=v.page;await p.evaluate(()=>{sky.setTime(9500.2);sky.scene.look.az=180;sky.scene.look.alt=30;});await p.waitForSelector('#ob-view-has button');
-  await p.evaluate(()=>{const s=sky.scene,o=s.data.figs.find(f=>f.id==='Ori'),u=s.seen(o.at);s.look.az=Math.atan2(u[0],u[1])*180/Math.PI;s.look.alt=Math.asin(u[2])*180/Math.PI;s.look.fov=45;});
+  // The sky takes the new date with its next picture. A slow machine has not drawn that yet, so set it here, or this looks where Orion stood before.
+  await p.evaluate(()=>{const s=sky.scene;s.set({d:sky.S.d,lat:sky.S.place.lat,lon:sky.S.place.lon});const o=s.data.figs.find(f=>f.id==='Ori'),u=s.seen(o.at);s.look.az=Math.atan2(u[0],u[1])*180/Math.PI;s.look.alt=Math.asin(u[2])*180/Math.PI;s.look.fov=45;});
   const up=await p.evaluate(()=>sky.scene.look.alt>10);assert.ok(up,'Orion is up');await v.says('ob-view-has',/Orion constellation/);await v.says('ob-view-is',/^Full night, looking (south|east|west|northeast|southeast|southwest)/);assert.match(await p.textContent('#ob-view-has'),/(Rigel|Betelgeuse) star/);
   await p.click('#ob-view-has button:has-text("Orion")');assert.equal(await v.card(),'figure:Ori');await p.click('#ob-shut');await p.evaluate(()=>{sky.scene.look.fov=3;sky.setTime(sky.S.d);});await v.says('ob-view-is',/close up: a piece of sky 3\.0° wide/);
   await p.click('#ob-layers');await p.uncheck('[data-layer=kinds]');await p.waitForSelector('#ob-seeing',{state:'hidden'});await p.reload();await p.waitForSelector('body[data-ready]');await p.waitForTimeout(500);assert.ok(!await p.isVisible('#ob-seeing'),'the choice is kept');await v.close();
