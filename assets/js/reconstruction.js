@@ -7,7 +7,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var T = function (s) { return window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(s) : s; };
   var turn = false, NOW = new Date().getFullYear(), panel = null, open = false, by = 'power', follow = null, spot = null, today = false, timer = 0, playing = false;
-  var powers = null, regimes = null, cores = [], data = B.current(), wantFollow = '';
+  var powers = null, regimes = null, cores = [], heldBy = {}, data = B.current(), wantFollow = '';
 
   /* ---------- What the colors mean ---------- */
   var REGIME = [
@@ -20,7 +20,9 @@
     part: ['Part of a larger power', '#9085e9', 'A colony, a territory, a mandate or a member of an empire.'],
     occ: ['Military occupation', '#d95926', 'Held by military occupation, or annexed without general recognition.'],
     dis: ['In dispute', '#8a857c', 'Control or status in dispute.']};
-  function held(p) { return p.status || (p.ruler && cores.indexOf(p.name) === -1 ? 'part' : 'self'); }
+  // Some colonies stand in the older source with no ruler. data/borders/powers.json names the power that held them.
+  function ruler(p) { return p.ruler || heldBy[p.name] || ''; }
+  function held(p) { return p.status || (ruler(p) && cores.indexOf(p.name) === -1 ? 'part' : 'self'); }
   // The rating of a state in one year. The last rated year stands for the years after it, and the panel says so.
   function rating(p, y) {
     if (!regimes || y < regimes.first || held(p) === 'part' || p.status === 'occ') return null;
@@ -97,7 +99,7 @@
     $('oa-recon-all').addEventListener('toggle', list);
     new MutationObserver(function () { if (!$('story').hidden && playing) pause(); }).observe($('story'), { attributes: true, attributeFilter: ['hidden'] });
     new MutationObserver(function () { if (open && document.body.classList.contains('cluster-open')) close(); else if (open && document.body.classList.contains('filters-open')) close(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    B.json('powers.json').then(function (d) { powers = d; cores = d.cores; options(); if (wantFollow) { choose(wantFollow); wantFollow = ''; } if (by === 'hold') paint(); refresh(); face(); })
+    B.json('powers.json').then(function (d) { powers = d; cores = d.cores; heldBy = d.held; options(); if (wantFollow) { choose(wantFollow); wantFollow = ''; } if (by !== 'power') paint(); refresh(); face(); })
       .catch(function () { $('oa-recon-follow').innerHTML = '<option value="">' + esc(T('This list could not be loaded.')) + '</option>'; });
   }
   function needRegimes() {
@@ -240,7 +242,7 @@
       (rows.length ? '<ol class="oa-recon-spans">' + rows.slice().reverse().map(function (r) {
         var on = r.a <= y && r.b >= y;
         return '<li' + (on ? ' class="is-on"' : '') + '><button type="button" data-year="' + r.a + '"' + (on ? ' aria-current="true"' : '') + '><span>' + esc(span(r.a, r.b)) + '</span><b>' + esc(r.gap ? T('No state is recorded here') : r.name) + '</b>' +
-          (r.ruler ? '<small>' + esc(T('Ruled or held by')) + ' ' + esc(r.ruler) + '</small>' : '') + (r.status ? '<small class="is-' + r.status + '">' + esc(T(B.status[r.status])) + '</small>' : '') + '</button></li>';
+          (ruler(r) ? '<small>' + esc(T('Ruled or held by')) + ' ' + esc(ruler(r)) + '</small>' : '') + (r.status ? '<small class="is-' + r.status + '">' + esc(T(B.status[r.status])) + '</small>' : '') + '</button></li>';
       }).join('') + '</ol>' : spot.done ? '<p>' + esc(T('No state is recorded here')) + '. ' + esc(T('That does not mean nobody lived here. The border data records states, so many nations and peoples are missing from it.')) + '</p>' : '') +
       (now && now.note ? B.noteHtml(now.note) : '') +
       '<p class="notes">' + esc(T('Years are those of the source’s maps. A change may have come some years earlier or later.')) + ' ' + esc(T('Before 1946 the source does not say which land was held by military occupation.')) + '</p><div class="oa-recon-go"><button type="button" data-read="1">' + esc(T('Records and sources here')) + '</button><button type="button" data-forget="1">' + esc(T('Clear')) + '</button></div>';
@@ -263,7 +265,7 @@
   function list() {
     var box = $('oa-recon-all'); if (!open || !data || !box.open) return;
     var rows = {}; data.features.forEach(function (f) {
-      var p = f.properties, k = p.ruler || p.name, a = f.geometry.coordinates.reduce(function (t, poly) { return t + measure(poly[0]) - poly.slice(1).reduce(function (h, r) { return h + measure(r); }, 0); }, 0), r = rows[k] = rows[k] || { name: k, size: 0, parts: [], rating: null };
+      var p = f.properties, k = ruler(p) || p.name, a = f.geometry.coordinates.reduce(function (t, poly) { return t + measure(poly[0]) - poly.slice(1).reduce(function (h, r) { return h + measure(r); }, 0); }, 0), r = rows[k] = rows[k] || { name: k, size: 0, parts: [], rating: null };
       r.size += a; if (p.name !== k || p.status) r.parts.push(p.name + (p.status ? ' (' + T(HOLD[p.status][0]).toLowerCase() + ')' : '')); if (p.name === k) r.rating = rating(p, data.year);
     });
     var step = function (n) { var s = Math.pow(10, Math.max(0, Math.floor(Math.log(Math.max(1, n)) / Math.LN10) - 1)); return Math.round(n / s) * s; };

@@ -110,7 +110,7 @@ def build():
         mine = [(a, b, size) for name, ruler, a, b, size in spans if (ruler or name) in g['names'] or name in g['names']
                 if b >= g.get('from', -9999) and a <= g.get('to', 9999)]
         powers.append({**g, 'land': series(mine)})
-    return json.dumps({'powers': powers, 'cores': table['cores'], 'names': {k: series(v) for k, v in sorted(single.items())}}, ensure_ascii=False, separators=(',', ':')) + '\n'
+    return json.dumps({'powers': powers, 'cores': table['cores'], 'held': table['held'], 'names': {k: series(v) for k, v in sorted(single.items())}}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
 if __name__ == '__main__':

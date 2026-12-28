@@ -32,6 +32,7 @@ The panel opened from the "Borders by year" row. `assets/js/reconstruction.js` r
 
 - **Land held from outside gets no rating of its own.** Coloring a colony like the state that ruled it would hide what the rule was.
 - **A name we cannot match stays "Not rated".** `regimes-1900-1945.txt` lists the matches. Never fill a gap by hand.
+- **Colonies the older source lists without a ruler**, such as the Belgian Congo, are named under `held` in `powers.json`, so they do not appear as states of their own.
 - **What counts as one power** is our choice, written in `powers.json` and named on screen. It says nothing about whether one state was the rightful heir of another.
 - **How sure the map is** appears for every year. Cliopatria's authors say it "does not currently encode possible border uncertainty and territorial disputes", so the older the map, the softer its lines. The width of a soft line is not a measured margin.
 - **Years are those of the source's maps.** It draws a new map every few years or decades, so a change may have come earlier or later.

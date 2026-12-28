@@ -55,7 +55,8 @@
    "id": "ottoman",
    "title": "Ottoman Empire",
    "names": [
-    "Ottoman Empire"
+    "Ottoman Empire",
+    "Ottoman Tripolitania"
    ],
    "note": "Land the source gives to Egypt’s rulers from 1805 is not counted."
   },
@@ -124,7 +125,8 @@
     "French Mandate for Syria and Lebanon",
     "French Indochina",
     "French Fourth Republic",
-    "France"
+    "France",
+    "New Caledonia"
    ],
    "note": ""
   },
@@ -135,7 +137,8 @@
     "Kingdom of Great Britain",
     "British Empire",
     "British colonies and dominions",
-    "United Kingdom"
+    "United Kingdom",
+    "Colony of Natal"
    ],
    "note": "Canada, Australia and South Africa leave the total when the source draws them as separate states."
   },
@@ -202,5 +205,28 @@
   "United Kingdom",
   "Kingdom of Great Britain",
   "Kingdom of Portugal"
- ]
+ ],
+ "held_about": "Colonies and territories that the older source lists with no ruler. \"Historical Reconstruction\" shows them as part of the power named here, not as states of their own.",
+ "held": {
+  "Belgian Congo": "Belgium",
+  "Greenland": "Denmark",
+  "Netherlands Antilles": "Netherlands",
+  "Dutch Gold Coast": "Netherlands",
+  "New Netherland": "Dutch Republic",
+  "New Sweden": "Swedish Empire",
+  "Danish Gold Coast": "Denmark",
+  "Danish India": "Denmark",
+  "France Antarctique": "Kingdom of France",
+  "First French colonial empire": "France",
+  "French Louisiana": "France",
+  "French India": "France",
+  "French Indochina": "France",
+  "New Caledonia": "France",
+  "French Mandate for Syria and Lebanon": "France",
+  "German Africa": "German Empire",
+  "English Colonial Empire": "British Empire",
+  "Colony of Natal": "British Empire",
+  "New Hebrides": "United Kingdom and France",
+  "Ottoman Tripolitania": "Ottoman Empire"
+ }
 }

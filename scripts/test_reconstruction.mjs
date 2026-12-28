@@ -53,7 +53,7 @@ if (part !== 'data') {
     assert.match(await page.locator('#oa-recon-key').textContent(), /judgments by country experts.*V-Dem.*CC BY-SA 4\.0/s);
     await page.locator('#b-year').fill('1938'); await page.locator('#b-year').press('Enter'); await page.waitForFunction(() => OABorders.current().year === 1938);
     const fill = name => page.evaluate(name => { const i = OABorders.current().features.findIndex(f => f.properties.name === name); return document.querySelector(`#oa-flat-world [data-border="${i}"] path`).getAttribute('style'); }, name);
-    assert.match(await fill('Nazi Germany'), /#d95926/); assert.match(await fill('Kingdom of Sweden'), /#2f78cf|#8fbbea/); assert.match(await fill('British Raj'), /#4b4768/);
+    assert.match(await fill('Nazi Germany'), /#d95926/); assert.match(await fill('Kingdom of Sweden'), /#2f78cf|#8fbbea/); assert.match(await fill('British Raj'), /#4b4768/); assert.match(await fill('Belgian Congo'), /#4b4768/, 'a colony the source lists without a ruler is not shown as a state of its own');
     console.log('ok   political systems color the states, and land ruled from outside stands apart');
     // How land was held: disputes since 1946 come with sources.
     await page.locator('[name=oa-recon-by][value=hold]').check(); await page.evaluate(() => OABorders.set(1985));
