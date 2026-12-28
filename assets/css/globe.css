@@ -1,0 +1,16 @@
+/* The Celestial Globe: the room and bench of the Sky Laboratory (laboratory.css), with a ball in the middle that can be turned by hand. */
+.globe .ob-view{cursor:grab;touch-action:pan-y;overflow:hidden}.globe .ob-view:active{cursor:grabbing}.globe .ob-view:focus-visible{outline:3px solid var(--bronze-lit);outline-offset:-3px}
+#gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.globe .tt-stage{height:calc(100svh - 231px);min-height:640px}.globe .tt-panel{min-height:640px}
+.globe .tt-stage{scroll-margin-top:var(--bar,0px)}
+.globe .lab-top{min-height:73px;align-items:center}
+.gl-zoom{position:absolute;z-index:2;right:16px;top:88px;display:grid;gap:8px}.gl-round{width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid #a5824c88;border-radius:50%;background:#10100fd9;color:var(--ivory);cursor:pointer}.gl-round:hover{color:var(--bronze-lit);border-color:var(--bronze-lit)}.gl-round svg{width:20px;height:20px}
+.gl-find{display:inline-flex;align-items:center;gap:9px;margin-left:auto;font-size:14.5px;color:#d0c8bc}.gl-find select{min-height:44px;max-width:220px;padding:0 10px;border:1px solid #a5824c88;border-radius:8px;background:#10100f;color:var(--ivory);font-size:15px}
+.lab-row button:disabled{opacity:.45;cursor:default}
+.gl-looks{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid #35332f}.gl-looks li{border-bottom:1px solid #35332f;padding:4px 0 11px}.gl-looks button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:7px 0;border:0;background:none;color:var(--ivory);text-align:left;font:500 17.5px/1.3 var(--serif);cursor:pointer}.gl-looks button::before{content:"";flex:none;width:11px;height:11px;border:2px solid var(--bronze);border-radius:50%}.gl-looks button:hover,.gl-looks [aria-pressed=true]{color:var(--bronze-lit)}.gl-looks [aria-pressed=true]::before{background:var(--bronze-lit)}.gl-looks p{margin:0;padding-left:27px}
+body.globe:not(.tt-live) .gl-zoom{visibility:hidden}body.globe:not(.tt-live) .gl-looks button{pointer-events:none}body.globe:not(.tt-live) .gl-looks button::before{visibility:hidden}
+@media(max-width:860px){
+ .globe .tt-stage,body.globe:not(.tt-live) .tt-stage{height:auto;min-height:0}.globe .ob-view{height:min(112vw,470px)}.globe .tt-panel{min-height:0}.gl-find{margin-left:0;width:100%}.gl-find select{flex:1;max-width:none}.gl-zoom{right:10px;top:auto;bottom:auto;margin-top:0;top:116px}
+ .globe .lab-top{min-height:104px}
+}
+@media(forced-colors:active){.gl-looks [aria-pressed=true]::before{background:Highlight}}

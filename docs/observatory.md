@@ -82,6 +82,20 @@ A voice has: `kind` (`practice`, a living tradition; `belief`; `text`, words of 
 - On a narrow screen only the first picture of a bench is drawn (the dial without its gears, the horizon without the sextant).
 - `node scripts/build_og.js --discovery` draws the pictures.
 
+## The Celestial Globe
+
+`celestial-globe.html` (`scripts/build_globe.py`) is one globe to turn by hand, in the dress of seven: the visitor's own, the Farnese Atlas, al-Sahli's of 1080 or 1085, Santucci's armillary sphere, Blaeu's of 1602, one from Lahore and the bronze one of Beijing.
+
+Each globe in `data/observatory/globes.json` has a story, a starting position, two or three views worth trying, what is unsure or left out, power and price, and sources. All of it stands in the page as HTML.
+
+- `globe.js` does the reckoning and needs no page: the sun of a day, the stars of a century, the turn of the globe in its stand, rising and setting, and the eye outside or inside. `draw-globe.js` draws on a canvas, without a graphics card. `globe-room.js` holds the hand, the keys, the list and the views.
+- `look` says how a globe is dressed: `skin` (its stuff), `figures` (`old`: Ptolemy's 48; `south`: with the twelve of about 1600; `all`: today's 88) and `stars` (the faintest drawn; 0 for a globe that has none).
+- `set` in a view changes only what it names. A text about a view goes away when the visitor changes the place, the day or the century, because it may no longer be true. It stays while the globe is only turned.
+- Seen from outside, the figures are mirrored, as on every real globe. The button "Look from inside" shows the sky the right way round.
+- Simplified: hours are counted by the sun (no time zones, no equation of time), days by today's calendar in every century, the tilt of the axis is that of today, and there is no air. Over 6,000 years the tilt changes by about one degree. The pictures are ours: lines and materials, not the engravings of the real globes, and the globe of Beijing carries Chinese figures that we do not draw. The page says so.
+- `expect` holds the numbers that the texts state. `node scripts/check_sky.mjs` measures them, holds the globe's sun and stars against the real sky, and checks the mirror.
+- `node scripts/build_og.js --globe` draws the pictures. Nothing the visitor does here is kept.
+
 ## The Sky Laboratory
 
 `sky-laboratory.html` (`scripts/build_laboratory.py`) holds eight experiments: phases, seasons, eclipses, the loops of the planets, gravity, the telescope, spectra and the sundial. Age of Discovery asks what one instrument showed at one moment in history; the laboratory lets visitors change the cause and see what disappears.

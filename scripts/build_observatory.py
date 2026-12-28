@@ -98,8 +98,10 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="sacred-sky.html">{es("See what they saw", "Mira lo que vieron")}</a></p></div><a href="sacred-sky.html"><img src="assets/img/sacred-sky.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="discovery"><a href="age-of-discovery.html"><img src="assets/img/age-of-discovery.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Age of Discovery", "La era de los descubrimientos")}</h2><p>{es("Measure the earth with a shadow, tell the hour with a star, catch Mars leaving its circle. Ten instruments work under your hand, from 240 BCE to 1925, and each tells what it proved, what it did not, and who paid for it.", "Mide la Tierra con una sombra, di la hora con una estrella, descubre a Marte saliéndose de su círculo. Diez instrumentos funcionan en tus manos, del 240 a. C. a 1925, y cada uno cuenta lo que probó, lo que no, y quién pagó por ello.")}</p>
 <p class="mu-row"><a class="ob-go" href="age-of-discovery.html">{es("Try the instruments", "Prueba los instrumentos")}</a></p></div></section>
-<section class="ob-journey" id="laboratory"><div><h2>{es("The Sky Laboratory", "El laboratorio del cielo")}</h2><p>{es("Take summer away. Build a year without an eclipse. Throw a planet and see if it comes back. Eight experiments, each with a guess to make first and three tasks to solve.", "Quita el verano. Construye un año sin eclipses. Lanza un planeta y mira si vuelve. Ocho experimentos, cada uno con una pregunta para adivinar primero y tres tareas que resolver.")}</p>
-<p class="mu-row"><a class="ob-go" href="sky-laboratory.html">{es("Start an experiment", "Empezar un experimento")}</a></p></div><a href="sky-laboratory.html"><img src="assets/img/sky-laboratory.webp" width="960" height="540" alt="" loading="lazy"></a></section>
+<section class="ob-journey" id="globe"><div><h2>{es("The Celestial Globe", "El globo celeste")}</h2><p>{es("Hold the whole sky in your hand. Turn it through a day, tip it for another country, slide it through 6,000 years, then climb inside. It takes the dress of seven real globes, among them one of Roman marble, one that a single dot dates to 1080 or 1085, and one that an army carried off.", "Ten todo el cielo en la mano. Gíralo un día entero, inclínalo para otro país, deslízalo por 6000 años y luego entra dentro. Se viste de siete globos reales, entre ellos uno de mármol romano, otro que un solo punto fecha en 1080 o 1085, y otro que se llevó un ejército.")}</p>
+<p class="mu-row"><a class="ob-go" href="celestial-globe.html">{es("Turn the globe", "Girar el globo")}</a></p></div><a href="celestial-globe.html"><img src="assets/img/celestial-globe.webp" width="960" height="540" alt="" loading="lazy"></a></section>
+<section class="ob-journey" id="laboratory"><a href="sky-laboratory.html"><img src="assets/img/sky-laboratory.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("The Sky Laboratory", "El laboratorio del cielo")}</h2><p>{es("Take summer away. Build a year without an eclipse. Throw a planet and see if it comes back. Eight experiments, each with a guess to make first and three tasks to solve.", "Quita el verano. Construye un año sin eclipses. Lanza un planeta y mira si vuelve. Ocho experimentos, cada uno con una pregunta para adivinar primero y tres tareas que resolver.")}</p>
+<p class="mu-row"><a class="ob-go" href="sky-laboratory.html">{es("Start an experiment", "Empezar un experimento")}</a></p></div></section>
 <section class="ob-journey" id="beyond"><div><h2>{es("Beyond Earth", "Más allá de la Tierra")}</h2><p>{es("Fly from the ground to the edge of what can be seen, past ten thousand real stars and ten thousand real galaxies. Stop ten times and find out for yourself how anybody can know such distances.", "Vuela desde el suelo hasta el borde de lo que se puede ver, entre diez mil estrellas reales y diez mil galaxias reales. Detente diez veces y descubre por ti mismo cómo se pueden saber esas distancias.")}</p>
 <p class="mu-row"><a class="ob-go" href="beyond-earth.html">{es("Start the flight", "Empezar el vuelo")}</a></p></div><a href="beyond-earth.html"><img src="assets/img/beyond-earth.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="celestial"><a href="celestial-sanctuary.html"><img src="assets/img/celestial-sanctuary.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Celestial Sanctuary", "Santuario Celeste")}</h2><p>{es("Sit in quiet under the sky of tonight. Or give the year of someone you remember, and find a star whose light set out then and reaches us only now. What you keep stays with you.", "Siéntate en silencio bajo el cielo de esta noche. O da el año de alguien a quien recuerdas y encuentra una estrella cuya luz salió entonces y nos llega ahora. Lo que guardes se queda contigo.")}</p>
@@ -119,22 +121,24 @@ def search_index():
     from build_through import search_index as through
     from build_sacred import search_index as sacred
     from build_discovery import search_index as discovery
+    from build_globe import search_index as globe
     from build_laboratory import search_index as laboratory
     from build_beyond import search_index as beyond
     from build_celestial import search_index as celestial
     from build_codex import search_index as codex
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + laboratory() + beyond() + celestial() + codex()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + globe() + laboratory() + beyond() + celestial() + codex()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
     from build_sacred import write as sacred  # the third, The Sacred Sky
     from build_discovery import write as discovery  # the fourth, Age of Discovery
+    from build_globe import write as globe  # the Celestial Globe
     from build_laboratory import write as laboratory  # the Sky Laboratory
     from build_beyond import write as beyond  # the fifth, Beyond Earth
     from build_celestial import write as celestial  # the sixth, the Celestial Sanctuary
     from build_codex import write as codex  # the Celestial Codex
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); globe(ctx); laboratory(ctx); beyond(ctx); celestial(ctx); codex(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context
