@@ -206,11 +206,11 @@
       $('w-academy').hidden = false;
     }
     // The Historical Document Reader's place here, from its own list (data/documents.json). A note on a document is kept under document:<id>#<page>,<x>,<y>.
-    var papers = null;
-    function paperOf(id) { var x = (papers || []).find(function (d) { return d.id === id.split('#')[0]; }); return x ? { id: id, title: tr(x.title.en, x.title.es) + ', ' + tr('page ', 'página ') + (parseInt(id.split('#')[1], 10) || 1) } : null; }
+    var papers = c.papers && c.papers.documents || [];
+    function paperOf(id) { var x = papers.find(function (d) { return d.id === id.split('#')[0]; }); return x ? { id: id, title: tr(x.title.en, x.title.es) + ', ' + tr('page ', 'página ') + (parseInt(id.split('#')[1], 10) || 1) } : null; }
     function paperURL(id) { return 'documents/' + encodeURIComponent(id.split('#')[0]) + '.html#my-' + encodeURIComponent(id.split('#')[1] || '').replace(/%2C/g, ','); }
     function documents() {
-      if (!papers) { fetch('data/documents.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.documents) { papers = d.documents; if ($('w-documents')) documents(); if (tab === 'notes' && $('desk-items') && !$('desk-items').contains(document.activeElement)) items(); } }, function () {}); return; }
+      if (!papers.length) return;
       $('w-documents').innerHTML = '<header><h2>' + tr('Read the papers themselves', 'Lea los propios papeles') + '</h2><p>' + tr('Original letters, orders and transcripts you can zoom into, follow line by line and mark with your own notes.', 'Cartas, órdenes y transcripciones originales que puede ampliar, seguir línea por línea y marcar con sus notas.') + '</p></header><ul class="w-papers">' + papers.map(function (d) {
         return '<li><a href="documents/' + esc(d.id) + '.html"><img src="' + esc(d.small) + '" alt="" loading="lazy" decoding="async"><span><b>' + esc(tr(d.title.en, d.title.es)) + '</b><small>' + esc(tr(d.date.en, d.date.es)) + '</small></span></a></li>';
       }).join('') + '</ul><p class="w-lessons-all"><a href="documents.html">' + tr('Open the Historical Document Reader', 'Abrir el Lector de documentos históricos') + '</a></p>';

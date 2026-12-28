@@ -61,7 +61,7 @@
     glide(false); measure(); draw(); marks();
   }
   function closeOn(b) {
-    k = Math.min(.94 * room.w / (b[2] / 100 * fit.w), .7 * room.h / (b[3] / 100 * fit.h), most, 5); k = Math.max(1, k);
+    k = Math.min((tab === 'read' || tab === 'try' ? .94 : .84) * room.w / (b[2] / 100 * fit.w), .7 * room.h / (b[3] / 100 * fit.h), most, 5); k = Math.max(1, k);
     x = room.w / 2 - (b[0] + b[2] / 2) / 100 * fit.w * k; y = room.h / 2 - (b[1] + b[3] / 2) / 100 * fit.h * k;
     glide(true); draw();
   }
@@ -76,14 +76,17 @@
     lamp.style.left = (b[0] - .6) + '%'; lamp.style.top = (b[1] - up) + '%'; lamp.style.width = (b[2] + 1.2) + '%'; lamp.style.height = (b[3] + 2 * up) + '%';
     (els || []).forEach(function (el) { el.classList.add('is-lit'); el.setAttribute('aria-current', 'true'); });
     lit = { page: page, box: b }; closeOn(b); tellLit();
+    // The light may be below the fold while the heading is still on view: bring the scan up.
+    var r = stage.getBoundingClientRect(), low = r.top + room.h * .7 - innerHeight; if (low > 0) scrollBy({ top: r.top - (parseFloat(main.style.getPropertyValue('--under')) || 0), behavior: calm() });
   }
   function around(els) {
     var bs = els.map(boxOf), l = Math.min.apply(0, bs.map(function (b) { return b[0]; })), t = Math.min.apply(0, bs.map(function (b) { return b[1]; }));
     return [l, t, Math.max.apply(0, bs.map(function (b) { return b[0] + b[2]; })) - l, Math.max.apply(0, bs.map(function (b) { return b[1] + b[3]; })) - t];
   }
+  function calm() { return matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; }
   function reveal(el) {
     var r = el.getBoundingClientRect(), s = document.querySelector('.rd-scan').getBoundingClientRect(), top = s.right > r.left && s.left < r.right ? Math.max(0, s.bottom) : 90;
-    if (r.top < top + 8 || r.bottom > innerHeight - 20) scrollBy({ top: r.top - top - (innerHeight - top) * .3, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    if (r.top < top + 8 || r.bottom > innerHeight - 20) scrollBy({ top: r.top - top - (innerHeight - top) * .3, behavior: calm() });
   }
   function lineAt(page, px, py) {
     var best = null, near = 1.2;

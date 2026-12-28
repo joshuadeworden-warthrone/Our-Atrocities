@@ -9,6 +9,7 @@ from build_now import ROOT, e_, es, read
 from build_academy import FOOT, OUT, tag, two
 
 HOLD = [("As written", "Tal como está"), ("Both", "Ambos")]
+SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">{}</svg>'
 def language(): return '<label class="rd-language">Language / Idioma <select id="rd-language"><option value="en">English</option><option value="es">Español</option></select></label>'
 def meaning(d): return ("In plain English", "En español") if d["read_as"] == "plain" else ("In English", "En español")
 
@@ -110,7 +111,7 @@ def page(ctx, d):
 <h1 data-es="{e_(d["title"]["es"])}">{e_(d["title"]["en"])}</h1><p class="rd-who">{two(d["who"])}. {two(d["date"])}</p>
 {"".join(tag("p", t, ' class="rd-scene"') for t in d["scene"])}{f'<p class="rd-content">{es("Content note: ", "Aviso de contenido: ")}{two(d["content"])}</p>' if "content" in d else ""}</header>
 <div class="rd-desk"><section class="rd-scan" aria-label="The scan" data-es-label="La imagen"><div class="rd-stage" id="rd-stage">{"".join(scan(d, i, p, root) for i, p in enumerate(d["pages"]))}</div>
-<div class="rd-bar" id="rd-bar" hidden><div class="rd-pager" role="group" aria-label="Pages" data-es-label="Páginas">{pager}</div><div class="rd-tools" role="group" aria-label="Zoom">{B("ink", "Darken faint ink", "Oscurecer la tinta débil", "◐")}{B("out", "Zoom out", "Alejar", "−")}{B("in", "Zoom in", "Acercar", "+")}{B("fit", "Show the whole page", "Ver la página entera", "⤢")}</div></div><p class="rd-hint" id="rd-hint" role="status"></p></section>
+<div class="rd-bar" id="rd-bar" hidden><div class="rd-pager" role="group" aria-label="Pages" data-es-label="Páginas">{pager}</div><div class="rd-tools" role="group" aria-label="Zoom">{B("ink", "Darken faint ink", "Oscurecer la tinta débil", SVG.format('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'))}{B("out", "Zoom out", "Alejar", "−")}{B("in", "Zoom in", "Acercar", "+")}{B("fit", "Show the whole page", "Ver la página entera", SVG.format('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'))}</div></div><p class="rd-hint" id="rd-hint" role="status"></p></section>
 <div class="rd-side"><div class="rd-tabs" role="tablist" aria-label="Ways to read" data-es-label="Formas de leer" id="rd-tabs" hidden>{tabs}</div>
 <section class="rd-panel" id="read" aria-labelledby="read-h"><h2 id="read-h" data-es="Línea por línea">Line by line</h2><p class="rd-help" data-es="Pulse una línea para verla en la imagen, o pulse la imagen para encontrar la línea.">Press a line to see it on the scan, or press the scan to find the line.</p>
 <div class="rd-show" role="group" aria-label="What to show" data-es-label="Qué mostrar" hidden>{show}</div><div class="rd-words" data-show="both">{"".join(words(d, i, p) for i, p in enumerate(d["pages"]))}</div></section>

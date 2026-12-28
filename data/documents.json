@@ -1,5 +1,5 @@
 {
- "_note": "The documents of the Historical Document Reader, in order. Written from data/documents/ by scripts/build_documents.py.",
+ "_note": "The documents of the Historical Document Reader, in order. Keep the ids here; scripts/build_documents.py fills in the rest from data/documents/.",
  "documents": [
   {
    "id": "annie-davis-letter",
@@ -26,10 +26,6 @@
    },
    "lang": "en",
    "small": "assets/documents/annie-davis-letter-1-small.webp",
-   "alt": {
-    "en": "A letter in brown ink on lined paper, folded once, signed Annie Davis",
-    "es": "Carta en tinta marrón sobre papel rayado, doblada una vez, firmada Annie Davis"
-   },
    "pages": 2
   },
   {
@@ -57,10 +53,6 @@
    },
    "lang": "en",
    "small": "assets/documents/executive-order-9066-1-small.webp",
-   "alt": {
-    "en": "Page 1 of a typed executive order",
-    "es": "Página 1 de una orden ejecutiva mecanografiada"
-   },
    "pages": 3
   },
   {
@@ -88,10 +80,6 @@
    },
    "lang": "de",
    "small": "assets/documents/himmler-posen-speech-1-small.webp",
-   "alt": {
-    "en": "Page 64 of a typed German speech on yellowed paper",
-    "es": "Página 64 de un discurso mecanografiado en alemán sobre papel amarillento"
-   },
    "pages": 4
   }
  ]

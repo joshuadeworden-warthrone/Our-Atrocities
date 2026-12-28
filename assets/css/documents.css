@@ -58,7 +58,7 @@
 .rd-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding-top:8px}
 .rd-pager,.rd-tools{display:flex;flex-wrap:wrap;gap:4px}
 .rd-bar button{min-width:44px;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--soft);font:500 14px var(--sans);cursor:pointer}
-.rd-tools button{font-size:20px;line-height:1;padding:0}
+.rd-tools button{display:grid;place-items:center;font-size:20px;line-height:1;padding:0}
 .rd-bar button:hover:not(:disabled){background:#2a251e;color:var(--text)}
 .rd-bar button[aria-pressed=true]{background:#2f2920;color:var(--lamp)}
 .rd-bar button:disabled{opacity:.35;cursor:default}
@@ -91,7 +91,7 @@
 .rd-words[data-show=written] .rd-means,.rd-words[data-show=means] .rd-line{display:none}
 .rd-words[data-show=means] .rd-means{margin-bottom:6px;font-size:17px}
 .rd .rd-skip{margin:12px 0;font-size:14px;color:var(--muted)}
-.rd-notes,.rd .rd-pins{margin-top:18px}
+.rd .rd-notes,.rd .rd-pins{margin-top:18px}
 .rd-notes li,.rd-pins li{border-top:1px solid var(--rule)}
 .rd-ask{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:56px;padding:13px 0;border:0;background:none;color:var(--text);font:500 18px/1.35 var(--serif);text-align:left;cursor:pointer}
 .rd-ask:hover{color:var(--lamp)}
@@ -128,7 +128,7 @@
  .rd-pager{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rd-pager button{flex:none}
  .rd-tools{flex:none;flex-wrap:nowrap;gap:0}
  .rd .rd-hint:empty{display:none}
- .rd-tabs{margin-bottom:16px}.rd-tabs button{padding:0 11px}
+ .rd-tabs{margin-bottom:16px}.rd-tabs button{padding:0 9px;font-size:14.5px}
  .rd-line{padding-inline:8px;font-size:15px}
  .rd-shelf a{align-items:start}
  .rd-card>span{font-size:15px}
