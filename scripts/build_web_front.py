@@ -198,7 +198,7 @@ class Front:
         news = "".join(f'<li><a href="#web={c["web"]}&amp;point={c["point"]}"><time datetime="{c["date"]}">{day(c["date"])}</time><b>{esc(self.points[c["web"] + "/" + c["point"]]["name"])}</b><span>{esc(c["says"])}</span><small>{esc(self.webs[c["web"]]["title"])}</small></a></li>' for c in self.topics["changes"][:3])
         import build_network
         subjects = "".join(f'<a href="web/{s["id"]}.html"><img src="{build_network.small(build_network.picture(s["picture"]), 320)[0]}" alt="" width="104" height="130" loading="lazy" decoding="async"><b>{esc(s["name"]["en"])}</b><span>{esc(s["lead"]["en"])}</span></a>' for s in build_network.subjects())
-        return (f'<section class="tw-group" aria-labelledby="tw-g-subjects"><h2 id="tw-g-subjects">Start from one person</h2><p class="tw-sub">Life, documents, film, sky and open questions on one page, read from the same records as the rest of the site.</p><div class="tw-subjects">{subjects}</div></section>'
+        return (f'<section class="tw-group" aria-labelledby="tw-g-subjects"><h2 id="tw-g-subjects">Start from one person</h2><p class="tw-sub">Life, documents and open questions on one page, read from the same records as the rest of the site.</p><div class="tw-subjects">{subjects}</div></section>'
                 + "".join(self.group(**g) for g in self.front["groups"])
                 + self.group("wars", self.chain["title"], self.chain["short"], wars, self.timeline())
                 + '<h2>More ways to read a web</h2><div class="tw-ways">' + "".join(f'<a href="{esc(h)}">{i}<b>{esc(t)}</b><span>{esc(s)}</span></a>' for h, t, s, i in ways) + "</div>"

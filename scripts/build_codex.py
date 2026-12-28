@@ -94,7 +94,7 @@ def record(ctx, d, r, before, after, known):
         if m in FILM: f = json.loads((ROOT / "data/museum" / FILM[m][1]).read_text(encoding="utf-8")); doors.append({"title": f["title"], "url": FILM[m][0], "do": ("Watch the film in the Virtual Museum", "Mira la película en el Museo Virtual")})
         else: doors.append({"title": MORE[m], "url": f"events/{m}.html", "do": ("Read the record in the Evidence Vault", "Lee el registro en la Bóveda de evidencias")})
     from build_network import back
-    if home := back(f"codex:{r['id']}"): doors.append({"title": {"en": home[1], "es": home[2]}, "url": home[0], "do": ("Life, documents, film and sky on one page", "Vida, documentos, película y cielo en una página")})
+    if home := back(f"codex:{r['id']}"): doors.append({"title": {"en": home[1], "es": home[2]}, "url": home[0], "do": ("Life, documents and sources on one page", "Vida, documentos y fuentes en una página")})
     def source(n, s):
         if s[0] == "@": t = known[s[1:]]; return f'<li id="source-{n}"><a href="{root}{t["url"]}">{two(t["title"])}</a>, {es(*t["where"])}. {es("This part of the Observatory lists its own sources.", "Esta parte del Observatorio cita sus propias fuentes.")}</li>'
         t = d["sources"][s]; return f'<li id="source-{n}"><a href="{e_(t["url"])}" rel="noopener" lang="en">{e_(t["title"])}</a>, {e_(t["who"])}.</li>'
