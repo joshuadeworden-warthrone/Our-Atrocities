@@ -1,0 +1,17 @@
+/* Beyond Earth: the room of Sky Through Time and the instruments of Age of Discovery (through.css, discovery.css), with all of space behind them */
+.beyond .tt-stage{background:#04060b}.beyond #tt-view{touch-action:pan-y;cursor:grab}.beyond .tt-stage.measuring #tt-view{cursor:ew-resize}
+.beyond .tt-rail li{flex-basis:140px}.beyond .tt-rail b{font-size:16px}.beyond .tt-room{height:calc(100svh - 254px)}
+.beyond #tt-view canvas,.beyond #tt-view .be-lines{position:absolute;inset:0;width:100%;height:100%;opacity:1;transition:opacity .5s ease}.beyond .measuring #tt-view canvas{opacity:.09}.beyond .measuring #tt-view .be-lines{opacity:0}
+.beyond #be-bench{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}.beyond .measuring #be-bench{opacity:1}
+#tt-view .be-lines .orbit{fill:none;stroke:#a5824c;stroke-width:1}#tt-view .be-lines .flight{fill:none;stroke:#e69a62;stroke-width:1.3;stroke-dasharray:4 5}#tt-view .be-lines .rim{fill:#d98b5709;stroke:#e6b48f;stroke-width:3}
+#tt-view .be-lines text{font-size:13.5px;fill:#e9e2d2;paint-order:stroke;stroke:#04060bcc;stroke-width:3px}
+.beyond .tt-stage::before{content:"";position:absolute;inset:0 0 auto;height:120px;z-index:1;pointer-events:none;background:linear-gradient(#04060bd9,#04060b00)}.beyond .tt-acts{max-width:min(470px,52vw)}.be-modes{display:flex;gap:0;background:#0d1016d9;border-radius:22px}.be-modes button{background:none!important}.be-modes button[aria-pressed=true]{background:var(--bronze-lit)!important;color:#14100a}.be-modes button[disabled]{opacity:.45;cursor:default}
+.beyond #ad-choices:empty{display:none}.beyond #ad-choices{max-width:none}.beyond #ad-choices[data-many] button{min-width:44px;padding:0 10px}
+.be-go{display:block;min-height:46px;margin:-4px 0 20px;padding:0 20px;border:0;border-radius:23px;background:var(--bronze-lit);color:#14100a!important;cursor:pointer;font-weight:600!important}.be-go:hover{background:#f4dcae}body:not(.tt-live) .be-go{display:none}
+#tt-view .world{stroke-width:1.2}#tt-view .world.earth{fill:#23415a;stroke:#6e93ae}#tt-view .world.moon{fill:#8d8a82;stroke:#c2beb2}#tt-view .world.mars{fill:#8a4a32;stroke:#c98a6a}
+#tt-view .shot{fill:none;stroke:#e69a62;stroke-width:2.4}#tt-view .shot.round{stroke:#a9d6b8}#tt-view .shot.gone{stroke:#dfe6f5;stroke-dasharray:9 6}#tt-view .beam{stroke:#ffe9b0;stroke-width:3;stroke-linecap:round;opacity:.75}
+#tt-view .blue{fill:#8fc0f0}#tt-view .faint{stroke:#ffffff14;stroke-width:1}#tt-view .black{fill:#000}#tt-view .black.edge{stroke:#d9c39a;stroke-width:1}#tt-view .ember{fill:url(#glow);opacity:.16}#tt-view .red-star{fill:#e0815a}
+#tt-view .curve.warm{stroke:#e69a62}#tt-view .curve.fits{stroke:#a9d6b8;stroke-width:3.2}#tt-view .figure{stroke:#b89766aa;stroke-width:1.2}#tt-view .miss{stroke:#e69a6266;stroke-width:1}#tt-view .plate-glass{fill:#04060bcc;stroke:#a5824c88}#tt-view .swirl{fill:#c9d4ef66;stroke:#c9d4ef}
+@media(max-width:860px){.beyond .tt-room{height:auto}.beyond .tt-acts{left:14px;right:14px;max-width:none;justify-items:start}.be-modes button{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.beyond #tt-view canvas,.beyond #tt-view .be-lines,.beyond #be-bench{transition:none}}
+@media(forced-colors:active){.be-modes [aria-pressed=true]{outline:2px solid Highlight}}

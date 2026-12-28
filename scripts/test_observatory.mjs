@@ -1,7 +1,7 @@
 // The Celestial Observatory: the sky answers to finger, mouse and keys, tells its date and place, finds things, plays, keeps its choices only in the browser, and still
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
-// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery)
+// Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through sacred discovery beyond)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -52,6 +52,32 @@ const parts={
   // without data, and without a script, every discovery can still be read
   v=await open({fails:true,routes:p=>p.route('**/benches.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
   v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
+ },
+ // Beyond Earth: the flight, its stops, the experiment at each, and all of it readable when nothing moves
+ async beyond(){
+  const path='beyond-earth.html',open=async(o={})=>{const v=await visit({path,reducedMotion:'reduce',...o});if(!o.fails)await v.page.waitForSelector('body[data-ready]');return v;},S=p=>p.evaluate(()=>({stop:beyondEarth.S.stop.id,mode:beyondEarth.S.mode,choice:beyondEarth.S.choice?.id,v:beyondEarth.S.v,look:beyondEarth.space.look}));
+  let v=await open(),{page}=v;assert.equal((await S(page)).stop,'cannon');await v.says('tt-at',/^Above the earth$/);await v.says('tt-numbers',/26,300 km/);assert.equal(await page.locator('.tt-case:visible').count(),1);
+  // the earth itself is drawn, and by day it has colors
+  await page.waitForFunction(()=>beyondEarth.space.pictures.earth);await page.waitForTimeout(200);const blue=await page.evaluate(()=>{const c=document.querySelector('#tt-view canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i+2]>70&&d[i+2]>d[i]*1.3)n++;return n/(d.length/4);});assert.ok(blue>.02,'the blue earth '+blue);
+  // a stop is reached by its name, the slider flies, and the words follow the distance
+  await page.click('[data-case=s2]');assert.equal(new URL(page.url()).hash,'#s2');await v.says('tt-at',/^The Milky Way$/);await page.focus('#tt-slide');await page.keyboard.press('End');await v.says('tt-at',/^The edge/);assert.equal((await S(page)).stop,'relic');await page.keyboard.press('Home');assert.equal((await S(page)).stop,'cannon');
+  // a drag turns space and leaves the distance alone; the arrows turn it too; the page itself stays
+  const box=await page.locator('#tt-view').boundingBox(),x=box.x+box.width/3,y=box.y+box.height/2,was=await S(page);await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+100,y,{steps:4});await page.mouse.up();let is=await S(page);near(was.look.lon-is.look.lon,30,2,'a drag of 100 points');assert.equal(is.v,was.v);await page.focus('#tt-view');await page.keyboard.press('ArrowUp');await page.waitForFunction(v=>beyondEarth.S.v>v,was.v);assert.deepEqual(await page.evaluate(()=>[scrollY,visualViewport.scale]),[0,1]);
+  // the experiment opens from the text, is set, and has an address of its own
+  await page.click('[data-case=cannon]');await page.click('.tt-case:visible .be-go');assert.equal(new URL(page.url()).hash,'#cannon/try');assert.equal((await S(page)).mode,'measure');await v.says('tt-numbers',/falls down/);await page.evaluate(()=>beyondEarth.setTo(7.9));await v.says('tt-numbers',/never lands/);await page.click('#ad-choices [data-choice=moon]');await v.says('tt-numbers',/never returns/);assert.equal(await page.getAttribute('#ad-choices [data-choice=moon]','aria-pressed'),'true');
+  await page.click('[data-mode=fly]');assert.equal((await S(page)).mode,'fly');assert.equal(await page.locator('#ad-choices button').count(),0);
+  // it runs and stops
+  await page.click('[data-case=voyager]');await page.click('[data-mode=measure]');await page.evaluate(()=>beyondEarth.setTo(2000));await page.click('#tt-play');await page.waitForFunction(()=>beyondEarth.S.v>2002);await page.click('#tt-play');const rest=(await S(page)).v;await page.waitForTimeout(250);assert.equal((await S(page)).v,rest);
+  // every experiment draws at both ends and in the middle of its slider, in every setting, and space draws all the way
+  const sweep=async p=>{for(const [id,from,to,choices] of await p.evaluate(()=>beyondEarth.list.map(b=>[b.id,b.slide.from,b.slide.to,b.choices.map(c=>c.id)]))){const bad=await p.evaluate(([id,from,to,choices])=>{const B=beyondEarth;B.go(B.list.find(s=>s.id===id),true,true);const out=[];for(const c of choices.length?choices:[null])for(const at of [from,(from+to)/2,to]){if(c)B.pick(c);B.setTo(at);B.show();const t=/NaN|undefined|Infinity|∞/.exec(document.querySelector('#be-bench').innerHTML+document.getElementById('tt-numbers').textContent+document.getElementById('tt-at').textContent);if(t||!document.querySelector('#be-bench svg').children.length)out.push([c,at,t?.[0]]);}return out;},[id,from,to,choices]);assert.deepEqual(bad,[],id);assert.equal(await p.locator('.tt-case:visible').getAttribute('id'),'case-'+id);}
+   const lost=await p.evaluate(()=>{const B=beyondEarth,out=[];B.mode('fly');for(let v=7.5;v<27;v+=.75){B.setTo(v);B.show();const c=document.querySelector('#tt-view canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let lit=0;for(let i=0;i<d.length;i+=16)if(d[i]+d[i+1]+d[i+2]>150)lit++;if(lit<20||/NaN|undefined|Infinity/.test(document.querySelector('.be-lines').outerHTML+document.getElementById('tt-numbers').textContent))out.push([v,lit]);}return out;});assert.deepEqual(lost,[],'something to see at every distance');};await sweep(page);await v.close();
+  // when motion is welcome, a stop is flown to, and the experiment waits for the arrival
+  v=await open({reducedMotion:'no-preference'});await v.page.click('[data-case=echo]');const passed=await v.page.evaluate(()=>new Promise(r=>{const from=beyondEarth.S.v,to=beyondEarth.S.stop.view.log;let between=false;const f=()=>{const {v,flight}=beyondEarth.S;if(v>from+.1&&v<to-.1)between=true;flight?requestAnimationFrame(f):r([between,v===to]);};f();}));assert.deepEqual(passed,[true,true]);await v.close();
+  // on a phone, in Spanish, an address leads to the experiment, and nothing is wider than the screen
+  v=await open({size:[390,844],lang:'es',hasTouch:true,hash:'#lamp/try'});assert.deepEqual((({stop,mode})=>[stop,mode])(await S(v.page)),['lamp','measure']);await v.says('tt-numbers',/veces más brillante/);await sweep(v.page);assert.ok(await v.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await v.close();
+  // without data, and without a script, every stop can still be read
+  v=await open({fails:true,routes:p=>p.route('**/stops.json*',r=>r.abort())});await v.page.waitForSelector('body[data-failed]');assert.ok(await v.page.isVisible('#tt-status'));assert.equal(await v.page.locator('.tt-case:visible').count(),10);await v.close();
+  v=await open({fails:true,javaScriptEnabled:false});assert.equal(await v.page.locator('.tt-case:visible').count(),10);assert.equal(await v.page.locator('.be-go:visible').count(),0);await v.close();
  },
  // Sky Through Time: a record is chosen, tested, run and turned; its address leads back to it; and it can be read when nothing moves
  async through(){

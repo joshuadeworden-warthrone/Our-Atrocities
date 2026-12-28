@@ -89,6 +89,8 @@ def page(ctx, found):
 <p class="mu-row"><a class="ob-go" href="sacred-sky.html">{es("See what they saw", "Mira lo que vieron")}</a></p></div><a href="sacred-sky.html"><img src="assets/img/sacred-sky.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 <section class="ob-journey" id="discovery"><a href="age-of-discovery.html"><img src="assets/img/age-of-discovery.webp" width="960" height="540" alt="" loading="lazy"></a><div><h2>{es("Age of Discovery", "La era de los descubrimientos")}</h2><p>{es("Measure the earth with a shadow, tell the hour with a star, catch Mars leaving its circle. Ten instruments work under your hand, from 240 BCE to 1925, and each tells what it proved, what it did not, and who paid for it.", "Mide la Tierra con una sombra, di la hora con una estrella, descubre a Marte saliéndose de su círculo. Diez instrumentos funcionan en tus manos, del 240 a. C. a 1925, y cada uno cuenta lo que probó, lo que no, y quién pagó por ello.")}</p>
 <p class="mu-row"><a class="ob-go" href="age-of-discovery.html">{es("Try the instruments", "Prueba los instrumentos")}</a></p></div></section>
+<section class="ob-journey" id="beyond"><div><h2>{es("Beyond Earth", "Más allá de la Tierra")}</h2><p>{es("Fly from the ground to the edge of what can be seen, past ten thousand real stars and ten thousand real galaxies. Stop ten times and find out for yourself how anybody can know such distances.", "Vuela desde el suelo hasta el borde de lo que se puede ver, entre diez mil estrellas reales y diez mil galaxias reales. Detente diez veces y descubre por ti mismo cómo se pueden saber esas distancias.")}</p>
+<p class="mu-row"><a class="ob-go" href="beyond-earth.html">{es("Start the flight", "Empezar el vuelo")}</a></p></div><a href="beyond-earth.html"><img src="assets/img/beyond-earth.webp" width="960" height="540" alt="" loading="lazy"></a></section>
 {journey()}
 <section aria-labelledby="ob-h-words"><h2 id="ob-h-words">{es("The sky in words", "El cielo en palabras")}</h2><div id="ob-words"><p>{es("What stands in the sky appears here once it has loaded.", "Lo que hay en el cielo aparece aquí cuando se carga.")}</p></div></section>
 <section aria-labelledby="ob-h-trust"><h2 id="ob-h-trust">{es("How far you can trust it", "Hasta dónde puedes fiarte")}</h2><p id="ob-sure" class="ob-sure"></p><dl class="ob-trust">{"".join(f"<div><dt>{es(a, b)}</dt><dd>{es(c, d)}</dd></div>" for a, b, c, d in TRUST)}</dl><p>{es("Astronomy measures where things are. Astrology claims that they shape our lives, and no test has shown that they do. This Observatory tells what people believed about the sky, and says so when it is a belief.", "La astronomía mide dónde están las cosas. La astrología afirma que moldean nuestra vida, y ninguna prueba lo ha demostrado. Este Observatorio cuenta lo que la gente creyó sobre el cielo, y lo dice cuando es una creencia.")}</p></section>
@@ -102,14 +104,16 @@ def search_index():
     from build_through import search_index as through
     from build_sacred import search_index as sacred
     from build_discovery import search_index as discovery
+    from build_beyond import search_index as beyond
     out = [{"name": "The Celestial Observatory", "es": "El Observatorio Celeste", "find": "living sky planetarium stars planets moon astronomy constellations eclipse cielo estrellas planetas luna astronomía", "url": "observatory.html"}]
-    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery()
+    return out + [{"name": m["title"]["en"], "es": m["title"]["es"], "find": f'{m["place"]["en"]} {m["place"]["es"]} {m["text"]["en"]}', "url": f'observatory.html#moment={m["id"]}'} for m in moments()] + through() + sacred() + discovery() + beyond()
 
 def write(ctx):
     from build_through import write as through  # the second experience, Sky Through Time
     from build_sacred import write as sacred  # the third, The Sacred Sky
     from build_discovery import write as discovery  # the fourth, Age of Discovery
-    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); return found
+    from build_beyond import write as beyond  # the fifth, Beyond Earth
+    found = moments(); (ROOT / "observatory.html").write_text(page(ctx, found), encoding="utf-8"); through(ctx); sacred(ctx); discovery(ctx); beyond(ctx); return found
 
 if __name__ == "__main__":
     from build_pages import observatory_context
