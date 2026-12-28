@@ -45,7 +45,7 @@
  function importFile(f){if(!f||f.size>5*1024*1024){msg(tr('Choose a JSON backup under 5 MB.','Seleccione una copia JSON de menos de 5 MB.'));return;}f.text().then(function(txt){var d=JSON.parse(txt);if(d.version!==1||!d.saved||!d.notes||typeof d.notes!=='object'||Array.isArray(d.notes))throw Error('Invalid backup');var all=['record','collection','source'].every(function(k){return Array.isArray(d.saved[k])&&d.saved[k].every(function(x){return typeof x==='string'&&x.length<500;});});if(!all)throw Error('Invalid backup');
   var before=everything(),n;
   try{var ok=true,joined=0,merged=Object.assign(Object.create(null),R.notes());['record','collection','source'].forEach(function(k){ok=R.write(R.keys[k],Array.from(new Set(R.ids(k).concat(d.saved[k]))))&&ok;});
-   Object.keys(d.notes).filter(function(k){return /^(record|collection|source|web|person):/.test(k)&&k.length<700&&typeof d.notes[k]==='string';}).forEach(function(k){var theirs=d.notes[k].slice(0,100000),both=joinNotes(merged[k],theirs);if(both!==merged[k]&&both!==theirs)joined++;merged[k]=both;});
+   Object.keys(d.notes).filter(function(k){return /^(record|collection|source|web|person|document):/.test(k)&&k.length<700&&typeof d.notes[k]==='string';}).forEach(function(k){var theirs=d.notes[k].slice(0,100000),both=joinNotes(merged[k],theirs);if(both!==merged[k]&&both!==theirs)joined++;merged[k]=both;});
    ok=R.write(R.keys.notes,merged)&&(n=OAClassroom.restore(d.classroom))&&OAWebSave.merge(d.investigations)&&OAProjects.merge(d.people,d.projects,n)&&ok;if(!ok)throw Error('Storage unavailable');n.notes=joined;
   }catch(e){putBack(before);throw e;}
   // A browser that held nothing now holds just what the file does, so the file is its backup.

@@ -70,6 +70,7 @@ LESS = [  # The quiet row at the foot
 QUIET = [  # Views inside a page of the menu. Not listed in it, but Theia's line opens them, and a visitor who pinned one keeps the pin
     ("wall", "people/names.html", "Wall of names", "Muro de nombres", "wall", "remembrance wall memorial names human cost muro del recuerdo nombres"),
     ("academy", "academy.html", "Historical Literacy Academy", "Academia de Alfabetización Histórica", "education", "learn lessons course source evaluation sourcing bias propaganda misinformation critical thinking who is speaking aprender lecciones curso fuentes sesgo propaganda desinformacion pensamiento critico"),
+    ("documents", "documents.html", "Historical Document Reader", "Lector de documentos históricos", "find", "read original papers letters scans primary sources archive transcription transcribe translate translation zoom annotate handwriting leer documentos originales cartas manuscritos transcripcion traduccion"),
 ]
 # A few words on what each place is. Computers show them; a phone has no room.
 SAYS = {
