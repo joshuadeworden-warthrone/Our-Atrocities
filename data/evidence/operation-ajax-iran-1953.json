@@ -1,0 +1,156 @@
+{
+  "event": "operation-ajax-iran-1953",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The CIA helped plan and carry out the coup that overthrew Prime Minister Mosaddeq on August 19, 1953.",
+      "label": "established",
+      "why": "The CIA's own internal history says so, in documents published by the National Security Archive, and the State Department's official history calls it a covert action.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "today's posting includes what is believed to be the CIA's first formal acknowledgement that the agency helped to plan and execute the coup",
+          "shows": "The CIA's acknowledgment."
+        },
+        {
+          "source": "s3",
+          "locator": "Preface",
+          "excerpt": "the covert action that led to the overthrow of Iranian Prime Minister Dr. Mohammad Mosadeq on August 19, 1953",
+          "shows": "The State Department's description, with the date."
+        },
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "the CIA extensively stage-managed the entire coup, not only carrying it out but also preparing the groundwork for it",
+          "shows": "A historian's reading of the CIA's own account."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "British intelligence took part, with money and its network in Iran.",
+      "label": "established",
+      "why": "The CIA history's planning papers show it, and the later release names a British officer as joint planner.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "the British played a larger—though still subordinate—role in the coup than was previously known, providing part of the financing for it and using their intelligence network (led by the Rashidian brothers)",
+          "shows": "Britain's part."
+        },
+        {
+          "source": "s1",
+          "locator": "Caption on Donald Wilber",
+          "excerpt": "served as lead U.S. planner of TPAJAX (along with British SIS officer Norman Darbyshire)",
+          "shows": "A British officer planned it with the CIA's man."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "General Zahedi and his fellow officers were given at least $50,000 before the coup.",
+      "label": "well-documented",
+      "why": "A historian reports it from the CIA's planning papers. The papers themselves have not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "The documents indicate that Fazlollah Zahedi and his military colleagues were given large sums of money (at least $50,000) before the coup, perhaps to buy their support.",
+          "shows": "The payment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "For decades the United States government kept the CIA's role out of its official record.",
+      "label": "established",
+      "why": "The State Department says its 1989 history left the covert action out, and the CIA blacked out the operation's name when it first released its own history.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Preface",
+          "excerpt": "However, it did not provide any documentation on the role of the Central Intelligence Agency (CIA) in the formulation of U.S. policy toward Iran or documentation on the covert action",
+          "shows": "What the 1989 official history left out."
+        },
+        {
+          "source": "s1",
+          "locator": "Second paragraph",
+          "excerpt": "The agency released a heavily excised version of the account in 1981 in response to an ACLU lawsuit, but it blacked out all references to TPAJAX",
+          "shows": "What the CIA withheld in 1981."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The coup was a popular uprising for the shah, not a foreign operation.",
+      "label": "disproven",
+      "why": "The CIA's own histories and the State Department's official history describe a covert operation that the United States planned and paid for. Iranians took part, which the next claim rates, but the opened records rule out an uprising with no foreign hand.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "the argument that is commonly made in Iranian monarchist exile circles that the coup was a legitimate \"popular uprising\" on behalf of the shah",
+          "shows": "The claim, as a historian reports it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "the CIA's first formal acknowledgement that the agency helped to plan and execute the coup",
+          "shows": "The CIA's acknowledgment."
+        },
+        {
+          "source": "s3",
+          "locator": "Preface",
+          "excerpt": "the covert action that led to the overthrow of Iranian Prime Minister Dr. Mohammad Mosadeq on August 19, 1953",
+          "shows": "The official history."
+        },
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "These documents make clear that the CIA was prepared to go forward with the coup even if the shah opposed it.",
+          "shows": "The planning did not depend on the shah."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "The CIA, more than Iranian actors, decided the outcome.",
+      "label": "contested",
+      "why": "One historian reads the CIA's account as showing the agency stage-managed the whole coup. The archive that published the later documents says how to divide responsibility among Iranians and outsiders is still in dispute and may never be settled.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "the CIA extensively stage-managed the entire coup, not only carrying it out but also preparing the groundwork for it by subordinating various important Iranian political actors",
+          "shows": "The case that the CIA was decisive."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Passage on the three internal histories",
+          "excerpt": "such as how to apportion responsibility for planning and carrying out the coup among all the Iranian and outside actors involved",
+          "shows": "The archive lists this among questions that may never be answered."
+        },
+        {
+          "source": "s4",
+          "locator": "Introduction by Mark Gasiorowski",
+          "excerpt": "they indicate that various clerical leaders and organizations—whose names are blanked out—were to play a major role in the coup",
+          "shows": "Iranians had a large part in the plan."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
