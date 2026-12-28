@@ -263,5 +263,31 @@
     });
   }
 
-  window.OAClaims = { enhance: enhance, load: load, plain: plain, passageURL: passageURL };
+  // Main claims with their own ratings (docs/evidence-standard.md, section 22). On a record page the list is already in the
+  // page; in the Atlas panel story.js leaves a waiting line, filled here from the same file. h.ratedList is story.js's renderer.
+  function openRated(root) {
+    var m = /^#(rated-[\w-]+)$/.exec(location.hash); if (!m) return;
+    var li = root.querySelector('[id="' + m[1] + '"]'); if (!li) return;
+    var d = li.querySelector('details'); if (d) d.open = true;
+    li.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); li.focus({ preventScroll: true });
+  }
+  function rate(e, root, h) {
+    if (!e || !root) return;
+    var box = root.querySelector('.oa-rated[data-rated]'); if (!box) return;
+    var wait = box.querySelector('.oa-rated-wait');
+    if (!wait) { openRated(root); return; }
+    if (!e.claim_ratings || !h || !h.ratedList) return;
+    load(e.id).then(function (data) {
+      if (!root.isConnected || !wait.isConnected || box.getAttribute('data-rated') !== e.id) return;
+      var html = data && h.ratedList(e, data.key_claims, data.checked);
+      if (!html) { wait.firstChild.textContent = 'The ratings could not be loaded here.'; return; }
+      var tmp = document.createElement('div'); tmp.innerHTML = html;
+      while (tmp.firstChild) box.insertBefore(tmp.firstChild, wait);
+      box.removeChild(wait);
+      openRated(root);
+    });
+  }
+  window.addEventListener('hashchange', function () { var root = document.querySelector('[data-story]'); if (root) openRated(root); });
+
+  window.OAClaims = { enhance: enhance, rate: rate, load: load, plain: plain, passageURL: passageURL };
 })();

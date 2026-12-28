@@ -481,3 +481,47 @@ Cases live in `data/serial-killers.json`, not in `events.json`, because they are
 - **The Codex names the kind of knowledge in the margin.** Measured, written down, believed, found out, today's science and not yet known stand apart on every page of `codex/`, and every statement has its source beside it. A number that measurers disagree on is given as a range. A picture says when its colors were chosen or when it is no photograph. Written by `scripts/build_codex.py` from `data/observatory/codex.json`.
 - **A place is the visitor's own business.** The browser is asked only when the visitor presses the button, the answer is rounded to about ten kilometers, and it stays in `localStorage` under `oa-observatory`.
 - Tests: `node scripts/check_sky.mjs` and `node scripts/test_observatory.mjs`.
+
+## 22. A rating for each main claim (Joshua, Dec 28 2026)
+
+One `evidence_strength` describes a whole record. The main factual claims inside a record also get their own rating, because one claim can be weaker or stronger than the record around it (an established massacre with a contested death toll).
+
+**The five ratings** are the same five keys everywhere: `established`, `well-documented`, `contested`, `unproven`, `disproven`. Their names and meanings, in English and Spanish, live in `data/evidence-ratings.json`, and any builder reads them from there. `CLAIM_LABELS` and `CLAIM_MEANS` in `assets/js/story.js` repeat them for the page; the checker stops if they differ.
+
+| Rating | Meaning (Joshua's words) | What the data must hold |
+|---|---|---|
+| Established | Supported by strong and converging evidence. | Passages from two different sources, one of them Tier 1. Nothing listed against. |
+| Well documented | Credible documentation supports the finding. | At least one supporting passage. |
+| Contested | Significant disagreement remains about the interpretation or facts. | At least one passage for and one against. |
+| Unproven | Insufficient evidence to establish the claim. | `why` says what is missing. Passages are optional. |
+| Disproven | Reliable evidence contradicts the claim. | At least one passage against. A lack of proof is unproven, not disproven. |
+
+**Where it lives.** In the record's evidence file, `data/evidence/<event id>.json`, as the list `key_claims`, beside the sentence records of section 11. The event gets `"claim_ratings": true`. A file may hold `claims`, `key_claims` or both.
+
+```json
+{
+  "id": "k2",
+  "claim": "Between 347 and 504 people were killed.",
+  "label": "contested",
+  "why": "One or two plain sentences: why this rating, and what would be needed for a higher one.",
+  "evidence": [ { "source": "s2", "locator": "Section, paragraph or page", "excerpt": "Copied word for word.", "find": "optional short run of words to link to", "shows": "What this passage establishes." } ],
+  "against": [ { "source": "s8", "locator": "...", "excerpt": "...", "shows": "..." } ],
+  "checked": "2026-12-28"
+}
+```
+
+Rules:
+- **Three to eight main claims a record.** Choose the assertions a reader would repeat: what was done, by whom, to how many, what was hidden, what a court or inquiry decided. Each is one sentence that could be shown true or false. It need not be a sentence of the record, but it must say no more than the record does.
+- **A rating rests on passages that were opened.** Every passage comes from one of the record's own sources, that source is Tier 1 or 2, and its `link_status` starts with "opened and read". Open the source again on the day you rate; never rate from memory or from the record's own wording. Never paraphrase in `excerpt`.
+- **Rate the evidence in hand.** If the source that would make a claim established has not been opened, the claim is well documented and `why` says so. A claim's rating may be lower than the record's `evidence_strength`; it should not be higher without changing the record too.
+- **Sources that repeat each other count once.** Two articles that both summarize the same study are one source for this purpose; say so in `why`.
+- **Contested needs credible evidence on both sides**, as in section 10. A denial by the party accused is not enough on its own.
+- **A record that has not been rated says so** on its page. Never fill a rating to make a record look finished.
+- **The same standard for everyone.** Same kind of claim, same kind of evidence, same rating, whoever is responsible.
+- `checked` is the day the passages for that claim were read. `key_claims_method` in the file says how.
+- A link ending `events/<event id>.html#rated-k2` opens that claim.
+- Claims records (section 10) keep rating their allegations in `claims[]` with the same five keys. They do not use `key_claims`.
+
+`scripts/check_claim_evidence.py` checks all of this and runs on every pull request. After changing a file, run it and `python3 scripts/build_pages.py`. If a record's source is removed or renumbered, the checker names the main claim that cites it.
+
+**Rolling it out.** Published records with Tier 1 sources first, a few at a time, each batch its own pull request.

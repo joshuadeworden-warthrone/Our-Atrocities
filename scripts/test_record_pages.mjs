@@ -27,7 +27,7 @@ try{
     }
     const el=document.querySelector('#story');el.querySelector('#ack')?.click();const copy=el.cloneNode(true);
     // The last two describe the marker and the borders on the globe, so a page with no map leaves them out.
-    copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.close,.oa-place-kind,.oa-see-borders').forEach(x=>x.remove());
+    copy.querySelectorAll('.oa-story-contents,.oa-reading-progress,.oa-mini-web,.oa-claim-intro,.oa-rated-wait,.close,.oa-place-kind,.oa-see-borders').forEach(x=>x.remove());
     out[id]=text(copy);}
    return out;},ids.filter((x,i)=>i%pages.length===n)))));
   const problems=await page.evaluate(async ({stories,near})=>{const bad=[];

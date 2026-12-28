@@ -1,0 +1,138 @@
+{
+  "event": "tuskegee-syphilis-study",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1932 the U.S. Public Health Service studied untreated syphilis in about 600 Black men in Macon County, Alabama: 399 who had the disease and 201 who did not.",
+      "label": "established",
+      "why": "The agency's own account and the 1973 federal panel give the same start year and the same two groups.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Background, paragraph 1",
+          "excerpt": "In 1932, the U.S. Public Health Service, working with the Tuskegee Institute, began a study to record the natural history of syphilis.",
+          "find": "began a study to record the natural history of syphilis",
+          "shows": "Who began the study, and when."
+        },
+        {
+          "source": "s1",
+          "locator": "Background, paragraph 1",
+          "excerpt": "The study initially involved 600 Black men – 399 with syphilis, 201 who did not have the disease.",
+          "find": "399 with syphilis, 201 who did not have the disease",
+          "shows": "The number of men and the two groups."
+        },
+        {
+          "source": "s5",
+          "locator": "Final report, background paper quoted before the panel's conclusions on charges I-A and I-B",
+          "excerpt": "The original study group was composed of 399 of these men who had received no therapy and who gave historical and laboratory evidence of syphilis which had progressed beyond the infectious stages. A total of 201 men comparable in age and environment and judged by serology, history, and physical examination to be free of syphilis were selected to be the control group.",
+          "shows": "The federal panel's report gives the same two groups."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The men gave no informed consent and were told they were being treated for \"bad blood\".",
+      "label": "established",
+      "why": "The agency says so itself, the 1973 panel found no evidence of consent, and a historian who read the study's files reached the same finding.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Background, paragraph 1",
+          "excerpt": "Participants’ informed consent was not collected. Researchers told the men they were being treated for “bad blood,” a local term used to describe several ailments, including syphilis, anemia, and fatigue.",
+          "find": "informed consent was not collected",
+          "shows": "No consent was collected, and what the men were told."
+        },
+        {
+          "source": "s5",
+          "locator": "Final report, panel judgments on charge I-A, judgment 1",
+          "excerpt": "Nevertheless one fundamental ethical rule is that a person should not be subjected to avoidable risk of death or physical harm unless he freely and intelligently consents. There is no evidence that such consent was obtained from the participants in this study.",
+          "shows": "The federal panel found no evidence of consent."
+        },
+        {
+          "source": "s6",
+          "locator": "Section on enlisting the subjects",
+          "excerpt": "The USPHS did not tell the men that they were participants in an experiment; on the contrary, the subjects believed they were being treated for \"bad blood\" - the rural South's colloquialism for syphilis.",
+          "shows": "A historian working from the study's records: the men were not told it was an experiment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Penicillin became the standard treatment for syphilis while the study was running, and the men were not offered it.",
+      "label": "established",
+      "why": "The agency's own account, the 1973 panel and a historian agree. They give different years for when penicillin became widely available (1943, the early 1950s, 1953), not different facts about the men.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Spotlight after the background",
+          "excerpt": "By 1943, penicillin was the treatment of choice for syphilis and becoming widely available, but the participants in the study were not offered treatment.",
+          "find": "the participants in the study were not offered treatment",
+          "shows": "The men were not offered penicillin."
+        },
+        {
+          "source": "s5",
+          "locator": "Final report, panel judgments on charge I-B",
+          "excerpt": "Withholding of penicillin, after it became generally available, amplified the injustice to which this group of human beings had already been subjected.",
+          "shows": "The federal panel treats the withholding as a fact and judges it."
+        },
+        {
+          "source": "s6",
+          "locator": "Opening section",
+          "excerpt": "When penicillin became widely available by the early 1950s as the preferred treatment for syphilis, the men did not receive therapy. In fact, on several occasions, the USPHS actually sought to prevent treatment.",
+          "shows": "A historian's account from the records agrees, and adds that the service tried to prevent treatment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "At least 28 of the men, and perhaps more than 100, died directly of syphilis.",
+      "label": "well-documented",
+      "why": "This range comes from one historian's reading of the study's own reports, and the study's records are incomplete. A health official gave a far lower count in 1969, so the exact number is not settled.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Opening section",
+          "excerpt": "At that time seventy-four of the test subjects were still alive; at least twenty-eight, but perhaps more than 100, had died directly from advanced syphilitic lesions.",
+          "shows": "The range this record uses."
+        },
+        {
+          "source": "s6",
+          "locator": "Section on the study's published reports",
+          "excerpt": "A 1955 article found that slightly more than 30 percent of the test group autopsied had died directly from advanced syphilitic lesions of either the cardiovascular or the central nervous system.",
+          "shows": "One of the study's own reports that the range rests on."
+        }
+      ],
+      "against": [
+        {
+          "source": "s8",
+          "locator": "Section \"Peter Buxtun\", on the February 1969 panel",
+          "excerpt": "Dr. Brown noted that 83 men had shown evidence of syphilis at death, but he personally believed the disease was the primary cause of death in only 7 of them (1).",
+          "shows": "A much lower count, given in 1969 by the official who then ran the division responsible for the study."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The exposure of the study led to the National Research Act and to today's rules on informed consent.",
+      "label": "well-documented",
+      "why": "One peer-reviewed account traces the law to the Senate hearings on the study. The hearing record and the law's own history have not been opened for this rating.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Section after \"Peter Buxtun\", on the 1973 hearings",
+          "excerpt": "In February and March 1973, Senator Edward Kennedy conducted congressional hearings into the study, which led to the passage of the National Research Act and, in turn, the establishment of institutional review boards, principles of informed consent, and protection of vulnerable populations (5).",
+          "find": "which led to the passage of the National Research Act",
+          "shows": "The hearings on the study led to the law and to the consent rules."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
