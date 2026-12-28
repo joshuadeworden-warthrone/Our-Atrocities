@@ -2954,7 +2954,7 @@
   },
   "banti": {
    "file": "banti",
-   "kind": "reconstruction",
+   "kind": "artwork",
    "alt": {
     "en": "A painting of 1857: Galileo stands upright before three churchmen at a table. The painter imagined the scene.",
     "es": "Una pintura de 1857: Galileo, de pie ante tres religiosos sentados a una mesa. El pintor imaginó la escena."
@@ -3572,7 +3572,8 @@
     "Enter the Living Sky",
     "Entrar en el Cielo Vivo"
    ]
-  ]
+  ],
+  "related": "origins-of-belief"
  },
  "making": [
   {
