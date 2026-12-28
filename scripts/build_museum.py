@@ -11,14 +11,14 @@ import hashlib, json, re
 from html import escape
 from pathlib import Path
 from build_icons import ICONS
-from build_museum_audio import fingerprint
+from build_museum_audio import fingerprint, mark_of, told
 
 ROOT = Path(__file__).resolve().parents[1]
 KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university or heritage body": "Museo, universidad u organismo de patrimonio", "Press report": "Noticia de prensa", "Primary source": "Fuente primaria", "Preprint": "Estudio aún sin revisión por pares"}
 STRENGTH = {"strong": ("Strong evidence", "Pruebas sólidas"), "moderate": ("Good evidence, some doubt", "Buenas pruebas, alguna duda"), "contested": ("Contested", "En disputa"), "weak": ("Weak evidence", "Pruebas débiles"), "unknown": ("Unknown", "Se desconoce")}
 SORTS = {"fact": ("Established", "Establecido"), "reading": ("Interpretation", "Interpretación"), "contested": ("Contested", "En disputa"), "unsupported": ("Not supported", "Sin respaldo")}  # the same four are explained in assets/js/museum/lens.js
-TURNS = {"cross", "dip", "light", "push"}  # assets/js/museum/stage.js
-PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Our reconstruction", "Nuestra reconstrucción"), "artwork": ("Artwork made later", "Obra de arte posterior"), "footage": ("Film footage", "Imágenes filmadas")}
+TURNS = ("cross", "dip", "light", "push", "arrive", "lay", "trace", "open", "rebuild")  # as in assets/js/museum/stage.js
+PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Interpretation: our reconstruction", "Interpretación: nuestra reconstrucción"), "artwork": ("Interpretation: artwork made later", "Interpretación: obra de arte posterior"), "footage": ("Film footage", "Imágenes filmadas")}
 SKY = sorted((ROOT / "assets/js/observatory").glob("*.js"))  # the Observatory, for films with a sky
 SCRIPTS = ["timeline", "clock", "stage", "photo", "footage", "map", "diagrams", "solid", "newgrange", "gobekli", "ambience", "lens", "ruler", "takehome", "store", "viewer", "player"]
 PERIODS = [("deep", 50000, 1e9, ("Before 50,000 years ago", "Hace más de 50.000 años")), ("ice", 12000, 50000, ("The Ice Age, 50,000 to 12,000 years ago", "La Edad de Hielo, hace 50.000 a 12.000 años")), ("stone", 5300, 12000, ("The first builders and farmers", "Los primeros constructores y agricultores")), ("written", 0, 5300, ("Since writing began", "Desde que existe la escritura"))]
@@ -83,6 +83,11 @@ def check(f):
         for x in s["shots"]:
             if x["type"] == "photo" and x["img"] not in f["pictures"]: stop(f"{s['id']} shows {x['img']}, which is not in pictures")
             if x["type"] not in ("photo", "map", "diagram", "model", "sky", "footage") or x.get("turn", "cross") not in TURNS: stop(f"{s['id']} has a shot or a transition of an unknown kind")
+            if x["type"] == "photo" and not (x.get("to") or x.get("path")): stop(f"a photograph in {s['id']} needs a camera: from and to, or from and a path")
+            last = x["at"]
+            for k in x.get("path", []):
+                if not last <= k["at"] < min([a for a in ats if a > x["at"]], default=n) or len(k["see"]) != 3: stop(f"the camera path at {x['at']} in {s['id']} must stay in order and within its shot")
+                last = k["at"]
             if x["type"] == "footage" and x["clip"] not in f.get("clips", {}): stop(f"{s['id']} shows the clip {x['clip']}, which is not in clips")
             if x["type"] in ("diagram", "model", "sky") and (x["name"] not in f["drawings"] or x["type"] != "diagram" and x["alt"] not in f["drawings"]): stop(f"{s['id']} shows a drawing without a description")
         for c in s["claims"]:
@@ -94,12 +99,18 @@ def check(f):
             t = f["timing"].get(lang, {}).get(s["id"])
             if not t or t["words"] != fingerprint(s, lang) or not (ROOT / "assets/museum" / f["id"] / lang / f"{s['id']}.mp3").exists():
                 stop(f"the {lang} voice of {s['id']} does not match its words. Run scripts/build_museum_audio.py {f['id']}")
+    for lang in ("en", "es"):
+        for k, text in told(f).items():
+            t = f["timing"].get("told", {}).get(lang, {}).get(k)
+            if not t or t["words"] != mark_of(text[lang]) or not (ROOT / "assets/museum" / f["id"] / lang / "told" / f"{t['file']}.mp3").exists():
+                stop(f"the {lang} description of {k} is not recorded, or its words have changed. Run scripts/build_museum_audio.py {f['id']}")
     for o in f["objects"]:
         if o["scene"] not in scenes or o["img"] not in f["pictures"]: stop(f"the object {o['id']} needs a scene and a picture")
         cite(o["src"], o["id"])
         for h in o.get("history", []): cite(h["src"], o["id"])
     for k, d in f["drawings"].items():
         if d["kind"] == "reconstruction" and not d.get("src"): stop(f"the reconstruction {k} must name the sources of its measurements")
+        if d["kind"] == "reconstruction" and not d.get("guess"): stop(f"the reconstruction {k} must say what we had to imagine, in guess")
         cite(d.get("src", []), k)
     for k, c in f.get("clips", {}).items():
         if not (c.get("credit") and c.get("license") and c.get("link") and c.get("changes")): stop(f"the clip {k} needs a credit, a license, a link and a note of what we changed")
@@ -126,6 +137,8 @@ def seconds(f, journey, lang="en"): return sum(f["timing"][lang][s["id"]]["secon
 def small(p, width=960): return next((x for x in p["files"] if x[1] <= width), p["files"][-1])
 
 def exhibition(f, header, seo, version, footer, standards):
+    from build_network import back
+    home = back(f"film:{f['id']}", "../")
     root, S, numbers = "../", f["sources"], {k: i for i, k in enumerate(f["sources"], 1)}
     ref = lambda ids: "".join(f' <sup><a href="#source-{i}" aria-label="Source {numbers[i]}">{numbers[i]}</a></sup>' for i in ids)
     pic = lambda p, cls="": f'<img src="{root}{small(p, 480)[0]}" alt="{e_(p["alt"]["en"])}" loading="lazy"{cls}>'
@@ -143,14 +156,15 @@ def exhibition(f, header, seo, version, footer, standards):
         for n, c in enumerate(s["claims"]):
             claims.append(f'<article id="claim-{s["id"]}-{n}" data-scene="{s["id"]}" data-n="{n}" tabindex="-1"><b class="mu-sort is-{c["sort"]}">{es(*SORTS[c["sort"]])}</b><p class="mu-strength is-{c["strength"]}">{es(*STRENGTH[c["strength"]])}</p><h3>{two(c["text"])}</h3><p class="mu-from"><button type="button" class="mu-link" data-go="{s["id"]}.{c["line"]}">{two(s["title"])}</button></p>'
                           f'<dl><dt>{es("What supports it", "Qué la respalda")}</dt><dd>{two(c["evidence"])}</dd><dt>{es("What limits it, or speaks against it", "Qué la limita o la contradice")}</dt><dd>{two(c["other"])}</dd></dl><ul class="mu-src">' + "".join(f'<li><a href="{e_(S[i]["url"])}" target="_blank" rel="noopener">{e_(S[i]["title"])}</a> <span>{e_(S[i]["publisher"])}{", " + str(S[i]["year"]) if S[i].get("year") else ""}. {es(S[i]["kind"], KIND[S[i]["kind"]])}</span></li>' for i in c["src"]) + "</ul></article>")
-        shown = []
+        shown = []  # (the line it comes before, its words): the pictures stand in the script where they appear in the film
         for x in s["shots"]:
             d = f["pictures"][x["img"]] if x["type"] == "photo" else f["clips"][x["clip"]] if x["type"] == "footage" else f["drawings"][x["name"]] if x["type"] != "map" else None
             t = d["alt"] if d else {"en": "A map that shows " + ", ".join(m["text"]["en"] for m in x["marks"]) + ".", "es": "Un mapa que muestra " + ", ".join(m["text"]["es"] for m in x["marks"]) + "."}
-            if t not in shown: shown.append(t)
+            if t not in [y for _, y, _ in shown]: shown.append((-(-x["at"] // 1), t, PICTURE[d["kind"]] if d else ("Map", "Mapa")))
+        seen = lambda k: "".join(f'<p class="mu-seen"><b>{es("On the screen:", "En pantalla:")}</b> <i>{es(*kind)}.</i> {two(t)}</p>' for at, t, kind in shown if at == k)
         script.append(f'<section id="scene-{s["id"]}"><h3><button type="button" class="mu-link" data-go="{s["id"]}.0">{two(s["title"])}</button></h3>' + (f'<p class="mu-careful">{two(s["care"])}</p>' if s.get("care") else "")
-                      + "".join(f'<p class="mu-line" data-mark="{s["id"]}.{n}"><button type="button" class="mu-link" data-go="{s["id"]}.{n}" aria-label="Go to this line" data-es-label="Ir a esta línea">▸</button> {two(l)}{ref(l["src"])}</p>' for n, l in enumerate(s["lines"]))
-                      + f'<details><summary>{es("What the pictures show", "Qué muestran las imágenes")}</summary><ul>{"".join(f"<li>{two(t)}</li>" for t in shown)}</ul></details><p class="mu-line mu-deep"><b>{es("Go deeper:", "Para profundizar:")}</b> {two(s["deeper"])}{ref(s["deeperSrc"])}</p></section>')
+                      + "".join(seen(n) + f'<p class="mu-line" data-mark="{s["id"]}.{n}"><button type="button" class="mu-link" data-go="{s["id"]}.{n}" aria-label="Go to this line" data-es-label="Ir a esta línea">▸</button> {two(l)}{ref(l["src"])}</p>' for n, l in enumerate(s["lines"]))
+                      + seen(len(s["lines"])) + f'<p class="mu-line mu-deep"><b>{es("Go deeper:", "Para profundizar:")}</b> {two(s["deeper"])}{ref(s["deeperSrc"])}</p></section>')
     objects = "".join(f'<li><button type="button" data-object="{o["id"]}"{" class=is-sensitive" if o.get("sensitive") else ""}>{pic(f["pictures"][o["img"]])}<b>{two(o["title"])}</b><span>{es(o["facts"][0]["v"]["en"], o["facts"][0]["v"]["es"])}</span><i>{es(*PICTURE[f["pictures"][o["img"]]["kind"]])}</i></button></li>' for o in f["objects"])
     g = f["guide"]; items = lambda x: "<ul>" + "".join(f"<li>{two(t)}</li>" for t in x) + "</ul>"; name = {s["id"]: s for s in f["scenes"]}
     guide = (f'<p>{two(g["time"])}</p><h3>{es("Students will", "El alumnado podrá")}</h3>{items(g["aims"])}<h3>{es("Before the film", "Antes de la película")}</h3>{items(g["before"])}<h3>{es("While watching", "Durante la película")}</h3><ul>'
@@ -180,37 +194,40 @@ def exhibition(f, header, seo, version, footer, standards):
 <body class="museum-film" data-mode="watch"><!-- Written by scripts/build_museum.py from data/museum/{f["id"]}.json. Edit those files, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" class="mu">
 <section class="mu-screen" id="mu-screen" aria-label="Film" data-es-label="Película" data-film="{f["id"]}" data-base="{root}" data-src="{root}data/museum/{f["id"]}.json?v={stamp(*data)}" data-timing="{root}assets/museum/{f["id"]}/timing.json?v={stamp(t_)}">
+<div class="mu-frame" id="mu-frame">
 <div class="mu-stage" id="mu-stage">
 <p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
 <p class="mu-hidden" id="mu-hidden" hidden></p>
-<p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button>
+<p class="mu-tag" id="mu-tag"></p><button type="button" class="mu-evidence" id="mu-evidence" hidden></button><button type="button" class="mu-closer" id="mu-closer" hidden>{icon(part("zoom-in"))}<span>{es("Look closer", "Mirar de cerca")}</span></button>
 <div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{", ".join(f"{root}{x[0]} {x[1]}w" for x in poster["files"])}" sizes="100vw" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
-<p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button></p></div></div>
+<p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button><button type="button" class="mu-link" data-start="described">{es("Watch with the pictures described aloud", "Ver con las imágenes descritas en voz alta")}</button></p></div></div>
 <div class="mu-ask" id="mu-ask" hidden></div>
 <div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p>{related}</div></div>
 </div>
 <p class="mu-caption" id="mu-caption" aria-hidden="true"><span></span></p>
+<div class="mu-through" aria-hidden="true"><i></i></div>
 <div class="mu-bar" role="group" aria-label="Film controls" data-es-label="Controles de la película">
 <div class="mu-line-of-time"><div class="mu-peek" id="mu-peek" aria-hidden="true" hidden></div><div class="mu-ticks" id="mu-ticks" aria-hidden="true"></div><input type="range" id="mu-time" min="0" max="1" step="0.1" value="0" aria-label="Place in the film" data-es-label="Lugar en la película"></div>
 {button("prev", "Previous scene", "Escena anterior", icon(part("previous")))}{button("play", "Play", "Reproducir", icon(part("play", "is-play") + part("pause", "is-pause")))}{button("next", "Next scene", "Escena siguiente", icon(part("next")))}
-<span class="mu-clock" id="mu-clock"></span><span class="mu-gap"></span>
+<span class="mu-clock" id="mu-clock"></span><span class="mu-where" id="mu-where"></span><span class="mu-gap"></span>
 <details class="mu-settings mu-chapters" id="mu-chapters"><summary aria-label="Chapters" data-es-label="Capítulos" title="Chapters">{icon(part("chapters"))}</summary><div><ol id="mu-chapter-list"></ol></div></details>
-{button("bookmark", "Bookmark this moment", "Marcar este momento", icon(part("save")))}{button("cc", "Subtitles", "Subtítulos", "<b>CC</b>", ' aria-pressed="true"')}{button("voice", "Voice", "Voz", icon('<path class="is-wave" d="'.join(ICONS["volume"]["svg"].rsplit('<path d="', 1))), ' aria-pressed="true"')}
+{button("sources", "Sources for this scene", "Fuentes de esta escena", icon(part("sources")), ' aria-expanded="false" aria-controls="mu-lens"')}{button("bookmark", "Bookmark this moment", "Marcar este momento", icon(part("save")))}{button("cc", "Subtitles", "Subtítulos", "<b>CC</b>", ' aria-pressed="true"')}{button("voice", "Voice", "Voz", icon('<path class="is-wave" d="'.join(ICONS["volume"]["svg"].rsplit('<path d="', 1))), ' aria-pressed="true"')}
 <details class="mu-settings" id="mu-settings"><summary aria-label="Settings" data-es-label="Ajustes" title="Settings">{icon(part("settings"))}</summary><div>
 <label>{es("Journey", "Recorrido")}<select id="set-journey">{"".join(f'<option value="{x["id"]}" data-es="{e_(x["title"]["es"])}">{e_(x["title"]["en"])}</option>' for x in f["journeys"])}</select></label>
 <label>{es("Speed", "Velocidad")}<select id="set-rate">{option([("0.75", "0.75×"), ("1", "1×"), ("1.25", "1.25×"), ("1.5", "1.5×")])}</select></label><label>{es("Volume", "Volumen")}<input type="range" id="set-volume" min="0" max="1" step="0.05"></label><label>{es("Quiet sound under the voice", "Sonido suave bajo la voz")}<input type="range" id="set-music" min="0" max="1" step="0.05"></label>
 <p class="mu-switches"><button type="button" class="btn" id="mu-music" aria-pressed="true">{es("Quiet sound", "Sonido suave")}</button><button type="button" class="btn" id="mu-audio" aria-pressed="false">{es("Listen only", "Solo escuchar")}</button><button type="button" class="btn" id="mu-help">{es("Keyboard", "Teclado")}</button></p>
-{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures in words", "Describir las imágenes con palabras")}{tick("each", "Stop after every scene", "Parar tras cada escena")}
+{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{tick("each", "Stop after every scene", "Parar tras cada escena")}
 <label>Language / Idioma<select id="set-lang">{option([("en", "English"), ("es", "Español")])}</select></label><button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
 {button("full", "Full screen", "Pantalla completa", icon(part("fullscreen")))}
+</div>
 </div>
 <aside class="mu-lens" id="mu-lens" aria-label="Evidence" data-es-label="Pruebas" hidden><button type="button" class="mu-lens-close" id="mu-unlens">{es("Close, and go on with the film", "Cerrar y seguir con la película")}</button><div class="mu-lens-body"></div></aside>
 <p class="mu-tell" id="mu-tell" aria-live="polite" hidden></p>
 <div class="mu-care" id="mu-care" hidden><p></p><button type="button" class="mu-link" id="mu-hide">{es("Hide the picture", "Ocultar la imagen")}</button><button type="button" class="mu-link" id="mu-skip">{es("Skip this scene", "Saltar esta escena")}</button></div>
 </section>
 <div class="mu-dock" id="mu-dock" role="group" aria-label="Small player" data-es-label="Reproductor pequeño" hidden><button type="button" id="mu-dock-play" aria-label="Play">{icon(part("play", "is-play") + part("pause", "is-pause"))}</button><b id="mu-dock-name"></b><span id="mu-dock-time"></span><button type="button" class="mu-link" id="mu-dock-back">{es("Back to the film", "Volver a la película")}</button></div>
-<dialog class="mu-keys" id="mu-keys" aria-labelledby="mu-keys-h"><h2 id="mu-keys-h">{es("Keyboard", "Teclado")}</h2><dl>{key("K", "Play or pause", "Reproducir o pausar")}{key("J / L", "Ten seconds back or on", "Diez segundos atrás o adelante")}{key("P / N", "Previous or next scene", "Escena anterior o siguiente")}{key("1–9", "Go to a chapter", "Ir a un capítulo")}{key("C", "Subtitles", "Subtítulos")}{key("M", "Voice", "Voz")}{key("S", "Quiet sound", "Sonido suave")}{key("A", "Listen only", "Solo escuchar")}{key("F", "Full screen", "Pantalla completa")}{key("E", "Evidence for this moment", "Pruebas de este momento")}{key("B", "Bookmark", "Marcar")}{key("?", "This list", "Esta lista")}</dl><button type="button" class="btn primary" id="mu-keys-close">{es("Close", "Cerrar")}</button></dialog>
-<p class="mu-under"><span id="mu-credit"></span><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
+<dialog class="mu-keys" id="mu-keys" aria-labelledby="mu-keys-h"><h2 id="mu-keys-h">{es("Keyboard", "Teclado")}</h2><dl>{key("K", "Play or pause", "Reproducir o pausar")}{key("J / L", "Ten seconds back or on", "Diez segundos atrás o adelante")}{key("P / N", "Previous or next scene", "Escena anterior o siguiente")}{key("1–9", "Go to a chapter", "Ir a un capítulo")}{key("C", "Subtitles", "Subtítulos")}{key("M", "Voice", "Voz")}{key("S", "Quiet sound", "Sonido suave")}{key("A", "Listen only", "Solo escuchar")}{key("F", "Full screen", "Pantalla completa")}{key("E", "Evidence for this moment", "Pruebas de este momento")}{key("O", "Sources for this scene", "Fuentes de esta escena")}{key("D", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{key("B", "Bookmark", "Marcar")}{key("?", "This list", "Esta lista")}</dl><button type="button" class="btn primary" id="mu-keys-close">{es("Close", "Cerrar")}</button></dialog>
+<p class="mu-under"><span id="mu-credit"></span><button type="button" class="mu-link mu-only-small" id="mu-sources-too">{es("Sources for this scene", "Fuentes de esta escena")}</button><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
 <noscript><p class="mu-under">The film needs JavaScript. Everything it says is written below, with every source.</p></noscript>
 <div class="mu-modes" role="tablist" aria-label="Ways to look" data-es-label="Formas de mirar"><button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="true" data-mode="watch">{es("Watch", "Ver")}</button><button type="button" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" data-mode="explore">{es("Explore", "Explorar")}</button><button type="button" role="tab" id="tab-investigate" aria-controls="panel-investigate" aria-selected="false" data-mode="investigate">{es("Investigate", "Investigar")}</button></div>
 <button type="button" class="btn mu-return" id="mu-return" hidden></button>
@@ -223,9 +240,9 @@ def exhibition(f, header, seo, version, footer, standards):
 <details id="sources"><summary><h2>{es("Sources", "Fuentes")} <span class="mu-count">{len(S)}</span></h2></summary><ol class="mu-sources">{sources}</ol>{take(("sources", "Download the list", "Descargar la lista"), ("ris", "For Zotero or EndNote", "Para Zotero o EndNote"))}</details>
 <details id="credits"><summary><h2>{es("Pictures, drawings and voice", "Imágenes, dibujos y voz")}</h2></summary><p>{two(f["voice"]["note"])} {es("The voice model is Kokoro, which is open source.", "El modelo de voz es Kokoro, de código abierto.")}</p>{"".join(f"<p>{two(t)}</p>" for t in f["making"])}<p>{es("The Spanish text is our own translation.", "El texto en español es traducción nuestra.")}</p><ul>{credits}</ul></details>
 <p class="mu-small">{state(f)}</p>
-<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
+{f'<p><a href="{home[0]}">{es(*home[1:])}</a></p>' if home else ""}<p class="cite-row"><button type="button" class="btn" data-cite-title="{e_(f["title"]["en"])}" data-cite-path="museum/{f["id"]}.html" data-cite-date="{f["checked"]}">{es("Cite this film", "Citar esta película")}</button> <a href="{root}museum.html">{es("The Virtual Museum", "El Museo Virtual")}</a> <a href="{root}report.html">{es("Report a mistake", "Informar de un error")}</a></p></section>
 </main>{foot(root, footer)}
-<script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={version}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
+<script defer src="{root}assets/js/research-tools.js?v={version}"></script><script defer src="{root}assets/js/web-save.js?v={stamp(ROOT / "assets/js/web-save.js")}"></script><script defer src="{root}assets/js/cite.js?v={version}"></script><script defer src="{root}assets/js/shared-navigation.js?v={version}"></script><script type="module" src="{root}assets/js/museum/player.js{v}"></script></body></html>
 """
 
 def lobby(all_films, header, seo, version, footer):

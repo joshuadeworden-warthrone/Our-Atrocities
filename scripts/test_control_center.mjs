@@ -13,7 +13,7 @@ async function visit(path, {store = {}, lang = 'en', size = [1440, 900], ...more
   page.on('pageerror', e => page.errors.push(e.message)); await page.goto(base + path, {waitUntil: 'load'}); return page;
 }
 const open = async page => { await page.click('.cc-launch'); await page.waitForFunction(() => document.querySelector('.cc').open && window.OAControl?.on); };
-const names = (page, q) => page.locator(q).evaluateAll(a => a.filter(e => e.getClientRects().length).map(e => (e.querySelector('b') || e).textContent.trim()));
+const names = (page, q) => page.locator(q).evaluateAll(a => a.filter(e => e.getClientRects().length).map(e => (e.querySelector('b') || (e.matches('.cc-tile') && e.querySelector('span')) || e).textContent.trim()));
 const ask = async (page, q) => { await page.fill('.cc-ask input', q); await page.waitForFunction(q => [...document.querySelectorAll('#cc-found [role=option]')].some(o => o.textContent.includes(q)), q); };
 const first = page => page.locator('#cc-found [aria-selected=true]');
 
@@ -78,7 +78,8 @@ const PARTS = {
     await page.click('.cc-chip:has-text("Save this record")'); await page.waitForFunction(() => localStorage.getItem('oa-saved-records')?.includes('my-lai-massacre')); await open(page); assert.ok(!(await names(page, '.cc-chip')).includes('Save this record'), 'not offered once saved');
     await page.click('.cc-chip:has-text("Cite")'); await page.waitForSelector('dialog[open]'); await page.context().close();
     page = await visit('sanctuary.html'); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['My altar', 'My calendar', 'My journal', 'Guided practice']); await page.context().close();
-    page = await visit('museum/galileo.html'); await open(page); assert.ok((await names(page, '.cc-own .cc-chip')).includes('Chapters')); await page.click('.cc-chip:has-text("Transcript")'); await page.waitForFunction(() => { const r = document.querySelector('#script').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); await page.context().close();
+    // A film offers its chapters once it has begun; until then the menu can start it.
+    page = await visit('museum/galileo.html'); await open(page); await page.click('.cc-chip:has-text("Play or pause")'); await page.waitForSelector('#mu-chapters', {state: 'visible'}); await open(page); assert.ok((await names(page, '.cc-own .cc-chip')).includes('Chapters')); await page.click('.cc-chip:has-text("Transcript")'); await page.waitForFunction(() => { const r = document.querySelector('#script').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }); await page.context().close();
     page = await visit('about.html'); await open(page); assert.equal(await page.locator('.cc').getByText('On this page').count(), 0); await page.context().close();
   },
   async atlas() {
@@ -114,15 +115,39 @@ const PARTS = {
   async layouts() {
     for (const [lang, size, path] of [['en', [1440, 900], 'about.html'], ['es', [1300, 700], 'about.html'], ['en', [1024, 768], 'methodology.html'], ['es', [820, 1100], 'index.html'], ['en', [390, 844], 'about.html'], ['es', [390, 844], 'atlas.html'], ['es', [320, 568], 'about.html'], ['en', [844, 390], 'about.html']]) {
       const at = `${lang} ${size}`, page = await visit(path, {lang, size, hasTouch: size[0] < 900, store: {'oa-museum': films, 'oa-saved-records': ['x'], 'oa-control-center': {layout: 'researcher', density: 'comfortable'}}}); await open(page); await page.waitForTimeout(150);
-      const r = await page.evaluate(() => { const p = document.querySelector('.cc-panel').getBoundingClientRect(), all = [...document.querySelectorAll('.cc-panel :is(a,button,input)')].filter(e => e.getClientRects().length), box = e => e.getBoundingClientRect(); return {in: p.left >= -1 && p.right <= innerWidth + 1 && p.bottom <= innerHeight + 1, page: document.documentElement.scrollWidth <= innerWidth, cut: all.filter(e => e.scrollWidth > e.clientWidth + 1 && !e.matches('input')).map(e => e.textContent), out: all.filter(e => box(e).left < p.left - 1 || box(e).right > p.right + 1).map(e => e.textContent), small: all.filter(e => box(e).height < 24 || box(e).width < 24).map(e => e.textContent), short: all.filter(e => box(e).height < 40).map(e => e.textContent)}; });
+      const r = await page.evaluate(() => { const p = document.querySelector('.cc-panel').getBoundingClientRect(), all = [...document.querySelectorAll('.cc-panel :is(a,button,input)')].filter(e => e.getClientRects().length), box = e => e.getBoundingClientRect(); return {in: p.left >= -1 && p.right <= innerWidth + 1 && p.bottom <= innerHeight + 1, page: document.documentElement.scrollWidth <= innerWidth, cut: all.filter(e => e.scrollWidth > e.clientWidth + 1 && !e.matches('input')).map(e => e.textContent), out: all.filter(e => !(innerWidth <= 650 && e.closest('.cc-asks')) && (box(e).left < p.left - 1 || box(e).right > p.right + 1)).map(e => e.textContent), small: all.filter(e => box(e).height < 24 || box(e).width < 24).map(e => e.textContent), short: all.filter(e => box(e).height < 40).map(e => e.textContent)}; });
       assert.ok(r.in && r.page, `${at}: fits ${JSON.stringify(r)}`); for (const k of ['cut', 'out', 'small']) assert.deepEqual(r[k], [], `${at}: ${k}`); if (size[0] <= 650) { assert.deepEqual(r.short, [], `${at}: big enough to touch`); assert.ok((await page.mouse.move(200, 400), await page.mouse.wheel(0, 3000), await page.waitForTimeout(150), true) && await page.evaluate(() => { return scrollY === 0 && document.querySelector('main').closest('[inert]') !== null; }), `${at}: the page behind stays still`); }
-      const reach = page.locator('.cc-less a').last(); await reach.scrollIntoViewIfNeeded(); assert.ok(await reach.evaluate(e => { const b = e.getBoundingClientRect(); return b.bottom <= innerHeight + 1 && e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }), `${at}: the last link can be reached`);
+      if (size[0] <= 650 && await page.locator('.cc-less .cc-fold[aria-expanded=false]').count()) await page.click('.cc-less .cc-fold'); const reach = page.locator('.cc-less a').last(); await reach.scrollIntoViewIfNeeded(); assert.ok(await reach.evaluate(e => { const b = e.getBoundingClientRect(); return b.bottom <= innerHeight + 1 && e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); }), `${at}: the last link can be reached`);
       if (lang === 'es') assert.ok(!/Control Center|Evidence Vault|Research workspace|Pinned|For you/.test(await page.locator('.cc').innerText()), `${at}: all in Spanish`); assert.deepEqual(page.errors, [], at); await page.context().close();
     }
   },
   async emblems() {
     let page = await visit('about.html'); await open(page); await page.waitForFunction(() => [...document.querySelectorAll('.cc-group .cc-gem')].every(i => i.naturalWidth === 96)); assert.equal(await page.locator('.cc-group .cc-gem:visible').count(), 13); assert.equal(await page.locator('.cc-group .ico:visible').count(), 0); await page.context().close();
     page = await visit('about.html', {store: {'oa-control-center': {density: 'compact'}}}); await open(page); assert.equal(await page.locator('.cc-gem:visible').count(), 0, 'compact uses the line icons'); assert.equal(await page.locator('.cc-group .ico:visible').count(), 13); await page.context().close();
+  },
+  // Three places lead, a phone shows the whole menu on one screen, and only computers say what each place is.
+  async focus() {
+    let page = await visit('methodology.html', {size: [390, 844], hasTouch: true}); await open(page); assert.deepEqual(await names(page, '.cc-top'), ['Evidence Vault', 'Atlas of Humanity', 'Human Cost']);
+    const fits = () => page.evaluate(() => { const p = document.querySelector('.cc-panel'); return p.scrollHeight <= p.clientHeight + 1; }), shown = () => names(page, '.cc-group .cc-tile'); assert.equal(await page.locator('.cc-tile small:visible').count(), 0);
+    await page.click('.cc-less .cc-fold'); assert.ok(await fits(), 'one screen'); assert.deepEqual(await shown(), [], 'the groups start folded');
+    await page.click('.cc-fold:has-text("Remembrance")'); assert.deepEqual(await shown(), ['Eternal Flame', 'Stolen Lives', 'Acts of Humanity']); assert.equal(await page.getAttribute('.cc-fold:has-text("Remembrance")', 'aria-expanded'), 'true');
+    await page.click('.cc-fold:has-text("Research")'); assert.equal((await shown()).length, 4, 'opening one closes the other'); assert.ok(await fits(), 'still one screen');
+    await page.setViewportSize({width: 1100, height: 900}); await page.waitForFunction(() => !document.querySelector('.cc-fold')); assert.equal((await shown()).length, 13, 'a wide screen has nothing to unfold'); assert.equal(await page.locator('.cc-tile small:visible').count(), 20); assert.deepEqual(page.errors, []); await page.context().close();
+    page = await visit('power.html', {size: [390, 844]}); await open(page); assert.ok((await shown()).includes('Power and Accountability'), 'the group of this page starts open'); await page.context().close();
+    page = await visit('about.html'); const word = () => page.locator('.cc-word>span').evaluateAll(a => a.filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility === 'visible').map(e => e.textContent)), width = () => page.locator('.cc-launch').evaluate(e => e.offsetWidth), was = await width();
+    assert.deepEqual(await word(), ['Control Center']); await open(page); assert.deepEqual(await word(), ['Close']); assert.equal(await width(), was, 'nothing beside the button moves'); await page.click('.cc-launch'); assert.ok(!await page.evaluate(() => document.querySelector('.cc').open), 'the same button closes');
+    await open(page); await page.click('.cc-asks a >> nth=0'); await page.waitForURL(/index\.html\?q=/); await page.waitForFunction(() => /What happened/.test(document.querySelector('#theia-answer')?.textContent), null, {timeout: 30000}); await page.context().close();
+  },
+  async hold() {
+    // With a mouse: hold, undo, hold again on the pinned place. A short press still opens the page.
+    let page = await visit('about.html'); await open(page); const pins = () => page.evaluate(() => JSON.parse(localStorage.getItem('oa-control-center') || '{}').pins || []), press = async (q, ms) => { const b = await page.locator(q).boundingBox(); await page.mouse.move(b.x + 20, b.y + 15); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
+    await press('.cc-tile[data-cc=flame]', 750); assert.deepEqual(await pins(), ['flame']); assert.match(page.url(), /about\.html$/, 'holding does not open the page'); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Eternal Flame']);
+    await page.click('.cc-told button'); assert.deepEqual(await pins(), []); await press('.cc-tile[data-cc=flame]', 750); await press('.cc-own .cc-chip[data-cc=flame]', 750); assert.deepEqual(await pins(), [], 'holding it again unpins it');
+    await press('.cc-tile[data-cc=histories]', 60); await page.waitForURL(/history\/index\.html/); await page.context().close();
+    // With a finger: a long swipe down closes, a short one does not, and a scrolled menu scrolls back first.
+    page = await visit('about.html', {size: [390, 664], hasTouch: true, isMobile: true}); await open(page); const cdp = await page.context().newCDPSession(page), touch = (type, y) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x: 200, y}]}), is = () => page.evaluate(() => document.querySelector('.cc').open), swipe = async (from, to, wait) => { await touch('touchStart', from); for (let i = 1; i <= 10; i++) { await touch('touchMove', from + (to - from) * i / 10); await page.waitForTimeout(wait); } await touch('touchEnd'); await page.waitForTimeout(250); };
+    await swipe(250, 285, 40); assert.ok(await is(), 'a small movement does nothing'); assert.equal(await page.evaluate(() => document.querySelector('.cc-panel').style.transform), '');
+    await page.evaluate(() => { document.querySelector('.cc-panel').scrollTop = 60; }); await swipe(250, 450, 12); assert.ok(await is(), 'a scrolled menu scrolls'); await page.evaluate(() => { document.querySelector('.cc-panel').scrollTop = 0; }); await swipe(250, 450, 12); assert.ok(!await is(), 'a swipe down closes'); assert.deepEqual(page.errors, []); await page.context().close();
   },
   // It opens on the screen from any part of a page, and closing it leaves the page where it was.
   async scrolled() {
@@ -155,7 +180,9 @@ const PARTS = {
     }
   },
   async weight() {
-    const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = []; assert.ok(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => /control-center\.js|control-center\.json|theia-index|emblems/.test(r.name))), 'nothing personal is fetched before the menu is used');
+    const page = await visit('about.html', {reducedMotion: 'no-preference'}), got = [];
+    const early = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname).filter(n => /control-center\.js|control-center\.json|theia-index|emblems/.test(n)).map(n => n.split('/').pop()));
+    assert.deepEqual(early, ['control-96.webp'], "before the menu is used, only the button's own emblem is fetched");
     page.on('response', async r => { if (/control-center|theia|emblems/.test(r.url())) got.push([r.url(), (await r.body().catch(() => '')).length]); }); await open(page); await page.waitForTimeout(700); assert.ok(got.reduce((n, x) => n + x[1], 0) < 170000, `opening fetches under 170 KB ${JSON.stringify(got)}`);
     assert.ok(await page.evaluate(() => document.querySelector('.cc').getAnimations({subtree: true}).every(a => a.effect.getComputedTiming().iterations !== Infinity || a.effect.target.closest('.theia-eye'))), 'nothing spins on');
   },

@@ -1,0 +1,111 @@
+# Which V-Dem country rates each self-governing state on the maps of 1900 to 1945.
+#
+# name on the map | V-Dem country code
+# Only states that governed themselves are listed. Land held by another power is shown as that, not rated.
+# A state with no line here, or no rating in that year, is shown as "Not rated". Never fill a gap by hand.
+Albania | ALB
+Argentine Republic | ARG
+Armenia | ARM
+Austria-Hungary | AUT
+Azerbaijan Democratic Republic | AZE
+Bolivia | BOL
+Brazilian Republic | BRA
+Canada | CAN
+China (rival governments) | CHN
+Commonwealth of Australia | AUS
+Czechoslovakia | CZE
+Denmark | DNK
+Dominican Republic | DOM
+Emirate of Afghanistan | AFG
+Empire of China | CHN
+Empire of Japan | JPN
+Estado Novo | PRT
+Estonia | EST
+Ethiopia | ETH
+Ethiopian Empire | ETH
+Francoist Spain | ESP
+French Fourth Republic | FRA
+French Third Republic | FRA
+Georgia | GEO
+German Empire | DEU
+Great Mongol State | MNG
+Guatemala | GTM
+Honduras | HND
+Irish Free State | IRL
+Kingdom of Afghanistan | AFG
+Kingdom of Belgium | BEL
+Kingdom of Bhutan | BTN
+Kingdom of Bulgaria | BGR
+Kingdom of Egypt | EGY
+Kingdom of Greece | GRC
+Kingdom of Hejaz and Nejd | SAU
+Kingdom of Hungary | HUN
+Kingdom of Iceland | ISL
+Kingdom of Iraq | IRQ
+Kingdom of Italy | ITA
+Kingdom of Montenegro | MNE
+Kingdom of Nepal | NPL
+Kingdom of Norway | NOR
+Kingdom of Portugal | PRT
+Kingdom of Romania | ROU
+Kingdom of Saudi Arabia | SAU
+Kingdom of Serbia | SRB
+Kingdom of Spain | ESP
+Kingdom of Sweden | SWE
+Kingdom of Thailand | THA
+Kingdom of Yemen | YEM
+Kingdom of Yugoslavia | SRB
+Korean Empire | KOR
+Lebanon | LBN
+Luxembourg | LUX
+Mexico | MEX
+Mexico (civil war, control divided) | MEX
+Mongolian People's Republic | MNG
+Nazi Germany | DEU
+Netherlands | NLD
+Oriental Republic of Uruguay | URY
+Ottoman Empire | TUR
+Pahlavi Dynasty | IRN
+Paraguay | PRY
+Portuguese Republic | PRT
+Principality of Bulgaria | BGR
+Principality of Montenegro | MNE
+Qajar Dynasty | IRN
+Qing Dynasty | CHN
+Rattanakosin Kingdom | THA
+Republic of Austria | AUT
+Republic of Chile | CHL
+Republic of China | CHN
+Republic of Colombia | COL
+Republic of Costa Rica | CRI
+Republic of Cuba | CUB
+Republic of Ecuador | ECU
+Republic of El Salvador | SLV
+Republic of Finland | FIN
+Republic of Haiti | HTI
+Republic of Latvia | LVA
+Republic of Liberia | LBR
+Republic of Lithuania | LTU
+Republic of Nicaragua | NIC
+Republic of Panama | PAN
+Republic of Peru | PER
+Republic of Turkey | TUR
+Russian Empire | RUS
+Russian Republic | RUS
+Second Hellenic Republic | GRC
+Second Polish Republic | POL
+Second Spanish Republic | ESP
+Sharifian Empire | MAR
+South Africa | ZAF
+Soviet republics | RUS
+Sultanate of Muscat and Oman | OMN
+Swiss Confederation | CHE
+Union of Soviet Socialist Republics | RUS
+Unitary State of Brazil | BRA
+United Kingdom | GBR
+United Kingdoms of Sweden and Norway | SWE
+United States of America | USA
+Venezuela | VEN
+Vichy France | FRA
+Weimar Republic | DEU
+Éire | IRL

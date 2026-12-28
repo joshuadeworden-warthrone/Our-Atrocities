@@ -1,0 +1,145 @@
+{
+  "event": "myall-creek-massacre",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On June 10, 1838, armed stockmen killed a group of Wirrayaraay men, women and children at Myall Creek.",
+      "label": "established",
+      "why": "Both trial records describe the killing, and two later accounts agree.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Judge Burton's remarks before the sentence",
+          "excerpt": "the murder was not confined to one man, but extended to many, including men, women, children, and babies hanging at their mothers breasts, in number not less than thirty human souls, slaughtered in cool blood.",
+          "shows": "The judge's description of what the trial had proved."
+        },
+        {
+          "source": "s3",
+          "locator": "Opening of the report",
+          "excerpt": "Charles Kilmaister, James Oates, Edward Foley, John Russell, John Johnstone, William Hawkins and James Parry, were indicted for wilful murder, at Myall Creek, on the 10th of June last.",
+          "shows": "The place and the date."
+        },
+        {
+          "source": "s4",
+          "locator": "Section \"Massacre\"",
+          "excerpt": "On the evening of 10 June 1838, while the station manager was away, a number of armed stockmen surrounded the Wirrayaraay people.",
+          "find": "a number of armed stockmen surrounded the Wirrayaraay people",
+          "shows": "A later account, built on the court and government documents, agrees."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Between 28 and 30 people were killed.",
+      "label": "well-documented",
+      "why": "The figures come from what was said in court and from remains seen at the site, and they sit close together. None is a count, and the National Museum of Australia says the final number was never confirmed.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "The Attorney General's opening address",
+          "excerpt": "The information only shews at the utmost the death of two men, whereas, in fact, on the same day and in the same hour the lives of 28 individuals, men, women, and children, were sacrificed without any probable cause or provocation to palliate the atrocious crime in the sight of any laws human or divine.",
+          "shows": "The prosecutor's figure at the first trial: 28."
+        },
+        {
+          "source": "s3",
+          "locator": "Judge Burton's sentence",
+          "excerpt": "Men, women, children, even babes hanging at their mothers' breasts, not less than 30 altogether of these unfortunate defenceless blacks, who were quietly reposing by their evening fire, believing themselves safe in the friendship of one of you, were suddenly surrounded by a party of horsemen",
+          "shows": "The judge's figure at the second trial: not less than 30."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"Myall Creek\", last paragraph",
+          "excerpt": "The remains of at least 28 corpses were later observed at the site, but the final death toll has never been confirmed.",
+          "find": "the final death toll has never been confirmed",
+          "shows": "Why the number is a minimum."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Eleven men were tried in November 1838 and found not guilty.",
+      "label": "established",
+      "why": "The report of the trial records the verdict, and two later accounts agree.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "End of the report",
+          "excerpt": "His Honor summed up at great length, minutely recapitulating the whole of the evidence, and the jury returned a verdict of - Not Guilty, after having retired about a quarter of an hour.",
+          "shows": "The verdict."
+        },
+        {
+          "source": "s1",
+          "locator": "Section \"First trial\"",
+          "excerpt": "Therefore, despite the damning evidence presented, the jury declared all 11 defendants to be not guilty after less than 20 minutes’ deliberation.",
+          "find": "the jury declared all 11 defendants to be not guilty",
+          "shows": "Eleven defendants, all acquitted."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Seven of the men were convicted at a second trial and hanged on December 18, 1838.",
+      "label": "established",
+      "why": "The report of the second trial records the guilty verdict and the death sentence, and two later accounts give the date of the hanging.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "The verdict",
+          "excerpt": "A Juror stated to the Court that the foreman had made a mistake, and had not delivered the verdict of the Jury, which was Guilty on the first five counts - Not Guilty on the other fifteen counts.",
+          "shows": "The guilty verdict, after the foreman first misreported it."
+        },
+        {
+          "source": "s3",
+          "locator": "After the sentence",
+          "excerpt": "His Honor passed the sentence of Death on the prisoners, who were removed from the bar.",
+          "shows": "The sentence."
+        },
+        {
+          "source": "s1",
+          "locator": "Opening paragraph",
+          "excerpt": "Early in the morning of 18 December 1838, seven men were publicly hanged at the Sydney Gaol.",
+          "find": "seven men were publicly hanged at the Sydney Gaol",
+          "shows": "The hanging and its date."
+        },
+        {
+          "source": "s4",
+          "locator": "Section \"Trials\"",
+          "excerpt": "Gipps and the Executive Council rejected petitions for clemency (DOC6419, DOC6283) and the seven men were executed on 18 December 1838 (DOC5915, DOC6286).",
+          "shows": "A second account gives the same date."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The other four men went free because the Aboriginal witness's evidence could not be used in court.",
+      "label": "contested",
+      "why": "Two careful accounts give different reasons. One says the Attorney General admitted the witness's evidence could not be used. The other says the witness disappeared. They also give him different names. The governor's despatch that would settle it has not been opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Section \"Trials\", last paragraph",
+          "excerpt": "The remaining four men were eventually released after the Attorney General admitted the evidence of Davey, an Aboriginal teenager who witnessed the massacre, could not be used (DOC6211, DOC6563) (see SUB0021 for more information about restrictions on Aboriginal people giving evidence in court).",
+          "find": "could not be used",
+          "shows": "The legal reason: his evidence could not be used."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Section \"Second trial\", last paragraph",
+          "excerpt": "Although the four remaining defendants (John Blake, James Lamb, George Palliser and Charles Toulouse) were to be prosecuted at a trial in which Yintayintin would give eyewitness testimony, this never took place – Yintayintin disappeared under mysterious circumstances and the four surviving perpetrators walked free in February 1839.",
+          "find": "Yintayintin disappeared under mysterious circumstances",
+          "shows": "A different reason: the witness disappeared."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

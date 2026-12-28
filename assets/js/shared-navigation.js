@@ -16,10 +16,28 @@
  var phone=window.matchMedia('(max-width:650px)'),stilled=[];
  // The sheet begins under the header, and always on the screen.
  function place(cc){cc.style.setProperty('--cc-top',Math.max(0,Math.min(innerHeight/3,Math.round((cc.closest('header')||cc.parentElement).getBoundingClientRect().bottom)))+'px');}
+ // On a phone the groups are folded, so the whole menu fits one screen. A tap opens one and closes the others. The group of the page you are on starts open.
+ function fold(cc,on){
+  var parts=Array.prototype.slice.call(cc.querySelectorAll('.cc-group,.cc-less')),panel=cc.querySelector('.cc-panel');
+  panel.classList.toggle('cc-folds',on);
+  parts.forEach(function(g){
+   var h=g.querySelector('.cc-h'),b=h&&h.querySelector('button');
+   if(!on){if(b){if(h.dataset.made)h.remove();else h.textContent=b.firstChild.textContent;}g.classList.remove('cc-shown');return;}
+   if(!b){
+    var name=h?h.textContent:spanish?'Más':'More',first=document.createElement('b');
+    if(!h){h=document.createElement('p');h.className='cc-h';h.dataset.made='true';g.prepend(h);}
+    b=document.createElement('button');b.type='button';b.className='cc-fold';first.textContent=name;b.append(first);h.replaceChildren(b);
+    b.addEventListener('click',function(){var open=!g.classList.contains('cc-shown');parts.forEach(function(x){show(x,open&&x===g);});if(open)g.querySelector('a:last-of-type').scrollIntoView({block:'nearest'});});
+   }
+   show(g,!!g.querySelector('a[aria-current]'));
+  });
+  function show(g,open){g.classList.toggle('cc-shown',open);var b=g.querySelector('.cc-fold');if(b)b.setAttribute('aria-expanded',String(open));}
+ }
  // On a phone the menu is a sheet over the page, so the page behind it can be neither scrolled nor reached.
  function sheet(cc,on){
   stilled.forEach(function(e){e.inert=false;});stilled=[];
   document.documentElement.classList.toggle('cc-lock',on);
+  if(cc.open)fold(cc,on);
   if(!on)return;
   place(cc);
   for(var at=cc;at&&at!==document.body;at=at.parentElement)Array.prototype.forEach.call(at.parentElement.children,function(e){if(e!==at&&!e.inert&&!/SCRIPT|STYLE/.test(e.tagName)){e.inert=true;stilled.push(e);}});
@@ -38,6 +56,8 @@
   if(spanish){
    var nav=cc.parentElement;nav.classList.add('nav-es');
    document.querySelectorAll('.cc [data-es],.cc-link [data-es],.main-row [data-es]').forEach(function(e){e.textContent=e.dataset.es;});
+   nav.querySelectorAll('[data-es-title]').forEach(function(e){e.title=e.dataset.esTitle;});
+   cc.querySelectorAll('[data-es-ask]').forEach(function(e){e.href=e.href.replace(/q=.*/,'q='+e.dataset.esAsk);});
    cc.querySelectorAll('[data-es-label]').forEach(function(e){e.setAttribute('aria-label',e.dataset.esLabel);});
    cc.querySelectorAll('[data-es-hint]').forEach(function(e){e.placeholder=e.dataset.esHint;});
    nav.lang='es';

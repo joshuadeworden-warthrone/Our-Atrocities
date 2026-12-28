@@ -4,7 +4,7 @@ import { SITS, PACES, LOOKS, HUES, CHIMES, GUIDES, SOUNDS, TYPES } from './state
 import { t, lang } from './words.js';
 
 const LOOK = { altar: 'The altar', circle: 'A circle', candle: 'A drawn candle', word: 'A word of your own', dark: 'Darkness' }, HUE = { gold: 'Gold', blue: 'Blue', green: 'Green', rose: 'Rose' };
-const SOUND = { none: 'None', fire: 'Crackling fire', wind: 'Wind', rain: 'Rain', night: 'Night' };
+const SOUND = { none: 'None', fire: 'Crackling fire', wind: 'Wind', rain: 'Rain', night: 'Night', stream: 'A stream', birds: 'Birds' };
 const GUIDE = {  // Our own words. They come one after another and ask for nothing.
   none: [['None', 'Ninguna']],
   body: [['The body', 'El cuerpo'], ['Feel where your body touches the chair or the floor.', 'Siente dónde toca tu cuerpo la silla o el suelo.'], ['Notice your hands. They have nothing to do.', 'Fíjate en tus manos. No tienen nada que hacer.'], ['Is there a place that is at ease? Stay with it, or with the whole of you.', '¿Hay algún lugar que esté a gusto? Quédate con él, o con todo tu cuerpo.']],
@@ -54,7 +54,7 @@ export function sitting(ui) {
   }
   function paint() {  // Called whenever the page is drawn: shows, changes or takes away what the session asks for
     const active = on(), s = active && now().sit, look = s ? s.look : ''; box.hidden = !active; app.classList.toggle('is-sitting', active);
-    if (active !== heard) { heard = active; if (ui.inside()) { ui.level(); sound.play(active ? s.silent ? 'none' : s.sound : state().sound); } }  // The visitor's own sound comes back afterwards
+    if (active !== heard) { heard = active; if (ui.inside()) { ui.level(); sound.play(active ? s.silent ? 'none' : s.sound : state().sound, state().mix); } }  // The visitor's own sound comes back afterwards
     if (!active) { shown = ''; return breath && rest(); }
     const key = look + s.hue + s.word; if (key !== shown) { shown = key; box.className = `s-sit is-${look} is-hue-${s.hue}`; figure.replaceChildren(...(look === 'candle' ? [flameOf()] : look === 'word' ? [el('b', {}, s.word)] : []), ring); }
     box.style.setProperty('--low', (app.querySelector('.s-now')?.offsetHeight || 0) + 'px');

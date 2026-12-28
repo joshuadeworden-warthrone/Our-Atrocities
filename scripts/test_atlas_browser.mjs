@@ -92,7 +92,8 @@ try{
  await page.waitForFunction(()=>document.querySelector('#oa-flat-world [data-place-kind=state]'));
  assert.ok(await page.locator('#oa-flat-markers [data-cluster-size]').evaluateAll(nodes=>nodes.every(n=>Number(n.dataset.clusterSize)<=10||n.dataset.colocated==='true')),'2D local cluster cap');
  const mapSvg=page.locator('#oa-map-svg'),view=()=>mapSvg.getAttribute('viewBox');
- const initialView=await view();
+ // The flat map opens where the globe was, so go home first to know the whole world's frame.
+ await page.locator('[data-map-action=home]').click();await page.waitForFunction(()=>document.querySelector('#oa-map-svg').getAttribute('viewBox')==='0 0 1000 500');const initialView=await view();
  const mapBox=await mapSvg.boundingBox();
  await page.mouse.move(mapBox.x+mapBox.width*.52,mapBox.y+mapBox.height*.55);
  await page.mouse.wheel(0,-400);await page.waitForTimeout(250);

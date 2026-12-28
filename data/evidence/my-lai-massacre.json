@@ -1,0 +1,159 @@
+{
+  "event": "my-lai-massacre",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On March 16, 1968, U.S. soldiers killed unarmed villagers at Sơn Mỹ, almost all of them old men, women and children, and met no resistance.",
+      "label": "established",
+      "why": "The Army's own inquiry found this from the testimony of U.S. personnel, and independent scholarship agrees.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Part A, The Son My Village incident",
+          "excerpt": "No resistance was encountered at this time or later in the day.",
+          "shows": "The soldiers met no resistance."
+        },
+        {
+          "source": "s9",
+          "locator": "Part A, The Son My Village incident",
+          "excerpt": "During the lst Platoon's movement through the southern half of the subhamlet, its members were involved in widespread killing of Vietnamese inhabitants (comprised almost exclusively of old men, women, and children) and also in property destruction.",
+          "shows": "Who was killed."
+        },
+        {
+          "source": "s8",
+          "locator": "Findings, part A, finding 1",
+          "excerpt": "During the period 16-19 March 1968, US Army troops of TF Barker, 11th Brigade, Americal Division, massacred a large number of noncombatants in two hamlets of Son My Village, Quang Ngai Province, Republic of Vietnam.",
+          "shows": "The inquiry's formal finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Section \"My Lai Massacre\"",
+          "excerpt": "Expecting to find a group of Vietcong (South Vietnamese guerrillas fighting the U.S. and South Vietnamese on behalf of the North Vietnamese Communist regime), the Americans instead found women, children, and elderly men preparing their breakfast.",
+          "find": "the Americans instead found women, children, and elderly men",
+          "shows": "An independent account agrees."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Between 347 and 504 people were killed.",
+      "label": "contested",
+      "why": "No count is agreed. The Army's criminal investigators estimated 347, Vietnam's government counts 504 and includes a neighboring hamlet, and the Army's inquiry said the number could not be determined: at least 175, possibly more than 400. The counts cover different areas and use different methods.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Section \"My Lai Massacre\", last paragraph",
+          "excerpt": "Estimates vary on the total number killed; the army’s Criminal Investigation Division puts the figure at 347 people, while the Vietnamese government’s figure of 504 includes those killed in a neighboring hamlet.",
+          "find": "puts the figure at 347 people",
+          "shows": "The two figures this record uses, and what the higher one includes."
+        }
+      ],
+      "against": [
+        {
+          "source": "s8",
+          "locator": "Findings, part A, finding 1",
+          "excerpt": "The precise number of Vietnamese killed cannot be determined but was at least 175 and may exceed 400.",
+          "shows": "The Army inquiry's own range is different, and it says the number cannot be determined."
+        },
+        {
+          "source": "s9",
+          "locator": "Part A, footnote to the casualty figures",
+          "excerpt": "Casualty figures cited for My Lai (4) were developed by this Inquiry solely on the basis of statements and testimony of US personnel. Separate estimates by the Criminal Investigation Division (CID) agency together with other evidence, indicate the number of Vietnamese killed in the overall area of Son My Village may have exceeded 400.",
+          "shows": "Why the inquiry's count is a minimum: it used only what U.S. personnel said."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The killings were covered up at every level of command, from the company to the division.",
+      "label": "established",
+      "why": "It is a formal finding of the Army's inquiry, and independent scholarship describes the same concealment.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Part D, Suppression and withholding of information",
+          "excerpt": "Within the Americal Division, at every command level from company to division, actions were taken or omitted which together effectively concealed the Son My incident.",
+          "find": "at every command level from company to division",
+          "shows": "The inquiry's summary of the concealment."
+        },
+        {
+          "source": "s8",
+          "locator": "Findings, part C, finding 19",
+          "excerpt": "At every command level within the Americal Division, actions were taken, both wittingly and unwittingly, which effectively suppressed information concerning the war crimes committed at Son My Village.",
+          "shows": "The formal finding. It says some of this was done unwittingly."
+        },
+        {
+          "source": "s2",
+          "locator": "Section \"Cover-Up and Trial\"",
+          "excerpt": "After the massacre, officials in both the military and the Nixon administration attempted to prevent news of the massacre from reaching the press.",
+          "shows": "An independent account of the concealment."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "Only one soldier, Lt. William Calley, was convicted: of the premeditated murder of 22 people.",
+      "label": "well-documented",
+      "why": "A newspaper report from 1971 and a later scholarly account agree. The court-martial record itself has not been opened for this rating, so no primary record stands behind it here.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Section \"Only Calley Convicted\"",
+          "excerpt": "The only American military man convicted for the murdering of civilians at Mylai is First Lieut. William L. Calley, Jr. He was found guilty last March of the murder of 22 civilians at the South Vietnamese hamlet.",
+          "shows": "Reported in September 1971, after the last murder trial ended."
+        },
+        {
+          "source": "s2",
+          "locator": "Section \"Cover-Up and Trial\"",
+          "excerpt": "The army originally charged twenty-five officers and enlisted men with crimes at My Lai or offenses related to the cover-up. Though two other officers were demoted, only Calley was convicted.",
+          "find": "only Calley was convicted",
+          "shows": "Still the only conviction, by a 2018 account."
+        },
+        {
+          "source": "s2",
+          "locator": "Section \"Cover-Up and Trial\"",
+          "excerpt": "After four months of proceedings, Calley was found guilty on twenty-two counts of premeditated murder and sentenced to life in prison.",
+          "shows": "The charge and the number of counts."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "Calley was following orders when he killed civilians.",
+      "label": "contested",
+      "why": "Calley always said so, and the Army's inquiry found that the massacre came mainly from the orders passed down the chain of command. But a court-martial acquitted his company commander of every charge over the killings.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Section \"Later Life and Apology\"",
+          "excerpt": "He added: “I did what they say I did,” but he maintained, just as he always had, that he had only been following orders.",
+          "find": "he had only been following orders",
+          "shows": "Calley's own account, which did not change."
+        },
+        {
+          "source": "s8",
+          "locator": "Findings, part A, finding 3",
+          "excerpt": "The massacre resulted primarily from the nature of the orders issued to persons in the chain of command within TF Barker.",
+          "shows": "The inquiry tied the massacre to the orders given."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Opening paragraphs",
+          "excerpt": "Capt. Ernest L. Medina was acquitted today of all charges of involvement in the killing of civilians at Mylai.",
+          "find": "was acquitted today of all charges",
+          "shows": "His company commander was acquitted of all charges over the killings."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
