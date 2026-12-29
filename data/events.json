@@ -18211,9 +18211,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Church Committee found that the CIA planned to kill at least two foreign leaders: Fidel Castro of Cuba and Patrice Lumumba of the Congo. U.S. personnel plotted to kill Castro from 1960 to 1965, using Cuban exiles and underworld figures such as Sam Giancana and John Rosselli; methods included poison cigars and a poison pen device. For Lumumba, a CIA scientist carried poison to the Congo in 1960; it was never used, and the committee found no U.S. involvement in his killing in early 1961. The committee also examined U.S. links to the deaths of Rafael Trujillo (Dominican Republic), Ngo Dinh Diem (South Vietnam) and René Schneider (Chile), finding that U.S. officials supplied weapons to Trujillo's assassins, but no evidence that they favored Diem's killing or planned Schneider's.",
-      "who_was_affected": "Castro survived. Lumumba, the Congo's first elected prime minister, was killed by others. The others named died in coups or plots that the U.S. had varying knowledge of or links to.",
-      "what_the_records_show": "The Church Committee's November 1975 interim report, 'Alleged Assassination Plots Involving Foreign Leaders,' is the main record. In 1976 President Ford issued an executive order banning political assassination, later carried into Executive Order 12333.",
+      "what_happened": "The Church Committee found that the CIA planned to kill at least two foreign leaders: Fidel Castro of Cuba and Patrice Lumumba of the Congo [s1]. U.S. personnel plotted to kill Castro from 1960 to 1965, using Cuban exiles and underworld figures such as Sam Giancana and John Rosselli; methods included poison cigars and a poison pen device [s1]. For Lumumba, a CIA scientist carried poison to the Congo in 1960; it was never used, and the committee found no U.S. involvement in his killing in early 1961 [s1]. The committee also examined U.S. links to the deaths of Rafael Trujillo (Dominican Republic), Ngo Dinh Diem (South Vietnam) and René Schneider (Chile), finding that U.S. officials supplied weapons to Trujillo's assassins, but no evidence that they favored Diem's killing or planned Schneider's [s1].",
+      "who_was_affected": "Castro survived. Lumumba, the Congo's first elected prime minister, was killed by others [s1]. The others named died in coups or plots that the U.S. had varying knowledge of or links to [s1].",
+      "what_the_records_show": "The Church Committee's November 1975 interim report, 'Alleged Assassination Plots Involving Foreign Leaders,' is the main record [s1]. President Ford wrote to Senator Frank Church on October 31, 1975 asking that it not be published; Church refused on November 4, and the report came out on November 20 [s2]. It concluded that assassination 'is incompatible with American principles, international order, and morality' [s2]. In 1976 President Ford issued an executive order banning political assassination: Executive Order 11905, signed on February 18 [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
@@ -18222,6 +18222,19 @@
             {
               "view": "The committee could not find that Presidents authorized the plots, and said 'plausible denial' had been expanded to mask decisions of the President and his staff.",
               "source_id": "s1"
+            }
+          ]
+        },
+        {
+          "question": "Should the report have been made public?",
+          "positions": [
+            {
+              "view": "President Ford asked the committee not to publish it.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Senator Church answered that 'the national interest is better served by letting the American people know the true and complete story'.",
+              "source_id": "s2"
             }
           ]
         }
@@ -18237,13 +18250,23 @@
         "archived_url": "",
         "checked": "2026-12-17",
         "link_status": "opened and read; Castro 1960-65 plots, Lumumba poison, Trujillo/Diem/Schneider findings, plausible denial confirmed (first 100,000 characters) 2026-12-17"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "CIA Assassination Plots: The Church Committee Report 50 Years Later (Briefing Book 909, November 20, 2025)",
+        "publisher": "National Security Archive, George Washington University",
+        "url": "https://nsarchive.gwu.edu/briefing-book/intelligence/2025-11-20/cia-assassination-plots-church-committee-report-50-years",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; release of the report, Ford and Church letters, Executive Order 11905 checked 2026-12-29"
       }
     ],
     "related": [
       "operation-northwoods",
       "jfk-assassination-conspiracy"
     ],
-    "last_checked": "2026-12-17",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-16",
@@ -18252,6 +18275,10 @@
       {
         "date": "2026-12-17",
         "change": "Verified: Report checked: plot count, seashell and diving suit (not found in the readable text) cut; Lumumba and Trujillo/Diem/Schneider findings matched to the report."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added a second source, the National Security Archive's account of how the report came out over President Ford's objection. Each sentence now carries its citation. The mention of Executive Order 12333 was cut until a source is opened."
       }
     ],
     "declassified": [
@@ -18272,6 +18299,9 @@
         "how": "inquiry",
         "quote": "Church Committee publishes its assassination report"
       }
+    ],
+    "additions": [
+      "Restore the link from Executive Order 11905 (1976) to Executive Order 12333 (1981) with a source."
     ]
   },
   {
@@ -39498,7 +39528,7 @@
       "federal-indian-boarding-schools",
       "homestead-act"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -39507,6 +39537,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: act date and provisions checked against the National Archives; uncited acreage figures moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the Bureau of Indian Affairs as a second source: how much land was lost, the 25-year trust period and the end of allotment in 1934."
       }
     ],
     "id": "dawes-act-allotment",
@@ -39552,9 +39586,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The General Allotment Act of February 8, 1887, known as the Dawes Act, authorized the President to break up reservation land 'held in common by the members of a tribe' into individual allotments, and to dispose of the remaining farmland to 'actual and bona fide settlers' [s1].",
-      "who_was_affected": "Native nations across the United States, whose common land was divided and partly opened to settlers [s1].",
-      "what_the_records_show": "The act itself is held by the National Archives [s1].",
+      "what_happened": "The General Allotment Act of February 8, 1887, known as the Dawes Act, authorized the President to break up reservation land 'held in common by the members of a tribe' into individual allotments, and to dispose of the remaining farmland to 'actual and bona fide settlers' [s1]. The government was to hold each parcel in trust for 25 years [s2]. The Indian Reorganization Act of 1934 ended the creation of allotments [s2].",
+      "who_was_affected": "Native nations across the United States, whose common land was divided and partly opened to settlers [s1]. By the Bureau of Indian Affairs' own account, Native-held land 'went from 138 million acres in 1887 to 48 million acres in 1934' [s2].",
+      "what_the_records_show": "The act itself is held by the National Archives [s1]. The Bureau of Indian Affairs, the agency that ran the policy, now says that two thirds of the land was lost 'in this process alone' [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -39568,6 +39602,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Federal Law and Indian Policy Overview",
+        "publisher": "US Bureau of Indian Affairs",
+        "url": "https://www.bia.gov/bia/history/IndianLawPolicy",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; land loss 1887 to 1934, trust period and end of allotment checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -39575,9 +39619,6 @@
       "text": "An act of Congress carried out by the federal government."
     },
     "review_notes": [],
-    "additions": [
-      "Cut for lack of a source on the page: the 1934 end of allotment (Indian Reorganization Act) and the fall in Native landholdings from about 138 million acres to about 48 million. Add a source (for example the Interior Department or a Tier 2 history) and restore."
-    ],
     "verified_on": "2026-12-18"
   },
   {
@@ -40605,7 +40646,7 @@
     "related": [
       "rock-springs-massacre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -40614,6 +40655,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: dates and provisions checked against the National Archives"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added two histories from the State Department: the 1888 ban on returning, the certificates, the 1905 boycott, and the terms of the 1943 repeal."
       }
     ],
     "id": "chinese-exclusion-act",
@@ -40657,10 +40702,17 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Chinese Exclusion Act, approved May 6, 1882, suspended the immigration of Chinese laborers for ten years; for the first time, federal law barred entry of an ethnic working group [s1]. The Geary Act extended it in 1892, the extension was made permanent in 1902, and Congress repealed the exclusion acts in 1943 [s1].",
-      "who_was_affected": "Chinese immigrants and Chinese Americans; the 1882 act barred courts from admitting Chinese to citizenship [s1].",
+      "what_happened": "The Chinese Exclusion Act, approved May 6, 1882, suspended the immigration of Chinese laborers for ten years; for the first time, federal law barred entry of an ethnic working group [s1]. The Geary Act extended it in 1892, the extension was made permanent in 1902, and Congress repealed the exclusion acts in 1943 [s1]. The ban covered laborers both 'skilled or unskilled' [s2]. In 1888 the Scott Act went further and made it impossible to come back after a visit to China, 'even for long-term legal residents' [s2]. The 1943 repeal came during the war, when China was an ally, and set a quota of around 105 visas a year for Chinese immigrants [s3].",
+      "who_was_affected": "Chinese immigrants and Chinese Americans; the 1882 act barred courts from admitting Chinese to citizenship [s1]. Every Chinese person traveling in or out of the country had to carry a certificate stating their status, such as laborer, scholar, diplomat or merchant [s2]. In 1905 merchants in China answered with an anti-American boycott [s2].",
       "what_the_records_show": "The act is held by the National Archives [s1].",
-      "what_those_responsible_said": [],
+      "what_those_responsible_said": [
+        {
+          "date": "1943",
+          "speaker": "President Franklin D. Roosevelt",
+          "summary": "Asking for repeal, Roosevelt called the exclusion of Chinese immigrants a 'historic mistake' and said ending it was 'important in the cause of winning the war and of establishing a secure peace'.",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -40673,6 +40725,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Chinese Immigration and the Chinese Exclusion Acts",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1866-1898/chinese-immigration",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; 1882, 1888 and 1892 acts and 1905 boycott checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Repeal of the Chinese Exclusion Act, 1943",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/milestones/1937-1945/chinese-exclusion-act-repeal",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; quota and Roosevelt statements checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -40687,7 +40759,7 @@
     "related": [
       "chinese-exclusion-act"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -40696,6 +40768,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: FRUS 1886 note checked; indemnity claim moved to additions; toll note expanded"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the 1887 diplomatic letter on the indemnity Congress paid, and a Library of Congress account of the dead, the houses burned and the arrests."
       }
     ],
     "id": "rock-springs-massacre",
@@ -40750,9 +40826,9 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On September 2, 1885, an armed mob of white miners at Rock Springs, Wyoming Territory, attacked Chinese miners and burned their village to the ground [s1]. Federal troops were sent [s1]. Those arrested were released and a grand jury refused to indict [s1].",
+      "what_happened": "On September 2, 1885, an armed mob of white miners at Rock Springs, Wyoming Territory, attacked Chinese miners and burned their village to the ground [s1]. Federal troops were sent [s1]. Those arrested were released and a grand jury refused to indict [s1]. The Library of Congress counts 28 killed, dozens more wounded and some 70 wooden houses burned [s3]. It places the attack in a labor dispute: white miners, organized by the Knights of Labor, wanted to strike for higher wages, and saw the lower-paid Chinese miners as undercutting them [s3]. Twenty-two white men were arrested and none were prosecuted [s3].",
       "who_was_affected": "Chinese miners and their community at Rock Springs.",
-      "what_the_records_show": "China's minister in Washington, Cheng Tsao Ju, wrote to Secretary of State Thomas Bayard on November 30, 1885, asking for punishment, indemnity and protection; the note and its enclosures (consul's report, testimony, coroner's inquests) are printed in Foreign Relations of the United States, 1886 [s1].",
+      "what_the_records_show": "China's minister in Washington, Cheng Tsao Ju, wrote to Secretary of State Thomas Bayard on November 30, 1885, asking for punishment, indemnity and protection; the note and its enclosures (consul's report, testimony, coroner's inquests) are printed in Foreign Relations of the United States, 1886 [s1]. Congress later voted money 'to indemnify the unfortunate Chinese for their losses sustained, at Rock Springs, in Wyoming Territory', as China's minister wrote on October 24, 1887 when returning a small part of it that had been claimed twice [s2]. The payment came to about $147,000 [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -40766,6 +40842,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Foreign Relations of the United States, 1887: the Chinese minister to Secretary Bayard on the indemnity, October 24, 1887",
+        "publisher": "US Department of State, Office of the Historian",
+        "url": "https://history.state.gov/historicaldocuments/frus1887/d197",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; indemnity voted by Congress checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Asian/Pacific American Heritage Month: The Rock Springs Massacre (May 2021)",
+        "publisher": "Library of Congress",
+        "url": "https://blogs.loc.gov/loc/2021/05/asian-pacific-american-heritage-month-the-rock-springs-massacre/",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; deaths, houses burned, arrests and payment checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -40773,15 +40869,12 @@
       "text": "Committed on US soil; the federal government paid an indemnity to China."
     },
     "review_notes": [],
-    "additions": [
-      "Congress's 1887 indemnity payment to China was cut: not in the document opened. Add with a source."
-    ],
     "verified_on": "2026-12-18"
   },
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -40790,6 +40883,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: findings in Gov. Code 8721 checked; uncited lower-estimate dispute moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added an economic study with historians' lower estimates, and set out the disagreement about the number of people under What is disputed."
       }
     ],
     "id": "mexican-repatriation-1930s",
@@ -40839,11 +40936,25 @@
     "evidence_strength": "well-documented",
     "content_warning": false,
     "sections": {
-      "what_happened": "During the Great Depression, 'government authorities and certain private sector entities in California and throughout the United States' pushed people of Mexican ancestry to leave for Mexico, coercing thousands 'in the face of threats and acts of violence' [s1]. California's legislature formally apologized in 2005 [s1].",
-      "who_was_affected": "People of Mexican descent in the United States. California's apology law estimates that two million people of Mexican ancestry were forcibly relocated to Mexico, about 1.2 million of them born in the United States, including about 400,000 American citizens and legal residents from California [s1].",
+      "what_happened": "During the Great Depression, 'government authorities and certain private sector entities in California and throughout the United States' pushed people of Mexican ancestry to leave for Mexico, coercing thousands 'in the face of threats and acts of violence' [s1]. California's legislature formally apologized in 2005 [s1]. Most of it was organized by local and state governments with the approval of federal authorities; formal federal deportations were a small part [s2]. Economists who studied the period found no gain in jobs for U.S.-born workers [s2].",
+      "who_was_affected": "People of Mexican descent in the United States. California's apology law estimates that two million people of Mexican ancestry were forcibly relocated to Mexico, about 1.2 million of them born in the United States, including about 400,000 American citizens and legal residents from California [s1]. The economists' study puts the number who left between 1930 and 1940 at 400,000 to 500,000, of whom one fourth to one third were born in the United States [s2].",
       "what_the_records_show": "California Government Code sections 8720 to 8723, the Apology Act for the 1930s Mexican Repatriation Program (Stats. 2005, Ch. 663), set out the state's findings [s1].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people were sent or pushed out?",
+          "positions": [
+            {
+              "view": "California's 2005 apology law estimates two million people, about 1.2 million of them born in the United States.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Lee, Peri and Yasenov estimate 400,000 to 500,000 between 1930 and 1940, and say claims of a million or so are poorly supported.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -40855,6 +40966,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened sections 8720 and 8721; findings checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The Employment Effects of Mexican Repatriations: Evidence from the 1930s (Working Paper 23885)",
+        "publisher": "Jongkwan Lee, Giovanni Peri and Vasil Yasenov, National Bureau of Economic Research",
+        "url": "https://www.nber.org/system/files/working_papers/w23885/w23885.pdf",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; range of estimates, share born in the U.S. and who organized it checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -40862,9 +40983,6 @@
       "text": "Carried out by US federal, state and local governments."
     },
     "review_notes": [],
-    "additions": [
-      "Add a Tier 2 source for historians' lower estimates (from about 400,000) and restore the dispute."
-    ],
     "verified_on": "2026-12-18"
   },
   {
@@ -41011,7 +41129,7 @@
     "related": [
       "cointelpro"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -41020,6 +41138,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: claims matched to the FBI history page; uncited deportee count and warrant claim moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added two sources: the raids without warrants, the 249 people deported on the Buford, the arrests thrown out by Louis F. Post, and the range of estimates for those detained."
       }
     ],
     "id": "palmer-raids",
@@ -41067,11 +41189,32 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In the fall of 1919 the Justice Department under Attorney General A. Mitchell Palmer began arresting suspected radicals, and in early January 1920 it carried out simultaneous raids in major cities, with local police called on to arrest 'thousands of suspected anarchists' [s1]. A ship known as the 'Red Ark' or 'Soviet Ark' deported radicals in December 1919 [s1]. The raids suffered from poor planning and poor intelligence about how many arrest warrants would be needed [s1].",
-      "who_was_affected": "Immigrants and suspected anarchists, communists and labor organizers.",
+      "what_happened": "In the fall of 1919 the Justice Department under Attorney General A. Mitchell Palmer began arresting suspected radicals, and in early January 1920 it carried out simultaneous raids in major cities, with local police called on to arrest 'thousands of suspected anarchists' [s1]. A ship known as the 'Red Ark' or 'Soviet Ark' deported radicals in December 1919 [s1]. The raids suffered from poor planning and poor intelligence about how many arrest warrants would be needed [s1]. The ship was the Buford, which sailed on December 21, 1919 with 249 people aboard who were being deported [s2]. Many of the raids were made without warrants, or with warrants based on faulty information [s2].",
+      "who_was_affected": "Immigrants and suspected anarchists, communists and labor organizers. Estimates of those detained run from 3,000 to 10,000 [s3]. Louis F. Post, the acting Secretary of Labor, threw out nearly 3,000 of the arrests, and fewer than 600 people were deported in the end [s2].",
       "what_the_records_show": "The FBI's own history describes the raids and the young J. Edgar Hoover's role: Palmer put him in charge of an intelligence division, and Hoover planned the roundup [s1].",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_those_responsible_said": [
+        {
+          "date": "1920",
+          "speaker": "A. Mitchell Palmer, Attorney General",
+          "summary": "Palmer condemned Louis F. Post, who had cancelled many of the arrests, for a 'habitually tender solicitude for social revolution'.",
+          "source_id": "s2"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "How many people were arrested?",
+          "positions": [
+            {
+              "view": "Between 3,000 and 10,000, in 35 cities.",
+              "source_id": "s3"
+            },
+            {
+              "view": "A study cited by the historian Adam Hochschild estimates ten thousand in all.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -41083,6 +41226,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Obstruction of Injustice (Adam Hochschild, November 11, 2019)",
+        "publisher": "The New Yorker (copy at the UC Berkeley Graduate School of Journalism)",
+        "url": "https://journalism.berkeley.edu/wp-content/uploads/2022/05/When-Mass-Deportations-Were-Planned-a-Century-Ago-One-Man-Got-in-the-Way.pdf",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; arrest estimate, warrants, Buford, cancelled cases and Palmer quote checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "On this day: massive raids during the Red Scare",
+        "publisher": "National Constitution Center",
+        "url": "https://constitutioncenter.org/blog/on-this-day-massive-raids-during-the-red-scare",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; range of people detained checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -41090,9 +41253,6 @@
       "text": "Carried out by the US Justice Department."
     },
     "review_notes": [],
-    "additions": [
-      "Add a source for the 249 people deported on the Buford and for arrests without warrants (cut: not in the FBI page)."
-    ],
     "verified_on": "2026-12-18"
   },
   {
@@ -41102,7 +41262,7 @@
       "radiation-exposure-compensation-act",
       "us-human-radiation-experiments"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -41111,6 +41271,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: claims matched to the DOJ RECA page; uncited test count and 1990 apology moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the National Cancer Institute and a National Academies review: the number and years of the tests, how people were exposed, and the disputed estimate of thyroid cancers."
       }
     ],
     "id": "nevada-test-site-downwinders",
@@ -41154,11 +41318,25 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Before 1963 the United States set off atmospheric nuclear tests whose fallout reached communities downwind of the Nevada Test Site [s1]. The Radiation Exposure Compensation Act pays a one-time $100,000 to 'downwinders', on-site test participants and uranium workers who developed listed diseases; it was reauthorized in July 2025 [s1].",
-      "who_was_affected": "'Downwinders' in parts of Utah, Arizona, Nevada and other covered areas, uranium miners, millers and ore transporters, and people present on-site during atmospheric tests [s1].",
-      "what_the_records_show": "The Justice Department runs the compensation program and lists the covered areas and diseases [s1].",
+      "what_happened": "Before 1963 the United States set off atmospheric nuclear tests whose fallout reached communities downwind of the Nevada Test Site [s1]. The Radiation Exposure Compensation Act pays a one-time $100,000 to 'downwinders', on-site test participants and uranium workers who developed listed diseases; it was reauthorized in July 2025 [s1]. Nearly 100 bombs were set off above ground in Nevada between 1951 and 1962 [s3]. The fallout carried radioactive iodine-131, and most people took it in by drinking fresh milk [s2].",
+      "who_was_affected": "'Downwinders' in parts of Utah, Arizona, Nevada and other covered areas, uranium miners, millers and ore transporters, and people present on-site during atmospheric tests [s1]. People exposed as children face a higher risk of thyroid cancer than those exposed as adults [s2].",
+      "what_the_records_show": "The Justice Department runs the compensation program and lists the covered areas and diseases [s1]. The National Cancer Institute estimated that the Nevada fallout would cause between 11,300 and 212,000 extra thyroid cancers over the lifetimes of the Americans exposed, with a central figure of 49,000 [s3].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many cancers did the fallout cause?",
+          "positions": [
+            {
+              "view": "The National Cancer Institute's range is 11,300 to 212,000 extra thyroid cancers, with a central figure of 49,000.",
+              "source_id": "s3"
+            },
+            {
+              "view": "The committee that reviewed that work thought the true number was probably in the lower part of the range.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -41170,6 +41348,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "I-131 Radiation Exposure from Fallout",
+        "publisher": "US National Cancer Institute",
+        "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/radiation/i-131",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; number of tests, milk and childhood risk checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Exposure of the American People to Iodine-131 from Nevada Nuclear-Bomb Tests: Review of the National Cancer Institute Report and Public Health Implications (1999)",
+        "publisher": "Institute of Medicine and National Research Council",
+        "url": "https://www.nationalacademies.org/read/6283/chapter/2",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; test years, cancer estimate and dose checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -41178,7 +41376,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Cut for lack of a source opened: about 100 atmospheric tests at the Nevada Test Site, 1951–1962, and the 1990 act's apology. Add the DOE test list (NV-209) and Pub. L. 101-426."
+      "Add the 1990 compensation act's apology with a source (Pub. L. 101-426)."
     ],
     "verified_on": "2026-12-18"
   },
@@ -41520,7 +41718,7 @@
     "related": [
       "ice-detention-deaths-2025"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -41529,6 +41727,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: HHS OIG report checked; dates and figures matched; link updated"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the federal reunification task force's 2024 report: 4,656 children counted, 3,225 known to be reunited, and about 1,400 with no confirmed reunion."
       }
     ],
     "id": "family-separation-2018",
@@ -41582,8 +41784,8 @@
     "content_warning": false,
     "sections": {
       "what_happened": "Under a 'zero tolerance' policy implemented in the spring of 2018, the Justice Department prosecuted adults who crossed the border without permission, and their children were taken from them and placed in the custody of HHS's Office of Refugee Resettlement [s1]. On June 26, 2018, a federal court ordered the government to identify and reunify separated families (Ms. L v. ICE) [s1].",
-      "who_was_affected": "Migrant children and parents. HHS identified 2,737 separated children in its care as of June 26, 2018, and its inspector general found that thousands more separated children had been received and released before the court order [s1].",
-      "what_the_records_show": "The HHS Office of Inspector General issued its report on January 17, 2019 [s1].",
+      "who_was_affected": "Migrant children and parents. HHS identified 2,737 separated children in its care as of June 26, 2018, and its inspector general found that thousands more separated children had been received and released before the court order [s1]. A later federal task force counted 4,656 children separated between January 20, 2017 and January 20, 2021 who fell within its work [s2].",
+      "what_the_records_show": "The HHS Office of Inspector General issued its report on January 17, 2019 [s1]. As of March 20, 2024 the task force knew of 3,225 children who had been reunited with their parents, 2,430 before it was set up and 795 through its work [s2]. For about 1,400 others it had no confirmed reunion: its report gives 1,360 in the text and 1,401 in an appendix [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -41597,6 +41799,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Interagency Task Force on the Reunification of Families: Interim Progress Report (April 22, 2024)",
+        "publisher": "US Department of Homeland Security",
+        "url": "https://www.dhs.gov/sites/default/files/2024-05/24_0422_sec_frtf-interim-progress-report-final-508.pdf",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; children counted and reunified as of March 20, 2024 checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -41604,9 +41816,6 @@
       "text": "A federal government policy."
     },
     "review_notes": [],
-    "additions": [
-      "Add the Interagency Task Force on the Reunification of Families' total count with a source."
-    ],
     "verified_on": "2026-12-18"
   },
   {
@@ -42794,7 +43003,7 @@
     "related": [
       "vietnam-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -42807,6 +43016,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime to War or military campaign."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added a 2003 study in Nature and a Congressional Research Service report: how much was sprayed, how many Vietnamese were likely sprayed, and the cleanup at Da Nang and Bien Hoa. The start year is now 1961, as both sources give it."
       }
     ],
     "id": "agent-orange",
@@ -42819,9 +43032,9 @@
       "precision": "representative"
     },
     "date": {
-      "start": "1962",
+      "start": "1961",
       "end": "1971",
-      "display": "1962 to 1971"
+      "display": "1961 to 1971"
     },
     "responsible": [
       {
@@ -42850,9 +43063,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "During the Vietnam War the US military sprayed millions of gallons of Agent Orange and other herbicides on trees and vegetation [s1]. Agent Orange contained traces of TCDD, 'the most toxic of the dioxins', which the EPA classifies as a human carcinogen [s1].",
-      "who_was_affected": "Vietnamese civilians and soldiers, and US veterans. The VA lists many conditions associated with exposure, including Parkinson's disease, multiple myeloma and ischemic heart disease, and presumes exposure for service in Vietnam from January 9, 1962, to May 7, 1975, and at certain places and times in Laos and Cambodia [s1].",
-      "what_the_records_show": "The Department of Veterans Affairs documents the program and the conditions it compensates [s1].",
+      "what_happened": "During the Vietnam War the US military sprayed millions of gallons of Agent Orange and other herbicides on trees and vegetation [s1]. Agent Orange contained traces of TCDD, 'the most toxic of the dioxins', which the EPA classifies as a human carcinogen [s1]. Between 1961 and 1971 it sprayed 18 to 20 million gallons of herbicides, 11 to 12 million of them Agent Orange, over about 12,000 square miles [s3].",
+      "who_was_affected": "Vietnamese civilians and soldiers, and US veterans. The VA lists many conditions associated with exposure, including Parkinson's disease, multiple myeloma and ischemic heart disease, and presumes exposure for service in Vietnam from January 9, 1962, to May 7, 1975, and at certain places and times in Laos and Cambodia [s1]. A 2003 study in Nature, working from the military's own spraying records, found that 'millions of Vietnamese were likely to have been sprayed upon directly' [s2].",
+      "what_the_records_show": "The Department of Veterans Affairs documents the program and the conditions it compensates [s1]. The Nature study also added more than seven million liters to earlier counts of what was sprayed [s2]. The United States has since paid to clean up dioxin left at its former air bases: work at Da Nang, estimated to cost $116 million, was completed in November 2018, and a cleanup at Bien Hoa, agreed in 2018, was expected to take ten years and cost $390 million [s3].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -42866,6 +43079,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "The extent and patterns of usage of Agent Orange and other herbicides in Vietnam (2003)",
+        "publisher": "Jeanne Mager Stellman and others, Nature 422",
+        "url": "https://www.nature.com/articles/nature01537",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; years, added volume and people sprayed checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "U.S. Agent Orange/Dioxin Assistance to Vietnam (R44268, February 21, 2019)",
+        "publisher": "Congressional Research Service (copy at EveryCRSReport.com)",
+        "url": "https://www.everycrsreport.com/files/20190221_R44268_5ff9c2abefd0865ac6b1850eea02ebea05777f2e.html",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; volume, area and cleanup at Da Nang and Bien Hoa checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -42874,7 +43107,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add a source on Vietnamese victims and on USAID dioxin cleanup at Da Nang and Biên Hòa; add the 1962–1971 spraying dates with a source."
+      "Add a source on the health of Vietnamese victims."
     ],
     "verified_on": "2026-12-18"
   },
@@ -43125,7 +43358,7 @@
     "related": [
       "iran-war-2026"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -43138,6 +43371,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Famine to War or military campaign, Famine."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added three sources: the August 2018 strike on a school bus at Dhahyan, the end of U.S. refueling, and the UN estimate of 377,000 deaths by the end of 2021."
       }
     ],
     "id": "yemen-war-us-support",
@@ -43182,17 +43419,28 @@
       "subject": "policy"
     },
     "scale": {
-      "killed": null,
+      "killed": {
+        "low": null,
+        "high": 377000,
+        "note": "UN Development Programme estimate for the whole war by the end of 2021, about 60 percent from indirect causes; not a count of deaths caused by U.S. support"
+      },
       "affected": null,
       "notes": ""
     },
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Since 2015 a Saudi-led coalition has fought the Houthis in Yemen. The US Defense Department administered at least $54.6 billion in military support to Saudi Arabia and the UAE in fiscal years 2015 through 2021, mostly weapons and services sold through Foreign Military Sales, and gave both countries advice [s1].",
-      "who_was_affected": "Yemeni civilians.",
-      "what_the_records_show": "The US Government Accountability Office reported on June 15, 2022 that neither the State nor the Defense Department had fully determined how much US support contributed to civilian harm in Yemen, and that State could not show it had investigated possible unauthorized use of US equipment [s1].",
-      "what_those_responsible_said": [],
+      "what_happened": "Since 2015 a Saudi-led coalition has fought the Houthis in Yemen. The US Defense Department administered at least $54.6 billion in military support to Saudi Arabia and the UAE in fiscal years 2015 through 2021, mostly weapons and services sold through Foreign Military Sales, and gave both countries advice [s1]. U.S. tankers also refueled coalition aircraft in flight until November 2018, when the coalition asked for that to stop [s3]. On August 9, 2018 a coalition airstrike hit a bus full of children in the town of Dhahyan [s2].",
+      "who_was_affected": "Yemeni civilians. The Dhahyan strike killed at least 26 children and wounded at least 19 more [s2]. The UN Development Programme estimated that the war would have caused 377,000 deaths by the end of 2021, about 60 percent of them from indirect causes such as hunger and disease [s4].",
+      "what_the_records_show": "The US Government Accountability Office reported on June 15, 2022 that neither the State nor the Defense Department had fully determined how much US support contributed to civilian harm in Yemen, and that State could not show it had investigated possible unauthorized use of US equipment [s1]. Human Rights Watch called the Dhahyan strike an apparent war crime. It identified the weapon as a U.S.-made, laser-guided 500-pound bomb from photographs of fragments, but could not confirm that the fragments came from the site [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2018-08",
+          "speaker": "Turki al-Malki, coalition spokesman",
+          "summary": "Asked by CNN about the strike on Dhahyan, he said: 'No, this is not children in the bus.' The coalition later expressed regret for the attack.",
+          "source_id": "s2"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -43205,6 +43453,36 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Yemen: Coalition Bus Bombing Apparent War Crime (September 2, 2018)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2018/09/02/yemen-coalition-bus-bombing-apparent-war-crime",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Dhahyan strike, bomb and coalition statements checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Saudi coalition in Yemen, under pressure, ends US refueling (November 10, 2018)",
+        "publisher": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/saudi-coalition-in-yemen-under-pressure-ends-us-refueling",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; end of refueling checked 2026-12-29"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Yemen war deaths will reach 377,000 by end of the year: UN (November 23, 2021)",
+        "publisher": "Al Jazeera",
+        "url": "https://www.aljazeera.com/news/2021/11/23/un-yemen-recovery-possible-in-one-generation-if-war-stops-now",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; UNDP estimate of 377,000 deaths checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -43213,9 +43491,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add sources for coalition strikes on markets, hospitals and weddings and the August 9, 2018 Dahyan school bus strike (and the US-made bomb used).",
-      "Add a source for US aerial refueling until 2018.",
-      "Add UNDP's 2021 estimate of 377,000 deaths with source."
+      "Add sources for coalition strikes on markets, hospitals and weddings."
     ],
     "verified_on": "2026-12-18"
   },
@@ -48933,7 +49209,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -48942,6 +49218,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: IACHR report checked; details of the killings added"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added what happened in the courts: convictions in 2001 and in 2013 to 2014, the 2016 ruling that threw out the trials, and the 2022 pardon that ended the sentences in 2024."
       }
     ],
     "id": "carandiru-massacre",
@@ -48983,13 +49263,23 @@
           "status": "inquiry",
           "by": "Inter-American Commission on Human Rights (2000)",
           "quote": "held Brazil responsible in 2000"
+        },
+        {
+          "status": "overturned",
+          "by": "São Paulo appeals court (2016)",
+          "quote": "An appeals court threw those trials out in September 2016"
+        },
+        {
+          "status": "pardoned",
+          "by": "President Jair Bolsonaro (2022)",
+          "quote": "under a pardon granted by President Jair Bolsonaro in 2022"
         }
       ]
     },
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "On October 2, 1992, São Paulo military police took over Block 9 of the Carandiru prison to end a riot and killed 111 inmates, many after they had surrendered unarmed; a forensic expert found bullet marks about 50 centimeters above the floor, indicating victims were on their knees [s1]. The Inter-American Commission on Human Rights found the deaths 'did not take place in situations of self-defense' and held Brazil responsible in 2000 [s1].",
+      "what_happened": "On October 2, 1992, São Paulo military police took over Block 9 of the Carandiru prison to end a riot and killed 111 inmates, many after they had surrendered unarmed; a forensic expert found bullet marks about 50 centimeters above the floor, indicating victims were on their knees [s1]. The Inter-American Commission on Human Rights found the deaths 'did not take place in situations of self-defense' and held Brazil responsible in 2000 [s1]. The commander of the operation, Ubiratan Guimarães, was convicted in 2001 of 102 killings, but the verdict was overturned [s2]. In 2013 and 2014 five juries convicted 73 military police officers [s2]. An appeals court threw those trials out in September 2016, for lack of evidence linking individual officers to specific killings [s2]. In October 2024 the São Paulo state court ended the sentences of 74 convicted officers, under a pardon granted by President Jair Bolsonaro in 2022 [s3].",
       "who_was_affected": "Inmates of Block 9; 111 were killed and about 35 wounded [s1].",
       "what_the_records_show": "Inter-American Commission on Human Rights Report No. 34/00, Case 11.291, approved April 13, 2000, found violations of the rights to life, personal integrity and judicial protection [s1].",
       "what_those_responsible_said": [],
@@ -49005,6 +49295,26 @@
         "archived_url": "https://web.archive.org/web/20240928192547/https://cidh.oas.org/annualrep/99eng/Merits/Brazil11.291.htm",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "A Major Setback for Justice in Brazil (September 28, 2016)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2016/09/28/major-setback-justice-brazil",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; convictions of 2001 and 2013 to 2014 and the 2016 ruling checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Massacre do Carandiru: Justiça extingue penas de policiais condenados (October 9, 2024)",
+        "publisher": "CNN Brasil",
+        "url": "https://www.cnnbrasil.com.br/nacional/massacre-do-carandiru-justica-extingue-penas-de-policiais-condenados/",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; 2022 pardon and end of the sentences checked 2026-12-29"
       }
     ],
     "review_notes": [],
@@ -49021,7 +49331,10 @@
       "bucket": "none",
       "text": "The sources gathered for this entry record little or no direct US role."
     },
-    "verified_on": "2026-12-18"
+    "verified_on": "2026-12-18",
+    "additions": [
+      "Add how the convictions came back into force between the 2016 ruling and the 2022 pardon."
+    ]
   },
   {
     "status": "published",
@@ -50740,7 +51053,7 @@
       "siege-of-jerusalem-70",
       "bar-kokhba-revolt"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50753,6 +51066,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Massacre, War crime to War or military campaign, Massacre."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added Eusebius, a review of the main modern study and an archaeological history: the killing of Alexandria's Jews, the Roman commanders, and the end of the Jewish communities of Egypt. Cut a line saying that historians treat Dio's figures as exaggerated, because it was credited to Dio himself and no opened source says it."
       }
     ],
     "id": "kitos-war",
@@ -50792,19 +51109,13 @@
           "kind": "killing",
           "quote": "Both sides committed massacres"
         }
-      ],
-      "interpretation": [
-        {
-          "by": "Historians",
-          "quote": "treat these figures as exaggerated"
-        }
       ]
     },
     "scale": {
       "killed": {
         "low": null,
         "high": 460000,
-        "note": "Cassius Dio: 220,000 in the Cyrene passage and 240,000 in Cyprus (ancient figures, likely inflated); the Roman reprisals' toll is not recorded"
+        "note": "Cassius Dio: 220,000 in the Cyrene passage and 240,000 in Cyprus (one ancient writer's figures, which no other source confirms); the Roman reprisals' toll is not recorded"
       },
       "affected": null,
       "notes": ""
@@ -50812,21 +51123,21 @@
     "evidence_strength": "contested",
     "content_warning": true,
     "sections": {
-      "what_happened": "While Emperor Trajan was campaigning in Mesopotamia, Jewish communities in Cyrene, Egypt, Cyprus and Mesopotamia rose against Rome and their Greek neighbors. Both sides committed massacres. Roman forces crushed the revolts, and Jews were barred from Cyprus afterward.",
-      "who_was_affected": "Greek and Roman residents killed by rebels; Jewish communities destroyed in the suppression, including most of Alexandria's.",
-      "what_the_records_show": "Sources are thin. Cassius Dio, in a later summary, says that under Andreas the Jews of Cyrene killed Romans and Greeks, 'in all two hundred and twenty thousand persons', committed similar outrages in Egypt, and that under Artemion in Cyprus 'two hundred and forty thousand perished'; afterward 'no Jew may set foot on that island' [s1].",
+      "what_happened": "While Emperor Trajan was campaigning in the east, Jewish communities in Cyrene, Egypt, Cyprus and Mesopotamia rose against Rome and their Greek neighbors [s1][s2]. Both sides committed massacres [s1][s2]. In Alexandria, Greeks who had fled there from the first fighting imprisoned and killed the city's Jews [s2]. Trajan sent Marcius Turbo with land and sea forces, who fought many battles and killed many thousands of Jews [s2]. In Mesopotamia he ordered the general Lusius Quietus (Eusebius's text has Lucius Quintus) to clear the province of Jews, and Quietus killed a great many and was made governor of Judea [s2]. Jews were barred from Cyprus afterward [s1].",
+      "who_was_affected": "Greek and Roman residents killed by the rebels, and Jewish communities destroyed in the suppression [s1][s2]. A review of the leading study of the papyri and inscriptions describes the outcome in Egypt as 'the virtual eradication of the thriving Jewish Diaspora communities' [s3].",
+      "what_the_records_show": "The surviving evidence is sparse and hard to interpret [s3]. Cassius Dio, in a later summary, says that under Andreas the Jews of Cyrene killed Romans and Greeks, 'in all two hundred and twenty thousand persons', committed similar outrages in Egypt, and that under Artemion in Cyprus 'two hundred and forty thousand perished'; afterward 'no Jew may set foot on that island' [s1]. At Cyrene, Roman milestones refer to the Jewish rebellion, and several temples were found destroyed or damaged [s4].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Death toll",
+          "question": "How many people died?",
           "positions": [
             {
-              "view": "Cassius Dio gives 460,000 killed by the rebels in Cyrene and Cyprus.",
+              "view": "Cassius Dio, writing about a century later, gives 460,000 killed by the rebels in Cyrene and Cyprus. His account survives only in a later summary.",
               "source_id": "s1"
             },
             {
-              "view": "Historians treat these figures as exaggerated and note Dio's hostility.",
-              "source_id": "s1"
+              "view": "Eusebius gives no totals. He writes of many thousands of Jews killed by Roman forces, which Dio does not count.",
+              "source_id": "s2"
             }
           ]
         }
@@ -50842,6 +51153,36 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Eusebius, Church History, Book IV, Chapter 2",
+        "publisher": "Christian Classics Ethereal Library (Schaff translation)",
+        "url": "https://ccel.org/ccel/schaff/npnf201.iii.ix.ii.html",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Alexandria, Cyrene, Marcius Turbo and Mesopotamia checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Review of Miriam Pucci Ben Zeev, Diaspora Judaism in Turmoil, 116/117 CE",
+        "publisher": "Bryn Mawr Classical Review 2007.08.23",
+        "url": "https://bmcr.brynmawr.edu/?p=25572",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; fate of the Jews of Egypt and state of the evidence checked 2026-12-29"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Judaism from the Destruction of Jerusalem to the End of the Second Jewish Revolt, part III (Lee I. Levine, 1993)",
+        "publisher": "Biblical Archaeology Society (excerpt at the Center for Online Judaic Studies)",
+        "url": "https://cojs.org/lee_i-_levine-_-judaism_from_the_destruction_of_jerusalem_to_the_end_of_the_second_jewish_revolt-_70-135_c-e-_part_iii/",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; archaeology at Cyrene checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -50850,7 +51191,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add a Tier 2 source on the destruction of Alexandria's Jewish community and on Eusebius and the Egyptian papyri."
+      "Add a scholarly assessment of whether Cassius Dio's figures for Cyrene and Cyprus are inflated."
     ],
     "verified_on": "2026-12-18"
   },
@@ -50860,7 +51201,7 @@
       "siege-of-jerusalem-70",
       "kitos-war"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -50873,6 +51214,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Massacre, Forced removal and internment to War or military campaign, Massacre, Forced removal and internment."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added a 2021 archaeological study of Cassius Dio's figures and Eusebius's account of the final siege and the ban from Jerusalem. The disagreement over the death toll now cites the scholars who argue it."
       }
     ],
     "id": "bar-kokhba-revolt",
@@ -50929,21 +51274,25 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Simon bar Kokhba led a Jewish revolt that held part of Judea for about three years after Hadrian founded the Roman colony Aelia Capitolina on the site of Jerusalem [s1]. Cassius Dio wrote that fifty outposts and 985 villages were razed, 580,000 men were slain in raids and battles, the number who died of famine, disease and fire 'was past finding out', and 'nearly the whole of Judaea was made desolate' [s1].",
-      "who_was_affected": "Jews of Judea.",
-      "what_the_records_show": "Cassius Dio's account survives in a later summary. Letters of bar Kokhba found in caves near the Dead Sea confirm the revolt's organization.",
+      "what_happened": "Simon bar Kokhba led a Jewish revolt that held part of Judea for about three years after Hadrian founded the Roman colony Aelia Capitolina on the site of Jerusalem [s1]. Cassius Dio wrote that fifty outposts and 985 villages were razed, 580,000 men were slain in raids and battles, the number who died of famine, disease and fire 'was past finding out', and 'nearly the whole of Judaea was made desolate' [s1]. Eusebius places the height of the war in Hadrian's eighteenth year at Bithara, a fortress near Jerusalem, where the rebels held out through a long siege until hunger and thirst destroyed them [s3].",
+      "who_was_affected": "Jews of Judea. After the war the whole nation was barred from the country around Jerusalem, Eusebius wrote [s3].",
+      "what_the_records_show": "Cassius Dio's account survives in a later summary [s1]. Letters of bar Kokhba found in caves near the Dead Sea confirm the revolt's organization. A 2021 study in the Journal of Roman Archaeology compared Dio's numbers with excavations and surveys of ancient villages [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": [
         {
-          "question": "Death toll",
+          "question": "Can the death toll be trusted?",
           "positions": [
             {
               "view": "Cassius Dio: 580,000 killed in fighting.",
               "source_id": "s1"
             },
             {
-              "view": "Historians consider the figure uncertain.",
-              "source_id": "s1"
+              "view": "Historians consider the figure uncertain: many have long doubted Dio, and one calls his description exaggerated.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Raviv and Ben David argue that archaeology supports Dio, if 580,000 is read as all the Jewish dead and not only those killed in battle.",
+              "source_id": "s2"
             }
           ]
         }
@@ -50959,6 +51308,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Cassius Dio's figures for the demographic consequences of the Bar Kokhba War: Exaggeration or reliable account? (2021)",
+        "publisher": "Dvir Raviv and Chaim Ben David, Journal of Roman Archaeology 34",
+        "url": "https://www.cambridge.org/core/product/2D9838573C499EFC816F5E1569E63B58/core-reader",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; debate over the figures checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Eusebius, Church History, Book IV, Chapter 6",
+        "publisher": "Christian Classics Ethereal Library (Schaff translation)",
+        "url": "https://ccel.org/ccel/schaff/npnf201.iii.ix.vi.html",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; siege of Bithara and ban from Jerusalem checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -50967,7 +51336,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add sources for the fall of Betar, the ban on Jews in Jerusalem, the renaming to Syria Palaestina, and the bar Kokhba letters from the Dead Sea caves."
+      "Add sources for the renaming to Syria Palaestina and the bar Kokhba letters from the Dead Sea caves."
     ],
     "verified_on": "2026-12-18"
   },
@@ -51572,7 +51941,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -51581,6 +51950,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: Theodoret checked; details matched to his account"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added Sozomen's account: the jailed charioteer, the killing of the general Buthericus, the strangers among the dead, and how it differs from Theodoret on the number killed."
       }
     ],
     "id": "massacre-of-thessalonica",
@@ -51630,11 +52003,25 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "After a riot in Thessalonica in which magistrates were stoned, Emperor Theodosius I in his anger ordered a reprisal; people were killed 'without distinction', and 'no trial preceded the sentence' [s1]. Bishop Ambrose of Milan refused the emperor entry to the church until he issued an edict delaying death sentences by thirty days [s1].",
-      "who_was_affected": "Residents of Thessalonica.",
-      "what_the_records_show": "Accounts come from church historians, mainly Theodoret and Sozomen, and Ambrose's own letter to Theodosius.",
+      "what_happened": "The trouble began when Buthericus, the Roman general in the region, jailed a popular charioteer; a crowd demanded his release and then killed the general, Sozomen wrote [s2]. After a riot in Thessalonica in which magistrates were stoned, Emperor Theodosius I in his anger ordered a reprisal; people were killed 'without distinction', and 'no trial preceded the sentence' [s1]. Bishop Ambrose of Milan refused the emperor entry to the church until he issued an edict delaying death sentences by thirty days [s1].",
+      "who_was_affected": "Residents of Thessalonica, and strangers who had only just arrived in the city [s2]. Sozomen tells of a merchant who offered himself in place of his two sons; both sons were killed [s2].",
+      "what_the_records_show": "The accounts come from church historians, mainly Theodoret and Sozomen [s1][s2]. They differ: Theodoret reports seven thousand dead, while Sozomen says the emperor ordered 'a certain number' of citizens killed [s1][s2]. Both say Ambrose turned the emperor away from the church, and that a law then delayed executions for thirty days [s1][s2].",
       "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many were killed?",
+          "positions": [
+            {
+              "view": "'It is said that seven thousand perished', Theodoret wrote.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Sozomen gives no total. He says only that the emperor ordered a certain number of citizens killed.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -51646,6 +52033,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Sozomen, Ecclesiastical History, Book VII, Chapter 25",
+        "publisher": "St-Takla.org (Nicene and Post-Nicene Fathers translation)",
+        "url": "https://st-takla.org/books/en/ecf/202/2020482.html",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Buthericus, the charioteer, the killings and the penance checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -51654,7 +52051,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add sources for the killing of the Gothic commander Butheric and the trapping of people in the hippodrome (Sozomen 7.25)."
+      "Add a source for the trapping of people in the hippodrome, and Ambrose's own letter to Theodosius."
     ],
     "verified_on": "2026-12-18"
   },
@@ -51846,7 +52243,7 @@
     "related": [
       "nineteenth-amendment"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -51855,6 +52252,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: Declaration text and signers checked (NPS); uncited attendance and signer counts moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the National Park Service's history of the convention: the place, the attendance and the 100 people who signed."
       }
     ],
     "id": "seneca-falls-convention",
@@ -51892,9 +52293,9 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "In July 1848 Elizabeth Cady Stanton, Lucretia Mott and others held a women's rights convention at Seneca Falls, New York. Its Declaration of Sentiments, which opens with the words of the Declaration of Independence, 'When, in the course of human events', demanded women's 'immediate admission to all the rights and privileges' of citizens, including 'the elective franchise' [s1].",
-      "who_was_affected": "American women, who could not vote and in most states could not own property once married.",
-      "what_the_records_show": "The Declaration of Sentiments and the list of its signers [s1].",
+      "what_happened": "In July 1848 Elizabeth Cady Stanton, Lucretia Mott and others held a women's rights convention at Seneca Falls, New York. Its Declaration of Sentiments, which opens with the words of the Declaration of Independence, 'When, in the course of human events', demanded women's 'immediate admission to all the rights and privileges' of citizens, including 'the elective franchise' [s1]. It met at the Wesleyan Chapel on July 19 and 20, and an estimated three hundred women and men came, among them Frederick Douglass [s2]. The Park Service calls it the first women's rights convention [s2].",
+      "who_was_affected": "American women, who could not vote [s1]. The declaration protested that the law took from a married woman 'all right in property, even to the wages she earns' [s1].",
+      "what_the_records_show": "The Declaration of Sentiments and the list of its signers survive [s1]. Sixty-eight women and 32 men signed it [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -51908,6 +52309,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "The First Women's Rights Convention",
+        "publisher": "National Park Service, Women's Rights National Historical Park",
+        "url": "https://www.nps.gov/wori/learn/historyculture/the-first-womens-rights-convention.htm",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; dates, place, attendance and signers checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -51916,7 +52327,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add sources for the dates (July 19–20, 1848), attendance (about 300), the 100 signers, 'first' women's rights convention, and its link to the 19th Amendment."
+      "Add a source on its link to the 19th Amendment."
     ],
     "verified_on": "2026-12-18"
   },
@@ -52765,7 +53176,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -52774,6 +53185,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: NPS page checked; uncited raid and Pride details moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added two sources: how the raid and the nights after it unfolded, the first anniversary marches, and the police department's 2019 apology."
       }
     ],
     "id": "stonewall-uprising",
@@ -52819,10 +53234,23 @@
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "The Stonewall Uprising began on June 28, 1969 at the Stonewall Inn in New York City; the National Park Service calls it 'a milestone in the quest for civil rights' that 'provided momentum for a movement' [s1]. Before the 1960s, almost everything about living openly as a lesbian, bisexual person or gay man was illegal [s1].",
+      "what_happened": "The Stonewall Uprising began on June 28, 1969 at the Stonewall Inn in New York City; the National Park Service calls it 'a milestone in the quest for civil rights' that 'provided momentum for a movement' [s1]. Before the 1960s, almost everything about living openly as a lesbian, bisexual person or gay man was illegal [s1]. Police raided the bar at about 1:15 that morning, and a crowd gathered outside, shouting 'Gay Power!' and 'We Want Freedom!' [s2]. Riot police arrived at about 3 a.m., and the street was quiet by about 4:30 [s2]. More protests followed over the next days [s2]. A year later, marches in several large cities marked the anniversary [s2].",
       "who_was_affected": "Gay, lesbian and transgender New Yorkers.",
-      "what_the_records_show": "Stonewall National Monument history [s1].",
-      "what_those_responsible_said": [],
+      "what_the_records_show": "The National Park Service history and the 2016 proclamation that created the Stonewall National Monument [s1][s2]. The proclamation says the number of LGBT organizations grew from about 50 to at least 1,500 in the period after the uprising [s2].",
+      "what_those_responsible_said": [
+        {
+          "date": "2019-06",
+          "speaker": "James O'Neill, New York City police commissioner",
+          "quote": "What happened should not have happened. The actions taken by the NYPD were wrong, plain and simple",
+          "source_id": "s3"
+        },
+        {
+          "date": "2019-06",
+          "speaker": "James O'Neill, New York City police commissioner",
+          "quote": "The actions and the laws were discriminatory and oppressive, and for that, I apologize.",
+          "source_id": "s3"
+        }
+      ],
       "what_is_disputed": []
     },
     "sources": [
@@ -52835,6 +53263,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Presidential Proclamation: Establishment of the Stonewall National Monument (June 24, 2016)",
+        "publisher": "The White House (Obama administration archive)",
+        "url": "https://obamawhitehouse.archives.gov/the-press-office/2016/06/24/presidential-proclamation-establishment-stonewall-national-monument",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; raid, crowd, following nights and first marches checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "NYPD formally apologizes for 1969 Stonewall raid (June 2019)",
+        "publisher": "NBC News",
+        "url": "https://www.nbcnews.com/feature/nbc-out/nypd-formally-apologizes-1969-stonewall-raid-n1014671",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; police commissioner apology checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -52842,9 +53290,6 @@
       "text": "A protest against laws or actions of the US government."
     },
     "review_notes": [],
-    "additions": [
-      "Add sources for the police raid, the nights of protest that followed, and the first Pride marches on the 1970 anniversary."
-    ],
     "verified_on": "2026-12-18"
   },
   {
@@ -55996,7 +56441,7 @@
       "holocaust",
       "crusader-massacres-jerusalem-acre"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -56005,6 +56450,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: bpb.de checked; 'two-thirds' corrected; uncited city names moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added two medieval accounts: the killing at Mainz in 1096, and the burning of Strasbourg's Jews in 1349 with the chronicler's own explanation of why."
       }
     ],
     "id": "rhineland-and-black-death-pogroms",
@@ -56058,9 +56507,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "In the crusade pogrom of 1096, crusader bands attacked the Jewish communities of the Rhineland [s1]. In the plague pogroms of 1348 to 1350, Jews were accused of poisoning wells to cause the Black Death, and some 300 Jewish communities in the Holy Roman Empire were destroyed; across western and central Europe two-thirds of Jewish communities were destroyed [s1].",
-      "who_was_affected": "Jewish communities of the Rhineland and of central and western Europe.",
-      "what_the_records_show": "Some 300 communities in the Empire were destroyed during the plague pogroms and only 58 places were spared. [s1]",
+      "what_happened": "In the crusade pogrom of 1096, crusader bands attacked the Jewish communities of the Rhineland [s1]. In the plague pogroms of 1348 to 1350, Jews were accused of poisoning wells to cause the Black Death, and some 300 Jewish communities in the Holy Roman Empire were destroyed; across western and central Europe two-thirds of Jewish communities were destroyed [s1]. At Mainz on May 27, 1096, a band led by the German noble Emico attacked the Jews sheltering with the archbishop, whose men, having promised to help them, 'were the very first to flee' [s2]. At Strasbourg on February 14, 1349, the city's Jews were burnt 'on a wooden platform in their cemetery' [s3].",
+      "who_was_affected": "Jewish communities of the Rhineland and of central and western Europe. A Hebrew chronicle says eleven hundred people died in Mainz in one day, many of them killing themselves and one another rather than be forced to convert [s2]. A Strasbourg chronicle counts about two thousand Jews there [s3].",
+      "what_the_records_show": "Some 300 communities in the Empire were destroyed during the plague pogroms and only 58 places were spared. [s1] The well-poisoning charge rested on confessions made under torture, such as that of a man named Agimet [s3]. The Strasbourg chronicler himself blamed greed: 'The money was indeed the thing that killed the Jews' [s3]. He added that the pope protected the Jews of Avignon [s3].",
       "what_is_disputed": [],
       "what_those_responsible_said": []
     },
@@ -56074,6 +56523,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Soloman bar Samson: The Crusaders in Mainz, May 27, 1096",
+        "publisher": "Internet Jewish History Sourcebook, Fordham University",
+        "url": "https://sourcebooks.web.fordham.edu/source/1096jews-mainz.asp",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; attack on Mainz and number killed checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "The Black Death and the Jews, 1348 to 1349 (Agimet confession and Strasbourg chronicle)",
+        "publisher": "Internet Jewish History Sourcebook, Fordham University",
+        "url": "https://sourcebooks.web.fordham.edu/jewish/1348-jewsblackdeath.asp",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Strasbourg burning, forced confession and Avignon checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -56082,7 +56551,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add sources naming Speyer, Worms and Mainz as 1096 sites and for Jews choosing death over forced baptism (cut: not on the page opened)."
+      "Add sources naming Speyer and Worms as 1096 sites."
     ],
     "verified_on": "2026-12-18"
   },
@@ -57309,7 +57778,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -57318,6 +57787,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: Down Survey (TCD) history page checked; uncited 600,000 total moved to additions"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added Cromwell's own letter to Parliament on Drogheda: the order to spare no one in arms, the numbers he gave and how he justified it."
       }
     ],
     "id": "cromwellian-conquest-of-ireland",
@@ -57369,9 +57842,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Cromwell landed in August 1649 with 12,000 troops and a siege train, and his army carried out the notorious massacres at Drogheda and Wexford late that year. The war lasted until the last formal surrenders in 1653. A July 1653 order transplanted Catholic landowners across the Shannon to Connacht, and Catholics lost all land east of the river. [s1]",
+      "what_happened": "Cromwell landed in August 1649 with 12,000 troops and a siege train, and his army carried out the notorious massacres at Drogheda and Wexford late that year. The war lasted until the last formal surrenders in 1653. A July 1653 order transplanted Catholic landowners across the Shannon to Connacht, and Catholics lost all land east of the river. [s1] Cromwell reported the taking of Drogheda to Parliament himself: his men 'put to the sword about two thousand men' in one night, set fire to the steeple of St Peter's church where some had taken refuge, killed every tenth soldier of one group that surrendered and shipped the rest to Barbados [s2].",
       "who_was_affected": "Irish Catholics and royalists, and the civilian population.",
-      "what_the_records_show": "Up to 25% of the population died in 1650 to 1652, largely from deliberately induced famine, which spread dysentery and plague. Before the war almost 70% of the land was held by Catholic landowners. [s1]",
+      "what_the_records_show": "Up to 25% of the population died in 1650 to 1652, largely from deliberately induced famine, which spread dysentery and plague. Before the war almost 70% of the land was held by Catholic landowners. [s1] Cromwell's letter of September 17, 1649 is his own account of the order he gave at Drogheda [s2].",
       "what_is_disputed": [
         {
           "question": "How many died?",
@@ -57383,7 +57856,20 @@
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1649-09-17",
+          "speaker": "Oliver Cromwell, commander of the army in Ireland",
+          "quote": "I forbade them to spare any that were in Arms in the Town",
+          "source_id": "s2"
+        },
+        {
+          "date": "1649-09-17",
+          "speaker": "Oliver Cromwell, commander of the army in Ireland",
+          "quote": "I am perswaded that this is a righteous Judgement of God upon these Barbarous wretches",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -57395,6 +57881,16 @@
         "archived_url": "https://web.archive.org/web/20251108194418/https://downsurvey.tchpc.tcd.ie/history.html",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Oliver Cromwell to William Lenthall, Speaker of the House of Commons, September 17, 1649",
+        "publisher": "The Cromwell Association",
+        "url": "https://www.olivercromwell.org/wordpress/cromwell-to-speaker-lenthall-17-september-1649/",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Cromwell on Drogheda checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -57403,7 +57899,7 @@
     },
     "review_notes": [],
     "additions": [
-      "Add a source for the wider toll of about 600,000 for 1642–1658 (cut: not on the Down Survey page)."
+      "Add a scholarly source for the wider toll of about 600,000 for 1642 to 1658."
     ],
     "verified_on": "2026-12-18"
   },
@@ -57933,7 +58429,7 @@
     "related": [
       "us-occupation-of-haiti"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-17",
@@ -57942,6 +58438,10 @@
       {
         "date": "2026-12-18",
         "change": "Verified: all claims checked against Carolyn Fick's BnF essay"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added Dessalines's own proclamation defending the killings, and a historian's account of his part in them."
       }
     ],
     "id": "haiti-massacre-1804",
@@ -57995,9 +58495,9 @@
     "evidence_strength": "well-documented",
     "content_warning": true,
     "sections": {
-      "what_happened": "Months after Haiti won independence from France, ending a war in which French forces under Leclerc and Rochambeau had committed mass atrocities, Dessalines ordered the arrest of remaining French people on February 29, 1804. In April 1804 the killings targeted all remaining French people suspected of having taken part in those atrocities. [s1]",
+      "what_happened": "Months after Haiti won independence from France, ending a war in which French forces under Leclerc and Rochambeau had committed mass atrocities, Dessalines ordered the arrest of remaining French people on February 29, 1804. In April 1804 the killings targeted all remaining French people suspected of having taken part in those atrocities. [s1] The historian Philippe Girard writes that Dessalines 'personally supervised the massacre of most of Haiti's white planters' [s3].",
       "who_was_affected": "French residents who remained in Haiti.",
-      "what_the_records_show": "The exact number of victims remains uncertain but could have reached at least 2,000. [s1]",
+      "what_the_records_show": "The exact number of victims remains uncertain but could have reached at least 2,000. [s1] Dessalines defended the killings in a proclamation on April 28, 1804, which was printed abroad in English the next year [s2]. In it he also ordered that 'a handful of whites' he had chosen to spare be left unharmed [s2].",
       "what_is_disputed": [
         {
           "question": "How many died, and was it genocide?",
@@ -58009,7 +58509,20 @@
           ]
         }
       ],
-      "what_those_responsible_said": []
+      "what_those_responsible_said": [
+        {
+          "date": "1804-04-28",
+          "speaker": "Jean-Jacques Dessalines, Governor-General of Haiti",
+          "quote": "Yes, we have rendered to these true cannibals, war for war, crime for crime, outrage for outrage",
+          "source_id": "s2"
+        },
+        {
+          "date": "1804-04-28",
+          "speaker": "Jean-Jacques Dessalines, Governor-General of Haiti",
+          "quote": "I have avenged America.",
+          "source_id": "s2"
+        }
+      ]
     },
     "sources": [
       {
@@ -58021,6 +58534,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Liberty or Death: proclamation of Jean-Jacques Dessalines, April 28, 1804",
+        "publisher": "Transcribed from The New Annual Register (1805), Canada-Haiti Information Project",
+        "url": "https://canada-haiti.ca/content/proclamation-liberty-or-death-jean-jacques-dessalines-1804",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Dessalines quotes checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The many meanings of the Haitian declaration of independence (Philippe R. Girard, January 3, 2014)",
+        "publisher": "Oxford University Press blog",
+        "url": "https://blog.oup.com/?p=57183",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Dessalines and the massacre checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -58346,7 +58879,7 @@
   {
     "status": "published",
     "related": [],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-18",
@@ -58359,6 +58892,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from Covert program to Cover-up or deception."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added Volkswagen's own annual report, the Environmental Protection Agency and a study of the health effects: eleven million vehicles worldwide, the company's costs, and an estimate of early deaths."
       }
     ],
     "id": "volkswagen-dieselgate",
@@ -58408,14 +58945,14 @@
         "high": 590000,
         "note": "U.S. vehicles with the defeat device"
       },
-      "notes": "Joshua's list cites about 11 million vehicles worldwide and over $39 billion in total costs; those figures need their own source."
+      "notes": "Volkswagen said around eleven million vehicles were affected worldwide."
     },
     "evidence_strength": "established",
     "content_warning": false,
     "sections": {
-      "what_happened": "Volkswagen sold about 590,000 diesel vehicles in the United States, model years 2009 to 2016, fitted with a defeat device: software that detected emissions tests and switched the cars into a cleaner mode. On the road, nitrogen oxide (NOx) emissions could reach up to 40 times U.S. standards. After a 2014 study exposed the gap, employees pursued a strategy to 'disclose as little as possible' and for more than 18 months gave regulators data meant to make it appear that innocent technical problems were to blame. [s1]",
-      "who_was_affected": "People exposed to the extra air pollution, and car buyers misled about their vehicles.",
-      "what_the_records_show": "On January 11, 2017 Volkswagen AG agreed to plead guilty to three felony counts and pay a $2.8 billion criminal fine plus $1.5 billion in civil settlements, with an independent monitor. Six executives and employees were indicted; charges are accusations and they are presumed innocent unless convicted. [s1]",
+      "what_happened": "Volkswagen sold about 590,000 diesel vehicles in the United States, model years 2009 to 2016, fitted with a defeat device: software that detected emissions tests and switched the cars into a cleaner mode. On the road, nitrogen oxide (NOx) emissions could reach up to 40 times U.S. standards. After a 2014 study exposed the gap, employees pursued a strategy to 'disclose as little as possible' and for more than 18 months gave regulators data meant to make it appear that innocent technical problems were to blame. [s1] The larger 3.0-liter engines gave off up to nine times the limit [s3]. Volkswagen admitted the defeat device to U.S. regulators on September 3, 2015, and said that around eleven million vehicles worldwide were affected [s2].",
+      "who_was_affected": "People exposed to the extra air pollution, and car buyers misled about their vehicles. A 2015 study led from MIT estimated that the extra pollution from 482,000 of the U.S. cars would cause around 60 people to die 10 to 20 years early [s4].",
+      "what_the_records_show": "On January 11, 2017 Volkswagen AG agreed to plead guilty to three felony counts and pay a $2.8 billion criminal fine plus $1.5 billion in civil settlements, with an independent monitor. Six executives and employees were indicted; charges are accusations and they are presumed innocent unless convicted. [s1] Volkswagen's own 2015 annual report set aside €16.2 billion for the affair [s2].",
       "what_is_disputed": [],
       "what_those_responsible_said": []
     },
@@ -58429,6 +58966,36 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Annual Report 2015: key events",
+        "publisher": "Volkswagen AG",
+        "url": "https://annualreport2015.volkswagenag.com/notes/basis-of-presentation/key-events.html",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; eleven million vehicles, cost and September 3, 2015 disclosure checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Learn About Volkswagen Violations",
+        "publisher": "US Environmental Protection Agency",
+        "url": "https://www.epa.gov/enforcement/learn-about-volkswagen-violations",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; vehicles and emission levels checked 2026-12-29"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "Study: Volkswagen's emissions cheat to cause 60 premature deaths in U.S. (October 28, 2015)",
+        "publisher": "MIT News, on a study in Environmental Research Letters",
+        "url": "https://news.mit.edu/2015/volkswagen-emissions-cheat-cause-60-premature-deaths-1029",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; deaths estimate checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -58442,7 +59009,7 @@
     "corporate": true,
     "additions": [
       "Corporate cover-up entry (Dec 18 2026), under the evidence standard's corporate cover-up exception. Facts come from the official resolution documents cited.",
-      "Add the worldwide figure (about 11 million vehicles) and total costs with a source."
+      "Add the total cost to the company to date with a source."
     ],
     "verified_on": "2026-12-18",
     "came_out": [
@@ -60643,11 +61210,15 @@
       "world-war-ii",
       "manila-massacre-1945"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added the trial of General Masaharu Homma: his conviction, the Supreme Court's refusal to intervene with two justices dissenting, his execution and his own words."
       }
     ],
     "id": "bataan-death-march",
@@ -60687,6 +61258,13 @@
           "kind": "starvation",
           "quote": "they were denied food and water"
         }
+      ],
+      "legal": [
+        {
+          "status": "convicted",
+          "by": "U.S. military commission in Manila (1946)",
+          "quote": "convicted the Japanese commander, General Masaharu Homma"
+        }
       ]
     },
     "scale": {
@@ -60701,11 +61279,32 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "After the surrender on Bataan in April 1942, more than 70,000 American and Filipino troops became Japanese prisoners of war [s1]. They were marched about 65 miles up the peninsula to San Fernando, carried in cramped train cars to Capas, and marched again to Camp O'Donnell; they were denied food and water, and those who fell behind were shot or bayoneted [s1].",
+      "what_happened": "After the surrender on Bataan in April 1942, more than 70,000 American and Filipino troops became Japanese prisoners of war [s1]. They were marched about 65 miles up the peninsula to San Fernando, carried in cramped train cars to Capas, and marched again to Camp O'Donnell; they were denied food and water, and those who fell behind were shot or bayoneted [s1]. After the war a U.S. military commission in Manila convicted the Japanese commander, General Masaharu Homma, over the march and other crimes [s3]. The Supreme Court refused to step in on February 11, 1946, with Justices Murphy and Rutledge dissenting, and Homma was shot on April 3, 1946 [s2][s3].",
       "who_was_affected": "American and Filipino prisoners. Thousands died on the march, most of them Filipino [s1]. Camp O'Donnell, built for 10,000 men, held more than 60,000 survivors; disease was rampant, with an estimated 400 prisoners dying each day [s1].",
       "what_the_records_show": "The American Battle Monuments Commission says only about one third of those who surrendered on Bataan survived the war, and that its figures are rounded estimates at the low end because record-keeping was impossible at the time [s1].",
-      "what_those_responsible_said": [],
-      "what_is_disputed": []
+      "what_those_responsible_said": [
+        {
+          "date": "1946",
+          "speaker": "General Masaharu Homma, commander of the Japanese army in the Philippines",
+          "quote": "I am horrified to learn these things happened under my command.",
+          "source_id": "s3"
+        }
+      ],
+      "what_is_disputed": [
+        {
+          "question": "Was General Homma fairly tried?",
+          "positions": [
+            {
+              "view": "The commission found him responsible for what his troops did, and the Supreme Court let the verdict stand.",
+              "source_id": "s2"
+            },
+            {
+              "view": "Justice Murphy, dissenting, warned against abandoning 'due process of law'. Justice Rutledge objected to coerced confessions and to the short time given to the defense.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -60717,6 +61316,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Homma v. Patterson, 327 U.S. 759 (February 11, 1946)",
+        "publisher": "Supreme Court of the United States (Cornell Legal Information Institute)",
+        "url": "https://www.law.cornell.edu/supremecourt/text/327/759",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; denial and dissents checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "The Trial of General Homma (Hampton Sides, 2007)",
+        "publisher": "American Heritage",
+        "url": "https://www.americanheritage.com/trial-general-homma?page=show",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; trial, execution and Homma quote checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -60724,10 +61343,7 @@
       "text": "American soldiers were among the victims; the US did not carry out this act."
     },
     "review_notes": [],
-    "verified_on": "2026-12-18",
-    "additions": [
-      "Add the postwar trial of General Masaharu Homma (US military commission, 1946) with a Tier 1 source."
-    ]
+    "verified_on": "2026-12-18"
   },
   {
     "status": "published",
@@ -62683,11 +63299,15 @@
     "related": [
       "french-conquest-of-algeria"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "changelog": [
       {
         "date": "2026-12-18",
         "change": "Created (missing-events batch: Joshua's list plus 13 more); sources opened and claims checked"
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added France's 2021 recognition that the lawyer Ali Boumendjel was tortured and murdered, and the Stora report on the war's dates and its disputed death toll."
       }
     ],
     "id": "algerian-war-torture",
@@ -62737,18 +63357,38 @@
     "evidence_strength": "established",
     "content_warning": true,
     "sections": {
-      "what_happened": "During the Algerian war of independence, French forces used torture within what President Emmanuel Macron in 2018 called 'a system legally instituted' under the special powers Parliament gave the government in 1956 [s1]. 'Disappearances' soon numbered in the thousands [s1].",
-      "who_was_affected": "Algerians and those who supported independence, including the French mathematician Maurice Audin, arrested at home by soldiers on June 11, 1957 [s1].",
-      "what_the_records_show": "On September 13, 2018, the French president recognized, in the name of the Republic, that Audin was tortured and then executed, or tortured to death, by soldiers, and called for state archives on the disappeared to be opened [s1].",
+      "what_happened": "During the Algerian war of independence, French forces used torture within what President Emmanuel Macron in 2018 called 'a system legally instituted' under the special powers Parliament gave the government in 1956 [s1]. 'Disappearances' soon numbered in the thousands [s1]. The war lasted from 1954 to 1962 [s3].",
+      "who_was_affected": "Algerians and those who supported independence, including the French mathematician Maurice Audin, arrested at home by soldiers on June 11, 1957 [s1]. The lawyer Ali Boumendjel was tortured and killed on March 23, 1957, and his death was passed off as a suicide [s2].",
+      "what_the_records_show": "On September 13, 2018, the French president recognized, in the name of the Republic, that Audin was tortured and then executed, or tortured to death, by soldiers, and called for state archives on the disappeared to be opened [s1]. In 2021 the French president told Boumendjel's grandchildren, in the name of France, that he had not killed himself; General Paul Aussaresses had already admitted ordering the killing and having it made to look like a suicide [s2].",
       "what_those_responsible_said": [
         {
           "date": "2018-09-13",
           "speaker": "Emmanuel Macron, President of France",
           "summary": "Macron recognized that Audin was tortured and killed by French soldiers within a system that the 1956 special powers law made possible, and opened the archives on the disappeared.",
           "source_id": "s1"
+        },
+        {
+          "date": "2021-03-02",
+          "speaker": "Presidency of France",
+          "summary": "The presidency recognized that Ali Boumendjel did not kill himself, and that he was tortured and then murdered (our translation from French).",
+          "source_id": "s2"
         }
       ],
-      "what_is_disputed": []
+      "what_is_disputed": [
+        {
+          "question": "How many people died in the war?",
+          "positions": [
+            {
+              "view": "The historian Benjamin Stora's report to the president quotes President Jacques Chirac, who spoke in 2003 of nearly half a million dead, 'according to controversial estimates' (our translation).",
+              "source_id": "s3"
+            },
+            {
+              "view": "The same report counts about 23,000 French soldiers, 3,000 of them Algerians who served with France, and cites the historian Mohammed Harbi's estimate of about 50,000 Algerians killed by the independence movement.",
+              "source_id": "s3"
+            }
+          ]
+        }
+      ]
     },
     "sources": [
       {
@@ -62760,6 +63400,26 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Reconnaissance par la France de l'assassinat d'Ali Boumendjel (March 2, 2021)",
+        "publisher": "Élysée (Presidency of France)",
+        "url": "https://www.elysee.fr/emmanuel-macron/2021/03/02/reconnaissance-par-la-france-de-lassassinat-dali-boumendjel",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; Boumendjel killing and recognition checked 2026-12-29"
+      },
+      {
+        "id": "s3",
+        "tier": 1,
+        "title": "Les questions mémorielles portant sur la colonisation et la guerre d'Algérie (report by Benjamin Stora to the President, January 2021)",
+        "publisher": "Vie publique (French government)",
+        "url": "https://www.vie-publique.fr/files/rapport/pdf/278186.pdf",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; war dates and disputed death tolls checked 2026-12-29"
       }
     ],
     "us_role": {
@@ -62769,7 +63429,7 @@
     "review_notes": [],
     "verified_on": "2026-12-18",
     "additions": [
-      "The war's dates (November 1954 to independence in July 1962) need a source; add a sourced death toll and the Sétif massacre (1945)."
+      "Add the Sétif massacre (1945) as its own record or with a source here."
     ]
   },
   {
@@ -68072,7 +68732,7 @@
     "sections": {
       "what_happened": "CERN's Large Hadron Collider (LHC), near Geneva, smashes particles together at high energy. Before and after it started, claims spread that it could create black holes, strange matter or a vacuum bubble that would destroy the Earth. CERN's safety assessment, reviewed by outside scientists, concluded the collisions present no danger [s1].",
       "who_was_affected": "No one has been harmed by the collider's experiments; the fear claims caused public alarm.",
-      "what_the_records_show": "CERN's safety assessment group and its Scientific Policy Committee reviewed the risks [s1].",
+      "what_the_records_show": "CERN's safety assessment group and its Scientific Policy Committee reviewed the risks [s1]. A separate peer-reviewed study asked what would happen even if tiny black holes formed and did not decay. It found 'no basis for concerns that TeV-scale black holes from the LHC could pose a risk to Earth' [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -68148,10 +68808,11 @@
       {
         "claim": "The LHC could create a black hole that swallows the Earth.",
         "believers_say": "Scientists are gambling with the planet.",
-        "evidence": "Under established gravity it cannot make them, speculative versions would decay at once, and cosmic rays already do the same collisions [s1].",
+        "evidence": "Under established gravity it cannot make them, speculative versions would decay at once, and cosmic rays already do the same collisions [s1]. A 2008 study found 'no risk of any significance whatsoever from such black holes' even if they were stable [s2].",
         "label": "disproven",
         "sources_for": [
-          "s1"
+          "s1",
+          "s2"
         ]
       },
       {
@@ -68194,12 +68855,22 @@
         "archived_url": "https://web.archive.org/web/20250322182056/https://public-archive.web.cern.ch/en/LHC/Safety-en.html",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Astrophysical implications of hypothetical stable TeV-scale black holes (2008)",
+        "publisher": "Steven Giddings and Michelangelo Mangano, Physical Review D 78",
+        "url": "https://arxiv.org/abs/0806.3381",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; black hole conclusion checked 2026-12-29"
       }
     ],
     "related": [
       "haarp-weather-claims"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "verified_on": "2026-12-18",
     "review_notes": [],
     "changelog": [
@@ -68210,6 +68881,10 @@
       {
         "date": "2026-12-24",
         "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added a peer-reviewed physics study of the black hole claim."
       }
     ]
   },
@@ -69993,7 +70668,7 @@
     "sections": {
       "what_happened": "During the COVID-19 pandemic, claims spread that the vaccines contained tracking microchips, made people magnetic, changed their DNA or caused infertility [s1]. The CDC states that the vaccines are 'not administered to track your movement,' contain no microelectronics or metals, and 'do not change or interact with your DNA in any way' [s1].",
       "who_was_affected": "People who avoided vaccination because of the claims.",
-      "what_the_records_show": "CDC guidance on vaccine ingredients and how the vaccines work [s1].",
+      "what_the_records_show": "CDC guidance on vaccine ingredients and how the vaccines work [s1]. A study of more than 2,000 couples, funded by the National Institutes of Health and published in the American Journal of Epidemiology, tested the infertility claim directly [s2].",
       "what_those_responsible_said": [],
       "what_is_disputed": []
     },
@@ -70094,10 +70769,11 @@
       {
         "claim": "The vaccines cause infertility.",
         "believers_say": "",
-        "evidence": "'No evidence shows that any vaccines ... cause fertility problems' [s1].",
+        "evidence": "'No evidence shows that any vaccines ... cause fertility problems' [s1]. A study of more than 2,000 couples 'found no major differences in conception rates per menstrual cycle between unvaccinated and vaccinated couples' [s2]. Couples in which the man had been infected with the virus in the previous 60 days were 18 percent less likely to conceive in that cycle [s2].",
         "label": "unproven",
         "sources_for": [
-          "s1"
+          "s1",
+          "s2"
         ]
       }
     ],
@@ -70121,6 +70797,16 @@
         "archived_url": "",
         "checked": "2026-12-18",
         "link_status": "opened and read; claims checked 2026-12-18"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Release: COVID-19 vaccination does not reduce chances of conception, study suggests (January 20, 2022)",
+        "publisher": "US National Institutes of Health (NICHD)",
+        "url": "https://www.nichd.nih.gov/newsroom/news/012022-COVID-vaccine-fertility",
+        "archived_url": "",
+        "checked": "2026-12-29",
+        "link_status": "opened and read; conception study checked 2026-12-29"
       }
     ],
     "related": [
@@ -70128,7 +70814,7 @@
       "5g-covid-claims",
       "population-control-claims"
     ],
-    "last_checked": "2026-12-18",
+    "last_checked": "2026-12-29",
     "verified_on": "2026-12-18",
     "review_notes": [],
     "changelog": [
@@ -70139,6 +70825,10 @@
       {
         "date": "2026-12-24",
         "change": "Laid out as the seven questions every claim answers. Added the claim in one exact sentence, what has been checked independently, what is missing and what would change the assessment, from the sources already cited here. No source was read again."
+      },
+      {
+        "date": "2026-12-29",
+        "change": "Added a National Institutes of Health study that tested the infertility claim in more than 2,000 couples."
       }
     ]
   },
