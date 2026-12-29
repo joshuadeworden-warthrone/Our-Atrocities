@@ -62,9 +62,11 @@ function enter(scene, i) {
     <div><h3>${tr('In plain words', 'En palabras sencillas')}</h3><p>${esc(d.plain[l])}</p></div><div><h3>${tr('Go deeper', 'Para profundizar')}</h3><p>${esc(d.deeper[l])} ${cites(d.deeperSrc)}</p></div>`;
   all('[data-go]').forEach(b => { if (b.dataset.go.split('.')[0] === d.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   all('.mu-claims article').forEach(a => { a.classList.toggle('is-here', a.dataset.scene === d.id); });
-  $('mu-noclaim').hidden = !!d.claims.length;
+  $('mu-noclaim').hidden = !!d.claims.length; const g = d.globe, way = $('mu-globe'); way.hidden = !g; if (g) { way.lastElementChild.textContent = g.name[l] + tr(' on the globe', ' en el globo'); way.href = globeAt(d, 0); }
   if (began && !saved.seen.includes(d.id)) { saved.seen = [...saved.seen, d.id]; keep(); }
 }
+// The Historical Atlas opens over the place of this scene, and leads back to the line the visitor left.
+const globeAt = (d, at) => `${base}atlas.html#film=${film.id}.${d.id}.${Math.floor(at)}`;
 const thumb = d => { if (d.thumb) return d.thumb; const x = d.shots.find(s => s.type === 'photo' && !s.sensitive), p = film.pictures[x ? x.img : film.poster]; return (p.files.find(f => f[1] <= 480) || p.files[p.files.length - 1])[0]; };
 const cites = ids => (ids || []).map(k => `<a class="mu-cite" href="${esc(film.sources[k].url)}" target="_blank" rel="noopener" title="${esc(film.sources[k].title)}">${esc(film.sources[k].publisher)}</a>`).join(' ');
 const KINDS = { object: tr('Original object', 'Objeto original'), site: tr('Photograph', 'Fotografía'), replica: tr('Replica', 'Réplica'), diagram: tr('Our drawing', 'Nuestro dibujo'), reconstruction: tr('Interpretation: our reconstruction', 'Interpretación: nuestra reconstrucción'), artwork: tr('Interpretation: later artwork', 'Interpretación: obra posterior'), map: tr('Map', 'Mapa'), footage: tr('Film footage', 'Imágenes filmadas') };
@@ -121,6 +123,7 @@ function onchange(what) {
   paint(); redraw();
 }
 const mark = () => line.mark(clock.t);
+$('mu-globe').addEventListener('click', () => { const m = mark(), d = film.scenes.find(s => s.id === m.scene); if (d?.globe) $('mu-globe').href = globeAt(d, m.at); keep(); });
 function remember() { if (began) { saved.mark = mark(); keep(); } }
 const keep = () => store.set(id, { mark: saved.mark, journey: journey.id, seen: saved.seen, bookmarks: saved.bookmarks });
 function go(to, play) {  // to a mark; a scene outside this journey opens the full film

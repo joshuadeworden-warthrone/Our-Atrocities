@@ -1,5 +1,5 @@
 // Historical Expeditions: the journey on the globe, its links, the phone, Spanish, reduced motion, no 3D, and the page to read.
-//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page]   one part; with no word it runs all
+//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page|film|back]   one part; with no word it runs all
 // The page must be served on port 8765, or at the address in OA_BASE.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 
 const part = process.argv[2] || 'all', base = process.env.OA_BASE || 'http://127.0.0.1:8765/', shots = process.env.OA_SHOTS;
 const gl = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], noGl = ['--no-sandbox', '--disable-gpu', '--disable-3d-apis'];
-const trip = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions[0], many = trip.stops.length, errors = [];
+const trip = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions[0], films = JSON.parse(readFileSync('data/atlas/film-places.json', 'utf8')).films, many = trip.stops.length, errors = [];
 let browser;
 async function open(args, path, viewport, more = {}, change) {
   browser = await chromium.launch({ headless: true, ...(process.env.OA_CHROMIUM ? { executablePath: process.env.OA_CHROMIUM } : {}), args });
@@ -28,6 +28,7 @@ async function desktop() {
   assert(!page.asked.some(u => /expedition/.test(u)), 'nothing of an expedition is loaded before a reader asks for one');
   const year = await page.evaluate(() => OABorders.wanted());
   await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
+  assert.equal(await page.locator('#oax [data-pick]').count(), 1 + films.length, 'the expedition and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
   assert.equal(await name(page), trip.title.en); assert.equal(await page.locator('.oax-list li').count(), many);
   assert(!await page.locator('#timeline').isVisible(), 'the timeline steps aside');
   await page.click('#oax [data-do=start]'); await arrived(page, 1); assert.equal(await name(page), trip.stops[0].name.en);
@@ -56,9 +57,9 @@ async function link() {
   assert.equal(await name(page), trip.stops[4].name.en); await shot(page, 'link');
   await page.focus('#oax [data-do=next]'); await page.keyboard.press('Enter');
   assert.equal(await page.evaluate(() => OAExpeditions.flying()), false, 'reduced motion: no flight'); await arrived(page, 6);
-  await page.keyboard.press('Escape'); await page.click('#open-expeditions');
+  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`);
   await page.click('#oax footer .is-main'); await arrived(page, 6);   // "Continue at stop 6"
-  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click('#oax [data-do=lessons]');
+  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click(`#oax [data-pick="${trip.id}"]`); await page.click('#oax [data-do=lessons]');
   assert(!await page.locator('#oax').isVisible(), 'the lessons are another thing, and take the place of the expedition');
 }
 
@@ -83,6 +84,34 @@ async function flat() {
   await page.click('#oax [data-do=next]'); assert.equal(await name(page), trip.stops[2].name.en); await shot(page, 'flat');
 }
 
+// From a line of a documentary to its place and back to the same line, with the comparison of two places on the way.
+async function film() {
+  const f = films.find(x => x.stops.some(s => s.other)), n = f.stops.findIndex(s => s.other), s = f.stops[n];
+  const page = await open(gl, `museum/${f.id}.html#scene=${s.id}&at=2`, { width: 1280, height: 800 });
+  await page.waitForSelector('#mu-globe:not([hidden])'); assert((await page.locator('#mu-globe').innerText()).includes(s.name.en)); await page.click('#mu-globe'); await loaded(page);
+  await page.waitForFunction(() => OAExpeditions?.flying() && document.querySelector('.oax-twin:not([hidden])') && document.querySelector('.oax-pair'), null, { timeout: 90000 }); await shot(page, 'compare');
+  const [here, there, panel] = await Promise.all(['#oax-pins .is-here i', '.oax-twin i', '#oax'].map(q => page.locator(q).boundingBox()));
+  for (const spot of [here, there]) assert(spot.x > panel.x + panel.width && spot.x < 1280 && spot.y > 100 && spot.y < 800, 'both places can be seen at once');
+  await arrived(page, n + 1); assert.equal(await name(page), s.name.en); assert.match(await page.locator('#oax').innerText(), /12,600 km/);
+  assert.match(await page.evaluate(() => OAExpeditions.link()), new RegExp(`#film=${f.id}\\.${s.id}$`));
+  assert.equal(await page.locator('.oax-links a').first().getAttribute('href'), `museum/${f.id}.html#scene=${s.id}&at=2`); await page.click('.oax-links a >> nth=0');
+  await page.waitForFunction(t => document.querySelector('#mu-now h2, #mu-now h3')?.textContent.includes(t), s.title.en); assert(page.url().includes(`museum/${f.id}.html`));
+}
+
+// Each place of each documentary, without 3D: its words, its way back, and no scene promised that has none.
+async function back() {
+  for (const f of films) {
+    const page = await open(noGl, `atlas.html#film=${f.id}`, { width: 390, height: 844 }, calm); await page.waitForSelector('#oax h2'); assert.equal(await name(page), f.title.en);
+    await page.click('#oax [data-do=start], #oax footer .is-main');
+    for (const [i, s] of f.stops.entries()) {
+      await page.waitForFunction(n => OAExpeditions.at() === n, i); const words = await page.locator('#oax').textContent();
+      for (const l of s.text) assert(words.includes(l.en.slice(0, 40)), s.id); assert.equal(await page.locator('.oax-links a').first().getAttribute('href'), `museum/${f.id}.html#scene=${s.id}&at=${s.line}`);
+      await page.click(i + 1 < f.stops.length ? '#oax [data-do=next]' : '#oax [data-do=finish]');
+    }
+    assert.equal(await name(page), f.question.en); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390); await browser.close();
+  }
+}
+
 async function page() {
   for (const lang of ['en', 'es']) {
     const p = await open(noGl, `expeditions/${trip.id}.html`, { width: 390, height: 844 }, {}, lang === 'es' ? () => localStorage.setItem('oa-research-language', '"es"') : undefined);
@@ -94,7 +123,7 @@ async function page() {
   }
 }
 
-for (const [key, run] of Object.entries({ page, flat, link, phone, spanish, desktop })) if (part === 'all' || part === key) {
+for (const [key, run] of Object.entries({ page, back, flat, link, phone, spanish, film, desktop })) if (part === 'all' || part === key) {
   try { await run(); } finally { await browser?.close(); }
   assert.deepEqual(errors, [], key); console.log('ok', key);
 }
