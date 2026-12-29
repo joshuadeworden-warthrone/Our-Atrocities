@@ -43,7 +43,7 @@
 .cmp .cmp-sheet .cmp-who{margin-top:10px;font-size:14px;line-height:1.45;color:var(--faded)}
 .cmp-sheet blockquote{margin:22px 0 24px;font:500 clamp(21px,1.75vw,25px)/1.45 var(--serif);text-wrap:pretty}
 .cmp-sheet blockquote.is-long{font-size:clamp(19px,1.5vw,21px)}
-.cmp-sheet mark{padding:.06em .1em;margin:0 -.1em;background:#f0c65f;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cmp-sheet mark{padding:.06em 0;box-shadow:.1em 0 #f0c65f,-.1em 0 #f0c65f;background:#f0c65f;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .cmp .cmp-silent{margin:22px 0;font:italic 400 21px/1.45 var(--serif);color:var(--faded)}
 .cmp-sheet footer{margin-top:auto;padding:14px 0 0;border:0;font-size:13px;color:var(--faded);background:none;display:block}
 .cmp-sheet footer p+p{margin-top:4px}
@@ -116,5 +116,5 @@
   .cmp-seam{height:44px;font-size:34px}
   .cmp-seam:empty{height:14px}
 }
-@media(prefers-reduced-motion:no-preference){.cmp-sheet mark{animation:cmp-mark .5s ease-out}@keyframes cmp-mark{from{background-color:transparent}}}
+@media(prefers-reduced-motion:no-preference){.cmp-sheet mark{animation:cmp-mark .5s ease-out}@keyframes cmp-mark{from{background-color:transparent;box-shadow:.1em 0 transparent,-.1em 0 transparent}}}
 @media print{.cmp-judge,.cmp-go,.cmp-language,.cmp-asks{display:none!important}}

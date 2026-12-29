@@ -1,0 +1,139 @@
+{
+  "event": "anfal-campaign",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Iraqi forces used chemical weapons against Kurdish villages.",
+      "label": "established",
+      "why": "Human Rights Watch found it from captured Iraqi documents and survivors, the commander is heard on a captured tape saying he would do it, and an Iraqi court sentenced him for ordering the gas strikes.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "the widespread use of chemical weapons, including mustard gas and the nerve agent GB, or Sarin, against the town of Halabja as well as dozens of Kurdish villages",
+          "shows": "The finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Tape of Ali Hassan al-Majid, dated May 26, 1988",
+          "excerpt": "I said I cannot let your village stay because I will attack it with chemical weapons.",
+          "shows": "The commander's own words."
+        },
+        {
+          "source": "s4",
+          "locator": "RFE/RL, June 24, 2007",
+          "excerpt": "to be hanged for ordering chemical-gas strikes, crimes against humanity, war crimes, and genocide",
+          "shows": "The court's sentence."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The campaign destroyed some 2,000 villages and killed or disappeared tens of thousands of civilians.",
+      "label": "well-documented",
+      "why": "Human Rights Watch's study rests on several tons of captured government documents and more than 350 interviews. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "the wholesale destruction of some 2,000 villages",
+          "shows": "The villages."
+        },
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "mass summary executions and mass disappearance of many tens of thousands of non-combatants, including large numbers of women and children, and sometimes the entire population of villages",
+          "shows": "The killings."
+        },
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "has analyzed several tons of captured Iraqi government documents and carried out field interviews with more than 350 witnesses",
+          "shows": "What the study rests on."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "As many as 180,000 people were killed.",
+      "label": "contested",
+      "why": "Only the number is disputed. Prosecutors at the 2007 trial said up to 180,000. Human Rights Watch's most conservative estimate is 50,000, and it says the true figure may be twice that.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "RFE/RL, June 24, 2007",
+          "excerpt": "which prosecutors say killed up to 180,000 people",
+          "shows": "The prosecutors' figure."
+        },
+        {
+          "source": "s3",
+          "locator": "Al Jazeera, June 24, 2007",
+          "excerpt": "which the prosecution says killed 180,000 people, mostly civilians",
+          "shows": "The same figure in a second report."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "50,000 by the most conservative estimate, and possibly twice that number",
+          "shows": "The lower estimate."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The campaign was genocide.",
+      "label": "well-documented",
+      "why": "Human Rights Watch concluded so in 1993, and an Iraqi court convicted the commander of genocide in 2007. It is not rated Established because the judgment itself is not among the sources, and both news reports note that Human Rights Watch called the trial flawed.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Human Rights Watch, 1993, introduction",
+          "excerpt": "It concludes that in that year the Iraqi regime committed the crime of genocide.",
+          "shows": "The 1993 conclusion."
+        },
+        {
+          "source": "s4",
+          "locator": "RFE/RL, June 24, 2007",
+          "excerpt": "The court sentenced Ali Hassan al-Majid, a cousin of former Iraqi President Saddam Hussein, to be hanged",
+          "shows": "The court."
+        },
+        {
+          "source": "s4",
+          "locator": "RFE/RL, June 24, 2007",
+          "excerpt": "Human Rights Watch has said the Anfal trial has been marred by procedural flaws.",
+          "shows": "The criticism of the trial."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The commander, Ali Hassan al-Majid, said on tape that he would kill people with chemical weapons and did not care what the world said.",
+      "label": "well-documented",
+      "why": "Human Rights Watch published the transcript from tapes captured in 1991. It notes that the tape is dated 1988 but seems from its content to be from 1987. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Tape of Ali Hassan al-Majid, dated May 26, 1988",
+          "excerpt": "I will kill them all with chemical weapons! Who is going to say anything? The international community?",
+          "shows": "His words."
+        },
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch's note on the tapes",
+          "excerpt": "Audiotapes of more than a dozen of these meetings were recovered from Iraqi government offices and from al-Majid's home in Kirkuk",
+          "shows": "Where the tapes came from."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

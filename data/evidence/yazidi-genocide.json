@@ -1,0 +1,137 @@
+{
+  "event": "yazidi-genocide",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On August 3, 2014, ISIS attacked the Yazidis of Sinjar, killed men and boys and enslaved women and girls.",
+      "label": "established",
+      "why": "A United Nations commission of inquiry found it, the president of the United States described it within days, and a German court heard survivors.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, June 16, 2016",
+          "excerpt": "ISIS separated Yazidi men and boys older than 12 years old from the rest of their families, and killed those who refused to convert",
+          "shows": "The UN commission."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, June 16, 2016",
+          "excerpt": "Thousands of women and girls, some as young as 9 years old, have been sold in slave markets",
+          "shows": "The enslavement."
+        },
+        {
+          "source": "s5",
+          "locator": "Statement by the President, August 7, 2014",
+          "excerpt": "chilling reports describe ISIL militants rounding up families, conducting mass executions, and enslaving Yezidi women",
+          "shows": "The president, four days after the attack."
+        },
+        {
+          "source": "s3",
+          "locator": "Amnesty International, November 30, 2021",
+          "excerpt": "launched an offensive against the Sinjar region of northern Iraq and carried out large-scale massacres against the civilian population",
+          "shows": "Amnesty International."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "It was genocide.",
+      "label": "established",
+      "why": "A United Nations commission of inquiry concluded so in 2016, and in 2021 a German court convicted a former ISIS member of genocide against the Yazidis, the first court to do so.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, June 16, 2016",
+          "excerpt": "“Genocide has occurred and is ongoing,”",
+          "shows": "The commission's chair."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, June 16, 2016",
+          "excerpt": "ISIS has made no secret of its intent to destroy the Yazidis of Sinjar, and that is one of the elements that allowed us to conclude their actions amount to genocide",
+          "shows": "Why the commission concluded it."
+        },
+        {
+          "source": "s3",
+          "locator": "Amnesty International, November 30, 2021",
+          "excerpt": "today the Higher Regional Court in Frankfurt, Germany, convicted Taha Al J. for genocide and crimes against humanity",
+          "shows": "The court judgment."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "About 3,100 Yazidis were killed and about 6,800 kidnapped in a few days.",
+      "label": "well-documented",
+      "why": "A household survey published in a medical journal made the estimate, with wide margins, and says the true toll may be higher. Amnesty International gives more than 5,000 killed. One study.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Cetorelli and others, 2017, abstract",
+          "excerpt": "An estimated 3,100 (95% CI 2,100-4,400) Yazidis were killed",
+          "shows": "The estimate of deaths."
+        },
+        {
+          "source": "s2",
+          "locator": "Cetorelli and others, 2017, abstract",
+          "excerpt": "The estimated number kidnapped is 6,800 (95% CI 4,200-10,800).",
+          "shows": "The estimate of kidnappings."
+        },
+        {
+          "source": "s2",
+          "locator": "Cetorelli and others, 2017, abstract",
+          "excerpt": "the actual toll of killings and kidnappings may be underestimated in our data because of survival bias",
+          "shows": "The study's own caution."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Thousands of Yazidis were trapped on Mount Sinjar without food or water, and people died there.",
+      "label": "established",
+      "why": "The president of the United States said so when ordering airdrops, and the household survey found that about half the dead died on the mountain.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Statement by the President, August 7, 2014",
+          "excerpt": "They’re without food, they’re without water. People are starving. And children are dying of thirst.",
+          "shows": "The president."
+        },
+        {
+          "source": "s2",
+          "locator": "Cetorelli and others, 2017, abstract",
+          "excerpt": "while the rest died on Mount Sinjar from starvation, dehydration, or injuries during the ISIS siege",
+          "shows": "The survey."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "ISIS itself announced and justified the enslavement.",
+      "label": "established",
+      "why": "A Brookings scholar quoted ISIS's own magazine the day it appeared, and the UN commission cites ISIS's public statements as evidence of intent.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Brookings, October 14, 2014",
+          "excerpt": "“This large-scale enslavement of mushrik families is probably the first since the abandonment of this Sharī’ah law,”",
+          "shows": "ISIS's magazine, as quoted."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, June 16, 2016",
+          "excerpt": "has publicly cited the Yazidis' faith as the basis for the attack of 3 August 2014 and its subsequent abuse of them",
+          "shows": "The commission."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

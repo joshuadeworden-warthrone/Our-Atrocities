@@ -363,20 +363,8 @@
     if(!ui.tray||ui.tray.hidden)return;ui.tray.hidden=true;ui.tray.classList.remove('expanded');document.body.classList.remove('cluster-open','cluster-expanded');ui.clusterKey='';markOpenGroup();
     if(focus&&ui.clusterOpener&&ui.clusterOpener.isConnected)ui.clusterOpener.focus({preventScroll:true});
   }
-  // One or two sentences from the record itself, so no two rows read the same.
-  var summaries={};
-  function summaryLine(e){
-    if(summaries[e.id])return summaries[e.id];
-    var claim=(e.theory||{}).claim,text=String(claim||(e.sections||{}).what_happened||'').replace(/\s*\[s?\d+(?:\s*,\s*s?\d+)*\]/g,'').replace(/[*_]{1,2}/g,'').replace(/\s+/g,' ').trim();
-    if(!text)return summaries[e.id]=window.OAResearch&&window.OAResearch.describeRecord?window.OAResearch.describeRecord(e):'';
-    var max=claim?150:175,out='',parts=[],from=0,end=/[.!?]["”’']?\s+(?=[A-Z0-9"“‘])/g,m;
-    while((m=end.exec(text)))if(!/(?:^|[\s(."“])(?:[A-Z]|Dr|Mr|Mrs|Ms|St|No|Gen|Lt|Col|Sgt|Capt|Maj|Gov|Sen|Rep|Jr|Sr|vs|c|ca|Inc|Co|Corp|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\.$/.test(text.slice(0,m.index+1))){parts.push(text.slice(from,m.index+m[0].length).trim());from=m.index+m[0].length;}
-    parts.push(text.slice(from));
-    parts.some(function(p){if(out&&(out+' '+p).length>max)return true;out+=(out?' ':'')+p;return out.length>max*.6;});
-    if(out.length>max)out=out.slice(0,max).replace(/[\s,;:(–-]+\S*$/,'')+'…';
-    if(claim)out=lang('The claim: ','La afirmación: ')+out;
-    return summaries[e.id]=out;
-  }
+  // One or two sentences from the record itself (research-tools.js), the same as on a card in the Evidence Vault.
+  function summaryLine(e){return window.OAResearch.summaryLine(e);}
   var EVIDENCE={established:['Established','Establecido'],'well-documented':['Well documented','Bien documentado'],contested:['Contested','Controvertido'],unproven:['Unproven','No probado'],disproven:['Disproven','Refutado']};
   function recordRow(e){
     var published=e.status==='published',level=EVIDENCE[e.evidence_strength],classes=window.OAClasses,type=e.kind!=='positive'&&classes&&classes.subject(e)||String((e.type||{}).primary||'Historical record').replace(/-/g,' ');

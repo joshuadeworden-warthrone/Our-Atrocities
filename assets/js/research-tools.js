@@ -201,6 +201,20 @@
   var area=String((e.location||{}).country||'').split(';').map(function(x){return x.trim();}).filter(Boolean);
   return scope+(area.length===1&&area[0].length<38?' in '+area[0]:area.length>1?' across multiple countries or territories':'')+'.';
  }
+ // One or two sentences from the record itself, so a card or a row says what happened and no two read the same.
+ var summaries={};
+ function summaryLine(e){
+  if(summaries[e.id])return summaries[e.id];
+  var claim=(e.theory||{}).claim,text=String(claim||(e.sections||{}).what_happened||'').replace(/\s*\[s?\d+(?:\s*,\s*s?\d+)*\]/g,'').replace(/[*_]{1,2}/g,'').replace(/\s+/g,' ').trim();
+  if(!text)return summaries[e.id]=describeRecord(e);
+  var max=claim?150:175,out='',parts=[],from=0,end=/[.!?]["”’']?\s+(?=[A-Z0-9"“‘])/g,m;
+  while((m=end.exec(text)))if(!/(?:^|[\s(."“])(?:[A-Z]|Dr|Mr|Mrs|Ms|St|No|Gen|Lt|Col|Sgt|Capt|Maj|Gov|Sen|Rep|Jr|Sr|vs|c|ca|Inc|Co|Corp|Jan|Feb|Mar|Apr|Aug|Sept|Oct|Nov|Dec)\.$/.test(text.slice(0,m.index+1))){parts.push(text.slice(from,m.index+m[0].length).trim());from=m.index+m[0].length;}
+  parts.push(text.slice(from));
+  parts.some(function(p){if(out&&(out+' '+p).length>max)return true;out+=(out?' ':'')+p;return out.length>max*.6;});
+  if(out.length>max)out=out.slice(0,max).replace(/[\s,;:(–-]+\S*$/,'')+'…';
+  if(claim)out=tr('The claim: ','La afirmación: ')+out;
+  return summaries[e.id]=out;
+ }
  function hasSpecificDescription(e){return Object.prototype.hasOwnProperty.call(specificDescriptions,e.id)&&!['unproven','disproven','contested'].includes(e.evidence_strength);}
  function startYear(e){var m=String((e.date||{}).start||'').match(/^-?\d+/);return m?Number(m[0]):null;}
  function endYear(e){var m=String((e.date||{}).end||'').match(/^-?\d+/);return m?Number(m[0]):startYear(e);}
@@ -288,6 +302,6 @@
   (list||[]).forEach(function(x){if(named[x.in]&&x.text)out.push(named[x.in]+': '+(x.text.length>90?x.text.slice(0,88).trim()+' …':x.text));});
   return out.length?'<p class="record-why">'+out.map(esc).join(' · ')+'</p>':'';
  }
- globalThis.OAResearch={why:why,ratings:ratings,treeWords:treeWords,answer:answer,passage:passage,cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
+ globalThis.OAResearch={why:why,ratings:ratings,treeWords:treeWords,answer:answer,passage:passage,cameOut:cameOut,outTags:outTags,esc:esc,read:read,write:write,ids:ids,saved:saved,toggle:toggle,notes:notes,setNote:setNote,sourceId:sourceId,sourceURL:sourceURL,recordURL:recordURL,safeURL:safeURL,precision:precision,describeRecord:describeRecord,summaryLine:summaryLine,hasSpecificDescription:hasSpecificDescription,startYear:startYear,endYear:endYear,periods:periods,inPeriod:inPeriod,sourceItem:sourceItem,recordItem:recordItem,cite:cite,download:download,copy:copy,saveButton:saveButton,lang:lang,tr:tr,keys:keys,bind:bind};
  if(typeof document!=='undefined'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();}
 })();
