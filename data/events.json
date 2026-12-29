@@ -9773,6 +9773,7 @@
   {
     "status": "published",
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "last_checked": "2026-12-17",
     "changelog": [
@@ -10590,6 +10591,7 @@
   {
     "status": "published",
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "last_checked": "2026-12-18",
     "related": [],
@@ -50957,6 +50959,7 @@
       "notes": ""
     },
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "A Jewish revolt against Roman rule began in 66 CE [s5]. Roman forces retook Galilee first [s3]. In 70 CE Roman legions under Titus besieged Jerusalem, crowded with pilgrims for Passover [s1]. Famine and disease killed many inside [s1]. Roman troops burned the Second Temple, and Josephus says that ten thousand people caught there were killed, “children, and old men, and profane persons, and priests” [s1]. When the last walls fell, the Romans killed or enslaved the survivors [s1]. The last rebels held out at Masada until 73 or 74 CE [s3] [s5]. Josephus says that 960 people there killed themselves and one another rather than be taken [s6].",
@@ -78252,6 +78255,7 @@
       "notes": "The United Nations calls the data underreported and incomplete [s2]. The count also includes ritual attacks that do not follow an accusation."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "sections": {
       "what_happened": "Human rights abuses that follow accusations of witchcraft occur in all parts of the world [s2]. In Mount Hagen, Papua New Guinea, relatives of a boy who had died burned Kepari Leniata alive in February 2013 [s3]. Nine years later, no one had been brought to justice for her killing [s8]. In Kafaba, Ghana, 90-year-old Akua Denteh was beaten to death in July 2020 [s5]. India’s crime bureau counts witchcraft as a motive for murder [s7]. It recorded 126 such murders in 2000, 126 in 2001, 151 in 2002 and 129 in 2003 [s7].",
       "who_was_affected": "The groups most at risk are women, older people, children, people with disabilities and people with albinism [s1][s2]. More than 500 people, most of them older women, were living in four camps in northern Ghana when Amnesty International visited in 2023 and 2024 [s4]. They fled there after being accused [s4].",
