@@ -1,0 +1,409 @@
+{
+ "about": "The Our Atrocities Grimoire: its volumes in order and the pathways through them. A volume with a file in data/grimoire/ is open; topics are only named, and the page says that they are not written yet. How it works: docs/grimoire-lessons.md.",
+ "name": [
+  "The Our Atrocities Grimoire",
+  "El grimorio de Our Atrocities"
+ ],
+ "line": [
+  "Exploring humanity’s spiritual heritage through knowledge, evidence and understanding.",
+  "Un recorrido por la herencia espiritual de la humanidad con conocimiento, pruebas y comprensión."
+ ],
+ "volumes": [
+  {
+   "id": "foundations",
+   "number": "I",
+   "name": [
+    "Foundations",
+    "Fundamentos"
+   ],
+   "line": [
+    "How we know what we know about the sacred.",
+    "Cómo sabemos lo que sabemos de lo sagrado."
+   ]
+  },
+  {
+   "id": "ancient-wisdom",
+   "number": "II",
+   "name": [
+    "Ancient Wisdom",
+    "Sabiduría antigua"
+   ],
+   "line": [
+    "The oldest traditions we have evidence for.",
+    "Las tradiciones más antiguas de las que hay pruebas."
+   ]
+  },
+  {
+   "id": "sacred-practices",
+   "number": "III",
+   "name": [
+    "Sacred Practices",
+    "Prácticas sagradas"
+   ],
+   "line": [
+    "What people do, and what it means to them.",
+    "Lo que la gente hace y lo que significa para ella."
+   ],
+   "topics": [
+    [
+     "Ritual structure",
+     "La estructura del ritual"
+    ],
+    [
+     "Prayer",
+     "La oración"
+    ],
+    [
+     "Meditation",
+     "La meditación"
+    ],
+    [
+     "Remembrance",
+     "El recuerdo"
+    ],
+    [
+     "Offerings",
+     "Las ofrendas"
+    ],
+    [
+     "Purification traditions",
+     "Tradiciones de purificación"
+    ],
+    [
+     "Seasonal observances",
+     "Celebraciones de las estaciones"
+    ],
+    [
+     "Ceremonial customs",
+     "Costumbres ceremoniales"
+    ],
+    [
+     "Personal reflection",
+     "La reflexión personal"
+    ]
+   ]
+  },
+  {
+   "id": "symbolic-arts",
+   "number": "IV",
+   "name": [
+    "Symbolic Arts",
+    "Artes simbólicas"
+   ],
+   "line": [
+    "Signs, cards and patterns, and who gave them their meaning.",
+    "Signos, cartas y figuras, y quién les dio su sentido."
+   ],
+   "topics": [
+    [
+     "Historical symbols",
+     "Símbolos históricos"
+    ],
+    [
+     "Sigils",
+     "Sigilos"
+    ],
+    [
+     "Geometry",
+     "Geometría"
+    ],
+    [
+     "Religious iconography",
+     "Iconografía religiosa"
+    ],
+    [
+     "Tarot",
+     "Tarot"
+    ],
+    [
+     "Runes",
+     "Runas"
+    ],
+    [
+     "Oracles",
+     "Oráculos"
+    ],
+    [
+     "Historical divination systems",
+     "Sistemas históricos de adivinación"
+    ],
+    [
+     "Artistic interpretation",
+     "Interpretación artística"
+    ]
+   ]
+  },
+  {
+   "id": "nature-and-cosmos",
+   "number": "V",
+   "name": [
+    "Nature and Cosmos",
+    "Naturaleza y cosmos"
+   ],
+   "line": [
+    "Sky, plants and stones: what science finds, and, kept apart from it, what people have seen in them.",
+    "Cielo, plantas y piedras: lo que halla la ciencia y, aparte, lo que la gente ha visto en ellos."
+   ],
+   "topics": [
+    [
+     "Historical plant symbolism",
+     "El simbolismo histórico de las plantas"
+    ],
+    [
+     "Stones and minerals",
+     "Piedras y minerales"
+    ],
+    [
+     "Classical elements and their variations",
+     "Los elementos clásicos y sus variantes"
+    ],
+    [
+     "Seasonal cycles",
+     "Los ciclos de las estaciones"
+    ],
+    [
+     "Lunar traditions",
+     "Tradiciones lunares"
+    ],
+    [
+     "Astronomy",
+     "Astronomía"
+    ],
+    [
+     "Historical astrology",
+     "Astrología histórica"
+    ],
+    [
+     "Nature-centered beliefs",
+     "Creencias centradas en la naturaleza"
+    ],
+    [
+     "Material culture",
+     "Cultura material"
+    ]
+   ]
+  },
+  {
+   "id": "personal-practice",
+   "number": "VI",
+   "name": [
+    "Personal Practice",
+    "Práctica personal"
+   ],
+   "line": [
+    "Making something of your own, honestly.",
+    "Crear algo propio, con honestidad."
+   ],
+   "topics": [
+    [
+     "Creating personal rituals",
+     "Crear rituales propios"
+    ],
+    [
+     "Developing symbolic practices",
+     "Desarrollar prácticas simbólicas"
+    ],
+    [
+     "Designing altar arrangements",
+     "Diseñar la disposición del altar"
+    ],
+    [
+     "Creating original illustrations",
+     "Crear ilustraciones originales"
+    ],
+    [
+     "Using My Grimoire",
+     "Usar Mi grimorio"
+    ],
+    [
+     "Recording observations",
+     "Anotar observaciones"
+    ],
+    [
+     "Building reusable templates",
+     "Crear plantillas reutilizables"
+    ],
+    [
+     "Ethical personal interpretation",
+     "Interpretar con ética"
+    ],
+    [
+     "Continuing education",
+     "Seguir aprendiendo"
+    ]
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "beginners",
+   "name": [
+    "New to all of this",
+    "Para empezar"
+   ],
+   "line": [
+    "No background needed.",
+    "No hace falta saber nada antes."
+   ],
+   "lessons": [
+    "religion-and-spirituality",
+    "belief-and-evidence",
+    "what-is-magic"
+   ]
+  },
+  {
+   "id": "research",
+   "name": [
+    "Historical research",
+    "Investigación histórica"
+   ],
+   "line": [
+    "How a claim about the past is tested.",
+    "Cómo se pone a prueba una afirmación sobre el pasado."
+   ],
+   "lessons": [
+    "the-forged-gift",
+    "belief-and-evidence",
+    "out-of-place",
+    "seven-hands",
+    "temple-or-town"
+   ]
+  },
+  {
+   "id": "ancient",
+   "name": [
+    "The ancient world",
+    "El mundo antiguo"
+   ],
+   "line": [
+    "Five finds, from a hill in Turkey to a rock in Afghanistan.",
+    "Cinco hallazgos, de una colina en Turquía a una roca en Afganistán."
+   ],
+   "lessons": [
+    "temple-or-town",
+    "words-for-a-dead-king",
+    "the-first-signature",
+    "where-the-sun-is-not-seen",
+    "one-rock-two-languages"
+   ]
+  },
+  {
+   "id": "paganism",
+   "name": [
+    "Paganism",
+    "Paganismo"
+   ],
+   "line": [
+    "Old words, old sources, living people.",
+    "Palabras antiguas, fuentes antiguas, personas vivas."
+   ],
+   "lessons": [
+    "what-is-magic",
+    "one-flood-many-stories",
+    "before-you-borrow",
+    "the-horse-that-pulled-the-sun"
+   ]
+  },
+  {
+   "id": "witchcraft",
+   "name": [
+    "Witchcraft",
+    "Brujería"
+   ],
+   "line": [
+    "A word that was an accusation before it was a name.",
+    "Una palabra que fue acusación antes que nombre."
+   ],
+   "lessons": [
+    "what-is-magic",
+    "before-you-borrow",
+    "belief-and-evidence"
+   ]
+  },
+  {
+   "id": "esotericism",
+   "name": [
+    "Esotericism",
+    "Esoterismo"
+   ],
+   "line": [
+    "Hidden teachings, and how old they really are.",
+    "Enseñanzas ocultas, y lo antiguas que son de verdad."
+   ],
+   "lessons": [
+    "what-is-magic",
+    "the-forged-gift",
+    "if-horses-had-gods",
+    "the-worm-eaten-book"
+   ]
+  },
+  {
+   "id": "comparative",
+   "name": [
+    "Comparative religion",
+    "Religión comparada"
+   ],
+   "line": [
+    "What is alike, what is not, and what likeness proves.",
+    "Qué se parece, qué no, y qué demuestra un parecido."
+   ],
+   "lessons": [
+    "religion-and-spirituality",
+    "one-flood-many-stories",
+    "if-horses-had-gods",
+    "the-worm-eaten-book",
+    "one-rock-two-languages"
+   ]
+  },
+  {
+   "id": "divination",
+   "name": [
+    "Divination",
+    "Adivinación"
+   ],
+   "line": [
+    "Asking the unseen, and judging the answers.",
+    "Preguntar a lo que no se ve, y juzgar las respuestas."
+   ],
+   "lessons": [
+    "what-is-magic",
+    "belief-and-evidence"
+   ]
+  },
+  {
+   "id": "ritual",
+   "name": [
+    "Making a ritual",
+    "Crear un ritual"
+   ],
+   "line": [
+    "What to know before you make your own.",
+    "Qué conviene saber antes de crear el tuyo."
+   ],
+   "lessons": [
+    "before-you-borrow",
+    "religion-and-spirituality",
+    "out-of-place",
+    "words-for-a-dead-king"
+   ]
+  },
+  {
+   "id": "manuscripts",
+   "name": [
+    "Manuscripts",
+    "Manuscritos"
+   ],
+   "line": [
+    "Reading old texts slowly.",
+    "Leer despacio textos antiguos."
+   ],
+   "lessons": [
+    "the-forged-gift",
+    "one-flood-many-stories",
+    "what-is-magic",
+    "seven-hands",
+    "the-first-signature"
+   ]
+  }
+ ]
+}

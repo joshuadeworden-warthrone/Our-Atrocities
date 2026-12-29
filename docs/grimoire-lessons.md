@@ -1,0 +1,49 @@
+# The Our Atrocities Grimoire: how a lesson is made
+
+The Learning Grimoire teaches humanity's spiritual history in six volumes. It opens at the Workbench of the Sanctuary, at `sanctuary.html#inside=learn`, and each lesson has its own address (`sanctuary.html#lesson=what-is-magic`). It is free, and it is not My Grimoire, which holds what the visitor makes.
+
+- **The volumes and the pathways** are in `data/grimoire.json`. A volume that has a file `data/grimoire/<volume>.json` is open. A volume with `topics` is only named, and the page says that it is not written yet. A pathway may only name lessons that exist.
+- **The page** is `assets/js/sanctuary/lessons.js` with `assets/css/sanctuary-lessons.css`, fetched when someone opens it. `scripts/build_sanctuary.py` (`check_lesson`, `learning`) checks every lesson, writes `assets/sanctuary/grimoire.json` and gives the lessons to Theia.
+
+## A lesson
+
+Every text is a pair, `[English, Spanish]`. Each lesson stands on **one real piece of evidence** and has these parts:
+
+| Part | What it is |
+| --- | --- |
+| `open` | The introduction: a scene or a problem that belongs to the evidence |
+| `plain` | The idea for a complete beginner |
+| `history` | Where it comes from, with sources |
+| `evidence` | The thing itself: `name`, `text`, a `quote` (words, who says it) or `facts`, and a `picture` where there is a free one |
+| `compare` | Two to four other views or traditions |
+| `do` | The exercise, see below |
+| `own` | Something to try for oneself. It is a question, never a task |
+| `checks` | Optional questions, a reply for every answer, exactly one best answer |
+| `words` | Words for the glossary |
+| `doubt` | What we do not know, or could have wrong. Every lesson has it |
+| `sources` | Opened and read, with what each was used for |
+| `links`, `about` | Pages of this site, and entries of the Sanctuary's library |
+
+Exercises (`do.kind`): `choose` (one best answer), `sort` (into bins; leave out `bin` where there is no right answer), `weigh` (evidence piece by piece, how sure are you), `match` (which telling has it), `views` (one thing from several places), `order` (by date), `mark` (tap the parts of a text that give it away; `0` starts a new paragraph). Each has `ask` and `end`.
+
+## Pictures
+
+`evidence.picture` has `src`, `w`, `h`, `alt`, `credit`, `license` and `link` (its page at Wikimedia Commons), and if needed a `note` and a numbered `key`. Pictures live in `assets/sanctuary/lessons/`, or are shared with the Virtual Museum. Say in the note when we cropped one. Our own drawings have no link, and the note says that they are ours. Do not take a picture whose license page is not clear about who made it.
+
+## Rules
+
+- A statement about the past has a source that was opened, marked `[1]`. Both languages cite the same sources.
+- Quote word for word and briefly. The Spanish of a quotation is ours, and the page shows the English below it.
+- Never score, count days or lock a lesson. The visitor alone marks a lesson as read.
+- Do not teach a closed practice, and do not show an object that its people do not want shown.
+- Say what science finds and what people have believed apart from each other.
+
+## Not done
+
+- Volumes III to VI are not written.
+- Volume I has one picture. The Kandahar edict has none: the only photograph we found does not say clearly who took it.
+- `world-map.svg` is drawn from descriptions of the tablet, and not traced from it.
+- Some of the facts in Volume II rest on Wikipedia articles (the Shabaka Stone, the world map, the Isaiah Scroll, the Kandahar edict). The books that those articles cite should be read.
+- Several sources were read as page summaries and not in full. No scholar, no member of the traditions named and no native Spanish reader has reviewed the lessons.
+
+Test: `node scripts/test_sanctuary.mjs learn`.
