@@ -94,9 +94,11 @@
   }
   function picture(src) { return new Promise(function (done) { var i = new Image(); i.onload = function () { done(i); }; i.onerror = function () { done(null); }; i.src = src; }); }
   function wrap(c, text, width) { var lines = [], line = ''; String(text).split(' ').forEach(function (word) { var next = line ? line + ' ' + word : word; if (line && c.measureText(next).width > width) { lines.push(line); line = word; } else line = next; }); if (line) lines.push(line); return lines; }
+  // Only the first family is ours to wait for: a stand-in that this device lacks must not stop the picture.
+  function font(size, list) { return document.fonts ? document.fonts.load(size + list.split(',')[0]).catch(function () {}) : null; }
   function savePicture(w) {
     var css = getComputedStyle(document.querySelector('.web-main') || document.body), SERIF = css.getPropertyValue('--serif') || 'Georgia,serif', SANS = css.getPropertyValue('--sans') || 'sans-serif';
-    var W = 1800, TOP = 190, n = numbered(w), icons = {}, faces = {}, jobs = [document.fonts ? Promise.all([document.fonts.load('600 20px ' + SERIF), document.fonts.load('500 16px ' + SANS)]) : null];
+    var W = 1800, TOP = 190, n = numbered(w), icons = {}, faces = {}, jobs = [font('600 20px ', SERIF), font('500 16px ', SANS)];
     Object.keys(w.points).forEach(function (id) { var p = w.points[id], k = p.war ? 'war' : p.kind, colour = colour_(p); if (p.face) jobs.push(picture(p.face).then(function (i) { faces[id] = i; })); if (!icons[k + colour]) { icons[k + colour] = true; jobs.push(picture('data:image/svg+xml,' + encodeURIComponent(kit.glyph(k).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" stroke="' + colour + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" '))).then(function (i) { icons[k + colour] = i; })); } });
     function colour_(p) { return p.hinge ? '#b8aea0' : p.war || w.index ? GOLD : colours[p.kind]; }
     return Promise.all(jobs).then(function () {

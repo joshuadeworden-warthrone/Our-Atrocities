@@ -87,9 +87,9 @@ export class Room {
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
-    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = p.views; air.draft.value = p.draft;
+    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; air.draft.value = p.draft;
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
-    if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
+    if (this.atDesk) this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
     return true;
   }
@@ -191,9 +191,15 @@ export class Room {
   // A slow walk past the altar: the view drifts from side to side and a little nearer and further, never faster than about two degrees a second, and never when movement is turned off.
   stroll(t) { if (!this.film || this.still || this.at?.hall) return; const l = this.limit, s = t - this.filmed, w = Math.min(.24, l.turn * .8), k = this.look; k.seat = 0;
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
+  // The Workbench (desk.js) stands beside the altar and is drawn only while someone is there. The view goes over in about a second, and back to where it was; any drag or key takes it up on the way.
+  async desk(on, say) {
+    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
+    if (on) { this.look.on = null; this.film = false; this.kept = { ...this.look, seat: 0 }; this.seated = true; this.bench.group.visible = true; this.limit = this.bench.LIMIT; this.aim({ seat: 0, ...this.bench.SEATED }); } else { this.seated = false; this.limit = this.at.views; this.aim(this.kept || { turn: 0, up: 1.43, far: 2.95 }); }
+    this.changed(true);
+  }
   leave(px, py) { this.shift.tx = px; this.shift.ty = py; if (this.still) { this.shift.x = px; this.shift.y = py; } this.changed(); }  // Keep the altar in the middle of what a panel leaves free
 
-  pick(x, y) { this.point(x, y); const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
+  pick(x, y) { this.point(x, y); if (this.atDesk) return this.bench?.pick(this.ray) ?? null; const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
     if (o) return o.userData.o.id; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
     let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - reach(g.userData.o); if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
   point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
@@ -212,9 +218,10 @@ export class Room {
     air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
     this.stroll(t); n.seat ??= 0; k.seat ??= 0; for (const a of ['turn', 'up', 'far', 'seat']) n[a] += (k[a] - n[a]) * (this.film ? Math.min(ease, 1 - Math.exp(-dt * 1.2)) : ease); this.shift.x += (this.shift.tx - this.shift.x) * ease; this.shift.y += (this.shift.ty - this.shift.y) * ease;
     // Narrow screens step back, so the whole altar stays in view.
-    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : k.on ? Math.max(1, .8 / this.cam.aspect) : Math.max(1, .98 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect * 2.95))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
+    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : k.on ? Math.max(1, .8 / this.cam.aspect) : Math.max(1, (this.seated ? .8 / 1.42 : .98 / 2.95) / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
     const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); focus ? (this.spotAt ??= focus.clone()).lerp(this.toward || focus, ease) && aim.copy(this.spotAt) : aim.set(0, TOP + .1 + low * .3, 0);
     const at = !focus && k.on && this.items.get(k.on), close = this.closer ??= { k: 0, v: new T.Vector3() }; if (at) close.v.lerp(new T.Vector3(at.position.x, TOP + at.position.y + this.tall * .45, at.position.z), close.k < .02 ? 1 : ease); close.k += ((at ? 1 : 0) - close.k) * ease; if (close.k > .001) aim.lerp(close.v, close.k);
+    const s = this.side ??= { k: 0 }; if (this.bench && (s.k > 0 || this.seated)) { s.k += ((this.seated ? 1 : 0) - s.k) * ease; if (s.k < .002 && !this.seated) { s.k = 0; this.bench.group.visible = false; this.gl.shadowMap.needsUpdate = true; } aim.lerp(s.v ??= this.bench.AT.clone().setY(this.bench.HIGH + .02), s.k); }
     this.cam.position.set(aim.x + Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, aim.z + Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + n.seat * 12; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
@@ -226,9 +233,10 @@ export class Room {
     if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
       if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f * (this.glow || 1) }); } }
+    if (this.bench?.group.visible) for (const g of this.bench.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); lit.push({ x: this.bench.AT.x + g.position.x, y: this.bench.HIGH + u.glow * u.size, z: this.bench.AT.z + g.position.z, p: u.power * f * (this.glow || 1), first: this.seated }); } }
     if (busy && this.still) this.changed();
     const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
-    groups.sort((a, b) => b.p - a.p); const share = .92 / (1 + lit.length * .1);
+    groups.sort((a, b) => !!b.first - !!a.first || b.p - a.p); const share = .92 / (1 + lit.length * .1);
     this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (l.castShadow && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
   }
 

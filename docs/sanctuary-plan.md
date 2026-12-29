@@ -22,7 +22,7 @@ Joshua's brief of December 29, 2026, in 24 parts. This file says what already ex
 
 ## What the brief names but the site does not have
 
-- **Familiars.** There are none, on main or on any branch. Confirmed on Dec 29: they have not been built yet, so part 18 makes the first ones.
+- **Familiars.** There are none, on main or on any branch. Confirmed on Dec 29: they have not been built yet, so phase 8 makes the first ones. The three to start with are the cat, the owl and the raven.
 - **Guardian unlocks.** There is no unlock system. `guardians.html` promises one insignia for everyone, and payments are off until the requirements in `support.md` are met. Anything tied to a contribution has to wait for that.
 - **A Ritual Encyclopedia under that name.** The library holds object, practice and tradition entries. There are no ritual profiles of the kind part 10 describes.
 - **Accounts and syncing.** There are none and none are planned. The site has no server, so a reminder can only show while the page is open. An exported calendar file lets the visitor's own calendar remind them.
@@ -44,13 +44,13 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | Phase | What is delivered | Rests on | Main risk | Status |
 |---|---|---|---|---|
 | 1 | This audit and plan | | | Done December 29, 2026 |
-| 2 | One engine for every kind of practice: more actions, more parts, timing for each step, choices along the way, three levels of editor, a check and a preview | | Practices already saved must open unchanged | Built Dec 29, in review |
-| 3 | The Workbench beside the altar, the short move between them, last place remembered | 2 | Download size, phones | |
-| 4 | My Grimoire and the drawing studio, with the second store and its backup | 3 | Losing private work | |
-| 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | |
+| 2 | One engine for every kind of practice: more actions, more parts, timing for each step, choices along the way, three levels of editor, a check and a preview | | Practices already saved must open unchanged | Live since December 29, 2026 (PR 343) |
+| 3 | The Workbench beside the altar, the short move between them, last place remembered | 2 | Download size, phones | Live since December 29, 2026 (PR 345). Destinations that later phases make are added when they work |
+| 4 | My Grimoire and the drawing studio, with the second store and its backup | 3 | Losing private work | Built December 29, 2026: the drawing studio, and My Grimoire with twelve sections, chapters, search and connections. No synchronizing between devices, because there are no accounts; a copy as a file does it by hand |
+| 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | Parts 1 to 4 built: the reader, seven kinds of exercise, Volumes I and II with eight lessons each and Volumes III and IV with nine each, some with pictures. Volumes V and VI are not written |
 | 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | |
 | 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
-| 8 | The Bookbinder. Free designs first; Guardian designs once there is an unlock system | 4 | Payments are off | |
+| 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven); Guardian designs once there is an unlock system | 4 | Payments are off | |
 | 9 | Light, camera, objects, sound and speed for all places | 3 | Slow devices | |
 | 10 | The nine places one by one | 9 | Same | |
 | 11 | Full check against part 24 of the brief | all | | |

@@ -115,6 +115,9 @@ assert.match(R.describeRecord({evidence_strength:'unproven',type:{primary:'war-c
 assert.match(R.describeRecord({evidence_strength:'disproven',type:{primary:'war-crime'}}),/not supported/);
 assert.match(R.describeRecord({evidence_strength:'contested',type:{primary:'war-crime'}}),/disputed/);
 assert.match(R.describeRecord({id:'civil-rights-act-1964',evidence_strength:'established',type:{primary:'rights-law'}}),/discrimination/);
+const lines=all.map(e=>R.summaryLine(e));
+assert.ok(lines.every(t=>t.length>15&&t.length<=230&&!/^(Examines|Reviews an|Explains why)/.test(t)&&!/\[s\d/.test(t)),'every card says what happened, in the words of its record');
+assert.equal(new Set(lines).size,lines.length,'no two cards read the same');
 console.log('Passed short record scopes and claim qualifications.');
 assert.equal(R.toggle('collection','test'),true);assert.equal(R.saved('collection','test'),true);
 assert.equal(R.toggle('collection','test'),false);

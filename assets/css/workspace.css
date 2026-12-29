@@ -1,6 +1,6 @@
 /* The Research Workspace (workspace.html). The front is built by assets/js/workspace.js. Loaded after case.css, which also styles the rooms.
    html[data-desk-room] is set in workspace.html before the first paint, so the photo opening never flashes in another room. */
-@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-opsz-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fonts/source-serif-4-latin-headline.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Shown for the moment before Source Serif 4 arrives: Georgia or Times, resized to the same width, so the words do not move when it does.
    Widths: @capsizecss/metrics 4.5 (Source Serif 4 .479, Georgia .4458, Times New Roman .4063 of the em). */
 @font-face{font-family:"Source Serif Stand-in";src:local("Georgia");size-adjust:107.4%;ascent-override:96.5%;descent-override:31.2%;line-gap-override:0%}

@@ -143,7 +143,7 @@ try{
  }
  await checkLibraryControls();
  await visible('.record-card .record-summary');
- assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>el.textContent.endsWith('.')&&getComputedStyle(el).whiteSpace==='nowrap'),'single-line catalogue description');
+ assert.ok(await page.locator('.record-card .record-summary').first().evaluate(el=>/[.!?…]$/.test(el.textContent)&&el.clientHeight>0&&el.clientHeight<=4*parseFloat(getComputedStyle(el).lineHeight)+2),'catalogue description: a sentence from the record, at most four lines');
  assert.ok(await page.locator('#library-filters').isHidden(),'filter dialog starts closed');
  await page.locator('#mobile-filters').click();await visible('#library-filters');
  assert.equal(await page.locator('#mobile-filters').getAttribute('aria-expanded'),'true');
