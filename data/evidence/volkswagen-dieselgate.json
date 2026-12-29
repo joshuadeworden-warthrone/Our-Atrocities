@@ -1,0 +1,161 @@
+{
+  "event": "volkswagen-dieselgate",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Volkswagen sold about 590,000 diesel vehicles in the United States with software built to cheat emissions tests.",
+      "label": "established",
+      "why": "The Justice Department and the Environmental Protection Agency both say so, and Volkswagen agreed to plead guilty to it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "long-running scheme to sell approximately 590,000 diesel vehicles in the U.S. by using a defeat device to cheat on emissions tests",
+          "shows": "The Justice Department."
+        },
+        {
+          "source": "s3",
+          "locator": "Environmental Protection Agency, Learn About Volkswagen Violations",
+          "excerpt": "the sale of approximately 590,000 model year 2009 to 2016 diesel motor vehicles equipped with “defeat devices\" in the form of computer software designed to cheat on federal emissions tests",
+          "shows": "The EPA."
+        },
+        {
+          "source": "s2",
+          "locator": "Volkswagen Group Annual Report 2015, Key events",
+          "excerpt": "This culminated in the disclosure of the \"defeat device\" to the EPA/CARB on September 3, 2015.",
+          "shows": "Volkswagen's own report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "On the road the cars gave off nitrogen oxides at up to 40 times the United States standard.",
+      "label": "established",
+      "why": "The court filings as described by the Justice Department, the EPA, and independent measurements used by the MIT study all give the figure.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "causing the vehicle to emit NOx up to 40 times higher than U.S. standards",
+          "shows": "The Justice Department."
+        },
+        {
+          "source": "s3",
+          "locator": "Environmental Protection Agency, Learn About Volkswagen Violations",
+          "excerpt": "emit nitrogen oxides at levels up to 40 times the standard",
+          "shows": "The EPA."
+        },
+        {
+          "source": "s4",
+          "locator": "MIT News, October 28, 2015",
+          "excerpt": "who found that the vehicles produced up to 40 times the emissions allowed by law",
+          "shows": "The West Virginia University measurements, as reported."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Volkswagen said around eleven million vehicles worldwide were affected.",
+      "label": "well-documented",
+      "why": "The company's own annual report says so. One source, and it is the company's count.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Volkswagen Group Annual Report 2015, Key events",
+          "excerpt": "Around eleven million vehicles worldwide were affected.",
+          "shows": "The company's statement."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Volkswagen agreed to plead guilty to three felonies and pay a $2.8 billion criminal penalty, plus $1.5 billion in civil settlements.",
+      "label": "established",
+      "why": "Two federal agencies announced the same terms.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "has agreed to plead guilty to three criminal felony counts and pay a $2.8 billion criminal penalty",
+          "shows": "The Justice Department."
+        },
+        {
+          "source": "s3",
+          "locator": "Environmental Protection Agency, Learn About Volkswagen Violations",
+          "excerpt": "On January 11, 2017, Volkswagen agreed to plead guilty to three criminal felony counts, and agrees to pay $2.8 billion criminal penalty.",
+          "shows": "The EPA."
+        },
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "In separate civil resolutions of environmental, customs and financial claims, VW has agreed to pay $1.5 billion.",
+          "shows": "The civil part."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The company lied to regulators and destroyed documents to hide the scheme.",
+      "label": "well-documented",
+      "why": "These are among the crimes Volkswagen agreed to plead guilty to, as the Justice Department set them out. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "lying and misleading the EPA and U.S. customers about whether certain VW, Audi and Porsche branded diesel vehicles complied with U.S. emissions standards",
+          "shows": "The conspiracy charge."
+        },
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "VW is also charged with obstruction of justice for destroying documents related to the scheme",
+          "shows": "The obstruction charge."
+        },
+        {
+          "source": "s1",
+          "locator": "Justice Department, January 11, 2017",
+          "excerpt": "VW will plead guilty to all these crimes",
+          "shows": "The plea."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The larger 3.0-liter engines gave off up to nine times the limit.",
+      "label": "well-documented",
+      "why": "The EPA's notice says so. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Environmental Protection Agency, Learn About Volkswagen Violations",
+          "excerpt": "These vehicles emit up to nine times more pollution than emissions standards allow.",
+          "shows": "The EPA, on its November 2, 2015 notice."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "The extra pollution in the United States will cause about 60 people to die early.",
+      "label": "well-documented",
+      "why": "This is one peer-reviewed estimate from a model, not a count of deaths. No second study is among this record's sources.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "MIT News, October 28, 2015",
+          "excerpt": "excess emissions from Volkswagen’s defeat devices will cause around 60 people in the U.S. to die 10 to 20 years prematurely",
+          "shows": "The study's estimate, as reported by MIT."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "event": "yanomami-haximu-massacre",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In 1993 gold miners killed Yanomami people of the Haximu community, among them children, women and old people.",
+      "label": "established",
+      "why": "Brazil's Supreme Federal Court describes the crime in its own announcement, and news accounts built on the prosecutors' charge agree.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Supremo Tribunal Federal, notícia de 3 de agosto de 2006",
+          "excerpt": "12 índios Yanomami, entre eles cinco crianças, três moças e uma idosa cega que se refugiaram na floresta, foram assassinados por garimpeiros e pistoleiros",
+          "shows": "The court's description: 12 Yanomami, among them five children, three girls and a blind old woman, were murdered by miners and gunmen."
+        },
+        {
+          "source": "s3",
+          "locator": "G1, 4 de fevereiro de 2023",
+          "excerpt": "12 indígenas da comunidade Haximu que permaneceram nos tapiris foram massacrados a tiros e golpes de facão e facas",
+          "shows": "The attack on the camp, from the prosecutors' charge."
+        },
+        {
+          "source": "s5",
+          "locator": "Survival International, August 4, 2006",
+          "excerpt": "the miners shot old people, women, and children and slashed a baby with a machete",
+          "shows": "A third account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Sixteen were killed in all: four men in an ambush on June 15 and twelve people at the camp on July 23.",
+      "label": "well-documented",
+      "why": "News accounts built on the prosecutors' charge give both attacks. The court's announcement speaks only of the twelve and dates the crime to August, the month it became known.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "G1, 4 de fevereiro de 2023",
+          "excerpt": "Quatro dos seis Yanomami acabaram executados na emboscada.",
+          "shows": "The ambush: four of the six Yanomami were executed."
+        },
+        {
+          "source": "s3",
+          "locator": "G1, 4 de fevereiro de 2023",
+          "excerpt": "culminou na chacina de 16 Yanomami na comunidade do Haximu",
+          "shows": "The total of 16."
+        },
+        {
+          "source": "s4",
+          "locator": "Folha de S.Paulo, 20 de agosto de 2023",
+          "excerpt": "matou e esquartejou 12 pessoas das 19 que estavam ali",
+          "shows": "The camp: 12 of the 19 people there were killed."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "On August 3, 2006, Brazil's Supreme Federal Court unanimously upheld the miners' conviction for genocide.",
+      "label": "established",
+      "why": "The court's own announcement and an independent report the next day agree.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Supremo Tribunal Federal, notícia de 3 de agosto de 2006",
+          "excerpt": "por unanimidade, manteve a condenação, pela Justiça Federal de Boa Vista, em Roraima, de quatro dos 22 garimpeiros denunciados por crime de genocídio",
+          "shows": "The court: unanimously upheld the conviction of four of the 22 miners charged with genocide."
+        },
+        {
+          "source": "s5",
+          "locator": "Survival International, August 4, 2006",
+          "excerpt": "yesterday upheld the conviction of genocide against four goldminers who murdered 16 Yanomami Indians in 1993. The vote was unanimous.",
+          "shows": "An independent report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The sentences were 19 to 20 years in prison.",
+      "label": "established",
+      "why": "The court's announcement and the independent report give the same terms.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Supremo Tribunal Federal, notícia de 3 de agosto de 2006",
+          "excerpt": "confirmando a sentença de 19 a 20 anos de prisão imposta por juiz federal de Boa Vista",
+          "shows": "The court: confirming the sentence of 19 to 20 years imposed by a federal judge."
+        },
+        {
+          "source": "s5",
+          "locator": "Survival International, August 4, 2006",
+          "excerpt": "Four goldminers received sentences of between 19 and 20 years for the crime of genocide",
+          "shows": "The independent report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The court treated genocide as a crime against the group itself, rightly tried by a judge and not a jury.",
+      "label": "well-documented",
+      "why": "The court's announcement sets out the reasoning. One source for the reasoning; a newspaper confirms the point about the judge.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Supremo Tribunal Federal, notícia de 3 de agosto de 2006",
+          "excerpt": "um bem jurídico supra-individual, cujo titular não é a pessoa física, mas o grupo, entendido como uma coletividade",
+          "shows": "The reasoning the court adopted: a good that belongs to the group, not the individual."
+        },
+        {
+          "source": "s4",
+          "locator": "Folha de S.Paulo, 20 de agosto de 2023",
+          "excerpt": "destinando o julgamento a um juiz singular, e não do júri popular",
+          "shows": "Trial by a single judge and not a jury."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "In 2011 a court declared the sentences ended and the men were released.",
+      "label": "well-documented",
+      "why": "One newspaper reports it. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Folha de S.Paulo, 20 de agosto de 2023",
+          "excerpt": "Em 2011, a Justiça considerou as penas extintas, e eles foram soltos.",
+          "shows": "The release."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "The massacre never happened, as a Brazilian senator said in 2023.",
+      "label": "disproven",
+      "why": "Three levels of Brazilian courts, ending with a unanimous Supreme Federal Court, convicted men for it, and one of them confessed.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Folha de S.Paulo, 20 de agosto de 2023",
+          "excerpt": "disse que não havia acontecido",
+          "shows": "The senator's statement, as reported: he said it had not happened."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Supremo Tribunal Federal, notícia de 3 de agosto de 2006",
+          "excerpt": "O STJ também havia mantido a condenação",
+          "shows": "The court below had also upheld the conviction."
+        },
+        {
+          "source": "s4",
+          "locator": "Folha de S.Paulo, 20 de agosto de 2023",
+          "excerpt": "que confessou o crime",
+          "shows": "One of the convicted men confessed, as reported."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
