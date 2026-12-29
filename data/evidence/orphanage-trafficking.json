@@ -1,0 +1,173 @@
+{
+  "event": "orphanage-trafficking",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Most children living in orphanages are not orphans: they have at least one living parent.",
+      "label": "established",
+      "why": "UNICEF says it of residential care worldwide, and the United States State Department gives about 80 percent for both Nepal and Haiti.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "UNICEF, Children in alternative care",
+          "excerpt": "the majority of these children are not orphans and have at least one living parent or close relative",
+          "shows": "Worldwide."
+        },
+        {
+          "source": "s6",
+          "locator": "State Department, 2025 report on Nepal",
+          "excerpt": "despite approximately 80 percent having at least one living parent",
+          "shows": "Nepal."
+        },
+        {
+          "source": "s18",
+          "locator": "State Department, 2025 report on Haiti",
+          "excerpt": "Approximately 80 percent of children in orphanages have at least one living parent",
+          "shows": "Haiti."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Some orphanages take or buy children from poor families and keep them in bad conditions in order to attract donations.",
+      "label": "established",
+      "why": "The State Department reports it for Cambodia and for Nepal, and UNICEF says the same of Nepal. All three say some orphanages, not all.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "State Department, 2025 report on Cambodia",
+          "excerpt": "Some Cambodian orphanages purchase local children from economically disadvantaged families and subject them to malnutrition and unclean living conditions in their facilities for the purpose of attracting and profiting from charitable donations",
+          "shows": "Cambodia."
+        },
+        {
+          "source": "s6",
+          "locator": "State Department, 2025 report on Nepal",
+          "excerpt": "some children’s home operators force children to beg or keep children destitute to attract donations",
+          "shows": "Nepal."
+        },
+        {
+          "source": "s25",
+          "locator": "UNICEF Nepal, October 4, 2018",
+          "excerpt": "In some cases children are deliberately separated from their families and placed in orphanages so they can be used to attract fee-paying volunteers and donors.",
+          "shows": "UNICEF."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "In Nepal, officials made false death certificates for parents who were alive.",
+      "label": "well-documented",
+      "why": "Legal scholars report it from a 2005 fact-finding mission by UNICEF and a Nepali law group. The mission's own report was not opened, so this rests on their account of it. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "van Doore, Nhep and Pun, 2023",
+          "excerpt": "government officials had prepared false death certificates of alive parents",
+          "shows": "What the mission found."
+        },
+        {
+          "source": "s3",
+          "locator": "van Doore, Nhep and Pun, 2023",
+          "excerpt": "children are recruited or transferred from their families into orphanages to attract donations from volunteers, foreign donors, and tourists, making them ‘paper orphans’",
+          "shows": "Why they are called paper orphans."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Foreign donations keep the orphanages going: at least $70 million a year in Haiti, most of it from the United States.",
+      "label": "well-documented",
+      "why": "The charity Lumos traced the money for about a third of Haiti's orphanages. It is one organization's study and covers one country. One source.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Lumos, executive summary",
+          "excerpt": "found that at least US$70 million dollars was donated to them annually, predominantly from North American, Christian funders",
+          "shows": "The money traced."
+        },
+        {
+          "source": "s7",
+          "locator": "Lumos, executive summary",
+          "excerpt": "Ninety-two percent of orphanage funders were from the United States, and ninety percent were faith-based.",
+          "shows": "Where it came from."
+        },
+        {
+          "source": "s7",
+          "locator": "Lumos, executive summary",
+          "excerpt": "is driving the establishment of orphanages in Haiti, some purely for profit",
+          "shows": "What the money does."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Governments have not kept watch over the homes: most in Haiti are unregistered, and many in Nepal fail the minimum standards.",
+      "label": "well-documented",
+      "why": "The State Department's yearly reports give the figures, one country each.",
+      "evidence": [
+        {
+          "source": "s18",
+          "locator": "State Department, 2025 report on Haiti",
+          "excerpt": "only 179 out of 754 institutions known to be operating were registered",
+          "shows": "Haiti."
+        },
+        {
+          "source": "s6",
+          "locator": "State Department, 2025 report on Nepal",
+          "excerpt": "Approximately one-third of registered orphanages do not meet the government’s minimum standards",
+          "shows": "Nepal."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Prosecutions for orphanage trafficking are rare.",
+      "label": "well-documented",
+      "why": "Legal scholars say so of Nepal, and Haiti's government reported no trafficking cases of any kind in 2024. Each source covers one country.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "van Doore, Nhep and Pun, 2023",
+          "excerpt": "Despite extensive evidence of the systemic nature of orphanage trafficking in Nepal, prosecutions remain low.",
+          "shows": "Nepal."
+        },
+        {
+          "source": "s18",
+          "locator": "State Department, 2025 report on Haiti",
+          "excerpt": "The government did not report any investigations, prosecutions, or convictions in 2024.",
+          "shows": "Haiti."
+        },
+        {
+          "source": "s6",
+          "locator": "State Department, 2025 report on Nepal",
+          "excerpt": "were often politically connected and often evaded prosecution",
+          "shows": "Operators of unregistered homes in Nepal."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Cambodia cut the number of children in residential care by 59 percent in five years.",
+      "label": "well-documented",
+      "why": "UNICEF's office in Cambodia reported it from a government report in June 2021. One source.",
+      "evidence": [
+        {
+          "source": "s16",
+          "locator": "UNICEF Cambodia, June 25, 2021",
+          "excerpt": "there are 43 per cent fewer residential care institutions (RCIs) and 59 per cent fewer children living in residential care",
+          "shows": "The figures."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

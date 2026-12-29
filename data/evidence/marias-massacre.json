@@ -1,0 +1,168 @@
+{
+  "event": "marias-massacre",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On January 23, 1870, Maj. Eugene Baker's troops attacked a Piegan camp on the Marias River and killed at least 173 people.",
+      "label": "established",
+      "why": "Baker's own report gives the number, the Indian agent's report repeats it, and a historian's study of the records agrees on the attack and its date.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Baker's report, February 18, 1870",
+          "excerpt": "We killed one hundred and seventy-three Indians, captured over one hundred women and children, and over three hundred horses.",
+          "shows": "The commander's own count."
+        },
+        {
+          "source": "s4",
+          "locator": "Lt. Pease to Gen. Sully, February 6, 1870",
+          "excerpt": "Of the one hundred and seventy-three killed on the 23d, thirty-three were men",
+          "shows": "The Indian agent uses the same total."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "decimated Heavy Runner’s camp without warning on January 23, 1870, in what the military called the Piegan Expedition",
+          "shows": "The historian's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "More than 173 people were killed, perhaps 217 or close to 300.",
+      "label": "contested",
+      "why": "Only the number is disputed. The Army reported 173. A historian's study gives 217, the count of the guide Joe Kipp, and says some survivors put it near 300. No full count was made at the camp.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "slaughtered 217 noncombatant elders, women, and children",
+          "shows": "The higher count."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "Some witnesses reported at least 150 to 170 Piikuni people were killed, and others estimated the death toll closer to 300.",
+          "shows": "What survivors said."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Baker's report, February 18, 1870",
+          "excerpt": "The result of the expedition is one hundred and seventy-three Indians killed",
+          "shows": "The Army's figure. The scan prints the word expedition with a stray mark."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Most of the dead were women, children and old men.",
+      "label": "well-documented",
+      "why": "The Indian agent counted them after talking with survivors: 15 men of fighting age, 18 older men, 90 women and 50 children. He was told this by the people attacked, as his superior noted, and the Army's commander gave a different account, rated next.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Lt. Pease to Gen. Sully, February 6, 1870",
+          "excerpt": "the remaining fifty were children, none older than twelve years, and many of them in their mothers’ arms",
+          "shows": "The children."
+        },
+        {
+          "source": "s4",
+          "locator": "Lt. Pease to Gen. Sully, February 6, 1870",
+          "excerpt": "fifteen only were such as are called by them as young, or fighting men",
+          "shows": "The men of fighting age."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "All of the survivors noticed that most of the people killed were women, elderly men, children, and even newborn babies.",
+          "shows": "Survivors' accounts."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Baker's statement that 120 of the dead were able-bodied men and 53 were women and children.",
+      "label": "contested",
+      "why": "Baker gave these numbers a month later, after Gen. Sherman asked for them to answer the public charge. The Indian agent's count says the opposite, and Baker's own district commander wrote that Baker never knew who had been killed.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "Baker stated that the troops killed 120 warriors, “able men,” and 53 women and children",
+          "shows": "Baker's second report, as the historian gives it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Lt. Pease to Gen. Sully, February 6, 1870",
+          "excerpt": "Of the one hundred and seventy-three killed on the 23d, thirty-three were men",
+          "shows": "The agent's count."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "“Baker never knew the state, age, sex or condition of the Indians killed. How could he?”",
+          "shows": "Col. de Trobriand, Baker's commander in Montana."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The camp that was attacked was not the band the Army had set out to punish.",
+      "label": "established",
+      "why": "The superintendent of Indian affairs for Montana, himself an Army general, wrote it to Washington within three weeks, and the historian's study of the records finds the same.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Gen. Sully to the Commissioner of Indian Affairs, February 10, 1870",
+          "excerpt": "Mountain Chief’s band was not the band that suffered",
+          "shows": "The superintendent's words."
+        },
+        {
+          "source": "s4",
+          "locator": "Gen. Sully to the Commissioner of Indian Affairs, February 10, 1870",
+          "excerpt": "but they, the most guilty, escaped, and got across the line",
+          "shows": "The band the Army wanted got away."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018",
+          "excerpt": "No depredations had been committed by the band, and Heavy Runner carried papers identifying him as being on peaceful terms with the United States.",
+          "shows": "The historian on the camp that was hit."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Smallpox was in the camp when it was attacked.",
+      "label": "established",
+      "why": "The Indian agent reported it, and Baker's own report says the captives were let go because some of them had the disease.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Lt. Pease to Gen. Sully, February 6, 1870",
+          "excerpt": "At the time of the attack this camp was suffering severely with small-pox",
+          "shows": "The agent's report."
+        },
+        {
+          "source": "s1",
+          "locator": "Henderson, 2018, quoting Baker's report",
+          "excerpt": "as it was ascertained that some of them had the small-pox",
+          "shows": "Baker's reason for freeing the captives."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
