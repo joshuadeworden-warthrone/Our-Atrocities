@@ -224,7 +224,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-places.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs build places practice own maker sheet
+          node scripts/test_sanctuary.mjs build places practice own maker desk sheet
   sanctuary-more:
     runs-on: ubuntu-latest
     timeout-minutes: 20

@@ -94,6 +94,8 @@ function step(s) {
   if (deed(s.do)) out.do = s.do; if (out.part === 'quiet') out.minutes = 1; if (s.optional === true) out.optional = true;
   if (s.quote) { out.quote = words(s.quote, 400); out.by = words(s.by, 120); } return out;
 }
+// The Workbench: what was read last, bookmarks, the size of the text and whether a page has the whole width. The names of entries are checked where they are shown.
+const key_ = v => typeof v === 'string' && /^(about|faith):[a-z0-9-]{1,60}$/.test(v), deskOf = d => ({ last: key_(d?.last) ? d.last : '', kept: [...new Set((Array.isArray(d?.kept) ? d.kept : []).filter(key_))].slice(0, 200), size: Math.round(num(d?.size, 0, 3, 1)), wide: d?.wide === true });
 export const block = b => { const name = label(b?.name, 40), steps = list(b?.steps, MOST_STEPS).map(step); return name && steps.length ? { id: newId(), name, steps } : null; };  // Steps kept to be used again
 const EXTRA = ['altar', 'safety', 'from', 'moon'];  // What a practice may also have, and versions 1 and 2 would drop
 export const bare = a => { const out = altar(a); out.things = out.things.filter(o => !TYPES[o.type].text); return out; };  // An altar without the words written on it
@@ -202,7 +204,7 @@ function cleaned(s) {
     ...mood(s), sound: one(s.sound, [...SOUNDS, 'mix'], 'none'), mix: mix(s.mix), volume: num(s.volume, 0, 1, .5), mute: s.mute === true,
     weather: one(s.weather, WEATHER, 'clear'), quality: one(s.quality, QUALITY, 'auto'), motion: one(s.motion, ['auto', 'moving', 'still'], 'auto'), flat: s.flat === true, direct: s.direct === true,
     saved: (Array.isArray(s.saved) ? s.saved : []).slice(0, MOST_SAVED).filter(a => a && typeof a === 'object').map(a => ({ id: newId(), name: words(a.name, 60) || 'Altar', when: day(a.when), place: one(a.place, PLACES, 'chamber'), ...altar(a), ...(a.mood && typeof a.mood === 'object' && { mood: mood(a.mood) }), ...marks(a) })),
-    maker: one(s.maker, MAKERS, 'simple'), blocks: list(s.blocks, MOST_BLOCKS).map(block).filter(Boolean),
+    desk: deskOf(s.desk), maker: one(s.maker, MAKERS, 'simple'), blocks: list(s.blocks, MOST_BLOCKS).map(block).filter(Boolean),
     rituals: (Array.isArray(s.rituals) ? s.rituals : []).slice(0, MOST_RITUALS).map(ritual), draft: s.draft && typeof s.draft === 'object' ? { ...ritual(s.draft), edits: Number.isInteger(s.draft.edits) && s.draft.edits >= 0 && s.draft.edits < MOST_RITUALS ? s.draft.edits : null } : null,
     session: session(s.session), notes: (Array.isArray(s.notes) ? s.notes : []).slice(0, MOST_NOTES).filter(n => n && typeof n === 'object').map(n => ({ id: newId(), title: words(n.title, 80), when: day(n.when), text: words(n.text, 4000), ...marks(n) })),
     tarot: { deck: one(s.tarot?.deck, DECKS, 'smith'), reversed: s.tarot?.reversed !== false, spread: typeof s.tarot?.spread === 'string' && /^[a-z]{1,20}$/.test(s.tarot.spread) ? s.tarot.spread : 'one', question: words(s.tarot?.question, 300), view: one(s.tarot?.view, ['angle', 'above'], 'angle') },
@@ -215,7 +217,7 @@ function cleaned(s) {
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
 const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS };
 export const BIGGEST = 2e7;  // The largest file we open. A browser keeps about five million characters, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.
