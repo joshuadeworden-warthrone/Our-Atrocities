@@ -1,5 +1,5 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
-import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, BIGGEST } from './state.js';
+import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, BIGGEST, late } from './state.js';
 import * as sound from './sound.js';
 import { t, speak, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
@@ -209,7 +209,7 @@ function aside() {  // Move the altar into the part of the picture that a panel 
 
 // The guided first altar (welcome.js), fetched the first time it is needed. step: where to begin, the opening question if nothing is said.
 let start = null; async function guided(step) {
-  try { start ??= (await import('./welcome.js')).welcome({ el, btn, iconBtn, choice, app, save, toast, draw, relay: () => { bench.forget(); relay(); }, change, called, about, learn: id => learn(id), use, reading, live: s => live(s), state: () => S, add: o => { S.things.push(o); room?.add(o); }, lift: id => room?.remove(id), open: n => { panel = null; open(n); }, study: () => { bench.study(); panel = null; open('altar'); }, build: () => { bench.start(); panel = null; open('altar'); }, home: () => (S.flat || !room ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) }); }
+  try { start ??= (await late('welcome')).welcome({ el, btn, iconBtn, choice, app, save, toast, draw, relay: () => { bench.forget(); relay(); }, change, called, about, learn: id => learn(id), use, reading, live: s => live(s), state: () => S, add: o => { S.things.push(o); room?.add(o); }, lift: id => room?.remove(id), open: n => { panel = null; open(n); }, study: () => { bench.study(); panel = null; open('altar'); }, build: () => { bench.start(); panel = null; open('altar'); }, home: () => (S.flat || !room ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) }); }
   catch (e) { toast(t('This did not load. Check your connection and try again.')); return; }
   if (!inside || S.session || hall.on() || start.on()) return; bench.reset(); panel = null; asked = null; chosen = null; room?.choose(null); start.open(step);
 }
@@ -225,7 +225,7 @@ function learn(id) {  // The history of a thing, by its id, or of a practice, as
 const reading = () => !!document.querySelector('dialog[open]'), study = research({ el, btn, iconBtn, say, DATA, draw: () => draw() });
 $('#s-learn').addEventListener('click', e => { if (e.target.id === 's-learn') e.target.close(); });
 
-const ritual = practices({ today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
+const ritual = practices({ room: scene, lift: id => room?.remove(id), show: name => { panel = name; draw(); $('.s-panel .s-view', app)?.focus({ preventScroll: true }); }, card: c => cards.one(c), today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
   add: o => { S.things.push(o); room?.add(o); save(); }, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }) });
 
 const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); }, out: () => $('.s-bar:not([hidden]) [data-panel=cards]', app)?.focus({ preventScroll: true }), journal: (k, o) => book.about(k, o) });
@@ -236,7 +236,7 @@ const days = calendar({ el, btn, icon, iconBtn, DATA, app, save, toast, draw, le
 Object.assign(PANELS, days.PANELS);
 // The session for today and the people the visitor remembers (today.js), fetched the first time either is opened.
 async function daily() {
-  try { return day ??= (await import('./today.js')).today({ el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, called, spot, reading, ask, live: s => live(s), state: () => S, add: o => { S.things.push(o); room?.add(o); save(); }, close: () => { panel = null; }, open: n => { panel = null; open(n); }, journal: () => book.show(), cross: what => cross(true, what), home: () => (S.flat || !room ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) }); }
+  try { return day ??= (await late('today')).today({ el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, called, spot, reading, ask, live: s => live(s), state: () => S, add: o => { S.things.push(o); room?.add(o); save(); }, close: () => { panel = null; }, open: n => { panel = null; open(n); }, journal: () => book.show(), cross: what => cross(true, what), home: () => (S.flat || !room ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) }); }
   catch (e) { dayFails = true; toast(t('This did not load. Check your connection and try again.')); draw(); }
 }
 async function session() { if (!await daily() || !inside || S.session || hall.on() || start?.on() || day.on()) return; $('.s-toast', app).replaceChildren(); bench.reset(); panel = null; asked = null; chosen = null; room?.choose(null); day.begin(); }
@@ -254,7 +254,7 @@ let opening, gone; function openRoom() {
   return opening ??= (async () => {
     stage.classList.add('is-loading'); ahead();
     try {
-      const { Room } = await import('./scene.js'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/', small: saving || Math.min(innerWidth, innerHeight) < 600, modest });
+      const { Room } = await late('scene'), c = $('#s-canvas'), r = new Room(c, { still: still(), quality: S.quality, assets: 'assets/sanctuary/', small: saving || Math.min(innerWidth, innerHeight) < 600, modest });
       r.events.addEventListener('missing', () => inside && toast(t('Some things did not load. Check your connection and open the altar again.'))); r.events.addEventListener('lost', () => { stage.classList.remove('is-live'); clearTimeout(gone); if (!document.hidden) gone = setTimeout(fail, 8000); }); r.events.addEventListener('back', () => { clearTimeout(gone); if (room === r && !S.flat) stage.classList.add('is-live'); }); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {}); const mine = inside; await dress(r, mine); room = r; if (hall.on()) hall.paint(true); if (mine !== inside || inside && r.at.name !== where()) await dress(r, inside);
       if (S.flat && inside) return true; stage.classList.add('is-live'); root.dataset.sanctuary = 'live'; if (inside ? !cards.on() && !ritual.sit.covers() : seen) r.start(); if (chosen) r.choose(chosen); bench.lines(); bench.tidy(); aside(); return true;
     } catch (e) { console.warn('The 3D room could not open:', e.message); fail(); return false; } finally { stage.classList.remove('is-loading'); opening = null; }
@@ -268,6 +268,11 @@ async function go(p) {
 }
 function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setSurface(S.surface); room.setCloth(S.cloth); bench.lines(); bench.tidy(); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); steady(); } }
 const TINT = { own: 'As the place has it', white: 'White', warm: 'Warm', amber: 'Amber', rose: 'Rose', violet: 'Violet', moon: 'Cool blue', green: 'Green' }, HEARD = { fire: 'Crackling fire', wind: 'Wind', rain: 'Rain', night: 'Night', stream: 'A stream', birds: 'Birds' };
+// A practice sets the place, the light and the sound. Only what differs is touched, so that a step never makes the picture blink.
+function scene(want, view) {
+  const was = { ...S }; for (const k of ['place', 'weather', 'hour', 'light', 'sound']) if (want[k] !== undefined) S[k] = want[k]; if (S.sound !== was.sound) { sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); }
+  if (S.hour !== was.hour || S.light !== was.light) lit(); if (S.place !== was.place) go(S.place); else if (S.weather !== was.weather) room?.setWeather(S.weather); if (view) room?.view(view); save();
+}
 function lit() { room?.setHour(S.hour); room?.setMood(S); room?.setLight(S.light); }
 function settings() { sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setHour(S.hour); room?.setMood(S); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 
@@ -304,7 +309,7 @@ const hush = () => app.classList.contains('is-quiet') || !!S.session || !!start?
 const loose = o => !S.session && !app.classList.contains('is-quiet') && (bench.building() || !!start?.on() || chosen === o.id);
 // Without 3D the altar is drawn (sketch.js), fetched the first time it is needed. When it does not arrive, the list is still there.
 let drawn = null, sent = false; function pictured() {
-  if (!drawn && !sent) { sent = true; import('./sketch.js').then(m => { drawn = m.sketch({ el, bench, find, called, told, state: () => S, chosen: () => chosen, loose, down, tap(o, e) { if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); } }); if (inside) draw(); }).catch(() => { sent = false; }); }
+  if (!drawn && !sent) { sent = true; late('sketch').then(m => { drawn = m.sketch({ el, bench, find, called, told, state: () => S, chosen: () => chosen, loose, down, tap(o, e) { if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); } }); if (inside) draw(); }).catch(() => { sent = false; }); }
   return drawn?.paint();
 }
 let day = null, dayFails = false;
