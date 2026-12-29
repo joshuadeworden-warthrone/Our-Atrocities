@@ -15,7 +15,7 @@ const load = (src) => new Promise(resolve => {
   document.body.appendChild(s);
 });
 // Ask for every script at once. They still run one after another, in the order below, but nobody waits for each trip.
-for (const name of ['shared-navigation', 'theia', 'research-tools', 'map-places', 'type-icons', 'atlas-ux', 'borders', 'textures', 'atlas-motion', 'icons', 'claim-evidence', 'share-cards', 'cite', 'accountability', 'classification', 'lesson-lab', 'story', 'app']) {
+for (const name of ['shared-navigation', 'theia', 'research-tools', 'map-places', 'type-icons', 'atlas-ux', 'borders', 'textures', 'atlas-motion', 'icons', 'claim-evidence', 'share-cards', 'cite', 'accountability', 'classification', 'lesson-lab', 'story', 'atlas-facets', 'app']) {
   const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = at(`assets/js/${name}.js`); document.head.appendChild(l);
 }
 await load('assets/js/shared-navigation.js');
@@ -36,6 +36,6 @@ await load('assets/js/cite.js');
 await load('assets/js/accountability.js');
 await load('assets/js/classification.js');
 await load('assets/js/lesson-lab.js');
-if (!await load('assets/js/story.js') || !await load('assets/js/app.js')) { if (window.OAAtlas) window.OAAtlasReady = false; window.OAFail?.(); }
+if (!await load('assets/js/story.js') || !await load('assets/js/atlas-facets.js') || !await load('assets/js/app.js')) { if (window.OAAtlas) window.OAAtlasReady = false; window.OAFail?.(); }
 // The small web on an event page comes last, so it never delays the story.
 load('assets/js/web-kinds.js').then(() => { load('assets/js/event-web.js'); load('assets/js/lesson-web.js'); });
