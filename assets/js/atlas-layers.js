@@ -19,7 +19,7 @@
   var ROWS = [
     { id: 'events', name: 'Historical events', hint: 'The records of the archive, on by default.' },
     { id: 'good', name: 'Acts of humanity and resistance', hint: 'Rescue, relief, rights and justice, beside the events.', rank: 2 },
-    { id: 'memorials', name: 'Museums and memorials', hint: 'Places of memory on the World Heritage List.', rank: 4 },
+    { id: 'memorials', name: 'Museums and memorials', hint: 'Places of memory around the world, more of them in North America.', rank: 4 },
     { id: 'sites', name: 'Archaeological sites', hint: 'Early cities, temples and tombs on the World Heritage List.', rank: 3 },
     { id: 'close', name: 'Historical sites from close up', hint: 'Travel from the globe down to the street.', rank: 6 },
     { id: 'photos', name: 'Photographs from the archive', hint: 'Pictures from the records, once you come closer.', rank: 1 },
@@ -143,7 +143,7 @@
     $('oal-panel').innerHTML = '<h3>' + esc(T('What the map shows')) + '</h3>' + ROWS.map(function (r) {
       return '<label class="oal-row"><input type="checkbox" data-layer="' + r.id + '">' + mark(r.id) + '<span><b>' + esc(T(r.name)) + '</b> <em data-count="' + r.id + '"></em><small>' + esc(T(r.hint)) + '</small></span></label>';
     }).join('') + '<label class="oal-row is-years"><input type="checkbox" id="oal-years"><span><b>' + esc(T('Only places from the years on the timeline')) + '</b></span></label>' +
-      '<p id="oal-status" class="oa-layer-hint" role="status"></p><div id="oal-list"><button type="button" class="oal-now" aria-expanded="false" aria-controls="oal-places"></button><ul id="oal-places" hidden></ul></div><p class="oa-layer-hint">' + esc(T('The two World Heritage layers hold only places on UNESCO’s list, and not all of them. An empty area does not mean that nothing happened there.')) + '</p>';
+      '<p id="oal-status" class="oa-layer-hint" role="status"></p><div id="oal-list"><button type="button" class="oal-now" aria-expanded="false" aria-controls="oal-places"></button><ul id="oal-places" hidden></ul></div><p class="oa-layer-hint">' + esc(T('The museums, memorials and sites are a first selection, most of them from UNESCO’s World Heritage List. An empty area does not mean that nothing happened there.')) + '</p>';
     $('oal-panel').addEventListener('change', function (ev) {
       var k = ev.target.getAttribute('data-layer'); if (k) turn(k, ev.target.checked); else if (ev.target.id === 'oal-years') { byYears = ev.target.checked; choose(); }
     });
@@ -185,8 +185,13 @@
     if (more.length) body += '<div class="oal-more"><h3>' + esc(T('In the archive')) + '</h3>' + more.map(function (e) { return '<button type="button" data-record="' + esc(e.id) + '">' + esc(e.title) + '</button>'; }).join('') + '</div>';
     act += '<button type="button" data-do="near">' + esc(T('Go closer')) + '</button>';
     box.innerHTML = '<header><div><p class="oal-kind">' + mark(kind) + esc(T(row(kind).name)) + '</p><h2 id="oal-title">' + esc(m.name) + '</h2><p class="oal-when">' + esc([m.when, m.country].filter(Boolean).join(' · ')) + '</p></div><button type="button" class="oal-x" data-do="close" aria-label="' + esc(T('Close')) + '">×</button></header>' + body + '<div class="oal-do">' + act + '</div>' +
-      (m.source ? '<p class="oal-small">' + esc(T('On the World Heritage List since')) + ' ' + m.listed + '. ' + esc(T('Position and facts read there on 28 December 2026.')) + ' ' + link(m.source, T('UNESCO page')) + '</p>' : '');
+      (m.source ? '<p class="oal-small">' + source(m) + '</p>' : '');
     box.hidden = false; box.scrollTop = 0; document.body.classList.add('oal-open'); box.focus({ preventScroll: true }); reveal(m, box.getBoundingClientRect()); choose();
+  }
+  // UNESCO's page gives both facts and position. Elsewhere the two can come from different pages, and the card names each.
+  function source(m) {
+    if (m.listed) return esc(T('On the World Heritage List since')) + ' ' + m.listed + '. ' + esc(T('Position and facts read there on 28 December 2026.')) + ' ' + link(m.source, T('UNESCO page'));
+    return esc(T(m.where ? 'Facts' : 'Facts and position')) + ': ' + link(m.source, m.by) + '. ' + (m.where ? esc(T('Position')) + ': ' + link(m.where, m.where_by) + '. ' : '') + esc(T('Read on 28 December 2026.'));
   }
   // The place must stay in sight beside its card.
   function reveal(m, box) {

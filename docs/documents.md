@@ -16,5 +16,6 @@
 3. `lines` hold the text `t` and its `box` (left, top, width, height in percent). `parts` cover every line with its meaning, `en` and `es`. `read_as` is `plain` for an English document and `translation` for any other.
 4. `notes` ask a question and answer it at one place. A fact from outside the page needs `source` (in `sources`) or `record_source` (a source of the record marked opened and read).
 5. Lay the boxes over the scan and look at every page before publishing.
+6. Add the id at the end of `data/documents.json` and run `scripts/build_pages.py`. The document then appears on its own page, in the reader's list, in the Research Workspace, and as a link at the top of its record.
 
 Test: `python3 -m http.server 8765`, then `node scripts/test_documents.mjs`.

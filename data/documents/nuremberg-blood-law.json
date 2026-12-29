@@ -1,0 +1,896 @@
+{
+ "id": "nuremberg-blood-law",
+ "record": "holocaust",
+ "lang": "de",
+ "kind": {
+  "en": "Typed law, signed",
+  "es": "Ley mecanografiada y firmada"
+ },
+ "date": {
+  "en": "September 15, 1935",
+  "es": "15 de septiembre de 1935"
+ },
+ "title": {
+  "en": "The Nuremberg “blood law”",
+  "es": "La «ley de la sangre» de Núremberg"
+ },
+ "who": {
+  "en": "Adolf Hitler, Wilhelm Frick, Franz Gürtner and Rudolf Hess",
+  "es": "Adolf Hitler, Wilhelm Frick, Franz Gürtner y Rudolf Hess"
+ },
+ "why": {
+  "en": "Two pages made it a crime for Jews to marry, love or employ whom they chose. This is the signed paper.",
+  "es": "Dos páginas convirtieron en delito que los judíos se casaran, amaran o emplearan a quien quisieran. Este es el papel firmado."
+ },
+ "scene": [
+  {
+   "en": "Hitler called Germany’s parliament to a special session at the Nazi Party rally in Nuremberg. This was one of two laws announced there on the same day. The other took citizenship away from Jews.",
+   "es": "Hitler convocó al parlamento alemán a una sesión especial en el congreso del Partido Nazi en Núremberg. Esta fue una de las dos leyes anunciadas allí el mismo día. La otra quitó la ciudadanía a los judíos."
+  }
+ ],
+ "content": {
+  "en": "This is an antisemitic law in its own words. It is shown as evidence. Its claims about blood and race are false.",
+  "es": "Esta es una ley antisemita en sus propias palabras. Se muestra como prueba. Lo que afirma sobre la sangre y la raza es falso."
+ },
+ "read_as": "translation",
+ "pages": [
+  {
+   "src": "assets/documents/nuremberg-blood-law-1.webp",
+   "small": "assets/documents/nuremberg-blood-law-1-small.webp",
+   "w": 2100,
+   "h": 2982,
+   "name": {
+    "en": "Page 1",
+    "es": "Página 1"
+   },
+   "alt": {
+    "en": "First page of a typed German law, with one word struck out in blue ink",
+    "es": "Primera página de una ley alemana mecanografiada, con una palabra tachada en tinta azul"
+   },
+   "lines": [
+    {
+     "t": "IA 9863/5012",
+     "box": [
+      17.76,
+      3.0,
+      22.02,
+      4.8
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Gesetz zum Schutze des deutschen Blutes",
+     "box": [
+      30.97,
+      8.85,
+      46.95,
+      1.55
+     ]
+    },
+    {
+     "t": "und der deutschen Ehre.",
+     "box": [
+      40.34,
+      11.31,
+      27.77,
+      1.15
+     ]
+    },
+    {
+     "t": "Vom 15.September 1935.",
+     "box": [
+      40.34,
+      14.56,
+      26.63,
+      1.45
+     ]
+    },
+    {
+     "t": "Durchdrungen von der Erkenntnis, daß die Reinheit des",
+     "box": [
+      23.72,
+      18.66,
+      63.64,
+      1.65
+     ]
+    },
+    {
+     "t": "deutschen Blutes die Voraussetzung für den Fortbestand des",
+     "box": [
+      18.96,
+      20.76,
+      70.31,
+      1.65
+     ]
+    },
+    {
+     "t": "Deutschen Volkes ist, und beseelt von dem unbeugsamen Willen,",
+     "box": [
+      18.96,
+      22.86,
+      72.87,
+      1.65
+     ]
+    },
+    {
+     "t": "die Deutsche Nation für alle Zukunft zu sichern, hat der",
+     "box": [
+      19.03,
+      24.91,
+      67.19,
+      1.7
+     ]
+    },
+    {
+     "t": "Reichstag einstimmig das folgende Gesetz beschlossen, das",
+     "box": [
+      19.03,
+      27.01,
+      68.25,
+      1.7
+     ]
+    },
+    {
+     "t": "hiermit verkündet wird:",
+     "box": [
+      18.96,
+      29.36,
+      27.63,
+      1.2
+     ]
+    },
+    {
+     "t": "§ 1",
+     "box": [
+      49.86,
+      33.42,
+      4.26,
+      1.5
+     ]
+    },
+    {
+     "t": "(1) Eheschließungen zwischen Juden und Staatsangehörigen deut-",
+     "box": [
+      19.11,
+      36.07,
+      74.22,
+      1.7
+     ]
+    },
+    {
+     "t": "schen oder artverwandten Blutes sind verboten. Trotzdem",
+     "box": [
+      23.79,
+      38.22,
+      65.84,
+      1.6
+     ]
+    },
+    {
+     "t": "geschlossene Ehen sind nichtig, auch wenn sie zur Umgehung",
+     "box": [
+      23.72,
+      40.47,
+      69.46,
+      1.45
+     ]
+    },
+    {
+     "t": "dieses Gesetzes im Ausland geschlossen sind.",
+     "box": [
+      23.58,
+      42.37,
+      52.7,
+      1.6
+     ]
+    },
+    {
+     "t": "(2) Die Nichtigkeitsklage kann nur der Staatsanwalt erheben.",
+     "box": [
+      19.11,
+      44.47,
+      71.38,
+      1.65
+     ]
+    },
+    {
+     "t": "§ 2",
+     "box": [
+      49.86,
+      48.77,
+      4.26,
+      1.5
+     ]
+    },
+    {
+     "t": "Außerehelicher [Geschlechts]verkehr zwischen Juden und",
+     "box": [
+      23.58,
+      50.73,
+      62.36,
+      1.7
+     ]
+    },
+    {
+     "t": "Staatsangehörigen deutschen oder artverwandten Blutes ist ver-",
+     "box": [
+      18.96,
+      52.88,
+      74.29,
+      1.65
+     ]
+    },
+    {
+     "t": "boten.",
+     "box": [
+      19.03,
+      55.03,
+      7.53,
+      1.4
+     ]
+    },
+    {
+     "t": "§ 3",
+     "box": [
+      49.86,
+      59.33,
+      4.26,
+      1.5
+     ]
+    },
+    {
+     "t": "Juden dürfen weibliche Staatsangehörige deutschen oder art-",
+     "box": [
+      23.65,
+      61.93,
+      70.74,
+      1.7
+     ]
+    },
+    {
+     "t": "verwandten Blutes unter 45 Jahren in ihrem Haushalt nicht be-",
+     "box": [
+      18.75,
+      64.03,
+      73.22,
+      1.7
+     ]
+    },
+    {
+     "t": "schäftigen.",
+     "box": [
+      18.96,
+      66.43,
+      13.35,
+      1.05
+     ]
+    },
+    {
+     "t": "§ 4",
+     "box": [
+      49.86,
+      70.44,
+      4.26,
+      1.5
+     ]
+    },
+    {
+     "t": "(1) Juden ist das Hissen der Reichs- und Nationalflagge und",
+     "box": [
+      19.03,
+      72.39,
+      70.67,
+      1.7
+     ]
+    },
+    {
+     "t": "das Zeigen der Reichsfarben verboten.",
+     "box": [
+      23.58,
+      74.74,
+      44.39,
+      1.3
+     ]
+    },
+    {
+     "t": "(2) Dagegen ist ihnen das Zeigen der jüdischen Farben gestat-",
+     "box": [
+      18.96,
+      76.59,
+      73.01,
+      1.7
+     ]
+    },
+    {
+     "t": "tet. Die Ausübung dieser Befugnis steht unter staatlichem",
+     "box": [
+      23.51,
+      78.34,
+      68.32,
+      1.85
+     ]
+    },
+    {
+     "t": "Schutz.",
+     "box": [
+      23.44,
+      80.74,
+      8.81,
+      1.4
+     ]
+    },
+    {
+     "t": "./.",
+     "box": [
+      78.55,
+      84.04,
+      3.69,
+      1.5
+     ]
+    },
+    {
+     "t": "Archiv 2248.",
+     "box": [
+      43.04,
+      95.25,
+      15.2,
+      2.7
+     ],
+     "hand": 1
+    }
+   ]
+  },
+  {
+   "src": "assets/documents/nuremberg-blood-law-2.webp",
+   "small": "assets/documents/nuremberg-blood-law-2-small.webp",
+   "w": 2100,
+   "h": 2979,
+   "name": {
+    "en": "Page 2",
+    "es": "Página 2"
+   },
+   "alt": {
+    "en": "Second page of the law, signed in ink and pencil by Hitler, Frick, Gürtner and Hess",
+    "es": "Segunda página de la ley, firmada a tinta y lápiz por Hitler, Frick, Gürtner y Hess"
+   },
+   "lines": [
+    {
+     "t": "§ 5",
+     "box": [
+      44.11,
+      7.8,
+      3.97,
+      1.6
+     ]
+    },
+    {
+     "t": "(1) Wer dem Verbot des § 1 zuwiderhandelt, wird mit Zuchthaus",
+     "box": [
+      19.01,
+      10.55,
+      73.19,
+      1.75
+     ]
+    },
+    {
+     "t": "bestraft.",
+     "box": [
+      23.76,
+      13.0,
+      10.92,
+      1.05
+     ]
+    },
+    {
+     "t": "(2) Der Mann, der dem Verbot des § 2 zuwiderhandelt, wird mit",
+     "box": [
+      18.94,
+      14.75,
+      73.19,
+      1.75
+     ]
+    },
+    {
+     "t": "Gefängnis oder mit Zuchthaus bestraft.",
+     "box": [
+      23.62,
+      16.95,
+      45.74,
+      1.55
+     ]
+    },
+    {
+     "t": "(3) Wer den Bestimmungen der §§ 3 oder 4 zuwiderhandelt, wird",
+     "box": [
+      18.94,
+      19.0,
+      73.26,
+      1.9
+     ]
+    },
+    {
+     "t": "mit Gefängnis bis zu einem Jahr und mit Geldstrafe oder mit",
+     "box": [
+      23.4,
+      21.15,
+      71.21,
+      1.75
+     ]
+    },
+    {
+     "t": "einer dieser Strafen bestraft.",
+     "box": [
+      23.62,
+      23.3,
+      36.17,
+      1.45
+     ]
+    },
+    {
+     "t": "§ 6",
+     "box": [
+      43.97,
+      27.4,
+      3.97,
+      1.6
+     ]
+    },
+    {
+     "t": "Der Reichsminister des Jnnern erläßt im Einvernehmen mit",
+     "box": [
+      23.33,
+      30.25,
+      67.52,
+      1.7
+     ]
+    },
+    {
+     "t": "dem Stellvertreter des Führers und dem Reichsminister der Ju-",
+     "box": [
+      18.65,
+      32.35,
+      73.55,
+      1.7
+     ]
+    },
+    {
+     "t": "stiz die zur Durchführung und Ergänzung des Gesetzes erforder-",
+     "box": [
+      18.79,
+      34.45,
+      74.61,
+      1.75
+     ]
+    },
+    {
+     "t": "lichen Rechts- und Verwaltungsvorschriften.",
+     "box": [
+      18.72,
+      36.55,
+      51.7,
+      1.6
+     ]
+    },
+    {
+     "t": "§ 7",
+     "box": [
+      43.97,
+      40.9,
+      3.97,
+      1.6
+     ]
+    },
+    {
+     "t": "Das Gesetz tritt am Tage nach der Verkündung, § 3 jedoch",
+     "box": [
+      23.33,
+      43.6,
+      67.52,
+      1.9
+     ]
+    },
+    {
+     "t": "erst am 1.Januar 1936 in Kraft.",
+     "box": [
+      18.65,
+      45.65,
+      37.3,
+      1.6
+     ]
+    },
+    {
+     "t": "Nürnberg, den 15.September 1935,",
+     "box": [
+      18.44,
+      49.85,
+      38.87,
+      1.7
+     ]
+    },
+    {
+     "t": "am Reichsparteitag der Freiheit.",
+     "box": [
+      19.79,
+      51.5,
+      38.58,
+      1.25
+     ]
+    },
+    {
+     "t": "Der Führer und Reichskanzler.",
+     "box": [
+      41.21,
+      54.25,
+      35.11,
+      1.45
+     ]
+    },
+    {
+     "t": "Adolf Hitler",
+     "box": [
+      50.07,
+      55.6,
+      20.28,
+      4.4
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Der Reichsminister des Jnnern.",
+     "box": [
+      41.13,
+      62.65,
+      36.31,
+      1.55
+     ]
+    },
+    {
+     "t": "Frick",
+     "box": [
+      50.5,
+      61.2,
+      25.96,
+      8.3
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Der Reichsminister der Justiz.",
+     "box": [
+      41.06,
+      69.7,
+      36.31,
+      1.55
+     ]
+    },
+    {
+     "t": "Dr. Gürtner",
+     "box": [
+      48.79,
+      71.2,
+      31.77,
+      5.3
+     ],
+     "hand": 1
+    },
+    {
+     "t": "Der Stellvertreter des Führers.",
+     "box": [
+      40.99,
+      77.35,
+      37.52,
+      1.65
+     ]
+    },
+    {
+     "t": "R. Heß",
+     "box": [
+      40.99,
+      79.1,
+      27.94,
+      3.6
+     ],
+     "hand": 1
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "page": 0,
+   "from": 0,
+   "to": 0,
+   "en": "An office reference, written by hand",
+   "es": "Una referencia de oficina, escrita a mano"
+  },
+  {
+   "page": 0,
+   "from": 1,
+   "to": 3,
+   "en": "Law for the Protection of German Blood and German Honor. September 15, 1935.",
+   "es": "Ley para la Protección de la Sangre Alemana y del Honor Alemán. 15 de septiembre de 1935."
+  },
+  {
+   "page": 0,
+   "from": 4,
+   "to": 9,
+   "en": "Convinced that the purity of German blood is the condition for the survival of the German people, and filled with the unbending will to secure the German nation for all time, the Reichstag has unanimously passed the following law, which is hereby proclaimed:",
+   "es": "Convencido de que la pureza de la sangre alemana es la condición para la supervivencia del pueblo alemán, y animado por la voluntad inquebrantable de asegurar la nación alemana para siempre, el Reichstag ha aprobado por unanimidad la siguiente ley, que aquí se proclama:"
+  },
+  {
+   "page": 0,
+   "from": 10,
+   "to": 14,
+   "en": "Section 1. (1) Marriages between Jews and nationals of German or kindred blood are forbidden. Marriages made in spite of this are void, even if they were made abroad to get around this law.",
+   "es": "Artículo 1. (1) Se prohíben los matrimonios entre judíos y nacionales de sangre alemana o afín. Los matrimonios celebrados a pesar de ello son nulos, aunque se hayan celebrado en el extranjero para eludir esta ley."
+  },
+  {
+   "page": 0,
+   "from": 15,
+   "to": 15,
+   "en": "(2) Only the public prosecutor may bring the case to have a marriage declared void.",
+   "es": "(2) Solo el fiscal puede pedir que un matrimonio se declare nulo."
+  },
+  {
+   "page": 0,
+   "from": 16,
+   "to": 19,
+   "en": "Section 2. [Sexual] relations outside marriage between Jews and nationals of German or kindred blood are forbidden.",
+   "es": "Artículo 2. Se prohíben las relaciones [sexuales] fuera del matrimonio entre judíos y nacionales de sangre alemana o afín."
+  },
+  {
+   "page": 0,
+   "from": 20,
+   "to": 23,
+   "en": "Section 3. Jews may not employ in their households female nationals of German or kindred blood under 45 years of age.",
+   "es": "Artículo 3. Los judíos no pueden emplear en su hogar a mujeres nacionales de sangre alemana o afín menores de 45 años."
+  },
+  {
+   "page": 0,
+   "from": 24,
+   "to": 26,
+   "en": "Section 4. (1) Jews are forbidden to raise the Reich and national flag and to show the Reich colors.",
+   "es": "Artículo 4. (1) Se prohíbe a los judíos izar la bandera del Reich y nacional y mostrar los colores del Reich."
+  },
+  {
+   "page": 0,
+   "from": 27,
+   "to": 29,
+   "en": "(2) They are, however, permitted to show the Jewish colors. The state protects their use of this right.",
+   "es": "(2) En cambio, se les permite mostrar los colores judíos. El ejercicio de este derecho está bajo la protección del Estado."
+  },
+  {
+   "page": 0,
+   "from": 30,
+   "to": 30,
+   "en": "Please turn over",
+   "es": "Sigue en la página siguiente"
+  },
+  {
+   "page": 0,
+   "from": 31,
+   "to": 31,
+   "en": "Archive 2248: a number written by hand",
+   "es": "Archivo 2248: un número escrito a mano"
+  },
+  {
+   "page": 1,
+   "from": 0,
+   "to": 2,
+   "en": "Section 5. (1) Anyone who breaks the ban in section 1 will be punished with imprisonment with hard labor.",
+   "es": "Artículo 5. (1) Quien infrinja la prohibición del artículo 1 será castigado con prisión con trabajos forzados."
+  },
+  {
+   "page": 1,
+   "from": 3,
+   "to": 4,
+   "en": "(2) A man who breaks the ban in section 2 will be punished with prison, or with imprisonment with hard labor.",
+   "es": "(2) El hombre que infrinja la prohibición del artículo 2 será castigado con prisión, o con prisión con trabajos forzados."
+  },
+  {
+   "page": 1,
+   "from": 5,
+   "to": 7,
+   "en": "(3) Anyone who breaks section 3 or 4 will be punished with up to one year in prison and a fine, or with one of these.",
+   "es": "(3) Quien infrinja los artículos 3 o 4 será castigado con hasta un año de prisión y una multa, o con una de estas penas."
+  },
+  {
+   "page": 1,
+   "from": 8,
+   "to": 12,
+   "en": "Section 6. The Reich Minister of the Interior, in agreement with the Deputy of the Führer and the Reich Minister of Justice, will issue the legal and administrative rules needed to carry out and complete this law.",
+   "es": "Artículo 6. El Ministro del Interior del Reich, de acuerdo con el Lugarteniente del Führer y el Ministro de Justicia del Reich, dictará las normas legales y administrativas necesarias para aplicar y completar esta ley."
+  },
+  {
+   "page": 1,
+   "from": 13,
+   "to": 15,
+   "en": "Section 7. The law takes effect on the day after it is proclaimed, but section 3 only on January 1, 1936.",
+   "es": "Artículo 7. La ley entra en vigor el día siguiente a su proclamación, pero el artículo 3 solo el 1 de enero de 1936."
+  },
+  {
+   "page": 1,
+   "from": 16,
+   "to": 17,
+   "en": "Nuremberg, September 15, 1935, at the Reich Party Rally of Freedom",
+   "es": "Núremberg, 15 de septiembre de 1935, en el Congreso del Partido del Reich de la Libertad"
+  },
+  {
+   "page": 1,
+   "from": 18,
+   "to": 19,
+   "en": "The Führer and Reich Chancellor: Adolf Hitler",
+   "es": "El Führer y Canciller del Reich: Adolf Hitler"
+  },
+  {
+   "page": 1,
+   "from": 20,
+   "to": 21,
+   "en": "The Reich Minister of the Interior: Frick",
+   "es": "El Ministro del Interior del Reich: Frick"
+  },
+  {
+   "page": 1,
+   "from": 22,
+   "to": 23,
+   "en": "The Reich Minister of Justice: Dr. Gürtner",
+   "es": "El Ministro de Justicia del Reich: Dr. Gürtner"
+  },
+  {
+   "page": 1,
+   "from": 24,
+   "to": 25,
+   "en": "The Deputy of the Führer: R. Hess",
+   "es": "El Lugarteniente del Führer: R. Hess"
+  }
+ ],
+ "notes": [
+  {
+   "page": 0,
+   "box": [
+    19.11,
+    36.07,
+    74.22,
+    3.75
+   ],
+   "ask": {
+    "en": "Who does it say is Jewish?",
+    "es": "¿A quién llama judío?"
+   },
+   "say": {
+    "en": "It does not say. A decree of November 14, 1935 settled it by counting grandparents: three or more born into the Jewish religious community made a person a Jew by law, even a Christian. There was no scientific basis for treating Jews as a race.",
+    "es": "No lo dice. Un decreto del 14 de noviembre de 1935 lo resolvió contando abuelos: tres o más nacidos en la comunidad religiosa judía hacían a una persona judía por ley, aunque fuera cristiana. No había base científica para tratar a los judíos como una raza."
+   },
+   "source": "ushmm"
+  },
+  {
+   "page": 0,
+   "box": [
+    19.03,
+    27.01,
+    68.25,
+    1.7
+   ],
+   "ask": {
+    "en": "Why was the vote unanimous?",
+    "es": "¿Por qué fue unánime el voto?"
+   },
+   "say": {
+    "en": "By then every member of the Reichstag represented the Nazi Party. Nobody was left there to vote no.",
+    "es": "Para entonces todos los miembros del Reichstag representaban al Partido Nazi. No quedaba allí nadie para votar en contra."
+   },
+   "source": "ushmm"
+  },
+  {
+   "page": 0,
+   "box": [
+    23.44,
+    49.52,
+    62.5,
+    3.1
+   ],
+   "ask": {
+    "en": "What was crossed out?",
+    "es": "¿Qué se tachó?"
+   },
+   "say": {
+    "en": "“Geschlechts”. With it the word means sexual relations, and without it simply relations. Someone struck it in blue ink and put a mark beside it. The museum’s translation of the printed law says only “extramarital relations”, which fits the change.",
+    "es": "«Geschlechts». Con esas letras la palabra significa relaciones sexuales; sin ellas, solo relaciones. Alguien las tachó con tinta azul y puso una marca al lado. La traducción de la ley impresa que publica el museo dice solo «relaciones extramatrimoniales», lo que concuerda con el cambio."
+   },
+   "source": "ushmm"
+  },
+  {
+   "page": 0,
+   "box": [
+    18.75,
+    64.03,
+    73.22,
+    1.7
+   ],
+   "ask": {
+    "en": "Why women under 45?",
+    "es": "¿Por qué mujeres menores de 45 años?"
+   },
+   "say": {
+    "en": "The rule assumed that Jewish men would force younger maids into sex. The law wrote an insult into the running of a home.",
+    "es": "La norma daba por supuesto que los hombres judíos forzarían a las criadas más jóvenes. La ley llevó un insulto a la vida del hogar."
+   },
+   "source": "ushmm"
+  },
+  {
+   "page": 1,
+   "box": [
+    18.94,
+    14.75,
+    73.19,
+    3.75
+   ],
+   "ask": {
+    "en": "What happened to people under this law?",
+    "es": "¿Qué les pasó a las personas con esta ley?"
+   },
+   "say": {
+    "en": "Thousands were convicted of “race defilement”, or simply disappeared into concentration camps. The text names only Jews, but the laws were later extended to Black people and to Roma and Sinti in Germany.",
+    "es": "Miles fueron condenadas por «profanación de la raza», o simplemente desaparecieron en campos de concentración. El texto solo nombra a los judíos, pero las leyes se extendieron después a las personas negras y a los romaníes y sinti de Alemania."
+   },
+   "source": "ushmm"
+  },
+  {
+   "page": 1,
+   "box": [
+    40.99,
+    54.4,
+    39.86,
+    28.3
+   ],
+   "ask": {
+    "en": "Was this used against the men who signed it?",
+    "es": "¿Se usó contra los hombres que la firmaron?"
+   },
+   "say": {
+    "en": "Not this paper. American soldiers found it in a bank vault in Bavaria in April 1945, and General George Patton took it home to California. When Frick and Hess stood trial at Nuremberg, the prosecutors had to use the printed version. The National Archives received the original in 2010.",
+    "es": "Este papel, no. Soldados estadounidenses lo encontraron en la cámara de un banco de Baviera en abril de 1945, y el general George Patton se lo llevó a su casa en California. Cuando Frick y Hess fueron juzgados en Núremberg, los fiscales tuvieron que usar la versión impresa. Los Archivos Nacionales recibieron el original en 2010."
+   },
+   "source": "prologue"
+  }
+ ],
+ "doubt": [
+  {
+   "en": "We do not know who struck out the word in section 2. The mark beside it looks like initials, but we cannot read them.",
+   "es": "No sabemos quién tachó la palabra del artículo 2. La marca que hay al lado parece unas iniciales, pero no podemos leerlas."
+  },
+  {
+   "en": "The handwriting at the foot of page 1 looks like “Archiv 2248”. The first word is our best guess.",
+   "es": "Lo escrito a mano al pie de la página 1 parece «Archiv 2248». La primera palabra es nuestra mejor suposición."
+  },
+  {
+   "en": "The signatures are hard to read as letters. We rely on the typed titles above them. The square brackets in section 2 are ours.",
+   "es": "Las firmas son difíciles de leer letra por letra. Nos guiamos por los cargos escritos a máquina encima. Los corchetes del artículo 2 son nuestros."
+  }
+ ],
+ "holder": {
+  "name": "U.S. National Archives",
+  "name_es": "Archivos Nacionales de EE. UU."
+ },
+ "naid": "128215359",
+ "url": "https://catalog.archives.gov/id/128215359",
+ "rights": {
+  "en": "The National Archives lists this item as unrestricted: it may be copied and shown freely.",
+  "es": "Los Archivos Nacionales indican que esta pieza no tiene restricciones: puede copiarse y mostrarse libremente."
+ },
+ "cite": "Gesetz zum Schutze des deutschen Blutes und der deutschen Ehre [Blood Laws (original copy)], September 15, 1935; Nuremberg Laws; George S. Patton, Jr. Papers; National Archives at College Park, Maryland. National Archives Identifier 128215359.",
+ "sources": {
+  "ushmm": {
+   "title": "Nuremberg Race Laws",
+   "who": "United States Holocaust Memorial Museum",
+   "url": "https://encyclopedia.ushmm.org/content/en/article/nuremberg-laws",
+   "read": "2026-12-28"
+  },
+  "prologue": {
+   "title": "The Nuremberg Laws",
+   "who": "National Archives, Prologue Magazine, Winter 2010",
+   "url": "https://www.archives.gov/publications/prologue/2010/winter/nuremberg.html",
+   "read": "2026-12-28"
+  }
+ }
+}

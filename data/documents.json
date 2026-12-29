@@ -81,6 +81,87 @@
    "lang": "de",
    "small": "assets/documents/himmler-posen-speech-1-small.webp",
    "pages": 4
+  },
+  {
+   "id": "ara-lee-settle-letter",
+   "record": "racial-terror-lynching",
+   "title": {
+    "en": "“We are looking to you, to you, to you”",
+    "es": "«Esperamos en usted, en usted, en usted»"
+   },
+   "who": {
+    "en": "Ara Lee Settle, age 15, to President Warren G. Harding",
+    "es": "Ara Lee Settle, de 15 años, al presidente Warren G. Harding"
+   },
+   "date": {
+    "en": "June 18, 1922",
+    "es": "18 de junio de 1922"
+   },
+   "kind": {
+    "en": "Typed letter",
+    "es": "Carta mecanografiada"
+   },
+   "why": {
+    "en": "A student at a school for Black children in Washington asked the president to help make lynching a federal crime.",
+    "es": "Una alumna de una escuela para niños negros de Washington pidió al presidente que ayudara a convertir el linchamiento en delito federal."
+   },
+   "lang": "en",
+   "small": "assets/documents/ara-lee-settle-letter-1-small.webp",
+   "pages": 2
+  },
+  {
+   "id": "order-to-use-the-atomic-bomb",
+   "record": "hiroshima-nagasaki",
+   "title": {
+    "en": "The order to use the atomic bomb",
+    "es": "La orden de usar la bomba atómica"
+   },
+   "who": {
+    "en": "General Thomas T. Handy, to General Carl Spaatz",
+    "es": "General Thomas T. Handy, al general Carl Spaatz"
+   },
+   "date": {
+    "en": "July 25, 1945",
+    "es": "25 de julio de 1945"
+   },
+   "kind": {
+    "en": "Typed military order",
+    "es": "Orden militar mecanografiada"
+   },
+   "why": {
+    "en": "One page names four cities and leaves the choice between them to the weather.",
+    "es": "Una página nombra cuatro ciudades y deja la elección entre ellas en manos del tiempo."
+   },
+   "lang": "en",
+   "small": "assets/documents/order-to-use-the-atomic-bomb-1-small.webp",
+   "pages": 1
+  },
+  {
+   "id": "nuremberg-blood-law",
+   "record": "holocaust",
+   "title": {
+    "en": "The Nuremberg “blood law”",
+    "es": "La «ley de la sangre» de Núremberg"
+   },
+   "who": {
+    "en": "Adolf Hitler, Wilhelm Frick, Franz Gürtner and Rudolf Hess",
+    "es": "Adolf Hitler, Wilhelm Frick, Franz Gürtner y Rudolf Hess"
+   },
+   "date": {
+    "en": "September 15, 1935",
+    "es": "15 de septiembre de 1935"
+   },
+   "kind": {
+    "en": "Typed law, signed",
+    "es": "Ley mecanografiada y firmada"
+   },
+   "why": {
+    "en": "Two pages made it a crime for Jews to marry, love or employ whom they chose. This is the signed paper.",
+    "es": "Dos páginas convirtieron en delito que los judíos se casaran, amaran o emplearan a quien quisieran. Este es el papel firmado."
+   },
+   "lang": "de",
+   "small": "assets/documents/nuremberg-blood-law-1-small.webp",
+   "pages": 2
   }
  ]
 }

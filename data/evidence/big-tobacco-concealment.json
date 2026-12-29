@@ -1,0 +1,175 @@
+{
+  "event": "big-tobacco-concealment",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The cigarette companies knew for decades that nicotine is addictive and denied it in public.",
+      "label": "established",
+      "why": "A federal court found it after a nine-month trial, from the companies' own documents, and in 1994 seven chief executives gave the denial to Congress.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Finding 829",
+          "excerpt": "Since the 1950s, Defendants have researched and recognized, decades before the scientific community did, that nicotine is an addictive drug",
+          "shows": "What the companies knew."
+        },
+        {
+          "source": "s5",
+          "locator": "Finding 830",
+          "excerpt": "have suppressed research showing its addictiveness",
+          "shows": "What they did with the knowledge."
+        },
+        {
+          "source": "s2",
+          "locator": "Hearing of April 14, 1994",
+          "excerpt": "the seven executives testify they 'do not believe nicotine is addictive.'",
+          "shows": "The public denial, under oath."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Nicotine is not addictive, as the heads of seven tobacco companies told Congress in 1994.",
+      "label": "disproven",
+      "why": "The court found that nicotine creates and sustains addiction to cigarettes and that the companies had known it since the 1950s.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Hearing of April 14, 1994",
+          "excerpt": "the seven executives testify they 'do not believe nicotine is addictive.'",
+          "shows": "The claim."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Findings on addiction",
+          "excerpt": "Nicotine is the primary component of cigarettes that creates and sustains addiction to cigarettes.",
+          "shows": "The court's finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Findings on addiction",
+          "excerpt": "the underlying facts about the addictive nature of smoking and the centrality of nicotine to the addiction have been known and have not changed in over 40 years",
+          "shows": "How long it had been known."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "In December 1953 the heads of the major companies met at the Plaza Hotel in New York and agreed to hire a public relations firm together to answer reports linking smoking and cancer.",
+      "label": "well-documented",
+      "why": "The court's findings describe the meeting from the companies' own records. One source carries it.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Finding 7",
+          "excerpt": "Executives from every tobacco company listed above, with the exception of Liggett, met in New York City at the Plaza Hotel on December 14, 1953.",
+          "shows": "The meeting."
+        },
+        {
+          "source": "s5",
+          "locator": "Finding 7",
+          "excerpt": "responding to the problem by jointly engaging a public relations counsel",
+          "shows": "What they discussed."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The companies sold \"light\" and \"low tar\" cigarettes as less harmful while knowing they were not.",
+      "label": "established",
+      "why": "The court found it from the companies' internal research, and its final order bans the words for that reason.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Finding 2627",
+          "excerpt": "Defendants have known for decades that there is no clear health benefit from smoking low tar/low nicotine cigarettes as opposed to conventional full-flavor cigarettes",
+          "shows": "What they knew."
+        },
+        {
+          "source": "s5",
+          "locator": "Finding 2628",
+          "excerpt": "marketed and promoted their low tar/light cigarettes as less harmful alternatives to full-flavor cigarettes",
+          "shows": "What they did."
+        },
+        {
+          "source": "s4",
+          "locator": "Order, paragraph 4",
+          "excerpt": "Forbidden health descriptors include the words “low tar,” “light,” “ultra light,” “mild,”",
+          "shows": "The ban in the final order. Line breaks in the order are closed up."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "The companies suppressed research and destroyed documents.",
+      "label": "well-documented",
+      "why": "The court found it. One source carries it.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Findings on suppression",
+          "excerpt": "they suppressed, concealed, and terminated scientific research; they destroyed documents including scientific reports and studies",
+          "shows": "The finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Findings on suppression",
+          "excerpt": "preventing the public from learning the truth about smoking’s adverse impact on health",
+          "shows": "The first purpose the court gives."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "In 2006 a federal court found the companies liable under the racketeering law and ordered them to publish corrective statements.",
+      "label": "well-documented",
+      "why": "The court's final order says so. The appeals court's decision, which upheld the ruling in part, has not been opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Order, part I",
+          "excerpt": "imposing liability under Sections 1962(c) and (d) of the Racketeer Influenced and Corrupt Organizations Chapter of Title 18 of the United States Criminal Code",
+          "shows": "The judgment."
+        },
+        {
+          "source": "s4",
+          "locator": "Order, paragraph 5",
+          "excerpt": "Each Defendant shall be required to make separate corrective statements concerning",
+          "shows": "The corrective statements. Line breaks in the order are closed up."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k7",
+      "claim": "Smoking and secondhand smoke cause more than 480,000 deaths a year in the United States.",
+      "label": "well-documented",
+      "why": "This is the estimate of the Centers for Disease Control and Prevention, drawn from the Surgeon General's reports.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Overview",
+          "excerpt": "Cigarette smoking and secondhand smoke exposure cause more than 480,000 deaths each year in the United States.",
+          "shows": "The estimate."
+        },
+        {
+          "source": "s6",
+          "locator": "Overview",
+          "excerpt": "Cigarette smoking is the leading preventable cause of disease, death, and disability in the United States.",
+          "shows": "Its place among causes of death."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
