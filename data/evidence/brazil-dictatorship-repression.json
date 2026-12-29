@@ -1,0 +1,125 @@
+{
+  "event": "brazil-dictatorship-repression",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The dictatorship's arrests, torture, killings and disappearances were systematic, not isolated excesses.",
+      "label": "established",
+      "why": "Brazil's National Truth Commission concluded it after hearing more than a thousand witnesses, and the Chamber of Deputies' news service reported the commission's coordinator calling it one of the report's most important findings.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Conclusions of the commission, as listed by the Ministry of Human Rights",
+          "excerpt": "Comprovação do caráter generalizado e sistemático das graves violações de direitos humanos",
+          "shows": "The commission's second conclusion: proof that the grave violations of human rights were widespread and systematic."
+        },
+        {
+          "source": "s5",
+          "locator": "Agência Câmara, December 10, 2014",
+          "excerpt": "as graves violações aos direitos humanos, durante o período da ditadura militar, foram praticadas de maneira sistemática",
+          "shows": "The coordinator: the grave violations during the military dictatorship were carried out systematically."
+        },
+        {
+          "source": "s1",
+          "locator": "Commission statement, December 10, 2014",
+          "excerpt": "os membros da CNV colheram 1121 depoimentos, 132 deles de agentes públicos",
+          "shows": "The commission took 1,121 statements, 132 of them from public agents."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The commission recognized 434 people killed or disappeared.",
+      "label": "established",
+      "why": "The commission's own announcement and the Chamber of Deputies' report give the same number. It counts political deaths and disappearances the commission could confirm by name, 73 more than the state had listed in 2007.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Agência Câmara, December 10, 2014",
+          "excerpt": "são reveladas a vida e as circunstâncias da morte e do desaparecimento de 434 pessoas - 73 nomes a mais do que o último levantamento realizado pelo Estado, em 2007",
+          "shows": "Volume three sets out the death or disappearance of 434 people, 73 more names than the state's last count."
+        },
+        {
+          "source": "s1",
+          "locator": "Commission statement, December 10, 2014",
+          "excerpt": "O terceiro volume é integralmente dedicado às vítimas. Nele, 434 mortos e",
+          "shows": "The commission's own summary of volume three, which is on the dead and disappeared."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The commission named 377 public agents as responsible.",
+      "label": "established",
+      "why": "The Chamber of Deputies' report gives the number, and the commission's own announcement says the report names more than 300.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Agência Câmara, December 10, 2014",
+          "excerpt": "lista os nomes de 377 agentes públicos responsáveis pela repressão política e de 434 vítimas",
+          "shows": "The report lists 377 public agents responsible for political repression, and 434 victims."
+        },
+        {
+          "source": "s1",
+          "locator": "Commission statement, December 10, 2014",
+          "excerpt": "indicando nomes de mais de 300 agentes públicos e pessoas a serviço do Estado envolvidas em graves violações de direitos humanos",
+          "shows": "The commission: names of more than 300 public agents and people serving the state."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The violations were crimes against humanity.",
+      "label": "well-documented",
+      "why": "This is the commission's conclusion, by the international definition it adopted. No Brazilian court has ruled so, and the Supreme Federal Court has kept the amnesty in place.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Conclusions of the commission, as listed by the Ministry of Human Rights",
+          "excerpt": "Caracterização da ocorrência de crimes contra a humanidade",
+          "shows": "The commission's third conclusion: that crimes against humanity took place."
+        },
+        {
+          "source": "s1",
+          "locator": "Commission statement, December 10, 2014",
+          "excerpt": "Praticadas de forma massiva e sistemática contra a população, essas violações tornam-se crime contra a humanidade.",
+          "shows": "Its reasoning: carried out on a mass and systematic scale against the population, these violations become a crime against humanity."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The 1979 amnesty law still shields the agents of the repression from trial.",
+      "label": "established",
+      "why": "The Supreme Federal Court ruled in 2010 that the amnesty covers their crimes, and in 2014 the commission asked that it no longer be applied to them.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Supreme Federal Court, summary of ADPF 153, result",
+          "excerpt": "a anistia por ela concedida foi bilateral, ampla e geral, alcançando os crimes de qualquer natureza praticados pelos agentes da repressão",
+          "shows": "The court: the amnesty was two-sided, broad and general, and reaches crimes of any kind committed by the agents of the repression."
+        },
+        {
+          "source": "s4",
+          "locator": "Supreme Federal Court, summary of ADPF 153, grounds",
+          "excerpt": "A revisão da Lei de Anistia deve ser feita pelo Poder Legislativo, se entender que esse é o caso.",
+          "shows": "Only the legislature can revise the law."
+        },
+        {
+          "source": "s3",
+          "locator": "Recommendation 2",
+          "excerpt": "afastando-se, em relação a esses agentes, a aplicação dos dispositivos concessivos de anistia",
+          "shows": "The commission's recommendation: set aside the amnesty for these agents."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
