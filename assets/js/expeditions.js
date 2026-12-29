@@ -66,10 +66,15 @@
       return new Promise(function (done) { var from = performance.now(); gone = 0; requestAnimationFrame(function step(now) { if (!go()) { gone = 1; draw(); done(); return; } gone = Math.max(0, Math.min(1, (now - from) / 2800)); draw(); if (gone < 1) requestAnimationFrame(step); else done(); }); }).then(function () { return go() && s.years && wait(1200); });
     }
   };
-  function turn(y) {   // to the borders of another year, and only then the number on the map
-    var asked = shown = y; host.year(y); draw();
+  function turn(y) {   // to the borders of another year; done once they are on the map, so that on a slow machine every year is still seen for its time
+    var asked = shown = y, there = new Promise(function (ok) {
+      var over = function () { document.removeEventListener('oa-borders', over); clearTimeout(late); requestAnimationFrame(function () { requestAnimationFrame(ok); }); }, late = setTimeout(over, 8000);
+      if (window.OABorders && window.OABorders.wanted() === y) over(); else document.addEventListener('oa-borders', over);
+    });
+    host.year(y); draw();
     document.querySelectorAll('#oax [data-year]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.year === asked)); });
     if (x && x.stops[at]) $('oax-say').textContent = S('Borders in', 'Fronteras en') + ' ' + y;
+    return there;
   }
   function play(s) {
     if (!s.years && !s.ways) return; if (still()) { gone = 1; draw(); return; }

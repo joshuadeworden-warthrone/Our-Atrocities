@@ -101,10 +101,9 @@ async function film() {
 // People on the move: lines grow to where people went, and borders change from year to year. Without motion both are there at once, with buttons for the years.
 async function people() {
   const t = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions.find(x => x.id === 'people-on-the-move'), n = t.stops.findIndex(s => s.id === 'germans-1945'), s = t.stops[n];
-  const page = await open(gl, `atlas.html#expedition=${t.id}.${n + 1}`, { width: 1280, height: 800 }); await loaded(page); await arrived(page, n + 1);
-  assert.equal(await page.evaluate(() => OABorders.wanted()), s.years[0]);
-  for (const y of s.years.slice(1)) await page.waitForFunction(v => OABorders.current()?.year === v || OABorders.wanted() === v, y, { timeout: 60000 });
-  await page.waitForFunction(k => document.querySelectorAll('.oax-went').length === k && [...document.querySelectorAll('.oax-twin span')].length > 0, s.ways.length, { timeout: 60000 }); await shot(page, 'people');
+  const page = await open(gl, `atlas.html#expedition=${t.id}.${n + 1}`, { width: 1280, height: 800 }, {}, () => { window.seen = []; document.addEventListener('oa-borders', () => window.seen.push(OABorders.wanted())); }); await loaded(page); await arrived(page, n + 1);
+  await page.waitForFunction(k => document.querySelectorAll('.oax-went').length === k && [...document.querySelectorAll('.oax-twin span')].length > 0, s.ways.length, { timeout: 90000 }); await shot(page, 'people');
+  assert.deepEqual(await page.evaluate(() => window.seen.filter((y, i, all) => y && y !== all[i - 1])), s.years, 'the borders of every year were on the map, in order');
   assert.equal(await page.locator('.oax-years [aria-pressed=true]').textContent(), String(s.years.at(-1))); assert.equal(await page.locator('#oax-year').textContent(), `Borders in ${s.years.at(-1)}`);
   await page.click(`.oax-years [data-year="${s.years[0]}"]`); await page.waitForFunction(y => OABorders.wanted() === y, s.years[0]); await page.waitForTimeout(3500); assert.equal(await page.evaluate(() => OABorders.wanted()), s.years[0], 'a reader’s own choice of year stays');
   await page.click('#oax [data-do=end]'); assert(!await page.locator('#oax-year').isVisible()); await browser.close();
