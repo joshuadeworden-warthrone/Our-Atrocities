@@ -207,7 +207,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs data welcome drawn today altar
+          node scripts/test_sanctuary.mjs data today altar
   sanctuary-places:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -224,7 +224,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-places.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs build places practice own maker desk sheet
+          node scripts/test_sanctuary.mjs build places practice own maker welcome drawn
   sanctuary-more:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -241,7 +241,41 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-more.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs tarot signs flame research tabs doors devices library spanish sit layout journal calendar
+          node scripts/test_sanctuary.mjs research tabs doors devices library spanish layout journal calendar
+  sanctuary-cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the Sanctuary
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-cards.log 2>&1 &
+          sleep 1
+          node scripts/test_sanctuary.mjs tarot signs flame sit
+  sanctuary-grimoire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Exercise the Sanctuary
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-grimoire.log 2>&1 &
+          sleep 1
+          node scripts/test_sanctuary.mjs desk draw tome sheet
   # The Virtual Museum plays its film with sound in a browser without a graphics card.
   museum:
     runs-on: ubuntu-latest
