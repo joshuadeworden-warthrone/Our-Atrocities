@@ -1,0 +1,180 @@
+{
+  "event": "darfur-genocide",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Sudanese government forces and allied Janjaweed militias attacked civilians across Darfur: killing, rape and the destruction of villages.",
+      "label": "established",
+      "why": "A United Nations commission of inquiry found it in 2005, and a United States survey of 1,136 refugees found the same pattern in 2004.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Report of February 1, 2005",
+          "excerpt": "conducted indiscriminate attacks, including killing of civilians, torture, enforced disappearances, destruction of villages, rape and other forms of sexual violence, pillaging and forced displacement",
+          "shows": "The commission's finding on government forces and militias."
+        },
+        {
+          "source": "s2",
+          "locator": "Testimony of Colin Powell, September 9, 2004",
+          "excerpt": "a consistent and widespread pattern of atrocities, killings, rapes, burning of villages committed by janjaweed and government forces against non-Arab villagers",
+          "shows": "What the refugee interviews showed."
+        },
+        {
+          "source": "s2",
+          "locator": "Refugee survey results",
+          "excerpt": "Sixty-one percent reported witnessing the killing of a family member.",
+          "shows": "One result of the survey."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Sudan's government had no part in the violence, and reports of it were exaggerated or false, as President al-Bashir said in 2007.",
+      "label": "disproven",
+      "why": "The United Nations commission found the government responsible and rejected its explanation, and three in four refugees interviewed said the army took part in the attacks on their villages.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Voice of America, March 20, 2007",
+          "excerpt": "denied in an interview with NBC news Monday that his government had any involvement in the violence in Darfur",
+          "shows": "The denial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Report of February 1, 2005",
+          "excerpt": "has found that the Government and Janjaweed militia are responsible for crimes under international law",
+          "shows": "The commission's finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Report of February 1, 2005",
+          "excerpt": "saying most were \"deliberately and indiscriminately directed against civilians,\"",
+          "shows": "The commission on the government's claim that the attacks were against rebels."
+        },
+        {
+          "source": "s2",
+          "locator": "Testimony of Colin Powell, September 9, 2004",
+          "excerpt": "Three-fourths of those interviewed reported that the Sudanese military forces were involved in the attacks.",
+          "shows": "What refugees reported."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "What happened in Darfur was genocide.",
+      "label": "contested",
+      "why": "Official bodies disagree, and the disagreement is over intent, not over the killing. The United States said in 2004 that genocide had been committed, and in 2010 judges of the International Criminal Court found reasonable grounds to believe the president responsible for genocide; he has not been tried. The United Nations commission concluded that the government had not pursued a policy of genocide.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Testimony of Colin Powell, September 9, 2004",
+          "excerpt": "we concluded, I concluded, that genocide has been committed in Darfur, and that the Government of Sudan and the janjaweed bear responsibility",
+          "shows": "The United States' conclusion."
+        },
+        {
+          "source": "s4",
+          "locator": "Report of July 12, 2010",
+          "excerpt": "there are reasonable grounds to believe Mr. al-Bashir is responsible for three counts of genocide against the Fur, Masalit and Zaghawa ethnic groups",
+          "shows": "The court's arrest warrant."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Report of February 1, 2005",
+          "excerpt": "While concluding that the Government has not pursued a policy of genocide",
+          "shows": "The commission's conclusion."
+        },
+        {
+          "source": "s5",
+          "locator": "Report of February 1, 2005",
+          "excerpt": "But the crucial element of genocidal intent appeared to missing, at least as far as the central Government authorities are concerned.",
+          "shows": "Its reason, in the United Nations report's own wording."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "As many as 300,000 people had died by 2008, counting deaths from disease and hunger as well as violence.",
+      "label": "well-documented",
+      "why": "This is the United Nations' estimate, given to the Security Council in 2008 and repeated in 2010. It is an estimate, not a count. Earlier United Nations figures were lower because they were earlier: some 180,000 in April 2005.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Briefing of April 22, 2008",
+          "excerpt": "as many as 300,000 people are now estimated to have died in Darfur since early 2003",
+          "shows": "The estimate."
+        },
+        {
+          "source": "s3",
+          "locator": "Briefing of April 22, 2008",
+          "excerpt": "This figure includes deaths from disease, malnutrition and reduced life expectancy, as well as from direct combat.",
+          "shows": "What it counts."
+        },
+        {
+          "source": "s6",
+          "locator": "Report of April 1, 2005",
+          "excerpt": "The UN says some 180,000 people have died as a result of the conflict",
+          "shows": "The earlier figure."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "More than 2.7 million people were driven from their homes.",
+      "label": "well-documented",
+      "why": "The United Nations gave this figure in 2008 and again in 2010.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Briefing of April 22, 2008",
+          "excerpt": "more than 2.7 million Darfurians have been displaced by the fighting",
+          "shows": "The figure in 2008."
+        },
+        {
+          "source": "s4",
+          "locator": "Report of July 12, 2010",
+          "excerpt": "another 2.7 million forced from their homes since fighting erupted in 2003",
+          "shows": "The figure in 2010."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k6",
+      "claim": "The Security Council sent Darfur to the International Criminal Court in 2005, and in 2025 the court convicted a militia leader of 27 counts of war crimes and crimes against humanity.",
+      "label": "well-documented",
+      "why": "A United Nations report gives the referral and the court's own announcement gives the conviction and the 20-year sentence. An appeal against the conviction was pending when the sentence was announced.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Report of April 1, 2005",
+          "excerpt": "adopted just before midnight Thursday by a vote of 11 in favour, with Algeria, Brazil, China and the United States abstaining",
+          "shows": "The referral vote."
+        },
+        {
+          "source": "s10",
+          "locator": "Court announcement, December 9, 2025",
+          "excerpt": "found him guilty of 27 counts of crimes against humanity and war crimes committed in Darfur, Sudan, between August 2003 and April 2004",
+          "shows": "The conviction of Ali Muhammad Ali Abd-Al-Rahman."
+        },
+        {
+          "source": "s10",
+          "locator": "Court announcement, December 9, 2025",
+          "excerpt": "Appeal proceedings against the trial judgment are pending at the moment.",
+          "shows": "The appeal."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

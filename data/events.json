@@ -841,6 +841,7 @@
       "notes": "Survivors (hibakusha) faced long-term radiation illness and higher cancer rates."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "On August 6, 1945, a U.S. B-29 dropped a uranium bomb on Hiroshima. Three days later a plutonium bomb was dropped on Nagasaki. Most of the dead were civilians. Japan announced its surrender on August 15.",
@@ -3789,6 +3790,7 @@
       "notes": "Deaths include violence, disease and starvation in displacement camps."
     },
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "After rebels attacked Sudanese government military posts in February 2003, Sudan's government forces and allied Janjaweed militias killed civilians and destroyed villages across Darfur. By 2008 the UN said more than 2.7 million people had been driven from their homes.",
@@ -8244,6 +8246,7 @@
       "notes": "Military deaths are additional: 36,576 Americans died in Korea (National Archives). About 2,700 U.S. prisoners of war died in captivity. South Korea's truth commission confirmed at least 5,291 civilians killed by U.S. forces, including 3,607 in air raids before September 28, 1950."
     },
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "North Korean forces invaded South Korea on June 25, 1950. The UN Security Council, with the Soviet Union absent, called the attack 'a breach of the peace', and U.S.-led UN forces joined the war. After the Inchon landing in September 1950, UN forces pushed toward the Chinese border, and China entered the war in October. The front then settled near the 38th parallel, and fighting went on for two more years while the two sides argued over whether prisoners could refuse to go home. The armistice was signed at Panmunjom on July 27, 1953. No peace treaty has been signed.\n\nAll sides killed civilians and prisoners. In the summer of 1950, as they retreated, South Korean police and army units executed political prisoners and tens of thousands of members of the National Guidance League (Bodo League), a government roll of suspected leftists. North Korean forces killed prisoners and civilians as they advanced and retreated, including American prisoners at Hill 303 and civilians and prisoners at Taejon. U.S. soldiers fired on refugees at No Gun Ri in late July 1950, and U.S. bombing and shooting killed other civilians and refugees. Over three years the U.S.-led air war in Korea dropped 386,037 tons of bombs and 32,357 tons of napalm, leveling the cities and towns of central and northern Korea.",
@@ -26381,6 +26384,7 @@
       "notes": "About 480,000 U.S. deaths a year attributed to smoking (CDC); deaths caused specifically by the concealment cannot be separated out."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "On December 14, 1953, executives of every major U.S. tobacco company except Liggett met at the Plaza Hotel in New York to discuss press reports linking cigarettes to cancer and to hire a joint public relations firm [s5]. On January 4, 1954, they published 'A Frank Statement to Cigarette Smokers' as a full-page ad in 448 newspapers, announcing an industry research committee [s5]. On April 14, 1994, the heads of the seven largest companies told Congress under oath that they did not believe nicotine was addictive [s2].",
@@ -26415,7 +26419,7 @@
         "url": "https://www.pbs.org/wgbh/pages/frontline/shows/settlement/timelines/april94.html",
         "archived_url": "",
         "checked": "2026-12-17",
-        "link_status": "opened; seven executives and the quoted phrase confirmed 2026-12-17"
+        "link_status": "opened and read; the seven witnesses and the line on nicotine checked 2026-12-28"
       },
       {
         "id": "s3",
