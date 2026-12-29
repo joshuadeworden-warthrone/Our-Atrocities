@@ -192,7 +192,7 @@
     // Pre-rendered pages (people/<id>.html) start the app at their story.
     if (!raw && window.OA_START) raw = new URLSearchParams(window.OA_START).toString();
     var p = new URLSearchParams(raw);
-    s.ask = p.get('ask') || '';
+    s.ask = p.get('ask') || ''; s.totals = p.get('show') === 'totals' ? 'on' : '';
     s.q = s.ask ? '' : (p.get('q') || '');
     FACETS.forEach(function (f) {
       if (f.k === 'section') return;
@@ -292,6 +292,7 @@
     if (state.q) p.set('q', state.q);
     if (!state.quiet) p.set('from', state.from == null ? 'all' : state.from);
     if (state.to != null) p.set('to', state.to);
+    if (totals) p.set('show', 'totals');
     FACETS.forEach(function (f) { if (f.k !== 'section' && state[f.k].length) p.set(f.hash || f.k, state[f.k].join(f.sep || ',')); });
     var joins = Object.keys(state.join).filter(function (k) { return state[k].length > 1; }).map(function (k) { return k + '.' + state.join[k]; });
     if (joins.length) p.set('join', joins.join(','));
@@ -424,17 +425,19 @@
     if (tour.active) endTour();
     if (window.OAAtlas) window.OAAtlas.closeCluster(false);
     if (!$('story').hidden) closeStory();
-    state = Object.assign(defaultState(), keep, { quiet: false }, change); state.covert = state.section === 'covert';
+    state = Object.assign(defaultState(), keep, { quiet: false, totals: 'on' }, change); state.covert = state.section === 'covert';
     var tq = $('theia-q'); if (tq) tq.value = '';
     syncControls(); renderLegend(); refreshColors(); update();
   }
-  function showEverything() { startFrom({}); }
+  function showEverything() { picked = true; startFrom({}); }
+  function showAll() { state.totals = 'off'; picked = true; discover(''); openTimeline(false); update(); }   // every marker, however many
   // One facet, chosen from the research panel. Everything else stays as it is.
   function choose(k, values, join) {
     if (k === 'section') { state.section = values[0] === 'history' ? '' : values[0] || ''; state.covert = state.section === 'covert'; }
     else { state[k] = values; if (join) state.join[k] = join; if (values.length < 2 && !join) delete state.join[k]; }
     if (facet(k).more) researchReady();
     state.quiet = !state.section && !activeFilterCount();
+    if (state.totals !== 'off') state.totals = 'on';
     syncControls(); renderLegend(); refreshColors(); update();
   }
   // Clear all, or only the filters named. With nothing left to filter by, the Earth is clean again.
@@ -443,6 +446,7 @@
     if (!keys || period) { state.from = state.to = null; }
     if (!keys) { state.ask = state.q = ''; state.killed = 0; state.focus = []; var tq = $('theia-q'); if (tq) tq.value = ''; }
     state.quiet = !state.section && !activeFilterCount();
+    if (state.totals !== 'off') state.totals = 'on';
     syncControls(); renderLegend(); refreshColors(); update();
   }
   var researchIn = null, researchData = null;
@@ -458,6 +462,7 @@
     return researchIn;
   }
   function openResearch(tab) {
+    if (state.borders == null && window.innerWidth <= 900) openTimeline(false);
     closeFilters(true);
     researchPart().then(function (R) { R.open(tab || 'filters'); }, function () {
       $('research-body').innerHTML = '<p class="notes">' + esc(L('The filters could not be loaded. Close this panel and open it again, or use the', 'No se pudieron cargar los filtros. Cierra este panel y ábrelo de nuevo, o usa la')) + ' <a href="index.html">' + esc(L('Evidence Vault', 'Bóveda de evidencias')) + '</a>.</p>';
@@ -471,27 +476,34 @@
     period: function (from, to) { setRange(from, to); }, years: function () { return [yearMin, yearMax]; }, eras: function () { return ERAS; }, year: fmtYear,
     shown: function () { return shown; }, open: function (id) { openStory(id); }, close: function () { closeFilters(); $('toggle-filters').focus(); },
     link: function () { return location.href.split('#')[0].replace(/[^/]*$/, 'atlas.html') + hashOf(); }, hash: hashOf, copy: function (b) { copyView(b); },
-    regions: function () { return Object.keys(REGIONS); }, places: placeList, place: choosePlace, begin: startFrom, frame: function () { frameEvents(shown, shown[0]); }, discover: discover
+    regions: function () { return Object.keys(REGIONS); }, places: placeList, place: choosePlace, begin: startFrom, frame: function () { picked = true; frameEvents(shown, shown[0]); }, discover: discover, way: function () { return way; },
+    glimpse: glimpse, all: showAll, get totals() { return totals; }, list: function () { discover(''); openResearch('records'); }, within: regionOfCountry,
+    lessons: function () { return photosIn.catch(function () {}).then(function () { var used = {}; return lessonList().map(function (l) { var c = lessonCover(l, used); if (c) used[c.src] = 1; return { key: l.key, title: l.def.title, n: l.steps.length, cover: c }; }); }); }, lesson: function (key) { discover(''); startTour(key); },
+    expeditions: function () { return getJson('data/atlas/expeditions.json').then(function (d) { return d.expeditions; }); }, expedition: function (id) { openExpedition(id); }
   };
   function hashOf() { var p = new URLSearchParams(filterHash()); ['event', 'person'].forEach(function (k) { p.delete(k); }); return '#' + p.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'); }
 
   // Subject, Place, Period and Journeys. One is open at a time, and each shows only its own choices.
   var way = '';
   function discover(mode) {
-    if (mode === 'period') { openTimeline(!document.body.classList.contains('timeline-open')); mode = ''; if (document.body.classList.contains('timeline-open')) $('t-from').focus({ preventScroll: true }); }
-    else if (mode === way) mode = '';
+    var up = shelfUp();
+    if (mode === 'period') { mode = ''; openTimeline(!document.body.classList.contains('timeline-open')); if (document.body.classList.contains('timeline-open')) $('t-from').focus({ preventScroll: true }); }
+    else if (mode) { if (mode === way && mode !== 'narrow') mode = ''; openTimeline(false); }
     way = mode; $('discover').hidden = !mode; document.body.classList.toggle('discover-open', !!mode);
     Array.prototype.forEach.call(document.querySelectorAll('[data-discover]'), function (b) { var k = b.getAttribute('data-discover'); if (k !== 'period') b.setAttribute('aria-expanded', String(k === mode)); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-way]'), function (d) { d.hidden = d.getAttribute('data-way') !== mode; });
-    if (!mode) return;
-    if (window.innerWidth <= 900) { closeFilters(); if (!$('story').hidden) closeStory(); }
-    showTopics(false); if (window.OAAtlas) window.OAAtlas.closeCluster(false);
-    if (mode !== 'journeys') researchPart().then(function (R) { if (way === mode) R.discover(mode); }).catch(function () {});
+    if (mode) {
+      $('discover').scrollTop = 0; closeFilters(); if (!$('story').hidden) closeStory();
+      showTopics(false); if (window.OAAtlas) window.OAAtlas.closeCluster(false);
+      researchPart().then(function (R) { if (way === mode) { R.discover(mode); shelfMoved(); } }).catch(function () {});
+    }
+    if (up || shelfUp()) shelfMoved();
   }
   function openTimeline(on) {
     if (document.body.classList.contains('timeline-open') === on) return;
     document.body.classList.toggle('timeline-open', on); $('discover-period').setAttribute('aria-expanded', String(on));
-    timelineRoom(); syncTimeline();
+    if (on) eraCounts();
+    timelineRoom(); syncTimeline(); shelfMoved();
   }
   // Countries and states a reader can name, with how many records stand in each.
   var placeRows = null;
@@ -544,9 +556,9 @@
     $('toggle-filters').addEventListener('click', function () { if ($('filters').classList.contains('open')) closeFilters(); else openResearch(); });
     $('close-filters').addEventListener('click', function () { closeFilters(false); $('toggle-filters').focus(); });
     $('oa-atlas-status-open').addEventListener('click', function () { openResearch('records'); });
+    $('oa-show-all').addEventListener('click', showAll);
     $('skip-records').addEventListener('click', function (ev) { ev.preventDefault(); openResearch('records'); });
     if (layers) layers.addEventListener('toggle', function () { if (layers.open) { closeFilters(false); discover(''); } });
-    document.addEventListener('pointerdown', function (ev) { if (way && !ev.target.closest('#discover,[data-discover]')) discover(''); });
   }
 
   /* ---------- Globe ---------- */
@@ -561,7 +573,7 @@
       .htmlLat(function (e) { return plat(e); })
       .htmlLng(function (e) { return plng(e); })
       .htmlAltitude(0.01)
-      .htmlElement(function(e) { return e.cluster ? clusterElement(e) : e.geoLabel ? geoLabelElement(e) : nodeElement(e); })
+      .htmlElement(function(e) { return e.total ? totalElement(e) : e.cluster ? clusterElement(e) : e.geoLabel ? geoLabelElement(e) : nodeElement(e); })
       .htmlTransitionDuration(0)
       .htmlElementVisibilityModifier(function (el, visible) { el.classList.toggle('behind', !visible); })
       .objectLat(function (e) { return plat(e); })
@@ -931,7 +943,7 @@
   // Nothing is drawn behind a panel that covers the Earth.
   var restTimer = 0, resting = false;
   function covered() {
-    return !$('about').hidden || !$('lessons').hidden || document.body.classList.contains('cluster-expanded') || window.innerWidth <= 900 && document.body.classList.contains('filters-open');
+    return !$('about').hidden || !$('lessons').hidden || document.body.classList.contains('cluster-expanded');
   }
   function rest() {
     if (!globe || !globe.pauseAnimation) return;
@@ -983,10 +995,25 @@
     if(!e.el)return;e.el.style.setProperty('--size',e.size.toFixed(1)+'px');e.el.style.setProperty('--up',e.dy.toFixed(0)+'px');
   }
   var settledMarkers = null, labelTimer = null;   // where the markers ended up once the globe came to rest
+  // Two totals never cover each other: the smaller one steps aside, or waits until the Earth has turned.
+  function tidyTotals() {
+    if (!totals || !globe.getScreenCoords) return;
+    var a = freeArea(), taken = [], p = globe.pointOfView(), rad = Math.PI / 180;
+    Array.prototype.map.call(document.querySelectorAll('.oa-total-anchor'), function (el) { var b = el.firstChild, t = el.total; return { el: el, b: b, t: t, w: b.offsetWidth / 2 + 3, h: b.offsetHeight / 2 + 3 }; }).sort(function (x, y) { return y.t.n - x.t.n; }).forEach(function (o) {
+      var c = globe.getScreenCoords(plat(o.t), plng(o.t), .01), faces = Math.sin(p.lat * rad) * Math.sin(plat(o.t) * rad) + Math.cos(p.lat * rad) * Math.cos(plat(o.t) * rad) * Math.cos((plng(o.t) - p.lng) * rad) > 1 / (1 + p.altitude) + .04, at = null;
+      if (faces) [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].some(function (d) {
+        var x = c.x + d[0] * o.w * 1.1, y = c.y + d[1] * o.h * 1.3; if (x - o.w < a.left || x + o.w > a.right || y - o.h < a.top || y + o.h > a.bottom) return false;
+        if (taken.some(function (q) { return Math.abs(q.x - x) < q.w + o.w && Math.abs(q.y - y) < q.h + o.h; })) return false;
+        at = { x: x, y: y, w: o.w, h: o.h, dx: x - c.x, dy: y - c.y }; return true;
+      });
+      o.el.classList.toggle('is-waiting', !at); if (at) { taken.push(at); o.b.style.translate = at.dx.toFixed(1) + 'px ' + at.dy.toFixed(1) + 'px'; }
+    });
+  }
   function updateAtlasLabels() {
     if(!globe||!atlasLabels.length)return;
+    tidyTotals();
     var p=globe.pointOfView(),alt=p.altitude,rad=Math.PI/180,free=freeArea(),disc=globeDisc(),spots=[],placed=[];
-    if(labelsVisible&&typeof globe.getScreenCoords==='function'&&window.OAAtlas){
+    if(labelsVisible&&!(totals&&!eventsOff)&&typeof globe.getScreenCoords==='function'&&window.OAAtlas){
       atlasLabels.forEach(function(l){
         if(l.kind==='state'&&alt>=.58)return;
         var dot=Math.sin(p.lat*rad)*Math.sin(l.lat*rad)+Math.cos(p.lat*rad)*Math.cos(l.lat*rad)*Math.cos((l.lng-p.lng)*rad);
@@ -1008,14 +1035,15 @@
     var alt=globe.pointOfView().altitude, data=window.OAAtlas ? window.OAAtlas.cluster(markerList,alt,state.event||tourEventId,tour.active?'lesson':window.OAAtlas.layerOptions().density) : {singles:markerList,clusters:[]};
     if(eventsOff&&!tour.active)data={singles:markerList.filter(function(e){return e.id===state.event;}),clusters:[]};
     var nextClusters=new Map();data.clusters=data.clusters.map(function(g){var old=stableClusters.get(g.id)||g;nextClusters.set(g.id,old);return old;});stableClusters=nextClusters;visibleAtlasMarkers=data.clusters.concat(data.singles);
-    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons+closeUp;
+    var sums=totals&&!eventsOff?totals:[];
+    var key=data.singles.map(function(e){return iconKey(e);}).join(',')+';'+data.clusters.map(function(e){return e.id;}).join(',')+';'+atlasLabelRecords.map(function(e){return e.id;}).join(',')+';'+use3DIcons+closeUp+sums.map(function(t){return t.id;}).join(',');
     if(!force && key===lastClusterSignature)return;lastClusterSignature=key;
     if(window.OAIcons && use3DIcons && !closeUp) {
       var keys={}; data.singles.forEach(function(e){keys[iconKey(e)]=1;});
       window.OAIcons.prune(function(o){return o.userData.event && keys[iconKey(o.userData.event)] && iconCache[iconKey(o.userData.event)]===o;});
       globe.objectsData(data.singles);
-      globe.htmlElementsData(atlasLabelRecords.concat(data.clusters));
-    } else {globe.objectsData([]);globe.htmlElementsData(atlasLabelRecords.concat(data.clusters,data.singles));}
+      globe.htmlElementsData(atlasLabelRecords.concat(sums,data.clusters));
+    } else {globe.objectsData([]);globe.htmlElementsData(atlasLabelRecords.concat(sums,data.clusters,data.singles));}
     globe.ringsData([]);
     scheduleMarkerSeparation();
   }
@@ -1081,27 +1109,21 @@
   /* ---------- Camera flights ---------- */
   var flight = 0;
   function framing(e, altitude) {
-    // On a wide screen centerGlobe() already moves the middle of the globe out from under the open panel.
-    var latShift = window.innerWidth <= 700 ? altitude * 10 : 0;
-    return { lat: plat(e) - latShift, lng: plng(e), altitude: altitude };
+    return { lat: plat(e), lng: plng(e), altitude: altitude };   // centerGlobe() has already moved the middle of the globe out from under the open panel
   }
   // The part of the window the panels leave free, in pixels. offsetLeft ignores a panel's sliding-in, so this is where it will end up.
   function freeArea() {
     var W = window.innerWidth, H = window.innerHeight, body = document.body.classList, a = { left: 0, right: W, top: 0, bottom: H };
-    var recon = body.contains('recon-open') && !body.contains('story-open') && $('oa-recon');
-    if (recon && W <= 900) { a.top = document.querySelector('.oa-mapbar').getBoundingClientRect().bottom; a.bottom = recon.getBoundingClientRect().top; return a; }
-    var trip = body.contains('oax-open') && $('oax'); if (trip && trip.hidden) trip = null;
-    if (trip && W <= 700) { a.top = document.querySelector('.oa-mapbar').getBoundingClientRect().bottom; a.bottom = trip.offsetTop; return a; }
-    if (W <= 700) return a;
-    var at = function (el) { return el && !el.hidden && getComputedStyle(el).display !== 'none' ? el : null; };
-    var bar = document.querySelector('.oa-mapbar'), line = at($('timeline')), foot = at(document.querySelector('.foot'));
+    var at = function (el) { return el && !el.hidden && getComputedStyle(el).display !== 'none' ? el : null; }, dock = at(document.querySelector('.oa-mapbar')), row = at(document.querySelector('.main-row')), head = at(document.querySelector('.topbar'));
+    a.top = Math.max(head ? head.getBoundingClientRect().bottom : 0, row ? row.getBoundingClientRect().bottom : 0);
+    if (dock) a.bottom = dock.getBoundingClientRect().top;
     var side = body.contains('story-open') ? at($('story')) : body.contains('cluster-open') ? at($('oa-cluster-tray')) : body.contains('recon-open') ? at($('oa-recon')) : body.contains('filters-open') ? at($('filters')) : null;
-    a.top = bar ? bar.offsetTop + bar.offsetHeight : 0;
-    a.bottom = line ? line.getBoundingClientRect().top : foot ? foot.getBoundingClientRect().top : H;
-    if (side) a.right = Math.max(W * .3, side.offsetLeft);
-    var left = trip || (tour.active ? at($('tour')) : at($('topics')));
-    if (left && left.offsetWidth < W * .5) a.left = Math.min(a.right - 120, left.offsetLeft + left.offsetWidth);
-    if (!(a.bottom - a.top > 160)) { a.top = 0; a.bottom = H; }
+    var left = body.contains('oax-open') && at($('oax')) || (tour.active ? at($('tour')) : at($('topics')));
+    // What stands along the bottom: an open shelf, the timeline, or on a narrow screen the panel itself. offsetTop, because a panel may still be sliding in.
+    [at($('discover')), at($('timeline')), side, left].forEach(function (el, i) { if (el && (i < 2 || el.offsetWidth > W * .6)) a.bottom = Math.min(a.bottom, el.offsetTop); });
+    if (side && side.offsetWidth <= W * .6) a.right = Math.max(W * .3, side.offsetLeft);
+    if (left && left.offsetWidth <= W * .6) a.left = Math.min(a.right - 120, left.offsetLeft + left.offsetWidth);
+    if (!(a.bottom - a.top > 90)) { a.top = 0; a.bottom = H; }
     return a;
   }
   // Slide the globe to the middle of what the panels leave free. The camera keeps looking at the same place.
@@ -1125,6 +1147,24 @@
       if (k < 1) job.id = requestAnimationFrame(step); else settle();
     });
   }
+  /* While a shelf is open along the bottom, the whole Earth stands above it. Closing the shelf brings the old distance back, or goes to what was chosen. */
+  var farBefore = null, picked = false;
+  function shelfUp() { return document.body.classList.contains('discover-open') || document.body.classList.contains('timeline-open'); }
+  function wholeEarth() {
+    var a = freeArea(), r = Math.min(a.right - a.left, a.bottom - a.top) / 2 * .93, k = window.innerHeight / 2 / Math.tan(globe.camera().fov * Math.PI / 360) / r;
+    return Math.min(8, Math.sqrt(1 + k * k) - 1);
+  }
+  function shelfMoved() {
+    if (!globe || window.OAMotion && window.OAMotion.here && window.OAMotion.here()) return;
+    var on = shelfUp(), p = globe.pointOfView(), calm = window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion() ? 0 : 520;
+    centerGlobe();
+    if (on) { if (farBefore == null) { farBefore = p.altitude; picked = false; } flight++; globe.pointOfView({ altitude: wholeEarth() }, calm); }
+    else if (farBefore != null) {
+      var was = farBefore; farBefore = null;
+      if (!$('story').hidden || tour.active) return;   // the record or place that was opened decides
+      if (picked && shown.length && !state.quiet) frameEvents(shown, shown[0]); else { flight++; globe.pointOfView({ altitude: was }, calm); }
+    }
+  }
   // The globe as a circle on the screen.
   function globeDisc() {
     var d = 1 + globe.pointOfView().altitude, half = Math.tan(globe.camera().fov * Math.PI / 360);
@@ -1135,9 +1175,9 @@
     if (!globe) return;
     var p = globe.pointOfView(), rad = Math.PI / 180, dot = Math.sin(p.lat * rad) * Math.sin(at.lat * rad) + Math.cos(p.lat * rad) * Math.cos(at.lat * rad) * Math.cos((at.lng - p.lng) * rad);
     var a = freeArea(), s = globe.getScreenCoords(at.lat, at.lng, .01), to = [(a.left + a.right - window.innerWidth) / 2, (a.top + a.bottom - window.innerHeight) / 2], x = s.x - globeShift[0] + to[0], y = s.y - globeShift[1] + to[1];
-    if (dot > 1 / (1 + p.altitude) + .18 && x > a.left + 60 && x < a.right - 170 && y > a.top + 50 && y < a.bottom - 50) return;
+    if (dot > 1 / (1 + p.altitude) + .18 && x > a.left + 60 && x < a.right - (window.innerWidth <= 700 ? 40 : 170) && y > a.top + 50 && y < a.bottom - 50) return;
     flight++; globe.controls().autoRotate = false;
-    globe.pointOfView({ lat: at.lat - (window.innerWidth <= 700 ? p.altitude * 10 : 0), lng: at.lng, altitude: p.altitude }, window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion() ? 0 : 700);
+    globe.pointOfView({ lat: at.lat, lng: at.lng, altitude: p.altitude }, window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion() ? 0 : 700);
   }
   function flyTo(e) {
     if (!globe) return;
@@ -1178,14 +1218,15 @@
     if (spread > 70) { mid = vec(plat(first), plng(first)); spread = 70; }
     var altitude = 0.7 + spread * 0.023;
     if (window.innerWidth <= 700) altitude = Math.min(3, altitude * 1.35);
+    if (shelfUp()) altitude = Math.max(altitude, wholeEarth());
     flight++;
     globe.controls().autoRotate = false;
     var still = window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion();
-    // On a phone, aim a little south so markers clear the timeline panel.
-    globe.pointOfView({ lat: Math.max(-80, Math.asin(mid[2]) / rad - (window.innerWidth <= 700 ? altitude * 8 : 0)), lng: Math.atan2(mid[1], mid[0]) / rad, altitude: altitude }, still ? 0 : 900);
+    globe.pointOfView({ lat: Math.max(-80, Math.asin(mid[2]) / rad), lng: Math.atan2(mid[1], mid[0]) / rad, altitude: altitude }, still ? 0 : 900);
   }
 
   function openStory(id, opts) {
+    if (state.borders == null && !tour.active) openTimeline(false);
     if(window.OAAtlas)window.OAAtlas.closeCluster(false);
     var e = events.find(function (x) { return x.id === id; });
     if (!e) return;
@@ -1385,7 +1426,7 @@
     if (state.person) { state.person = ''; }
     if (wasOpen && read && !tour.active && !(window.OAMotion && window.OAMotion.here())) flyOut();   // opened from close to the ground: stay there
     if (tour.active) $('tour').hidden = false;
-    state.event = ''; showArea(null); writeHash(); setMapped(); if(globe)setNodes(mapped); if(window.OAAtlas)window.OAAtlas.update(mapped,'');
+    state.event = ''; showArea(null); writeHash(); setMapped(); if(globe)setNodes(mapped); if(window.OAAtlas)window.OAAtlas.update(mapped,'',totals);
     Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); });
     if (window.OAIcons) window.OAIcons.setActive(null);
     if (wasOpen) returnFocus();
@@ -1439,7 +1480,7 @@
   function setRange(from, to) {
     state.from = from == null || from <= yearMin ? null : from;
     state.to = to == null || to >= yearMax ? null : to;
-    state.quiet = false; syncTimeline(); update();
+    state.quiet = false; if (state.totals !== 'off') state.totals = 'on'; syncTimeline(); update();
   }
   function setupTimeline() {
     buildStops();
@@ -1450,17 +1491,17 @@
       var a = posToYear(pa), b = posToYear(pb);
       state.from = a <= yearMin ? null : a;
       state.to = b >= yearMax ? null : b;
-      state.quiet = false; syncSel(); update();
+      state.quiet = false; if (state.totals !== 'off') state.totals = 'on'; syncSel(); update();
     };
     $('t-from').addEventListener('input', onInput);
     $('t-to').addEventListener('input', onInput);
     // The list and the Layers panel end where the timeline begins, however tall it is.
-    if (window.ResizeObserver) new ResizeObserver(timelineRoom).observe($('timeline'));
+    if (window.ResizeObserver) { new ResizeObserver(timelineRoom).observe($('timeline')); var fit = 0, grown = new ResizeObserver(function () { clearTimeout(fit); if (shelfUp()) fit = setTimeout(shelfMoved, 60); }); grown.observe($('discover')); grown.observe($('timeline')); }   // the Earth keeps fitting above the shelf as its contents arrive
     // With reduced motion the timeline still moves through a transition of a hundredth of a millisecond, so on a slow device it arrives after the event.
     $('timeline').addEventListener('transitionend', timelineRoom);
     window.addEventListener('resize', function () { timelineRoom(); setTimeout(timelineRoom, 200); }); timelineRoom();  // the width rules can apply a moment after the event
     $('t-eras').innerHTML = liveEras.map(function (er, i) {
-      return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(er.name) + '" aria-label="' + esc(er.name) + '"><span class="era-full">' + esc(er.short) + '</span><span class="era-tight">' + esc(er.tight || er.short) + '</span></button>';
+      return '<button type="button" data-i="' + i + '" style="left:' + (er.p0 / 10) + '%;width:' + ((er.p1 - er.p0) / 10) + '%" title="' + esc(er.name) + '" aria-label="' + esc(er.name) + '"><span class="era-full">' + esc(er.short) + '</span><span class="era-tight">' + esc(er.tight || er.short) + '</span><small></small></button>';
     }).join('');
     $('t-eras').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-i]'); if (!b) return;
@@ -1468,6 +1509,7 @@
       setRange(er.from == null ? null : er.from, er.to == null ? null : er.to);
     });
     $('t-all').addEventListener('click', function () { setRange(null, null); });
+    $('t-next').addEventListener('click', function () { picked = true; discover('narrow'); });
   }
   function syncSel() {
     var f = state.from != null ? yearToPos(state.from) : 0, t = state.to != null ? yearToPos(state.to) : TL_MAX;
@@ -1475,10 +1517,16 @@
     var fy = state.from != null ? state.from : yearMin, ty = state.to != null ? state.to : yearMax;
     Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) {
       var er = liveEras[+b.getAttribute('data-i')], ef = er.from == null ? yearMin : er.from, et = er.to == null ? yearMax : er.to;
-      b.classList.toggle('on', ef >= fy && et <= ty);
+      b.classList.toggle('on', ef >= fy && et <= ty && (state.from != null || state.to != null));
       b.classList.toggle('part', !(ef >= fy && et <= ty) && et >= fy && ef <= ty);
     });
     $('t-all').hidden = state.from == null && state.to == null;
+  }
+  // How many records every era holds, with the other choices in force.
+  function eraCounts() {
+    var r = state.quiet ? researchHost.whole() : result();
+    Array.prototype.forEach.call(document.querySelectorAll('#t-eras button'), function (b) { var er = liveEras[+b.getAttribute('data-i')], n = r.period(er.from == null ? null : er.from, er.to == null ? null : er.to); b.lastChild.textContent = n; b.setAttribute('aria-label', er.name + ', ' + n + ' ' + L('records', 'registros')); });
+    $('t-next').hidden = state.from == null && state.to == null;
   }
   function syncTimeline() {
     if (!tlStops) return;
@@ -1521,7 +1569,7 @@
     // What a clean Earth is for, in one line. The stylesheet shows it only while the map is empty and nothing is open.
     var hint = document.createElement('div');
     hint.className = 'first-hint';
-    hint.innerHTML = '<span>' + esc(L('Turn the Earth and choose a country, or start from a subject, a place or a period.', 'Gira la Tierra y elige un país, o empieza por un tema, un lugar o un período.')) + '</span><button type="button">' + esc(L('Show the records', 'Mostrar los registros')) + '</button>';
+    hint.innerHTML = '<span>' + esc(L('Turn the Earth and choose a country, or start from the menu below.', 'Gira la Tierra y elige un país, o empieza por el menú de abajo.')) + '</span><button type="button">' + esc(L('Show the records', 'Mostrar los registros')) + '</button>';
     document.body.appendChild(hint);
     hint.querySelector('button').addEventListener('click', showEverything);
     return close;
@@ -1633,9 +1681,8 @@
     state.covert = state.section === 'covert';
   }
   function setSection(sec) {
-    discover('');
-    startFrom({ section: sec });   // a collection starts clean: Theia's question and the last filters are dropped
-    if (globe) flyOut();
+    picked = true; startFrom({ section: sec });   // a collection starts clean: Theia's question and the last filters are dropped
+    discover('narrow');
   }
   function showTopics(open) {
     var on = true;
@@ -1812,15 +1859,15 @@
     var isState = f.properties.kind === 'state', name = isState ? f.properties.name : countryName(f);
     var info = isState ? places.states[name] : places.countries[name], again = opts && opts.tab;
     placeOpen = { f: f, name: name, isState: isState, info: info, records: placeRecords(f), tab: '' };
-    var h = '<button type="button" class="icon close" aria-label="Close">&times;</button><h2>' + esc(name) + '</h2><p class="meta">' + esc(info && info.kind ? info.kind : (isState ? 'U.S. state' : 'Country')) + (!isState && regionOfCountry[name] ? ' · ' + esc(regionOfCountry[name]) : '') + '</p>' +
-      '<div class="place-tabs" role="tablist" aria-label="' + esc(L('Parts of this profile', 'Partes de este perfil')) + '">' + PLACE_TABS.map(function (t) { return '<button type="button" role="tab" id="place-tab-' + t[0] + '" data-place-tab="' + t[0] + '" aria-controls="place-panel">' + esc(L(t[1], t[2])) + '</button>'; }).join('') + '</div><div id="place-panel" class="place-panel" role="tabpanel" tabindex="0"></div>';
+    var h = '<div class="place-top"><button type="button" class="icon close" aria-label="Close">&times;</button><h2>' + esc(name) + '</h2><p class="meta">' + esc(info && info.kind ? info.kind : (isState ? 'U.S. state' : 'Country')) + (!isState && regionOfCountry[name] ? ' · ' + esc(regionOfCountry[name]) : '') + '</p>' +
+      '<div class="place-tabs" role="tablist" aria-label="' + esc(L('Parts of this profile', 'Partes de este perfil')) + '">' + PLACE_TABS.map(function (t) { return '<button type="button" role="tab" id="place-tab-' + t[0] + '" data-place-tab="' + t[0] + '" aria-controls="place-panel">' + esc(L(t[1], t[2])) + '</button>'; }).join('') + '</div></div><div id="place-panel" class="place-panel" role="tabpanel" tabindex="0"></div>';
     var el = $('story');
     if (el.hidden) rememberOpener();
     var had = state.event || state.person;
     if (had) { state.event = ''; state.person = ''; showArea(null); Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); }); if (window.OAIcons) window.OAIcons.setActive(null); }
     el.classList.remove('is-static', 'gated'); el.setAttribute('data-story', 'place:' + name); el.innerHTML = h;
     if (window.innerWidth <= 900) closeFilters();
-    discover('');
+    discover(''); if (state.borders == null) openTimeline(false);
     el.hidden = false; el.scrollTop = 0; el.focus();
     el.querySelector('.close').addEventListener('click', closeStory);
     showPlaceTab(again || 'overview', opts && opts.scroll);
@@ -2055,10 +2102,10 @@
       .filter(function (l) { return l.steps.length >= 2; })
       .sort(function (a, b) { return (a.def.order || 99) - (b.def.order || 99); });
   }
-  function lessonCover(l) {
+  function lessonCover(l, used) {
     if (l.def.image) return l.def.image;
     var ids = (l.def.cover ? [l.def.cover] : []).concat(l.steps.map(function (s) { return s.event.id; }));
-    for (var i = 0; i < ids.length; i++) { var m = (media[ids[i]] || [])[0]; if (m) return m; }
+    for (var i = 0; i < ids.length; i++) { var m = (media[ids[i]] || [])[0]; if (m && !(used && used[m.src])) return m; }
     for (var j = 0; j < l.steps.length; j++) if (l.steps[j].image) return l.steps[j].image;
     return null;
   }
@@ -2546,8 +2593,43 @@
       '<button type="button" class="ask-clear" data-ask-clear aria-label="Clear the search from the globe">Clear</button>';
   }
   // What stands on the map: the records that match, or on a clean Earth only those of the place or record being read.
-  var mapped = [];
+  var mapped = [], totals = null;
+  // More than this many records come as one number for each region, then for each country, until the reader asks for all of them.
+  var CROWD = 40, REGION_AT = { 'North America': [44, -101], 'Central America & Caribbean': [15, -84], 'South America': [-14, -58], 'Europe': [51, 13], 'Middle East & North Africa': [27, 31], 'Sub-Saharan Africa': [-4, 23], 'Central & South Asia': [27, 75], 'East & Southeast Asia': [28, 113], 'Oceania & Pacific': [-14, 150] };
+  function makeTotals() {
+    if (tour.active || state.quiet || state.totals !== 'on' || shown.length <= CROWD || state.usstate.length) return null;
+    var region = state.region.length === 1 ? state.region[0] : '', k = region || state.country.length ? 'country' : 'region', out = [];
+    result().counts(k).forEach(function (n, v) {
+      if (state[k].length ? state[k].indexOf(v) === -1 : region && regionOfCountry[v] !== region) return;
+      var at = REGION_AT[v]; if (k === 'country') { var own = shown.filter(function (e) { return countries(e)[0] === v; }); if (!own.length) return; at = [own.reduce(function (t, e) { return t + plat(e); }, 0) / own.length, own.reduce(function (t, e) { return t + plng(e); }, 0) / own.length]; }
+      if (at) out.push({ total: k, id: 'total-' + k + '-' + v + '-' + n, name: v, n: n, location: { lat: at[0], lng: at[1] } });
+    });
+    return out.length ? out : null;
+  }
+  // What an answer would leave, shown on the Earth while the pointer or the keyboard rests on it.
+  var glimpsed = false, turnedFrom = null;
+  function turnTo(at) { if (!globe || window.OAAtlas && window.OAAtlas.mode() !== 'globe') return; flight++; globe.pointOfView(at, window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion() ? 0 : 700); }
+  function glimpse(k, v) {
+    if (!k) { if (!glimpsed) return; glimpsed = false; if (turnedFrom) { turnTo(turnedFrom); turnedFrom = null; } setMapped(); setNodes(mapped); if (window.OAAtlas) window.OAAtlas.update(mapped, state.event, totals); return; }
+    var was = state, all = shown, keptAnswer = answer, keptKey = answerKey; glimpsed = true;
+    state = Object.assign({}, was, { quiet: false, totals: 'on', join: {} }); if (k === 'period') { state.from = v[0]; state.to = v[1]; } else if (k === 'section') { FACETS.forEach(function (f) { if (f.k !== 'section') state[f.k] = []; }); state.from = state.to = null; state.ask = state.q = ''; state.section = v === 'history' ? '' : v; } else state[k] = [v];
+    try { shown = result().records; setMapped(); if (!totals) mapped = shown; setNodes(mapped); if (window.OAAtlas) window.OAAtlas.update(mapped, was.event, totals);
+      // The Earth turns to the place the answer names.
+      var to = k === 'region' ? REGION_AT[v] : k === 'country' && totals && [totals[0].location.lat, totals[0].location.lng] || k === 'country' && shown[0] && [plat(shown[0]), plng(shown[0])];
+      if (to && globe) { var p = globe.pointOfView(); turnedFrom = turnedFrom || { lat: p.lat, lng: p.lng }; turnTo({ lat: to[0], lng: to[1] }); }
+    } finally { state = was; shown = all; answer = keptAnswer; answerKey = keptKey; }
+  }
+  function chooseTotal(t) { glimpsed = false; picked = true; if (totals && totals.length === 1) { showAll(); frameEvents(shown, shown[0]); return; } choose(t.total, [t.name]); frameEvents(shown, shown[0]); }
+  function totalElement(t) {
+    var el = document.createElement('div'), word = window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(t.name) : t.name; el.className = 'oa-total-anchor'; el.total = t;
+    el.innerHTML = '<button type="button" class="oa-total" aria-label="' + esc(word + ': ' + t.n + ' ' + L('records', 'registros')) + '"><b>' + t.n + '</b><span>' + esc(word) + '</span></button>';
+    if (window.OAAtlas) window.OAAtlas.bindMarker(el.firstChild);
+    el.firstChild.addEventListener('click', function (ev) { ev.stopPropagation(); chooseTotal(t); });
+    return el;
+  }
   function setMapped() {
+    totals = makeTotals();
+    if (totals) { mapped = shown.filter(function (e) { return e.id === state.event; }); return; }
     if (tour.active || !state.quiet) { mapped = shown; return; }
     mapped = events.filter(function (e) { return e.id === state.event || state.focus.indexOf(e.id) !== -1; });
   }
@@ -2557,19 +2639,24 @@
     $('filter-count').textContent = n || ''; $('toggle-filters').setAttribute('aria-label', L('Research', 'Investigar') + (n ? ', ' + n + ' ' + L(n === 1 ? 'filter on' : 'filters on', n === 1 ? 'filtro activo' : 'filtros activos') : ''));
     if ($('topics').hidden) $('topics-open').hidden = tour.active;
     var period = state.from == null && state.to == null ? '' : fmtYear(state.from == null ? yearMin : state.from) + ' – ' + fmtYear(state.to == null ? yearMax : state.to);
-    $('discover-period').querySelector('small').textContent = period;
+    var small = function (id, t) { $(id).querySelector('small').textContent = t; }, say = function (v) { return window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(v) : v; }, where = [state.usstate, state.country, state.region].find(function (v) { return v.length; }) || [];
+    small('discover-period', period); small('discover-place', quiet || !where.length ? '' : where.length === 1 ? say(where[0]) : String(where.length));
+    small('discover-subject', quiet || !SECTIONS[state.section] ? '' : say(SECTIONS[state.section].eyebrow));
+    if (body.contains('timeline-open')) eraCounts();
     var s = $('oa-atlas-status-text'), of = result(), total = tour.active ? 0 : events.filter(inSection).length;
     s.textContent = quiet ? (mapped.length ? mapped.length + ' ' + L(mapped.length === 1 ? 'record on the map' : 'records on the map', mapped.length === 1 ? 'registro en el mapa' : 'registros en el mapa') : L('Browse all', 'Ver los') + ' ' + total + ' ' + L('records', 'registros'))
       : tour.active ? mapped.length + ' ' + L('records in this lesson', 'registros en esta lección') : of.n + ' ' + L(of.n === 1 ? 'record' : 'records', of.n === 1 ? 'registro' : 'registros') + (n ? ' ' + L('of', 'de') + ' ' + total : '') + (n ? ' · ' + n + ' ' + L(n === 1 ? 'filter' : 'filters', n === 1 ? 'filtro' : 'filtros') : '');
+    $('oa-show-all').hidden = !totals; if (totals) { s.textContent = of.n + ' ' + L('records, by ', 'registros, por ') + (totals[0].total === 'region' ? L('region', 'región') : L('country', 'país')); $('oa-show-all').textContent = L('Show each one', 'Mostrar cada uno'); }
     if (window.OAAtlasResearch) window.OAAtlasResearch.changed();
   }
   function update() {
+    glimpsed = false; turnedFrom = null;
     // Moving the timeline by hand ends "Only records from this year".
     if (beforeOnly && ((state.from == null ? yearMin : state.from) !== Math.max(yearMin, state.borders) || (state.to == null ? yearMax : state.to) !== Math.max(yearMin, state.borders))) { beforeOnly = null; $('b-only').checked = false; }
     shown = tour.active ? lessonEvents() : result().records;
     setMapped(); rememberFilters();
     if (globe) setNodes(mapped);
-    if (window.OAAtlas) window.OAAtlas.update(mapped,state.event);
+    if (window.OAAtlas) window.OAAtlas.update(mapped,state.event,totals);
     if (window.OALayers) window.OALayers.changed();
     if (tour.active) markLessonStops();
     renderHistogram();
@@ -2599,6 +2686,7 @@
       cluster:function(){ if(globe)globe.controls().autoRotate=false; $('story').hidden=true;document.body.classList.remove('story-open');state.event='';showArea(null);state.person='';writeHash();if(window.OAIcons)window.OAIcons.setActive(null);closeFilters();showTopics(false);discover(''); },
       list:function(){ return {all:shown,total:events.filter(inSection).length}; },
       records:function(){ openResearch('records'); },
+      total:function(t){ chooseTotal(t); },
 
       photo:function(e){ return photoHidden[e.id]?null:(media[e.id]||[])[0]||e.image||null; },
       photosReady:function(){ return Promise.all([rowPhotos(), photosIn]); },

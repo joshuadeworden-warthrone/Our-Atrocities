@@ -112,7 +112,7 @@ async function globe() {
   console.log('ok   choosing a group clears the pop-up names');
 
   // The middle of the globe is the middle of the space the panel leaves free.
-  const off = await until(() => page.evaluate(() => { const c = document.querySelector('#oa-cluster-tray').getBoundingClientRect(), t = document.querySelector('#timeline').getBoundingClientRect(), b = document.querySelector('.oa-mapbar').getBoundingClientRect(), g = OAAtlas.globeCenter(); return [g.x - c.left / 2, g.y - (b.bottom + t.top) / 2]; }), o => Math.abs(o[0]) < 3 && Math.abs(o[1]) < 3);
+  const off = await until(() => page.evaluate(() => { const c = document.querySelector('#oa-cluster-tray').getBoundingClientRect(), t = document.querySelector('#timeline').getBoundingClientRect(), b = document.querySelector('.topbar').getBoundingClientRect(), g = OAAtlas.globeCenter(); return [g.x - c.left / 2, g.y - (b.bottom + t.top) / 2]; }), o => Math.abs(o[0]) < 3 && Math.abs(o[1]) < 3);
   assert.ok(Math.abs(off[0]) < 3 && Math.abs(off[1]) < 3, 'the globe is centered in the free space: off by ' + off);
   const open3d = await page.evaluate(() => document.querySelector('.oa-cluster-anchor.is-open').dataset.group);
   await page.evaluate(() => new Promise(r => setTimeout(r, 700)));

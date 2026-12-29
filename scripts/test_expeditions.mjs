@@ -65,7 +65,7 @@ async function link() {
 
 async function phone() {
   const page = await open(gl, 'atlas.html#expedition=the-road-to-the-bomb.2', { width: 390, height: 844 }, { ...calm, hasTouch: true, isMobile: true }); await loaded(page); await arrived(page, 2);
-  const panel = await page.locator('#oax').boundingBox(), spot = await page.locator('#oax-pins .is-here i').boundingBox(), bar = await page.locator('.oa-mapbar').boundingBox();
+  const panel = await page.locator('#oax').boundingBox(), spot = await page.locator('#oax-pins .is-here i').boundingBox(), bar = await page.locator('.main-row').boundingBox();
   assert(spot.y > bar.y + bar.height && spot.y + spot.height < panel.y, 'the stop can be seen above the panel'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   const flat = await page.evaluate(() => [...document.querySelectorAll('#oax button, #oax footer a')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 36).map(b => b.textContent)); assert.deepEqual(flat, []);
   await page.tap('.oax-min'); assert(!await page.locator('.oax-body').isVisible()); assert(await page.locator('#oa-canvas-tools').isVisible(), 'the map’s buttons are back'); await shot(page, 'phone');

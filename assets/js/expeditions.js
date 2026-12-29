@@ -123,7 +123,7 @@
       var left = e.html && !fits(place(false)), name = e.html && (!left || fits(place(true))); if (name) taken.push(place(left));
       return '<div class="oax-twin' + (left ? ' is-left' : '') + '" style="transform:translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px)"><i></i>' + (name ? '<span>' + e.html + '</span>' : '') + '</div>';
     }).join('');
-    $('oax-year').hidden = !(own && own.years && shown != null); if (!$('oax-year').hidden) { var o = free(); $('oax-year').textContent = S('Borders in', 'Fronteras en') + ' ' + shown; $('oax-year').style.left = (phone() ? 12 : o.x) + 'px'; $('oax-year').style.top = (phone() ? document.querySelector('.oa-mapbar').getBoundingClientRect().bottom + 12 : innerHeight - 74) + 'px'; }
+    $('oax-year').hidden = !(own && own.years && shown != null); if (!$('oax-year').hidden) { var o = free(); $('oax-year').textContent = S('Borders in', 'Fronteras en') + ' ' + shown; $('oax-year').style.left = (phone() ? 12 : o.x) + 'px'; $('oax-year').style.top = (phone() ? headerEnd() + 12 : document.querySelector('.oa-mapbar').getBoundingClientRect().top - 40) + 'px'; }
     x.stops.forEach(function (s, i) {
       var b = box.children[i], c = see(s); if (c && f && (c.x < f.left || c.x > f.right || c.y < f.top || c.y > f.bottom)) c = null; b.classList.toggle('is-away', !c); b.classList.toggle('is-here', i === at); b.classList.toggle('is-flip', i === at && flip); b.classList.toggle('is-past', i < at); if (!c) return;
       b.style.transform = 'translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px)'; put.push({ b: b, c: c, i: i });
@@ -148,9 +148,10 @@
       (at >= 0 ? '<button type="button" class="oax-min" data-do="min" aria-expanded="' + !small + '">' + (small ? S('Read', 'Leer') : S('Map', 'Mapa')) + '</button>' : '') + '<button type="button" class="oax-x" data-do="end" aria-label="' + S('Leave the expedition', 'Salir de la expedición') + '">×</button></header>';
   }
   function notes(t, order) { var ns = (t.src || []).map(function (k) { var n = order.indexOf(k); return (n < 0 ? order.push(k) - 1 : n) + 1; }).sort(function (a, b) { return a - b; }); return ns.length ? '<sup>' + ns.join(', ') + '</sup>' : ''; }
-  function fit() { var bar = document.querySelector('.oa-mapbar'); $('oax').style.top = phone() || !bar ? '' : Math.round(bar.getBoundingClientRect().bottom + 12) + 'px'; }   // under the bar, however tall it is
+  // The Atlas's menu stands along the bottom, its header at the top.
+  function headerEnd() { return Math.max.apply(null, ['.topbar', '.main-row'].map(function (q) { var e = document.querySelector(q); return e ? e.getBoundingClientRect().bottom : 0; })); }
   function paint(html, focus) {
-    var p = $('oax'); p.innerHTML = html; p.hidden = false; p.classList.toggle('is-small', small); fit();
+    var p = $('oax'); p.innerHTML = html; p.hidden = false; p.classList.toggle('is-small', small);
     var body = p.querySelector('.oax-body'); if (body) body.scrollTop = 0; host.center();
     var h = p.querySelector('h2'); if (focus && h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
@@ -206,8 +207,8 @@
 
   /* ---------- Going to a stop ---------- */
   function free() {
-    var r = $('oax').getBoundingClientRect(), bar = document.querySelector('.oa-mapbar').getBoundingClientRect();
-    return phone() ? { x: innerWidth / 2, y: (bar.bottom + r.top) / 2, room: Math.min(innerWidth, r.top - bar.bottom) } : { x: (r.right + innerWidth) / 2, y: (bar.bottom + innerHeight) / 2, room: Math.min(innerWidth - r.right, innerHeight - bar.bottom) };
+    var r = $('oax').getBoundingClientRect(), top = headerEnd(), end = document.querySelector('.oa-mapbar').getBoundingClientRect().top;
+    return phone() ? { x: innerWidth / 2, y: (top + r.top) / 2, room: Math.min(innerWidth, r.top - top) } : { x: (r.right + innerWidth) / 2, y: (top + end) / 2, room: Math.min(innerWidth - r.right, end - top) };
   }
   function look(s) { return s.look || s; }   // a stop with lines is seen from over the middle of them
   function whole() {   // all of the journey, as far as one side of the Earth can show it
@@ -268,7 +269,7 @@
       svg.id = 'oax-way'; svg.setAttribute('class', 'oax-way'); svg.setAttribute('aria-hidden', 'true'); pin.id = 'oax-pins'; pin.className = 'oax-pins'; pin.setAttribute('aria-hidden', 'true');
       p.id = 'oax'; p.className = 'oax'; p.hidden = true; p.setAttribute('aria-label', S('Historical Expedition', 'Expedición histórica')); said.id = 'oax-say'; var when = document.createElement('p'); when.id = 'oax-year'; when.className = 'oax-year'; when.hidden = true; when.setAttribute('aria-hidden', 'true'); said.className = 'sr-only'; said.setAttribute('role', 'status');
       [svg, pin, when, p, said].forEach(function (el) { tools.parentNode.insertBefore(el, tools); });
-      p.addEventListener('click', act); pin.addEventListener('click', act); addEventListener('resize', function () { if (!p.hidden) fit(); moved(); });
+      p.addEventListener('click', act); pin.addEventListener('click', act); addEventListener('resize', function () { moved(); });
       // The flat map says nothing when it moves: its window on the world is watched instead. Changing between 3D and 2D stays at the same stop.
       if ($('oa-map-svg')) new MutationObserver(moved).observe($('oa-map-svg'), { attributes: true, attributeFilter: ['viewBox'] });
       tools.addEventListener('click', function (ev) { if (x && ev.target.closest('[data-view]')) { flight++; requestAnimationFrame(function () { if (x) { leg = 1; flat(); draw(); } }); } });

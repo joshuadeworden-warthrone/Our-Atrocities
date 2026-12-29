@@ -14,7 +14,7 @@ const isScript=/\.m?js(\?|$)/,early=/\/prefs\.js/;   // prefs.js sits in the hea
 const FRAME=['.topbar','.brand h1','.brand p','.brand-mark','#theia','#theia-toggle','.oa-institution-nav>a','.cc-launch','#open-settings','.oa-mapbar','[data-discover]','#open-about','#toggle-filters','.oa-view-switch','.oa-map-control','.oa-layer-panel','#story'];
 const frame=page=>page.evaluate(sels=>{const out={};for(const s of sels)document.querySelectorAll(s).forEach((el,i)=>{
   const r=el.getBoundingClientRect(),shown=r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';
-  const words=/story|topbar|mapbar/.test(s)||el.id==='discover-period'?'':el.textContent.trim().replace(/\s+/g,' ');
+  const words=/story|topbar|mapbar/.test(s)?'':el.matches('[data-discover]')?(el.querySelector('span')||el).textContent.trim():el.textContent.trim().replace(/\s+/g,' ');
   // The chosen years join the last button of the bar, where nothing stands after it, and the number of filters sits on a corner.
   // The story panel keeps its place; its height may follow its text.
   out[s+'#'+i]=shown?[Math.round(r.x),s==='#story'?'':Math.round(r.y),el.id==='discover-period'?'':Math.round(r.width),s==='#story'?'':Math.round(r.height),s==='.oa-layer-panel'||el.id==='toggle-filters'?'':words].join(' '):'not shown';});
