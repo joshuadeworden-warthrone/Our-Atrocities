@@ -1,0 +1,2987 @@
+{
+ "about": "Volume V of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "the-leaf-that-stays-clean",
+   "minutes": 8,
+   "title": [
+    "The leaf that stays clean",
+    "La hoja que no se mancha"
+   ],
+   "topic": [
+    "Historical plant symbolism",
+    "El simbolismo histórico de las plantas"
+   ],
+   "open": [
+    "The lotus grows out of mud. Its leaves come up through dirty water, and when they open they are clean. Rain does not wet them. It rolls into beads and runs off, and takes the dust with it. People noticed this thousands of years ago, and built a teaching on it. In the 1970s a botanist put the leaf under an electron microscope and saw why.",
+    "El loto crece en el barro. Sus hojas suben por agua sucia y, al abrirse, están limpias. La lluvia no las moja. Forma gotas, resbala y se lleva el polvo. La gente lo notó hace miles de años y construyó sobre ello una enseñanza. En los años setenta un botánico puso la hoja bajo un microscopio electrónico y vio por qué."
+   ],
+   "plain": [
+    [
+     "Plants carry meanings: the rose for love, the olive branch for peace, rosemary for memory. Often the meaning starts from something true about the plant, such as its scent, its season or the way it grows.",
+     "Las plantas llevan significados: la rosa, el amor; la rama de olivo, la paz; el romero, la memoria. A menudo el significado parte de algo cierto sobre la planta, como su aroma, su estación o su forma de crecer."
+    ],
+    [
+     "Two questions help to keep things apart. What does the plant do? And what have people seen in it? Both answers can be good, and they are answers to different questions.",
+     "Dos preguntas ayudan a no mezclar las cosas. ¿Qué hace la planta? ¿Y qué ha visto en ella la gente? Las dos respuestas pueden ser buenas, y responden a preguntas distintas."
+    ]
+   ],
+   "history": [
+    [
+     "The Bhagavad Gita, a holy book of Hinduism, uses the leaf as a picture of a person who acts without being caught by greed [3]. Buddhists have long seen in the flower a mind that opens clean above the mud.",
+     "La Bhagavad Gita, un libro sagrado del hinduismo, usa la hoja como imagen de quien actúa sin quedar atrapado por la codicia [3]. Los budistas ven desde antiguo en la flor una mente que se abre limpia por encima del barro."
+    ],
+    [
+     "Wilhelm Barthlott described the cleaning effect in the 1970s [2]. In 1997 he and Christoph Neinhuis made it famous with a paper called “Purity of the sacred lotus, or escape from contamination in biological surfaces” [1].",
+     "Wilhelm Barthlott describió el efecto limpiador en los años setenta [2]. En 1997, él y Christoph Neinhuis lo hicieron famoso con un artículo titulado «Purity of the sacred lotus, or escape from contamination in biological surfaces»: la pureza del loto sagrado, o cómo las superficies vivas escapan de la suciedad [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "One leaf, two descriptions",
+     "Una hoja, dos descripciones"
+    ],
+    "facts": [
+     [
+      [
+       "What science finds",
+       "Lo que halla la ciencia"
+      ],
+      [
+       "Tiny bumps covered with wax. A drop touches only 0.6 percent of the surface, so it rolls away and carries dirt with it [2]",
+       "Bultitos diminutos cubiertos de cera. Una gota toca solo el 0,6 por ciento de la superficie, así que rueda y se lleva la suciedad [2]"
+      ]
+     ],
+     [
+      [
+       "What people have seen in it",
+       "Lo que la gente ha visto en ella"
+      ],
+      [
+       "A soul that lives in the world and is not stained by it [3]",
+       "Un alma que vive en el mundo y no se mancha con él [3]"
+      ]
+     ]
+    ],
+    "quote": [
+     [
+      "The world of sense can no more stain his soul / Than waters mar th’ enamelled lotus-leaf",
+      "El mundo de los sentidos no puede manchar su alma, como el agua no daña la hoja esmaltada del loto"
+     ],
+     [
+      "Bhagavad Gita, chapter 5, in Edwin Arnold’s verse of 1885 [3].",
+      "Bhagavad Gita, capítulo 5, según los versos ingleses de Edwin Arnold, de 1885 [3]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "The old poet looked very closely. The microscope did not correct the observation. It explained it.",
+      "El antiguo poeta miró con mucha atención. El microscopio no corrigió la observación. La explicó."
+     ],
+     [
+      "What the microscope cannot tell us is whether a person should live like that leaf.",
+      "Lo que el microscopio no puede decirnos es si una persona debería vivir como esa hoja."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Ancient Egypt",
+      "Antiguo Egipto"
+     ],
+     "text": [
+      "The Egyptian “lotus” is a water lily, another plant. It opens in the morning and closes later, and became a sign of the sun and of rebirth.",
+      "El «loto» egipcio es un nenúfar, otra planta. Se abre por la mañana y se cierra después, y se volvió signo del sol y del renacer."
+     ]
+    },
+    {
+     "name": [
+      "Christian Europe",
+      "Europa cristiana"
+     ],
+     "text": [
+      "In paintings of the Annunciation a white lily stands for the purity of Mary.",
+      "En los cuadros de la Anunciación, un lirio blanco representa la pureza de María."
+     ]
+    },
+    {
+     "name": [
+      "Engineers",
+      "Ingeniería"
+     ],
+     "text": [
+      "Paints and glass have been made that copy the leaf and clean themselves in the rain. That is a meaning too: a useful one.",
+      "Se han hecho pinturas y vidrios que copian la hoja y se limpian con la lluvia. También eso es un sentido: uno práctico."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Which of these can be tested in a laboratory, and which cannot?",
+     "¿Cuáles de estas cosas se pueden comprobar en un laboratorio y cuáles no?"
+    ],
+    "bins": [
+     [
+      "Can be tested",
+      "Se puede comprobar"
+     ],
+     [
+      "A meaning people give",
+      "Un sentido que da la gente"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "Drops roll off and carry dust away.",
+       "Las gotas ruedan y se llevan el polvo."
+      ],
+      "bin": 0,
+      "reply": [
+       "You can test it in a garden with a nasturtium leaf, which does the same [2].",
+       "Puedes probarlo en un jardín con una hoja de capuchina, que hace lo mismo [2]."
+      ]
+     },
+     {
+      "text": [
+       "The lotus is pure.",
+       "El loto es puro."
+      ],
+      "bin": 1,
+      "reply": [
+       "“Clean” can be measured. “Pure” is a judgment.",
+       "«Limpio» se puede medir. «Puro» es un juicio."
+      ]
+     },
+     {
+      "text": [
+       "Under the microscope the leaf is rough, not smooth.",
+       "Al microscopio la hoja es rugosa, no lisa."
+      ],
+      "bin": 0,
+      "reply": [
+       "A surprise at first. It is the roughness that keeps it clean [1][2].",
+       "Al principio sorprende. Es la rugosidad lo que la mantiene limpia [1][2]."
+      ]
+     },
+     {
+      "text": [
+       "We should live in the world without clinging to it.",
+       "Hay que vivir en el mundo sin aferrarse a él."
+      ],
+      "bin": 1,
+      "reply": [
+       "A teaching. You can try it for a lifetime, and no instrument will read the result.",
+       "Una enseñanza. Puedes probarla toda la vida, y ningún aparato leerá el resultado."
+      ]
+     }
+    ],
+    "end": [
+     "Notice that neither column spoils the other.",
+     "Fíjate en que ninguna columna estropea la otra."
+    ]
+   },
+   "own": [
+    "Which plant means something to you? Write down one thing it does and one thing it means, on separate lines.",
+    "¿Qué planta significa algo para ti? Escribe una cosa que hace y una que significa, en líneas separadas."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Did the ancient poets know about the wax and the bumps?",
+      "¿Conocían los poetas antiguos la cera y los bultitos?"
+     ],
+     "options": [
+      [
+       [
+        "No. They saw what the leaf does, and not how.",
+        "No. Vieron lo que hace la hoja, no cómo lo hace."
+       ],
+       [
+        "Right. Saying that they “knew the science” would be a kind of flattery, and wrong.",
+        "Exacto. Decir que «ya sabían la ciencia» sería un halago, y sería falso."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, it was secret knowledge.",
+        "Sí, era un saber secreto."
+       ],
+       [
+        "Nothing in the text says so. The structure cannot be seen with the naked eye.",
+        "Nada en el texto lo dice. La estructura no se ve a simple vista."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does the explanation take the holiness from the lotus?",
+      "¿Quita la explicación lo sagrado al loto?"
+     ],
+     "options": [
+      [
+       [
+        "Science does not decide that.",
+        "Eso no lo decide la ciencia."
+       ],
+       [
+        "Yes. The authors themselves put “sacred” in the title of their paper.",
+        "Así es. Los propios autores pusieron «sagrado» en el título de su artículo."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, now we know better.",
+        "Sí, ahora sabemos más."
+       ],
+       [
+        "We know more about the leaf. The teaching was never about wax.",
+        "Sabemos más sobre la hoja. La enseñanza nunca trató de la cera."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Symbolism",
+      "Simbolismo"
+     ],
+     [
+      "Using one thing to stand for another.",
+      "Usar una cosa para representar otra."
+     ]
+    ],
+    [
+     [
+      "Lotus effect",
+      "Efecto loto"
+     ],
+     [
+      "Self-cleaning by water that rolls off a rough, waxy surface.",
+      "Limpieza por el agua que rueda sobre una superficie rugosa y cerosa."
+     ]
+    ],
+    [
+     [
+      "Observation",
+      "Observación"
+     ],
+     [
+      "What was seen, before anyone says what it means.",
+      "Lo que se vio, antes de que nadie diga qué significa."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Arnold’s verses are free and flowery. A closer translation says only that such a person is not stained, as a lotus leaf is not wetted by water.",
+    "Los versos de Arnold son libres y floridos. Una traducción más cercana dice solo que esa persona no se mancha, como el agua no moja la hoja del loto."
+   ],
+   "sources": [
+    {
+     "title": "The Barthlott effect",
+     "who": "Laurent Vonna, Quantitative Plant Biology, 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753341",
+     "read": "2026-12-29",
+     "for": [
+      "who found it, the paper of 1997 and how it works",
+      "quién lo descubrió, el artículo de 1997 y cómo funciona"
+     ]
+    },
+    {
+     "title": "Lotus effect",
+     "who": "Wikipedia, for the measurements",
+     "url": "https://en.wikipedia.org/wiki/Lotus_effect",
+     "read": "2026-12-29",
+     "for": [
+      "the bumps, the wax, the 0.6 percent and other plants",
+      "los bultitos, la cera, el 0,6 por ciento y otras plantas"
+     ]
+    },
+    {
+     "title": "The Song Celestial, or Bhagavad-Gita",
+     "who": "translated by Edwin Arnold, at Project Gutenberg",
+     "url": "https://www.gutenberg.org/files/2388/2388.txt",
+     "read": "2026-12-29",
+     "for": [
+      "the lines on the lotus leaf",
+      "los versos sobre la hoja del loto"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ],
+    [
+     "belief/buddhism.html",
+     [
+      "Buddhism",
+      "Budismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:flowers",
+    "faith:hinduism",
+    "faith:buddhism"
+   ]
+  },
+  {
+   "id": "blue-between-her-teeth",
+   "minutes": 9,
+   "title": [
+    "Blue between her teeth",
+    "Azul entre los dientes"
+   ],
+   "topic": [
+    "Stones and minerals",
+    "Piedras y minerales"
+   ],
+   "open": [
+    "Around the year 1100 a woman was buried beside a small monastery at Dalheim in Germany. No book names her. Nine hundred years later, scientists studied the tartar on her teeth and found more than a hundred specks of brilliant blue. The stone had come from Afghanistan, and it was as costly as gold. What was it doing in her mouth?",
+    "Hacia el año 1100 enterraron a una mujer junto a un pequeño monasterio de Dalheim, en Alemania. Ningún libro la nombra. Novecientos años después, unos científicos estudiaron el sarro de sus dientes y hallaron más de cien motas de un azul brillante. La piedra venía de Afganistán y valía tanto como el oro. ¿Qué hacía en su boca?"
+   ],
+   "plain": [
+    [
+     "Stones last, and so they are good at carrying meaning: a wedding ring, a gravestone, an altar. Lapis lazuli, a deep blue stone with golden flecks, was loved from ancient Egypt to medieval Europe.",
+     "Las piedras duran, y por eso llevan bien un significado: un anillo de boda, una lápida, un altar. El lapislázuli, una piedra azul oscuro con motas doradas, fue muy querido desde el antiguo Egipto hasta la Europa medieval."
+    ],
+    [
+     "Many people today also believe that crystals heal. We know of no good evidence that a stone can cure an illness. That a stone can comfort someone, or remind them of something, is another matter.",
+     "Hoy mucha gente cree además que los cristales curan. No conocemos pruebas sólidas de que una piedra cure una enfermedad. Que una piedra consuele a alguien, o le recuerde algo, es otra cosa."
+    ]
+   ],
+   "history": [
+    [
+     "The blue pigment ground from lapis was used for the finest books. In the Middle Ages the stone came from a single region, in Afghanistan [1].",
+     "El pigmento azul que se molía del lapislázuli se usaba en los libros más finos. En la Edad Media la piedra venía de una sola región, en Afganistán [1]."
+    ],
+    [
+     "Monks are usually shown as the makers of such books. Before the 12th century fewer than one in a hundred books can be linked to a woman [1]. That may tell us who made them. It may also tell us who signed.",
+     "Suele imaginarse que esos libros los hacían monjes. Antes del siglo XII, menos de uno de cada cien libros puede atribuirse a una mujer [1]. Eso quizá nos diga quién los hacía. O quizá nos diga quién firmaba."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The woman known as B78",
+     "La mujer llamada B78"
+    ],
+    "facts": [
+     [
+      [
+       "Who",
+       "Quién"
+      ],
+      [
+       "A woman of 45 to 60, who died between 997 and 1162 [1]",
+       "Una mujer de 45 a 60 años, muerta entre 997 y 1162 [1]"
+      ]
+     ],
+     [
+      [
+       "What was found",
+       "Qué se halló"
+      ],
+      [
+       "More than 100 blue particles in her tartar, identified as lapis lazuli [1]",
+       "Más de 100 partículas azules en su sarro, identificadas como lapislázuli [1]"
+      ]
+     ],
+     [
+      [
+       "What the authors think",
+       "Qué piensan los autores"
+      ],
+      [
+       "She painted books, or prepared the paint, or both [1]",
+       "Pintaba libros, o preparaba la pintura, o las dos cosas [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Painters often draw a fine brush to a point with their lips. Do that for years, and a little of every color stays with you.",
+      "Quien pinta suele afinar con los labios la punta del pincel. Hazlo durante años, y un poco de cada color se queda contigo."
+     ],
+     [
+      "Nobody had gone looking for a painter. The tartar was being studied for traces of plants [1]. One surprise in one mouth made people read again who could have made those books.",
+      "Nadie buscaba a una pintora. El sarro se estudiaba en busca de restos de plantas [1]. Una sorpresa en una sola boca hizo que se volviera a pensar quién pudo hacer aquellos libros."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Mesopotamia",
+      "Mesopotamia"
+     ],
+     "text": [
+      "In Sumerian poems gods and heroes wear lapis, and the word can simply mean “splendid blue”.",
+      "En los poemas sumerios, dioses y héroes llevan lapislázuli, y la palabra puede querer decir sin más «azul espléndido»."
+     ]
+    },
+    {
+     "name": [
+      "Christian painting",
+      "Pintura cristiana"
+     ],
+     "text": [
+      "Mary’s cloak was often painted in the costly blue. The price was part of the honor.",
+      "El manto de María se pintaba a menudo con ese azul tan caro. El precio era parte del honor."
+     ]
+    },
+    {
+     "name": [
+      "Crystals today",
+      "Cristales hoy"
+     ],
+     "text": [
+      "Shops sell lapis “for truth and wisdom”. Ask where it was mined, too. Afghan mines have helped to pay for war.",
+      "En las tiendas se vende «para la verdad y la sabiduría». Pregunta también de qué mina salió. Las minas afganas han ayudado a pagar guerras."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "After each clue, say how sure you are.",
+     "Después de cada pista, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "This woman painted books.",
+     "Esta mujer pintaba libros."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "There was lapis lazuli in her tartar [1].",
+      "Tenía lapislázuli en el sarro [1]."
+     ],
+     [
+      "The specks lay in many places, so they came in over time, and not in one swallow [1].",
+      "Las motas estaban en muchos sitios, así que entraron con el tiempo, y no de un trago [1]."
+     ],
+     [
+      "Lapis was also used in medicine, and some people kissed painted pictures in books. The authors find both unlikely here [1].",
+      "El lapislázuli se usó también como medicina, y había quien besaba las imágenes pintadas de los libros. A los autores ambas cosas les parecen poco probables aquí [1]."
+     ],
+     [
+      "Grinding the stone makes a fine dust. She may have made the paint for someone else [1].",
+      "Moler la piedra levanta un polvo fino. Quizá preparaba la pintura para otra persona [1]."
+     ]
+    ],
+    "end": [
+     "The authors call painting the simplest explanation, and leave the last clue standing [1]. Either way a woman at a small house in Germany worked with one of the costliest materials of her age.",
+     "Los autores consideran que pintar es la explicación más sencilla, y dejan en pie la última pista [1]. En cualquier caso, una mujer de una pequeña casa alemana trabajó con uno de los materiales más caros de su época."
+    ]
+   },
+   "own": [
+    "What would the things you handle every day tell someone in nine hundred years? Is there work of yours that nobody signs?",
+    "¿Qué contarían dentro de novecientos años las cosas que tocas cada día? ¿Hay algún trabajo tuyo que nadie firme?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Few old books name a woman as their maker. What follows?",
+      "Pocos libros antiguos nombran a una mujer como autora. ¿Qué se deduce?"
+     ],
+     "options": [
+      [
+       [
+        "Women made very few books.",
+        "Las mujeres hicieron muy pocos libros."
+       ],
+       [
+        "Perhaps, but unsigned work leaves no name for anyone.",
+        "Quizá, pero el trabajo sin firma no deja el nombre de nadie."
+       ],
+       0
+      ],
+      [
+       [
+        "We do not know how many of the unsigned ones they made.",
+        "No sabemos cuántos de los que no tienen firma hicieron ellas."
+       ],
+       [
+        "Yes. Silence in the record is not the same as absence.",
+        "Sí. Que falten datos no es lo mismo que no haber estado."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "A shop says that lapis cures sore throats. What would show it?",
+      "Una tienda dice que el lapislázuli cura el dolor de garganta. ¿Qué lo demostraría?"
+     ],
+     "options": [
+      [
+       [
+        "Many patients, half with the stone and half with another blue one, and nobody told which.",
+        "Muchos pacientes, la mitad con esa piedra y la mitad con otra azul, sin que nadie sepa cuál tiene."
+       ],
+       [
+        "Yes. Until then it is a claim. See a doctor if it lasts.",
+        "Sí. Hasta entonces es solo una afirmación. Si dura, ve al médico."
+       ],
+       1
+      ],
+      [
+       [
+        "That it was used for thousands of years.",
+        "Que se usó durante miles de años."
+       ],
+       [
+        "So was bleeding the sick.",
+        "También se hizo durante siglos sangrar a los enfermos."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Lapis lazuli",
+      "Lapislázuli"
+     ],
+     [
+      "A deep blue rock. Its blue mineral is called lazurite.",
+      "Roca de color azul oscuro. Su mineral azul se llama lazurita."
+     ]
+    ],
+    [
+     [
+      "Ultramarine",
+      "Ultramar"
+     ],
+     [
+      "The pigment made from it. The name means “beyond the sea”.",
+      "El pigmento que se saca de ella. El nombre significa «más allá del mar»."
+     ]
+    ],
+    [
+     [
+      "Dental calculus",
+      "Cálculo dental"
+     ],
+     [
+      "Hardened tartar on teeth, which can trap tiny traces of a life.",
+      "Sarro endurecido en los dientes, que puede atrapar huellas diminutas de una vida."
+     ]
+    ]
+   ],
+   "doubt": [
+    "This is one person. The study shows what one woman handled, and not how many women did such work. That she used her lips on the brush is an inference.",
+    "Es una sola persona. El estudio muestra lo que manejó una mujer, no cuántas hacían ese trabajo. Que afinara el pincel con los labios es una deducción."
+   ],
+   "sources": [
+    {
+     "title": "Medieval women’s early involvement in manuscript production suggested by lapis lazuli identification in dental calculus",
+     "who": "A. Radini and others, Science Advances, 2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6326749",
+     "read": "2026-12-29",
+     "for": [
+      "the woman, the blue, the four explanations and the share of women’s names",
+      "la mujer, el azul, las cuatro explicaciones y la proporción de nombres de mujer"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/whose-voice-is-missing.html",
+     [
+      "Academy lesson: Whose voice is missing?",
+      "Lección de la Academia: ¿Qué voz falta?"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:crystal",
+    "about:stone",
+    "about:quill"
+   ]
+  },
+  {
+   "id": "four-roots-five-phases",
+   "minutes": 8,
+   "title": [
+    "Four roots, five phases",
+    "Cuatro raíces, cinco fases"
+   ],
+   "topic": [
+    "Classical elements and their variations",
+    "Los elementos clásicos y sus variantes"
+   ],
+   "open": [
+    "Earth, air, fire, water. You know them from games, films and star signs, and they feel as old as the hills. They have an author. He was called Empedocles, he lived in Sicily in the 400s BCE, and he did not call them elements. He called them roots, and gave them the names of gods.",
+    "Tierra, aire, fuego, agua. Los conoces por juegos, películas y signos del zodiaco, y parecen de siempre. Pero alguien los propuso. Se llamaba Empédocles, vivió en Sicilia en el siglo V antes de nuestra era, y no los llamó elementos. Los llamó raíces, y les puso nombres de dioses."
+   ],
+   "plain": [
+    [
+     "What is everything made of? It is one of the great questions, and people in different places have given different lists.",
+     "¿De qué está hecho todo? Es una de las grandes preguntas, y en distintos lugares la gente ha dado listas distintas."
+    ],
+    [
+     "Chemistry has its own list today, with 118 elements. The old lists are no longer the science of matter. They live on as ways to speak about moods, seasons and balance.",
+     "La química tiene hoy su propia lista, con 118 elementos. Las viejas listas ya no son la ciencia de la materia. Siguen vivas como formas de hablar de estados de ánimo, estaciones y equilibrio."
+    ]
+   ],
+   "history": [
+    [
+     "For Empedocles the four roots never begin and never end. Love draws them together and Strife pulls them apart, and all things come and go in that dance [1]. Aristotle says that he was the first to name these four clearly [1].",
+     "Para Empédocles las cuatro raíces no empiezan ni acaban nunca. El Amor las une y la Discordia las separa, y todas las cosas nacen y pasan en esa danza [1]. Aristóteles dice que fue el primero en distinguir con claridad estas cuatro [1]."
+    ],
+    [
+     "In China scholars worked with five: wood, fire, earth, metal and water. Zou Yan, in the 3rd century BCE, is remembered as the one who made a system of them [2].",
+     "En China los sabios trabajaron con cinco: madera, fuego, tierra, metal y agua. Se recuerda a Zou Yan, del siglo III antes de nuestra era, como quien hizo de ellas un sistema [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Empedocles, fragment 6",
+     "Empédocles, fragmento 6"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/phases.svg",
+     "w": 900,
+     "h": 430,
+     "credit": "Our Atrocities",
+     "license": "our own work",
+     "link": "",
+     "note": [
+      "Drawn by us. Left: fire, air, earth, water. Right: wood feeds fire, fire makes earth, earth gives metal, metal gives water, water feeds wood.",
+      "Dibujado por nosotros, con palabras en inglés. Izquierda: fuego, aire, tierra, agua. Derecha: la madera alimenta el fuego, el fuego hace tierra, la tierra da metal, el metal da agua, el agua alimenta la madera."
+     ],
+     "alt": [
+      "Two diagrams. Left: four words, fire, air, earth and water, at the corners of a square, with Love and Strife between them. Right: five words in a circle, wood, fire, earth, metal and water, with arrows going round.",
+      "Dos esquemas. Izquierda: cuatro palabras, fuego, aire, tierra y agua, en las esquinas de un cuadrado, con el Amor y la Discordia en medio. Derecha: cinco palabras en círculo, madera, fuego, tierra, metal y agua, con flechas que giran."
+     ]
+    },
+    "quote": [
+     [
+      "Hear first of all the four roots of all things: Zeus the gleaming, Hera who gives life, Aidoneus, and Nêstis, who moistens with her tears the mortal fountain.",
+      "Escucha primero las cuatro raíces de todas las cosas: Zeus brillante, Hera que da vida, Edoneo, y Nestis, que con sus lágrimas humedece la fuente mortal."
+     ],
+     [
+      "Empedocles, in English translation [1].",
+      "Empédocles, según una traducción inglesa [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Water is easy to find in this riddle: she is the one who weeps. Scholars still disagree on which god is which of the other three [1].",
+      "El agua es fácil de encontrar en este acertijo: es la que llora. Los especialistas aún discuten qué dios es cada una de las otras tres [1]."
+     ],
+     [
+      "The Chinese five are not stuff at all. The word xing has to do with moving. Many scholars now say “five phases”: stages through which things pass, each feeding the next and holding another in check [2].",
+      "Las cinco chinas no son materiales. La palabra xing tiene que ver con moverse. Muchos especialistas dicen hoy «cinco fases»: etapas por las que pasan las cosas, cada una alimenta a la siguiente y frena a otra [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "India",
+      "India"
+     ],
+     "text": [
+      "Many Indian schools count five: earth, water, fire, wind and space.",
+      "Muchas escuelas indias cuentan cinco: tierra, agua, fuego, viento y espacio."
+     ]
+    },
+    {
+     "name": [
+      "Modern witchcraft",
+      "Brujería moderna"
+     ],
+     "text": [
+      "Many Wiccans greet the four elements at the four directions, and see spirit as a fifth.",
+      "Muchos wiccanos saludan a los cuatro elementos en las cuatro direcciones, y ven el espíritu como quinto."
+     ]
+    },
+    {
+     "name": [
+      "Chemistry",
+      "Química"
+     ],
+     "text": [
+      "Water turned out to be made of two gases, and fire is something that happens, and not a substance.",
+      "Resultó que el agua está hecha de dos gases, y que el fuego es algo que sucede, no una sustancia."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Whose idea is it? Mark every one that fits.",
+     "¿De quién es la idea? Marca todas las que encajen."
+    ],
+    "who": [
+     [
+      "Empedocles",
+      "Empédocles"
+     ],
+     [
+      "The Chinese five phases",
+      "Las cinco fases chinas"
+     ],
+     [
+      "Chemistry today",
+      "La química de hoy"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "Fire is on the list",
+       "El fuego está en la lista"
+      ],
+      "has": [
+       0,
+       1
+      ],
+      "reply": [
+       "In both old lists. In chemistry it is a reaction [1][2].",
+       "En las dos listas antiguas. En química es una reacción [1][2]."
+      ]
+     },
+     {
+      "text": [
+       "Wood is on the list",
+       "La madera está en la lista"
+      ],
+      "has": [
+       1
+      ],
+      "reply": [
+       "Only in China, where it belongs to spring and the east [2].",
+       "Solo en China, donde pertenece a la primavera y al este [2]."
+      ]
+     },
+     {
+      "text": [
+       "Love and Strife move everything",
+       "El Amor y la Discordia lo mueven todo"
+      ],
+      "has": [
+       0
+      ],
+      "reply": [
+       "Empedocles again. He was a poet as well as a thinker [1].",
+       "Otra vez Empédocles. Era poeta además de pensador [1]."
+      ]
+     },
+     {
+      "text": [
+       "The list can be tested, and has been changed when it failed",
+       "La lista se puede comprobar, y se cambió cuando falló"
+      ],
+      "has": [
+       2
+      ],
+      "reply": [
+       "That is the great difference. The number of elements has grown as people found more.",
+       "Esa es la gran diferencia. El número de elementos ha crecido a medida que se hallaban más."
+      ]
+     }
+    ],
+    "end": [
+     "The old lists were not silly. They tried to explain change with a few simple things, and chemistry shares that wish.",
+     "Las viejas listas no eran tontas. Intentaban explicar el cambio con unas pocas cosas sencillas, y la química comparte ese deseo."
+    ]
+   },
+   "own": [
+    "If you had to name the “roots” of your own life, how many would there be? What draws them together, and what pulls them apart?",
+    "Si tuvieras que nombrar las «raíces» de tu propia vida, ¿cuántas serían? ¿Qué las une y qué las separa?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Are the Chinese five the same idea as the Greek four, with one more?",
+      "¿Son las cinco chinas la misma idea que las cuatro griegas, con una más?"
+     ],
+     "options": [
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "The words look alike in translation. The Greek ones are what things are made of, and the Chinese ones are how things change.",
+        "Las palabras se parecen al traducirlas. Las griegas son de qué están hechas las cosas, y las chinas, cómo cambian."
+       ],
+       0
+      ],
+      [
+       [
+        "No. One is about stuff and the other about change.",
+        "No. Una trata de la materia y la otra del cambio."
+       ],
+       [
+        "Yes, roughly. Beware of a translation that makes two ideas look like twins.",
+        "Así es, más o menos. Cuidado con una traducción que hace parecer gemelas dos ideas."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Someone says: “I am a fire person.” What kind of sentence is it?",
+      "Alguien dice: «Yo soy de fuego». ¿Qué clase de frase es?"
+     ],
+     "options": [
+      [
+       [
+        "A picture, and it can be a good one.",
+        "Una imagen, y puede ser buena."
+       ],
+       [
+        "Yes. It says something about them, and nothing about chemistry.",
+        "Sí. Dice algo de esa persona, y nada de química."
+       ],
+       1
+      ],
+      [
+       [
+        "A fact of nature.",
+        "Un hecho de la naturaleza."
+       ],
+       [
+        "Nothing in the body is made of fire.",
+        "Nada en el cuerpo está hecho de fuego."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Element",
+      "Elemento"
+     ],
+     [
+      "In old thought, a basic stuff of the world. In chemistry, a substance with one kind of atom.",
+      "En el pensamiento antiguo, una materia básica del mundo. En química, una sustancia con una sola clase de átomos."
+     ]
+    ],
+    [
+     [
+      "Wuxing",
+      "Wuxing"
+     ],
+     [
+      "The five phases of Chinese thought.",
+      "Las cinco fases del pensamiento chino."
+     ]
+    ],
+    [
+     [
+      "Fragment",
+      "Fragmento"
+     ],
+     [
+      "A piece of a lost book, often kept because someone else quoted it.",
+      "Trozo de un libro perdido, conservado a menudo porque alguien lo citó."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We have Empedocles only in pieces, quoted by later writers who did not always agree with him. Zou Yan’s own books are lost.",
+    "De Empédocles solo tenemos trozos, citados por autores posteriores que no siempre estaban de acuerdo con él. Los libros de Zou Yan se han perdido."
+   ],
+   "sources": [
+    {
+     "title": "Empedocles",
+     "who": "Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/empedocles/",
+     "read": "2026-12-29",
+     "for": [
+      "the fragment, the dates, Love and Strife",
+      "el fragmento, las fechas, el Amor y la Discordia"
+     ]
+    },
+    {
+     "title": "Wuxing (Wu-hsing)",
+     "who": "Internet Encyclopedia of Philosophy",
+     "url": "https://iep.utm.edu/wuxing/",
+     "read": "2026-12-29",
+     "for": [
+      "the five phases, their order and Zou Yan",
+      "las cinco fases, su orden y Zou Yan"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/daoism.html",
+     [
+      "Daoism",
+      "Taoísmo"
+     ]
+    ],
+    [
+     "belief/paganism.html",
+     [
+      "Paganism today",
+      "El paganismo de hoy"
+     ]
+    ]
+   ],
+   "about": [
+    "about:candle",
+    "about:bowl",
+    "faith:daoism"
+   ]
+  },
+  {
+   "id": "the-longest-night",
+   "minutes": 8,
+   "title": [
+    "The morning after the longest night",
+    "La mañana tras la noche más larga"
+   ],
+   "topic": [
+    "Seasonal cycles",
+    "Los ciclos de las estaciones"
+   ],
+   "open": [
+    "December 21, 1967. The archaeologist Michael O’Kelly stands alone in the dark, deep inside a stone tomb that is older than the pyramids. Four and a half minutes after sunrise a thin line of gold comes in through a slot above the door, creeps along the passage, and lights the chamber.",
+    "21 de diciembre de 1967. El arqueólogo Michael O’Kelly está a oscuras, en lo más hondo de una tumba de piedra más antigua que las pirámides. Cuatro minutos y medio después del amanecer, una fina línea de oro entra por una ranura sobre la puerta, avanza por el pasillo e ilumina la cámara."
+   ],
+   "plain": [
+    [
+     "The year turns because the Earth leans. Its axis is tilted, so for half the year the northern half of the world leans toward the Sun and has long days, and for the other half it leans away [3].",
+     "El año gira porque la Tierra está inclinada. Su eje está ladeado, así que durante medio año la mitad norte del mundo se inclina hacia el Sol y tiene días largos, y durante el otro medio se aleja [3]."
+    ],
+    [
+     "That is the science. That midwinter feels like a hinge between dying and beginning again is what people have made of it, in many places and ages.",
+     "Esa es la ciencia. Que el solsticio de invierno parezca una bisagra entre morir y volver a empezar es lo que la gente ha hecho de ello, en muchos lugares y épocas."
+    ]
+   ],
+   "history": [
+    [
+     "Newgrange, in Ireland, was built about 3200 BCE by farmers who left no writing [1]. Above the entrance is an opening that O’Kelly called the roof-box. He found it in 1963, and guessed where it pointed [2].",
+     "Newgrange, en Irlanda, lo construyeron hacia el año 3200 antes de nuestra era unos agricultores que no dejaron nada escrito [1]. Sobre la entrada hay una abertura que O’Kelly llamó caja del techo. La encontró en 1963 y sospechó hacia dónde apuntaba [2]."
+    ],
+    [
+     "Local people had long said that the sun reached the chamber, although some of the stories put it in midsummer [2]. So he went to look.",
+     "La gente de la zona contaba desde hacía mucho que el sol llegaba a la cámara, aunque algunos relatos lo ponían en verano [2]. Así que fue a mirar."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The light at Newgrange",
+     "La luz de Newgrange"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/seasons.svg",
+     "w": 900,
+     "h": 360,
+     "credit": "Our Atrocities",
+     "license": "our own work",
+     "link": "",
+     "note": [
+      "Drawn by us, not to scale. The axis always leans the same way. Left, June. Right, December, when the Earth is near its closest point to the Sun.",
+      "Dibujado por nosotros, sin escala y con palabras en inglés. El eje se inclina siempre hacia el mismo lado. Izquierda, junio. Derecha, diciembre, cuando la Tierra está cerca de su punto más próximo al Sol."
+     ],
+     "alt": [
+      "The Sun in the middle. On each side is an Earth with the same slanted axis. In June the top of the axis points toward the Sun. In December it points away. The December Earth is drawn slightly closer.",
+      "El Sol en el centro. A cada lado, una Tierra con el mismo eje inclinado. En junio la parte de arriba del eje apunta hacia el Sol. En diciembre apunta al otro lado. La Tierra de diciembre está dibujada un poco más cerca."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "For about 17 minutes the rising Sun lights the chamber, if the sky is clear [2]",
+       "Durante unos 17 minutos el Sol naciente ilumina la cámara, si el cielo está despejado [2]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "On a few mornings around December 21 [1]",
+       "Unas pocas mañanas alrededor del 21 de diciembre [1]"
+      ]
+     ],
+     [
+      [
+       "Chance?",
+       "¿Casualidad?"
+      ],
+      [
+       "A survey in 1974 concluded that it was built that way on purpose [2]",
+       "Un estudio de 1974 concluyó que se construyó así a propósito [2]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Nobody had to know that the Earth is tilted to build this. They had to watch the horizon for years, and to agree that it mattered.",
+      "Para construir esto nadie tenía que saber que la Tierra está inclinada. Tenían que mirar el horizonte durante años y estar de acuerdo en que importaba."
+     ],
+     [
+      "Why did they want light among the dead? The National Museum of Ireland offers thoughts about renewal and a way to another world, and says plainly that it remains a mystery [1].",
+      "¿Por qué querían luz entre los muertos? El Museo Nacional de Irlanda ofrece ideas sobre la renovación y un camino a otro mundo, y dice claramente que sigue siendo un misterio [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Yalda",
+      "Yalda"
+     ],
+     "text": [
+      "Iranian families stay up through the longest night with poems, pomegranates and watermelon, until the light wins.",
+      "Las familias iraníes velan la noche más larga con poemas, granadas y sandía, hasta que gana la luz."
+     ]
+    },
+    {
+     "name": [
+      "Dongzhi",
+      "Dongzhi"
+     ],
+     "text": [
+      "In China the winter solstice is a day to eat together, often dumplings or sweet rice balls.",
+      "En China el solsticio de invierno es un día para comer juntos, a menudo empanadillas o bolitas dulces de arroz."
+     ]
+    },
+    {
+     "name": [
+      "Inti Raymi",
+      "Inti Raymi"
+     ],
+     "text": [
+      "In the Andes the shortest day is in June. There the great feast of the Sun is held then.",
+      "En los Andes el día más corto es en junio. Allí se celebra entonces la gran fiesta del Sol."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Which of these does science explain, and which is a meaning people give?",
+     "¿Cuáles de estas cosas las explica la ciencia, y cuáles son un sentido que da la gente?"
+    ],
+    "bins": [
+     [
+      "Science explains it",
+      "Lo explica la ciencia"
+     ],
+     [
+      "A meaning people give",
+      "Un sentido que da la gente"
+     ],
+     [
+      "Simply wrong",
+      "Sencillamente falso"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "After December 21 the days grow longer in the north.",
+       "Después del 21 de diciembre los días se alargan en el norte."
+      ],
+      "bin": 0,
+      "reply": [
+       "It follows from the tilt [3].",
+       "Se debe a la inclinación [3]."
+      ]
+     },
+     {
+      "text": [
+       "Winter comes because the Earth is far from the Sun.",
+       "El invierno llega porque la Tierra está lejos del Sol."
+      ],
+      "bin": 2,
+      "reply": [
+       "A very common mistake. The Earth is closest to the Sun in January [3].",
+       "Un error muy común. La Tierra está más cerca del Sol en enero [3]."
+      ]
+     },
+     {
+      "text": [
+       "The Sun is born again.",
+       "El Sol vuelve a nacer."
+      ],
+      "bin": 1,
+      "reply": [
+       "As poetry, it has kept people company in the dark for thousands of years.",
+       "Como poesía, acompaña a la gente en la oscuridad desde hace miles de años."
+      ]
+     },
+     {
+      "text": [
+       "When it is winter in Ireland it is summer in Peru.",
+       "Cuando es invierno en Irlanda es verano en Perú."
+      ],
+      "bin": 0,
+      "reply": [
+       "If the distance were the cause, the whole Earth would have winter at once.",
+       "Si la causa fuera la distancia, toda la Tierra tendría invierno a la vez."
+      ]
+     }
+    ],
+    "end": [
+     "You can know about the tilt and still light a candle on the longest night. Most people who do one know the other.",
+     "Se puede saber lo de la inclinación y encender igual una vela en la noche más larga."
+    ]
+   },
+   "own": [
+    "Where does the Sun rise when you look out of your home? Mark the place today, and look again in a month. That is how Newgrange began.",
+    "¿Por dónde sale el Sol visto desde tu casa? Señala el lugar hoy y vuelve a mirar dentro de un mes. Newgrange empezó con algo así."
+   ],
+   "checks": [
+    {
+     "q": [
+      "How do we know that the light is no accident?",
+      "¿Cómo sabemos que la luz no es casualidad?"
+     ],
+     "options": [
+      [
+       [
+        "The slot was built above the door, and measured to fit that sunrise.",
+        "La ranura se construyó sobre la puerta, y las mediciones encajan con ese amanecer."
+       ],
+       [
+        "Yes. A plan leaves marks that chance seldom does.",
+        "Sí. Un plan deja huellas que el azar rara vez deja."
+       ],
+       1
+      ],
+      [
+       [
+        "The builders wrote it down.",
+        "Los constructores lo dejaron escrito."
+       ],
+       [
+        "They had no writing that we know of.",
+        "No tenían escritura, que sepamos."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Do we know what the builders believed?",
+      "¿Sabemos qué creían los constructores?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, that the Sun brought the dead back to life.",
+        "Sí, que el Sol devolvía la vida a los muertos."
+       ],
+       [
+        "It is a good guess, and a guess it stays.",
+        "Es una buena suposición, y no pasa de ahí."
+       ],
+       0
+      ],
+      [
+       [
+        "No. We know what they did, and how carefully.",
+        "No. Sabemos lo que hicieron, y con cuánto cuidado."
+       ],
+       [
+        "Yes. Stone keeps actions better than reasons.",
+        "Así es. La piedra guarda mejor los actos que las razones."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Solstice",
+      "Solsticio"
+     ],
+     [
+      "The day with the longest or the shortest daylight of the year.",
+      "El día con más o con menos horas de luz del año."
+     ]
+    ],
+    [
+     [
+      "Axis",
+      "Eje"
+     ],
+     [
+      "The line around which the Earth spins.",
+      "La línea alrededor de la cual gira la Tierra."
+     ]
+    ],
+    [
+     [
+      "Passage tomb",
+      "Tumba de corredor"
+     ],
+     [
+      "A burial place of stone with a long way in.",
+      "Lugar de entierro de piedra con un largo pasillo de entrada."
+     ]
+    ]
+   ],
+   "doubt": [
+    "O’Kelly rebuilt parts of the front, the roof-box included, and people argue over how close his work is to the original. That the sunrise reaches the chamber is not in doubt.",
+    "O’Kelly reconstruyó partes de la fachada, incluida la caja del techo, y se discute hasta qué punto se parece a la original. No se duda de que el amanecer llega a la cámara."
+   ],
+   "sources": [
+    {
+     "title": "The Winter Solstice at Newgrange",
+     "who": "National Museum of Ireland",
+     "url": "https://museum.ie/en-IE/Collections-Research/Irish-Antiquities-Division-Collections/Irish-Antiquities-Articles/The-Winter-solstice-at-Newgrange",
+     "read": "2026-12-29",
+     "for": [
+      "the date of building, the days of light and the possible meanings",
+      "la fecha de construcción, los días de luz y los sentidos posibles"
+     ]
+    },
+    {
+     "title": "Newgrange, the winter solstice and Michael J. O’Kelly",
+     "who": "RTÉ Brainstorm, December 2025",
+     "url": "https://www.rte.ie/brainstorm/2025/1219/1549633-newgrange-winter-solstice-light-show-sunrise-discovery-michael-j-okelly",
+     "read": "2026-12-29",
+     "for": [
+      "the story of the discovery, the 17 minutes and the survey",
+      "la historia del hallazgo, los 17 minutos y el estudio"
+     ]
+    },
+    {
+     "title": "What Causes the Seasons?",
+     "who": "NASA Space Place",
+     "url": "https://spaceplace.nasa.gov/seasons/en",
+     "read": "2026-12-29",
+     "for": [
+      "the tilt, and the distance in January",
+      "la inclinación, y la distancia en enero"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "The Sacred Sky",
+      "El cielo sagrado"
+     ]
+    ],
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ]
+   ],
+   "about": [
+    "about:newgrange",
+    "about:sundial"
+   ]
+  },
+  {
+   "id": "babies-and-the-full-moon",
+   "minutes": 8,
+   "title": [
+    "Babies and the full moon",
+    "Los bebés y la luna llena"
+   ],
+   "topic": [
+    "Lunar traditions",
+    "Tradiciones lunares"
+   ],
+   "open": [
+    "Ask a midwife and you may well hear it: when the moon is full, the ward is full. It has been said for centuries, and by people who are there at night and should know. So an astronomer counted. He looked at about 70 million births.",
+    "Pregunta a una comadrona y quizá lo oigas: con luna llena, la sala se llena. Se dice desde hace siglos, y lo dicen personas que están allí de noche y deberían saberlo. Así que un astrónomo contó. Miró unos 70 millones de nacimientos."
+   ],
+   "plain": [
+    [
+     "The Moon goes from new to full and back in about 29 and a half days. It was the first calendar, and Jewish, Muslim, Hindu, Buddhist and Chinese feasts still follow it.",
+     "La Luna pasa de nueva a llena y vuelve en unos 29 días y medio. Fue el primer calendario, y todavía la siguen fiestas judías, musulmanas, hindúes, budistas y chinas."
+    ],
+    [
+     "It pulls the seas and makes the tides. That is why it seems natural that it should pull on us too. Whether it does is a question that can be counted.",
+     "Atrae los mares y produce las mareas. Por eso parece natural que también tire de nosotros. Si lo hace o no es una pregunta que se puede contar."
+    ]
+   ],
+   "history": [
+    [
+     "The belief is written into our words: “lunatic” comes from the Latin for moon. In many places people have planted, cut wood and cut hair by the Moon, and some still do.",
+     "La creencia está en nuestras palabras: «lunático» viene de luna. En muchos lugares se ha sembrado, cortado leña y cortado el pelo según la Luna, y todavía hay quien lo hace."
+    ],
+    [
+     "Around 2001 Daniel Caton of Appalachian State University put twenty years of American birth records into a computer. He found that “the phase of the moon has no influence on the number of babies born” [1].",
+     "Hacia 2001, Daniel Caton, de la Universidad Estatal de los Apalaches, metió en un ordenador veinte años de registros de nacimientos de Estados Unidos. Halló que «the phase of the moon has no influence on the number of babies born»: la fase de la luna no influye en el número de nacimientos [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Two counts",
+     "Dos recuentos"
+    ],
+    "facts": [
+     [
+      [
+       "United States",
+       "Estados Unidos"
+      ],
+      [
+       "About 70 million births over 20 years. No link with the Moon [1][2]",
+       "Unos 70 millones de nacimientos en 20 años. Ninguna relación con la Luna [1][2]"
+      ]
+     ],
+     [
+      [
+       "Ten Spanish villages",
+       "Diez pueblos españoles"
+      ],
+      [
+       "23,689 births from 1810 to 1929, through 1,484 moons. No link [3]",
+       "23 689 nacimientos de 1810 a 1929, a lo largo de 1484 lunas. Ninguna relación [3]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The Spanish study answers a fair objection. Perhaps electric light and hospitals have cut us off from the Moon? So the researchers went to old church registers of farming villages. The result was the same [3].",
+      "El estudio español responde a una buena objeción. ¿Y si la luz eléctrica y los hospitales nos han separado de la Luna? Los investigadores fueron a los viejos registros parroquiales de pueblos agrícolas. El resultado fue el mismo [3]."
+     ],
+     [
+      "Then why do careful people believe it? Caton’s answer is that the full moon is the one we notice [1]. A busy night under it becomes a story. A busy night under a thin moon is just a busy night.",
+      "Entonces, ¿por qué lo cree gente sensata? La respuesta de Caton es que la luna llena es la que vemos [1]. Una noche ajetreada bajo ella se vuelve una historia. Bajo una luna fina es solo una noche ajetreada."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Islam",
+      "Islam"
+     ],
+     "text": [
+      "The sight of the thin new moon begins and ends Ramadan. The Moon is a sign for counting time, and is not worshiped.",
+      "Ver la fina luna nueva abre y cierra el Ramadán. La Luna es una señal para contar el tiempo, y no se adora."
+     ]
+    },
+    {
+     "name": [
+      "Judaism",
+      "Judaísmo"
+     ],
+     "text": [
+      "Each new month, Rosh Chodesh, is a small feast. Many women gather on it.",
+      "Cada mes nuevo, Rosh Jodesh, es una pequeña fiesta. Muchas mujeres se reúnen ese día."
+     ]
+    },
+    {
+     "name": [
+      "Modern witchcraft",
+      "Brujería moderna"
+     ],
+     "text": [
+      "Many covens meet at the full moon, which they call an esbat. The Moon’s phases are images of growing, fullness and letting go.",
+      "Muchos aquelarres se reúnen en luna llena, en lo que llaman un esbat. Las fases de la Luna son imágenes de crecer, llenarse y soltar."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "Say after each step how sure you are.",
+     "Di después de cada paso cuánta seguridad tienes."
+    ],
+    "claim": [
+     "More babies are born when the moon is full.",
+     "Nacen más bebés con luna llena."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "Many experienced nurses and midwives say so.",
+      "Lo dicen muchas enfermeras y comadronas con experiencia."
+     ],
+     [
+      "The Moon moves the oceans, and our bodies are mostly water.",
+      "La Luna mueve los océanos, y nuestro cuerpo es sobre todo agua."
+     ],
+     [
+      "Seventy million births in the United States show no such pattern [1].",
+      "Setenta millones de nacimientos en Estados Unidos no muestran ese patrón [1]."
+     ],
+     [
+      "Neither do the old registers of ten farming villages in Spain [3].",
+      "Tampoco los viejos registros de diez pueblos agrícolas de España [3]."
+     ]
+    ],
+    "end": [
+     "The second clue sounds like science and is not. The tide in something as small as a body is far too weak to matter. The people in the first clue were not lying. Memory keeps the nights that make a good story.",
+     "La segunda pista suena a ciencia y no lo es. La marea en algo tan pequeño como un cuerpo es demasiado débil para importar. Las personas de la primera pista no mentían. La memoria guarda las noches que dan una buena historia."
+    ]
+   },
+   "own": [
+    "Look at the Moon tonight and draw its shape in your journal. Do it for a week. You will notice more than any study can give you.",
+    "Mira la Luna esta noche y dibuja su forma en tu diario. Hazlo durante una semana. Verás cosas que ningún estudio puede darte."
+   ],
+   "checks": [
+    {
+     "q": [
+      "What did the counts test?",
+      "¿Qué comprobaron los recuentos?"
+     ],
+     "options": [
+      [
+       [
+        "One claim, about births.",
+        "Una sola afirmación, sobre nacimientos."
+       ],
+       [
+        "Yes. They say nothing about sleep, or about crops, or about whether to keep a feast.",
+        "Sí. No dicen nada del sueño, ni de las cosechas, ni de si hay que celebrar una fiesta."
+       ],
+       1
+      ],
+      [
+       [
+        "All beliefs about the Moon.",
+        "Todas las creencias sobre la Luna."
+       ],
+       [
+        "A test answers the question it was built for.",
+        "Una prueba responde a la pregunta para la que se hizo."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "How could a hospital check the saying for itself?",
+      "¿Cómo podría comprobar un hospital el dicho por su cuenta?"
+     ],
+     "options": [
+      [
+       [
+        "Ask the staff which nights they remember.",
+        "Preguntar al personal qué noches recuerda."
+       ],
+       [
+        "That is where the belief came from in the first place.",
+        "De ahí salió precisamente la creencia."
+       ],
+       0
+      ],
+      [
+       [
+        "Write down every night, and only later add the Moon.",
+        "Anotar todas las noches, y añadir la Luna después."
+       ],
+       [
+        "Yes. Count first, and look for the pattern afterward.",
+        "Sí. Primero se cuenta, y luego se busca el patrón."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Lunar phase",
+      "Fase lunar"
+     ],
+     [
+      "How much of the Moon’s lit side we can see.",
+      "Cuánto vemos de la parte iluminada de la Luna."
+     ]
+    ],
+    [
+     [
+      "Confirmation bias",
+      "Sesgo de confirmación"
+     ],
+     [
+      "Noticing what fits a belief, and missing what does not.",
+      "Fijarse en lo que encaja con una creencia y no ver lo que no encaja."
+     ]
+    ],
+    [
+     [
+      "Esbat",
+      "Esbat"
+     ],
+     [
+      "A meeting of modern witches, often at the full moon.",
+      "Reunión de brujas y brujos modernos, a menudo en luna llena."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Caton’s result was shown at a meeting and online, and we have not seen a full journal article. The Moon may touch other things: whether people sleep less near the full moon is still being studied.",
+    "El resultado de Caton se presentó en un congreso y en internet, y no hemos visto un artículo completo en una revista. La Luna quizá influya en otras cosas: todavía se estudia si dormimos menos cerca de la luna llena."
+   ],
+   "sources": [
+    {
+     "title": "By the Numbers: Don’t Blame It on the Moon",
+     "who": "Solana Pyne, Discover, April 2002",
+     "url": "https://www.discovermagazine.com/by-the-numbers-dont-blame-it-on-the-moon-15058",
+     "read": "2026-12-29",
+     "for": [
+      "the count of 70 million births and Caton’s words",
+      "el recuento de 70 millones de nacimientos y las palabras de Caton"
+     ]
+    },
+    {
+     "title": "Birth Rates and the Phase of the Moon",
+     "who": "Daniel Caton, Appalachian State University",
+     "url": "https://dancaton.physics.appstate.edu/Birthrates/Birthrates.htm",
+     "read": "2026-12-29",
+     "for": [
+      "how the count was done",
+      "cómo se hizo el recuento"
+     ]
+    },
+    {
+     "title": "The influence of the lunar cycle on spontaneous deliveries in historical rural environments",
+     "who": "PubMed, 2019 (summary only)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30877906/",
+     "read": "2026-12-29",
+     "for": [
+      "the ten Spanish villages",
+      "los diez pueblos españoles"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "The Sacred Sky",
+      "El cielo sagrado"
+     ]
+    ],
+    [
+     "academy/how-sure-can-we-be.html",
+     [
+      "Academy lesson: How sure can we be?",
+      "Lección de la Academia: ¿Cuánta certeza podemos tener?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:moon",
+    "about:moonglobe",
+    "faith:islam"
+   ]
+  },
+  {
+   "id": "the-guest-star",
+   "minutes": 8,
+   "title": [
+    "The guest star",
+    "La estrella invitada"
+   ],
+   "topic": [
+    "Astronomy",
+    "Astronomía"
+   ],
+   "open": [
+    "July 1054. The sky watchers of the Chinese emperor write down something that should not be there: a new star. It is so bright that for weeks it can be seen by day. They call it a guest. After nearly two years it leaves. Turn a telescope to that place now, and you will see what the guest left behind.",
+    "Julio de 1054. Los vigilantes del cielo del emperador chino anotan algo que no debería estar ahí: una estrella nueva. Brilla tanto que durante semanas se ve de día. La llaman invitada. Tras casi dos años, se va. Apunta hoy un telescopio a ese lugar y verás lo que dejó la invitada."
+   ],
+   "plain": [
+    [
+     "Astronomy is the science of what is in the sky. For most of history the same people watched the stars to keep the calendar, to serve the gods and to read warnings for the king.",
+     "La astronomía es la ciencia de lo que hay en el cielo. Durante casi toda la historia, las mismas personas miraban las estrellas para llevar el calendario, servir a los dioses y leer avisos para el rey."
+    ],
+    [
+     "Their reasons were not ours. Their notes are still good, because they wrote down what they saw, where, and on which day.",
+     "Sus razones no eran las nuestras. Sus notas siguen siendo buenas, porque escribieron qué vieron, dónde y qué día."
+    ]
+   ],
+   "history": [
+    [
+     "The court astronomers also had to say what the star meant. The official Yang Weide reported that it announced a person of great worth, and the court congratulated the emperor [1].",
+     "Los astrónomos de la corte debían decir también qué significaba la estrella. El funcionario Yang Weide informó de que anunciaba a una persona de gran valor, y la corte felicitó al emperador [1]."
+    ],
+    [
+     "In 1921 astronomers saw that a cloud of gas in the constellation Taurus was growing. In 1928 Edwin Hubble suggested that it came from the star of 1054 [2][3], and by 1942 Nicholas Mayall and Jan Oort had confirmed it [1].",
+     "En 1921 los astrónomos vieron que una nube de gas de la constelación de Tauro crecía. En 1928 Edwin Hubble propuso que venía de la estrella de 1054 [2][3], y en 1942 Nicholas Mayall y Jan Oort lo confirmaron [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The record and the ruin",
+     "El registro y los restos"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/crab-nebula.webp",
+     "w": 900,
+     "h": 900,
+     "credit": "NASA, ESA, J. Hester and A. Loll (Arizona State University)",
+     "license": "Public domain",
+     "link": "https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg",
+     "alt": [
+      "A glowing oval cloud in space. A tangle of orange and green threads surrounds a blue-white glow, against black sky with small stars.",
+      "Una nube ovalada que brilla en el espacio. Una maraña de hilos anaranjados y verdes rodea un resplandor blanco azulado, sobre un cielo negro con estrellas pequeñas."
+     ],
+     "note": [
+      "The Crab Nebula, seen by the Hubble Space Telescope.",
+      "La nebulosa del Cangrejo, vista por el telescopio espacial Hubble."
+     ]
+    },
+    "quote": [
+     [
+      "A guest star has appeared to the south-east of Tianguan, perhaps several inches away.",
+      "Ha aparecido una estrella invitada al sureste de Tianguan, quizá a varias pulgadas."
+     ],
+     [
+      "From the official history of the Song dynasty, in English translation [1].",
+      "De la historia oficial de la dinastía Song, según una traducción inglesa [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Another Chinese record says that it was seen by day, like Venus, for 23 days [1][2][3]. It could be seen at night until April 1056 [3].",
+      "Otro registro chino dice que se vio de día, como Venus, durante 23 días [1][2][3]. De noche fue visible hasta abril de 1056 [3]."
+     ],
+     [
+      "It was not a new star. It was an old one dying, a supernova about 6,500 light-years away [1]. The iron in blood and the calcium in bones were made in stars like it, long before our Sun. That is chemistry, and you are free to find it beautiful.",
+      "No era una estrella nueva. Era una vieja que moría, una supernova a unos 6500 años luz [1]. El hierro de la sangre y el calcio de los huesos se formaron en estrellas, mucho antes que nuestro Sol. Eso es química, y puede parecerte hermoso."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Chaco Canyon",
+      "Cañón del Chaco"
+     ],
+     "text": [
+      "A rock painting in New Mexico shows a crescent, a star and a hand. It may be the star of 1054. That cannot be proved [1].",
+      "Una pintura rupestre de Nuevo México muestra una luna creciente, una estrella y una mano. Quizá sea la estrella de 1054. No se puede demostrar [1]."
+     ]
+    },
+    {
+     "name": [
+      "Europe",
+      "Europa"
+     ],
+     "text": [
+      "Six European texts have been put forward as sightings. None is certain [1], although some astronomers find several of them convincing [3].",
+      "Se han propuesto seis textos europeos como testimonios. Ninguno es seguro [1], aunque a algunos astrónomos varios les parecen convincentes [3]."
+     ]
+    },
+    {
+     "name": [
+      "Aboriginal Australia",
+      "Australia aborigen"
+     ],
+     "text": [
+      "Many Aboriginal peoples see an emu in the dark parts of the Milky Way. Its position through the year tells when emus lay their eggs.",
+      "Muchos pueblos aborígenes ven un emú en las zonas oscuras de la Vía Láctea. Su posición a lo largo del año indica cuándo ponen huevos los emús."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "Put the life of the guest star in order.",
+     "Ordena la vida de la estrella invitada."
+    ],
+    "items": [
+     [
+      [
+       "The star explodes",
+       "La estrella explota"
+      ],
+      [
+       "About 6,500 years before 1054",
+       "Unos 6500 años antes de 1054"
+      ],
+      [
+       "The light needed that long to reach us [1]. The court saw old news.",
+       "La luz tardó ese tiempo en llegar [1]. La corte vio una noticia vieja."
+      ]
+     ],
+     [
+      [
+       "Chinese watchers write down a guest star",
+       "Los vigilantes chinos anotan una estrella invitada"
+      ],
+      [
+       "July 1054",
+       "Julio de 1054"
+      ],
+      [
+       "With the place and the day. That is what makes the note useful [1].",
+       "Con el lugar y el día. Eso es lo que hace útil la nota [1]."
+      ]
+     ],
+     [
+      [
+       "It can no longer be seen",
+       "Deja de verse"
+      ],
+      [
+       "April 1056",
+       "Abril de 1056"
+      ],
+      [
+       "The astronomers noted its going as well [3].",
+       "Los astrónomos anotaron también su partida [3]."
+      ]
+     ],
+     [
+      [
+       "Astronomers see that the cloud is growing",
+       "Los astrónomos ven que la nube crece"
+      ],
+      [
+       "1921",
+       "1921"
+      ],
+      [
+       "Something that spreads must once have been small [1].",
+       "Algo que se extiende tuvo que ser pequeño alguna vez [1]."
+      ]
+     ],
+     [
+      [
+       "The cloud and the guest are shown to be the same",
+       "Se demuestra que la nube y la invitada son lo mismo"
+      ],
+      [
+       "1942",
+       "1942"
+      ],
+      [
+       "An astronomer needed a historian of China, and the other way around [1].",
+       "La astronomía necesitó a la historia de China, y al revés [1]."
+      ]
+     ]
+    ],
+    "end": [
+     "The meaning given at court was forgotten. The observation is still in use after almost a thousand years.",
+     "El sentido que le dio la corte se olvidó. La observación sigue usándose casi mil años después."
+    ]
+   },
+   "own": [
+    "Go outside on a clear night, find one star, and write down where it is and at what time. That is a real observation.",
+    "Sal una noche despejada, busca una estrella y escribe dónde está y a qué hora. Es una observación de verdad."
+   ],
+   "checks": [
+    {
+     "q": [
+      "The court also read the star as an omen. Can we still trust the record?",
+      "La corte también leyó la estrella como un presagio. ¿Podemos fiarnos del registro?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, for what was seen, because it can be checked against the sky.",
+        "Sí, en cuanto a lo que se vio, porque se puede comparar con el cielo."
+       ],
+       [
+        "Yes. The cloud sits near where they said. Take the watching and leave the omen.",
+        "Sí. La nube está cerca de donde dijeron. Quédate con la observación y deja el presagio."
+       ],
+       1
+      ],
+      [
+       [
+        "No, superstition spoils everything.",
+        "No, la superstición lo estropea todo."
+       ],
+       [
+        "Then we would lose the best record of the star that there is.",
+        "Entonces perderíamos el mejor registro que hay de la estrella."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why is the painting at Chaco Canyon only a “maybe”?",
+      "¿Por qué la pintura del cañón del Chaco es solo un «quizá»?"
+     ],
+     "options": [
+      [
+       [
+        "A star beside a moon could be Venus.",
+        "Una estrella junto a una luna podría ser Venus."
+       ],
+       [
+        "Yes, and nobody left a date [1].",
+        "Sí, y nadie dejó una fecha [1]."
+       ],
+       1
+      ],
+      [
+       [
+        "The people there did not look at the sky.",
+        "La gente de allí no miraba el cielo."
+       ],
+       [
+        "They surely did. The doubt is about this one picture.",
+        "Seguro que sí. La duda es sobre esta imagen."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Supernova",
+      "Supernova"
+     ],
+     [
+      "The explosion of a star.",
+      "La explosión de una estrella."
+     ]
+    ],
+    [
+     [
+      "Nebula",
+      "Nebulosa"
+     ],
+     [
+      "A cloud of gas and dust in space.",
+      "Nube de gas y polvo en el espacio."
+     ]
+    ],
+    [
+     [
+      "Light-year",
+      "Año luz"
+     ],
+     [
+      "The distance light travels in a year, about 9.5 trillion kilometers.",
+      "La distancia que recorre la luz en un año, unos 9,5 billones de kilómetros."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The nebula does not lie where the text puts it. It is on the opposite side of the star Tianguan [3], and the reason is still argued about. The distance is known only roughly [3]. For the words of the records we rest on translations.",
+    "La nebulosa no está donde dice el texto. Está al lado opuesto de la estrella Tianguan [3], y la razón se sigue discutiendo. La distancia solo se conoce de forma aproximada [3]. Para las palabras de los registros nos apoyamos en traducciones."
+   ],
+   "sources": [
+    {
+     "title": "SN 1054",
+     "who": "Wikipedia, for the records in translation",
+     "url": "https://en.wikipedia.org/wiki/SN_1054",
+     "read": "2026-12-29",
+     "for": [
+      "the words of the records, the omen and the proof of 1942",
+      "las palabras de los registros, el presagio y la prueba de 1942"
+     ]
+    },
+    {
+     "title": "Benchmarks: July 4, 1054: “Birth” of the Crab Nebula",
+     "who": "Earth magazine",
+     "url": "https://www.earthmagazine.org/article/benchmarks-july-4-1054-birth-crab-nebula/",
+     "read": "2026-12-29",
+     "for": [
+      "the days in daylight, and Hubble’s idea",
+      "los días a plena luz, y la idea de Hubble"
+     ]
+    },
+    {
+     "title": "A Re-interpretation of Historical References to the Supernova of 1054 AD",
+     "who": "G. W. Collins, W. P. Claspy and J. C. Martin, 1999",
+     "url": "https://arxiv.org/pdf/astro-ph/9904285",
+     "read": "2026-12-29",
+     "for": [
+      "how long it was seen, the wrong direction and the European texts",
+      "cuánto tiempo se vio, la dirección equivocada y los textos europeos"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "The Sacred Sky",
+      "El cielo sagrado"
+     ]
+    ]
+   ],
+   "about": [
+    "about:armillary",
+    "about:astrolabe"
+   ]
+  },
+  {
+   "id": "the-first-birth-chart",
+   "minutes": 9,
+   "title": [
+    "The oldest birth charts",
+    "Las cartas natales más antiguas"
+   ],
+   "topic": [
+    "Historical astrology",
+    "Astrología histórica"
+   ],
+   "open": [
+    "Babylon, 410 BCE. A child is born, and someone presses into wet clay where the planets stood. It is one of the two oldest birth charts we know. Twenty-four centuries later a young physicist asked 28 respected astrologers to take a test. Leading astrologers had looked over the rules and called them fair. Then the answers were counted.",
+    "Babilonia, año 410 antes de nuestra era. Nace una criatura, y alguien graba en barro húmedo dónde estaban los planetas. Es una de las dos cartas natales más antiguas que conocemos. Veinticuatro siglos después, un joven físico pidió a 28 astrólogos respetados que hicieran una prueba. Astrólogos destacados habían revisado las reglas y las consideraron justas. Luego se contaron las respuestas."
+   ],
+   "plain": [
+    [
+     "Astronomy asks what the stars are and how they move. Astrology asks what they mean for people. For two thousand years the two were hardly separate, and many great astronomers cast horoscopes.",
+     "La astronomía pregunta qué son las estrellas y cómo se mueven. La astrología pregunta qué significan para la gente. Durante dos mil años apenas se separaron, y muchos grandes astrónomos hicieron horóscopos."
+    ],
+    [
+     "Today they are different things. Astronomy is a science. Astrology is a tradition with a long history, which many people enjoy and find meaning in. Its predictions have not held up in careful tests.",
+     "Hoy son cosas distintas. La astronomía es una ciencia. La astrología es una tradición con una larga historia, con la que mucha gente disfruta y en la que encuentra sentido. Sus predicciones no han resistido pruebas cuidadosas."
+    ]
+   ],
+   "history": [
+    [
+     "About thirty Babylonian birth charts survive, from 410 to 69 BCE. Most list where the Sun, the Moon and the planets stood, and stop there. A few, mainly from the city of Uruk, add a forecast [1][2].",
+     "Se conservan unas treinta cartas natales babilonias, de 410 a 69 antes de nuestra era. La mayoría anota dónde estaban el Sol, la Luna y los planetas, y ahí se detiene. Unas pocas, sobre todo de la ciudad de Uruk, añaden un pronóstico [1][2]."
+    ],
+    [
+     "Greek astrologers in Egypt added the sign rising at the hour of birth, the horoskopos. The word horoscope comes from there [2]. It spread to India, to the Islamic world and to Europe.",
+     "Los astrólogos griegos de Egipto añadieron el signo que asoma en la hora del nacimiento, el horoskopos. De ahí viene la palabra horóscopo [2]. Se extendió a la India, al mundo islámico y a Europa."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "What the tablets promise",
+     "Lo que prometen las tablillas"
+    ],
+    "quote": [
+     [
+      "His days will be long. … He will have sons.",
+      "Sus días serán largos. … Tendrá hijos."
+     ],
+     [
+      "Forecasts on Babylonian birth charts, in the English of Alexander Jones [2].",
+      "Pronósticos de cartas natales babilonias, según la versión inglesa de Alexander Jones [2]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "The test of 1985",
+       "La prueba de 1985"
+      ],
+      [
+       "28 astrologers from Europe and the United States, recommended through one of their own organizations [3][4]",
+       "28 astrólogos de Europa y Estados Unidos, recomendados a través de una de sus propias organizaciones [3][4]"
+      ]
+     ],
+     [
+      [
+       "The task",
+       "La tarea"
+      ],
+      [
+       "For each birth chart, pick the right person’s personality profile out of three [4]",
+       "Para cada carta natal, elegir entre tres perfiles de personalidad el de la persona correcta [4]"
+      ]
+     ],
+     [
+      [
+       "Pure guessing gives",
+       "Adivinar al azar da"
+      ],
+      [
+       "One in three [4]",
+       "Uno de cada tres [4]"
+      ]
+     ],
+     [
+      [
+       "The astrologers expected",
+       "Los astrólogos esperaban"
+      ],
+      [
+       "At least half [4]",
+       "Al menos la mitad [4]"
+      ]
+     ],
+     [
+      [
+       "They got",
+       "Acertaron"
+      ],
+      [
+       "34 in 100 [4]",
+       "34 de cada 100 [4]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "What do parents hope for a child? A long life, a family, good fortune. The clay is moving because the wishes are so ordinary.",
+      "¿Qué espera una familia para un hijo? Una vida larga, una familia, buena suerte. El barro conmueve porque los deseos son tan corrientes."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "In India",
+      "En la India"
+     ],
+     "text": [
+      "Many Hindu families still have a chart drawn for a newborn, and consult it before a wedding.",
+      "Muchas familias hindúes todavía encargan una carta para un recién nacido y la consultan antes de una boda."
+     ]
+    },
+    {
+     "name": [
+      "Those who objected",
+      "Quienes se opusieron"
+     ],
+     "text": [
+      "Augustine pointed to twins, who are born under the same sky and can lead quite different lives.",
+      "Agustín señaló a los gemelos, que nacen bajo el mismo cielo y pueden tener vidas muy distintas."
+     ]
+    },
+    {
+     "name": [
+      "A mirror",
+      "Un espejo"
+     ],
+     "text": [
+      "Some people who love astrology do not expect it to be true in a laboratory. A chart gives them words and a quiet hour to think about themselves.",
+      "Hay quien ama la astrología sin esperar que sea cierta en un laboratorio. Una carta le da palabras y una hora tranquila para pensar en sí."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "You are writing one sentence about the test of 1985. Which is fair?",
+     "Escribes una sola frase sobre la prueba de 1985. ¿Cuál es justa?"
+    ],
+    "options": [
+     [
+      [
+       "“Science has proved that astrology is worthless.”",
+       "«La ciencia ha demostrado que la astrología no vale nada.»"
+      ],
+      [
+       "Too wide. The test did not ask whether a chart can comfort someone or start a good talk.",
+       "Demasiado amplia. La prueba no preguntaba si una carta puede consolar a alguien o abrir una buena conversación."
+      ],
+      0
+     ],
+     [
+      [
+       "“In a test that leading astrologers had called fair, the astrologers did no better than guessing.”",
+       "«En una prueba que astrólogos destacados consideraron justa, los astrólogos no acertaron más que al azar.»"
+      ],
+      [
+       "Yes. It says what was done and what came out [3][4].",
+       "Sí. Dice qué se hizo y qué salió [3][4]."
+      ],
+      1
+     ],
+     [
+      [
+       "“The astrologers got one in three right, so there is something in it.”",
+       "«Los astrólogos acertaron uno de cada tres, así que algo hay.»"
+      ],
+      [
+       "One in three is just what a coin with three sides would give.",
+       "Uno de cada tres es justo lo que daría un dado de tres caras."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "Always ask what guessing would have given. Without that number, 34 in 100 sounds like a success.",
+     "Pregunta siempre cuánto se acertaría al azar. Sin ese número, 34 de cada 100 suena a éxito."
+    ]
+   },
+   "own": [
+    "Read a horoscope for a sign that is not yours. How much of it fits you anyway?",
+    "Lee el horóscopo de un signo que no es el tuyo. ¿Cuánto te encaja de todos modos?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why was it important that astrologers approved the rules beforehand?",
+      "¿Por qué importaba que hubiera astrólogos que aprobaran antes las reglas?"
+     ],
+     "options": [
+      [
+       [
+        "So nobody could change the rules after seeing the result.",
+        "Para que nadie pudiera cambiar las reglas después de ver el resultado."
+       ],
+       [
+        "Yes. Agree on what would count, and only then look.",
+        "Sí. Primero se acuerda qué contaría, y solo después se mira."
+       ],
+       1
+      ],
+      [
+       [
+        "To be polite.",
+        "Por cortesía."
+       ],
+       [
+        "Polite too. But it did more than that.",
+        "También es cortés. Pero sirvió para más."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Did the Babylonians waste their time?",
+      "¿Perdieron el tiempo los babilonios?"
+     ],
+     "options": [
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "Their centuries of careful records helped to build astronomy.",
+        "Sus siglos de registros cuidadosos ayudaron a construir la astronomía."
+       ],
+       0
+      ],
+      [
+       [
+        "No. They watched the sky with great care, whatever they made of it.",
+        "No. Observaron el cielo con gran cuidado, sacaran lo que sacaran de ello."
+       ],
+       [
+        "Yes. Good data can outlive the theory it was collected for.",
+        "Así es. Unos buenos datos pueden sobrevivir a la teoría por la que se recogieron."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Horoscope",
+      "Horóscopo"
+     ],
+     [
+      "A chart of the sky at a moment, and the reading of it.",
+      "Carta del cielo en un momento dado, y su lectura."
+     ]
+    ],
+    [
+     [
+      "Zodiac",
+      "Zodiaco"
+     ],
+     [
+      "The belt of sky, in twelve parts, through which the Sun, Moon and planets seem to move.",
+      "La franja del cielo, dividida en doce partes, por la que parecen moverse el Sol, la Luna y los planetas."
+     ]
+    ],
+    [
+     [
+      "Double-blind",
+      "Doble ciego"
+     ],
+     [
+      "A test in which neither side knows the right answers while it is going on.",
+      "Prueba en la que ninguna de las dos partes sabe las respuestas mientras se hace."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Defenders of astrology have criticized how the 1985 test was analyzed, and one test is never the last word. A first part of it settled nothing, and its author said so [4].",
+    "Defensores de la astrología han criticado cómo se analizó la prueba de 1985, y una sola prueba nunca es la última palabra. Una primera parte no resolvió nada, y el propio autor lo dijo [4]."
+   ],
+   "sources": [
+    {
+     "title": "Review of a study of Babylonian horoscopes",
+     "who": "Bryn Mawr Classical Review, 2005",
+     "url": "https://bmcr.brynmawr.edu/2005/2005.06.29/",
+     "read": "2026-12-29",
+     "for": [
+      "the number, the dates and the cities",
+      "el número, las fechas y las ciudades"
+     ]
+    },
+    {
+     "title": "The Horoscope Casters",
+     "who": "Alexander Jones, Archaeology Odyssey, 2000",
+     "url": "https://archive.nyu.edu/bitstream/2451/59909/2/Jones%202000%20The%20horoscope%20casters%20Archaeology%20Odyssey.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the forecasts and what the Greeks added",
+      "los pronósticos y lo que añadieron los griegos"
+     ]
+    },
+    {
+     "title": "Shawn Carlson",
+     "who": "Wikipedia, for the people in the test",
+     "url": "https://en.wikipedia.org/wiki/Shawn_Carlson",
+     "read": "2026-12-29",
+     "for": [
+      "the 28 astrologers and the agreed rules",
+      "los 28 astrólogos y las reglas acordadas"
+     ]
+    },
+    {
+     "title": "A double-blind test of astrology",
+     "who": "Shawn Carlson, Nature 318, 1985, copy at eScholarship",
+     "url": "https://escholarship.org/content/qt0b40b045/qt0b40b045_noSplash_aa3bf76a6b22470b8665af02a57d27ae.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the task and the numbers",
+      "la tarea y los números"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "The Sacred Sky",
+      "El cielo sagrado"
+     ]
+    ],
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:astrolabe",
+    "about:key"
+   ]
+  },
+  {
+   "id": "i-am-the-river",
+   "minutes": 9,
+   "title": [
+    "I am the river",
+    "Yo soy el río"
+   ],
+   "topic": [
+    "Nature-centered beliefs",
+    "Creencias centradas en la naturaleza"
+   ],
+   "open": [
+    "In March 2017 the parliament of New Zealand passed a law that says a river is a person. It has rights and duties, and two people to speak for it. Newspapers around the world found it odd. For the Māori of the Whanganui River the odd thing was that it had taken so long.",
+    "En marzo de 2017 el parlamento de Nueva Zelanda aprobó una ley que dice que un río es una persona. Tiene derechos y deberes, y dos personas que hablan por él. A periódicos de todo el mundo les pareció raro. A los maoríes del río Whanganui lo raro les pareció que hubiera tardado tanto."
+   ],
+   "plain": [
+    [
+     "In many traditions a mountain, a river or a forest is not a thing that belongs to people. It is a relative, an ancestor or a neighbor, and there are duties in both directions.",
+     "En muchas tradiciones una montaña, un río o un bosque no es una cosa que pertenece a la gente. Es un pariente, un antepasado o un vecino, y hay deberes en los dos sentidos."
+    ],
+    [
+     "Outsiders have often put all this under one word, such as “nature worship”. The peoples themselves have their own words, and their own reasons.",
+     "Quienes miraban desde fuera han metido a menudo todo esto en una sola palabra, como «culto a la naturaleza». Los propios pueblos tienen sus palabras y sus razones."
+    ]
+   ],
+   "history": [
+    [
+     "The Whanganui chiefs signed the Treaty of Waitangi with the British Crown in 1840. The Crown broke it. In 1903 a clause in a law about coal mines quietly gave the riverbed to the government. The river’s people fought in court for generations, in one of the longest legal cases in the country [1].",
+     "Los jefes de Whanganui firmaron en 1840 el Tratado de Waitangi con la Corona británica. La Corona lo incumplió. En 1903, una cláusula de una ley sobre minas de carbón dio sin ruido el lecho del río al gobierno. La gente del río peleó en los tribunales durante generaciones, en uno de los pleitos más largos del país [1]."
+    ],
+    [
+     "The law of 2017 ended that case. In it the Crown “unreservedly apologises” for having breached the treaty [2].",
+     "La ley de 2017 cerró ese pleito. En ella la Corona «unreservedly apologises», pide perdón sin reservas, por haber incumplido el tratado [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Te Awa Tupua Act 2017",
+     "Ley Te Awa Tupua de 2017"
+    ],
+    "quote": [
+     [
+      "Te Awa Tupua is a legal person and has all the rights, powers, duties, and liabilities of a legal person.",
+      "Te Awa Tupua es una persona jurídica y tiene todos los derechos, poderes, deberes y responsabilidades de una persona jurídica."
+     ],
+     [
+      "Section 14 of the Act [2].",
+      "Artículo 14 de la ley [2]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Another section says what Te Awa Tupua is: “an indivisible and living whole”, the river “from the mountains to the sea” [2]. This is Māori thought, written into the law of a modern state in its own words.",
+      "Otro artículo dice qué es Te Awa Tupua: «an indivisible and living whole», un todo indivisible y vivo, el río desde las montañas hasta el mar [2]. Es pensamiento maorí, escrito con sus propias palabras en la ley de un Estado moderno."
+     ],
+     [
+      "The elder Piki Waretini gives the old saying: “Ko au te awa, ko te awa ko au.” I am the river, the river is me [1].",
+      "La anciana Piki Waretini cita el viejo dicho: «Ko au te awa, ko te awa ko au». Yo soy el río, el río es yo [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Shinto",
+      "Sintoísmo"
+     ],
+     "text": [
+      "A great tree or a rock with a straw rope around it is a place where a kami is honored.",
+      "Un gran árbol o una roca rodeados por una cuerda de paja son un lugar donde se honra a un kami."
+     ]
+    },
+    {
+     "name": [
+      "Hinduism",
+      "Hinduismo"
+     ],
+     "text": [
+      "The Ganges is a goddess, Ganga. Millions bathe in her, and many fight to keep her clean.",
+      "El Ganges es una diosa, Ganga. Millones de personas se bañan en ella, y muchas luchan por mantenerla limpia."
+     ]
+    },
+    {
+     "name": [
+      "Ecology",
+      "Ecología"
+     ],
+     "text": [
+      "A biologist can also say that a river is one connected system, from spring to sea. It is a different kind of sentence, and it leads to some of the same care.",
+      "Una bióloga también puede decir que un río es un sistema conectado, del manantial al mar. Es otra clase de frase, y lleva en parte al mismo cuidado."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "views",
+    "ask": [
+     "Who is the river? Open the four answers.",
+     "¿Quién es el río? Abre las cuatro respuestas."
+    ],
+    "views": [
+     [
+      [
+       "Piki Waretini, elder",
+       "Piki Waretini, anciana"
+      ],
+      [
+       "I am the river, the river is me [1].",
+       "Yo soy el río, el río es yo [1]."
+      ]
+     ],
+     [
+      [
+       "Gerrard Albert, who led the tribes’ governing body",
+       "Gerrard Albert, que presidió el órgano de gobierno de las tribus"
+      ],
+      [
+       "The law recognizes something that was already there. He speaks of duties toward each other more than of rights, and of “the river that completes me” [1].",
+       "La ley reconoce algo que ya existía. Habla de deberes mutuos más que de derechos, y de «the river that completes me», el río que me completa [1]."
+      ]
+     ],
+     [
+      [
+       "The law",
+       "La ley"
+      ],
+      [
+       "A legal person, as a company can be one. Existing private property rights in the river stay as they were [2].",
+       "Una persona jurídica, como puede serlo una empresa. Los derechos de propiedad privada que ya existían en el río siguen igual [2]."
+      ]
+     ],
+     [
+      [
+       "A skeptic",
+       "Alguien que duda"
+      ],
+      [
+       "A river cannot sign a paper or stand in court. Other people will always speak for it, so ask who they are. (We wrote this one ourselves. It is a question often asked.)",
+       "Un río no puede firmar un papel ni presentarse ante un tribunal. Siempre hablarán otros por él, así que pregunta quiénes son. (Esta la escribimos nosotros. Es una pregunta frecuente.)"
+      ]
+     ]
+    ],
+    "end": [
+     "The skeptic’s question also fits a company, a small child and a state. We already let people speak for those who cannot. The Māori answer is that those who belong to the river should do it.",
+     "La pregunta de quien duda sirve también para una empresa, un niño pequeño y un Estado. Ya dejamos que haya personas que hablen por quienes no pueden. La respuesta maorí es que deben hacerlo quienes pertenecen al río."
+    ]
+   },
+   "own": [
+    "Which place do you belong to, instead of it belonging to you? What do you owe it?",
+    "¿A qué lugar perteneces tú, en vez de pertenecerte él a ti? ¿Qué le debes?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Did the law give the river back to the tribes?",
+      "¿Devolvió la ley el río a las tribus?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, they own it now.",
+        "Sí, ahora es suyo."
+       ],
+       [
+        "Not in the sense of ownership [1]. The idea is that nobody owns a person.",
+        "No como propiedad [1]. La idea es que nadie es dueño de una persona."
+       ],
+       0
+      ],
+      [
+       [
+        "No. It recognized the river itself, and apologized.",
+        "No. Reconoció al río mismo, y pidió perdón."
+       ],
+       [
+        "Yes. Many see it as a great step, and it is not everything that was taken.",
+        "Así es. Mucha gente lo ve como un gran paso, y no es todo lo que se quitó."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Someone from elsewhere wants to use “I am the river” as a slogan for a spa. What is the matter with that?",
+      "Alguien de otro lugar quiere usar «Yo soy el río» como lema de un balneario. ¿Qué problema hay?"
+     ],
+     "options": [
+      [
+       [
+        "Nothing, words are free.",
+        "Ninguno, las palabras son libres."
+       ],
+       [
+        "The words carry a people’s ancestors and a fight of generations.",
+        "Esas palabras llevan consigo a los antepasados de un pueblo y una lucha de generaciones."
+       ],
+       0
+      ],
+      [
+       [
+        "It takes the words and leaves out the people.",
+        "Toma las palabras y deja fuera a la gente."
+       ],
+       [
+        "Yes. Quote it, name whose it is, and tell the story.",
+        "Sí. Cítalo, di de quién es y cuenta la historia."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Legal person",
+      "Persona jurídica"
+     ],
+     [
+      "Something that the law treats as able to have rights and duties, such as a company.",
+      "Algo que la ley trata como capaz de tener derechos y deberes, como una empresa."
+     ]
+    ],
+    [
+     [
+      "Iwi",
+      "Iwi"
+     ],
+     [
+      "A Māori people or tribe.",
+      "Pueblo o tribu maorí."
+     ]
+    ],
+    [
+     [
+      "Animism",
+      "Animismo"
+     ],
+     [
+      "An outsider’s word for seeing life or spirit in the whole world.",
+      "Palabra de quienes miran desde fuera para la idea de que todo el mundo tiene vida o espíritu."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We read the law and one long article. We are not Māori, and whether the law has changed the state of the water is a question for later years and for the people who live there.",
+    "Leímos la ley y un artículo largo. No somos maoríes, y si la ley ha cambiado el estado del agua es una pregunta para los próximos años y para la gente que vive allí."
+   ],
+   "sources": [
+    {
+     "title": "This river in New Zealand is a legal person. How will it use its voice?",
+     "who": "Kennedy Warne, National Geographic",
+     "url": "https://www.nationalgeographic.com/culture/article/maori-river-in-new-zealand-is-a-legal-person-article",
+     "read": "2026-12-29",
+     "for": [
+      "the history and the words of Piki Waretini and Gerrard Albert",
+      "la historia y las palabras de Piki Waretini y Gerrard Albert"
+     ]
+    },
+    {
+     "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+     "who": "New Zealand Legislation",
+     "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/",
+     "read": "2026-12-29",
+     "for": [
+      "the sections quoted, the apology and property rights",
+      "los artículos citados, la disculpa y los derechos de propiedad"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/shinto.html",
+     [
+      "Shinto",
+      "Sintoísmo"
+     ]
+    ],
+    [
+     "belief/lakota.html",
+     [
+      "Lakota religion",
+      "Religión lakota"
+     ]
+    ],
+    [
+     "belief/haudenosaunee.html",
+     [
+      "Haudenosaunee",
+      "Haudenosaunee"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:shinto",
+    "about:branch",
+    "about:seashell"
+   ]
+  },
+  {
+   "id": "the-shoe-in-the-chimney",
+   "minutes": 8,
+   "title": [
+    "The shoe in the chimney",
+    "El zapato en la chimenea"
+   ],
+   "topic": [
+    "Material culture",
+    "Cultura material"
+   ],
+   "open": [
+    "A family in an old English house takes down a wall beside the chimney. Out falls a shoe. It is small, worn through, a child’s, and at least 150 years old. Someone put it there with care and closed the wall. It has happened in about two thousand houses, and no one has ever found a line of writing from the time that says why.",
+    "Una familia de una vieja casa inglesa derriba una pared junto a la chimenea. Cae un zapato. Es pequeño, está gastado, es de niño, y tiene al menos 150 años. Alguien lo puso allí con cuidado y cerró la pared. Ha pasado en unas dos mil casas, y nadie ha encontrado una sola línea escrita de la época que diga por qué."
+   ],
+   "plain": [
+    [
+     "Material culture means the things people make, use and leave behind. Books tell us what a few people thought. Things tell us what many people did.",
+     "Cultura material son las cosas que la gente hace, usa y deja. Los libros nos dicen lo que pensaban unos pocos. Las cosas nos dicen lo que hacían muchos."
+    ],
+    [
+     "A thing cannot speak. It answers other questions: where was it, what state was it in, what was next to it, and how many more are there?",
+     "Una cosa no puede hablar. Responde a otras preguntas: ¿dónde estaba, en qué estado, qué había al lado, y cuántas más hay?"
+    ]
+   ],
+   "history": [
+    [
+     "Northampton, an old town of shoemakers, keeps a list of such finds. It had 129 entries in 1969 and close to 2,000 some fifty years later [2]. The museum there says that the earliest it knows were hidden about 1500 [3]. Another account goes back to choir stalls of 1308 in Winchester Cathedral [1].",
+     "Northampton, una vieja ciudad de zapateros, lleva una lista de estos hallazgos. Tenía 129 entradas en 1969 y casi 2000 unos cincuenta años después [2]. El museo de la ciudad dice que los más antiguos que conoce se escondieron hacia 1500 [3]. Otra versión se remonta a la sillería del coro de la catedral de Winchester, de 1308 [1]."
+    ],
+    [
+     "Almost half are from the 1800s. After that the custom slowly died out [1].",
+     "Casi la mitad son del siglo XIX. Después la costumbre se fue apagando [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The shoes on the list",
+     "Los zapatos de la lista"
+    ],
+    "facts": [
+     [
+      [
+       "Where",
+       "Dónde"
+      ],
+      [
+       "Most often in chimneys and by hearths, then under floors, in ceilings and roofs [1]",
+       "Sobre todo en chimeneas y junto al hogar, y luego bajo suelos, en techos y tejados [1]"
+      ]
+     ],
+     [
+      [
+       "State",
+       "Estado"
+      ],
+      [
+       "Almost 98 in 100 had been worn [1][3], and many had been mended [1]",
+       "Casi 98 de cada 100 estaban usados [1][3], y muchos remendados [1]"
+      ]
+     ],
+     [
+      [
+       "Whose",
+       "De quién"
+      ],
+      [
+       "About half belonged to children [1]",
+       "Cerca de la mitad eran de niños [1]"
+      ]
+     ],
+     [
+      [
+       "How many",
+       "Cuántos"
+      ],
+      [
+       "Mostly one, seldom a pair [1][2]",
+       "Casi siempre uno, rara vez un par [1][2]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Each of these could be chance. Together they are a pattern. Rubbish does not come one shoe at a time, beside the fire, in two thousand houses.",
+      "Cada uno de estos datos podría ser casual. Juntos son un patrón. La basura no aparece de un zapato en uno, junto al fuego, en dos mil casas."
+     ],
+     [
+      "Most scholars think that the shoe was meant to guard the house where evil could come in [1][2]. A shoe keeps the shape of the foot. It is almost a person. Ceri Houlbrook, who has studied the finds, warns that there may be more than one reason, and that no record from the time explains it [2].",
+      "La mayoría de los especialistas piensa que el zapato debía proteger la casa allí por donde podía entrar el mal [1][2]. Un zapato guarda la forma del pie. Es casi una persona. Ceri Houlbrook, que ha estudiado los hallazgos, advierte que puede haber más de una razón, y que ningún documento de la época lo explica [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "On the doorpost",
+      "En la jamba de la puerta"
+     ],
+     "text": [
+      "Jewish homes have a mezuzah at the door, a small case with words from the Torah. Here we know the reason, because the text itself gives it.",
+      "Los hogares judíos tienen en la puerta una mezuzá, un estuche pequeño con palabras de la Torá. Aquí conocemos la razón, porque la da el propio texto."
+     ]
+    },
+    {
+     "name": [
+      "Under the floor",
+      "Bajo el suelo"
+     ],
+     "text": [
+      "In Mesopotamia small clay figures were buried under houses as guards. Tablets tell how it was done.",
+      "En Mesopotamia se enterraban bajo las casas figuritas de barro como guardianes. Hay tablillas que explican cómo se hacía."
+     ]
+    },
+    {
+     "name": [
+      "Builders today",
+      "Albañiles de hoy"
+     ],
+     "text": [
+      "Some still put a coin, a newspaper or a signed brick into a wall. Ask them why, and they may say: it is just what you do.",
+      "Algunos todavía ponen en una pared una moneda, un periódico o un ladrillo firmado. Pregúntales por qué, y quizá digan: es lo que se hace."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "You find a worn child’s shoe inside a chimney wall. What do you know, and what do you suppose?",
+     "Encuentras un zapato gastado de niño dentro de la pared de una chimenea. ¿Qué sabes y qué supones?"
+    ],
+    "bins": [
+     [
+      "I know it",
+      "Lo sé"
+     ],
+     [
+      "I suppose it",
+      "Lo supongo"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "Somebody wore it for a long time.",
+       "Alguien lo llevó mucho tiempo."
+      ],
+      "bin": 0,
+      "reply": [
+       "The sole says so.",
+       "Lo dice la suela."
+      ]
+     },
+     {
+      "text": [
+       "It was put there to keep out witches.",
+       "Lo pusieron para que no entraran brujas."
+      ],
+      "bin": 1,
+      "reply": [
+       "The favorite explanation, and a reasonable one. No text from the time confirms it [2].",
+       "La explicación preferida, y es razonable. Ningún texto de la época la confirma [2]."
+      ]
+     },
+     {
+      "text": [
+       "The child had died.",
+       "El niño había muerto."
+      ],
+      "bin": 1,
+      "reply": [
+       "A sad story comes to mind at once. Nothing in the shoe shows it. Children also outgrow shoes.",
+       "Enseguida viene a la mente una historia triste. Nada en el zapato la muestra. A los niños también se les quedan pequeños."
+      ]
+     },
+     {
+      "text": [
+       "It got there when the wall was open.",
+       "Llegó allí cuando la pared estaba abierta."
+      ],
+      "bin": 0,
+      "reply": [
+       "So the date of the wall can help to date the shoe, and the other way around.",
+       "Así la fecha de la pared ayuda a fechar el zapato, y al revés."
+      ]
+     }
+    ],
+    "end": [
+     "If you ever find one, leave it where it is, take a picture, and tell a museum. Many were thrown away before anyone knew that they mattered [2].",
+     "Si alguna vez encuentras uno, déjalo donde está, haz una foto y avisa a un museo. Muchos se tiraron antes de que nadie supiera que importaban [2]."
+    ]
+   },
+   "own": [
+    "Choose one worn thing in your home. What would a stranger learn from it, and what would they get wrong?",
+    "Elige una cosa gastada de tu casa. ¿Qué aprendería de ella una persona desconocida, y en qué se equivocaría?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why did nobody write the custom down?",
+      "¿Por qué nadie dejó escrita la costumbre?"
+     ],
+     "options": [
+      [
+       [
+        "We do not know. It may have been secret, or too ordinary to mention.",
+        "No lo sabemos. Quizá era un secreto, o algo demasiado corriente para mencionarlo."
+       ],
+       [
+        "Yes. Both kinds of thing leave gaps in the records.",
+        "Sí. Las dos clases de cosas dejan huecos en los documentos."
+       ],
+       1
+      ],
+      [
+       [
+        "Because it never existed.",
+        "Porque nunca existió."
+       ],
+       [
+        "Two thousand shoes say that it did.",
+        "Dos mil zapatos dicen que sí."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What makes the list at Northampton so valuable?",
+      "¿Por qué es tan valiosa la lista de Northampton?"
+     ],
+     "options": [
+      [
+       [
+        "It holds the most beautiful shoe.",
+        "Contiene el zapato más bonito."
+       ],
+       [
+        "Most are old and broken. That is the point.",
+        "Casi todos están viejos y rotos. De eso se trata."
+       ],
+       0
+      ],
+      [
+       [
+        "It turns single oddities into a pattern.",
+        "Convierte rarezas sueltas en un patrón."
+       ],
+       [
+        "Yes. One shoe is a curiosity. Two thousand are evidence.",
+        "Sí. Un zapato es una curiosidad. Dos mil son una prueba."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Apotropaic",
+      "Apotropaico"
+     ],
+     [
+      "Meant to turn evil away.",
+      "Destinado a alejar el mal."
+     ]
+    ],
+    [
+     [
+      "Hearth",
+      "Hogar"
+     ],
+     [
+      "The place in a house where the fire burns.",
+      "El lugar de la casa donde arde el fuego."
+     ]
+    ],
+    [
+     [
+      "Index",
+      "Índice"
+     ],
+     [
+      "Here, a kept list of finds that lets us compare them.",
+      "Aquí, una lista de hallazgos que permite compararlos."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The list holds what people reported. Chimneys are often opened by builders, and that may be one reason why so many shoes seem to come from there.",
+    "La lista recoge lo que la gente comunicó. Las chimeneas se abren a menudo en las obras, y quizá esa sea una razón de que tantos zapatos parezcan venir de allí."
+   ],
+   "sources": [
+    {
+     "title": "Concealed shoes",
+     "who": "Wikipedia, for June Swann’s figures",
+     "url": "https://en.wikipedia.org/wiki/Concealed_shoes",
+     "read": "2026-12-29",
+     "for": [
+      "where the shoes were, their state and their age",
+      "dónde estaban los zapatos, su estado y su edad"
+     ]
+    },
+    {
+     "title": "The Other Shoe: Fragmentation in the Post-Medieval Home",
+     "who": "Ceri Houlbrook, University of Hertfordshire",
+     "url": "https://uhra.herts.ac.uk/id/eprint/5906/1/The_Other_Shoe_Proof.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the growth of the list, the theories and the missing records",
+      "el crecimiento de la lista, las teorías y la falta de documentos"
+     ]
+    },
+    {
+     "title": "Concealed shoes",
+     "who": "Northampton Museums",
+     "url": "https://northamptonmuseums.wordpress.com/2012/06/19/concealed-shoes/",
+     "read": "2026-12-29",
+     "for": [
+      "the earliest shoes, and their worn state",
+      "los zapatos más antiguos y su desgaste"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/witches.html",
+     [
+      "Those accused as witches",
+      "Las personas acusadas de brujería"
+     ]
+    ],
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:brazier",
+    "about:mirror"
+   ]
+  }
+ ]
+}
