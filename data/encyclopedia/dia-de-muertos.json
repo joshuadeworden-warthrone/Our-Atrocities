@@ -221,5 +221,22 @@
     "Escrito"
    ]
   }
- ]
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/dia-de-muertos.webp",
+  "small": "assets/sanctuary/encyclopedia/dia-de-muertos-small.webp",
+  "w": 804,
+  "h": 920,
+  "alt": [
+   "A print of a skeleton in a wide hat and a skirt, sitting and selling cheese",
+   "Grabado de un esqueleto con sombrero ancho y falda, sentado y vendiendo queso"
+  ],
+  "text": [
+   "A skeleton sells cheese: a print by José Guadalupe Posada, Mexico, about 1880 to 1910. His skeletons were cheap sheets for the street, and laughed at the living.",
+   "Un esqueleto vende queso: grabado de José Guadalupe Posada, México, hacia 1880 a 1910. Sus calaveras se vendían baratas en la calle y se reían de los vivos."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/735944",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
 }

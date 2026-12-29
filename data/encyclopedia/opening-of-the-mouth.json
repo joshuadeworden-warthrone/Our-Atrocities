@@ -190,5 +190,22 @@
     "Escrito"
    ]
   }
- ]
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/opening-of-the-mouth.webp",
+  "small": "assets/sanctuary/encyclopedia/opening-of-the-mouth-small.webp",
+  "w": 900,
+  "h": 900,
+  "alt": [
+   "A small stone tray with a forked blade in the middle and little jars and cups on both sides",
+   "Bandeja pequeña de piedra con una hoja ahorquillada en el centro y jarritas y vasos a los lados"
+  ],
+  "text": [
+   "The model set in New York, about 2465 to 2150 BCE, 22 cm long: the forked blade, and vessels for milk, salt water and fresh water. It was made to go into a grave.",
+   "El juego en miniatura de Nueva York, hacia 2465 a 2150 a. C., 22 cm de largo: la hoja ahorquillada y vasijas para leche, agua salada y agua dulce. Se hizo para una tumba."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/543920",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
 }

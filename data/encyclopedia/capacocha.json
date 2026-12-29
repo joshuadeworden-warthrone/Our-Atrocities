@@ -181,5 +181,22 @@
     "Escrito"
    ]
   }
- ]
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/capacocha.webp",
+  "small": "assets/sanctuary/encyclopedia/capacocha-small.webp",
+  "w": 702,
+  "h": 920,
+  "alt": [
+   "A small silver figure of a llama with upright ears",
+   "Figurilla de plata de una llama con las orejas erguidas"
+  ],
+  "text": [
+   "An Inca llama of silver, gold and copper, 1400 to 1535 CE, 5.1 cm high. Such figures were part of some of these offerings, and were also laid down where nobody was buried. We found no record of where this one comes from.",
+   "Una llama inca de plata, oro y cobre, 1400 a 1535 d. C., 5,1 cm de alto. Figuras así formaban parte de algunas de estas ofrendas, y también se depositaban donde no había nadie enterrado. No encontramos ningún dato de dónde procede esta."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/309960",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
 }
