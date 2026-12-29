@@ -37,4 +37,6 @@
 .research .topics-pill{position:static;transform:none;min-height:36px;margin-top:8px;padding:6px 2px;border:0;background:none;color:#e9c98f;font:500 13.5px/1.3 var(--oa-sans);text-decoration:underline;text-underline-offset:3px}
 /* The closed panel is hidden with visibility. Where every element carries a (very short) transition, as with reduced motion, each level would wait for the one above it and the choices would come in one after another. */
 .research *,.research *::before,.research *::after{transition-property:color,background-color,border-color,opacity,transform}
+/* The panel itself is there the moment it opens. A transition of visibility only starts once the device has drawn a frame, and until then nothing in the panel could take the keyboard. */
+.oa-institution .filters.open{transition:transform .2s ease}
 .research{color-scheme:dark}
