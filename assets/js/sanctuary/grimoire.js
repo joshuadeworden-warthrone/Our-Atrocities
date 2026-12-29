@@ -81,7 +81,7 @@ export function grimoire(ui) {
     draw(); page.scrollTop = 0; focus(more.focus || (edit ? '.b-title,.g-edit textarea' : '.g-leaf h2'));
   }
   const back = () => { const v = from || { at: 'home' }; from = null; go(v.at, v.id); };
-  function open(ref) { here = true; ui.close(); draw(); fetchAll(); ref && isRef(ref) ? go('page', ref) : go(view.at, view.id); }
+  function open(ref) { here = true; ui.close(); draw(); fetchAll(); ref?.startsWith('in:') ? go('section', ref.slice(3)) : ref && isRef(ref) ? go('page', ref) : go(view.at, view.id); }
   async function show(ref) { await style; key(); open(ref); }
   function close() { tidy(); here = edit = linking = false; draw(); ui.home(); }
   const away = f => { tidy(); here = edit = linking = false; draw(); f(); };  // To another part of the Sanctuary
