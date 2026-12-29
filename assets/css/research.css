@@ -240,7 +240,7 @@ body:has(.library-filter-dialog[open]){overflow:hidden}
 .collection-search .theia-input-wrap .theia-eye,.people-search .theia-input-wrap .theia-eye{position:absolute;z-index:1;left:17px;top:50%;translate:0 -50%;pointer-events:none}
 .collection-search .theia-input-wrap input,.people-search .theia-input-wrap input{display:block;width:100%;padding-inline-start:49px}
 .record-card>div:has(.record-summary){min-width:0}
-.record-card .record-summary{display:block;max-width:100%;min-width:0;font:400 13px/1.45 var(--sans);color:#d9d1c5;margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record-card .record-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;max-width:100%;min-width:0;font:400 13px/1.45 var(--sans);color:#d9d1c5;margin:3px 0 8px;overflow:hidden}
 @media(max-width:650px){.collection-search .theia-input-wrap input,.people-search .theia-input-wrap input{padding-inline-start:44px}.collection-search .theia-input-wrap .theia-eye,.people-search .theia-input-wrap .theia-eye{left:13px}}
 
 :root{--bg:var(--oa-background);--panel:var(--oa-surface);--surface:var(--oa-surface);--raised:var(--oa-raised);--line:var(--oa-border);--border:var(--oa-border);--accent:var(--oa-gold);--text:var(--oa-ink);--muted:var(--oa-muted);--radius:var(--oa-radius);--sans:var(--oa-sans);--serif:var(--oa-serif)}

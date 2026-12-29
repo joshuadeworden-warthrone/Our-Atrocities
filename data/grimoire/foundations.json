@@ -1,0 +1,2513 @@
+{
+ "about": "Volume I of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "religion-and-spirituality",
+   "minutes": 8,
+   "title": [
+    "What is a religion?",
+    "¿Qué es una religión?"
+   ],
+   "topic": [
+    "Religion and spirituality",
+    "Religión y espiritualidad"
+   ],
+   "open": [
+    "Everyone knows what a religion is, until someone asks for the rule. Try to write one sentence that lets in Buddhism, Judaism and the rites of a small village, and leaves out a football club. Scholars have tried for well over a century, and they still do not agree.",
+    "Todo el mundo sabe qué es una religión, hasta que alguien pide la regla. Intenta escribir una sola frase que incluya el budismo, el judaísmo y los ritos de una aldea pequeña, y que deje fuera a un club de fútbol. Los estudiosos llevan bastante más de un siglo intentándolo y siguen sin ponerse de acuerdo."
+   ],
+   "plain": [
+    [
+     "Most definitions are of two kinds. The first asks what people believe. In 1871 Edward Tylor offered the shortest one: “belief in spiritual beings” [1].",
+     "La mayoría de las definiciones son de dos tipos. El primero pregunta qué cree la gente. En 1871 Edward Tylor propuso la más corta: «belief in spiritual beings», es decir, creencia en seres espirituales [1]."
+    ],
+    [
+     "The second asks what a practice does. For Émile Durkheim, a religion is whatever system of practices joins people into one moral community, whether or not they believe in anything unusual [1].",
+     "El segundo pregunta qué hace una práctica. Para Émile Durkheim, una religión es cualquier sistema de prácticas que une a las personas en una sola comunidad moral, crean o no en algo fuera de lo común [1]."
+    ],
+    [
+     "“Spirituality” is usually said of one person’s own search or sense of something larger. The two overlap: a person can be both, either or neither.",
+     "De «espiritualidad» se suele hablar para la búsqueda propia de una persona, o su sensación de algo más grande. Las dos cosas se cruzan: se puede tener ambas, una sola o ninguna."
+    ]
+   ],
+   "history": [
+    [
+     "The Latin word religio once meant something close to scrupulousness: care in doing what one owes [1]. It did not name one system among many.",
+     "La palabra latina religio significaba en otro tiempo algo cercano a la escrupulosidad: el cuidado en cumplir lo debido [1]. No nombraba un sistema entre otros."
+    ],
+    [
+     "The idea of “religions”, a family with many members, grew in Europe in the modern age. The scholar Wilfred Cantwell Smith argued that many cultures had words for a devout person, and none for a general thing called religion [1].",
+     "La idea de «las religiones», una familia con muchos miembros, creció en Europa en la Edad Moderna. El estudioso Wilfred Cantwell Smith sostuvo que muchas culturas tenían palabras para una persona devota y ninguna para una cosa general llamada religión [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "A count of how people describe themselves",
+     "Un recuento de cómo se describe la gente"
+    ],
+    "text": [
+     [
+      "From July 31 to August 6, 2023, the Pew Research Center asked 11,201 adults in the United States. Seventy percent called themselves spiritual in some way. Twenty-two percent were spiritual but not religious [2].",
+      "Del 31 de julio al 6 de agosto de 2023, el Pew Research Center preguntó a 11 201 adultos en Estados Unidos. El setenta por ciento se consideraba espiritual de algún modo. El veintidós por ciento era espiritual, pero no religioso [2]."
+     ],
+     [
+      "Look at what this evidence is. It does not measure religion. It measures which word people choose for themselves, in one country, in one summer.",
+      "Fíjate en qué clase de prueba es. No mide la religión. Mide qué palabra elige la gente para sí misma, en un país y en un verano."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "What the first kind misses",
+      "Lo que se le escapa al primero"
+     ],
+     "text": [
+      "A definition by belief can leave out traditions in which doing matters more than believing.",
+      "Una definición por la creencia puede dejar fuera tradiciones en las que hacer importa más que creer."
+     ]
+    },
+    {
+     "name": [
+      "What the second kind lets in",
+      "Lo que deja entrar el segundo"
+     ],
+     "text": [
+      "A definition by what it does can let in nationalism, Marxism or capitalism, when they play that part in people’s lives [1].",
+      "Una definición por lo que hace puede dejar entrar el nacionalismo, el marxismo o el capitalismo, cuando cumplen ese papel en la vida de la gente [1]."
+     ]
+    },
+    {
+     "name": [
+      "A third way",
+      "Una tercera vía"
+     ],
+     "text": [
+      "Some scholars look for a family likeness: many shared traits, with no single one that every religion must have [1].",
+      "Algunos estudiosos buscan un parecido de familia: muchos rasgos compartidos, sin uno solo que toda religión deba tener [1]."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Four cases, two definitions. For each case, choose which definition would call it a religion.",
+     "Cuatro casos y dos definiciones. En cada caso, elige qué definición lo llamaría religión."
+    ],
+    "bins": [
+     [
+      "Both",
+      "Las dos"
+     ],
+     [
+      "Only the one about belief",
+      "Solo la de la creencia"
+     ],
+     [
+      "Only the one about what it does",
+      "Solo la de lo que hace"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "A village comes together every autumn to feed the spirits of its ancestors.",
+       "Un pueblo se reúne cada otoño para dar de comer a los espíritus de sus antepasados."
+      ],
+      "bin": 0,
+      "reply": [
+       "There are spirits, and there is a community made by the practice. Both definitions fit.",
+       "Hay espíritus, y hay una comunidad creada por la práctica. Encajan las dos definiciones."
+      ]
+     },
+     {
+      "text": [
+       "A woman believes in God. She has told no one, and joins in nothing.",
+       "Una mujer cree en Dios. No se lo ha dicho a nadie y no participa en nada."
+      ],
+      "bin": 1,
+      "reply": [
+       "Tylor would count this belief. Durkheim’s definition needs a community, and here there is none.",
+       "Tylor contaría esta creencia. La definición de Durkheim necesita una comunidad, y aquí no la hay."
+      ]
+     },
+     {
+      "text": [
+       "A nation has its songs, its holy days, its martyrs and a duty that everyone shares.",
+       "Una nación tiene sus canciones, sus días sagrados, sus mártires y un deber que todos comparten."
+      ],
+      "bin": 2,
+      "reply": [
+       "No spirits are needed. If the rites bind people into one moral community, the second definition lets it in. Many readers find that too wide.",
+       "No hacen falta espíritus. Si los ritos unen a la gente en una comunidad moral, la segunda definición lo admite. A muchos lectores les parece demasiado amplio."
+      ]
+     },
+     {
+      "text": [
+       "A group with no gods meets every week, and lives by rules its members have promised to keep.",
+       "Un grupo sin dioses se reúne cada semana y vive según unas reglas que sus miembros han prometido cumplir."
+      ],
+      "bin": 2,
+      "reply": [
+       "Tylor would leave it out. Durkheim would let it in. Real traditions stand close to this line, so the choice of definition is never a small matter.",
+       "Tylor lo dejaría fuera. Durkheim lo admitiría. Hay tradiciones reales cerca de esta línea, así que elegir una definición nunca es un detalle."
+      ]
+     }
+    ],
+    "end": [
+     "Neither definition is wrong. Each one sees something, and each one is blind to something. When a writer says “religion”, ask which one they mean.",
+     "Ninguna de las dos definiciones es falsa. Cada una ve algo y cada una es ciega para algo. Cuando alguien escriba «religión», pregúntate cuál de las dos usa."
+    ]
+   },
+   "own": [
+    "Think of something you do with care, whether or not you would call it sacred. What would each definition say about it? What do you say?",
+    "Piensa en algo que haces con cuidado, lo llames sagrado o no. ¿Qué diría de ello cada definición? ¿Qué dices tú?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why does it matter which definition a law or a survey uses?",
+      "¿Por qué importa qué definición usa una ley o una encuesta?"
+     ],
+     "options": [
+      [
+       [
+        "It decides who is counted and who is left out.",
+        "Decide a quién se cuenta y a quién se deja fuera."
+       ],
+       [
+        "Yes. The same people can be “religious” under one rule and not under another.",
+        "Sí. Las mismas personas pueden ser «religiosas» según una regla y no según otra."
+       ],
+       1
+      ],
+      [
+       [
+        "It does not: everyone means the same thing.",
+        "No importa: todos entienden lo mismo."
+       ],
+       [
+        "The two kinds of definition give different answers for the same case, as the exercise showed.",
+        "Los dos tipos de definición dan respuestas distintas para el mismo caso, como mostró el ejercicio."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What does the survey of 2023 show?",
+      "¿Qué muestra la encuesta de 2023?"
+     ],
+     "options": [
+      [
+       [
+        "How many people are spiritual.",
+        "Cuántas personas son espirituales."
+       ],
+       [
+        "Not quite. It shows how many call themselves so, which is what a survey can know.",
+        "No del todo. Muestra cuántas se llaman así, que es lo que una encuesta puede saber."
+       ],
+       0
+      ],
+      [
+       [
+        "Which words people in one country choose for themselves.",
+        "Qué palabras elige para sí la gente de un país."
+       ],
+       [
+        "Yes. That is worth knowing, and it is less than it seems at first.",
+        "Sí. Merece la pena saberlo, y es menos de lo que parece al principio."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Substantive definition",
+      "Definición sustantiva"
+     ],
+     [
+      "Says what religion is, often by naming a belief.",
+      "Dice qué es la religión, a menudo nombrando una creencia."
+     ]
+    ],
+    [
+     [
+      "Functional definition",
+      "Definición funcional"
+     ],
+     [
+      "Says what religion does for people.",
+      "Dice qué hace la religión por la gente."
+     ]
+    ],
+    [
+     [
+      "Religio",
+      "Religio"
+     ],
+     [
+      "The Latin word behind “religion”. It once meant scrupulous care.",
+      "La palabra latina de la que viene «religión». Significaba cuidado escrupuloso."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Both definitions come from European scholars of the 19th and 20th centuries. Many communities describe what they do in words that fit neither.",
+    "Las dos definiciones vienen de estudiosos europeos de los siglos XIX y XX. Muchas comunidades describen lo que hacen con palabras que no encajan en ninguna."
+   ],
+   "sources": [
+    {
+     "title": "The Concept of Religion",
+     "who": "Kevin Schilbrack, Stanford Encyclopedia of Philosophy",
+     "url": "https://plato.stanford.edu/entries/concept-religion/",
+     "read": "2026-12-29",
+     "for": [
+      "the history of the word, and the two kinds of definition",
+      "la historia de la palabra y los dos tipos de definición"
+     ]
+    },
+    {
+     "title": "Spirituality Among Americans",
+     "who": "Pew Research Center, 2023",
+     "url": "https://www.pewresearch.org/religion/2023/12/07/spirituality-among-americans/",
+     "read": "2026-12-29",
+     "for": [
+      "the survey of 2023",
+      "la encuesta de 2023"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief.html",
+     [
+      "Belief & Power: the traditions one by one",
+      "Creencia y poder: las tradiciones una a una"
+     ]
+    ],
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:humanism",
+    "faith:buddhism"
+   ]
+  },
+  {
+   "id": "belief-and-evidence",
+   "minutes": 9,
+   "title": [
+    "Flowers for the dead?",
+    "¿Flores para los muertos?"
+   ],
+   "topic": [
+    "Belief and evidence",
+    "Creencia y pruebas"
+   ],
+   "open": [
+    "In a cave in the mountains of Iraqi Kurdistan, a Neanderthal lay in earth that held clumps of flower pollen. It became a much loved story: a people long gone, laying flowers on a grave. Then someone looked again at the pollen.",
+    "En una cueva de las montañas del Kurdistán iraquí, un neandertal yacía en una tierra con grumos de polen de flores. Se convirtió en una historia muy querida: un pueblo desaparecido que ponía flores en una tumba. Hasta que alguien volvió a mirar el polen."
+   ],
+   "plain": [
+    [
+     "A belief is what we hold to be true. Evidence is what others can check. A good story can live a long time on very little evidence, above all when we want it to be true.",
+     "Una creencia es lo que tenemos por cierto. Una prueba es lo que otros pueden comprobar. Una buena historia puede vivir mucho tiempo con muy pocas pruebas, sobre todo cuando deseamos que sea verdad."
+    ],
+    [
+     "Being careful does not mean believing nothing. It means knowing how sure you are, why, and what would change your mind.",
+     "Tener cuidado no es no creer en nada. Es saber cuánta seguridad tienes, por qué, y qué te haría cambiar de idea."
+    ]
+   ],
+   "history": [
+    [
+     "Ralph Solecki dug in Shanidar Cave and found Neanderthal remains there in 1960. Arlette Leroi-Gourhan studied the pollen, and Solecki argued that flowers had been laid with the dead [2]. The idea helped people to see Neanderthals as beings who could care for one another [1].",
+     "Ralph Solecki excavó en la cueva de Shanidar y encontró allí restos de neandertales en 1960. Arlette Leroi-Gourhan estudió el polen, y Solecki sostuvo que se habían puesto flores junto a los muertos [2]. La idea ayudó a ver a los neandertales como seres capaces de cuidarse unos a otros [1]."
+    ],
+    [
+     "In 2014 a team led by Graeme Barker began to dig there again, at the invitation of the Kurdistan Regional Government [2].",
+     "En 2014 un equipo dirigido por Graeme Barker volvió a excavar allí, por invitación del Gobierno Regional del Kurdistán [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The pollen beside Shanidar 4",
+     "El polen junto a Shanidar 4"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "Clumps of pollen in the earth around a skeleton",
+       "Grumos de polen en la tierra alrededor de un esqueleto"
+      ]
+     ],
+     [
+      [
+       "Where",
+       "Dónde"
+      ],
+      [
+       "Shanidar Cave, Iraqi Kurdistan",
+       "Cueva de Shanidar, Kurdistán iraquí"
+      ]
+     ],
+     [
+      [
+       "Found",
+       "Hallado"
+      ],
+      [
+       "1960",
+       "1960"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "A study of 2023 went back to the pollen. Its authors conclude that at least some of it was probably brought by solitary bees, which nest in the ground, though other causes are possible [1].",
+      "Un estudio de 2023 volvió sobre el polen. Sus autores concluyen que al menos una parte la trajeron probablemente abejas solitarias, que anidan en el suelo, aunque hay otras causas posibles [1]."
+     ],
+     [
+      "The same authors say that Shanidar 4 still matters. It lies in a tight group of unusually complete skeletons that were placed there on purpose [1].",
+      "Los mismos autores dicen que Shanidar 4 sigue siendo importante. Está en un grupo muy junto de esqueletos inusualmente completos que alguien colocó allí a propósito [1]."
+     ]
+    ],
+    "picture": {
+     "src": "assets/museum/origins-of-belief/shanidar-cave-960.webp",
+     "w": 960,
+     "h": 640,
+     "credit": "Hardscarf",
+     "license": "CC BY-SA 4.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Shanidar_Cave_-_overview.jpg",
+     "alt": [
+      "The wide triangular mouth of Shanidar Cave in a rocky hillside.",
+      "La amplia boca triangular de la cueva de Shanidar en una ladera rocosa."
+     ]
+    }
+   },
+   "compare": [
+    {
+     "name": [
+      "The story as it was told",
+      "La historia tal como se contaba"
+     ],
+     "text": [
+      "Flowers were picked and laid on the body, so there was a funeral, so there was belief in something after death. Each “so” is a step away from the evidence.",
+      "Alguien cortó flores y las puso sobre el cuerpo, así que hubo un funeral, así que se creía en algo después de la muerte. Cada «así que» es un paso que se aleja de las pruebas."
+     ]
+    },
+    {
+     "name": [
+      "What the new digs show",
+      "Lo que muestran las nuevas excavaciones"
+     ],
+     "text": [
+      "Bodies placed in the same spot, near a large rock, with signs of digging. Emma Pomeroy will not yet call them graves, and speaks of “mortuary behaviour” [2].",
+      "Cuerpos colocados en el mismo sitio, cerca de una gran roca, con señales de haber cavado. Emma Pomeroy todavía no quiere llamarlas tumbas, y habla de «mortuary behaviour», conducta mortuoria [2]."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "The evidence comes to you piece by piece, as it came to the archaeologists. After each piece, say how sure you are.",
+     "Las pruebas te llegan una a una, como les llegaron a los arqueólogos. Después de cada una, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "Neanderthals laid flowers on this body.",
+     "Los neandertales pusieron flores sobre este cuerpo."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Con seguridad"
+     ]
+    ],
+    "steps": [
+     [
+      "Clumps of flower pollen lie in the earth right beside the skeleton.",
+      "Hay grumos de polen de flores en la tierra, justo al lado del esqueleto."
+     ],
+     [
+      "Critics answer that animals may have carried flowers into the cave, and that workers may have brought petals in [2].",
+      "Los críticos responden que pudo haber animales que llevaran flores a la cueva, y que los trabajadores pudieron meter pétalos [2]."
+     ],
+     [
+      "The plants bloom at slightly different times of the year. Bees that nest in the ground gather pollen in clumps like these [3].",
+      "Las plantas florecen en momentos algo distintos del año. Las abejas que anidan en el suelo juntan el polen en grumos como estos [3]."
+     ],
+     [
+      "The bodies themselves were put in the same place, close together, and with care [1].",
+      "Los propios cuerpos se pusieron en el mismo lugar, muy juntos y con cuidado [1]."
+     ]
+    ],
+    "end": [
+     "The last piece says nothing about flowers, and yet it may be the most moving. The flowers may go, and the care may stay. That is what weighing evidence feels like: part of a story falls away, and what is left can be trusted more.",
+     "La última prueba no dice nada de flores, y sin embargo puede ser la más conmovedora. Las flores quizá se van, y el cuidado quizá se queda. Eso es sopesar las pruebas: una parte de la historia cae, y lo que queda merece más confianza."
+    ]
+   },
+   "own": [
+    "Write down one thing you believe about the past, or about your own family. How do you know it? What would change your mind?",
+    "Escribe algo que creas sobre el pasado, o sobre tu propia familia. ¿Cómo lo sabes? ¿Qué te haría cambiar de idea?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "What did the study of 2023 conclude?",
+      "¿Qué concluyó el estudio de 2023?"
+     ],
+     "options": [
+      [
+       [
+        "Neanderthals did not care for their dead.",
+        "Los neandertales no cuidaban a sus muertos."
+       ],
+       [
+        "The study does not say that. It still finds that the bodies were placed on purpose.",
+        "El estudio no dice eso. Sigue viendo que los cuerpos se colocaron a propósito."
+       ],
+       0
+      ],
+      [
+       [
+        "Bees probably brought at least some of the pollen.",
+        "Las abejas trajeron probablemente al menos una parte del polen."
+       ],
+       [
+        "Yes, with “probably” and “some” left in. Those small words are part of the finding.",
+        "Sí, y con el «probablemente» y el «una parte». Esas palabras pequeñas son parte del resultado."
+       ],
+       1
+      ],
+      [
+       [
+        "The first archaeologists lied.",
+        "Los primeros arqueólogos mintieron."
+       ],
+       [
+        "Nothing suggests that. They read real pollen in a way that later work made less likely.",
+        "Nada lo indica. Leyeron un polen real de un modo que los trabajos posteriores hicieron menos probable."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Palynology",
+      "Palinología"
+     ],
+     [
+      "The study of pollen and other very small grains, old and new.",
+      "El estudio del polen y de otros granos muy pequeños, antiguos y actuales."
+     ]
+    ],
+    [
+     [
+      "Mortuary behavior",
+      "Conducta mortuoria"
+     ],
+     [
+      "Anything the living do with the dead. It says less than “burial”, and claims less.",
+      "Todo lo que los vivos hacen con los muertos. Dice menos que «entierro» y afirma menos."
+     ]
+    ],
+    [
+     [
+      "Inference",
+      "Inferencia"
+     ],
+     [
+      "A step from what was found to what it may mean.",
+      "Un paso de lo que se encontró a lo que puede significar."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The question is not closed. Chris Hunt, who led the study, himself calls the evidence “pretty equivocal”, and thinks that branches may have been laid over the bodies [3]. We read a summary of the study, not all of it.",
+    "La cuestión no está cerrada. El propio Chris Hunt, que dirigió el estudio, dice que las pruebas son «pretty equivocal», bastante ambiguas, y piensa que quizá se pusieron ramas sobre los cuerpos [3]. Hemos leído un resumen del estudio, no todo."
+   ],
+   "sources": [
+    {
+     "title": "Shanidar et ses fleurs? Reflections on the palynology of the Neanderthal ‘Flower Burial’ hypothesis",
+     "who": "Hunt, Pomeroy, Reynolds, Tilby and Barker, Journal of Archaeological Science 159, 2023",
+     "url": "https://researchonline.ljmu.ac.uk/id/eprint/21025/",
+     "read": "2026-12-29",
+     "for": [
+      "the study of the pollen",
+      "el estudio del polen"
+     ]
+    },
+    {
+     "title": "Shanidar Z",
+     "who": "University of Cambridge",
+     "url": "https://www.cam.ac.uk/stories/shanidarz",
+     "read": "2026-12-29",
+     "for": [
+      "the digs, old and new",
+      "las excavaciones, antiguas y nuevas"
+     ]
+    },
+    {
+     "title": "Famous Neanderthal ‘flower burial’ debunked because pollen was left by burrowing bees",
+     "who": "Live Science, 2023",
+     "url": "https://www.livescience.com/archaeology/famous-neanderthal-flower-burial-debunked-because-pollen-was-left-by-burrowing-bees",
+     "read": "2026-12-29",
+     "for": [
+      "what the researchers and another expert said",
+      "lo que dijeron los investigadores y otra experta"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ],
+    [
+     "academy/how-sure-can-we-be.html",
+     [
+      "Academy lesson: How sure can we be?",
+      "Lección de la Academia: ¿Cuánta certeza podemos tener?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:flowers",
+    "about:newgrange"
+   ]
+  },
+  {
+   "id": "what-is-magic",
+   "minutes": 9,
+   "title": [
+    "Who gets to say “magic”?",
+    "¿Quién decide qué es «magia»?"
+   ],
+   "topic": [
+    "Historical definitions of magic",
+    "Definiciones históricas de la magia"
+   ],
+   "open": [
+    "Docimedis lost two gloves in Roman Britain. He had a message for the goddess of the hot spring scratched on a sheet of lead: let the thief lose his mind, and his eyes. Was that a prayer? A curse? A police report? It depends on whom you ask, and that is the history of the word “magic”.",
+    "Docimedis perdió dos guantes en la Britania romana. Hizo grabar en una lámina de plomo un mensaje para la diosa de la fuente termal: que el ladrón pierda la cabeza, y los ojos. ¿Era una oración? ¿Una maldición? ¿Una denuncia? Depende de a quién preguntes, y esa es la historia de la palabra «magia»."
+   ],
+   "plain": [
+    [
+     "No single definition of magic holds for every time and place. The word has mostly been used by one group about another: we pray, they do magic.",
+     "Ninguna definición de la magia vale para todas las épocas y lugares. La palabra la ha usado sobre todo un grupo para hablar de otro: nosotros rezamos, ellos hacen magia."
+    ],
+    [
+     "So a historian asks two questions. What did people do? And who called it magic, and what did they want?",
+     "Por eso un historiador hace dos preguntas. ¿Qué hacía la gente? ¿Y quién lo llamó magia, y qué quería conseguir?"
+    ]
+   ],
+   "history": [
+    [
+     "The Greek word magos entered the language in the fifth century BCE [4]. In a play by Sophocles, Oedipus throws it at the seer Tiresias as an insult [4].",
+     "La palabra griega magos entró en la lengua en el siglo V antes de nuestra era [4]. En una obra de Sófocles, Edipo se la lanza al adivino Tiresias como un insulto [4]."
+    ],
+    [
+     "About 158 CE the writer Apuleius stood trial in Roman Africa. He was accused of buying certain fish, of making a boy fall down, and of winning a rich widow. He answered that, according to many authors, “Magian is the Persian word for our ‘priest’”, and that buying fish makes nobody a magician [3].",
+     "Hacia el año 158 el escritor Apuleyo fue juzgado en el África romana. Se le acusaba de comprar ciertos peces, de hacer caer a un muchacho y de conquistar a una viuda rica. Respondió que, según muchos autores, «mago» es la palabra persa para lo que nosotros llamamos sacerdote, y que comprar pescado no convierte a nadie en mago [3]."
+    ],
+    [
+     "Fourteen and a half centuries later the word could kill. An English law of 1604 made it a crime punished by death to call up an evil spirit, or to harm someone by witchcraft [5].",
+     "Catorce siglos y medio después, la palabra podía matar. Una ley inglesa de 1604 castigó con la muerte invocar a un espíritu maligno o dañar a alguien con brujería [5]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The tablet of Docimedis",
+     "La tablilla de Docimedis"
+    ],
+    "quote": [
+     [
+      "Docimedis has lost two gloves. (He asks) that (the person) who has stolen them should lose his minds and his eyes in the temple where (she) appoints.",
+      "Docimedis ha perdido dos guantes. (Pide) que quien los ha robado pierda la razón y los ojos en el templo donde (ella) disponga."
+     ],
+     [
+      "Tab. Sulis 5, translated by Roman Inscriptions of Britain [1].",
+      "Tab. Sulis 5, según la traducción inglesa de Roman Inscriptions of Britain [1]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A sheet of lead alloy, 68 by 99 millimeters",
+       "Una lámina de aleación de plomo de 68 por 99 milímetros"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "2nd to 4th century CE, judged by the lettering",
+       "Siglos II a IV, según la forma de las letras"
+      ]
+     ],
+     [
+      [
+       "Found",
+       "Hallada"
+      ],
+      [
+       "1979, among the offerings in the hot spring at Bath, England",
+       "1979, entre las ofrendas de la fuente termal de Bath, Inglaterra"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Hundreds of years of bathers left such messages to the goddess Sulis. At least thirty of them name what was stolen [2].",
+      "Durante siglos se dejaron mensajes así a la diosa Sulis. Al menos treinta dicen qué fue lo robado [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Apuleius, accused",
+      "Apuleyo, el acusado"
+     ],
+     "text": [
+      "His accusers took everyday things, fish and a sick boy, and called them magic. The word did the work of the evidence.",
+      "Sus acusadores tomaron cosas corrientes, unos peces y un muchacho enfermo, y las llamaron magia. La palabra hizo el trabajo de las pruebas."
+     ]
+    },
+    {
+     "name": [
+      "The law of 1604",
+      "La ley de 1604"
+     ],
+     "text": [
+      "Here the word is defined by a state, so that people can be tried for it.",
+      "Aquí la palabra la define un Estado, para poder juzgar a la gente."
+     ]
+    },
+    {
+     "name": [
+      "Today",
+      "Hoy"
+     ],
+     "text": [
+      "Some people now choose the words witch and magic for themselves, and mean something they honor.",
+      "Hay personas que hoy eligen para sí las palabras bruja y magia, y hablan de algo que honran."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Here is the tablet, taken apart. Does each part look to you like a prayer, like a curse, or like both?",
+     "Aquí está la tablilla, por partes. ¿Cada parte te parece una oración, una maldición o las dos cosas?"
+    ],
+    "bins": [
+     [
+      "Prayer",
+      "Oración"
+     ],
+     [
+      "Curse",
+      "Maldición"
+     ],
+     [
+      "Both",
+      "Las dos"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "It is given to a goddess, in her own temple.",
+       "Se entrega a una diosa, en su propio templo."
+      ],
+      "reply": [
+       "That is what a prayer looks like in many traditions. It was also done in a public place of worship, not in secret.",
+       "Así es una oración en muchas tradiciones. Además se hacía en un lugar público de culto, no a escondidas."
+      ]
+     },
+     {
+      "text": [
+       "It says who was wronged, and how.",
+       "Dice a quién se hizo daño, y cómo."
+      ],
+      "reply": [
+       "It reads almost like a complaint to a judge. Someone who has no other help turns to a higher court.",
+       "Se lee casi como una denuncia ante un juez. Quien no tiene otra ayuda acude a un tribunal más alto."
+      ]
+     },
+     {
+      "text": [
+       "It asks that a person lose their mind and their eyes.",
+       "Pide que una persona pierda la razón y los ojos."
+      ],
+      "reply": [
+       "Few people would call this a blessing. Yet prayers for enemies to be struck down are found in sacred books too, so harm alone does not make it magic.",
+       "Pocos lo llamarían bendición. Pero también en libros sagrados hay oraciones para que caiga el enemigo, así que el daño por sí solo no lo convierte en magia."
+      ]
+     }
+    ],
+    "end": [
+     "There is no right answer here. What you call it says something about you. Docimedis did not leave us a word for what he was doing, only what he asked.",
+     "Aquí no hay respuesta correcta. El nombre que le pones dice algo de ti. Docimedis no nos dejó una palabra para lo que hacía, solo lo que pedía."
+    ]
+   },
+   "own": [
+    "When have you wanted justice and had nowhere to take it? Write what you would have asked for. You need not send it anywhere, and you can leave out the harm.",
+    "¿Cuándo has querido justicia y no has tenido adónde acudir? Escribe lo que habrías pedido. No tienes que enviarlo a ningún sitio, y puedes dejar fuera el daño."
+   ],
+   "checks": [
+    {
+     "q": [
+      "A trial record calls a woman a witch. What does it prove?",
+      "El acta de un juicio llama bruja a una mujer. ¿Qué demuestra?"
+     ],
+     "options": [
+      [
+       [
+        "That she practiced magic.",
+        "Que practicaba la magia."
+       ],
+       [
+        "It shows what she was accused of. The word belongs to the accuser until something else supports it.",
+        "Muestra de qué se la acusaba. La palabra es de quien acusa hasta que otra cosa la respalde."
+       ],
+       0
+      ],
+      [
+       [
+        "That someone accused her, and that the court used that word.",
+        "Que alguien la acusó y que el tribunal usó esa palabra."
+       ],
+       [
+        "Yes. What she did, and what she called it, are separate questions.",
+        "Sí. Qué hacía, y cómo lo llamaba, son otras preguntas."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What did Apuleius say about the word?",
+      "¿Qué dijo Apuleyo de la palabra?"
+     ],
+     "options": [
+      [
+       [
+        "That among the Persians it meant a priest.",
+        "Que entre los persas significaba sacerdote."
+       ],
+       [
+        "Yes. He turned the insult back into its older meaning, in front of the judge.",
+        "Sí. Ante el juez devolvió el insulto a su significado más antiguo."
+       ],
+       1
+      ],
+      [
+       [
+        "That magic is always evil.",
+        "Que la magia siempre es mala."
+       ],
+       [
+        "His accusers leaned on that idea. He questioned it.",
+        "En esa idea se apoyaban sus acusadores. Él la puso en duda."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Curse tablet",
+      "Tablilla de maldición"
+     ],
+     [
+      "A text asking a god or spirit to act against someone, often on lead. Scholars also use the Latin name defixio.",
+      "Un texto que pide a un dios o espíritu que actúe contra alguien, a menudo sobre plomo. Los estudiosos usan también el nombre latino defixio."
+     ]
+    ],
+    [
+     [
+      "Magos",
+      "Magos"
+     ],
+     [
+      "A Greek word for a Persian priest, and soon an insult for a trickster.",
+      "Palabra griega para un sacerdote persa, y pronto un insulto para un embaucador."
+     ]
+    ],
+    [
+     [
+      "Insider and outsider words",
+      "Palabras de dentro y de fuera"
+     ],
+     [
+      "What people call what they do themselves, and what others call it.",
+      "Cómo llama la gente a lo que hace, y cómo lo llaman los demás."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Scholars argue over where the Greek idea of magic came from. The book reviewed in source 4 says that it was already Greek, and the reviewer thinks that some of its claims go too far.",
+    "Los estudiosos discuten de dónde salió la idea griega de la magia. El libro que reseña la fuente 4 dice que ya era griega, y al autor de la reseña le parece que algunas de sus afirmaciones van demasiado lejos."
+   ],
+   "sources": [
+    {
+     "title": "Tab. Sulis 5, curse upon a thief",
+     "who": "Roman Inscriptions of Britain",
+     "url": "https://romaninscriptionsofbritain.org/inscriptions/TabSulis5",
+     "read": "2026-12-29",
+     "for": [
+      "the tablet and its translation",
+      "la tablilla y su traducción"
+     ]
+    },
+    {
+     "title": "Stolen goods, the tablets of Sulis",
+     "who": "Roman Inscriptions of Britain",
+     "url": "https://romaninscriptionsofbritain.org/tabsulis/stolen-goods",
+     "read": "2026-12-29",
+     "for": [
+      "the other tablets about thefts",
+      "las demás tablillas sobre robos"
+     ]
+    },
+    {
+     "title": "Apuleius of Madaura’s defence, about 158 CE",
+     "who": "Translation by H. E. Butler (1909), adapted by Philip A. Harland, Ethnic Relations and Migration in the Ancient World",
+     "url": "https://www.philipharland.com/Blog/2023/01/persians-apuleius-of-madauras-defence-apologia-against-the-charge-of-magian-magi-harmful-actions-ca-158-ce/",
+     "read": "2026-12-29",
+     "for": [
+      "the trial of Apuleius",
+      "el juicio de Apuleyo"
+     ]
+    },
+    {
+     "title": "Review of Marcello Carastro, La cité des mages",
+     "who": "Gabriel Bodard, Bryn Mawr Classical Review 2007.07.33",
+     "url": "https://bmcr.brynmawr.edu/2007/2007.07.33/",
+     "read": "2026-12-29",
+     "for": [
+      "the word magos among the Greeks",
+      "la palabra magos entre los griegos"
+     ]
+    },
+    {
+     "title": "Early modern witch trials",
+     "who": "The National Archives of the United Kingdom",
+     "url": "https://www.nationalarchives.gov.uk/education/resources/early-modern-witch-trials/",
+     "read": "2026-12-29",
+     "for": [
+      "the English law of 1604",
+      "la ley inglesa de 1604"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/witches.html",
+     [
+      "The people accused as witches",
+      "Las personas acusadas de brujería"
+     ]
+    ],
+    [
+     "belief/witchcraft.html",
+     [
+      "Witchcraft today, in its own words",
+      "La brujería de hoy, en sus propias palabras"
+     ]
+    ],
+    [
+     "events/european-witch-trials.html",
+     [
+      "Record: the European witch trials",
+      "Registro: los juicios por brujería en Europa"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:witches",
+    "faith:paganism"
+   ]
+  },
+  {
+   "id": "one-flood-many-stories",
+   "minutes": 9,
+   "title": [
+    "One flood, many stories",
+    "Un diluvio, muchos relatos"
+   ],
+   "topic": [
+    "Mythology",
+    "Mitología"
+   ],
+   "open": [
+    "In 1872 George Smith, who had left school young and taught himself to read cuneiform, was sorting broken clay in the British Museum. One piece spoke of a ship that came to rest on a mountain, and of a dove sent out to look for land. He knew that story. So did everyone in London.",
+    "En 1872 George Smith, que dejó pronto la escuela y aprendió por su cuenta a leer cuneiforme, ordenaba trozos de arcilla en el Museo Británico. Uno hablaba de un barco que se posaba en una montaña y de una paloma enviada a buscar tierra. Conocía esa historia. La conocía todo Londres."
+   ],
+   "plain": [
+    [
+     "A myth is a story a people uses to say something it holds to be true: where the world comes from, why we die, what the gods want. In the study of religion, “myth” does not mean “lie”.",
+     "Un mito es un relato con el que un pueblo dice algo que tiene por verdadero: de dónde viene el mundo, por qué morimos, qué quieren los dioses. En el estudio de la religión, «mito» no significa «mentira»."
+    ],
+    [
+     "Myths travel and change. When two stories are alike, the likeness is a question, not an answer: did one borrow from the other, do both go back to an older one, or did people meet the same trouble twice?",
+     "Los mitos viajan y cambian. Cuando dos relatos se parecen, el parecido es una pregunta y no una respuesta: ¿uno tomó del otro, los dos vienen de uno más antiguo, o la gente se encontró dos veces con el mismo problema?"
+    ]
+   ],
+   "history": [
+    [
+     "Smith read his translation to the Society of Biblical Archaeology in London on December 3, 1872 [2]. It caused a sensation, because it was so close to Genesis [1].",
+     "Smith leyó su traducción ante la Sociedad de Arqueología Bíblica de Londres el 3 de diciembre de 1872 [2]. Causó sensación, por lo cerca que estaba del Génesis [1]."
+    ],
+    [
+     "Older tellings came to light. A Sumerian tablet from Nippur, from early in the second millennium BCE, has a king called Ziusudra [3]. The poem of Atrahasis was written in the seventeenth century BCE [4].",
+     "Después aparecieron versiones más antiguas. Una tablilla sumeria de Nippur, de principios del segundo milenio antes de nuestra era, tiene un rey llamado Ziusudra [3]. El poema de Atrahasis se escribió en el siglo XVII antes de nuestra era [4]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Flood Tablet",
+     "La Tablilla del Diluvio"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A piece of baked clay, about 15 by 13 centimeters: tablet 11 of the Epic of Gilgamesh",
+       "Un trozo de arcilla cocida de unos 15 por 13 centímetros: la tablilla 11 de la Epopeya de Gilgamesh"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "7th century BCE",
+       "Siglo VII antes de nuestra era"
+      ]
+     ],
+     [
+      [
+       "Found",
+       "Hallada"
+      ],
+      [
+       "By Hormuzd Rassam at Kouyunjik, part of ancient Nineveh, in today’s Iraq",
+       "Por Hormuzd Rassam en Kouyunjik, parte de la antigua Nínive, en el actual Irak"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The god Ea warns a man called Utu-napishtim to build a boat and take in birds and beasts. After six days it runs aground. A raven is sent out and does not come back, so he knows that the water is going down [1].",
+      "El dios Ea avisa a un hombre llamado Utu-napishtim de que construya un barco y meta en él aves y animales. A los seis días encalla. Envía un cuervo, que no vuelve, y así sabe que el agua está bajando [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Why the flood comes: Atrahasis",
+      "Por qué llega el diluvio: Atrahasis"
+     ],
+     "text": [
+      "There are too many people, and “their noise disturbs the gods” [4].",
+      "Hay demasiada gente, y su ruido molesta a los dioses [4]."
+     ]
+    },
+    {
+     "name": [
+      "Why the flood comes: Genesis",
+      "Por qué llega el diluvio: Génesis"
+     ],
+     "text": [
+      "The earth is corrupt and full of violence, and one God judges it [5]. The same waters now carry a different lesson.",
+      "La tierra está corrompida y llena de violencia, y un único Dios la juzga [5]. Las mismas aguas llevan ahora otra enseñanza."
+     ]
+    },
+    {
+     "name": [
+      "Why the flood comes: Ziusudra",
+      "Por qué llega el diluvio: Ziusudra"
+     ],
+     "text": [
+      "The tablet is broken just there [3]. We do not know.",
+      "La tablilla está rota justo ahí [3]. No lo sabemos."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Three tellings of the flood. For each thing that happens, mark every telling you think has it, and then look.",
+     "Tres relatos del diluvio. Para cada cosa que ocurre, marca todos los relatos que creas que la tienen, y luego míralo."
+    ],
+    "who": [
+     [
+      "Ziusudra",
+      "Ziusudra"
+     ],
+     [
+      "Gilgamesh",
+      "Gilgamesh"
+     ],
+     [
+      "Genesis",
+      "Génesis"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "A god warns one man",
+       "Un dios avisa a un hombre"
+      ],
+      "has": [
+       0,
+       1,
+       2
+      ],
+      "reply": [
+       "All three: Enki tells Ziusudra, Ea tells Utu-napishtim, God tells Noah [3][5].",
+       "Los tres: Enki avisa a Ziusudra, Ea a Utu-napishtim y Dios a Noé [3][5]."
+      ]
+     },
+     {
+      "text": [
+       "Birds are sent out to look for land",
+       "Se envían aves a buscar tierra"
+      ],
+      "has": [
+       1,
+       2
+      ],
+      "reply": [
+       "Gilgamesh and Genesis, but not in the same order. In one the raven goes last, in the other it goes first [3][5]. In the Sumerian text that survives there are no birds.",
+       "Gilgamesh y el Génesis, pero no en el mismo orden. En uno el cuervo va el último, en el otro va el primero [3][5]. En lo que queda del texto sumerio no hay aves."
+      ]
+     },
+     {
+      "text": [
+       "The dove brings back an olive leaf",
+       "La paloma vuelve con una hoja de olivo"
+      ],
+      "has": [
+       2
+      ],
+      "reply": [
+       "Only Genesis [5]. The detail that everyone remembers belongs to one telling.",
+       "Solo el Génesis [5]. El detalle que todos recuerdan es de un solo relato."
+      ]
+     },
+     {
+      "text": [
+       "Afterwards there is a sacrifice",
+       "Después hay un sacrificio"
+      ],
+      "has": [
+       0,
+       1,
+       2
+      ],
+      "reply": [
+       "All three. In Gilgamesh and in Genesis the scent of it is even pleasing in heaven [3][5].",
+       "Los tres. En Gilgamesh y en el Génesis, su olor hasta agrada en el cielo [3][5]."
+      ]
+     }
+    ],
+    "end": [
+     "The frame is shared, and the meaning is not. Most scholars see a link between the Mesopotamian and the biblical story. How it reached the writers of Genesis is still discussed.",
+     "El marco es común, y el sentido no. La mayoría de los estudiosos ve un vínculo entre el relato mesopotámico y el bíblico. Cómo llegó hasta quienes escribieron el Génesis se sigue discutiendo."
+    ]
+   },
+   "own": [
+    "Which story from your childhood do you still carry? Tell it in five sentences, as you remember it. Then notice what you left out.",
+    "¿Qué historia de tu infancia llevas todavía contigo? Cuéntala en cinco frases, tal como la recuerdas. Después fíjate en lo que has dejado fuera."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Two flood stories are alike. What follows from that?",
+      "Dos relatos del diluvio se parecen. ¿Qué se deduce?"
+     ],
+     "options": [
+      [
+       [
+        "There was one flood that covered the whole earth.",
+        "Hubo un diluvio que cubrió toda la tierra."
+       ],
+       [
+        "Likeness between texts tells us about texts. A flood of the whole earth would need evidence in the earth itself.",
+        "El parecido entre textos nos habla de textos. Un diluvio en toda la tierra necesitaría pruebas en la propia tierra."
+       ],
+       0
+      ],
+      [
+       [
+        "A question about how the stories are related.",
+        "Una pregunta sobre cómo se relacionan los relatos."
+       ],
+       [
+        "Yes. Dates, places and shared details can then help to answer it.",
+        "Sí. Las fechas, los lugares y los detalles comunes ayudan después a responderla."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Cuneiform",
+      "Cuneiforme"
+     ],
+     [
+      "Writing made of wedges pressed into clay, used in ancient Mesopotamia.",
+      "Escritura de cuñas marcadas en arcilla, usada en la antigua Mesopotamia."
+     ]
+    ],
+    [
+     [
+      "Myth",
+      "Mito"
+     ],
+     [
+      "A story through which a people says something it holds to be true.",
+      "Relato con el que un pueblo dice algo que tiene por verdadero."
+     ]
+    ],
+    [
+     [
+      "Variant",
+      "Variante"
+     ],
+     [
+      "One of several tellings of the same story.",
+      "Una de las varias formas de contar la misma historia."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Clay breaks. “Not in the Sumerian telling” can only mean “not in the part that is left”. One of our sources also gives 1862 as the year of Smith’s lecture. The other says 1872, which we follow.",
+    "La arcilla se rompe. «No está en el relato sumerio» solo puede querer decir «no está en la parte que queda». Además, una de nuestras fuentes da 1862 como año de la conferencia de Smith. La otra dice 1872, y es la que seguimos."
+   ],
+   "sources": [
+    {
+     "title": "The Flood Tablet, K.3375",
+     "who": "The British Museum",
+     "url": "https://www.britishmuseum.org/collection/object/W_K-3375",
+     "read": "2026-12-29",
+     "for": [
+      "the tablet and what it tells",
+      "la tablilla y lo que cuenta"
+     ]
+    },
+    {
+     "title": "Scientist of the Day: George Smith",
+     "who": "Linda Hall Library",
+     "url": "https://www.lindahall.org/about/news/scientist-of-the-day/george-smith/",
+     "read": "2026-12-29",
+     "for": [
+      "George Smith and the lecture of 1872",
+      "George Smith y la conferencia de 1872"
+     ]
+    },
+    {
+     "title": "Reflections on the Mesopotamian Flood",
+     "who": "Expedition Magazine, Penn Museum",
+     "url": "https://www.penn.museum/sites/expedition/reflections-on-the-mesopotamian-fl",
+     "read": "2026-12-29",
+     "for": [
+      "the Sumerian and the Babylonian story",
+      "el relato sumerio y el babilónico"
+     ]
+    },
+    {
+     "title": "The Epic of Atraḥasis",
+     "who": "Livius",
+     "url": "https://www.livius.org/sources/content/anet/104-106-the-epic-of-atrahasis?level=31",
+     "read": "2026-12-29",
+     "for": [
+      "the older poem, and why the gods send the flood",
+      "el poema más antiguo, y por qué los dioses envían el diluvio"
+     ]
+    },
+    {
+     "title": "Genesis 6 to 9",
+     "who": "King James Version, Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Genesis%206-9&version=KJV",
+     "read": "2026-12-29",
+     "for": [
+      "the story of Noah",
+      "la historia de Noé"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:judaism",
+    "faith:christianity"
+   ]
+  },
+  {
+   "id": "if-horses-had-gods",
+   "minutes": 7,
+   "title": [
+    "If horses had gods",
+    "Si los caballos tuvieran dioses"
+   ],
+   "topic": [
+    "Philosophy",
+    "Filosofía"
+   ],
+   "open": [
+    "Some 2,500 years ago a wandering Greek poet looked at the statues around him and noticed something odd: the gods had local faces. If horses and oxen could draw, he said, their gods would be horses and oxen.",
+    "Hace unos 2500 años, un poeta griego errante miró las estatuas que tenía alrededor y notó algo extraño: los dioses tenían caras del lugar. Si los caballos y los bueyes supieran dibujar, dijo, sus dioses serían caballos y bueyes."
+   ],
+   "plain": [
+    [
+     "Philosophy of religion asks what we can say about the holy, and how we could know it. It does not begin from what a tradition teaches. It gives reasons, and lets others test them.",
+     "La filosofía de la religión pregunta qué podemos decir de lo sagrado y cómo podríamos saberlo. No parte de lo que enseña una tradición. Da razones, y deja que otros las pongan a prueba."
+    ],
+    [
+     "People of faith have done this work as well as people without it. A hard question is not an attack.",
+     "Han hecho este trabajo personas con fe y personas sin ella. Una pregunta difícil no es un ataque."
+    ]
+   ],
+   "history": [
+    [
+     "Xenophanes lived in the late sixth and early fifth century BCE. The poets Homer and Hesiod told of gods who steal, cheat and deceive. He objected that they had given the gods all that is shameful among people [1].",
+     "Jenófanes vivió a finales del siglo VI y principios del V antes de nuestra era. Los poetas Homero y Hesíodo hablaban de dioses que roban, engañan y son infieles. Él objetó que habían dado a los dioses todo lo que entre las personas es vergonzoso [1]."
+    ],
+    [
+     "No book of his survives. We have fragments: lines that later writers copied because they agreed, or because they did not.",
+     "No se conserva ningún libro suyo. Tenemos fragmentos: versos que copiaron autores posteriores porque estaban de acuerdo, o porque no lo estaban."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Two of the fragments",
+     "Dos de los fragmentos"
+    ],
+    "quote": [
+     [
+      "Ethiopians say that their gods are snub-nosed and black; Thracians that theirs are blue-eyed and red-haired.",
+      "Los etíopes dicen que sus dioses son chatos y negros; los tracios, que los suyos tienen los ojos azules y el pelo rojo."
+     ],
+     [
+      "Fragment B16, translated in the Stanford Encyclopedia of Philosophy [1].",
+      "Fragmento B16, según la traducción inglesa de la Stanford Encyclopedia of Philosophy [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Another fragment, B34, turns the same doubt on the speaker: no one has seen the clear truth about the gods, and no one will [1].",
+      "Otro fragmento, el B34, dirige la misma duda contra quien habla: nadie ha visto la verdad clara sobre los dioses, y nadie la verá [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "A maker without a picture",
+      "Un creador sin imagen"
+     ],
+     "text": [
+      "Jewish and Muslim worship makes no image of God. Xenophanes came to a like thought by another road: his greatest god is “not at all like mortals in body or in thought” [1].",
+      "El culto judío y el musulmán no hacen imágenes de Dios. Jenófanes llegó a una idea parecida por otro camino: su dios más grande no se parece en nada a los mortales, ni en el cuerpo ni en el pensamiento [1]."
+     ]
+    },
+    {
+     "name": [
+      "The face as a gift",
+      "El rostro como regalo"
+     ],
+     "text": [
+      "Other traditions welcome the likeness. A god with a familiar face can be met, dressed, fed and spoken to.",
+      "Otras tradiciones reciben con gusto el parecido. A un dios con una cara conocida se le puede encontrar, vestir, dar de comer y hablar."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "Suppose Xenophanes is right, and people do picture gods in their own image. What has he shown?",
+     "Supón que Jenófanes tiene razón y que la gente imagina a los dioses a su propia imagen. ¿Qué ha demostrado?"
+    ],
+    "options": [
+     [
+      [
+       "There are no gods.",
+       "No hay dioses."
+      ],
+      [
+       "That goes further than the argument. People can draw a thing badly, and the thing can still be there. He himself went on to speak of a greatest god.",
+       "Eso va más lejos que el argumento. Se puede dibujar mal una cosa y que la cosa exista. Él mismo hablaba después de un dios más grande que todos."
+      ],
+      0
+     ],
+     [
+      [
+       "Pictures of gods tell us about the people who made them.",
+       "Las imágenes de los dioses nos hablan de quienes las hicieron."
+      ],
+      [
+       "Yes. This is as far as the argument reaches, and it is a long way. It is still the first thing a historian asks about a sacred image.",
+       "Sí. Hasta aquí llega el argumento, y es mucho. Sigue siendo lo primero que un historiador pregunta ante una imagen sagrada."
+      ],
+      1
+     ],
+     [
+      [
+       "There is only one god.",
+       "Solo hay un dios."
+      ],
+      [
+       "Some have read him that way. But his line about the “greatest” god names “gods” too, so it is not that simple [1].",
+       "Algunos lo han leído así. Pero su verso sobre el dios «más grande» habla también de «dioses», así que no es tan sencillo [1]."
+      ],
+      0
+     ],
+     [
+      [
+       "Every religion is equally true.",
+       "Todas las religiones son igual de verdaderas."
+      ],
+      [
+       "He does not say so. He thought that some ways of speaking about the gods are worse than others, and he named Homer’s.",
+       "No lo dice. Creía que unas formas de hablar de los dioses son peores que otras, y señaló la de Homero."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "An argument is like a tool: ask what it can lift. Many quarrels about religion begin when someone makes a good argument carry more than it can.",
+     "Un argumento es como una herramienta: pregúntate qué peso aguanta. Muchas peleas sobre religión empiezan cuando alguien carga un buen argumento con más de lo que puede llevar."
+    ]
+   },
+   "own": [
+    "When you think of the holy, of goodness or of fate, what does it look like? Where did that picture come from? You may draw it, or write that there is none.",
+    "Cuando piensas en lo sagrado, en la bondad o en el destino, ¿qué aspecto tiene? ¿De dónde viene esa imagen? Puedes dibujarla, o escribir que no hay ninguna."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why do we call these texts fragments?",
+      "¿Por qué llamamos fragmentos a estos textos?"
+     ],
+     "options": [
+      [
+       [
+        "Only lines quoted by later writers survive.",
+        "Solo quedan versos citados por autores posteriores."
+       ],
+       [
+        "Yes. So someone else chose what we can read, and that choice is part of the evidence.",
+        "Sí. Así que otra persona eligió lo que podemos leer, y esa elección es parte de la prueba."
+       ],
+       1
+      ],
+      [
+       [
+        "He wrote only short sentences.",
+        "Solo escribía frases cortas."
+       ],
+       [
+        "He was a poet, and wrote more. The rest is lost.",
+        "Era poeta y escribió más. El resto se ha perdido."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Anthropomorphism",
+      "Antropomorfismo"
+     ],
+     [
+      "Giving a god, an animal or a thing the shape or the mind of a person.",
+      "Dar a un dios, a un animal o a una cosa la forma o la mente de una persona."
+     ]
+    ],
+    [
+     [
+      "Fragment",
+      "Fragmento"
+     ],
+     [
+      "What is left of a lost work, often a line quoted by someone else.",
+      "Lo que queda de una obra perdida, a menudo una línea citada por otro."
+     ]
+    ],
+    [
+     [
+      "Argument",
+      "Argumento"
+     ],
+     [
+      "Reasons given for a conclusion, so that others can test them.",
+      "Razones que se dan para una conclusión, de modo que otros puedan ponerlas a prueba."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Whether Xenophanes was a skeptic, a monotheist or neither is still debated [1]. We give one careful reading, not the only one.",
+    "Se sigue debatiendo si Jenófanes era escéptico, monoteísta o ninguna de las dos cosas [1]. Damos una lectura prudente, no la única."
+   ],
+   "sources": [
+    {
+     "title": "Xenophanes",
+     "who": "James Lesher, Stanford Encyclopedia of Philosophy, 2006 edition",
+     "url": "https://plato.stanford.edu/archives/sum2006/entries/xenophanes/",
+     "read": "2026-12-29",
+     "for": [
+      "the fragments in translation, and how they are read",
+      "los fragmentos traducidos y cómo se leen"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/humanism.html",
+     [
+      "Humanism",
+      "Humanismo"
+     ]
+    ],
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:humanism",
+    "faith:islam"
+   ]
+  },
+  {
+   "id": "out-of-place",
+   "minutes": 8,
+   "title": [
+    "The guardians who were taken",
+    "Los guardianes que se llevaron"
+   ],
+   "topic": [
+    "Cultural context",
+    "Contexto cultural"
+   ],
+   "open": [
+    "A wooden figure, two feet high, stands in a glass case with a number. The label says that it is a hundred years old. It does not say that it was made to stand somewhere else, that it had a task there, or that no one had the right to sell it.",
+    "Una figura de madera de unos sesenta centímetros está en una vitrina, con un número. El rótulo dice que tiene cien años. No dice que la hicieron para estar en otro lugar, que allí tenía una tarea, ni que nadie tenía derecho a venderla."
+   ],
+   "plain": [
+    [
+     "Context is everything around a thing that gives it its meaning: who made it, for whom, where it stood, what was said and who was allowed to touch it.",
+     "El contexto es todo lo que rodea a una cosa y le da sentido: quién la hizo, para quién, dónde estaba, qué se decía y quién podía tocarla."
+    ],
+    [
+     "Take the thing away and the shape stays the same. The meaning does not come along by itself.",
+     "Si te llevas la cosa, la forma sigue igual. El sentido no viene solo con ella."
+    ]
+   ],
+   "history": [
+    [
+     "The Ahayu:da are sacred figures of the Zuni people, in what is now New Mexico. English texts often call them war gods. Members of the Bear Clan carve two each year, and they are kept in shrines of the tribe [1].",
+     "Los Ahayu:da son figuras sagradas del pueblo zuñi, en el actual Nuevo México. Los textos en inglés suelen llamarlos dioses de la guerra. Miembros del clan del Oso tallan dos cada año, y se guardan en santuarios de la tribu [1]."
+    ],
+    [
+     "Many were carried off. A photographer took two in 1898 [1]. Zuni leaders asked for them back, and after talks that lasted nine years the Smithsonian returned two in 1987 [2].",
+     "Se llevaron muchos. Un fotógrafo tomó dos en 1898 [1]. Los líderes zuñi pidieron que volvieran, y tras nueve años de conversaciones el Smithsonian devolvió dos en 1987 [2]."
+    ],
+    [
+     "When the United States passed a law on such returns in 1990, the Ahayu:da became an example of what the law calls cultural patrimony [3].",
+     "Cuando Estados Unidos aprobó en 1990 una ley sobre estas devoluciones, los Ahayu:da se convirtieron en ejemplo de lo que la ley llama patrimonio cultural [3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "What Zuni people said",
+     "Lo que dijeron personas zuñi"
+    ],
+    "quote": [
+     [
+      "So now they’re really starting to understand our ways and customs and it’s bringing back our people together.",
+      "Ahora empiezan de verdad a entender nuestras formas y costumbres, y eso está volviendo a unir a nuestra gente."
+     ],
+     [
+      "Barton Martza, Zuni councilman, 1990 [1].",
+      "Barton Martza, concejal zuñi, 1990 [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Edmund Ladd, a Zuni curator, explained that the figures belong to the whole people, so “no one can have clear title to them”. One that has been taken away is, he said, stolen [1].",
+      "Edmund Ladd, conservador de museo zuñi, explicó que las figuras son de todo el pueblo, así que nadie puede tener un título legítimo sobre ellas. La que se ha llevado alguien es, dijo, robada [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Not every object is like this",
+      "No todos los objetos son así"
+     ],
+     "text": [
+      "Much of what museums hold was sold or given by people who had the right to. The question has to be asked again for each thing.",
+      "Mucho de lo que hay en los museos lo vendió o lo regaló alguien que tenía derecho a hacerlo. La pregunta hay que hacerla de nuevo para cada cosa."
+     ]
+    },
+    {
+     "name": [
+      "A museum that did not wait for a court",
+      "Un museo que no esperó a un tribunal"
+     ],
+     "text": [
+      "In 1991 the Denver Museum of Nature & Science gave back six Ahayu:da for moral reasons, not legal ones [4].",
+      "En 1991 el Museo de Naturaleza y Ciencia de Denver devolvió seis Ahayu:da por razones morales, no legales [4]."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "views",
+    "ask": [
+     "One figure, four places to stand. Open each one and see what it becomes.",
+     "Una figura, cuatro lugares desde donde mirarla. Abre cada uno y mira en qué se convierte."
+    ],
+    "views": [
+     [
+      [
+       "In the shrine",
+       "En el santuario"
+      ],
+      [
+       "A guardian at work. Worship at the shrines, says councilman Martza, brings the tribe safety, health and success. Young runners come to ask for endurance before a race [1].",
+       "Un guardián en su tarea. El culto en los santuarios, dice el concejal Martza, da a la tribu seguridad, salud y éxito. Los jóvenes atletas van a pedir resistencia antes de una carrera [1]."
+      ]
+     ],
+     [
+      [
+       "At an auction",
+       "En una subasta"
+      ],
+      [
+       "A lot with a price. The buyer asks how old and how rare it is. Nobody asks who is missing it.",
+       "Un lote con un precio. Quien compra pregunta cuántos años tiene y si es rara. Nadie pregunta quién la echa de menos."
+      ]
+     ],
+     [
+      [
+       "In a museum case",
+       "En la vitrina de un museo"
+      ],
+      [
+       "A piece of evidence, kept safe from weather and hands. Visitors learn that the Zuni exist. They may not learn that the Zuni want it back.",
+       "Una prueba, a salvo del tiempo y de las manos. Los visitantes aprenden que existen los zuñi. Quizá no aprendan que los zuñi quieren que vuelva."
+      ]
+     ],
+     [
+      [
+       "Before the law",
+       "Ante la ley"
+      ],
+      [
+       "Something that belongs to a whole people and that no single member could give away [1][3].",
+       "Algo que es de todo un pueblo y que ningún miembro por sí solo podía entregar [1][3]."
+      ]
+     ]
+    ],
+    "end": [
+     "The wood never changed. We show no picture of one here, because these figures were taken to be looked at once already.",
+     "La madera nunca cambió. Aquí no mostramos ninguna imagen, porque estas figuras ya se las llevaron una vez para mirarlas."
+    ]
+   },
+   "own": [
+    "Choose one thing you own that would mean nothing to a stranger. Write the label a museum would give it. Then write what the label misses.",
+    "Elige una cosa tuya que no significaría nada para un desconocido. Escribe el rótulo que le pondría un museo. Después escribe lo que el rótulo no dice."
+   ],
+   "checks": [
+    {
+     "q": [
+      "A label reads: “Wooden figure, about 1890.” What is missing first of all?",
+      "Un rótulo dice: «Figura de madera, hacia 1890». ¿Qué falta antes que nada?"
+     ],
+     "options": [
+      [
+       [
+        "Whose it is, what it was for, and how it got here.",
+        "De quién es, para qué servía y cómo llegó aquí."
+       ],
+       [
+        "Yes. The last of the three is often the hardest to find.",
+        "Sí. La última de las tres suele ser la más difícil de encontrar."
+       ],
+       1
+      ],
+      [
+       [
+        "The kind of wood.",
+        "El tipo de madera."
+       ],
+       [
+        "That can help to date it. It will not tell you what it is.",
+        "Puede ayudar a fecharla. No te dirá qué es."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Repatriation",
+      "Repatriación"
+     ],
+     [
+      "Giving human remains or belongings back to the people they were taken from.",
+      "Devolver restos humanos o bienes al pueblo del que se tomaron."
+     ]
+    ],
+    [
+     [
+      "Cultural patrimony",
+      "Patrimonio cultural"
+     ],
+     [
+      "What belongs to a whole community, so that no one person can sell it.",
+      "Lo que es de toda una comunidad, de modo que nadie puede venderlo por su cuenta."
+     ]
+    ],
+    [
+     [
+      "Provenance",
+      "Procedencia"
+     ],
+     [
+      "The history of who held a thing, from its making until today.",
+      "La historia de quién ha tenido una cosa, desde que se hizo hasta hoy."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We are not Zuni. What we say about the figures comes from what Zuni leaders chose to tell a newspaper, and there may be more that they keep to themselves. That is their right.",
+    "No somos zuñi. Lo que decimos de las figuras viene de lo que los líderes zuñi quisieron contar a un periódico, y puede haber más que se guarden. Están en su derecho."
+   ],
+   "sources": [
+    {
+     "title": "Who Owns Indian Artifacts?",
+     "who": "The Christian Science Monitor, August 28, 1990",
+     "url": "https://www.csmonitor.com/1990/0828/dzuni.html",
+     "read": "2026-12-29",
+     "for": [
+      "what Zuni leaders said, and the returns",
+      "lo que dijeron los líderes zuñi, y las devoluciones"
+     ]
+    },
+    {
+     "title": "The Return of the Ahayu:da: Lessons for Repatriation from Zuni Pueblo and the Smithsonian Institution",
+     "who": "Merrill, Ladd and Ferguson, Current Anthropology 34(5), 1993. Record of the Smithsonian Institution Archives",
+     "url": "https://siarchives.si.edu/collections/siris_sic_11820",
+     "read": "2026-12-29",
+     "for": [
+      "the return of 1987",
+      "la devolución de 1987"
+     ]
+    },
+    {
+     "title": "Repatriation of Ahayu:da: 20 years later",
+     "who": "T. J. Ferguson, Museum Anthropology 33(2), 2010 (summary)",
+     "url": "https://experts.arizona.edu/en/publications/repatriation-of-ahayuda-20-years-later/",
+     "read": "2026-12-29",
+     "for": [
+      "their part in the law of 1990",
+      "su papel en la ley de 1990"
+     ]
+    },
+    {
+     "title": "What Endures at the Denver Museum of Nature & Science",
+     "who": "American Alliance of Museums, 2023",
+     "url": "https://www.aam-us.org/2023/11/01/what-endures-at-the-denver-museum-of-nature-science",
+     "read": "2026-12-29",
+     "for": [
+      "the return of 1991",
+      "la devolución de 1991"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/haudenosaunee.html",
+     [
+      "Haudenosaunee traditions",
+      "Tradiciones haudenosaunee"
+     ]
+    ],
+    [
+     "events/federal-indian-boarding-schools.html",
+     [
+      "Record: the federal Indian boarding schools",
+      "Registro: los internados federales para niños indígenas"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:haudenosaunee",
+    "faith:lakota"
+   ]
+  },
+  {
+   "id": "before-you-borrow",
+   "minutes": 9,
+   "title": [
+    "Before you borrow a ritual",
+    "Antes de tomar prestado un ritual"
+   ],
+   "topic": [
+    "Ethical considerations",
+    "Cuestiones éticas"
+   ],
+   "open": [
+    "You have read about a ceremony, and it moved you. You would like to try it. Before you light anything, there is a question that no history book answers for you: is it mine to use?",
+    "Has leído sobre una ceremonia y te ha conmovido. Te gustaría probarla. Antes de encender nada, hay una pregunta que ningún libro de historia responde por ti: ¿puedo usarla yo?"
+   ],
+   "plain": [
+    [
+     "Some practices are open: people welcome anyone who comes. Some ask for teaching, or for an invitation. Some are closed, and only those who belong may do them.",
+     "Algunas prácticas son abiertas: se recibe a cualquiera que venga. Otras piden un aprendizaje, o una invitación. Otras son cerradas, y solo pueden hacerlas quienes pertenecen a ellas."
+    ],
+    [
+     "Learning about a practice, honoring it and doing it are three different things. You can do the first two for all of them.",
+     "Conocer una práctica, honrarla y hacerla son tres cosas distintas. Las dos primeras puedes hacerlas con todas."
+    ]
+   ],
+   "history": [
+    [
+     "In the United States, Native ceremonies were a crime before they were a fashion. Rules of 1883 made the sun dance an offense, punished by holding back food rations and then by prison. A medicine man could be locked up for no less than ten days, and until he promised to stop [1].",
+     "En Estados Unidos, las ceremonias indígenas fueron un delito antes de ser una moda. Unas reglas de 1883 convirtieron la danza del sol en una falta, castigada con retirar raciones de comida y después con prisión. A un hombre medicina se le podía encerrar no menos de diez días, y hasta que prometiera dejarlo [1]."
+    ],
+    [
+     "Not until 1978 did a law say that it is the policy of the United States to protect the freedom of Native people to practice their religions [2]. Ten years later the Supreme Court found that this law gave no right one could enforce, in a case about a road through land sacred to the Yurok, Karok and Tolowa [3].",
+     "Hasta 1978 ninguna ley dijo que es política de Estados Unidos proteger la libertad de los pueblos indígenas de practicar sus religiones [2]. Diez años después, el Tribunal Supremo dictaminó que esa ley no daba ningún derecho exigible, en un caso sobre una carretera en tierras sagradas para los yurok, los karok y los tolowa [3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The rules of 1883",
+     "Las reglas de 1883"
+    ],
+    "quote": [
+     [
+      "The “sun-dance,” the “scalp-dance,” the “war-dance,” and all other so-called feasts assimilating thereto, shall be considered “Indian offenses”",
+      "La «danza del sol», la «danza de la cabellera», la «danza de guerra» y todas las demás llamadas fiestas semejantes se considerarán «faltas indias»"
+     ],
+     [
+      "Fourth rule, United States Department of the Interior, 1883 [1].",
+      "Regla cuarta, Departamento del Interior de Estados Unidos, 1883 [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Read the words “so-called”. The man behind the rules, Secretary Henry Teller, called the dances “a great hindrance to the civilization of the Indians” [1]. This document tells us how officials saw the ceremonies. It does not tell us what the ceremonies were.",
+      "Fíjate en «llamadas». El hombre que estaba detrás de las reglas, el secretario Henry Teller, decía que las danzas eran un gran obstáculo para la civilización de los indios [1]. El documento nos dice cómo veían las ceremonias los funcionarios. No nos dice qué eran."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Borrowing between equals",
+      "Préstamos entre iguales"
+     ],
+     "text": [
+      "Traditions have always learned from each other. When both sides can speak and both can refuse, it is an exchange.",
+      "Las tradiciones siempre han aprendido unas de otras. Cuando las dos partes pueden hablar y las dos pueden negarse, es un intercambio."
+     ]
+    },
+    {
+     "name": [
+      "Taking after a ban",
+      "Tomar después de prohibir"
+     ],
+     "text": [
+      "It is something else when a people was punished for a ceremony, and others now sell it. The harm lies in the history, not in the wish to learn.",
+      "Es otra cosa cuando a un pueblo se le castigó por una ceremonia y ahora otros la venden. El daño está en la historia, no en el deseo de aprender."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "Five moments in one long story. Put them in order, the oldest first.",
+     "Cinco momentos de una larga historia. Ponlos en orden, el más antiguo primero."
+    ],
+    "items": [
+     [
+      [
+       "Sacred dances are made an offense",
+       "Las danzas sagradas pasan a ser una falta"
+      ],
+      [
+       "1883",
+       "1883"
+      ],
+      [
+       "Ceremonies are punished with hunger and prison [1].",
+       "Las ceremonias se castigan con hambre y prisión [1]."
+      ]
+     ],
+     [
+      [
+       "A law promises to protect Native religions",
+       "Una ley promete proteger las religiones indígenas"
+      ],
+      [
+       "1978",
+       "1978"
+      ],
+      [
+       "Ninety-five years after the ban [2].",
+       "Noventa y cinco años después de la prohibición [2]."
+      ]
+     ],
+     [
+      [
+       "The Supreme Court says that law cannot stop a road",
+       "El Tribunal Supremo dice que esa ley no puede parar una carretera"
+      ],
+      [
+       "1988",
+       "1988"
+      ],
+      [
+       "The bill’s own sponsor had said that it “has no teeth in it” [3].",
+       "El propio impulsor de la ley había dicho que no tenía dientes [3]."
+      ]
+     ],
+     [
+      [
+       "A law gives remains and sacred objects a way home",
+       "Una ley abre el camino de vuelta a los restos y objetos sagrados"
+      ],
+      [
+       "1990",
+       "1990"
+      ],
+      [
+       "They belong first to descendants and tribes [4].",
+       "Pertenecen ante todo a los descendientes y a las tribus [4]."
+      ]
+     ],
+     [
+      [
+       "The ceremonial use of peyote is made lawful across the country",
+       "El uso ceremonial del peyote pasa a ser legal en todo el país"
+      ],
+      [
+       "1994",
+       "1994"
+      ],
+      [
+       "For Native people, in their traditional ceremonies [5].",
+       "Para los pueblos indígenas, en sus ceremonias tradicionales [5]."
+      ]
+     ]
+    ],
+    "end": [
+     "The law of 1978 is within living memory. That is why the answer to “may I use this?” can be no, and why it deserves respect.",
+     "Hay personas vivas que recuerdan los años anteriores a la ley de 1978. Por eso la respuesta a «¿puedo usarlo?» puede ser que no, y por eso merece respeto."
+    ]
+   },
+   "own": [
+    "Think of a practice that draws you. Whose is it? What do they say about guests? What could you do to honor it without taking it? Then make something that is truly yours.",
+    "Piensa en una práctica que te atraiga. ¿De quién es? ¿Qué dicen de los invitados? ¿Qué podrías hacer para honrarla sin tomarla? Después crea algo que sea tuyo de verdad."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Which question comes first?",
+      "¿Qué pregunta va primero?"
+     ],
+     "options": [
+      [
+       [
+        "Does it work?",
+        "¿Funciona?"
+       ],
+       [
+        "You can ask that about anything. It does not tell you whether you were invited.",
+        "Eso se puede preguntar de cualquier cosa. No te dice si te han invitado."
+       ],
+       0
+      ],
+      [
+       [
+        "What do the people it belongs to say about it?",
+        "¿Qué dicen de ella las personas a quienes pertenece?"
+       ],
+       [
+        "Yes. They may say different things, for a people is not one voice. Hear several.",
+        "Sí. Pueden decir cosas distintas, porque un pueblo no es una sola voz. Escucha a varias."
+       ],
+       1
+      ],
+      [
+       [
+        "Is it old?",
+        "¿Es antigua?"
+       ],
+       [
+        "Age gives no permission. Some of the oldest practices are the most closely kept.",
+        "La antigüedad no da permiso. Algunas de las prácticas más antiguas son las que más se guardan."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Closed practice",
+      "Práctica cerrada"
+     ],
+     [
+      "One that only members, or people who were taught and allowed, may do.",
+      "La que solo pueden hacer sus miembros, o personas a las que se ha enseñado y dado permiso."
+     ]
+    ],
+    [
+     [
+      "Appropriation",
+      "Apropiación"
+     ],
+     [
+      "Taking from a culture without consent, above all from people who were punished for the same thing.",
+      "Tomar algo de una cultura sin consentimiento, sobre todo de quienes fueron castigados por lo mismo."
+     ]
+    ],
+    [
+     [
+      "Consent",
+      "Consentimiento"
+     ],
+     [
+      "A yes that could also have been a no.",
+      "Un sí que también podría haber sido un no."
+     ]
+    ]
+   ],
+   "doubt": [
+    "This lesson tells the story of one country, through its laws. Other places have other histories, and laws show only part of any of them.",
+    "Esta lección cuenta la historia de un país a través de sus leyes. Otros lugares tienen otras historias, y las leyes solo muestran una parte de cada una."
+   ],
+   "sources": [
+    {
+     "title": "Rules for the Court of Indian Offenses, 1883",
+     "who": "Henry M. Teller and Hiram Price, Department of the Interior. Wikisource",
+     "url": "https://en.wikisource.org/wiki/Code_of_Indian_Offenses",
+     "read": "2026-12-29",
+     "for": [
+      "the rules and the letter behind them",
+      "las reglas y la carta que las motivó"
+     ]
+    },
+    {
+     "title": "42 U.S.C. 1996, American Indian Religious Freedom Act",
+     "who": "Legal Information Institute, Cornell Law School",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1996",
+     "read": "2026-12-29",
+     "for": [
+      "the law of 1978",
+      "la ley de 1978"
+     ]
+    },
+    {
+     "title": "Lyng v. Northwest Indian Cemetery Protective Association, 485 U.S. 439",
+     "who": "Supreme Court of the United States, 1988. Justia",
+     "url": "https://supreme.justia.com/cases/federal/us/485/439/",
+     "read": "2026-12-29",
+     "for": [
+      "the decision on the sacred high country",
+      "la sentencia sobre las tierras altas sagradas"
+     ]
+    },
+    {
+     "title": "Native American Graves Protection and Repatriation Act",
+     "who": "National Park Service",
+     "url": "https://www.nps.gov/subjects/nagpra/index.htm",
+     "read": "2026-12-29",
+     "for": [
+      "the law of 1990",
+      "la ley de 1990"
+     ]
+    },
+    {
+     "title": "42 U.S.C. 1996a, Traditional Indian religious use of peyote",
+     "who": "Legal Information Institute, Cornell Law School",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1996a",
+     "read": "2026-12-29",
+     "for": [
+      "the law of 1994",
+      "la ley de 1994"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/lakota.html",
+     [
+      "Lakota traditions",
+      "Tradiciones lakota"
+     ]
+    ],
+    [
+     "events/federal-indian-boarding-schools.html",
+     [
+      "Record: the federal Indian boarding schools",
+      "Registro: los internados federales para niños indígenas"
+     ]
+    ],
+    [
+     "events/wounded-knee-massacre.html",
+     [
+      "Record: the Wounded Knee massacre",
+      "Registro: la masacre de Wounded Knee"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:lakota",
+    "faith:yoruba"
+   ]
+  },
+  {
+   "id": "the-forged-gift",
+   "minutes": 9,
+   "title": [
+    "The letter that was too good",
+    "La carta demasiado buena"
+   ],
+   "topic": [
+    "Historical research methods",
+    "Métodos de investigación histórica"
+   ],
+   "open": [
+    "For hundreds of years popes could point to a remarkable letter. In it the emperor Constantine, cured of leprosy and grateful, gave the pope power over the whole West. It was signed, dated and very useful. In 1440 a scholar read it slowly, and noticed the words.",
+    "Durante cientos de años, los papas pudieron mostrar una carta extraordinaria. En ella el emperador Constantino, curado de la lepra y agradecido, daba al papa el poder sobre todo Occidente. Estaba firmada, fechada y era muy útil. En 1440 un estudioso la leyó despacio y se fijó en las palabras."
+   ],
+   "plain": [
+    [
+     "Historians work from sources: things left behind by the past. Before asking what a source says, they ask what it is. Who made it, when, for whom, and how did it reach us?",
+     "Los historiadores trabajan con fuentes: cosas que ha dejado el pasado. Antes de preguntar qué dice una fuente, preguntan qué es. ¿Quién la hizo, cuándo, para quién y cómo ha llegado hasta nosotros?"
+    ],
+    [
+     "Two tools do much of the work. One is to compare with other sources. The other is to look for an anachronism: something that did not exist yet.",
+     "Dos herramientas hacen gran parte del trabajo. Una es comparar con otras fuentes. La otra es buscar un anacronismo: algo que todavía no existía."
+    ]
+   ],
+   "history": [
+    [
+     "The letter was not written in the fourth century. It was made up around the middle of the eighth [2]. In 1433 Nicholas of Cusa noted that no church history of Constantine’s time mentions so great a gift [3].",
+     "La carta no se escribió en el siglo IV. La inventaron hacia mediados del VIII [2]. En 1433 Nicolás de Cusa señaló que ninguna historia de la Iglesia de la época de Constantino menciona un regalo tan grande [3]."
+    ],
+    [
+     "In 1440 Lorenzo Valla went further, and tested the language itself. He was not neutral: he worked for King Alfonso, who was at war with the pope over Naples [3]. His motive was political, and his evidence was still good.",
+     "En 1440 Lorenzo Valla fue más lejos y puso a prueba la propia lengua. No era neutral: trabajaba para el rey Alfonso, que estaba en guerra con el papa por Nápoles [3]. Su motivo era político, y sus pruebas eran buenas de todos modos."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Two lines of the letter",
+     "Dos líneas de la carta"
+    ],
+    "facts": [
+     [
+      [
+       "Says it is from",
+       "Dice ser de"
+      ],
+      [
+       "Early 4th century",
+       "Principios del siglo IV"
+      ]
+     ],
+     [
+      [
+       "Really from",
+       "Es en realidad de"
+      ],
+      [
+       "About the middle of the 8th century [2]",
+       "Hacia mediados del siglo VIII [2]"
+      ]
+     ],
+     [
+      [
+       "Exposed",
+       "Descubierta"
+      ],
+      [
+       "1433 and 1440 [3]",
+       "1433 y 1440 [3]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "You can read them for yourself in the exercise below. They are from a translation of 1910 [1].",
+      "Puedes leerlas en el ejercicio de abajo. Son de una traducción inglesa de 1910 [1], y el español es nuestro."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Silence",
+      "El silencio"
+     ],
+     "text": [
+      "Nicholas of Cusa asked what other sources say. They said nothing, and here silence is loud, because such a gift would have been noticed.",
+      "Nicolás de Cusa preguntó qué dicen otras fuentes. No decían nada, y aquí el silencio pesa, porque un regalo así se habría notado."
+     ]
+    },
+    {
+     "name": [
+      "Language",
+      "La lengua"
+     ],
+     "text": [
+      "Valla asked how people wrote. Words have birthdays, and a text cannot be older than its youngest word.",
+      "Valla preguntó cómo se escribía. Las palabras tienen fecha de nacimiento, y un texto no puede ser más antiguo que su palabra más joven."
+     ]
+    },
+    {
+     "name": [
+      "In your hand",
+      "En tu mano"
+     ],
+     "text": [
+      "The same two tools work on a picture or a quotation someone sends you today.",
+      "Las mismas dos herramientas sirven para una foto o una frase que te envíen hoy."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "mark",
+    "ask": [
+     "You are Valla. Two words give the forger away. Tap the parts you suspect.",
+     "Eres Valla. Dos palabras delatan al falsificador. Toca las partes de las que sospechas."
+    ],
+    "need": 2,
+    "parts": [
+     [
+      [
+       "with a great noise,",
+       "con gran estruendo,"
+      ]
+     ],
+     [
+      [
+       "before all my satraps,",
+       "ante todos mis sátrapas,"
+      ],
+      [
+       "Found. Satraps were governors of the Persian kings. Whoever heard of satraps in the councils of the Romans? asks Valla [2].",
+       "Lo encontraste. Los sátrapas eran gobernadores de los reyes persas. ¿Quién ha oído nunca hablar de sátrapas en los consejos de los romanos?, pregunta Valla [2]."
+      ],
+      1
+     ],
+     [
+      [
+       "I confessed that they were those whom I had seen in my dream.",
+       "confesé que eran aquellos a quienes había visto en mi sueño."
+      ],
+      [
+       "A dream cannot be checked, and that is a weakness. But it does not date the text.",
+       "Un sueño no se puede comprobar, y eso es un punto débil. Pero no sirve para fechar el texto."
+      ],
+      0
+     ],
+     0,
+     [
+      [
+       "He shall have the supremacy",
+       "Tendrá la supremacía"
+      ],
+      [
+       "This is what the letter is for. Knowing who gains is a reason to look harder. It is not yet proof.",
+       "Para esto sirve la carta. Saber quién gana es una razón para mirar mejor. Todavía no es una prueba."
+      ],
+      0
+     ],
+     [
+      [
+       "as well over the four chief seats",
+       "sobre las cuatro sedes principales,"
+      ]
+     ],
+     [
+      [
+       "Antioch, Alexandria,",
+       "Antioquía, Alejandría,"
+      ],
+      [
+       "Both cities were old by then. Nothing is wrong here.",
+       "Las dos ciudades ya eran antiguas entonces. Aquí no hay nada raro."
+      ],
+      0
+     ],
+     [
+      [
+       "Constantinople",
+       "Constantinopla"
+      ],
+      [
+       "Found. At the date the letter claims, the city had not been founded. Valla noticed that it speaks of a place that did not yet exist [1][2].",
+       "Lo encontraste. En la fecha que dice tener la carta, la ciudad no se había fundado. Valla notó que habla de un lugar que todavía no existía [1][2]."
+      ],
+      1
+     ],
+     [
+      [
+       "and Jerusalem.",
+       "y Jerusalén."
+      ]
+     ]
+    ],
+    "end": [
+     "Two words are enough. The forger wrote from the world he knew, and did not see that it had once been different. Many forgeries fail like this.",
+     "Bastan dos palabras. El falsificador escribió desde el mundo que conocía, y no vio que antes había sido distinto. Así fallan muchas falsificaciones."
+    ]
+   },
+   "own": [
+    "Take one page of an old diary, letter or message of yours. Which words would tell a reader in a hundred years when it was written?",
+    "Toma una página de un diario, una carta o un mensaje tuyo antiguo. ¿Qué palabras le dirían a un lector dentro de cien años cuándo se escribió?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Valla worked for an enemy of the pope. What does that do to his argument?",
+      "Valla trabajaba para un enemigo del papa. ¿Cómo afecta eso a su argumento?"
+     ],
+     "options": [
+      [
+       [
+        "It makes it worthless.",
+        "Lo invalida."
+       ],
+       [
+        "A motive is a reason to check with care. The word “satraps” is in the text whoever points at it.",
+        "Un motivo es una razón para comprobar con cuidado. La palabra «sátrapas» está en el texto, la señale quien la señale."
+       ],
+       0
+      ],
+      [
+       [
+        "We should check it with care, and it holds.",
+        "Hay que comprobarlo con cuidado, y se sostiene."
+       ],
+       [
+        "Yes. Ask who is speaking, and then test what they say.",
+        "Sí. Pregunta quién habla, y después pon a prueba lo que dice."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What is an anachronism?",
+      "¿Qué es un anacronismo?"
+     ],
+     "options": [
+      [
+       [
+        "Something in a source that did not exist at its supposed date.",
+        "Algo en una fuente que no existía en su supuesta fecha."
+       ],
+       [
+        "Yes. One is enough to raise a doubt, and the exercise had two.",
+        "Sí. Uno basta para dudar, y el ejercicio tenía dos."
+       ],
+       1
+      ],
+      [
+       [
+        "A spelling mistake.",
+        "Una falta de ortografía."
+       ],
+       [
+        "Mistakes can be old and honest. An anachronism cannot be.",
+        "Las faltas pueden ser antiguas y honradas. Un anacronismo, no."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Primary source",
+      "Fuente primaria"
+     ],
+     [
+      "A source from the time itself, such as a letter, a tool or a photograph.",
+      "Una fuente de la propia época, como una carta, una herramienta o una fotografía."
+     ]
+    ],
+    [
+     [
+      "Anachronism",
+      "Anacronismo"
+     ],
+     [
+      "Something that does not belong to the time it is placed in.",
+      "Algo que no pertenece a la época en la que se coloca."
+     ]
+    ],
+    [
+     [
+      "Corroboration",
+      "Corroboración"
+     ],
+     [
+      "Checking one source against others that do not depend on it.",
+      "Comparar una fuente con otras que no dependan de ella."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Scholars still discuss exactly who wrote the letter, and where. The editor of source 2 thinks most likely of the papal chancery in the years 757 to 767.",
+    "Los estudiosos siguen discutiendo quién escribió exactamente la carta, y dónde. El editor de la fuente 2 piensa sobre todo en la cancillería papal, entre los años 757 y 767."
+   ],
+   "sources": [
+    {
+     "title": "The Donation of Constantine",
+     "who": "Translated by Ernest F. Henderson (1910). Internet Medieval Sourcebook, Fordham University",
+     "url": "https://sourcebooks.web.fordham.edu/source/donatconst.asp",
+     "read": "2026-12-29",
+     "for": [
+      "the words of the document",
+      "las palabras del documento"
+     ]
+    },
+    {
+     "title": "The Treatise of Lorenzo Valla on the Donation of Constantine",
+     "who": "Text and translation by Christopher B. Coleman (1922). Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/70092",
+     "read": "2026-12-29",
+     "for": [
+      "Valla’s reasons, and the date of the forgery",
+      "las razones de Valla y la fecha de la falsificación"
+     ]
+    },
+    {
+     "title": "Donation of Constantine Is Exposed",
+     "who": "Rose Secrest, EBSCO Research Starters, 2022",
+     "url": "https://www.ebsco.com/research-starters/history/donation-constantine-exposed",
+     "read": "2026-12-29",
+     "for": [
+      "what it claimed, who doubted it, and why",
+      "lo que decía, quién dudó de ella y por qué"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/read-the-exact-words.html",
+     [
+      "Academy lesson: Read the exact words",
+      "Lección de la Academia: Lee las palabras exactas"
+     ]
+    ],
+    [
+     "academy/who-is-speaking.html",
+     [
+      "Academy lesson: Who is speaking?",
+      "Lección de la Academia: ¿Quién habla?"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:christianity"
+   ]
+  }
+ ]
+}
