@@ -1,0 +1,107 @@
+{
+  "event": "pentagon-papers",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Defense Secretary Robert McNamara commissioned the study in 1967.",
+      "label": "well-documented",
+      "why": "The National Archives, which holds the report, says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Pentagon Papers page",
+          "excerpt": "was commissioned by Secretary of Defense Robert McNamara in 1967",
+          "shows": "Who ordered it and when."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The study was classified, and parts of it reached the press in June 1971.",
+      "label": "established",
+      "why": "The National Archives and the Supreme Court's opinion both say it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Pentagon Papers page",
+          "excerpt": "In June of 1971, small portions of the report were leaked to the press and widely distributed.",
+          "shows": "The leak."
+        },
+        {
+          "source": "s3",
+          "locator": "New York Times Co. v. United States, 403 U.S. 713, per curiam opinion",
+          "excerpt": "publishing the contents of a classified study entitled 'History of U.S. Decision-Making Process on Viet Nam Policy.'",
+          "shows": "The Court's description of the study."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The government went to court to stop the New York Times and the Washington Post from publishing it.",
+      "label": "well-documented",
+      "why": "The Supreme Court's opinion states what the government asked for.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "New York Times Co. v. United States, 403 U.S. 713, per curiam opinion",
+          "excerpt": "the United States seeks to enjoin the New York Times and the Washington Post from publishing the contents of a classified study",
+          "shows": "What the government sought."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "On June 30, 1971, the Supreme Court ruled that the government had not met its heavy burden to justify stopping publication.",
+      "label": "well-documented",
+      "why": "The opinion itself gives the date, the test and the result.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "New York Times Co. v. United States, 403 U.S. 713",
+          "excerpt": "Decided June 30, 1971.",
+          "shows": "The date."
+        },
+        {
+          "source": "s3",
+          "locator": "New York Times Co. v. United States, 403 U.S. 713, per curiam opinion",
+          "excerpt": "carries a heavy burden of showing justification for the imposition of such a restraint",
+          "shows": "The test."
+        },
+        {
+          "source": "s3",
+          "locator": "New York Times Co. v. United States, 403 U.S. 713, per curiam opinion",
+          "excerpt": "held that the Government had not met that burden. We agree.",
+          "shows": "The result."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The complete report, about 7,000 declassified pages, was released on the 40th anniversary of the leak.",
+      "label": "well-documented",
+      "why": "The National Archives' own page on the release says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Pentagon Papers page",
+          "excerpt": "has released the complete report",
+          "shows": "The release."
+        },
+        {
+          "source": "s1",
+          "locator": "National Archives, Pentagon Papers page",
+          "excerpt": "There are 48 boxes and approximately 7,000 declassified pages. Approximately 34% of the report is available for the first time.",
+          "shows": "The size."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

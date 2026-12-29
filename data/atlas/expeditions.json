@@ -921,6 +921,1122 @@
      "read": "2026-12-29"
     }
    }
+  },
+  {
+   "id": "people-on-the-move",
+   "title": {
+    "en": "People on the Move",
+    "es": "Pueblos en movimiento"
+   },
+   "years": {
+    "en": "1492 to 1971",
+    "es": "1492 a 1971"
+   },
+   "lead": {
+    "en": "Follow ten movements of people across the globe. Most were driven out or fled. Watch where they went, and three times how the borders changed around them.",
+    "es": "Sigue diez movimientos de personas por el globo. La mayoría fueron expulsadas o huyeron. Mira adónde fueron y, en tres casos, cómo cambiaron las fronteras a su alrededor."
+   },
+   "question": {
+    "en": "Who had a choice?",
+    "es": "¿Quién pudo elegir?"
+   },
+   "end": {
+    "en": "Some of these people were ordered out, some were carried off by force, some fled war or hunger, and some left to find safety, work and schooling. Ten movements are not a full history. The Atlas layer “Movements of people” has more.",
+    "es": "A algunas de estas personas les ordenaron irse, a otras se las llevaron por la fuerza, otras huyeron de la guerra o del hambre, y otras se fueron en busca de seguridad, trabajo y educación. Diez movimientos no son una historia completa. La capa del Atlas «Movimientos de personas» tiene más."
+   },
+   "record": "atlantic-slave-trade-ouidah",
+   "line": false,
+   "stops": [
+    {
+     "id": "jews-spain-1492",
+     "name": {
+      "en": "Spain",
+      "es": "España"
+     },
+     "place": {
+      "en": "The kingdoms of Castile and Aragon",
+      "es": "Los reinos de Castilla y Aragón"
+     },
+     "when": {
+      "en": "1492",
+      "es": "1492"
+     },
+     "year": 1492,
+     "lat": 40.4,
+     "lng": -3.69,
+     "look": {
+      "lat": 39.5,
+      "lng": 10
+     },
+     "wide": 48,
+     "altitude": 0.75,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Expulsion of the Jews from Spain",
+      "es": "Expulsión de los judíos de España"
+     },
+     "text": [
+      {
+       "en": "Jews who would not convert had to leave Spain by the end of July 1492.",
+       "es": "Los judíos que no quisieron convertirse tuvieron que salir de España antes de finales de julio de 1492.",
+       "src": [
+        "jews-spain-1492"
+       ]
+      },
+      {
+       "en": "No one knows how many left. Most of them, tens of thousands, went to Portugal, and others to North Africa, Italy and the Ottoman Empire.",
+       "es": "No se sabe cuántos se fueron. La mayoría, decenas de miles, fue a Portugal, y otros al norte de África, Italia y el Imperio otomano.",
+       "src": [
+        "jews-spain-1492"
+       ]
+      }
+     ],
+     "ways": [
+      {
+       "a": [
+        40.4,
+        -3.69
+       ],
+       "b": [
+        38.73,
+        -9.15
+       ],
+       "to": {
+        "en": "Portugal",
+        "es": "Portugal"
+       }
+      },
+      {
+       "a": [
+        40.4,
+        -3.69
+       ],
+       "b": [
+        34.06,
+        -5.0
+       ],
+       "to": {
+        "en": "North Africa",
+        "es": "Norte de África"
+       }
+      },
+      {
+       "a": [
+        40.4,
+        -3.69
+       ],
+       "b": [
+        41.9,
+        12.48
+       ],
+       "to": {
+        "en": "Italy",
+        "es": "Italia"
+       }
+      },
+      {
+       "a": [
+        40.4,
+        -3.69
+       ],
+       "b": [
+        41.11,
+        29.01
+       ],
+       "to": {
+        "en": "Ottoman Empire",
+        "es": "Imperio otomano"
+       }
+      }
+     ]
+    },
+    {
+     "id": "atlantic-slave-trade",
+     "name": {
+      "en": "West Africa",
+      "es": "África occidental"
+     },
+     "place": {
+      "en": "The coast at Ouidah, in today’s Benin",
+      "es": "La costa en Ouidah, en el Benín actual"
+     },
+     "when": {
+      "en": "1501 to 1867",
+      "es": "1501 a 1867"
+     },
+     "year": 1780,
+     "lat": 6.36,
+     "lng": 2.09,
+     "look": {
+      "lat": 4,
+      "lng": -34
+     },
+     "wide": 110,
+     "altitude": 1.5,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "The Atlantic slave trade",
+      "es": "La trata atlántica de personas esclavizadas"
+     },
+     "text": [
+      {
+       "en": "More than 12.5 million Africans were forced onto ships, and almost two million of them died at sea.",
+       "es": "Más de 12,5 millones de africanos fueron embarcados por la fuerza, y casi dos millones murieron en el mar.",
+       "src": [
+        "atlantic-slave-trade"
+       ]
+      },
+      {
+       "en": "About 90 percent of those who lived were taken to the Caribbean or South America.",
+       "es": "Cerca del 90 por ciento de quienes sobrevivieron fue llevado al Caribe o a América del Sur.",
+       "src": [
+        "atlantic-slave-trade"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "A few years later, a far larger removal began. It lasted from 1501 to 1867.",
+      "es": "Pocos años después empezó un traslado forzoso mucho mayor. Duró de 1501 a 1867.",
+      "src": [
+       "atlantic-slave-trade"
+      ]
+     },
+     "record": "atlantic-slave-trade-ouidah",
+     "ways": [
+      {
+       "a": [
+        6.36,
+        2.09
+       ],
+       "b": [
+        17.98,
+        -76.77
+       ],
+       "to": {
+        "en": "The Caribbean",
+        "es": "El Caribe"
+       }
+      },
+      {
+       "a": [
+        6.36,
+        2.09
+       ],
+       "b": [
+        -12.97,
+        -38.48
+       ],
+       "to": {
+        "en": "South America",
+        "es": "América del Sur"
+       }
+      },
+      {
+       "a": [
+        6.36,
+        2.09
+       ],
+       "b": [
+        32.79,
+        -79.99
+       ],
+       "to": {
+        "en": "North America",
+        "es": "América del Norte"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cherokee-removal",
+     "name": {
+      "en": "Cherokee homeland",
+      "es": "Tierra de los cheroquis"
+     },
+     "place": {
+      "en": "The southeast of today’s United States",
+      "es": "El sureste del actual Estados Unidos"
+     },
+     "when": {
+      "en": "May 1838 to March 1839",
+      "es": "Mayo de 1838 a marzo de 1839"
+     },
+     "year": 1838,
+     "lat": 35.07,
+     "lng": -85.25,
+     "look": {
+      "lat": 35.6,
+      "lng": -90.3
+     },
+     "wide": 18,
+     "altitude": 0.36,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Cherokee removal, the Trail of Tears",
+      "es": "Expulsión de los cheroquis, el Sendero de las Lágrimas"
+     },
+     "text": [
+      {
+       "en": "Soldiers and militias rounded up the Cherokee and sent them west by land and water.",
+       "es": "Soldados y milicias reunieron a los cheroquis y los enviaron al oeste por tierra y agua.",
+       "src": [
+        "cherokee-removal"
+       ]
+      },
+      {
+       "en": "No one knows how many died. One missionary doctor put it at over 4,000.",
+       "es": "No se sabe cuántos murieron. Un médico misionero calculó que más de 4.000.",
+       "src": [
+        "cherokee-removal"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In 1838 it was soldiers who made a people leave, on their own continent.",
+      "es": "En 1838 fueron soldados quienes obligaron a un pueblo a marcharse, dentro de su propio continente.",
+      "src": [
+       "cherokee-removal"
+      ]
+     },
+     "record": "trail-of-tears",
+     "ways": [
+      {
+       "a": [
+        35.07,
+        -85.25
+       ],
+       "b": [
+        35.75,
+        -95.37
+       ],
+       "to": {
+        "en": "Indian Territory",
+        "es": "Territorio Indio"
+       }
+      }
+     ]
+    },
+    {
+     "id": "irish-famine-1847",
+     "name": {
+      "en": "Ireland",
+      "es": "Irlanda"
+     },
+     "place": {
+      "en": "Then part of the United Kingdom",
+      "es": "Entonces parte del Reino Unido"
+     },
+     "when": {
+      "en": "1847",
+      "es": "1847"
+     },
+     "year": 1847,
+     "lat": 53.34,
+     "lng": -6.25,
+     "look": {
+      "lat": 53,
+      "lng": -38
+     },
+     "wide": 78,
+     "altitude": 0.95,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "From famine in Ireland to Canada",
+      "es": "De la hambruna de Irlanda a Canadá"
+     },
+     "text": [
+      {
+       "en": "Nearly 100,000 people set sail for Canada in one year, most of them fleeing the Great Famine.",
+       "es": "Casi 100.000 personas zarparon hacia Canadá en un año, la mayoría huyendo de la Gran Hambruna.",
+       "src": [
+        "irish-famine-1847"
+       ]
+      },
+      {
+       "en": "Typhus broke out, and more than 5,000 were buried on the quarantine island of Grosse Île.",
+       "es": "Se declaró el tifus, y más de 5.000 fueron enterradas en la isla de cuarentena de Grosse Île.",
+       "src": [
+        "irish-famine-1847"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In Ireland in 1847, hunger drove people onto the ships.",
+      "es": "En Irlanda, en 1847, fue el hambre lo que empujó a la gente a los barcos.",
+      "src": [
+       "irish-famine-1847"
+      ]
+     },
+     "record": "great-irish-famine",
+     "ways": [
+      {
+       "a": [
+        53.34,
+        -6.25
+       ],
+       "b": [
+        47.03,
+        -70.67
+       ],
+       "to": {
+        "en": "Grosse Île, Canada",
+        "es": "Grosse Île, Canadá"
+       }
+      }
+     ]
+    },
+    {
+     "id": "great-migration",
+     "name": {
+      "en": "The American South",
+      "es": "El Sur de Estados Unidos"
+     },
+     "place": {
+      "en": "United States",
+      "es": "Estados Unidos"
+     },
+     "when": {
+      "en": "1910s to 1970s",
+      "es": "De la década de 1910 a la de 1970"
+     },
+     "year": 1920,
+     "lat": 33.53,
+     "lng": -86.83,
+     "look": {
+      "lat": 37.5,
+      "lng": -96
+     },
+     "wide": 58,
+     "altitude": 0.8,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "The Great Migration",
+      "es": "La Gran Migración"
+     },
+     "text": [
+      {
+       "en": "About six million Black Americans left the South to escape racial violence and Jim Crow and to find work and schooling.",
+       "es": "Unos seis millones de estadounidenses negros dejaron el Sur para escapar de la violencia racial y de las leyes Jim Crow, y para encontrar trabajo y educación.",
+       "src": [
+        "great-migration"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "The next movement had no single order and no single year. It ran from the 1910s to the 1970s, inside one country.",
+      "es": "El siguiente movimiento no tuvo una sola orden ni un solo año. Duró de la década de 1910 a la de 1970, dentro de un mismo país.",
+      "src": [
+       "great-migration"
+      ]
+     },
+     "record": "jim-crow-segregation",
+     "ways": [
+      {
+       "a": [
+        33.53,
+        -86.83
+       ],
+       "b": [
+        40.75,
+        -73.98
+       ],
+       "to": {
+        "en": "New York",
+        "es": "Nueva York"
+       }
+      },
+      {
+       "a": [
+        33.53,
+        -86.83
+       ],
+       "b": [
+        41.83,
+        -87.75
+       ],
+       "to": {
+        "en": "Chicago",
+        "es": "Chicago"
+       }
+      },
+      {
+       "a": [
+        33.53,
+        -86.83
+       ],
+       "b": [
+        42.33,
+        -83.08
+       ],
+       "to": {
+        "en": "Detroit",
+        "es": "Detroit"
+       }
+      },
+      {
+       "a": [
+        33.53,
+        -86.83
+       ],
+       "b": [
+        33.99,
+        -118.18
+       ],
+       "to": {
+        "en": "Los Angeles",
+        "es": "Los Ángeles"
+       }
+      }
+     ]
+    },
+    {
+     "id": "armenians-1915",
+     "name": {
+      "en": "Eastern Anatolia",
+      "es": "Anatolia oriental"
+     },
+     "place": {
+      "en": "Then in the Ottoman Empire, today Türkiye",
+      "es": "Entonces en el Imperio otomano, hoy Turquía"
+     },
+     "when": {
+      "en": "Spring 1915 to autumn 1916",
+      "es": "Primavera de 1915 a otoño de 1916"
+     },
+     "year": 1915,
+     "lat": 39.92,
+     "lng": 41.29,
+     "look": {
+      "lat": 37.8,
+      "lng": 41.5
+     },
+     "wide": 14,
+     "altitude": 0.36,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Deportation of the Armenians",
+      "es": "Deportación de los armenios"
+     },
+     "text": [
+      {
+       "en": "Ottoman authorities drove Armenian civilians to camps in the desert.",
+       "es": "Las autoridades otomanas llevaron a civiles armenios a campos en el desierto.",
+       "src": [
+        "armenians-1915"
+       ]
+      },
+      {
+       "en": "At least 664,000 and possibly as many as 1.2 million Armenians died in the genocide.",
+       "es": "Al menos 664.000 armenios, y quizá hasta 1,2 millones, murieron en el genocidio.",
+       "src": [
+        "armenians-1915"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In the Ottoman Empire, from the spring of 1915, deportation was part of a genocide.",
+      "es": "En el Imperio otomano, desde la primavera de 1915, la deportación fue parte de un genocidio.",
+      "src": [
+       "armenians-1915"
+      ]
+     },
+     "record": "armenian-genocide",
+     "ways": [
+      {
+       "a": [
+        39.92,
+        41.29
+       ],
+       "b": [
+        35.33,
+        40.13
+       ],
+       "to": {
+        "en": "Syrian desert",
+        "es": "Desierto sirio"
+       }
+      },
+      {
+       "a": [
+        39.92,
+        41.29
+       ],
+       "b": [
+        36.35,
+        43.14
+       ],
+       "to": {
+        "en": "Iraq",
+        "es": "Irak"
+       }
+      }
+     ]
+    },
+    {
+     "id": "germans-1945",
+     "name": {
+      "en": "Silesia",
+      "es": "Silesia"
+     },
+     "place": {
+      "en": "In Germany until 1945, today mostly in Poland",
+      "es": "En Alemania hasta 1945, hoy en su mayor parte en Polonia"
+     },
+     "when": {
+      "en": "From early 1945",
+      "es": "Desde principios de 1945"
+     },
+     "year": 1937,
+     "lat": 51.11,
+     "lng": 17.03,
+     "look": {
+      "lat": 50.6,
+      "lng": 14.6
+     },
+     "wide": 16,
+     "altitude": 0.36,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Flight and expulsion of Germans",
+      "es": "Huida y expulsión de alemanes"
+     },
+     "text": [
+      {
+       "en": "About 12 million German speakers had to leave eastern and central Europe after the war that Germany had caused.",
+       "es": "Unos 12 millones de germanohablantes tuvieron que dejar Europa oriental y central tras la guerra que Alemania había causado.",
+       "src": [
+        "germans-1945"
+       ]
+      },
+      {
+       "en": "About 7.9 million came to the western zones and 4 million to the eastern zone.",
+       "es": "Unos 7,9 millones llegaron a las zonas occidentales y 4 millones a la oriental.",
+       "src": [
+        "germans-1945"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "After the Second World War, millions had to leave their homes in the east of Europe.",
+      "es": "Tras la Segunda Guerra Mundial, millones de personas tuvieron que dejar sus hogares en el este de Europa.",
+      "src": [
+       "germans-1945"
+      ]
+     },
+     "years": [
+      1937,
+      1946,
+      1950
+     ],
+     "ways": [
+      {
+       "a": [
+        51.11,
+        17.03
+       ],
+       "b": [
+        52.52,
+        13.4
+       ],
+       "to": {
+        "en": "Eastern zone of Germany",
+        "es": "Zona oriental de Alemania"
+       }
+      },
+      {
+       "a": [
+        50.09,
+        14.46
+       ],
+       "b": [
+        48.13,
+        11.57
+       ],
+       "to": {
+        "en": "Western zones of Germany",
+        "es": "Zonas occidentales de Alemania"
+       }
+      }
+     ]
+    },
+    {
+     "id": "partition-1947",
+     "name": {
+      "en": "India and Pakistan",
+      "es": "India y Pakistán"
+     },
+     "place": {
+      "en": "British India until 1947",
+      "es": "India británica hasta 1947"
+     },
+     "when": {
+      "en": "1947",
+      "es": "1947"
+     },
+     "year": 1946,
+     "lat": 28.67,
+     "lng": 77.23,
+     "look": {
+      "lat": 25.5,
+      "lng": 75
+     },
+     "wide": 34,
+     "altitude": 0.6,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Partition of India",
+      "es": "Partición de la India"
+     },
+     "text": [
+      {
+       "en": "An estimated 14 million people were displaced.",
+       "es": "Se calcula que 14 millones de personas fueron desplazadas.",
+       "src": [
+        "partition-1947"
+       ]
+      },
+      {
+       "en": "Muslims in India fled to Pakistan, and Hindus in Pakistan fled to India.",
+       "es": "Los musulmanes de la India huyeron a Pakistán y los hindúes de Pakistán huyeron a la India.",
+       "src": [
+        "partition-1947"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "Two years later the partition of India displaced people in both directions at once.",
+      "es": "Dos años después, la partición de la India desplazó a gente en ambos sentidos a la vez.",
+      "src": [
+       "partition-1947"
+      ]
+     },
+     "years": [
+      1946,
+      1948
+     ],
+     "record": "partition-of-india-violence",
+     "ways": [
+      {
+       "a": [
+        28.67,
+        77.23
+       ],
+       "b": [
+        24.87,
+        66.99
+       ],
+       "to": {
+        "en": "Pakistan",
+        "es": "Pakistán"
+       }
+      },
+      {
+       "a": [
+        31.56,
+        74.35
+       ],
+       "b": [
+        28.67,
+        77.23
+       ],
+       "to": {
+        "en": "India",
+        "es": "India"
+       }
+      }
+     ]
+    },
+    {
+     "id": "palestinians-1948",
+     "name": {
+      "en": "Palestine",
+      "es": "Palestina"
+     },
+     "place": {
+      "en": "Under British rule until May 1948",
+      "es": "Bajo dominio británico hasta mayo de 1948"
+     },
+     "when": {
+      "en": "1947 to 1949",
+      "es": "1947 a 1949"
+     },
+     "year": 1947,
+     "lat": 32.82,
+     "lng": 34.98,
+     "look": {
+      "lat": 32.7,
+      "lng": 35.4
+     },
+     "wide": 7,
+     "altitude": 0.2,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "Displacement of the Palestinians",
+      "es": "Desplazamiento de los palestinos"
+     },
+     "text": [
+      {
+       "en": "The war led to the expulsion or flight of some 750,000 to 900,000 people, most of them Arabs.",
+       "es": "La guerra causó la expulsión o la huida de entre 750.000 y 900.000 personas, la mayoría árabes.",
+       "src": [
+        "palestinians-1948"
+       ]
+      },
+      {
+       "en": "The lines go to the areas where UNRWA serves the refugees and their descendants today.",
+       "es": "Las líneas llevan a las zonas donde la UNRWA atiende hoy a los refugiados y sus descendientes.",
+       "src": [
+        "palestinians-1948"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In the same years, from 1947 to 1949, war emptied homes in Palestine.",
+      "es": "En esos mismos años, de 1947 a 1949, la guerra vació hogares en Palestina.",
+      "src": [
+       "palestinians-1948"
+      ]
+     },
+     "record": "nakba-1948",
+     "ways": [
+      {
+       "a": [
+        32.82,
+        34.98
+       ],
+       "b": [
+        31.53,
+        34.45
+       ],
+       "to": {
+        "en": "Gaza Strip",
+        "es": "Franja de Gaza"
+       }
+      },
+      {
+       "a": [
+        32.82,
+        34.98
+       ],
+       "b": [
+        32.22,
+        35.25
+       ],
+       "to": {
+        "en": "West Bank",
+        "es": "Cisjordania"
+       }
+      },
+      {
+       "a": [
+        32.82,
+        34.98
+       ],
+       "b": [
+        33.87,
+        35.51
+       ],
+       "to": {
+        "en": "Lebanon",
+        "es": "Líbano"
+       }
+      },
+      {
+       "a": [
+        32.82,
+        34.98
+       ],
+       "b": [
+        33.5,
+        36.3
+       ],
+       "to": {
+        "en": "Syria",
+        "es": "Siria"
+       }
+      },
+      {
+       "a": [
+        32.82,
+        34.98
+       ],
+       "b": [
+        31.95,
+        35.93
+       ],
+       "to": {
+        "en": "Jordan",
+        "es": "Jordania"
+       }
+      }
+     ]
+    },
+    {
+     "id": "east-pakistan-1971",
+     "name": {
+      "en": "East Pakistan",
+      "es": "Pakistán Oriental"
+     },
+     "place": {
+      "en": "Today Bangladesh",
+      "es": "Hoy Bangladés"
+     },
+     "when": {
+      "en": "April to December 1971",
+      "es": "Abril a diciembre de 1971"
+     },
+     "year": 1970,
+     "lat": 23.73,
+     "lng": 90.41,
+     "look": {
+      "lat": 23.7,
+      "lng": 90
+     },
+     "wide": 20,
+     "altitude": 0.42,
+     "point": {
+      "text": {
+       "en": "The point stands for a region. Its position is approximate, and so are the ends of the lines.",
+       "es": "El punto representa una región. Su posición es aproximada, como lo son los extremos de las líneas."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "From East Pakistan to India",
+      "es": "De Pakistán Oriental a la India"
+     },
+     "text": [
+      {
+       "en": "An estimated 10 million people left what is now Bangladesh for India in nine months.",
+       "es": "Se calcula que 10 millones de personas dejaron lo que hoy es Bangladés para ir a la India en nueve meses.",
+       "src": [
+        "east-pakistan-1971"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "A generation after partition, people again crossed into India. This time a new country followed.",
+      "es": "Una generación después de la partición, la gente volvió a cruzar a la India. Esta vez surgió después un país nuevo.",
+      "src": [
+       "east-pakistan-1971"
+      ]
+     },
+     "years": [
+      1970,
+      1972
+     ],
+     "acts": [
+      "ways",
+      "years"
+     ],
+     "record": "bangladesh-1971",
+     "ways": [
+      {
+       "a": [
+        23.73,
+        90.41
+       ],
+       "b": [
+        22.5,
+        88.32
+       ],
+       "to": {
+        "en": "India",
+        "es": "India"
+       }
+      },
+      {
+       "a": [
+        23.73,
+        90.41
+       ],
+       "b": [
+        23.84,
+        91.28
+       ],
+       "to": {
+        "en": "India",
+        "es": "India"
+       }
+      }
+     ]
+    }
+   ],
+   "more": [
+    [
+     "events/navajo-long-walk.html",
+     {
+      "en": "The Long Walk of the Navajo",
+      "es": "La Larga Marcha de los navajos"
+     },
+     {
+      "en": "Marched from their homeland in 1864.",
+      "es": "Obligados a marchar lejos de su tierra en 1864."
+     }
+    ],
+    [
+     "events/soviet-deportation-of-peoples.html",
+     {
+      "en": "Soviet deportations",
+      "es": "Las deportaciones soviéticas"
+     },
+     {
+      "en": "Whole peoples removed, among them the Crimean Tatars.",
+      "es": "Pueblos enteros expulsados, entre ellos los tártaros de Crimea."
+     }
+    ],
+    [
+     "events/rohingya-genocide.html",
+     {
+      "en": "The Rohingya",
+      "es": "Los rohinyás"
+     },
+     {
+      "en": "Flight from Myanmar to Bangladesh in 2017.",
+      "es": "La huida de Birmania a Bangladés en 2017."
+     }
+    ]
+   ],
+   "ask": [
+    {
+     "en": "What was the Trail of Tears?",
+     "es": "¿Qué fue el Sendero de las Lágrimas?"
+    },
+    {
+     "en": "What happened during the partition of India?",
+     "es": "¿Qué pasó durante la partición de la India?"
+    },
+    {
+     "en": "What was the Great Irish Famine?",
+     "es": "¿Qué fue la Gran Hambruna irlandesa?"
+    }
+   ],
+   "sources": {
+    "jews-spain-1492": {
+     "title": "Expulsion of the Jews from Spain",
+     "publisher": "National Library of Israel",
+     "url": "https://www.nli.org.il/en/discover/judaism/jewish-history/spain-jews-expulsion",
+     "read": "2026-12-29"
+    },
+    "atlantic-slave-trade": {
+     "title": "The Atlantic slave trade",
+     "publisher": "Equal Justice Initiative",
+     "url": "https://eji.org/report/?p=1881",
+     "read": "2026-12-29"
+    },
+    "cherokee-removal": {
+     "title": "Cherokee removal, the Trail of Tears",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/000/what-happened-on-the-trail-of-tears.htm",
+     "read": "2026-12-29"
+    },
+    "irish-famine-1847": {
+     "title": "From famine in Ireland to Canada",
+     "publisher": "Parks Canada",
+     "url": "https://parks.canada.ca/culture/designation/lieu-site/grosse-ile",
+     "read": "2026-12-29"
+    },
+    "great-migration": {
+     "title": "The Great Migration",
+     "publisher": "US National Archives",
+     "url": "https://www.archives.gov/research/african-americans/migrations/great-migration",
+     "read": "2026-12-29"
+    },
+    "armenians-1915": {
+     "title": "Deportation of the Armenians",
+     "publisher": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+     "read": "2026-12-29"
+    },
+    "germans-1945": {
+     "title": "Flight and expulsion of Germans",
+     "publisher": "Historical Lexicon of Bavaria",
+     "url": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN:Refugees_and_Expellees",
+     "read": "2026-12-29"
+    },
+    "partition-1947": {
+     "title": "Partition of India",
+     "publisher": "UNHCR",
+     "url": "https://unhcr.org/in/sites/en-in/files/legacy-pdf/3ebf9bab0.pdf",
+     "read": "2026-12-29"
+    },
+    "palestinians-1948": {
+     "title": "Displacement of the Palestinians",
+     "publisher": "United Nations",
+     "url": "https://www.un.org/unispal/document/auto-insert-204463",
+     "read": "2026-12-29"
+    },
+    "east-pakistan-1971": {
+     "title": "From East Pakistan to India",
+     "publisher": "UNHCR",
+     "url": "https://unhcr.org/in/sites/en-in/files/legacy-pdf/3ebf9bab0.pdf",
+     "read": "2026-12-29"
+    }
+   }
   }
  ]
 }

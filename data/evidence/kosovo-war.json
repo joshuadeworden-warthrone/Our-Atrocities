@@ -1,0 +1,145 @@
+{
+  "event": "kosovo-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "NATO began airstrikes against Serbian forces on March 24, 1999, with United States forces taking part.",
+      "label": "established",
+      "why": "The president announced it that day, and the UN's report of the tribunal judgment gives the same date.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "President Clinton, address to the nation, March 24, 1999",
+          "excerpt": "today our Armed Forces joined our NATO Allies in airstrikes against Serbian forces responsible for the brutality in Kosovo",
+          "shows": "The announcement."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, February 26, 2009",
+          "excerpt": "that began on 24 March 1999",
+          "shows": "The date, from the report of the tribunal's findings."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Yugoslav and Serbian forces carried out a broad campaign of violence against Kosovo Albanian civilians.",
+      "label": "established",
+      "why": "A UN tribunal found it after weighing the evidence at trial, and the United States president described the attacks as they began.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, February 26, 2009",
+          "excerpt": "there was a broad violence campaign against Albanian civilians in Kosovo",
+          "shows": "The tribunal's finding."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, February 26, 2009",
+          "excerpt": "This campaign was carried out by army and Interior Ministry police forces, under the control of Yugoslav and Serbian authorities, the ICTY found.",
+          "shows": "Who carried it out."
+        },
+        {
+          "source": "s3",
+          "locator": "President Clinton, address to the nation, March 24, 1999",
+          "excerpt": "Now they've started moving from village to village, shelling civilians and torching their houses.",
+          "shows": "The president's description on March 24, 1999."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Those forces drove at least 700,000 Kosovo Albanians out of Kosovo between late March and early June 1999.",
+      "label": "well-documented",
+      "why": "The presiding judge said so in court when giving the judgment. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, February 26, 2009",
+          "excerpt": "caused the departure of at least 700,000 Kosovo Albanians from Kosovo in the short period of time between the end of March and beginning of June 1999",
+          "shows": "The judge's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "In February 2009 the UN tribunal convicted five senior Yugoslav and Serbian officials and acquitted former Serbian president Milan Milutinović.",
+      "label": "well-documented",
+      "why": "The UN's own news service reported the judgment the day it was given.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, February 26, 2009",
+          "excerpt": "today convicted five former high-ranking Yugoslav and Serbian officials for crimes against humanity, while former Serbian president Milan Milutinović was acquitted of all charges",
+          "shows": "The judgment."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "NATO bombing killed about 500 civilians.",
+      "label": "contested",
+      "why": "That NATO strikes killed civilians is not in dispute; only the number is. Human Rights Watch counted about 500 after visiting the sites. The Yugoslav government claimed far more.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch, February 7, 2000",
+          "excerpt": "About five hundred civilians died in ninety separate incidents as a result of NATO bombing in Yugoslavia last year.",
+          "shows": "Human Rights Watch's count."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch, February 7, 2000",
+          "excerpt": "The Yugoslav government has claimed that NATO was responsible for at least 1,200 and as many as 5,000 civilian deaths.",
+          "shows": "The Yugoslav government's figures."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "As many as 150 of those civilians died in incidents involving cluster bombs.",
+      "label": "well-documented",
+      "why": "Human Rights Watch's field investigation found it. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch, February 7, 2000",
+          "excerpt": "As many as 150 civilians died in various incidents involving the use of cluster bombs until May 13.",
+          "shows": "The finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Human Rights Watch concluded that NATO violated international humanitarian law.",
+      "label": "well-documented",
+      "why": "This rates that the organization reached that conclusion after its investigation. No court ruled on it.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch, February 7, 2000",
+          "excerpt": "The investigation concluded that NATO committed violations of international humanitarian law.",
+          "shows": "The conclusion."
+        },
+        {
+          "source": "s2",
+          "locator": "Human Rights Watch, February 7, 2000",
+          "excerpt": "visiting ninety-one cities, towns, and villages in the former Yugoslavia over a three-week period in August 1999",
+          "shows": "What the investigation rested on."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
