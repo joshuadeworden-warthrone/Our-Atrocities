@@ -5,9 +5,15 @@ of the journey, the photographs and the sources. Every sentence of a stop, and e
 How it works: docs/atlas-in-motion.md. scripts/build_pages.py runs this; `python3 scripts/build_expeditions.py --check` only checks the data.
 """
 import json, sys
-from PIL import Image
 from build_now import ROOT, e_, es, read
 from build_academy import FOOT, OUT, tag, two
+
+
+def webp_size(path):
+    """Width and height from the file itself, so that pages can be built without an image library."""
+    b = path.read_bytes()[:30]
+    if b[8:16] != b"WEBPVP8 ": raise SystemExit(f"{path}: save it as an ordinary lossy WebP")
+    return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
 
 
 def load():
@@ -88,7 +94,7 @@ def page(ctx, x):
     note = lambda t: "".join(f'<a class="ex-n" href="#source-{order.index(s) + 1}" aria-label="Source {order.index(s) + 1}" data-es-label="Fuente {order.index(s) + 1}">{order.index(s) + 1}</a>' for s in t.get("src", []))
     go = lambda u: u if u.startswith("https") else root + u
     def figure(p):
-        w, h = Image.open(ROOT / p["file"]).size
+        w, h = webp_size(ROOT / p["file"])
         return f'<figure><img src="{root}{e_(p["file"])}" alt="{e_(p["alt"]["en"])}" data-es-alt="{e_(p["alt"]["es"])}" width="{w}" height="{h}" loading="lazy"><figcaption><b>{es("Primary evidence.", "Prueba primaria.")}</b> {two(p["caption"])} {two(p["date"])}. <a href="{e_(p["source"])}"{OUT}>{e_(p["credit"])}</a>. {two(p["license"])}</figcaption></figure>'
     def one(i, s):
         links = "".join([f'<li><a href="{root}documents/{s["document"]["id"]}.html">{two(s["document"]["text"])}</a></li>' if s.get("document") else "", f'<li><a href="{root}{e_(s["film"]["link"])}">{two(s["film"]["text"])}</a></li>' if s.get("film") else "",
