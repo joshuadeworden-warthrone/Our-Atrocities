@@ -90,6 +90,8 @@ The build stops when a source, a translation, a picture or a license is missing,
 
 `museum/<id>.html#scene=<scene>&at=<line>`, `#object=<object>`, `#journey=<journey>`, `#mode=explore`, `#mode=investigate`, `#scene=<scene>&claim=<number>`, `#guide`, `#script`, `#checks`, `#sources`. The front page takes `museum.html?era=`, `?region=` and `?theme=`. Do not rename scenes or objects once they are public.
 
+A scene with a `globe` entry also links to its place on the Atlas, and the Atlas links back: see "Documentaries on the globe" in `atlas-in-motion.md`.
+
 ## What it costs, measured
 
 Measured on 2026-12-27 on a test computer **without a graphics card**, so these are not frame rates for a real phone or laptop. No real phone, no Safari and no screen reader has been tried yet.

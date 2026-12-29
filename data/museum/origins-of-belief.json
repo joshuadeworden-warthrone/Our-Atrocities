@@ -363,7 +363,29 @@
     ]
    },
    "region": "americas",
-   "theme": "images"
+   "theme": "images",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Cueva de las Manos",
+     "es": "Cueva de las Manos"
+    },
+    "place": {
+     "en": "Patagonia, Argentina",
+     "es": "Patagonia, Argentina"
+    },
+    "lat": -47.15,
+    "lng": -70.6667,
+    "altitude": 0.42,
+    "point": {
+     "text": {
+      "en": "The point is the World Heritage site, as UNESCO places it.",
+      "es": "El punto es el sitio del Patrimonio Mundial, según la UNESCO."
+     },
+     "source": "https://whc.unesco.org/en/list/936",
+     "by": "UNESCO"
+    }
+   }
   },
   {
    "id": "ladder",
@@ -638,7 +660,27 @@
    },
    "region": "africa",
    "theme": "dead",
-   "thumb": "assets/museum/origins-of-belief/scene-panga.webp"
+   "thumb": "assets/museum/origins-of-belief/scene-panga.webp",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Panga ya Saidi",
+     "es": "Panga ya Saidi"
+    },
+    "place": {
+     "en": "Kenya",
+     "es": "Kenia"
+    },
+    "lat": -3.7,
+    "lng": 39.7,
+    "altitude": 0.6,
+    "point": {
+     "text": {
+      "en": "The point is approximate. It is the one on the film’s own map.",
+      "es": "El punto es aproximado. Es el del propio mapa de la película."
+     }
+    }
+   }
   },
   {
    "id": "qafzeh",
@@ -787,7 +829,27 @@
    },
    "region": "west-asia",
    "theme": "dead",
-   "thumb": "assets/museum/origins-of-belief/scene-qafzeh.webp"
+   "thumb": "assets/museum/origins-of-belief/scene-qafzeh.webp",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Qafzeh",
+     "es": "Qafzeh"
+    },
+    "place": {
+     "en": "Israel",
+     "es": "Israel"
+    },
+    "lat": 32.7,
+    "lng": 35.3,
+    "altitude": 0.4,
+    "point": {
+     "text": {
+      "en": "The point is approximate. It is the one on the film’s own map.",
+      "es": "El punto es aproximado. Es el del propio mapa de la película."
+     }
+    }
+   }
   },
   {
    "id": "shanidar",
@@ -1192,7 +1254,29 @@
     ]
    },
    "region": "africa",
-   "theme": "images"
+   "theme": "images",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Blombos Cave",
+     "es": "Cueva de Blombos"
+    },
+    "place": {
+     "en": "South Africa",
+     "es": "Sudáfrica"
+    },
+    "lat": -34.4167,
+    "lng": 21.2167,
+    "altitude": 0.42,
+    "point": {
+     "text": {
+      "en": "The point is the cave, as its excavators place it.",
+      "es": "El punto es la cueva, según quienes la excavaron."
+     },
+     "source": "https://in-africa.org/wp-content/uploads/2012/12/Henshilwood-et-al-2001-JAS-Blombos.pdf",
+     "by": "Henshilwood et al., 2001"
+    }
+   }
   },
   {
    "id": "caves",
@@ -1468,7 +1552,46 @@
     ]
    },
    "region": "east-asia",
-   "theme": "images"
+   "theme": "images",
+   "globe": {
+    "line": 0,
+    "lines": [
+     0,
+     2
+    ],
+    "name": {
+     "en": "Muna",
+     "es": "Muna"
+    },
+    "place": {
+     "en": "Indonesia",
+     "es": "Indonesia"
+    },
+    "lat": -4.9,
+    "lng": 122.65,
+    "altitude": 0.5,
+    "point": {
+     "text": {
+      "en": "The point is approximate. It is the one on the film’s own map.",
+      "es": "El punto es aproximado. Es el del propio mapa de la película."
+     }
+    },
+    "move": "compare",
+    "other": {
+     "name": {
+      "en": "Chauvet Cave",
+      "es": "Cueva de Chauvet"
+     },
+     "place": {
+      "en": "France",
+      "es": "Francia"
+     },
+     "lat": 44.3875,
+     "lng": 4.4161,
+     "source": "https://whc.unesco.org/en/list/1426",
+     "by": "UNESCO"
+    }
+   }
   },
   {
    "id": "lion-man",
@@ -1911,7 +2034,27 @@
    },
    "region": "europe",
    "theme": "dead",
-   "thumb": "assets/museum/origins-of-belief/scene-sunghir.webp"
+   "thumb": "assets/museum/origins-of-belief/scene-sunghir.webp",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Sunghir",
+     "es": "Sunghir"
+    },
+    "place": {
+     "en": "Russia",
+     "es": "Rusia"
+    },
+    "lat": 56.18,
+    "lng": 40.5,
+    "altitude": 0.5,
+    "point": {
+     "text": {
+      "en": "The point is approximate. It is the one on the film’s own map.",
+      "es": "El punto es aproximado. Es el del propio mapa de la película."
+     }
+    }
+   }
   },
   {
    "id": "gobekli",
@@ -2196,7 +2339,29 @@
     ]
    },
    "region": "west-asia",
-   "theme": "places"
+   "theme": "places",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Göbekli Tepe",
+     "es": "Göbekli Tepe"
+    },
+    "place": {
+     "en": "Türkiye",
+     "es": "Turquía"
+    },
+    "lat": 37.2232,
+    "lng": 38.9224,
+    "altitude": 0.36,
+    "point": {
+     "text": {
+      "en": "The point is the World Heritage site, as UNESCO places it.",
+      "es": "El punto es el sitio del Patrimonio Mundial, según la UNESCO."
+     },
+     "source": "https://whc.unesco.org/en/list/1572",
+     "by": "UNESCO"
+    }
+   }
   },
   {
    "id": "faces",
@@ -2457,7 +2622,29 @@
     ]
    },
    "region": "west-asia",
-   "theme": "images"
+   "theme": "images",
+   "globe": {
+    "line": 2,
+    "name": {
+     "en": "Çatalhöyük",
+     "es": "Çatalhöyük"
+    },
+    "place": {
+     "en": "Türkiye",
+     "es": "Turquía"
+    },
+    "lat": 37.6667,
+    "lng": 32.8281,
+    "altitude": 0.36,
+    "point": {
+     "text": {
+      "en": "The point is the World Heritage site, as UNESCO places it.",
+      "es": "El punto es el sitio del Patrimonio Mundial, según la UNESCO."
+     },
+     "source": "https://whc.unesco.org/en/list/1405",
+     "by": "UNESCO"
+    }
+   }
   },
   {
    "id": "newgrange",
@@ -2706,7 +2893,29 @@
     ]
    },
    "region": "europe",
-   "theme": "places"
+   "theme": "places",
+   "globe": {
+    "line": 0,
+    "name": {
+     "en": "Newgrange",
+     "es": "Newgrange"
+    },
+    "place": {
+     "en": "Ireland",
+     "es": "Irlanda"
+    },
+    "lat": 53.6947,
+    "lng": -6.4755,
+    "altitude": 0.3,
+    "point": {
+     "text": {
+      "en": "The point is the World Heritage site of Brú na Bóinne, which holds Newgrange.",
+      "es": "El punto es el sitio del Patrimonio Mundial Brú na Bóinne, donde está Newgrange."
+     },
+     "source": "https://whc.unesco.org/en/list/659",
+     "by": "UNESCO"
+    }
+   }
   },
   {
    "id": "writing",
@@ -3193,7 +3402,27 @@
     ]
    },
    "region": "oceania",
-   "theme": "dead"
+   "theme": "dead",
+   "globe": {
+    "line": 1,
+    "name": {
+     "en": "Lake Mungo",
+     "es": "Lago Mungo"
+    },
+    "place": {
+     "en": "Australia",
+     "es": "Australia"
+    },
+    "lat": -33.73,
+    "lng": 143.05,
+    "altitude": 0.5,
+    "point": {
+     "text": {
+      "en": "The point is approximate. It is the one on the film’s own map.",
+      "es": "El punto es aproximado. Es el del propio mapa de la película."
+     }
+    }
+   }
   },
   {
    "id": "why",

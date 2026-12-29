@@ -80,6 +80,17 @@ An expedition follows one subject across the globe in a chosen order of places. 
 - `python3 scripts/build_expeditions.py` writes `expeditions/<id>.html`, the same journey as a page with a drawn map, for readers without 3D. `--check` holds the data against its rules. `build_pages.py` runs it too.
 - Test: `node scripts/test_expeditions.mjs`.
 
+## Documentaries on the globe
+
+The museum's films travel the same way. A scene in `data/museum/<film>.json` may carry a `globe` entry: the line it belongs to, name, place, position, height, `point` (what the point is and who says so) and, where the borders of the time are known, a `year`. `scripts/build_museum.py` checks it and writes `data/atlas/film-places.json`; the words, times and sources there are the film's own, so never edit that file.
+
+- In the film, "… on the globe" under the picture opens `atlas.html#film=<film>.<scene>.<line>`. The stop's first link goes back to that same line.
+- The Expeditions button lists expeditions first and the documentaries under their own heading. The panel says which documentary the words come from.
+- A place that is only known roughly is shown from high up and its `point` says so. Without a `year` the map keeps today's borders, and the panel says that.
+- A position nobody could check has no `globe` entry: Shanidar is left out for that reason.
+
+A stop of a film or an expedition may name a camera move with `move` (`MOVES` in `expeditions.js`): `arrive`, which is the usual one, or `compare`, which first shows the stop and its `other` place together with the distance between them. With reduced motion, or on the flat map, the distance stands in the text only. Not built yet: changes of territory, civilizations, migrations and the growth of cities as moves.
+
 ## Links and other pages
 
 `atlas.html#travel=<place>` opens the Atlas and travels there. From code: `OAMotion.travel({ place, year, from, pace, speed })`. It resolves to true on arrival and sends `oa-arrived`. `from` and `speed` let another scene hand over a camera that is already moving. Paces are `short`, `standard`, `prestige` and `remembrance`.

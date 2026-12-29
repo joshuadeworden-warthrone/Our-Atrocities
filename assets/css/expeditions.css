@@ -44,6 +44,7 @@
 .oax-pins i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#1b1814;border:2px solid #e9d7b4;color:#f6efe2;font:650 12.5px/1 var(--oa-sans);pointer-events:auto}
 .oax-pins span{position:absolute;left:17px;top:-10px;width:max-content;font:600 14px/20px var(--oa-sans);color:#fff;text-shadow:0 0 3px #000,0 0 7px #000,0 1px 2px #000}
 .oax-pins .is-past i{background:#7a5626;border-color:#f0b25e}.oax-pins .is-here{z-index:3}.oax-pins .is-here i{left:-15px;top:-15px;width:30px;height:30px;background:#e0a458;border-color:#17120a;color:#17120a;box-shadow:0 0 0 2px #f8e7c5}.oax-pins .is-here span{left:21px;font-size:16px}
+.oax-way .oax-pair{stroke:#9fd4ff;stroke-width:2.6;stroke-dasharray:9 6}.oax-twin{position:absolute;left:0;top:0}.oax-twin[hidden]{display:none}.oax-pins .oax-twin i{left:-8px;top:-8px;width:16px;height:16px;background:#9fd4ff;border-color:#10202c}.oax-pins .oax-twin span{padding:4px 9px;top:-14px;background:#10151ae0;border-radius:6px;text-shadow:none}.oax-twin small{display:block;font:500 13px/17px var(--oa-sans);color:#cfe8fb}
 .oax-pins .is-away,.oax-pins .is-under{visibility:hidden}.oax-pins .is-mute:not(:hover) span{display:none}
 .oam-travel :is(.oax-way,.oax-pins),.oam-looking :is(.oax,.oax-way,.oax-pins),.text-view .oax{visibility:hidden}
 
