@@ -36,7 +36,12 @@ def load():
             if s.get("record", x["record"]) not in records: stop(f'{s["record"]} is not a published record')
             if s.get("document") and s["document"]["id"] not in papers: stop(f'{s["document"]["id"]} is not in the document reader')
             if s.get("film") and not (ROOT / s["film"]["link"].split("#")[0]).exists(): stop(f'{s["film"]["link"]} is not there')
-            if not s.get("pictures") and not s.get("close") and not s.get("gap"): stop(f'{s["id"]} has no picture and does not say so')
+            if not s.get("pictures") and not s.get("close") and not s.get("gap") and not s.get("ways"): stop(f'{s["id"]} has no picture and does not say so')
+            if s.get("years") and (s["years"] != sorted(set(s["years"])) or len(s["years"]) < 2 or s["year"] != s["years"][0]): stop(f'{s["id"]}: years go forward, and the first is the year of the stop')
+            for w in s.get("ways", []):
+                said(w["to"])
+                if not all(-90 <= p[0] <= 90 and -180 <= p[1] <= 180 for p in (w["a"], w["b"])): stop(f'{s["id"]}: an end of a line is not on the Earth')
+            if "look" in s and not s.get("ways") or s.get("ways") and not s.get("wide"): stop(f'{s["id"]}: look and wide belong to a stop with lines')
             for t in [s["name"], s["place"], s["when"], s["title"], *[s[k] for k in ("note", "gap") if k in s]]: said(t)
             for t in s["text"] + ([s["lead"]] if i else []):
                 said(t)
@@ -86,7 +91,11 @@ def chart(x):
     for i, p in enumerate(pts, 1):  # numbers that would cover each other step aside
         q = next(((p[0] + dx, p[1] + dy) for dx, dy in ((0, 0), (0, -9), (9, 0), (-9, 0), (0, 9), (9, -9), (-9, -9), (9, 9), (-9, 9), (0, -18), (0, 18)) if all((p[0] + dx - u) ** 2 + (p[1] + dy - v) ** 2 > 72 for u, v in put)), p); put.append(q)
         dots += f'<path class="ex-stem" d="M{p[0]:.1f} {p[1]:.1f}L{q[0]:.1f} {q[1]:.1f}"/><circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="4"/><text x="{q[0]:.1f}" y="{q[1] + 1.6:.1f}">{i}</text>'
-    return f'<svg class="ex-map" viewBox="0 8 360 132" role="img" aria-labelledby="ex-map-t"><title id="ex-map-t" data-es="Mapa del mundo con las paradas numeradas en orden">Map of the world with the stops numbered in order</title><path class="ex-land" d="{land()}"/><path class="ex-line" d="{line}"/>{dots}</svg>'
+    return f'<svg class="ex-map" viewBox="0 8 360 132" role="img" aria-labelledby="ex-map-t"><title id="ex-map-t" data-es="Mapa del mundo con las paradas numeradas en orden">Map of the world with the stops numbered in order</title><path class="ex-land" d="{land()}"/><path class="ex-line" d="{line if x.get("line", True) else ""}"/>{dots}</svg>'
+
+
+def ends(s):
+    return {k: ", ".join(dict.fromkeys(w["to"][k] for w in s["ways"])) for k in ("en", "es")}
 
 
 def page(ctx, x):
@@ -103,7 +112,7 @@ def page(ctx, x):
                          f'<li><a href="{root}atlas.html#expedition={x["id"]}.{i}">{es("See this stop on the globe", "Mira esta parada en el globo")}</a></li>'])
         point = f'<p class="ex-small">{two(s["point"]["text"])} <a href="{e_(s["point"]["source"])}"{OUT}>{e_(s["point"]["by"])}</a></p>' if s.get("point") else ""
         return (f'<li class="ex-stop" id="{s["id"]}">' + (f'<p class="ex-from">{two(s["lead"])}{note(s["lead"])}</p>' if s.get("lead") else "") + f'<div class="ex-body"><div><p class="ex-when">{two(s["when"])}</p><h2><span class="ex-no">{i}</span> {two(s["name"])}</h2><p class="ex-place">{two(s["place"])}</p>{tag("h3", s["title"])}'
-                + "".join(f'<p>{two(t)}{note(t)}</p>' for t in s["text"]) + (f'<p class="ex-small">{two(s["gap"])}</p>' if s.get("gap") else "") + f'<ul class="ex-links">{links}</ul>{point}</div>' + (f'<div class="ex-pics">{"".join(map(figure, s["pictures"]))}</div>' if s.get("pictures") else "") + "</div></li>")
+                + "".join(f'<p>{two(t)}{note(t)}</p>' for t in s["text"]) + (f'<p class="ex-small">{two(s["gap"])}</p>' if s.get("gap") else "") + (f'<p class="ex-small">{es("The lines on the globe go to:", "Las líneas del globo van a:")} {two(ends(s))}. {es("They are not routes, and their ends are approximate.", "No son rutas, y sus extremos son aproximados.")}</p>' if s.get("ways") else "") + f'<ul class="ex-links">{links}</ul>{point}</div>' + (f'<div class="ex-pics">{"".join(map(figure, s["pictures"]))}</div>' if s.get("pictures") else "") + "</div></li>")
     more = "".join(f'<li><a href="{root}{e_(u)}">{tag("b", a)}{two(c)}</a></li>' for u, a, c in x["more"]); asks = "".join(f'<li><a href="{root}index.html?q={ctx["quote"](a["en"])}">{two(a)}</a></li>' for a in x["ask"])
     srcs = "".join(f'<li id="source-{i}"><a href="{e_(go(s["url"]))}"{OUT if s["url"].startswith("https") else ""} lang="en">{e_(s["title"])}</a>, {e_(s["publisher"])}. {es("Read", "Leída el")} <time>{s["read"]}</time>.</li>' for i, s in enumerate(x["sources"].values(), 1))
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(x["lead"]["en"])}">\n'
@@ -112,7 +121,7 @@ def page(ctx, x):
         f'<body><!-- Written by scripts/build_expeditions.py. Edit that file or data/atlas/expeditions.json, not this one. --><a class="skip" href="#main">Skip to content</a>{ctx["header"](root)}\n') + f'''<main class="ex" id="main">
 <header class="ex-hero"><p class="ex-kicker">{es("Historical Expedition", "Expedición histórica")} · {two(x["years"])}</p>{tag("h1", x["title"])}{tag("p", x["lead"], ' class="ex-lead"')}{tag("p", x["question"], ' class="ex-ask"')}
 <p class="ex-go"><a class="btn primary" href="{root}atlas.html#expedition={x["id"]}">{es("Travel it on the globe", "Recórrela en el globo")}</a></p></header>
-<div class="ex-chart">{chart(x)}<p class="ex-small">{es("The line shows the order of this journey. It is not the route that people or cargo took.", "La línea muestra el orden de este recorrido. No es la ruta que siguieron las personas ni la carga.")}</p></div>
+<div class="ex-chart">{chart(x)}<p class="ex-small">{es("The line shows the order of this journey. It is not the route that people or cargo took.", "La línea muestra el orden de este recorrido. No es la ruta que siguieron las personas ni la carga.") if x.get("line", True) else es("The numbers show the order of this journey.", "Los números muestran el orden de este recorrido.")}</p></div>
 <ol class="ex-stops">{"".join(one(i, s) for i, s in enumerate(x["stops"], 1))}</ol>
 <section class="ex-end" aria-labelledby="end-h">{tag("h2", x["question"], ' id="end-h"')}<p class="ex-lead">{two(x["end"])}</p><div class="ex-two"><div><h3 data-es="Sigue adelante">Go further</h3><ul class="ex-more">{more}</ul></div><div><h3 data-es="Pregúntale a Theia">Ask Theia</h3><ul class="ex-more">{asks}</ul></div></div></section>
 <section class="ex-sources" aria-labelledby="sources-h"><h2 id="sources-h" data-es="Fuentes">Sources</h2><ol>{srcs}</ol><p class="ex-small">{es("Claude, an AI model, read these sources and wrote this page. No historian has reviewed it yet. There is no documentary on this subject yet.", "Claude, un modelo de IA, leyó estas fuentes y escribió esta página. Ningún historiador la ha revisado todavía. Aún no hay un documental sobre este tema.")}</p>

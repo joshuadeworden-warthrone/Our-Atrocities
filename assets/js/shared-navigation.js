@@ -68,7 +68,6 @@
    var nav=cc.parentElement;nav.classList.add('nav-es');
    document.querySelectorAll('.cc [data-es],.cc-link [data-es],.main-row [data-es]').forEach(function(e){e.textContent=e.dataset.es;});
    nav.querySelectorAll('[data-es-title]').forEach(function(e){e.title=e.dataset.esTitle;});
-   cc.querySelectorAll('[data-es-ask]').forEach(function(e){e.href=e.href.replace(/q=.*/,'q='+e.dataset.esAsk);});
    cc.querySelectorAll('[data-es-label]').forEach(function(e){e.setAttribute('aria-label',e.dataset.esLabel);});
    cc.querySelectorAll('[data-es-hint]').forEach(function(e){e.placeholder=e.dataset.esHint;});
    nav.lang='es';

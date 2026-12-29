@@ -1,0 +1,195 @@
+{
+  "event": "nsa-mass-surveillance-2013",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The NSA collected the phone records of most Americans in bulk, under court orders citing Section 215 of the Patriot Act.",
+      "label": "established",
+      "why": "The government's own oversight board describes the program after the government confirmed it, and a later account of the appeals court ruling says the same.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "covering the calls of most Americans on an ongoing basis",
+          "shows": "The reach."
+        },
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "This program was approved by the FISC pursuant to Section 215 of the USA PATRIOT Act",
+          "shows": "The court orders."
+        },
+        {
+          "source": "s2",
+          "locator": "Lawfare, September 14, 2020",
+          "excerpt": "The program involved the bulk collection of phone records",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The records held the numbers, time and length of each call, but not what was said.",
+      "label": "established",
+      "why": "The oversight board and the account of the court ruling describe the records the same way.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "the date and time of a call, its duration, and the participating telephone numbers",
+          "shows": "What was collected."
+        },
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "do not, however, include the content of any telephone",
+          "shows": "What was not. The sentence ends with the word conversation on the next line."
+        },
+        {
+          "source": "s2",
+          "locator": "Lawfare, September 14, 2020",
+          "excerpt": "It does not include the voice content of a call.",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The Guardian first reported the program on June 5, 2013, from documents given by NSA contractor Edward Snowden.",
+      "label": "established",
+      "why": "The oversight board dates the first article, and a news report names the paper and the year.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "On June 5, 2013, the British newspaper",
+          "shows": "The date. The sentence goes on to name The Guardian and Edward Snowden."
+        },
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "published the first of a series of articles based on unauthorized disclosures of classified documents by Edward Snowden",
+          "shows": "The source of the documents."
+        },
+        {
+          "source": "s4",
+          "locator": "RTÉ News, September 3, 2020",
+          "excerpt": "the first and arguably the most explosive of the Snowden revelations published by the Guardian newspaper in 2013",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The NSA did not collect any type of data on millions of Americans, as the Director of National Intelligence told the Senate in March 2013.",
+      "label": "disproven",
+      "why": "Three months later the government confirmed a program covering the calls of most Americans. This rates the statement. It does not rate what the director knew or meant.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Senate Intelligence Committee hearing, March 12, 2013",
+          "excerpt": "does the NSA collect any type of data at all on millions, or hundreds of millions, of Americans? Director Clapper. No, sir.",
+          "shows": "The question and the answer."
+        },
+        {
+          "source": "s3",
+          "locator": "Senate Intelligence Committee hearing, March 12, 2013",
+          "excerpt": "Not wittingly. There are cases where they could inadvertently, perhaps, collect, but not wittingly.",
+          "shows": "The rest of the answer."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "the NSA collects telephone call records or metadata",
+          "shows": "What the government later confirmed. The sentence goes on to say the records cover the calls of most Americans."
+        },
+        {
+          "source": "s2",
+          "locator": "Lawfare, September 14, 2020",
+          "excerpt": "millions of other Americans’ telephony metadata",
+          "shows": "The appeals court's description, as reported."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The government's privacy oversight board concluded the law did not support the program and said it should end.",
+      "label": "well-documented",
+      "why": "The board's own report says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "the Board concludes that Section 215 does not provide an adequate legal basis to support the program",
+          "shows": "The conclusion."
+        },
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "The government should end its Section 215 bulk telephone records program.",
+          "shows": "The first recommendation."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The program played a crucial role in fighting terrorism, as officials said once it was exposed.",
+      "label": "disproven",
+      "why": "The oversight board, with access to the classified record, found no case where the program made a concrete difference, and an appeals court said the officials' claims did not match the classified record.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "RTÉ News, September 3, 2020",
+          "excerpt": "US officials fell back on the argument that the spying had played a crucial role in fighting domestic extremism",
+          "shows": "The officials' argument, as reported."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Privacy and Civil Liberties Oversight Board report, January 23, 2014",
+          "excerpt": "we have not identified a single instance involving a threat to the United States in which the program made a concrete difference in the outcome of a counterterrorism investigation",
+          "shows": "The board's finding."
+        },
+        {
+          "source": "s4",
+          "locator": "RTÉ News, September 3, 2020",
+          "excerpt": "inconsistent with the contents of the classified record",
+          "shows": "The appeals court's words, as reported."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "In September 2020 a federal appeals court ruled that the program had broken the surveillance law.",
+      "label": "well-documented",
+      "why": "Two accounts of the ruling agree. Both are reports about the judgment, not the judgment itself.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Lawfare, September 14, 2020",
+          "excerpt": "finding that the now-discontinued bulk phone records program violated FISA and acknowledging that it also was likely unconstitutional",
+          "shows": "The ruling, as reported."
+        },
+        {
+          "source": "s2",
+          "locator": "Lawfare, September 14, 2020",
+          "excerpt": "On Sept. 2, the U.S. Court of Appeals for the Ninth Circuit decided United States v. Moalin",
+          "shows": "The date and the case."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

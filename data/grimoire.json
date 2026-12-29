@@ -67,44 +67,6 @@
    "line": [
     "Sky, plants and stones: what science finds, and, kept apart from it, what people have seen in them.",
     "Cielo, plantas y piedras: lo que halla la ciencia y, aparte, lo que la gente ha visto en ellos."
-   ],
-   "topics": [
-    [
-     "Historical plant symbolism",
-     "El simbolismo histórico de las plantas"
-    ],
-    [
-     "Stones and minerals",
-     "Piedras y minerales"
-    ],
-    [
-     "Classical elements and their variations",
-     "Los elementos clásicos y sus variantes"
-    ],
-    [
-     "Seasonal cycles",
-     "Los ciclos de las estaciones"
-    ],
-    [
-     "Lunar traditions",
-     "Tradiciones lunares"
-    ],
-    [
-     "Astronomy",
-     "Astronomía"
-    ],
-    [
-     "Historical astrology",
-     "Astrología histórica"
-    ],
-    [
-     "Nature-centered beliefs",
-     "Creencias centradas en la naturaleza"
-    ],
-    [
-     "Material culture",
-     "Cultura material"
-    ]
    ]
   },
   {
@@ -193,7 +155,9 @@
     "seven-hands",
     "temple-or-town",
     "an-ear-for-a-god",
-    "the-flower-on-the-pillar"
+    "the-flower-on-the-pillar",
+    "babies-and-the-full-moon",
+    "blue-between-her-teeth"
    ]
   },
   {
@@ -213,7 +177,9 @@
     "where-the-sun-is-not-seen",
     "one-rock-two-languages",
     "questions-for-zeus",
-    "the-king-who-kept-score"
+    "the-king-who-kept-score",
+    "the-longest-night",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -232,7 +198,9 @@
     "before-you-borrow",
     "the-horse-that-pulled-the-sun",
     "one-line-about-eostre",
-    "gyda-says-go-home"
+    "gyda-says-go-home",
+    "the-longest-night",
+    "babies-and-the-full-moon"
    ]
   },
   {
@@ -249,7 +217,8 @@
     "what-is-magic",
     "before-you-borrow",
     "belief-and-evidence",
-    "one-line-about-eostre"
+    "one-line-about-eostre",
+    "the-shoe-in-the-chimney"
    ]
   },
   {
@@ -268,7 +237,8 @@
     "if-horses-had-gods",
     "the-worm-eaten-book",
     "fifteen-every-way",
-    "the-flower-on-the-pillar"
+    "the-flower-on-the-pillar",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -289,7 +259,9 @@
     "one-rock-two-languages",
     "steps-into-the-water",
     "the-seated-figure",
-    "a-sign-that-was-stolen"
+    "a-sign-that-was-stolen",
+    "i-am-the-river",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -308,7 +280,8 @@
     "a-game-before-it-was-an-oracle",
     "gyda-says-go-home",
     "questions-for-zeus",
-    "the-king-who-kept-score"
+    "the-king-who-kept-score",
+    "the-first-birth-chart"
    ]
   },
   {
@@ -348,7 +321,8 @@
     "seven-hands",
     "the-first-signature",
     "a-prayer-too-small-to-read",
-    "the-horns-of-moses"
+    "the-horns-of-moses",
+    "blue-between-her-teeth"
    ]
   },
   {
@@ -384,6 +358,24 @@
     "the-flower-on-the-pillar",
     "fifteen-every-way",
     "the-angel-who-does-nothing"
+   ]
+  },
+  {
+   "id": "nature",
+   "name": [
+    "Sky, stone and leaf",
+    "Cielo, piedra y hoja"
+   ],
+   "line": [
+    "What science finds, and what people have seen there.",
+    "Lo que halla la ciencia y lo que la gente ha visto."
+   ],
+   "lessons": [
+    "the-leaf-that-stays-clean",
+    "the-longest-night",
+    "babies-and-the-full-moon",
+    "the-guest-star",
+    "i-am-the-river"
    ]
   }
  ]
