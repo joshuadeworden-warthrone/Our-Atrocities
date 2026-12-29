@@ -1,0 +1,148 @@
+{
+  "event": "flint-water-crisis",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "While a state-appointed emergency manager ran Flint, the city began drawing corrosive river water without corrosion control.",
+      "label": "established",
+      "why": "The task force appointed by Michigan's governor found it, and Michigan reporting describes the switch the same way.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016, summary",
+          "excerpt": "drawing water from a highly corrosive source without the use of corrosion control",
+          "shows": "The task force."
+        },
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016, summary",
+          "excerpt": "Emergency managers made key decisions that contributed to the crisis",
+          "shows": "Who decided."
+        },
+        {
+          "source": "s4",
+          "locator": "Bridge Michigan, October 31, 2023",
+          "excerpt": "switched its water supply from Lake Huron to the Flint River to save money, without requiring corrosion control",
+          "shows": "A news report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Michigan's environmental agency bears the main responsibility.",
+      "label": "well-documented",
+      "why": "This is the finding of the governor's own task force. It also faults the health department, the emergency managers, the governor's office and the federal agency. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016, finding F-1",
+          "excerpt": "MDEQ bears primary responsibility for the water contamination in Flint.",
+          "shows": "The finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016",
+          "excerpt": "MDEQ caused this crisis to happen.",
+          "shows": "In the task force's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The state environmental agency's statement in July 2015 that anyone worried about lead in Flint's water could relax.",
+      "label": "disproven",
+      "why": "The agency's spokesman said it on the radio. The governor's task force found that the agency worked to dismiss evidence of unsafe water, and the state later acknowledged the problem and replaced nearly 11,000 lead pipes.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Bridge Michigan timeline, entry for July 13, 2015",
+          "excerpt": "anyone who is concerned about lead in the drinking water in Flint can relax",
+          "shows": "The statement."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016, summary",
+          "excerpt": "stubbornly worked to discredit and dismiss others’ attempts to bring the issues of unsafe water, lead contamination, and increased cases of Legionellosis (Legionnaires’ disease) to light",
+          "shows": "The task force on the agency's conduct."
+        },
+        {
+          "source": "s4",
+          "locator": "Bridge Michigan, October 31, 2023",
+          "excerpt": "the Snyder administration downplayed the threat and insisted the water was safe, before later acknowledging a problem",
+          "shows": "The later admission."
+        },
+        {
+          "source": "s5",
+          "locator": "ACLU of Michigan, July 1, 2025",
+          "excerpt": "nearly 11,000 lead pipes were replaced and more than 28,000 properties were restored",
+          "shows": "What it took to fix."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The crisis was a case of environmental injustice.",
+      "label": "well-documented",
+      "why": "The governor's task force reached this conclusion and said it did not depend on anyone's intent. The Michigan Civil Rights Commission's report was not opened today, so this rests on the task force alone.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016",
+          "excerpt": "the simple reality is that the Flint water crisis is a case of environmental injustice",
+          "shows": "The conclusion."
+        },
+        {
+          "source": "s2",
+          "locator": "Flint Water Advisory Task Force, March 2016",
+          "excerpt": "did not enjoy the same degree of protection from environmental and health hazards as that provided to other communities",
+          "shows": "The reason."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Twelve people died in outbreaks of Legionnaires' disease during the crisis.",
+      "label": "well-documented",
+      "why": "Bridge Michigan reports the number and says the outbreaks coincided with the lead crisis. It does not say the water caused them. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Bridge Michigan, October 31, 2023",
+          "excerpt": "The lead crisis coincided with two Legionnaires’ disease outbreaks and 12 deaths.",
+          "shows": "The deaths."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The state's criminal prosecutions ended in 2023 with every charge from 2021 dismissed.",
+      "label": "well-documented",
+      "why": "Bridge Michigan reported the end of the cases. Earlier prosecutors had obtained a few misdemeanor plea deals. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Bridge Michigan, October 31, 2023",
+          "excerpt": "Courts have dismissed all charges against the nine people indicted in 2021, including former Gov. Rick Snyder",
+          "shows": "The dismissals."
+        },
+        {
+          "source": "s4",
+          "locator": "Bridge Michigan, October 31, 2023",
+          "excerpt": "had secured a handful of misdemeanor plea deals",
+          "shows": "The earlier cases."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
