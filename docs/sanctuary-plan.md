@@ -1,0 +1,68 @@
+# The Sanctuary and the Grimoire: audit and plan
+
+Joshua's brief of December 29, 2026, in 24 parts. This file says what already existed that day, what the brief adds, and in which order it is built. Whoever finishes a phase updates the table at the end. The rules for texts, sources and privacy stay in `evidence-standard.md`, section 19.
+
+**Point to return to:** commit `c379065c` (main, December 29, 2026) is the site before this work.
+
+## What exists
+
+| In the brief | Found on main | What happens to it |
+|---|---|---|
+| Nine environments | All nine: chamber, ruin, woodland, sky, plain, garden, temple, study, newgrange. The hall of the Eternal Flame is separate | Kept. Refined last |
+| Altar | 51 kinds of things, building and practicing apart, undo, saved altars, a version without 3D | Kept. Gains Use, Learn, Save |
+| Practices | One engine (`practice.js`): 26 practices, 17 traditions, 9 intentions, an editor for the visitor's own | Extended, never doubled |
+| Journal | Pages, folders, tags, search, ribbons, a copy as a file | Kept as it is, for personal thoughts |
+| Tarot and other ways of asking | Tarot Studio with two decks, oracle cards, runes, I Ching, geomancy, and three that only explain | Kept |
+| Sacred days | A calendar panel with moon, seasons, holy days, remembrance days, own reminders. A list by month, no weeks or file exchange | Becomes the Sacred Calendar |
+| Research | A library with seven tabs, 70 sourced entries, and research beside practice | Becomes the ground for the three encyclopedias |
+| Belief & Power | Profiles by family of traditions, each with its own line of time | Gains the shared timeline |
+| Reader for old documents | `documents.html`: scans, transcripts line by line, translations, notes | The manuscript viewer is built on it |
+| Theia | Finds the Sanctuary's public texts and nothing a visitor made | Gains the new records |
+| Saving | `localStorage`, several tabs at once, versions, a file to keep. No accounts | Kept. Drawings need a second store |
+
+## What the brief names but the site does not have
+
+- **Familiars.** There are none, on main or on any branch. Part 18 asks to refine existing companions, so they would be new.
+- **Guardian unlocks.** There is no unlock system. `guardians.html` promises one insignia for everyone, and payments are off until the requirements in `support.md` are met. Anything tied to a contribution has to wait for that.
+- **A Ritual Encyclopedia under that name.** The library holds object, practice and tradition entries. There are no ritual profiles of the kind part 10 describes.
+- **Accounts and syncing.** There are none and none are planned. The site has no server, so a reminder can only show while the page is open. An exported calendar file lets the visitor's own calendar remind them.
+
+## What limits the design
+
+1. **Size.** The Sanctuary page is 368 KB of the 380 KB it is allowed, and the 3D room 346 of 380 KB on a phone. Everything new must load only when someone opens it.
+2. **Room to save.** A browser keeps about 5 MB for a site in `localStorage`. Texts and practices stay there. Drawings and grimoire pages go into IndexedDB, and the saved copy file must hold both.
+3. **Older tabs.** New data gets its own top-level key, and `needs()` in `state.js` marks only data that an older tab would damage.
+4. **One record, one place.** Encyclopedias, lessons, calendar and altar point to the same entry by its id. No text is copied. Addresses such as `#about-candle` never change.
+5. **Sources take the most time.** A lesson, ritual, symbol or manuscript record needs opened sources. These come in small batches, and an unfinished batch says what is missing.
+
+## Rules that stay
+
+No streaks, scores or pressure. No promise that a practice works on events or on other people. Closed ceremonies are described and never acted out. Private things are never searched, published or sent. Every new control works by keyboard, by touch, without 3D, with less motion and in Spanish.
+
+## Order
+
+| Phase | What is delivered | Rests on | Main risk | Status |
+|---|---|---|---|---|
+| 1 | This audit and plan | | | Done December 29, 2026 |
+| 2 | One engine for every kind of practice: more actions, more parts, timing for each step, choices along the way, three levels of editor, a check and a preview | | Practices already saved must open unchanged | Next |
+| 3 | The Workbench beside the altar, the short move between them, last place remembered | 2 | Download size, phones | |
+| 4 | My Grimoire and the drawing studio, with the second store and its backup | 3 | Losing private work | |
+| 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | |
+| 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | |
+| 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
+| 8 | The Bookbinder. Free designs first; Guardian designs once there is an unlock system | 4 | Payments are off | |
+| 9 | Light, camera, objects, sound and speed for all places | 3 | Slow devices | |
+| 10 | The nine places one by one | 9 | Same | |
+| 11 | Full check against part 24 of the brief | all | | |
+
+Each phase is one or more pull requests that can be tested alone. Joshua approves each merge.
+
+## Measured before the work, December 29, 2026
+
+| | |
+|---|---|
+| Sanctuary page with its scripts and styles | 368 KB, compressed |
+| Opening the 3D room | 346 KB more on a phone, 691 KB on a large screen |
+| Saved data, journal and own-practice tests | passed |
+| Frames per second | not measured: the test machine has no graphics card |
+| Real phones, Safari, Firefox | not tested here |
