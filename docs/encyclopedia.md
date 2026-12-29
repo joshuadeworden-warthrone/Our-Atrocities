@@ -1,6 +1,6 @@
 # The encyclopedia: how an entry is written
 
-What people have done and with what, and how we know. It opens at the Workbench of the Sanctuary, at `sanctuary.html#inside=encyclopedia`, and each entry has its own address (`sanctuary.html#entry=hajj`). It has two sorts of entries so far, rituals and objects. Symbols are to use the same page and the same marks.
+What people have done and with what, and how we know. It opens at the Workbench of the Sanctuary, at `sanctuary.html#inside=encyclopedia`, and each entry has its own address (`sanctuary.html#entry=hajj`). It has three sorts of entries: rituals, objects and symbols.
 
 - **The front page**, the sorts, the kinds of each, the marks and the order of the entries are in `data/encyclopedia.json`.
 - **Each entry** is `data/encyclopedia/<id>.json`.
@@ -22,7 +22,7 @@ If a sentence would need two marks, make it two statements.
 
 ## The parts
 
-`claims` holds the parts, each a list of `{proof, text}`. Five are needed: `first` (earliest evidence), `done` (what happens), `aim` (what it is for), `care` (how to treat it with respect) and `limits` (where accounts differ, and what is not known). An object also needs `made` (materials and making). The others are `grew`, `kinds`, `things`, `people`, `seen` (examples in museums), `power` (politics, conflict, persecution, abuse) and `today`. Leave out a part that has nothing sourced to say.
+`claims` holds the parts, each a list of `{proof, text}`. Five are needed: `first` (earliest evidence), `done` (what happens), `aim` (what it is for), `care` (how to treat it with respect) and `limits` (where accounts differ, and what is not known). An object also needs `made` (materials and making). A symbol does not need `done`. The others are `grew`, `kinds`, `things`, `people`, `seen` (examples in museums), `power` (politics, conflict, persecution, abuse) and `today`. Leave out a part that has nothing sourced to say.
 
 `also` gives the names in their own languages. `sources` were opened, and each has a `kind` (study, archaeology, museum, the community itself and so on) and says what it was used for. `history` lists changes to the entry.
 
@@ -35,6 +35,15 @@ The entry of an object opens with three choices, each with its own picture, colo
 
 A thing on the altar has the same three choices on its card (`altar.js`).
 
+## Symbols: compare, take apart, trace
+
+`forms` holds our own drawings of a symbol, each with a `name`, a `text` and `items`. The items are the same parts that a visitor's drawing is made of (`item` in `drawing.js`), on a page of 1000 by 1000. `lines` are the circles and axes that show how it is built. Because of that, "Trace it" can lay the form, pale and locked, under an empty layer in the visitor's own drawings.
+
+- Say in the text what is ours. A form that is simplified, or whose colors we chose, says so.
+- After a change of the first form, run `scripts/make_symbol_pictures.mjs`: it makes the small picture in the list.
+- A symbol has no single meaning. Say who says what, and when. Say how it was misused, and what does not follow from seeing it on someone.
+- **Never add a swastika**, also not in its older and sacred forms. `data/sanctuary.json` says why, under "symbol".
+
 ## Rules
 
 1. **History is not a recipe.** An entry describes. It gives no steps to follow, and closed rites are told from outside. Practices that can be followed are listed apart, in red, under “Something to do”, and only where the Sanctuary already has one.
@@ -45,6 +54,6 @@ A thing on the altar has the same three choices on its card (`altar.js`).
 
 ## Not done yet
 
-- Twelve rituals and thirteen objects, one for each kind. Among the rituals, Africa has none of its own yet, apart from what crossed to Brazil, and Hinduism, Sikhism and most Indigenous traditions have none.
-- Fifteen entries have a photograph, ten have none. No links to people, to places on the Atlas or to a timeline.
-- Several sources were read as page summaries and not in full, and four are Wikipedia articles, used for the works they cite. Nobody from the traditions, no scholar and no native Spanish reader has reviewed the entries.
+- Twelve rituals, thirteen objects and twelve symbols. Among the rituals, Africa has none of its own yet, apart from what crossed to Brazil, and Hinduism, Sikhism and most Indigenous traditions have none.
+- Twenty-one entries have a photograph, sixteen have none. The signs of Hinduism, Jainism, Sikhism, Shinto and the Bahá’í Faith are only in the library so far. No links to people, to places on the Atlas or to a timeline.
+- Several sources were read as page summaries and not in full, and many of those on symbols are Wikipedia articles, used for the works they cite. Nobody from the traditions, no scholar and no native Spanish reader has reviewed the entries.

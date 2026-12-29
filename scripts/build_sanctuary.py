@@ -332,19 +332,25 @@ def bookshelf():
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 ENTRY = {"id", "sort", "group", "title", "line", "also", "where", "when", "year", "claims", "sources", "refs", "practices", "links", "history"}
-MUST = {"ritual": ("first", "done", "aim", "care", "limits"), "object": ("first", "made", "done", "aim", "care", "limits")}  # Every entry says how old it is as far as we know, what happens (or how a thing was made and used), what it is for, how to treat it with respect, and what is not known
+MUST = {"ritual": ("first", "done", "aim", "care", "limits"), "object": ("first", "made", "done", "aim", "care", "limits"), "symbol": ("first", "aim", "care", "limits")}  # Every entry says how old it is as far as we know, what happens (or how a thing was made and used), what it is for, how to treat it with respect, and what is not known
+
+DRAWN, SMALL = {"pen", "area", "line", "curve", "circle", "box", "polygon", "star"}, "assets/sanctuary/encyclopedia/{}-sign.webp"
 
 def entries(): return [json.loads((ROOT / "data/encyclopedia" / f"{i}.json").read_text(encoding="utf-8")) for i in read("encyclopedia.json")["entries"]]
 def check_entry(e, book, refs, rituals):
     """An entry says everything in both languages, and each statement carries what it rests on. What is documented, read by scholars, believed or disputed names its source."""
     who = f"data/encyclopedia/{e.get('id')}.json"
-    need = ENTRY | ({"ours"} if e.get("sort") == "object" else set())
+    need = ENTRY | {"object": {"ours"}, "symbol": {"forms"}}.get(e.get("sort"), set())
     if not need <= set(e) or set(e) - need - {"picture"}: raise SystemExit(f"{who} needs exactly these parts: {sorted(need)}, and may have a picture")
     if e["group"] not in [g["id"] for g in book["groups"] if g["sort"] == e["sort"]] or set(MUST[e["sort"]]) - set(e["claims"]): raise SystemExit(f"{who} has an unknown group, or lacks one of {MUST[e['sort']]}")
     claims = [(k, c) for k, v in e["claims"].items() for c in v]; pairs = [e["title"], e["line"], e["where"], e["when"], *(a["means"] for a in e["also"]), *(c["text"] for _, c in claims), *(s["for"] for s in e["sources"]), *(n for _, n in e["links"]), *(h["what"] for h in e["history"])]
     if "ours" in e:  # Either the thing of ours that can be laid on the altar, or why there is none
         if set(e["ours"]) == {"none"}: pairs.append(e["ours"]["none"])
         elif set(e["ours"]) != {"thing"} or e["ours"]["thing"] not in read("sanctuary.json")["things"]: raise SystemExit(f"{who}: ours names a thing of the altar, or says in both languages why there is none")
+    for f in e.get("forms", []):  # Our own drawings of a symbol, made of the same parts as a visitor's drawing (drawing.js), so that they can be taken apart and traced. lines: how it is built
+        if not {"name", "text", "items"} <= set(f) or set(f) - {"name", "text", "items", "lines"} or not f["items"] or any(i["t"] not in DRAWN for i in f["items"] + f.get("lines", [])): raise SystemExit(f"{who}: a form needs a name, a text and items of the kinds {sorted(DRAWN)}, and may have lines")
+        pairs += [f["name"], f["text"]]
+    if "forms" in e and not (e["forms"] and (ROOT / SMALL.format(e["id"])).exists()): raise SystemExit(f"{who} has no form, or no small picture. Run scripts/make_symbol_pictures.mjs")
     if "picture" in e: pairs += [e["picture"]["alt"], e["picture"]["text"]]; (ROOT / e["picture"]["src"]).stat()
     for pair in pairs:
         if len(pair) != 2 or not all(x.strip() for x in pair): raise SystemExit(f"{who} has a text in one language only: {pair}")
@@ -365,7 +371,7 @@ def encyclopedia():
     if {p for g in book["groups"] for p in g["practices"]} - rituals: raise SystemExit("data/encyclopedia.json names a practice that does not exist")
     count = lambda e: {k: n for k in book["proof"] if (n := sum(c["proof"] == k for v in e["claims"].values() for c in v))}
     stamp = lambda i: f"data/encyclopedia/{i}.json?v=" + hashlib.sha256((ROOT / f"data/encyclopedia/{i}.json").read_bytes()).hexdigest()[:10]
-    book["entries"] = [{k: e[k] for k in ("id", "sort", "group", "title", "line", "also", "where", "when")} | {"count": count(e), "file": stamp(e["id"])} | ({"picture": e["picture"]["small"]} if "picture" in e else {}) for e in all_]
+    book["entries"] = [{k: e[k] for k in ("id", "sort", "group", "title", "line", "also", "where", "when")} | {"count": count(e), "file": stamp(e["id"])} | ({"picture": SMALL.format(e["id"])} if "forms" in e else {"picture": e["picture"]["small"]} if "picture" in e else {}) for e in all_]
     book["named"] = {r: named[r] for e in all_ for r in e["refs"]}; book.pop("_note"); text = json.dumps(book, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/encyclopedia.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
