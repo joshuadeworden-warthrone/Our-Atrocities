@@ -1,0 +1,912 @@
+{
+ "read": "2026-12-29",
+ "moves": [
+  {
+   "id": "jews-spain-1492",
+   "how": "forced",
+   "lat": 40.4,
+   "lng": -3.69,
+   "name": "Expulsion of the Jews from Spain",
+   "name_es": "Expulsión de los judíos de España",
+   "country": "Spain",
+   "country_es": "España",
+   "when": "1492",
+   "when_es": "1492",
+   "from": 1492,
+   "to": 1492,
+   "text": "Jews who would not convert had to leave Spain by the end of July 1492. No one knows how many left. Most of them, tens of thousands, went to Portugal, and others to North Africa, Italy and the Ottoman Empire.",
+   "text_es": "Los judíos que no quisieron convertirse tuvieron que salir de España antes de finales de julio de 1492. No se sabe cuántos se fueron. La mayoría, decenas de miles, fue a Portugal, y otros al norte de África, Italia y el Imperio otomano.",
+   "source": "https://www.nli.org.il/en/discover/judaism/jewish-history/spain-jews-expulsion",
+   "by": "National Library of Israel",
+   "ways": [
+    {
+     "a": [
+      40.4,
+      -3.69
+     ],
+     "b": [
+      38.73,
+      -9.15
+     ],
+     "to": "Portugal",
+     "to_es": "Portugal"
+    },
+    {
+     "a": [
+      40.4,
+      -3.69
+     ],
+     "b": [
+      34.06,
+      -5.0
+     ],
+     "to": "North Africa",
+     "to_es": "Norte de África"
+    },
+    {
+     "a": [
+      40.4,
+      -3.69
+     ],
+     "b": [
+      41.9,
+      12.48
+     ],
+     "to": "Italy",
+     "to_es": "Italia"
+    },
+    {
+     "a": [
+      40.4,
+      -3.69
+     ],
+     "b": [
+      41.11,
+      29.01
+     ],
+     "to": "Ottoman Empire",
+     "to_es": "Imperio otomano"
+    }
+   ]
+  },
+  {
+   "id": "atlantic-slave-trade",
+   "how": "forced",
+   "lat": 6.36,
+   "lng": 2.09,
+   "name": "The Atlantic slave trade",
+   "name_es": "La trata atlántica de personas esclavizadas",
+   "country": "West Africa",
+   "country_es": "África occidental",
+   "when": "1501 to 1867",
+   "when_es": "1501 a 1867",
+   "from": 1501,
+   "to": 1867,
+   "text": "More than 12.5 million Africans were forced onto ships, and almost two million of them died at sea. About 90 percent of those who lived were taken to the Caribbean or South America.",
+   "text_es": "Más de 12,5 millones de africanos fueron embarcados por la fuerza, y casi dos millones murieron en el mar. Cerca del 90 por ciento de quienes sobrevivieron fue llevado al Caribe o a América del Sur.",
+   "source": "https://eji.org/report/?p=1881",
+   "by": "Equal Justice Initiative",
+   "ways": [
+    {
+     "a": [
+      6.36,
+      2.09
+     ],
+     "b": [
+      17.98,
+      -76.77
+     ],
+     "to": "The Caribbean",
+     "to_es": "El Caribe"
+    },
+    {
+     "a": [
+      6.36,
+      2.09
+     ],
+     "b": [
+      -12.97,
+      -38.48
+     ],
+     "to": "South America",
+     "to_es": "América del Sur"
+    },
+    {
+     "a": [
+      6.36,
+      2.09
+     ],
+     "b": [
+      32.79,
+      -79.99
+     ],
+     "to": "North America",
+     "to_es": "América del Norte"
+    }
+   ],
+   "records": [
+    "atlantic-slave-trade-ouidah",
+    "slavery-in-brazil",
+    "slavery-united-states"
+   ]
+  },
+  {
+   "id": "acadians-1755",
+   "how": "forced",
+   "lat": 44.65,
+   "lng": -63.6,
+   "name": "Deportation of the Acadians",
+   "name_es": "Deportación de los acadianos",
+   "country": "Nova Scotia",
+   "country_es": "Nueva Escocia",
+   "when": "1755 to 1762",
+   "when_es": "1755 a 1762",
+   "from": 1755,
+   "to": 1762,
+   "text": "British authorities removed between 6,000 and 7,000 Acadians from their homeland and shipped them to other British colonies, England and France.",
+   "text_es": "Las autoridades británicas expulsaron de su tierra a entre 6.000 y 7.000 acadianos y los embarcaron hacia otras colonias británicas, Inglaterra y Francia.",
+   "source": "https://parks.canada.ca/lhn-nhs/nb/beausejour/culture/histoire-history/deportation",
+   "by": "Parks Canada",
+   "ways": [
+    {
+     "a": [
+      44.65,
+      -63.6
+     ],
+     "b": [
+      42.33,
+      -71.07
+     ],
+     "to": "British colonies on the east coast",
+     "to_es": "Colonias británicas de la costa este"
+    },
+    {
+     "a": [
+      44.65,
+      -63.6
+     ],
+     "b": [
+      51.5,
+      -0.12
+     ],
+     "to": "England",
+     "to_es": "Inglaterra"
+    },
+    {
+     "a": [
+      44.65,
+      -63.6
+     ],
+     "b": [
+      48.87,
+      2.33
+     ],
+     "to": "France",
+     "to_es": "Francia"
+    }
+   ]
+  },
+  {
+   "id": "indenture-mauritius",
+   "how": "contract",
+   "lat": 22.5,
+   "lng": 88.32,
+   "name": "Workers from India to Mauritius",
+   "name_es": "Trabajadores de la India a Mauricio",
+   "country": "India",
+   "country_es": "India",
+   "when": "1834 to 1920",
+   "when_es": "1834 a 1920",
+   "from": 1834,
+   "to": 1920,
+   "text": "Almost half a million people came from India under labor contracts, in a British experiment to replace enslaved workers. Some were sent on to other colonies.",
+   "text_es": "Casi medio millón de personas llegaron de la India con contratos de trabajo, en un experimento británico para sustituir a los trabajadores esclavizados. Algunas fueron enviadas después a otras colonias.",
+   "source": "https://whc.unesco.org/en/list/1227",
+   "by": "UNESCO",
+   "ways": [
+    {
+     "a": [
+      22.5,
+      88.32
+     ],
+     "b": [
+      -20.17,
+      57.5
+     ],
+     "to": "Mauritius",
+     "to_es": "Mauricio"
+    }
+   ]
+  },
+  {
+   "id": "cherokee-removal",
+   "how": "forced",
+   "lat": 35.07,
+   "lng": -85.25,
+   "name": "Cherokee removal, the Trail of Tears",
+   "name_es": "Expulsión de los cheroquis, el Sendero de las Lágrimas",
+   "country": "Cherokee homeland",
+   "country_es": "Tierra de los cheroquis",
+   "when": "May 1838 to March 1839",
+   "when_es": "Mayo de 1838 a marzo de 1839",
+   "from": 1838,
+   "to": 1839,
+   "text": "Soldiers and militias rounded up the Cherokee and sent them west by land and water. No one knows how many died. One missionary doctor put it at over 4,000.",
+   "text_es": "Soldados y milicias reunieron a los cheroquis y los enviaron al oeste por tierra y agua. No se sabe cuántos murieron. Un médico misionero calculó que más de 4.000.",
+   "source": "https://www.nps.gov/articles/000/what-happened-on-the-trail-of-tears.htm",
+   "by": "National Park Service",
+   "ways": [
+    {
+     "a": [
+      35.07,
+      -85.25
+     ],
+     "b": [
+      35.75,
+      -95.37
+     ],
+     "to": "Indian Territory",
+     "to_es": "Territorio Indio"
+    }
+   ],
+   "records": [
+    "trail-of-tears"
+   ]
+  },
+  {
+   "id": "irish-famine-1847",
+   "how": "fled",
+   "lat": 53.34,
+   "lng": -6.25,
+   "name": "From famine in Ireland to Canada",
+   "name_es": "De la hambruna de Irlanda a Canadá",
+   "country": "Ireland",
+   "country_es": "Irlanda",
+   "when": "1847",
+   "when_es": "1847",
+   "from": 1847,
+   "to": 1847,
+   "text": "Nearly 100,000 people set sail for Canada in one year, most of them fleeing the Great Famine. Typhus broke out, and more than 5,000 were buried on the quarantine island of Grosse Île.",
+   "text_es": "Casi 100.000 personas zarparon hacia Canadá en un año, la mayoría huyendo de la Gran Hambruna. Se declaró el tifus, y más de 5.000 fueron enterradas en la isla de cuarentena de Grosse Île.",
+   "source": "https://parks.canada.ca/culture/designation/lieu-site/grosse-ile",
+   "by": "Parks Canada",
+   "ways": [
+    {
+     "a": [
+      53.34,
+      -6.25
+     ],
+     "b": [
+      47.03,
+      -70.67
+     ],
+     "to": "Grosse Île, Canada",
+     "to_es": "Grosse Île, Canadá"
+    }
+   ],
+   "records": [
+    "great-irish-famine"
+   ]
+  },
+  {
+   "id": "navajo-long-walk",
+   "how": "forced",
+   "lat": 35.52,
+   "lng": -108.73,
+   "name": "Long Walk of the Navajo",
+   "name_es": "Larga Marcha de los navajos",
+   "country": "Navajo homeland",
+   "country_es": "Tierra de los navajos",
+   "when": "1864",
+   "when_es": "1864",
+   "from": 1864,
+   "to": 1864,
+   "text": "The US Army marched Navajo people about 300 miles at gunpoint, and hundreds died on the way. Some 9,000 were held at Fort Sumner, where food and water ran short.",
+   "text_es": "El Ejército de Estados Unidos hizo marchar a los navajos unos 480 kilómetros a punta de fusil, y cientos murieron en el camino. Unas 9.000 personas fueron retenidas en Fort Sumner, donde escasearon la comida y el agua.",
+   "source": "https://nlm.nih.gov/nativevoices/timeline/332.html",
+   "by": "US National Library of Medicine",
+   "ways": [
+    {
+     "a": [
+      35.52,
+      -108.73
+     ],
+     "b": [
+      34.4,
+      -104.19
+     ],
+     "to": "Fort Sumner",
+     "to_es": "Fort Sumner"
+    }
+   ],
+   "records": [
+    "navajo-long-walk"
+   ]
+  },
+  {
+   "id": "great-migration",
+   "how": "left",
+   "lat": 33.53,
+   "lng": -86.83,
+   "name": "The Great Migration",
+   "name_es": "La Gran Migración",
+   "country": "The South",
+   "country_es": "El Sur",
+   "when": "1910s to 1970s",
+   "when_es": "De la década de 1910 a la de 1970",
+   "from": 1910,
+   "to": 1970,
+   "text": "About six million Black Americans left the South to escape racial violence and Jim Crow and to find work and schooling.",
+   "text_es": "Unos seis millones de estadounidenses negros dejaron el Sur para escapar de la violencia racial y de las leyes Jim Crow, y para encontrar trabajo y educación.",
+   "source": "https://www.archives.gov/research/african-americans/migrations/great-migration",
+   "by": "US National Archives",
+   "ways": [
+    {
+     "a": [
+      33.53,
+      -86.83
+     ],
+     "b": [
+      40.75,
+      -73.98
+     ],
+     "to": "New York",
+     "to_es": "Nueva York"
+    },
+    {
+     "a": [
+      33.53,
+      -86.83
+     ],
+     "b": [
+      41.83,
+      -87.75
+     ],
+     "to": "Chicago",
+     "to_es": "Chicago"
+    },
+    {
+     "a": [
+      33.53,
+      -86.83
+     ],
+     "b": [
+      42.33,
+      -83.08
+     ],
+     "to": "Detroit",
+     "to_es": "Detroit"
+    },
+    {
+     "a": [
+      33.53,
+      -86.83
+     ],
+     "b": [
+      33.99,
+      -118.18
+     ],
+     "to": "Los Angeles",
+     "to_es": "Los Ángeles"
+    }
+   ],
+   "records": [
+    "jim-crow-segregation",
+    "racial-terror-lynching"
+   ]
+  },
+  {
+   "id": "armenians-1915",
+   "how": "forced",
+   "lat": 39.92,
+   "lng": 41.29,
+   "name": "Deportation of the Armenians",
+   "name_es": "Deportación de los armenios",
+   "country": "Eastern Anatolia",
+   "country_es": "Anatolia oriental",
+   "when": "Spring 1915 to autumn 1916",
+   "when_es": "Primavera de 1915 a otoño de 1916",
+   "from": 1915,
+   "to": 1916,
+   "text": "Ottoman authorities drove Armenian civilians to camps in the desert. At least 664,000 and possibly as many as 1.2 million Armenians died in the genocide.",
+   "text_es": "Las autoridades otomanas llevaron a civiles armenios a campos en el desierto. Al menos 664.000 armenios, y quizá hasta 1,2 millones, murieron en el genocidio.",
+   "source": "https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-in-depth",
+   "by": "United States Holocaust Memorial Museum",
+   "ways": [
+    {
+     "a": [
+      39.92,
+      41.29
+     ],
+     "b": [
+      35.33,
+      40.13
+     ],
+     "to": "Syrian desert",
+     "to_es": "Desierto sirio"
+    },
+    {
+     "a": [
+      39.92,
+      41.29
+     ],
+     "b": [
+      36.35,
+      43.14
+     ],
+     "to": "Iraq",
+     "to_es": "Irak"
+    }
+   ],
+   "records": [
+    "armenian-genocide"
+   ]
+  },
+  {
+   "id": "crimean-tatars-1944",
+   "how": "forced",
+   "lat": 44.95,
+   "lng": 34.1,
+   "name": "Deportation of the Crimean Tatars",
+   "name_es": "Deportación de los tártaros de Crimea",
+   "country": "Crimea",
+   "country_es": "Crimea",
+   "when": "May 1944",
+   "when_es": "Mayo de 1944",
+   "from": 1944,
+   "to": 1944,
+   "text": "Soviet forces removed the Crimean Tatars within days. An official report of 20 May spoke of 180,000 people. They were barred from returning for decades.",
+   "text_es": "Las fuerzas soviéticas expulsaron a los tártaros de Crimea en pocos días. Un informe oficial del 20 de mayo hablaba de 180.000 personas. Durante décadas se les prohibió volver.",
+   "source": "https://deportation.org.ua/deportation-of-crimean-tatars-in-1944/",
+   "by": "Where Are Our People, a Ukrainian project",
+   "ways": [
+    {
+     "a": [
+      44.95,
+      34.1
+     ],
+     "b": [
+      41.31,
+      69.29
+     ],
+     "to": "Uzbekistan",
+     "to_es": "Uzbekistán"
+    },
+    {
+     "a": [
+      44.95,
+      34.1
+     ],
+     "b": [
+      56.64,
+      47.88
+     ],
+     "to": "Mari region",
+     "to_es": "Región de Mari"
+    }
+   ],
+   "records": [
+    "soviet-deportation-of-peoples"
+   ]
+  },
+  {
+   "id": "germans-1945",
+   "how": "forced",
+   "lat": 51.11,
+   "lng": 17.03,
+   "name": "Flight and expulsion of Germans",
+   "name_es": "Huida y expulsión de alemanes",
+   "country": "Silesia",
+   "country_es": "Silesia",
+   "when": "From early 1945",
+   "when_es": "Desde principios de 1945",
+   "from": 1945,
+   "to": 1946,
+   "text": "About 12 million German speakers had to leave eastern and central Europe after the war that Germany had caused. About 7.9 million came to the western zones and 4 million to the eastern zone.",
+   "text_es": "Unos 12 millones de germanohablantes tuvieron que dejar Europa oriental y central tras la guerra que Alemania había causado. Unos 7,9 millones llegaron a las zonas occidentales y 4 millones a la oriental.",
+   "source": "https://www.historisches-lexikon-bayerns.de/Lexikon/EN:Refugees_and_Expellees",
+   "by": "Historical Lexicon of Bavaria",
+   "ways": [
+    {
+     "a": [
+      51.11,
+      17.03
+     ],
+     "b": [
+      52.52,
+      13.4
+     ],
+     "to": "Eastern zone of Germany",
+     "to_es": "Zona oriental de Alemania"
+    },
+    {
+     "a": [
+      50.09,
+      14.46
+     ],
+     "b": [
+      48.13,
+      11.57
+     ],
+     "to": "Western zones of Germany",
+     "to_es": "Zonas occidentales de Alemania"
+    }
+   ]
+  },
+  {
+   "id": "partition-1947",
+   "how": "fled",
+   "lat": 28.67,
+   "lng": 77.23,
+   "name": "Partition of India",
+   "name_es": "Partición de la India",
+   "country": "India",
+   "country_es": "India",
+   "when": "1947",
+   "when_es": "1947",
+   "from": 1947,
+   "to": 1947,
+   "text": "An estimated 14 million people were displaced. Muslims in India fled to Pakistan, and Hindus in Pakistan fled to India.",
+   "text_es": "Se calcula que 14 millones de personas fueron desplazadas. Los musulmanes de la India huyeron a Pakistán y los hindúes de Pakistán huyeron a la India.",
+   "source": "https://unhcr.org/in/sites/en-in/files/legacy-pdf/3ebf9bab0.pdf",
+   "by": "UNHCR",
+   "ways": [
+    {
+     "a": [
+      28.67,
+      77.23
+     ],
+     "b": [
+      24.87,
+      66.99
+     ],
+     "to": "Pakistan",
+     "to_es": "Pakistán"
+    },
+    {
+     "a": [
+      31.56,
+      74.35
+     ],
+     "b": [
+      28.67,
+      77.23
+     ],
+     "to": "India",
+     "to_es": "India"
+    }
+   ],
+   "both": true,
+   "records": [
+    "partition-of-india-violence"
+   ]
+  },
+  {
+   "id": "palestinians-1948",
+   "how": "fled",
+   "lat": 32.82,
+   "lng": 34.98,
+   "name": "Displacement of the Palestinians",
+   "name_es": "Desplazamiento de los palestinos",
+   "country": "Palestine",
+   "country_es": "Palestina",
+   "when": "1947 to 1949",
+   "when_es": "1947 a 1949",
+   "from": 1947,
+   "to": 1949,
+   "text": "The war led to the expulsion or flight of some 750,000 to 900,000 people, most of them Arabs. The lines go to the areas where UNRWA serves the refugees and their descendants today.",
+   "text_es": "La guerra causó la expulsión o la huida de entre 750.000 y 900.000 personas, la mayoría árabes. Las líneas llevan a las zonas donde la UNRWA atiende hoy a los refugiados y sus descendientes.",
+   "source": "https://www.un.org/unispal/document/auto-insert-204463",
+   "by": "United Nations",
+   "ways": [
+    {
+     "a": [
+      32.82,
+      34.98
+     ],
+     "b": [
+      31.53,
+      34.45
+     ],
+     "to": "Gaza Strip",
+     "to_es": "Franja de Gaza"
+    },
+    {
+     "a": [
+      32.82,
+      34.98
+     ],
+     "b": [
+      32.22,
+      35.25
+     ],
+     "to": "West Bank",
+     "to_es": "Cisjordania"
+    },
+    {
+     "a": [
+      32.82,
+      34.98
+     ],
+     "b": [
+      33.87,
+      35.51
+     ],
+     "to": "Lebanon",
+     "to_es": "Líbano"
+    },
+    {
+     "a": [
+      32.82,
+      34.98
+     ],
+     "b": [
+      33.5,
+      36.3
+     ],
+     "to": "Syria",
+     "to_es": "Siria"
+    },
+    {
+     "a": [
+      32.82,
+      34.98
+     ],
+     "b": [
+      31.95,
+      35.93
+     ],
+     "to": "Jordan",
+     "to_es": "Jordania"
+    }
+   ],
+   "records": [
+    "nakba-1948"
+   ]
+  },
+  {
+   "id": "iraqi-jews-1950",
+   "how": "left",
+   "lat": 33.34,
+   "lng": 44.39,
+   "name": "Jews from Iraq to Israel",
+   "name_es": "Judíos de Irak a Israel",
+   "country": "Iraq",
+   "country_es": "Irak",
+   "when": "1950 to 1951",
+   "when_es": "1950 a 1951",
+   "from": 1950,
+   "to": 1951,
+   "text": "An airlift took 107,603 Jews from Iraq to Israel by the end of 1951. Of some 130,000 Jews in the country, no more than 6,000 were left early in 1952.",
+   "text_es": "Un puente aéreo llevó a 107.603 judíos de Irak a Israel hasta finales de 1951. De unos 130.000 judíos en el país, a principios de 1952 no quedaban más de 6.000.",
+   "source": "https://www.encyclopedia.com/politics/dictionaries-thesauruses-pictures-and-press-releases/ezra-and-nehemiah-operations",
+   "by": "Encyclopedia.com",
+   "ways": [
+    {
+     "a": [
+      33.34,
+      44.39
+     ],
+     "b": [
+      32.08,
+      34.77
+     ],
+     "to": "Israel",
+     "to_es": "Israel"
+    }
+   ]
+  },
+  {
+   "id": "east-pakistan-1971",
+   "how": "fled",
+   "lat": 23.73,
+   "lng": 90.41,
+   "name": "From East Pakistan to India",
+   "name_es": "De Pakistán Oriental a la India",
+   "country": "East Pakistan",
+   "country_es": "Pakistán Oriental",
+   "when": "April to December 1971",
+   "when_es": "Abril a diciembre de 1971",
+   "from": 1971,
+   "to": 1971,
+   "text": "An estimated 10 million people left what is now Bangladesh for India in nine months.",
+   "text_es": "Se calcula que 10 millones de personas dejaron lo que hoy es Bangladés para ir a la India en nueve meses.",
+   "source": "https://unhcr.org/in/sites/en-in/files/legacy-pdf/3ebf9bab0.pdf",
+   "by": "UNHCR",
+   "ways": [
+    {
+     "a": [
+      23.73,
+      90.41
+     ],
+     "b": [
+      22.5,
+      88.32
+     ],
+     "to": "India",
+     "to_es": "India"
+    },
+    {
+     "a": [
+      23.73,
+      90.41
+     ],
+     "b": [
+      23.84,
+      91.28
+     ],
+     "to": "India",
+     "to_es": "India"
+    }
+   ],
+   "records": [
+    "bangladesh-1971"
+   ]
+  },
+  {
+   "id": "vietnam-boats",
+   "how": "fled",
+   "lat": 10.36,
+   "lng": 107.09,
+   "name": "Boat people from Vietnam",
+   "name_es": "Refugiados de Vietnam por mar",
+   "country": "Vietnam",
+   "country_es": "Vietnam",
+   "when": "1975 to 1995",
+   "when_es": "1975 a 1995",
+   "from": 1975,
+   "to": 1995,
+   "text": "Nearly 800,000 people from Vietnam reached other countries by boat. The numbers were highest in 1979.",
+   "text_es": "Casi 800.000 personas de Vietnam llegaron a otros países en barco. Las cifras más altas fueron las de 1979.",
+   "source": "https://unhcr.org/au/sites/en-au/files/legacy-pdf/3ebf9bad0.pdf",
+   "by": "UNHCR",
+   "ways": [
+    {
+     "a": [
+      10.36,
+      107.09
+     ],
+     "b": [
+      5.33,
+      103.12
+     ],
+     "to": "Malaysia",
+     "to_es": "Malasia"
+    },
+    {
+     "a": [
+      10.36,
+      107.09
+     ],
+     "b": [
+      22.31,
+      114.18
+     ],
+     "to": "Hong Kong",
+     "to_es": "Hong Kong"
+    },
+    {
+     "a": [
+      10.36,
+      107.09
+     ],
+     "b": [
+      -6.17,
+      106.83
+     ],
+     "to": "Indonesia",
+     "to_es": "Indonesia"
+    },
+    {
+     "a": [
+      10.36,
+      107.09
+     ],
+     "b": [
+      13.75,
+      100.52
+     ],
+     "to": "Thailand",
+     "to_es": "Tailandia"
+    },
+    {
+     "a": [
+      10.36,
+      107.09
+     ],
+     "b": [
+      14.61,
+      120.98
+     ],
+     "to": "Philippines",
+     "to_es": "Filipinas"
+    }
+   ],
+   "records": [
+    "vietnam-war"
+   ]
+  },
+  {
+   "id": "rwanda-1994",
+   "how": "fled",
+   "lat": -1.95,
+   "lng": 30.06,
+   "name": "From Rwanda to Zaire and Tanzania",
+   "name_es": "De Ruanda a Zaire y Tanzania",
+   "country": "Rwanda",
+   "country_es": "Ruanda",
+   "when": "April to July 1994",
+   "when_es": "Abril a julio de 1994",
+   "from": 1994,
+   "to": 1994,
+   "text": "Nearly 250,000 people crossed into Tanzania in 24 hours in April. In July more than one million reached the town of Goma in four days.",
+   "text_es": "Casi 250.000 personas cruzaron a Tanzania en 24 horas en abril. En julio, más de un millón llegó a la ciudad de Goma en cuatro días.",
+   "source": "https://www.unhcr.org/publications/refugees-magazine-issue-110-crisis-great-lakes-great-lakes-chronology",
+   "by": "UNHCR",
+   "ways": [
+    {
+     "a": [
+      -1.95,
+      30.06
+     ],
+     "b": [
+      -1.68,
+      29.22
+     ],
+     "to": "Goma, Zaire",
+     "to_es": "Goma, Zaire"
+    },
+    {
+     "a": [
+      -1.95,
+      30.06
+     ],
+     "b": [
+      -2.47,
+      30.65
+     ],
+     "to": "Ngara, Tanzania",
+     "to_es": "Ngara, Tanzania"
+    }
+   ],
+   "records": [
+    "rwanda-genocide-tutsi"
+   ]
+  },
+  {
+   "id": "rohingya-2017",
+   "how": "fled",
+   "lat": 20.82,
+   "lng": 92.37,
+   "name": "Rohingya from Myanmar to Bangladesh",
+   "name_es": "Rohinyás de Birmania a Bangladés",
+   "country": "Rakhine State, Myanmar",
+   "country_es": "Estado de Rakáin, Birmania",
+   "when": "From August 2017",
+   "when_es": "Desde agosto de 2017",
+   "from": 2017,
+   "to": 2017,
+   "text": "More than 750,000 Rohingya fled after violent military crackdowns in Rakhine State.",
+   "text_es": "Más de 750.000 rohinyás huyeron tras la violenta represión militar en el estado de Rakáin.",
+   "source": "https://www.unhcr.org/asia/emergencies/rohingya-emergency",
+   "by": "UNHCR",
+   "ways": [
+    {
+     "a": [
+      20.82,
+      92.37
+     ],
+     "b": [
+      21.44,
+      91.98
+     ],
+     "to": "Bangladesh",
+     "to_es": "Bangladés"
+    }
+   ],
+   "records": [
+    "rohingya-genocide"
+   ]
+  }
+ ]
+}

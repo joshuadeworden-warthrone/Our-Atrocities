@@ -55,6 +55,15 @@ function data() {
       else { assert(/^https:\/\//.test(p.source) && p.by && !p.listed, at + ': who wrote the page'); assert(!p.where === !p.where_by && (!p.where || /^https:\/\//.test(p.where)), at + ': where the position is from'); assert(!/wikipedia|wikidata/.test(p.source + p.where), at); } (p.records || []).forEach(r => assert(records.has(r), `${at}: no record ${r}`));
     }
   }
+  // Movements of people: how, both ends, and the page the facts are from. A line is never called a route.
+  const moved = new Set(); for (const m of json('data/atlas/moves.json').moves) {
+    const at = 'movement ' + m.id; assert(!moved.has(m.id), at + ' is there twice'); moved.add(m.id);
+    assert(['forced', 'fled', 'left', 'contract'].includes(m.how), at + ': how'); assert(Number.isInteger(m.from) && m.from <= m.to, at + ': years');
+    for (const k of ['name', 'when', 'country', 'text']) assert(m[k] && m[k + '_es'], `${at}: ${k} in both languages`);
+    assert(m.ways.length && m.lat === m.ways[0].a[0] && m.lng === m.ways[0].a[1], at + ': the mark stands where the first line starts');
+    for (const w of m.ways) assert([w.a, w.b].every(p => Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) && w.to && w.to_es, at + ': both ends');
+    assert(/^https:\/\//.test(m.source) && m.by && !/wikipedia|wikidata/.test(m.source), at + ': source'); (m.records || []).forEach(r => assert(records.has(r), `${at}: no record ${r}`));
+  }
   for (const m of code.matchAll(/\bT\('((?:[^'\\]|\\.)+)'\)|(?:name|hint): '([^']+)'/g)) assert(d.es[m[1] || m[2]], 'no Spanish for: ' + (m[1] || m[2]));
 }
 
@@ -83,6 +92,13 @@ async function desktop() {
   await page.keyboard.press('Escape'); assert(await card.isHidden()); assert(await page.evaluate(() => document.activeElement.closest('#oal') !== null), 'the keyboard goes back to the mark');
   await page.evaluate(() => OALayers.open('memorials:tuol-sleng')); await page.click('#oal-card [data-record=cambodia-khmer-rouge]'); await page.waitForSelector('#story:not([hidden])'); assert(await card.isHidden());
   await browser.close();
+  // Movements of people load only when asked for, and their lines go with them.
+  const moves = await open('#at=39,-98,2.3&layers=memorials', { width: 1440, height: 900 }); await has(moves, 'memorials'); assert(!moves.asked.some(u => /moves\.json/.test(u)), 'the movements were loaded before anyone asked');
+  await moves.click('#oa-layer-panel summary'); await layer(moves, 'moves'); await has(moves, 'moves'); await moves.waitForFunction(() => document.querySelectorAll('#oal-ways .oal-way').length > 3); await moves.click('#oa-layer-close'); await apart(moves, 50);
+  await moves.evaluate(() => OALayers.open('moves:armenians-1915')); await moves.waitForFunction(() => document.querySelectorAll('#oal-ways .is-open .oal-head').length === 2); await moves.waitForTimeout(500); await shot(moves, 'layers-moves');
+  assert.match(await moves.innerText('#oal-card'), /Forced removal\. From Eastern Anatolia to Syrian desert, Iraq\.[\s\S]*does not show the route[\s\S]*Holocaust Memorial Museum/);
+  assert(await moves.evaluate(() => { const c = document.querySelector('#oal-card').getBoundingClientRect(); return [...document.querySelectorAll('#oal-ways .is-open .oal-head')].every(h => { const r = h.getBoundingClientRect(); return r.left > c.right && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight; }); }), 'both ends are in view beside the card');
+  await moves.click('#oal-card .oal-close, #oal-card [data-do=close]'); await moves.click('#oa-layer-panel summary'); await layer(moves, 'moves'); await moves.waitForFunction(() => !document.querySelector('#oal-ways path')); await browser.close();
   // Closer in: photographs, credited, and never one that shows the dead or injured.
   const near = await open('#at=44,20,.5&layers=photos.good', { width: 1440, height: 900 }); await has(near, 'photos'); await has(near, 'good'); await apart(near, 50); await shot(near, 'layers-near');
   const skip = Object.keys(json('data/card-photos.json').skip), pictures = await near.evaluate(() => OALayers.shown().filter(k => k.startsWith('photos:')));
@@ -93,6 +109,9 @@ async function flat() {
   assert.equal(await page.locator('#oa-flat-markers g[role=button]').count(), 0, 'the records stay on the flat map');
   // A mark stands on its place: Bikini Atoll, by the map's own ruler.
   const off = await page.evaluate(() => { const m = document.querySelector('#oa-map-svg').getScreenCTM(), r = document.querySelector('[data-key="memorials:bikini"]').getBoundingClientRect(); return Math.hypot(r.left - ((165.38056 + 180) / .36 * m.a + m.e), r.top - ((90 - 11.6) / .36 * m.d + m.f)); }); assert(off < 1.5, 'off by ' + off);
+  // A line ends on its place, by the same ruler.
+  await page.evaluate(() => OALayers.open('moves:indenture-mauritius')); await page.waitForFunction(() => document.querySelector('#oal-ways .is-open .oal-way')); await page.waitForTimeout(400); await shot(page, 'layers-flat-moves');
+  const miss = await page.evaluate(() => { const m = document.querySelector('#oa-map-svg').getScreenCTM(), e = document.querySelector('#oal-ways .is-open .oal-way').getAttribute('d').split('L').pop().split(' ').map(Number); return Math.hypot(e[0] - ((57.5 + 180) / .36 * m.a + m.e), e[1] - ((90 + 20.17) / .36 * m.d + m.f)); }); assert(miss < 1.5, 'the line ends off by ' + miss);
   await page.click('[data-view=list]'); await page.waitForFunction(() => !document.querySelector('.oal-mark:not(.is-away)'));
 }
 async function phone() {
@@ -106,6 +125,7 @@ async function spanish() {
   const page = await open('#at=35,20,1.6&layers=films.close', { width: 1024, height: 768 }, { locale: 'es-ES' }); await has(page, 'films'); await page.click('#oa-layer-panel summary');
   const text = await page.innerText('#oal-panel'); assert.match(text, /Yacimientos arqueológicos/); assert.doesNotMatch(text, /\b(the|places|years|when)\b/i);
   await page.evaluate(() => OALayers.open('films:origins-of-belief-gobekli')); assert.match(await page.innerText('#oal-card'), /Ver esta escena/); await shot(page, 'layers-spanish');
+  await page.evaluate(() => OALayers.open('moves:partition-1947')); await page.waitForFunction(() => /ambas direcciones/.test(document.querySelector('#oal-card').textContent)); assert.match(await page.innerText('#oal-card'), /No muestra la ruta[\s\S]*29 de diciembre de 2026/);
 }
 for (const [name, run] of Object.entries({ data, desktop, flat, phone, spanish })) if (part === 'all' || part === name) {
   try { await run(); console.log(name + ' OK'); } finally { await browser?.close(); browser = null; }

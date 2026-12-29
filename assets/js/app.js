@@ -736,14 +736,16 @@
     events: function (on) { eventsOff = !on; window.OAAtlas.events(on); renderClustered(true); },
     clear: function () { if (tour.active) endTour(true); if (!$('story').hidden) closeStory(); window.OAAtlas.closeGroup(); showTopics(false); },
     open: function (id) { openStory(id, { keep: true }); },
-    // Brings a place to a point of the screen, without coming closer.
-    show: function (at, to) {
+    disc: function () { return globeDisc(); },
+    // Brings a place to a point of the screen, without coming closer. With `fit`, that many degrees fill that much room.
+    show: function (at, to, fit) {
       if (window.OAAtlas.mode() === 'map') {
-        var svg = $('oa-map-svg'), scale = Math.max(2.2, window.OAAtlas.flatView().scale); window.OAAtlas.setFlat(at.lat, at.lng, scale);
+        var svg = $('oa-map-svg'), scale = Math.max(2.2, window.OAAtlas.flatView().scale); if (fit) { var one = window.OAAtlas.flatView().scale, px = svg.getScreenCTM().a / one / .36; scale = Math.max(1, Math.min(9, fit.room / Math.max(4, fit.wide * 1.25) / px)); } window.OAAtlas.setFlat(at.lat, at.lng, scale);
         var m = svg.getScreenCTM(), r = svg.getBoundingClientRect(); window.OAAtlas.setFlat(at.lat + (to.y - r.top - r.height / 2) / m.d * .36, at.lng - (to.x - r.left - r.width / 2) / m.a * .36, scale); return;
       }
       if (!globe) return; flight++; globe.controls().autoRotate = false; if (window.OAMotion) window.OAMotion.stop();
-      var alt = globe.pointOfView().altitude, disc = globeDisc(), deg = Math.min(alt * Math.tan(globe.camera().fov * Math.PI / 360) * 2 / window.innerHeight * 180 / Math.PI, 70 / disc.r);
+      var alt = globe.pointOfView().altitude, disc = globeDisc(); if (fit) { var was = alt; alt = Math.max(lowest(at) + .02, Math.min(2.5, fit.wide / fit.room * Math.PI / 180 * window.innerHeight / 2 / Math.tan(globe.camera().fov * Math.PI / 360))); disc = { x: disc.x, y: disc.y, r: disc.r * (was + 1) / (alt + 1) }; }
+      var deg = Math.min(alt * Math.tan(globe.camera().fov * Math.PI / 360) * 2 / window.innerHeight * 180 / Math.PI, 70 / disc.r);
       var lat = Math.max(-80, Math.min(80, at.lat + (to.y - disc.y) * deg));
       globe.pointOfView({ lat: lat, lng: at.lng - (to.x - disc.x) * deg / Math.max(.3, Math.cos(lat * Math.PI / 180)), altitude: alt }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700);
     },
@@ -1759,6 +1761,7 @@
       today: function (features) { if (layer()) borderLayer.today(features); if (window.OAAtlas) window.OAAtlas.today(features); },
       fly: function (lat, lng) { if (window.OAAtlas && window.OAAtlas.mode() === 'map') return; if (globe) globe.pointOfView({ lat: lat, lng: lng }, 900); },
       still: function () { if (globe) globe.controls().autoRotate = false; },
+      layers: layersReady,
       read: function (lng, lat) { openBorder(borderData && B.at(borderData, lng, lat), lng, lat, true); }
     });
     if (state.borders != null && state.recon) B.reconstruction().then(function (r) { if (r) r.open(state.recon); });
