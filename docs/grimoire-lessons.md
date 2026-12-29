@@ -40,7 +40,9 @@ Exercises (`do.kind`): `choose` (one best answer), `sort` (into bins; leave out 
 
 ## Not done
 
-- Volumes IV to VI are not written.
+- Volumes V and VI are not written.
+- In Volume IV, the statue of Moses, the Visconti-Sforza cards, the rune sticks, the lead strips and the oracle bones have no picture yet (Wikimedia Commons refused our requests that day). The swastika is left without a picture on purpose.
+- Volume IV rests partly on Wikipedia articles (the circles at Abydos, the horns of Moses, the runes, Melencolia I). The table of Saturn was read in Barrett's copy of 1801, not in Agrippa.
 - In Volume III, the votive ear, the stepped pools, the clay tablet and Seneca have no picture yet. The comparisons with other traditions carry no citations and need readers from those traditions.
 - The seal, the tablet and the early texts on meditation in Volume III rest partly on Wikipedia articles.
 - Volume I has one picture. The Kandahar edict has none: the only photograph we found does not say clearly who took it.
