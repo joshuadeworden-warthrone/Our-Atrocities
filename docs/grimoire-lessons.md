@@ -41,9 +41,10 @@ Exercises (`do.kind`): `choose` (one best answer), `sort` (into bins; leave out 
 ## Not done
 
 - Volume VI is not written.
-- In Volume V, every lesson keeps what science finds apart from what people have seen in it; keep that when editing. The lotus leaf, the lapis, the birth charts, the river and the shoes have no picture yet. The words in the two diagrams (phases.svg, seasons.svg) are English only, and the Spanish note under them gives the translation. Volume V rests partly on Wikipedia (the guest star entirely).
+- Look for a museum, a university or the scholar's own paper first. Use Wikipedia only for what none of these gives, and say so in the lesson's doubts.
+- In Volume V, every lesson keeps what science finds apart from what people have seen in it; keep that when editing. The lotus leaf, the lapis, the birth charts, the river and the shoes have no picture yet. The words in the two diagrams (phases.svg, seasons.svg) are English only, and the Spanish note under them gives the translation. Volume V rests partly on Wikipedia (the words of the records of the guest star, the lotus effect, the figures on hidden shoes).
 - In Volume IV, the statue of Moses, the Visconti-Sforza cards, the rune sticks, the lead strips and the oracle bones have no picture yet (Wikimedia Commons refused our requests that day). The swastika is left without a picture on purpose.
-- Volume IV rests partly on Wikipedia articles (the circles at Abydos, the horns of Moses, the runes, Melencolia I). The table of Saturn was read in Barrett's copy of 1801, not in Agrippa.
+- Volume IV rests partly on Wikipedia articles (the horns of Moses, some of the runes, Melencolia I). The circles at Abydos have no study by an archaeologist that we could find; the lesson says so. Murray's report of 1904 says nothing about them because the pillared hall was only dug out in 1913 to 1914, so do not use her silence as a clue again. The table of Saturn was read in Barrett's copy of 1801, not in Agrippa.
 - In Volume III, the votive ear, the stepped pools, the clay tablet and Seneca have no picture yet. The comparisons with other traditions carry no citations and need readers from those traditions.
 - The seal, the tablet and the early texts on meditation in Volume III rest partly on Wikipedia articles.
 - Volume I has one picture. The Kandahar edict has none: the only photograph we found does not say clearly who took it.
