@@ -88,10 +88,8 @@
 .cc-copy{display:none;grid-column:span 4}
 .cc-top{background:linear-gradient(180deg,#2a241a,#1b1814);box-shadow:inset 0 0 0 1px #6b5530;font-weight:600}
 .cc-top .cc-gem{width:64px;height:64px}.cc-top:hover{background:linear-gradient(180deg,#352c1e,#211d17)}
-/* Questions to try, under Theia's line */
-.cc-asks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;padding:0 6px}
-.cc-asks a{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--cc-line);border-radius:16px;color:var(--cc-soft);font-size:13px;white-space:nowrap}
-.cc-asks a:hover{color:var(--cc-bright);border-color:#6b5530}
+/* Pages built before December 29, 2026 may still hold the questions to try, which the owner had removed. */
+.cc-asks{display:none}
 /* Press and hold to pin */
 .cc a[data-cc]{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .cc-held{background:#deb3632e}
@@ -195,7 +193,6 @@
  .cc-folds .cc-groups{grid-template-columns:1fr 1fr;gap:6px}.cc-folds .cc-group{display:contents}
  .cc-group:nth-child(-n+2)>.cc-h{order:1}.cc-group:nth-child(-n+2)>a{order:2}.cc-group:nth-child(n+3)>.cc-h{order:3}.cc-group:nth-child(n+3)>a{order:4}
  .cc-groups{gap:8px}
- .cc-asks{flex-wrap:nowrap;margin:0 -10px 10px;padding:0 10px;overflow-x:auto;scrollbar-width:none}.cc-asks::-webkit-scrollbar{display:none}.cc-asks a{min-height:40px;border-radius:20px}
  .cc-own{gap:6px;margin-bottom:8px;padding-bottom:8px}.cc-own>:only-child:has(.cc-quick)>.cc-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cc-ask input{height:48px}
  .cc-panel .cc-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:0 13px;border-radius:9px;background:var(--cc-raised);text-align:left}
  .cc-fold b{color:var(--cc-text);font-size:14px;font-weight:600}.cc-group .cc-fold b{font:600 18px/1.2 var(--cc-serif)}

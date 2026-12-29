@@ -355,7 +355,7 @@ function library(){
   if(card){var until=performance.now()+500,stop=function(){until=0;};['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true});});requestAnimationFrame(function hold(){if(performance.now()>until)return;if(Math.abs(card.getBoundingClientRect().top-back.top)>1)place();requestAnimationFrame(hold);});}
   if('scrollRestoration' in history)setTimeout(function(){history.scrollRestoration='auto';},500);
  }
- render(false).then(function(){if(askedForThemes)toThemes();returnToCard();});
+ render(false).then(function(){if(askedForThemes){toThemes();document.documentElement.style.scrollBehavior='';}returnToCard();});
 }
 // One theme in full: its records, reading guide, primary sources and people (exhibitions.js). The list of themes is in the Vault.
 function showCollections(){
