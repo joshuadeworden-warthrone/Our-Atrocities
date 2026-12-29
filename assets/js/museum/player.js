@@ -18,7 +18,7 @@ for (const at of ['label', 'placeholder', 'content']) all(`[data-es-${at}]`).for
 document.documentElement.lang = lang();
 
 const [film, timing] = await Promise.all([fetch(root.dataset.src).then(r => r.json()), fetch(root.dataset.timing).then(r => r.json())]);
-let line, resume = false, mode = 'watch', dirty = true, looping = 0, left = null, shownScene = null, shownShot = null, shownCap = null, shownClaim = null, saved = store.get(id), journey = film.journeys.find(j => j.id === saved.journey) || film.journeys[0], began = false;
+let line, before = null, resume = false, mode = 'watch', dirty = true, looping = 0, left = null, shownScene = null, shownShot = null, shownCap = null, shownClaim = null, saved = store.get(id), journey = film.journeys.find(j => j.id === saved.journey) || film.journeys[0], began = false;
 const stats = { frames: 0, slow: 0, worst: 0, missing: [], drift: 0, enter: [] };  // read by scripts/test_museum.mjs
 const redraw = () => { dirty = true; if (!looping) looping = requestAnimationFrame(loop); };
 const ctx = { film, base, lang, still, light, stats, redraw, width: () => stage?.width || root.clientWidth || 1000, flat: () => set.flat || document.documentElement.classList.contains('oa-lite'), missing: k => { stats.missing.push(k); }, playing: () => clock.playing && !clock.waiting, rate: () => set.rate,
@@ -110,13 +110,13 @@ $('mu-lens').addEventListener('mu-redraw', () => redraw());
 
 /* ---------- Moving about ---------- */
 function onchange(what) {
-  if (what === 'play') { began = true; $('mu-poster').hidden = true; $('mu-end').hidden = true; }
+  if (what === 'play') { before?.cancel(); began = true; $('mu-poster').hidden = true; $('mu-end').hidden = true; }
   if (what === 'end') { $('mu-end').hidden = false; saved.mark = null; keep(); if (root.contains(document.activeElement)) $('mu-again').focus(); }
   if (what === 'scene-end') ask();
   if (what === 'pause') root.classList.remove('is-quiet');
   if (what === 'seek' || what === 'pause') hush();
   if (what === 'pause' || what === 'scene') remember();
-  if (what === 'seek' && line) $('mu-end').hidden = true;
+  if (what === 'seek' && line) { before?.cancel(); $('mu-end').hidden = true; }
   if (['play', 'pause', 'end', 'scene-end'].includes(what)) sound(); if (what === 'play') { resume = false; awake(); }
   paint(); redraw();
 }
@@ -124,6 +124,7 @@ const mark = () => line.mark(clock.t);
 function remember() { if (began) { saved.mark = mark(); keep(); } }
 const keep = () => store.set(id, { mark: saved.mark, journey: journey.id, seen: saved.seen, bookmarks: saved.bookmarks });
 function go(to, play) {  // to a mark; a scene outside this journey opens the full film
+  before?.cancel();
   $('mu-ask').hidden = true; if (line.index(to.scene) < 0) choose('full', to);
   began = true; $('mu-poster').hidden = true; clock.seek(line.time(to) + .001); remember(); if (play && !clock.playing) clock.play();
 }
@@ -142,6 +143,7 @@ function ask() {  // after a scene, when the film is shown to a class
   $('mu-onward').onclick = () => { step(1); clock.play(); }; $('mu-onward').focus();
 }
 function show(to, stay) {
+  if (to !== 'watch') before?.cancel();
   if (to !== mode && to !== 'watch') { if (mode === 'watch') { left = mark(); resume = clock.playing; } if (clock.playing) clock.pause(); }
   const back = to === 'watch' && mode !== 'watch' && !stay && resume;
   if (to !== mode && to === 'watch' && left && !stay) { const d = Math.abs((line.time(left) ?? clock.t) - clock.t); $('mu-return').hidden = d < 2; $('mu-return').textContent = tr('Back to where you were watching, ', 'Volver a donde estabas, ') + clockText(line.time(left) ?? 0); } else $('mu-return').hidden = true;
@@ -153,6 +155,22 @@ function beside(what) { const on = clock.playing; looking.turn(what); show('inve
 function paint() {
   const p = clock.playing, b = $('mu-play'); b.setAttribute('aria-label', p ? tr('Pause', 'Pausar') : tr('Play', 'Reproducir')); b.classList.toggle('is-on', p); root.classList.toggle('is-playing', p); const k = $('mu-dock-play'); k.classList.toggle('is-on', p); k.setAttribute('aria-label', b.getAttribute('aria-label')); $('mu-music').setAttribute('aria-pressed', String(set.music)); $('mu-audio').setAttribute('aria-pressed', String(set.audio)); root.classList.toggle('is-audio', set.audio); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = p ? 'playing' : 'paused';
   $('mu-voice').setAttribute('aria-pressed', String(clock.speaks)); $('mu-cc').setAttribute('aria-pressed', String(set.captions)); $('mu-caption').hidden = !set.captions; $('mu-tell').hidden = !set.describe; $('mu-stage').classList.toggle('hide-hard', !set.hard);
+}
+/* ---------- The Originals opening, before the whole film ---------- */
+// Only before the full film, and only where it can be seen: not with the camera kept still, sound only, drawings instead of 3D, or a light connection. The film never waits for it long.
+const overture = new Audio();
+async function first() {
+  if (before) return; if (!film.opening || !set.opening || still() || set.audio || set.describe || ctx.flat()) return clock.play();
+  // This press is what lets a phone play sound: use it for the opening's sound and for the voice that comes after.
+  music.start(); music.rest(); const voice = clock.el.src; overture.muted = true; overture.src = voice; overture.play().then(() => { if (overture.src === voice) overture.pause(); }, () => {}).finally(() => { overture.muted = !set.music; });
+  if (clock.speaks) { const el = clock.el; el.muted = true; el.play().then(() => { if (!clock.playing) { el.pause(); clock.setTime(clock.t); } }, () => {}).finally(() => { el.muted = false; }); }
+  root.classList.add('is-opening'); let gone = false; before = { cancel() { gone = true; before = null; root.classList.remove('is-opening'); } }; const mine = before;
+  const start = () => { if (before === mine) before = null; root.classList.remove('is-opening'); if (!gone) { root.focus({ preventScroll: true }); clock.play(); } };
+  try {
+    const { prologue } = await import('./prologue.js'); if (gone) return;
+    const p = await prologue({ stage: $('mu-stage'), base, version: root.dataset.opening, want: film.opening, lang: lang(), tr, light: light(), volume: set.music ? set.volume : 0, sound: overture, ready: () => { $('mu-poster').hidden = true; }, film: start });
+    mine.cancel = () => { gone = true; if (before === mine) before = null; root.classList.remove('is-opening'); p.cancel(); }; if (gone) p.cancel(); mine.show = p;
+  } catch { start(); }
 }
 let timer; function say(text) { $('mu-say').textContent = text; clearTimeout(timer); timer = setTimeout(() => { $('mu-say').textContent = ''; }, 6000); }
 const share = () => { const m = mark(); return location.href.split('#')[0] + `#scene=${m.scene}&at=${m.at.toFixed(2)}`; };
@@ -189,7 +207,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-go],[data-journey],[data-object],[data-drop],[data-start]'); if (!b) return;
   if (b.dataset.drop) { saved.bookmarks = saved.bookmarks.filter((_, n) => n !== +b.dataset.drop); keep(); marks(); return; }
   if (b.dataset.object) { e.preventDefault(); if (clock.playing) clock.pause(); look(b.dataset.object, b); return; }
-  if (b.dataset.start) { e.preventDefault(); if (b.dataset.start === 'explore') return show('explore'); if (b.dataset.start === 'resume') { clock.play(); return; } if (b.dataset.start === 'described') { set.describe = true; $('set-describe').checked = true; save(); } choose(b.dataset.start === 'described' ? 'full' : b.dataset.start, { scene: film.scenes[0].id, at: 0 }); clock.seek(0); show('watch', true); clock.play(); return; }
+  if (b.dataset.start) { e.preventDefault(); if (b.dataset.start === 'explore') return show('explore'); if (b.dataset.start === 'resume') { clock.play(); return; } if (b.dataset.start === 'described') { set.describe = true; $('set-describe').checked = true; save(); } choose(b.dataset.start === 'described' ? 'full' : b.dataset.start, { scene: film.scenes[0].id, at: 0 }); clock.seek(0); show('watch', true); b.dataset.start === 'full' ? first() : clock.play(); return; }
   if (b.dataset.journey) { choose(b.dataset.journey); keep(); return; }
   e.preventDefault(); const [s, ...rest] = b.dataset.go.split('.'); go({ scene: s, at: parseFloat(rest.join('.')) || 0 }, mode === 'watch' && !b.closest('.mu-words-panel')); if (mode !== 'investigate' || !b.closest('.mu-claims')) root.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' });
 });
@@ -197,7 +215,7 @@ const tabs = all('[role=tab]'); tabs.forEach((b, n) => { b.addEventListener('cli
 const bind = (name, get, put) => { const el = $('set-' + name), box = el.type === 'checkbox'; if (box) el.checked = get(); else el.value = get(); el.addEventListener('change', () => { put(box ? el.checked : el.value); save(); }); };
 bind('rate', () => set.rate, v => { set.rate = +v; clock.setRate(set.rate); }); bind('volume', () => set.volume, v => { set.volume = +v; clock.setVolume(set.volume); });
 bind('music', () => set.musicVolume, v => { set.musicVolume = +v; music.loud(+v); }); bind('still', () => still(), v => { set.still = v; }); bind('flat', () => set.flat, v => { set.flat = v; const t = clock.t; stage.keep([]); shownScene = null; clock.seek(t); });
-bind('hard', () => set.hard, v => { set.hard = v; shownShot = null; }); bind('each', () => set.each, v => { set.each = clock.stopEach = v; }); bind('describe', () => set.describe, v => { set.describe = v; });
+bind('hard', () => set.hard, v => { set.hard = v; shownShot = null; }); bind('each', () => set.each, v => { set.each = clock.stopEach = v; }); if (film.opening) bind('opening', () => set.opening, v => { set.opening = v; }); bind('describe', () => set.describe, v => { set.describe = v; });
 bind('journey', () => journey.id, v => { choose(v); keep(); }); $('set-lang').value = lang(); $('set-lang').addEventListener('change', e => { remember(); if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 const keys = { ' ': toggle, k: toggle, j: () => clock.seek(clock.t - 10), l: () => clock.seek(clock.t + 10), n: click.next, p: click.prev, c: click.cc, m: click.voice, f: full, e: () => click.evidence(), b: click.bookmark, o: click.sources, d: () => { set.describe = !set.describe; $('set-describe').checked = set.describe; save(); say(set.describe ? tr('The pictures are described aloud.', 'Las imágenes se describen en voz alta.') : tr('Descriptions off.', 'Descripciones desactivadas.')); }, '?': click.help, a: click.audio, s: click.music };
 for (let n = 0; n < 10; n++) keys[n] = () => { const c = film.chapters[n - 1], s = c && line.scenes.find(x => x.data.chapter === c.id); if (s) { clock.seek(s.start + .001); remember(); } };  // 1 to 9: the chapters
@@ -281,4 +299,4 @@ clock.voice = set.voice; clock.rate = set.rate; clock.setRate(set.rate); clock.s
 choose(journey.id, saved.mark || { scene: film.scenes[0].id, at: 0 }); marks(); paint(); show('watch', true);
 if (!follow() && saved.mark && clock.t > 5) { const b = $('mu-resume'); b.hidden = false; b.querySelector('span').textContent = clockText(clock.t); }
 addEventListener('hashchange', follow); document.body.dataset.ready = 'yes';
-window.oaMuseum = { music, looking, clock, stage, stats, film, get line() { return line; }, mark, go, frame: () => frame(), show };
+window.oaMuseum = { music, looking, clock, stage, stats, film, get line() { return line; }, get before() { return before?.show; }, mark, go, frame: () => frame(), show };
