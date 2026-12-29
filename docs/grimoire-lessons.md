@@ -40,7 +40,9 @@ Exercises (`do.kind`): `choose` (one best answer), `sort` (into bins; leave out 
 
 ## Not done
 
-- Volumes III to VI are not written.
+- Volumes IV to VI are not written.
+- In Volume III, the votive ear, the stepped pools, the clay tablet and Seneca have no picture yet. The comparisons with other traditions carry no citations and need readers from those traditions.
+- The seal, the tablet and the early texts on meditation in Volume III rest partly on Wikipedia articles.
 - Volume I has one picture. The Kandahar edict has none: the only photograph we found does not say clearly who took it.
 - `world-map.svg` is drawn from descriptions of the tablet, and not traced from it.
 - Some of the facts in Volume II rest on Wikipedia articles (the Shabaka Stone, the world map, the Isaiah Scroll, the Kandahar edict). The books that those articles cite should be read.
