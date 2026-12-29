@@ -1,0 +1,175 @@
+{
+  "event": "tulsa-race-massacre",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On May 31 and June 1, 1921, white Tulsans attacked and destroyed Greenwood, Tulsa's Black district.",
+      "label": "established",
+      "why": "The state commission and the Justice Department's review both found it, and neither source disputes it.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "a violent attack by as many as 10,000 white Tulsans destroyed Greenwood",
+          "shows": "The federal review's finding."
+        },
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "deliberately burned or otherwise destroyed homes credibly estimated to have numbered 1,256",
+          "shows": "The commission's finding. The printed page splits one word across two lines; it is joined here."
+        },
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "They looted, burned and destroyed 35 city blocks",
+          "shows": "The extent."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Officials deputized white men, some of whom took part in the violence, and gave out firearms.",
+      "label": "established",
+      "why": "The commission found it and the federal review found the same of the Tulsa police.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "civil officials selected many men, all of them white and some of them participants in that violence, and made those men their agents as deputies",
+          "shows": "The commission's finding. The printed page splits one word across two lines; it is joined here."
+        },
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "Public officials provided firearms and ammunition to individuals, again all of them white.",
+          "shows": "The firearms. One split word is joined here."
+        },
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "The Tulsa police deputized hundreds of white residents",
+          "shows": "The federal review."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The National Guard and police detained nearly all of Greenwood's Black residents.",
+      "label": "established",
+      "why": "Both official inquiries found mass arrests and detention under guard.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "Units of the Oklahoma National Guard participated in the mass arrests of all or nearly all of Greenwood’s residents",
+          "shows": "The commission's finding. One split word is joined here."
+        },
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "detained many in makeshift camps under armed guard",
+          "shows": "The federal review."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The dead numbered in the hundreds, not the 36 of the 1921 official count.",
+      "label": "contested",
+      "why": "That people were murdered is not in dispute; only the number is. The official count of 1921 was 36. Later estimates run to about 300, and the commission's own study says no well-documented number exists.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "hundreds of Black residents were murdered",
+          "shows": "The federal review's words."
+        },
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001, chapter on mass graves",
+          "excerpt": "with estimates ranging from the official count of 36 to approximately 300",
+          "shows": "The range. One split word is joined here."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001, chapter on mass graves",
+          "excerpt": "estimate was ten whites and 26 blacks",
+          "shows": "The 1921 Bureau of Vital Statistics count. The scan spaces out some letters; the printed words are given."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "No one was ever prosecuted or punished for the killings and the burning.",
+      "label": "established",
+      "why": "The commission found that no government at any level prosecuted these acts, and the federal review says the federal routes open in 1921 were not used.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "Not one of these criminal acts was then or ever has been prosecuted or punished by government at any level",
+          "shows": "The commission's finding. One split word is joined here."
+        },
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "The few avenues for federal prosecution that were available in 1921 were not pursued.",
+          "shows": "The federal review."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The city turned down most damage claims but paid a white resident for guns taken from his shop.",
+      "label": "well-documented",
+      "why": "The commission's report says so from the city's records. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "The city commission disallowed most of the claims.",
+          "shows": "The claims. One split word is joined here."
+        },
+        {
+          "source": "s1",
+          "locator": "Oklahoma Commission report, 2001",
+          "excerpt": "One exception occurred when a white resident obtained compensation for guns taken from his shop.",
+          "shows": "The exception."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "A 2025 Justice Department review called it a coordinated, military-style attack and found no one left to prosecute.",
+      "label": "well-documented",
+      "why": "The department's own announcement of its report says both things.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "the massacre was the result not of uncontrolled mob violence, but of a coordinated, military-style attack on Greenwood",
+          "shows": "The description."
+        },
+        {
+          "source": "s2",
+          "locator": "Justice Department, January 10, 2025",
+          "excerpt": "the team could find no living perpetrators",
+          "shows": "Why no one can be charged."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
