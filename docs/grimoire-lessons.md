@@ -18,6 +18,7 @@ Every text is a pair, `[English, Spanish]`. Each lesson stands on **one real pie
 | `compare` | Two to four other views or traditions |
 | `do` | The exercise, see below |
 | `own` | Something to try for oneself. It is a question, never a task |
+| `tool` | Optional. `[where, [en, es]]`: a button beside `own` that opens the tool the lesson is about. `where` is `practice`, `altar`, `easel` or a section of My Grimoire, such as `in:symbol` |
 | `checks` | Optional questions, a reply for every answer, exactly one best answer |
 | `words` | Words for the glossary |
 | `doubt` | What we do not know, or could have wrong. Every lesson has it |
@@ -40,7 +41,6 @@ Exercises (`do.kind`): `choose` (one best answer), `sort` (into bins; leave out 
 
 ## Not done
 
-- Volume VI is not written.
 - Look for a museum, a university or the scholar's own paper first. Use Wikipedia only for what none of these gives, and say so in the lesson's doubts.
 - In Volume V, every lesson keeps what science finds apart from what people have seen in it; keep that when editing. The lotus leaf, the lapis, the birth charts, the river and the shoes have no picture yet. The words in the two diagrams (phases.svg, seasons.svg) are English only, and the Spanish note under them gives the translation. Volume V rests partly on Wikipedia (the words of the records of the guest star, the lotus effect, the figures on hidden shoes).
 - In Volume IV, the statue of Moses, the Visconti-Sforza cards, the rune sticks, the lead strips and the oracle bones have no picture yet (Wikimedia Commons refused our requests that day). The swastika is left without a picture on purpose.
