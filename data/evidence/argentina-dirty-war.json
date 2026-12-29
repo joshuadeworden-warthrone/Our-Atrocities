@@ -1,0 +1,125 @@
+{
+  "event": "argentina-dirty-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "After the 1976 coup, Argentina's military government ran a secret campaign of abduction, torture and killing.",
+      "label": "well-documented",
+      "why": "Human Rights Watch and a reference history describe it the same way. The truth commission's own report did not open today, so no claim here rests on it directly.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, 1992",
+          "excerpt": "A campaign of forced disappearances was begun, by which suspected subversives were abducted without warrant for arrest, taken to clandestine detention camps, interrogated under torture, and frequently summarily executed",
+          "shows": "How it worked."
+        },
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, 1992",
+          "excerpt": "The vast majority of those \"disappeared\" were never seen alive again.",
+          "shows": "What became of them."
+        },
+        {
+          "source": "s5",
+          "locator": "Davis, EBSCO Research Starters",
+          "excerpt": "Autonomous task forces raided homes and kidnapped, murdered, and tortured suspects with impunity.",
+          "shows": "A reference history."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The truth commission documented 8,960 disappearances.",
+      "label": "well-documented",
+      "why": "Two accounts of the commission's report give the figure. Both note that the real number is thought to be higher, up to 30,000, which nobody has been able to count.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Davis, EBSCO Research Starters",
+          "excerpt": "The report cataloged 8,960 disappearances, identified 340 clandestine detention centers",
+          "shows": "The report's count."
+        },
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, 1992",
+          "excerpt": "with an annex listing the names of almost 9,000 \"disappeared.\"",
+          "shows": "The list of names."
+        },
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, 1992",
+          "excerpt": "leading to the belief that the numbers of disappeared were probably understated",
+          "shows": "Why the count is a minimum."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "In 1985 a civilian court convicted five former junta members, and Jorge Videla was sentenced to life.",
+      "label": "well-documented",
+      "why": "The reference history gives the verdict, and Human Rights Watch gives the same result.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Davis, EBSCO Research Starters",
+          "excerpt": "Five of the nine defendants were found guilty, and two, including Videla, received life sentences.",
+          "shows": "The verdict of December 1985."
+        },
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, 1992",
+          "excerpt": "Although four defendants were acquitted, five were found guilty",
+          "shows": "Human Rights Watch."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "In June 1976 the United States Secretary of State told Argentina's foreign minister that if things had to be done, they should be done quickly.",
+      "label": "established",
+      "why": "The State Department's own record of the meeting is published in its official documents series, and the National Security Archive published the declassified memorandum.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Memorandum of conversation, June 10, 1976",
+          "excerpt": "there are things that have to be done, you should do them quickly. But you must get back quickly to normal procedures.",
+          "shows": "Kissinger's words in the official record."
+        },
+        {
+          "source": "s2",
+          "locator": "Memorandum of conversation, June 10, 1976",
+          "excerpt": "Our main problem in Argentina is terrorism.",
+          "shows": "What the foreign minister had told him."
+        },
+        {
+          "source": "s3",
+          "locator": "National Security Archive, August 27, 2004",
+          "excerpt": "Kissinger's comment is part of a 13-page Memorandum of Conversation reporting on a June 10 meeting between Secretary Kissinger and Argentine Admiral Guzzetti in Santiago, Chile.",
+          "shows": "The archive that obtained it."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Since trials reopened in 2006, Argentine courts have convicted 1,263 people of crimes against humanity.",
+      "label": "well-documented",
+      "why": "An Argentine newspaper reported the prosecutors' yearly figures in December 2026. The passage is in Spanish. One source.",
+      "evidence": [
+        {
+          "source": "s8",
+          "locator": "Tiempo Argentino, December 16, 2026",
+          "excerpt": "se dictaron 382 sentencias en las que fueron condenadas 1.263 personas y 252 fueron absueltas",
+          "shows": "In English: 382 judgments were handed down, in which 1,263 people were convicted and 252 acquitted."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
