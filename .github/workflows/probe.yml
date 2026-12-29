@@ -1,0 +1,17 @@
+name: Temporary probe of the opening
+on: {push: {branches: [originals-opening-probe]}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy: {fail-fast: false, matrix: {variant: [as-is, no-forced-loss, keep-context], n: [1, 2, 3]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --package-lock=false playwright@1.62.1 && npx playwright install --with-deps chromium >/dev/null
+      - run: |
+          [ "${{matrix.variant}}" = as-is ] || sed -i 's/ renderer.forceContextLoss();//' assets/js/originals/opening.js
+          [ "${{matrix.variant}}" != keep-context ] || sed -i 's/show?.dispose(); show = null; end(); }, t0t/window.kept = show; show = null; end(); }, t0t/' assets/js/museum/prologue.js
+          node scripts/probe.mjs
