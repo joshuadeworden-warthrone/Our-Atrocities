@@ -107,6 +107,8 @@ l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2
 /* An address without a filter opens a clean Earth (app.js, state.quiet). Drop the space kept for a story when a refresh is about to close it. */
 (function(){if(/[#&]from=none/.test(location.hash)||!/[#&](from|to|at|group|view|q|ask|section|type|state|us|status|region|country|theme|subject|conduct|party|body|who|evidence|checked|has|out|legal|outcome|inquiry|killed)=/.test(location.hash))document.body.classList.add('atlas-quiet','atlas-empty');
 if(document.documentElement.classList.contains('oa-fresh'))document.body.classList.remove('story-open');})();
+/* The buttons are here before the script that answers them. The last one pressed until then is kept, and app.js presses it again when it is ready. */
+window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closest('[data-discover],#toggle-filters,#oa-atlas-status-open');if(b)window.OAEarly.of=b;}};document.addEventListener('click',window.OAEarly.keep,true);
 </script>
 
 <section id="discover" class="discover" hidden aria-label="Ways into the Atlas">

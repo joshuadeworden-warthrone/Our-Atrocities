@@ -2746,6 +2746,7 @@
       });
     })
     .then(init)
+    .then(function () { var early = window.OAEarly; if (!early) return; document.removeEventListener('click', early.keep, true); if (early.of) early.of.click(); })   // a button pressed while this was loading
     .then(function () { fillRecords().catch(function () {}); })   // a failure is met when a record is opened
     .catch(function (err) {
       if(window.OAAtlas) window.OAAtlas.fail('The historical data could not be loaded. Open the Evidence Vault or try refreshing.');

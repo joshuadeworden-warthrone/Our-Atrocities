@@ -94,6 +94,9 @@ async function phone() {
   console.log('ok   phone, in Spanish'); await page.context().close();
 }
 async function links() {   // addresses shared before
+  // A button pressed while the page is still loading is answered as soon as it can be.
+  const slow = await (await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage(); let go; const held = new Promise(r => go = r);
+  await slow.route(/assets\/js\/app\.js/, async r => { await held; await r.continue(); }); await slow.goto(base + 'atlas.html', { waitUntil: 'commit' }); await slow.waitForSelector('#oa-atlas-status-open'); await press(slow, '#oa-atlas-status-open'); go(); await there(slow, '#oa-atlas-list-body [data-record]'); await slow.context().close();
   const list = await open('#view=list', { width: 1280, height: 800 }); await there(list, '#oa-atlas-list-body [data-record]'); assert.ok(await seen(list, '#research-tab-records[aria-selected=true]')); assert.match(await hash(list), /from=1992/); await list.context().close();
   const old = await open('#type=genocide&region=Europe&from=1900&to=1950&us=response', { width: 1000, height: 800 }); assert.match(await old.innerText('#oa-atlas-status-text'), /^\d+ records? of/); assert.equal(await old.evaluate(() => document.querySelector('#filter-count').textContent), '4'); await old.context().close();
   const quiet = await open('#from=none&at=10,20,2', { width: 1000, height: 800 }); assert.equal(await markers(quiet), 0); await quiet.context().close();
