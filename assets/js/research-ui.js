@@ -26,7 +26,7 @@ function categoryHas(e,c){if(!c)return true;if(c==='claims')return theory(e);if(
 function option(select,value,label){var o=document.createElement('option');o.value=value;o.textContent=label||value;select.appendChild(o);}
 function periodHas(e,p){if(!p)return true;var y=year(e),ranges={ancient:[-99999,1499],early:[1500,1799],1800:[1800,1899],1900:[1900,1945],cold:[1946,1991],modern:[1992,99999]};return y!==null&&ranges[p]&&y>=ranges[p][0]&&y<=ranges[p][1];}
 var tags={justice:{},topic:{}};
-var saved=new Set(), currentPage=1, layout='grid', pageSize=24;
+var saved=new Set(), currentPage=1, layout='grid';
 var categoryName=function(e){return theory(e)?'Claim check':good(e)?'Acts of Humanity':(window.OAClasses&&OAClasses.subject(e))||types[e.type.primary]||e.type.primary;};
 function countSources(e){var src=e.sources||[];return {total:src.length,primary:src.filter(function(s){return s.tier===1;}).length,archived:src.filter(function(s){return !!s.archived_url;}).length};}
 function searchText(e){
@@ -77,7 +77,21 @@ function justice(tr){return [
  ['nobody',tr('Nobody convicted','Nadie condenado'),tr('The record says no one was tried or held responsible','El registro dice que nadie fue juzgado')]];}
 function outcomes(e){var tr=window.OAResearch?OAResearch.tr:function(x){return x;},all=justice(tr);return (tags.justice[e.id]||[]).map(function(t){var x=all.find(function(k){return k[0]===t.how;});return '<a class="oa-out is-'+x[0]+'" href="index.html?category=history&amp;justice='+x[0]+'" title="'+esc(x[2]+'. '+tr('From the record','Del registro')+': “'+t.quote+'”')+'">'+esc(x[1])+'</a>';}).join('');}
 function cameBy(e,how){return (e.came_out||[]).some(function(t){return t.how===how;});}
+// A set of records handed over by another part of the site, such as the Atlas: index.html?records=id,id&label=...&from=atlas.html...
+// A long set does not fit in an address. It waits in this browser (records=stored), and "from" makes it again anywhere else.
+var SET='oa-vault-set';
+function handedSet(url){
+ if(page!=='library'||!url.has('records'))return null;
+ var asked=url.get('records'),label=url.get('label')||'',from=url.get('from')||'',ids=asked.split(',');
+ if(asked==='stored'){var kept=null;try{kept=JSON.parse(localStorage.getItem(SET));}catch(e){}
+  // A newer set in this browser must not answer for an older link.
+  ids=kept&&Array.isArray(kept.ids)&&(!from||kept.from===from)?kept.ids:[];if(kept&&ids.length){label=label||String(kept.label||'');from=from||String(kept.from||'');}}
+ var have=new Set(evs.map(function(e){return e.id;}));
+ return {asked:asked,label:label,from:/^atlas\.html(?:[?#]|$)/.test(from)?from:'',ids:new Set(ids.filter(function(id){return have.has(id);}))};
+}
 function library(){
+ var whole=evs.length,handed=handedSet(new URLSearchParams(location.search));
+ if(handed&&handed.ids.size){evs=evs.filter(function(e){return handed.ids.has(e.id);});murders={cases:[],kinds:murders.kinds,outcomes:murders.outcomes,whys:murders.whys};}
  var filters=['collection','category','country','period','evidence','status','source','saved'];
  var R=window.OAResearch,tr=R?R.tr:function(en){return en;},top=document.querySelector('.library-top-tools');if(top){var work=document.createElement('a');work.className='btn';work.href='workspace.html';work.textContent=tr('Research workspace','Espacio de investigación');work.title=tr('Open your saved records, sources and research notes','Abrir registros, fuentes y notas guardados');top.appendChild(work);
  if(R){var language=document.createElement('label');language.className=page==='library'?'collection-language library-language-control':'collection-language';language.innerHTML=page==='library'?'<span class="library-language-label">'+tr('Language','Idioma')+'</span><span class="library-language-field"><select aria-label="'+tr('Research interface language','Idioma de la interfaz')+'"><option value="en">English</option><option value="es">Español</option></select><span class="library-language-chevron" aria-hidden="true"></span></span>':'Language / Idioma <select aria-label="Research interface language"><option value="en">English</option><option value="es">Español</option></select>';language.querySelector('select').value=R.lang();language.addEventListener('change',function(e){if(R.write(R.keys.lang,e.target.value))location.reload();});if(page==='library')top.insertBefore(language,$('copy-library-view'));else top.appendChild(language);}}
@@ -147,20 +161,31 @@ function library(){
   themeBox.addEventListener('click',function(ev){var a=ev.target.closest('[data-theme-id]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();pickTheme(a.dataset.themeId===$('filter-collection').value?'':a.dataset.themeId);});
   themeNote=document.createElement('section');themeNote.className='theme-note';themeNote.id='theme-note';themeNote.hidden=true;themeNote.setAttribute('aria-labelledby','theme-note-h');
   top.after(themeNote);
+  if(handed){
+   var setNote=document.createElement('section');setNote.className='theme-note set-note';setNote.id='set-note';setNote.setAttribute('aria-labelledby','set-note-h');
+   var back=handed.from?'<a href="'+esc(handed.from)+'">'+(handed.ids.size?tr('Change this selection on the Atlas','Cambiar esta selección en el Atlas'):tr('Make this selection again on the Atlas','Volver a hacer esta selección en el Atlas'))+'</a>':'';
+   setNote.innerHTML='<img src="assets/img/emblems/'+(handed.from?'atlas':'vault')+'-96.webp" alt="" width="48" height="48"><div><h2 id="set-note-h">'+esc(handed.label||tr('A selection of records','Una selección de registros'))+'</h2><p>'+(handed.ids.size?(handed.from?tr('Sent from the Atlas.','Enviado desde el Atlas.')+' ':'')+tr('Everything on this page now works inside these','Todo en esta página funciona ahora dentro de estos')+' '+handed.ids.size+' '+tr('records.','registros.'):tr('This selection was kept in another browser, or a newer one has replaced it. All the records are shown instead.','Esta selección se guardó en otro navegador, o una más reciente la reemplazó. Se muestran todos los registros.'))+'</p><p class="theme-note-links">'+back+'<a href="index.html">'+tr('Leave this selection','Salir de esta selección')+'</a></p></div>';
+   document.querySelector('.vault-shelf').before(setNote);
+  }
   themeNote.addEventListener('click',function(ev){if(ev.target.closest('button'))pickTheme('');});
-  // Open on a wide front page. On a phone, or above a list of results, it waits for a tap.
-  themeBox.open=innerWidth>650&&!document.documentElement.classList.contains('vault-browsing');
+  // It waits for a tap, so that the records themselves are near. The menu's Thematic collections (#themes) opens it.
   themesHome=themeBox.nextElementSibling;
   var toThemes=function(){themeBox.open=true;themeBox.scrollIntoView({block:'start',behavior:'instant'});};
   // Listing the records rewrites the address, so what the link asked for is read first.
-  var askedForThemes=location.hash==='#themes';
-  addEventListener('hashchange',function(){if(location.hash==='#themes')toThemes();});
+  var askedForThemes=/^#(themes|eras)$/.test(location.hash);
+  addEventListener('hashchange',function(){if(/^#(themes|eras)$/.test(location.hash))toThemes();});
+  if(askedForThemes)themeBox.open=true;
+  // The records by era, in the same place. A chosen era starts from every category, as its count does.
+  document.querySelectorAll('[data-era]').forEach(function(a){if(handed&&handed.ids.size)a.querySelector('small').textContent=evs.filter(function(e){return periodHas(e,a.dataset.era);}).length;});
+  $('eras').addEventListener('click',function(ev){var a=ev.target.closest('[data-era]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();var on=$('filter-period').value===a.dataset.era;$('filter-period').value=on?'':a.dataset.era;if(!on)$('filter-category').value='';render(true).then(function(){if(!on)document.querySelector('.result-bar').scrollIntoView({block:'start'});});});
  }
 
  collections.forEach(function(c){option($('filter-collection'),c.id,themeName(c));});
  var cases=murders.cases.map(murderRecord);
  Array.from(new Set(evs.concat(cases).flatMap(country))).sort().forEach(function(c){option($('filter-country'),c);});
  Object.keys(labels).forEach(function(k){option($('filter-evidence'),k,labels[k]);});
+ // Each collection says how many records it holds. Under a selection, one that holds none is left out.
+ if(page==='library')document.querySelectorAll('[data-library-category]').forEach(function(b){var k=b.dataset.libraryCategory,n=(k==='killers'?cases:evs.filter(function(e){return categoryHas(e,k);})).length;b.querySelector('small').textContent=n+(k==='killers'?' '+tr(n===1?'case':'cases',n===1?'caso':'casos'):'');b.hidden=!n&&!!k;});
  var url=new URLSearchParams(location.search);
  filters.forEach(function(k){if(url.has(k))$('filter-'+k).value=url.get(k);});
  if(defaults&&!url.has('category'))$('filter-category').value=defaults;
@@ -243,6 +268,40 @@ function library(){
   home.after(box);box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;$('library-query').value=b.textContent;box.open=false;render(true);$('library-query').focus();});
  }
  if(page==='library')searchTips();
+ // The statistics follow what is listed. With nothing chosen they are the archive's own totals, as build_pages.py writes them.
+ function showStats(list,killers){
+  var box=$('vault-counts');if(!box)return;var n={total:0,primary:0},pub=0;list.forEach(function(e){var c=countSources(e);n.total+=c.total;n.primary+=c.primary;if(e.status==='published')pub++;});
+  var num=function(x){return '<b>'+x.toLocaleString('en-US')+'</b> ';},all=killers?cases.length:whole;
+  box.innerHTML=[num(list.length)+(list.length<all?tr('of','de')+' '+all.toLocaleString('en-US')+' ':'')+(killers?tr('cases','casos'):tr('records','registros')),num(n.total)+tr('source citations','citas de fuentes'),num(n.primary)+tr('from primary sources','de fuentes primarias'),num(pub)+tr('published','publicados')].concat(pub<list.length?[num(list.length-pub)+tr('under review','en revisión')]:[]).join(' · ');
+ }
+ // Suggestions that belong to what is listed: the themes, places and periods found most often in it. Each one leaves fewer records, never none.
+ function showNarrow(list,f,active,killers){
+  var box=$('library-narrow');if(!box){box=document.createElement('section');box.id='library-narrow';box.className='library-cases library-narrow';box.tabIndex=-1;box.setAttribute('aria-labelledby','library-narrow-h');document.querySelector('.pagination').parentNode.appendChild(box);
+   box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;$('filter-'+b.dataset.k).value=b.dataset.v;render(true).then(function(){var c=$('library-count');c.tabIndex=-1;c.focus({preventScroll:true});document.querySelector('.result-bar').scrollIntoView({block:'start'});});});}
+  var top=function(rows){return rows.filter(function(r){return r[2]>1&&r[2]<list.length;}).sort(function(a,b){return b[2]-a[2];}).slice(0,5);},groups=[];
+  if(active&&!killers&&list.length>2){
+   var places=new Map();list.forEach(function(e){new Set(country(e)).forEach(function(c){places.set(c,(places.get(c)||0)+1);});});
+   if(!f.collection)groups.push(['collection',tr('Theme','Tema'),top(collections.map(function(c){return [c.id,themeName(c),list.filter(function(e){return collectionHas(e,c);}).length];}))]);
+   if(!f.country)groups.push(['country',tr('Place','Lugar'),top(Array.from(places).map(function(p){return [p[0],p[0],p[1]];}))]);
+   if(!f.period)groups.push(['period',tr('Period','Período'),top(Array.from($('filter-period').options).slice(1).map(function(o){return [o.value,o.textContent,list.filter(function(e){return periodHas(e,o.value);}).length];}))]);
+   groups=groups.filter(function(g){return g[2].length;});
+  }
+  box.hidden=!groups.length;
+  box.innerHTML=groups.length?'<h2 id="library-narrow-h">'+tr('Look closer at these','Mirar estos más de cerca')+' '+list.length+' '+tr('records','registros')+'</h2>'+groups.map(function(g){return '<div role="group" aria-label="'+esc(g[1])+'"><h3>'+esc(g[1])+'</h3>'+g[2].map(function(r){return '<button type="button" data-k="'+g[0]+'" data-v="'+esc(r[0])+'">'+esc(r[1])+' <small>'+r[2]+'</small></button>';}).join('')+'</div>';}).join(''):'';
+  // The line above the records leads down to them, as it does to the sources.
+  var line=$('theia-more');if(groups.length&&line){line.insertAdjacentHTML('beforeend',(line.innerHTML?' ':'')+'<a href="#library-narrow">'+tr('Look closer by','Mirar más de cerca por')+' '+groups.map(function(g){return g[1].toLowerCase();}).join(', ').replace(/, ([^,]*)$/,' '+tr('or','o')+' $1')+'</a>');line.hidden=false;}
+ }
+ // The table compares many records by their evidence; the cards are for looking through them. A heading sorts by its column.
+ var STRENGTH={established:'Establecido','well-documented':'Bien documentado',contested:'En disputa',unproven:'Afirmación sin pruebas',disproven:'Afirmación refutada'};
+ function table(list,sort,found){
+  var head=function(id,name,by){var on=[].concat(by||[]).indexOf(sort);return '<th scope="col"'+(on>=0?' aria-sort="'+(sort==='newest'||sort==='checked'?'descending':'ascending')+'"':'')+'>'+(by?'<button type="button" data-sort="'+id+'">'+name+'</button>':name)+'</th>';},
+   cell=function(name,html){return '<td data-label="'+esc(name)+'">'+html+'</td>';},N=[tr('Date','Fecha'),tr('Place','Lugar'),tr('Evidence','Evidencia'),tr('Sources','Fuentes'),tr('Last checked','Última revisión'),tr('Status','Estado')];
+  return '<table class="vault-table"><caption>'+tr('Records and the evidence behind them. Choose Record, Date or Last checked to sort.','Los registros y la evidencia que los respalda. Elija Registro, Fecha o Última revisión para ordenar.')+'</caption><thead><tr>'+head('title',tr('Record','Registro'),'title')+head('date',N[0],['oldest','newest'])+head('',N[1])+head('',N[2])+head('',N[3])+head('checked',N[4],'checked')+head('',N[5])+'<th scope="col"><span class="vault-hush">'+tr('Save or cite','Guardar o citar')+'</span></th></tr></thead><tbody>'+list.map(function(e){
+   var m=e.murder,c=countSources(e),url=m?'serial-killers/'+encodeURIComponent(m.id)+'.html':eventURL(e),out=m&&murders.outcomes[m.outcome];
+   return '<tr class="record-row"><th scope="row"><a href="'+url+'">'+esc(e.title)+'</a><span>'+esc(m?tr('Serial murder','Asesinatos en serie'):categoryName(e))+'</span>'+(m?'':passage(e,found))+'</th>'+cell(N[0],esc((e.date||{}).display||''))+cell(N[1],esc(country(e).join(', ')))+cell(N[2],m?esc(tr(out[0],out[1])):'<span class="is-'+esc(e.evidence_strength||'none')+'">'+esc(labels[e.evidence_strength]?tr(labels[e.evidence_strength],STRENGTH[e.evidence_strength]):tr('Not assessed','Sin evaluar'))+'</span>')+
+    cell(N[3],'<span><b>'+c.total+'</b>, '+c.primary+' '+tr('primary',c.primary===1?'primaria':'primarias')+'</span>')+cell(N[4],esc(e.last_checked||'')||'<span class="vault-none">'+tr('Not recorded','No consta')+'</span>')+cell(N[5],esc(e.status==='published'?tr('Published','Publicado'):tr('Under review','En revisión')))+
+    '<td class="record-row-do">'+(m?'':'<button type="button" class="save" data-save="'+esc(e.id)+'" aria-pressed="'+saved.has(e.id)+'" aria-label="'+(saved.has(e.id)?'Remove saved record':'Save to research workspace')+'">'+(saved.has(e.id)?'Saved ✓':'Save record')+'</button><button type="button" class="citation-copy" data-citation="'+esc(e.id)+'">Copy citation</button>')+'</td></tr>';}).join('')+'</tbody></table>';
+ }
  async function render(reset){
   var version=++renderVersion;
   if(reset)currentPage=1;
@@ -282,13 +341,14 @@ function library(){
   }
   var sort=$('library-sort').value;
   results.sort(function(a,b){if(sort==='updates')return String((b.current||{}).as_of||'').localeCompare(String((a.current||{}).as_of||''))||a.title.localeCompare(b.title);if(sort==='relevance')return q&&searchRanks.size?searchRanks.get(a.id)-searchRanks.get(b.id):relevance(b,q)-relevance(a,q)||a.title.localeCompare(b.title);if(sort==='oldest'||sort==='newest')return ((year(a)||0)-(year(b)||0))*(sort==='newest'?-1:1)||a.title.localeCompare(b.title);if(sort==='checked')return String(b.last_checked||'').localeCompare(String(a.last_checked||''))||a.title.localeCompare(b.title);return a.title.localeCompare(b.title);});
-  var pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
+  var pageSize=layout==='table'?50:24,pages=Math.max(1,Math.ceil(results.length/pageSize));currentPage=Math.min(currentPage,pages);
   var found=q&&!killers&&window.Theia&&Theia.cases?await Theia.cases($('library-query').value).catch(function(){return [];}):[];
   var belief=q&&!killers&&window.Theia&&Theia.profiles?await Theia.profiles($('library-query').value).catch(function(){return [];}):[];
   var sacred=q&&!killers&&window.Theia&&Theia.sanctuary?await Theia.sanctuary($('library-query').value).catch(function(){return [];}):[];
   var museum=q&&!killers&&window.Theia&&Theia.museum?await Theia.museum($('library-query').value).catch(function(){return [];}):[];
   if(version!==renderVersion)return;
   showAnswer(read);showPeopleFound(read?read.people:[]);showCases(found);showProfiles(belief);showSanctuary(sacred);showMuseum(museum);showResearch(read,q);
+  if(page==='library'){showStats(results,killers);showNarrow(results,f,!!q||!!(handed&&handed.ids.size)||filters.some(function(k){return !!f[k];}),killers);}
   $('library-count').textContent=results.length+' '+(killers?results.length===1?tr('case','caso'):tr('cases','casos'):results.length===1?tr('record','registro'):tr('records','registros'))+(c?' · '+themeName(c):'');
   var active=$('active-filters');active.innerHTML=filters.filter(function(k){return !!f[k];}).map(function(k){var select=$('filter-'+k),label=select.options[select.selectedIndex].textContent;return '<button type="button" data-clear="'+k+'" class="filter-chip">'+esc(label)+' <span aria-hidden="true">×</span></button>';}).join('')+(q?'<button type="button" class="filter-chip" data-clear="q">Search: '+esc($('library-query').value)+' ×</button>':'');
   var indicator=$('library-filter-count');if(indicator){var n=filters.filter(function(k){return !!f[k];}).length;indicator.textContent=n;indicator.hidden=!n;}
@@ -301,16 +361,19 @@ function library(){
    var home=homes[f.category];homeNote.hidden=!home;
    homeNote.innerHTML=home?'<img src="assets/img/emblems/'+home[0]+'-192.webp" alt="" width="96" height="96"><div><h2 id="home-note-h">'+tr(home[1],home[2])+'</h2><p>'+tr(home[3],home[4])+'</p><p class="theme-note-links"><a href="atlas.html#section='+f.category+'">'+tr('See them on the Atlas','Verlos en el Atlas')+'</a></p></div>':'';
   }
+  document.querySelectorAll('[data-era]').forEach(function(a){if(a.dataset.era===f.period)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   if(claimsNote)claimsNote.hidden=f.category!=='claims';
   document.querySelectorAll('[data-library-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.libraryCategory===f.category));});
+  // On a phone the collections slide sideways above the results: the chosen one is brought into view.
+  var shelf=$('library-categories'),chosen=shelf.querySelector('[aria-pressed=true]');if(chosen&&shelf.scrollWidth>shelf.clientWidth)shelf.scrollLeft=chosen.offsetLeft-shelf.offsetLeft-12;
 
   $('library-results').classList.toggle('table-view',layout==='table');
-  $('library-results').innerHTML=results.length?results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(function(e){return card(e,read);}).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':belief.length?'<p class="empty">'+tr('No record here matches. The Belief & Power pages above do.','Ningún registro coincide. Las páginas de Creencia y poder de arriba sí.')+'</p>':nothing(read,filters.some(function(k){return !!f[k];}));
+  $('library-results').innerHTML=results.length?layout==='table'?table(results.slice((currentPage-1)*pageSize,currentPage*pageSize),sort,read):results.slice((currentPage-1)*pageSize,currentPage*pageSize).map(function(e){return card(e,read);}).join(''):found.length?'<p class="empty">'+tr('No record here matches. The serial murder cases above do.','Ningún registro coincide. Los casos de asesinos en serie de arriba sí.')+'</p>':belief.length?'<p class="empty">'+tr('No record here matches. The Belief & Power pages above do.','Ningún registro coincide. Las páginas de Creencia y poder de arriba sí.')+'</p>':nothing(read,filters.some(function(k){return !!f[k];}));
   $('library-results').style.visibility='';if(q)searched=true;
   bindRecordImages($('library-results'));
   $('library-page').textContent=tr('Page','Página')+' '+currentPage+' / '+pages;
   $('library-prev').disabled=currentPage===1;$('library-next').disabled=currentPage===pages;
-  var p=new URLSearchParams();if(defaults&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='relevance')p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
+  var p=new URLSearchParams();if(handed&&handed.ids.size){p.set('records',handed.asked);if(handed.label)p.set('label',handed.label);if(handed.from)p.set('from',handed.from);}if(defaults&&!f.category)p.set('category','');if($('library-query').value.trim())p.set('q',$('library-query').value.trim());filters.forEach(function(k){if(f[k])p.set(k,f[k]);});if(sort!=='relevance')p.set('sort',sort);if(layout!=='grid')p.set('layout',layout);if(currentPage>1)p.set('page',String(currentPage));history.replaceState(null,'',location.pathname+(p.size?'?'+p.toString():''));
  }
  ['library-sort'].concat(filters.map(function(k){return 'filter-'+k;})).forEach(function(id){$(id).addEventListener('change',function(){render(true);});});
  $('library-search').addEventListener('submit',function(e){e.preventDefault();render(true);});
@@ -330,7 +393,8 @@ function library(){
  }else filterTrigger.addEventListener('click',function(){var open=panel.classList.toggle('mobile-open');filterTrigger.setAttribute('aria-expanded',String(open));});
  $('copy-library-view').addEventListener('click',function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy view link';},1800);}).catch(function(){prompt('Copy view link',location.href);});else prompt('Copy view link',location.href);});
 
- ['grid','table'].forEach(function(k){$('library-'+k).addEventListener('click',function(){layout=k;['grid','table'].forEach(function(m){$('library-'+m).setAttribute('aria-pressed',String(k===m));});render(false);});});
+ ['grid','table'].forEach(function(k){$('library-'+k).addEventListener('click',function(){layout=k;['grid','table'].forEach(function(m){$('library-'+m).setAttribute('aria-pressed',String(k===m));});render(true);});});
+ $('library-results').addEventListener('click',function(ev){var b=ev.target.closest('[data-sort]');if(!b)return;var by=b.dataset.sort,s=$('library-sort');s.value=by==='date'?(s.value==='oldest'?'newest':'oldest'):by;render(true).then(function(){var again=$('library-results').querySelector('[data-sort="'+by+'"]');if(again)again.focus();});});
  $('library-prev').addEventListener('click',function(){currentPage--;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-next').addEventListener('click',function(){currentPage++;render(false);$('library-count').scrollIntoView({block:'start'});});
  $('library-results').addEventListener('click',function(ev){var cite=ev.target.closest('button[data-citation]');if(cite){var e=evs.find(function(x){return x.id===cite.dataset.citation;});if(e){var str='Our Atrocities. “'+e.title+'.” '+(e.date&&e.date.display||'')+'. '+(e.status==='published'?'Published record.':'Record under editorial review.')+' '+new URL(eventURL(e),document.baseURI).href;if(navigator.clipboard)navigator.clipboard.writeText(str).then(function(){cite.textContent='Copied';setTimeout(function(){cite.textContent='Copy citation';},1800);}).catch(function(){prompt('Copy citation',str);});else prompt('Copy citation',str);}return;}var b=ev.target.closest('button[data-save]');if(!b)return;var id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem('oa-saved-records',JSON.stringify(Array.from(saved)));}catch(e){}if($('filter-saved').value){render(false);}else{b.setAttribute('aria-pressed',String(saved.has(id)));b.textContent=saved.has(id)?'Saved ✓':'Save record';b.setAttribute('aria-label',saved.has(id)?'Remove saved record':'Save to research workspace');}});
@@ -338,7 +402,7 @@ function library(){
  var RETURN='oa-vault-return';
  document.addEventListener('click',function(ev){
   var a=ev.target.closest&&ev.target.closest('a[href^="events/"]');if(!a)return;
-  var card=a.closest('.record-card'),spot=card||a;
+  var card=a.closest('.record-card,.record-row'),spot=card||a;
   try{sessionStorage.setItem(RETURN,JSON.stringify({url:location.href.split('#')[0],record:a.getAttribute('href'),card:!!card,top:spot.getBoundingClientRect().top,y:scrollY}));}catch(e){}
  });
  function returnToCard(){
@@ -346,16 +410,16 @@ function library(){
   try{back=JSON.parse(sessionStorage.getItem(RETURN));}catch(e){}
   if(!back||back.url!==location.href.split('#')[0]||!(back.back||nav==='back_forward'))return;
   back.back=false;try{sessionStorage.setItem(RETURN,JSON.stringify(back));}catch(e){}
-  var link=back.card&&Array.from(document.querySelectorAll('.record-card h3 a')).find(function(a){return a.getAttribute('href')===back.record;});
+  var link=back.card&&Array.from(document.querySelectorAll('.record-card h3 a,.record-row th a')).find(function(a){return a.getAttribute('href')===back.record;});
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  var card=link&&link.closest('.record-card'),place=function(){window.scrollTo({top:card?card.getBoundingClientRect().top+scrollY-back.top:back.y,behavior:'instant'});};
+  var card=link&&link.closest('.record-card,.record-row'),place=function(){window.scrollTo({top:card?card.getBoundingClientRect().top+scrollY-back.top:back.y,behavior:'instant'});};
   place();
   if(link)link.focus({preventScroll:true});
   // After its own Back button the browser is still moving the page too, and shifts it by 15 to 60 pixels right after this. So the card is held in its place for half a second, or until the visitor moves.
   if(card){var until=performance.now()+500,stop=function(){until=0;};['wheel','touchstart','pointerdown','keydown'].forEach(function(t){addEventListener(t,stop,{once:true,passive:true});});requestAnimationFrame(function hold(){if(performance.now()>until)return;if(Math.abs(card.getBoundingClientRect().top-back.top)>1)place();requestAnimationFrame(hold);});}
   if('scrollRestoration' in history)setTimeout(function(){history.scrollRestoration='auto';},500);
  }
- render(false).then(function(){if(askedForThemes)toThemes();returnToCard();});
+ render(false).then(function(){if(askedForThemes){toThemes();document.documentElement.style.scrollBehavior='';}returnToCard();});
 }
 // One theme in full: its records, reading guide, primary sources and people (exhibitions.js). The list of themes is in the Vault.
 function showCollections(){

@@ -249,7 +249,8 @@ WORK = {"sort": {"bins", "items"}, "weigh": {"claim", "scale", "steps"}, "match"
 def check_lesson(l, refs):
     """Every lesson has all its parts in both languages, every statement marked [1] has its source and every source is used, and its links and its library entries exist."""
     who = f"data/grimoire: {l.get('id')}"; 
-    if set(l) != LESSON or not all(l[k] for k in LESSON): raise SystemExit(f"{who} needs exactly these parts, none of them empty: {sorted(LESSON)}")
+    if set(l) - {"tool"} != LESSON or not all(l.values()): raise SystemExit(f"{who} needs exactly these parts, none of them empty: {sorted(LESSON)}")
+    if "tool" in l and not re.fullmatch(r"practice|altar|easel|in:(ritual|spell|symbol|picture|match|pattern|mold|set|watch|study)", l["tool"][0]): raise SystemExit(f"{who}: the page has no tool called {l['tool'][0]}")
     do = l["do"]; missing = WORK.get(do["kind"], {"a kind the page knows"}) | {"ask", "end"}
     if missing - set(do): raise SystemExit(f"{who}: the exercise lacks {sorted(missing - set(do))}")
     pairs = []

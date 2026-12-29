@@ -12,9 +12,9 @@ const Story=page.OAStory;
 // 1. One set of totals: the file, the records as every page joins them, and the Evidence Vault's front page.
 const records=Story.merge(data('events'),data('expansion'),data('good'),data('current-patches')),sources=records.flatMap(e=>e.sources||[]);
 const stats=data('archive-stats');
-assert.deepEqual(stats,{records:records.length,published:records.filter(e=>e.status==='published').length,citations:sources.length,archived_citations:sources.filter(s=>s.archived_url).length},'data/archive-stats.json is out of date: run python3 scripts/build_pages.py');
+assert.deepEqual(stats,{records:records.length,published:records.filter(e=>e.status==='published').length,citations:sources.length,archived_citations:sources.filter(s=>s.archived_url).length,primary_citations:sources.filter(s=>s.tier===1).length},'data/archive-stats.json is out of date: run python3 scripts/build_pages.py');
 const front=/<!-- counts:start -->(.*?)<!-- counts:end -->/s.exec(read('index.html'))[1],shown=[...front.matchAll(/<b>([\d,]+)<\/b>/g)].map(m=>+m[1].replace(/,/g,''));
-assert.deepEqual(shown,[stats.records,stats.citations,stats.published],'the Evidence Vault front page shows other totals: run python3 scripts/build_pages.py');
+assert.deepEqual(shown,[stats.records,stats.citations,stats.primary_citations,stats.published,stats.records-stats.published],'the Evidence Vault front page shows other totals: run python3 scripts/build_pages.py');
 
 // 2. The research agenda knows what the archive already holds.
 const byId=new Map(records.map(e=>[e.id,e])),queue=data('research-queue');

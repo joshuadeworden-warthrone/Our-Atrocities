@@ -24,7 +24,7 @@ const weigh = path => {
 
 // page, most KB without the pictures further down, and the most for its largest picture on a phone
 const PAGES = [
-  ['index.html', 850, 100], ['index.html#themes', 850, 100], ['collections.html?collection=colonialism', 1400, 100], ['now.html', 500, 100],
+  ['index.html', 850, 100], ['index.html#themes', 850, 100], ['start.html', 900, 100], ['collections.html?collection=colonialism', 1400, 100], ['now.html', 500, 100],
   ['about.html', 430, 100], ['belief.html', 600, 130], ['teachers.html', 1500, 100], ['people/index.html', 1400, 100],
   ['power.html', 520, 100], ['progress.html', 620, 100], ['research.html', 800, 130], ['museum.html', 460, 120],
   ['web.html', 920, 100], ['workspace.html', 1600, 100], ['history/index.html', 450, 100], ['celestial-codex.html', 400, 100],
@@ -115,11 +115,26 @@ async function lateRecord() {
   await context.close(); console.log('Passed: a record opened early on the Atlas fills in');
 }
 
+// A link to the themes ends at the themes, also when the records arrive before the page has finished going there.
+async function toThemes() {
+  for (const [wait, busy] of [[100, 60], [250, 0], [400, 0]]) {
+    const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true}), p = await context.newPage();
+    await p.addInitScript(busy => { const json = Response.prototype.json; Response.prototype.json = async function () { const v = await json.call(this), end = performance.now() + busy; while (performance.now() < end); return v; }; }, busy);
+    await p.route('**/data/*.json*', async r => { await new Promise(d => setTimeout(d, wait)); await r.continue().catch(() => {}); });
+    await p.goto(base + 'index.html#themes'); await p.waitForSelector('#theme-list a', {timeout: 30000}); await p.waitForSelector('.record-card', {state: 'attached', timeout: 30000});
+    let top, still = 0; for (let i = 0; i < 60 && still < 5; i++) { const now = await p.evaluate(() => document.querySelector('#themes').getBoundingClientRect().top); still = now === top ? still + 1 : 0; top = now; await p.waitForTimeout(100); }
+    if (Math.abs(top - 92) > 2) failures.push(`index.html#themes: ends with the themes at ${Math.round(top)} pixels from the top, not 92 (records after ${wait} ms)`);
+    await context.close();
+  }
+  if (!failures.some(f => f.includes('ends with the themes'))) console.log('Passed: a link to the themes ends at the themes');
+}
+
 try {
   const queue = [...PAGES];
   await Promise.all(Array.from({length: 4}, async () => { while (queue.length) await visit(queue.shift()); }));
   if (!failures.length) console.log(`Passed: ${PAGES.length} pages are light, steady and complete`);
   await Promise.all([same('the Evidence Vault', 'index.html', vault), same('the Claims Observatory', 'index.html?category=claims', vault), same('Secrets Exposed', 'index.html?category=covert', vault)]);
   await lateRecord();
+  await toThemes();
   assert.deepEqual(failures, [], 'speed');
 } finally { await browser.close(); }

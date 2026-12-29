@@ -12,7 +12,7 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "events-list.json"
 KEEP = ("id", "title", "kind", "parent", "date", "location", "type", "status", "evidence_strength",
-        "corporate", "theory", "current", "court", "came_out", "content_warning", "timeline", "declassified")
+        "corporate", "theory", "current", "court", "came_out", "content_warning", "timeline", "declassified", "last_checked")
 LEAD = 700  # enough of the opening for the one or two sentences in a list row (summaryLine in atlas-ux.js)
 
 def light(ev):

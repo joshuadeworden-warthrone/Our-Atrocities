@@ -1,0 +1,2987 @@
+{
+ "about": "Volume VI of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "he-washed-it-every-week",
+   "minutes": 7,
+   "title": [
+    "The car he washed every week",
+    "El coche que él lavaba cada semana"
+   ],
+   "topic": [
+    "Creating personal rituals",
+    "Crear rituales propios"
+   ],
+   "open": [
+    "Two researchers asked people what they had done after a loss. One might expect funerals and prayers. One person had lost somebody who took great care of his car, and wrote: “I washed his car every week as he used to do.” Is that a ritual?",
+    "Dos investigadores preguntaron a la gente qué había hecho después de una pérdida. Cabía esperar funerales y oraciones. Una persona había perdido a alguien que cuidaba mucho su coche, y escribió: «Lavé su coche cada semana, como hacía él». ¿Es eso un ritual?"
+   ],
+   "plain": [
+    [
+     "A ritual is something you do on purpose because of what it means, and not only because of what it gets done. Washing a car gets a car clean. Washing that car, every week, for him, does something else too.",
+     "Un ritual es algo que se hace a propósito por lo que significa, y no solo por lo que consigue. Lavar un coche deja limpio un coche. Lavar ese coche, cada semana, por él, hace también otra cosa."
+    ],
+    [
+     "It does not have to be old, solemn or religious. It helps if it has a beginning, one clear act and an end.",
+     "No tiene que ser antiguo, solemne ni religioso. Ayuda que tenga un principio, un gesto claro y un final."
+    ]
+   ],
+   "history": [
+    [
+     "Michael Norton and Francesca Gino published their study in 2014. Among 76 people who described what they had done after a loss, only about 5 in 100 of the rituals were religious, 10 in 100 were done in public, and 5 in 100 were done together with others. Most were private and quite ordinary [1].",
+     "Michael Norton y Francesca Gino publicaron su estudio en 2014. Entre 76 personas que contaron qué habían hecho tras una pérdida, solo unos 5 de cada 100 rituales eran religiosos, 10 de cada 100 se hacían en público y 5 de cada 100 junto con otras personas. La mayoría eran privados y bastante corrientes [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "An experiment with a lottery",
+     "Un experimento con un sorteo"
+    ],
+    "quote": [
+     [
+      "I washed his car every week as he used to do.",
+      "Lavé su coche cada semana, como hacía él."
+     ],
+     [
+      "One of the people in the study, on the death of someone they loved [1].",
+      "Una de las personas del estudio, sobre la muerte de un ser querido [1]."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "The small loss",
+       "La pequeña pérdida"
+      ],
+      [
+       "109 students. One wins 200 dollars and leaves. The others stay, disappointed [1]",
+       "109 estudiantes. Una persona gana 200 dólares y se va. Las demás se quedan, decepcionadas [1]"
+      ]
+     ],
+     [
+      [
+       "Half of them",
+       "La mitad"
+      ],
+      [
+       "Draw how they feel [1]",
+       "Dibuja cómo se siente [1]"
+      ]
+     ],
+     [
+      [
+       "The other half",
+       "La otra mitad"
+      ],
+      [
+       "Draw it too, sprinkle salt on the drawing, tear it up and count to ten five times [1]",
+       "También lo dibuja, echa sal sobre el dibujo, lo rompe y cuenta cinco veces hasta diez [1]"
+      ]
+     ],
+     [
+      [
+       "Afterward",
+       "Después"
+      ],
+      [
+       "Those who did the odd little ritual felt less upset and more in control, whether they believed in rituals or not [1]",
+       "Quienes hicieron ese pequeño ritual tan raro sentían menos disgusto y más control, creyeran o no en los rituales [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Salt, paper, counting: the researchers made it up. It belonged to no tradition, and it still did something. The authors think that acting in a set order gives back a feeling of control [1].",
+      "Sal, papel, contar: lo inventaron los investigadores. No era de ninguna tradición, y aun así hizo algo. Creen que actuar en un orden fijado devuelve una sensación de control [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Shiva",
+      "Shiva"
+     ],
+     "text": [
+      "In Judaism the closest relatives stay home for seven days after a burial, and others come to them. Here the ritual is given, and nobody has to invent anything on the worst day.",
+      "En el judaísmo los familiares más cercanos se quedan en casa siete días tras el entierro, y los demás acuden a ellos. Aquí el ritual ya está dado, y nadie tiene que inventar nada en el peor día."
+     ]
+    },
+    {
+     "name": [
+      "A birthday",
+      "Un cumpleaños"
+     ],
+     "text": [
+      "A cake, a song, candles, a wish. Most families add a rule of their own, and are cross when it is forgotten.",
+      "Una tarta, una canción, velas, un deseo. Casi todas las familias añaden una regla propia, y se enfadan si se olvida."
+     ]
+    },
+    {
+     "name": [
+      "When it takes over",
+      "Cuando manda él"
+     ],
+     "text": [
+      "Some people must repeat an act again and again, in fear. That is not this. It is an illness, it is called obsessive-compulsive disorder, and there is help for it.",
+      "Algunas personas tienen que repetir un gesto una y otra vez, con miedo. Eso es otra cosa. Es una enfermedad, se llama trastorno obsesivo-compulsivo, y hay ayuda."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "After each clue, say how sure you are.",
+     "Después de cada pista, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "A ritual you make up yourself can ease a loss.",
+     "Un ritual inventado por ti puede aliviar una pérdida."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "Many people do such things after a loss, without being told to [1].",
+      "Mucha gente hace cosas así tras una pérdida, sin que nadie se lo diga [1]."
+     ],
+     [
+      "In the lottery experiment, the group with the ritual felt less upset than the group that only drew [1].",
+      "En el experimento del sorteo, el grupo del ritual sintió menos disgusto que el que solo dibujó [1]."
+     ],
+     [
+      "Not winning a lottery is not the death of a friend, and the people were asked right afterward, not a year later.",
+      "No ganar un sorteo no es la muerte de una amistad, y se preguntó justo después, no al cabo de un año."
+     ],
+     [
+      "The authors say themselves that they did not study people whose grief had become an illness [1].",
+      "Los propios autores dicen que no estudiaron a personas cuyo duelo se hubiera vuelto una enfermedad [1]."
+     ]
+    ],
+    "end": [
+     "“It can help some people a little” is a fair reading. “It heals grief” is not. No ritual replaces a friend, a doctor or time.",
+     "«Puede ayudar un poco a algunas personas» es una lectura justa. «Cura el duelo» no lo es. Ningún ritual sustituye a una amistad, a la medicina ni al tiempo."
+    ]
+   },
+   "own": [
+    "Think of something small that you already do in the same way each time. What would be missing if you stopped? If you want to make a ritual, begin with three steps: open, act, close.",
+    "Piensa en algo pequeño que ya haces siempre igual. ¿Qué faltaría si lo dejaras? Si quieres crear un ritual, empieza con tres pasos: abrir, hacer, cerrar."
+   ],
+   "tool": [
+    "practice",
+    [
+     "Make a practice",
+     "Crear una práctica"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What turns washing a car into a ritual?",
+      "¿Qué convierte lavar un coche en un ritual?"
+     ],
+     "options": [
+      [
+       [
+        "What it means to the one who does it.",
+        "Lo que significa para quien lo hace."
+       ],
+       [
+        "Yes. From outside it looks like any other Saturday.",
+        "Sí. Desde fuera parece un sábado cualquiera."
+       ],
+       1
+      ],
+      [
+       [
+        "Doing it very thoroughly.",
+        "Hacerlo muy a fondo."
+       ],
+       [
+        "Then every car wash would be a temple.",
+        "Entonces cada lavadero sería un templo."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Did the people in the experiment have to believe in rituals?",
+      "¿Tenían que creer en los rituales las personas del experimento?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, or it did not work.",
+        "Sí, o no funcionaba."
+       ],
+       [
+        "The study found no such difference [1].",
+        "El estudio no encontró esa diferencia [1]."
+       ],
+       0
+      ],
+      [
+       [
+        "No.",
+        "No."
+       ],
+       [
+        "Right. Belief made no measurable difference here [1].",
+        "Exacto. Creer no cambió nada que se pudiera medir aquí [1]."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Ritual",
+      "Ritual"
+     ],
+     [
+      "An act done in a set way because of what it means.",
+      "Acto que se hace de una forma fijada por lo que significa."
+     ]
+    ],
+    [
+     [
+      "Control group",
+      "Grupo de control"
+     ],
+     [
+      "The people in an experiment who get everything except the thing that is being tested.",
+      "Las personas de un experimento que reciben todo menos lo que se pone a prueba."
+     ]
+    ],
+    [
+     [
+      "Grief",
+      "Duelo"
+     ],
+     [
+      "The pain after a loss, and the long work of living with it.",
+      "El dolor tras una pérdida, y el largo trabajo de vivir con él."
+     ]
+    ]
+   ],
+   "doubt": [
+    "This is one study. The people were volunteers who answered online, and students. Some of the losses were remembered from long ago, and the lost lottery was staged [1]. We do not know for whom a ritual helps, or for how long.",
+    "Es un solo estudio. Eran personas que respondieron por internet, y estudiantes. Algunas pérdidas eran recuerdos lejanos, y el sorteo se montó a propósito [1]. No sabemos a quién ayuda un ritual ni cuánto tiempo."
+   ],
+   "sources": [
+    {
+     "title": "Rituals Alleviate Grieving for Loved Ones, Lovers, and Lotteries",
+     "who": "Michael I. Norton and Francesca Gino, Harvard, 2014",
+     "url": "https://dash.harvard.edu/bitstream/1/10683152/1/norton%20gino_rituals-and-grief.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the rituals people described, the lottery experiment and its limits",
+      "los rituales que contó la gente, el experimento del sorteo y sus límites"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:candle",
+    "about:memorial"
+   ]
+  },
+  {
+   "id": "three-feet-by-six",
+   "minutes": 8,
+   "title": [
+    "Three feet by six",
+    "Uno por dos metros"
+   ],
+   "topic": [
+    "Developing symbolic practices",
+    "Desarrollar prácticas simbólicas"
+   ],
+   "open": [
+    "San Francisco, 1985. People marching by candlelight carry cards with the names of friends who have died of AIDS. They tape them to the wall of a government building. One of the marchers, Cleve Jones, steps back and looks. The wall of names looks to him like a patchwork quilt.",
+    "San Francisco, 1985. En una marcha con velas, la gente lleva carteles con los nombres de amistades muertas de sida. Los pegan en la pared de un edificio del gobierno. Uno de los que marchan, Cleve Jones, da un paso atrás y mira. La pared de nombres le parece una colcha de retazos."
+   ],
+   "plain": [
+    [
+     "A symbol is a thing that carries more than itself. A quilt is a blanket. It is also care, home, a grandmother, many small pieces held together.",
+     "Un símbolo es una cosa que lleva más que a sí misma. Una colcha es una manta. También es cuidado, hogar, una abuela, muchos trozos pequeños que se sostienen juntos."
+    ],
+    [
+     "A good symbol for a practice of your own is not picked from a list. It starts from something true about the thing you want to say.",
+     "Un buen símbolo para una práctica propia no se elige de una lista. Parte de algo cierto sobre lo que quieres decir."
+    ]
+   ],
+   "history": [
+    [
+     "Jones sewed the first panel for his friend Marvin Feldman. On October 11, 1987, the quilt lay on the National Mall in Washington for the first time, with 1,920 panels [1]. In 1996 about 40,000 were laid out there [3].",
+     "Jones cosió el primer panel para su amigo Marvin Feldman. El 11 de octubre de 1987 la colcha se extendió por primera vez en la explanada nacional de Washington, con 1920 paneles [1]. En 1996 se extendieron allí unos 40 000 [3]."
+    ],
+    [
+     "Today it has nearly 50,000 panels for more than 110,000 people, and weighs 54 tons [1].",
+     "Hoy tiene casi 50 000 paneles para más de 110 000 personas, y pesa 54 toneladas [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "One panel",
+     "Un panel"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/quilt.webp",
+     "w": 1024,
+     "h": 808,
+     "credit": "Carol M. Highsmith Archive, Library of Congress",
+     "license": "No known restrictions on publication",
+     "link": "https://www.loc.gov/pictures/item/2011631696/",
+     "alt": [
+      "Hundreds of bright cloth panels with names, hearts, flowers and ribbons cover the grass in long rows. People walk between them, and the dome of the Capitol stands behind.",
+      "Cientos de paneles de tela de colores, con nombres, corazones, flores y cintas, cubren la hierba en largas filas. La gente camina entre ellos, y al fondo se alza la cúpula del Capitolio."
+     ],
+     "note": [
+      "The AIDS Memorial Quilt in Washington, 1996.",
+      "La Colcha en Memoria del Sida en Washington, 1996."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "Size",
+       "Medida"
+      ],
+      [
+       "Three feet by six, about the size of a grave [2]",
+       "Tres pies por seis, algo menos de uno por dos metros: más o menos una tumba [2]"
+      ]
+     ],
+     [
+      [
+       "Made of",
+       "Hecho de"
+      ],
+      [
+       "Cloth, paint and felt letters. Also clothes, photographs, letters and buttons [2]",
+       "Tela, pintura y letras de fieltro. También ropa, fotografías, cartas y botones [2]"
+      ]
+     ],
+     [
+      [
+       "Made by",
+       "Hecho por"
+      ],
+      [
+       "Families, friends and lovers, and no two alike",
+       "Familias, amistades y parejas, y no hay dos iguales"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Look at how the parts work. The size says: a person is missing here. The cloth says: they were loved. The seams say: you are not alone with this. None of that needs to be explained to someone who stands in front of it.",
+      "Fíjate en cómo trabajan las partes. La medida dice: aquí falta una persona. La tela dice: la quisieron. Las costuras dicen: no estás a solas con esto. Nada de eso hay que explicárselo a quien lo tiene delante."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Stones on a grave",
+      "Piedras en una tumba"
+     ],
+     "text": [
+      "Many Jews leave a small stone at a grave. It does not wilt. People give several reasons for the custom, and it works without choosing one.",
+      "Muchas personas judías dejan una piedrecita en la tumba. No se marchita. Se dan varias razones para la costumbre, y funciona sin elegir una."
+     ]
+    },
+    {
+     "name": [
+      "Paper cranes",
+      "Grullas de papel"
+     ],
+     "text": [
+      "In Hiroshima folded cranes stand for peace, because of a girl, Sadako Sasaki, who folded them while she was ill from the bomb.",
+      "En Hiroshima las grullas de papel representan la paz por una niña, Sadako Sasaki, que las plegaba mientras estaba enferma por la bomba."
+     ]
+    },
+    {
+     "name": [
+      "Borrowed signs",
+      "Signos prestados"
+     ],
+     "text": [
+      "A sign taken from another people because it looks strong says little about you, and may hurt them. What you find in your own life says more.",
+      "Un signo tomado de otro pueblo porque parece fuerte dice poco de ti, y puede dolerles. Lo que encuentras en tu propia vida dice más."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "Someone wants a symbol for having stopped drinking a year ago. Which one starts from something true?",
+     "Alguien quiere un símbolo por llevar un año sin beber. ¿Cuál parte de algo cierto?"
+    ],
+    "options": [
+     [
+      [
+       "A dragon, because dragons mean strength.",
+       "Un dragón, porque los dragones significan fuerza."
+      ],
+      [
+       "In some places they do. But what has it to do with this year?",
+       "En algunos lugares, sí. Pero ¿qué tiene que ver con este año?"
+      ],
+      0
+     ],
+     [
+      [
+       "The glass they used to drink from, now with a plant in it.",
+       "El vaso en el que bebía, ahora con una planta."
+      ],
+      [
+       "Yes. It holds the old and the new, and it only fits this story.",
+       "Sí. Contiene lo viejo y lo nuevo, y solo encaja en esta historia."
+      ],
+      1
+     ],
+     [
+      [
+       "The sign that a website gives for “new beginnings”.",
+       "El signo que una página web da para «nuevos comienzos»."
+      ],
+      [
+       "Everybody gets the same one. It may be pretty. It says nothing yet.",
+       "A todo el mundo le da el mismo. Puede ser bonito. Todavía no dice nada."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "Ask three things of a symbol: what is true about it, who already uses it, and would you still understand it in ten years?",
+     "Pregúntale tres cosas a un símbolo: qué tiene de cierto, quién lo usa ya, y si lo entenderías dentro de diez años."
+    ]
+   },
+   "own": [
+    "Take one thing from your pocket or your table. What does it know about you? Draw it with as few lines as you can.",
+    "Toma una cosa de tu bolsillo o de tu mesa. ¿Qué sabe de ti? Dibújala con las menos líneas posibles."
+   ],
+   "tool": [
+    "in:symbol",
+    [
+     "Open My symbols",
+     "Abrir Mis símbolos"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why is a panel three feet by six?",
+      "¿Por qué mide un panel tres pies por seis?"
+     ],
+     "options": [
+      [
+       [
+        "It is about the size of a grave.",
+        "Es más o menos la medida de una tumba."
+       ],
+       [
+        "Yes. The meaning is in the measure, not in a caption [2].",
+        "Sí. El sentido está en la medida, no en un rótulo [2]."
+       ],
+       1
+      ],
+      [
+       [
+        "Cloth was sold in that size.",
+        "La tela se vendía así."
+       ],
+       [
+        "The size was chosen for what it says [2].",
+        "La medida se eligió por lo que dice [2]."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does a symbol mean the same to everyone?",
+      "¿Significa un símbolo lo mismo para todo el mundo?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, that is what makes it a symbol.",
+        "Sí, eso es lo que lo hace símbolo."
+       ],
+       [
+        "To some a quilt means home. To someone else it is only a blanket.",
+        "Para algunas personas una colcha es el hogar. Para otras es solo una manta."
+       ],
+       0
+      ],
+      [
+       [
+        "No. People have to learn it or share it.",
+        "No. Hay que aprenderlo o compartirlo."
+       ],
+       [
+        "Yes. That is why it matters who you are talking to.",
+        "Sí. Por eso importa con quién hablas."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Symbol",
+      "Símbolo"
+     ],
+     [
+      "A thing that stands for more than itself.",
+      "Cosa que representa más que a sí misma."
+     ]
+    ],
+    [
+     [
+      "Quilt",
+      "Colcha de retazos"
+     ],
+     [
+      "A blanket sewn from many pieces of cloth.",
+      "Manta cosida con muchos trozos de tela."
+     ]
+    ],
+    [
+     [
+      "AIDS",
+      "Sida"
+     ],
+     [
+      "An illness caused by the virus HIV. With today’s medicine people with HIV can live long lives.",
+      "Enfermedad causada por el virus VIH. Con la medicina de hoy, las personas con VIH pueden vivir muchos años."
+     ]
+    ]
+   ],
+   "doubt": [
+    "What the size, the cloth and the seams “say” is our reading. The people who sewed the panels had reasons of their own, and we have not asked them.",
+    "Lo que «dicen» la medida, la tela y las costuras es nuestra lectura. Quienes cosieron los paneles tenían sus propias razones, y no se las hemos preguntado."
+   ],
+   "sources": [
+    {
+     "title": "The History of the Quilt",
+     "who": "National AIDS Memorial",
+     "url": "https://www.aidsmemorial.org/quilt-history",
+     "read": "2026-12-29",
+     "for": [
+      "the march, the first panel and the numbers",
+      "la marcha, el primer panel y las cifras"
+     ]
+    },
+    {
+     "title": "AIDS Memorial Quilt",
+     "who": "SFO Museum, San Francisco",
+     "url": "https://www.sfomuseum.org/exhibitions/aids-memorial-quilt/gallery",
+     "read": "2026-12-29",
+     "for": [
+      "the size of a panel and what people sew into it",
+      "la medida de un panel y lo que la gente cose en él"
+     ]
+    },
+    {
+     "title": "AIDS quilt on display in Washington, D.C.",
+     "who": "Library of Congress, Carol M. Highsmith Archive",
+     "url": "https://www.loc.gov/pictures/item/2011631696/",
+     "read": "2026-12-29",
+     "for": [
+      "the picture, and the size of the quilt in 1996",
+      "la imagen y el tamaño de la colcha en 1996"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "events/operation-infektion.html",
+     [
+      "“The U.S. created AIDS”: a Soviet disinformation campaign",
+      "«Estados Unidos creó el sida»: una campaña soviética de desinformación (en inglés)"
+     ]
+    ]
+   ],
+   "about": [
+    "about:cloth",
+    "about:symbol"
+   ]
+  },
+  {
+   "id": "an-altar-for-a-film-star",
+   "minutes": 8,
+   "title": [
+    "An altar for a film star",
+    "Un altar para una estrella de cine"
+   ],
+   "topic": [
+    "Designing altar arrangements",
+    "Diseñar la disposición del altar"
+   ],
+   "open": [
+    "Pink cloth falls in folds. There are mirrors, rows of black-and-white photographs, dried flowers and glitter. It stands in a great museum in Washington, and it is an altar. The woman it honors was no saint. She was a film star. As you lean in to see her face, you see your own.",
+    "Una tela rosa cae en pliegues. Hay espejos, filas de fotografías en blanco y negro, flores secas y purpurina. Está en un gran museo de Washington, y es un altar. La mujer a la que honra no era una santa. Era una estrella de cine. Al acercarte para ver su cara, ves la tuya."
+   ],
+   "plain": [
+    [
+     "An altar is a place set apart. What makes it one is not the price of the things on it, but that somebody chose each of them and gave it a place.",
+     "Un altar es un lugar aparte. No lo es por el precio de las cosas, sino porque alguien ha elegido cada una y le ha dado un sitio."
+    ],
+    [
+     "Arranging is a way of thinking. What stands in the middle? What is high? What is close enough to touch?",
+     "Disponer es una forma de pensar. ¿Qué está en el centro? ¿Qué está en alto? ¿Qué queda al alcance de la mano?"
+    ]
+   ],
+   "history": [
+    [
+     "For the Day of the Dead, Mexican families build an ofrenda, an offering at home for their dead: photographs, food, candles, things the person loved [2].",
+     "Para el Día de Muertos, las familias mexicanas montan en casa una ofrenda para sus difuntos: fotografías, comida, velas, cosas que la persona quería [2]."
+    ],
+    [
+     "The Chicana artist Amalia Mesa-Bains took this home art into the museum. In 1984 she built an ofrenda for Dolores del Río, who was loved in Mexico and in Hollywood and had died the year before. She changed it in 1991 [1].",
+     "La artista chicana Amalia Mesa-Bains llevó este arte de la casa al museo. En 1984 hizo una ofrenda para Dolores del Río, querida en México y en Hollywood, que había muerto el año anterior. La cambió en 1991 [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "An Ofrenda for Dolores del Rio",
+     "«An Ofrenda for Dolores del Rio»"
+    ],
+    "facts": [
+     [
+      [
+       "Made of",
+       "Hecha de"
+      ],
+      [
+       "Plywood, mirrors, fabric, framed photographs, found objects, dried flowers and glitter [1]",
+       "Contrachapado, espejos, tela, fotografías enmarcadas, objetos encontrados, flores secas y purpurina [1]"
+      ]
+     ],
+     [
+      [
+       "Size",
+       "Tamaño"
+      ],
+      [
+       "About 2.4 meters high and 1.8 wide [1]",
+       "Unos 2,4 metros de alto y 1,8 de ancho [1]"
+      ]
+     ],
+     [
+      [
+       "The mirrors",
+       "Los espejos"
+      ],
+      [
+       "They bring whoever looks into the altar [1]",
+       "Meten en el altar a quien mira [1]"
+      ]
+     ],
+     [
+      [
+       "What altars are, to her",
+       "Qué es para ella un altar"
+      ],
+      [
+       "“A form of memory-making and history-making” [2]",
+       "«A form of memory-making and history-making»: una forma de hacer memoria y de hacer historia [2]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Plywood and glitter are cheap. Nothing here is precious, and everything is chosen. The museum says that she honored a woman whom she and other Chicanas admired [1]. A large history had left them out. An altar at home had room.",
+      "El contrachapado y la purpurina son baratos. Nada aquí es valioso, y todo está elegido. El museo dice que honró a una mujer a la que ella y otras chicanas admiraban [1]. La gran historia las había dejado fuera. En el altar de casa había sitio."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Butsudan",
+      "Butsudan"
+     ],
+     "text": [
+      "Many Buddhist homes in Japan have a small cabinet with doors, for the Buddha and the family’s dead. It can be opened and closed.",
+      "Muchos hogares budistas de Japón tienen un pequeño armario con puertas para el Buda y los difuntos de la familia. Se abre y se cierra."
+     ]
+    },
+    {
+     "name": [
+      "No altar at all",
+      "Ningún altar"
+     ],
+     "text": [
+      "A mosque has none. It has a clean floor and a direction. Emptiness can be an arrangement too.",
+      "Una mezquita no tiene altar. Tiene un suelo limpio y una dirección. También el vacío puede ser una disposición."
+     ]
+    },
+    {
+     "name": [
+      "The refrigerator door",
+      "La puerta de la nevera"
+     ],
+     "text": [
+      "Photographs, a child’s drawing, a ticket, a card from someone far away. Nobody calls it an altar.",
+      "Fotografías, un dibujo infantil, una entrada, una postal de alguien que está lejos. Nadie lo llama altar."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Which of these arrangements has it? Mark all that fit, and then look.",
+     "¿Cuál de estas disposiciones lo tiene? Marca todas las que encajen, y luego míralo."
+    ],
+    "who": [
+     [
+      "A family’s ofrenda",
+      "La ofrenda de una familia"
+     ],
+     [
+      "Mesa-Bains in the museum",
+      "Mesa-Bains en el museo"
+     ],
+     [
+      "Your altar on this page",
+      "Tu altar en esta página"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "Pictures of the person",
+       "Imágenes de la persona"
+      ],
+      "has": [
+       0,
+       1,
+       2
+      ],
+      "reply": [
+       "All three. Here you can set out a picture frame and put a photograph or a drawing of your own in it.",
+       "Las tres. Aquí puedes poner un marco con una fotografía o un dibujo tuyo."
+      ]
+     },
+     {
+      "text": [
+       "Real food that someone cooked",
+       "Comida de verdad que alguien cocinó"
+      ],
+      "has": [
+       0
+      ],
+      "reply": [
+       "Only at home. Smell and taste are what neither a museum nor a screen can give.",
+       "Solo en casa. El olor y el sabor no los da ni un museo ni una pantalla."
+      ]
+     },
+     {
+      "text": [
+       "Mirrors in which you see yourself",
+       "Espejos en los que te ves"
+      ],
+      "has": [
+       1
+      ],
+      "reply": [
+       "That is her idea [1]. There is a dark mirror in our catalogue, but it does not show your face.",
+       "Es idea suya [1]. En nuestro catálogo hay un espejo oscuro, pero no muestra tu cara."
+      ]
+     }
+    ],
+    "end": [
+     "An altar on a screen can help you think and remember. It is not the same as a table in your home, and does not claim to be.",
+     "Un altar en una pantalla puede ayudarte a pensar y a recordar. No es lo mismo que una mesa en tu casa, y no pretende serlo."
+    ]
+   },
+   "own": [
+    "Set out only three things. Then take one away. Did it get stronger or weaker?",
+    "Pon solo tres cosas. Luego quita una. ¿Se hizo más fuerte o más débil?"
+   ],
+   "tool": [
+    "altar",
+    [
+     "Go to your altar",
+     "Ir a tu altar"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What does an altar need to be one?",
+      "¿Qué necesita un altar para serlo?"
+     ],
+     "options": [
+      [
+       [
+        "Somebody who sets it apart.",
+        "Alguien que lo ponga aparte."
+       ],
+       [
+        "Yes. A shelf will do.",
+        "Sí. Basta un estante."
+       ],
+       1
+      ],
+      [
+       [
+        "Gold, or at least silver.",
+        "Oro, o al menos plata."
+       ],
+       [
+        "Hers is made of plywood and glitter [1].",
+        "El suyo es de contrachapado y purpurina [1]."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "May anyone copy an ofrenda?",
+      "¿Puede cualquiera copiar una ofrenda?"
+     ],
+     "options": [
+      [
+       [
+        "One can learn from it, and say where it comes from.",
+        "Se puede aprender de ella y decir de dónde viene."
+       ],
+       [
+        "Yes. Remembering your dead with their picture and their favorite food takes nothing from anyone. Calling it your own invention would.",
+        "Sí. Recordar a tus difuntos con su imagen y su comida preferida no le quita nada a nadie. Decir que lo inventaste tú, sí."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, it is only decoration.",
+        "Sí, solo es decoración."
+       ],
+       [
+        "To the families who build one it is a visit from their dead.",
+        "Para las familias que la montan es la visita de sus difuntos."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Ofrenda",
+      "Ofrenda"
+     ],
+     [
+      "Spanish for offering: the altar of the Day of the Dead.",
+      "El altar del Día de Muertos."
+     ]
+    ],
+    [
+     [
+      "Chicana",
+      "Chicana"
+     ],
+     [
+      "A word that many Mexican American women have chosen for themselves.",
+      "Palabra que muchas mujeres mexicano-estadounidenses han elegido para sí."
+     ]
+    ],
+    [
+     [
+      "Installation",
+      "Instalación"
+     ],
+     [
+      "A work of art that fills a space and that you stand in or in front of.",
+      "Obra de arte que ocupa un espacio y ante la que, o dentro de la que, te sitúas."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We know this altar from the museum’s texts and have not stood before it. There is no picture here because the work is protected by copyright. The link leads to it.",
+    "Conocemos este altar por los textos del museo y no lo hemos visto en persona. No hay imagen aquí porque la obra tiene derechos de autor. El enlace lleva a ella."
+   ],
+   "sources": [
+    {
+     "title": "An Ofrenda for Dolores del Rio",
+     "who": "Smithsonian American Art Museum",
+     "url": "https://americanart.si.edu/node/44630",
+     "read": "2026-12-29",
+     "for": [
+      "the materials, the size, the years and the mirrors",
+      "los materiales, el tamaño, los años y los espejos"
+     ]
+    },
+    {
+     "title": "Research notes on An Ofrenda for Dolores del Rio",
+     "who": "Smithsonian American Art Museum",
+     "url": "https://d3ec1vt3scx7rr.cloudfront.net/files/collections/search/artwork/researchNotes/1998.161.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "what families put on an ofrenda, and what the artist says of altars",
+      "lo que las familias ponen en una ofrenda y lo que la artista dice de los altares"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/buddhism.html",
+     [
+      "Buddhism",
+      "Budismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:altar",
+    "about:frame"
+   ]
+  },
+  {
+   "id": "u-for-spirit",
+   "minutes": 8,
+   "title": [
+    "U for spirit, W for matter",
+    "U de espíritu, W de materia"
+   ],
+   "topic": [
+    "Creating original illustrations",
+    "Crear ilustraciones originales"
+   ],
+   "open": [
+    "Stockholm, 1907. A painter trained at the academy, known for landscapes and portraits, is working on pictures more than three meters high. There is no landscape in them. There are spirals, petals, letters and words that no one else can read. She believes that they were asked of her. She tells almost no one.",
+    "Estocolmo, 1907. Una pintora formada en la academia, conocida por paisajes y retratos, trabaja en cuadros de más de tres metros de alto. No hay en ellos ningún paisaje. Hay espirales, pétalos, letras y palabras que nadie más sabe leer. Cree que se los han pedido. Casi no se lo cuenta a nadie."
+   ],
+   "plain": [
+    [
+     "To illustrate means to make something clear. You can draw what is in front of you, like a leaf. You can also draw what no one can see, like an idea. Then you need signs, and you have to decide what they mean.",
+     "Ilustrar significa aclarar. Puedes dibujar lo que tienes delante, como una hoja. También puedes dibujar lo que nadie ve, como una idea. Entonces necesitas signos, y tienes que decidir qué significan."
+    ],
+    [
+     "You do not need to draw well for that. You need to know what each line is doing there.",
+     "Para eso no hace falta dibujar bien. Hace falta saber qué hace ahí cada línea."
+    ]
+   ],
+   "history": [
+    [
+     "Hilma af Klint and four other women met for séances and called themselves The Five. They kept careful records. In 1906, she wrote, a spirit named Amaliel gave her the task of painting pictures for a temple [1][2].",
+     "Hilma af Klint y otras cuatro mujeres se reunían en sesiones de espiritismo y se llamaban Las Cinco. Llevaban registros cuidadosos. En 1906, según ella, un espíritu llamado Amaliel le encargó pintar cuadros para un templo [1][2]."
+    ],
+    [
+     "By 1915 there were 193 [1][2]. Ten of them, from 1907, are each more than three meters tall [5]. The temple was never built. She asked that her work not be shown for twenty years after her death, and she died in 1944. The first exhibition was in 1986 [2].",
+     "En 1915 eran 193 [1][2]. Diez de ellos, de 1907, miden más de tres metros [5]. El templo nunca se construyó. Pidió que su obra no se mostrara hasta veinte años después de su muerte, y murió en 1944. La primera exposición fue en 1986 [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Her key to her own signs",
+     "Su clave para sus propios signos"
+    ],
+    "facts": [
+     [
+      [
+       "U and W",
+       "U y W"
+      ],
+      [
+       "The spiritual world, and the world of matter [3]",
+       "El mundo espiritual y el mundo de la materia [3]"
+      ]
+     ],
+     [
+      [
+       "Blue and yellow",
+       "Azul y amarillo"
+      ],
+      [
+       "Female and male. Green joins the two [3]",
+       "Lo femenino y lo masculino. El verde los une [3]"
+      ]
+     ],
+     [
+      [
+       "The spiral",
+       "La espiral"
+      ],
+      [
+       "Growth, evolution [3]",
+       "Crecimiento, evolución [3]"
+      ]
+     ],
+     [
+      [
+       "Lily and rose",
+       "Lirio y rosa"
+      ],
+      [
+       "Female and male [3]",
+       "Lo femenino y lo masculino [3]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "She left more than 134 notebooks and sketchbooks, with a list of what her abbreviations meant [1]. Without them we would have beautiful shapes and a great many guesses.",
+      "Dejó más de 134 cuadernos, con una lista de lo que significaban sus abreviaturas [1]. Sin ellos tendríamos formas hermosas y muchísimas suposiciones."
+     ],
+     [
+      "Whether a spirit spoke to her, no notebook can show. That she worked with patience, system and nerve, they show on every page.",
+      "Si un espíritu le habló, ningún cuaderno puede demostrarlo. Que trabajó con paciencia, método y valor se ve en ellos."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Hildegard of Bingen",
+      "Hildegarda de Bingen"
+     ],
+     "text": [
+      "In the 12th century the abbess had her visions written down and painted, and explained them part by part.",
+      "En el siglo XII la abadesa hizo escribir y pintar sus visiones, y las explicó parte por parte."
+     ]
+    },
+    {
+     "name": [
+      "No pictures",
+      "Sin imágenes"
+     ],
+     "text": [
+      "Many Muslims and Jews do not picture God at all. They made letters and patterns into a high art.",
+      "Muchas personas musulmanas y judías no representan nunca a Dios. Hicieron de las letras y los patrones un gran arte."
+     ]
+    },
+    {
+     "name": [
+      "A map of the subway",
+      "El plano del metro"
+     ],
+     "text": [
+      "Colors, lines and dots that mean nothing until you find the key in the corner.",
+      "Colores, líneas y puntos que no significan nada hasta que encuentras la leyenda en la esquina."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "What does yellow mean?",
+     "¿Qué significa el amarillo?"
+    ],
+    "bins": [
+     [
+      "In her pictures",
+      "En sus cuadros"
+     ],
+     [
+      "Somewhere else",
+      "En otro lugar"
+     ],
+     [
+      "Nowhere by itself",
+      "En ningún sitio por sí solo"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "The male principle.",
+       "El principio masculino."
+      ],
+      "bin": 0,
+      "reply": [
+       "Her own choice, noted by herself [3].",
+       "Una elección suya, anotada por ella [3]."
+      ]
+     },
+     {
+      "text": [
+       "Slow down, the light is about to change.",
+       "Frena, el semáforo va a cambiar."
+      ],
+      "bin": 1,
+      "reply": [
+       "On the street. We learned that key as children.",
+       "En la calle. Esa clave la aprendimos en la infancia."
+      ]
+     },
+     {
+      "text": [
+       "Joy, always and for everyone.",
+       "Alegría, siempre y para todo el mundo."
+      ],
+      "bin": 2,
+      "reply": [
+       "Many lists say so. In other places and times yellow has marked emperors, illness, and people to be shamed.",
+       "Lo dicen muchas listas. En otros lugares y épocas el amarillo ha señalado a emperadores, enfermedades y personas a las que se quería humillar."
+      ]
+     }
+    ],
+    "end": [
+     "A sign gets its meaning from a key that people share. If you invent one, write the key down.",
+     "Un signo recibe su sentido de una clave compartida. Si inventas uno, escribe la clave."
+    ]
+   },
+   "own": [
+    "Draw your week with three shapes and two colors. Then write the key beside it: this means that.",
+    "Dibuja tu semana con tres formas y dos colores. Luego escribe la clave al lado: esto significa aquello."
+   ],
+   "tool": [
+    "easel",
+    [
+     "Go to the drawing desk",
+     "Ir a la mesa de dibujo"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why are her notebooks so important?",
+      "¿Por qué son tan importantes sus cuadernos?"
+     ],
+     "options": [
+      [
+       [
+        "They tell us what she meant, in her words.",
+        "Nos dicen qué quería decir, con sus palabras."
+       ],
+       [
+        "Yes. A picture seldom explains itself.",
+        "Sí. Un cuadro rara vez se explica solo."
+       ],
+       1
+      ],
+      [
+       [
+        "They prove that the spirits were real.",
+        "Demuestran que los espíritus eran reales."
+       ],
+       [
+        "They prove that she was sincere and careful. That is a different thing.",
+        "Demuestran que era sincera y cuidadosa. Es otra cosa."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "You use yellow for grief in your drawing. Is that wrong?",
+      "Usas el amarillo para la pena en tu dibujo. ¿Está mal?"
+     ],
+     "options": [
+      [
+       [
+        "No, if you say so.",
+        "No, si lo dices."
+       ],
+       [
+        "Yes, exactly. It is your key.",
+        "Exacto. Es tu clave."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes. Yellow means joy.",
+        "Sí. El amarillo significa alegría."
+       ],
+       [
+        "In some lists. No one has the right to set that for you.",
+        "En algunas listas. Nadie puede fijarlo por ti."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Abstract art",
+      "Arte abstracto"
+     ],
+     [
+      "Art that does not picture things as they look.",
+      "Arte que no representa las cosas como se ven."
+     ]
+    ],
+    [
+     [
+      "Séance",
+      "Sesión de espiritismo"
+     ],
+     [
+      "A meeting at which people try to speak with spirits.",
+      "Reunión en la que se intenta hablar con espíritus."
+     ]
+    ],
+    [
+     [
+      "Key",
+      "Clave"
+     ],
+     [
+      "Here, the list that tells what each sign means.",
+      "Aquí, la lista que dice qué significa cada signo."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Her signs do not always mean the same in every picture, and one historian calls her own dictionary as puzzling as the paintings [4]. We give a few of the entries that museums use. We found no free picture that we could check today, so there is none here yet.",
+    "Sus signos no siempre significan lo mismo en todos los cuadros, y una historiadora dice que su diccionario es tan desconcertante como la pintura [4]. Damos algunas de las entradas que usan los museos. Hoy no hemos podido comprobar ninguna imagen libre, así que todavía no hay ninguna."
+   ],
+   "sources": [
+    {
+     "title": "Painting the Beyond",
+     "who": "The New York Review of Books, 2019",
+     "url": "https://www.nybooks.com/articles/2019/04/04/hilma-af-klint-painting-beyond/",
+     "read": "2026-12-29",
+     "for": [
+      "The Five, the temple, the number of works and the notebooks",
+      "Las Cinco, el templo, el número de obras y los cuadernos"
+     ]
+    },
+    {
+     "title": "Hilma af Klint at the Guggenheim",
+     "who": "Smithsonian Magazine, 2018",
+     "url": "https://www.smithsonianmag.com/smart-news/guggenheim-spotlights-swedish-spiritualist-hilma-af-klint-europes-little-known-first-abstract-artist-180970530/",
+     "read": "2026-12-29",
+     "for": [
+      "the task of 1906, the twenty years and the first exhibition",
+      "el encargo de 1906, los veinte años y la primera exposición"
+     ]
+    },
+    {
+     "title": "Hilma af Klint: Paintings for the Future, family guide",
+     "who": "Solomon R. Guggenheim Museum, 2018",
+     "url": "https://guggenheim.org/wp-content/uploads/2018/10/guggenheim-hilma-af-klint-family-activity-guide.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "what her signs and colors stand for",
+      "qué representan sus signos y colores"
+     ]
+    },
+    {
+     "title": "What Are the Recurring Symbols in Hilma af Klint’s Work?",
+     "who": "Anastasiia Kirpalov, art historian",
+     "url": "https://www.thecollector.com/hilma-af-klint-work-recurring-symbols/",
+     "read": "2026-12-29",
+     "for": [
+      "her dictionary, and how hard it is to read",
+      "su diccionario y lo difícil que es de leer"
+     ]
+    },
+    {
+     "title": "Hilma af Klint: The Secret Paintings, study guide",
+     "who": "City Gallery Wellington, 2021",
+     "url": "https://citygallery.org.nz/wp-content/uploads/2021/11/CGW-Hilma-af-Klint-Secondary-Study-Guide.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the size of the ten large pictures",
+      "el tamaño de los diez cuadros grandes"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "museum.html",
+     [
+      "The Virtual Museum",
+      "El Museo Virtual"
+     ]
+    ]
+   ],
+   "about": [
+    "about:quill",
+    "about:frame"
+   ]
+  },
+  {
+   "id": "a-place-for-every-thought",
+   "minutes": 7,
+   "title": [
+    "E, then i",
+    "Primero la E, luego la i"
+   ],
+   "topic": [
+    "Using My Grimoire",
+    "Usar Mi grimorio"
+   ],
+   "open": [
+    "John Locke was a philosopher, and like all people who read a lot he had a problem. He copied good sentences into notebooks and could not find them again. He tried ways to solve this for about twenty-five years. Then he published the answer. It fits on two pages.",
+    "John Locke era filósofo, y como toda la gente que lee mucho tenía un problema. Copiaba buenas frases en cuadernos y luego no las encontraba. Probó soluciones durante unos veinticinco años. Después publicó la respuesta. Cabe en dos páginas."
+   ],
+   "plain": [
+    [
+     "A commonplace book is a book you write yourself out of what you read, hear and find out. People have kept them for centuries. A grimoire of your own is one of them.",
+     "Un libro de lugares comunes es un libro que escribes con lo que lees, oyes y averiguas. La gente los lleva desde hace siglos. Un grimorio propio es uno de ellos."
+    ],
+    [
+     "Writing down is the easy half. The other half is finding it again on the day you need it.",
+     "Anotar es la mitad fácil. La otra mitad es volver a encontrarlo el día que lo necesitas."
+    ]
+   ],
+   "history": [
+    [
+     "Locke’s method came out in French in 1685, and in English in 1706, after his death [1]. Printers later sold empty books made for it. A Harvard student, George Ripley, wrote in one from 1822 to 1840, and did not keep closely to the rules [2].",
+     "El método de Locke salió en francés en 1685 y en inglés en 1706, después de su muerte [1]. Más tarde se vendieron libros en blanco preparados para él. Un estudiante de Harvard, George Ripley, escribió en uno de 1822 a 1840, y no siguió muy de cerca las reglas [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The index on two pages",
+     "El índice de dos páginas"
+    ],
+    "quote": [
+     [
+      "When I meet with any thing, that I think fit to put into my common-place-book, I first find a proper head.",
+      "Cuando encuentro algo que me parece digno de mi libro de lugares comunes, primero le busco un título adecuado."
+     ],
+     [
+      "John Locke, in the English edition of 1706 [1].",
+      "John Locke, en la edición inglesa de 1706 [1]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "Give it a head",
+       "Ponle un título"
+      ],
+      [
+       "One word that says what it is about, for example Epistola, letter [1]",
+       "Una palabra que diga de qué trata, por ejemplo Epistola, carta [1]"
+      ]
+     ],
+     [
+      [
+       "Take two letters",
+       "Toma dos letras"
+      ],
+      [
+       "The first letter and the first vowel after it: E, i [1]",
+       "La primera letra y la primera vocal que la sigue: E, i [1]"
+      ]
+     ],
+     [
+      [
+       "Look in the index",
+       "Mira el índice"
+      ],
+      [
+       "Beside E i stands the number of the page. If there is none, take the next empty page and write its number there [1]",
+       "Junto a E i está el número de la página. Si no hay ninguno, toma la siguiente página vacía y apunta su número [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "So he never had to guess how many pages a subject would need. The book fills from front to back, and the index always knows where everything is.",
+      "Así nunca tenía que adivinar cuántas páginas necesitaría un tema. El libro se llena de principio a fin, y el índice siempre sabe dónde está todo."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Sei Shōnagon",
+      "Sei Shōnagon"
+     ],
+     "text": [
+      "About the year 1000 a lady at the Japanese court filled a book with lists, such as things that make the heart beat faster.",
+      "Hacia el año 1000 una dama de la corte japonesa llenó un libro de listas, como las cosas que aceleran el corazón."
+     ]
+    },
+    {
+     "name": [
+      "Books of magic",
+      "Libros de magia"
+     ],
+     "text": [
+      "Many old grimoires are collections too, copied from several others, with the mistakes left in.",
+      "Muchos grimorios antiguos son también colecciones, copiadas de varios otros, con los errores incluidos."
+     ]
+    },
+    {
+     "name": [
+      "My Grimoire",
+      "Mi grimorio"
+     ],
+     "text": [
+      "It has twelve sections, chapters that you name, tags and a search. The search looks through your own pages and stays in your browser.",
+      "Tiene doce secciones, capítulos con el nombre que quieras, etiquetas y un buscador. Busca en tus propias páginas y no sale de tu navegador."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "You read a good sentence about ravens. Put Locke’s steps in order.",
+     "Lees una buena frase sobre los cuervos. Ordena los pasos de Locke."
+    ],
+    "items": [
+     [
+      [
+       "Choose a head: Raven",
+       "Elegir un título: Cuervo"
+      ],
+      [
+       "First",
+       "Primero"
+      ],
+      [
+       "One word that you would look for later.",
+       "Una palabra que buscarías más adelante."
+      ]
+     ],
+     [
+      [
+       "Take its first letter and the next vowel: R, a",
+       "Tomar la primera letra y la vocal siguiente: C, u"
+      ],
+      [
+       "Second",
+       "Segundo"
+      ],
+      [
+       "Rainbow and Radish will stand on the same page. That does not matter, for they are few.",
+       "Cueva y Cuna estarán en la misma página. No importa, porque son pocas."
+      ]
+     ],
+     [
+      [
+       "Look in the index for the page",
+       "Buscar la página en el índice"
+      ],
+      [
+       "Third",
+       "Tercero"
+      ],
+      [
+       "If nothing stands there yet, take the next empty page.",
+       "Si aún no hay nada, toma la siguiente página vacía."
+      ]
+     ],
+     [
+      [
+       "Write the sentence, and where it comes from",
+       "Escribir la frase y de dónde viene"
+      ],
+      [
+       "Last",
+       "Al final"
+      ],
+      [
+       "Without the source you will not know in ten years who said it.",
+       "Sin la fuente, dentro de diez años no sabrás quién lo dijo."
+      ]
+     ]
+    ],
+    "end": [
+     "The order is the trick: first the place, then the words.",
+     "El truco está en el orden: primero el sitio, después las palabras."
+    ]
+   },
+   "own": [
+    "Write one page today: one sentence you want to keep, who said it, and where you found it. Then give it one tag.",
+    "Escribe hoy una página: una frase que quieras guardar, quién la dijo y dónde la encontraste. Después ponle una etiqueta."
+   ],
+   "tool": [
+    "in:study",
+    [
+     "Open My research",
+     "Abrir Mi investigación"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What did Locke’s index save him from?",
+      "¿De qué le libró el índice a Locke?"
+     ],
+     "options": [
+      [
+       [
+        "From keeping empty pages ready for every subject.",
+        "De reservar páginas vacías para cada tema."
+       ],
+       [
+        "Yes. That was the clever part.",
+        "Sí. Esa era la parte ingeniosa."
+       ],
+       1
+      ],
+      [
+       [
+        "From having to read.",
+        "De tener que leer."
+       ],
+       [
+        "No index has managed that yet.",
+        "Eso no lo ha conseguido todavía ningún índice."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "You copy a quotation without its source. What is lost?",
+      "Copias una cita sin su fuente. ¿Qué se pierde?"
+     ],
+     "options": [
+      [
+       [
+        "Nothing. A good sentence stands by itself.",
+        "Nada. Una buena frase se sostiene sola."
+       ],
+       [
+        "Most false quotations in the world began like this.",
+        "Así empezaron casi todas las citas falsas del mundo."
+       ],
+       0
+      ],
+      [
+       [
+        "The way back to check it.",
+        "El camino de vuelta para comprobarla."
+       ],
+       [
+        "Yes. And you may later think that you wrote it.",
+        "Sí. Y más adelante quizá creas que es tuya."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Commonplace book",
+      "Libro de lugares comunes"
+     ],
+     [
+      "A notebook for things worth keeping, sorted by subject.",
+      "Cuaderno para lo que merece guardarse, ordenado por temas."
+     ]
+    ],
+    [
+     [
+      "Grimoire",
+      "Grimorio"
+     ],
+     [
+      "A book of magic. The word is related to “grammar”.",
+      "Libro de magia. La palabra está emparentada con «gramática»."
+     ]
+    ],
+    [
+     [
+      "Index",
+      "Índice"
+     ],
+     [
+      "A list that tells where things are.",
+      "Lista que dice dónde están las cosas."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We read the method in a modern account with quotations, not in the whole book of 1706. The example with the raven is ours.",
+    "Leímos el método en una presentación moderna con citas, no en el libro entero de 1706. El ejemplo del cuervo es nuestro."
+   ],
+   "sources": [
+    {
+     "title": "John Locke’s Method for Common-Place Books (1685)",
+     "who": "The Public Domain Review",
+     "url": "https://publicdomainreview.org/collection/john-lockes-method-for-common-place-books-1685",
+     "read": "2026-12-29",
+     "for": [
+      "the method, the years and Locke’s words",
+      "el método, los años y las palabras de Locke"
+     ]
+    },
+    {
+     "title": "Precepts put into practice",
+     "who": "Harvard Library, Take Note",
+     "url": "https://takenote.library.harvard.edu/38-precepts-put-practice",
+     "read": "2026-12-29",
+     "for": [
+      "the book of George Ripley",
+      "el libro de George Ripley"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "workspace.html",
+     [
+      "The Research Workspace",
+      "El espacio de investigación"
+     ]
+    ]
+   ],
+   "about": [
+    "about:book",
+    "about:quill"
+   ]
+  },
+  {
+   "id": "the-day-the-blueberry-bloomed",
+   "minutes": 8,
+   "title": [
+    "The day the blueberry bloomed",
+    "El día que floreció el arándano"
+   ],
+   "topic": [
+    "Recording observations",
+    "Anotar observaciones"
+   ],
+   "open": [
+    "In the 1850s Henry David Thoreau walked the woods of Concord, Massachusetts, and wrote down on which day each flower opened. He made great tables of it. Hardly anyone knew why, and his handwriting was terrible. A century and a half later two scientists needed exactly this.",
+    "En la década de 1850, Henry David Thoreau recorría los bosques de Concord, en Massachusetts, y anotaba qué día se abría cada flor. Hizo con ello grandes tablas. Casi nadie sabía para qué, y su letra era horrible. Siglo y medio después, dos científicos necesitaban exactamente eso."
+   ],
+   "plain": [
+    [
+     "An observation is what you noticed, with the day and the place. It does not need to be important. You often cannot know whether it is.",
+     "Una observación es lo que has notado, con el día y el lugar. No hace falta que sea importante. A menudo no se puede saber si lo es."
+    ],
+    [
+     "Keep what you saw apart from what you think about it. Both may stand on the page. The next reader should be able to tell which is which.",
+     "Separa lo que viste de lo que piensas de ello. Las dos cosas pueden estar en la página. Quien lo lea después debería poder distinguirlas."
+    ]
+   ],
+   "history": [
+    [
+     "Richard Primack and Abraham Miller-Rushing walked the same woods from 2004 to 2006. They compared their dates with those of Thoreau, from 1852 to 1858, and of the shopkeeper Alfred Hosmer, who had gone on with it later [1].",
+     "Richard Primack y Abraham Miller-Rushing recorrieron los mismos bosques de 2004 a 2006. Compararon sus fechas con las de Thoreau, de 1852 a 1858, y con las de Alfred Hosmer, que había continuado más tarde [1]."
+    ],
+    [
+     "A botanist, Ray Angelo, had to decode the tables first. Many plants also had other names by then [2].",
+     "Antes, un botánico, Ray Angelo, tuvo que descifrar las tablas. Además, muchas plantas tenían ya otros nombres [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Two springs, 150 years apart",
+     "Dos primaveras con 150 años de diferencia"
+    ],
+    "facts": [
+     [
+      [
+       "Flowers in the records",
+       "Flores en los registros"
+      ],
+      [
+       "More than 500 kinds [1]",
+       "Más de 500 especies [1]"
+      ]
+     ],
+     [
+      [
+       "On average they now open",
+       "De media, ahora se abren"
+      ],
+      [
+       "Seven days earlier than in Thoreau’s time [1]",
+       "Siete días antes que en tiempos de Thoreau [1]"
+      ]
+     ],
+     [
+      [
+       "The highbush blueberry",
+       "El arándano de arbusto alto"
+      ],
+      [
+       "At least three weeks earlier [2]",
+       "Al menos tres semanas antes [2]"
+      ]
+     ],
+     [
+      [
+       "Concord has warmed by",
+       "Concord se ha calentado"
+      ],
+      [
+       "2.4 °C, from climate change and from the growth of towns [1]",
+       "2,4 °C, por el cambio climático y por el crecimiento de las ciudades [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Thoreau did not know about climate change. He wrote what he saw, where and when. That is why his notes could answer a question that nobody had asked yet.",
+      "Thoreau no sabía nada del cambio climático. Escribió qué veía, dónde y cuándo. Por eso sus notas pudieron responder a una pregunta que nadie había hecho aún."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Cherry blossoms in Kyoto",
+      "Los cerezos de Kioto"
+     ],
+     "text": [
+      "Diaries of the Japanese court tell when the cherry trees bloomed, back to the 9th century. They were written for the feast, and scientists use them now.",
+      "Los diarios de la corte japonesa cuentan cuándo florecían los cerezos desde el siglo IX. Se escribían por la fiesta, y ahora los usa la ciencia."
+     ]
+    },
+    {
+     "name": [
+      "The guest star",
+      "La estrella invitada"
+     ],
+     "text": [
+      "Chinese sky watchers noted a new star in 1054. Another lesson tells what came of it.",
+      "Los vigilantes del cielo chinos anotaron una estrella nueva en 1054. Otra lección cuenta qué salió de ahí."
+     ]
+    },
+    {
+     "name": [
+      "Your own practice",
+      "Tu propia práctica"
+     ],
+     "text": [
+      "“I slept badly and could not sit still” is an observation too. After ten of them you may see something that one could not show.",
+      "«Dormí mal y no pude estar quieto ni un momento» también es una observación. Con diez quizá veas algo que una sola no mostraba."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "mark",
+    "ask": [
+     "We made up this page of a diary. Two parts are not observations, but conclusions. Tap them.",
+     "Hemos inventado esta página de diario. Dos partes no son observaciones, sino conclusiones. Tócalas."
+    ],
+    "need": 2,
+    "parts": [
+     [
+      [
+       "April 14, seven in the morning, by the old bridge.",
+       "14 de abril, siete de la mañana, junto al puente viejo."
+      ],
+      [
+       "Day, hour, place. This is what makes the rest useful.",
+       "Día, hora, lugar. Es lo que hace útil todo lo demás."
+      ],
+      0
+     ],
+     [
+      [
+       "Two crows on the rail,",
+       "Dos cuervos en la barandilla,"
+      ],
+      [
+       "Seen and counted.",
+       "Vistos y contados."
+      ],
+      0
+     ],
+     [
+      [
+       "who had come to warn me.",
+       "que habían venido a avisarme."
+      ],
+      [
+       "Found. The crows were there. What they wanted, nobody saw.",
+       "Lo encontraste. Los cuervos estaban ahí. Lo que querían no lo vio nadie."
+      ],
+      1
+     ],
+     0,
+     [
+      [
+       "The first violets are open,",
+       "Se han abierto las primeras violetas,"
+      ],
+      [
+       "This is just what Thoreau wrote down.",
+       "Justo lo que anotaba Thoreau."
+      ],
+      0
+     ],
+     [
+      [
+       "and I felt lighter than yesterday.",
+       "y me sentí mejor que ayer."
+      ],
+      [
+       "An observation about yourself counts. You were there.",
+       "Una observación sobre ti también cuenta. Estabas ahí."
+      ],
+      0
+     ],
+     [
+      [
+       "So the violets cure sadness.",
+       "Así que las violetas curan la tristeza."
+      ],
+      [
+       "Found. One morning, one person, and also sunshine and a walk.",
+       "Lo encontraste. Una mañana, una persona, y además sol y un paseo."
+      ],
+      1
+     ]
+    ],
+    "end": [
+     "You may keep both sentences. Just write “I think” in front of them, and you will be able to trust your own book.",
+     "Puedes conservar las dos frases. Escribe delante «creo que», y podrás fiarte de tu propio libro."
+    ]
+   },
+   "own": [
+    "Choose one tree, one window or one corner of the sky. Write down today what it looks like. No need to do it again tomorrow. Whenever you do, the date is there.",
+    "Elige un árbol, una ventana o un trozo de cielo. Anota hoy cómo está. No hace falta repetirlo mañana. Cuando lo hagas, la fecha estará ahí."
+   ],
+   "tool": [
+    "in:watch",
+    [
+     "Open My observations",
+     "Abrir Mis observaciones"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What made Thoreau’s notes useful to science?",
+      "¿Qué hizo útiles para la ciencia las notas de Thoreau?"
+     ],
+     "options": [
+      [
+       [
+        "His beautiful style.",
+        "Su hermoso estilo."
+       ],
+       [
+        "The tables have none. They are names and dates.",
+        "Las tablas no tienen ninguno. Son nombres y fechas."
+       ],
+       0
+      ],
+      [
+       [
+        "He wrote what, where and on which day.",
+        "Escribió qué, dónde y qué día."
+       ],
+       [
+        "Yes. And he kept at it for years.",
+        "Sí. Y siguió durante años."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "You missed three months. Is your record worthless?",
+      "Te faltan tres meses. ¿No vale nada tu registro?"
+     ],
+     "options": [
+      [
+       [
+        "No. A gap is only a gap.",
+        "No. Un hueco es solo un hueco."
+       ],
+       [
+        "Yes, right. Leave it open and go on. Do not fill it from memory.",
+        "Exacto. Déjalo abierto y sigue. No lo rellenes de memoria."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, one must never miss a day.",
+        "Sí, no se puede faltar ni un día."
+       ],
+       [
+        "Then almost no record in the world would be worth anything.",
+        "Entonces casi ningún registro del mundo valdría nada."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Phenology",
+      "Fenología"
+     ],
+     [
+      "The study of when things happen in nature each year.",
+      "Estudio de cuándo ocurren las cosas en la naturaleza cada año."
+     ]
+    ],
+    [
+     [
+      "Average",
+      "Media"
+     ],
+     [
+      "The sum of all values, divided by how many there are.",
+      "La suma de todos los valores, dividida entre cuántos son."
+     ]
+    ],
+    [
+     [
+      "Conclusion",
+      "Conclusión"
+     ],
+     [
+      "What someone makes of what was seen.",
+      "Lo que alguien deduce de lo que se ha visto."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We read the summary of the scientific paper and a long magazine report on it, not the whole paper. Different plants reacted very differently, and the average hides that.",
+    "Leímos el resumen del artículo científico y un reportaje largo sobre él, no el artículo entero. Cada planta reaccionó de forma muy distinta, y la media lo oculta."
+   ],
+   "sources": [
+    {
+     "title": "Global warming and flowering times in Thoreau’s Concord: a community perspective",
+     "who": "A. J. Miller-Rushing and R. B. Primack, Ecology, 2008, summary",
+     "url": "https://agris.fao.org/search/en/records/65df08fe0f3e94b9e5d43733",
+     "read": "2026-12-29",
+     "for": [
+      "the years, the seven days and the warming",
+      "los años, los siete días y el calentamiento"
+     ]
+    },
+    {
+     "title": "Teaming Up With Thoreau",
+     "who": "Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/science-nature/teaming-up-with-thoreau-163861621/?page=1",
+     "read": "2026-12-29",
+     "for": [
+      "the tables, the handwriting and the blueberry",
+      "las tablas, la letra y el arándano"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "The Sacred Sky",
+      "El cielo sagrado"
+     ]
+    ]
+   ],
+   "about": [
+    "about:flowers",
+    "about:moon"
+   ]
+  },
+  {
+   "id": "insert-name-here",
+   "minutes": 7,
+   "title": [
+    "Insert name here",
+    "Ponga aquí el nombre"
+   ],
+   "topic": [
+    "Building reusable templates",
+    "Crear plantillas reutilizables"
+   ],
+   "open": [
+    "To reach the next world safely, an Egyptian needed the right words, and with them the right name. A scroll could be made to order. Or one could buy a scroll that was already finished, with gaps in the text. In the gaps went the name of whoever had died.",
+    "Para llegar a salvo al otro mundo, una persona egipcia necesitaba las palabras correctas, y con ellas el nombre correcto. Un rollo podía hacerse por encargo. O se podía comprar uno ya terminado, con huecos en el texto. En los huecos iba el nombre de quien había muerto."
+   ],
+   "plain": [
+    [
+     "A template is a form in which some parts are fixed and others are left open. A letter that begins “Dear …” is one. So is a prayer in which you name the person you pray for.",
+     "Una plantilla es una forma en la que unas partes están fijas y otras quedan abiertas. Una carta que empieza «Querida …» lo es. También una oración en la que nombras a la persona por quien rezas."
+    ],
+    [
+     "It saves work, and it carries you when you cannot find words. The danger is that nobody fills in the gap any more.",
+     "Ahorra trabajo, y te sostiene cuando no encuentras palabras. El peligro es que ya nadie rellene el hueco."
+    ]
+   ],
+   "history": [
+    [
+     "What we call the Book of the Dead is a collection of spells for the journey after death. No two copies are quite alike. Some were made for one person, with name and titles in the text from the beginning. Others were made as stock, with spaces for a buyer [1].",
+     "Lo que llamamos el Libro de los Muertos es una colección de fórmulas para el viaje después de la muerte. No hay dos copias del todo iguales. Algunas se hicieron para una persona, con su nombre y sus títulos desde el principio. Otras se hacían para tenerlas listas, con espacios para quien comprara [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The scroll of Irtyuru",
+     "El rollo de Irtyuru"
+    ],
+    "facts": [
+     [
+      [
+       "Where it is",
+       "Dónde está"
+      ],
+      [
+       "In Chicago, at the Institute for the Study of Ancient Cultures [1]",
+       "En Chicago, en el Institute for the Study of Ancient Cultures [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Probably the 2nd century BCE, when Greek kings ruled Egypt [2]",
+       "Probablemente el siglo II antes de nuestra era, cuando gobernaban Egipto reyes griegos [2]"
+      ]
+     ],
+     [
+      [
+       "Length",
+       "Longitud"
+      ],
+      [
+       "More than 10 meters [2]",
+       "Más de 10 metros [2]"
+      ]
+     ],
+     [
+      [
+       "How we know that it was stock",
+       "Cómo sabemos que estaba hecho de antemano"
+      ],
+      [
+       "Spaces were left for the owner’s name, to be added after the sale [1]",
+       "Se dejaron espacios para el nombre, que se añadía después de la venta [1]"
+      ]
+     ],
+     [
+      [
+       "What went wrong",
+       "Qué salió mal"
+      ],
+      [
+       "44 spells are missing, the order is jumbled and some passages are garbled [1]",
+       "Faltan 44 fórmulas, el orden está revuelto y algunos pasajes no se entienden [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The hieroglyphs are well drawn all the same [1]. Someone copied with a steady hand what they perhaps did not understand. That can happen with any form that is passed on.",
+      "Aun así, los jeroglíficos están bien dibujados [1]. Alguien copió con mano firme lo que quizá no entendía. Puede pasar con cualquier forma que se transmite."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "The letter N.",
+      "La letra N."
+     ],
+     "text": [
+      "Christian prayer books print “N.” where the priest is to say a name. It is short for the Latin word nomen.",
+      "Los libros de oración cristianos ponen «N.» donde hay que decir un nombre. Abrevia la palabra latina nomen."
+     ]
+    },
+    {
+     "name": [
+      "The Seder",
+      "El Séder"
+     ],
+     "text": [
+      "On Passover the order of the evening is fixed, and one part is always open: the questions of the children.",
+      "En la Pascua judía el orden de la noche está fijado, y una parte queda siempre abierta: las preguntas de los niños."
+     ]
+    },
+    {
+     "name": [
+      "In the practice maker",
+      "En el creador de prácticas"
+     ],
+     "text": [
+      "At its fullest level you can keep a group of steps, such as your way to begin and to end, and add it to other practices.",
+      "En su nivel más completo puedes guardar un grupo de pasos, por ejemplo tu manera de empezar y de terminar, y añadirlo a otras prácticas."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "You are making a template for remembering someone on their birthday. What is fixed, and what stays open?",
+     "Haces una plantilla para recordar a alguien en su cumpleaños. ¿Qué queda fijo y qué queda abierto?"
+    ],
+    "bins": [
+     [
+      "Fixed",
+      "Fijo"
+     ],
+     [
+      "Open",
+      "Abierto"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "Light a candle at the beginning.",
+       "Encender una vela al principio."
+      ],
+      "bin": 0,
+      "reply": [
+       "A good beginning can be the same each time. It says: now.",
+       "Un buen comienzo puede ser siempre igual. Dice: ahora."
+      ]
+     },
+     {
+      "text": [
+       "The name.",
+       "El nombre."
+      ],
+      "bin": 1,
+      "reply": [
+       "The oldest gap of all [1].",
+       "El hueco más antiguo de todos [1]."
+      ]
+     },
+     {
+      "text": [
+       "Something they once said.",
+       "Algo que dijo alguna vez."
+      ],
+      "bin": 1,
+      "reply": [
+       "A gap that makes you think. That is the best kind.",
+       "Un hueco que te hace pensar. Es el mejor."
+      ]
+     },
+     {
+      "text": [
+       "Put out the candle and say thank you.",
+       "Apagar la vela y dar las gracias."
+      ],
+      "bin": 0,
+      "reply": [
+       "A fixed ending lets you go back to your day.",
+       "Un final fijo te deja volver a tu día."
+      ]
+     }
+    ],
+    "end": [
+     "Fix the edges and leave the middle open. If you see it otherwise, try your own way and compare.",
+     "Fija los bordes y deja abierto el centro. Si lo ves de otra forma, prueba la tuya y compara."
+    ]
+   },
+   "own": [
+    "Which three steps begin almost everything you do with care? Keep them as a group in the practice maker, and they are ready the next time.",
+    "¿Qué tres pasos abren casi todo lo que haces con cuidado? Guárdalos como grupo en el creador de prácticas, y estarán listos la próxima vez."
+   ],
+   "tool": [
+    "in:mold",
+    [
+     "Open My templates",
+     "Abrir Mis plantillas"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "How do we know that the scroll was not written for Irtyuru?",
+      "¿Cómo sabemos que el rollo no se escribió para Irtyuru?"
+     ],
+     "options": [
+      [
+       [
+        "Spaces were left where the name belongs.",
+        "Se dejaron espacios donde va el nombre."
+       ],
+       [
+        "Yes. The gap gives it away [1].",
+        "Sí. El hueco lo delata [1]."
+       ],
+       1
+      ],
+      [
+       [
+        "It says so at the end.",
+        "Lo dice al final."
+       ],
+       [
+        "No one has to say so. One can see it.",
+        "No hace falta que lo diga. Se ve."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Is a prayer from a template less sincere?",
+      "¿Es menos sincera una oración hecha con plantilla?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, only your own words count.",
+        "Sí, solo cuentan las palabras propias."
+       ],
+       [
+        "Then most of the prayers ever said would not count.",
+        "Entonces no contaría la mayoría de las oraciones dichas jamás."
+       ],
+       0
+      ],
+      [
+       [
+        "Not if you are there when you say it.",
+        "No, si estás presente al decirla."
+       ],
+       [
+        "Yes. The form carries, and you fill it.",
+        "Sí. La forma sostiene, y tú la llenas."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Template",
+      "Plantilla"
+     ],
+     [
+      "A form with fixed parts and open ones, to be used again.",
+      "Forma con partes fijas y partes abiertas, para volver a usarla."
+     ]
+    ],
+    [
+     [
+      "Papyrus",
+      "Papiro"
+     ],
+     [
+      "Writing sheets made from the stalks of a water plant.",
+      "Hojas para escribir hechas con tallos de una planta acuática."
+     ]
+    ],
+    [
+     [
+      "Book of the Dead",
+      "Libro de los Muertos"
+     ],
+     [
+      "A modern name for the Egyptian spells for the life after death.",
+      "Nombre moderno de las fórmulas egipcias para la vida después de la muerte."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We do not know what buyers thought about the gaps, or whether a text with mistakes counted for less. That the copyist did not understand every passage is a guess.",
+    "No sabemos qué pensaban de los huecos quienes compraban, ni si un texto con errores valía menos. Que el copista no entendiera todos los pasajes es una suposición."
+   ],
+   "sources": [
+    {
+     "title": "Book of the Dead",
+     "who": "Foy Scalf, Institute for the Study of Ancient Cultures, University of Chicago",
+     "url": "https://artsandculture.google.com/story/book-of-the-dead-isac-museum/YwXxHi8MwqOxJQ?hl=en",
+     "read": "2026-12-29",
+     "for": [
+      "the spaces for names, and the mistakes in the scroll",
+      "los espacios para los nombres y los errores del rollo"
+     ]
+    },
+    {
+     "title": "Unrolling the scroll: Papyrus Milbank",
+     "who": "Institute for the Study of Ancient Cultures, University of Chicago",
+     "url": "https://artsandculture.google.com/story/4wXhDWX2bttPLQ",
+     "read": "2026-12-29",
+     "for": [
+      "the age and the length of the scroll",
+      "la edad y la longitud del rollo"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ]
+   ],
+   "about": [
+    "about:scroll",
+    "about:name"
+   ]
+  },
+  {
+   "id": "this-is-exactly-you",
+   "minutes": 8,
+   "title": [
+    "This is exactly you",
+    "Así eres tú"
+   ],
+   "topic": [
+    "Ethical personal interpretation",
+    "Interpretar con ética"
+   ],
+   "open": [
+    "A psychology class in 1948. The teacher has given everyone a personality test, and now hands out the results, one page for each student. They read in silence. How well does it describe you, from 0 to 5? Most of them are impressed. Then they find out what is on the other pages.",
+    "Una clase de psicología en 1948. El profesor ha hecho a todo el mundo un test de personalidad, y ahora reparte los resultados, una hoja para cada estudiante. Leen en silencio. ¿Lo describe bien, de 0 a 5? A la mayoría le impresiona. Después se descubre qué hay en las demás hojas."
+   ],
+   "plain": [
+    [
+     "Every student had the same page. The teacher, Bertram Forer, had put it together from an astrology column [1][2].",
+     "Todas las hojas eran iguales. El profesor, Bertram Forer, había sacado el texto de una columna de astrología [1][2]."
+    ],
+    [
+     "We are good at finding ourselves in words. That is a gift: it is why poems, prayers and cards can move us. It is also why we have to be careful when we read signs, and twice as careful when we read them for someone else.",
+     "Se nos da bien encontrarnos en las palabras. Es un don: por eso nos conmueven los poemas, las oraciones y las cartas. También por eso hay que tener cuidado al leer signos, y el doble cuando los leemos para otra persona."
+    ]
+   ],
+   "history": [
+    [
+     "The class gave the page 4.26 points out of 5 on average [1]. The test has been repeated many times since, with similar results [1][2]. A review of the research in 1985 found that people accept pleasant sentences more readily, and unpleasant ones when they come from someone of high standing [1].",
+     "La clase le puso de media 4,26 puntos de 5 [1]. La prueba se ha repetido muchas veces, con resultados parecidos [1][2]. Una revisión de 1985 vio que la gente acepta mejor las frases agradables, y las desagradables cuando vienen de alguien con prestigio [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The first sentence on the page",
+     "La primera frase de la hoja"
+    ],
+    "quote": [
+     [
+      "You have a need for other people to like and admire you, and yet you tend to be critical of yourself.",
+      "Necesitas gustar y que te admiren, y sin embargo tiendes a criticarte."
+     ],
+     [
+      "The page that all the students were given, 1948 [2].",
+      "La hoja que recibió toda la clase, 1948 [2]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Whom does that not fit? The other sentences work in the same way. Sometimes you are outgoing, sometimes reserved. You have abilities that you do not use [1].",
+      "¿A quién no le va bien? Las demás frases funcionan igual. A veces eres sociable, a veces reservado. Tienes capacidades que no aprovechas [1]."
+     ],
+     [
+      "The students were not stupid. The sentences were true. They were just not about them in particular.",
+      "No es que la clase fuera tonta. Las frases eran ciertas. Solo que no hablaban de nadie en particular."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Reading cards as a mirror",
+      "Las cartas como espejo"
+     ],
+     "text": [
+      "“What does this picture bring to your mind?” is an honest question. It claims nothing about the future, and the answer belongs to you.",
+      "«¿Qué te recuerda esta imagen?» es una pregunta sincera. No afirma nada sobre el futuro, y la respuesta es tuya."
+     ]
+    },
+    {
+     "name": [
+      "Pastoral care",
+      "Acompañamiento religioso"
+     ],
+     "text": [
+      "Good chaplains learn to ask and to wait before they explain what God may mean by something.",
+      "Quien acompaña bien aprende a preguntar y a esperar antes de explicar qué puede querer decir Dios con algo."
+     ]
+    },
+    {
+     "name": [
+      "Selling certainty",
+      "Vender certezas"
+     ],
+     "text": [
+      "Someone tells you that they see a curse and that lifting it costs money. That is not a reading. It is fraud.",
+      "Alguien te dice que ve una maldición y que quitarla cuesta dinero. Eso no es una lectura. Es una estafa."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "A friend asks you to read the cards for them. Which sentences would you say?",
+     "Una amistad te pide que le leas las cartas. ¿Qué frases dirías?"
+    ],
+    "bins": [
+     [
+      "Fair to say",
+      "Se puede decir"
+     ],
+     [
+      "Better not",
+      "Mejor no"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "“What do you see in this card?”",
+       "«¿Qué ves tú en esta carta?»"
+      ],
+      "bin": 0,
+      "reply": [
+       "It leaves the meaning with the one it is about.",
+       "Deja el sentido a quien le toca."
+      ]
+     },
+     {
+      "text": [
+       "“You are going to lose your job.”",
+       "«Vas a perder tu trabajo.»"
+      ],
+      "bin": 1,
+      "reply": [
+       "No card knows that. But your friend will lie awake.",
+       "Ninguna carta lo sabe. Pero tu amistad no dormirá."
+      ]
+     },
+     {
+      "text": [
+       "“This only fits because it fits almost everyone.”",
+       "«Esto encaja porque encaja con casi todo el mundo.»"
+      ],
+      "bin": 0,
+      "reply": [
+       "Not what people hope to hear, and true. It can still be a good place to start talking.",
+       "No es lo que se espera oír, y es cierto. Aun así puede ser un buen comienzo para hablar."
+      ]
+     },
+     {
+      "text": [
+       "“Do not take the medicine, your chart is against it.”",
+       "«No tomes la medicina, tu carta astral está en contra.»"
+      ],
+      "bin": 1,
+      "reply": [
+       "Never. Health, money and law belong to people who know about them.",
+       "Nunca. La salud, el dinero y las leyes son cosa de quien sabe de ello."
+      ]
+     }
+    ],
+    "end": [
+     "Three rules go a long way: ask before you tell, say what you cannot know, and never frighten anyone.",
+     "Tres reglas llevan lejos: pregunta antes de afirmar, di lo que no puedes saber y no asustes nunca a nadie."
+    ]
+   },
+   "own": [
+    "Look at a reading or a note that you once kept. Which sentence was really about you, and which would have fitted your neighbor?",
+    "Mira una tirada o una nota que hayas guardado. ¿Qué frase hablaba de verdad de ti, y cuál le habría servido a tu vecina?"
+   ],
+   "tool": [
+    "in:match",
+    [
+     "Open My correspondences",
+     "Abrir Mis correspondencias"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What is a quick test for such a sentence?",
+      "¿Cuál es una prueba rápida para una frase así?"
+     ],
+     "options": [
+      [
+       [
+        "Would it also fit someone quite different?",
+        "¿Le iría bien también a alguien muy distinto?"
+       ],
+       [
+        "Yes. If it does, it tells you little about yourself.",
+        "Sí. Si es así, dice poco de ti."
+       ],
+       1
+      ],
+      [
+       [
+        "Does it give you goose bumps?",
+        "¿Te pone la piel de gallina?"
+       ],
+       [
+        "So did Forer’s page.",
+        "También lo hacía la hoja de Forer."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does the experiment prove that all reading of signs is worthless?",
+      "¿Demuestra el experimento que toda lectura de signos carece de valor?"
+     ],
+     "options": [
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "It shows that “it fits me” is no proof. It says nothing about what a good talk over cards may be worth.",
+        "Muestra que «me encaja» no es una prueba. No dice nada de lo que puede valer una buena conversación ante unas cartas."
+       ],
+       0
+      ],
+      [
+       [
+        "No. It shows that feeling recognized is not evidence.",
+        "No. Muestra que sentirse reconocido no es una prueba."
+       ],
+       [
+        "Yes. That is all it shows, and it is a lot.",
+        "Sí. Es todo lo que muestra, y es mucho."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Barnum effect",
+      "Efecto Barnum"
+     ],
+     [
+      "Taking a description that fits nearly everyone for one of yourself. Also called the Forer effect.",
+      "Tomar por propia una descripción que le va bien a casi todo el mundo. También se llama efecto Forer."
+     ]
+    ],
+    [
+     [
+      "Interpretation",
+      "Interpretación"
+     ],
+     [
+      "Saying what something means. There is always someone who does it.",
+      "Decir qué significa algo. Siempre hay alguien que lo hace."
+     ]
+    ],
+    [
+     [
+      "Consent",
+      "Consentimiento"
+     ],
+     [
+      "A free yes from the person concerned.",
+      "El sí libre de la persona a la que afecta."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We could not open Forer’s paper of 1949 in full, and rely on two later accounts. They do not agree on every detail: one gives an average of 4.26 [1] and the other 4.2 [2], and they differ on where the astrology column came from. The scene in the classroom is told freely.",
+    "No pudimos abrir entero el artículo de Forer de 1949, y nos basamos en dos relatos posteriores. No coinciden en todos los detalles: uno da una media de 4,26 [1] y el otro de 4,2 [2], y difieren sobre el origen de la columna de astrología. La escena del aula está contada con libertad."
+   ],
+   "sources": [
+    {
+     "title": "Barnum effect",
+     "who": "Robert T. Carroll, The Skeptic’s Dictionary",
+     "url": "https://skepdic.com/forer.html",
+     "read": "2026-12-29",
+     "for": [
+      "the average, the sentences and the review of 1985",
+      "la media, las frases y la revisión de 1985"
+     ]
+    },
+    {
+     "title": "Barnum Effect",
+     "who": "Encyclopedia of Occultism and Parapsychology, Gale",
+     "url": "https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/barnum-effect",
+     "read": "2026-12-29",
+     "for": [
+      "the first sentence, and the many repetitions",
+      "la primera frase y las muchas repeticiones"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/how-sure-can-we-be.html",
+     [
+      "Academy lesson: How sure can we be?",
+      "Lección de la Academia: ¿Cuánta certeza podemos tener?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:tarot",
+    "about:mirror"
+   ]
+  },
+  {
+   "id": "if-aristotle-had-cooked",
+   "minutes": 8,
+   "title": [
+    "If Aristotle had cooked",
+    "Si Aristóteles hubiera guisado"
+   ],
+   "topic": [
+    "Continuing education",
+    "Seguir aprendiendo"
+   ],
+   "open": [
+    "Mexico, in the 17th century. A nun who loves books more than anything is ordered by her superior to stop studying. For about three months she obeys, as far as the books go. She opens none. But she cannot stop looking. She sees an egg in hot fat, and a spinning top, and begins to think.",
+    "México, siglo XVII. A una monja que ama los libros más que nada, su superiora le ordena dejar de estudiar. Obedece unos tres meses, en cuanto a los libros. No abre ninguno. Pero no puede dejar de mirar. Ve un huevo en la manteca caliente, y un trompo que gira, y se pone a pensar."
+   ],
+   "plain": [
+    [
+     "You have reached the last lesson of six volumes. There is no examination and no certificate. What you have now is a set of questions: who says so, how do they know, what else could it be, and who is not being asked?",
+     "Has llegado a la última lección de seis volúmenes. No hay examen ni diploma. Lo que tienes ahora es un puñado de preguntas: quién lo dice, cómo lo sabe, qué otra cosa podría ser y a quién no se le pregunta."
+    ],
+    [
+     "They work outside books as well. That is what Sor Juana found out when hers were taken away.",
+     "También funcionan fuera de los libros. Es lo que descubrió sor Juana cuando le quitaron los suyos."
+    ]
+   ],
+   "history": [
+    [
+     "Juana Inés de la Cruz learned to read at three. As a girl she gave up cheese because she had heard that it made people slow. She cut off some of her hair whenever she had not learned what she had planned to [1].",
+     "Juana Inés de la Cruz aprendió a leer a los tres años. De niña dejó de comer queso porque había oído que hacía rudos. Se cortaba un trozo de pelo cuando no había aprendido lo que se había propuesto [1]."
+    ],
+    [
+     "In 1691 she wrote a long letter to a bishop who, under the name of a nun, had told her to turn to holy things. The “Answer to Sor Filotea” defends the right of women to study. It is still read today [1][2].",
+     "En 1691 escribió una larga carta a un obispo que, con nombre de monja, le había dicho que se dedicara a lo sagrado. La «Respuesta a sor Filotea» defiende el derecho de las mujeres a estudiar. Todavía se lee [1][2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The philosophy of the kitchen",
+     "Filosofías de cocina"
+    ],
+    "quote": [
+     [
+      "Had Aristotle prepared victuals, he would have written more.",
+      "Si Aristóteles hubiera guisado, mucho más hubiera escrito."
+     ],
+     [
+      "Sor Juana Inés de la Cruz, 1691 [1], in the English of Margaret Sayers Peden [2].",
+      "Sor Juana Inés de la Cruz, 1691 [1]. En inglés, en la versión de Margaret Sayers Peden [2]."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "In the kitchen",
+       "En la cocina"
+      ],
+      [
+       "An egg holds together in butter or oil, and falls apart in syrup [1][2]",
+       "Un huevo se une y se fríe en manteca o aceite, y se despedaza en el almíbar [1][2]"
+      ]
+     ],
+     [
+      [
+       "Children at play",
+       "Niñas jugando"
+      ],
+      [
+       "She has flour sprinkled on the floor to see what path a spinning top draws [2][3]",
+       "Manda cernir harina en el suelo para ver qué dibuja un trompo al girar [2][3]"
+      ]
+     ],
+     [
+      [
+       "What she says of it",
+       "Lo que dice de ello"
+      ],
+      [
+       "“I studied all the things that God had wrought” [2][3]",
+       "«Estudiaba en todas las cosas que Dios crió» [2][3]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Put flour under a top: that is an experiment. She has a question, she makes the answer visible, and she looks. Nobody had given her permission.",
+      "Poner harina bajo un trompo: eso es un experimento. Tiene una pregunta, hace visible la respuesta, y mira. Nadie le había dado permiso."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Frederick Douglass",
+      "Frederick Douglass"
+     ],
+     "text": [
+      "Born into slavery in Maryland, he was forbidden to read. He gave bread to poor white boys in the street, and they taught him.",
+      "Nacido en la esclavitud en Maryland, tenía prohibido leer. Daba pan a niños blancos pobres de la calle, y ellos le enseñaron."
+     ]
+    },
+    {
+     "name": [
+      "The house of learning",
+      "La casa de estudio"
+     ],
+     "text": [
+      "In Judaism study is a form of worship, and it is best done in pairs, by arguing.",
+      "En el judaísmo estudiar es una forma de culto, y lo mejor es hacerlo en pareja, discutiendo."
+     ]
+    },
+    {
+     "name": [
+      "Libraries",
+      "Bibliotecas"
+     ],
+     "text": [
+      "Free, warm, and full of people who like to be asked. You do not have to know what you are looking for.",
+      "Gratuitas, cálidas y llenas de gente a la que le gusta que le pregunten. No hace falta saber qué buscas."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "You read somewhere that candles were invented by witches. What do you do first?",
+     "Lees en alguna parte que las velas las inventaron las brujas. ¿Qué haces primero?"
+    ],
+    "options": [
+     [
+      [
+       "Share it. It is a nice story.",
+       "Compartirlo. Es una historia bonita."
+      ],
+      [
+       "That is how most of the false stories in these six volumes traveled.",
+       "Así viajó casi toda la historia falsa de estos seis volúmenes."
+      ],
+      0
+     ],
+     [
+      [
+       "Look for who says it, and how they could know.",
+       "Buscar quién lo dice y cómo podría saberlo."
+      ],
+      [
+       "Yes. With this one question you can go on by yourself.",
+       "Sí. Con esta sola pregunta puedes seguir por tu cuenta."
+      ],
+      1
+     ],
+     [
+      [
+       "Decide that everything on the subject is nonsense.",
+       "Decidir que todo lo que se dice del tema es un disparate."
+      ],
+      [
+       "One wrong sentence does not make a whole subject false. That would be too easy.",
+       "Una frase errónea no hace falso todo un tema. Sería demasiado fácil."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "These lessons have mistakes too. We have found several ourselves and corrected them. If you find one, tell us.",
+     "También estas lecciones tienen errores. Hemos encontrado varios y los hemos corregido. Si encuentras uno, dínoslo."
+    ]
+   },
+   "own": [
+    "What would you like to know that nobody has asked you to learn? Write the question down. It does not need an answer yet.",
+    "¿Qué te gustaría saber que nadie te haya pedido aprender? Escribe la pregunta. Todavía no necesita respuesta."
+   ],
+   "tool": [
+    "in:study",
+    [
+     "Open My research",
+     "Abrir Mi investigación"
+    ]
+   ],
+   "checks": [
+    {
+     "q": [
+      "What did Sor Juana do when books were forbidden to her?",
+      "¿Qué hizo sor Juana cuando le prohibieron los libros?"
+     ],
+     "options": [
+      [
+       [
+        "She went on studying, with what was around her.",
+        "Siguió estudiando con lo que tenía alrededor."
+       ],
+       [
+        "Yes. She even says that she could not help it.",
+        "Sí. Incluso dice que no podía evitarlo."
+       ],
+       1
+      ],
+      [
+       [
+        "She gave up thinking.",
+        "Dejó de pensar."
+       ],
+       [
+        "Her superior may have hoped so.",
+        "Quizá su superiora lo esperaba."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why does the sentence about Aristotle bite?",
+      "¿Por qué tiene filo la frase sobre Aristóteles?"
+     ],
+     "options": [
+      [
+       [
+        "It makes fun of cooking.",
+        "Se burla de la cocina."
+       ],
+       [
+        "The other way around. The kitchen comes out well.",
+        "Al revés. La cocina sale ganando."
+       ],
+       0
+      ],
+      [
+       [
+        "It says that the great man missed something that women see every day.",
+        "Dice que el gran hombre se perdió algo que las mujeres ven a diario."
+       ],
+       [
+        "Yes, and very politely.",
+        "Sí, y con mucha cortesía."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Sor",
+      "Sor"
+     ],
+     [
+      "Spanish for sister, before the name of a nun.",
+      "Tratamiento que se pone ante el nombre de una monja."
+     ]
+    ],
+    [
+     [
+      "Experiment",
+      "Experimento"
+     ],
+     [
+      "A question put to the world in such a way that it can answer.",
+      "Pregunta que se hace al mundo de forma que pueda responder."
+     ]
+    ],
+    [
+     [
+      "Source",
+      "Fuente"
+     ],
+     [
+      "Where a piece of knowledge comes from.",
+      "De dónde viene un conocimiento."
+     ]
+    ]
+   ],
+   "doubt": [
+    "All of this is told by Sor Juana herself, in a letter meant to persuade. It may be polished. How freely she could still study in her last years is disputed among scholars.",
+    "Todo esto lo cuenta la propia sor Juana, en una carta escrita para convencer. Quizá esté pulido. Hasta qué punto pudo seguir estudiando en sus últimos años es algo que se discute."
+   ],
+   "sources": [
+    {
+     "title": "Respuesta a sor Filotea de la Cruz",
+     "who": "Text in Spanish, Columbia University",
+     "url": "https://www.columbia.edu/cu/spanish/courses/spanish3349/07crisisimperio/sorjuanarespuesta.html",
+     "read": "2026-12-29",
+     "for": [
+      "her childhood, the egg and Aristotle",
+      "su infancia, el huevo y Aristóteles"
+     ]
+    },
+    {
+     "title": "Kitchen philosophy",
+     "who": "She-philosopher.com, with the English of Margaret Sayers Peden, 1982",
+     "url": "https://she-philosopher.com/library/juana-kitchen-philosophy_Pt2.html",
+     "read": "2026-12-29",
+     "for": [
+      "the English words, the flour and the top",
+      "las palabras en inglés, la harina y el trompo"
+     ]
+    },
+    {
+     "title": "Respuesta de la poetisa a la muy ilustre Sor Filotea de la Cruz",
+     "who": "Text in Spanish, Marxists Internet Archive",
+     "url": "https://www.marxists.org/espanol/tematica/mujer/autores/sorjuana/1692/marzo01.htm",
+     "read": "2026-12-29",
+     "for": [
+      "the three months without books",
+      "los tres meses sin libros"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy.html",
+     [
+      "The Academy: how to investigate",
+      "La Academia: cómo investigar"
+     ]
+    ],
+    [
+     "report.html",
+     [
+      "Report a mistake",
+      "Avisar de un error"
+     ]
+    ]
+   ],
+   "about": [
+    "about:quill",
+    "about:lectern"
+   ]
+  }
+ ]
+}

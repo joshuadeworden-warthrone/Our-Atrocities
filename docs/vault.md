@@ -1,0 +1,27 @@
+# The Evidence Vault and Start Here
+
+Two pages with two jobs, by the owner's wish (29 December 2026).
+
+- **`index.html`, the Evidence Vault**, is the searchable archive and stays the home page. Its order is the order of the work: Theia's search, the collections, the statistics, the results with their tools, suggestions made from those results, and how the evidence is checked. Only what helps research belongs here.
+- **`start.html`, Start Here**, is an optional welcome. It holds what used to stand on the Vault's front page (the three doors, the questions, the record of the day, the lesson, the person), one real record opened up part by part, and a list of every place in the menu. `scripts/build_start.py` writes it. The choices are in `data/vault-front.json`.
+
+`index.html` is partly written by hand. `vault_front` in `scripts/build_pages.py` fills only the parts between markers.
+
+## How the Vault works
+- **Collections** are the category filter. Each tile's number is counted in the browser. Themes and eras wait under one line; `#themes` and `#eras` open it.
+- **Statistics** are written into the page by `build_pages.py` and then follow what is listed (`showStats` in research-ui.js).
+- **Suggestions** (`showNarrow`) are the themes, places and periods found most often in the list. Each says how many records it leaves.
+- **Grid and table** do different work. Cards are for looking through; the table has one record to a line with its evidence, sources and last check, sorts by its headings, and shows 50 to a page.
+
+## Handing records to the Vault
+Any part of the site can open the Vault on its own selection:
+
+`index.html?records=<id,id,...>&label=<plain words>&from=atlas.html...`
+
+- `records`: record ids. When the address would pass about 3,000 characters, write `records=stored` and first save `{"ids": [...], "label": "...", "from": "atlas.html..."}` in localStorage as `oa-vault-set`.
+- `label`: what the selection is, in the visitor's language. It is shown as text, never as HTML.
+- `from`: the address that makes the selection again. Only addresses that begin with `atlas.html` are linked. Always send it: a stored selection is used only when its `from` is the same, and a browser that does not hold the selection offers that link instead.
+
+Everything on the page then works inside those records: search, filters, counts, suggestions, sorting and the table. Unknown ids are ignored. Serial murder cases are not records and cannot be handed over.
+
+Test: `scripts/test_vault_front.mjs`.
