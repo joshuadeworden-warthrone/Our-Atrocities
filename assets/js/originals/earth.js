@@ -61,11 +61,11 @@ export async function earth(renderer, base, place, light) {
   u.base.value.fromArray(place.tone.base); u.truth.value.fromArray(place.tone.true); u.power.value = place.tone.power; u.tint.value.fromArray(place.tint);
   u.lng0 = { value: place.lng * RAD }; u.lat0 = { value: place.lat * RAD };
   const big = !light && renderer.capabilities.maxTextureSize >= 8192;
-  const [day, water, relief, stars] = await Promise.all([load(big ? 'assets/img/earth-blue-marble-8k.jpg' : 'assets/img/earth-blue-marble.jpg'), load('assets/img/earth-water.png', false), load('assets/img/earth-topology.jpg', false), load('assets/img/night-sky-lite.jpg')]);
+  const [day, water, relief, stars] = await Promise.all([load(big ? 'assets/img/earth-blue-marble-8k.jpg' : light ? 'assets/img/earth-blue-marble.webp' : 'assets/img/earth-blue-marble.jpg'), load('assets/img/earth-water.png', false), load('assets/img/earth-topology.jpg', false), load('assets/img/night-sky-lite.jpg')]);
   Object.assign(u.day, { value: day }); u.water.value = water; u.relief.value = relief; u.stars.value = stars;
   const off = b => new THREE.Vector4(b[0] - place.lng, b[1] - place.lat, b[2] - place.lng, b[3] - place.lat), dir = `assets/originals/places/${place.id}/`;
   // The close pictures come after the globe, in the order the camera needs them.
-  const ground = Promise.all([...place.satellite.map(async (s, i) => { u['b' + i].value = off(s.bounds); u['p' + i].value = await load(dir + s.file); }), ...place.history.map(async (s, i) => { u['c' + i].value = off(s.bounds); u['h' + i].value = await load(dir + s.file); })]);
+  const ground = Promise.all([...place.satellite.map(async (s, i) => { u['b' + i].value = off(s.bounds); u['p' + i].value = await load(dir + (light && place.small ? s.file.replace('.webp', '-small.webp') : s.file)); }), ...place.history.map(async (s, i) => { u['c' + i].value = off(s.bounds); u['h' + i].value = await load(dir + s.file); })]);
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,1.,1.); }', fragmentShader: FRAG, depthTest: false, depthWrite: false });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); mesh.frustumCulled = false; mesh.renderOrder = -10;
   const step = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };

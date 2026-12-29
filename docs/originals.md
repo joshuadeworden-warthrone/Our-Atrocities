@@ -48,3 +48,11 @@ Add it to `places.json` with `lat`, `lng`, `wheel` (the year the wheel shows), `
 ## Not checked
 
 A real phone, Safari, a graphics card, a screen reader. The sound was checked by measurement (loudness, peaks, timing), not by ear.
+
+## Before a museum film
+
+Both films of the Virtual Museum begin with the prestige edition: `galileo` at `padua`, `origins-of-belief` at `manos`. `assets/js/museum/prologue.js` plays it; [museum.md](museum.md) says when.
+
+Neither place has a historical picture, because we have none that shows it from above in its time. The words on the screen say that the ground is today's (`note`), and the film's own first picture is the historical one. `dusk` lets the evening fall on the ground at the end, for a film that begins with a night sky. `small` says that there are half-size squares for phones. `es` holds the words in Spanish.
+
+The wheel of `manos` stands at 3300 BCE, close to the first writing. The hands are older than every mark on the wheel, and the film's credits say so. Where the ground has deep shadows and no large water, run `build_originals_ground.py` with `--dry`.

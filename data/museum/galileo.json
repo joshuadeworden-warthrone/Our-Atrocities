@@ -4,6 +4,10 @@
  "status": "review",
  "checked": "2026-12-27",
  "kind": "film",
+ "opening": {
+  "place": "padua",
+  "edition": "prestige"
+ },
  "drawn": "galileo",
  "title": {
   "en": "Galileo and the Moving Earth",
@@ -3697,6 +3701,10 @@
   "related": "origins-of-belief"
  },
  "making": [
+  {
+   "en": "The opening before the film lands on Padua as it is today, seen from a satellite: we have no picture of the city from above in 1610. The evening light on it is ours. Then the calculated sky of that night takes over. The Earth: NASA Blue Marble, public domain. The ground: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0, colors matched by us. The sound of the opening is computed and contains no recording.",
+   "es": "La apertura antes de la película llega a la Padua de hoy, vista desde un satélite: no tenemos ninguna imagen de la ciudad desde arriba en 1610. La luz de la tarde es nuestra. Después toma el relevo el cielo calculado de aquella noche. La Tierra: NASA Blue Marble, dominio público. El suelo: © proyecto ESA WorldCover 2021, contiene datos modificados de Copernicus Sentinel (2021), CC BY 4.0, con los colores ajustados por nosotros. El sonido de la apertura está calculado y no contiene ninguna grabación."
+  },
   {
    "en": "The skies are calculated by the Celestial Observatory for the date shown, not painted. They are far sharper than Galileo’s view. Planet maps: Solar System Scope. Milky Way: ESO/S. Brunier. Both CC BY 4.0. The drawings are ours, and orbits in them are plain circles.",
    "es": "Los cielos los calcula el Observatorio Celeste para la fecha que se muestra; no están pintados. Son mucho más nítidos que lo que veía Galileo. Mapas de los planetas: Solar System Scope. Vía Láctea: ESO/S. Brunier. Ambos CC BY 4.0. Los dibujos son nuestros, y sus órbitas son simples círculos."

@@ -29,7 +29,7 @@ for (const [id, ed] of Object.entries(editions)) {
   }
 }
 for (const p of Object.values(places)) {
-  for (const s of [...p.satellite, ...p.history]) { const [w, so, e, n] = s.bounds; assert.ok(w < p.lng && p.lng < e && so < p.lat && p.lat < n, `${p.id}: ${s.file} holds the place`); assert.ok(fs.existsSync(path.join(ROOT, 'assets/originals/places', p.id, s.file)), `${p.id}: ${s.file} is there`);
+  for (const s of [...p.satellite, ...p.history]) { const [w, so, e, n] = s.bounds; assert.ok(w < p.lng && p.lng < e && so < p.lat && p.lat < n, `${p.id}: ${s.file} holds the place`); assert.ok(fs.existsSync(path.join(ROOT, 'assets/originals/places', p.id, s.file)), `${p.id}: ${s.file} is there`); if (p.small && p.satellite.includes(s)) assert.ok(fs.existsSync(path.join(ROOT, 'assets/originals/places', p.id, s.file.replace('.webp', '-small.webp'))), `${p.id}: the small ${s.file} is there`);
     const wide = (e - w) * Math.cos(p.lat * Math.PI / 180), high = n - so; assert.ok(Math.abs(wide / high - 1) < .02, `${p.id}: ${s.file} is square on the ground (${(wide / high).toFixed(3)})`); }
   assert.ok(p.ground.license && p.ground.credit && (!p.history.length || (p.pictures.license && p.pictures.link)), `${p.id}: every picture has its source and license`);
 }

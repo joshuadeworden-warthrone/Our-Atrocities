@@ -150,6 +150,127 @@
     "power": 1.398
    },
    "tint": [0.6, 0.6, 0.585]
+  },
+  "padua": {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.4,
+   "lng": 11.876,
+   "year": 1610,
+   "wheel": 1610,
+   "small": true,
+   "altitude": 0.0009,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [2.28075, 38.662666, 21.47125, 52.137334]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [8.293773, 42.884729, 15.458227, 47.915271]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [10.596633, 44.501689, 13.155367, 46.298311]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [11.466603, 45.11254, 12.285397, 45.68746]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [11.786444, 45.337118, 11.965556, 45.462882]
+    }
+   ],
+   "history": [],
+   "when": "January 7, 1610",
+   "spot": "The old city, where Galileo taught",
+   "note": "The city today, from a satellite",
+   "es": {
+    "name": "Padua",
+    "when": "7 de enero de 1610",
+    "note": "La ciudad hoy, vista desde un satélite"
+   },
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [],
+   "tone": {
+    "base": [0.219, 0.2449, 0.1172],
+    "true": [0.4053, 0.4293, 0.3307],
+    "power": 1.725
+   },
+   "tint": [0.25, 0.32, 0.5],
+   "dusk": 0.9
+  },
+  "manos": {
+   "id": "manos",
+   "name": "Cueva de las Manos",
+   "lat": -47.155,
+   "lng": -70.66,
+   "year": -3300,
+   "wheel": -3300,
+   "small": true,
+   "altitude": 0.0012,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [-80.567591, -53.892334, -60.752409, -40.417666]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [-74.358834, -49.670271, -66.961166, -44.639729]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [-71.981012, -48.053311, -69.338988, -46.256689]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [-71.082724, -47.44246, -70.237276, -46.86754]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [-70.752471, -47.217882, -70.567529, -47.092118]
+    }
+   ],
+   "history": [],
+   "when": "Patagonia, Argentina. Hands painted about 9,300 to 1,300 years ago",
+   "spot": "The canyon of the Pinturas River",
+   "note": "The canyon today, from a satellite",
+   "es": {
+    "name": "Cueva de las Manos",
+    "when": "Patagonia, Argentina. Manos pintadas hace unos 9.300 a 1.300 años",
+    "note": "El cañón hoy, visto desde un satélite"
+   },
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [],
+   "tone": {
+    "base": [0.2977, 0.2764, 0.1881],
+    "true": [0.465, 0.439, 0.3382],
+    "power": 1.347
+   },
+   "tint": [0.86, 0.79, 0.66]
   }
  }
 }

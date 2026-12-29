@@ -1,9 +1,10 @@
 """The ground of a place for the Originals opening: five nested squares of the ESA WorldCover Sentinel-2 composite of 2021 (CC BY 4.0).
 
-  python scripts/build_originals_ground.py <place id> <lat> <lng>
+  python scripts/build_originals_ground.py <place id> <lat> <lng> [--dry]
 
 Writes assets/originals/places/<id>/sat-a..e.webp and prints the `tone` and `satellite` that belong in data/originals/places.json.
-All squares get one and the same color change, so that none shows as a square. Needs numpy, scipy, pillow and rasterio, and the network.
+All squares get one and the same color change, so that none shows as a square. --dry: no sea or lake within 100 km. Deep shadows, as in a canyon, then stay shadows and are not taken for water.
+Needs numpy, scipy, pillow and rasterio, and the network.
 """
 import json, math, os, sys
 os.environ.update(GDAL_HTTP_MULTIPLEX='YES',GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',GDAL_HTTP_MAX_RETRY='3')
@@ -48,13 +49,14 @@ def lp(a,s,q):   # wide blur, done small
     b=a[...,:a.shape[-2]//q*q,:a.shape[-1]//q*q]; b=b.reshape(*b.shape[:-2],b.shape[-2]//q,q,b.shape[-1]//q,q).mean((-3,-1)); b=G(b,(0,)*(b.ndim-2)+(s/q,s/q),mode='nearest')
     return b
 def up(b,n): k=n/b.shape[-1]; return np.stack([zoom(c,k,order=1,mode='nearest',grid_mode=True)[:n,:n] for c in b]) if b.ndim==3 else zoom(b,k,order=1,mode='nearest',grid_mode=True)[:n,:n]
-def grade(levels,out):
+def grade(levels,out,dry=False):
     done=[]; fit=None; os.makedirs(out,exist_ok=True)
     for n,km,(W,S,E,N),a in levels:
         px=a.shape[1]; hole=a[:3].min(0)<=0
         x=np.clip((a[:3]-120)/3200,0,1)**.5
         nd=(a[1]-a[3])/(a[1]+a[3]+1); wat=np.maximum(sm(-.05,.12,nd)*(1-sm(.42,.6,x.mean(0))),1-sm(260,620,a[3])); wat=np.maximum(wat,hole); off=edt(~hole[::4,::4])*4*km/px if hole.any() else np.full((px//4,px//4),99.); off=np.kron(off,np.ones((4,4)))[:px,:px]; off=G(off,3); wat=np.maximum(wat,(1-sm(0,1.5,off))*(1-sm(700,1500,a[3])))
         
+        if dry and km<=200: wat=hole*1.; off=np.full_like(off,99.)
         box=[(W+180)/360*S0,(90-N)/180*S0/2,(E+180)/360*S0,(90-S)/180*S0/2]
         if fit is None:
             i=[int(box[0])-4,int(box[1])-4,int(box[2])+4,int(box[3])+4]
@@ -70,10 +72,10 @@ def grade(levels,out):
         ys=sea+(y-sea)*(shallow*.85)
         if n=='a': ys=ys*(1-e*sm(.3,1,bsea))+bm*e*sm(.3,1,bsea)
         y=y*(1-wat)+ys*wat
-        y=np.clip(y,0,1); im=Image.fromarray((y*255+.5).astype(np.uint8).transpose(1,2,0)); im.save(f'{out}/sat-{n}.webp',quality=82,method=4)
+        y=np.clip(y,0,1); im=Image.fromarray((y*255+.5).astype(np.uint8).transpose(1,2,0)); im.save(f'{out}/sat-{n}.webp',quality=82,method=4); im.resize((px//2,px//2),Image.LANCZOS).save(f'{out}/sat-{n}-small.webp',quality=80,method=4)   # the small one is for phones: "small": true in places.json
         done.append(dict(file=f'sat-{n}.webp',km=km,bounds=[round(v,6) for v in(W,S,E,N)]))
     return dict(tone=tone,satellite=done)
 
 if __name__=='__main__':
     pid,lat,lng=sys.argv[1],float(sys.argv[2]),float(sys.argv[3])
-    print(json.dumps(grade(fetch(lat,lng),str(ROOT/'assets/originals/places'/pid)),indent=1))
+    print(json.dumps(grade(fetch(lat,lng),str(ROOT/'assets/originals/places'/pid),'--dry' in sys.argv),indent=1))

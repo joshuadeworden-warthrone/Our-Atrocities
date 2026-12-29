@@ -75,9 +75,10 @@ export async function opening({ base = '', place, edition, light = false, canvas
     const face = soft(T.hero, T.handover, t), sun = new V3(mix(-.70, -.42, face), mix(.36, .40, face), mix(.50, .80, face)).normalize(); earthward(sun, east, north, out, u.sun.value);
     u.tanY.value = Math.tan(s.fov * RAD / 2); u.aspect.value = w / h; u.light.value = dawn * mix(.55, 1, arrive) * (calm ? .8 : 1); u.calm.value = calm * soft(T.hero, T.ground, t); G.reveal(alt);
     // The historical picture. It opens like an eye over the place; in the remembrance edition it only comes up, quietly, and never spreads from the point.
+    // Where the film begins at nightfall (`dusk`), the light goes from the ground at the end.
     const km = alt * 6371, first = place.history.length ? soft(mix(T.history, T.ground, .16), mix(T.history, T.ground, .96), t) : 0, second = place.history.length > 1 ? soft(T.second || T.ground, (T.second || T.ground) + 2.8, t) : 0, span = Math.max(1.5, place.altitude * 6371 * 1.5);
     u.hw.value.set(calm ? first : first > 0 ? 1 : 0, second); u.hEdge.value = span * 1.1; u.hOpen.value.set(calm ? 1e4 : first * span * 2.6, 1e4); const open = [first, second];
-    u.age.value = place.history.length ? soft(mix(T.handover, T.history, .8), mix(T.history, T.ground, .42), t) : 0; u.haze.value = 0; const near = s.pos.distanceTo(s.aim);
+    u.age.value = place.history.length ? soft(mix(T.handover, T.history, .8), mix(T.history, T.ground, .42), t) : place.dusk ? place.dusk * soft(mix(T.history, T.ground, .5), T.end - 1.8, t) : 0; u.haze.value = 0; const near = s.pos.distanceTo(s.aim);
     glass.draw(scene, camera, { focus: t < T.hero ? near : 10, blur: show ? mix(.052, 0, soft(T.macro * .8, T.hero * .86, t)) * (S.wide ? 1 : .8) : 0, glow: mix(.05, .085, arrive) * (calm ? .7 : 1), exposure: 1, black: 1 - soft(-.05, Math.min(.9, T.macro * .5), t), grain: calm ? .026 : .017, time: t, edge: mix(.42, .26, arrive), tone: calm * .42 });
     return { ...s, alt, km, open };
   }

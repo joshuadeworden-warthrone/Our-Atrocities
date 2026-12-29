@@ -2,7 +2,7 @@
 // only in the browser, and the exhibition still works without 3D, without sound, without pictures and without JavaScript.
 // It serves the site itself, with byte ranges as GitHub Pages does, because a browser cannot jump inside a sound without them.
 // The parts play the first film; scripts/test_observatory.mjs looks at the one with a sky.
-// Run: node scripts/test_museum.mjs   (or name parts: time play move evidence objects keep keys lens more frame describe files lobby touch solid fail devices class memory theia)
+// Run: node scripts/test_museum.mjs   (or name parts: time opening play move evidence objects keep keys lens more frame describe files lobby touch solid fail devices class memory theia)
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
@@ -19,11 +19,13 @@ const server=createServer((q,r)=>{const file=join(home,normalize(decodeURICompon
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/`;
 const FILMS=readdirSync(new URL('data/museum/',root)).map(f=>JSON.parse(read('data/museum/'+f))),film=FILMS.find(f=>f.id===(process.env.OA_FILM||'origins-of-belief')),timing=JSON.parse(read(`assets/museum/${film.id}/timing.json`)),PAGE=`museum/${film.id}.html`;
 const browser=await chromium.launch({args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
-async function visit({hash='',lang='en',size=[1280,860],init,routes,path=PAGE,fails=false,state,...more}={}){
+async function visit({hash='',lang='en',size=[1280,860],opening=false,init,routes,path=PAGE,fails=false,state,...more}={}){
  const context=await browser.newContext({viewport:{width:size[0],height:size[1]},...more}),page=await context.newPage(),errors=[],away=[];page.setDefaultTimeout(TIME);
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&errors.push(m.text()));
  page.on('request',r=>{if(!r.url().startsWith(base)&&!/^(blob|data):/.test(r.url())||r.method()!=='GET')away.push(r.url());});
  await page.addInitScript(([l,s])=>{if(!localStorage.getItem('oa-research-language'))localStorage.setItem('oa-research-language',JSON.stringify(l));if(s&&!localStorage.getItem('oa-museum'))localStorage.setItem('oa-museum',JSON.stringify(s));},[lang,state]);
+ await page.addInitScript(()=>{window.oaPatience=60000;});  // a test machine without a graphics card needs longer than a visitor's 12 seconds
+ if(!opening)await page.addInitScript(()=>{const all=JSON.parse(localStorage.getItem('oa-museum')||'{}');if(all.settings?.opening===undefined)localStorage.setItem('oa-museum',JSON.stringify({...all,settings:{...all.settings,opening:false}}));});  // the parts below are about the film; the opening before it has its own
  if(init)await page.addInitScript(init);if(routes)await routes(page);
  await page.goto(base+path+hash);if(path===PAGE&&more.javaScriptEnabled!==false)await page.waitForSelector('body[data-ready]');
  return {page,context,errors,away,now:()=>page.evaluate(()=>({t:oaMuseum.clock.t,playing:oaMuseum.clock.playing,speaks:oaMuseum.clock.speaks,...oaMuseum.mark(),total:oaMuseum.line.total,scenes:oaMuseum.line.scenes.length})),
@@ -48,6 +50,22 @@ const parts={
   }
   for(const v of [[.5,.5,1],[0,0,.3],[1,1,.4],[.5,.1,.9],[.4,.9,1.5]])for(const ratio of [.5,.67,1,1.6]){const r=frame(v,ratio,1600,900);if(v[2]<1){assert.ok(r.x<=.01&&r.x+r.w>=1599.9,'no empty edge beside a picture');if(r.h>=900)assert.ok(r.y<=.01&&r.y+r.h>=899.9,'or above it');}}
   assert.equal(clockText(667.2),'11:07');
+ },
+ // The Originals opening comes before the whole film, gives way to it by itself, and is never in the way.
+ async opening(){
+  const showing=()=>oaMuseum.before?.playing,rest=()=>!document.querySelector('.mu-opening')&&oaMuseum.clock.t>.4,one=async(name,run)=>{const t=performance.now();await run();if(process.env.SHOTS)console.log(name,Math.round(performance.now()-t));};
+  for(const [n,f] of FILMS.filter(f=>f.opening).entries())await one(f.id,async()=>{  // to the end, in one language each
+   const v=await visit({opening:true,path:`museum/${f.id}.html`,lang:n?'es':'en',size:[960,700]}),{page}=v;await page.waitForSelector('body[data-ready]');await page.click('[data-start=full]');await v.until(showing);
+   assert.equal(await page.evaluate(()=>oaMuseum.clock.playing),false,'the film waits for its opening');assert.ok(await page.locator('#mu-poster').isHidden());assert.ok((await page.getAttribute('.mu-opening canvas','aria-label')).length>60,'the opening is described');
+   const a=await page.evaluate(()=>oaMuseum.before.t);await v.until(a=>oaMuseum.before.t>a+.5,a);await page.keyboard.press('k');const b=await page.evaluate(()=>oaMuseum.before.t);await page.waitForTimeout(400);assert.equal(await page.evaluate(()=>oaMuseum.before.t),b,'k holds it');
+   for(const t of [5,14.6,30.4]){await page.evaluate(t=>oaMuseum.before.draw(t),t);if(process.env.SHOTS)await page.screenshot({path:`${process.env.SHOTS}/${f.id}-${t}.png`});}
+   await page.evaluate(()=>{const p=oaMuseum.before;p.t=p.edition().end-2.2;p.play();});await v.until(rest);assert.ok((await v.now()).playing);assert.equal((await v.now()).scene,f.scenes[0].id,'then the film begins at its first scene');assert.equal(await page.locator('.is-opening').count(),0);
+   if(process.env.SHOTS)await page.screenshot({path:`${process.env.SHOTS}/${f.id}-film.png`});await v.close();});
+  await one('skip',async()=>{const v=await visit({opening:true,size:[390,780],isMobile:true,hasTouch:true}),{page}=v;await page.tap('[data-start=full]');await page.waitForSelector('.mu-opening-skip');const r=await page.locator('.mu-opening-skip').boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=390,'Skip can be touched');await v.until(showing);if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/phone.png'});await page.tap('.mu-opening-skip');await v.until(rest);
+   await page.evaluate(()=>{oaMuseum.clock.pause();document.querySelector('[data-start=full]').click();});await page.waitForSelector('.mu-opening');await page.keyboard.press('Escape');await v.until(rest);assert.ok((await v.now()).playing,'Escape goes to the film');await v.close();});
+  await one('left',async()=>{const v=await visit({opening:true}),{page}=v;await page.click('[data-start=full]');await page.waitForSelector('.mu-opening');await page.click('#tab-explore');await page.waitForSelector('.mu-opening',{state:'detached'});assert.equal((await v.now()).playing,false,'somebody who goes elsewhere is not followed by the film');await v.close();});
+  await Promise.all([['highlights',{},'highlights'],['camera kept still',{reducedMotion:'reduce'},'full'],['turned off',{opening:false},'full'],['described',{},'described']].map(([name,o,start])=>one(name,async()=>{const v=await visit({opening:true,...o}),{page}=v;await page.click(`[data-start=${start}]`);assert.equal(await page.locator('.mu-opening').count(),0,name+': straight to the film');assert.ok((await v.now()).playing,name);await v.close();})));
+  await one('missing',async()=>{const v=await visit({opening:true,fails:true,routes:p=>p.route('**/data/originals/places.json*',r=>r.abort())}),{page}=v;await page.click('[data-start=full]');await v.until(rest);assert.ok((await v.now()).playing,'without its files the film just begins');await v.close();});
  },
  // The film by itself: voice, picture and subtitle stay together, scenes follow one another, pause holds still, and it ends.
  async play(){
