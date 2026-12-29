@@ -1753,6 +1753,7 @@
       "notes": "About 1,256 homes burned across roughly 35 city blocks; nearly all Greenwood residents detained."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "After a Black teenager was arrested on a disputed assault claim, a confrontation at the courthouse turned into an armed attack on Greenwood, Tulsa's prosperous Black district [s1]. Thousands of white residents, many deputized by police, looted and burned the neighborhood [s1]. National Guard units detained nearly all Greenwood residents [s1].",
@@ -11641,6 +11642,7 @@
   {
     "status": "published",
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "last_checked": "2026-12-22",
     "related": [],
@@ -19168,6 +19170,7 @@
       "notes": ""
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "Under secret court orders citing Section 215 of the Patriot Act, the NSA collected in bulk the call detail records of certain telephone companies: the numbers on each call, its date, time and duration, but not its content [s1]. On June 5, 2013, the Guardian published the first of a series of articles based on documents from NSA contractor Edward Snowden, about an order covering Verizon customers' records [s1]. Three months earlier, asked whether the NSA collects 'any type of data at all on millions, or hundreds of millions, of Americans', Director of National Intelligence James Clapper had told the Senate 'No, sir' and 'Not wittingly' [s3]. A companion program, PRISM, is covered in its own entry.",
@@ -50095,6 +50098,7 @@
       ]
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "In 1967 Defense Secretary Robert McNamara commissioned a secret study of US decision-making in Vietnam, in parts running from 1940 to 1968 [s1]. Portions leaked to the press in June 1971 [s1]. The government sued to stop the New York Times and the Washington Post from publishing it, and on June 30, 1971 the Supreme Court ruled that the government had not met its 'heavy burden' to justify the restraint [s2][s3].",
