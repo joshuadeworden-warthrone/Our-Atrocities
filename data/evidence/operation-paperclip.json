@@ -1,0 +1,194 @@
+{
+  "event": "operation-paperclip",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "After World War II the United States brought German and Austrian scientists, engineers and technicians to work for it, under a program first called Overcast and then Paperclip.",
+      "label": "established",
+      "why": "The National Archives' description of the program's own records and a Smithsonian historian's account agree.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Records of the Secretary of Defense (RG 330), Joint Intelligence Objectives Agency",
+          "excerpt": "responsibility for operating the foreign scientist program, initially code-named Overcast and subsequently code-named Paperclip",
+          "shows": "The program and its names."
+        },
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "a program to bring German and Austrian engineers, scientists, and technicians to the United States after the end of World War II in Europe",
+          "shows": "A historian's account."
+        },
+        {
+          "source": "s3",
+          "locator": "Acting Secretary of State to President Truman, August 30, 1946",
+          "excerpt": "selected German scientists have been brought to this country under military custody for short-term exploitation",
+          "shows": "The government's own description in 1946."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "More than 1,500 people came under Paperclip and similar programs.",
+      "label": "established",
+      "why": "The National Archives holds that many personnel files, and a second account gives the same number.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Records of the Secretary of Defense (RG 330), Joint Intelligence Objectives Agency",
+          "excerpt": "personnel dossiers on over 1,500 German and other foreign scientists, technicians, and engineers who were brought to the United States under Project Paperclip and similar programs",
+          "shows": "The files."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "Operation Paperclip brought 1,500 scientists from Germany and Austria to the United States",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The written policy barred anyone who had been more than a nominal Nazi Party member or an active supporter of Nazism or militarism.",
+      "label": "well-documented",
+      "why": "The policy statement sent to President Truman says so in its own words. One document.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Acting Secretary of State to President Truman, August 30, 1946, enclosure",
+          "excerpt": "No person found by the Commanding General, USFET, to have been a member of the Nazi Party and more than a nominal participant in its activities, or an active supporter of Nazism or militarism shall be brought to the U.S. hereunder.",
+          "shows": "The rule."
+        },
+        {
+          "source": "s3",
+          "locator": "Acting Secretary of State to President Truman, August 30, 1946",
+          "excerpt": "to include a total of between 800 and 1000 specialists",
+          "shows": "The size the policy allowed."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Roughly half of the early specialists had been Nazi Party members, and some had joined the SS or the SA.",
+      "label": "well-documented",
+      "why": "A Smithsonian historian of the program says so, and a second account says most were party members or belonged to banned Nazi organizations. Neither is a record from the time.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "Roughly half of the early Paperclip specialists had been members of the Nazi Party, many opportunistically.",
+          "shows": "The share."
+        },
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "A minority were true believers who had significant party records or had joined the SS (Schutzstaffel), or SA (Sturmabteilung)",
+          "shows": "The minority."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "Most scientists were Nazi party members or belonged to prohibited Nazi organizations",
+          "shows": "A second historian, Brian Crim, as quoted."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Wernher von Braun had been an SS officer and was at least tangentially involved in the use of concentration camp prisoners to build missiles.",
+      "label": "well-documented",
+      "why": "The Smithsonian's historian of von Braun says both. A second account confirms the SS rank. The National Archives notes his file was never transferred.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "He had been a party member and SS officer and was at least tangentially involved in the murderous exploitation of concentration-camp prisoners in missile production, as were several associates.",
+          "shows": "The historian's finding."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "He also had been an officer in the SS",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The Nazi records of many specialists were covered up.",
+      "label": "well-documented",
+      "why": "Two historians say so in plain words. The agency's own files that would show it, used by the reporter Linda Hunt, were not opened today.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "there was a moral cost to the program: the coverup of the Nazi records of many of the specialists",
+          "shows": "Neufeld's words."
+        },
+        {
+          "source": "s4",
+          "locator": "Michael Neufeld, National Air and Space Museum, March 31, 2023",
+          "excerpt": "The U.S. Army kept that information classified",
+          "shows": "What the Army did with von Braun's record."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "The public history of many of the famous names was whitewashed from the start",
+          "shows": "Brian Crim, as quoted."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Arthur Rudolph left the United States in 1984 after the Justice Department found his role in the persecution of prisoners at the Nordhausen rocket factory.",
+      "label": "established",
+      "why": "The National Archives' description of his file and a second account agree.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Records of the Secretary of Defense (RG 330), Joint Intelligence Objectives Agency",
+          "excerpt": "who left the United States in 1984 following the Department of Justice's discovery of his role in the persecution of prisoners at the Nordhausen factory",
+          "shows": "The file description."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "the rocket scientist renounced his American citizenship and left the country in 1984 to avoid trial",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k8",
+      "claim": "Georg Rickhey, a former official of the same factory, was tried for war crimes by a U.S. military tribunal in 1947 and acquitted.",
+      "label": "established",
+      "why": "The National Archives and a second account both record the trial and the acquittal.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Records of the Secretary of Defense (RG 330), Joint Intelligence Objectives Agency",
+          "excerpt": "who arrived in 1946 but who left the United States in 1947 when he was tried (and acquitted) for war crimes by a U.S. military tribunal",
+          "shows": "The file description."
+        },
+        {
+          "source": "s2",
+          "locator": "National Geographic, May 12, 2025",
+          "excerpt": "he was extradited to West Germany in 1947 on war crime charges, though he was later acquitted",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

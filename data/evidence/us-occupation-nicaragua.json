@@ -1,0 +1,175 @@
+{
+  "event": "us-occupation-nicaragua",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Marines were sent to Nicaragua in 1912, and a small force guarded the legation in Managua until 1925.",
+      "label": "well-documented",
+      "why": "A Marine Corps historian's article says so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "when Marines deployed hastily to Nicaragua in 1912",
+          "shows": "The landing."
+        },
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "A Marine legation had stayed in Managua since 1912 but left in 1925.",
+          "shows": "The guard."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "From 1927 Marines fought Augusto César Sandino for five years and never caught him.",
+      "label": "well-documented",
+      "why": "Two military historians' articles describe the campaign. Neither is a record from the time.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "Augusto César Sandino fought the Marines for five years",
+          "shows": "The length."
+        },
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "The Marines never caught Sandino.",
+          "shows": "The outcome."
+        },
+        {
+          "source": "s1",
+          "locator": "Lt. Col. Michael D. Russ, Marine Corps History, Summer 2016",
+          "excerpt": "By the summer of 1928, more than 5,000 Marines and sailors secured population centers and established combat outposts in the northwest and north-central regions of Nicaragua",
+          "shows": "The size of the force."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "On July 16, 1927, Sandino's men attacked the garrison at Ocotal, and Marine airplanes drove them off with bombs and machine-gun fire.",
+      "label": "established",
+      "why": "The U.S. minister's cable and the Marine commander's report, both written within days, agree.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Minister Eberhardt to the Secretary of State, July 20, 1927",
+          "excerpt": "in an attack on 39 marines and 48 Nicaragua constabulary garrisoned at Ocotal",
+          "shows": "The attack."
+        },
+        {
+          "source": "s3",
+          "locator": "Minister Eberhardt to the Secretary of State, July 20, 1927",
+          "excerpt": "our airplanes arrived and with bombs and machine gunfire routed the attacker[s] who fled in disorder",
+          "shows": "The planes. The bracket is the editors'."
+        },
+        {
+          "source": "s4",
+          "locator": "Capt. G. D. Hatfield, report of July 20, 1927",
+          "excerpt": "Five planes came over at about 2:35 p.m., firing machine guns and dropping bombs until 3:20 p.m.",
+          "shows": "The commander's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "U.S. officials estimated 200 to 300 dead on Sandino's side at Ocotal.",
+      "label": "established",
+      "why": "The minister's cable and the commander's report give these figures. This rates that the officials made the estimates. The commander himself wrote that no count could be correct, and no Nicaraguan count is among the sources.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Minister Eberhardt to the Secretary of State, July 20, 1927",
+          "excerpt": "with a loss to Sandino of more than 200 men",
+          "shows": "The minister's figure."
+        },
+        {
+          "source": "s4",
+          "locator": "Capt. G. D. Hatfield, report of July 20, 1927",
+          "excerpt": "I believe there were at least three hundred dead from all causes",
+          "shows": "The commander's figure."
+        },
+        {
+          "source": "s5",
+          "locator": "Capt. G. D. Hatfield, report of July 28, 1927",
+          "excerpt": "As can be readily seen an estimate can not be correct or even approximately correct under conditions prevailing here after the battle.",
+          "shows": "The commander's own caution."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Ten non-combatants were killed at Ocotal, only one of them by U.S. forces, as the Marine commander reported.",
+      "label": "contested",
+      "why": "The only evidence is the commander's own reports, and they do not agree. A week before giving this count he wrote that townspeople admitted fourteen citizens dead and that there must be many more. No Nicaraguan account is among the sources.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Capt. G. D. Hatfield, report of July 28, 1927",
+          "excerpt": "There were ten non-combatants killed during the action and three wounded.",
+          "shows": "The count."
+        },
+        {
+          "source": "s5",
+          "locator": "Capt. G. D. Hatfield, report of July 28, 1927",
+          "excerpt": "is the only civilian death our forces are responsible for, the others were killed by Sandino's men",
+          "shows": "Who he blamed."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "Capt. G. D. Hatfield, report of July 20, 1927",
+          "excerpt": "They admit fourteen dead and twenty wounded citizens of the town, so there must be many more that they have said nothing about.",
+          "shows": "His report of a week earlier."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Forty-seven Marines died in Nicaragua.",
+      "label": "well-documented",
+      "why": "A Marine Corps historian's article gives the figure. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "47 Marines died in Nicaragua",
+          "shows": "The figure."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "The Marines organized and trained a Nicaraguan National Guard led by Marine officers.",
+      "label": "well-documented",
+      "why": "Two military historians' articles describe it.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Lt. Col. Michael D. Russ, Marine Corps History, Summer 2016",
+          "excerpt": "an all-volunteer, nonpartisan force led by Marine commissioned and noncommissioned officers",
+          "shows": "Who led it."
+        },
+        {
+          "source": "s2",
+          "locator": "Mark R. Folse, Naval History, August 2021",
+          "excerpt": "building a Nicaraguan national guard",
+          "shows": "A second account."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
