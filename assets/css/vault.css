@@ -20,14 +20,12 @@
 .vault-ask a{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;align-items:center;height:100%;padding:0 14px 0 0;overflow:hidden;border:1px solid #443e36;border-radius:10px;background:#161413;color:var(--text);font:500 16.5px/1.3 var(--serif);text-decoration:none;transition:border-color .2s,background .2s}
 .vault-ask a:hover,.vault-ask a:focus-visible{border-color:var(--accent);background:#201d1a;color:#f1d4a8}
 .vault-ask img{display:block;width:68px;height:100%;min-height:68px;object-fit:cover}
-.vault-counts{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.vault-counts{flex:1 1 420px;margin:0;font-size:14px;color:var(--muted)}
 .vault-counts b{color:var(--text);font-variant-numeric:tabular-nums}
-.vault-sub{color:var(--muted);font-size:14px;margin:3px 0 0;text-wrap:balance}
 .vault-home{display:none}
 
 .vault-begin{padding:clamp(22px,2.4vw,38px) 0 clamp(38px,4.4vw,64px)}
 .vault-begin h2{text-align:center;margin:0 0 22px}
-.vault-records-head h2{margin:0 0 20px}
 .vault-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
 .vault-door,.vault-side{position:relative;min-width:0}
 .vault-door img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:10px;margin-bottom:14px;background:#11100f;box-shadow:0 0 0 1px #ffffff1c;transition:filter .2s}
@@ -40,27 +38,25 @@
 .vault-day h3 a,.vault-door h3 a,.vault-side h3 a{color:var(--text);text-decoration:none}
 .vault-day h3 a:hover,.vault-door:hover h3 a,.vault-side:hover h3 a{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
 
-/* Secrets Exposed and the Claims Observatory, which live in the Vault, and the records by era. */
-.vault-kept{border-top:1px solid var(--line);padding:clamp(28px,3.2vw,46px) 0 clamp(34px,4vw,56px)}
-.vault-kept>h2{margin:0 0 20px}
-.vault-kept-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
-.vault-kept-door{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:20px 22px;border:1px solid #443e36;border-radius:10px;background:#151412}
-.vault-kept-door:hover{border-color:var(--accent)}
-.vault-kept-door img{display:block;width:96px;height:96px;object-fit:contain}
-.vault-kept-door h3{font-size:26px;margin:0 0 6px}
-.vault-kept-door h3 a{color:var(--text);text-decoration:none}
-.vault-kept-door h3 a::after{content:"";position:absolute;inset:0;border-radius:10px}
-.vault-kept-door:hover h3 a{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
-.vault-kept-door p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
-.vault-kept-door b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
-.vault-kept-links{display:flex;flex-wrap:wrap;gap:0 5px;align-items:center}
-.vault-kept-links a{position:relative;z-index:1;margin-left:14px;padding:5px 0;text-underline-offset:4px}
-.vault-eras-title{font-size:20px;margin:30px 0 12px;scroll-margin-top:90px}
+/* The seven collections: each filters the records below. */
+.vault-shelf{padding:clamp(20px,2.2vw,34px) 0 0}
+.vault-shelf>h2{margin:0 0 14px}
+.library-immersive .vault-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;overflow:visible;padding:0}
+.vault .vault-tiles button{display:grid;justify-items:center;align-content:start;gap:7px;min-height:126px;padding:13px 7px 11px;border-radius:10px;font:600 14px/1.25 var(--sans);white-space:normal;text-align:center;color:var(--text)}
+.vault-tiles button:hover{border-color:var(--accent);background:#201d1a}
+.vault-tiles img{width:48px;height:48px;object-fit:contain}
+.vault-tiles small{min-height:1.4em;margin-top:-4px;font:500 13px/1.4 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.vault-shelf .library-out,.vault-shelf .claims-note{margin-top:12px}
+.vault-new{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.vault-new a{display:inline-block;padding:6px 2px}
+.vault-kept{padding:4px 18px 18px}
+.vault-kept h3{font:600 13px/1.4 var(--sans);letter-spacing:0;color:#c9a46a;margin:0 0 8px;scroll-margin-top:90px}
 .vault-eras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .vault-eras a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;min-height:48px;padding:12px 14px;border:1px solid #443e36;border-radius:8px;background:#151412;color:var(--text);font:600 14px/1.5 var(--sans);text-decoration:none}
 .vault-eras a:is(:hover,:focus-visible){border-color:var(--accent);background:#201d1a}
 .vault-eras small{font-weight:500;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.vault-eras-all{margin:12px 0 0;font-size:14px}.vault-eras-all a{display:inline-block;padding:5px 0;text-underline-offset:4px}
+.vault-eras a[aria-current]{border-color:var(--accent);background:#c9a46a26}
+.vault-eras-all{margin:8px 0 0;font-size:14px}.vault-eras-all a{display:inline-block;padding:5px 0;text-underline-offset:4px}
 .theme-note.home-note{align-items:center;padding:14px 0 20px}
 .home-note img{flex:none;width:72px;height:72px;object-fit:contain}
 .vault-more{border-top:1px solid var(--line);padding:clamp(28px,3.2vw,46px) 0 clamp(34px,4vw,56px)}
@@ -87,9 +83,8 @@
 .vault-side .vault-credit{margin-top:7px}
 .vault-credit a{position:relative;z-index:1}
 
-.vault-records-head{border-top:1px solid var(--line);padding-top:clamp(28px,3.2vw,44px);scroll-margin-top:20px}
 /* Browse by theme: sixteen subjects that narrow the records below. */
-.vault-themes{margin-bottom:22px;scroll-margin-top:92px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.vault-themes{margin-block:14px 18px;scroll-margin-top:92px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .vault-themes summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 18px;cursor:pointer;list-style:none;font:500 20px/1.3 var(--serif)}
 .vault-themes summary::-webkit-details-marker{display:none}
 .vault-themes summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
@@ -119,24 +114,83 @@
 .vault-pictures ul{margin:0;padding-left:18px;columns:2 380px;column-gap:44px}
 .vault-pictures li{margin:0 0 6px;break-inside:avoid;overflow-wrap:anywhere}
 
+/* Suggestions made from what is listed. */
+.library-narrow>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.library-narrow h3{flex:0 0 74px;margin:0;font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--muted)}
+.library-narrow button{min-height:40px;padding:7px 13px;border:1px solid #443e36;border-radius:8px;background:#151412;font-weight:600;font-size:14px;text-align:left}
+.library-narrow button:hover{border-color:var(--accent);background:#201d1a}
+.library-narrow button small{margin-left:4px;font-weight:500;color:var(--muted)}
+#library-count:focus{outline:none}
+.set-note{padding:22px 0 0}.set-note img{flex:none}
+
+/* The table: one record to a line, for comparing. */
+.library-immersive .result-list.table-view{display:block;overflow-x:auto}
+.vault-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.vault-table caption{padding:0 0 10px;text-align:left;font-size:13px;color:var(--muted)}
+.vault-table :is(th,td){padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.vault-table thead th{border-bottom-color:#5a5146;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.vault-table thead button{padding:4px 0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:4px}
+.vault-table [aria-sort]{color:var(--text)}
+.vault-table [aria-sort] button::after{content:"";display:inline-block;margin-left:7px;border:4px solid transparent;border-bottom-color:currentColor;transform:translateY(-3px)}
+.vault-table [aria-sort=descending] button::after{border-color:currentColor transparent transparent;transform:translateY(2px)}
+.vault-table tbody th{min-width:230px;width:30%}
+.vault-table tbody th>a{font:500 17px/1.3 var(--serif);color:var(--text)}
+.vault-table tbody th>span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.vault-table tbody tr:hover{background:#171513}
+.vault-table .record-row-do{white-space:nowrap}
+.vault-table .record-row-do button{min-height:34px;margin:0 6px 4px 0;padding:5px 9px;border:1px solid #443e36;border-radius:6px;background:#151412;font-size:12.5px}
+.vault-table .is-established,.vault-table .is-well-documented{color:#b9dcc5}.vault-table .is-contested{color:#e6cf93}.vault-table :is(.is-unproven,.is-disproven){color:#e4b1a4}
+.vault-none{color:var(--muted)}
+.vault-hush{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.vault-method{border-top:1px solid var(--line);margin-top:34px!important;padding:clamp(26px,3vw,44px) 0 8px}
+.vault-method h2{margin:0}
+.vault-method header p{margin:8px 0 20px;max-width:72ch;color:#d2cabd}
+.vault-method dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;margin:0 0 24px}
+.vault-method dt a{font-weight:600}.vault-method dd{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.vault-method ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px}
+.vault-method li a{display:block;padding:4px 0;font:500 18px/1.3 var(--serif)}.vault-method li span{font-size:14px;line-height:1.5;color:var(--muted)}
+
 /* Searching, or opening a link with filters in it: only the search box and the results. */
 .vault-browsing .vault>.vault-hero{margin-inline:var(--edge);padding:30px 0 22px;text-align:left}
 .vault-browsing .vault-intro,.vault-browsing .vault .vault-hero .searchbar{max-width:none}
 .vault-browsing .vault h1{font-size:clamp(32px,3.4vw,44px);margin:0 0 16px}
-.vault-browsing :is(.vault-wall,.vault-lead,.vault-sub,.vault-ask,.vault-counts,.vault-begin,.vault-kept,.vault-more,.vault-records-head,.vault-pictures,.vault-intro .eyebrow){display:none}
+.vault-browsing :is(.vault-wall,.vault-lead,.vault-new,.vault-shelf>h2,.vault-pictures,.vault-intro .eyebrow){display:none}
+.vault-browsing .vault-shelf{padding-top:0}
+.vault-browsing .vault .vault-tiles button{grid-template-columns:26px auto;align-items:center;align-content:center;justify-content:center;gap:0 9px;min-height:52px;padding:6px 8px;text-align:left}
+.vault-browsing .vault-tiles img{width:26px;height:26px;grid-row:1/3}.vault-browsing .vault-tiles small{grid-column:2;justify-self:start;margin:0;min-height:0;font-size:12px}
+.vault-browsing .library-top-tools{margin-top:16px}
+.vault .home-note{padding-top:20px}
 .vault-browsing .vault-home{display:inline-block;margin-top:12px;font-size:14px}
 
-@media(min-width:1251px){.library-immersive .library-top-tools>.library-categories{flex:1 1 auto}}
 @media(max-width:1150px){
 .vault-more-grid{grid-template-columns:minmax(0,1fr)}
 .vault-eras{grid-template-columns:repeat(3,minmax(0,1fr))}
 .vault-sides{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+.library-immersive .vault-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.vault-method dl,.vault-method ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px){
 .vault-ask ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vault-wall{background:url(../img/vault-wall-small.webp) 50% 0/max(100%,820px) auto;opacity:.32;-webkit-mask:linear-gradient(#000,#0000 88%);mask:linear-gradient(#000,#0000 88%)}
 }
 @media(max-width:650px){
+.library-immersive .vault-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vault .vault-tiles button{grid-template-columns:34px minmax(0,1fr) auto;align-items:center;align-content:center;justify-items:start;gap:9px;min-height:52px;padding:6px 10px;font-size:13.5px;text-align:left}
+.vault-tiles button:first-child{grid-column:1/-1}
+.vault-tiles img{width:34px;height:34px}.vault-tiles small{margin:0;font-size:12.5px}
+.vault-kept{padding-inline:10px}
+.library-narrow h3{flex-basis:100%}.library-narrow button{min-height:44px}
+.vault-table thead{display:none}
+.vault-table,.vault-table :is(tbody,tr,th,td,caption){display:block;width:auto}
+.vault-table tr{padding:14px 0;border-bottom:1px solid var(--line)}
+.vault-table tbody :is(th,td){min-width:0;width:auto;padding:0;border:0}
+.vault-table tbody th{margin-bottom:7px}
+.vault-table td[data-label]{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}
+.vault-table td[data-label]::before{content:attr(data-label);color:var(--muted)}
+.vault-table .record-row-do{margin-top:9px}.vault-table .record-row-do button{min-height:44px;padding-inline:14px}
 .vault.container{--edge:4vw}
 .vault>.vault-hero{padding-inline:4vw}
 .vault h1{font-size:46px}
@@ -149,11 +203,6 @@
 .vault-door img{margin-bottom:11px}
 .vault-door h3{font-size:24px;margin-bottom:3px}
 .vault-more>header h2{font-size:25px}
-.vault-kept-doors{grid-template-columns:minmax(0,1fr)}
-.vault-kept-door{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px;align-items:start}
-.vault-kept-door img{width:64px;height:64px}
-.vault-kept-door h3{font-size:23px}
-.vault-kept-links a{margin-left:0;flex-basis:100%}
 .vault-eras{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vault-themes summary{padding-inline:14px}#theme-list{padding-inline:10px}.vault-themes-note{padding-inline:14px}
 .theme-group ul{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -162,5 +211,11 @@
 .vault-day>div{padding:4px 16px 20px}
 .vault-sides{grid-template-columns:minmax(0,1fr)}
 .vault-side{grid-template-columns:112px minmax(0,1fr);column-gap:15px}
+}
+/* On a phone the collections slide sideways above a list of results, so that the results stay near. */
+@media(max-width:650px){
+.vault-browsing .library-immersive .vault-tiles,.vault-browsing .library-immersive.vault .vault-tiles{display:flex;overflow-x:auto;gap:7px;padding-bottom:5px}
+.vault-browsing .vault .vault-tiles button{display:flex;flex:none;min-height:44px;gap:8px;padding:6px 12px}
+.vault-browsing .vault-tiles img{display:none}
 }
 @media(prefers-reduced-motion:reduce){.vault-door img,.vault-ask a{transition:none}}
