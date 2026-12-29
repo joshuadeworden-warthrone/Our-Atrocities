@@ -143,6 +143,7 @@ body:not([data-mode=watch]) .mu-evidence{display:none}body:not([data-mode=watch]
 .mu-care{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;padding:9px 4vw;background:#1a1512;color:#dccbb4;font-size:14px}
 .mu-care p{margin:0}
 .mu-under{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;margin:0;padding:9px var(--edge);font-size:13px;color:var(--muted)}
+.mu-globe{display:inline-flex;align-items:center;gap:7px}.mu-globe[hidden]{display:none}.mu-globe svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
 .mu-under b{display:none;font-weight:500;color:var(--text)}
 .mu-say{color:#efd5a9}.mu-only-small{display:none}
 
@@ -305,7 +306,7 @@ body:not([data-mode=watch]) .mu-evidence{display:none}body:not([data-mode=watch]
 .mu-caption{grid-row:2;align-self:start;margin:0;padding:10px 4vw 8px;min-height:3em;box-sizing:content-box;font-size:16px;transform:none!important}.mu-caption span{background:none;padding:0}.mu-caption span:empty{display:none}
 .mu-only-small{display:inline}.mu-where{display:none}.mu-bar{padding-top:20px;padding-bottom:0}
 .mu-poster{position:absolute}
-.mu-screen:has(.mu-poster:not([hidden])) .mu-stage,.mu-screen:has(.mu-end:not([hidden])) .mu-stage{aspect-ratio:auto;height:min(118vw,72svh)}
+.mu-screen:has(.mu-poster:not([hidden])) .mu-stage,.mu-screen:has(.mu-end:not([hidden])) .mu-stage{aspect-ratio:auto;height:min(118vw,72svh)}.mu-screen:has(.mu-end:not([hidden])) .mu-stage{height:min(134vw,72svh)}
 .mu-screen:has(.mu-poster:not([hidden])) .mu-caption{display:none}
 .mu-tag>span,.mu-evidence span span{display:none}.mu-under b{display:block}.mu-under .mu-link{align-self:end}.mu-under{min-height:78px;align-content:start}
 /* On a small picture the offer to look closer is a sign in the corner, not a banner over the object */
@@ -340,3 +341,4 @@ body:not([data-mode=watch]) .mu-evidence{display:none}body:not([data-mode=watch]
 .mu-opening.is-paused::after{content:"";position:absolute;left:50%;top:50%;margin:-26px 0 0 -16px;border-style:solid;border-width:26px 0 26px 42px;border-color:transparent transparent transparent #f4ecdbd9}
 .mu-screen.is-opening :is(.mu-bar,.mu-caption,.mu-through,.mu-care,.mu-evidence,.mu-closer,.mu-tag){visibility:hidden}
 .mu-screen.is-opening #mu-credit{visibility:hidden}
+@media(max-width:360px){.mu-end>div{padding:0 12px 64px}.mu-end .mu-start{gap:6px;margin:10px 0}.mu-end .btn{padding:7px 14px;min-height:36px}.mu-end .mu-related{margin:8px 0 0}}

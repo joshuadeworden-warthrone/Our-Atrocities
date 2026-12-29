@@ -400,7 +400,28 @@
     ]
    },
    "region": "europe",
-   "thumb": "assets/museum/galileo/scene-one-night.webp"
+   "thumb": "assets/museum/galileo/scene-one-night.webp",
+   "globe": {
+    "line": 3,
+    "name": {
+     "en": "Padua",
+     "es": "Padua"
+    },
+    "place": {
+     "en": "Italy, then in the Republic of Venice",
+     "es": "Italia, entonces en la República de Venecia"
+    },
+    "lat": 45.4,
+    "lng": 11.876,
+    "altitude": 0.24,
+    "year": 1610,
+    "point": {
+     "text": {
+      "en": "The point is the old city, where the Originals opening of this film comes down.",
+      "es": "El punto es la ciudad antigua, donde baja la apertura de esta película."
+     }
+    }
+   }
   },
   {
    "id": "old-sky",
@@ -1432,7 +1453,30 @@
     ]
    },
    "region": "europe",
-   "thumb": "assets/museum/galileo/scene-wandering.webp"
+   "thumb": "assets/museum/galileo/scene-wandering.webp",
+   "globe": {
+    "line": 5,
+    "name": {
+     "en": "Florence",
+     "es": "Florencia"
+    },
+    "place": {
+     "en": "Italy, then ruled by the Medici",
+     "es": "Italia, entonces gobernada por los Médici"
+    },
+    "lat": 43.78,
+    "lng": 11.25,
+    "altitude": 0.24,
+    "year": 1610,
+    "point": {
+     "text": {
+      "en": "The point is the city of Florence.",
+      "es": "El punto es la ciudad de Florencia."
+     },
+     "source": "https://www.naturalearthdata.com/",
+     "by": "Natural Earth"
+    }
+   }
   },
   {
    "id": "center",
@@ -1650,7 +1694,30 @@
     ]
    },
    "region": "europe",
-   "thumb": "assets/museum/galileo/scene-center.webp"
+   "thumb": "assets/museum/galileo/scene-center.webp",
+   "globe": {
+    "line": 4,
+    "name": {
+     "en": "Rome",
+     "es": "Roma"
+    },
+    "place": {
+     "en": "Italy, then the city of the popes",
+     "es": "Italia, entonces la ciudad de los papas"
+    },
+    "lat": 41.8979,
+    "lng": 12.4813,
+    "altitude": 0.24,
+    "year": 1611,
+    "point": {
+     "text": {
+      "en": "The point is the city of Rome.",
+      "es": "El punto es la ciudad de Roma."
+     },
+     "source": "https://www.naturalearthdata.com/",
+     "by": "Natural Earth"
+    }
+   }
   },
   {
    "id": "venus",
@@ -2240,7 +2307,30 @@
     ]
    },
    "region": "europe",
-   "thumb": "assets/museum/galileo/scene-trial.webp"
+   "thumb": "assets/museum/galileo/scene-trial.webp",
+   "globe": {
+    "line": 2,
+    "name": {
+     "en": "Rome, the trial",
+     "es": "Roma, el juicio"
+    },
+    "place": {
+     "en": "Italy, then the city of the popes",
+     "es": "Italia, entonces la ciudad de los papas"
+    },
+    "lat": 41.8979,
+    "lng": 12.4813,
+    "altitude": 0.24,
+    "year": 1633,
+    "point": {
+     "text": {
+      "en": "The point is the city of Rome.",
+      "es": "El punto es la ciudad de Roma."
+     },
+     "source": "https://www.naturalearthdata.com/",
+     "by": "Natural Earth"
+    }
+   }
   },
   {
    "id": "proof",
@@ -2393,7 +2483,30 @@
     ]
    },
    "region": "europe",
-   "thumb": "assets/museum/galileo/scene-proof.webp"
+   "thumb": "assets/museum/galileo/scene-proof.webp",
+   "globe": {
+    "line": 1,
+    "name": {
+     "en": "London",
+     "es": "Londres"
+    },
+    "place": {
+     "en": "England",
+     "es": "Inglaterra"
+    },
+    "lat": 51.5019,
+    "lng": -0.1187,
+    "altitude": 0.3,
+    "year": 1729,
+    "point": {
+     "text": {
+      "en": "The point is the city of London.",
+      "es": "El punto es la ciudad de Londres."
+     },
+     "source": "https://www.naturalearthdata.com/",
+     "by": "Natural Earth"
+    }
+   }
   },
   {
    "id": "who-decides",

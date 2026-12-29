@@ -18,6 +18,7 @@ KIND = {"Peer-reviewed study": "Estudio revisado por pares", "Museum, university
 STRENGTH = {"strong": ("Strong evidence", "Pruebas sólidas"), "moderate": ("Good evidence, some doubt", "Buenas pruebas, alguna duda"), "contested": ("Contested", "En disputa"), "weak": ("Weak evidence", "Pruebas débiles"), "unknown": ("Unknown", "Se desconoce")}
 SORTS = {"fact": ("Established", "Establecido"), "reading": ("Interpretation", "Interpretación"), "contested": ("Contested", "En disputa"), "unsupported": ("Not supported", "Sin respaldo")}  # the same four are explained in assets/js/museum/lens.js
 TURNS = ("cross", "dip", "light", "push", "arrive", "lay", "trace", "open", "rebuild")  # as in assets/js/museum/stage.js
+MOVES = ("arrive", "compare")  # as in assets/js/expeditions.js
 PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Interpretation: our reconstruction", "Interpretación: nuestra reconstrucción"), "artwork": ("Interpretation: artwork made later", "Interpretación: obra de arte posterior"), "footage": ("Film footage", "Imágenes filmadas")}
 SKY = sorted((ROOT / "assets/js/observatory").glob("*.js"))  # the Observatory, for films with a sky
 SCRIPTS = ["timeline", "clock", "stage", "photo", "footage", "map", "diagrams", "solid", "newgrange", "gobekli", "ambience", "lens", "ruler", "takehome", "store", "viewer", "prologue", "player"]
@@ -97,6 +98,12 @@ def check(f):
         for c in s["claims"]:
             if c["line"] >= n or c["strength"] not in STRENGTH or c.get("sort") not in SORTS or not c["src"]: stop(f"a claim in {s['id']} needs a line, a strength, a sort and a source")
             cite(c["src"], s["id"])
+        g = s.get("globe")
+        if g:  # the place on the Historical Atlas (docs/museum.md, "Places on the globe")
+            if not all(0 <= i < n and s["lines"][i]["src"] or s["lines"][i].get("own") for i in [g["line"], *g.get("lines", [])]): stop(f"the place of {s['id']} names a line that does not exist or has no source")
+            if not (-90 <= g["lat"] <= 90 and -180 <= g["lng"] <= 180 and .13 < g["altitude"] < 2.5) or not g.get("point"): stop(f"the place of {s['id']} needs a position, a height and a word on how exact the point is")
+            if g.get("move", "arrive") not in MOVES or (g.get("move") == "compare") != ("other" in g): stop(f"the place of {s['id']} has an unknown move, or a comparison without its other place")
+            if not s.get("when"): stop(f"{s['id']} has a place on the globe but no time")
         for href, *_ in s["related"]:
             if not (ROOT / href.split("#")[0]).exists(): stop(f"{s['id']} links to {href}, which does not exist")
         for lang in ("en", "es"):
@@ -128,6 +135,21 @@ def check(f):
     standards = json.loads((ROOT / "data/classroom.json").read_text(encoding="utf-8"))["standards"]
     if set(f["guide"]["standards"]) - set(standards): stop("the study guide names a standard that data/classroom.json does not have")
     return standards
+
+def places(done):
+    """The films' places for the Historical Atlas, in the shape of its expeditions: data/atlas/film-places.json. Words, times and sources come from the film."""
+    out = []
+    for f in done:
+        stops, used = [], []
+        for s in f["scenes"]:
+            g = s.get("globe")
+            if not g: continue
+            said = [s["lines"][i] for i in g.get("lines", [g["line"]])]; used += [k for l in said for k in l["src"]]
+            stops.append({"id": s["id"], **{k: g[k] for k in ("line", "name", "place", "lat", "lng", "altitude", "point", "move", "other") if k in g}, "year": g.get("year"), "when": s["when"]["text"], "title": s["title"],
+                          "text": [{k: l[k] for k in ("en", "es", "src")} for l in said], "note": s["plain"], **({"care": s["care"]} if s.get("care") else {})})
+        if stops: out.append({"id": f["id"], "film": True, "title": f["title"], "years": f["period"], "lead": f["summary"], "question": f["question"], "stops": stops,
+                              "sources": {k: {x: f["sources"][k][x] for x in ("title", "publisher", "url")} for k in dict.fromkeys(used)}})
+    return {"films": out}
 
 def head(title, desc, seo, version, root, css, extra=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e_(title)} | Our Atrocities</title><meta name="description" content="{e_(desc)}">
@@ -217,7 +239,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <div class="mu-poster" id="mu-poster"><img src="{root}{small(poster)[0]}" srcset="{frames(poster, root)}" sizes="{FRAME}" alt="{e_(poster["alt"]["en"])}"{at_(f)} fetchpriority="high"><div><h1>{two(f["title"])}</h1><p>{two(f["question"])}</p>
 <p class="mu-start"><button type="button" class="btn primary" data-start="full">{es("Watch the film", "Ver la película")} · {longest} min</button><button type="button" class="btn" data-start="highlights">{es("Highlights", "Lo esencial")} · {best} min</button><button type="button" class="btn" data-start="explore">{es("Explore freely", "Explorar libremente")}</button><button type="button" class="btn" id="mu-resume" data-start="resume" hidden>{es("Go on from", "Seguir desde")} <span></span></button><button type="button" class="mu-link" data-start="described">{es("Watch with the pictures described aloud", "Ver con las imágenes descritas en voz alta")}</button></p></div></div>
 <div class="mu-ask" id="mu-ask" hidden></div>
-<div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button><button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p>{related}</div></div>
+<div class="mu-end" id="mu-end" hidden><div><p class="mu-big">{two(f["close"]["line"])}</p><p class="mu-start"><button type="button" class="btn primary" id="mu-again">{es("Watch again", "Ver otra vez")}</button>{f'<a class="btn" href="{root}atlas.html#film={f["id"]}">{es("Follow it on the globe", "Seguirla en el globo")}</a>' if any(x.get("globe") for x in f["scenes"]) else ""}<button type="button" class="btn" data-start="explore">{es("Look at the objects", "Mirar los objetos")}</button><a class="btn" href="#checks">{es("Check what you remember", "Comprobar lo que recuerdas")}</a>{"".join(f'<a class="btn" href="{root}{a}">{es(b, c)}</a>' for a, b, c in f["close"]["links"])}</p>{related}</div></div>
 </div>
 <p class="mu-caption" id="mu-caption" aria-hidden="true"><span></span></p>
 <div class="mu-through" aria-hidden="true"><i></i></div>
@@ -242,7 +264,7 @@ def exhibition(f, header, seo, version, footer, standards):
 </section>
 <div class="mu-dock" id="mu-dock" role="group" aria-label="Small player" data-es-label="Reproductor pequeño" hidden><button type="button" id="mu-dock-play" aria-label="Play">{icon(part("play", "is-play") + part("pause", "is-pause"))}</button><b id="mu-dock-name"></b><span id="mu-dock-time"></span><button type="button" class="mu-link" id="mu-dock-back">{es("Back to the film", "Volver a la película")}</button></div>
 <dialog class="mu-keys" id="mu-keys" aria-labelledby="mu-keys-h"><h2 id="mu-keys-h">{es("Keyboard", "Teclado")}</h2><dl>{key("K", "Play or pause", "Reproducir o pausar")}{key("J / L", "Ten seconds back or on", "Diez segundos atrás o adelante")}{key("P / N", "Previous or next scene", "Escena anterior o siguiente")}{key("1–9", "Go to a chapter", "Ir a un capítulo")}{key("C", "Subtitles", "Subtítulos")}{key("M", "Voice", "Voz")}{key("S", "Quiet sound", "Sonido suave")}{key("A", "Listen only", "Solo escuchar")}{key("F", "Full screen", "Pantalla completa")}{key("E", "Evidence for this moment", "Pruebas de este momento")}{key("O", "Sources for this scene", "Fuentes de esta escena")}{key("D", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{key("B", "Bookmark", "Marcar")}{key("?", "This list", "Esta lista")}</dl><button type="button" class="btn primary" id="mu-keys-close">{es("Close", "Cerrar")}</button></dialog>
-<p class="mu-under"><span id="mu-credit"></span><button type="button" class="mu-link mu-only-small" id="mu-sources-too">{es("Sources for this scene", "Fuentes de esta escena")}</button><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
+<p class="mu-under"><span id="mu-credit"></span><a class="mu-link mu-globe" id="mu-globe" href="{root}atlas.html" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c5.200 5 5.200 12 0 17c-5.200-5-5.200-12 0-17z"/></svg><span></span></a><button type="button" class="mu-link mu-only-small" id="mu-sources-too">{es("Sources for this scene", "Fuentes de esta escena")}</button><span class="mu-say" id="mu-say" role="status"></span><button type="button" class="mu-link" id="mu-link">{es("Copy link to this moment", "Copiar enlace a este momento")}</button></p>
 <noscript><p class="mu-under">The film needs JavaScript. Everything it says is written below, with every source.</p></noscript>
 <div class="mu-modes" role="tablist" aria-label="Ways to look" data-es-label="Formas de mirar"><button type="button" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="true" data-mode="watch">{es("Watch", "Ver")}</button><button type="button" role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="false" data-mode="explore">{es("Explore", "Explorar")}</button><button type="button" role="tab" id="tab-investigate" aria-controls="panel-investigate" aria-selected="false" data-mode="investigate">{es("Investigate", "Investigar")}</button></div>
 <button type="button" class="btn mu-return" id="mu-return" hidden></button>
@@ -316,6 +338,7 @@ def write(ctx):
     for f in done:
         standards = check(f)
         (ROOT / "museum" / f"{f['id']}.html").write_text(exhibition(f, ctx["header"]("../"), ctx["seo"](f["title"]["en"], f["summary"]["en"], f"museum/{f['id']}.html"), ctx["version"], ctx["footer"], standards), encoding="utf-8")
+    (ROOT / "data/atlas/film-places.json").write_text(json.dumps(places(done), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "museum.html").write_text(lobby(done, ctx["header"](""), ctx["seo"]("The Virtual Museum", "Documentary exhibitions you can watch, explore and question, with the evidence behind every claim.", "museum.html"), ctx["version"], ctx["footer"]), encoding="utf-8")
     return done
 

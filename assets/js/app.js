@@ -763,16 +763,19 @@
   };
   // Historical Expeditions (expeditions.js) are asked for when a reader opens one, or by a link: #expedition=<id>.<stop>.
   var expeditionsIn = null;
-  function openExpedition(id, stop) {
+  function openExpedition(id, stop, line, film) {
     if (TEXT_VIEW) return;
     if (!expeditionsIn) {
       expeditionsIn = addPart('expeditions').then(function () { return window.OAExpeditions.start(expeditionHost, stamp()); });
       expeditionsIn.catch(function () { expeditionsIn = null; });
     }
     var b = $('open-expeditions'); b.setAttribute('aria-busy', 'true');
-    expeditionsIn.then(function () { b.removeAttribute('aria-busy'); window.OAExpeditions.open(id, stop); }, function () { location.href = 'expeditions/' + (id || 'the-road-to-the-bomb') + '.html'; });
+    expeditionsIn.then(function () { b.removeAttribute('aria-busy'); window.OAExpeditions.open(id, stop, line); }, function () { location.href = (film ? 'museum/' : 'expeditions/') + (id || 'the-road-to-the-bomb') + '.html'; });
   }
-  function expeditionLink() { var m = /[#&]expedition=([\w-]+)(?:\.(\d+))?/.exec(location.hash); return m ? { id: m[1], stop: +m[2] || 0 } : null; }
+  function expeditionLink() {   // #expedition=<id>.<stop>, or #film=<id>.<scene>.<line> from a documentary
+    var m = /[#&]expedition=([\w-]+)(?:\.(\d+))?/.exec(location.hash), f = /[#&]film=([\w-]+)(?:\.([\w-]+))?(?:\.(\d+))?/.exec(location.hash);
+    return m ? { id: m[1], stop: +m[2] || 0 } : f ? { id: f[1], stop: f[2] || 0, line: +f[3] || 0, film: true } : null;
+  }
   var expeditionHost = Object.assign({}, layersHost, {
     hold: function () { flight++; if (globe) globe.controls().autoRotate = false; if (window.OAMotion) window.OAMotion.stop(); },
     year: function (y) { if (window.OABorders && window.OABorders.wanted() !== y) window.OABorders.set(y); },
@@ -2532,13 +2535,13 @@
     new MutationObserver(syncOpen).observe($('story'), { attributes: true, attributeFilter: ['hidden'], childList:true }); syncOpen();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     if (lessonLink) startTour(lessonLink, true);
-    if (expedition) { writeHash(); openExpedition(expedition.id, expedition.stop); }
+    if (expedition) { writeHash(); openExpedition(expedition.id, expedition.stop, expedition.line, expedition.film); }
     $('open-expeditions').addEventListener('click', function () { openExpedition(); });
     window.addEventListener('hashchange', function () {
       knownHash = location.hash;
       var trip = /[#&]travel=([\w-]+)/.exec(location.hash);
       if (trip && window.OAMotion) { writeHash(); window.OAMotion.travel({ place: trip[1], pace: 'standard' }); return; }
-      var journey = expeditionLink(); if (journey) { writeHash(); openExpedition(journey.id, journey.stop); return; }
+      var journey = expeditionLink(); if (journey) { writeHash(); openExpedition(journey.id, journey.stop, journey.line, journey.film); return; }
       var link = lessonFromHash();
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();
