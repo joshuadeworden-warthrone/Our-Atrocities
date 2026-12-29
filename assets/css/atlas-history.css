@@ -281,3 +281,6 @@ body:not(.timeline-open) .timeline{display:none!important}
 /* What a way in lies over steps aside while it is open. */
 .oa-institution body.discover-open :is(.timeline,.oa-atlas-status),body.discover-open .oam-ladder{display:none!important}
 @media(max-width:900px){.oa-institution body.discover-open :is(.legend,.oa-canvas-tools,.foot),.oa-institution body.filters-open .foot{display:none!important}}
+/* How many filters are on: a mark on the button's corner, so the bar never moves when it arrives. */
+.oa-institution .oa-mapbar #toggle-filters{position:relative}
+#filter-count{position:absolute;right:-7px;top:-8px;min-width:19px;padding:0 5px;border-radius:10px;background:#e0a458;color:#17120a;font:700 12px/19px var(--oa-sans);text-align:center}#filter-count:empty{display:none}

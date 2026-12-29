@@ -14,9 +14,10 @@ const isScript=/\.m?js(\?|$)/,early=/\/prefs\.js/;   // prefs.js sits in the hea
 const FRAME=['.topbar','.brand h1','.brand p','.brand-mark','#theia','#theia-toggle','.oa-institution-nav>a','.cc-launch','#open-settings','.oa-mapbar','[data-discover]','#open-about','#toggle-filters','.oa-view-switch','.oa-map-control','.oa-layer-panel','#story'];
 const frame=page=>page.evaluate(sels=>{const out={};for(const s of sels)document.querySelectorAll(s).forEach((el,i)=>{
   const r=el.getBoundingClientRect(),shown=r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';
-  const words=/story|topbar|mapbar/.test(s)?'':el.textContent.trim().replace(/\s+/g,' ');
+  const words=/story|topbar|mapbar/.test(s)||el.id==='discover-period'?'':el.textContent.trim().replace(/\s+/g,' ');
+  // The chosen years join the last button of the bar, where nothing stands after it, and the number of filters sits on a corner.
   // The story panel keeps its place; its height may follow its text.
-  out[s+'#'+i]=shown?[Math.round(r.x),s==='#story'?'':Math.round(r.y),Math.round(r.width),s==='#story'?'':Math.round(r.height),s==='.oa-layer-panel'?'':words].join(' '):'not shown';});
+  out[s+'#'+i]=shown?[Math.round(r.x),s==='#story'?'':Math.round(r.y),el.id==='discover-period'?'':Math.round(r.width),s==='#story'?'':Math.round(r.height),s==='.oa-layer-panel'||el.id==='toggle-filters'?'':words].join(' '):'not shown';});
   return out;},FRAME);
 // A clean Earth from the first paint on, unless the address asks for records.
 const pressed=page=>page.evaluate(()=>document.body.classList.contains('atlas-quiet')?'a clean Earth':'records');
@@ -55,7 +56,7 @@ for(const w of [1280,390])jobs.push(async()=>{const context=await browser.newCon
   await page.click('#ack');check(await page.isVisible('.pf-text')&&!await page.isVisible('.pf-note'),`profile at ${w}: Continue reading opens the story`);await context.close();});
 jobs.push(async()=>{const {page,done}=await held('atlas.html',{locale:'es-ES'});
   const t=await page.evaluate(()=>['.oa-institution-nav','.section-btn','.discover','#oa-atlas-loading','#toggle-filters'].map(s=>document.querySelector(s).textContent.trim()).join(' '));
-  check(/Bóveda de evidencias/.test(t)&&/Historia\b/.test(t)&&/Cargando el Atlas/.test(t)&&/Investigar/.test(t)&&!/History|Evidence Vault|Loading|Research/.test(t),`Spanish: first paint is in Spanish (${t.slice(0,90)}…)`);await done();});
+  check(/Bóveda de evidencias/.test(t)&&/Elige un tema/.test(t)&&/Cargando el Atlas/.test(t)&&/Investigar/.test(t)&&!/History|Evidence Vault|Loading|Research/.test(t),`Spanish: first paint is in Spanish (${t.slice(0,90)}…)`);await done();});
 // A Vault record page: finished header, title and content note before any script, and nothing moves afterwards.
 for(const w of [1280,390])jobs.push(async()=>{const context=await browser.newContext({viewport:{width:w,height:800}}),page=await context.newPage();
   let open;const gate=new Promise(r=>{open=r;});await page.route(isScript,async r=>{if(!/\/(prefs|record)\.js/.test(r.request().url()))await gate;await r.continue().catch(()=>{});});

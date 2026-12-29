@@ -685,6 +685,8 @@ def main():
     stamp_moving()
     import build_events_list
     print(f"Wrote data/events-list.json: {build_events_list.write() // 1024} KB")
+    import build_atlas_research
+    build_atlas_research.main()
     # index.html is the Evidence Vault (the home page). atlas.html is the globe.
     atlas_path = ROOT / "atlas.html"
     atlas_html = re.sub(r"<!-- row:start -->.*?<!-- row:end -->", lambda m: main_row("", "atlas.html"), atlas_path.read_text(encoding="utf-8"), count=1, flags=re.S)

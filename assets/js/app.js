@@ -805,6 +805,7 @@
   var expeditionsIn = null;
   function openExpedition(id, stop, line, film) {
     if (TEXT_VIEW) return;
+    discover('');
     if (!expeditionsIn) {
       expeditionsIn = addPart('expeditions').then(function () { return window.OAExpeditions.start(expeditionHost, stamp()); });
       expeditionsIn.catch(function () { expeditionsIn = null; });
@@ -2128,7 +2129,7 @@
     closeAboutPanel();
     if (tour.active) endTour();
     renderLessons();
-    $('lessons').hidden = false;
+    discover(''); $('lessons').hidden = false;
     var b = $('lessons-body').querySelector('button'); if (b) b.focus();
   }
   function setupLessons() {
@@ -2553,7 +2554,7 @@
   function showState() {
     var quiet = state.quiet && !tour.active, n = activeFilterCount(), body = document.body.classList;
     body.toggle('atlas-quiet', quiet); body.toggle('atlas-empty', quiet && !mapped.length);
-    $('filter-count').textContent = n ? '(' + n + ')' : '';
+    $('filter-count').textContent = n || ''; $('toggle-filters').setAttribute('aria-label', L('Research', 'Investigar') + (n ? ', ' + n + ' ' + L(n === 1 ? 'filter on' : 'filters on', n === 1 ? 'filtro activo' : 'filtros activos') : ''));
     if ($('topics').hidden) $('topics-open').hidden = tour.active;
     var period = state.from == null && state.to == null ? '' : fmtYear(state.from == null ? yearMin : state.from) + ' – ' + fmtYear(state.to == null ? yearMax : state.to);
     $('discover-period').querySelector('small').textContent = period;
