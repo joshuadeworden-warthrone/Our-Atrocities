@@ -6077,6 +6077,10 @@
   ]
  },
  "kind": "film",
+ "opening": {
+  "place": "manos",
+  "edition": "prestige"
+ },
  "regions": {
   "africa": {
    "en": "Africa",
@@ -6338,6 +6342,10 @@
   "related": "galileo"
  },
  "making": [
+  {
+   "en": "The opening before the film lands on the canyon of the Pinturas River as it is today, seen from a satellite. Its wheel of time begins at 3500 BCE, close to the first writing. The oldest hands in the cave are thousands of years older than any mark on it. The Earth: NASA Blue Marble, public domain. The ground: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021), CC BY 4.0, colors matched by us. The sound of the opening is computed and contains no recording.",
+   "es": "La apertura antes de la película llega al cañón del río Pinturas de hoy, visto desde un satélite. Su rueda del tiempo empieza en el 3500 a. C., cerca de la primera escritura. Las manos más antiguas de la cueva son miles de años anteriores a cualquiera de sus marcas. La Tierra: NASA Blue Marble, dominio público. El suelo: © proyecto ESA WorldCover 2021, contiene datos modificados de Copernicus Sentinel (2021), CC BY 4.0, con los colores ajustados por nosotros. El sonido de la apertura está calculado y no contiene ninguna grabación."
+  },
   {
    "en": "The drawings, the maps and the 3D scenes of Göbekli Tepe and Newgrange are ours. The 3D scenes follow published measurements. The shape of single stones, the light and the fire are our own, and the animal carvings of Göbekli Tepe are left out. Coastlines: Natural Earth.",
    "es": "Los dibujos, los mapas y las escenas 3D de Göbekli Tepe y Newgrange son nuestros. Las escenas 3D siguen medidas publicadas. La forma de cada piedra, la luz y el fuego son nuestros, y faltan los animales tallados de Göbekli Tepe. Costas: Natural Earth."

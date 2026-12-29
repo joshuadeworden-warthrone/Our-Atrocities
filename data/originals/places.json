@@ -1,0 +1,276 @@
+{
+ "about": "Places the Originals opening can travel to. bounds are [west, south, east, north] in degrees. altitude is where the camera ends, in Earth radii.",
+ "places": {
+  "rome": {
+   "id": "rome",
+   "name": "Rome",
+   "lat": 41.886325,
+   "lng": 12.485702,
+   "year": 1748,
+   "wheel": 1748,
+   "altitude": 0.000145,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [3.435874, 35.148991, 21.53553, 48.623659]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [9.1071, 39.371054, 15.864304, 44.401596]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [11.279058, 40.988014, 13.692346, 42.784636]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [12.099576, 41.598865, 12.871828, 42.173785]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [12.401237, 41.823443, 12.570167, 41.949207]
+    }
+   ],
+   "history": [
+    {
+     "file": "plan-1748.webp",
+     "bounds": [12.471825, 41.875995, 12.499578, 41.896656],
+     "caption": "Plan by Giambattista Nolli"
+    }
+   ],
+   "when": "1748",
+   "spot": "Between the Colosseum, the Circus Maximus and the Tiber",
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [
+    "short",
+    "standard",
+    "prestige"
+   ],
+   "pictures": {
+    "title": "Nuova Pianta di Roma, plate 8 of 12",
+    "maker": "Giambattista Nolli",
+    "date": "1748",
+    "license": "Public domain",
+    "link": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Nolli-Nuova_Pianta_di_Roma_(1748)_08-12.JPG",
+    "via": "Scan on Wikimedia Commons",
+    "note": "Tinted like paper for the film. Nolli drew north about 13 degrees away from today's; the plan is turned to match the ground.",
+    "fit": "Placed by four landmarks that still stand (the Colosseum, the Arch of Constantine, Santo Stefano Rotondo, the Temple of Hercules): each lands within about 8 meters."
+   },
+   "tone": {
+    "base": [0.2371, 0.2586, 0.1301],
+    "true": [0.4254, 0.4441, 0.3407],
+    "power": 1.743
+   },
+   "tint": [0.86, 0.79, 0.66]
+  },
+  "hiroshima": {
+   "id": "hiroshima",
+   "name": "Hiroshima",
+   "lat": 34.3948,
+   "lng": 132.4547,
+   "year": 1945,
+   "wheel": 1945,
+   "altitude": 0.00031,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [124.289865, 27.657466, 140.619535, 41.132134]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [129.406495, 31.879529, 135.502905, 36.910071]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [131.366055, 33.496489, 133.543345, 35.293111]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [132.106334, 34.10734, 132.803066, 34.68226]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [132.378495, 34.331918, 132.530905, 34.457682]
+    }
+   ],
+   "history": [
+    {
+     "file": "before.webp",
+     "bounds": [132.429704, 34.373617, 132.475349, 34.411476],
+     "caption": "1945, before the bombing"
+    },
+    {
+     "file": "after.webp",
+     "bounds": [132.429704, 34.373617, 132.475349, 34.411476],
+     "caption": "August 1945, after the bombing"
+    }
+   ],
+   "when": "August 6, 1945",
+   "spot": "Below the explosion, near Shima Hospital",
+   "record": "events/hiroshima-nagasaki.html",
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [
+    "remembrance"
+   ],
+   "pictures": {
+    "title": "Hiroshima, Pre-Strike Mosaic and Post Strike Mosaic",
+    "maker": "United States Army Air Forces",
+    "date": "1945",
+    "license": "Public domain (work of the United States government)",
+    "link": "https://commons.wikimedia.org/wiki/File:Hiroshima_Pre-Strike_Mosaic_-_Hiroshima_Post_Strike_Mosaic_6_Aug_45.jpg",
+    "via": "Scan by Barry Lawrence Ruderman Antique Maps, on Wikimedia Commons",
+    "fit": "Fitted by Claude to today's river banks (OpenStreetMap, through Overture Maps). Before to after: half of the check points agree within 4 m, nine in ten within 8 m. Against today's banks: half within 14 m, nine in ten within 48 m.",
+    "note": "The second sheet is titled 6 August 1945, the day of the attack. The photographs may have been taken a day or more later."
+   },
+   "tone": {
+    "base": [0.1486, 0.2051, 0.0852],
+    "true": [0.3787, 0.423, 0.3329],
+    "power": 1.398
+   },
+   "tint": [0.6, 0.6, 0.585]
+  },
+  "padua": {
+   "id": "padua",
+   "name": "Padua",
+   "lat": 45.4,
+   "lng": 11.876,
+   "year": 1610,
+   "wheel": 1610,
+   "small": true,
+   "altitude": 0.0009,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [2.28075, 38.662666, 21.47125, 52.137334]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [8.293773, 42.884729, 15.458227, 47.915271]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [10.596633, 44.501689, 13.155367, 46.298311]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [11.466603, 45.11254, 12.285397, 45.68746]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [11.786444, 45.337118, 11.965556, 45.462882]
+    }
+   ],
+   "history": [],
+   "when": "January 7, 1610",
+   "spot": "The old city, where Galileo taught",
+   "note": "The city today, from a satellite",
+   "es": {
+    "name": "Padua",
+    "when": "7 de enero de 1610",
+    "note": "La ciudad hoy, vista desde un satélite"
+   },
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [],
+   "tone": {
+    "base": [0.219, 0.2449, 0.1172],
+    "true": [0.4053, 0.4293, 0.3307],
+    "power": 1.725
+   },
+   "tint": [0.25, 0.32, 0.5],
+   "dusk": 0.9
+  },
+  "manos": {
+   "id": "manos",
+   "name": "Cueva de las Manos",
+   "lat": -47.155,
+   "lng": -70.66,
+   "year": -3300,
+   "wheel": -3300,
+   "small": true,
+   "altitude": 0.0012,
+   "satellite": [
+    {
+     "file": "sat-a.webp",
+     "km": 1500,
+     "bounds": [-80.567591, -53.892334, -60.752409, -40.417666]
+    },
+    {
+     "file": "sat-b.webp",
+     "km": 560,
+     "bounds": [-74.358834, -49.670271, -66.961166, -44.639729]
+    },
+    {
+     "file": "sat-c.webp",
+     "km": 200,
+     "bounds": [-71.981012, -48.053311, -69.338988, -46.256689]
+    },
+    {
+     "file": "sat-d.webp",
+     "km": 64,
+     "bounds": [-71.082724, -47.44246, -70.237276, -46.86754]
+    },
+    {
+     "file": "sat-e.webp",
+     "km": 14,
+     "bounds": [-70.752471, -47.217882, -70.567529, -47.092118]
+    }
+   ],
+   "history": [],
+   "when": "Patagonia, Argentina. Hands painted about 9,300 to 1,300 years ago",
+   "spot": "The canyon of the Pinturas River",
+   "note": "The canyon today, from a satellite",
+   "es": {
+    "name": "Cueva de las Manos",
+    "when": "Patagonia, Argentina. Manos pintadas hace unos 9.300 a 1.300 años",
+    "note": "El cañón hoy, visto desde un satélite"
+   },
+   "ground": {
+    "title": "ESA WorldCover Sentinel-2 composite, 2021",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
+    "license": "CC BY 4.0",
+    "changes": "Cropped to five nested squares. From high up its colors are matched to the NASA Blue Marble; closer in they return to the satellite's own. Open sea without satellite data takes the sea color of the Blue Marble.",
+    "link": "https://esa-worldcover.org/"
+   },
+   "editions": [],
+   "tone": {
+    "base": [0.2977, 0.2764, 0.1881],
+    "true": [0.465, 0.439, 0.3382],
+    "power": 1.347
+   },
+   "tint": [0.86, 0.79, 0.66]
+  }
+ }
+}

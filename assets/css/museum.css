@@ -328,3 +328,15 @@ body:not([data-mode=watch]) .mu-evidence{display:none}body:not([data-mode=watch]
 .mu-seen{margin:10px 0 10px 30px;padding-left:12px;border-left:2px solid #4d473e;color:var(--muted);font-size:15px}.mu-seen b{font-weight:600;color:#d8c49b}
 @media(max-height:500px) and (min-width:701px){#mu-prev,#mu-sources,.mu-where{display:none}.mu-only-small{display:inline}.mu-bar{gap:0}.mu-bar>button,.mu-settings>summary{min-width:38px}}
 @media(min-width:701px){.has-lens .mu-where{display:none}.has-lens .mu-bar{gap:0}}
+
+/* The Originals opening before a film */
+@font-face{font-family:"OA Cinzel";font-weight:600;font-display:swap;src:url(../originals/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"OA Cinzel";font-weight:500;font-display:swap;src:url(../originals/cinzel-latin-500-normal.woff2) format("woff2")}
+.mu-screen:focus{outline:0}
+.mu-opening{inset:0;z-index:55;overflow:hidden;background:#000;cursor:default}.mu-opening.is-loading{background:#070706b8}
+.mu-opening canvas{position:absolute;inset:0;width:100%;height:100%}.mu-opening.is-loading canvas{visibility:hidden}
+.mu-opening-wait{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:clamp(16px,2vw,21px);color:#e9dfc8}
+.mu-opening .mu-opening-skip{position:absolute;right:max(2.2%,12px);bottom:max(2.6%,12px);min-height:44px;background:#100f0ecc;border-color:#8d7a55;color:#f4ecdb}
+.mu-opening.is-paused::after{content:"";position:absolute;left:50%;top:50%;margin:-26px 0 0 -16px;border-style:solid;border-width:26px 0 26px 42px;border-color:transparent transparent transparent #f4ecdbd9}
+.mu-screen.is-opening :is(.mu-bar,.mu-caption,.mu-through,.mu-care,.mu-evidence,.mu-closer,.mu-tag){visibility:hidden}
+.mu-screen.is-opening #mu-credit{visibility:hidden}
