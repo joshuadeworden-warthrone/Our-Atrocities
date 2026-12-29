@@ -1,0 +1,173 @@
+{
+  "event": "maralinga-nuclear-tests",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Britain exploded twelve nuclear devices in Australia, seven of them at Maralinga.",
+      "label": "established",
+      "why": "Australia's radiation safety agency and the National Museum of Australia give the same count.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Atomic detonations (major trials)",
+          "excerpt": "In total, 12 atomic detonations of nuclear devices occurred of varying sizes (yields) across Australia.",
+          "shows": "The agency's count."
+        },
+        {
+          "source": "s3",
+          "locator": "Atomic detonations (major trials)",
+          "excerpt": "seven at Maralinga",
+          "shows": "The Maralinga share."
+        },
+        {
+          "source": "s4",
+          "locator": "Maralinga",
+          "excerpt": "Britain conducted 12 major trials of nuclear devices across the three sites.",
+          "shows": "The museum's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The lasting plutonium contamination at Maralinga came from the smaller \"minor trials\", not from the nuclear explosions.",
+      "label": "established",
+      "why": "The radiation safety agency says so, the museum gives the amount of plutonium, and the Royal Commission said those trials should never have been held there.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Minor trials",
+          "excerpt": "The main cause of contamination at Maralinga was the minor trials.",
+          "shows": "The agency."
+        },
+        {
+          "source": "s4",
+          "locator": "Minor trials, major contamination",
+          "excerpt": "As a result just over 22 kilograms of plutonium-239 was dispersed around the site.",
+          "shows": "How much was spread."
+        },
+        {
+          "source": "s2",
+          "locator": "Conclusion 154",
+          "excerpt": "the Vixen series of minor trials should never have been conducted at Maralinga",
+          "shows": "The Royal Commission."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The people in charge did not keep Aboriginal people safe during the tests.",
+      "label": "established",
+      "why": "The Royal Commission found it in 1985 in strong words, and the National Museum records a family found camping beside a bomb crater.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Conclusion 124",
+          "excerpt": "the attempts to ensure Aboriginal safety during the Buffalo series demonstrate ignorance, incompetence and cynicism on the part of those responsible for that safety",
+          "shows": "The Royal Commission's finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Conclusion 125",
+          "excerpt": "a site was chosen on the false assumption that the area was not used by its traditional Aboriginal owners",
+          "shows": "How the site was chosen."
+        },
+        {
+          "source": "s4",
+          "locator": "Impact on Aboriginal people",
+          "excerpt": "in 1957, the Milpuddie family was found camping next to a crater left by a Maralinga test detonation",
+          "shows": "One family's case."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "After the 1953 test at Emu Field, fallout reached Aboriginal people at Wallatinna as a \"black mist\".",
+      "label": "established",
+      "why": "The Royal Commission believed the Aboriginal accounts and found that weather modelling supported them. The National Museum records the same.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Conclusion 98",
+          "excerpt": "The Royal Commission believes that Aboriginal people experienced radioactive fallout from Totem 1 in the form of a black mist or cloud at and near Wallatinna.",
+          "shows": "The Royal Commission's finding."
+        },
+        {
+          "source": "s4",
+          "locator": "Impact on Aboriginal people",
+          "excerpt": "Aboriginal people and white pastoralists were exposed to fallout which they described as a ‘Black Mist’",
+          "shows": "The museum's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The black mist caused lasting illness, including the blindness of Yami Lester.",
+      "label": "unproven",
+      "why": "The Royal Commission accepted that the mist made people sick for a time but could not decide on lasting harm. What is missing is medical evidence: the commission says that the uncertainties of history and the state of scientific knowledge left it unable to decide, more than thirty years on.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Conclusion 98",
+          "excerpt": "The Royal Commission does not have sufficient evidence to say whether or not it caused other illnesses or injuries.",
+          "shows": "The Royal Commission on lasting illness."
+        },
+        {
+          "source": "s2",
+          "locator": "Conclusion 99",
+          "excerpt": "the evidence presented does not enable the Royal Commission to decide one way or the other whether the Black Mist caused or contributed to the blindness of Yami Lester",
+          "shows": "On Yami Lester's blindness."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Prime Minister Menzies agreed to the tests without asking his Cabinet.",
+      "label": "well-documented",
+      "why": "The Royal Commission found it from the government's records. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Conclusion 1",
+          "excerpt": "was taken by Australian Prime Minister Menzies without reference to his Cabinet",
+          "shows": "The Royal Commission's finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Conclusion 2",
+          "excerpt": "The decision was taken without the benefit of any scientific knowledge of the hazards that would be involved.",
+          "shows": "What he knew."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Britain paid 20 million pounds toward the clean-up in 1993, and Australia paid 13.5 million dollars to the Aboriginal people of Maralinga in 1994.",
+      "label": "well-documented",
+      "why": "The National Museum of Australia gives both payments. One source; the agreements themselves were not opened.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Royal Commission",
+          "excerpt": "in December 1993, Britain agreed to make a £20 million ex gratia payment towards the estimated $101 million cost of cleaning up Maralinga",
+          "shows": "Britain's payment."
+        },
+        {
+          "source": "s4",
+          "locator": "Royal Commission",
+          "excerpt": "In 1994 the Australian Government paid $13.5 million to the Indigenous people of Maralinga as compensation for contamination of the land.",
+          "shows": "Australia's payment."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

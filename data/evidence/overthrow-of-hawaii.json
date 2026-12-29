@@ -1,0 +1,166 @@
+{
+  "event": "overthrow-of-hawaii",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Hawaiian monarchy was overthrown on January 17, 1893, and the United States annexed Hawaii in 1898.",
+      "label": "established",
+      "why": "Congress set the events out in a law of 1993, and the Supreme Court restated them in 2009.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "on the afternoon of January 17, 1893, a Committee of Safety that represented the American and European sugar planters, descendents of missionaries, and financiers deposed the Hawaiian monarchy and proclaimed the establishment of a Provisional Government",
+          "shows": "The overthrow."
+        },
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "on July 7, 1898, as a consequence of the Spanish-American War, President McKinley signed the Newlands Joint Resolution that provided for the annexation of Hawaii",
+          "shows": "The annexation."
+        },
+        {
+          "source": "s3",
+          "locator": "Syllabus",
+          "excerpt": "After the overthrow of the Hawaiian monarchy in 1893, Congress annexed the Territory of Hawaii pursuant to the Newlands Resolution",
+          "shows": "The Supreme Court's summary."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The United States minister in Hawaii conspired with the plotters and had American naval forces landed to back them, and the overthrow would have failed without that help.",
+      "label": "well-documented",
+      "why": "These are Congress's own findings, written into the Apology Resolution, and they follow President Cleveland's investigation of 1893. One source carries them here; the investigation itself was not opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "conspired with a small group of non-Hawaiian residents of the Kingdom of Hawaii, including citizens of the United States, to overthrow the indigenous and lawful Government of Hawaii",
+          "shows": "Congress on the United States minister."
+        },
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "caused armed naval forces of the United States to invade the sovereign Hawaiian nation on January 16, 1893",
+          "shows": "The landing of troops."
+        },
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "without the active support and intervention by the United States diplomatic and military representatives, the insurrection against the Government of Queen Liliuokalani would have failed for lack of popular support and insufficient arms",
+          "shows": "Why the help mattered."
+        },
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "concluded that the United States diplomatic and military representatives had abused their authority and were responsible for the change in government",
+          "shows": "The 1893 investigation, as Congress reports it."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Queen Liliʻuokalani gave up her authority under protest, to the United States and not to the new government, to avoid bloodshed.",
+      "label": "well-documented",
+      "why": "Congress quotes her statement of January 17, 1893 in full. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Preamble, the Queen's statement",
+          "excerpt": "That I yield to the superior force of the United States of America",
+          "shows": "Whom she yielded to."
+        },
+        {
+          "source": "s1",
+          "locator": "Preamble, the Queen's statement",
+          "excerpt": "to avoid any collision of armed forces, and perhaps the loss of life, I do this under protest",
+          "shows": "Why, and on what terms."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "About 1.8 million acres of Hawaiian crown, government and public land passed to the United States without the consent of the Native Hawaiian people and without payment to them.",
+      "label": "well-documented",
+      "why": "Congress states the acreage and the lack of consent and payment. The Supreme Court confirms that the lands passed to the United States, but says nothing on consent.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Preamble",
+          "excerpt": "ceded 1,800,000 acres of crown, government and public lands of the Kingdom of Hawaii, without the consent of or compensation to the Native Hawaiian people of Hawaii or their sovereign government",
+          "shows": "Congress's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Syllabus",
+          "excerpt": "under which Hawaii ceded to the United States the “absolute fee” and ownership of all public, government, and crown lands",
+          "shows": "The Supreme Court on the transfer."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "In 1993 the United States Congress apologized to Native Hawaiians for the overthrow.",
+      "label": "established",
+      "why": "The law says so in its title, and the Supreme Court describes it the same way.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Title of the resolution",
+          "excerpt": "to offer an apology to Native Hawaiians on behalf of the United States for the overthrow of the Kingdom of Hawaii",
+          "shows": "The law's stated purpose."
+        },
+        {
+          "source": "s3",
+          "locator": "Syllabus",
+          "excerpt": "Congress’ joint Apology Resolution “apologize[d]” for this country’s role in overthrowing the Hawaiian monarchy",
+          "shows": "The Supreme Court's description."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The apology gave Native Hawaiians a legal claim that stops the State of Hawaii from selling the ceded lands.",
+      "label": "disproven",
+      "why": "Hawaii's own Supreme Court read the apology that way, and in 2009 the United States Supreme Court reversed it, without dissent. The ruling settles what the apology does in law. It does not decide whether the overthrow was just, and the resolution itself says Native Hawaiians never gave up their claims.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Syllabus",
+          "excerpt": "Relying on the Apology Resolution, the court granted the injunction that respondents requested",
+          "shows": "The Hawaii court's reading."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Syllabus, holding 2",
+          "excerpt": "The Apology Resolution did not strip Hawaii of its sovereign authority to alienate the lands the United States held in absolute fee and granted to the State upon its admission to the Union.",
+          "shows": "The Supreme Court's holding."
+        },
+        {
+          "source": "s3",
+          "locator": "Syllabus, holding 2(a)",
+          "excerpt": "This is not the kind of language Congress uses to create substantive rights",
+          "shows": "Its reason."
+        },
+        {
+          "source": "s3",
+          "locator": "Syllabus",
+          "excerpt": "Alito, J., delivered the opinion for a unanimous Court.",
+          "shows": "The vote."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

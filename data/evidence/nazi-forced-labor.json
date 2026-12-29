@@ -1,0 +1,160 @@
+{
+  "event": "nazi-forced-labor",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Nazi Germany forced millions of foreign civilians, prisoners of war and camp prisoners to work for its war economy.",
+      "label": "established",
+      "why": "The Nuremberg tribunal found it on the evidence, and the United States Holocaust Memorial Museum's history says the same.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Judgment on Sauckel, war crimes and crimes against humanity",
+          "excerpt": "One of the important parts of this mobilisation was the systematic exploitation, by force, of the labour resources of the occupied territories.",
+          "shows": "The tribunal's finding."
+        },
+        {
+          "source": "s1",
+          "locator": "Forced Labor: An Overview",
+          "excerpt": "German military, SS, and civilian authorities brutally exploited Jews, Poles, Soviet civilians, and concentration camp prisoners for the war effort.",
+          "shows": "The museum's history."
+        },
+        {
+          "source": "s1",
+          "locator": "Forced Labor: An Overview",
+          "excerpt": "the Germans deported nearly three million Soviet citizens to Germany, Austria, and Bohemia-Moravia as forced laborers",
+          "shows": "One part of it."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The foreign workers came voluntarily, as Fritz Sauckel claimed at his trial.",
+      "label": "disproven",
+      "why": "The tribunal set his defense against his own words from 1944 and found the earlier statement substantially accurate.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Judgment on Sauckel",
+          "excerpt": "Although he now claims that the statement is not true",
+          "shows": "The tribunal noting his claim at trial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Judgment on Sauckel",
+          "excerpt": "out of five million foreign workers who arrived in Germany not even 200,000 came voluntarily",
+          "shows": "Sauckel's own statement of March 1, 1944."
+        },
+        {
+          "source": "s2",
+          "locator": "Judgment on Sauckel",
+          "excerpt": "leave no doubt that it was substantially accurate",
+          "shows": "The tribunal's finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Fritz Sauckel, who ran the labor program, was convicted at Nuremberg and sentenced to death.",
+      "label": "well-documented",
+      "why": "The tribunal's judgment and its sentences record it. Both pages are parts of the one judgment, so they count as one source here.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Judgment on Sauckel",
+          "excerpt": "Sauckel set up a programme for the mobilisation of the labour resources available to the Reich",
+          "shows": "His part."
+        },
+        {
+          "source": "s3",
+          "locator": "The sentences",
+          "excerpt": "Defendant Fritz Sauckel, on the counts of the Indictment on which you have been convicted, the Tribunal sentences you to death by hanging.",
+          "shows": "The sentence."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Some prisoners were deliberately worked to death.",
+      "label": "well-documented",
+      "why": "The United States Holocaust Memorial Museum describes the policy and gives an example. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Forced Labor: An Overview",
+          "excerpt": "The Nazis also pursued a conscious policy of \"annihilation through work,\" under which certain categories of prisoners were literally worked to death",
+          "shows": "The policy."
+        },
+        {
+          "source": "s1",
+          "locator": "Forced Labor: An Overview",
+          "excerpt": "at the Mauthausen concentration camp, emaciated prisoners were forced to run up 186 steps out of a stone quarry while carrying heavy boulders",
+          "shows": "An example."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "More than 20 million people were forced to work, and about 2.5 million did not survive.",
+      "label": "well-documented",
+      "why": "These are a German memorial foundation's figures and count occupied Europe as well as Germany. The Nuremberg tribunal worked with a narrower count, the five million foreign workers brought to Germany. The totals depend on who is counted.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "What was forced labor under Nazi rule?",
+          "excerpt": "A total of more than 20 million people from almost all parts of Europe performed forced labor",
+          "shows": "The total."
+        },
+        {
+          "source": "s6",
+          "locator": "What was forced labor under Nazi rule?",
+          "excerpt": "over 13 million within Germany and some 7 million in German-occupied areas",
+          "shows": "How it divides."
+        },
+        {
+          "source": "s6",
+          "locator": "What was forced labor under Nazi rule?",
+          "excerpt": "Some 2.5 million people, largely Soviet prisoners of war and concentration camp inmates from throughout Europe did not survive forced labor in the German Reich.",
+          "shows": "The deaths."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Germany made one-time payments to about 1.66 million former forced laborers and their heirs, beginning more than fifty years after the war.",
+      "label": "established",
+      "why": "Germany's Federal Archives give the law, the sums and the number paid, and the memorial foundation describes how the fund came about.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Payment Programme of the Foundation EVZ",
+          "excerpt": "Payments were made to 1,665,000 victims and their legal successors to compensate for forced labour",
+          "shows": "The number paid."
+        },
+        {
+          "source": "s7",
+          "locator": "Payment Programme of the Foundation EVZ",
+          "excerpt": "became effective on 12 August 2000",
+          "shows": "When the law took effect."
+        },
+        {
+          "source": "s6",
+          "locator": "What was forced labor under Nazi rule?",
+          "excerpt": "the federal government and companies, facing pressure, paid into a common fund",
+          "shows": "How the fund came about."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
