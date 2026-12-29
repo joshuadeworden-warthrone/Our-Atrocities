@@ -82,6 +82,7 @@
     $('research-body').setAttribute('role', 'tabpanel'); $('research-body').setAttribute('aria-labelledby', 'research-tab-filters');
     $('research-records').setAttribute('role', 'tabpanel'); $('research-records').setAttribute('aria-labelledby', 'research-tab-records');
     $('research-body').innerHTML = '<div id="research-summary" class="research-summary"></div><div id="research-groups"></div><div id="research-compare"></div>';
+    var cards = $('topics-open'), head = $('research-records').querySelector('header'); if (cards && head) { cards.textContent = T('Browse them as topic cards', 'Verlos como tarjetas por tema'); head.appendChild(cards); }
     var foot = document.createElement('div'); foot.className = 'research-foot'; foot.innerHTML = '<button type="button" class="primary" id="research-show"></button>'; $('filters').appendChild(foot);
     tabs.addEventListener('click', function (ev) { var b = ev.target.closest('[data-research-tab]'); if (b) show(b.dataset.researchTab); });
     tabs.addEventListener('keydown', function (ev) { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; ev.preventDefault(); show(tab === 'filters' ? 'records' : 'filters'); $('research-tab-' + tab).focus(); });

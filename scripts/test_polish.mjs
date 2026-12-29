@@ -48,7 +48,7 @@ if(only!=='atlas'){
 
 if(only!=='pages'){
   const page=await browser.newPage({viewport:{width:1440,height:900}});page.setDefaultTimeout(30000);
-  const open=async()=>{await page.goto('about:blank');await page.goto(base+'atlas.html');await page.waitForFunction(()=>document.querySelector('#oa-atlas-loading')?.hidden,null,{timeout:60000});await page.click('[data-view=map]');await page.waitForSelector('#oa-flat-markers [data-record]',{state:'attached'});};
+  const open=async()=>{await page.goto('about:blank');await page.goto(base+'atlas.html#from=1992');await page.waitForFunction(()=>document.querySelector('#oa-atlas-loading')?.hidden,null,{timeout:60000});await page.click('[data-view=map]');await page.waitForSelector('#oa-flat-markers [data-record]',{state:'attached'});};
   await open();
   // Header and section bar at every width.
   for(const width of [1440,1100,900,768,700,651,650,412,390,389,375,320]){
@@ -74,7 +74,7 @@ if(only!=='pages'){
   {const [t,f]=await boxes(page,['.timeline','#oa-cluster-tray']);check(t&&!touch(t,f),'a record group does not cover the timeline');}
   await page.keyboard.press('Escape');
   // Browser Back closes a story instead of leaving the Atlas, and steps back through related stories.
-  await page.click('[data-view=list]');
+  await page.click('#oa-atlas-status-open');
   const rows=page.locator('#oa-atlas-list-body [data-record]');await rows.first().waitFor();const id=await rows.first().getAttribute('data-record');
   await rows.first().click();await page.waitForSelector('#story:not([hidden])');check(page.url().includes('event='+id),'a story is in the address');
   await page.goBack();await page.waitForTimeout(300);

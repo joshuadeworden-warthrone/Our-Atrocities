@@ -34,3 +34,4 @@
  .oa-institution .filters.research{top:auto;bottom:0;height:86dvh;max-height:86dvh;border-radius:16px 16px 0 0}.research-foot{display:block}
  .research-option,.research-span{min-height:44px}.research-facet input[type=search],.research-years input,.research-save input{font-size:16px}
 }
+.research .topics-pill{position:static;transform:none;min-height:36px;margin-top:8px;padding:6px 2px;border:0;background:none;color:#e9c98f;font:500 13.5px/1.3 var(--oa-sans);text-decoration:underline;text-underline-offset:3px}

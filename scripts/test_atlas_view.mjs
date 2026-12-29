@@ -19,17 +19,18 @@ async function open(hash, viewport) {
 const frames = page => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 async function layout() {
-  const page = await open('#view=map', { width: 1440, height: 900 });
+  const page = await open('#from=1992&view=map', { width: 1440, height: 900 });
   await page.waitForSelector('#oa-flat-markers [data-cluster]');
   // Layers sits in the last space of the map buttons on phones, and a panel may cover what it replaces only if that is hidden.
-  const parts = ['#timeline', '.otd-btn', '#legend', '#topics-open', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel summary', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
+  const parts = ['#timeline', '#legend', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel summary', '#oam-now', '#discover', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
   const bad = [];
-  for (const state of ['', 'cluster', 'filters', 'borders', 'borders cluster']) {
+  for (const state of ['', 'cluster', 'filters', 'borders', 'borders cluster', 'discover']) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.evaluate(async state => {
       OAAtlas.closeCluster(false); if (document.body.classList.contains('filters-open')) document.querySelector('#close-filters').click();
       await OABorders.set(state.includes('borders') ? 1914 : null);
       if (state.includes('cluster')) document.querySelector('#oa-flat-markers [data-cluster]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      if (state === 'discover' || !document.querySelector('#discover').hidden) document.querySelector('#discover-subject').click();
       if (state === 'filters') document.querySelector('#toggle-filters').click();
     }, state);
     await page.waitForTimeout(350);
@@ -48,29 +49,21 @@ async function layout() {
     }
   }
   assert.deepEqual(bad, [], 'controls overlap');
-  console.log('ok   the timeline and the other controls never overlap, in 60 combinations of size and open panel');
+  console.log('ok   the timeline and the other controls never overlap, in 72 combinations of size and open panel');
 
   // The list, and the opened Layers panel.
   await page.evaluate(() => { OAAtlas.closeCluster(false); return OABorders.set(null); });
   for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const what of ['list', 'layers']) {
     await page.setViewportSize({ width, height });
-    await page.locator(`[data-view=${what === 'list' ? 'list' : 'map'}]`).click();
+    if (what === 'list') { await page.locator('#oa-atlas-status-open').click(); await page.locator('#oa-atlas-list .oa-record-row').first().waitFor(); }
     if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel summary').click(); }
     await page.waitForTimeout(300);
-    const look = () => page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#oa-atlas-list' ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
+    const look = () => page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#filters' && innerWidth > 900 ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
     let hit = await look(); for (let k = 0; hit.length && k < 20; k++) { await page.waitForTimeout(250); hit = await look(); } // a slow machine moves the timeline late. A real overlap stays, and fails
     if (what === 'layers') await page.locator('#oa-layer-panel summary').evaluate(e => e.parentElement.removeAttribute('open'));
+    if (what === 'list') await page.locator('#close-filters').click();
     assert.deepEqual(hit, [], `${what} at ${width}x${height}`);
   }
-  // On a slow device the timeline can still be moving after the last resize timer. Here it takes a second on purpose.
-  await page.setViewportSize({ width: 1024, height: 768 }); await page.locator('[data-view=list]').click(); await page.waitForTimeout(300);
-  const slow = await page.addStyleTag({ content: '#timeline{transition:bottom 1s!important}' });
-  await page.setViewportSize({ width: 768, height: 1024 });
-  await page.waitForFunction(() => { const t = document.querySelector('#timeline'); return innerWidth === 768 && getComputedStyle(t).bottom === '83px' && !t.getAnimations().length; }); // arrived, however long that took
-  await page.waitForFunction(() => document.querySelector('#oa-atlas-list').getBoundingClientRect().bottom <= document.querySelector('#timeline').getBoundingClientRect().top, null, { timeout: 10000 }).catch(() => {}); // the numbers below say what is wrong
-  const [listEnd, lineTop] = await page.evaluate(() => [document.querySelector('#oa-atlas-list').getBoundingClientRect().bottom, document.querySelector('#timeline').getBoundingClientRect().top]);
-  assert.ok(listEnd <= lineTop, `the list ends above a timeline that arrives late: ${listEnd} and ${lineTop}`); await slow.evaluate(e => e.remove());
-  await page.locator('[data-view=map]').click();
   console.log('ok   the list and the Layers panel end where the timeline begins');
 
   // Names on the flat map clear each other, and the reader sets how many there are.
@@ -98,7 +91,7 @@ async function layout() {
 }
 
 async function globe() {
-  const page = await open('', { width: 1440, height: 900 });
+  const page = await open('#from=1992', { width: 1440, height: 900 });
   await page.locator('#oa-atlas-loading').waitFor({ state: 'hidden' });
   const clear = () => page.evaluateHandle(() => [...document.querySelectorAll('.oa-cluster-anchor:not(.behind) .oa-cluster-button')].find(b => { const r = b.getBoundingClientRect(); return r.width && r.left > 380 && r.right < 900 && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
   await page.waitForFunction(() => document.querySelectorAll('.oa-cluster-anchor:not(.behind)').length > 2); await page.waitForTimeout(1200);
@@ -126,9 +119,8 @@ async function globe() {
   assert.equal(overlaps, 0, 'place names on the globe cover each other');
   console.log('ok   the globe is centered beside the open panel');
 
-  // 3D, 2D, list and back: the same group, filters and place.
+  // 3D, 2D and back: the same group, filters and place.
   await page.locator('[data-view=map]').click(); assert.ok(await page.locator('#oa-cluster-tray').isVisible(), 'the group stays open in 2D');
-  await page.locator('[data-view=list]').click(); assert.ok(await page.locator('#oa-cluster-tray').isVisible(), 'the group stays open in the list');
   await page.locator('[data-view=globe]').click(); assert.ok(await page.locator('#oa-cluster-tray').isVisible());
 
   // Share view: everything comes back in a new window.

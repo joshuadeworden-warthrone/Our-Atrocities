@@ -204,7 +204,9 @@
     s.to = p.get('to') ? parseInt(p.get('to'), 10) : null;
     s.killed = parseInt(p.get('killed') || '0', 10) || 0;
     s.section = SECTIONS[p.get('section')] ? p.get('section') : '';
-    s.quiet = !(s.ask || s.q || p.get('from') || s.to != null || s.killed || s.section || FACETS.some(function (f) { return f.k !== 'section' && s[f.k].length; }));
+    // A view shared before the clean opening carries its place (at, group, view) but no years: it still means the records since 1992.
+    // One shared from a clean Earth says from=none.
+    s.quiet = p.get('from') === 'none' || !(s.ask || s.q || p.get('from') || p.get('at') || p.get('group') || p.get('view') || s.to != null || s.killed || s.section || FACETS.some(function (f) { return f.k !== 'section' && s[f.k].length; }));
     s.from = s.quiet || p.get('from') === 'all' ? null : p.get('from') ? parseInt(p.get('from'), 10) : DEFAULT_FROM;
     s.event = p.get('event') || '';
     s.person = p.get('person') || '';
@@ -236,6 +238,7 @@
     else if (globe) { var g = globe.pointOfView(); at = [g.lat, g.lng, g.altitude]; }
     if (at) p.set('at', at.map(function (n) { return +n.toFixed(2); }).join(','));
     if (mode !== 'globe') p.set('view', mode);
+    if (state.quiet) p.set('from', 'none');
     var group = A && A.openGroup(); if (group && group.length <= 25) p.set('group', group.map(function (e) { return e.id; }).join(','));
     if (A) {
       var o = A.layerOptions(), on = function (k) { return document.querySelector('[data-map-action=' + k + ']').getAttribute('aria-pressed') === 'true'; };
@@ -990,7 +993,7 @@
         var at=globe.getScreenCoords(l.lat,l.lng,.01);spots.push({label:l,name:l.name,area:l.area,kind:l.kind,x:at.x,y:at.y});
       });
       var markers=settledMarkers?settledMarkers.slice():visibleAtlasMarkers.map(function(e){var m=globe.getScreenCoords(plat(e),plng(e),.01);return {x:m.x,y:m.y,r:18};});
-      ['.oa-view-switch','.oa-map-control','#oa-atlas-status','#topics-open','.first-hint'].forEach(function(q){var el=document.querySelector(q),r=el&&el.getBoundingClientRect();if(r&&r.width)markers.push({x:r.left+r.width/2,y:r.top+r.height/2,rw:r.width/2+4,rh:r.height/2+4});});
+      ['.oa-view-switch','.oa-map-control','#oa-atlas-status','.first-hint'].forEach(function(q){var el=document.querySelector(q),r=el&&el.getBoundingClientRect();if(r&&r.width)markers.push({x:r.left+r.width/2,y:r.top+r.height/2,rw:r.width/2+4,rh:r.height/2+4});});
       placed=window.OAAtlas.placeLabels(spots,markers,{perDegree:disc.r*rad*Math.sqrt((alt+2)/Math.max(.05,alt)),detail:window.OAAtlas.layerOptions().names,bounds:{left:free.left+8,top:Math.max(free.top,window.innerWidth<=700?150:0)+4,right:free.right-8,bottom:free.bottom-(window.innerWidth<=700?180:4)}});
     }
     var next=new Map();atlasLabelRecords=placed.map(function(o){var l=o.label.label,id='geo:'+l.kind+':'+l.name+':'+l.lat.toFixed(1)+','+l.lng.toFixed(1),old=stableGeoLabels.get(id)||{id:id,geoLabel:true,name:l.name,kind:l.kind,location:{lat:l.lat,lng:l.lng}};old.size=o.size;old.dy=o.dy;fitGeoLabel(old);next.set(id,old);return old;});stableGeoLabels=next;
@@ -1641,7 +1644,7 @@
       $('topics').setAttribute('data-section', state.section || 'facts');
     }
     $('topics').hidden = !(on && open);
-    $('topics-open').hidden = !(on && !open) || state.quiet;
+    $('topics-open').hidden = !(on && !open);
     if (open) discover('');
     if (on && open) renderTopics();
   }
@@ -1661,7 +1664,7 @@
     });
     $('topics-body').addEventListener('mouseleave', function () { if (hovered && window.OAIcons) window.OAIcons.setHover(hovered, false); hovered = null; });
     $('topics-close').addEventListener('click', function () { showTopics(false); });
-    $('topics-open').addEventListener('click', function () { showTopics(true); });
+    $('topics-open').addEventListener('click', function () { closeFilters(false); showTopics(true); $('topics-close').focus({ preventScroll: true }); });
   }
 
   /* ---------- Places ---------- */
@@ -1812,7 +1815,8 @@
       '<div class="place-tabs" role="tablist" aria-label="' + esc(L('Parts of this profile', 'Partes de este perfil')) + '">' + PLACE_TABS.map(function (t) { return '<button type="button" role="tab" id="place-tab-' + t[0] + '" data-place-tab="' + t[0] + '" aria-controls="place-panel">' + esc(L(t[1], t[2])) + '</button>'; }).join('') + '</div><div id="place-panel" class="place-panel" role="tabpanel" tabindex="0"></div>';
     var el = $('story');
     if (el.hidden) rememberOpener();
-    if (state.event || state.person) { state.event = ''; state.person = ''; showArea(null); Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); }); if (window.OAIcons) window.OAIcons.setActive(null); }
+    var had = state.event || state.person;
+    if (had) { state.event = ''; state.person = ''; showArea(null); Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); }); if (window.OAIcons) window.OAIcons.setActive(null); }
     el.classList.remove('is-static', 'gated'); el.setAttribute('data-story', 'place:' + name); el.innerHTML = h;
     if (window.innerWidth <= 900) closeFilters();
     discover('');
@@ -1821,7 +1825,7 @@
     showPlaceTab(again || 'overview', opts && opts.scroll);
     // On a clean Earth the place brings its own records with it.
     if (state.quiet) state.focus = placeOpen.records.here.concat(placeOpen.records.good).map(function (e) { return e.id; });
-    update();
+    if (state.quiet || had) update();
     if (globe) {
       globe.controls().autoRotate = false; var at = countryHost.label(f);
       if (at && opts && opts.turn && window.OAAtlas.mode() === 'globe') bringIntoView(at);
@@ -2550,7 +2554,7 @@
     var quiet = state.quiet && !tour.active, n = activeFilterCount(), body = document.body.classList;
     body.toggle('atlas-quiet', quiet); body.toggle('atlas-empty', quiet && !mapped.length);
     $('filter-count').textContent = n ? '(' + n + ')' : '';
-    if (state.quiet) $('topics-open').hidden = true; else if ($('topics').hidden) $('topics-open').hidden = false;
+    if ($('topics').hidden) $('topics-open').hidden = tour.active;
     var period = state.from == null && state.to == null ? '' : fmtYear(state.from == null ? yearMin : state.from) + ' – ' + fmtYear(state.to == null ? yearMax : state.to);
     $('discover-period').querySelector('small').textContent = period;
     var s = $('oa-atlas-status-text'), of = result(), total = tour.active ? 0 : events.filter(inSection).length;

@@ -214,7 +214,7 @@ body.story-open .oa-recon{display:none}
 
 /* ---------- A quiet opening: a clean Earth and four ways in (docs/atlas-research.md) ---------- */
 body:not(.timeline-open) .timeline{display:none!important}
-.atlas-quiet .legend,.atlas-empty .legend,.oa-institution .topics-pill{display:none!important}
+.atlas-quiet .legend,.atlas-empty .legend,.oa-institution body>.topics-pill{display:none!important}
 .oa-institution .oa-mapbar .tabs button[data-discover]{height:38px;padding:7px 16px;border:1px solid transparent;border-radius:7px;background:none;color:var(--muted);font:600 14px/1.2 var(--oa-sans);white-space:nowrap;flex:none}
 .oa-institution .oa-mapbar .tabs button[data-discover]:hover{background:#ffffff0c;color:var(--text)}
 .oa-institution .oa-mapbar .tabs button[data-discover][aria-expanded=true]{background:#d1ae7521;border-color:#c9a46a66;color:var(--oa-paper)}

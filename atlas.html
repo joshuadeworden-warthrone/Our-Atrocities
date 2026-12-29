@@ -105,7 +105,7 @@ l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2
 </div>
 <script>
 /* An address without a filter opens a clean Earth (app.js, state.quiet). Drop the space kept for a story when a refresh is about to close it. */
-(function(){if(!/[#&](from|to|q|ask|section|type|state|us|status|region|country|theme|subject|conduct|party|body|who|evidence|checked|has|out|legal|outcome|inquiry|killed)=/.test(location.hash))document.body.classList.add('atlas-quiet','atlas-empty');
+(function(){if(/[#&]from=none/.test(location.hash)||!/[#&](from|to|at|group|view|q|ask|section|type|state|us|status|region|country|theme|subject|conduct|party|body|who|evidence|checked|has|out|legal|outcome|inquiry|killed)=/.test(location.hash))document.body.classList.add('atlas-quiet','atlas-empty');
 if(document.documentElement.classList.contains('oa-fresh'))document.body.classList.remove('story-open');})();
 </script>
 

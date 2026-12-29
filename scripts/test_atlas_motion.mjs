@@ -47,7 +47,7 @@ async function desktop() {
   await page.focus('#globe'); const hash = () => page.evaluate(() => scrollY + ',' + innerWidth);
   const still = await hash(); await page.keyboard.press('ArrowRight'); await page.keyboard.press('+'); assert.equal(await hash(), still);
   // Down to the ground.
-  await page.click('[data-level=site]'); await page.click('[data-place=hiroshima]');
+  await page.click('#oam-now'); await page.click('[data-level=site]'); await page.click('[data-place=hiroshima]');
   await page.waitForFunction(() => document.body.classList.contains('oam-site') && !OAMotion.travelling()); await at(page, 'site'); await page.waitForTimeout(700); await shot(page, 'desktop-site');
   assert.equal(await page.evaluate(() => OAMotion.here()), 'hiroshima');
   assert.match(await page.textContent('#oam-tag-l'), /1945, before/); assert.match(await page.textContent('#oam-tag-r'), /August 1945/);
@@ -60,7 +60,7 @@ async function desktop() {
   // Dragging off the sharp picture must not leave the camera over a blur.
   await page.mouse.move(400, 500); await page.mouse.down(); await page.mouse.move(1400, 520, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(500);
   // The wheel climbs back, and the page itself keeps its size.
-  for (const l of ['city', 'region', 'continent']) { await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(1300); await shot(page, 'desktop-' + l); }
+  for (const l of ['city', 'region', 'continent']) { await page.click('#oam-now'); await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(1300); await shot(page, 'desktop-' + l); }
   assert.equal(await page.evaluate(() => document.querySelector('#b-only').checked), true, 'the 1945 records are on the map');
   await page.click('#oam-hint'); await page.waitForFunction(() => document.body.classList.contains('oam-site') && !OAMotion.travelling());
   await page.click('[data-do=record]'); await page.waitForSelector('#story:not([hidden])'); await page.waitForTimeout(500); await shot(page, 'desktop-record');
@@ -99,7 +99,7 @@ async function second() {
   await page.locator('#oam-knob').focus(); await page.keyboard.press('End'); await page.waitForTimeout(400); await shot(page, 'nagasaki-before'); await page.keyboard.press('Home'); await page.waitForTimeout(400); await shot(page, 'nagasaki-after');
   await page.click('[data-do=look]'); await page.waitForTimeout(700); await shot(page, 'nagasaki-look'); assert.match(await page.innerText('#oam-look'), /Urakami/); await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => { OAMotion.travel({ place: 'nagasaki' }); }); await page.waitForTimeout(1500); await there('nagasaki'); await shot(page, 'nagasaki-phone');
-  await page.setViewportSize({ width: 1440, height: 900 }); for (const l of ['city', 'region']) { await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
+  await page.setViewportSize({ width: 1440, height: 900 }); for (const l of ['city', 'region']) { await page.click('#oam-now'); await page.click(`[data-level=${l}]`); await at(page, l); await page.waitForTimeout(600); await shot(page, 'nagasaki-' + l); }
 }
 // The picture that is copied in strips must be the same picture, the right way up, as the one three.js loads by itself.
 async function textures() {
