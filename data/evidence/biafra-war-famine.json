@@ -1,0 +1,131 @@
+{
+  "event": "biafra-war-famine",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "People starved in Biafra during the war.",
+      "label": "established",
+      "why": "Two United States government papers written days apart in January 1969, one from the CIA and one from the White House, both say so.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "CIA memorandum, January 29, 1969, paragraph 2",
+          "excerpt": "There is unquestionably starvation in the Biafran-controlled area and in the areas of the former Eastern Region overrun by federal forces.",
+          "shows": "The CIA."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "all our sources do agree that more than a million people are likely to be in danger of starvation over the next 2–3 months",
+          "shows": "The White House."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Hundreds of thousands of people had died of starvation by early 1969.",
+      "label": "well-documented",
+      "why": "This is the CIA's estimate at the time, and the CIA says accurate figures were not available. Later totals for the whole war, of a million or more, are in a source that did not open today and are not rated here.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "CIA memorandum, January 29, 1969, paragraph 2",
+          "excerpt": "Deaths probably numbered in the hundreds of thousands, but accurate figures are not available.",
+          "shows": "The estimate and its limit."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "There are no exact numbers on the scale of the human tragedy gathering in Biafra.",
+          "shows": "The White House on the lack of figures."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Nigeria's federal government was willing to use hunger to win the war.",
+      "label": "established",
+      "why": "Both American assessments say so. Neither is a Nigerian document, so this is how the United States government read Nigeria's leaders, not their own stated policy.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "They tolerate the Red Cross relief operation on both sides but would hardly be averse to winning by starvation.",
+          "shows": "The White House on the federal government."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "food keeps the rebellion alive as well as the rebels",
+          "shows": "The reasoning it ascribes to that government."
+        },
+        {
+          "source": "s2",
+          "locator": "CIA memorandum, January 29, 1969, summary",
+          "excerpt": "at least some Nigerians favor starving the Biafrans into submission as the best war policy",
+          "shows": "The CIA."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Both sides blocked relief, and Biafra's leaders also used the hunger for political gain.",
+      "label": "well-documented",
+      "why": "The two American papers agree that Biafra used the hunger politically. The judgment that more of the blame for blocked relief lay with Biafra is the White House's alone.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "Both sides have obstructed relief, but the balance of guilt rests with Biafra.",
+          "shows": "The White House's judgment."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969",
+          "excerpt": "Biafra blocks daytime relief flights (which could substantially increase deliveries)",
+          "shows": "One example it gives."
+        },
+        {
+          "source": "s2",
+          "locator": "CIA memorandum, January 29, 1969, summary",
+          "excerpt": "the Biafrans use it for propaganda purposes",
+          "shows": "The CIA."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Nigeria was carrying out a genocide of the Igbo people.",
+      "label": "unproven",
+      "why": "Biafra's leaders made the charge. The one assessment of it among the opened sources is the White House's, which called it exaggerated and unproven while warning that a federal victory might bring killings. What is missing here is any independent investigation: no court or international inquiry is among this record's sources.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "CIA memorandum, January 29, 1969, paragraph 9",
+          "excerpt": "the Biafrans are convinced is bent on the extermination of the Ibos",
+          "shows": "The charge, as Biafra's leaders made it against Nigeria, Britain and the Soviet Union."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969, point 5",
+          "excerpt": "The rebel charges of genocide are exaggerated and unproven.",
+          "shows": "The White House's assessment."
+        },
+        {
+          "source": "s3",
+          "locator": "Kissinger to Nixon, January 28, 1969, point 5",
+          "excerpt": "There is at least an even chance an outright Fed military victory would bring some slaughter of the Ibos.",
+          "shows": "Its warning."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "event": "operation-chaos-shamrock-minaret",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1945 to 1975 the NSA received copies of millions of international telegrams sent to, from or through the United States.",
+      "label": "well-documented",
+      "why": "The Senate's Church Committee established it from the agency's own records and testimony. One source carries it here.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on Operation SHAMROCK",
+          "excerpt": "NSA received copies of millions of international telegrams sent to, from, or transiting the United States",
+          "shows": "The committee's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on Operation SHAMROCK",
+          "excerpt": "it is estimated that in later years approximately 150,000 per month were reviewed by NSA analysts",
+          "shows": "How many were read."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The NSA kept watch lists of Americans, among them antiwar and civil rights figures, and intercepted their international communications.",
+      "label": "established",
+      "why": "The Church Committee documented the lists, and the agency's own history, declassified in 2013, names people on them.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on watch lists",
+          "excerpt": "Between 1967 and 1973, a cumulative total of about 1,200 American names appeared on the civil disturbance watch list.",
+          "shows": "How many Americans were listed."
+        },
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on watch lists",
+          "excerpt": "Watch lists came to include the names of individuals, groups, and organizations involved in domestic antiwar and civil rights activities",
+          "shows": "Who was listed."
+        },
+        {
+          "source": "s4",
+          "locator": "National Security Archive, September 25, 2013",
+          "excerpt": "Martin Luther King's status as an NSA target has been known since the 1970s; nevertheless, this is probably the first time that the U.S. government has declassified it.",
+          "shows": "One of the people named."
+        },
+        {
+          "source": "s4",
+          "locator": "National Security Archive, September 25, 2013",
+          "excerpt": "Another NSA target was Senator Frank Church",
+          "shows": "Another."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The CIA's Operation CHAOS built files on about 7,200 American citizens and an index of more than 300,000 names.",
+      "label": "well-documented",
+      "why": "The Rockefeller Commission, appointed by the president, counted them from the CIA's records. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11",
+          "excerpt": "a total of approximately 7,200 separate personality files were developed on citizens of the United States",
+          "shows": "The files."
+        },
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11",
+          "excerpt": "From among the 300,000 names in the CHAOS computer index",
+          "shows": "The index."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Foreign governments controlled the American antiwar and protest movements.",
+      "label": "disproven",
+      "why": "This was the suspicion the programs were set up to test. The CIA's own studies found no evidence for it, and the Church Committee found none either.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "National Security Archive, September 25, 2013",
+          "excerpt": "later suggested that they were under Moscow's influence because of their meetings with Soviet diplomats",
+          "shows": "President Johnson on his critics in the Senate."
+        },
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11",
+          "excerpt": "Responding to Presidential requests to determine the extent of foreign influence on domestic dissidence",
+          "shows": "Why the CIA program was set up."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11, on the June 1970 study",
+          "excerpt": "there was no evidence, based on available information and sources, that foreign governments and intelligence services controlled domestic dissident movements or were then capable of directing the groups",
+          "shows": "The CIA's own conclusion."
+        },
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on watch lists",
+          "excerpt": "No evidence was found, however, of any significant foreign support or control of domestic dissidents.",
+          "shows": "The Church Committee."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The programs went beyond what the law allowed.",
+      "label": "established",
+      "why": "A presidential commission found that parts of CHAOS unlawfully exceeded the CIA's authority, and the Senate committee found that taking Americans' telegrams without a warrant appears to violate the Fourth Amendment. No court ruled, and no one was prosecuted.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11, conclusions",
+          "excerpt": "Some domestic activities of Operation CHAOS unlawfully exceeded the CIA's statutory authority",
+          "shows": "The commission's conclusion."
+        },
+        {
+          "source": "s1",
+          "locator": "Rockefeller Commission, chapter 11, conclusions",
+          "excerpt": "The use of agents of the Operation on three occasions to gather information within the United States on strictly domestic matters was beyond the CIA's authority.",
+          "shows": "One thing it found unlawful."
+        },
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on SHAMROCK and the law",
+          "excerpt": "Obtaining the international telegrams of American citizens by NSA at the offices of the telegraph companies appears to violate the privacy of these citizens, as protected by the Fourth Amendment.",
+          "shows": "The committee on the telegram program."
+        },
+        {
+          "source": "s3",
+          "locator": "Church Committee, Book III, on SHAMROCK and the law",
+          "excerpt": "In no case did NSA obtain a search warrant prior to obtaining a telegram.",
+          "shows": "No warrants."
+        },
+        {
+          "source": "s4",
+          "locator": "National Security Archive, September 25, 2013",
+          "excerpt": "disreputable if not outright illegal",
+          "shows": "How some NSA officials saw the watch list program, in the agency's own history."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The disclosures led Congress to pass the Foreign Intelligence Surveillance Act in 1978.",
+      "label": "established",
+      "why": "The Senate's own history of the Church Committee and the National Security Archive both draw the line from the investigation to the law.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Senate Historical Office, Outcome",
+          "excerpt": "In 1978 Congress approved and President Jimmy Carter signed into law the Foreign Intelligence Surveillance Act (FISA), requiring the executive branch to request warrants for wiretapping and surveillance purposes from a newly formed FISA Court.",
+          "shows": "The law."
+        },
+        {
+          "source": "s4",
+          "locator": "National Security Archive, September 25, 2013",
+          "excerpt": "contributed to the drive for Congressional intelligence oversight and the Foreign Intelligence Surveillance Act (FISA) during the mid-1970s",
+          "shows": "The link to the two NSA programs."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

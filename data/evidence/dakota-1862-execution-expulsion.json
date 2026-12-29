@@ -1,0 +1,140 @@
+{
+  "event": "dakota-1862-execution-expulsion",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "A military commission tried 392 Dakota men in a few weeks and sentenced 303 to death.",
+      "label": "well-documented",
+      "why": "A law review study gives the figures from the trial records. It is the one opened source that counts the trials.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "the military commission had tried 392 Indians for “crimes” connected to the war, convicted 323 men, and condemned 303 of those men to death",
+          "shows": "The count."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The trials were not fair: some lasted five minutes, the men had no lawyers, and the judges had just fought them.",
+      "label": "well-documented",
+      "why": "The same study reports this from the trial records and earlier scholarship. No court ever reviewed the trials.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "The commission decided thirty to forty cases in a single day and some were heard in as little as five minutes.",
+          "shows": "The speed."
+        },
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "None of the Dakota were provided attorneys, hearsay evidence was used against them, and many were prevented from testifying in their own defense.",
+          "shows": "The procedure."
+        },
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "The commissioners Sibley appointed were military officers that had each fought against the Dakota just days earlier",
+          "shows": "The judges."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "President Lincoln reviewed the trial records and ordered 39 of the 303 men executed.",
+      "label": "established",
+      "why": "His message to the Senate and his order to General Sibley both survive.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Message to the Senate, December 11, 1862",
+          "excerpt": "I have ordered the other thirty-nine to be executed on Friday, the 19th instant.",
+          "shows": "Lincoln's own account."
+        },
+        {
+          "source": "s3",
+          "locator": "Message to the Senate, December 11, 1862",
+          "excerpt": "a classification of all who were proven to have participated in massacres , as distinguished from participation in battles",
+          "shows": "How he chose them."
+        },
+        {
+          "source": "s2",
+          "locator": "Order of December 6, 1862",
+          "excerpt": "Ordered that of the Indians and Half-breeds sentenced to be hanged by the Military Commission",
+          "shows": "The order, which then lists the men by name."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Thirty-eight Dakota men were hanged at Mankato on December 26, 1862.",
+      "label": "well-documented",
+      "why": "A historian quoted beside Lincoln's order gives the hanging and the last-minute reprieve of one man. The record's other accounts of the hanging are museum pages, which cannot carry a rating.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Francis Paul Prucha, quoted beside the order",
+          "excerpt": "the thirty-eight were hanged at Mankato in a spectacle attended by a large crowd on December 26, 1862",
+          "shows": "The hanging."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "In 1863 Congress ordered the Dakota removed from Minnesota and their reservation lands sold.",
+      "label": "well-documented",
+      "why": "The Act of March 3, 1863 says so in its own words. One source.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Act of March 3, 1863, section 1",
+          "excerpt": "outside of the limits of any state",
+          "shows": "Where the law told the president to give the Dakota land."
+        },
+        {
+          "source": "s4",
+          "locator": "Act of March 3, 1863",
+          "excerpt": "may be sold at public auction, as other public lands are sold",
+          "shows": "The sale of the reservations."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Minnesota paid rewards for killing Dakota men.",
+      "label": "well-documented",
+      "why": "The law review study sets out the state's orders. One source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "issued a series of orders offering rewards for the killing of Dakota men found within the state",
+          "shows": "The orders."
+        },
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "an additional $25 for each scalp they were able to provide the Adjutant General’s Office",
+          "shows": "The first reward."
+        },
+        {
+          "source": "s5",
+          "locator": "Routel, William Mitchell Law Review, 2013",
+          "excerpt": "claim up to $200 for proof that they had killed a Dakota",
+          "shows": "The later one."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
