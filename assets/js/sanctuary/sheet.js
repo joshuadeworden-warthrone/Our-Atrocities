@@ -35,6 +35,7 @@ export function sheet({ app, panel, still, t, iconBtn, shut, moved }) {
     drawn(now) { const came = now && !name; if (now !== name) { hold = null; run?.cancel(); panel.style.transform = ''; } name = now; if (!hold && !run) lay(); if (came && on()) slide(Math.min(panel.offsetHeight, 420), 0); },
     // Something in the picture has changed. The first time, the sheet steps down so that it can be seen. After that the size is the visitor's own.
     reveal() { if (two() && !low.has(name) && !told.has(name)) { told.add(name); set(true); } },
+    raise() { if (two() && low.has(name)) set(false); },
     lift: () => two() ? innerHeight * LOW / 2 : panel.offsetHeight / 2,  // How far the picture moves up: the same for both sizes, so that it stands still while the sheet moves
     hides: () => two() && !low.has(name) && !hold && !run
   };

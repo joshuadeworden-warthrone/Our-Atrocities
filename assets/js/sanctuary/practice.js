@@ -186,5 +186,5 @@ export function practices(ui) {
   }
   // An address can open a tradition or one practice: sanctuary.html#practice=judaism, or #practice=still
   const find = id => id === 'meditation' ? { at: 'sit' } : faith(id) ? { at: 'faith', id } : ours(id) ? { at: 'ritual', id } : null;
-  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, sit, timing: () => !!now() && !now().paused && (timed() ? now().left > 0 : !!now().sit && !!step()), find(id) { const v = find(id); if (v) { view = v; mode = 'practice'; } return !!v; }, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
+  return { panel: () => VIEW[view.at](view.id).filter(Boolean), card, tick, sit, start, go, writing: () => view.at === 'edit', timing: () => !!now() && !now().paused && (timed() ? now().left > 0 : !!now().sit && !!step()), find(id) { const v = find(id); if (v) { view = v; mode = 'practice'; } return !!v; }, reset() { view = { at: 'list' }; }, show(i) { view = { at: 'mine', id: i }; }, moved() { if (view.at === 'mine') view = { at: 'list' }; }, rest() { clearInterval(clock); if (now()) now().paused = true; } };
 }
