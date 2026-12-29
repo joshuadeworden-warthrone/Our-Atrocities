@@ -225,7 +225,7 @@ function learn(id) {  // The history of a thing, by its id, or of a practice, as
 const reading = () => !!document.querySelector('dialog[open]'), study = research({ el, btn, iconBtn, say, DATA, draw: () => draw() });
 $('#s-learn').addEventListener('click', e => { if (e.target.id === 's-learn') e.target.close(); });
 
-const ritual = practices({ today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
+const ritual = practices({ room: scene, lift: id => room?.remove(id), show: name => { panel = name; draw(); $('.s-panel .s-view', app)?.focus({ preventScroll: true }); }, card: c => cards.one(c), today: () => session(), sound, level: () => sound.level(S.volume, S.mute), chime: () => { sound.level(S.volume, S.mute); sound.chime(); }, research: study, reading, el, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, change, act, relay, learn, say, live, state: () => S, inside: () => inside,
   add: o => { S.things.push(o); room?.add(o); save(); }, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas')).focus({ preventScroll: true }) });
 
 const cards = oracles({ el, range, btn, icon, iconBtn, choice, DATA, app, save, toast, draw, learn, say, live, still, state: () => S, inside: () => inside, close: () => { panel = null; }, home: () => { panel = 'cards'; draw(); $('.s-panel h2', app)?.focus({ preventScroll: true }); }, out: () => $('.s-bar:not([hidden]) [data-panel=cards]', app)?.focus({ preventScroll: true }), journal: (k, o) => book.about(k, o) });
@@ -268,6 +268,11 @@ async function go(p) {
 }
 function flat(v) { store.pass('flat', false); S.flat = v; trouble = ''; save(); app.classList.toggle('is-flat', v); if (v) { room?.stop(); stage.classList.remove('is-live'); panel = null; draw(); $('.s-now h2, .s-panel h2', app)?.focus(); } else { panel = null; draw(); if (room) { room.setThings(S.things); room.setSurface(S.surface); room.setCloth(S.cloth); bench.lines(); bench.tidy(); stage.classList.add('is-live'); hall.on() && hall.paint(true); go(where()); room.start(); } else openRoom(); steady(); } }
 const TINT = { own: 'As the place has it', white: 'White', warm: 'Warm', amber: 'Amber', rose: 'Rose', violet: 'Violet', moon: 'Cool blue', green: 'Green' }, HEARD = { fire: 'Crackling fire', wind: 'Wind', rain: 'Rain', night: 'Night', stream: 'A stream', birds: 'Birds' };
+// A practice sets the place, the light and the sound. Only what differs is touched, so that a step never makes the picture blink.
+function scene(want, view) {
+  const was = { ...S }; for (const k of ['place', 'weather', 'hour', 'light', 'sound']) if (want[k] !== undefined) S[k] = want[k]; if (S.sound !== was.sound) { sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); }
+  if (S.hour !== was.hour || S.light !== was.light) lit(); if (S.place !== was.place) go(S.place); else if (S.weather !== was.weather) room?.setWeather(S.weather); if (view) room?.view(view); save();
+}
 function lit() { room?.setHour(S.hour); room?.setMood(S); room?.setLight(S.light); }
 function settings() { sound.level(S.volume, S.mute); sound.play(S.sound, S.mix); root.classList.toggle('s-still', still()); app.classList.toggle('is-flat', S.flat); room?.setLight(S.light); room?.setHour(S.hour); room?.setMood(S); room?.setQuality(S.quality); room?.setStill(still()); if (!S.flat && !room) openRoom(); }
 

@@ -22,7 +22,7 @@ Joshua's brief of December 29, 2026, in 24 parts. This file says what already ex
 
 ## What the brief names but the site does not have
 
-- **Familiars.** There are none, on main or on any branch. Part 18 asks to refine existing companions, so they would be new.
+- **Familiars.** There are none, on main or on any branch. Confirmed on Dec 29: they have not been built yet, so part 18 makes the first ones.
 - **Guardian unlocks.** There is no unlock system. `guardians.html` promises one insignia for everyone, and payments are off until the requirements in `support.md` are met. Anything tied to a contribution has to wait for that.
 - **A Ritual Encyclopedia under that name.** The library holds object, practice and tradition entries. There are no ritual profiles of the kind part 10 describes.
 - **Accounts and syncing.** There are none and none are planned. The site has no server, so a reminder can only show while the page is open. An exported calendar file lets the visitor's own calendar remind them.
@@ -44,7 +44,7 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | Phase | What is delivered | Rests on | Main risk | Status |
 |---|---|---|---|---|
 | 1 | This audit and plan | | | Done December 29, 2026 |
-| 2 | One engine for every kind of practice: more actions, more parts, timing for each step, choices along the way, three levels of editor, a check and a preview | | Practices already saved must open unchanged | Next |
+| 2 | One engine for every kind of practice: more actions, more parts, timing for each step, choices along the way, three levels of editor, a check and a preview | | Practices already saved must open unchanged | Built Dec 29, in review |
 | 3 | The Workbench beside the altar, the short move between them, last place remembered | 2 | Download size, phones | |
 | 4 | My Grimoire and the drawing studio, with the second store and its backup | 3 | Losing private work | |
 | 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | |
