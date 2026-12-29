@@ -5,18 +5,27 @@
 (function () {
   'use strict';
   var PER_FRAME = 1.5e6, line = Promise.resolve(), able = null;   // dots copied in one frame; one picture at a time
-  // Some browsers take the option to turn a picture upside down and ignore it, so it is tried once on two dots.
+  // On an iPhone the strips came out in the wrong order: the north of the Earth stood again where the south should be (seen
+  // 28 December 2026). A large screen or Safari's engine on Linux does not show it, so every Apple browser gets the plain loader.
+  function apple() { return /Apple/.test(navigator.vendor || ''); }
+  // Other browsers are tried once on a small picture, cut and turned the same way as the real one. Each row has its own gray.
   function check() {
     return able || (able = Promise.resolve().then(function () {
-      var c = document.createElement('canvas'); c.width = 1; c.height = 2; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1);
-      return createImageBitmap(c, 0, 0, 1, 2, HOW).then(function (b) { x.clearRect(0, 0, 1, 2); x.drawImage(b, 0, 0); return x.getImageData(0, 1, 1, 1).data[0] > 200 && x.getImageData(0, 0, 1, 1).data[0] < 50; });
+      if (apple()) return false;
+      var c = document.createElement('canvas'), gray = function (y) { return 20 + y * 30; }; c.width = 4; c.height = 8; var x = c.getContext('2d');
+      for (var y = 0; y < 8; y++) { x.fillStyle = 'rgb(' + [gray(y), gray(y), gray(y)] + ')'; x.fillRect(0, y, 4, 1); }
+      return createImageBitmap(c, RAW).then(function (all) { return Promise.all([0, 3, 6].map(function (from) { return createImageBitmap(all, 0, from, 4, 2, HOW).then(function (b) {
+        x.clearRect(0, 0, 4, 8); x.drawImage(b, 0, 0); var got = x.getImageData(1, 0, 1, 2).data; return Math.abs(got[0] - gray(from + 1)) < 6 && Math.abs(got[4] - gray(from)) < 6;
+      }); })); }).then(function (good) { return good.every(Boolean); });
     }).catch(function () { return false; }));
   }
   var HOW = { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, RAW = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
   function frame() { return new Promise(function (go) { var done = false, f = function () { if (!done) { done = true; go(); } }; requestAnimationFrame(f); setTimeout(f, 120); }); }   // a hidden tab draws no frames
 
   function plain(url, dress) {
-    return new Promise(function (ok, no) { new window.THREE.TextureLoader().load(url, function (t) { dress(t); ok(t); }, undefined, no); });
+    return new Promise(function (ok, no) { new window.THREE.TextureLoader().load(url, function (t) {
+      dress(t); var show = function () { ok(t); }; if (t.image && t.image.decode) t.image.decode().then(show, show); else show();   // unpacked before it is shown
+    }, undefined, no); });
   }
   function strips(url, renderer, dress) {
     var T3 = window.THREE;
