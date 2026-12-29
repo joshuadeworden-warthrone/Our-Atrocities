@@ -126,7 +126,7 @@ const PARTS={
   assert.equal(clean({things:[{type:'stone'}]}).v,1);assert.equal(clean({things:[{type:'lantern'}]}).v,5);assert.equal(clean({things:[],surface:'oak'}).v,5);
   // One altar as a file: every thing is in it, and no written word or photograph.
   const file=altarFile({...clean({place:'garden',surface:'oak',things:[{type:'frame',text:'Rosa',photo:'data:image/jpeg;base64,AAAA'},{type:'stone',x:.3}]})},'Mine'),got=altarFrom(file);assert(!/Rosa|base64/.test(file));assert.deepEqual([got.name,got.place,got.surface,got.things.map(o=>o.type)],['Mine','garden','oak',['frame','stone']]);
-  for(const bad of ['{}','x',JSON.stringify({v:1,things:[]}),JSON.stringify({altarOnly:true,v:9,things:[]})])assert.throws(()=>altarFrom(bad));
+  for(const bad of ['{}','x',JSON.stringify({v:1,things:[]}),JSON.stringify({altarOnly:true,v:99,things:[]})])assert.throws(()=>altarFrom(bad));
   // The sun, against known values: how far a sundial is ahead in February and November (timeanddate and any almanac: about 14 minutes behind, about 16 ahead), noon in June, and days without a night.
   const day=d=>Date.parse(d+'T12:00Z');assert(Math.abs(ahead(day('2026-02-11'))+14.2)<.3&&Math.abs(ahead(day('2026-11-03'))-16.4)<.3);assert(Math.abs(noon(day('2026-06-21'),40)-73.4)<.1&&Math.abs(light(day('2026-06-21'),40)-15)<.1);assert.deepEqual([light(day('2026-06-21'),75),light(day('2026-12-21'),75)],[24,0]);assert.equal(turning(day('2026-12-27')).k,0);
 
