@@ -11,7 +11,9 @@
 #oam .oam-ladder li button[aria-current]{color:#f3d9a8;font-weight:650}
 #oam .oam-ladder li button[aria-current]::before{background:#e0a458;border-color:#e0a458;box-shadow:0 0 0 3px #e0a45833}
 #oam .oam-ladder li button.is-far{color:#8d857a}
-#oam .oam-now{display:none}
+/* One line until it is opened: the level shown now. */
+#oam .oam-now{display:block;background:#181715ee;font-size:13px}#oam .oam-now::after{content:" ▾"}
+.oam-ladder ol{display:none}.oam-ladder.is-open ol{display:block}
 #oam .oam-hint{background:#e0a458;border-color:#e0a458;color:#17120a;font-weight:650}
 .oam-places{position:fixed;left:25px;top:252px;z-index:32;width:min(330px,calc(100vw - 32px));padding:16px;background:#181715;border:1px solid #6b5b42;border-radius:10px;color:var(--text)}
 .oam-places header,.oam-dock header,.oam-look header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
@@ -65,8 +67,7 @@ body.story-open :is(.oam-ladder,.oam-dock,.oam-lens,.oam-spots,.oam-places),body
 @media(max-width:900px){.oam-ladder,.oam-places{left:14px;top:224px}}
 @media(max-width:700px){
  .oam-ladder,.oam-places{left:9px;top:244px}
- #oam .oam-now{display:block;background:#181715ee;font-size:13px}#oam .oam-now::after{content:" ▾"}
- .oam-ladder ol{display:none}.oam-ladder.is-open ol{display:block}#oam .oam-ladder li button{min-height:44px}
+  #oam .oam-ladder li button{min-height:44px}
  .oam-site .oam-ladder{top:160px}
  body.oam-site .oa-atlas-status{display:none}
  .oam-lens{inset:150px 0 0}.oam-tag{top:181px;font-size:12.5px;padding:5px 8px}.oam-tag.is-l{right:calc(100% - var(--x,50%) + 32px)}.oam-tag.is-r{left:calc(var(--x,50%) + 32px)}

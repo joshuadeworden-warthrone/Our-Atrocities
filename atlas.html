@@ -95,7 +95,7 @@ l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2
     <button type="button" id="discover-period" data-discover="period" aria-expanded="false" aria-controls="timeline">Period<small></small></button>
     <button type="button" id="discover-journeys" data-discover="journeys" aria-expanded="false" aria-controls="discover">Journeys</button>
     </div>
-    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#filter"/></svg>Research <span id="filter-count"></span></button>
+    <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="filters"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v=caa99830#filter"/></svg><span class="research-word">Research</span> <span id="filter-count"></span></button>
     <div id="more-menu" class="more-menu">
     <button type="button" id="share-view" class="action-btn" title="Copy a link to this place, date range, record and map settings">Share view</button>
     <button type="button" id="open-about" class="action-btn" title="About the atlas">About</button>
@@ -149,7 +149,7 @@ if(document.documentElement.classList.contains('oa-fresh'))document.body.classLi
   <div id="globe" role="img" aria-label="Globe showing event locations. Every event also has a text page, listed at events/index.html."></div>
   <div id="legend" class="legend" aria-hidden="true"></div>
   <section id="timeline" class="timeline is-loading" aria-label="Timeline">
-    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button><button type="button" id="t-close" class="t-all t-close" aria-label="Close the timeline">&times;</button><button type="button" id="t-borders" class="t-all t-borders-btn" aria-pressed="false" aria-controls="t-borders-row">Borders by year</button></div>
+    <div class="t-head"><span class="t-range"><b id="t-from-label"></b> &ndash; <b id="t-to-label"></b></span><span id="t-count" class="t-count"></span><button type="button" id="t-all" class="t-all">All years</button><button type="button" id="t-borders" class="t-all t-borders-btn" aria-pressed="false" aria-controls="t-borders-row">Borders by year</button><button type="button" id="t-close" class="t-all t-close" aria-label="Close the timeline">&times;</button></div>
     <div class="t-track">
       <div id="histogram" class="histogram" aria-hidden="true"></div>
       <div id="t-sel" class="t-sel" aria-hidden="true"></div>

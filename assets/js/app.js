@@ -325,15 +325,7 @@
     return isTheory(e) || !!e.theory || !!e.corporate || ts.some(function (t) { return COVERT_TYPES.indexOf(t) !== -1; });
   }
   function isNow(e) { return !!(e.current && e.current.status); }
-  function inSection(e) {
-    if (state.section === 'all') return true;
-    if (state.section === 'good') return isGood(e);
-    if (state.section === 'claims') return !isGood(e) && isTheory(e);
-    if (state.section === 'now') return isNow(e);
-    if (isGood(e)) return false;
-    if (state.covert) return isCovert(e) && !isTheory(e);
-    return !isTheory(e);
-  }
+  function inSection(e) { return sectionsOf(e).indexOf(state.section || 'history') !== -1; }
   // A Theia search (#ask=<question>) shows exactly Theia's answer on the globe, across every tab and era.
   // Theia ranks the entries; app.js only asks it for the ids. Other filters can still narrow the set.
   var askCache = { q: '', ids: null, corrected: '' };
@@ -608,7 +600,7 @@
       var gm = globe.globeMaterial(), T3 = window.THREE;
       // Sharp enough on phones without drawing 9x the pixels.
       var dpr = window.devicePixelRatio || 1, small = window.innerWidth <= 700;
-      globe.renderer().setPixelRatio(Math.min(dpr, lite ? 1 : small ? 1.5 : 2));
+      paceOf(globe, Math.min(dpr, lite ? 1 : small ? 1.5 : 2));
       if (gm && T3 && T3.TextureLoader && !lite) {
         gm.bumpScale = 6;
       }
@@ -729,6 +721,7 @@
     $('globe').addEventListener('pointerdown', stop);
     $('globe').addEventListener('wheel', stop, { passive: true });
     window.addEventListener('resize', function () { globe.width(window.innerWidth).height(window.innerHeight);centerGlobe(true);scheduleMarkerSeparation(); });
+    watchCover();
     var panels = new MutationObserver(function () { centerGlobe(); });
     panels.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     ['topics', 'tour'].forEach(function (id) { panels.observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
@@ -913,7 +906,50 @@
   }
   // Cluster counts represent records, never casualty severity. At close zoom co-located
   // records remain accessible through a chooser instead of being hidden behind each other.
+  // The Earth is drawn sharp. When this device cannot keep up while the Earth moves, it is drawn a little softer until it
+  // stands still, and sharp again at once. A fast device never sees the difference. docs/speed.md
+  function paceOf(globe, sharp) {
+    var STEPS = [1, .75, .55], at = 0, slow = 0, last = 0, seen = 0, spent = 0, moving = false, idle = 0, was = null;
+    var draw = globe.renderer(), set = function (i) { if (i === at) return; at = i; draw.setPixelRatio(sharp * STEPS[i]); };
+    draw.setPixelRatio(sharp);
+    var frame = function (t) {
+      // A tenth of a pixel or so in one frame is the last of a glide: it counts as standing still.
+      var v = globe.pointOfView(), going = !was || Math.abs(v.lat - was.lat) + Math.abs(v.lng - was.lng) > v.altitude * .02 || Math.abs(v.altitude - was.altitude) > v.altitude * .0005;
+      was = v; idle = going ? 0 : idle + 1; if (going && at < slow) set(slow);
+      if (idle > 3) { moving = false; last = 0; if (at) set(0); return; }
+      if (last && t - last < 500) { seen++; spent += t - last; }
+      last = t;
+      if (seen >= 8) { if (spent / seen > 38 && at < STEPS.length - 1) { slow = at + 1; set(slow); } seen = spent = 0; }
+      requestAnimationFrame(frame);
+    };
+    globe.controls().addEventListener('change', function () { if (moving) return; moving = true; idle = 0; seen = spent = last = 0; requestAnimationFrame(frame); });
+  }
+  // Nothing is drawn behind a panel that covers the Earth.
+  var restTimer = 0, resting = false;
+  function covered() {
+    return !$('about').hidden || !$('lessons').hidden || document.body.classList.contains('cluster-expanded') || window.innerWidth <= 900 && document.body.classList.contains('filters-open');
+  }
+  function rest() {
+    if (!globe || !globe.pauseAnimation) return;
+    clearTimeout(restTimer);
+    if (!covered()) { if (resting) { resting = false; if (!window.OAAtlas || window.OAAtlas.mode() === 'globe') globe.resumeAnimation(); } return; }
+    if (!resting) restTimer = setTimeout(function () { if (covered()) { resting = true; globe.pauseAnimation(); } }, 700);   // after the panel has slid in
+  }
+  function watchCover() {
+    var o = new MutationObserver(rest); o.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    ['about', 'lessons'].forEach(function (id) { o.observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
+    window.addEventListener('resize', rest);
+  }
+  // A group that comes back, because a filter or the timeline went there and back, brings its own element with it.
+  var clusterCache = new Map();
   function clusterElement(e) {
+    var key = state.color + ':' + (e.kind || '') + ':' + e.colocated + ':' + e.members.map(function (m) { return m.id; }).join(), old = clusterCache.get(key);
+    if (old) { clusterCache.delete(key); clusterCache.set(key, old); old.group = e; old.el.dataset.markerId = e.id; old.el.classList.remove('behind'); if (window.OAAtlas) window.OAAtlas.markOpenGroup(old.el); return old.el; }
+    var made = { group: e, el: null }; made.el = newClusterElement(e, made); clusterCache.set(key, made);
+    if (clusterCache.size > 240) clusterCache.delete(clusterCache.keys().next().value);
+    return made.el;
+  }
+  function newClusterElement(e, now) {
     var el = document.createElement('div'); el.className = 'oa-cluster-anchor';el.dataset.markerId=e.id;
     var button = document.createElement('button'); button.type = 'button'; button.className = 'oa-cluster-button';
     button.innerHTML = '<span class="oa-cluster-number">'+e.members.length+'</span>';
@@ -930,8 +966,8 @@
     if(window.OAAtlas)window.OAAtlas.bindMarker(button);
     button.addEventListener('click', function(ev) {
       ev.stopPropagation();
-      if (finding()) { dropPin(e.location.lat, e.location.lng); return; }
-      if (window.OAAtlas) window.OAAtlas.openCluster(e.members, button);
+      if (finding()) { dropPin(now.group.location.lat, now.group.location.lng); return; }
+      if (window.OAAtlas) window.OAAtlas.openCluster(now.group.members, button);
     });
     return el;
   }
@@ -1478,18 +1514,12 @@
     $('open-about').addEventListener('click', open);
     $('about-start').addEventListener('click', close);
     $('about').addEventListener('click', function (ev) { if (ev.target === $('about')) close(); });
-    var seen = false;
-    try { seen = localStorage.getItem('oa-seen-about') === '1'; } catch (e) {}
-    if (!seen && !state.event && !state.person) {
-      var hint = document.createElement('div');
-      hint.className = 'first-hint'; hint.setAttribute('role', 'status');
-      hint.innerHTML = 'Click any marker to read what the records show. <button type="button" class="link">About this map</button> <button type="button" class="icon" aria-label="Dismiss">&times;</button>';
-      document.body.appendChild(hint);
-      var gone = function () { hint.remove(); try { localStorage.setItem('oa-seen-about', '1'); } catch (e) {} };
-      hint.querySelector('.link').addEventListener('click', function () { gone(); open(); });
-      hint.querySelector('.icon').addEventListener('click', gone);
-      new MutationObserver(function () { if (!$('story').hidden) gone(); }).observe($('story'), { attributes: true, attributeFilter: ['hidden'] });
-    }
+    // What a clean Earth is for, in one line. The stylesheet shows it only while the map is empty and nothing is open.
+    var hint = document.createElement('div');
+    hint.className = 'first-hint';
+    hint.innerHTML = '<span>' + esc(L('Turn the Earth and choose a country, or start from a subject, a place or a period.', 'Gira la Tierra y elige un país, o empieza por un tema, un lugar o un período.')) + '</span><button type="button">' + esc(L('Show the records', 'Mostrar los registros')) + '</button>';
+    document.body.appendChild(hint);
+    hint.querySelector('button').addEventListener('click', showEverything);
     return close;
   }
   function refreshColors() {
@@ -1727,7 +1757,7 @@
       tally(r.good.length, L('act of humanity here', 'acto de humanidad aquí'), L('acts of humanity here', 'actos de humanidad aquí'), 'records') +
       tally(r.claims.length, L('claim checked here', 'afirmación comprobada aquí'), L('claims checked here', 'afirmaciones comprobadas aquí'), 'records') + '</ul>';
     if (!r.here.length && !r.by.length && !r.good.length && !r.claims.length) h += '<p class="notes">' + esc(L('No records in the archive are located here yet. That says how far the archive has come, not that nothing happened.', 'Aún no hay registros del archivo situados aquí. Eso dice hasta dónde ha llegado el archivo, no que no ocurriera nada.')) + '</p>';
-    if (ys.length) h += '<p class="place-span">' + esc(L('The records here begin between ', 'Los registros de aquí comienzan entre ') + fmtYear(Math.min.apply(null, ys)) + L(' and ', ' y ') + fmtYear(Math.max.apply(null, ys)) + '.') + '</p>';
+    if (ys.length) h += '<p class="place-span">' + esc(ys.length === 1 ? L('It began in ', 'Comenzó en ') + fmtYear(ys[0]) + '.' : L('They began between ', 'Comenzaron entre ') + fmtYear(Math.min.apply(null, ys)) + L(' and ', ' y ') + fmtYear(Math.max.apply(null, ys)) + '.') + '</p>';
     var kinds = {}; r.here.forEach(function (e) { kinds[e.type.primary] = (kinds[e.type.primary] || 0) + 1; });
     var top = Object.keys(kinds).sort(function (a, b) { return kinds[b] - kinds[a]; }).slice(0, 4);
     if (top.length) h += '<h3>' + esc(L('What they are about', 'De qué tratan')) + '</h3><ul class="place-kinds">' + top.map(function (k) { return '<li><span class="glyph" aria-hidden="true" style="color:' + typeInfo[k].color + '">' + (window.OATypeIcons ? window.OATypeIcons.svg(k) : '') + '</span>' + '<span>' + esc(typeInfo[k].label) + '</span> <b>' + kinds[k] + '</b></li>'; }).join('') + '</ul>';
@@ -1758,7 +1788,7 @@
     if (tab === 'records') { put(placeRecordsHtml(p)); return; }
     box.setAttribute('aria-busy', 'true'); box.innerHTML = '<p class="notes" role="status">' + esc(L('Loading…', 'Cargando…')) + '</p>';
     var lost = function () { put('<p class="notes">' + esc(L('This part could not be loaded. Choose the tab again to retry.', 'No se pudo cargar esta parte. Elige la pestaña de nuevo para reintentarlo.')) + '</p>'); };
-    if (tab === 'history') { loadHistory().then(function () { put(historyLoad ? placeHistory(p.name, p.isState) || '<p class="notes">' + esc(L('No general history of this place has been written yet.', 'Aún no se ha escrito una historia general de este lugar.')) + '</p>' : ''); if (!historyLoad) lost(); }); return; }
+    if (tab === 'history') { loadHistory().then(function () { put(historyLoad ? placeHistory(p.name, p.isState) || '<p class="notes">' + esc(L('No general history of this place has been written yet. What the archive holds is under Records.', 'Aún no se ha escrito una historia general de este lugar.')) + '</p>' : ''); if (!historyLoad) lost(); }); return; }
     countryPart().then(function (C) { return C.render(tab, p, countryHost); }).then(function (html) { put(html); }, lost);
   }
   // The map changes behind the open profile, which stays where it is.
@@ -1782,7 +1812,7 @@
       '<div class="place-tabs" role="tablist" aria-label="' + esc(L('Parts of this profile', 'Partes de este perfil')) + '">' + PLACE_TABS.map(function (t) { return '<button type="button" role="tab" id="place-tab-' + t[0] + '" data-place-tab="' + t[0] + '" aria-controls="place-panel">' + esc(L(t[1], t[2])) + '</button>'; }).join('') + '</div><div id="place-panel" class="place-panel" role="tabpanel" tabindex="0"></div>';
     var el = $('story');
     if (el.hidden) rememberOpener();
-    if (state.event || state.person) { state.event = ''; state.person = ''; }
+    if (state.event || state.person) { state.event = ''; state.person = ''; showArea(null); Object.keys(nodeCache).forEach(function (k) { nodeCache[k].classList.remove('active'); }); if (window.OAIcons) window.OAIcons.setActive(null); }
     el.classList.remove('is-static', 'gated'); el.setAttribute('data-story', 'place:' + name); el.innerHTML = h;
     if (window.innerWidth <= 900) closeFilters();
     discover('');
@@ -2197,7 +2227,6 @@
     $('story').hidden = true; state.event = ''; state.person = '';
     if (window.OAAtlas) window.OAAtlas.closeCluster(false);
     $('filters').classList.remove('open'); document.body.classList.remove('filters-open'); $('toggle-filters').setAttribute('aria-expanded', 'false');
-    var hint = document.querySelector('.first-hint'); if (hint) hint.remove();
     showTopics(false); $('topics-open').hidden = true;
     var progress = loadProgress(name);
     var steps = tourSteps(def, name);
@@ -2576,7 +2605,7 @@
       area:function(id){ showArea(id ? events.find(function(x){return x.id===id;}) : openRecord()); },
       border:function(f,lng,lat){ openBorder(f,lng,lat); },
       place:function(name,kind){ var f=placeFeatures && (kind==='state'?placeFeatures.states:placeFeatures.countries).find(function(x){return x.properties.name===name;}); if(f)openPlace(f); },
-      mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}}},
+      mode:function(mode,tools){if(globe){if(mode==='globe'){if(tools){labelsVisible=tools.querySelector('[data-map-action=labels]').getAttribute('aria-pressed')==='true';bordersVisible=tools.querySelector('[data-map-action=borders]').getAttribute('aria-pressed')==='true';updateAtlasLabels();globe.polygonStrokeColor(globe.polygonStrokeColor());}globe.resumeAnimation && globe.resumeAnimation(); globe.width(innerWidth).height(innerHeight);}else {globe.pauseAnimation && globe.pauseAnimation();}resting=false;rest();}},
       layers:function(options,historical){
         if(!globe)return;var P=window.OAPrefs||{};
         if(globe.__oaBase!==options.base){globe.__oaBase=options.base;globe.globeImageUrl(options.base==='terrain'?'assets/img/earth-topology.jpg':(P.lite&&P.lite()?'assets/img/earth-blue-marble-lite.webp':'assets/img/earth-blue-marble.webp'));}

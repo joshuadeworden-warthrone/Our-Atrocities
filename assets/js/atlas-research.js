@@ -24,10 +24,10 @@
   // one: a record has only one value, so "all of these" would never find anything.
   var FACETS = {
     section: { name: ['Research collection', 'Colección de investigación'], label: from(SECTION), one: true },
-    region: { name: ['Region', 'Región'], label: word },
+    region: { name: ['Region', 'Región'], label: word, few: 12 },
     country: { name: ['Country where it happened', 'País donde ocurrió'], label: word, find: true },
     usstate: { name: ['U.S. state', 'Estado de EE. UU.'], label: word, one: true, find: true },
-    theme: { name: ['Theme', 'Tema'], label: function (v) { var x = H.names && H.names.themes.find(function (t) { return t[0] === v; }); return x ? T(x[1], x[2]) : v; } },
+    theme: { name: ['Theme', 'Tema'], few: 9, label: function (v) { var x = H.names && H.names.themes.find(function (t) { return t[0] === v; }); return x ? T(x[1], x[2]) : v; } },
     subject: { name: ['Kind of record', 'Tipo de registro'], label: listed(C.SUBJECTS), one: true },
     types: { name: ['What happened', 'Qué ocurrió'], label: listed(S.TYPES) },
     conduct: { name: ['Documented misconduct', 'Conducta indebida documentada'], label: listed(C.CONDUCT) },
@@ -157,7 +157,7 @@
     box.hidden = !rows.length; if (!rows.length) { box.innerHTML = ''; return; }
     var order = k === 'section' ? Object.keys(SECTION) : null, had = box.querySelector('[data-find]'), typing = had && had === document.activeElement && had.selectionStart;
     rows.sort(function (a, b) { return order ? order.indexOf(a[0]) - order.indexOf(b[0]) : (on.indexOf(b[0]) !== -1) - (on.indexOf(a[0]) !== -1) || b[1] - a[1] || f.label(a[0]).localeCompare(f.label(b[0])); });
-    var many = !order && rows.length > FEW + 1, q = plain(finding[k] || ''), full = whole[k] || !many, seen = function (list) { return q ? list.filter(function (r) { return plain(f.label(r[0])).indexOf(q) !== -1; }) : full ? list : list.slice(0, Math.max(FEW, on.length)); };
+    var few = f.few || FEW, many = !order && rows.length > few + 1, q = plain(finding[k] || ''), full = whole[k] || !many, seen = function (list) { return q ? list.filter(function (r) { return plain(f.label(r[0])).indexOf(q) !== -1; }) : full ? list : list.slice(0, Math.max(few, on.length)); };
     var draw = function (list) { return seen(list).map(function (r) { return option(k, r[0], r[1], on.indexOf(r[0]) !== -1, k === 'section' ? 'radio' : 'checkbox'); }).join(''); };
     var html = f.parts && H.names && (full || q) ? f.parts.map(function (p) { var list = draw(rows.filter(function (r) { return f.part(r[0]) === p[0]; })); return list ? '<h4>' + esc(T(p[1], p[2])) + '</h4>' + list : ''; }).join('') : draw(rows);
     box.innerHTML = '<legend>' + esc(title(k)) + '</legend>' + (f.note ? '<p class="notes">' + esc(T(f.note[0], f.note[1])) + '</p>' : '') +
@@ -196,6 +196,7 @@
     }
     if (!k || !FACETS[k]) return;
     H.choose(k, k === 'section' ? [v] : i.checked ? chosen(k).concat([v]) : chosen(k).filter(function (x) { return x !== v; }));
+    if (['region', 'country', 'usstate'].indexOf(k) !== -1 && chosen(k).length && window.innerWidth > 900) H.frame();   // the Earth turns to the place
   }
   function onClick(ev) {
     var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
