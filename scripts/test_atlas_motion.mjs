@@ -119,15 +119,18 @@ async function textures() {
 async function earth() {
   const north = page => page.evaluate(async () => {
     const r = new THREE.WebGLRenderer(), file = 'assets/img/earth-blue-marble.webp', t = await OATexture.load(file, r, () => {}), img = new Image(); img.src = file; await img.decode();
-    const w = 64, h = 32, to = new THREE.WebGLRenderTarget(w, h), scene = new THREE.Scene(), px = new Uint8Array(w * h * 4), c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d');
+    const w = 64, h = 32, to = new THREE.WebGLRenderTarget(w, h), scene = new THREE.Scene(), px = new Uint8Array(w * h * 4), W = img.width, H = img.height, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d', { willReadFrequently: true });
     t.colorSpace = ''; scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }))); r.outputColorSpace = 'srgb-linear'; r.setRenderTarget(to); r.render(scene, new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1)); r.readRenderTargetPixels(to, 0, 0, w, h, px);
-    x.drawImage(img, 0, 0, w, h); const want = x.getImageData(0, 0, w, h).data, rows = []; for (let y = 0; y < h; y++) { let off = 0; for (let i = 0; i < w * 4; i++) off += Math.abs(px[(h - 1 - y) * w * 4 + i] - want[y * w * 4 + i]); rows.push(off / w / 4); }
+    // What each of the small dots should be: the mean of the dots it stands for. A browser's own way of making a picture smaller differs from machine to machine.
+    x.drawImage(img, 0, 0); const all = x.getImageData(0, 0, W, H).data, want = new Float64Array(w * h * 4), rows = [], part = w * h / (W * H);
+    for (let Y = 0, i = 0; Y < H; Y++) for (let X = 0; X < W; X++, i += 4) { const o = ((Y * h / H | 0) * w + (X * w / W | 0)) * 4; for (let k = 0; k < 4; k++) want[o + k] += all[i + k] * part; }
+     for (let y = 0; y < h; y++) { let off = 0; for (let i = 0; i < w * 4; i++) off += Math.abs(px[(h - 1 - y) * w * 4 + i] - want[y * w * 4 + i]); rows.push(off / w / 4); }
     return { strips: !!t.isDataTexture, worst: Math.max(...rows) };
   });
   for (const [who, change, strips] of [['this browser', () => {}, true], ['an Apple browser', () => Object.defineProperty(navigator, 'vendor', { get: () => 'Apple Computer, Inc.' }), false],
     ['a browser that cuts from the top', () => { const real = createImageBitmap; window.createImageBitmap = (s, ...a) => a.length > 3 ? real(s, a[0], 0, a[2], a[3], a[4]) : real(s, ...a); }, false]]) {
     const page = await open(gl, '#view=map', { width: 640, height: 480 }, {}, change); await page.waitForFunction(() => window.OATexture && window.THREE);
-    const got = await north(page); assert.equal(got.strips, strips, who + ': strips'); assert(got.worst < 14, `${who}: a row of the Earth is off by ${got.worst}`); await browser.close();
+    const got = await north(page); if (process.env.OA_SHOTS) console.log(who, got); assert.equal(got.strips, strips, who + ': strips'); assert(got.worst < 4, `${who}: a row of the Earth is off by ${got.worst}`); await browser.close();
   }
 }
 async function spanish() {
