@@ -129,7 +129,7 @@ def page(ctx, d):
 
 def card(d, root=""):
     p = d["pages"][0]; n = len(d["pages"])
-    return (f'<li><a href="{root}documents/{d["id"]}.html"><span class="rd-thumb"><img src="{root}{e_(p["small"])}" width="{p["w"]}" height="{p["h"]}" alt="" loading="lazy" decoding="async"></span><span class="rd-card"><small>{two(d["date"])}. {two(d["kind"])}, {es(f"{n} pages", f"{n} páginas")}</small>'
+    return (f'<li><a href="{root}documents/{d["id"]}.html"><span class="rd-thumb"><img src="{root}{e_(p["small"])}" width="{p["w"]}" height="{p["h"]}" alt="" loading="lazy" decoding="async"></span><span class="rd-card"><small>{two(d["date"])}. {two(d["kind"])}, {es(f"{n} pages", f"{n} páginas") if n > 1 else es("1 page", "1 página")}</small>'
             f'<b>{two(d["title"])}</b><span>{two(d["why"])}</span></span></a></li>')
 
 
@@ -144,6 +144,13 @@ def home(ctx, docs):
 
 
 def names(): return [x["id"] for x in read("documents.json")["documents"]]
+
+
+def links(record, icons):
+    """For a record's own page: a link to each document that belongs to it."""
+    return "".join(f'<a class="record-go" href="documents/{d["id"]}.html"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v={icons}#transcript"/></svg><span data-es="{e_("El documento: " + d["title"]["es"])}">{e_("The document: " + d["title"]["en"])}</span></a>'
+                   for d in (json.loads((ROOT / "data/documents" / f"{i}.json").read_text(encoding="utf-8")) for i in names()) if d["record"] == record)
+
 
 
 def write(ctx):

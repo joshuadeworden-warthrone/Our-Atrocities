@@ -46,7 +46,8 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 |---|---|
 | Historical events | the records already on the map; the only layer that is on at first |
 | Acts of humanity and resistance | the records of `data/good.json`, beside the events |
-| Museums and memorials, Archaeological sites | `layers.json`: places on UNESCO's World Heritage List, position and facts read on their own pages |
+| Museums and memorials | `layers.json`: places on UNESCO's World Heritage List, and 23 in the United States, Canada and Mexico from the pages of park services and the museums themselves |
+| Archaeological sites | `layers.json`: places on UNESCO's World Heritage List, position and facts read on their own pages |
 | Historical sites from close up | the places of `places.json` |
 | Photographs from the archive | `data/card-photos.json`, without the pictures it marks as showing the dead or injured |
 | Original documentaries | `layers.json`: scenes of the museum's films whose map names a place |
@@ -57,7 +58,7 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 - “Only places from the years on the timeline” uses `from` and `to`, or the year of the borders if they are on. These two numbers are rounded for that purpose; what the reader sees is `when`. The switch is off at first, because the timeline starts in 1992 and would hide nearly every ancient place.
 - “In view now” in the panel lists the same places as text, for a keyboard or a screen reader.
 - “Share view” adds `layers=memorials.sites`, `noevents` and `years` to the link.
-- To add a place: open its page, take position and facts from there and not from memory, write your own sentence in both languages, and give `source` and `listed`. An unlisted place needs a source of the same weight and a change to the hint under the layer. Then run `node scripts/test_atlas_layers.mjs`.
+- To add a place: open its page, take position and facts from there and not from memory, write your own sentence in both languages, and give `source` and `listed`. A place outside UNESCO's list gives `source` and `by` (who wrote the page) instead, and `where` and `where_by` if its position comes from another page. A park's position can be its entrance, so it is not the exact spot of an event. Then run `node scripts/test_atlas_layers.mjs`.
 
 ## Links and other pages
 

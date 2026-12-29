@@ -30,6 +30,7 @@ const PAGES = [
   ['web.html', 900, 100], ['workspace.html', 1600, 100], ['history/index.html', 450, 100], ['celestial-codex.html', 400, 100],
   ['codex/moon.html', 500, 100], ['methodology.html', 340, 100], ['serial-killers.html', 470, 100], ['events/tulsa-race-massacre.html', 470, 150],
   ['documents.html', 450, 100], ['documents/himmler-posen-speech.html', 450, 100],
+  ['compare/amritsar.html', 700, 100],
   ['support.html', 700, 150], ['guardians.html', 700, 150], ['people/names.html', 700, 100], ['funding.html', 700, 100],
 ];
 const failures = [];

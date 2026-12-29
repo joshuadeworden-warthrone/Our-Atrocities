@@ -49,7 +49,11 @@ function data() {
     assert(Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180 && Number.isInteger(p.from) && p.from <= p.to, at + ': position and years');
     for (const k of ['name', 'when', 'country', ...(kind === 'films' ? ['film'] : ['text'])]) assert(p[k] && p[k + '_es'], `${at}: ${k} in both languages`);
     if (kind === 'films') { const [page, scene] = p.link.split('#scene='); assert(existsSync(page), page); assert(json('data/' + page.replace('.html', '.json')).scenes.some(s => s.id === scene && s.title.en === p.name && s.title.es === p.name_es), at + ': the film has this scene under this title'); }
-    else { assert(/^https:\/\/whc\.unesco\.org\/en\/list\/\d+(\/maps)?$/.test(p.source), at); assert(p.listed >= 1978 && p.listed <= 2026); (p.records || []).forEach(r => assert(records.has(r), `${at}: no record ${r}`)); }
+    else {
+      // A place of UNESCO's list says since when. Any other names who wrote the page, and the page its position is from.
+      if (/whc\.unesco\.org/.test(p.source)) { assert(/^https:\/\/whc\.unesco\.org\/en\/list\/\d+(\/maps)?$/.test(p.source), at); assert(p.listed >= 1978 && p.listed <= 2026); }
+      else { assert(/^https:\/\//.test(p.source) && p.by && !p.listed, at + ': who wrote the page'); assert(!p.where === !p.where_by && (!p.where || /^https:\/\//.test(p.where)), at + ': where the position is from'); assert(!/wikipedia|wikidata/.test(p.source + p.where), at); } (p.records || []).forEach(r => assert(records.has(r), `${at}: no record ${r}`));
+    }
   }
   for (const m of code.matchAll(/\bT\('((?:[^'\\]|\\.)+)'\)|(?:name|hint): '([^']+)'/g)) assert(d.es[m[1] || m[2]], 'no Spanish for: ' + (m[1] || m[2]));
 }
@@ -59,8 +63,7 @@ async function desktop() {
   assert(!page.asked.some(u => /atlas-layers|layers\.json/.test(u)), 'the layers were loaded before anyone asked');
   await page.click('#oa-layer-panel summary'); await page.waitForSelector('#oal-panel [data-layer=events]:checked');
   assert.equal(await page.locator('#oal-panel [data-layer]:checked').count(), 1, 'only the events are on at first');
-  // No memorial of the list can be seen from above North America: the panel says so.
-  await layer(page, 'memorials'); await page.waitForFunction(() => /none in view/.test(document.querySelector('[data-count=memorials]').textContent));
+  await layer(page, 'memorials'); await has(page, 'memorials'); await shot(page, 'layers-america');
   await layer(page, 'sites'); await has(page, 'sites'); await shot(page, 'layers-panel');
   assert.equal(await page.locator('#oal-places li button').evaluateAll(b => b.length), await page.evaluate(() => OALayers.shown().length), 'the list in the panel names the same places');
   await page.click('#oal-list .oal-now'); assert(await page.locator('#oal-places li button').first().isVisible(), 'the list opens');
@@ -69,7 +72,10 @@ async function desktop() {
   // The timeline starts in 1992: nothing ancient is left once it decides.
   await page.click('label:has(#oal-years)'); await has(page, 'sites', false); await page.click('label:has(#oal-years)'); await has(page, 'sites');
   await page.click('#oa-layer-close'); await apart(page, 50);
-  await page.evaluate(() => OALayers.open('memorials:tuol-sleng')); const card = page.locator('#oal-card'); await card.waitFor();
+  // A place outside UNESCO's list names both pages: the one with the facts and the one with the position.
+  await page.evaluate(() => OALayers.open('memorials:sand-creek')); const card = page.locator('#oal-card'); await card.waitFor();
+  assert.match(await card.innerText(), /Facts: National Park Service\. Position: Recreation\.gov/); assert.equal(await card.locator('.oal-small a').count(), 2); await page.waitForTimeout(900); await shot(page, 'layers-america-card');
+  await page.evaluate(() => OALayers.open('memorials:tuol-sleng')); await card.waitFor();
   assert.match(await card.innerText(), /S-21[\s\S]*UNESCO page/); await page.waitForTimeout(900); await shot(page, 'layers-card');
   assert(await page.evaluate(() => { const m = document.querySelector('.oal-mark.is-open:not(.is-away)').getBoundingClientRect(), c = document.querySelector('#oal-card').getBoundingClientRect(); return m.left > c.right || m.top < c.top; }), 'the card hides its own place');
   const link = await page.evaluate(() => new Promise(ok => { navigator.clipboard.writeText = u => { ok(u); return Promise.resolve(); }; document.querySelector('#share-view').click(); }));

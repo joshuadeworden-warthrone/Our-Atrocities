@@ -1,0 +1,40 @@
+{
+ "comparisons": [
+  {
+   "id": "amritsar",
+   "record": "amritsar-massacre-1919",
+   "title": {
+    "en": "The shooting at Amritsar, 1919",
+    "es": "Los disparos de Amritsar, 1919"
+   },
+   "ask": {
+    "en": "How many people were killed?",
+    "es": "¿Cuántas personas murieron?"
+   },
+   "accounts": 5,
+   "questions": 6,
+   "front": [
+    {
+     "name": {
+      "en": "The committee’s majority",
+      "es": "La mayoría del comité"
+     },
+     "words": {
+      "en": "approximately 379 people were killed",
+      "es": "murieron aproximadamente 379 personas"
+     }
+    },
+    {
+     "name": {
+      "en": "Girdhari Lal",
+      "es": "Girdhari Lal"
+     },
+     "words": {
+      "en": "over one thousand dead bodies",
+      "es": "más de mil cadáveres"
+     }
+    }
+   ]
+  }
+ ]
+}

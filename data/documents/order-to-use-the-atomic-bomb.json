@@ -1,0 +1,632 @@
+{
+ "id": "order-to-use-the-atomic-bomb",
+ "record": "hiroshima-nagasaki",
+ "lang": "en",
+ "kind": {
+  "en": "Typed military order",
+  "es": "Orden militar mecanografiada"
+ },
+ "date": {
+  "en": "July 25, 1945",
+  "es": "25 de julio de 1945"
+ },
+ "title": {
+  "en": "The order to use the atomic bomb",
+  "es": "La orden de usar la bomba atómica"
+ },
+ "who": {
+  "en": "General Thomas T. Handy, to General Carl Spaatz",
+  "es": "General Thomas T. Handy, al general Carl Spaatz"
+ },
+ "why": {
+  "en": "One page names four cities and leaves the choice between them to the weather.",
+  "es": "Una página nombra cuatro ciudades y deja la elección entre ellas en manos del tiempo."
+ },
+ "scene": [
+  {
+   "en": "The first atomic test had taken place nine days earlier, on July 16. Twelve days after this order, Hiroshima was bombed. Nagasaki followed three days later.",
+   "es": "La primera prueba atómica había sido nueve días antes, el 16 de julio. Doce días después de esta orden, Hiroshima fue bombardeada. Nagasaki, tres días más tarde."
+  }
+ ],
+ "read_as": "plain",
+ "pages": [
+  {
+   "src": "assets/documents/order-to-use-the-atomic-bomb-1.webp",
+   "small": "assets/documents/order-to-use-the-atomic-bomb-1-small.webp",
+   "w": 2100,
+   "h": 2676,
+   "name": {
+    "en": "The order",
+    "es": "La orden"
+   },
+   "alt": {
+    "en": "A photographed typed letter from the War Department with heavy secrecy stamps, signed Thos. T. Handy",
+    "es": "Fotografía de una carta mecanografiada del Departamento de Guerra, con gruesos sellos de secreto, firmada Thos. T. Handy"
+   },
+   "lines": [
+    {
+     "t": "WAR DEPARTMENT",
+     "box": [
+      36.33,
+      11.72,
+      21.93,
+      1.52
+     ]
+    },
+    {
+     "t": "OFFICE OF THE CHIEF OF STAFF",
+     "box": [
+      35.0,
+      13.71,
+      29.27,
+      1.47
+     ]
+    },
+    {
+     "t": "WASHINGTON 25, D. C.",
+     "box": [
+      42.27,
+      15.59,
+      14.6,
+      0.99
+     ]
+    },
+    {
+     "t": "25 July 1945",
+     "box": [
+      58.07,
+      19.47,
+      11.13,
+      1.47
+     ]
+    },
+    {
+     "t": "TO: General Carl Spaatz",
+     "box": [
+      24.53,
+      28.31,
+      22.07,
+      1.31
+     ]
+    },
+    {
+     "t": "Commanding General",
+     "box": [
+      29.8,
+      29.72,
+      15.93,
+      1.31
+     ]
+    },
+    {
+     "t": "United States Army Strategic Air Forces",
+     "box": [
+      29.73,
+      31.03,
+      34.0,
+      1.36
+     ]
+    },
+    {
+     "t": "1. The 509 Composite Group, 20th Air Force will",
+     "box": [
+      28.73,
+      35.06,
+      41.93,
+      1.41
+     ]
+    },
+    {
+     "t": "deliver its first special bomb as soon as weather will",
+     "box": [
+      24.07,
+      36.47,
+      47.47,
+      1.31
+     ]
+    },
+    {
+     "t": "permit visual bombing after about 3 August 1945 on one of the",
+     "box": [
+      24.47,
+      37.83,
+      53.13,
+      1.36
+     ]
+    },
+    {
+     "t": "targets: Hiroshima, Kokura, Niigata and Nagasaki. To",
+     "box": [
+      24.47,
+      39.19,
+      47.0,
+      1.36
+     ]
+    },
+    {
+     "t": "carry military and civilian scientific personnel from the",
+     "box": [
+      24.47,
+      40.61,
+      49.6,
+      1.26
+     ]
+    },
+    {
+     "t": "War Department to observe and record the effects of the",
+     "box": [
+      24.33,
+      41.92,
+      48.0,
+      1.31
+     ]
+    },
+    {
+     "t": "explosion of the bomb, additional aircraft will accompany",
+     "box": [
+      24.4,
+      43.33,
+      49.73,
+      1.31
+     ]
+    },
+    {
+     "t": "the airplane carrying the bomb. The observing planes will",
+     "box": [
+      24.4,
+      44.69,
+      50.47,
+      1.26
+     ]
+    },
+    {
+     "t": "stay several miles distant from the point of impact of the",
+     "box": [
+      24.33,
+      46.05,
+      49.67,
+      1.26
+     ]
+    },
+    {
+     "t": "bomb.",
+     "box": [
+      24.4,
+      47.51,
+      4.67,
+      1.26
+     ]
+    },
+    {
+     "t": "2. Additional bombs will be delivered on the above",
+     "box": [
+      27.07,
+      50.13,
+      46.07,
+      1.31
+     ]
+    },
+    {
+     "t": "targets as soon as made ready by the project staff. Further",
+     "box": [
+      24.27,
+      51.49,
+      52.4,
+      1.36
+     ]
+    },
+    {
+     "t": "instructions will be issued concerning targets other than",
+     "box": [
+      24.2,
+      52.85,
+      49.8,
+      1.31
+     ]
+    },
+    {
+     "t": "those listed above.",
+     "box": [
+      24.13,
+      54.42,
+      16.93,
+      1.05
+     ]
+    },
+    {
+     "t": "3. Dissemination of any and all information concerning",
+     "box": [
+      28.4,
+      56.99,
+      48.2,
+      1.31
+     ]
+    },
+    {
+     "t": "the use of the weapon against Japan is reserved to the",
+     "box": [
+      24.07,
+      58.4,
+      47.2,
+      1.26
+     ]
+    },
+    {
+     "t": "Secretary of War and the President of the United States.",
+     "box": [
+      23.93,
+      59.71,
+      49.07,
+      1.36
+     ]
+    },
+    {
+     "t": "No communiques on the subject or releases of information",
+     "box": [
+      24.0,
+      61.17,
+      49.07,
+      1.31
+     ]
+    },
+    {
+     "t": "will be issued by Commanders in the field without specific",
+     "box": [
+      23.0,
+      62.53,
+      52.0,
+      1.31
+     ]
+    },
+    {
+     "t": "prior authority. Any news stories will be sent to the War",
+     "box": [
+      23.87,
+      63.95,
+      50.93,
+      1.31
+     ]
+    },
+    {
+     "t": "Department for special clearance.",
+     "box": [
+      23.8,
+      65.31,
+      29.2,
+      1.2
+     ]
+    },
+    {
+     "t": "4. The foregoing directive is issued to you by direc-",
+     "box": [
+      28.13,
+      68.08,
+      47.6,
+      1.41
+     ]
+    },
+    {
+     "t": "tion and with the approval of the Secretary of War and of",
+     "box": [
+      23.87,
+      69.49,
+      50.07,
+      1.36
+     ]
+    },
+    {
+     "t": "the Chief of Staff, USA. It is desired that you personally",
+     "box": [
+      23.93,
+      70.85,
+      51.87,
+      1.41
+     ]
+    },
+    {
+     "t": "deliver one copy of this directive to General MacArthur and",
+     "box": [
+      23.73,
+      72.42,
+      51.93,
+      1.36
+     ]
+    },
+    {
+     "t": "one copy to Admiral Nimitz for their information.",
+     "box": [
+      23.73,
+      73.84,
+      43.2,
+      1.36
+     ]
+    },
+    {
+     "t": "Thos T Handy",
+     "box": [
+      46.0,
+      76.5,
+      27.73,
+      4.71
+     ],
+     "hand": 1
+    },
+    {
+     "t": "THOS. T. HANDY",
+     "box": [
+      47.07,
+      80.69,
+      12.93,
+      1.47
+     ]
+    },
+    {
+     "t": "General, G.S.C.",
+     "box": [
+      47.13,
+      82.1,
+      13.6,
+      1.57
+     ]
+    },
+    {
+     "t": "Acting Chief of Staff",
+     "box": [
+      46.87,
+      83.52,
+      19.8,
+      1.62
+     ]
+    },
+    {
+     "t": "18 June 1948. No objection to declassification by AFSWP",
+     "box": [
+      10.53,
+      10.47,
+      19.2,
+      17.27
+     ],
+     "hand": 1
+    },
+    {
+     "t": "SECRET … 11 DEC 1945",
+     "box": [
+      70.67,
+      20.83,
+      19.6,
+      8.06
+     ]
+    },
+    {
+     "t": "REGRADED … UNCLASSIFIED",
+     "box": [
+      70.67,
+      77.55,
+      18.67,
+      14.97
+     ]
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "page": 0,
+   "from": 0,
+   "to": 3,
+   "en": "War Department, Office of the Chief of Staff, Washington, July 25, 1945",
+   "es": "Departamento de Guerra, Oficina del Jefe del Estado Mayor, Washington, 25 de julio de 1945"
+  },
+  {
+   "page": 0,
+   "from": 4,
+   "to": 6,
+   "en": "To General Carl Spaatz, commander of the U.S. Army Strategic Air Forces",
+   "es": "Al general Carl Spaatz, comandante de las Fuerzas Aéreas Estratégicas del Ejército de EE. UU."
+  },
+  {
+   "page": 0,
+   "from": 7,
+   "to": 10,
+   "en": "The 509th Composite Group will drop its first atomic bomb on one of these cities: Hiroshima, Kokura, Niigata or Nagasaki. It will do so after about August 3, as soon as the sky is clear enough to aim by eye.",
+   "es": "El Grupo Compuesto 509 lanzará su primera bomba atómica sobre una de estas ciudades: Hiroshima, Kokura, Niigata o Nagasaki. Lo hará después del 3 de agosto, más o menos, en cuanto el cielo permita apuntar a simple vista."
+  },
+  {
+   "page": 0,
+   "from": 10,
+   "to": 16,
+   "en": "More planes will carry military and civilian scientists to watch and record what the bomb does. They will stay several miles away from where it lands.",
+   "es": "Otros aviones llevarán a científicos militares y civiles para observar y registrar los efectos de la bomba. Se mantendrán a varias millas del lugar del impacto."
+  },
+  {
+   "page": 0,
+   "from": 17,
+   "to": 20,
+   "en": "More bombs will be dropped on these cities as soon as they are ready. Orders about other targets will come later.",
+   "es": "Se lanzarán más bombas sobre estas ciudades en cuanto estén listas. Las órdenes sobre otros objetivos llegarán después."
+  },
+  {
+   "page": 0,
+   "from": 21,
+   "to": 27,
+   "en": "Only the Secretary of War and the President may tell the world about this weapon. Commanders may say nothing without permission, and news stories must be cleared in Washington.",
+   "es": "Solo el Secretario de Guerra y el Presidente pueden informar sobre esta arma. Los comandantes no pueden decir nada sin permiso, y las noticias deben aprobarse en Washington."
+  },
+  {
+   "page": 0,
+   "from": 28,
+   "to": 32,
+   "en": "This order has the approval of the Secretary of War and the Army Chief of Staff. Please hand a copy yourself to General MacArthur and to Admiral Nimitz.",
+   "es": "Esta orden cuenta con la aprobación del Secretario de Guerra y del Jefe del Estado Mayor del Ejército. Entregue usted mismo una copia al general MacArthur y otra al almirante Nimitz."
+  },
+  {
+   "page": 0,
+   "from": 33,
+   "to": 36,
+   "en": "Signed by General Thomas T. Handy, Acting Chief of Staff",
+   "es": "Firmado por el general Thomas T. Handy, jefe interino del Estado Mayor"
+  },
+  {
+   "page": 0,
+   "from": 37,
+   "to": 39,
+   "en": "Later marks: stamped secret in December 1945, and cleared for release after a note of June 18, 1948",
+   "es": "Marcas posteriores: sellada como secreta en diciembre de 1945, y autorizada su publicación tras una nota del 18 de junio de 1948"
+  }
+ ],
+ "notes": [
+  {
+   "page": 0,
+   "box": [
+    24.47,
+    39.19,
+    47.0,
+    1.36
+   ],
+   "ask": {
+    "en": "What does it say about the people there?",
+    "es": "¿Qué dice de la gente que vivía allí?"
+   },
+   "say": {
+    "en": "Nothing. The word “civilian” appears once, for the scientists who would watch. The bombs killed an estimated 90,000 to 166,000 people in Hiroshima and 60,000 to 80,000 in Nagasaki within two to four months.",
+    "es": "Nada. La palabra «civilian» (civil) aparece una sola vez, para los científicos que observarían. Se calcula que las bombas mataron en un plazo de dos a cuatro meses a entre 90 000 y 166 000 personas en Hiroshima y a entre 60 000 y 80 000 en Nagasaki."
+   },
+   "record_source": "s1"
+  },
+  {
+   "page": 0,
+   "box": [
+    24.07,
+    36.47,
+    53.53,
+    2.72
+   ],
+   "ask": {
+    "en": "Who chose the city?",
+    "es": "¿Quién eligió la ciudad?"
+   },
+   "say": {
+    "en": "In the end, the sky. On August 9 the plane went to Kokura first. Smoke and haze hid the target, fuel was low, and the crew turned to Nagasaki.",
+    "es": "Al final, el cielo. El 9 de agosto el avión fue primero a Kokura. El humo y la bruma ocultaban el objetivo, quedaba poco combustible, y la tripulación se dirigió a Nagasaki."
+   },
+   "source": "nagasaki"
+  },
+  {
+   "page": 0,
+   "box": [
+    24.27,
+    50.13,
+    52.4,
+    2.72
+   ],
+   "ask": {
+    "en": "Was there a second order for Nagasaki?",
+    "es": "¿Hubo una segunda orden para Nagasaki?"
+   },
+   "say": {
+    "en": "None was needed. This paragraph already allowed every bomb after the first, as soon as it was ready.",
+    "es": "No hizo falta. Este párrafo ya autorizaba todas las bombas posteriores a la primera, en cuanto estuvieran listas."
+   },
+   "source": "nagasaki"
+  },
+  {
+   "page": 0,
+   "box": [
+    23.87,
+    68.08,
+    51.93,
+    4.18
+   ],
+   "ask": {
+    "en": "Where is the president?",
+    "es": "¿Dónde está el presidente?"
+   },
+   "say": {
+    "en": "The order gives the approval of the Secretary of War and the Chief of Staff. The president appears only as someone who may speak about the weapon. The Energy Department’s history says General Leslie Groves wrote the order and President Truman approved it.",
+    "es": "La orden cita la aprobación del Secretario de Guerra y del Jefe del Estado Mayor. El Presidente solo aparece como alguien que puede hablar del arma. La historia oficial del Departamento de Energía dice que el general Leslie Groves redactó la orden y que Truman la aprobó."
+   },
+   "source": "decision"
+  },
+  {
+   "page": 0,
+   "box": [
+    46.0,
+    76.5,
+    27.73,
+    8.79
+   ],
+   "ask": {
+    "en": "Why did Handy sign?",
+    "es": "¿Por qué firmó Handy?"
+   },
+   "say": {
+    "en": "He was standing in. The Chief of Staff, George Marshall, was with Truman at the Potsdam Conference in Germany.",
+    "es": "Era el sustituto. El Jefe del Estado Mayor, George Marshall, estaba con Truman en la Conferencia de Potsdam, en Alemania."
+   },
+   "source": "order"
+  },
+  {
+   "page": 0,
+   "box": [
+    23.93,
+    56.99,
+    52.67,
+    4.08
+   ],
+   "ask": {
+    "en": "Who told the world?",
+    "es": "¿Quién se lo contó al mundo?"
+   },
+   "say": {
+    "en": "The president, as this paragraph required. Truman’s statement of August 6 said one bomb had been dropped on Hiroshima, and warned of “a rain of ruin from the air”.",
+    "es": "El presidente, como exigía este párrafo. La declaración de Truman del 6 de agosto dijo que se había lanzado una bomba sobre Hiroshima y advirtió de «una lluvia de ruina desde el aire»."
+   },
+   "record_source": "s2"
+  }
+ ],
+ "doubt": [
+  {
+   "en": "This is a photograph of the order, copied in March 1949, not the sheet that Handy signed.",
+   "es": "Esta es una fotografía de la orden, copiada en marzo de 1949, no la hoja que firmó Handy."
+  },
+  {
+   "en": "The dark line through “will be issued by Commanders” looks like a crossing out. We take it to be a fold in the paper, because it runs on past the words.",
+   "es": "La línea oscura sobre «will be issued by Commanders» parece un tachado. Creemos que es un pliegue del papel, porque continúa más allá de las palabras."
+  },
+  {
+   "en": "Some stamps are blotted out or overlap. We copied only what can be read, and could not read the name under the note of 1948.",
+   "es": "Algunos sellos están borrados o superpuestos. Copiamos solo lo que se puede leer, y no pudimos leer el nombre al pie de la nota de 1948."
+  }
+ ],
+ "holder": {
+  "name": "U.S. National Archives",
+  "name_es": "Archivos Nacionales de EE. UU."
+ },
+ "naid": "204836292",
+ "url": "https://catalog.archives.gov/id/204836292",
+ "rights": {
+  "en": "The National Archives lists this item as unrestricted: it may be copied and shown freely.",
+  "es": "Los Archivos Nacionales indican que esta pieza no tiene restricciones: puede copiarse y mostrarse libremente."
+ },
+ "cite": "Letter Received From General Thomas T. Handy To General Carl Spaatz Authorizing The Dropping Of The First Atomic Bomb, July 25, 1945; 342-FH-3A03469-70226AC; Photographs of Activities, Facilities and Personnel; Records of U.S. Air Force Commands, Activities, and Organizations, Record Group 342; National Archives at College Park, Maryland. National Archives Identifier 204836292.",
+ "sources": {
+  "order": {
+   "title": "Order to Drop the Atomic Bomb",
+   "who": "U.S. Department of Energy, The Manhattan Project",
+   "url": "https://www.osti.gov/opennet/manhattan-project-history/Resources/order_drop.htm",
+   "read": "2026-12-28"
+  },
+  "decision": {
+   "title": "Potsdam and the Final Decision to Use the Bomb",
+   "who": "U.S. Department of Energy, The Manhattan Project",
+   "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/potsdam_decision.htm",
+   "read": "2026-12-28"
+  },
+  "nagasaki": {
+   "title": "The Atomic Bombing of Nagasaki",
+   "who": "U.S. Department of Energy, The Manhattan Project",
+   "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm",
+   "read": "2026-12-28"
+  }
+ }
+}

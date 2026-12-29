@@ -1,0 +1,133 @@
+{
+  "event": "hiroshima-nagasaki",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The United States dropped an atomic bomb on Hiroshima on August 6, 1945, and a second on Nagasaki on August 9.",
+      "label": "established",
+      "why": "President Truman announced the first bombing the same day, and a court record sets out both dates.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "White House statement, August 6, 1945",
+          "excerpt": "Sixteen hours ago, an American airplane dropped one bomb on Hiroshima and destroyed its usefulness to the enemy.",
+          "shows": "The president's announcement."
+        },
+        {
+          "source": "s4",
+          "locator": "Legally relevant facts",
+          "excerpt": "On the 6th of August, 1945, the United States dropped an atomic bomb on Hiroshima, and on the 9th of August a second atomic bomb was dropped on Nagasaki.",
+          "shows": "Both bombings, as the case record states them."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "Between 90,000 and 166,000 people died in Hiroshima and between 60,000 and 80,000 in Nagasaki within two to four months.",
+      "label": "well-documented",
+      "why": "These are the estimates of the Radiation Effects Research Foundation, the joint Japanese and American body that studies the survivors. It says the exact total is not known and explains why. Other counts differ because they cover a shorter time: the editors' note on the Truman statement gives 80,000 killed at once in Hiroshima.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Question 1, table, row for Hiroshima",
+          "excerpt": "90,000－166,000 persons",
+          "shows": "The estimate for Hiroshima."
+        },
+        {
+          "source": "s1",
+          "locator": "Question 1, table, row for Nagasaki",
+          "excerpt": "60,000－80,000 persons",
+          "shows": "The estimate for Nagasaki."
+        },
+        {
+          "source": "s1",
+          "locator": "Question 1",
+          "excerpt": "The total number of deaths is not known precisely because military personnel records in each city were destroyed; entire families perished, leaving no one to report deaths; and unknown numbers of forced laborers were present in both cities.",
+          "shows": "Why no exact count exists."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "Radiation from the bombs went on causing cancer and death among survivors for decades.",
+      "label": "well-documented",
+      "why": "The foundation that has followed the survivors since 1950 reports it from its own long-term study.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Question 2",
+          "excerpt": "Overall, nearly half of leukemia deaths and about 10% of solid cancers are attributable to radiation exposure.",
+          "shows": "Cancers traced to radiation among the survivors studied."
+        },
+        {
+          "source": "s1",
+          "locator": "Question 4",
+          "excerpt": "Cancers attributable to radiation are still occurring among A-bomb survivors.",
+          "shows": "The harm continues."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "The bombings were needed to end the war without an invasion of Japan.",
+      "label": "contested",
+      "why": "The record's sources point both ways. Allied commanders believed only an invasion would force a surrender, and the United States Strategic Bombing Survey found that the bombs shortened the war. The same survey concluded that Japan would have surrendered before the end of 1945 without them. Historians have argued over that conclusion ever since.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Editors' introduction",
+          "excerpt": "Allied military leaders believed invasion was the only way to force the unconditional surrender for which Allied policy called",
+          "shows": "What commanders believed at the time."
+        },
+        {
+          "source": "s3",
+          "locator": "Conclusion 6",
+          "excerpt": "they did foreshorten the war and expedite the peace",
+          "shows": "The survey on the bombs' effect."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Closing opinion",
+          "excerpt": "certainly prior to 31 December 1945, and in all probability prior to 1 November 1945, Japan would have surrendered even if the atomic bombs had not been dropped, even if Russia had not entered the war, and even if no invasion had been planned or contemplated",
+          "shows": "The survey's opinion."
+        },
+        {
+          "source": "s3",
+          "locator": "Conclusion 6",
+          "excerpt": "The Hiroshima and Nagasaki atomic bombs did not defeat Japan, nor by the testimony of the enemy leaders who ended the war did they persuade Japan to accept unconditional surrender.",
+          "shows": "The survey on what the bombs did not do."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "In 1963 the Tokyo District Court held that the bombings broke the laws of war, and dismissed the survivors' claim for damages.",
+      "label": "well-documented",
+      "why": "A legal database's summary of the judgment says so. The judgment itself has not been opened, and no international court has ruled, so whether the bombings were lawful is not rated here.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Summary",
+          "excerpt": "The Court held that the dropping of atomic bombs on Nagasaki and Hiroshima were violations of the laws and customs of war, because the attacks did not distinguish between military and civilian targets and inflicted unnecessary suffering.",
+          "shows": "The holding."
+        },
+        {
+          "source": "s4",
+          "locator": "Summary",
+          "excerpt": "the Court held that individuals could not claim damages directly under international law. The claim was dismissed by the Court on this ground.",
+          "shows": "Why the survivors lost."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}
