@@ -1,5 +1,5 @@
 // Historical Expeditions: the journey on the globe, its links, the phone, Spanish, reduced motion, no 3D, and the page to read.
-//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page|film|back]   one part; with no word it runs all
+//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page|film|back|people]   one part; with no word it runs all
 // The page must be served on port 8765, or at the address in OA_BASE.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -28,7 +28,7 @@ async function desktop() {
   assert(!page.asked.some(u => /expedition/.test(u)), 'nothing of an expedition is loaded before a reader asks for one');
   const year = await page.evaluate(() => OABorders.wanted());
   await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
-  assert.equal(await page.locator('#oax [data-pick]').count(), 1 + films.length, 'the expedition and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
+  assert.equal(await page.locator('#oax [data-pick]').count(), 2 + films.length, 'the expeditions and the documentaries to choose from'); await page.click(`#oax [data-pick="${trip.id}"]`);
   assert.equal(await name(page), trip.title.en); assert.equal(await page.locator('.oax-list li').count(), many);
   assert(!await page.locator('#timeline').isVisible(), 'the timeline steps aside');
   await page.click('#oax [data-do=start]'); await arrived(page, 1); assert.equal(await name(page), trip.stops[0].name.en);
@@ -90,12 +90,29 @@ async function film() {
   const page = await open(gl, `museum/${f.id}.html#scene=${s.id}&at=2`, { width: 1280, height: 800 });
   await page.waitForSelector('#mu-globe:not([hidden])'); assert((await page.locator('#mu-globe').innerText()).includes(s.name.en)); await page.click('#mu-globe'); await loaded(page);
   await page.waitForFunction(() => OAExpeditions?.flying() && document.querySelector('.oax-twin:not([hidden])') && document.querySelector('.oax-pair'), null, { timeout: 90000 }); await shot(page, 'compare');
-  const [here, there, panel] = await Promise.all(['#oax-pins .is-here i', '.oax-twin i', '#oax'].map(q => page.locator(q).boundingBox()));
+  const [here, there, panel] = await page.evaluate(() => ['#oax-pins .is-here i', '.oax-twin i', '#oax'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));
   for (const spot of [here, there]) assert(spot.x > panel.x + panel.width && spot.x < 1280 && spot.y > 100 && spot.y < 800, 'both places can be seen at once');
   await arrived(page, n + 1); assert.equal(await name(page), s.name.en); assert.match(await page.locator('#oax').innerText(), /12,600 km/);
   assert.match(await page.evaluate(() => OAExpeditions.link()), new RegExp(`#film=${f.id}\\.${s.id}$`));
   assert.equal(await page.locator('.oax-links a').first().getAttribute('href'), `museum/${f.id}.html#scene=${s.id}&at=2`); await page.click('.oax-links a >> nth=0');
   await page.waitForFunction(t => document.querySelector('#mu-now h2, #mu-now h3')?.textContent.includes(t), s.title.en); assert(page.url().includes(`museum/${f.id}.html`));
+}
+
+// People on the move: lines grow to where people went, and borders change from year to year. Without motion both are there at once, with buttons for the years.
+async function people() {
+  const t = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions.find(x => x.id === 'people-on-the-move'), n = t.stops.findIndex(s => s.id === 'germans-1945'), s = t.stops[n];
+  const page = await open(gl, `atlas.html#expedition=${t.id}.${n + 1}`, { width: 1280, height: 800 }, {}, () => { window.seen = []; document.addEventListener('oa-borders', () => window.seen.push(OABorders.wanted())); }); await loaded(page); await arrived(page, n + 1);
+  await page.waitForFunction(k => document.querySelectorAll('.oax-went').length === k && [...document.querySelectorAll('.oax-twin span')].length > 0, s.ways.length, { timeout: 90000 }); await shot(page, 'people');
+  assert.deepEqual(await page.evaluate(() => window.seen.filter((y, i, all) => y && y !== all[i - 1])), s.years, 'the borders of every year were on the map, in order');
+  assert.equal(await page.locator('.oax-years [aria-pressed=true]').textContent(), String(s.years.at(-1))); assert.equal(await page.locator('#oax-year').textContent(), `Borders in ${s.years.at(-1)}`);
+  await page.click(`.oax-years [data-year="${s.years[0]}"]`); await page.waitForFunction(y => OABorders.wanted() === y, s.years[0]); await page.waitForTimeout(3500); assert.equal(await page.evaluate(() => OABorders.wanted()), s.years[0], 'a reader’s own choice of year stays');
+  await page.click('#oax [data-do=end]'); assert(!await page.locator('#oax-year').isVisible()); await browser.close();
+  const still = await open(noGl, `atlas.html#expedition=${t.id}.1`, { width: 390, height: 844 }, calm); await still.waitForFunction(() => window.OAExpeditions?.at() === 0);
+  for (const [i, s] of t.stops.entries()) {
+    await still.waitForFunction(k => document.querySelectorAll('.oax-went').length === k, s.ways.length); assert.equal(await still.locator('#oax [data-do=again]').count(), 0, 'nothing to play without motion');
+    assert.equal(await still.locator('.oax-years button').count(), (s.years || []).length); assert.equal(await still.evaluate(() => OABorders.wanted()), s.year); await still.click(i + 1 < t.stops.length ? '#oax [data-do=next]' : '#oax [data-do=finish]');
+  }
+  assert.equal(await name(still), t.question.en); assert.equal(await still.evaluate(() => document.documentElement.scrollWidth), 390);
 }
 
 // Each place of each documentary, without 3D: its words, its way back, and no scene promised that has none.
@@ -123,7 +140,7 @@ async function page() {
   }
 }
 
-for (const [key, run] of Object.entries({ page, back, flat, link, phone, spanish, film, desktop })) if (part === 'all' || part === key) {
+for (const [key, run] of Object.entries({ page, back, flat, link, phone, spanish, film, people, desktop })) if (part === 'all' || part === key) {
   try { await run(); } finally { await browser?.close(); }
   assert.deepEqual(errors, [], key); console.log('ok', key);
 }
