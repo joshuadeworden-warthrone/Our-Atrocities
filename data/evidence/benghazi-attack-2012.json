@@ -1,0 +1,195 @@
+{
+  "event": "benghazi-attack-2012",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Four Americans were killed in the attack: Ambassador Chris Stevens, Sean Smith, Tyrone Woods and Glen Doherty.",
+      "label": "established",
+      "why": "The State Department's review board and a federal appeals court both name the four.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Executive overview",
+          "excerpt": "resulted in the deaths of four U.S. government personnel, Ambassador Chris Stevens, Sean Smith, Tyrone Woods, and Glen Doherty",
+          "shows": "The review board."
+        },
+        {
+          "source": "s7",
+          "locator": "Background",
+          "excerpt": "They killed four Americans: Ambassador Chris Stevens and IT specialist Sean Smith, both of whom died in the Mission fire, and Glen Doherty and Tyrone Woods, who died in the attack on the Annex.",
+          "shows": "The appeals court."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "People tied to terrorist groups, among them Ansar al-Sharia and al-Qaeda's affiliates, took part in the attack.",
+      "label": "established",
+      "why": "The intelligence committees of both houses of Congress found it. Both add that the intelligence on exactly who the attackers were is incomplete.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Finding 14",
+          "excerpt": "Individuals affiliated with terrorist groups, including AQIM, Ansar al Sharia",
+          "shows": "The Senate committee's finding, which goes on to name two more groups."
+        },
+        {
+          "source": "s5",
+          "locator": "Executive summary",
+          "excerpt": "a mixed group of individuals, including those affiliated with Al Qa'ida, participated in the attacks on U.S. facilities in Benghazi",
+          "shows": "The House committee's finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The attack grew out of a spontaneous protest against a video, as Ambassador Susan Rice said five days later.",
+      "label": "disproven",
+      "why": "There was no protest. The State Department's review board and the House Intelligence Committee both found that. The committee also found that Rice's words matched the CIA's assessment at the time, which changed on September 24. Whether anyone meant to mislead the public is a different question and is not rated here.",
+      "evidence": [
+        {
+          "source": "s14",
+          "locator": "Face the Nation, September 16, 2012",
+          "excerpt": "what began spontaneously in Benghazi as a reaction to what had transpired some hours earlier in Cairo",
+          "shows": "The claim."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "Finding 1",
+          "excerpt": "The Board concluded that there was no protest prior to the attacks",
+          "shows": "The review board."
+        },
+        {
+          "source": "s5",
+          "locator": "Executive summary",
+          "excerpt": "it also found contrary intelligence, which ultimately proved to be the correct intelligence. There was no protest.",
+          "shows": "The House committee."
+        },
+        {
+          "source": "s5",
+          "locator": "Executive summary",
+          "excerpt": "The CIA only changed its initial assessment about a protest on September 24, 2012",
+          "shows": "When the assessment changed."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Security at the Benghazi mission was too weak, and the attack could have been prevented.",
+      "label": "established",
+      "why": "The State Department's own review board blamed failures in two of its bureaus, and the Senate Intelligence Committee found the attacks preventable.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Finding 2",
+          "excerpt": "resulted in a Special Mission security posture that was inadequate for Benghazi and grossly inadequate to deal with the attack that took place",
+          "shows": "The review board."
+        },
+        {
+          "source": "s3",
+          "locator": "Statement of January 15, 2014",
+          "excerpt": "The committee found the attacks were preventable, based on extensive intelligence reporting on the terrorist activity in Libya",
+          "shows": "The Senate committee."
+        },
+        {
+          "source": "s5",
+          "locator": "Executive summary",
+          "excerpt": "the State Department security personnel, resources, and equipment were unable to counter the terrorist threat that day and required CIA assistance",
+          "shows": "The House committee."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "No one ordered rescuers to stand down, and no available military help was refused.",
+      "label": "well-documented",
+      "why": "Two official inquiries looked and found no evidence of either. That is strong, but it is a finding that nothing was found, and the later House Select Committee still criticized how slowly forces moved; that report was not reopened today.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Executive summary",
+          "excerpt": "the Committee found no evidence that there was either a stand down order or a denial of available air support",
+          "shows": "The House Intelligence Committee."
+        },
+        {
+          "source": "s1",
+          "locator": "Findings",
+          "excerpt": "The Board found no evidence of any undue delays in decision making or denial of support from Washington or from the military combatant commanders.",
+          "shows": "The review board."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The attack was planned months in advance.",
+      "label": "contested",
+      "why": "Libya's president said so within days. The Senate Intelligence Committee found that the intelligence points the other way, to an attack put together quickly, and could not say whether anyone was in overall command.",
+      "evidence": [
+        {
+          "source": "s14",
+          "locator": "Face the Nation, September 16, 2012",
+          "excerpt": "they were planning this criminal act since their-- since their arrival",
+          "shows": "Libya's president, on people he said entered the country months before."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Finding 14",
+          "excerpt": "Intelligence suggests that the attack was not a highly coordinated plot, but was opportunistic",
+          "shows": "The Senate committee."
+        },
+        {
+          "source": "s2",
+          "locator": "Finding 14",
+          "excerpt": "Some intelligence suggests the attacks were likely put together in short order, following that day's violent protests in Cairo against an inflammatory video",
+          "shows": "Its reason."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Two men have been convicted on terrorism charges for the attack, and neither was convicted of murder.",
+      "label": "established",
+      "why": "The appeals court sets out the verdict on Ahmed Abu Khatallah, and the Justice Department and a court reporter set out the verdict on Mustafa al-Imam.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Background, part B",
+          "excerpt": "The jury acquitted Khatallah of the remaining fourteen counts, which included the murder and attempted murder of the Americans killed or injured in the attack on the Mission",
+          "shows": "Khatallah's verdict."
+        },
+        {
+          "source": "s9",
+          "locator": "Statement of January 23, 2020",
+          "excerpt": "He was found guilty by a jury on June 13, 2019, following a six-week trial, of one count of conspiracy to provide material support or resources to terrorists",
+          "shows": "Al-Imam's conviction."
+        },
+        {
+          "source": "s10",
+          "locator": "Courthouse News, June 18, 2019",
+          "excerpt": "a federal judge declared a mistrial Monday on 15 related charges",
+          "shows": "The counts the jury could not decide, which included murder."
+        },
+        {
+          "source": "s11",
+          "locator": "Statement of February 6, 2026",
+          "excerpt": "The Department of Justice previously charged and convicted two leaders in the Benghazi attack on federal terrorism charges and other offenses.",
+          "shows": "The Justice Department's summary."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
