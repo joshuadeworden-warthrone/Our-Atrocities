@@ -4,7 +4,6 @@ This is the only place where the site's destinations are written: a name, its Sp
 scripts/build_pages.py. How the Control Center works: docs/control-center.md. Icons: docs/icons.md.
 """
 import hashlib, html, json, re
-from urllib.parse import quote
 from build_emblems import WEB
 from build_icons import ICONS, ROOT, icon
 
@@ -93,9 +92,6 @@ SAYS = {
     "methodology": ("The standard every record must meet", "La norma que cumple todo registro"), "transparency": ("What is checked, and what is missing", "Qué se ha comprobado y qué falta"),
     "about": ("Why we exist, and how to help", "Por qué existimos y cómo ayudar"),
 }
-# Questions to try, under Theia's line. Each opens the Vault on Theia's answer.
-# Spanish questions are not all understood yet, so there each one looks for its subject.
-ASKS = [("What happened at My Lai?", "¿Qué pasó en My Lai?", "My Lai"), ("How many people died in the Holocaust?", "¿Cuántas personas murieron en el Holocausto?", "Holocausto"), ("What was MKUltra?", "¿Qué fue MKUltra?", "MKUltra")]
 ALL = MAIN + [p for g in GROUPS for p in g[2]] + INSIDE + OWN + TRUST + LESS + QUIET
 MAIN_NAMES, GRID_NAMES, LESS_NAMES = [p[2] for p in MAIN], [p[2] for g in GROUPS for p in g[2]], [p[2] for p in LESS]
 
@@ -119,11 +115,10 @@ def nav(cls, label, root="", current=""):
     copies = "".join(link(p, root, current, "cc-tile cc-copy cc-top") for p in MAIN)
     trust = "".join(link(p, root, current, "cc-tile cc-trust") for p in TRUST)
     groups = "".join(f'<div class="cc-group" role="group" aria-label="{en}" data-es-label="{es}">{both(en, es, "p", chr(32) + "class=" + chr(34) + "cc-h" + chr(34))}{"".join(link(p, root, current, "cc-tile") for p in items)}</div>' for en, es, items in GROUPS)
-    asks = "".join(f'<a href="{root}index.html?q={quote(en)}" data-es-ask="{quote(q)}">{both(en, es)}</a>' for en, es, q in ASKS)
     less = "".join(f'<a href="{root}{p[1]}" data-cc="{p[0]}"{" aria-current=" + chr(34) + "page" + chr(34) if p[1] == current else ""} data-es="{e_(p[3])}">{e_(p[2])}</a>' for p in LESS)
     return (f'<nav class="{cls}" aria-label="{label}">{main}<details class="cc"><summary class="cc-launch">{symbol(root)}<span class="cc-word">{both("Control Center", "Centro de control", "span", " class=" + chr(34) + "cc-wide" + chr(34))}{both("Menu", "Menú", "span", " class=" + chr(34) + "cc-narrow" + chr(34))}{both("Close", "Cerrar", "span", " class=" + chr(34) + "cc-shut" + chr(34))}</span></summary>'
             f'<div class="cc-panel"><i class="cc-grip" aria-hidden="true"></i><form class="cc-ask" role="search" action="{root}index.html"><span class="theia-eye" aria-hidden="true"></span><input type="search" name="q" autocomplete="off" enterkeyhint="search" placeholder="Ask Theia" data-es-hint="Pregunta a Theia" aria-label="Ask Theia, or name a page to open" data-es-label="Pregunta a Theia, o nombra una página"></form>'
-            f'<div class="cc-body"><div class="cc-asks">{asks}</div><div class="cc-main">{copies}</div><div class="cc-own" hidden></div><div class="cc-groups">{groups}</div></div><div class="cc-how" role="group" aria-label="How we work" data-es-label="Cómo trabajamos">{trust}</div><div class="cc-less">{less}</div></div></details></nav>')
+            f'<div class="cc-body"><div class="cc-main">{copies}</div><div class="cc-own" hidden></div><div class="cc-groups">{groups}</div></div><div class="cc-how" role="group" aria-label="How we work" data-es-label="Cómo trabajamos">{trust}</div><div class="cc-less">{less}</div></div></details></nav>')
 
 def row(root="", current=""):
     """The links of the phone row (main_row in build_pages.py)."""
