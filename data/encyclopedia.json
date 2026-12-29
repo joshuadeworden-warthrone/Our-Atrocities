@@ -1,0 +1,207 @@
+{
+ "_note": "The Sanctuary's encyclopedia: what its front page says, the kinds of ritual, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
+ "name": [
+  "Ritual encyclopedia",
+  "Enciclopedia de rituales"
+ ],
+ "line": [
+  "What people have done, why they say they did it, and how we know. Each sentence says what it rests on.",
+  "Qué ha hecho la gente, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
+ ],
+ "proof": {
+  "found": [
+   "Documented",
+   "Documentado",
+   "An object, a text of the time or a reliable report shows it.",
+   "Lo muestran un objeto, un texto de la época o un informe fiable."
+  ],
+  "scholar": [
+   "Scholars’ reading",
+   "Lectura de especialistas",
+   "A conclusion that people who study it have drawn. Others may draw another.",
+   "Una conclusión de quienes lo estudian. Otros pueden sacar otra."
+  ],
+  "belief": [
+   "What its people say",
+   "Lo que dice su gente",
+   "A belief or a meaning, told as theirs. That it is believed does not prove it.",
+   "Una creencia o un significado, contado como suyo. Que se crea no lo prueba."
+  ],
+  "disputed": [
+   "Disputed",
+   "En disputa",
+   "The sources or the scholars disagree.",
+   "Las fuentes o los especialistas no coinciden."
+  ],
+  "unknown": [
+   "Not known",
+   "No se sabe",
+   "Nobody can say, and we do not guess.",
+   "Nadie puede decirlo, y no lo adivinamos."
+  ]
+ },
+ "kinds": {
+  "study": [
+   "Study",
+   "Estudio"
+  ],
+  "dig": [
+   "Archaeology",
+   "Arqueología"
+  ],
+  "object": [
+   "An object",
+   "Un objeto"
+  ],
+  "museum": [
+   "Museum",
+   "Museo"
+  ],
+  "community": [
+   "The community itself",
+   "La propia comunidad"
+  ],
+  "reference": [
+   "Reference work",
+   "Obra de consulta"
+  ],
+  "press": [
+   "News report",
+   "Prensa"
+  ]
+ },
+ "groups": [
+  {
+   "id": "prayer",
+   "name": [
+    "Prayer",
+    "Oración"
+   ],
+   "practices": [
+    "simran",
+    "dhikr",
+    "morning"
+   ]
+  },
+  {
+   "id": "worship",
+   "name": [
+    "Worship",
+    "Culto"
+   ],
+   "practices": []
+  },
+  {
+   "id": "remembrance",
+   "name": [
+    "Remembrance",
+    "Recuerdo"
+   ],
+   "practices": [
+    "yahrzeit",
+    "samhain",
+    "someone"
+   ]
+  },
+  {
+   "id": "purification",
+   "name": [
+    "Purification",
+    "Purificación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "divination",
+   "name": [
+    "Divination",
+    "Adivinación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "meditation",
+   "name": [
+    "Meditation",
+    "Meditación"
+   ],
+   "practices": [
+    "metta",
+    "sitting",
+    "still"
+   ]
+  },
+  {
+   "id": "pilgrimage",
+   "name": [
+    "Pilgrimage",
+    "Peregrinación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "initiation",
+   "name": [
+    "Initiation",
+    "Iniciación"
+   ],
+   "practices": []
+  },
+  {
+   "id": "funeral",
+   "name": [
+    "Funeral customs",
+    "Costumbres funerarias"
+   ],
+   "practices": []
+  },
+  {
+   "id": "ceremony",
+   "name": [
+    "Ceremonies of a community",
+    "Ceremonias de una comunidad"
+   ],
+   "practices": []
+  },
+  {
+   "id": "season",
+   "name": [
+    "Feasts of the year",
+    "Fiestas del año"
+   ],
+   "practices": [
+    "wheel-yule",
+    "wheel-imbolc",
+    "wheel-ostara",
+    "wheel-beltane",
+    "wheel-litha",
+    "wheel-lughnasadh",
+    "wheel-mabon"
+   ]
+  },
+  {
+   "id": "offering",
+   "name": [
+    "Offerings",
+    "Ofrendas"
+   ],
+   "practices": [
+    "puja"
+   ]
+  }
+ ],
+ "entries": [
+  "rosary",
+  "candomble",
+  "dia-de-muertos",
+  "mikveh",
+  "oracle-bones",
+  "mindfulness-of-breathing",
+  "hajj",
+  "eleusinian-mysteries",
+  "opening-of-the-mouth",
+  "potlatch",
+  "nowruz",
+  "capacocha"
+ ]
+}
