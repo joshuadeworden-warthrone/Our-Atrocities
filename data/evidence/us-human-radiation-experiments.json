@@ -1,0 +1,185 @@
+{
+  "event": "us-human-radiation-experiments",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Between 1944 and 1974 the United States government sponsored several thousand radiation experiments on people.",
+      "label": "established",
+      "why": "The advisory committee that reviewed the records found it, and the president and the White House's later report repeated the finding as the government's own.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "Between 1944 and 1974 the federal government sponsored several thousand human radiation experiments.",
+          "shows": "The committee's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Introduction to the summary",
+          "excerpt": "the documents that were recovered enabled us to identify nearly 4,000 human radiation experiments sponsored by the federal government between 1944 and 1974",
+          "shows": "How many the committee could identify."
+        },
+        {
+          "source": "s4",
+          "locator": "Remarks of October 3, 1995",
+          "excerpt": "Thousands of Government-sponsored experiments did take place at hospitals, universities, and military bases around our Nation.",
+          "shows": "The president's statement."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Scientists injected plutonium into 18 hospital patients without their knowledge.",
+      "label": "established",
+      "why": "The president said so when he accepted the committee's report, and the White House's 1997 report counts the same 18 people.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Remarks of October 3, 1995",
+          "excerpt": "scientists injected plutonium into 18 patients without their knowledge",
+          "shows": "The president's statement."
+        },
+        {
+          "source": "s5",
+          "locator": "Righting Past Wrongs, Key Actions",
+          "excerpt": "ACHRE recommended that the government compensate the families of the 18 subjects of the plutonium injection experiments.",
+          "shows": "The same 18 people in the government's response."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "In the 1940s and 1950s doctors commonly used patients in research without their awareness or consent.",
+      "label": "established",
+      "why": "The committee found it from the records of the time, and the president said consent was withheld.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "It was commonplace during the 1940s and 1950s for physicians to use patients as subjects of research without their awareness or consent.",
+          "shows": "The committee's finding."
+        },
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "there is little evidence of rules or practices of consent except in research with healthy subjects",
+          "shows": "What the records show about consent."
+        },
+        {
+          "source": "s4",
+          "locator": "Remarks of October 3, 1995",
+          "excerpt": "In too many cases, informed consent was withheld.",
+          "shows": "The president's statement."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Most of the experiments are unlikely to have caused physical harm, but some put children at a raised risk of cancer and some patients died soon after large doses.",
+      "label": "well-documented",
+      "why": "Both passages rest on the one committee's review, and the committee itself says it found only fragments of data for most experiments and could not follow what happened to each person.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "Most of these tracer studies involved adult subjects and are unlikely to have caused physical harm.",
+          "shows": "The committee on most experiments."
+        },
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "in some nontherapeutic tracer studies involving children, radioisotope exposures were associated with increases in the potential lifetime risk for developing thyroid cancer that would be considered unacceptable today",
+          "shows": "The risk to children."
+        },
+        {
+          "source": "s3",
+          "locator": "Findings, Human Radiation Experiments",
+          "excerpt": "The Advisory Committee also identified several studies in which patients died soon after receiving external radiation or radioisotope doses in the therapeutic range that were associated with acute radiation effects.",
+          "shows": "The patients who died."
+        },
+        {
+          "source": "s3",
+          "locator": "Introduction to the summary",
+          "excerpt": "In the great majority of cases, only fragmentary data was locatable; the identity of subjects and the specific radiation exposures involved were typically unavailable.",
+          "shows": "Why the committee could not say more."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The government also released radiation into the environment on purpose several hundred times, in secret.",
+      "label": "well-documented",
+      "why": "The committee's findings carry it. They add that, where doses have been worked out, the public is unlikely to have been directly harmed. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Findings, Intentional Releases",
+          "excerpt": "During the 1944-1974 period, the government conducted several hundred intentional releases of radiation into the environment for research purposes.",
+          "shows": "The releases."
+        },
+        {
+          "source": "s3",
+          "locator": "Findings, Secrecy and the Public Trust",
+          "excerpt": "Hundreds of intentional releases took place in secret, and remained secret for decades.",
+          "shows": "The secrecy."
+        },
+        {
+          "source": "s3",
+          "locator": "Findings, Intentional Releases",
+          "excerpt": "it is unlikely that members of the public were directly harmed solely as a consequence of these tests",
+          "shows": "The committee on harm."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The experiments were kept secret to spare the government embarrassment and lawsuits, not for national security.",
+      "label": "established",
+      "why": "The committee found the motives in the government's own files, and the president said the same in public.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Findings, Secrecy and the Public Trust",
+          "excerpt": "Information about human experiments was kept secret out of concern for embarrassment to the government, potential legal liability",
+          "shows": "The committee's finding on why."
+        },
+        {
+          "source": "s4",
+          "locator": "Remarks of October 3, 1995",
+          "excerpt": "they were shrouded not for a compelling reason of national security but for the simple fear of embarrassment, and that was wrong",
+          "shows": "The president's statement."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "The United States apologized for the experiments and paid the families of the plutonium patients.",
+      "label": "established",
+      "why": "The apology is in the president's own words, and the White House's 1997 report records the settlements.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Remarks of October 3, 1995",
+          "excerpt": "the United States of America offers a sincere apology to those of our citizens who were subjected to these experiments, to their families, and to their communities",
+          "shows": "The apology."
+        },
+        {
+          "source": "s5",
+          "locator": "Righting Past Wrongs, Key Actions",
+          "excerpt": "The government has settled compensation claims with the 16 families who have come forward.",
+          "shows": "The payments."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
