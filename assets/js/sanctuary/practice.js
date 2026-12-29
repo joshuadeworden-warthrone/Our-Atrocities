@@ -1,6 +1,6 @@
 // Guided practices: one engine for the practices we wrote, for those of a tradition, and for the visitor's own. A practice is a list of steps (state.js);
 // this file shows them one at a time, lets each step do something on the altar, and keeps the visitor's place. ui.js lends it the altar, the panels and the buttons.
-import { MARKS, TYPES, QUIET, MOST, MOST_RITUALS, MOST_NOTES, MOST_READINGS, CLOTHS, clean, ritual, reading as kept, setting, lasts, freeSpot } from './state.js';
+import { MARKS, TYPES, QUIET, MOST, MOST_RITUALS, MOST_NOTES, MOST_READINGS, CLOTHS, clean, ritual, reading as kept, setting, lasts, freeSpot, late } from './state.js';
 import { t, lang, EN } from './words.js';
 import { moon } from './moon.js';
 import { shuffle } from './deck.js';
@@ -39,7 +39,7 @@ export function practices(ui) {
   // The builder is a file of its own, fetched when someone makes or changes a practice.
   function fetching() {
     if (lost) return [back(t('All practices'), 'list'), el('p', { class: 's-warn' }, t('This did not load. Check your connection and try again.')), btn(t('Try again'), () => { lost = false; draw(); }, { class: 's-act' })];
-    coming ??= import('./builder.js').then(m => { B = m.builder(ui, { P, faith, title, name, go, back, head, sky, moonTick, start, begin: (r, trial) => begin(r, trial), show: i => go('mine', i), way }); }).catch(() => { lost = true; coming = null; }).then(() => { if (ui.inside()) draw(); }); return [el('p', { class: 's-hint' }, t('Opening'))];
+    coming ??= late('builder').then(m => { B = m.builder(ui, { P, faith, title, name, go, back, head, sky, moonTick, start, begin: (r, trial) => begin(r, trial), show: i => go('mine', i), way }); }).catch(() => { lost = true; coming = null; }).then(() => { if (ui.inside()) draw(); }); return [el('p', { class: 's-hint' }, t('Opening'))];
   }
   const back = (label, at, id) => btn([icon('leave'), label], () => go(at, id), { class: 's-link s-back' }), head = text => el('h3', { class: 's-view', tabindex: -1 }, text);
   const row = (label, small, onclick) => el('li', {}, el('button', { type: 'button', class: 's-thing-name', onclick }, el('b', {}, label), el('span', {}, small)));

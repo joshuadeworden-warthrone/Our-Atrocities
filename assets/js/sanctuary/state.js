@@ -329,3 +329,10 @@ export function altarFrom(text) {  // Throws when the file is not one of these
   const a = JSON.parse(text); if (!a || a.altarOnly !== true || !(a.v >= 1 && a.v <= V) || !Array.isArray(a.things)) throw new Error('not ours');
   return { name: words(a.name, 60), place: one(a.place, PLACES, 'chamber'), surface: 'own', ...wordless(a) };
 }
+
+// A part of the page that is fetched when it is needed. Many browsers remember a file that did not arrive and never ask for it again, so after a failure the next try has another address.
+const missed = {};
+export function late(name) {
+  const file = `./${name}.js`, n = missed[name]; let from = file; if (n) { from = new URL(import.meta.resolve(file)); from.searchParams.set('again', n); from = from.href; }
+  return import(from).catch(e => { missed[name] = (n || 0) + 1; throw e; });
+}
