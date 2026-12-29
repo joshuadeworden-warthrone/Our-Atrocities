@@ -1,0 +1,35 @@
+/* The review page of the Originals opening. */
+@font-face{font-family:"OA Cinzel";font-weight:600;font-display:swap;src:url(../originals/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"OA Cinzel";font-weight:500;font-display:swap;src:url(../originals/cinzel-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
+.or-page *{box-sizing:border-box}
+body:has(.or-page){background:#0b0b0a}
+.or-page{color:#e9e2d5;font:500 16px/1.55 Inter,system-ui,sans-serif}
+.or-proto{margin:0 0 6px;color:#d9b36c;font-size:14px}
+.or-page{box-sizing:border-box;max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+.or-page h1{margin:0 0 8px;font:600 clamp(26px,4vw,38px)/1.15 "OA Cinzel",Georgia,serif;color:#f4ecdb;text-wrap:balance}
+.or-page h2{margin:36px 0 10px;font:600 20px/1.2 "OA Cinzel",Georgia,serif;color:#f4ecdb}
+.or-lead{max-width:62ch;margin:0 0 20px;color:#c3bbac}
+.or-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
+.or-pick legend{padding:0 0 8px;color:#a89f8f;font-size:14px}
+.or-pick label{position:relative;display:block;cursor:pointer}
+.or-pick input{position:absolute;opacity:0;inset:0}
+.or-pick span{display:block;height:100%;min-height:44px;padding:10px 16px;border:1px solid #3a342b;border-radius:8px}
+.or-pick input:checked+span{border-color:#d9b36c;background:#211c14;color:#f6dca8}
+.or-pick input:focus-visible+span,.or-page :is(button,a,input[type=range]):focus-visible{outline:2px solid #f0d6a6;outline-offset:2px}
+.or-stage{position:relative;margin:0 auto;aspect-ratio:16/9;max-height:78vh;background:#000;overflow:hidden;border-radius:6px}
+.or-stage.tall{aspect-ratio:9/16;width:min(100%,calc(78vh*9/16));max-height:none}
+.or-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.or-stage:fullscreen{border-radius:0;max-height:none;width:100vw;height:100vh;aspect-ratio:auto}
+#or-start{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;padding:14px 24px 14px 18px;border:1px solid #d9b36c;border-radius:999px;background:rgba(12,10,7,.82);color:#f6e6c6;font:inherit;white-space:nowrap;cursor:pointer}
+#or-start svg{width:24px;height:24px;fill:currentColor}
+#or-start[hidden],#or-wait[hidden]{display:none}
+#or-wait{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;color:#bdb4a5;font-size:14px}
+.or-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.or-bar button{min-height:44px;padding:0 16px;border:1px solid #3a342b;border-radius:8px;background:#15130f;color:#f4ecdb;font:inherit;cursor:pointer}
+.or-bar input{flex:1 1 200px;min-height:44px;accent-color:#d9b36c}
+.or-bar output{min-width:4ch;font-variant-numeric:tabular-nums;color:#c3bbac}
+.or-tell{min-height:1.55em;color:#c3bbac}
+.or-page section{max-width:70ch;padding:0;margin:0}.or-page section li{margin:0 0 8px}.or-page a{color:#e9c583}
+@media(max-width:600px){.or-pick label{flex:1 1 45%}.or-bar input{order:-1;flex-basis:100%}}
+.or-pick small{display:block;color:#a89f8f;font-size:14px}
