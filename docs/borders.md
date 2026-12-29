@@ -28,6 +28,8 @@ The panel opened from the "Borders by year" row. `assets/js/reconstruction.js` r
 | How it was held | Ruled itself, part of a larger power, occupied, in dispute | The border maps, with the notes in `notes.json` |
 | Political system | Closed autocracy, electoral autocracy, electoral democracy, liberal democracy, from 1900 | V-Dem Country-Year Dataset v16, "Regimes of the World" |
 | Follow an empire | Land held over time | Measured on the border maps by `scripts/build_powers.py` |
+| Compare with another year | The borders of any second year, in blue on top, and the ruling powers named on only one of the two maps | The border maps |
+| Also in the Atlas for this year | Movements of people, archaeological sites and memorials whose years include the one on the map | The Atlas layers (`docs/atlas-in-motion.md`) |
 | The history of one place | Every state recorded at that spot since 500 BCE | The border maps |
 
 - **Land held from outside gets no rating of its own.** Coloring a colony like the state that ruled it would hide what the rule was.
@@ -36,7 +38,10 @@ The panel opened from the "Borders by year" row. `assets/js/reconstruction.js` r
 - **What counts as one power** is our choice, written in `powers.json` and named on screen. It says nothing about whether one state was the rightful heir of another.
 - **How sure the map is** appears for every year. Cliopatria's authors say it "does not currently encode possible border uncertainty and territorial disputes", so the older the map, the softer its lines. The width of a soft line is not a measured margin.
 - **Years are those of the source's maps.** It draws a new map every few years or decades, so a change may have come earlier or later.
-- The address keeps the panel: `#borders=1683&recon=power~follow:ottoman~place:44.8,20.5~today`.
+- The address keeps the panel: `#borders=1683&recon=power~follow:ottoman~place:44.8,20.5~today`. A second year other than today's is `~with:1914`.
+- **A name found on only one map is not always a new state.** A government or a title may have changed. The panel says so under the list.
+- **"Show them on the map, year by year"** turns those layers on while the panel is open and follows the year, also while it plays. Closing the panel brings back the layers the reader had.
+- **Settlements are not here.** No data set of historical cities with a clear license was found.
 
 `assets/borders/regimes.json` is adapted from V-Dem, which is under CC BY-SA 4.0. That file is under CC BY-SA 4.0 too, and carries its credit. The license covers that data file, not the rest of the site.
 

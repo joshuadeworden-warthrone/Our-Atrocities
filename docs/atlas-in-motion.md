@@ -48,6 +48,7 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 | Acts of humanity and resistance | the records of `data/good.json`, beside the events |
 | Museums and memorials | `layers.json`: places on UNESCO's World Heritage List, and 23 in the United States, Canada and Mexico from the pages of park services and the museums themselves |
 | Archaeological sites | `layers.json`: places on UNESCO's World Heritage List, position and facts read on their own pages |
+| Movements of people | `data/atlas/moves.json`, loaded only when this layer is on: removals, flights, migrations and contract labor, each with the page its facts are from |
 | Historical sites from close up | the places of `places.json` |
 | Photographs from the archive | `data/card-photos.json`, without the pictures it marks as showing the dead or injured |
 | Original documentaries | `layers.json`: scenes of the museum's films whose map names a place |
@@ -59,6 +60,14 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 - “In view now” in the panel lists the same places as text, for a keyboard or a screen reader.
 - “Share view” adds `layers=memorials.sites`, `noevents` and `years` to the link.
 - To add a place: open its page, take position and facts from there and not from memory, write your own sentence in both languages, and give `source` and `listed`. A place outside UNESCO's list gives `source` and `by` (who wrote the page) instead, and `where` and `where_by` if its position comes from another page. A park's position can be its entrance, so it is not the exact spot of an event. Then run `node scripts/test_atlas_layers.mjs`.
+
+## Movements of people
+
+- **A line is not a route.** It joins where people left and where they arrived, by the shortest way, dashed, and every card says so. Never draw a route unless a source maps it.
+- **The ends are approximate.** An end stands for a region. It is a city from Natural Earth's list of populated places (public domain) or the position of a record in the archive. One is neither: the camps in Bangladesh, near Cox's Bazar, set by hand.
+- `how` is `forced`, `fled`, `left` or `contract`. If the source gives a range or says nobody knows, the text says so too.
+- `ways` holds the lines: `a` and `b` as latitude and longitude, `to` and `to_es` for the name of the end. `both` means people left in both directions.
+- This is a first set of 18, not a survey. Large movements are missing, and most land in the Atlas has none marked.
 
 ## Links and other pages
 

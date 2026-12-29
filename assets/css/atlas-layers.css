@@ -12,15 +12,23 @@
 .oal-mark:hover,.oal-mark:focus-visible,.oal-mark.is-open{z-index:2}
 .oal-mark:hover .oal-tile,.oal-mark.is-open .oal-tile{scale:1.14}
 .oal-mark:focus{outline:0}.oal-mark:focus-visible .oal-tile{outline:3px solid #fff;outline-offset:3px}
-.is-memorials{--oal:#d9d0f5}.is-sites{--oal:#8fd0c0}.is-good{--oal:#b5d98a}.is-films{--oal:#f2a9a0}.is-close{--oal:#f3d9a8}.is-photos{--oal:#fff}.is-events{--oal:#e0a458}.is-borders{--oal:#ddb479}
+.is-memorials{--oal:#d9d0f5}.is-sites{--oal:#8fd0c0}.is-good{--oal:#b5d98a}.is-films{--oal:#f2a9a0}.is-close{--oal:#f3d9a8}.is-photos{--oal:#fff}.is-moves{--oal:#ffc46b}.is-events{--oal:#e0a458}.is-borders{--oal:#ddb479}
 /* A shape of its own for each layer, so no one has to tell them apart by color. */
 .is-memorials .oal-tile,.oal-key.is-memorials{border-radius:14px 14px 3px 3px}
 .is-sites .oal-tile,.oal-key.is-sites{border-radius:2px}
 .is-good .oal-tile,.oal-key.is-good{border-radius:50%}
 .is-films .oal-tile,.oal-key.is-films{border-radius:9px}
+.is-moves .oal-tile,.oal-key.is-moves{border-radius:3px 14px 14px 3px}
 .is-close .oal-tile,.oal-key.is-close{border-radius:14px 3px}
 .oal-mark.is-photos .oal-tile{width:66px;height:52px;left:calc(var(--dx,0px) - 33px);background:#fff;padding:2px;border-width:1px;border-radius:3px}
 .oal-mark.is-photos img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px}
+/* Movements of people. Dashed, because a line joins two ends and is not a route. */
+.oal-ways{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;overflow:hidden}
+.oal-ways path{fill:none}.oal-ways .oal-under{stroke:#17120a;stroke-width:5;opacity:.45}
+.oal-ways .oal-way{stroke:#ffc46b;stroke-width:2.2;stroke-dasharray:7 5}.oal-ways .oal-head{fill:#ffc46b;stroke:#17120a;stroke-width:1}
+.oal-ways .is-quiet{opacity:.22}.oal-ways .is-open .oal-way{stroke-width:3.2;stroke:#ffd793}
+.oal-ways text{font:600 13px var(--oa-sans);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0b0a09;stroke-width:4px;stroke-linejoin:round}
+.oal-card .oal-how{color:#f3d9a8}
 #oal-panel{display:grid;gap:2px}
 #oal-panel .oal-row{display:grid;grid-template-columns:20px 26px minmax(0,1fr);gap:9px;align-items:start;padding:7px 4px;border-radius:6px;cursor:pointer;font-size:13px;color:#f1ebdf}
 #oal-panel .oal-row:hover{background:#2a2621}
@@ -50,7 +58,7 @@
 .oal-more{display:grid;gap:6px}.oal-more h3{margin-bottom:0}
 .oal-do{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.oal-do .is-main{background:#e0a458;border-color:#e0a458;color:#17120a;font-weight:650}.oal-do .is-main:hover{background:#efb96f}
 .oal-card .oal-x{flex:none;width:42px;justify-content:center;padding:0;font-size:22px}
-.oam-looking .oal,.oam-travel .oal,.oa-institution.cluster-open .oal{visibility:hidden}
+.oam-looking .oal,.oam-travel .oal,.oa-institution.cluster-open .oal,.oam-site .oal-ways,.oam-looking .oal-ways,.oam-travel .oal-ways,.oa-institution.cluster-open .oal-ways{visibility:hidden}
 @media(max-width:700px),(pointer:coarse){.oal-tile{width:32px;height:32px;left:calc(var(--dx,0px) - 16px)}.oal-tile::after{inset:-6px -4px -12px}#oal-panel .oal-row{padding-block:9px}#oal-panel small{font-size:12.5px}}
 @media(max-width:700px){.oal-card{left:12px;bottom:max(8px,env(safe-area-inset-bottom));max-height:56dvh}}
 @media(prefers-reduced-motion:reduce){.oal-tile{transition:none}}

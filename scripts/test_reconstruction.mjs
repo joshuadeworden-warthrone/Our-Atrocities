@@ -68,6 +68,14 @@ if (part !== 'data') {
       } return bad; });
     assert.deepEqual(differ, []);
     console.log('ok   the history of a place agrees with the map in every year tried, and shows its disputes');
+    // Any two years: the names only one map has, and what the layers hold for the year.
+    await page.evaluate(() => OABorders.set(1914)); await page.locator('#oa-recon-year').fill('1938'); await page.locator('#oa-recon-year').press('Enter');
+    await page.waitForFunction(() => /Only on the map of 1914:.*Austria-Hungary.*Only on the map of 1938:.*not always a new state/s.test(document.querySelector('#oa-recon-diff').textContent)); assert.ok(await page.locator('#oa-recon-today').isChecked());
+    assert.match(decodeURIComponent(await page.evaluate(() => location.hash)), /~with:1938/);
+    await page.evaluate(() => OABorders.set(1915)); const moved = page.locator('[data-also="moves:armenians-1915"]'); await moved.waitFor(); assert.equal(await page.locator('[data-also="moves:partition-1947"]').count(), 0, 'only the year on the map');
+    await page.locator('#oa-recon-follow-year').check(); await page.waitForFunction(() => OALayers.shown().includes('moves:armenians-1915')); await page.evaluate(() => OABorders.set(1947)); await page.waitForFunction(() => { const s = OALayers.shown(); return s.includes('moves:partition-1947') && !s.includes('moves:armenians-1915'); });
+    await page.locator('#oa-recon-follow-year').uncheck(); await page.waitForFunction(() => !OALayers.shown().length, null); await page.locator('#oa-recon-today').uncheck(); await page.locator('#oa-recon-year').fill(String(new Date().getFullYear())); await page.locator('#oa-recon-year').press('Enter'); await page.locator('#oa-recon-today').uncheck();
+    console.log('ok   two years compared, and the layers follow the year');
     // Today's borders on top, records, the list, and the shared address.
     await page.locator('#oa-recon-today').check(); await page.waitForFunction(() => document.querySelectorAll('#oa-flat-today path').length > 150);
     assert.equal(await page.locator('#oa-flat-markers').evaluate(e => getComputedStyle(e).visibility), 'hidden'); await page.locator('#oa-recon-records').check();
