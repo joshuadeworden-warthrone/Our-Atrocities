@@ -1,0 +1,146 @@
+{
+  "event": "unit-731",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "A Japanese army unit under Ishii Shiro developed biological weapons and experimented on human beings.",
+      "label": "established",
+      "why": "United States records opened by law describe the files on Ishii's experiments and the witnesses who confirmed experiments on humans, and a Japanese historian of the unit describes the American reports on them.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Interim Report to Congress, March 2002",
+          "excerpt": "of Lt. General Ishii Shiro and his experiments in biological warfare as head of Unit 731 during the Sino-Japanese War and World War II",
+          "shows": "The Army's investigative files."
+        },
+        {
+          "source": "s4",
+          "locator": "Select Documents, entry of May 6, 1947",
+          "excerpt": "USSR witnesses Kawashima & Karasawa confirm Japanese BW human experiments",
+          "shows": "A 1947 message from the occupation command, as the National Archives lists it."
+        },
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005",
+          "excerpt": "These documents described the human experiments conducted by Unit 731 and its related units",
+          "shows": "The American reports of 1947."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "About 3,000 people were killed at the unit's compound at Pingfang.",
+      "label": "well-documented",
+      "why": "Specialists accept the figure, according to the journal's introduction to Tsuneishi's article, which also says casualty figures remain contested and that the destruction of records makes a precise count difficult. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005, introduction",
+          "excerpt": "The figure of 3,000 persons exterminated at Pingfan, the major experiment site of the Ishii Network, is widely accepted among specialists for the period ending in 1945.",
+          "shows": "The figure."
+        },
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005, introduction",
+          "excerpt": "has made precise casualty estimates difficult",
+          "shows": "Why it cannot be exact."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Japanese planes dropped plague-infected fleas on the Chinese city of Ningbo in 1940, and 106 people died.",
+      "label": "well-documented",
+      "why": "Tsuneishi takes the count from a Chinese survey that named every victim. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005",
+          "excerpt": "The bombers dropped fleas, grain, and strips of cotton on the streets in the center of the city.",
+          "shows": "The attack of October 27, 1940."
+        },
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005",
+          "excerpt": "Deaths totaled 106 people.",
+          "shows": "The count."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The United States gave the unit's leaders immunity from war crimes prosecution in exchange for their research data.",
+      "label": "established",
+      "why": "The National Archives' list of declassified documents records the decision step by step, and Tsuneishi reaches the same conclusion.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Select Documents, 1947",
+          "excerpt": "SWNCC concluded the value of Japanese BW information outweighed war crimes prosecution and pressed for granting immunity",
+          "shows": "The committee of the State, War and Navy departments."
+        },
+        {
+          "source": "s4",
+          "locator": "Select Documents, 1947",
+          "excerpt": "“documentary immunity from war crimes will be provided to Ishii and others in exchange for cooperation and full disclosure”",
+          "shows": "The occupation command's intelligence section."
+        },
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005",
+          "excerpt": "they were granted immunity from prosecution in exchange for supplying their research data",
+          "shows": "The historian."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "In 2002 a Tokyo court recognized that Japan waged germ warfare in China, and refused compensation.",
+      "label": "well-documented",
+      "why": "The Japan Times reported the ruling the next day. The judgment itself is not among the sources. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "The Japan Times, August 28, 2002",
+          "excerpt": "acknowledged that Japan waged germ warfare in China during World War II and caused harm to residents, but dismissed a claim by Chinese plaintiffs",
+          "shows": "The ruling."
+        },
+        {
+          "source": "s3",
+          "locator": "The Japan Times, August 28, 2002",
+          "excerpt": "It is the first time for a court to recognize that the wartime army waged germ warfare",
+          "shows": "Why it mattered."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The unit's sites and records were destroyed at the end of the war.",
+      "label": "well-documented",
+      "why": "Tsuneishi's article says so, and a 1947 American message records the destruction of anthrax at Pingfang.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tsuneishi, 2005, introduction",
+          "excerpt": "The post-surrender destruction by the Japanese authorities both of the research sites and the military documents",
+          "shows": "The destruction."
+        },
+        {
+          "source": "s4",
+          "locator": "Select Documents, entry of May 6, 1947",
+          "excerpt": "400 kilos of anthrax destroyed at Pingfan Aug. 1945",
+          "shows": "From Ishii's interrogation."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
