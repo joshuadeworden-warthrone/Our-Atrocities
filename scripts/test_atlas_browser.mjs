@@ -18,7 +18,7 @@ try{
  await page.locator('#oa-atlas-loading').waitFor({state:'hidden',timeout:45000});
  assert.equal(await page.locator('.oa-map-scope').count(),0,'ornamental Explore label removed');
  await page.locator('#toggle-filters').click();await visible('#filters');
- assert.equal(await page.locator('#filters input[type=search]').count(),0,'no duplicate atlas search input');
+ assert.equal(await page.locator('#filters .oa-theia-search').count(),1,'one search in the panel, of the records in it');
  await visible('#theia-q');await page.locator('#close-filters').click();
  await page.locator('#discover-journeys').click();await visible('#otd-btn');await page.locator('#otd-btn').click();await visible('#otd');
  if(await page.locator('#otd [data-share-day]').count()){
@@ -255,7 +255,7 @@ try{
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'mobile atlas overflow');
  await page.evaluate(()=>{location.hash='q=Civil%20Rights%20Act&from=all';});
  await page.waitForFunction(()=>document.querySelector('#ask-chip .ask-q')?.textContent.includes('Civil Rights Act'));
- assert.equal(await page.locator('#filters input[type=search]').count(),0);
+ assert.equal(await page.locator('#filters .oa-theia-search').count(),1);
  assert.deepEqual(errors,[],'no uncaught page errors');
  console.log('Passed desktop 3D cluster click, 2D and list fallback, research filtering, saving, collections, portraits, dedicated views and mobile width checks.');
 } catch(error){ console.error('Browser smoke test failed at '+page.url()+': '+error.message);console.error('Uncaught page errors:',errors);console.error('Still waiting for:',[...waiting].map(([r,t])=>`${r.url()} (${Date.now()-t} ms, ${r.timing().responseStart<0?'no answer yet':'answer started'})`));throw error; } finally {await browser.close();}

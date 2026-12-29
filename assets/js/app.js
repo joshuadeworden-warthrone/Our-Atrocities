@@ -2712,7 +2712,7 @@
       var sm = $('share-modal'), od = $('otd');
       if (sm && !sm.hidden) { window.OACards.close(); return; }
       if (od && !od.hidden) { od.hidden = true; return; }
-      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if ($('filters').classList.contains('open')) { closeFilters(); $('toggle-filters').focus(); } else if (way) { var b = document.querySelector('[data-discover="' + way + '"]'); discover(''); b.focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
+      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if ($('filters').classList.contains('open') && ($('story').hidden || $('filters').contains(document.activeElement))) { closeFilters(); $('toggle-filters').focus(); } else if (way) { var b = document.querySelector('[data-discover="' + way + '"]'); discover(''); b.focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 

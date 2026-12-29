@@ -39,7 +39,7 @@ function data() {
 }
 
 async function desktop() {
-  const page = await open(gl, '', { width: 1440, height: 900 }); await loaded(page);
+  const page = await open(gl, '#from=1992', { width: 1440, height: 900 }); await loaded(page);
   assert.equal(await now(page), 'world');
   const before = await inRange(page);
   assert.equal(await page.evaluate(() => OAMotion.floor(0, 0)), .13, 'the old limit holds away from the places');

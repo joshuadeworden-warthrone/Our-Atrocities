@@ -52,6 +52,7 @@ async function layout() {
   console.log('ok   the timeline and the other controls never overlap, in 72 combinations of size and open panel');
 
   // The list, and the opened Layers panel.
+  await page.evaluate(() => { if (!document.querySelector('#discover').hidden) document.querySelector('[data-discover-close]').click(); });
   await page.evaluate(() => { OAAtlas.closeCluster(false); return OABorders.set(null); });
   for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const what of ['list', 'layers']) {
     await page.setViewportSize({ width, height });

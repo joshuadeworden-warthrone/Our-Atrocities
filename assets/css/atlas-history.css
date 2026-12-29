@@ -278,3 +278,6 @@ body:not(.timeline-open) .timeline{display:none!important}
 .place-map{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:900px){.story:has(.place-tabs){min-height:56dvh}}
 @media(max-width:650px){.research-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.oa-institution .oa-mapbar #toggle-filters{min-width:44px;padding:7px 10px;gap:3px}.oa-institution .oa-mapbar .tabs button[data-discover]{padding:7px 7px}}
+/* What a way in lies over steps aside while it is open. */
+.oa-institution body.discover-open :is(.timeline,.oa-atlas-status),body.discover-open .oam-ladder{display:none!important}
+@media(max-width:900px){.oa-institution body.discover-open :is(.legend,.oa-canvas-tools,.foot),.oa-institution body.filters-open .foot{display:none!important}}
