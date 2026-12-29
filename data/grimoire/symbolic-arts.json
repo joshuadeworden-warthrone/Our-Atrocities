@@ -1,0 +1,2979 @@
+{
+ "about": "Volume IV of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "a-sign-that-was-stolen",
+   "minutes": 9,
+   "title": [
+    "The sign that was stolen",
+    "El signo robado"
+   ],
+   "topic": [
+    "Historical symbols",
+    "Símbolos históricos"
+   ],
+   "open": [
+    "At a Hindu wedding someone draws a sign at the door for good luck. In another city the police are called, because someone has painted nearly the same sign on a synagogue. The first is a blessing and the second is a threat. How can one shape be both?",
+    "En una boda hindú alguien dibuja un signo en la puerta para dar buena suerte. En otra ciudad llaman a la policía, porque alguien ha pintado casi el mismo signo en una sinagoga. El primero es una bendición y el segundo una amenaza. ¿Cómo puede una sola forma ser las dos cosas?"
+   ],
+   "plain": [
+    [
+     "A symbol is a shape that stands for something else. The meaning is not inside the lines. People give it, share it, change it, and sometimes take it by force.",
+     "Un símbolo es una forma que representa otra cosa. El significado no está dentro de las líneas. La gente lo da, lo comparte, lo cambia y a veces se lo apropia por la fuerza."
+    ],
+    [
+     "So a careful reader asks four questions of any symbol: who made it, where, when, and for whom?",
+     "Por eso, ante cualquier símbolo, conviene hacer cuatro preguntas: ¿quién lo hizo, dónde, cuándo y para quién?"
+    ]
+   ],
+   "history": [
+    [
+     "The hooked cross may have been used in Europe and Asia as early as 7,000 years ago. Its best-known name comes from the Sanskrit svastika, “good fortune” or “well-being”. It is still a holy sign for Hindus, Buddhists and Jains, among others [1].",
+     "La cruz de brazos doblados quizá se usaba en Europa y Asia hace ya 7000 años. Su nombre más conocido viene del sánscrito svastika, «buena fortuna» o «bienestar». Sigue siendo un signo sagrado para hindúes, budistas y jainistas, entre otros [1]."
+    ],
+    [
+     "In the early 1900s it was a common good-luck sign in Europe [1], and in the United States it was on Coca-Cola products and Boy Scout materials [2].",
+     "A principios del siglo XX era un signo corriente de buena suerte en Europa [1], y en Estados Unidos aparecía en productos de Coca-Cola y en materiales de los Boy Scouts [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "What Schliemann found at Troy",
+     "Lo que Schliemann encontró en Troya"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "About 1,800 variations of the sign on pottery and other small objects [2]",
+       "Unas 1800 variantes del signo en cerámica y otros objetos pequeños [2]"
+      ]
+     ],
+     [
+      [
+       "When found",
+       "Cuándo se halló"
+      ],
+      [
+       "In the 1870s, by Heinrich Schliemann [2]",
+       "En la década de 1870, por Heinrich Schliemann [2]"
+      ]
+     ],
+     [
+      [
+       "What he called it",
+       "Cómo lo llamó"
+      ],
+      [
+       "A “significant religious symbol of our remote ancestors” [1]",
+       "Un «significant religious symbol of our remote ancestors»: un símbolo religioso importante de nuestros antepasados remotos [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Look at the word “our”. Schliemann had found a sign on old clay. The word turned it into a family sign, and it left open whose family.",
+      "Fíjate en la palabra «nuestros». Schliemann había hallado un signo en barro antiguo. Esa palabra lo convirtió en un signo de familia, y dejó abierto de qué familia."
+     ],
+     [
+      "Others answered that. They tied the sign to an “Aryan” people they imagined as their own ancestors, and racist groups took it up [1]. The scholar Gwendolyn Leick writes that the link, “once forged, was impossible to discard” [2].",
+      "Otros respondieron. Unieron el signo a un pueblo «ario» que imaginaban como antepasado suyo, y lo adoptaron grupos racistas [1]. La especialista Gwendolyn Leick escribe que ese vínculo, «once forged, was impossible to discard»: una vez forjado, fue imposible deshacerse de él [2]."
+     ],
+     [
+      "We show no picture of it here. You know what it looks like, and some readers of this site have reason not to want to see it.",
+      "Aquí no mostramos ninguna imagen. Ya sabes cómo es, y hay lectores de este sitio que tienen motivos para no querer verla."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "In worship",
+      "En el culto"
+     ],
+     "text": [
+      "Hindus, Buddhists and Jains use the sign today on doors, temples and books. Being asked to give it up can feel like being robbed twice.",
+      "Hindúes, budistas y jainistas usan hoy el signo en puertas, templos y libros. Que les pidan renunciar a él puede sentirse como un segundo robo."
+     ]
+    },
+    {
+     "name": [
+      "In mourning",
+      "En el duelo"
+     ],
+     "text": [
+      "For survivors of the Nazi genocides and their families it is the sign on the flag and on the sleeve. No history lesson takes that away, and none should try.",
+      "Para quienes sobrevivieron a los genocidios nazis y para sus familias es el signo de la bandera y de la manga. Ninguna lección de historia borra eso, ni debe intentarlo."
+     ]
+    },
+    {
+     "name": [
+      "In law",
+      "En la ley"
+     ],
+     "text": [
+      "Germany and other European states restrict showing Nazi symbols in public. In the United States it is protected as speech [1].",
+      "Alemania y otros países europeos restringen mostrar símbolos nazis en público. En Estados Unidos está protegido como libertad de expresión [1]."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "Put these moments in the life of the sign in order.",
+     "Ordena estos momentos de la vida del signo."
+    ],
+    "items": [
+     [
+      [
+       "It is used in Europe and Asia, long before writing",
+       "Se usa en Europa y Asia, mucho antes de la escritura"
+      ],
+      [
+       "Perhaps 7,000 years ago",
+       "Quizá hace 7000 años"
+      ],
+      [
+       "Nearly all of its life is in this first line [1].",
+       "Casi toda su vida cabe en esta primera línea [1]."
+      ]
+     ],
+     [
+      [
+       "It is found at Troy and called the sign of “our” ancestors",
+       "Se halla en Troya y se le llama signo de «nuestros» antepasados"
+      ],
+      [
+       "1870s",
+       "Década de 1870"
+      ],
+      [
+       "A discovery and a claim, in the same breath [1][2].",
+       "Un hallazgo y una apropiación, de una sola vez [1][2]."
+      ]
+     ],
+     [
+      [
+       "It is a popular good-luck sign",
+       "Es un signo popular de buena suerte"
+      ],
+      [
+       "Early 1900s",
+       "Principios del siglo XX"
+      ],
+      [
+       "Most people who used it then meant nothing worse than luck [1].",
+       "Casi todos los que lo usaban entonces solo querían decir suerte [1]."
+      ]
+     ],
+     [
+      [
+       "Hitler puts it on the Nazi flag",
+       "Hitler lo pone en la bandera nazi"
+      ],
+      [
+       "1920",
+       "1920"
+      ],
+      [
+       "He describes the design in his book: a red field, a white disk, the black sign in the middle [1].",
+       "Describe el diseño en su libro: un campo rojo, un disco blanco y en medio el signo negro [1]."
+      ]
+     ],
+     [
+      [
+       "It becomes the flag of the German state",
+       "Se convierte en la bandera del Estado alemán"
+      ],
+      [
+       "September 15, 1935",
+       "15 de septiembre de 1935"
+      ],
+      [
+       "Ten years later that state was gone. The sign had changed for good in much of the world [1].",
+       "Diez años después ese Estado ya no existía. El signo había cambiado para siempre en gran parte del mundo [1]."
+      ]
+     ]
+    ],
+    "end": [
+     "Thousands of years of one meaning, and about twenty-five of another. Length of time does not decide what people feel when they see it.",
+     "Miles de años con un sentido, y unos veinticinco con otro. El tiempo que dura un sentido no decide lo que la gente siente al ver el signo."
+    ]
+   },
+   "own": [
+    "Think of a sign you wear or keep at home. What would a stranger from another country take it to mean?",
+    "Piensa en un signo que llevas o que tienes en casa. ¿Qué entendería una persona desconocida de otro país?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Someone says: “It was a holy sign first, so nobody may object to it.” What is missing?",
+      "Alguien dice: «Primero fue un signo sagrado, así que nadie puede protestar». ¿Qué falta?"
+     ],
+     "options": [
+      [
+       [
+        "Who is using it, where, and toward whom.",
+        "Quién lo usa, dónde y ante quién."
+       ],
+       [
+        "Yes. On a temple door and on a synagogue wall it does different things.",
+        "Sí. En la puerta de un templo y en la pared de una sinagoga hace cosas distintas."
+       ],
+       1
+      ],
+      [
+       [
+        "Nothing. The first meaning is the true one.",
+        "Nada. El primer sentido es el verdadero."
+       ],
+       [
+        "Extremists use exactly this argument to have an excuse.",
+        "Es justo el argumento que usan los extremistas para tener una excusa."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Did Schliemann’s finds prove that Troy belonged to the ancestors of modern Germans?",
+      "¿Demostraron los hallazgos de Schliemann que Troya era de los antepasados de los alemanes modernos?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, because the sign was the same.",
+        "Sí, porque el signo era el mismo."
+       ],
+       [
+        "A simple shape turns up in many places. That alone does not make people relatives.",
+        "Una forma sencilla aparece en muchos lugares. Eso solo no hace parientes a las personas."
+       ],
+       0
+      ],
+      [
+       [
+        "No. The same shape does not mean the same people.",
+        "No. La misma forma no significa la misma gente."
+       ],
+       [
+        "Right. This small mistake helped a very great crime to dress itself up as history.",
+        "Exacto. Este pequeño error ayudó a un crimen enorme a disfrazarse de historia."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Svastika",
+      "Svastika"
+     ],
+     [
+      "The Sanskrit word for a sign of good fortune.",
+      "Palabra sánscrita para un signo de buena fortuna."
+     ]
+    ],
+    [
+     [
+      "Appropriation",
+      "Apropiación"
+     ],
+     [
+      "Taking something that belongs to others and using it as your own.",
+      "Tomar algo de otras personas y usarlo como propio."
+     ]
+    ],
+    [
+     [
+      "Aryan myth",
+      "Mito ario"
+     ],
+     [
+      "The false idea of a superior ancient race from which some Europeans came.",
+      "La idea falsa de una raza antigua superior de la que vendrían algunos europeos."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Nobody knows what the sign meant to the people of Troy or to anyone before writing. The figure of 7,000 years is an estimate for the oldest uses [1].",
+    "Nadie sabe qué significaba el signo para la gente de Troya ni para nadie antes de la escritura. Los 7000 años son un cálculo para los usos más antiguos [1]."
+   ],
+   "sources": [
+    {
+     "title": "The History of the Swastika",
+     "who": "United States Holocaust Memorial Museum",
+     "url": "https://encyclopedia.ushmm.org/content/en/article/history-of-the-swastika",
+     "read": "2026-12-29",
+     "for": [
+      "the age, the name, Schliemann’s words, the flag and the laws",
+      "la antigüedad, el nombre, las palabras de Schliemann, la bandera y las leyes"
+     ]
+    },
+    {
+     "title": "The Man Who Brought the Swastika to Germany, and How the Nazis Stole It",
+     "who": "Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/history/man-who-brought-swastika-germany-and-how-nazis-stole-it-180962812/",
+     "read": "2026-12-29",
+     "for": [
+      "the finds at Troy, the good-luck sign and Leick’s words",
+      "los hallazgos de Troya, el signo de la suerte y las palabras de Leick"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "events/holocaust.html",
+     [
+      "Record: the Holocaust",
+      "Registro: el Holocausto"
+     ]
+    ],
+    [
+     "academy/how-hatred-is-taught.html",
+     [
+      "Academy lesson: How hatred is taught",
+      "Lección de la Academia: Cómo se enseña el odio"
+     ]
+    ],
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:hinduism",
+    "faith:buddhism",
+    "faith:jainism"
+   ]
+  },
+  {
+   "id": "fifteen-every-way",
+   "minutes": 8,
+   "title": [
+    "Fifteen every way",
+    "Quince en todas direcciones"
+   ],
+   "topic": [
+    "Sigils",
+    "Sigilos"
+   ],
+   "open": [
+    "Write the numbers from 1 to 9 in a square so that every row, every column and both diagonals add up to fifteen. It can be done, and it feels a little like magic. Five hundred years ago a scholar named Agrippa said that it was.",
+    "Escribe los números del 1 al 9 en un cuadrado de modo que cada fila, cada columna y las dos diagonales sumen quince. Se puede, y parece un poco magia. Hace quinientos años un erudito llamado Agrippa dijo que lo era."
+   ],
+   "plain": [
+    [
+     "A sigil is a sign made for a purpose: a name, a wish or the power of a planet, packed into one drawing. The word comes from the Latin for a small seal.",
+     "Un sigilo es un signo hecho con un propósito: un nombre, un deseo o el poder de un planeta, reunidos en un solo dibujo. La palabra viene del latín y significa sello pequeño."
+    ],
+    [
+     "Some sigils look mysterious only because we are not told how they were made. Many have a recipe.",
+     "Algunos sigilos parecen misteriosos solo porque nadie nos cuenta cómo se hicieron. Muchos tienen una receta."
+    ]
+   ],
+   "history": [
+    [
+     "Heinrich Cornelius Agrippa (1486 to 1535) gathered the magic of his age into one system, in three books printed in 1533. For him, magic was a kind of philosophy, and numbers were part of the order of the world [2].",
+     "Heinrich Cornelius Agrippa (1486 a 1535) reunió la magia de su época en un sistema, en tres libros impresos en 1533. Para él la magia era una forma de filosofía, y los números eran parte del orden del mundo [2]."
+    ],
+    [
+     "He gave each planet a square of numbers. An English version came out in 1651 [2], and in 1801 Francis Barrett copied much of it into a book of his own, the one we read here [1].",
+     "A cada planeta le dio un cuadrado de números. En 1651 salió una versión inglesa [2], y en 1801 Francis Barrett copió gran parte en un libro propio, que es el que leemos aquí [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The table of Saturn",
+     "La tabla de Saturno"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/saturn-square.svg",
+     "w": 800,
+     "h": 420,
+     "credit": "Our Atrocities",
+     "license": "our own work",
+     "link": "",
+     "note": [
+      "Drawn by us. Left: the numbers. Right: one line through the numbers in order, three at a time.",
+      "Dibujado por nosotros. Izquierda: los números. Derecha: una línea que pasa por los números en orden, de tres en tres."
+     ],
+     "alt": [
+      "A square of nine numbers: 4, 9, 2, then 3, 5, 7, then 8, 1, 6. Beside it the same square without numbers, with three bent gold lines crossing it.",
+      "Un cuadrado de nueve números: 4, 9, 2; 3, 5, 7; 8, 1, 6. Al lado, el mismo cuadrado sin números, cruzado por tres líneas doradas quebradas."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "Nine numbers, fifteen in every line, forty-five in all [1]",
+       "Nueve números, quince en cada línea, cuarenta y cinco en total [1]"
+      ]
+     ],
+     [
+      [
+       "What it was for",
+       "Para qué era"
+      ],
+      [
+       "Cut into lead, it was said to help a birth and keep a person safe. Made at a bad hour, it was said to bring quarrels and scatter an army [1]",
+       "Grabada en plomo, se decía que ayudaba en un parto y protegía a la persona. Hecha en mala hora, traía disputas y dispersaba un ejército [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The old book says that the signs of Saturn are drawn out of the numbers, and that “the wise searcher” will find out how [1]. That is all the help it gives. In our drawing the line goes from 1 to 2 to 3, then from 4 to 5 to 6, then from 7 to 8 to 9.",
+      "El viejo libro dice que los signos de Saturno se sacan de los números, y que «the wise searcher», quien busque con sabiduría, descubrirá cómo [1]. No ofrece más ayuda. En nuestro dibujo la línea va del 1 al 2 y al 3, luego del 4 al 5 y al 6, y luego del 7 al 8 y al 9."
+     ],
+     [
+      "The number pattern is real, and anyone can check it. That it helps a birth is a belief. We know of no evidence for it, and lead is poisonous, so leave the lead plate in the book.",
+      "El patrón de números es real y cualquiera puede comprobarlo. Que ayude en un parto es una creencia. No conocemos ninguna prueba de ello, y el plomo es venenoso, así que deja la placa de plomo en el libro."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "China",
+      "China"
+     ],
+     "text": [
+      "The same square of nine is known in China as the Luo Shu. Legend says that a turtle carried it out of a river.",
+      "El mismo cuadrado de nueve se conoce en China como Luo Shu. Cuenta la leyenda que una tortuga lo sacó de un río."
+     ]
+    },
+    {
+     "name": [
+      "Modern chaos magic",
+      "Magia del caos moderna"
+     ],
+     "text": [
+      "Some magicians today write a wish, strike out letters, and join what is left into one sign. They got the idea from the artist Austin Osman Spare.",
+      "Algunos magos de hoy escriben un deseo, tachan letras y unen las que quedan en un solo signo. La idea les viene del artista Austin Osman Spare."
+     ]
+    },
+    {
+     "name": [
+      "Everyday life",
+      "Vida cotidiana"
+     ],
+     "text": [
+      "A monogram, a company logo and a signature also pack a name and a promise into a few lines.",
+      "Un monograma, el logotipo de una empresa y una firma también reúnen un nombre y una promesa en unas líneas."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "choose",
+    "ask": [
+     "A copyist was tired. Which of these three squares is still the true table of Saturn? Add up the rows, columns and diagonals.",
+     "Un copista estaba cansado. ¿Cuál de estos tres cuadrados sigue siendo la tabla de Saturno? Suma filas, columnas y diagonales."
+    ],
+    "options": [
+     [
+      [
+       "4 9 2 / 3 5 7 / 8 6 1",
+       "4 9 2 / 3 5 7 / 8 6 1"
+      ],
+      [
+       "The rows all give fifteen. The middle column gives twenty. Two numbers have changed places.",
+       "Todas las filas dan quince. La columna del medio da veinte. Hay dos números cambiados de sitio."
+      ],
+      0
+     ],
+     [
+      [
+       "2 7 6 / 9 5 1 / 4 3 8",
+       "2 7 6 / 9 5 1 / 4 3 8"
+      ],
+      [
+       "Yes, fifteen every way. It is the same square, turned on its side.",
+       "Sí, quince en todas direcciones. Es el mismo cuadrado, puesto de lado."
+      ],
+      1
+     ],
+     [
+      [
+       "1 2 3 / 4 5 6 / 7 8 9",
+       "1 2 3 / 4 5 6 / 7 8 9"
+      ],
+      [
+       "Neat to look at, but the top row gives only six.",
+       "Se ve ordenado, pero la fila de arriba solo da seis."
+      ],
+      0
+     ]
+    ],
+    "end": [
+     "You have just done what every careful reader of an old magic book must do: check the copy. Printed tables are full of such slips.",
+     "Acabas de hacer lo que debe hacer quien lee con cuidado un viejo libro de magia: comprobar la copia. Es fácil que en una tabla impresa haya errores así."
+    ]
+   },
+   "own": [
+    "Make a sign for something you want to remember, from the first letters of a sentence. You can draw it at the drawing desk and keep it in My Grimoire.",
+    "Haz un signo para algo que quieras recordar, con las primeras letras de una frase. Puedes dibujarlo en la mesa de dibujo y guardarlo en Mi grimorio."
+   ],
+   "checks": [
+    {
+     "q": [
+      "What can you prove about the table of Saturn?",
+      "¿Qué puedes demostrar sobre la tabla de Saturno?"
+     ],
+     "options": [
+      [
+       [
+        "That every line adds up to fifteen.",
+        "Que cada línea suma quince."
+       ],
+       [
+        "Yes, with a pencil.",
+        "Sí, con un lápiz."
+       ],
+       1
+      ],
+      [
+       [
+        "That it protects the person who carries it.",
+        "Que protege a quien la lleva."
+       ],
+       [
+        "That was believed. Adding up does not show it.",
+        "Eso se creía. La suma no lo demuestra."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why did the book not explain how the seal is drawn?",
+      "¿Por qué no explicaba el libro cómo se dibuja el sello?"
+     ],
+     "options": [
+      [
+       [
+        "We do not know. Keeping a secret also makes a book seem deeper.",
+        "No lo sabemos. Guardar un secreto también hace que un libro parezca más profundo."
+       ],
+       [
+        "Yes. Notice when a text hints instead of telling.",
+        "Sí. Fíjate cuando un texto insinúa en vez de explicar."
+       ],
+       1
+      ],
+      [
+       [
+        "Because the author did not know.",
+        "Porque el autor no lo sabía."
+       ],
+       [
+        "Perhaps, but nothing in the text shows it.",
+        "Quizá, pero nada en el texto lo muestra."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Sigil",
+      "Sigilo"
+     ],
+     [
+      "A sign drawn for a purpose, often in magic.",
+      "Signo dibujado con un propósito, a menudo en la magia."
+     ]
+    ],
+    [
+     [
+      "Magic square",
+      "Cuadrado mágico"
+     ],
+     [
+      "Numbers in a square whose lines all give the same sum.",
+      "Números en un cuadrado cuyas líneas dan todas la misma suma."
+     ]
+    ],
+    [
+     [
+      "Talisman",
+      "Talismán"
+     ],
+     [
+      "An object made to bring a certain power or luck.",
+      "Objeto hecho para atraer cierto poder o suerte."
+     ]
+    ]
+   ],
+   "doubt": [
+    "We read the table in Barrett’s copy of 1801 and not in Agrippa’s Latin. Details may have shifted on the way.",
+    "Leímos la tabla en la copia de Barrett de 1801, no en el latín de Agrippa. Puede que algún detalle cambiara por el camino."
+   ],
+   "sources": [
+    {
+     "title": "The Magus, on the tables of the planets",
+     "who": "Francis Barrett, 1801, after Agrippa, at Sacred Texts",
+     "url": "https://sacred-texts.com/grim/magus/ma150.htm",
+     "read": "2026-12-29",
+     "for": [
+      "the sums, the uses and the hint about the seals",
+      "las sumas, los usos y la pista sobre los sellos"
+     ]
+    },
+    {
+     "title": "Marked by Stars: Agrippa’s Occult Philosophy",
+     "who": "The Public Domain Review",
+     "url": "https://publicdomainreview.org/essay/agrippa-occult-philosophy/",
+     "read": "2026-12-29",
+     "for": [
+      "who Agrippa was, the dates and his idea of magic",
+      "quién fue Agrippa, las fechas y su idea de la magia"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/witchcraft.html",
+     [
+      "Witchcraft",
+      "Brujería"
+     ]
+    ]
+   ],
+   "about": [
+    "about:quill",
+    "about:symbol"
+   ]
+  },
+  {
+   "id": "the-flower-on-the-pillar",
+   "minutes": 8,
+   "title": [
+    "The flower on the pillar",
+    "La flor del pilar"
+   ],
+   "topic": [
+    "Geometry",
+    "Geometría"
+   ],
+   "open": [
+    "You may have seen it on a necklace or a yoga mat: circles laid over circles until they make a field of petals. It is sold as the Flower of Life, and the label often says that it is an ancient Egyptian secret, kept on a pillar of a temple at Abydos. There really are such drawings at Abydos. Who made them?",
+    "Quizá la hayas visto en un collar o en una esterilla de yoga: círculos sobre círculos hasta formar un campo de pétalos. Se vende como la Flor de la Vida, y la etiqueta suele decir que es un secreto del antiguo Egipto, guardado en un pilar de un templo de Abidos. Es verdad que hay dibujos así en Abidos. ¿Quién los hizo?"
+   ],
+   "plain": [
+    [
+     "Geometry is one of the few things that people everywhere can discover for themselves. Take a compass, keep it at one width, and draw a circle. Put the point on its edge and draw another. A few more steps, and you have a flower.",
+     "La geometría es de las pocas cosas que la gente de cualquier lugar puede descubrir por su cuenta. Toma un compás, mantén la misma abertura y dibuja un círculo. Pon la punta en el borde y dibuja otro. Unos pasos más, y tienes una flor."
+    ],
+    [
+     "Many traditions have seen something holy in such order. That is a meaning people give. The order itself belongs to everyone.",
+     "Muchas tradiciones han visto algo sagrado en ese orden. Ese es un sentido que da la gente. El orden mismo es de todos."
+    ]
+   ],
+   "history": [
+    [
+     "Some of the oldest examples we know lie on stone door sills carved like carpets for the kings of Assyria, Sennacherib and Ashurbanipal, in the 7th century BCE. Rows of overlapping circles make stars with six rays [1]. One of these sills is in the Louvre [1][2]. In England a single flower of this kind was scratched into buildings from the Middle Ages to the 1800s. Most scholars think that it was meant to protect. Others see decoration, or practice in geometry [3].",
+     "Algunos de los ejemplos más antiguos que conocemos están en umbrales de piedra tallados como alfombras para los reyes de Asiria Senaquerib y Asurbanipal, en el siglo VII antes de nuestra era. Filas de círculos superpuestos forman estrellas de seis rayos [1]. Uno de esos umbrales está en el Louvre [1][2]. En Inglaterra, una sola flor de este tipo se grabó en edificios desde la Edad Media hasta el siglo XIX. La mayoría piensa que servía para proteger. Otros ven un adorno, o un ejercicio de geometría [3]."
+    ],
+    [
+     "The name “Flower of Life” is best known from the New Age books of Drunvalo Melchizedek, which came out from 1999. The first of them calls the temple at Abydos almost 6,000 years old [4]. Egyptology connects it with King Seti I, who ruled in the 13th century BCE [5].",
+     "El nombre «Flor de la Vida» se conoce sobre todo por los libros de la Nueva Era de Drunvalo Melchizedek, publicados desde 1999. El primero atribuye al templo de Abidos casi 6000 años [4]. La egiptología lo relaciona con el rey Seti I, que gobernó en el siglo XIII antes de nuestra era [5]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The circles at Abydos",
+     "Los círculos de Abidos"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/circles.svg",
+     "w": 900,
+     "h": 340,
+     "credit": "Our Atrocities",
+     "license": "our own work",
+     "link": "",
+     "note": [
+      "Drawn by us: one circle, then seven, then nineteen, all of the same width. It is not a copy of the drawings at Abydos.",
+      "Dibujado por nosotros: un círculo, luego siete, luego diecinueve, todos de la misma anchura. No es una copia de los dibujos de Abidos."
+     ],
+     "alt": [
+      "Three figures in gold lines: a single circle, a rosette of seven circles, and a larger pattern of nineteen overlapping circles.",
+      "Tres figuras de líneas doradas: un círculo solo, una roseta de siete círculos y un dibujo mayor de diecinueve círculos superpuestos."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "Patterns of overlapping circles in red ochre, mainly on two pillars of the Osireion [6]",
+       "Dibujos de círculos superpuestos en ocre rojo, sobre todo en dos pilares del Osireion [6]"
+      ]
+     ],
+     [
+      [
+       "Where",
+       "Dónde"
+      ],
+      [
+       "Near the top of pillars about 4 meters high, with Greek letters beside them [6][7]",
+       "Cerca de lo alto de pilares de unos 4 metros, con letras griegas al lado [6][7]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Nobody knows. Two visitors who studied them propose dates between Alexander the Great and about 600 CE [6][7]",
+       "Nadie lo sabe. Dos visitantes que los estudiaron proponen fechas entre Alejandro Magno y el año 600, más o menos [6][7]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "An old wall does not make everything on it old. The archaeologist Édouard Naville uncovered this hall in the winter of 1913 to 1914. He found drawings by Copts, the Christians of Egypt, at nearly all heights, boats above all. He did not write about circles [8].",
+      "Un muro viejo no hace viejo todo lo que tiene encima. El arqueólogo Édouard Naville sacó a la luz esta sala en el invierno de 1913 a 1914. Encontró dibujos de los coptos, los cristianos de Egipto, a casi todas las alturas, sobre todo barcos. No escribió nada de círculos [8]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Islamic pattern",
+      "Patrón islámico"
+     ],
+     "text": [
+      "Artists in Muslim lands built whole walls of stars from compass and ruler. Many see in endless pattern a hint of the One who has no end.",
+      "Artistas de tierras musulmanas crearon muros enteros de estrellas con regla y compás. Muchos ven en el patrón sin fin un indicio del Único, que no tiene fin."
+     ]
+    },
+    {
+     "name": [
+      "Mandala",
+      "Mandala"
+     ],
+     "text": [
+      "In Hindu and Buddhist practice a mandala is a map of a holy world. Its circles and squares have named places.",
+      "En la práctica hindú y budista, un mandala es el mapa de un mundo sagrado. Sus círculos y cuadrados tienen lugares con nombre."
+     ]
+    },
+    {
+     "name": [
+      "Nature",
+      "Naturaleza"
+     ],
+     "text": [
+      "Bees build six-sided cells and snow grows in sixes. Physics explains it. Wonder at it is free to everyone.",
+      "Las abejas construyen celdas de seis lados y la nieve crece de seis en seis. La física lo explica. El asombro es libre para cualquiera."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "After each clue, say how sure you are.",
+     "Después de cada pista, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "The drawing at Abydos is an ancient Egyptian secret.",
+     "El dibujo de Abidos es un secreto del antiguo Egipto."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "It is on a pillar of a temple made for a pharaoh [5].",
+      "Está en un pilar de un templo hecho para un faraón [5]."
+     ],
+     [
+      "It is painted in red ochre, close to the top of a pillar about 4 meters high. The writer who measured it thinks that sand lay deep in the hall by then [6].",
+      "Está pintado en ocre rojo, casi en lo alto de un pilar de unos 4 metros. Quien lo midió cree que entonces la sala ya estaba llena de arena [6]."
+     ],
+     [
+      "Greek letters stand next to the circles. They may be by the same hand [7].",
+      "Junto a los círculos hay letras griegas. Quizá sean de la misma mano [7]."
+     ],
+     [
+      "In the same building Naville found many drawings by Egyptian Christians [8].",
+      "En el mismo edificio, Naville encontró muchos dibujos de cristianos egipcios [8]."
+     ]
+    ],
+    "end": [
+     "No single clue is proof. The letters could be later than the circles. Together they point to visitors long after the temple was built. The pattern is no less beautiful for that.",
+     "Ninguna pista es una prueba por sí sola. Las letras podrían ser posteriores a los círculos. Juntas apuntan a visitantes muy posteriores al templo. No por eso es menos bella la figura."
+    ]
+   },
+   "own": [
+    "Draw it yourself, with a compass or a cup. Notice at which circle the flower appears.",
+    "Dibújala tú, con un compás o con una taza. Fíjate en qué círculo aparece la flor."
+   ],
+   "checks": [
+    {
+     "q": [
+      "The same flower is found in Assyria, Egypt and England. What is the simplest reason?",
+      "La misma flor aparece en Asiria, Egipto e Inglaterra. ¿Cuál es la razón más sencilla?"
+     ],
+     "options": [
+      [
+       [
+        "Anyone who plays with a compass can find it.",
+        "Cualquiera que juegue con un compás puede encontrarlo."
+       ],
+       [
+        "Yes. Some also learned it from others. No secret is needed.",
+        "Sí. Algunos también lo aprendieron de otros. No hace falta ningún secreto."
+       ],
+       1
+      ],
+      [
+       [
+        "A hidden teaching was passed down.",
+        "Se transmitió una enseñanza oculta."
+       ],
+       [
+        "That would need evidence of its own, such as a text.",
+        "Eso necesitaría sus propias pruebas, como un texto."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "May someone still meditate on the pattern?",
+      "¿Puede alguien meditar igualmente con esa figura?"
+     ],
+     "options": [
+      [
+       [
+        "Yes. It just should not be sold with a false birth certificate.",
+        "Sí. Solo que no debería venderse con una partida de nacimiento falsa."
+       ],
+       [
+        "Yes. A meaning of our own time can be a real one.",
+        "Sí. Un sentido de nuestra época puede ser verdadero."
+       ],
+       1
+      ],
+      [
+       [
+        "No, because it is not ancient.",
+        "No, porque no es antigua."
+       ],
+       [
+        "Age is not what makes a practice worth doing.",
+        "La edad no es lo que da valor a una práctica."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Graffiti",
+      "Grafiti"
+     ],
+     [
+      "Marks made on a building by someone other than its makers.",
+      "Marcas hechas en un edificio por alguien distinto de quienes lo construyeron."
+     ]
+    ],
+    [
+     [
+      "Osireion",
+      "Osireion"
+     ],
+     [
+      "A temple building at Abydos in Egypt, linked with the god Osiris.",
+      "Edificio de un templo de Abidos, en Egipto, ligado al dios Osiris."
+     ]
+    ],
+    [
+     [
+      "New Age",
+      "Nueva Era"
+     ],
+     [
+      "A loose spiritual movement that grew in the late 20th century.",
+      "Movimiento espiritual diverso que creció a finales del siglo XX."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The evidence for the date is thin. We found no study of these drawings by an archaeologist. What we say about them comes from two writers on sacred geometry who went to look, and one of them says plainly that he is no Greek scholar. An earlier version of this lesson used the silence of Margaret Murray’s report of 1904 as a clue. That was our mistake: this hall was only dug out ten years later.",
+    "Las pruebas sobre la fecha son escasas. No encontramos ningún estudio de estos dibujos hecho por la arqueología. Lo que decimos viene de dos autores de geometría sagrada que fueron a mirar, y uno de ellos dice claramente que no es experto en griego. Una versión anterior de esta lección usaba como pista el silencio del informe de Margaret Murray de 1904. Fue un error nuestro: esta sala no se excavó hasta diez años después."
+   ],
+   "sources": [
+    {
+     "title": "Assyrian Carpets in Stone",
+     "who": "Pauline Albenda, Journal of the Ancient Near Eastern Society, 1978",
+     "url": "https://janes.scholasticahq.com/article/2277-assyrian-carpets-in-stone/attachment/6218.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the overlapping circles on Assyrian door sills",
+      "los círculos superpuestos de los umbrales asirios"
+     ]
+    },
+    {
+     "title": "Door sill from the North Palace at Nineveh, AO 19915",
+     "who": "Musée du Louvre",
+     "url": "https://collections.louvre.fr/en/ark:/53355/cl010144627",
+     "read": "2026-12-29",
+     "for": [
+      "where the sill was found",
+      "dónde se encontró el umbral"
+     ]
+    },
+    {
+     "title": "What are witches’ marks?",
+     "who": "Historic England",
+     "url": "https://www.HistoricEngland.org.uk/whats-new/features/discovering-witches-marks/what-are-witches-marks/",
+     "read": "2026-12-29",
+     "for": [
+      "the flower in English buildings, and the dispute about its purpose",
+      "la flor en edificios ingleses y la discusión sobre su sentido"
+     ]
+    },
+    {
+     "title": "The Ancient Secret of the Flower of Life, volume 1",
+     "who": "Drunvalo Melchizedek, 1999. We cite it for what it claims",
+     "url": "https://openlibrary.org/books/OL8717456M/The_Ancient_Secret_of_the_Flower_of_Life",
+     "read": "2026-12-29",
+     "for": [
+      "the modern name and the age it gives the temple",
+      "el nombre moderno y la edad que da al templo"
+     ]
+    },
+    {
+     "title": "The Osirion at Abydos: A cenotaph for Sety I",
+     "who": "Ancient Egypt magazine, 2026",
+     "url": "https://the-past.com/ancient-egypt/156/the-picture-desk/the-osirion-at-abydos-a-cenotaph-for-sety-i/",
+     "read": "2026-12-29",
+     "for": [
+      "the king the building was made for",
+      "el rey para quien se hizo el edificio"
+     ]
+    },
+    {
+     "title": "The Osirion and the Flower of Life",
+     "who": "David Furlong, who photographed the drawings in 2008",
+     "url": "https://www.davidfurlong.co.uk/egypttour_osirion.html",
+     "read": "2026-12-29",
+     "for": [
+      "the red ochre, the place on the pillars and the later date",
+      "el ocre rojo, el lugar en los pilares y la fecha más tardía"
+     ]
+    },
+    {
+     "title": "The Flower of Life and the Osirion",
+     "who": "Malcolm Stewart, writer on geometry",
+     "url": "https://www.davidfurlong.co.uk/egypttour_stewart.html",
+     "read": "2026-12-29",
+     "for": [
+      "the Greek letters and the earlier date",
+      "las letras griegas y la fecha más temprana"
+     ]
+    },
+    {
+     "title": "Excavations at Abydos: The Great Pool and the Tomb of Osiris",
+     "who": "Édouard Naville, Journal of Egyptian Archaeology, 1914",
+     "url": "https://isida-project.org/jameswesterman/10499/1914_Report_003.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "when the hall was dug out, and the Coptic drawings",
+      "cuándo se excavó la sala, y los dibujos coptos"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ],
+    [
+     "academy/how-a-false-story-spreads.html",
+     [
+      "Academy lesson: How a false story spreads",
+      "Lección de la Academia: Cómo se difunde una historia falsa"
+     ]
+    ]
+   ],
+   "about": [
+    "about:symbol",
+    "about:lantern"
+   ]
+  },
+  {
+   "id": "the-horns-of-moses",
+   "minutes": 9,
+   "title": [
+    "The horns of Moses",
+    "Los cuernos de Moisés"
+   ],
+   "topic": [
+    "Religious iconography",
+    "Iconografía religiosa"
+   ],
+   "open": [
+    "In a church in Rome sits one of the most famous statues in the world: Moses, by Michelangelo, with a great beard, the tablets under his arm, and two horns on his head. Many people wonder why. The answer begins with a single Hebrew word.",
+    "En una iglesia de Roma está sentada una de las estatuas más famosas del mundo: el Moisés de Miguel Ángel, con una gran barba, las tablas bajo el brazo y dos cuernos en la cabeza. Mucha gente se pregunta por qué. La respuesta empieza con una sola palabra hebrea."
+   ],
+   "plain": [
+    [
+     "Iconography is the language of holy pictures. A key means Peter, a wheel may mean the Buddha’s teaching. People who could not read a book could read these.",
+     "La iconografía es el lenguaje de las imágenes sagradas. Una llave es Pedro; una rueda puede ser la enseñanza de Buda. Quien no podía leer un libro podía leer esto."
+    ],
+    [
+     "Like any language it can be mistranslated, and a mistake can be copied for centuries.",
+     "Como cualquier lengua, se puede traducir mal, y un error puede copiarse durante siglos."
+    ]
+   ],
+   "history": [
+    [
+     "The book of Exodus says that when Moses came down from the mountain, something had happened to the skin of his face. The Hebrew verb is qaran. It is related to the word for “horn”, and is now understood as “shone”, or sent out rays [1][2].",
+     "El libro del Éxodo dice que, cuando Moisés bajó del monte, algo le había pasado a la piel del rostro. El verbo hebreo es qaran. Está emparentado con la palabra «cuerno», y hoy se entiende como «brillaba», o emitía rayos [1][2]."
+    ],
+    [
+     "Jerome, who made the great Latin Bible, chose cornuta, “horned” [1][2]. The oldest known pictures of Moses with real horns are in an English manuscript made before about 1050 [2]. Michelangelo carved his around 1513 to 1515 [2].",
+     "Jerónimo, que hizo la gran Biblia latina, eligió cornuta, «con cuernos» [1][2]. Las imágenes más antiguas que se conocen de Moisés con cuernos de verdad están en un manuscrito inglés hecho antes de 1050, más o menos [2]. Miguel Ángel esculpió la suya hacia 1513 a 1515 [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Exodus 34:29, from Latin into English",
+     "Éxodo 34:29, del latín al inglés"
+    ],
+    "quote": [
+     [
+      "he knew not that his face was horned from the conversation of the Lord",
+      "no sabía que su rostro tenía cuernos por la conversación con el Señor"
+     ],
+     [
+      "The Douay–Rheims Bible of 1609, which follows Jerome’s Latin [2].",
+      "La Biblia de Douay–Rheims, de 1609, que sigue el latín de Jerónimo [2]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Was it a blunder? Jerome very probably knew both meanings [1]. In another work he explains that the face had “become ‘glorified’, or as it says in the Hebrew, ‘horned’” [2]. In the ancient world horns could be a sign of power and honor. He may have meant a splendor, and the painters drew a pair of horns.",
+      "¿Fue un error? Es muy probable que Jerónimo conociera los dos sentidos [1]. En otra obra explica que el rostro había sido «glorificado, o como dice el hebreo, con cuernos» [2]. En el mundo antiguo los cuernos podían ser señal de poder y honor. Quizá él quiso decir un resplandor, y los pintores dibujaron un par de cuernos."
+     ],
+     [
+      "The pictures did not stay harmless. In medieval Europe Jews were sometimes drawn with horns, like the devil, and the horned Moses on the Hereford map of the world has been called openly antisemitic [2].",
+      "Las imágenes no siguieron siendo inofensivas. En la Europa medieval a veces se dibujaba a los judíos con cuernos, como al diablo, y el Moisés con cuernos del mapamundi de Hereford se ha calificado de abiertamente antisemita [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "No image",
+      "Sin imagen"
+     ],
+     "text": [
+      "Jewish and Muslim traditions have often been wary of picturing the holy. Beautiful writing can take the place of a face.",
+      "Las tradiciones judía y musulmana a menudo han desconfiado de representar lo sagrado. Una escritura hermosa puede ocupar el lugar de un rostro."
+     ]
+    },
+    {
+     "name": [
+      "Many arms",
+      "Muchos brazos"
+     ],
+     "text": [
+      "A Hindu deity with many arms is not a report about a body. Each hand holds a sign of something that the god can do.",
+      "Una divinidad hindú con muchos brazos no describe un cuerpo. Cada mano lleva el signo de algo que el dios puede hacer."
+     ]
+    },
+    {
+     "name": [
+      "An empty seat",
+      "Un asiento vacío"
+     ],
+     "text": [
+      "Some of the earliest Buddhist art shows the Buddha by a footprint, a tree or an empty throne.",
+      "Parte del arte budista más antiguo muestra a Buda con una huella, un árbol o un trono vacío."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Three hands passed this word along. Who did what?",
+     "Esta palabra pasó por tres manos. ¿Quién hizo qué?"
+    ],
+    "who": [
+     [
+      "Aquila, Greek translator",
+      "Aquila, traductor al griego"
+     ],
+     [
+      "Jerome, Latin translator",
+      "Jerónimo, traductor al latín"
+     ],
+     [
+      "The painters and sculptors",
+      "Los pintores y escultores"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "Wrote of an “appearance” of horns, and not of real ones",
+       "Escribió sobre una «apariencia» de cuernos, no sobre cuernos reales"
+      ],
+      "has": [
+       0
+      ],
+      "reply": [
+       "Aquila, in the second century. He left a little room for doubt [1].",
+       "Aquila, en el siglo II. Dejó un pequeño margen para la duda [1]."
+      ]
+     },
+     {
+      "text": [
+       "Chose the plain word “horned”",
+       "Eligió la palabra directa «con cuernos»"
+      ],
+      "has": [
+       1
+      ],
+      "reply": [
+       "Jerome. The explanation was in another book, which few people read [2].",
+       "Jerónimo. La explicación estaba en otro libro, que pocos leían [2]."
+      ]
+     },
+     {
+      "text": [
+       "Made the horns something you can see and touch",
+       "Hicieron de los cuernos algo que se ve y se toca"
+      ],
+      "has": [
+       2
+      ],
+      "reply": [
+       "The artists. A picture cannot say “as it were” [2].",
+       "Los artistas. Una imagen no puede decir «por así decirlo» [2]."
+      ]
+     }
+    ],
+    "end": [
+     "Nobody here lied. At each step a little doubt fell away, until only the horns were left.",
+     "Aquí nadie mintió. En cada paso se perdió un poco de duda, hasta que solo quedaron los cuernos."
+    ]
+   },
+   "own": [
+    "Think of a holy figure as you picture it. Where did you get the hair, the clothes, the color of the skin?",
+    "Piensa en una figura sagrada tal como la imaginas. ¿De dónde sacaste el pelo, la ropa, el color de la piel?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "By about 1500 scholars knew that “horned” was a poor translation. Michelangelo carved horns anyway. What is the likeliest reason?",
+      "Hacia 1500 los eruditos ya sabían que «con cuernos» era una mala traducción. Miguel Ángel los esculpió igualmente. ¿Cuál es la razón más probable?"
+     ],
+     "options": [
+      [
+       [
+        "Everyone knew Moses by his horns.",
+        "Todo el mundo reconocía a Moisés por los cuernos."
+       ],
+       [
+        "Probably. He seems to have followed a long tradition [1]. A sign keeps working after its reason is gone.",
+        "Probablemente. Parece que siguió una larga tradición [1]. Un signo sigue funcionando cuando su razón ya no existe."
+       ],
+       1
+      ],
+      [
+       [
+        "He wanted to mock Moses.",
+        "Quería burlarse de Moisés."
+       ],
+       [
+        "The statue is usually seen as a figure of great dignity [2].",
+        "La estatua suele verse como una figura de gran dignidad [2]."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does the first meaning of a picture protect it from doing harm?",
+      "¿El primer sentido de una imagen impide que haga daño?"
+     ],
+     "options": [
+      [
+       [
+        "Yes.",
+        "Sí."
+       ],
+       [
+        "The horns may have begun as honor, and they were turned against living people.",
+        "Quizá los cuernos empezaron como un honor, y se volvieron contra personas vivas."
+       ],
+       0
+      ],
+      [
+       [
+        "No. Others can use it in other ways.",
+        "No. Otros pueden usarla de otra manera."
+       ],
+       [
+        "Yes. Look at who is shown, and by whom.",
+        "Así es. Mira a quién se muestra, y quién lo muestra."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Iconography",
+      "Iconografía"
+     ],
+     [
+      "The signs by which pictures tell us who and what is shown.",
+      "Los signos con que las imágenes nos dicen quién o qué se muestra."
+     ]
+    ],
+    [
+     [
+      "Vulgate",
+      "Vulgata"
+     ],
+     [
+      "The Latin Bible that goes back to Jerome.",
+      "La Biblia latina que se remonta a Jerónimo."
+     ]
+    ],
+    [
+     [
+      "Antisemitism",
+      "Antisemitismo"
+     ],
+     [
+      "Hatred of Jews.",
+      "Odio a los judíos."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Scholars still disagree about Jerome. Some speak of an outright error, some of a metaphor, and one of hostility toward Jews [2].",
+    "Los especialistas siguen sin ponerse de acuerdo sobre Jerónimo. Unos hablan de un simple error, otros de una metáfora, y uno de hostilidad hacia los judíos [2]."
+   ],
+   "sources": [
+    {
+     "title": "The Mystery of Moses’ Horns",
+     "who": "The National Library of Israel",
+     "url": "https://blog.nli.org.il/en/moses_horns/",
+     "read": "2026-12-29",
+     "for": [
+      "the Hebrew word, Aquila, Jerome and Michelangelo",
+      "la palabra hebrea, Aquila, Jerónimo y Miguel Ángel"
+     ]
+    },
+    {
+     "title": "Horns of Moses",
+     "who": "Wikipedia, for the scholars’ debate",
+     "url": "https://en.wikipedia.org/wiki/Horns_of_Moses",
+     "read": "2026-12-29",
+     "for": [
+      "the English wording, the first pictures and the harm",
+      "el texto inglés, las primeras imágenes y el daño"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ],
+    [
+     "academy/read-the-exact-words.html",
+     [
+      "Academy lesson: Read the exact words",
+      "Lección de la Academia: Lee las palabras exactas"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:judaism",
+    "faith:christianity"
+   ]
+  },
+  {
+   "id": "a-game-before-it-was-an-oracle",
+   "minutes": 8,
+   "title": [
+    "A game before it was an oracle",
+    "Un juego antes que un oráculo"
+   ],
+   "topic": [
+    "Tarot",
+    "Tarot"
+   ],
+   "open": [
+    "Milan, about 1450. Someone at the ducal court opens a box of playing cards as large as a hand, painted on gold. There is a Pope, a Wheel of Fortune, a Death with a bow. The players are not asking about their future. They are trying to win.",
+    "Milán, hacia 1450. Alguien de la corte ducal abre una caja de naipes grandes como una mano, pintados sobre oro. Hay un Papa, una Rueda de la Fortuna, una Muerte con un arco. Quienes juegan no preguntan por su futuro. Intentan ganar."
+   ],
+   "plain": [
+    [
+     "A tarot pack has 78 cards. Fifty-six are much like other playing cards. Twenty-two are pictures, from the Fool to the World.",
+     "Una baraja de tarot tiene 78 cartas. Cincuenta y seis se parecen a otros naipes. Veintidós son figuras, del Loco al Mundo."
+    ],
+    [
+     "Many people use them today to think a question through. That use is real, and it is about 250 years old. The cards themselves are older.",
+     "Mucha gente las usa hoy para pensar en una pregunta. Ese uso es real y tiene unos 250 años. Las cartas son más antiguas."
+    ]
+   ],
+   "history": [
+    [
+     "The game was invented in northern Italy, probably in Milan or Ferrara, in the second quarter of the 15th century. Its first rules are lost [1].",
+     "El juego se inventó en el norte de Italia, probablemente en Milán o Ferrara, en el segundo cuarto del siglo XV. Sus primeras reglas se han perdido [1]."
+    ],
+    [
+     "In 1781 the French scholar Antoine Court de Gébelin announced that the cards were no game. They were the remains of an ancient Egyptian “book of magic”. In the same volume the Count of Mellet called them the Book of Thoth, and was one of the first to suggest telling fortunes with them [2].",
+     "En 1781 el erudito francés Antoine Court de Gébelin anunció que las cartas no eran un juego. Eran los restos de un antiguo «libro de magia» egipcio. En el mismo volumen, el conde de Mellet las llamó Libro de Thot, y fue uno de los primeros en proponer adivinar con ellas [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The cards of the Visconti and Sforza families",
+     "Las cartas de las familias Visconti y Sforza"
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "74 painted cards of one pack, split between New York and Bergamo [1]",
+       "74 cartas pintadas de una baraja, repartidas entre Nueva York y Bérgamo [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "Milan, about 1450, with a few replacements from about 1480 [1]",
+       "Milán, hacia 1450, con algunas cartas repuestas hacia 1480 [1]"
+      ]
+     ],
+     [
+      [
+       "Made for",
+       "Hechas para"
+      ],
+      [
+       "A member of the Visconti-Sforza family, whose emblems are on them [1]",
+       "Alguien de la familia Visconti-Sforza, cuyos emblemas llevan [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The Pope, the Emperor and the Wheel of Fortune were things that everyone at court knew from churches, processions and poems. Nothing on the cards is written in Egyptian signs.",
+      "El Papa, el Emperador y la Rueda de la Fortuna eran cosas que en la corte todos conocían de iglesias, procesiones y poemas. Nada en las cartas está escrito con signos egipcios."
+     ],
+     [
+      "How did Court de Gébelin know? “I cast my eyes, and immediately recognize the Allegory,” he wrote [3]. He looked, and he was sure. In 1781 nobody alive could read hieroglyphs, so nobody could check.",
+      "¿Cómo lo sabía Court de Gébelin? «Echo una mirada y reconozco al instante la alegoría», escribió [3]. Miró y estuvo seguro. En 1781 nadie sabía leer los jeroglíficos, así que nadie podía comprobarlo."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Players",
+      "Quienes juegan"
+     ],
+     "text": [
+      "Tarot is still a card game in France, Italy, Austria and elsewhere. Many who play it have never had their cards read.",
+      "El tarot sigue siendo un juego de cartas en Francia, Italia, Austria y otros lugares. A mucha gente que juega nunca le han leído las cartas."
+     ]
+    },
+    {
+     "name": [
+      "Readers",
+      "Quienes leen las cartas"
+     ],
+     "text": [
+      "Many readers today say plainly that the cards do not know the future. The pictures help a person to say what is already on their mind.",
+      "Muchas personas que leen el tarot dicen hoy con claridad que las cartas no conocen el futuro. Las figuras ayudan a decir lo que ya se tiene en la cabeza."
+     ]
+    },
+    {
+     "name": [
+      "Esoteric orders",
+      "Órdenes esotéricas"
+     ],
+     "text": [
+      "In the 1800s occultists linked the cards to the Hebrew alphabet and the Kabbalah. The deck by Arthur Waite and Pamela Colman Smith comes out of that world.",
+      "En el siglo XIX los ocultistas unieron las cartas al alfabeto hebreo y a la cábala. De ese mundo viene la baraja de Arthur Waite y Pamela Colman Smith."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Five things you may read about tarot. Where does each belong?",
+     "Cinco cosas que quizá leas sobre el tarot. ¿Dónde va cada una?"
+    ],
+    "bins": [
+     [
+      "Shown by old evidence",
+      "Lo muestran pruebas antiguas"
+     ],
+     [
+      "Claimed in 1781 or later",
+      "Se afirmó en 1781 o después"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "It was a game for the nobility in northern Italy.",
+       "Era un juego de la nobleza del norte de Italia."
+      ],
+      "bin": 0,
+      "reply": [
+       "The cards themselves and papers of the time show it [1].",
+       "Lo muestran las propias cartas y documentos de la época [1]."
+      ]
+     },
+     {
+      "text": [
+       "Egyptian priests hid their wisdom in the pictures.",
+       "Unos sacerdotes egipcios escondieron su sabiduría en las figuras."
+      ],
+      "bin": 1,
+      "reply": [
+       "Court de Gébelin, 1781. Most of what he claimed turned out to be wrong [2][3].",
+       "Court de Gébelin, 1781. Casi todo lo que afirmó resultó ser erróneo [2][3]."
+      ]
+     },
+     {
+      "text": [
+       "The four suits stand for the four castes of Egypt.",
+       "Los cuatro palos representan las cuatro castas de Egipto."
+      ],
+      "bin": 1,
+      "reply": [
+       "Also his idea [3].",
+       "También es idea suya [3]."
+      ]
+     },
+     {
+      "text": [
+       "Some cards were painted by hand on gold for a ducal family.",
+       "Algunas cartas se pintaron a mano sobre oro para una familia ducal."
+      ],
+      "bin": 0,
+      "reply": [
+       "You can see them in New York and in Bergamo [1].",
+       "Se pueden ver en Nueva York y en Bérgamo [1]."
+      ]
+     },
+     {
+      "text": [
+       "The pack is the Book of Thoth.",
+       "La baraja es el Libro de Thot."
+      ],
+      "bin": 1,
+      "reply": [
+       "The Count of Mellet, in the same volume of 1781 [2].",
+       "El conde de Mellet, en el mismo volumen de 1781 [2]."
+      ]
+     }
+    ],
+    "end": [
+     "The Egyptian story is false as history, and it is itself a part of history. Without it we would hardly have tarot reading.",
+     "La historia egipcia es falsa como historia, y a la vez es parte de la historia. Sin ella apenas tendríamos lectura del tarot."
+    ]
+   },
+   "own": [
+    "Draw one card in the Tarot Studio. Before you read anything, say what you see. What did you notice first, and why that?",
+    "Saca una carta en el Estudio de tarot. Antes de leer nada, di lo que ves. ¿En qué te fijaste primero, y por qué en eso?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "What was Court de Gébelin’s main mistake?",
+      "¿Cuál fue el error principal de Court de Gébelin?"
+     ],
+     "options": [
+      [
+       [
+        "He took a strong feeling of recognition for evidence.",
+        "Tomó una fuerte sensación de reconocer algo por una prueba."
+       ],
+       [
+        "Yes. It can happen to anyone who looks at a good picture.",
+        "Sí. Le puede pasar a cualquiera ante una buena imagen."
+       ],
+       1
+      ],
+      [
+       [
+        "He liked the cards too much.",
+        "Le gustaban demasiado las cartas."
+       ],
+       [
+        "Liking is no fault. Not checking is.",
+        "Que algo guste no es una falta. No comprobarlo, sí."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does a tarot reading need the Egyptian story?",
+      "¿Necesita la lectura del tarot la historia egipcia?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, or the cards are worthless.",
+        "Sí, o las cartas no valen nada."
+       ],
+       [
+        "Many readers know the true history and go on reading.",
+        "Muchas personas conocen la historia verdadera y siguen leyendo las cartas."
+       ],
+       0
+      ],
+      [
+       [
+        "No. It can be a way of thinking with pictures.",
+        "No. Puede ser una forma de pensar con imágenes."
+       ],
+       [
+        "Yes. We only ask that no one is told it can see the future for certain.",
+        "Así es. Solo pedimos que no se le diga a nadie que ve el futuro con certeza."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Trump",
+      "Triunfo"
+     ],
+     [
+      "A card that beats the ordinary suits. The 22 pictures were trumps.",
+      "Carta que gana a los palos corrientes. Las 22 figuras eran triunfos."
+     ]
+    ],
+    [
+     [
+      "Allegory",
+      "Alegoría"
+     ],
+     [
+      "A picture or story that stands for an idea, such as Death or Justice.",
+      "Imagen o relato que representa una idea, como la Muerte o la Justicia."
+     ]
+    ],
+    [
+     [
+      "Occultism",
+      "Ocultismo"
+     ],
+     [
+      "The study of supposed hidden powers and meanings, above all since the 1800s.",
+      "Estudio de supuestos poderes y sentidos ocultos, sobre todo desde el siglo XIX."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Who painted the cards is debated. They were long given to Bonifacio Bembo, and the Morgan Library now names Francesco Zavattari [1]. The words of Court de Gébelin are quoted here in translation, from a modern article.",
+    "Se discute quién pintó las cartas. Durante mucho tiempo se atribuyeron a Bonifacio Bembo, y la Morgan Library nombra ahora a Francesco Zavattari [1]. Las palabras de Court de Gébelin se citan traducidas, a partir de un artículo moderno."
+   ],
+   "sources": [
+    {
+     "title": "Visconti-Sforza Tarot Cards",
+     "who": "The Morgan Library & Museum",
+     "url": "https://www.themorgan.org/print/186226",
+     "read": "2026-12-29",
+     "for": [
+      "the cards, the date, the painter and the game",
+      "las cartas, la fecha, el pintor y el juego"
+     ]
+    },
+    {
+     "title": "Tarot: Court de Gébelin, 1781",
+     "who": "The Morgan Library & Museum, online exhibition",
+     "url": "https://www.themorgan.org/exhibitions/online/tarot/11",
+     "read": "2026-12-29",
+     "for": [
+      "the claims of 1781",
+      "las afirmaciones de 1781"
+     ]
+    },
+    {
+     "title": "Monde Primitif and the tarot",
+     "who": "The World of Playing Cards",
+     "url": "https://www.wopc.co.uk/tarot/monde-primitif-tarot",
+     "read": "2026-12-29",
+     "for": [
+      "his words, and that most of it was wrong",
+      "sus palabras, y que casi todo era erróneo"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/how-a-false-story-spreads.html",
+     [
+      "Academy lesson: How a false story spreads",
+      "Lección de la Academia: Cómo se difunde una historia falsa"
+     ]
+    ]
+   ],
+   "about": [
+    "about:tarot",
+    "about:frame"
+   ]
+  },
+  {
+   "id": "gyda-says-go-home",
+   "minutes": 8,
+   "title": [
+    "Gyda says go home",
+    "Gyda dice que vuelvas a casa"
+   ],
+   "topic": [
+    "Runes",
+    "Runas"
+   ],
+   "open": [
+    "In the port of Bergen, some 800 years ago, someone may have been handed a little stick. On it, cut in runes: “Gyda tells you to go home.” We do not know whether they went.",
+    "En el puerto de Bergen, hace unos 800 años, alguien recibió quizá un palito. Llevaba grabado en runas: «Gyda dice que vuelvas a casa». No sabemos si volvió."
+   ],
+   "plain": [
+    [
+     "Runes are letters. The peoples of northern Europe used them for more than a thousand years, before and beside the Latin alphabet. They are made of straight strokes, which are easy to cut in wood.",
+     "Las runas son letras. Los pueblos del norte de Europa las usaron más de mil años, antes del alfabeto latino y junto a él. Están hechas de trazos rectos, fáciles de cortar en madera."
+    ],
+    [
+     "Like any letters they could be used for a love note, a prayer, a curse or a joke.",
+     "Como cualquier letra, servían para una nota de amor, una oración, una maldición o una broma."
+    ]
+   ],
+   "history": [
+    [
+     "After a fire in 1955, excavators at Bryggen, the old wharf of Bergen, began to find written sticks and bones. More than 680 are known now, from the 12th to the 15th century [4]. Until then many scholars had thought that rune writing in Norway had died out long before [1][2].",
+     "Después de un incendio en 1955, en Bryggen, el viejo muelle de Bergen, se empezaron a encontrar palos y huesos escritos. Hoy se conocen más de 680, de los siglos XII al XV [4]. Hasta entonces muchos especialistas creían que la escritura rúnica en Noruega había desaparecido mucho antes [1][2]."
+    ],
+    [
+     "Reading the future from rune stones, as it is done now, is modern. Ralph Blum’s “The Book of Runes” made it popular in 1982, with a set of 25 tiles, one of them blank [3].",
+     "Leer el futuro en piedras con runas, como se hace ahora, es moderno. Lo popularizó en 1982 «The Book of Runes», de Ralph Blum, con un juego de 25 fichas, una de ellas en blanco [3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The sticks of Bryggen",
+     "Los palos de Bryggen"
+    ],
+    "quote": [
+     [
+      "Gyða segir at þú gakk heim",
+      "Gyða segir at þú gakk heim"
+     ],
+     [
+      "“Gyda tells you to go home.” Inscription B149, from around 1200, in Old Norse [4].",
+      "«Gyda dice que vuelvas a casa.» Inscripción B149, de hacia 1200, en nórdico antiguo [4]."
+     ]
+    ],
+    "text": [
+     [
+      "Others say: “Eysteinn owns me,” like a luggage tag. “My love, kiss me.” “Ave Maria.” One gives a blessing in the names of Thor and Odin, although Norway had long been Christian [1].",
+      "Otros dicen: «Eysteinn es mi dueño», como una etiqueta de equipaje. «Mi amor, bésame.» «Ave María.» Uno bendice en nombre de Thor y Odín, aunque Noruega era cristiana desde hacía mucho [1]."
+     ],
+     [
+      "Great rune stones were made to last. These sticks were made to be read once and thrown away. That is why they tell us so much.",
+      "Las grandes piedras rúnicas se hicieron para durar. Estos palos se hicieron para leerse una vez y tirarse. Por eso nos cuentan tanto."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Ancient lots",
+      "Suertes antiguas"
+     ],
+     "text": [
+      "In 98 CE the Roman writer Tacitus told how Germanic people threw marked strips of wood on a white cloth and read three of them. He does not say what the marks were [3].",
+      "En el año 98 el romano Tácito contó que los germanos echaban tiras de madera marcadas sobre un paño blanco y leían tres. No dice qué eran las marcas [3]."
+     ]
+    },
+    {
+     "name": [
+      "Misused",
+      "Mal usadas"
+     ],
+     "text": [
+      "From 1902 the Austrian Guido von List invented an 18-rune system of his own [3]. Nationalists and later the SS loved such runes. The double lightning of the SS comes from there.",
+      "Desde 1902 el austriaco Guido von List inventó un sistema propio de 18 runas [3]. A los nacionalistas, y después a las SS, les encantaban. De ahí viene el doble rayo de las SS."
+     ]
+    },
+    {
+     "name": [
+      "Today",
+      "Hoy"
+     ],
+     "text": [
+      "Heathens and other Pagans work with runes as holy signs, and many of them speak out against racist use.",
+      "Los paganos nórdicos y otros paganos trabajan con las runas como signos sagrados, y muchos denuncian su uso racista."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Where does each of these come from?",
+     "¿De dónde viene cada una de estas cosas?"
+    ],
+    "bins": [
+     [
+      "Medieval Bergen",
+      "El Bergen medieval"
+     ],
+     [
+      "The 20th century",
+      "El siglo XX"
+     ],
+     [
+      "We cannot tell",
+      "No se puede saber"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "“My love, kiss me.”",
+       "«Mi amor, bésame.»"
+      ],
+      "bin": 0,
+      "reply": [
+       "Inscription B017 [1]. Hundreds of years old and quite clear.",
+       "Inscripción B017 [1]. Tiene cientos de años y se entiende perfectamente."
+      ]
+     },
+     {
+      "text": [
+       "A blank rune.",
+       "Una runa en blanco."
+      ],
+      "bin": 1,
+      "reply": [
+       "It is in a system of 1974, and Blum’s book spread it in 1982 [3]. A blank letter would be hard to write with.",
+       "Está en un sistema de 1974, y el libro de Blum la difundió en 1982 [3]. Sería difícil escribir con una letra en blanco."
+      ]
+     },
+     {
+      "text": [
+       "Marks on strips of wood, thrown on a white cloth, were runes.",
+       "Las marcas de las tiras echadas sobre un paño blanco eran runas."
+      ],
+      "bin": 2,
+      "reply": [
+       "Tacitus does not say. One English translation of 1948 simply wrote “rune”, and that spread the idea [3].",
+       "Tácito no lo dice. Una traducción inglesa de 1948 escribió sin más «runa», y eso difundió la idea [3]."
+      ]
+     },
+     {
+      "text": [
+       "“Eysteinn owns me.”",
+       "«Eysteinn es mi dueño.»"
+      ],
+      "bin": 0,
+      "reply": [
+       "Inscription B001, a tag for somebody’s goods [1].",
+       "Inscripción B001, una etiqueta para las cosas de alguien [1]."
+      ]
+     }
+    ],
+    "end": [
+     "Runes were never only magic, and never only plain writing. For most sticks we can simply read what they say.",
+     "Las runas nunca fueron solo magia, ni solo escritura corriente. En casi todos los palos basta con leer lo que dicen."
+    ]
+   },
+   "own": [
+    "What would you write on a stick for someone in your house? Keep it to six words.",
+    "¿Qué escribirías en un palito para alguien de tu casa? No más de seis palabras."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why did it take until 1955 to learn that runes were used for everyday notes?",
+      "¿Por qué no se supo hasta 1955 que las runas servían para notas cotidianas?"
+     ],
+     "options": [
+      [
+       [
+        "Wood rots, and stone stays. We had mostly seen the stones.",
+        "La madera se pudre y la piedra queda. Habíamos visto sobre todo las piedras."
+       ],
+       [
+        "Yes. What survives is not a fair sample of what there was.",
+        "Sí. Lo que sobrevive no es una muestra justa de lo que hubo."
+       ],
+       1
+      ],
+      [
+       [
+        "Nobody was interested.",
+        "A nadie le interesaba."
+       ],
+       [
+        "Many were. They simply did not have the sticks.",
+        "A muchos sí. Simplemente no tenían los palos."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Is someone who casts runes today doing something false?",
+      "¿Hace algo falso quien echa runas hoy?"
+     ],
+     "options": [
+      [
+       [
+        "No, as long as it is not called a Viking method.",
+        "No, mientras no se diga que es un método vikingo."
+       ],
+       [
+        "Yes. A young practice can be honest about its age.",
+        "Exacto. Una práctica joven puede ser sincera sobre su edad."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, it is a fraud.",
+        "Sí, es un fraude."
+       ],
+       [
+        "Only if someone is deceived about it.",
+        "Solo si se engaña a alguien."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Rune",
+      "Runa"
+     ],
+     [
+      "A letter of the old writing of northern Europe.",
+      "Letra de la antigua escritura del norte de Europa."
+     ]
+    ],
+    [
+     [
+      "Futhark",
+      "Futhark"
+     ],
+     [
+      "The row of runes, named after its first six sounds.",
+      "La serie de runas, que toma el nombre de sus seis primeros sonidos."
+     ]
+    ],
+    [
+     [
+      "Heathenry",
+      "Paganismo nórdico"
+     ],
+     [
+      "A modern religion that honors the gods of the Germanic peoples.",
+      "Religión moderna que honra a los dioses de los pueblos germánicos."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Why the message from Gyda was cut, whom it was for, and whether she wrote it herself, nobody knows [4]. The other side of the stick has runes that no one has explained for certain [4].",
+    "Por qué se grabó el mensaje de Gyda, para quién, y si lo escribió ella misma, nadie lo sabe [4]. El otro lado del palo tiene runas que nadie ha explicado con certeza [4]."
+   ],
+   "sources": [
+    {
+     "title": "Bryggen inscriptions",
+     "who": "Wikipedia, for the texts and numbers",
+     "url": "https://en.wikipedia.org/wiki/Bryggen_inscriptions",
+     "read": "2026-12-29",
+     "for": [
+      "the words on the sticks and how many there are",
+      "las palabras de los palos y cuántos hay"
+     ]
+    },
+    {
+     "title": "The Bryggen Inscriptions, Routine Everyday Messages Inscribed on Rune-Sticks",
+     "who": "Jeremy Norman’s History of Information",
+     "url": "https://historyofinformation.com/detail.php?entryid=3954",
+     "read": "2026-12-29",
+     "for": [
+      "what the find changed",
+      "lo que cambió el hallazgo"
+     ]
+    },
+    {
+     "title": "Runic magic",
+     "who": "Wikipedia, for Tacitus and the modern systems",
+     "url": "https://en.wikipedia.org/wiki/Runic_magic",
+     "read": "2026-12-29",
+     "for": [
+      "Tacitus, List, Blum and the blank rune",
+      "Tácito, List, Blum y la runa en blanco"
+     ]
+    },
+    {
+     "title": "Runic sticks and other inscribed objects from medieval Bergen: Challenges and possibilities",
+     "who": "Kristel Zilmer, University of Oslo, 2020",
+     "url": "https://ojs.novus.no/index.php/MOM/article/download/1801/1785/2417",
+     "read": "2026-12-29",
+     "for": [
+      "the number of finds, and the date and words of Gyda’s stick",
+      "el número de hallazgos, y la fecha y las palabras del palo de Gyda"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/paganism.html",
+     [
+      "Paganism today",
+      "El paganismo de hoy"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:paganism",
+    "about:branch"
+   ]
+  },
+  {
+   "id": "questions-for-zeus",
+   "minutes": 8,
+   "title": [
+    "Is the child mine?",
+    "¿Es mío el hijo?"
+   ],
+   "topic": [
+    "Oracles",
+    "Oráculos"
+   ],
+   "open": [
+    "In the mountains of northwestern Greece there was an oracle of Zeus. People came from far away, wrote a question on a thin strip of lead, and rolled it up. Thousands of these strips have been found. Kings and wars hardly appear in them. Lysanias asks whether the child that Annyla is expecting is not his.",
+    "En las montañas del noroeste de Grecia había un oráculo de Zeus. La gente venía de lejos, escribía una pregunta en una tira fina de plomo y la enrollaba. Se han encontrado miles. Apenas aparecen reyes ni guerras. Lisanias pregunta si el hijo que espera Annyla no es suyo."
+   ],
+   "plain": [
+    [
+     "An oracle is a place or a person through whom a god is asked. The word is also used for the answer.",
+     "Un oráculo es un lugar o una persona a través de quien se pregunta a un dios. También se llama así la respuesta."
+    ],
+    [
+     "We cannot check the god. We can listen to the people. A question tells you what kept someone awake at night.",
+     "Al dios no podemos comprobarlo. A la gente sí podemos escucharla. Una pregunta cuenta lo que a alguien le quitaba el sueño."
+    ]
+   ],
+   "history": [
+    [
+     "The place was Dodona. The lead strips run from the late 6th century BCE into the Hellenistic age or even later. One great edition of 2013 brought about 4,000 new texts. Fewer than two in a hundred questions are about politics [1].",
+     "El lugar era Dodona. Las tiras de plomo van desde finales del siglo VI antes de nuestra era hasta la época helenística o incluso después. Una gran edición de 2013 sacó a la luz unos 4000 textos nuevos. Menos de dos de cada cien preguntas son de política [1]."
+    ],
+    [
+     "Most people wrote their own strip. Many questions could be answered with yes or no: “Is it better for me to do this?” How the answer was given is not known, though some strips speak of drawing lots [1].",
+     "Casi todos escribían su propia tira. A muchas preguntas se podía responder sí o no: «¿Es mejor para mí hacer esto?». No se sabe cómo se daba la respuesta, aunque algunas tiras hablan de echar suertes [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Five strips from Dodona",
+     "Cinco tiras de Dodona"
+    ],
+    "facts": [
+     [
+      [
+       "Kittos, about 350 BCE",
+       "Cito, hacia 350 antes de nuestra era"
+      ],
+      [
+       "Will he get the freedom that his master Dionysios promised him? [2]",
+       "¿Obtendrá la libertad que le prometió su amo Dionisio? [2]"
+      ]
+     ],
+     [
+      [
+       "Thopion",
+       "Topión"
+      ],
+      [
+       "“Did Thopion steal the silver?” [2]",
+       "«¿Robó Topión la plata?» [2]"
+      ]
+     ],
+     [
+      [
+       "Leontios",
+       "Leoncio"
+      ],
+      [
+       "Will his son Leon be cured of the disease that has gripped him? [2]",
+       "¿Se curará su hijo León de la enfermedad que lo tiene atrapado? [2]"
+      ]
+     ],
+     [
+      [
+       "Leuka",
+       "Leuca"
+      ],
+      [
+       "Will she do better if she stays where she is? [2]",
+       "¿Le irá mejor si se queda donde está? [2]"
+      ]
+     ],
+     [
+      [
+       "Ariston",
+       "Aristón"
+      ],
+      [
+       "Should he sail to Syracuse, and join the colony later? [2]",
+       "¿Debe navegar a Siracusa y unirse más tarde a la colonia? [2]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Read Kittos again. He was enslaved. History is full of the names of masters, and here is his own name, and the one thing he wanted to know.",
+      "Vuelve a leer a Cito. Era esclavo. La historia está llena de nombres de amos, y aquí está el suyo, con lo único que quería saber."
+     ],
+     [
+      "Hardly any answers have come down to us. We do not know if he became free.",
+      "Apenas nos ha llegado alguna respuesta. No sabemos si llegó a ser libre."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Yoruba",
+      "Yoruba"
+     ],
+     "text": [
+      "In Ifá a trained diviner casts palm nuts or a chain, and recites verses that belong to the pattern. It is a living tradition with long study behind it.",
+      "En Ifá, un adivino formado echa nueces de palma o una cadena y recita los versos que corresponden a la figura. Es una tradición viva que exige largo estudio."
+     ]
+    },
+    {
+     "name": [
+      "Delphi",
+      "Delfos"
+     ],
+     "text": [
+      "At Delphi a woman, the Pythia, spoke for Apollo. Cities asked her about laws, colonies and war.",
+      "En Delfos una mujer, la Pitia, hablaba por Apolo. Las ciudades le preguntaban por leyes, colonias y guerras."
+     ]
+    },
+    {
+     "name": [
+      "The search box",
+      "El buscador"
+     ],
+     "text": [
+      "People now type the same questions into a phone at night, about illness, love and money. A phone is not a god, and it keeps a record too.",
+      "Hoy la gente escribe de noche las mismas preguntas en el teléfono, sobre enfermedad, amor y dinero. Un teléfono no es un dios, y también guarda un registro."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Someone in your own town asks these questions today. Where should they go? There is no single right answer.",
+     "Hoy, alguien de tu ciudad hace estas preguntas. ¿Adónde debería ir? No hay una sola respuesta correcta."
+    ],
+    "bins": [
+     [
+      "To someone who can find out",
+      "A quien pueda averiguarlo"
+     ],
+     [
+      "To a friend",
+      "A una amistad"
+     ],
+     [
+      "Into prayer or silence",
+      "A la oración o el silencio"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "Is the child mine?",
+       "¿Es mío el hijo?"
+      ],
+      "reply": [
+       "A test can answer this now. It could not then. What to do with the answer is another question.",
+       "Hoy una prueba puede responder. Entonces no. Qué hacer con la respuesta es otra pregunta."
+      ]
+     },
+     {
+      "text": [
+       "Will my son get well?",
+       "¿Se curará mi hijo?"
+      ],
+      "reply": [
+       "A doctor first. And a doctor cannot carry the fear alone, so perhaps the other two as well.",
+       "Primero, a una médica o un médico. Y nadie puede cargar solo con el miedo, así que quizá también las otras dos."
+      ]
+     },
+     {
+      "text": [
+       "Would I do better if I stayed?",
+       "¿Me iría mejor si me quedara?"
+      ],
+      "reply": [
+       "Leuka’s question. No one can know. Saying it aloud often shows what you already hope.",
+       "La pregunta de Leuca. Nadie puede saberlo. Decirla en voz alta suele mostrar lo que ya esperas."
+      ]
+     },
+     {
+      "text": [
+       "Will I be free?",
+       "¿Seré libre?"
+      ],
+      "reply": [
+       "Kittos had nobody else to ask. That tells us about his world, and it is why laws and courts matter.",
+       "Cito no tenía a nadie más a quien preguntar. Eso nos habla de su mundo, y es la razón por la que importan las leyes y los tribunales."
+      ]
+     }
+    ],
+    "end": [
+     "Some questions have an answer that can be found. Some ask for company. It helps to know which kind you are holding.",
+     "Unas preguntas tienen una respuesta que se puede encontrar. Otras piden compañía. Ayuda saber cuál de las dos tienes entre manos."
+    ]
+   },
+   "own": [
+    "If you had one small strip of lead, what would you ask? You can write it in your journal. Nobody else will see it.",
+    "Si tuvieras una sola tira de plomo, ¿qué preguntarías? Puedes escribirlo en tu diario. Nadie más lo verá."
+   ],
+   "checks": [
+    {
+     "q": [
+      "What are the strips best evidence for?",
+      "¿De qué son mejor prueba las tiras?"
+     ],
+     "options": [
+      [
+       [
+        "What ordinary people worried about.",
+        "De lo que preocupaba a la gente corriente."
+       ],
+       [
+        "Yes, in their own words and often in their own hand.",
+        "Sí, con sus propias palabras y a menudo de su propia mano."
+       ],
+       1
+      ],
+      [
+       [
+        "Whether Zeus answered correctly.",
+        "De si Zeus acertaba."
+       ],
+       [
+        "For that we would need the answers and what happened next.",
+        "Para eso harían falta las respuestas y lo que pasó después."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "An oracle answers yes or no by lot. What does that change for the person who asks?",
+      "Un oráculo responde sí o no echando suertes. ¿Qué cambia eso para quien pregunta?"
+     ],
+     "options": [
+      [
+       [
+        "It can end the going back and forth, whatever the answer is worth.",
+        "Puede acabar con las dudas, valga lo que valga la respuesta."
+       ],
+       [
+        "Yes. That is one reason why people of many ages have cast lots.",
+        "Sí. Es una razón por la que gente de muchas épocas ha echado suertes."
+       ],
+       1
+      ],
+      [
+       [
+        "Nothing at all.",
+        "Nada en absoluto."
+       ],
+       [
+        "Think of the last time you tossed a coin and felt disappointed.",
+        "Piensa en la última vez que lanzaste una moneda y te sentiste decepcionado."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Oracle",
+      "Oráculo"
+     ],
+     [
+      "A place or person through which a god is asked, and also the answer.",
+      "Lugar o persona por medio de quien se pregunta a un dios, y también la respuesta."
+     ]
+    ],
+    [
+     [
+      "Lamella",
+      "Lámina"
+     ],
+     [
+      "A thin sheet of metal used for writing.",
+      "Hoja fina de metal usada para escribir."
+     ]
+    ],
+    [
+     [
+      "Lot",
+      "Suerte"
+     ],
+     [
+      "An object drawn or thrown to decide something by chance.",
+      "Objeto que se saca o se echa para decidir algo al azar."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Lead tears and letters fade, so many readings are uncertain. Whether a name is that of the asker or of someone else is not always clear.",
+    "El plomo se rompe y las letras se borran, así que muchas lecturas son inseguras. No siempre está claro si un nombre es de quien pregunta o de otra persona."
+   ],
+   "sources": [
+    {
+     "title": "Visiting the Oracle at Dodona, part 2: Consultation and Cognition",
+     "who": "edited by Hugh Bowden and Esther Eidinow, Cambridge University Press, 2026",
+     "url": "https://www.cambridge.org/core/product/F023AFD77CEE6828C97F9659D83E366C/core-reader",
+     "read": "2026-12-29",
+     "for": [
+      "the numbers, the dates and how people asked",
+      "los números, las fechas y cómo preguntaba la gente"
+     ]
+    },
+    {
+     "title": "A catalogue and summary of published questions by individuals and responses from the Dodona oracle",
+     "who": "Warwick Classics Network",
+     "url": "https://warwick.ac.uk/fac/arts/classics/warwickclassicsnetwork/events/classciv2022/resources/a_catalogue_and_summary_of_published_questions_by_individuals_and_responses_from_the_dodona_oracle.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the questions",
+      "las preguntas"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/yoruba.html",
+     [
+      "Yoruba religion",
+      "Religión yoruba"
+     ]
+    ],
+    [
+     "academy/whose-voice-is-missing.html",
+     [
+      "Academy lesson: Whose voice is missing?",
+      "Lección de la Academia: ¿Qué voz falta?"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:yoruba",
+    "about:scroll"
+   ]
+  },
+  {
+   "id": "the-king-who-kept-score",
+   "minutes": 9,
+   "title": [
+    "The king who wrote down the result",
+    "El rey que anotó el resultado"
+   ],
+   "topic": [
+    "Historical divination systems",
+    "Sistemas históricos de adivinación"
+   ],
+   "open": [
+    "China, about 1200 BCE. Lady Hao, a general and one of the king’s wives, is going to have a child. The king has a question put to the powers beyond: will it go well? He names the lucky days. Then she gives birth, on another day. And someone cuts the result into the same shell.",
+    "China, hacia el año 1200 antes de nuestra era. Fu Hao, general y una de las esposas del rey, va a tener un hijo. El rey manda preguntar a los poderes del más allá: ¿irá bien? Nombra los días propicios. Luego ella da a luz, otro día. Y alguien graba el resultado en la misma pieza."
+   ],
+   "plain": [
+    [
+     "Divination is any set way of asking what is hidden. The method may use bones, birds, stars, cards or numbers. It has rules, and it has people who know how to read it.",
+     "Adivinar es cualquier forma fija de preguntar por lo oculto. El método puede usar huesos, aves, estrellas, cartas o números. Tiene reglas, y personas que saben leerlo."
+    ],
+    [
+     "For a historian it is a gift, because it writes down questions that no chronicle would have kept.",
+     "Para la historia es un regalo, porque deja por escrito preguntas que ninguna crónica habría guardado."
+    ]
+   ],
+   "history": [
+    [
+     "The kings of the Shang had questions put to turtle shells and the shoulder blades of oxen, and read the cracks. Much of what we have dates from the reign of Wu Ding, about 1250 to 1192 BCE [2][3].",
+     "Los reyes Shang hacían preguntas a caparazones de tortuga y omóplatos de buey, y leían las grietas. Mucho de lo que tenemos es del reinado de Wu Ding, hacia 1250 a 1192 antes de nuestra era [2][3]."
+    ],
+    [
+     "A question was often put both ways: “I will have a good harvest this year. I will not have a good harvest this year” [3].",
+     "A menudo la pregunta se hacía en los dos sentidos: «Este año tendré buena cosecha. Este año no tendré buena cosecha» [3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Lady Hao gives birth",
+     "Fu Hao da a luz"
+    ],
+    "quote": [
+     [
+      "on the thirty-first day, on jiayin, she gave birth. It was not auspicious; it was a girl.",
+      "al trigésimo primer día, el día jiayin, dio a luz. No fue propicio; fue una niña."
+     ],
+     [
+      "Inscription Heji 14002, in English translation, shortened [1].",
+      "Inscripción Heji 14002, según una traducción inglesa, abreviada [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Before it stands the king’s own reading: a birth on a ding day would be lucky, on a geng day very lucky [1]. The day that came was neither.",
+      "Antes está la lectura del propio rey: un parto en día ding sería propicio, y en día geng, muy propicio [1]. El día que llegó no era ninguno de los dos."
+     ],
+     [
+      "The hard words are the last ones. A daughter is written down as bad luck. This same Lady Hao led thousands of soldiers, and was buried with more than 130 weapons [2].",
+      "Lo más duro son las últimas palabras. Una hija queda anotada como mala suerte. Esta misma Fu Hao mandó a miles de soldados, y fue enterrada con más de 130 armas [2]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Babylon",
+      "Babilonia"
+     ],
+     "text": [
+      "Babylonian priests kept long lists of the kind “if this is seen, then that will happen”. Watching the sky for omens helped to make good astronomers.",
+      "Los sacerdotes babilonios llevaban largas listas del tipo «si se ve esto, ocurrirá aquello». Observar el cielo en busca de presagios ayudó a formar buenos astrónomos."
+     ]
+    },
+    {
+     "name": [
+      "The I Ching",
+      "El I Ching"
+     ],
+     "text": [
+      "Later in China, sixty-four figures of broken and whole lines took the place of cracks. The book became a work of philosophy as well.",
+      "Más tarde, en China, sesenta y cuatro figuras de líneas enteras y partidas ocuparon el lugar de las grietas. El libro se volvió también una obra de filosofía."
+     ]
+    },
+    {
+     "name": [
+      "A weather forecast",
+      "Un pronóstico del tiempo"
+     ],
+     "text": [
+      "A forecast is a prediction too. It is trusted because each one is compared with what happened, misses included.",
+      "Un pronóstico también es una predicción. Se confía en él porque cada uno se compara con lo que pasó, incluidos los fallos."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "After each clue, say how sure you are.",
+     "Después de cada pista, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "The king could tell what would happen.",
+     "El rey sabía decir lo que iba a pasar."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "He named two kinds of lucky day, ding and geng. The Shang week had ten days.",
+      "Nombró dos clases de día propicio, ding y geng. La semana de los Shang tenía diez días."
+     ],
+     [
+      "The child came on a jia day [1].",
+      "El parto fue en un día jia [1]."
+     ],
+     [
+      "He had not said that she would give birth on a lucky day. He said what it would mean if she did [1].",
+      "Él no había dicho que ella daría a luz en un día propicio. Dijo qué significaría si ocurría [1]."
+     ],
+     [
+      "The result was called bad because the child was a girl [1].",
+      "El resultado se llamó malo porque nació una niña [1]."
+     ]
+    ],
+    "end": [
+     "The third clue is the trap. “If” protects a prediction from ever being wrong. The record shows neither a hit nor a clear miss. It shows a court that cared enough to write down how things turned out.",
+     "La tercera pista es la trampa. Un «si» protege una predicción de fallar nunca. El registro no muestra ni un acierto ni un fallo claro. Muestra una corte a la que le importaba anotar cómo acabaron las cosas."
+    ]
+   },
+   "own": [
+    "Write down one thing you expect to happen this month, and the date. Look again when the month is over. Be as honest as that shell.",
+    "Anota una cosa que esperas que pase este mes, y la fecha. Vuelve a mirarla cuando acabe el mes, con la misma sinceridad que esa inscripción."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Why is it so valuable that the result was written down?",
+      "¿Por qué vale tanto que se anotara el resultado?"
+     ],
+     "options": [
+      [
+       [
+        "Because we can compare what was said with what happened.",
+        "Porque podemos comparar lo dicho con lo ocurrido."
+       ],
+       [
+        "Yes. Few people who predict things give us that chance.",
+        "Sí. Poca gente que hace predicciones nos da esa oportunidad."
+       ],
+       1
+      ],
+      [
+       [
+        "Because it proves that the method works.",
+        "Porque demuestra que el método funciona."
+       ],
+       [
+        "One record cannot do that, and this one was not a success.",
+        "Un solo registro no puede, y este no fue un éxito."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What does “it was a girl” tell us?",
+      "¿Qué nos dice «fue una niña»?"
+     ],
+     "options": [
+      [
+       [
+        "Something about the court that wrote it.",
+        "Algo sobre la corte que lo escribió."
+       ],
+       [
+        "Yes. A source shows us its writers, even when they mean to speak of someone else.",
+        "Sí. Una fuente nos muestra a quienes la escriben, aunque quieran hablar de otra persona."
+       ],
+       1
+      ],
+      [
+       [
+        "That a girl was bad luck.",
+        "Que una niña traía mala suerte."
+       ],
+       [
+        "That is what they believed. We do not have to repeat it as a fact.",
+        "Eso creían ellos. No tenemos que repetirlo como un hecho."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Oracle bone",
+      "Hueso oracular"
+     ],
+     [
+      "A shell or bone on which the Shang asked, and often wrote, a question.",
+      "Caparazón o hueso con el que los Shang preguntaban y donde a menudo escribían la pregunta."
+     ]
+    ],
+    [
+     [
+      "Auspicious",
+      "Propicio"
+     ],
+     [
+      "Promising good luck.",
+      "Que anuncia buena suerte."
+     ]
+    ],
+    [
+     [
+      "Ganzhi",
+      "Ganzhi"
+     ],
+     [
+      "The Chinese count of sixty days, made of ten stems and twelve branches. Jiayin is one of its days.",
+      "La cuenta china de sesenta días, formada por diez troncos y doce ramas. Jiayin es uno de esos días."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The signs are very old Chinese, and translators differ over details. Some think that the “question” was a statement put to the spirits and not a question at all.",
+    "Los signos son chino muy antiguo, y quienes traducen difieren en detalles. Hay quien piensa que la «pregunta» era una afirmación presentada a los espíritus, y no una pregunta."
+   ],
+   "sources": [
+    {
+     "title": "Patterns of Thought in the Chinese Bronze Age",
+     "who": "University of Pennsylvania, East Asian Languages and Civilizations",
+     "url": "https://ealc.sas.upenn.edu/sites/default/files/prg%40upenn.edu/Patterns%20of%20Thought%20in%20the%20Chinese%20Bronze%20Age.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the translation of the inscription",
+      "la traducción de la inscripción"
+     ]
+    },
+    {
+     "title": "Who was Fu Hao?",
+     "who": "Smarthistory",
+     "url": "https://smarthistory.org/?p=59817",
+     "read": "2026-12-29",
+     "for": [
+      "her life, her tomb and the shells and bones",
+      "su vida, su tumba y los caparazones y huesos"
+     ]
+    },
+    {
+     "title": "Inscribed Turtle Plastron",
+     "who": "Smithsonian Institution",
+     "url": "https://si.edu/object/3d/inscribed-turtle-plastron:58be9e1e-9966-4f22-8eb8-b62a0205c697",
+     "read": "2026-12-29",
+     "for": [
+      "the dates of the reign and the question put both ways",
+      "las fechas del reinado y la pregunta en los dos sentidos"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/daoism.html",
+     [
+      "Daoism",
+      "Taoísmo"
+     ]
+    ],
+    [
+     "academy/how-sure-can-we-be.html",
+     [
+      "Academy lesson: How sure can we be?",
+      "Lección de la Academia: ¿Cuánta certeza podemos tener?"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:daoism",
+    "about:bowl"
+   ]
+  },
+  {
+   "id": "the-angel-who-does-nothing",
+   "minutes": 8,
+   "title": [
+    "The angel who does nothing",
+    "El ángel que no hace nada"
+   ],
+   "topic": [
+    "Artistic interpretation",
+    "Interpretación artística"
+   ],
+   "open": [
+    "A strong winged woman sits on the ground with her cheek on her fist. Around her lie a saw, a plane, a ball, a strange block of stone, a thin sleeping dog. She holds a compass and is not using it. Albrecht Dürer made this print in 1514, and people have argued about it ever since.",
+    "Una mujer fuerte y con alas está sentada en el suelo con la mejilla apoyada en el puño. A su alrededor hay una sierra, un cepillo de carpintero, una bola, un extraño bloque de piedra, un perro flaco dormido. Tiene un compás en la mano y no lo usa. Alberto Durero hizo este grabado en 1514, y desde entonces la gente discute sobre él."
+   ],
+   "plain": [
+    [
+     "To interpret a work of art is to say what you see, what you know about its time, and what you think it means. These are three different steps.",
+     "Interpretar una obra de arte es decir lo que ves, lo que sabes de su época y lo que crees que significa. Son tres pasos distintos."
+    ],
+    [
+     "A good reading can be tested against the picture. A great picture can hold more than one good reading. That does not make every reading good.",
+     "Una buena lectura se puede contrastar con la imagen. Una gran imagen admite más de una buena lectura. Eso no hace buenas todas las lecturas."
+    ]
+   ],
+   "history": [
+    [
+     "In Dürer’s time doctors spoke of four humors, fluids in the body that shaped a person’s nature. Black bile made the melancholic, who was thought to be the least fortunate. Some thinkers of the Renaissance turned this around, and linked melancholy with genius [1].",
+     "En tiempos de Durero la medicina hablaba de cuatro humores, líquidos del cuerpo que daban su carácter a cada persona. La bilis negra hacía al melancólico, al que se tenía por el menos afortunado. Algunos pensadores del Renacimiento le dieron la vuelta y unieron la melancolía con el genio [1]."
+    ],
+    [
+     "Behind the angel hangs a square of numbers. Every row, column and diagonal gives 34, and the middle of the bottom row reads 15 and 14: the year [1][2]. It was also the year in which Dürer’s mother died [2].",
+     "Detrás del ángel cuelga un cuadrado de números. Cada fila, columna y diagonal suma 34, y en el centro de la fila de abajo se lee 15 y 14: el año [1][2]. Fue también el año en que murió la madre de Durero [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Melencolia I",
+     "Melencolia I"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/melencolia.webp",
+     "w": 800,
+     "h": 1024,
+     "credit": "Library of Congress",
+     "license": "no known restrictions",
+     "link": "https://www.loc.gov/item/2009632538/",
+     "alt": [
+      "Black and white print. A winged woman with a wreath sits with her cheek on her fist and a compass in her hand. Around her are tools, a ball, a large cut stone, a thin dog, a small winged child, a ladder, scales, an hourglass, a bell and a square of numbers. A bright star shines over the sea.",
+      "Grabado en blanco y negro. Una mujer con alas y corona de hojas está sentada con la mejilla en el puño y un compás en la mano. La rodean herramientas, una bola, una gran piedra tallada, un perro flaco, un niño con alas, una escalera, una balanza, un reloj de arena, una campana y un cuadrado de números. Una luz brillante luce sobre el mar."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "An engraving, about 24 by 19 centimeters [2]",
+       "Un grabado de unos 24 por 19 centímetros [2]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "1514, by Albrecht Dürer [1][2]",
+       "1514, de Alberto Durero [1][2]"
+      ]
+     ],
+     [
+      [
+       "What is certain",
+       "Lo seguro"
+      ],
+      [
+       "The title is in the picture itself, on a banner held by a creature like a bat [1]",
+       "El título está en la propia imagen, en una cinta que lleva una criatura parecida a un murciélago [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "We know of no explanation of the whole by Dürer himself. The number I in the title is a riddle too. Is it the first of a series, or the first of several kinds of melancholy? [1][2]",
+      "No conocemos ninguna explicación completa del propio Durero. El número I del título también es un enigma. ¿Es el primero de una serie, o la primera de varias clases de melancolía? [1][2]"
+     ],
+     [
+      "If you look long at her face, it is not empty. The eyes are wide open.",
+      "Si miras un rato su rostro, no está vacío. Tiene los ojos muy abiertos."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "An icon",
+      "Un icono"
+     ],
+     "text": [
+      "An Orthodox icon is made by rules, so that the prayer may be shared by all. The painter does not try to surprise.",
+      "Un icono ortodoxo se hace según reglas, para que la oración sea de todos. Quien lo pinta no busca sorprender."
+     ]
+    },
+    {
+     "name": [
+      "A Zen circle",
+      "Un círculo zen"
+     ],
+     "text": [
+      "In Japan a monk may draw a circle in one breath. It has been read as emptiness, as wholeness, and as the state of the hand that drew it.",
+      "En Japón, un monje puede dibujar un círculo de una sola pincelada. Se ha leído como vacío, como plenitud y como el estado de la mano que lo trazó."
+     ]
+    },
+    {
+     "name": [
+      "A sand painting",
+      "Una pintura de arena"
+     ],
+     "text": [
+      "Some Navajo healing pictures are made for one ceremony and wiped away. Their meaning is not for visitors to work out.",
+      "Algunas imágenes curativas navajo se hacen para una ceremonia y luego se borran. Su sentido no es para que lo adivinen los visitantes."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "views",
+    "ask": [
+     "Four people look at the same print. Which reading can you find in the picture?",
+     "Cuatro personas miran el mismo grabado. ¿Qué lectura encuentras en la imagen?"
+    ],
+    "views": [
+     [
+      [
+       "Erwin Panofsky",
+       "Erwin Panofsky"
+      ],
+      [
+       "She is the artist, full of imagination and stuck. She has all the tools of geometry, and cannot reach what lies beyond them [1][2].",
+       "Es la artista, llena de imaginación y bloqueada. Tiene todas las herramientas de la geometría y no alcanza lo que hay más allá [1][2]."
+      ]
+     ],
+     [
+      [
+       "Patrick Doorly",
+       "Patrick Doorly"
+      ],
+      [
+       "It is less about sadness than about beauty. The odd block of stone fails to be a perfect form, as we fail to grasp what beauty is [2].",
+       "Trata menos de la tristeza que de la belleza. El extraño bloque no llega a ser una forma perfecta, igual que nosotros no llegamos a entender qué es la belleza [2]."
+      ]
+     ],
+     [
+      [
+       "Mitchell Merback",
+       "Mitchell Merback"
+      ],
+      [
+       "It is a kind of medicine. The puzzle gives a troubled mind something to work on, until it grows clearer [2].",
+       "Es una especie de medicina. El enigma da a una mente inquieta algo en que trabajar, hasta que se aclara [2]."
+      ]
+     ],
+     [
+      [
+       "Joseph Leo Koerner",
+       "Joseph Leo Koerner"
+      ],
+      [
+       "It was made to have no final answer. In the end you catch yourself searching [2].",
+       "Se hizo para no tener respuesta final. Al final te descubres a ti buscando [2]."
+      ]
+     ]
+    ],
+    "end": [
+     "All four point to things that are really in the print. None of them explains the dog, the comet and the ladder all at once. You are allowed to add a fifth.",
+     "Los cuatro señalan cosas que de verdad están en el grabado. Ninguno explica a la vez el perro, el cometa y la escalera. Puedes añadir una quinta lectura."
+    ]
+   },
+   "own": [
+    "Look at the picture for two full minutes. Write three things you see, then one thing you feel. Keep them apart.",
+    "Mira la imagen dos minutos enteros. Escribe tres cosas que ves y después una que sientes. No las mezcles."
+   ],
+   "checks": [
+    {
+     "q": [
+      "Which of these is something you see, and not something you interpret?",
+      "¿Cuál de estas cosas se ve, y no se interpreta?"
+     ],
+     "options": [
+      [
+       [
+        "Her tools are lying on the ground.",
+        "Sus herramientas están en el suelo."
+       ],
+       [
+        "Yes. Start there, and others can follow you.",
+        "Sí. Empieza por ahí, y otras personas podrán seguirte."
+       ],
+       1
+      ],
+      [
+       [
+        "She has given up.",
+        "Se ha rendido."
+       ],
+       [
+        "Perhaps. Or she is thinking very hard.",
+        "Quizá. O está pensando con mucha fuerza."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Someone finds a hidden star in the stone block by adding lines to it. What should you ask?",
+      "Alguien encuentra una estrella oculta en el bloque de piedra añadiéndole líneas. ¿Qué deberías preguntar?"
+     ],
+     "options": [
+      [
+       [
+        "Could I find other shapes just as easily by adding lines?",
+        "¿Podría encontrar otras figuras igual de fácil añadiendo líneas?"
+       ],
+       [
+        "Yes. If anything can be found, finding it shows little.",
+        "Sí. Si se puede encontrar cualquier cosa, encontrarla demuestra poco."
+       ],
+       1
+      ],
+      [
+       [
+        "Which secret society did Dürer belong to?",
+        "¿A qué sociedad secreta pertenecía Durero?"
+       ],
+       [
+        "That already takes the star for granted.",
+        "Eso ya da por hecha la estrella."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Engraving",
+      "Grabado"
+     ],
+     [
+      "A picture cut into metal and printed on paper.",
+      "Imagen cortada en metal e impresa en papel."
+     ]
+    ],
+    [
+     [
+      "Melancholy",
+      "Melancolía"
+     ],
+     [
+      "A deep, heavy sadness. In old medicine it came from black bile.",
+      "Tristeza honda y pesada. En la medicina antigua venía de la bilis negra."
+     ]
+    ],
+    [
+     [
+      "Humors",
+      "Humores"
+     ],
+     [
+      "Four body fluids that were once thought to rule health and character.",
+      "Cuatro líquidos del cuerpo que, según se creía, regían la salud y el carácter."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The readings are given in one or two sentences each, from summaries. Their authors wrote whole books. Melancholy in this print is not the same as depression, which is an illness that can be treated.",
+    "Cada lectura se da en una o dos frases, a partir de resúmenes. Sus autores escribieron libros enteros. La melancolía de este grabado no es lo mismo que la depresión, que es una enfermedad y se puede tratar."
+   ],
+   "sources": [
+    {
+     "title": "Melencolia I",
+     "who": "National Gallery of Art, Washington",
+     "url": "https://nga.gov/collection/highlights/durer-melencolia.html",
+     "read": "2026-12-29",
+     "for": [
+      "what is in the print, and its most common reading",
+      "lo que hay en el grabado y su lectura más común"
+     ]
+    },
+    {
+     "title": "Melencolia I",
+     "who": "Wikipedia, for the range of readings",
+     "url": "https://en.wikipedia.org/wiki/Melencolia_I",
+     "read": "2026-12-29",
+     "for": [
+      "the size, the year and the views of the four scholars",
+      "el tamaño, el año y las ideas de los cuatro especialistas"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "academy/how-sure-can-we-be.html",
+     [
+      "Academy lesson: How sure can we be?",
+      "Lección de la Academia: ¿Cuánta certeza podemos tener?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:frame",
+    "about:quill"
+   ]
+  }
+ ]
+}

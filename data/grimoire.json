@@ -55,44 +55,6 @@
    "line": [
     "Signs, cards and patterns, and who gave them their meaning.",
     "Signos, cartas y figuras, y quién les dio su sentido."
-   ],
-   "topics": [
-    [
-     "Historical symbols",
-     "Símbolos históricos"
-    ],
-    [
-     "Sigils",
-     "Sigilos"
-    ],
-    [
-     "Geometry",
-     "Geometría"
-    ],
-    [
-     "Religious iconography",
-     "Iconografía religiosa"
-    ],
-    [
-     "Tarot",
-     "Tarot"
-    ],
-    [
-     "Runes",
-     "Runas"
-    ],
-    [
-     "Oracles",
-     "Oráculos"
-    ],
-    [
-     "Historical divination systems",
-     "Sistemas históricos de adivinación"
-    ],
-    [
-     "Artistic interpretation",
-     "Interpretación artística"
-    ]
    ]
   },
   {
@@ -105,44 +67,6 @@
    "line": [
     "Sky, plants and stones: what science finds, and, kept apart from it, what people have seen in them.",
     "Cielo, plantas y piedras: lo que halla la ciencia y, aparte, lo que la gente ha visto en ellos."
-   ],
-   "topics": [
-    [
-     "Historical plant symbolism",
-     "El simbolismo histórico de las plantas"
-    ],
-    [
-     "Stones and minerals",
-     "Piedras y minerales"
-    ],
-    [
-     "Classical elements and their variations",
-     "Los elementos clásicos y sus variantes"
-    ],
-    [
-     "Seasonal cycles",
-     "Los ciclos de las estaciones"
-    ],
-    [
-     "Lunar traditions",
-     "Tradiciones lunares"
-    ],
-    [
-     "Astronomy",
-     "Astronomía"
-    ],
-    [
-     "Historical astrology",
-     "Astrología histórica"
-    ],
-    [
-     "Nature-centered beliefs",
-     "Creencias centradas en la naturaleza"
-    ],
-    [
-     "Material culture",
-     "Cultura material"
-    ]
    ]
   },
   {
@@ -230,7 +154,10 @@
     "out-of-place",
     "seven-hands",
     "temple-or-town",
-    "an-ear-for-a-god"
+    "an-ear-for-a-god",
+    "the-flower-on-the-pillar",
+    "babies-and-the-full-moon",
+    "blue-between-her-teeth"
    ]
   },
   {
@@ -248,7 +175,11 @@
     "words-for-a-dead-king",
     "the-first-signature",
     "where-the-sun-is-not-seen",
-    "one-rock-two-languages"
+    "one-rock-two-languages",
+    "questions-for-zeus",
+    "the-king-who-kept-score",
+    "the-longest-night",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -266,7 +197,10 @@
     "one-flood-many-stories",
     "before-you-borrow",
     "the-horse-that-pulled-the-sun",
-    "one-line-about-eostre"
+    "one-line-about-eostre",
+    "gyda-says-go-home",
+    "the-longest-night",
+    "babies-and-the-full-moon"
    ]
   },
   {
@@ -283,7 +217,8 @@
     "what-is-magic",
     "before-you-borrow",
     "belief-and-evidence",
-    "one-line-about-eostre"
+    "one-line-about-eostre",
+    "the-shoe-in-the-chimney"
    ]
   },
   {
@@ -300,7 +235,10 @@
     "what-is-magic",
     "the-forged-gift",
     "if-horses-had-gods",
-    "the-worm-eaten-book"
+    "the-worm-eaten-book",
+    "fifteen-every-way",
+    "the-flower-on-the-pillar",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -320,7 +258,10 @@
     "the-worm-eaten-book",
     "one-rock-two-languages",
     "steps-into-the-water",
-    "the-seated-figure"
+    "the-seated-figure",
+    "a-sign-that-was-stolen",
+    "i-am-the-river",
+    "four-roots-five-phases"
    ]
   },
   {
@@ -335,7 +276,12 @@
    ],
    "lessons": [
     "what-is-magic",
-    "belief-and-evidence"
+    "belief-and-evidence",
+    "a-game-before-it-was-an-oracle",
+    "gyda-says-go-home",
+    "questions-for-zeus",
+    "the-king-who-kept-score",
+    "the-first-birth-chart"
    ]
   },
   {
@@ -374,7 +320,9 @@
     "what-is-magic",
     "seven-hands",
     "the-first-signature",
-    "a-prayer-too-small-to-read"
+    "a-prayer-too-small-to-read",
+    "the-horns-of-moses",
+    "blue-between-her-teeth"
    ]
   },
   {
@@ -392,6 +340,42 @@
     "the-seated-figure",
     "here-lived",
     "when-the-lamp-is-out"
+   ]
+  },
+  {
+   "id": "symbols",
+   "name": [
+    "Symbols and art",
+    "Símbolos y arte"
+   ],
+   "line": [
+    "What signs mean, and who gets to say so.",
+    "Qué significan los signos, y quién puede decirlo."
+   ],
+   "lessons": [
+    "a-sign-that-was-stolen",
+    "the-horns-of-moses",
+    "the-flower-on-the-pillar",
+    "fifteen-every-way",
+    "the-angel-who-does-nothing"
+   ]
+  },
+  {
+   "id": "nature",
+   "name": [
+    "Sky, stone and leaf",
+    "Cielo, piedra y hoja"
+   ],
+   "line": [
+    "What science finds, and what people have seen there.",
+    "Lo que halla la ciencia y lo que la gente ha visto."
+   ],
+   "lessons": [
+    "the-leaf-that-stays-clean",
+    "the-longest-night",
+    "babies-and-the-full-moon",
+    "the-guest-star",
+    "i-am-the-river"
    ]
   }
  ]
