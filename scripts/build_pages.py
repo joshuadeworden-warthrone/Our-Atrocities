@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270301a"
+ASSET_V = "20270305c"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -265,6 +265,11 @@ def write_about(base):
     seo = seo_head(base, "Our Mission", "Why Our Atrocities exists, the one standard it holds everyone to, what it has got wrong, and what it cannot tell you yet.", "about.html", f"{base}assets/og/site.jpg", "website")
     return build_about.write(site_header("", "about.html"), seo, ASSET_V)
 
+def write_start(base, events, people):
+    import build_start
+    seo = seo_head(base, "Start Here", build_start.SAYS, "start.html", f"{base}assets/og/site.jpg", "website")
+    return build_start.write(site_header("", "start.html"), seo, ASSET_V, START, events, people)
+
 def write_mission(base):
     import build_mission
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
@@ -315,12 +320,16 @@ def archive_stats(events):
         patch = patches.get(e["id"])
         sources += own + [s for s in (patch.get("sources_add") or [] if isinstance(patch, dict) else []) if s["id"] not in known]
     stats = {"records": len(events), "published": sum(e.get("status") == "published" for e in events),
-             "citations": len(sources), "archived_citations": sum(bool(s.get("archived_url")) for s in sources)}
+             "citations": len(sources), "archived_citations": sum(bool(s.get("archived_url")) for s in sources),
+             "primary_citations": sum(s.get("tier") == 1 for s in sources)}
     (ROOT / "data" / "archive-stats.json").write_text(json.dumps(stats, indent=1) + "\n", encoding="utf-8")
     return stats
 
+START = {}  # the parts of Start Here that vault_front has made
+
 def vault_front(page_html, events, people):
-    """Fill the front page of the Evidence Vault from data/vault-front.json: counts, the record of the day, the lesson and the person."""
+    """Fill the Evidence Vault's page: its counts, its eras and the credits of the wall. What welcomes a visitor (the questions, the record of
+    the day, the lesson and the person, all from data/vault-front.json) goes to Start Here: it is kept in START for scripts/build_start.py."""
     read = lambda name: json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
     cfg, cards, media, tours = read("vault-front.json"), read("card-photos.json"), read("media.json")["events"], read("tours.json")
     by_id, folk = {e["id"]: e for e in events}, {p["id"]: p for p in people}
@@ -358,12 +367,12 @@ def vault_front(page_html, events, people):
     for name in dict.fromkeys(n for column in cfg["wall"]["columns"] for n in column):
         if name in papers: documents.append(f'<li>{e_(papers[name]["title"])}. {link(papers[name])}</li>')
         else: documents.append(f"<li>{photo(name)[1]}</li>")
-    for q in cfg["searches"]: documents.append(f'<li>{photo(q["finds"])[1]}</li>')
+    asked = [f'<li>{photo(q["finds"])[1]}</li>' for q in cfg["searches"]]
     faces = [(folk[f["id"]]["name"], portrait_of(f["id"])) for f in cfg["human_cost"]["portraits"]]
     licence = lambda m: f', <a href="{e_(m["license_url"])}" target="_blank" rel="noopener">{e_(m["license"])}</a>' if m.get("license_url") else f', {e_(m["license"].lower())}'
     stats = archive_stats(events)
     parts = {
-        "counts": f'<b>{stats["records"]:,}</b> <span data-es="registros">records</span> · <b>{stats["citations"]:,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{stats["published"]:,}</b> <span data-es="publicados; los demás siguen en revisión">published, the rest still under review</span>',
+        "counts": f'<b>{stats["records"]:,}</b> <span data-es="registros">records</span> · <b>{stats["citations"]:,}</b> <span data-es="citas de fuentes">source citations</span> · <b>{stats["primary_citations"]:,}</b> <span data-es="de fuentes primarias">from primary sources</span> · <b>{stats["published"]:,}</b> <span data-es="publicados">published</span> · <b>{stats["records"] - stats["published"]:,}</b> <span data-es="en revisión">under review</span>',
         "searches": "".join(f'<li><a href="index.html?q={quote(q["ask"])}" data-finds="{e_(q["finds"])}"><img src="assets/img/vault-ask/{e_(q["finds"])}.webp" alt="" width="176" height="176"><span data-es="{e_(q["es"])}">{e_(q["ask"])}</span></a></li>' for q in cfg["searches"]),
         "documents": "".join(dict.fromkeys(documents)),
         "kept": vault_kept(events),
@@ -373,6 +382,7 @@ def vault_front(page_html, events, people):
         "people": "".join(persons),
         "lesson": f'{img}<h3><a href="atlas.html#lesson={e_(cfg["lesson"]["id"])}"><span data-es="Haz una lección corta">Take a short lesson</span></a></h3><p><b>{e_(lesson["title"])}.</b> {stops} <span data-es="paradas en el globo, a tu ritmo.">stops on the globe, at your own pace.</span></p><p class="vault-credit">{credit}</p>',
     }
+    START.update({k: parts.pop(k) for k in ("searches", "human-cost", "faces", "days", "people", "lesson")}, asked="".join(dict.fromkeys(asked)), photo=photo)
     for name, inner in parts.items():
         page_html, n = re.subn(rf"<!-- {name}:start -->.*?<!-- {name}:end -->", lambda m: f"<!-- {name}:start -->{inner}<!-- {name}:end -->", page_html, count=1, flags=re.S)
         if not n: raise SystemExit(f"index.html has lost its {name}:start and {name}:end markers")
@@ -424,22 +434,12 @@ def record_page(ev, base, desc, body, jsonld):
 PERIODS = [("ancient", -99999, 1499, "Before 1500", "Antes de 1500"), ("early", 1500, 1799, "1500 to 1799", "1500 a 1799"), ("1800", 1800, 1899, "1800 to 1899", "1800 a 1899"),
            ("1900", 1900, 1945, "1900 to 1945", "1900 a 1945"), ("cold", 1946, 1991, "1946 to 1991", "1946 a 1991"), ("modern", 1992, 99999, "1992 to today", "1992 a hoy")]
 
-# The same rules as the filters (theory, good and covert in assets/js/research-ui.js). scripts/test_vault_front.mjs checks that the counts agree.
-def is_claim(e): return e.get("evidence_strength") in ("unproven", "disproven")
-def is_secret(e):
-    kinds = {e["type"]["primary"], *(e["type"].get("secondary") or [])}
-    return not is_claim(e) and e.get("kind") not in ("positive", "good") and bool(kinds & {"covert-program", "covert-intervention", "human-experimentation", "concealment", "criminal-case"} or e.get("corporate") or e.get("theory"))
-
 def vault_kept(events):
-    """On the Vault's front page: Secrets Exposed and the Claims Observatory, which live here, and the records by era."""
+    """In the Vault: the records by era, beside the themes."""
     both = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
-    card = lambda cat, gem, n, name, name_es, says, says_es: (f'<article class="vault-kept-door"><img src="assets/img/emblems/{gem}-192.webp" alt="" width="96" height="96" loading="lazy"><div><h3><a href="index.html?category={cat}">{both(name, name_es)}</a></h3>'
-        f'<p>{both(says, says_es)}</p><p class="vault-kept-links"><b>{n}</b> {both("records", "registros")} <a href="atlas.html#section={cat}">{both("See them on the Atlas", "Verlos en el Atlas")}</a></p></div></article>')
-    eras = "".join(f'<li><a href="index.html?period={k}">{both(en, sp)}<small>{sum(lo <= year(e) <= hi for e in events)}</small></a></li>' for k, lo, hi, en, sp in PERIODS)
-    return ('<section class="vault-kept" aria-labelledby="vault-kept-title"><h2 id="vault-kept-title" data-es="Colecciones de la Bóveda">Collections of the Vault</h2><div class="vault-kept-doors">'
-        + card("covert", "secrets", sum(map(is_secret, events)), "Secrets Exposed", "Secretos revelados", "Secret programs, interventions and cover-ups, and the records that brought them to light.", "Programas secretos, intervenciones y encubrimientos, y los documentos que los sacaron a la luz.")
-        + card("claims", "claims", sum(map(is_claim, events)), "Claims Observatory", "Observatorio de afirmaciones", "Theories, allegations and mysteries, checked against the evidence. A record here does not mean the claim is true.", "Teorías, acusaciones y misterios, contrastados con la evidencia. Que haya un registro aquí no significa que la afirmación sea cierta.")
-        + f'</div><h3 class="vault-eras-title" id="eras">{both("The records by era", "Los registros por época")}</h3><ul class="vault-eras">{eras}</ul><p class="vault-eras-all"><a href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
+    eras = "".join(f'<li><a href="index.html?period={k}" data-era="{k}">{both(en, sp)}<small>{sum(lo <= year(e) <= hi for e in events)}</small></a></li>' for k, lo, hi, en, sp in PERIODS)
+    return (f'<section class="vault-kept" id="eras" aria-labelledby="eras-h"><h3 id="eras-h">{both("By era", "Por época")}</h3><ul class="vault-eras">{eras}</ul>'
+        f'<p class="vault-eras-all"><a href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
 
 def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
@@ -732,7 +732,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}expeditions/the-road-to-the-bomb.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_compare").paths()] + [base + path for path in __import__("build_documents").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}start.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}expeditions/the-road-to-the-bomb.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_compare").paths()] + [base + path for path in __import__("build_documents").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -754,6 +754,7 @@ def main():
     print(f"Wrote sanctuary.html: the history of {things} things on the altar and {rituals} guided practices")
     print(f"Wrote research.html: {write_sources(base)} places we cite")
     print(f"Wrote about.html: {write_about(base)} translated lines")
+    print(f"Wrote start.html: {write_start(base, events, people)} translated lines")
     print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
     print(f"Wrote the Historical Literacy Academy: {len(write_academy(base))} pages")
     print(f"Wrote compare/: {len(write_compare(base))} evidence comparisons")
