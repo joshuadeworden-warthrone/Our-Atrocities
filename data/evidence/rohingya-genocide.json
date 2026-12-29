@@ -1,0 +1,181 @@
+{
+  "event": "rohingya-genocide",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In 2017 Myanmar's security forces killed thousands of Rohingya and burned their villages in what the authorities called \"clearance operations\".",
+      "label": "established",
+      "why": "A United Nations fact-finding mission documented it from hundreds of interviews and satellite images, and a medical charity's surveys of survivors found the same.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Paragraph 36",
+          "excerpt": "The “clearance operations” constituted a human rights catastrophe. Thousands of Rohingya were killed or injured.",
+          "shows": "The mission's finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Paragraph 42",
+          "excerpt": "At least 392 villages (40 per cent of all settlements in northern Rakhine) were partially or totally destroyed, encompassing at least 37,700 individual structures.",
+          "shows": "The burned villages."
+        },
+        {
+          "source": "s2",
+          "locator": "Statement of December 12, 2017",
+          "excerpt": "The findings of MSF’s surveys show that the Rohingya have been targeted",
+          "shows": "What the surveys of survivors showed."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "At least 6,700 Rohingya were killed in the first month.",
+      "label": "well-documented",
+      "why": "The figure is an estimate from surveys of survivors in the camps, which its authors call their most conservative. The United Nations mission treats 10,000 as a low figure. Nobody could count inside Myanmar, so no exact total exists.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Statement of December 12, 2017",
+          "excerpt": "at least 6,700 Rohingya, in the most conservative estimations, are estimated to have been killed, including at least 730 children below the age of five years",
+          "shows": "The survey estimate."
+        },
+        {
+          "source": "s5",
+          "locator": "Paragraph 36",
+          "excerpt": "Information collected by the Mission suggests that the estimate of up to 10,000 deaths",
+          "shows": "The mission, which goes on to call that estimate conservative."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "More than 700,000 Rohingya fled to Bangladesh.",
+      "label": "established",
+      "why": "The United Nations mission gives the figure, and aid agencies' count four months in was already close to it.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Paragraph 33",
+          "excerpt": "As a result, nearly 725,000 Rohingya had fled to Bangladesh by mid-August 2018.",
+          "shows": "The mission's figure."
+        },
+        {
+          "source": "s2",
+          "locator": "Statement of December 12, 2017",
+          "excerpt": "more than 647,000 Rohingya (according to the Intersector Coordination Group as of 12 December) have fled from Myanmar into Bangladesh",
+          "shows": "The count in December 2017."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Myanmar committed genocide against the Rohingya.",
+      "label": "established",
+      "why": "The International Court of Justice ruled it on November 19, 2026, in a judgment that is final and binds Myanmar. In 2018 the United Nations mission had already found enough to prosecute generals for genocide. The vote was nine judges to six, and Myanmar calls the ruling unfair; neither changes what the court decided.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Press release, November 19, 2026",
+          "excerpt": "found that Myanmar committed genocide against the Rohingya group in northern Rakhine State during the 2017 “clearance operations”",
+          "shows": "The court's ruling."
+        },
+        {
+          "source": "s1",
+          "locator": "Operative clause",
+          "excerpt": "By nine votes to six",
+          "shows": "The vote on that finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Paragraph 87",
+          "excerpt": "there is sufficient information to warrant the investigation and prosecution of senior officials in the Tatmadaw chain of command, so that a competent court can determine their liability for genocide",
+          "shows": "The United Nations mission in 2018."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "There were \"no deaths of innocent people\", as Myanmar's army reported in November 2017.",
+      "label": "disproven",
+      "why": "The United Nations mission documented mass killings of villagers, and Myanmar's own military later jailed seven soldiers for killing ten Rohingya men and boys in one village.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Human Rights Watch, November 14, 2017",
+          "excerpt": "issued a report finding that there were “no deaths of innocent people,” while at least 376 “terrorists” were killed during fighting",
+          "shows": "The army's claim."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "Paragraph 36",
+          "excerpt": "In both Min Gyi and Maung Nu, villagers were gathered together, before men and boys were separated and killed.",
+          "shows": "Killings the mission documented."
+        },
+        {
+          "source": "s10",
+          "locator": "Radio Free Asia, May 27, 2019",
+          "excerpt": "Seven Myanmar soldiers jailed for the killing of 10 Rohingya Muslim men and boys in the western state of Rakhine in 2017",
+          "shows": "Myanmar's own convictions."
+        },
+        {
+          "source": "s1",
+          "locator": "Press release, November 19, 2026",
+          "excerpt": "found that Myanmar committed genocide against the Rohingya group",
+          "shows": "The court's ruling."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The seven soldiers jailed for the Inn Din killings were freed after less than a year.",
+      "label": "well-documented",
+      "why": "Myanmar's prisons chief confirmed the release to a reporter. One news source carries it.",
+      "evidence": [
+        {
+          "source": "s10",
+          "locator": "Radio Free Asia, May 27, 2019",
+          "excerpt": "The seven military men serving jail sentences are no longer in prison",
+          "shows": "The head of the prisons department."
+        },
+        {
+          "source": "s10",
+          "locator": "Radio Free Asia, May 27, 2019",
+          "excerpt": "they served less than one year of their 10-year prison terms and less jail time than two Reuters reporters who uncovered the killings",
+          "shows": "How long they served."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Myanmar failed to punish the killings and did not protect the evidence as the court had ordered.",
+      "label": "well-documented",
+      "why": "Both are findings of the International Court of Justice. The court's summary of its judgment is the one source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Press release, November 19, 2026",
+          "excerpt": "to punish genocide and other acts enumerated in the Convention",
+          "shows": "One of the duties the court found Myanmar had violated."
+        },
+        {
+          "source": "s1",
+          "locator": "Press release, November 19, 2026",
+          "excerpt": "Myanmar violated its obligation under the Court’s Order of 23 January 2020 to take effective measures to prevent the destruction and ensure the preservation of evidence",
+          "shows": "The finding on evidence."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

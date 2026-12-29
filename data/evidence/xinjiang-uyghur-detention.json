@@ -1,0 +1,244 @@
+{
+  "event": "xinjiang-uyghur-detention",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 2017 to 2019 China detained Uyghurs and other mostly Muslim minorities in Xinjiang on a large scale, without fair legal process.",
+      "label": "established",
+      "why": "The United Nations human rights office concluded it from China's own laws, papers and data and from interviews with former detainees. The United States Treasury reached the same conclusion when it sanctioned Xinjiang's police bureau.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Paragraph 57",
+          "excerpt": "it is reasonable to conclude that a pattern of large-scale arbitrary detention occurred in VETC facilities, at least during 2017 to 2019",
+          "shows": "The United Nations office's conclusion."
+        },
+        {
+          "source": "s8",
+          "locator": "Statement of July 9, 2020",
+          "excerpt": "repressive tactics have been used by the XPSB against the Uyghurs and members of other ethnic minority groups in the region, including mass detentions and surveillance",
+          "shows": "The Treasury's finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "More than one million people were held.",
+      "label": "contested",
+      "why": "Only the number is disputed here, not the detention. The United States uses the figure, and the Treasury traces it to press reports. China calls it untrue and gives no figure of its own. The United Nations office says it cannot confirm any total, only that the number was very large.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Determination of January 19, 2021",
+          "excerpt": "the arbitrary imprisonment or other severe deprivation of physical liberty of more than one million civilians",
+          "shows": "The United States' figure."
+        },
+        {
+          "source": "s8",
+          "locator": "Statement of July 9, 2020",
+          "excerpt": "According to press reporting, since at least 2017, more than one million Muslims have been held in these camps.",
+          "shows": "Where the Treasury says the figure comes from."
+        }
+      ],
+      "against": [
+        {
+          "source": "s5",
+          "locator": "The Guardian, quoted August 13, 2018",
+          "excerpt": "Hu said claims that 1 million Uighurs had been forcibly detained were “completely untrue.”",
+          "shows": "China's answer."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 56",
+          "excerpt": "OHCHR is not in a position to confirm estimates of total numbers of individuals affected by the VETC system",
+          "shows": "The United Nations office on the totals."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 56",
+          "excerpt": "was very significant, comprising a substantial proportion of the Uyghur and other predominantly Muslim minority populations",
+          "shows": "What it could conclude."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "There are no re-education centres in Xinjiang and no arbitrary detention, as a Chinese official told a United Nations panel in 2018.",
+      "label": "disproven",
+      "why": "China itself later acknowledged the centres and described them in a 2019 white paper, and the United Nations office found that being placed in one was a loss of liberty.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "The Guardian, quoted August 13, 2018",
+          "excerpt": "There is no such thing as re-education centres in Xinjiang.",
+          "shows": "The denial."
+        },
+        {
+          "source": "s5",
+          "locator": "The Guardian, quoted August 13, 2018",
+          "excerpt": "There is no arbitrary detention and torture",
+          "shows": "The second part of the denial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s9",
+          "locator": "Al Jazeera, October 7, 2022",
+          "excerpt": "China later admitted there were camps in the region, but said they were vocational skills training centres",
+          "shows": "China's later account."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 44",
+          "excerpt": "placements in VETC facilities amount to a form of deprivation of liberty",
+          "shows": "The United Nations office's finding."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "People in the centres were free to join or leave at any time, as China's government says.",
+      "label": "disproven",
+      "why": "China's own white paper says people were referred by courts or police, and not one former detainee the United Nations office interviewed had been able to leave.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Paragraph 44",
+          "excerpt": "attendees are free to join or quit programs at any time",
+          "shows": "The government's claim, as the United Nations office quotes it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s6",
+          "locator": "Paragraph 40",
+          "excerpt": "referral follows a decision by the court or public security officials, rather than being voluntary",
+          "shows": "China's 2019 white paper, as the office reads it."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 42",
+          "excerpt": "Not a single interviewee said they were able to exit the facility or go home for a visit.",
+          "shows": "What former detainees said."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 44",
+          "excerpt": "it is impossible for an individual detained in such a heavily guarded centre to leave of their own free will",
+          "shows": "The office's conclusion."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "People held in the centres were tortured or ill-treated.",
+      "label": "well-documented",
+      "why": "The United Nations office found the accounts credible. It interviewed 26 former detainees and says it cannot tell how widespread the abuse was, because it could not investigate inside Xinjiang.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Paragraph 145",
+          "excerpt": "Allegations of patterns of torture or ill-treatment, including forced medical treatment and adverse conditions of detention, are credible",
+          "shows": "The office's finding."
+        },
+        {
+          "source": "s6",
+          "locator": "Section on conditions in the centres",
+          "excerpt": "Two-thirds of the twenty-six former detainees interviewed, reported having been subjected to treatment that would amount to torture and/or other forms of ill-treatment",
+          "shows": "What its interviews found."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 145",
+          "excerpt": "the available information at this stage does not allow OHCHR to draw firm conclusions regarding the exact extent of such abuses",
+          "shows": "The limit it states."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The detentions may amount to crimes against humanity.",
+      "label": "well-documented",
+      "why": "This is the United Nations human rights office's own conclusion, in its own careful words. The United States has gone further and said such crimes were committed. No court has ruled.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "Paragraph 148",
+          "excerpt": "may constitute international crimes, in particular crimes against humanity",
+          "shows": "The United Nations office."
+        },
+        {
+          "source": "s2",
+          "locator": "Determination of January 19, 2021",
+          "excerpt": "has committed crimes against humanity against the predominantly Muslim Uyghurs and other members of ethnic and religious minority groups in Xinjiang",
+          "shows": "The United States."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "What China has done to the Uyghurs is genocide.",
+      "label": "contested",
+      "why": "The United States government determined that it is. The United Nations office reviewed the same period and did not use the word, and China rejects the charge as lies. No court has ruled.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Determination of January 19, 2021",
+          "excerpt": "has committed genocide against the predominantly Muslim Uyghurs and other ethnic and religious minority groups in Xinjiang",
+          "shows": "The United States' determination."
+        }
+      ],
+      "against": [
+        {
+          "source": "s9",
+          "locator": "Al Jazeera, October 7, 2022",
+          "excerpt": "While it did not mention the word “genocide”, it found that “serious human rights violations” had been committed",
+          "shows": "The United Nations report."
+        },
+        {
+          "source": "s9",
+          "locator": "Al Jazeera, October 7, 2022",
+          "excerpt": "Human rights must not be used as a pretext to make up lies and interfere in other countries’ internal affairs",
+          "shows": "China's foreign ministry spokesperson."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k8",
+      "claim": "Everyone held in the centres has been released, as Xinjiang's chairman said in December 2019.",
+      "label": "unproven",
+      "why": "Nobody independent has been able to check. What is missing is free access to Xinjiang and official records from after 2019. The United Nations office also notes that more people are now being sent to prison instead.",
+      "evidence": [
+        {
+          "source": "s7",
+          "locator": "Radio Free Asia, December 9, 2019",
+          "excerpt": "the trainees who have participated … have all graduated",
+          "shows": "The claim."
+        },
+        {
+          "source": "s6",
+          "locator": "Paragraph 57",
+          "excerpt": "OHCHR is not in a position to confirm this, which is primarily due to the lack of relevant official or other information since the end of 2019 and access for on-the-ground verification",
+          "shows": "Why it cannot be checked."
+        },
+        {
+          "source": "s6",
+          "locator": "Conclusions",
+          "excerpt": "There appears to be a parallel trend of an increased number and length of imprisonments occurring through criminal justice processes",
+          "shows": "The shift to prisons."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
