@@ -27,6 +27,7 @@ jobs:
           python3 scripts/build_academy.py --check
           python3 scripts/build_documents.py --check
           python3 scripts/build_compare.py --check
+          python3 scripts/build_expeditions.py --check
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
@@ -52,6 +53,7 @@ jobs:
           node scripts/test_places.mjs
           node scripts/test_atlas_layers.mjs
           node scripts/test_reconstruction.mjs browser
+          node scripts/test_expeditions.mjs
       - name: Check that the main pages stay light and steady while they load
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-speed.log 2>&1 &

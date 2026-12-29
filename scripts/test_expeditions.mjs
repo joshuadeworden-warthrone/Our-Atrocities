@@ -1,0 +1,100 @@
+// Historical Expeditions: the journey on the globe, its links, the phone, Spanish, reduced motion, no 3D, and the page to read.
+//   node scripts/test_expeditions.mjs [desktop|link|phone|spanish|flat|page]   one part; with no word it runs all
+// The page must be served on port 8765, or at the address in OA_BASE.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const part = process.argv[2] || 'all', base = process.env.OA_BASE || 'http://127.0.0.1:8765/', shots = process.env.OA_SHOTS;
+const gl = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'], noGl = ['--no-sandbox', '--disable-gpu', '--disable-3d-apis'];
+const trip = JSON.parse(readFileSync('data/atlas/expeditions.json', 'utf8')).expeditions[0], many = trip.stops.length, errors = [];
+let browser;
+async function open(args, path, viewport, more = {}, change) {
+  browser = await chromium.launch({ headless: true, ...(process.env.OA_CHROMIUM ? { executablePath: process.env.OA_CHROMIUM } : {}), args });
+  const page = await (await browser.newContext({ viewport, ...more })).newPage(); page.asked = [];
+  page.on('request', r => page.asked.push(r.url())); page.on('pageerror', e => errors.push(e.message)); page.setDefaultTimeout(60000);
+  if (change) await page.addInitScript(change); await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+  return page;
+}
+const loaded = page => page.waitForFunction(() => document.querySelector('#oa-atlas-loading')?.hidden && window.OAMotion?.places().length);
+const name = page => page.locator('#oax h2').textContent();
+const arrived = (page, n) => page.waitForFunction(i => window.OAExpeditions?.at() === i && !OAExpeditions.flying() && !OAMotion.travelling() && document.querySelector('#oax-say').textContent, n - 1);
+const shot = (page, n) => shots ? page.screenshot({ path: `${shots}/expedition-${n}.jpg`, type: 'jpeg', quality: 85 }) : null;
+const near = (a, b, by) => Math.abs(a - b) < by;
+const calm = { reducedMotion: 'reduce' };
+
+async function desktop() {
+  const page = await open(gl, 'atlas.html', { width: 1440, height: 900 }); await loaded(page);
+  assert(!page.asked.some(u => /expedition/.test(u)), 'nothing of an expedition is loaded before a reader asks for one');
+  const year = await page.evaluate(() => OABorders.wanted());
+  await page.click('#open-expeditions'); await page.waitForSelector('#oax h2');
+  assert.equal(await name(page), trip.title.en); assert.equal(await page.locator('.oax-list li').count(), many);
+  assert(!await page.locator('#timeline').isVisible(), 'the timeline steps aside');
+  await page.click('#oax [data-do=start]'); await arrived(page, 1); assert.equal(await name(page), trip.stops[0].name.en);
+  assert.equal(await page.evaluate(() => OABorders.wanted()), trip.stops[0].year, 'the borders are those of the year');
+  await page.click('#oax [data-do=next]'); await page.waitForFunction(() => OAExpeditions.flying()); await arrived(page, 2);
+  const eye = await page.evaluate(() => OAAtlas.globe().pointOfView()).catch(() => null);
+  if (eye) assert(near(eye.lat, trip.stops[1].lat, 1) && near(eye.lng, trip.stops[1].lng, 1), 'the globe stands over the stop');
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'H2', 'the reader’s place moves to the new stop');
+  assert(await page.evaluate(() => document.querySelectorAll('#oax-way .oax-done').length) === 1, 'the way travelled is drawn');
+  // The marker lies in the open part of the map, not under the panel.
+  const spot = await page.locator('#oax-pins .is-here i').boundingBox(), panel = await page.locator('#oax').boundingBox();
+  assert(spot.x > panel.x + panel.width && spot.x < 1440, 'the stop can be seen beside the panel');
+  assert.match(await page.evaluate(() => OAExpeditions.link()), /#expedition=the-road-to-the-bomb\.2$/);
+  // A close stop goes on down to the photographs of the place, and the way back up closes them.
+  const close = trip.stops.findIndex(s => s.close); await page.click(`.oax-strip [data-stop="${close}"]`);
+  await page.waitForFunction(() => document.body.classList.contains('oam-site') && !OAMotion.travelling(), null, { timeout: 90000 }); await shot(page, 'close');
+  const dock = await page.locator('.oam-dock').boundingBox(); assert(dock.x >= panel.x + panel.width, 'the photographs’ controls lie beside the panel');
+  await page.click(`.oax-strip [data-stop="${many - 1}"]`); await arrived(page, many); await page.click('#oax [data-do=finish]');
+  assert.equal(await name(page), trip.question.en); assert.match(await page.locator('#oax').textContent(), /No historian has reviewed/);
+  await page.keyboard.press('Escape'); assert(!await page.locator('#oax').isVisible()); assert.equal(await page.evaluate(() => OABorders.wanted()), year, 'the year the reader had is back');
+  assert(await page.locator('#timeline').isVisible(), 'the timeline is back');
+}
+
+async function link() {
+  const page = await open(gl, 'atlas.html#expedition=the-road-to-the-bomb.5', { width: 1280, height: 720 }, calm); await loaded(page); await arrived(page, 5);
+  assert.equal(await name(page), trip.stops[4].name.en); await shot(page, 'link');
+  await page.focus('#oax [data-do=next]'); await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => OAExpeditions.flying()), false, 'reduced motion: no flight'); await arrived(page, 6);
+  await page.keyboard.press('Escape'); await page.click('#open-expeditions');
+  await page.click('#oax footer .is-main'); await arrived(page, 6);   // "Continue at stop 6"
+  await page.keyboard.press('Escape'); await page.click('#open-expeditions'); await page.click('#oax [data-do=lessons]');
+  assert(!await page.locator('#oax').isVisible(), 'the lessons are another thing, and take the place of the expedition');
+}
+
+async function phone() {
+  const page = await open(gl, 'atlas.html#expedition=the-road-to-the-bomb.2', { width: 390, height: 844 }, { ...calm, hasTouch: true, isMobile: true }); await loaded(page); await arrived(page, 2);
+  const panel = await page.locator('#oax').boundingBox(), spot = await page.locator('#oax-pins .is-here i').boundingBox(), bar = await page.locator('.oa-mapbar').boundingBox();
+  assert(spot.y > bar.y + bar.height && spot.y + spot.height < panel.y, 'the stop can be seen above the panel'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  const flat = await page.evaluate(() => [...document.querySelectorAll('#oax button, #oax footer a')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 36).map(b => b.textContent)); assert.deepEqual(flat, []);
+  await page.tap('.oax-min'); assert(!await page.locator('.oax-body').isVisible()); assert(await page.locator('#oa-canvas-tools').isVisible(), 'the map’s buttons are back'); await shot(page, 'phone');
+  await page.tap('.oax-min'); assert(await page.locator('.oax-body').isVisible());
+}
+
+async function spanish() {
+  const page = await open(gl, 'atlas.html#expedition=the-road-to-the-bomb.3', { width: 1280, height: 800 }, calm, () => localStorage.setItem('oa-prefs', '{"lang":"es"}')); await loaded(page); await arrived(page, 3);
+  const words = await page.locator('#oax').innerText(); assert(words.includes(trip.stops[2].title.es)); assert(!/\b(Stop|Back|On to|Sources|Primary)\b/.test(words), words);
+}
+
+async function flat() {
+  const page = await open(noGl, 'atlas.html#expedition=the-road-to-the-bomb.2', { width: 1280, height: 800 }); await page.waitForFunction(() => window.OAExpeditions?.at() === 1);
+  await page.waitForFunction(() => document.querySelector('#oax-pins .is-here:not(.is-away)'));
+  const spot = await page.locator('#oax-pins .is-here i').boundingBox(), panel = await page.locator('#oax').boundingBox(); assert(spot.x > panel.x + panel.width && spot.x < 1280 && spot.y > 100 && spot.y < 780, 'the flat map shows the stop');
+  await page.click('#oax [data-do=next]'); assert.equal(await name(page), trip.stops[2].name.en); await shot(page, 'flat');
+}
+
+async function page() {
+  for (const lang of ['en', 'es']) {
+    const p = await open(noGl, `expeditions/${trip.id}.html`, { width: 390, height: 844 }, {}, lang === 'es' ? () => localStorage.setItem('oa-research-language', '"es"') : undefined);
+    await p.waitForLoadState('load'); const words = await p.locator('main').innerText();
+    for (const s of trip.stops) assert(words.includes(s.title[lang]), `${lang}: ${s.id}`);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390); assert.equal(await p.locator('a[href*="#expedition="]').count(), many + 1);
+    for (const img of await p.locator('main img').all()) { await img.scrollIntoViewIfNeeded(); await p.waitForFunction(i => i.complete && i.naturalWidth, await img.elementHandle()); }
+    if (lang === 'en') await browser.close();
+  }
+}
+
+for (const [key, run] of Object.entries({ page, flat, link, phone, spanish, desktop })) if (part === 'all' || part === key) {
+  try { await run(); } finally { await browser?.close(); }
+  assert.deepEqual(errors, [], key); console.log('ok', key);
+}

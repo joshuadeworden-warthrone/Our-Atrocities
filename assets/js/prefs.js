@@ -234,7 +234,7 @@
     'Line: how sure the spot is': 'Línea: qué tan seguro es el punto',
     'Fewer': 'Menos', 'Balanced': 'Equilibrado',
     'Exact spot': 'Punto exacto', 'Town or region': 'Localidad o región', 'Stands for a wider place': 'Representa un lugar más amplio', 'Approximate': 'Aproximado',
-    'Share view': 'Compartir vista', 'Copy a link to this place, date range, record and map settings': 'Copiar un enlace a este lugar, intervalo de fechas, registro y ajustes del mapa',
+    'Expeditions': 'Expediciones', 'Follow one subject across the globe, stop by stop': 'Seguir un tema por el globo, parada a parada', 'Share view': 'Compartir vista', 'Copy a link to this place, date range, record and map settings': 'Copiar un enlace a este lugar, intervalo de fechas, registro y ajustes del mapa',
     'Copy this link': 'Copia este enlace', 'Place names': 'Nombres de lugares',
     'One place': 'Un lugar',
     'A city, region or country': 'Una ciudad, región o país',
