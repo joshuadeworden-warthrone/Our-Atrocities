@@ -59,6 +59,9 @@ export function builder(ui, own) {
   const put = (o, k, v) => { v === '' || v === undefined ? delete o[k] : o[k] = v; };
 
   /* ---------- What a step can do ---------- */
+  // The visitor's own drawings are in a store that has to be opened first.
+  let drawings = []; const look = () => ui.drawings().then(l => { drawings = l; draw(); }).catch(() => {}); look();
+  const shown = now => { const l = drawings.map(d => ['show:' + d.key, d.name || t('Without a name')]); if (now?.startsWith('show:') && !l.some(x => x[0] === now)) l.push([now, t('This drawing is no longer in this browser.')]); return l.length ? [[t(VERB.show), l]] : []; };
   const deeds = (() => { let made; return () => made ??= [['', say('Nothing', 'Nada')], [say('Words', 'Palabras'), ['write', 'name', 'keep'].map(v => [v, t(DO[v])])], [say('Cards and sky', 'Cartas y cielo'), ['card', 'moon'].map(v => [v, t(DO[v])])], [say('All at once', 'Todo a la vez'), [['out', t(DO.out)]]],
     ...Object.entries(DEEDS).map(([verb, list]) => [t(VERB[verb]), list.map(w => { const v = { 'use:bowl': 'fill', 'use:bell': 'ring', 'use:book': 'open' }[`${verb}:${w}`] || `${verb}:${w}`; return [v, verb === 'symbol' ? say(...DATA.which.symbol[w]) : v === 'fill' || v === 'ring' || v === 'open' ? t(DO[v]) : things(w)]; }).sort((a, b) => a[1].localeCompare(b[1], lang))])]; })();
   const told = s => s.title || (s.do ? task(s.do, DATA, say) : t(PART[s.part]));
@@ -86,7 +89,7 @@ export function builder(ui, own) {
   function fields(x, i, level) {
     const ways = [...offered(D().steps)], more = level !== 'simple', all = level === 'advanced';
     return el('div', { class: 'e-body' },
-      more && el('div', { class: 's-pair' }, pick(t('Kind of step'), PARTS.map(p => [p, t(PART[p])]), x.part, v => { x.part = v; }, { name: 'part' }), pick(t('On the altar'), deeds(), x.do || '', v => put(x, 'do', v), { name: 'do' })),
+      more && el('div', { class: 's-pair' }, pick(t('Kind of step'), PARTS.map(p => [p, t(PART[p])]), x.part, v => { x.part = v; }, { name: 'part' }), pick(t('On the altar'), [...deeds(), ...shown(x.do)], x.do || '', v => put(x, 'do', v), { name: 'do' })),
       !more && x.do && el('p', { class: 's-hint' }, `${say('This step also does this', 'Este paso también hace esto')}: ${task(x.do, DATA, say)}.`),
       line(t('Heading'), x, 'title', 80), line(t('What to do or say'), x, 'text', 1200, true),
       x.quote && el('blockquote', {}, el('p', {}, `“${x.quote}”`), el('cite', {}, x.by), btn(t('Remove these words'), () => { delete x.quote; delete x.by; save(); draw(); }, { class: 's-link' })),
@@ -134,7 +137,7 @@ export function builder(ui, own) {
       all && el('section', { class: 's-more-of' }, el('h3', {}, say('The room', 'La sala')), el('p', { class: 's-hint' }, say('What you leave as it is keeps the setting you already have. At the end, everything goes back to how it was.', 'Lo que dejes como está conserva el ajuste que ya tienes. Al final, todo vuelve a estar como antes.')), el('div', { class: 's-pair' }, room(d, false))),
       el('section', { class: 'e-ready' }, el('h3', {}, say('Before you begin', 'Antes de empezar')), el('p', { class: 's-hint' }, `${d.steps.length} ${t(d.steps.length === 1 ? 'step' : 'steps')}, ${say('about', 'unos')} ${a === b ? a : `${a} ${say('to', 'a')} ${b}`} min.`), notes && (notes.length ? tries.map(o => el('p', { class: 's-warn' }, o.text)) : el('p', { class: 's-hint', role: 'status' }, say('Nothing stands out. It is ready.', 'No hay nada que señalar. Está lista.'))), notes?.length > tries.length && el('p', { class: 's-warn', role: 'status' }, say('Some steps have a note beside them.', 'Algunos pasos tienen una nota al lado.')),
         el('div', { class: 's-stack' }, btn(say('Look it over', 'Revisarla'), () => { notes = check(d); draw(); live(notes.length ? `${notes.length}: ${notes.map(o => o.text).join(' ')}` : say('Nothing stands out. It is ready.', 'No hay nada que señalar. Está lista.')); }), btn(say('Try it out', 'Probarla'), () => { if (!d.steps.length) return toast(t('Add a step first.')); own.begin(ritual({ ...d, title: d.title || t('My practice') }), true); }))),
-      el('div', { class: 's-row' }, btn(t('Save'), () => { if (!d.steps.length) return toast(t('Add a step first.')); if (!old && full()) return; const r = ritual(d); if (!r.title.trim()) r.title = t('My practice'); const i = old ? d.edits : 0; old ? s.rituals[i] = r : s.rituals.unshift(r); s.draft = null; notes = null; save(); own.show(i); toast(`“${r.title}” ${t('saved')}`); }, { class: 's-act' }), btn(t('Discard the draft'), () => { const was = s.draft; s.draft = null; notes = null; save(); go('list'); toast(t('Draft discarded'), () => { s.draft = was; save(); go('edit'); }); }, { class: 's-link' }))];
+      el('div', { class: 's-row' }, btn(t('Save'), () => { if (!d.steps.length) return toast(t('Add a step first.')); if (!old && full()) return; const r = ritual(old ? d : { ...d, key: null }); if (!r.title.trim()) r.title = t('My practice'); const i = old ? d.edits : 0; old ? s.rituals[i] = r : s.rituals.unshift(r); s.draft = null; notes = null; save(); own.show(i); toast(`“${r.title}” ${t('saved')}`); }, { class: 's-act' }), btn(t('Discard the draft'), () => { const was = s.draft; s.draft = null; notes = null; save(); go('list'); toast(t('Draft discarded'), () => { s.draft = was; save(); go('edit'); }); }, { class: 's-link' }))];
   }
   return { fresh, view };
 }

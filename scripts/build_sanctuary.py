@@ -12,7 +12,7 @@ from build_museum import sky_version
 from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench", "drawing", "easel", "grimoire"]
 
 ROOM = ["effects", "hours", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen. pieces.js holds the later things and is fetched when an altar has one. welcome.js is the guided first altar, fetched for someone who has nothing saved here or asks for it. sketch.js draws the altar for whoever goes in without 3D. today.js is the session for today and the people someone remembers, fetched when either is opened.
 
@@ -236,6 +236,13 @@ def calendar(c):
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/calendar.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
+def names():
+    """assets/sanctuary/names.json: what a page of My Grimoire can name on the rest of this site: every record (1: still under review) and every document of the reader, by its id. Nothing but names and dates."""
+    records = [[e["id"], e["title"], e["date"]["display"], *([1] if e["status"] != "published" else [])] for e in read("events.json")]
+    docs = [[d["id"], d["title"]["en"], d["title"]["es"], d["date"]["en"], d["date"]["es"], d["small"]] for d in read("documents.json")["documents"]]
+    text = json.dumps({"events": records, "docs": docs}, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/names.json").write_text(text, encoding="utf-8")
+    return hashlib.sha256(text.encode()).hexdigest()[:10]
+
 SHORT = "This is a short list. The tradition keeps more days than these."
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
@@ -438,16 +445,16 @@ def write(header, seo, version):
     days, site = read("sanctuary-calendar.json"), read("site.json"); check_calendar(days, practices["traditions"]); check_spanish()
     versioned = lambda f: f"data/{f}?v=" + hashlib.sha256((ROOT / "data" / f).read_bytes()).hexdigest()[:10]
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
-    mine = [ROOT / "assets/css/sanctuary.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
+    mine = [ROOT / "assets/css/sanctuary.css", ROOT / "assets/css/sanctuary-easel.css", ROOT / "assets/css/sanctuary-grimoire.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
     three = "assets/vendor/three/"
     room = [three + "three.core.min.js", three + "three.module.min.js", *(f"assets/js/sanctuary/{s}.js{v}" for s in ROOM)]
-    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "shelves", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "shelves", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "names": "assets/sanctuary/names.json?v=" + names(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}, **{f"./assets/js/observatory/{s}.js": f"./assets/js/observatory/{s}.js?v={sky_version()}" for s in ["catalog", "frames", "orbits", "places", "time"]}}})  # the real stars, for the place under the stars
     # The large picture is asked for first of all: left to itself, a phone fetches some twenty scripts before it. A phone sees only the middle of the wide picture, so it gets the middle.
     # The import map has to come before anything that is loaded with it. The files that the page's own script names one after another are asked for at once.
-    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench"])])
+    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench", "drawing", "easel", "grimoire"])])
     later = "".join(f"<li><h3>{es(a, b)}</h3><p data-tx>{e_(c)}</p></li>" for a, b, c in data["later"])
     moving = f'<section class="s-moving"><p><b>{es(f"This site is moving to {e_(site['moving_to'])}.", f"Este sitio se muda a {site['moving_to']}.")}</b> {es("If you wrote or arranged anything in the Sanctuary, enter it, open your journal, choose Copies, and save a copy as a file. You can open that file at the new address. A browser does not take saved things along by itself.", "Si has escrito o dispuesto algo en el Santuario, entra, abre tu diario, elige Copias y guarda una copia en un archivo. Podrás abrir ese archivo en la nueva dirección. Un navegador no se lleva por sí solo lo guardado.")}</p></section>' if site.get("moving_to") else ""
     # The library. Each part is written under its own tab, so that an entry knows where it stands. Related entries are filled in last, when every name is known.
