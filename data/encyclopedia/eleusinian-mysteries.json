@@ -178,5 +178,22 @@
     "Escrito"
    ]
   }
- ]
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/eleusinian-mysteries.webp",
+  "small": "assets/sanctuary/encyclopedia/eleusinian-mysteries-small.webp",
+  "w": 633,
+  "h": 920,
+  "alt": [
+   "A marble relief of two robed women on either side of a naked boy",
+   "Relieve de mármol con dos mujeres con túnica a ambos lados de un muchacho desnudo"
+  ],
+  "text": [
+   "Demeter with a scepter, Persephone, and between them a boy who is thought to be Triptolemos. A Roman copy, about 27 BCE to 14 CE, of a Greek relief found at Eleusis. It shows the myth, not the secret rite.",
+   "Deméter con un cetro, Perséfone y, entre ellas, un muchacho que se cree que es Triptólemo. Copia romana, hacia 27 a. C. a 14 d. C., de un relieve griego hallado en Eleusis. Muestra el mito, no el rito secreto."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/248899",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
 }

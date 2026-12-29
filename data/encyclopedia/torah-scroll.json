@@ -1,0 +1,247 @@
+{
+ "id": "torah-scroll",
+ "sort": "object",
+ "group": "manuscripts",
+ "title": [
+  "The Torah scroll",
+  "El rollo de la Torá"
+ ],
+ "line": [
+  "Written by hand, letter by letter. When it can no longer be read, it is buried.",
+  "Escrito a mano, letra por letra. Cuando ya no se puede leer, se entierra."
+ ],
+ "also": [
+  {
+   "name": "ספר תורה",
+   "lang": "he",
+   "means": [
+    "sefer Torah, “book of the Torah”",
+    "séfer Torá, «libro de la Torá»"
+   ]
+  },
+  {
+   "name": "סופר",
+   "lang": "he",
+   "means": [
+    "sofer, the scribe; a woman who writes is a soferet",
+    "sofer, el escriba; la mujer que escribe es una soferet"
+   ]
+  }
+ ],
+ "where": [
+  "Synagogues around the world",
+  "Sinagogas de todo el mundo"
+ ],
+ "when": [
+  "The oldest complete one known was written between 1155 and 1225",
+  "El más antiguo completo que se conoce se escribió entre 1155 y 1225"
+ ],
+ "year": 1190,
+ "ours": {
+  "none": [
+   "The scroll in the Sanctuary is blank and is no Torah scroll. A true one is written by a scribe, under rules a screen cannot keep.",
+   "El rollo del Santuario está en blanco y no es un rollo de la Torá. Uno verdadero lo escribe un escriba, con reglas que una pantalla no puede cumplir."
+  ]
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "In 2013 Mauro Perani found that a scroll in the library of Bologna, listed as of the 17th century, was written between 1155 and 1225. Its script and two radiocarbon tests agree. It is 36 meters long [1].",
+     "En 2013 Mauro Perani descubrió que un rollo de la biblioteca de Bolonia, catalogado como del siglo XVII, se escribió entre 1155 y 1225. Su escritura y dos pruebas de radiocarbono coinciden. Mide 36 metros [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Some 62 sheets or more of parchment, from the skin of a kosher animal, are sewn together with sinew and fixed to two wooden rollers. The ink is black, the pen a feather or a reed. No iron may touch it [2][3].",
+     "Unas 62 hojas o más de pergamino, de la piel de un animal kosher, se cosen con tendón y se fijan a dos rodillos de madera. La tinta es negra, y se escribe con pluma de ave o caña. No puede tocarlo el hierro [2][3]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The scribe copies from another text, never from memory, and says each word aloud first. There are 304,805 letters, and one missing letter makes the scroll unfit. The scribe does not sign it [2][3].",
+     "El escriba copia de otro texto, nunca de memoria, y dice antes cada palabra en voz alta. Hay 304 805 letras, y si falta una el rollo no es válido. El escriba no lo firma [2][3]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "It is read aloud in the synagogue. Between readings it is dressed in a cover and kept with care [3].",
+     "Se lee en voz alta en la sinagoga. Entre lecturas se viste con una funda y se guarda con cuidado [3]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "It is the most sacred object of Jewish life. Tradition holds that Moses received the Torah from God, and that every Jew is to write one, or have a share in one [3].",
+     "Es el objeto más sagrado de la vida judía. La tradición sostiene que Moisés recibió la Torá de Dios, y que cada judío debe escribir una o participar en una [3]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "Many scholars of the Bible hold that the text was put together from several sources [3].",
+     "Muchos especialistas en la Biblia sostienen que el texto se formó a partir de varias fuentes [3]."
+    ]
+   }
+  ],
+  "people": [
+   {
+    "proof": "found",
+    "text": [
+     "A scroll that is worn out goes to a genizah, a place for texts that may not be thrown away, and from there to a Jewish cemetery [4].",
+     "Un rollo gastado va a una guenizá, un lugar para textos que no se pueden tirar, y de allí a un cementerio judío [4]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "Under German occupation the scrolls of the emptied synagogues of Bohemia and Moravia were gathered in Prague. In 1964, 1,564 of them came to Westminster Synagogue in London. Some held hidden messages of despair [5].",
+     "Bajo la ocupación alemana, los rollos de las sinagogas vaciadas de Bohemia y Moravia se reunieron en Praga. En 1964, 1564 de ellos llegaron a la sinagoga de Westminster, en Londres. Algunos llevaban escondidos mensajes de desesperación [5]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "They were examined one by one. Those that could be repaired went back into use, and others stand as memorials in synagogues, schools and museums around the world [5].",
+     "Se examinaron uno a uno. Los que se podían reparar volvieron a usarse, y otros están como memoriales en sinagogas, escuelas y museos de todo el mundo [5]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Nobody touches the writing with a bare hand, and a scroll is never put on the floor. A museum or synagogue will tell you what is allowed.",
+     "Nadie toca la escritura con la mano desnuda, y un rollo nunca se deja en el suelo. El museo o la sinagoga te dirá qué se permite."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "It is often told that the Nazis wanted the scrolls for a “museum of an extinct race”. The source we read gives it only as what is believed [5].",
+     "Se cuenta a menudo que los nazis querían los rollos para un «museo de una raza extinguida». La fuente que leímos lo da solo como algo que se cree [5]."
+    ]
+   },
+   {
+    "proof": "unknown",
+    "text": [
+     "How the scroll of Bologna came to that library is not known.",
+     "No se sabe cómo llegó el rollo de Bolonia a esa biblioteca."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "“Oldest” Torah Scroll Unearthed in Italy Library",
+   "who": "The Forward, 2013",
+   "url": "https://forward.com/news/breaking-news/177557/oldest-torah-scroll-unearthed-in-italy-library",
+   "kind": "press",
+   "read": "2026-12-29",
+   "for": [
+    "the scroll of Bologna",
+    "el rollo de Bolonia"
+   ]
+  },
+  {
+   "title": "How Is the Torah Made?",
+   "who": "Chabad.org",
+   "url": "https://www.chabad.org/library/article_cdo/aid/339590/jewish/How-Is-the-Torah-Made.htm",
+   "kind": "community",
+   "read": "2026-12-29",
+   "for": [
+    "the rules of writing",
+    "las reglas de la escritura"
+   ]
+  },
+  {
+   "title": "The making of a Torah scroll",
+   "who": "The Contemporary Jewish Museum, San Francisco",
+   "url": "https://www.thecjm.org/learn_resources/316",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "the scribe’s work, and what the scroll means",
+    "el trabajo del escriba y lo que significa el rollo"
+   ]
+  },
+  {
+   "title": "Ask the Expert: Burying the Genizah",
+   "who": "My Jewish Learning",
+   "url": "https://www.myjewishlearning.com/article/ask-the-expert-burying-the-genizah/",
+   "kind": "community",
+   "read": "2026-12-29",
+   "for": [
+    "what happens to a worn-out scroll",
+    "qué pasa con un rollo gastado"
+   ]
+  },
+  {
+   "title": "The Czech Memorial Scrolls",
+   "who": "Jewish Virtual Library",
+   "url": "https://www.jewishvirtuallibrary.org/the-czech-memorial-scrolls",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the 1,564 scrolls from Prague",
+    "los 1564 rollos de Praga"
+   ]
+  }
+ ],
+ "refs": [
+  "about:scroll",
+  "faith:judaism"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/judaism.html",
+   [
+    "Judaism",
+    "Judaísmo"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/torah-scroll.webp",
+  "small": "assets/sanctuary/encyclopedia/torah-scroll-small.webp",
+  "w": 900,
+  "h": 700,
+  "alt": [
+   "A silver crown with gilded ornaments in relief",
+   "Corona de plata con adornos dorados en relieve"
+  ],
+  "text": [
+   "Not the scroll but its crown, which was set on it in the synagogue. Silver, by Andrea Zambelli, Venice, about 1740 to 1750. Gabriel Trieste gave it to his congregation in Padua in the 19th century.",
+   "No es el rollo, sino la corona que se le ponía en la sinagoga. Plata, de Andrea Zambelli, Venecia, hacia 1740 a 1750. Gabriel Trieste la regaló a su congregación de Padua en el siglo XIX."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/239512",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

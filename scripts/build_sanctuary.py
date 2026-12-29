@@ -180,8 +180,8 @@ def search_index():
         for l in volume(v): put(l["title"][0], l["title"][1], f"#lesson={l['id']}", f"A lesson of the Learning Grimoire: {l['topic'][0]}", f"Una lección del grimorio: {l['topic'][1]}", "lesson learn course grimoire " + l["topic"][0] + " " + " ".join(w[0][0] for w in l["words"]))
     for b in old_books(): put(b["title"][0], b["title"][1], f"#book={b['id']}", f"{b['by'][0]}, {b['year']}. An old book to open page by page, with our notes", f"{b['by'][1]}, {b['year']}. Un libro antiguo para abrir página a página, con nuestras notas", "historical library manuscript scan grimoire occult magic book " + " ".join(p["name"][0] for p in b["pages"]))
     put("Historical library", "Biblioteca histórica", "#inside=books", "Old books of magic, page by page: who wrote them, how we know, and what is only legend", "Libros antiguos de magia, página a página: quién los escribió, cómo lo sabemos y qué es solo leyenda", "historical library manuscripts old books scans grimoires occult Agrippa Solomon Barrett")
-    for e in entries(): put(e["title"][0], e["title"][1], f"#entry={e['id']}", "Ritual encyclopedia: " + e["line"][0], "Enciclopedia de rituales: " + e["line"][1], "ritual encyclopedia history evidence sources " + " ".join([e["group"], e["where"][0], *(a["name"] for a in e["also"])]))
-    put("Ritual encyclopedia", "Enciclopedia de rituales", "#inside=encyclopedia", "What people have done, why they say they did it, and how we know", "Qué ha hecho la gente, por qué dice que lo hizo y cómo lo sabemos", "rituals ceremonies rites encyclopedia prayer pilgrimage purification funeral initiation offering festival history evidence")
+    for e in entries(): put(e["title"][0], e["title"][1], f"#entry={e['id']}", "Encyclopedia: " + e["line"][0], "Enciclopedia: " + e["line"][1], e["sort"] + " encyclopedia history evidence sources " + " ".join([e["group"], e["where"][0], *(a["name"] for a in e["also"])]))
+    put("Encyclopedia of rituals and objects", "Enciclopedia de rituales y objetos", "#inside=encyclopedia", "What people have done and with what, why they say they did it, and how we know", "Qué ha hecho la gente y con qué, por qué dice que lo hizo y cómo lo sabemos", "objects artifacts rituals ceremonies rites encyclopedia prayer pilgrimage purification funeral initiation offering festival history evidence")
     put("The Our Atrocities Grimoire", "El grimorio de Our Atrocities", "#inside=learn", "Free lessons on humanity’s spiritual history, each around one piece of evidence", "Lecciones gratuitas sobre la historia espiritual de la humanidad, cada una en torno a una prueba", "learning grimoire lessons course curriculum religion magic ritual")
     put("Research library", "Biblioteca de investigación", "#library", "The Sanctuary’s objects, practices, traditions, signs, days and places, with their sources", "Los objetos, prácticas, tradiciones, signos, días y lugares del Santuario, con sus fuentes", "research library encyclopedia sources objects practices traditions divination sacred days environments")
     put("Sources of the research library", "Fuentes de la biblioteca de investigación", "#sources", "Every source the Sanctuary’s library cites, with the entries that cite it", "Todas las fuentes que cita su biblioteca, con las entradas que las citan", "sources references bibliography citations")
@@ -332,15 +332,19 @@ def bookshelf():
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 ENTRY = {"id", "sort", "group", "title", "line", "also", "where", "when", "year", "claims", "sources", "refs", "practices", "links", "history"}
-MUST = ("first", "done", "aim", "care", "limits")  # Every ritual says how old it is as far as we know, what happens, what it is for, how to treat it with respect, and what is not known
+MUST = {"ritual": ("first", "done", "aim", "care", "limits"), "object": ("first", "made", "done", "aim", "care", "limits")}  # Every entry says how old it is as far as we know, what happens (or how a thing was made and used), what it is for, how to treat it with respect, and what is not known
 
 def entries(): return [json.loads((ROOT / "data/encyclopedia" / f"{i}.json").read_text(encoding="utf-8")) for i in read("encyclopedia.json")["entries"]]
 def check_entry(e, book, refs, rituals):
     """An entry says everything in both languages, and each statement carries what it rests on. What is documented, read by scholars, believed or disputed names its source."""
     who = f"data/encyclopedia/{e.get('id')}.json"
-    if not ENTRY <= set(e) or set(e) - ENTRY - {"picture"}: raise SystemExit(f"{who} needs exactly these parts: {sorted(ENTRY)}, and may have a picture")
-    if e["group"] not in [g["id"] for g in book["groups"]] or set(MUST) - set(e["claims"]): raise SystemExit(f"{who} has an unknown group, or lacks one of {MUST}")
+    need = ENTRY | ({"ours"} if e.get("sort") == "object" else set())
+    if not need <= set(e) or set(e) - need - {"picture"}: raise SystemExit(f"{who} needs exactly these parts: {sorted(need)}, and may have a picture")
+    if e["group"] not in [g["id"] for g in book["groups"] if g["sort"] == e["sort"]] or set(MUST[e["sort"]]) - set(e["claims"]): raise SystemExit(f"{who} has an unknown group, or lacks one of {MUST[e['sort']]}")
     claims = [(k, c) for k, v in e["claims"].items() for c in v]; pairs = [e["title"], e["line"], e["where"], e["when"], *(a["means"] for a in e["also"]), *(c["text"] for _, c in claims), *(s["for"] for s in e["sources"]), *(n for _, n in e["links"]), *(h["what"] for h in e["history"])]
+    if "ours" in e:  # Either the thing of ours that can be laid on the altar, or why there is none
+        if set(e["ours"]) == {"none"}: pairs.append(e["ours"]["none"])
+        elif set(e["ours"]) != {"thing"} or e["ours"]["thing"] not in read("sanctuary.json")["things"]: raise SystemExit(f"{who}: ours names a thing of the altar, or says in both languages why there is none")
     if "picture" in e: pairs += [e["picture"]["alt"], e["picture"]["text"]]; (ROOT / e["picture"]["src"]).stat()
     for pair in pairs:
         if len(pair) != 2 or not all(x.strip() for x in pair): raise SystemExit(f"{who} has a text in one language only: {pair}")
@@ -361,9 +365,15 @@ def encyclopedia():
     if {p for g in book["groups"] for p in g["practices"]} - rituals: raise SystemExit("data/encyclopedia.json names a practice that does not exist")
     count = lambda e: {k: n for k in book["proof"] if (n := sum(c["proof"] == k for v in e["claims"].values() for c in v))}
     stamp = lambda i: f"data/encyclopedia/{i}.json?v=" + hashlib.sha256((ROOT / f"data/encyclopedia/{i}.json").read_bytes()).hexdigest()[:10]
-    book["entries"] = [{k: e[k] for k in ("id", "group", "title", "line", "also", "where", "when")} | {"count": count(e), "file": stamp(e["id"])} | ({"picture": e["picture"]["small"]} if "picture" in e else {}) for e in all_]
+    book["entries"] = [{k: e[k] for k in ("id", "sort", "group", "title", "line", "also", "where", "when")} | {"count": count(e), "file": stamp(e["id"])} | ({"picture": e["picture"]["small"]} if "picture" in e else {}) for e in all_]
     book["named"] = {r: named[r] for e in all_ for r in e["refs"]}; book.pop("_note"); text = json.dumps(book, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/encyclopedia.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
+
+MORE = "More in the encyclopedia"
+def further(data):
+    """What the library says about a thing of the altar leads on to the entry of the encyclopedia about the real ones."""
+    for e in entries():
+        if thing := e.get("ours", {}).get("thing"): next(l for l in data["learn"] if l["id"] == data["things"][thing][2])["links"].insert(0, [f"#entry={e['id']}", MORE])
 
 def names():
     """assets/sanctuary/names.json: what a page of My Grimoire can name on the rest of this site: every record (1: still under review), every document of the reader, every lesson and every old book with the pages we show, by its id. Nothing but names and dates."""
@@ -542,7 +552,7 @@ def long_texts():
     put = lambda where, *texts: out.extend((where, x) for x in texts if x)
     for l in data["learn"] + d["systems"] + d["history"]: put(l["id"], *l["text"], l["here"], *l.get("fair", []))
     for l in data["learn"] + d["systems"] + d["history"] + p["traditions"]: put(l["id"], *(n for _, n in l["links"]))
-    put("later", *(x[2] for x in data["later"]))
+    put("encyclopedia", MORE); put("later", *(x[2] for x in data["later"]))
     for x in p["traditions"]: put(x["id"], *x["text"].values(), x.get("closed"))
     for x in p["rituals"]: put(x["id"], x["intention"], *x["about"], x["here"], x.get("safety"), *(s.get(k) for s in x["steps"] for k in ("title", "text", "quote", "by")))
     put("sky", *c["sky"]["text"], c["sky"]["here"], SHORT)
@@ -569,7 +579,7 @@ def check_spanish():
     if old: print(f"{who}: {len(old)} texts whose English is no longer there, such as: {min(old)[:70]}")
 
 def write(header, seo, version):
-    data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data); check_tarot(read("sanctuary-tarot.json"))
+    data, practices = read("sanctuary.json"), read("sanctuary-practices.json"); check(data); check_practices(practices, data); check_tarot(read("sanctuary-tarot.json")); further(data)
     signs = read("sanctuary-divination.json"); check_divination(signs, read("sanctuary-iching.json")["hexagrams"], data)
     days, site = read("sanctuary-calendar.json"), read("site.json"); check_calendar(days, practices["traditions"]); check_spanish()
     versioned = lambda f: f"data/{f}?v=" + hashlib.sha256((ROOT / "data" / f).read_bytes()).hexdigest()[:10]
