@@ -1,0 +1,2912 @@
+{
+ "about": "Volume II of the Learning Grimoire. How a lesson is built: docs/grimoire-lessons.md. scripts/build_sanctuary.py checks it.",
+ "lessons": [
+  {
+   "id": "the-first-signature",
+   "minutes": 9,
+   "title": [
+    "The first author with a name",
+    "La primera autora con nombre"
+   ],
+   "topic": [
+    "Ancient civilizations",
+    "Civilizaciones antiguas"
+   ],
+   "open": [
+    "Somebody made up the oldest songs and stories, and we shall never know who. Then, in a city in the south of what is now Iraq, a poem says “I, Enheduanna”. She was a priestess and a king’s daughter, and she may be the first writer whose name we know. May be: that is the interesting part.",
+    "Alguien inventó las canciones y las historias más antiguas, y nunca sabremos quién. Después, en una ciudad del sur de lo que hoy es Irak, un poema dice «Yo, Enheduanna». Era sacerdotisa e hija de un rey, y puede que sea la primera persona que escribe y cuyo nombre conocemos. Puede que sea: ahí está lo interesante."
+   ],
+   "plain": [
+    [
+     "Sargon ruled a string of cities that had been separate, with two main languages, Sumerian and Akkadian. He made his daughter Enheduanna high priestess of the moon god Nanna in the city of Ur [1].",
+     "Sargón gobernaba una serie de ciudades antes separadas, con dos lenguas principales, el sumerio y el acadio. Nombró a su hija Enheduanna gran sacerdotisa del dios lunar Nanna en la ciudad de Ur [1]."
+    ],
+    [
+     "Two groups of poems carry her name: songs to the goddess Inanna, and 42 short hymns, each to one city’s temple [1]. Read together, the hymns make many cities look like one country.",
+     "Dos grupos de poemas llevan su nombre: cantos a la diosa Inanna y 42 himnos breves, cada uno al templo de una ciudad [1]. Leídos juntos, los himnos hacen que muchas ciudades parezcan un solo país."
+    ]
+   ],
+   "history": [
+    [
+     "In ancient Mesopotamia a temple was no private matter. The Assyriologist Benjamin Foster says of Sargon: “He made religion and the state into family affairs” [1]. A priestess who was the king’s daughter served the god and the throne at once.",
+     "En la antigua Mesopotamia un templo no era un asunto privado. El asiriólogo Benjamin Foster dice de Sargón: «He made religion and the state into family affairs», es decir, convirtió la religión y el Estado en asuntos de familia [1]. Una sacerdotisa que era hija del rey servía a la vez al dios y al trono."
+    ],
+    [
+     "The poems were loved for a long time. More than forty copies were found among school tablets in the city of Nippur, where pupils learned to write by copying them [2].",
+     "Los poemas gustaron durante mucho tiempo. Se hallaron más de cuarenta copias entre las tablillas escolares de la ciudad de Nippur, donde los alumnos aprendían a escribir copiándolos [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The disk of Enheduanna",
+     "El disco de Enheduanna"
+    ],
+    "picture": {
+     "src": "assets/museum/origins-of-belief/enheduanna-disk-960.webp",
+     "w": 960,
+     "h": 917,
+     "credit": "Mefman00",
+     "license": "CC BY 4.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Disk_of_Enheduanna_(2).jpg",
+     "alt": [
+      "A round disk of pale stone with a carved band of four people at an altar. The tallest wears a layered dress.",
+      "Un disco redondo de piedra clara con una franja tallada de cuatro personas ante un altar. La más alta lleva un vestido de capas."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A disk of pale calcite, about 25 centimeters across and 7 thick [3]",
+       "Un disco de calcita clara, de unos 25 centímetros de ancho y 7 de grosor [3]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "About 2300 BCE [3]",
+       "Hacia 2300 antes de nuestra era [3]"
+      ]
+     ],
+     [
+      [
+       "Found",
+       "Hallado"
+      ],
+      [
+       "At Ur, in the house of the priestesses, during the dig of 1926 to 1927 [1][3]",
+       "En Ur, en la casa de las sacerdotisas, durante la excavación de 1926 a 1927 [1][3]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The front shows a rite in the open air. A priest pours a drink offering on an altar. The person behind him is taller than everyone else and wears a dress of many layers: this is Enheduanna. The writing on the back names her as wife of the god Nanna and daughter of Sargon [4].",
+      "La parte delantera muestra un rito al aire libre. Un sacerdote vierte una ofrenda líquida sobre un altar. La persona que está detrás es más alta que las demás y lleva un vestido de muchas capas: es Enheduanna. El texto del reverso la llama esposa del dios Nanna e hija de Sargón [4]."
+     ],
+     [
+      "So the woman was real, and she lived in this time. The disk is not a poem, though, and says nothing about poems.",
+      "Así que la mujer existió, y vivió en esa época. Pero el disco no es un poema, y no dice nada de poemas."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Named by the work",
+      "Nombrada por la obra"
+     ],
+     "text": [
+      "Enheduanna’s name stands inside the poem, like a voice. The poem speaks of her troubles as well as of the goddess.",
+      "El nombre de Enheduanna está dentro del poema, como una voz. El poema habla de sus penas además de la diosa."
+     ]
+    },
+    {
+     "name": [
+      "Named by others",
+      "Nombrados por otros"
+     ],
+     "text": [
+      "Many sacred texts were given an author later, by readers. Moses, Homer and Orpheus are three names to which later ages gave great works.",
+      "A muchos textos sagrados los lectores les dieron autor más tarde. Moisés, Homero y Orfeo son tres nombres a los que épocas posteriores atribuyeron grandes obras."
+     ]
+    },
+    {
+     "name": [
+      "Not named at all",
+      "Sin nombre"
+     ],
+     "text": [
+      "The hymns of most peoples have no author. That can mean that nobody remembered, or that the maker’s name was thought to be beside the point.",
+      "Los himnos de la mayoría de los pueblos no tienen autor. Puede significar que nadie lo recordaba, o que se pensaba que el nombre no importaba."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "Here is the evidence, piece by piece. After each piece, say how sure you are.",
+     "Aquí están las pruebas, una a una. Después de cada una, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "Enheduanna wrote the poems that carry her name.",
+     "Enheduanna escribió los poemas que llevan su nombre."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "The disk shows that a priestess of this name lived at Ur in Sargon’s time [3].",
+      "El disco muestra que una sacerdotisa con este nombre vivió en Ur en tiempos de Sargón [3]."
+     ],
+     [
+      "A long poem to Inanna says “I, Enheduanna” in its own lines [1].",
+      "Un largo poema a Inanna dice «Yo, Enheduanna» en sus propios versos [1]."
+     ],
+     [
+      "No copy from her lifetime is known. About a hundred tablets survive, all from after her death, some as much as 500 years later [1].",
+      "No se conoce ninguna copia de su época. Quedan unas cien tablillas, todas posteriores a su muerte, algunas hasta 500 años después [1]."
+     ],
+     [
+      "A few of the temple hymns were clearly added later in her name, about temples built after she died [2].",
+      "Algunos de los himnos se añadieron claramente más tarde en su nombre, sobre templos construidos después de su muerte [2]."
+     ]
+    ],
+    "end": [
+     "Careful people stop in different places. Many scholars accept her as the author, at least of the songs to Inanna. Her translator Sophus Helle says it is possible that she did not compose them, and that they were credited to her later [2]. Everyone agrees that ancient readers believed in an author, and that she was a woman.",
+     "Las personas prudentes se detienen en puntos distintos. Muchos especialistas la aceptan como autora, al menos de los cantos a Inanna. Su traductor Sophus Helle dice que es posible que no los compusiera y que se los atribuyeran más tarde [2]. En lo que todos coinciden es en que los lectores antiguos creían en una autora, y que era una mujer."
+    ]
+   },
+   "own": [
+    "Is there a prayer, a song or a saying in your family that has no known author? Would it mean more or less to you if you knew the name?",
+    "¿Hay en tu familia una oración, una canción o un dicho sin autor conocido? ¿Significaría más o menos para ti si supieras el nombre?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "What does the disk prove?",
+      "¿Qué demuestra el disco?"
+     ],
+     "options": [
+      [
+       [
+        "That Enheduanna wrote the poems.",
+        "Que Enheduanna escribió los poemas."
+       ],
+       [
+        "The disk names a priestess. It does not mention poems.",
+        "El disco nombra a una sacerdotisa. No menciona poemas."
+       ],
+       0
+      ],
+      [
+       [
+        "That she lived, and what her office was.",
+        "Que existió, y cuál era su cargo."
+       ],
+       [
+        "Yes. It is strong evidence for the person, and only that.",
+        "Sí. Es una prueba fuerte de la persona, y solo de eso."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why would a king want one hymn for every city’s temple?",
+      "¿Por qué querría un rey un himno para el templo de cada ciudad?"
+     ],
+     "options": [
+      [
+       [
+        "Because all the cities had the same god.",
+        "Porque todas las ciudades tenían el mismo dios."
+       ],
+       [
+        "They did not. Each hymn honors a different one.",
+        "No era así. Cada himno honra a uno distinto."
+       ],
+       0
+      ],
+      [
+       [
+        "A collection can make separate cities feel like one realm.",
+        "Una colección puede hacer que ciudades separadas se sientan un solo reino."
+       ],
+       [
+        "Yes, that is how many scholars read it. Sincere worship and politics can live in one poem.",
+        "Sí, así lo leen muchos especialistas. La devoción sincera y la política caben en un mismo poema."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Votive",
+      "Votivo"
+     ],
+     [
+      "Given to a god, often with the giver’s name on it.",
+      "Entregado a un dios, a menudo con el nombre de quien lo da."
+     ]
+    ],
+    [
+     [
+      "Attribution",
+      "Atribución"
+     ],
+     [
+      "Saying who made a work. It can be the maker’s own claim or a later guess.",
+      "Decir quién hizo una obra. Puede ser lo que afirma su autor o una suposición posterior."
+     ]
+    ],
+    [
+     [
+      "Libation",
+      "Libación"
+     ],
+     [
+      "A drink poured out as an offering.",
+      "Una bebida que se derrama como ofrenda."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The disk was found broken and was restored in haste. A scholar has argued that the restorer gave Enheduanna a rolled cap where she once wore a tall, pointed hat [2]. So even this famous picture of her is partly the work of the 1920s.",
+    "El disco se halló roto y se restauró deprisa. Una especialista sostiene que el restaurador le puso a Enheduanna un gorro enrollado donde antes llevaba un tocado alto y puntiagudo [2]. Así que incluso esta famosa imagen suya es en parte obra de los años veinte."
+   ],
+   "sources": [
+    {
+     "title": "The Akkadians: Enheduanna, poet and politician",
+     "who": "Archaeology Magazine, November/December 2022",
+     "url": "https://archaeology.org/issues/november-december-2022/features/akkadians-enheduanna-poet-politician/",
+     "read": "2026-12-29",
+     "for": [
+      "her life, the poems, the late copies and the words of Benjamin Foster",
+      "su vida, los poemas, las copias tardías y las palabras de Benjamin Foster"
+     ]
+    },
+    {
+     "title": "Wreckage of Ellipses",
+     "who": "Anna Della Subin, London Review of Books, 2024",
+     "url": "https://lrb.co.uk/the-paper/v46/n03/anna-della-subin/wreckage-of-ellipses",
+     "read": "2026-12-29",
+     "for": [
+      "the doubts about the author, the school copies and the restored hat",
+      "las dudas sobre la autoría, las copias escolares y el tocado restaurado"
+     ]
+    },
+    {
+     "title": "Disk of Enheduanna, B16665",
+     "who": "Penn Museum, University of Pennsylvania",
+     "url": "https://collections.penn.museum/collections/object/293415",
+     "read": "2026-12-29",
+     "for": [
+      "size, date and place of the find",
+      "el tamaño, la fecha y el lugar del hallazgo"
+     ]
+    },
+    {
+     "title": "Disk of Enheduanna",
+     "who": "The Morgan Library & Museum",
+     "url": "https://www.themorgan.org/exhibitions/online/she-who-wrote/disk-enheduanna",
+     "read": "2026-12-29",
+     "for": [
+      "what the picture shows and what the writing says",
+      "qué muestra la imagen y qué dice el texto"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "museum/origins-of-belief.html",
+     [
+      "Film: Humanity, the Origins of Belief",
+      "Película: La humanidad, los orígenes de la creencia"
+     ]
+    ],
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ]
+   ],
+   "about": [
+    "about:altar",
+    "about:moon"
+   ]
+  },
+  {
+   "id": "words-for-a-dead-king",
+   "minutes": 8,
+   "title": [
+    "Words for a dead king",
+    "Palabras para un rey muerto"
+   ],
+   "topic": [
+    "Early documented spiritual traditions",
+    "Primeras tradiciones espirituales documentadas"
+   ],
+   "open": [
+    "Under a worn-down pyramid at Saqqara in Egypt there is a room where the walls talk. From the floor to the stars on the ceiling they are covered in columns of small blue signs. They speak to one man, King Unas, and what they tell him is that he is not dead.",
+    "Bajo una pirámide desgastada de Saqqara, en Egipto, hay una sala donde las paredes hablan. Desde el suelo hasta las estrellas del techo están cubiertas de columnas de pequeños signos azules. Hablan a un solo hombre, el rey Unas, y lo que le dicen es que no está muerto."
+   ],
+   "plain": [
+    [
+     "The Pyramid Texts are among the oldest religious writings we have. They are sayings to be spoken: to protect the dead king, to feed him and to help him rise to the sky [1][2].",
+     "Los Textos de las Pirámides están entre los escritos religiosos más antiguos que tenemos. Son fórmulas para decir en voz alta: para proteger al rey muerto, alimentarlo y ayudarlo a subir al cielo [1][2]."
+    ],
+    [
+     "Together more than 800 sayings are known. No pyramid has them all. Unas has 226 by one count and 228 by another [1][3].",
+     "En conjunto se conocen más de 800 fórmulas. Ninguna pirámide las tiene todas. Unas tiene 226 según un recuento y 228 según otro [1][3]."
+    ]
+   ],
+   "history": [
+    [
+     "Unas was the last king of the Fifth Dynasty, and died in the middle of the 24th century BCE [3]. His pyramid is the first with writing inside. The words are older than the wall: scholars think they were gathered from earlier sources, some of them only spoken [1].",
+     "Unas fue el último rey de la Quinta Dinastía y murió a mediados del siglo XXIV antes de nuestra era [3]. Su pirámide es la primera con textos dentro. Las palabras son más antiguas que la pared: los especialistas creen que se reunieron de fuentes anteriores, algunas solo habladas [1]."
+    ],
+    [
+     "Later kings, and then some queens, had them carved too. In time people outside the royal family used such words. They went on into the Coffin Texts and the Book of the Dead [1]. A privilege of one man had become a hope for many.",
+     "Después las hicieron grabar otros reyes, y luego algunas reinas. Con el tiempo usaron palabras así personas ajenas a la familia real. Siguieron vivas en los Textos de los Sarcófagos y en el Libro de los Muertos [1]. Lo que era privilegio de un hombre se había vuelto esperanza de muchos."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The burial chamber of Unas",
+     "La cámara funeraria de Unas"
+    ],
+    "picture": {
+     "src": "assets/photos/burial-chamber-in-unas-pyramid-473a40.webp",
+     "w": 900,
+     "h": 1200,
+     "credit": "Vincent Brown",
+     "license": "CC BY 2.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Burial_chamber_in_Unas%27_pyramid.jpg",
+     "alt": [
+      "A stone chamber with a peaked ceiling of carved stars. Columns of small hieroglyphs cover the gable, and painted patterns the wall below.",
+      "Una cámara de piedra con techo a dos aguas de estrellas talladas. Columnas de pequeños jeroglíficos cubren el frontón, y motivos pintados el muro de abajo."
+     ]
+    },
+    "quote": [
+     [
+      "O Unas, you have not gone dead, you have gone alive to sit on the throne of Osiris.",
+      "Oh Unas, no te has ido muerto, te has ido vivo a sentarte en el trono de Osiris."
+     ],
+     [
+      "Utterance 213, a modernized version of Alexandre Piankoff’s translation [4].",
+      "Fórmula 213, según una versión modernizada de la traducción inglesa de Alexandre Piankoff [4]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "Read it as a sentence spoken by a priest beside a body. Everybody in the room could see that the king was dead. The words do not report a fact. They try to make one.",
+      "Léela como una frase que dice un sacerdote junto a un cuerpo. Todos en la sala veían que el rey estaba muerto. Las palabras no informan de un hecho. Intentan crearlo."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Ancient Egypt",
+      "Antiguo Egipto"
+     ],
+     "text": [
+      "The aim was to become an akh, an “effective spirit”, able to act and to live on [1].",
+      "La meta era convertirse en un aj, un «espíritu eficaz», capaz de actuar y de seguir viviendo [1]."
+     ]
+    },
+    {
+     "name": [
+      "Ancient Mesopotamia",
+      "Antigua Mesopotamia"
+     ],
+     "text": [
+      "In the story of Gilgamesh a king goes looking for endless life and comes home without it. The two neighbors gave the same fear very different answers.",
+      "En la historia de Gilgamesh un rey busca la vida sin fin y vuelve a casa sin ella. Dos vecinos dieron respuestas muy distintas al mismo miedo."
+     ]
+    },
+    {
+     "name": [
+      "Words that act",
+      "Palabras que actúan"
+     ],
+     "text": [
+      "A blessing, a vow and a verdict also do something by being said. Ask of any sacred text: does it describe, or does it act?",
+      "Una bendición, un voto y una sentencia también hacen algo al decirse. Pregunta a todo texto sagrado: ¿describe, o actúa?"
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Four lines from the walls. What is each one for?",
+     "Cuatro líneas de las paredes. ¿Para qué sirve cada una?"
+    ],
+    "bins": [
+     [
+      "To protect him",
+      "Para protegerlo"
+     ],
+     [
+      "To feed him",
+      "Para alimentarlo"
+     ],
+     [
+      "To raise him",
+      "Para elevarlo"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "“Let your two poison glands be in the ground!”",
+       "«¡Que tus dos glándulas de veneno estén en la tierra!»"
+      ],
+      "bin": 0,
+      "reply": [
+       "Said to a snake [4]. A tomb in the desert had real snakes, and the next world was thought to have its own.",
+       "Se le dice a una serpiente [4]. En una tumba del desierto había serpientes de verdad, y se pensaba que el otro mundo tenía las suyas."
+      ]
+     },
+     {
+      "text": [
+       "“This is your libation, O Osiris, this is your libation, O Unas.”",
+       "«Esta es tu libación, oh Osiris, esta es tu libación, oh Unas.»"
+      ],
+      "bin": 1,
+      "reply": [
+       "An offering of drink [4]. Notice that the king is given the name of a god who died and lived again.",
+       "Una ofrenda de bebida [4]. Fíjate en que el rey recibe el nombre de un dios que murió y volvió a vivir."
+      ]
+     },
+     {
+      "text": [
+       "“Unas is the Bull of Heaven, who rages in his heart.”",
+       "«Unas es el Toro del Cielo, que ruge en su corazón.»"
+      ],
+      "bin": 2,
+      "reply": [
+       "From the so-called Cannibal Hymn, in which the king climbs to heaven and swallows the power of the gods [3].",
+       "Del llamado Himno Caníbal, en el que el rey sube al cielo y devora el poder de los dioses [3]."
+      ]
+     },
+     {
+      "text": [
+       "“You have gone alive to sit on the throne of Osiris.”",
+       "«Te has ido vivo a sentarte en el trono de Osiris.»"
+      ],
+      "bin": 2,
+      "reply": [
+       "The line quoted above [4]. Death is turned into a journey to a throne.",
+       "La línea citada arriba [4]. La muerte se convierte en un viaje hacia un trono."
+      ]
+     }
+    ],
+    "end": [
+     "Danger, hunger and distance: the worries are those of any traveler. The oldest religious texts are practical.",
+     "Peligro, hambre y distancia: son las preocupaciones de cualquier viajero. Los textos religiosos más antiguos son prácticos."
+    ]
+   },
+   "own": [
+    "What would you want said aloud for someone you love, after they have died? Does it describe them, or does it do something?",
+    "¿Qué querrías que se dijera en voz alta por alguien a quien amas, después de su muerte? ¿Lo describe, o hace algo?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Is the wall of Unas where Egyptian religion begins?",
+      "¿Empieza la religión egipcia en la pared de Unas?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, it is the oldest text.",
+        "Sí, es el texto más antiguo."
+       ],
+       [
+        "It is the first copy that survives. Scholars think its words were older, and some had only been spoken.",
+        "Es la primera copia que se conserva. Los especialistas creen que sus palabras eran más antiguas, y algunas solo se habían hablado."
+       ],
+       0
+      ],
+      [
+       [
+        "No, it is where we begin to be able to read it.",
+        "No, es donde empezamos a poder leerla."
+       ],
+       [
+        "Yes. The first evidence and the first belief are not the same thing.",
+        "Exacto. La primera prueba y la primera creencia no son lo mismo."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Do these texts tell us what most Egyptians of the time believed?",
+      "¿Nos dicen estos textos qué creía la mayoría de los egipcios de entonces?"
+     ],
+     "options": [
+      [
+       [
+        "Not directly: they were made for kings.",
+        "No directamente: se hicieron para reyes."
+       ],
+       [
+        "Yes. The farmers who paid for the pyramid left no such walls.",
+        "Así es. Los campesinos que sostenían todo aquello no dejaron paredes como estas."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, everyone had the same religion.",
+        "Sí, todos tenían la misma religión."
+       ],
+       [
+        "We cannot know that from a king’s tomb.",
+        "No podemos saberlo por la tumba de un rey."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Utterance",
+      "Fórmula"
+     ],
+     [
+      "One saying of the Pyramid Texts. Many begin “Words to be spoken”.",
+      "Cada uno de los dichos de los Textos de las Pirámides. Muchos empiezan con «Palabras para decir»."
+     ]
+    ],
+    [
+     [
+      "Akh",
+      "Aj"
+     ],
+     [
+      "For the Egyptians, a dead person who has become an effective spirit.",
+      "Para los egipcios, una persona muerta que se ha convertido en espíritu eficaz."
+     ]
+    ],
+    [
+     [
+      "Osiris",
+      "Osiris"
+     ],
+     [
+      "The Egyptian god who was killed and ruled the dead.",
+      "El dios egipcio que fue asesinado y reinaba sobre los muertos."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Nobody knows in what order the sayings were spoken, or whether all of them were used at the funeral. The room shows us where they were carved, and not what happened there.",
+    "Nadie sabe en qué orden se decían las fórmulas, ni si todas se usaban en el funeral. La sala nos muestra dónde se grabaron, y no lo que ocurrió allí."
+   ],
+   "sources": [
+    {
+     "title": "The Pyramid Texts: Pyramid of King Unas",
+     "who": "Brendan Hainline, Database of Religious History, 2024",
+     "url": "https://zenodo.org/records/12573626",
+     "read": "2026-12-29",
+     "for": [
+      "the number of texts, their purpose, their age and their later life",
+      "el número de textos, su propósito, su antigüedad y su vida posterior"
+     ]
+    },
+    {
+     "title": "A pyramid text",
+     "who": "Petrie Museum, University College London",
+     "url": "https://www.ucl.ac.uk/engage/pyramid-text",
+     "read": "2026-12-29",
+     "for": [
+      "the king’s ascent and his offerings",
+      "la subida del rey y sus ofrendas"
+     ]
+    },
+    {
+     "title": "Pyramid Texts, burial chamber of Unas",
+     "who": "Egypt Museum",
+     "url": "https://egypt-museum.com/pyramid-texts-burial-chamber-of-unas/",
+     "read": "2026-12-29",
+     "for": [
+      "the date, another count of the texts and the Cannibal Hymn",
+      "la fecha, otro recuento de los textos y el Himno Caníbal"
+     ]
+    },
+    {
+     "title": "Pyramid Texts Online: translation",
+     "who": "Vincent Brown, after Alexandre Piankoff",
+     "url": "https://www.pyramidtextsonline.com/translation.htm",
+     "read": "2026-12-29",
+     "for": [
+      "the words quoted",
+      "las palabras citadas"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ],
+    [
+     "museum/origins-of-belief.html",
+     [
+      "Film: Humanity, the Origins of Belief",
+      "Película: La humanidad, los orígenes de la creencia"
+     ]
+    ]
+   ],
+   "about": [
+    "about:symbol-ankh",
+    "about:memorial"
+   ]
+  },
+  {
+   "id": "the-worm-eaten-book",
+   "minutes": 9,
+   "title": [
+    "The book the worms had eaten",
+    "El libro que comieron los gusanos"
+   ],
+   "topic": [
+    "Mythological systems",
+    "Sistemas mitológicos"
+   ],
+   "open": [
+    "Around 710 BCE, King Shabaka of Egypt says that he found a holy book in the temple of Ptah. It was a work of the ancestors, and worms had eaten it, so he had it carved in stone to save it. It is a lovely story. Scholars believed it for a long time.",
+    "Hacia el año 710 antes de nuestra era, el rey Shabaka de Egipto dice que halló un libro sagrado en el templo de Ptah. Era una obra de los antepasados y se la habían comido los gusanos, así que la hizo grabar en piedra para salvarla. Es una historia preciosa. Los especialistas la creyeron durante mucho tiempo."
+   ],
+   "plain": [
+    [
+     "We often speak of “the Egyptian myth” or “the Greek myth” of creation, as if each people had one. They had several. Cities, temples and families told different ones, often side by side.",
+     "Solemos hablar de «el mito egipcio» o «el mito griego» de la creación, como si cada pueblo tuviera uno. Tenían varios. Ciudades, templos y familias contaban versiones distintas, a menudo a la vez."
+    ],
+    [
+     "In the city of Heliopolis the maker was Atum. In Memphis it was Ptah, the god of craftsmen, who made all things by thinking of them and saying their names [1][2].",
+     "En la ciudad de Heliópolis el creador era Atum. En Menfis era Ptah, el dios de los artesanos, que hizo todas las cosas pensándolas y diciendo su nombre [1][2]."
+    ]
+   ],
+   "history": [
+    [
+     "Shabaka came from Kush, in today’s Sudan, and ruled Egypt as a foreigner. One scholar quoted by the British Museum reads the stone as an effort to win over Memphis and its priests. By this reading the worm-eaten book is a way of saying “this is old, and I am its rescuer” [1].",
+     "Shabaka venía de Kush, en el actual Sudán, y gobernaba Egipto como extranjero. Un especialista citado por el Museo Británico lee la piedra como un intento de ganarse a Menfis y a sus sacerdotes. Según esta lectura, el libro comido por los gusanos es una forma de decir «esto es antiguo, y yo lo he salvado» [1]."
+    ],
+    [
+     "Early Egyptologists took the king at his word and dated the text some two thousand years before him. Most now think that it was composed much later, in the time of the 19th Dynasty at the earliest, and perhaps in Shabaka’s own reign [1][3].",
+     "Los primeros egiptólogos creyeron al rey y fecharon el texto unos dos mil años antes que él. Hoy la mayoría piensa que se compuso mucho después, como muy pronto en la época de la Dinastía XIX, y quizá en el propio reinado de Shabaka [1][3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Shabaka Stone",
+     "La Piedra de Shabaka"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/shabaka-stone.webp",
+     "w": 1100,
+     "h": 743,
+     "credit": "CaptMondo",
+     "license": "CC BY 2.5",
+     "link": "https://commons.wikimedia.org/wiki/File:ShabakaStone-BritishMuseum-August19-08.jpg",
+     "alt": [
+      "A dark slab covered in fine columns of hieroglyphs. A square hole in the middle and eleven rough grooves around it have destroyed the writing there.",
+      "Una losa oscura cubierta de finas columnas de jeroglíficos. Un agujero cuadrado en el centro y once surcos toscos alrededor han destruido allí el texto."
+     ]
+    },
+    "quote": [
+     [
+      "Sight, hearing, breathing - they report to the heart, and it makes every understanding come forth.",
+      "La vista, el oído, la respiración informan al corazón, y él hace surgir todo entendimiento."
+     ],
+     [
+      "The Shabaka Stone, translated by Miriam Lichtheim [2].",
+      "La Piedra de Shabaka, según la traducción inglesa de Miriam Lichtheim [2]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A slab of dark stone, 137 centimeters wide and 95 high, weighing about 585 kilos [1]",
+       "Una losa de piedra oscura de 137 centímetros de ancho y 95 de alto, de unos 585 kilos [1]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "About 710 BCE [1]",
+       "Hacia 710 antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Now",
+       "Hoy"
+      ],
+      [
+       "British Museum, London, EA498 [1]",
+       "Museo Británico, Londres, EA498 [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The heart, for Egyptians, was where a person thinks. So the world begins as a thought and becomes real when the tongue speaks it. It is one of the oldest texts anywhere that asks how an idea turns into a thing.",
+      "Para los egipcios, el corazón era el lugar donde se piensa. Así, el mundo empieza como un pensamiento y se hace real cuando la lengua lo dice. Es uno de los textos más antiguos que preguntan cómo una idea se convierte en una cosa."
+     ],
+     [
+      "The stone has a hole in the middle, with grooves around it that wiped out part of the text. The usual explanation is that somebody later used the saved book as a millstone [1].",
+      "La piedra tiene un agujero en el centro, con surcos alrededor que borraron parte del texto. La explicación habitual es que alguien usó después el libro salvado como piedra de molino [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Taking over",
+      "Absorber"
+     ],
+     "text": [
+      "The Memphis text does not deny the older story. It folds Atum in, and makes his children the teeth and lips in Ptah’s mouth [2].",
+      "El texto de Menfis no niega la historia más antigua. Incorpora a Atum y convierte a sus hijos en los dientes y los labios de la boca de Ptah [2]."
+     ]
+    },
+    {
+     "name": [
+      "Side by side",
+      "Uno junto a otro"
+     ],
+     "text": [
+      "Genesis also keeps two tellings of creation, one after the other, in its first two chapters. Many scholars think that they come from different writers.",
+      "El Génesis también conserva dos relatos de la creación, uno tras otro, en sus dos primeros capítulos. Muchos especialistas creen que son de autores distintos."
+     ]
+    },
+    {
+     "name": [
+      "Old is holy",
+      "Lo antiguo es sagrado"
+     ],
+     "text": [
+      "The claim to have found a lost old book returns in many traditions. The letter in the lesson “The letter that was too good” worked in the same way.",
+      "La afirmación de haber hallado un viejo libro perdido vuelve en muchas tradiciones. La carta de la lección «La carta demasiado buena» funcionaba igual."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "match",
+    "ask": [
+     "Three tellings of how things began. Mark every telling you think has each part, and then look.",
+     "Tres relatos del comienzo. Marca todos los que creas que tienen cada parte, y luego míralo."
+    ],
+    "who": [
+     [
+      "Atum, at Heliopolis",
+      "Atum, en Heliópolis"
+     ],
+     [
+      "Ptah, at Memphis",
+      "Ptah, en Menfis"
+     ],
+     [
+      "Genesis, chapter 1",
+      "Génesis, capítulo 1"
+     ]
+    ],
+    "rows": [
+     {
+      "text": [
+       "Things come to be when a god speaks",
+       "Las cosas existen cuando un dios habla"
+      ],
+      "has": [
+       1,
+       2
+      ],
+      "reply": [
+       "Ptah and the God of Genesis [2][4]. It is a likeness, and by itself it does not show that one text copied the other.",
+       "Ptah y el Dios del Génesis [2][4]. Es un parecido, y por sí solo no muestra que un texto copiara al otro."
+      ]
+     },
+     {
+      "text": [
+       "Gods come from the maker’s own body",
+       "Los dioses salen del cuerpo del creador"
+      ],
+      "has": [
+       0
+      ],
+      "reply": [
+       "The stone itself reports it of Atum: his gods came from his seed and his fingers [2].",
+       "La propia piedra lo cuenta de Atum: sus dioses salieron de su semilla y de sus dedos [2]."
+      ]
+     },
+     {
+      "text": [
+       "A heart that thinks comes first",
+       "Primero hay un corazón que piensa"
+      ],
+      "has": [
+       1
+      ],
+      "reply": [
+       "Only here. This is what makes the Memphis text so prized [2].",
+       "Solo aquí. Es lo que hace tan apreciado el texto de Menfis [2]."
+      ]
+     },
+     {
+      "text": [
+       "The work is counted in days",
+       "La obra se cuenta en días"
+      ],
+      "has": [
+       2
+      ],
+      "reply": [
+       "Only in Genesis, where the count ends in a day of rest that is still kept [4].",
+       "Solo en el Génesis, donde la cuenta acaba en un día de descanso que todavía se guarda [4]."
+      ]
+     }
+    ],
+    "end": [
+     "Two of the three come from the same country. Myths differ inside a people as well as between peoples, so be wary of any book that says “the Egyptians believed”.",
+     "Dos de los tres son del mismo país. Los mitos cambian dentro de un pueblo y no solo entre pueblos, así que desconfía de todo libro que diga «los egipcios creían»."
+    ]
+   },
+   "own": [
+    "Which story of beginnings did you hear first? Who told it to you, and did they know another one?",
+    "¿Qué historia del comienzo oíste primero? ¿Quién te la contó, y conocía otra?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "The king says that the book was ancient. What should a reader do with that?",
+      "El rey dice que el libro era antiguo. ¿Qué debe hacer quien lo lee?"
+     ],
+     "options": [
+      [
+       [
+        "Believe it: he was there.",
+        "Creerlo: él estaba allí."
+       ],
+       [
+        "He was also the one who gained by it. Test the language and the ideas.",
+        "También era quien ganaba con ello. Pon a prueba la lengua y las ideas."
+       ],
+       0
+      ],
+      [
+       [
+        "Take it as a claim, and test it.",
+        "Tomarlo como una afirmación y ponerla a prueba."
+       ],
+       [
+        "Yes. The claim is real evidence all the same: it shows that age gave a text authority.",
+        "Sí. Y aun así la afirmación es una prueba valiosa: muestra que la antigüedad daba autoridad a un texto."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "If the text is younger than it says, is it worthless?",
+      "Si el texto es más joven de lo que dice, ¿deja de valer?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, it is a fake.",
+        "Sí, es falso."
+       ],
+       [
+        "It still tells us what priests of Memphis taught in Shabaka’s day, in their own words.",
+        "Sigue contándonos lo que enseñaban los sacerdotes de Menfis en tiempos de Shabaka, con sus palabras."
+       ],
+       0
+      ],
+      [
+       [
+        "No, it is evidence for a different time.",
+        "No, es una prueba de otra época."
+       ],
+       [
+        "Yes. Moving a date does not empty a text. It changes which question it can answer.",
+        "Exacto. Cambiar una fecha no vacía un texto. Cambia la pregunta que puede responder."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Theology",
+      "Teología"
+     ],
+     [
+      "Careful thinking about a god or gods, from inside a tradition.",
+      "Reflexión cuidadosa sobre un dios o varios, desde dentro de una tradición."
+     ]
+    ],
+    [
+     [
+      "Ennead",
+      "Enéada"
+     ],
+     [
+      "A group of nine gods in Egypt, born from Atum.",
+      "Un grupo de nueve dioses de Egipto, nacidos de Atum."
+     ]
+    ],
+    [
+     [
+      "Cosmogony",
+      "Cosmogonía"
+     ],
+     [
+      "A story of how the world came to be.",
+      "Un relato de cómo llegó a existir el mundo."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The date of the text is still disputed, and so is the hole. One scholar thinks that the stone was the base of a column and never ground any flour [3]. The parts that were wiped out are lost for good.",
+    "La fecha del texto sigue en discusión, y el agujero también. Un especialista cree que la piedra fue la base de una columna y que nunca molió harina [3]. Las partes borradas se han perdido para siempre."
+   ],
+   "sources": [
+    {
+     "title": "The Shabako Stone, EA498",
+     "who": "British Museum",
+     "url": "https://www.britishmuseum.org/explore/highlights/highlight_objects/aes/t/the_shabako_stone.aspx",
+     "read": "2026-12-29",
+     "for": [
+      "the object, the king’s claim, its purpose and its later use",
+      "el objeto, la afirmación del rey, su propósito y su uso posterior"
+     ]
+    },
+    {
+     "title": "The Shabaka Stone, in translation",
+     "who": "Miriam Lichtheim, Ancient Egyptian Literature, volume 1, at Attalus",
+     "url": "https://attalus.org/egypt/shabaka_stone.html",
+     "read": "2026-12-29",
+     "for": [
+      "the words of the text",
+      "las palabras del texto"
+     ]
+    },
+    {
+     "title": "Shabaka Stone",
+     "who": "Wikipedia, for its list of the scholars on each side",
+     "url": "https://en.wikipedia.org/wiki/Shabaka_Stone",
+     "read": "2026-12-29",
+     "for": [
+      "the debate on the date and on the hole",
+      "el debate sobre la fecha y sobre el agujero"
+     ]
+    },
+    {
+     "title": "Genesis 1, King James Version",
+     "who": "Bible Gateway",
+     "url": "https://www.biblegateway.com/passage/?search=Genesis%201&version=KJV",
+     "read": "2026-12-29",
+     "for": [
+      "the days and the words of creation",
+      "los días y las palabras de la creación"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ],
+    [
+     "academy/who-is-speaking.html",
+     [
+      "Academy lesson: Who is speaking?",
+      "Lección de la Academia: ¿Quién habla?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:book",
+    "faith:judaism"
+   ]
+  },
+  {
+   "id": "where-the-sun-is-not-seen",
+   "minutes": 8,
+   "title": [
+    "Where the sun is not seen",
+    "Donde no se ve el sol"
+   ],
+   "topic": [
+    "Cosmology",
+    "Cosmología"
+   ],
+   "open": [
+    "Take a lump of clay the size of your hand and draw the whole world on it. Somebody in Babylonia did, about 2,600 years ago. The world has a ring of bitter water around it, and beyond the water there are lands that no one you know has visited. In one of them, says the tablet, the sun is not seen.",
+    "Toma un trozo de arcilla del tamaño de tu mano y dibuja en él el mundo entero. Alguien lo hizo en Babilonia hace unos 2600 años. El mundo está rodeado por un anillo de agua amarga, y más allá del agua hay tierras que no ha visitado nadie que conozcas. En una de ellas, dice la tablilla, no se ve el sol."
+   ],
+   "plain": [
+    [
+     "A cosmology is a picture of everything: what the world is made of, where its edge is and what lies past the edge. Every people has had one. We have one too.",
+     "Una cosmología es una imagen de todo: de qué está hecho el mundo, dónde está su borde y qué hay más allá. Todos los pueblos han tenido una. Nosotros también."
+    ],
+    [
+     "An old cosmology is not simply bad geography. It places known things and unknown things in one picture, and says how people should feel about both.",
+     "Una cosmología antigua no es sin más mala geografía. Coloca lo conocido y lo desconocido en una sola imagen, y dice qué sentir ante ambas cosas."
+    ]
+   ],
+   "history": [
+    [
+     "The map was made after the 9th century BCE, and this copy is usually dated to the 6th [1]. It was dug up at Sippar, north of Babylon, by Hormuzd Rassam, an archaeologist from Mosul, and reached the British Museum in 1882 [1]. Rassam also found the Flood Tablet of Volume I.",
+     "El mapa se hizo después del siglo IX antes de nuestra era, y esta copia suele fecharse en el VI [1]. Lo desenterró en Sippar, al norte de Babilonia, Hormuzd Rassam, un arqueólogo de Mosul, y llegó al Museo Británico en 1882 [1]. Rassam halló también la Tablilla del Diluvio del Volumen I."
+    ],
+    [
+     "Early copies of the drawing disagreed with each other. In 1988 Wayne Horowitz went back to the tablet, found mistakes in both, and published a new copy and a new reading [2].",
+     "Las primeras copias del dibujo no coincidían entre sí. En 1988 Wayne Horowitz volvió a la tablilla, halló errores en ambas y publicó una copia y una lectura nuevas [2]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Babylonian Map of the World",
+     "El mapa babilónico del mundo"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/world-map.svg",
+     "w": 640,
+     "h": 640,
+     "credit": "",
+     "license": "",
+     "link": "",
+     "alt": [
+      "A drawing of the map: a ring of water around a round land, a river running down through it past a long box for Babylon, small circles for other cities, and pointed lands outside the ring.",
+      "Un dibujo del mapa: un anillo de agua en torno a una tierra redonda, un río que baja junto a un rectángulo alargado que es Babilonia, pequeños círculos para otras ciudades y tierras en punta fuera del anillo."
+     ],
+     "note": [
+      "Our own simplified drawing, with places only roughly where the tablet has them. Broken lines are lands lost with the edge of the clay.",
+      "Dibujo nuestro y simplificado, con los lugares solo más o menos donde los pone la tablilla. Las líneas discontinuas son tierras perdidas con el borde de la arcilla."
+     ],
+     "key": [
+      [
+       "Babylon",
+       "Babilonia"
+      ],
+      [
+       "The Euphrates",
+       "El Éufrates"
+      ],
+      [
+       "Urartu",
+       "Urartu"
+      ],
+      [
+       "Susa",
+       "Susa"
+      ],
+      [
+       "The bitter river",
+       "El río amargo"
+      ],
+      [
+       "The lands beyond",
+       "Las tierras de más allá"
+      ]
+     ]
+    },
+    "quote": [
+     [
+      "Region 6 leagues in between, where the Sun is not seen",
+      "Región a 6 leguas de distancia, donde no se ve el sol"
+     ],
+     [
+      "Written beside one of the lands beyond the water [1].",
+      "Escrito junto a una de las tierras de más allá del agua [1]. El español es nuestro."
+     ]
+    ],
+    "text": [
+     [
+      "The city of the mapmaker is big and near the middle. Most maps do this. Ours put north at the top and Europe in the center for no better reason than who drew them.",
+      "La ciudad de quien dibuja es grande y está cerca del centro. Casi todos los mapas hacen lo mismo. Los nuestros ponen el norte arriba y a Europa en medio sin mejor razón que quién los dibujó."
+     ],
+     [
+      "The writing around the drawing names creatures of the deep, among them a “great sea-serpent”, and describes the far lands one by one [1].",
+      "El texto que rodea el dibujo nombra criaturas de las profundidades, entre ellas una «gran serpiente marina», y describe una a una las tierras lejanas [1]."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Water at the edge",
+      "Agua en el borde"
+     ],
+     "text": [
+      "Early Greeks also drew a river, Ocean, all around the land. A likeness like this can come from contact, or from people who live by the sea.",
+      "Los primeros griegos también ponían un río, Océano, alrededor de la tierra. Un parecido así puede venir del contacto, o de que ambos vivían junto al mar."
+     ]
+    },
+    {
+     "name": [
+      "What science finds",
+      "Lo que halla la ciencia"
+     ],
+     "text": [
+      "The Earth is a globe with no edge. In the far north and south there really are weeks when the sun does not rise. Nothing shows that the mapmaker knew it.",
+      "La Tierra es un globo sin borde. En el extremo norte y sur hay de verdad semanas en que no sale el sol. Nada muestra que quien hizo el mapa lo supiera."
+     ]
+    },
+    {
+     "name": [
+      "Our own edge",
+      "Nuestro borde"
+     ],
+     "text": [
+      "We too draw a line where knowledge ends. Astronomers call it the edge of the observable universe, and do not say that nothing lies past it.",
+      "También nosotros trazamos una línea donde acaba el saber. Los astrónomos la llaman límite del universo observable, y no dicen que más allá no haya nada."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Five things from the tablet. Where would you put each one today?",
+     "Cinco cosas de la tablilla. ¿Dónde pondrías hoy cada una?"
+    ],
+    "bins": [
+     [
+      "A real place, about right",
+      "Un lugar real, más o menos bien"
+     ],
+     [
+      "A real place, wrongly put",
+      "Un lugar real, mal puesto"
+     ],
+     [
+      "Part of the story",
+      "Parte del relato"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "Babylon, beside the Euphrates",
+       "Babilonia, junto al Éufrates"
+      ],
+      "bin": 0,
+      "reply": [
+       "The ruins lie in Iraq, by the same river [1].",
+       "Las ruinas están en Irak, junto al mismo río [1]."
+      ]
+     },
+     {
+      "text": [
+       "Urartu, to the northeast",
+       "Urartu, al nordeste"
+      ],
+      "bin": 0,
+      "reply": [
+       "A real kingdom in the mountains north of Assyria [1]. Its name lives on in “Ararat” [3].",
+       "Un reino real en las montañas al norte de Asiria [1]. Su nombre sigue vivo en «Ararat» [3]."
+      ]
+     },
+     {
+      "text": [
+       "Habban, home of the Kassites, to the northwest",
+       "Habban, tierra de los casitas, al noroeste"
+      ],
+      "bin": 1,
+      "reply": [
+       "The place was real, but it is on the wrong side of the map [1].",
+       "El lugar existía, pero está en el lado equivocado del mapa [1]."
+      ]
+     },
+     {
+      "text": [
+       "The great sea-serpent",
+       "La gran serpiente marina"
+      ],
+      "bin": 2,
+      "reply": [
+       "It belongs to the old stories of the sea and its making [1].",
+       "Pertenece a los antiguos relatos del mar y de su creación [1]."
+      ]
+     },
+     {
+      "text": [
+       "The land where the sun is not seen",
+       "La tierra donde no se ve el sol"
+      ],
+      "reply": [
+       "There is no safe answer. It may be a traveler’s tale from the north, or a place that only the story needed.",
+       "No hay respuesta segura. Puede ser un cuento de viajeros del norte, o un lugar que solo necesitaba el relato."
+      ]
+     }
+    ],
+    "end": [
+     "All five stand on one piece of clay, and the mapmaker did not mark which was which. We draw that line. It is worth remembering that it is ours.",
+     "Las cinco están en el mismo trozo de arcilla, y quien hizo el mapa no señaló cuál era cuál. Esa línea la trazamos nosotros. Conviene recordar que es nuestra."
+    ]
+   },
+   "own": [
+    "Draw your own world from memory, on one page. What is in the middle? What did you put at the edge?",
+    "Dibuja de memoria tu propio mundo, en una página. ¿Qué hay en el centro? ¿Qué has puesto en el borde?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Did Babylonians think that this map was good enough to travel by?",
+      "¿Creían los babilonios que este mapa servía para viajar?"
+     ],
+     "options": [
+      [
+       [
+        "Probably not. It explains the world, and does not guide a journey.",
+        "Probablemente no. Explica el mundo, no guía un viaje."
+       ],
+       [
+        "That is the careful reading. A subway map is not wrong because its lines are straight.",
+        "Es la lectura prudente. Un plano de metro no es falso porque sus líneas sean rectas."
+       ],
+       1
+      ],
+      [
+       [
+        "Yes, and so they got lost.",
+        "Sí, y por eso se perdían."
+       ],
+       [
+        "Nothing shows that anyone used it on a road.",
+        "Nada muestra que alguien lo usara en un camino."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why did Horowitz look at the tablet again when copies had been printed?",
+      "¿Por qué volvió Horowitz a mirar la tablilla si ya había copias impresas?"
+     ],
+     "options": [
+      [
+       [
+        "Copies can be wrong.",
+        "Las copias pueden tener errores."
+       ],
+       [
+        "Yes. The two older copies disagreed, and each had mistakes.",
+        "Sí. Las dos copias antiguas no coincidían, y cada una tenía errores."
+       ],
+       1
+      ],
+      [
+       [
+        "The tablet had been lost.",
+        "La tablilla se había perdido."
+       ],
+       [
+        "It was in the museum all along.",
+        "Estuvo siempre en el museo."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Cosmology",
+      "Cosmología"
+     ],
+     [
+      "A picture of the whole world and its order. In science, the study of the universe as a whole.",
+      "Una imagen del mundo entero y de su orden. En la ciencia, el estudio del universo en su conjunto."
+     ]
+    ],
+    [
+     [
+      "Nagu",
+      "Nagu"
+     ],
+     [
+      "The Babylonian word on the tablet for the lands beyond the water.",
+      "La palabra babilónica de la tablilla para las tierras de más allá del agua."
+     ]
+    ],
+    [
+     [
+      "Edition",
+      "Edición"
+     ],
+     [
+      "A published reading of an old text, with the choices the editor made.",
+      "Lectura publicada de un texto antiguo, con las decisiones de quien la edita."
+     ]
+    ]
+   ],
+   "doubt": [
+    "The edge is broken. There were seven or eight far lands, and descriptions of five survive [1]. In 2024 many headlines said that the tablet shows where Noah’s Ark lies. It shows where Babylonian story put the boat of its own flood hero, and that is not the same as a place where a boat was found [3].",
+    "El borde está roto. Había siete u ocho tierras lejanas, y quedan descripciones de cinco [1]. En 2024 muchos titulares dijeron que la tablilla muestra dónde está el Arca de Noé. Muestra dónde ponía el relato babilónico el barco de su propio héroe del diluvio, y eso no es lo mismo que un lugar donde se haya hallado un barco [3]."
+   ],
+   "sources": [
+    {
+     "title": "Babylonian Map of the World",
+     "who": "Wikipedia, for its list of places and references",
+     "url": "https://en.wikipedia.org/wiki/Babylonian_Map_of_the_World",
+     "read": "2026-12-29",
+     "for": [
+      "the date, the find, the places and the lines quoted",
+      "la fecha, el hallazgo, los lugares y las líneas citadas"
+     ]
+    },
+    {
+     "title": "The Babylonian Map of the World",
+     "who": "Wayne Horowitz, Iraq 50, 1988 (first page only)",
+     "url": "https://cambridge.org/core/journals/iraq/article/babylonian-map-of-the-world/0C3B3F98C5F40FFD54C5C9B3F01B800A",
+     "read": "2026-12-29",
+     "for": [
+      "the mistakes in the older copies",
+      "los errores de las copias antiguas"
+     ]
+    },
+    {
+     "title": "Ancient Babylonian Tablet May Reveal the Location of Noah’s Ark",
+     "who": "Verity Babbs, Artnet News, 2024",
+     "url": "https://news.artnet.com/art-world/ancient-babylonian-tablet-noah-ark-2561994",
+     "read": "2026-12-29",
+     "for": [
+      "what Irving Finkel of the British Museum said, and Urartu",
+      "lo que dijo Irving Finkel, del Museo Británico, y Urartu"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "Sacred Sky: what people have seen above them",
+      "El cielo sagrado: lo que la gente ha visto arriba"
+     ]
+    ],
+    [
+     "celestial-globe.html",
+     [
+      "The celestial globe",
+      "El globo celeste"
+     ]
+    ]
+   ],
+   "about": [
+    "about:armillary",
+    "about:moonglobe"
+   ]
+  },
+  {
+   "id": "temple-or-town",
+   "minutes": 9,
+   "title": [
+    "The first temple, or a town?",
+    "¿El primer templo o un pueblo?"
+   ],
+   "topic": [
+    "Sacred spaces",
+    "Espacios sagrados"
+   ],
+   "open": [
+    "On a hill in the southeast of Turkey stand rings of stone pillars taller than a person, carved with foxes, vultures and scorpions. They are about 11,000 years old. The people who raised them had no pottery, no metal and no writing. “First the temple, then the city,” said the man who dug them up. Then others kept digging.",
+    "En una colina del sudeste de Turquía hay anillos de pilares de piedra más altos que una persona, tallados con zorros, buitres y escorpiones. Tienen unos 11 000 años. Quienes los levantaron no tenían cerámica, metal ni escritura. «Primero el templo, después la ciudad», dijo el hombre que los excavó. Luego otros siguieron excavando."
+   ],
+   "plain": [
+    [
+     "We feel that we know a sacred place when we see one: it is large, it is set apart, and nobody sleeps there. That is a habit of our own time.",
+     "Creemos reconocer un lugar sagrado al verlo: es grande, está aparte y nadie duerme en él. Es una costumbre de nuestra época."
+    ],
+    [
+     "In many societies the holiest spot is in the house: a hearth, a corner, a grave under the floor. An archaeologist finds walls and rubbish. “Temple” and “house” are words that we add.",
+     "En muchas sociedades lo más sagrado está en la casa: un hogar, un rincón, una tumba bajo el suelo. Quien excava halla muros y basura. «Templo» y «casa» son palabras que ponemos nosotros."
+    ]
+   ],
+   "history": [
+    [
+     "Klaus Schmidt led the digging until he died in 2014. He found no hearths and no clear houses, and called the hill a place where wandering hunters met to build and to worship [1][2]. If he was right, religion came before farming and towns, and may have helped to cause them.",
+     "Klaus Schmidt dirigió la excavación hasta su muerte en 2014. No halló hogares ni casas claras, y dijo que la colina era un lugar donde cazadores nómadas se reunían para construir y rendir culto [1][2]. Si acertaba, la religión llegó antes que la agricultura y las ciudades, y quizá ayudó a crearlas."
+    ],
+    [
+     "In 2011 the archaeologist E. B. Banning answered that the buildings “may actually be houses, albeit ones that are rich in symbolic content” [3].",
+     "En 2011 el arqueólogo E. B. Banning respondió que los edificios «may actually be houses, albeit ones that are rich in symbolic content»: podrían ser casas, aunque llenas de símbolos [3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "Göbekli Tepe",
+     "Göbekli Tepe"
+    ],
+    "picture": {
+     "src": "assets/museum/origins-of-belief/gobekli-ring-960.webp",
+     "w": 960,
+     "h": 640,
+     "credit": "Middle East Minorities",
+     "license": "CC BY 4.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Circular_stone_enclosure_with_T-shaped_pillars_under_a_roof,_Göbekli_Tepe,_Şanlıurfa_Province,_Turkey,_2024.jpg",
+     "alt": [
+      "A ring of stone walls and T-shaped pillars around two taller pillars.",
+      "Un anillo de muros de piedra y pilares en forma de T alrededor de dos pilares más altos."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "Round and rectangular stone buildings with T-shaped pillars",
+       "Edificios de piedra redondos y rectangulares con pilares en forma de T"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "From about 11,000 years ago until around 8200 BCE [1]",
+       "Desde hace unos 11 000 años hasta hacia 8200 antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Where",
+       "Dónde"
+      ],
+      [
+       "Near Şanlıurfa, Turkey",
+       "Cerca de Şanlıurfa, Turquía"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "The pillars have arms and hands carved on some of them, so they are probably figures. Whether they are gods, ancestors or something we have no word for, nobody can say.",
+      "Algunos pilares tienen brazos y manos tallados, así que probablemente son figuras. Si son dioses, antepasados o algo para lo que no tenemos palabra, nadie puede decirlo."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Set apart",
+      "Aparte"
+     ],
+     "text": [
+      "A mosque, a church or a Shinto shrine marks a line between the everyday and the holy. You take off your shoes, or bow, or fall silent.",
+      "Una mezquita, una iglesia o un santuario sintoísta marcan una línea entre lo cotidiano y lo sagrado. Te descalzas, te inclinas o callas."
+     ]
+    },
+    {
+     "name": [
+      "In the house",
+      "En la casa"
+     ],
+     "text": [
+      "Many Hindu homes have a shrine that is tended every day. An archaeologist who found only the walls might write “dwelling” and miss it.",
+      "Muchos hogares hindúes tienen un altar que se cuida a diario. Quien excavara solo los muros podría escribir «vivienda» y no verlo."
+     ]
+    },
+    {
+     "name": [
+      "The land itself",
+      "La propia tierra"
+     ],
+     "text": [
+      "For many Indigenous peoples a mountain or a lake is the holy place. Nothing is built, and nothing is left for a dig to find.",
+      "Para muchos pueblos indígenas el lugar sagrado es una montaña o un lago. No se construye nada, y a una excavación no le queda nada que hallar."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "weigh",
+    "ask": [
+     "You have joined the dig. After each find, say how sure you are.",
+     "Te has unido a la excavación. Después de cada hallazgo, di cuánta seguridad tienes."
+    ],
+    "claim": [
+     "This was a temple where nobody lived.",
+     "Esto era un templo donde no vivía nadie."
+    ],
+    "scale": [
+     [
+      "I do not think so",
+      "Creo que no"
+     ],
+     [
+      "Perhaps",
+      "Quizá"
+     ],
+     [
+      "Probably",
+      "Probablemente"
+     ],
+     [
+      "I am sure",
+      "Tengo certeza"
+     ]
+    ],
+    "steps": [
+     [
+      "Great carved pillars stand in rings. They took many hands to cut and to raise.",
+      "Grandes pilares tallados forman anillos. Hicieron falta muchas manos para cortarlos y levantarlos."
+     ],
+     [
+      "The first excavators find no hearths and no clear houses [2].",
+      "Los primeros excavadores no hallan hogares ni casas claras [2]."
+     ],
+     [
+      "Thousands of grinding tools turn up, enough to prepare food for many people [1].",
+      "Aparecen miles de utensilios para moler, suficientes para preparar comida para mucha gente [1]."
+     ],
+     [
+      "Newer digs find rectangular houses, hearths, rubbish heaps, and a channel and pit that may have collected rainwater [1].",
+      "Excavaciones más recientes hallan casas rectangulares, hogares, basureros y un canal y un foso que quizá recogían agua de lluvia [1]."
+     ]
+    ],
+    "end": [
+     "“Nobody lived here” is now hard to defend. Lee Clare, who took over the dig, says that daily life went on “from the beginning right to the very end” [1]. That does not make the great rings ordinary. It means that a special building can stand in a village.",
+     "«Aquí no vivía nadie» es hoy difícil de defender. Lee Clare, que continuó la excavación, dice que hubo vida cotidiana «from the beginning right to the very end», desde el principio hasta el final [1]. Eso no vuelve corrientes los grandes anillos. Significa que un edificio especial puede estar en un pueblo."
+    ]
+   },
+   "own": [
+    "Which place feels sacred to you, whatever you mean by that? What would an archaeologist find there in ten thousand years?",
+    "¿Qué lugar sientes como sagrado, sea lo que sea para ti? ¿Qué hallaría allí alguien que excavara dentro de diez mil años?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Schmidt found no houses. Why was that weaker than it sounded?",
+      "Schmidt no halló casas. ¿Por qué era una prueba más débil de lo que parecía?"
+     ],
+     "options": [
+      [
+       [
+        "Most of the hill had not been dug yet.",
+        "La mayor parte de la colina aún no se había excavado."
+       ],
+       [
+        "Yes. “We have not found any” and “there are none” are different sentences.",
+        "Sí. «No hemos hallado ninguna» y «no hay ninguna» son frases distintas."
+       ],
+       1
+      ],
+      [
+       [
+        "He was hiding them.",
+        "Las ocultaba."
+       ],
+       [
+        "Nothing suggests it. He reported what he had, and argued from it.",
+        "Nada lo sugiere. Informó de lo que tenía y razonó a partir de ello."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "What is the most careful name for the great rings?",
+      "¿Cuál es el nombre más prudente para los grandes anillos?"
+     ],
+     "options": [
+      [
+       [
+        "Temples",
+        "Templos"
+       ],
+       [
+        "That word brings gods and priests with it. We have evidence for neither.",
+        "Esa palabra trae consigo dioses y sacerdotes. No tenemos pruebas de unos ni de otros."
+       ],
+       0
+      ],
+      [
+       [
+        "Special buildings",
+        "Edificios especiales"
+       ],
+       [
+        "Yes. It is less exciting, and it says only what we can see.",
+        "Sí. Emociona menos, y dice solo lo que podemos ver."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Neolithic",
+      "Neolítico"
+     ],
+     [
+      "The age in which people began to farm and to settle. It started at different times in different places.",
+      "La época en que la gente empezó a cultivar y a asentarse. Comenzó en momentos distintos según el lugar."
+     ]
+    ],
+    [
+     [
+      "Midden",
+      "Conchero o basurero"
+     ],
+     [
+      "An old rubbish heap. Archaeologists love them.",
+      "Un antiguo montón de desechos. A los arqueólogos les encantan."
+     ]
+    ],
+    [
+     [
+      "Sacred and profane",
+      "Sagrado y profano"
+     ],
+     [
+      "Set apart, and everyday. Not every society draws this line.",
+      "Lo apartado y lo cotidiano. No todas las sociedades trazan esta línea."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Only part of the hill has been dug, so this lesson may have to be written again. Banning himself says that the phrase “the first temple” goes on being repeated whatever is found [4].",
+    "Solo se ha excavado una parte de la colina, así que quizá haya que reescribir esta lección. El propio Banning dice que lo de «el primer templo» se sigue repitiendo, se halle lo que se halle [4]."
+   ],
+   "sources": [
+    {
+     "title": "Last Stand of the Hunter-Gatherers?",
+     "who": "Andrew Curry, Archaeology Magazine, May/June 2021",
+     "url": "https://archaeology.org/issues/online/collection/turkey-gobekli-tepe-hunter-gatherers/",
+     "read": "2026-12-29",
+     "for": [
+      "the age, the newer finds and the words of Klaus Schmidt and Lee Clare",
+      "la antigüedad, los hallazgos recientes y las palabras de Klaus Schmidt y Lee Clare"
+     ]
+    },
+    {
+     "title": "The World’s First Temple! Or ... Not?",
+     "who": "Barbara J. King, NPR, 2011",
+     "url": "https://www.npr.org/sections/13.7/2011/10/13/141216522/the-worlds-first-temple-or-not",
+     "read": "2026-12-29",
+     "for": [
+      "what Schmidt did not find, and the objection",
+      "lo que Schmidt no halló, y la objeción"
+     ]
+    },
+    {
+     "title": "So Fair a House: Göbekli Tepe and the Identification of Temples",
+     "who": "E. B. Banning, Current Anthropology 52, 2011",
+     "url": "https://journals.uchicago.edu/doi/full/10.1086/661207",
+     "read": "2026-12-29",
+     "for": [
+      "the case for houses",
+      "los argumentos a favor de las casas"
+     ]
+    },
+    {
+     "title": "Paradise Found or Common Sense Lost?",
+     "who": "E. B. Banning, Open Archaeology 9, 2023",
+     "url": "https://www.degruyterbrill.com/document/doi/10.1515/opar-2022-0317/html",
+     "read": "2026-12-29",
+     "for": [
+      "what has changed since 2011, and what has not",
+      "lo que ha cambiado desde 2011, y lo que no"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/origins.html",
+     [
+      "How religious life began",
+      "Cómo empezó la vida religiosa"
+     ]
+    ],
+    [
+     "museum/origins-of-belief.html",
+     [
+      "Film: Humanity, the Origins of Belief",
+      "Película: La humanidad, los orígenes de la creencia"
+     ]
+    ]
+   ],
+   "about": [
+    "about:newgrange",
+    "faith:shinto"
+   ]
+  },
+  {
+   "id": "the-horse-that-pulled-the-sun",
+   "minutes": 8,
+   "title": [
+    "The horse that pulled the sun",
+    "El caballo que tiraba del sol"
+   ],
+   "topic": [
+    "Religious objects",
+    "Objetos religiosos"
+   ],
+   "open": [
+    "In September 1902 a former bog in Denmark was plowed for the first time. The plow turned up a little bronze horse on wheels. The farmer took it for an old toy and carried it home for his children. It was about 3,400 years old, and the thing the horse was pulling was the sun.",
+    "En septiembre de 1902 se aró por primera vez una antigua ciénaga de Dinamarca. El arado sacó un caballito de bronce con ruedas. El granjero creyó que era un juguete viejo y se lo llevó a sus hijos. Tenía unos 3400 años, y lo que arrastraba el caballo era el sol."
+   ],
+   "plain": [
+    [
+     "The people who made it left no writing. There is no prayer, no name of a god and no story to go with it. We have only the thing.",
+     "Quienes lo hicieron no dejaron nada escrito. No hay una oración, ni el nombre de un dios, ni un relato que lo acompañe. Solo tenemos el objeto."
+    ],
+    [
+     "Still, a thing can say a good deal. How was it made, and at what cost? Does it move? Where is it worn? Where was it left? Those questions come before “what did it mean?”",
+     "Aun así, un objeto puede decir mucho. ¿Cómo se hizo, y a qué precio? ¿Se mueve? ¿Dónde está gastado? ¿Dónde lo dejaron? Esas preguntas van antes que «¿qué significaba?»."
+    ]
+   ],
+   "history": [
+    [
+     "It was made around 1400 BCE, in the Early Bronze Age. The spirals on the disk are of a northern kind, so it was probably made in the north and not brought from the Mediterranean [1]. The maker shaped it in wax around a core of clay, and then let bronze take the place of the wax [2].",
+     "Se hizo hacia 1400 antes de nuestra era, en la Edad del Bronce temprana. Las espirales del disco son de un tipo nórdico, así que probablemente se hizo en el norte y no se trajo del Mediterráneo [1]. Quien lo hizo lo modeló en cera sobre un núcleo de arcilla, y después el bronce ocupó el lugar de la cera [2]."
+    ],
+    [
+     "It was probably not the only one. Pieces of another gold sun disk were found elsewhere on the same island [1].",
+     "Probablemente no fue el único. En otro lugar de la misma isla se hallaron trozos de otro disco solar de oro [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Trundholm Sun Chariot",
+     "El carro solar de Trundholm"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/sun-chariot.webp",
+     "w": 665,
+     "h": 576,
+     "credit": "Kim Bach",
+     "license": "CC BY-SA 3.0",
+     "link": "https://commons.wikimedia.org/wiki/File:Solvognen.jpg",
+     "alt": [
+      "A bronze horse on thin wheels in front of an upright disk. Torn gold leaf with fine circles covers most of the disk.",
+      "Un caballo de bronce sobre ruedas finas ante un disco vertical. Una lámina de oro rota, con círculos finos, cubre casi todo el disco."
+     ],
+     "note": [
+      "The bright side. We cropped the photograph.",
+      "La cara brillante. Hemos recortado la fotografía."
+     ]
+    },
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "A bronze horse and a bronze disk on six wheels, 54 centimeters long. The disk is about 25 centimeters across [2]",
+       "Un caballo y un disco de bronce sobre seis ruedas, de 54 centímetros de largo. El disco mide unos 25 centímetros [2]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "About 1400 BCE [1]",
+       "Hacia 1400 antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Now",
+       "Hoy"
+      ],
+      [
+       "National Museum of Denmark, Copenhagen [1]",
+       "Museo Nacional de Dinamarca, Copenhague [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "One side of the disk is covered in gold. The other is bare bronze. If you pull the chariot one way you see the bright face, and if you pull it back you see the dark one [3].",
+      "Una cara del disco está cubierta de oro. La otra es de bronce desnudo. Si tiras del carro en un sentido ves la cara brillante, y si lo haces volver ves la oscura [3]."
+     ],
+     [
+      "That is why the National Museum of Denmark reads it as the journey of the sun, drawn across the sky by a divine horse [1]. The reading fits the thing very well. No text confirms it.",
+      "Por eso el Museo Nacional de Dinamarca lo lee como el viaje del sol, llevado por el cielo por un caballo divino [1]. La lectura encaja muy bien con el objeto. Ningún texto la confirma."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "India",
+      "India"
+     ],
+     "text": [
+      "The hymns of the Rigveda speak of Surya, the sun, and of a wedding chariot with two animals to pull it [4].",
+      "Los himnos del Rigveda hablan de Surya, el sol, y de un carro de bodas del que tiran dos animales [4]."
+     ]
+    },
+    {
+     "name": [
+      "Greece",
+      "Grecia"
+     ],
+     "text": [
+      "Helios, with rays around his head, drives his horses across the sky each day [4].",
+      "Helios, con rayos en torno a la cabeza, conduce cada día sus caballos por el cielo [4]."
+     ]
+    },
+    {
+     "name": [
+      "The North, much later",
+      "El Norte, mucho después"
+     ],
+     "text": [
+      "Norse stories written down more than two thousand years later know a horse with a shining mane that pulls the day [4]. It is tempting to join the dots. The gap is very wide.",
+      "Relatos nórdicos escritos más de dos mil años después conocen un caballo de crin brillante que tira del día [4]. Dan ganas de unir los puntos. La distancia es enorme."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "views",
+    "ask": [
+     "One object, four ways to read it. Open each one.",
+     "Un objeto, cuatro formas de leerlo. Abre cada una."
+    ],
+    "views": [
+     [
+      [
+       "As a toy",
+       "Como un juguete"
+      ],
+      [
+       "That was the first guess, by the farmer who found it [2]. It has wheels and a horse. But the gold and the workmanship are far too costly for a child’s toy.",
+       "Fue la primera idea, la del granjero que lo halló [2]. Tiene ruedas y un caballo. Pero el oro y el trabajo son demasiado costosos para un juguete."
+      ]
+     ],
+     [
+      [
+       "As a myth",
+       "Como un mito"
+      ],
+      [
+       "The sun crosses the sky by day and goes back in the dark. The two faces and the wheels make sense at once. This is what most scholars think [1][3].",
+       "El sol cruza el cielo de día y vuelve a oscuras. Las dos caras y las ruedas cobran sentido de inmediato. Es lo que piensa la mayoría de los especialistas [1][3]."
+      ]
+     ],
+     [
+      [
+       "As a calendar",
+       "Como un calendario"
+      ],
+      [
+       "Count the circles on the disk in the right way, and you get 52, or 177 days, about six months [3][5]. Be careful: with enough circles and enough ways of counting, some number will always fit.",
+       "Si cuentas los círculos del disco de cierta manera, salen 52, o 177 días, unos seis meses [3][5]. Cuidado: con bastantes círculos y bastantes formas de contar, siempre encajará algún número."
+      ]
+     ],
+     [
+      [
+       "As a tool of a rite",
+       "Como instrumento de un rito"
+      ],
+      [
+       "The wheels really turn [3]. Perhaps someone drew it along before other people, to show what the sun does. If so, the object was half of it, and the other half was a voice that we cannot hear.",
+       "Las ruedas giran de verdad [3]. Quizá alguien lo hacía avanzar ante otras personas, para mostrar lo que hace el sol. Si es así, el objeto era la mitad, y la otra mitad era una voz que no podemos oír."
+      ]
+     ]
+    ],
+    "end": [
+     "Three of these can be true together. A good reading explains many details at once, and says which details it leaves out.",
+     "Tres de ellas pueden ser verdad a la vez. Una buena lectura explica muchos detalles de una vez, y dice cuáles deja fuera."
+    ]
+   },
+   "own": [
+    "Choose one object in your home that matters to you. If it were found without you, which part of its meaning could be read from it, and which part is only in you?",
+    "Elige un objeto de tu casa que te importe. Si lo hallaran sin ti, ¿qué parte de su significado se podría leer en él, y qué parte está solo en ti?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "What is the strongest evidence that the disk is the sun?",
+      "¿Cuál es la mejor prueba de que el disco es el sol?"
+     ],
+     "options": [
+      [
+       [
+        "It is round, one face is gold and one is dark, and it was made to travel.",
+        "Es redondo, tiene una cara de oro y otra oscura, y se hizo para moverse."
+       ],
+       [
+        "Yes. Several details of the thing itself point the same way.",
+        "Sí. Varios detalles del propio objeto apuntan en la misma dirección."
+       ],
+       1
+      ],
+      [
+       [
+        "The Norse stories say so.",
+        "Lo dicen los relatos nórdicos."
+       ],
+       [
+        "They were written down more than two thousand years later, and do not mention it.",
+        "Se escribieron más de dos mil años después, y no lo mencionan."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "A calculation on the circles gives 177. Does that prove a calendar?",
+      "Un cálculo con los círculos da 177. ¿Demuestra eso que es un calendario?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, the number cannot be chance.",
+        "Sí, el número no puede ser casualidad."
+       ],
+       [
+        "Ask how many other sums were tried first.",
+        "Pregunta cuántas otras cuentas se probaron antes."
+       ],
+       0
+      ],
+      [
+       [
+        "No, but it is a fair idea to test on other disks.",
+        "No, pero es una buena idea para probarla en otros discos."
+       ],
+       [
+        "Yes. One good match is a beginning.",
+        "Sí. Una coincidencia buena es un comienzo."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Lost-wax casting",
+      "Fundición a la cera perdida"
+     ],
+     [
+      "Shaping a thing in wax, covering it in clay, and letting metal take the wax’s place.",
+      "Modelar algo en cera, cubrirlo de arcilla y dejar que el metal ocupe el lugar de la cera."
+     ]
+    ],
+    [
+     [
+      "Bronze Age",
+      "Edad del Bronce"
+     ],
+     [
+      "The time when bronze was the chief metal. In Denmark, about 1700 to 500 BCE.",
+      "La época en que el bronce era el metal principal. En Dinamarca, de 1700 a 500 antes de nuestra era, más o menos."
+     ]
+    ],
+    [
+     [
+      "Gilded",
+      "Dorado"
+     ],
+     [
+      "Covered in a thin layer of gold.",
+      "Cubierto con una capa fina de oro."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Why was it left in a bog? It may have been a gift to the powers of the place, as many northern finds seem to be. It lay alone, with nothing beside it to tell us [4].",
+    "¿Por qué lo dejaron en una ciénaga? Quizá fue un regalo a los poderes del lugar, como parecen serlo muchos hallazgos del norte. Estaba solo, sin nada al lado que nos lo diga [4]."
+   ],
+   "sources": [
+    {
+     "title": "The Sun Chariot",
+     "who": "National Museum of Denmark",
+     "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-bronze-age/the-sun-chariot/",
+     "read": "2026-12-29",
+     "for": [
+      "the find, the date, the northern spirals and the museum’s reading",
+      "el hallazgo, la fecha, las espirales nórdicas y la lectura del museo"
+     ]
+    },
+    {
+     "title": "The Trundholm Sun Chariot",
+     "who": "The Past, World Archaeology 100",
+     "url": "https://the-past.com/world-archaeology/100/objects/the-trundholm-sun-chariot/",
+     "read": "2026-12-29",
+     "for": [
+      "the farmer, the size and how it was cast",
+      "el granjero, el tamaño y cómo se fundió"
+     ]
+    },
+    {
+     "title": "The Trundholm Sun Chariot",
+     "who": "Google Arts & Culture",
+     "url": "https://artsandculture.google.com/story/qAWxNOBES8ur5Q",
+     "read": "2026-12-29",
+     "for": [
+      "the two faces, the wheels and the count of 177",
+      "las dos caras, las ruedas y la cuenta de 177"
+     ]
+    },
+    {
+     "title": "Trundholm sun chariot",
+     "who": "Wikipedia, for its list of likenesses",
+     "url": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot",
+     "read": "2026-12-29",
+     "for": [
+      "the other sun horses, and that it lay alone",
+      "los otros caballos del sol, y que estaba solo"
+     ]
+    },
+    {
+     "title": "Sun Chariot: an ornate Bronze Age treasure",
+     "who": "Live Science",
+     "url": "https://www.livescience.com/archaeology/sun-chariot-an-ornate-bronze-age-treasure-that-may-have-featured-in-an-ancient-nordic-religious-ceremony",
+     "read": "2026-12-29",
+     "for": [
+      "the ideas about a calendar",
+      "las ideas sobre un calendario"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "sacred-sky.html",
+     [
+      "Sacred Sky: what people have seen above them",
+      "El cielo sagrado: lo que la gente ha visto arriba"
+     ]
+    ],
+    [
+     "belief/paganism.html",
+     [
+      "Paganism today",
+      "El paganismo de hoy"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:paganism",
+    "about:sundial",
+    "faith:hinduism"
+   ]
+  },
+  {
+   "id": "seven-hands",
+   "minutes": 9,
+   "title": [
+    "Seven hands on one scroll",
+    "Siete manos en un rollo"
+   ],
+   "topic": [
+    "Historical manuscripts",
+    "Manuscritos históricos"
+   ],
+   "open": [
+    "In 1947 a young shepherd looking for a stray goat went into a cave near the Dead Sea and found clay jars with scrolls inside. One of them held the whole book of Isaiah. It was about a thousand years older than the Hebrew copies that scholars had relied on. Now, at last, one could check: had the words changed?",
+    "En 1947 un joven pastor que buscaba una cabra perdida entró en una cueva cerca del mar Muerto y halló vasijas de barro con rollos dentro. Uno de ellos contenía el libro entero de Isaías. Era unos mil años más antiguo que las copias hebreas en las que se apoyaban los especialistas. Por fin se podía comprobar: ¿habían cambiado las palabras?"
+   ],
+   "plain": [
+    [
+     "Before printing, every book was copied by hand. A scribe’s eye skips a line, an ear mishears, a careful reader writes an explanation in the margin, and the next scribe copies it into the text.",
+     "Antes de la imprenta, todo libro se copiaba a mano. El ojo de un escriba salta una línea, el oído entiende mal, un lector cuidadoso anota una explicación al margen, y el siguiente escriba la copia dentro del texto."
+    ],
+    [
+     "So each manuscript has two stories to tell: the one it contains, and the one of the people who handled it.",
+     "Así que cada manuscrito tiene dos historias que contar: la que contiene, y la de las personas que lo tuvieron en sus manos."
+    ]
+   ],
+   "history": [
+    [
+     "The scroll is usually dated to about 125 BCE, from its handwriting and from radiocarbon [1][2]. The most important complete Hebrew manuscripts known before it, called the Masoretic Text, are from around 1000 CE [3].",
+     "El rollo suele fecharse hacia 125 antes de nuestra era, por la escritura y por el radiocarbono [1][2]. Los manuscritos hebreos completos más importantes que se conocían antes, el llamado texto masorético, son de hacia el año 1000 [3]."
+    ],
+    [
+     "The two are close. Set spelling aside, and it is the same book. Yet scholars count more than 2,600 differences, most of them small [2][3].",
+     "Los dos están cerca. Dejando aparte la ortografía, es el mismo libro. Aun así, los especialistas cuentan más de 2600 diferencias, casi todas pequeñas [2][3]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Great Isaiah Scroll",
+     "El Gran Rollo de Isaías"
+    ],
+    "picture": {
+     "src": "assets/sanctuary/lessons/isaiah-scroll.webp",
+     "w": 800,
+     "h": 620,
+     "credit": "Ardon Bar Hama",
+     "license": "Public domain",
+     "link": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll_Ch53.jpg",
+     "alt": [
+      "Lines of Hebrew in dark ink on tan parchment. In the middle a letter has been written over, with a dark stroke above it.",
+      "Líneas de hebreo en tinta oscura sobre pergamino pardo. En el centro hay una letra reescrita, con un trazo oscuro encima."
+     ],
+     "note": [
+      "Part of chapter 53. Look for the dark spot in the middle, where a letter was written over. We cropped the photograph.",
+      "Parte del capítulo 53. Busca la mancha oscura del centro, donde se reescribió una letra. Hemos recortado la fotografía."
+     ]
+    },
+    "quote": [
+     [
+      "We know we have several hands, at least seven",
+      "Sabemos que hay varias manos, al menos siete"
+     ],
+     [
+      "Marcello Fidanzio, who studied its repairs and corrections [4].",
+      "Marcello Fidanzio, que estudió sus reparaciones y correcciones [4]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "17 sheets of parchment sewn together, 734 centimeters long, with 54 columns of Hebrew [1][2]",
+       "17 hojas de pergamino cosidas, de 734 centímetros de largo, con 54 columnas en hebreo [1][2]"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "About 125 BCE [1]",
+       "Hacia 125 antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Found",
+       "Hallado"
+      ],
+      [
+       "1947, in a cave near Qumran [1]",
+       "1947, en una cueva cerca de Qumrán [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Over at least a century, people mended this scroll, filled its gaps and corrected it [4]. In chapter 40 the first scribe wrote a shorter text. A later hand squeezed in the longer one that we know from the Masoretic Text [2].",
+      "Durante al menos un siglo hubo gente que remendó este rollo, rellenó sus huecos y lo corrigió [4]. En el capítulo 40 el primer escriba copió un texto más corto. Una mano posterior metió, apretado, el más largo que conocemos por el texto masorético [2]."
+     ],
+     [
+      "Was the short text a slip, or was that how his copy read? The old Greek translation has the short one as well [2]. So the slip may not have been a slip.",
+      "¿Fue el texto corto un descuido, o era lo que decía su modelo? La antigua traducción griega también tiene el corto [2]. Así que quizá el descuido no fue tal."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Counting letters",
+      "Contar las letras"
+     ],
+     "text": [
+      "Jewish scribes of the Middle Ages, the Masoretes, guarded the text with notes and counts. Torah scrolls are still written by hand under strict rules.",
+      "Los escribas judíos medievales, los masoretas, protegieron el texto con notas y recuentos. Los rollos de la Torá se siguen escribiendo a mano con reglas estrictas."
+     ]
+    },
+    {
+     "name": [
+      "Kept by voice",
+      "Guardado con la voz"
+     ],
+     "text": [
+      "The Vedas and the Quran are learned by heart and checked aloud. A text held by many trained voices is also a kind of manuscript.",
+      "Los Vedas y el Corán se aprenden de memoria y se comprueban en voz alta. Un texto que guardan muchas voces preparadas es también una especie de manuscrito."
+     ]
+    },
+    {
+     "name": [
+      "Many copies",
+      "Muchas copias"
+     ],
+     "text": [
+      "No two early handwritten copies of the New Testament agree in every word. Scholars compare them to work back toward what was first written.",
+      "No hay dos copias antiguas a mano del Nuevo Testamento iguales en todas sus palabras. Los especialistas las comparan para acercarse a lo que se escribió primero."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "order",
+    "ask": [
+     "Five moments in the life of one book. Put them in order, the oldest first.",
+     "Cinco momentos en la vida de un libro. Ponlos en orden, el más antiguo primero."
+    ],
+    "items": [
+     [
+      [
+       "The scroll we have is copied",
+       "Se copia el rollo que tenemos"
+      ],
+      [
+       "125 BCE",
+       "125 a. C."
+      ],
+      [
+       "Already hundreds of years after the first words of Isaiah [3].",
+       "Ya cientos de años después de las primeras palabras de Isaías [3]."
+      ]
+     ],
+     [
+      [
+       "The last corrections are made",
+       "Se hacen las últimas correcciones"
+      ],
+      [
+       "68 CE",
+       "68 d. C."
+      ],
+      [
+       "At the latest. After that the scroll was not touched for almost 1,900 years [2].",
+       "Como muy tarde. Después nadie tocó el rollo durante casi 1900 años [2]."
+      ]
+     ],
+     [
+      [
+       "The great Masoretic manuscripts are written",
+       "Se escriben los grandes manuscritos masoréticos"
+      ],
+      [
+       "1000",
+       "1000"
+      ],
+      [
+       "Around this year [3]. Hebrew Bibles today still rest on them.",
+       "Hacia ese año [3]. Las Biblias hebreas de hoy todavía se apoyan en ellos."
+      ]
+     ],
+     [
+      [
+       "A shepherd finds the scroll",
+       "Un pastor halla el rollo"
+      ],
+      [
+       "1947",
+       "1947"
+      ],
+      [
+       "The first chance to compare across a thousand years [1].",
+       "La primera ocasión de comparar a través de mil años [1]."
+      ]
+     ],
+     [
+      [
+       "A computer compares the handwriting",
+       "Un ordenador compara la escritura"
+      ],
+      [
+       "2021",
+       "2021"
+      ],
+      [
+       "It suggested two main scribes, each trying to match the other’s hand [4].",
+       "Indicó dos escribas principales que intentaban igualar su letra [4]."
+      ]
+     ]
+    ],
+    "end": [
+     "The oldest copy is still a copy. Between Isaiah and this scroll lie centuries for which we have nothing.",
+     "La copia más antigua sigue siendo una copia. Entre Isaías y este rollo hay siglos de los que no tenemos nada."
+    ]
+   },
+   "own": [
+    "Copy one page of a book you love, by hand. Afterward, compare. What did you change without noticing?",
+    "Copia a mano una página de un libro que te guste. Después, compara. ¿Qué cambiaste sin darte cuenta?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Somebody says: “The scroll proves that the Bible never changed.” What does the evidence allow?",
+      "Alguien dice: «El rollo demuestra que la Biblia nunca cambió». ¿Qué permiten decir las pruebas?"
+     ],
+     "options": [
+      [
+       [
+        "The book of Isaiah was handed down with great care, and with many small differences.",
+        "El libro de Isaías se transmitió con gran cuidado y con muchas pequeñas diferencias."
+       ],
+       [
+        "Yes. Both halves of that sentence are true, and people often quote only one.",
+        "Sí. Las dos mitades de esa frase son ciertas, y a menudo solo se cita una."
+       ],
+       1
+      ],
+      [
+       [
+        "It never changed.",
+        "Nunca cambió."
+       ],
+       [
+        "More than 2,600 differences have been counted, though most are small.",
+        "Se han contado más de 2600 diferencias, aunque casi todas pequeñas."
+       ],
+       0
+      ],
+      [
+       [
+        "It was changed so much that we cannot trust it.",
+        "Cambió tanto que no podemos fiarnos."
+       ],
+       [
+        "The two texts are very close. That is what surprised people in 1947.",
+        "Los dos textos están muy cerca. Eso fue lo que sorprendió en 1947."
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Why is a corrected manuscript more interesting than a clean one?",
+      "¿Por qué interesa más un manuscrito corregido que uno limpio?"
+     ],
+     "options": [
+      [
+       [
+        "It shows people comparing copies and making choices.",
+        "Muestra a gente que compara copias y decide."
+       ],
+       [
+        "Yes. Each correction is somebody reading.",
+        "Sí. Cada corrección es alguien leyendo."
+       ],
+       1
+      ],
+      [
+       [
+        "It is worth more money.",
+        "Vale más dinero."
+       ],
+       [
+        "That is a question for an auction. A historian asks who corrected it, and from what.",
+        "Esa es una pregunta de subasta. Quien estudia historia pregunta quién lo corrigió, y con qué modelo."
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Scribe",
+      "Escriba"
+     ],
+     [
+      "A person trained to write and to copy.",
+      "Persona formada para escribir y copiar."
+     ]
+    ],
+    [
+     [
+      "Variant",
+      "Variante"
+     ],
+     [
+      "A place where two copies of a text differ.",
+      "Un punto en el que difieren dos copias de un texto."
+     ]
+    ],
+    [
+     [
+      "Masoretic Text",
+      "Texto masorético"
+     ],
+     [
+      "The form of the Hebrew Bible fixed by Jewish scholars in the Middle Ages, and used today.",
+      "La forma de la Biblia hebrea que fijaron los sabios judíos en la Edad Media y que se usa hoy."
+     ]
+    ],
+    [
+     [
+      "Parchment",
+      "Pergamino"
+     ],
+     [
+      "Animal skin prepared for writing.",
+      "Piel de animal preparada para escribir."
+     ]
+    ]
+   ],
+   "doubt": [
+    "Fidanzio thinks that the scroll was once two, sewn together later, because its two halves are folded and mended differently [4]. That is a new idea, and others still have to test it. Who hid the scrolls is also debated.",
+    "Fidanzio cree que el rollo fue antes dos, cosidos más tarde, porque sus dos mitades están dobladas y remendadas de forma distinta [4]. Es una idea nueva, y otros tienen que ponerla a prueba. También se discute quién escondió los rollos."
+   ],
+   "sources": [
+    {
+     "title": "Ancient words unrolled: Israel Museum displays Great Isaiah Scroll",
+     "who": "Sharon Altshul, JNS, 2026",
+     "url": "https://www.jns.org/feature/ancient-words-unrolled-israel-museum-displays-great-isaiah-scroll",
+     "read": "2026-12-29",
+     "for": [
+      "the find, the date and the size",
+      "el hallazgo, la fecha y el tamaño"
+     ]
+    },
+    {
+     "title": "Isaiah Scroll",
+     "who": "Wikipedia, for its references to the edition by Ulrich, Flint and Abegg",
+     "url": "https://en.wikipedia.org/wiki/Isaiah_Scroll",
+     "read": "2026-12-29",
+     "for": [
+      "the columns, the count of differences, chapter 40 and the last corrections",
+      "las columnas, el recuento de diferencias, el capítulo 40 y las últimas correcciones"
+     ]
+    },
+    {
+     "title": "How Much Can the Most Famous Dead Sea Scroll Prove?",
+     "who": "Anthony Ferguson, Text & Canon Institute",
+     "url": "https://textandcanon.org/?p=2151",
+     "read": "2026-12-29",
+     "for": [
+      "how close it is to the Masoretic Text",
+      "lo cerca que está del texto masorético"
+     ]
+    },
+    {
+     "title": "The oldest complete biblical scroll ever found was originally split in 2, scholar finds",
+     "who": "Rossella Tercatin, The Times of Israel, 2026",
+     "url": "https://www.timesofisrael.com/the-oldest-complete-biblical-scroll-ever-found-was-originally-split-in-2-scholar-finds/",
+     "read": "2026-12-29",
+     "for": [
+      "the seven hands, the repairs and the two halves",
+      "las siete manos, las reparaciones y las dos mitades"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/judaism.html",
+     [
+      "Judaism",
+      "Judaísmo"
+     ]
+    ],
+    [
+     "belief/christianity.html",
+     [
+      "Christianity",
+      "Cristianismo"
+     ]
+    ],
+    [
+     "academy/do-the-accounts-agree.html",
+     [
+      "Academy lesson: Do the accounts agree?",
+      "Lección de la Academia: ¿Coinciden los relatos?"
+     ]
+    ]
+   ],
+   "about": [
+    "about:scroll",
+    "faith:judaism"
+   ]
+  },
+  {
+   "id": "one-rock-two-languages",
+   "minutes": 9,
+   "title": [
+    "One rock, two languages",
+    "Una roca, dos lenguas"
+   ],
+   "topic": [
+    "Cultural exchange",
+    "Intercambio cultural"
+   ],
+   "open": [
+    "In 1958, near Kandahar in Afghanistan, workers cleared a meter of rubble from a rock face and found writing. The top was Greek. Below it was Aramaic. Both were messages from an Indian king who wanted people to stop killing animals and to listen to their parents.",
+    "En 1958, cerca de Kandahar, en Afganistán, unos trabajadores quitaron un metro de escombros de una pared de roca y hallaron un texto. Arriba estaba en griego. Debajo, en arameo. Los dos eran mensajes de un rey indio que quería que la gente dejara de matar animales y escuchara a sus padres."
+   ],
+   "plain": [
+    [
+     "Religions travel with traders, soldiers, monks and refugees. On the way their words have to be put into other words, and the new words already have a meaning of their own.",
+     "Las religiones viajan con comerciantes, soldados, monjes y refugiados. En el camino hay que poner sus palabras en otras palabras, y las nuevas ya tienen un significado propio."
+    ],
+    [
+     "So a translation is never only a copy. It is a meeting, and each side brings something.",
+     "Por eso una traducción nunca es solo una copia. Es un encuentro, y cada parte trae algo."
+    ]
+   ],
+   "history": [
+    [
+     "Ashoka ruled much of India in the 3rd century BCE. One of his own edicts says that he feels “deep remorse” for having conquered the Kalingas, and that he then turned to dharma: right living, kindness and restraint [3]. The Buddhist tradition remembers him as a great supporter.",
+     "Ashoka gobernó gran parte de la India en el siglo III antes de nuestra era. Uno de sus propios edictos dice que siente «deep remorse», un hondo remordimiento, por haber conquistado a los kalingas, y que después se volvió hacia el dharma: vivir con rectitud, bondad y contención [3]. La tradición budista lo recuerda como un gran protector."
+    ],
+    [
+     "The land around Kandahar had been Persian, and was then taken by Alexander. Aramaic was the old language of the Persian offices, and Greek the language of the newer settlers. Around 260 BCE Ashoka spoke to both on one rock [1].",
+     "Las tierras de Kandahar habían sido persas y luego las tomó Alejandro. El arameo era la vieja lengua de la administración persa, y el griego la de los colonos más recientes. Hacia 260 antes de nuestra era Ashoka habló a ambos en una sola roca [1]."
+    ]
+   ],
+   "evidence": {
+    "name": [
+     "The Kandahar edict",
+     "El edicto de Kandahar"
+    ],
+    "quote": [
+     [
+      "huntsmen and fishermen of the king have desisted from hunting",
+      "los cazadores y pescadores del rey han dejado de cazar"
+     ],
+     [
+      "From the Greek text, in an English translation [1].",
+      "Del texto griego, según una traducción inglesa [1]. El español es nuestro."
+     ]
+    ],
+    "facts": [
+     [
+      [
+       "What",
+       "Qué"
+      ],
+      [
+       "An edict cut into a rock face, in Greek and in Aramaic",
+       "Un edicto grabado en una pared de roca, en griego y en arameo"
+      ]
+     ],
+     [
+      [
+       "When",
+       "Cuándo"
+      ],
+      [
+       "About 260 BCE [1]",
+       "Hacia 260 antes de nuestra era [1]"
+      ]
+     ],
+     [
+      [
+       "Where",
+       "Dónde"
+      ],
+      [
+       "Chehel Zina, near Kandahar, Afghanistan [1]",
+       "Chehel Zina, cerca de Kandahar, Afganistán [1]"
+      ]
+     ]
+    ],
+    "text": [
+     [
+      "Ashoka’s great word was dharma. Greek has no such word. The translator chose eusebeia, which Greeks used for proper respect toward the gods and one’s parents. The Aramaic chose a word for truth [2].",
+      "La gran palabra de Ashoka era dharma. En griego no existe. El traductor eligió eusebeia, que los griegos usaban para el debido respeto a los dioses y a los padres. El arameo eligió una palabra que significa verdad [2]."
+     ],
+     [
+      "A Greek reader heard a king praising piety. An Aramaic reader heard him praising truth. Each heard something close to home, and neither heard quite what an Indian reader did.",
+      "Un lector griego oía a un rey que alababa la piedad. Un lector arameo lo oía alabar la verdad. Cada uno oía algo familiar, y ninguno oía exactamente lo que un lector indio."
+     ]
+    ]
+   },
+   "compare": [
+    {
+     "name": [
+      "Buddhism in China",
+      "El budismo en China"
+     ],
+     "text": [
+      "Early Chinese translators sometimes used Daoist words for Buddhist ideas. The borrowed words helped at first, and later had to be explained away.",
+      "Los primeros traductores chinos usaron a veces palabras daoístas para ideas budistas. Las palabras prestadas ayudaron al principio, y después hubo que aclararlas."
+     ]
+    },
+    {
+     "name": [
+      "The Bible in Greek",
+      "La Biblia en griego"
+     ],
+     "text": [
+      "Jews of Alexandria put their scriptures into Greek. Christians later read them in that form, and some arguments between the two turn on a single translated word.",
+      "Los judíos de Alejandría pusieron sus escrituras en griego. Los cristianos las leyeron después así, y algunas disputas entre ambos dependen de una sola palabra traducida."
+     ]
+    },
+    {
+     "name": [
+      "By force",
+      "Por la fuerza"
+     ],
+     "text": [
+      "Exchange is not always a gift. Missionaries also chose words for God in languages whose speakers were being ruled, and sometimes forbade the older words.",
+      "El intercambio no siempre es un regalo. También hubo misioneros que eligieron palabras para Dios en las lenguas de pueblos sometidos, y que a veces prohibieron las antiguas."
+     ]
+    }
+   ],
+   "do": {
+    "kind": "sort",
+    "ask": [
+     "Four parts of the edict. Which version has each one?",
+     "Cuatro partes del edicto. ¿Qué versión tiene cada una?"
+    ],
+    "bins": [
+     [
+      "Only the Greek",
+      "Solo la griega"
+     ],
+     [
+      "Only the Aramaic",
+      "Solo la aramea"
+     ],
+     [
+      "Both",
+      "Las dos"
+     ]
+    ],
+    "items": [
+     {
+      "text": [
+       "It calls Ashoka “our lord, the king”.",
+       "Llama a Ashoka «nuestro señor, el rey»."
+      ],
+      "bin": 1,
+      "reply": [
+       "The Aramaic speaks as a subject would. The Greek says simply “King” and his name [1]. Perhaps the two groups stood in different places in his kingdom.",
+       "El arameo habla como un súbdito. El griego dice sin más «rey» y su nombre [1]. Quizá los dos grupos ocupaban lugares distintos en su reino."
+      ]
+     },
+     {
+      "text": [
+       "It praises “piety”.",
+       "Alaba la «piedad»."
+      ],
+      "bin": 0,
+      "reply": [
+       "Eusebeia is the Greek choice. The Aramaic has “truth” in its place [2].",
+       "Eusebeia es la elección griega. El arameo pone en su lugar «verdad» [2]."
+      ]
+     },
+     {
+      "text": [
+       "Fishermen have given up their catch.",
+       "Los pescadores han dejado de pescar."
+      ],
+      "bin": 2,
+      "reply": [
+       "Both have it. In the Aramaic it sounds more like a ban [1].",
+       "Está en las dos. En arameo suena más a prohibición [1]."
+      ]
+     },
+     {
+      "text": [
+       "People obey their mother and father.",
+       "La gente obedece a su madre y a su padre."
+      ],
+      "bin": 2,
+      "reply": [
+       "Both, but in another order. The Greek names the father first, and the Aramaic the mother [2].",
+       "En las dos, pero en otro orden. El griego nombra primero al padre, y el arameo a la madre [2]."
+      ]
+     }
+    ],
+    "end": [
+     "Nobody was being deceived. The same message was fitted to two groups of listeners, and the seams tell us who they were.",
+     "No se engañaba a nadie. El mismo mensaje se ajustó a dos grupos de oyentes, y las costuras nos dicen quiénes eran."
+    ]
+   },
+   "own": [
+    "Is there a word in your language or your family that cannot be translated? What do you say when you have to explain it?",
+    "¿Hay en tu lengua o en tu familia una palabra que no se puede traducir? ¿Qué dices cuando tienes que explicarla?"
+   ],
+   "checks": [
+    {
+     "q": [
+      "Did the translator make a mistake with “eusebeia”?",
+      "¿Se equivocó el traductor con «eusebeia»?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, it does not mean dharma.",
+        "Sí, no significa dharma."
+       ],
+       [
+        "No Greek word does. The question is which one comes near enough to be useful.",
+        "Ninguna palabra griega lo significa. La cuestión es cuál se acerca lo bastante para servir."
+       ],
+       0
+      ],
+      [
+       [
+        "No, but something was lost and something was added.",
+        "No, pero se perdió algo y se añadió algo."
+       ],
+       [
+        "Yes. That happens every time a tradition crosses into another language.",
+        "Exacto. Ocurre cada vez que una tradición pasa a otra lengua."
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "q": [
+      "Does this rock show that the people of Kandahar became Buddhists?",
+      "¿Muestra esta roca que la gente de Kandahar se hizo budista?"
+     ],
+     "options": [
+      [
+       [
+        "Yes, the king says that everyone became more pious.",
+        "Sí, el rey dice que todos se volvieron más piadosos."
+       ],
+       [
+        "That is the king’s own report about himself.",
+        "Eso es lo que el rey cuenta de sí mismo."
+       ],
+       0
+      ],
+      [
+       [
+        "No. It shows what the king wanted them to hear.",
+        "No. Muestra lo que el rey quería que oyeran."
+       ],
+       [
+        "Yes. And it does not name the Buddha in either language.",
+        "Exacto. Y no nombra a Buda en ninguna de las dos lenguas."
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "words": [
+    [
+     [
+      "Dharma",
+      "Dharma"
+     ],
+     [
+      "In Indian traditions, right order and right living. Hindus, Buddhists, Jains and Sikhs each use it in their own way.",
+      "En las tradiciones de la India, el orden justo y la vida recta. Hindúes, budistas, jainistas y sijes lo usan cada uno a su manera."
+     ]
+    ],
+    [
+     [
+      "Edict",
+      "Edicto"
+     ],
+     [
+      "A ruler’s public order or message.",
+      "Orden o mensaje público de quien gobierna."
+     ]
+    ],
+    [
+     [
+      "Syncretism",
+      "Sincretismo"
+     ],
+     [
+      "The blending of traditions. Some people dislike the word, because it can suggest that others are pure.",
+      "La mezcla de tradiciones. A algunas personas no les gusta la palabra, porque puede sugerir que otras son puras."
+     ]
+    ]
+   ],
+   "doubt": [
+    "It is not certain which Indian text the two versions come from, or whether one leaned on the other. One study argues that a single Indian original lies behind both [2]. We were not able to find out how the rock itself has fared in recent years.",
+    "No es seguro de qué texto indio vienen las dos versiones, ni si una se apoyó en la otra. Un estudio sostiene que detrás de ambas hay un solo original indio [2]. No hemos podido averiguar cómo ha resistido la roca en los últimos años."
+   ],
+   "sources": [
+    {
+     "title": "Kandahar Bilingual Rock Inscription",
+     "who": "Wikipedia, with the published translations",
+     "url": "https://en.wikipedia.org/wiki/Kandahar_Bilingual_Rock_Inscription",
+     "read": "2026-12-29",
+     "for": [
+      "the find, the date and both translations",
+      "el hallazgo, la fecha y las dos traducciones"
+     ]
+    },
+    {
+     "title": "A New Interpretation of the Edicts of Aśoka from Kandahar",
+     "who": "Francesco Maniscalco, Annali di Ca’ Foscari 54, 2018",
+     "url": "https://edizionicafoscari.unive.it/media/pdf/article/annali-di-ca-foscari-serie-orientale/2018/1/art-10.14277-2385-3042-2018-001-11_Y9OrOca.pdf",
+     "read": "2026-12-29",
+     "for": [
+      "the words for dharma, the order of the parents and the lost original",
+      "las palabras para dharma, el orden de los padres y el original perdido"
+     ]
+    },
+    {
+     "title": "The Edicts of King Asoka",
+     "who": "Translated by Ven. S. Dhammika, Buddhist Publication Society, 1993",
+     "url": "https://accesstoinsight.org/lib/authors/dhammika/wheel386",
+     "read": "2026-12-29",
+     "for": [
+      "his remorse, in his own words",
+      "su remordimiento, en sus propias palabras"
+     ]
+    }
+   ],
+   "links": [
+    [
+     "belief/buddhism.html",
+     [
+      "Buddhism",
+      "Budismo"
+     ]
+    ],
+    [
+     "belief/zoroastrianism.html",
+     [
+      "Zoroastrianism",
+      "Zoroastrismo"
+     ]
+    ],
+    [
+     "belief/hinduism.html",
+     [
+      "Hinduism",
+      "Hinduismo"
+     ]
+    ]
+   ],
+   "about": [
+    "faith:buddhism",
+    "about:symbol-wheel"
+   ]
+  }
+ ]
+}
