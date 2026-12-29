@@ -6,7 +6,7 @@
   var B = window.OABorders, H = B.hooks(), $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var T = function (s) { return window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(s) : s; };
-  var turn = false, NOW = new Date().getFullYear(), panel = null, open = false, by = 'power', follow = null, spot = null, today = false, timer = 0, playing = false;
+  var turn = false, NOW = new Date().getFullYear(), panel = null, open = false, by = 'power', follow = null, spot = null, today = false, versus = NOW, timer = 0, playing = false;
   var powers = null, regimes = null, cores = [], heldBy = {}, data = B.current(), wantFollow = '';
 
   /* ---------- What the colors mean ---------- */
@@ -69,8 +69,10 @@
         return '<label><input type="radio" name="oa-recon-by" value="' + x[0] + '"><span>' + esc(T(x[1])) + '</span></label>'; }).join('') + '</fieldset><div id="oa-recon-key"></div>' +
       '<section><h3><label for="oa-recon-follow">' + esc(T('Follow an empire or state')) + '</label></h3><select id="oa-recon-follow"><option value="">' + esc(T('Loading…')) + '</option></select><div id="oa-recon-power"></div></section>' +
       '<section><h3>' + esc(T('The history of one place')) + '</h3><div id="oa-recon-place"></div></section>' +
+      '<section><h3>' + esc(T('Compare with another year')) + '</h3><div class="oa-recon-with"><label><input type="checkbox" id="oa-recon-today"> ' + esc(T('Draw its borders on top, in blue')) + '</label><label>' + esc(T('Year')) + ' <input type="text" id="oa-recon-year" inputmode="text" autocomplete="off" size="8"></label></div><div id="oa-recon-diff" aria-live="polite"></div></section>' +
+      '<section><h3>' + esc(T('Also in the Atlas for this year')) + '</h3><label class="oa-recon-today"><input type="checkbox" id="oa-recon-follow-year"> ' + esc(T('Show them on the map, year by year')) + '</label><div id="oa-recon-also"></div></section>' +
       '<section><h3>' + esc(T('How sure is this map?')) + '</h3><div id="oa-recon-sure"></div>' +
-      '<label class="oa-recon-today"><input type="checkbox" id="oa-recon-today"> ' + esc(T('Show today’s borders on top')) + '</label>' +
+      '' +
       '<label class="oa-recon-today"><input type="checkbox" id="oa-recon-records"> ' + esc(T('Show this site’s records from the year on the map')) + '</label></section>' +
       '<details id="oa-recon-all"><summary>' + esc(T('Everything on this map, as a list')) + '</summary><div></div></details></div>';
     document.querySelector('main').appendChild(panel);
@@ -81,10 +83,13 @@
       if (ev.target.id === 'oa-recon-follow') choose(ev.target.value, true);
       if (ev.target.id === 'oa-recon-records') records(ev.target.checked);
       if (ev.target.id === 'oa-recon-today') { today = ev.target.checked; overlay(); tell(); }
+      if (ev.target.id === 'oa-recon-year') { var asked = B.parse(ev.target.value); if (asked != null) { versus = Math.max(B.first, Math.min(NOW, asked)); today = $('oa-recon-today').checked = true; } ev.target.value = B.format(versus); overlay(); tell(); }
+      if (ev.target.id === 'oa-recon-follow-year') H.layers().then(function (l) { return l.follow(ev.target.checked); });
     });
     panel.addEventListener('click', function (ev) {
       var b = ev.target.closest('button,[data-chart]'); if (!b) return;
       if (b.dataset.year) { pause(); B.set(+b.dataset.year); }
+      else if (b.dataset.also) H.layers().then(function (l) { l.open(b.dataset.also); });
       else if (b.dataset.follow != null) choose(b.dataset.follow, true);
       else if (b.dataset.forget) { spot = null; place(); H.show([]); tell(); }
       else if (b.dataset.read) { pause(); H.read(spot.lng, spot.lat); }
@@ -261,7 +266,26 @@
   }
   // The records stand aside while the panel is open, because their markers would cover the land.
   function records(on) { document.body.classList.toggle('oa-recon-records', on); if ($('b-only').checked !== on) $('b-only').click(); }
-  function overlay() { if (!today) H.today(null); else B.year(NOW).then(function (d) { if (today) H.today(d.features); }); }
+  function overlay() {
+    if (!today) { H.today(null); $('oa-recon-diff').innerHTML = ''; return; }
+    var asked = versus; B.year(asked).then(function (d) { if (today && versus === asked) { H.today(d.features); differ(d); } }).catch(function () { $('oa-recon-diff').innerHTML = '<p class="notes">' + esc(T('These borders could not be loaded. Check your connection and try again.')) + '</p>'; });
+  }
+  // The ruling powers one of the two maps names and the other does not.
+  function differ(other) {
+    var names = function (d) { var n = {}; d.features.forEach(function (f) { var k = ruler(f.properties) || f.properties.name; if (k) n[k] = 1; }); return n; }, pair = [data, other].sort(function (a, b) { return a.year - b.year; }), sets = pair.map(names);
+    var only = function (i) { var list = Object.keys(sets[i]).filter(function (k) { return !sets[1 - i][k]; }).sort(), few = list.slice(0, 12); return '<p><b>' + esc(T('Only on the map of')) + ' ' + esc(B.format(pair[i].year)) + ':</b> ' + (list.length ? esc(few.join(', ')) + (list.length > 12 ? ' ' + esc(T('and')) + ' ' + (list.length - 12) + ' ' + esc(T('more')) : '') : esc(T('none'))) + '.</p>'; };
+    $('oa-recon-diff').innerHTML = pair[0].year === pair[1].year ? '<p class="notes">' + esc(T('Both maps show the same year.')) + '</p>' : only(0) + only(1) + '<p class="notes">' + esc(T('These are the names of the ruling powers. A new name is not always a new state.')) + (B.vague(pair[0].year) > 0 ? ' ' + esc(T('Lines that differ a little may only come from different maps.')) : '') + '</p>';
+  }
+  /* What the layers hold for the year on show. Their list is asked for only while this panel is open. */
+  function also() {
+    var y = data.year, box = $('oa-recon-also');
+    H.layers().then(function (l) { return l.during(y).then(function (d) {
+      if (!open || !data || data.year !== y) return;
+      var kinds = [['moves', 'Movements of people'], ['sites', 'Archaeological sites'], ['memorials', 'Museums and memorials']], n = kinds.reduce(function (t, k) { return t + d[k[0]].length; }, 0), html;
+      html = (n ? kinds.filter(function (k) { return d[k[0]].length; }).map(function (k) {
+        return '<h4>' + l.icon(k[0]) + esc(T(k[1])) + '</h4><ul class="oa-recon-also">' + d[k[0]].map(function (m) { return '<li><button type="button" class="link" data-also="' + esc(m.key) + '">' + esc(m.name) + '</button> <small>' + esc(m.when) + '</small></li>'; }).join('') + '</ul>'; }).join('') : '<p>' + esc(T('Nothing in the layers falls in this year. That says how much we have added, not what happened.')) + '</p>'); if (box.oaHtml !== html) box.innerHTML = box.oaHtml = html;
+    }); }).catch(function () { if (open) box.innerHTML = '<p class="notes">' + esc(T('This list could not be loaded.')) + '</p>'; });
+  }
   function list() {
     var box = $('oa-recon-all'); if (!open || !data || !box.open) return;
     var rows = {}; data.features.forEach(function (f) {
@@ -304,9 +328,9 @@
   ['b-slide', 'b-year', 'b-prev', 'b-next'].forEach(function (id) { $(id).addEventListener(id === 'b-slide' ? 'input' : id === 'b-year' ? 'change' : 'click', pause); });
 
   /* ---------- Opening, closing and the address ---------- */
-  function spec() { return !open ? '' : [by].concat(follow ? ['follow:' + follow.id] : wantFollow ? ['follow:' + wantFollow] : [], spot ? ['place:' + spot.lat + ',' + spot.lng] : [], today ? ['today'] : []).join('~'); }
+  function spec() { return !open ? '' : [by].concat(follow ? ['follow:' + follow.id] : wantFollow ? ['follow:' + wantFollow] : [], spot ? ['place:' + spot.lat + ',' + spot.lng] : [], today ? [versus === NOW ? 'today' : 'with:' + versus] : []).join('~'); }
   function tell() { H.recon(spec()); }
-  function refresh() { if (!open || !data) return; key(); power(); place(); sure(); list(); }
+  function refresh() { if (!open || !data) return; key(); power(); place(); sure(); list(); also(); if (today) overlay(); }
   function show(text) {
     if (!panel) build();
     if (!text && open) return;
@@ -315,16 +339,17 @@
     open = true; panel.hidden = false; document.body.classList.add('recon-open'); $('b-recon').setAttribute('aria-expanded', 'true');
     if (text) {
       var part = String(text).split('~'), get = function (k) { var p = part.find(function (x) { return x.indexOf(k + ':') === 0; }); return p ? p.slice(k.length + 1) : ''; }, at = get('place').split(',').map(Number);
-      by = ['power', 'hold', 'system'].indexOf(part[0]) !== -1 ? part[0] : 'power'; today = part.indexOf('today') !== -1; follow = null; choose(get('follow')); turn = !/[#&]at=/.test(location.hash);
+      by = ['power', 'hold', 'system'].indexOf(part[0]) !== -1 ? part[0] : 'power'; today = part.indexOf('today') !== -1 || /^-?\d+$/.test(get('with')); versus = +get('with') || NOW; versus = Math.max(B.first, Math.min(NOW, versus)); follow = null; choose(get('follow')); turn = !/[#&]at=/.test(location.hash);
       if (at.length === 2 && at.every(isFinite) && Math.abs(at[0]) <= 90 && Math.abs(at[1]) <= 180) choosePlace(at[1], at[0]); else spot = null;
     }
     if (by === 'system') needRegimes();
-    panel.querySelector('[value=' + by + ']').checked = true; $('oa-recon-today').checked = today; overlay(); paint(); refresh(); tell(); face();
+    panel.querySelector('[value=' + by + ']').checked = true; $('oa-recon-today').checked = today; $('oa-recon-year').value = B.format(versus); overlay(); paint(); refresh(); tell(); face();
   }
   function close() {
     if (!open) return;
     pause(); open = false; panel.hidden = true; document.body.classList.remove('recon-open'); $('b-recon').setAttribute('aria-expanded', 'false');
     if (document.body.classList.contains('oa-recon-records')) { records(false); $('oa-recon-records').checked = false; }
+    if (window.OALayers) window.OALayers.follow(false); $('oa-recon-follow-year').checked = false;
     follow = null; spot = null; today = false; by = 'power'; B.paint(null); H.show([]); H.today(null); tell();
   }
   document.addEventListener('oa-borders', function (ev) {
