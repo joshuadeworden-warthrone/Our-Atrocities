@@ -6,10 +6,18 @@ A plain address (`atlas.html`) opens a clean Earth: no markers, no timeline, no 
 
 | Button | What it opens |
 |---|---|
-| Subject | The five collections and the themes. A choice puts its records on the map. |
-| Place | A search for a country or U.S. state, and the regions. |
-| Period | The timeline, with borders by year. |
-| Journeys | Lessons, Expeditions and On this day. |
+| Subject | The five collections as cards, and the themes. |
+| Place | A search for a country or U.S. state, the countries with most records, and the regions. |
+| Journeys | Expeditions and Lessons as covers, and On this day. |
+| Period | The timeline, with a count for every era, and borders by year. |
+
+These buttons and **Research** stand in one menu along the bottom (`.oa-mapbar`, styled in `assets/css/atlas-dock.css`, which only `atlas.html` loads, last). Each opens a shelf that rises from the menu. `freeArea()` in `app.js` is what the panels leave free, on every width, and `wholeEarth()` is the distance from which the whole Earth fits in it. `shelfMoved()` goes there when a shelf opens or changes height, and brings the old view back when it closes. An address that names a position or a year keeps it, and years of borders do not move the Earth.
+
+## One question after another
+
+A collection, a theme or a region leads to `narrow()` in `atlas-research.js`: where, in which country, when, what happened, which theme. A question is left out when it is already answered or has only one answer left. Each can be skipped, every choice can be taken back, and "Show … on the map" ends the questions at any point. With 12 records or fewer they stand in the shelf as cards. Resting the pointer or the keyboard on an answer shows on the Earth what it would leave (`glimpse()`).
+
+**Totals.** More than 40 records (`CROWD`) are shown as one number for each region, or for each country inside a region. `makeTotals()` counts them, `tidyTotals()` keeps them off each other, and the flat map draws the same ones. "Show each one" puts every marker on the map. The address says `show=totals`; a link without it shows markers, so links shared earlier look as they did.
 
 **Research** opens the filters and the list of records. **Layers** holds everything about how the map looks (labels, borders, marker icons, rotation, marker colors), apart from the filters.
 

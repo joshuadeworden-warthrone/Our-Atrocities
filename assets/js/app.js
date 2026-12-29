@@ -436,8 +436,8 @@
     if (k === 'section') { state.section = values[0] === 'history' ? '' : values[0] || ''; state.covert = state.section === 'covert'; }
     else { state[k] = values; if (join) state.join[k] = join; if (values.length < 2 && !join) delete state.join[k]; }
     if (facet(k).more) researchReady();
+    if (state.quiet) state.totals = 'on';   // someone who came by a link to single records keeps seeing them
     state.quiet = !state.section && !activeFilterCount();
-    if (state.totals !== 'off') state.totals = 'on';
     syncControls(); renderLegend(); refreshColors(); update();
   }
   // Clear all, or only the filters named. With nothing left to filter by, the Earth is clean again.
@@ -445,8 +445,8 @@
     (keys || FACETS.map(function (f) { return f.k; })).forEach(function (k) { if (k === 'section') { state.section = ''; state.covert = false; } else { state[k] = []; delete state.join[k]; } });
     if (!keys || period) { state.from = state.to = null; }
     if (!keys) { state.ask = state.q = ''; state.killed = 0; state.focus = []; var tq = $('theia-q'); if (tq) tq.value = ''; }
+    if (state.quiet) state.totals = 'on';   // someone who came by a link to single records keeps seeing them
     state.quiet = !state.section && !activeFilterCount();
-    if (state.totals !== 'off') state.totals = 'on';
     syncControls(); renderLegend(); refreshColors(); update();
   }
   var researchIn = null, researchData = null;
@@ -501,6 +501,7 @@
   }
   function openTimeline(on) {
     if (document.body.classList.contains('timeline-open') === on) return;
+    if (!on) landed = false;
     document.body.classList.toggle('timeline-open', on); $('discover-period').setAttribute('aria-expanded', String(on));
     if (on) eraCounts();
     timelineRoom(); syncTimeline(); shelfMoved();
@@ -1149,7 +1150,9 @@
   }
   /* While a shelf is open along the bottom, the whole Earth stands above it. Closing the shelf brings the old distance back, or goes to what was chosen. */
   var farBefore = null, picked = false;
-  function shelfUp() { return document.body.classList.contains('discover-open') || document.body.classList.contains('timeline-open'); }
+  // An address that names a place or a year is shown as it was shared, and years of borders are read at any distance.
+  var landed = false;
+  function shelfUp() { return document.body.classList.contains('discover-open') || document.body.classList.contains('timeline-open') && !landed && state.borders == null; }
   function wholeEarth() {
     var a = freeArea(), r = Math.min(a.right - a.left, a.bottom - a.top) / 2 * .93, k = window.innerHeight / 2 / Math.tan(globe.camera().fov * Math.PI / 360) / r;
     return Math.min(8, Math.sqrt(1 + k * k) - 1);
@@ -1480,7 +1483,7 @@
   function setRange(from, to) {
     state.from = from == null || from <= yearMin ? null : from;
     state.to = to == null || to >= yearMax ? null : to;
-    state.quiet = false; if (state.totals !== 'off') state.totals = 'on'; syncTimeline(); update();
+    if (state.quiet) state.totals = 'on'; state.quiet = false; syncTimeline(); update();
   }
   function setupTimeline() {
     buildStops();
@@ -1491,7 +1494,7 @@
       var a = posToYear(pa), b = posToYear(pb);
       state.from = a <= yearMin ? null : a;
       state.to = b >= yearMax ? null : b;
-      state.quiet = false; if (state.totals !== 'off') state.totals = 'on'; syncSel(); update();
+      if (state.quiet) state.totals = 'on'; state.quiet = false; syncSel(); update();
     };
     $('t-from').addEventListener('input', onInput);
     $('t-to').addEventListener('input', onInput);
@@ -2751,7 +2754,7 @@
     setupBorders();
     startMotion();
     fitSectionToEvent();
-    if (state.from != null || state.to != null || state.borders != null) openTimeline(true);
+    if (state.from != null || state.to != null || state.borders != null) { landed = true; openTimeline(true); }
     syncControls();
     update();
     // Nothing opens on its own: a reload of the home page drops a story left in the address bar, and the

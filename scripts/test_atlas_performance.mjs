@@ -34,9 +34,10 @@ async function measure(kind) {
     o.undone = shown() === all; o.filter = mid(times); o.undo = mid(back);
     // 3D and 2D stand on the same records.
     pick('region', 'Europe'); await wait(200); const n = shown(), hash = location.hash; $('#close-filters').click(); $('[data-view=map]').click(); await wait(900);
+    $('#oa-show-all').click(); await wait(400);   // single records in place of totals
     const groups = Array.from(document.querySelectorAll('#oa-map-svg [data-cluster]')), flat = groups.reduce((t, b) => t + +b.dataset.clusterSize, 0) + document.querySelectorAll('#oa-map-svg [role=button]:not([data-cluster])').length;
-    o.shared = { n, flat, same: location.hash.replace(/&?view=map/, '') === hash.replace(/&?view=map/, '') && window.OAAtlas.mode() === 'map' };
-    $('[data-view=globe]').click(); $('#toggle-filters').click(); await wait(200); $('[data-do=clear]').click(); await wait(200); $('#close-filters').click(); $('.first-hint button').click(); await wait(500);
+    o.shared = { n, flat, same: location.hash.replace(/&?(view=map|show=totals)/g, '') === hash.replace(/&?(view=map|show=totals)/g, '') && window.OAAtlas.mode() === 'map' };
+    $('[data-view=globe]').click(); $('#toggle-filters').click(); await wait(200); $('[data-do=clear]').click(); await wait(200); $('#close-filters').click(); $('.first-hint button').click(); await wait(300); $('#oa-show-all').click(); await wait(500);
     // The timeline moved step by step: how many markers have to be made again.
     $('#discover-period').click(); const t = $('#t-from'), step = v => { t.value = v; const s = performance.now(); t.dispatchEvent(new Event('input')); return performance.now() - s; }, slide = [];
     const seen = new WeakSet(); let made = 0; document.querySelectorAll('#globe .node-anchor, #globe .oa-cluster-anchor').forEach(e => seen.add(e));
