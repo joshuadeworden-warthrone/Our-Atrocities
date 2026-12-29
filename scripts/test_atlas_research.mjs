@@ -53,7 +53,8 @@ async function desk() {
   await press(page, '[data-reset=scope]'); const h = await hash(page); assert.ok(!/region=|section=/.test(h) && /theme=repression/.test(h) && /to=2000/.test(h), 'only one group is reset: ' + h); await press(page, '[data-do=undo]'); assert.equal(await count(page), n);
   // The list holds the same records, opens one, and gives the keyboard back.
   await press(page, '#research-tab-records'); await page.waitForFunction(n => document.querySelectorAll('#oa-atlas-list-body [data-record]').length === n, n); await shot(page, 'records');
-  await page.focus('#oa-atlas-list-body [data-record]'); const row = await page.evaluate(() => document.activeElement.dataset.record); await page.keyboard.press('Enter'); await there(page, '#story h2'); await page.keyboard.press('Escape');
+  await page.focus('#oa-atlas-list-body [data-record]'); const row = await page.evaluate(() => document.activeElement.dataset.record); assert.ok(row, 'the first row of the list takes the keyboard'); await page.evaluate(() => { window.pressed = []; for (const t of ['keydown', 'click', 'focusin', 'popstate', 'hashchange']) addEventListener(t, e => pressed.push(`${t} ${e.key || ''} ${e.target.id || e.target.dataset?.record || e.target.tagName || ''}`), true); });
+  await page.keyboard.press('Enter'); await there(page, '#story h2').catch(async e => { throw new Error(`Enter on ${row} opened no record: ` + page.url() + ' ' + JSON.stringify(await page.evaluate(() => ({ pressed: window.pressed, now: document.activeElement.outerHTML.slice(0, 160), story: document.querySelector('#story')?.outerHTML.slice(0, 300) }))), { cause: e }); }); await page.keyboard.press('Escape');
   await page.waitForFunction(r => document.activeElement?.dataset.record === r, row);
   // To the Vault, and into the visitor's own research.
   await press(page, '#research-tab-filters');
