@@ -55,44 +55,6 @@
    "line": [
     "Signs, cards and patterns, and who gave them their meaning.",
     "Signos, cartas y figuras, y quién les dio su sentido."
-   ],
-   "topics": [
-    [
-     "Historical symbols",
-     "Símbolos históricos"
-    ],
-    [
-     "Sigils",
-     "Sigilos"
-    ],
-    [
-     "Geometry",
-     "Geometría"
-    ],
-    [
-     "Religious iconography",
-     "Iconografía religiosa"
-    ],
-    [
-     "Tarot",
-     "Tarot"
-    ],
-    [
-     "Runes",
-     "Runas"
-    ],
-    [
-     "Oracles",
-     "Oráculos"
-    ],
-    [
-     "Historical divination systems",
-     "Sistemas históricos de adivinación"
-    ],
-    [
-     "Artistic interpretation",
-     "Interpretación artística"
-    ]
    ]
   },
   {
@@ -230,7 +192,8 @@
     "out-of-place",
     "seven-hands",
     "temple-or-town",
-    "an-ear-for-a-god"
+    "an-ear-for-a-god",
+    "the-flower-on-the-pillar"
    ]
   },
   {
@@ -248,7 +211,9 @@
     "words-for-a-dead-king",
     "the-first-signature",
     "where-the-sun-is-not-seen",
-    "one-rock-two-languages"
+    "one-rock-two-languages",
+    "questions-for-zeus",
+    "the-king-who-kept-score"
    ]
   },
   {
@@ -266,7 +231,8 @@
     "one-flood-many-stories",
     "before-you-borrow",
     "the-horse-that-pulled-the-sun",
-    "one-line-about-eostre"
+    "one-line-about-eostre",
+    "gyda-says-go-home"
    ]
   },
   {
@@ -300,7 +266,9 @@
     "what-is-magic",
     "the-forged-gift",
     "if-horses-had-gods",
-    "the-worm-eaten-book"
+    "the-worm-eaten-book",
+    "fifteen-every-way",
+    "the-flower-on-the-pillar"
    ]
   },
   {
@@ -320,7 +288,8 @@
     "the-worm-eaten-book",
     "one-rock-two-languages",
     "steps-into-the-water",
-    "the-seated-figure"
+    "the-seated-figure",
+    "a-sign-that-was-stolen"
    ]
   },
   {
@@ -335,7 +304,11 @@
    ],
    "lessons": [
     "what-is-magic",
-    "belief-and-evidence"
+    "belief-and-evidence",
+    "a-game-before-it-was-an-oracle",
+    "gyda-says-go-home",
+    "questions-for-zeus",
+    "the-king-who-kept-score"
    ]
   },
   {
@@ -374,7 +347,8 @@
     "what-is-magic",
     "seven-hands",
     "the-first-signature",
-    "a-prayer-too-small-to-read"
+    "a-prayer-too-small-to-read",
+    "the-horns-of-moses"
    ]
   },
   {
@@ -392,6 +366,24 @@
     "the-seated-figure",
     "here-lived",
     "when-the-lamp-is-out"
+   ]
+  },
+  {
+   "id": "symbols",
+   "name": [
+    "Symbols and art",
+    "Símbolos y arte"
+   ],
+   "line": [
+    "What signs mean, and who gets to say so.",
+    "Qué significan los signos, y quién puede decirlo."
+   ],
+   "lessons": [
+    "a-sign-that-was-stolen",
+    "the-horns-of-moses",
+    "the-flower-on-the-pillar",
+    "fifteen-every-way",
+    "the-angel-who-does-nothing"
    ]
   }
  ]
