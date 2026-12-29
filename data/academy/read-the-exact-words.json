@@ -1,0 +1,625 @@
+{
+ "id": "read-the-exact-words",
+ "record": "armenian-genocide",
+ "content": {
+  "en": "The deportation and mass killing of Armenians, with no graphic detail",
+  "es": "La deportación y la matanza masiva de armenios, sin detalles gráficos"
+ },
+ "scene": [
+  {
+   "en": "The Ottoman Empire, 1915. Armenians are arrested, deported and killed across the empire. An American ambassador reports it at the time.",
+   "es": "El Imperio otomano, 1915. Arrestan, deportan y matan a armenios en todo el imperio. Un embajador estadounidense lo informa en ese momento."
+  },
+  {
+   "en": "More than a century later, governments still choose their words about it with great care. A president’s statement and a ministry’s reply were published on the same day in 2021.",
+   "es": "Más de un siglo después, los gobiernos todavía eligen con mucho cuidado sus palabras sobre ello. La declaración de un presidente y la respuesta de un ministerio se publicaron el mismo día de 2021."
+  },
+  {
+   "en": "Most readers take away the gist. The meaning is in the exact words. Read them with three questions.",
+   "es": "La mayoría de los lectores se queda con la idea general. El sentido está en las palabras exactas. Léelas con tres preguntas."
+  }
+ ],
+ "questions": [
+  {
+   "en": "How sure is the writer, and how do they know?",
+   "es": "¿Cuán seguro está el autor, y cómo lo sabe?"
+  },
+  {
+   "en": "What exactly is claimed, and what is not?",
+   "es": "¿Qué se afirma exactamente, y qué no?"
+  },
+  {
+   "en": "Who does what to whom?",
+   "es": "¿Quién le hace qué a quién?"
+  }
+ ],
+ "passages": {
+  "indicate": {
+   "source": "s5",
+   "from": {
+    "claim": "k5",
+    "side": "against",
+    "n": 1
+   },
+   "who": {
+    "en": "Henry Morgenthau, U.S. Ambassador in Constantinople, telegram to Washington, July 10, 1915",
+    "es": "Henry Morgenthau, embajador de EE. UU. en Constantinopla, telegrama a Washington, 10 de julio de 1915"
+   },
+   "parts": [
+    {
+     "en": "Reports from widely scattered districts indicate systematic attempt to uproot peaceful Armenian populations",
+     "es": "Informes de distritos muy dispersos indican un intento sistemático de desarraigar a poblaciones armenias pacíficas"
+    }
+   ]
+  },
+  "davis": {
+   "source": "s5",
+   "from": {
+    "claim": "k4",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "Consul Davis, U.S. Consul at Harput, quoted in the same telegram",
+    "es": "El cónsul Davis, cónsul de EE. UU. en Harput, citado en el mismo telegrama"
+   },
+   "parts": [
+    {
+     "en": "There seems to be a systematic plan to crush the Armenian race.",
+     "es": "Parece haber un plan sistemático para aplastar a la raza armenia."
+    }
+   ]
+  },
+  "necessity": {
+   "source": "s5",
+   "from": {
+    "claim": "k2",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "Henry Morgenthau, U.S. Ambassador in Constantinople, telegram to Washington, July 10, 1915",
+    "es": "Henry Morgenthau, embajador de EE. UU. en Constantinopla, telegrama a Washington, 10 de julio de 1915"
+   },
+   "parts": [
+    {
+     "en": "These measures are not in response to popular or fanatical demand, but are purely arbitrary and directed from Constantinople",
+     "es": "Estas medidas no responden a una exigencia popular o fanática, sino que son puramente arbitrarias y se dirigen desde Constantinopla"
+    },
+    {
+     "en": "in the name of military necessity,",
+     "es": "en nombre de la necesidad militar,"
+    },
+    {
+     "en": "often in districts where no military operations are likely to take place.",
+     "es": "a menudo en distritos donde no es probable que haya operaciones militares."
+    }
+   ]
+  },
+  "count": {
+   "source": "s2",
+   "from": {
+    "claim": "k6",
+    "side": "evidence",
+    "n": 1
+   },
+   "who": {
+    "en": "President Joseph R. Biden, Jr., statement of April 24, 2021",
+    "es": "Presidente Joseph R. Biden, Jr., declaración del 24 de abril de 2021"
+   },
+   "parts": [
+    {
+     "en": "1½ million Armenians were",
+     "es": "1½ millones de armenios fueron"
+    },
+    {
+     "en": "deported, massacred, or marched to their deaths",
+     "es": "deportados, masacrados o llevados a marchas hacia la muerte"
+    },
+    {
+     "en": "in a campaign of extermination",
+     "es": "en una campaña de exterminio"
+    }
+   ]
+  },
+  "house": {
+   "source": "s6",
+   "from": {
+    "claim": "k6",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "U.S. House of Representatives, Resolution 296, 2019",
+    "es": "Cámara de Representantes de EE. UU., Resolución 296, 2019"
+   },
+   "parts": [
+    {
+     "en": "the killing of 1.5 million Armenians by the Ottoman Empire from 1915 to 1923",
+     "es": "la matanza de 1,5 millones de armenios por el Imperio otomano de 1915 a 1923"
+    }
+   ]
+  },
+  "museum": {
+   "source": "s10",
+   "from": {
+    "claim": "k6",
+    "side": "against",
+    "n": 0
+   },
+   "who": {
+    "en": "United States Holocaust Memorial Museum, Holocaust Encyclopedia",
+    "es": "Museo Conmemorativo del Holocausto de Estados Unidos, Enciclopedia del Holocausto"
+   },
+   "parts": [
+    {
+     "en": "There were approximately 1.5 million Armenians living in the Empire. At least 664,000 and possibly as many as 1.2 million died during the genocide.",
+     "es": "En el Imperio vivían aproximadamente 1,5 millones de armenios. Al menos 664.000, y posiblemente hasta 1,2 millones, murieron durante el genocidio."
+    }
+   ]
+  },
+  "ottoman": {
+   "source": "s2",
+   "from": {
+    "claim": "k1",
+    "side": "evidence",
+    "n": 0
+   },
+   "who": {
+    "en": "President Joseph R. Biden, Jr., statement of April 24, 2021",
+    "es": "Presidente Joseph R. Biden, Jr., declaración del 24 de abril de 2021"
+   },
+   "parts": [
+    {
+     "en": "Beginning on April 24, 1915, with the arrest of Armenian intellectuals and community leaders in Constantinople by Ottoman authorities",
+     "es": "A partir del 24 de abril de 1915, con el arresto de intelectuales y dirigentes comunitarios armenios en Constantinopla por las autoridades otomanas"
+    }
+   ]
+  },
+  "blame": {
+   "source": "s2",
+   "read": "2026-12-28",
+   "who": {
+    "en": "President Joseph R. Biden, Jr., statement of April 24, 2021",
+    "es": "Presidente Joseph R. Biden, Jr., declaración del 24 de abril de 2021"
+   },
+   "parts": [
+    {
+     "en": "We do this not to cast blame, but to ensure that what happened is never repeated.",
+     "es": "No lo hacemos para culpar, sino para asegurar que lo ocurrido no se repita jamás."
+    }
+   ]
+  },
+  "events": {
+   "source": "s4",
+   "read": "2026-12-28",
+   "who": {
+    "en": "Turkey’s Ministry of Foreign Affairs, press release of April 24, 2021, in its own English version",
+    "es": "Ministerio de Asuntos Exteriores de Turquía, comunicado del 24 de abril de 2021, en su propia versión en inglés"
+   },
+   "parts": [
+    {
+     "en": "With regards to",
+     "es": "Con respecto a"
+    },
+    {
+     "en": "the events of 1915,",
+     "es": "los sucesos de 1915,"
+    },
+    {
+     "en": "none of the conditions required for the use of the term “genocide” that is strictly defined in international law are met.",
+     "es": "no se cumple ninguna de las condiciones exigidas para usar el término “genocidio”, que está estrictamente definido en el derecho internacional."
+    }
+   ]
+  },
+  "lost": {
+   "source": "s4",
+   "read": "2026-12-28",
+   "who": {
+    "en": "Turkey’s Ministry of Foreign Affairs, press release of April 24, 2021, in its own English version",
+    "es": "Ministerio de Asuntos Exteriores de Turquía, comunicado del 24 de abril de 2021, en su propia versión en inglés"
+   },
+   "parts": [
+    {
+     "en": "we once again commemorate the cherished memories of the individuals from all the Muslim, Christian and Jewish communities of the Ottoman Empire, who lost their lives under the extraordinary conditions of the period before and during the First World War.",
+     "es": "conmemoramos una vez más la querida memoria de las personas de todas las comunidades musulmanas, cristianas y judías del Imperio otomano que perdieron la vida en las condiciones extraordinarias del periodo anterior a la Primera Guerra Mundial y durante ella."
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "kind": "choose",
+   "question": 0,
+   "passage": "indicate",
+   "say": {
+    "en": "July 1915. The American ambassador in the Ottoman capital sends a telegram home. He is hundreds of miles from the places he describes. Watch his first verb.",
+    "es": "Julio de 1915. El embajador estadounidense en la capital otomana envía un telegrama a su país. Está a cientos de kilómetros de los lugares que describe. Fíjate en su primer verbo."
+   },
+   "ask": {
+    "en": "What do the words “Reports … indicate” tell you?",
+    "es": "¿Qué te dicen las palabras «Informes… indican»?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "That he is unsure, so the telegram is weak evidence",
+      "es": "Que no está seguro, así que el telegrama es una prueba débil"
+     },
+     "reply": {
+      "en": "Careful wording is not weakness. He is marking where his knowledge comes from. A writer who never hedges is the one to worry about.",
+      "es": "Una redacción cuidadosa no es debilidad. Está señalando de dónde viene lo que sabe. El que preocupa es el autor que nunca matiza."
+     }
+    },
+    {
+     "text": {
+      "en": "That he did not see it himself and is passing on what others reported from many places",
+      "es": "Que no lo vio él mismo y transmite lo que otros informaron desde muchos lugares"
+     },
+     "reply": {
+      "en": "Yes. He tells you his basis: reports, and from “widely scattered districts”, so not one rumor. One of those reports is quoted in the telegram. A consul wrote: {q:davis} Notice “seems”. Both men say how sure they are.",
+      "es": "Sí. Te dice en qué se basa: informes, y de «distritos muy dispersos», así que no es un solo rumor. Uno de esos informes se cita en el telegrama. Un cónsul escribió: {q:davis} Fíjate en «parece». Los dos dicen cuán seguros están."
+     },
+     "right": true
+    },
+    {
+     "text": {
+      "en": "That he saw the deportations with his own eyes",
+      "es": "Que vio las deportaciones con sus propios ojos"
+     },
+     "reply": {
+      "en": "He says the opposite. “Reports” means other people’s accounts reached him. Lesson 1: ask how the speaker knows.",
+      "es": "Dice lo contrario. «Informes» significa que le llegaron relatos de otras personas. Lección 1: pregunta cómo lo sabe quien habla."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 1,
+   "passage": "necessity",
+   "target": 1,
+   "link": "k2",
+   "say": {
+    "en": "The ambassador then says who is directing the measures, and the reason the government gives.",
+    "es": "El embajador dice después quién dirige las medidas y la razón que da el gobierno."
+   },
+   "ask": {
+    "en": "Tap the words that give the government’s reason.",
+    "es": "Toca las palabras que dan la razón del gobierno."
+   },
+   "miss": {
+    "en": "Those are the ambassador’s own description. Look for the reason he reports without making it his own.",
+    "es": "Esa es la descripción del propio embajador. Busca la razón que él transmite sin hacerla suya."
+   },
+   "reply": {
+    "en": "Yes. He does not write “because of military necessity”. He writes “in the name of” it. Those four words report a reason without agreeing with it. The words that follow then test the reason against the map: there was no fighting in many of those districts.",
+    "es": "Sí. No escribe «por necesidad militar». Escribe «en nombre de» ella. Esas palabras transmiten una razón sin darla por buena. Las palabras que siguen ponen la razón a prueba sobre el mapa: en muchos de esos distritos no había combates."
+   }
+  },
+  {
+   "kind": "mark",
+   "question": 1,
+   "passage": "count",
+   "target": 1,
+   "link": "k6",
+   "say": {
+    "en": "Now a number. In 2019 the U.S. House of Representatives wrote of {q:house}. In 2021 the president used the same number in this sentence.",
+    "es": "Ahora una cifra. En 2019 la Cámara de Representantes de EE. UU. escribió sobre {q:house}. En 2021 el presidente usó la misma cifra en esta frase."
+   },
+   "ask": {
+    "en": "Tap the words that show the president’s sentence counts more than the people killed.",
+    "es": "Toca las palabras que muestran que la frase del presidente cuenta algo más que las personas muertas."
+   },
+   "miss": {
+    "en": "Those words do not say what happened to the 1½ million. Look for the list of what was done to them.",
+    "es": "Esas palabras no dicen qué les pasó a los 1½ millones. Busca la lista de lo que se les hizo."
+   },
+   "reply": {
+    "en": "Yes. “Deported” is in the list, and some of the deported survived. So the two sentences share a number and make different claims. The House says 1.5 million were killed. The president says 1½ million were deported, massacred or marched to their deaths. The U.S. Holocaust Memorial Museum writes: {q:museum} That is why this archive rates the figure of one and a half million killed as Contested, and the genocide itself as Established.",
+    "es": "Sí. «Deportados» está en la lista, y algunos deportados sobrevivieron. Así que las dos frases comparten una cifra y afirman cosas distintas. La Cámara dice que mataron a 1,5 millones. El presidente dice que 1½ millones fueron deportados, masacrados o llevados a marchas hacia la muerte. El Museo Conmemorativo del Holocausto de EE. UU. escribe: {q:museum} Por eso este archivo califica la cifra de un millón y medio de muertos como Disputada, y el genocidio mismo como Establecido."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "ottoman",
+   "then": "blame",
+   "say": {
+    "en": "Words also choose who acts. The same statement begins like this.",
+    "es": "Las palabras también eligen quién actúa. La misma declaración empieza así."
+   },
+   "ask": {
+    "en": "The statement says “Ottoman authorities”. It does not say “Turkey”. What does that choice do?",
+    "es": "La declaración dice «autoridades otomanas». No dice «Turquía». ¿Qué consigue esa elección?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "Nothing. They are two names for the same thing",
+      "es": "Nada. Son dos nombres para lo mismo"
+     },
+     "reply": {
+      "en": "They are not the same. The Ottoman Empire ended in 1922. The Republic of Turkey was founded in 1923. A careful reader asks why one name was chosen.",
+      "es": "No son lo mismo. El Imperio otomano terminó en 1922. La República de Turquía se fundó en 1923. Un lector atento pregunta por qué se eligió un nombre."
+     }
+    },
+    {
+     "text": {
+      "en": "It names the government of 1915 and keeps today’s Turkey out of the sentence",
+      "es": "Nombra al gobierno de 1915 y deja a la Turquía de hoy fuera de la frase"
+     },
+     "reply": {
+      "en": "Yes. It is accurate for 1915, and it is also a choice. The statement goes on to say so in plain words, which you can read below. A text can be true and careful about whom it offends at the same time.",
+      "es": "Sí. Es exacto para 1915, y también es una elección. La declaración lo dice después con palabras claras, que puedes leer abajo. Un texto puede ser verdadero y a la vez cuidar a quién ofende."
+     },
+     "right": true
+    },
+    {
+     "text": {
+      "en": "It shows the president doubts who was responsible",
+      "es": "Muestra que el presidente duda de quién fue responsable"
+     },
+     "reply": {
+      "en": "He names who made the arrests without any hedge. The choice is about which state to name, not about doubt.",
+      "es": "Nombra sin matices a quienes hicieron los arrestos. La elección es sobre qué Estado nombrar, no sobre una duda."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "mark",
+   "question": 2,
+   "passage": "events",
+   "target": 1,
+   "link": "k5",
+   "say": {
+    "en": "Turkey’s Foreign Ministry answered the president the same day. Read its sentence as closely as you read his.",
+    "es": "El Ministerio de Asuntos Exteriores de Turquía respondió al presidente el mismo día. Lee su frase con la misma atención con que leíste la de él."
+   },
+   "ask": {
+    "en": "Tap the words that refer to what happened without saying what happened.",
+    "es": "Toca las palabras que se refieren a lo ocurrido sin decir qué ocurrió."
+   },
+   "miss": {
+    "en": "Those words are about the law or only open the sentence. Look for the name the ministry gives to what happened.",
+    "es": "Esas palabras tratan de la ley o solo abren la frase. Busca el nombre que el ministerio da a lo ocurrido."
+   },
+   "reply": {
+    "en": "Yes. “The events of 1915” gives a year and nothing else. No one acts and nothing is done to anyone. Set it beside the ambassador’s nouns in 1915: expulsions, deportations, massacre. Notice also what the sentence disputes. It argues about a legal term. It does not say that no one was deported or killed.",
+    "es": "Sí. «Los sucesos de 1915» da un año y nada más. Nadie actúa y a nadie se le hace nada. Ponlo junto a los sustantivos del embajador en 1915: expulsiones, deportaciones, masacre. Fíjate también en qué discute la frase. Discute un término jurídico. No dice que no deportaran ni mataran a nadie."
+   }
+  },
+  {
+   "kind": "choose",
+   "question": 2,
+   "passage": "lost",
+   "say": {
+    "en": "Later in the same press release the ministry remembers the dead.",
+    "es": "Más adelante, en el mismo comunicado, el ministerio recuerda a los muertos."
+   },
+   "ask": {
+    "en": "In this sentence, who does what to whom?",
+    "es": "En esta frase, ¿quién le hace qué a quién?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "The Ottoman government kills its Armenian citizens",
+      "es": "El gobierno otomano mata a sus ciudadanos armenios"
+     },
+     "reply": {
+      "en": "That is what other sources say. This sentence does not. Read only what is on the page: is there anyone in it who kills?",
+      "es": "Eso es lo que dicen otras fuentes. Esta frase no. Lee solo lo que está en la página: ¿hay alguien en ella que mate?"
+     }
+    },
+    {
+     "text": {
+      "en": "No one does anything. People “lost their lives”, and “conditions” are the only cause",
+      "es": "Nadie hace nada. Unas personas «perdieron la vida», y las «condiciones» son la única causa"
+     },
+     "reply": {
+      "en": "Yes. The verb has no killer. The sentence also does not use the word Armenian. It speaks of all the Muslim, Christian and Jewish communities together. When a sentence about deaths has no one doing the killing, ask who has been left out.",
+      "es": "Sí. El verbo no tiene quien mate. La frase tampoco usa la palabra armenio. Habla de todas las comunidades musulmanas, cristianas y judías juntas. Cuando una frase sobre muertes no tiene a nadie que mate, pregunta a quién se ha dejado fuera."
+     },
+     "right": true
+    },
+    {
+     "text": {
+      "en": "The war kills soldiers on every side",
+      "es": "La guerra mata a soldados de todos los bandos"
+     },
+     "reply": {
+      "en": "The sentence does not mention soldiers. It speaks of “individuals” from communities. You have supplied a picture the words did not give you.",
+      "es": "La frase no menciona soldados. Habla de «personas» de comunidades. Has puesto una imagen que las palabras no te dieron."
+     }
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "label": {
+    "en": "Now your own words",
+    "es": "Ahora tus propias palabras"
+   },
+   "passage": "museum",
+   "link": "k6",
+   "say": {
+    "en": "Close reading also applies to what you write. Here is the museum’s range again. The House figure is 1.5 million killed between 1915 and 1923.",
+    "es": "La lectura atenta también vale para lo que tú escribes. Aquí está otra vez el rango del museo. La cifra de la Cámara es de 1,5 millones de muertos entre 1915 y 1923."
+   },
+   "ask": {
+    "en": "Which sentence says only what these sources support?",
+    "es": "¿Qué frase dice solo lo que estas fuentes respaldan?"
+   },
+   "options": [
+    {
+     "text": {
+      "en": "“In 1915 the Ottomans killed 1.5 million Armenians.”",
+      "es": "«En 1915 los otomanos mataron a 1,5 millones de armenios.»"
+     },
+     "reply": {
+      "en": "It states the highest figure as settled and puts it all in one year. The House figure runs to 1923, and the museum gives a lower range.",
+      "es": "Da la cifra más alta por resuelta y la pone toda en un solo año. La cifra de la Cámara llega hasta 1923, y el museo da un rango más bajo."
+     }
+    },
+    {
+     "text": {
+      "en": "“Many Armenians lost their lives in the events of 1915.”",
+      "es": "«Muchos armenios perdieron la vida en los sucesos de 1915.»"
+     },
+     "reply": {
+      "en": "Every word is true, and it hides what the sources establish: who acted, and that it was organized. Being vague is not the same as being careful.",
+      "es": "Cada palabra es cierta, y oculta lo que las fuentes establecen: quién actuó y que fue organizado. Ser vago no es lo mismo que ser cuidadoso."
+     }
+    },
+    {
+     "right": true,
+     "text": {
+      "en": "“From 1915 Ottoman authorities deported and massacred Armenians across the empire. Estimates of the dead run from at least 664,000 to 1.5 million.”",
+      "es": "«Desde 1915 las autoridades otomanas deportaron y masacraron a armenios en todo el imperio. Las estimaciones de muertos van de al menos 664.000 a 1,5 millones.»"
+     },
+     "reply": {
+      "en": "Yes. It names who acted and what they did, which is established. It gives the number as a range, which is where the sources disagree. Be exact where the evidence is firm and open where it is not.",
+      "es": "Sí. Nombra quién actuó y qué hizo, que está establecido. Da la cifra como un rango, que es donde las fuentes no coinciden. Sé exacto donde la evidencia es firme y abierto donde no lo es."
+     }
+    }
+   ]
+  }
+ ],
+ "learned": [
+  [
+   {
+    "en": "A hedge tells you how the writer knows.",
+    "es": "Un matiz te dice cómo lo sabe el autor."
+   },
+   {
+    "en": "“Reports indicate” and “seems” mark the limits of what the ambassador and the consul could see. That makes them more useful, not less.",
+    "es": "«Los informes indican» y «parece» marcan los límites de lo que el embajador y el cónsul podían ver. Eso los hace más útiles, no menos."
+   }
+  ],
+  [
+   {
+    "en": "Reporting a reason is not agreeing with it.",
+    "es": "Transmitir una razón no es darla por buena."
+   },
+   {
+    "en": "“In the name of military necessity” passes on the government’s reason and keeps a distance from it.",
+    "es": "«En nombre de la necesidad militar» transmite la razón del gobierno y se mantiene a distancia de ella."
+   }
+  ],
+  [
+   {
+    "en": "The same number can make different claims.",
+    "es": "La misma cifra puede afirmar cosas distintas."
+   },
+   {
+    "en": "Read the verbs around a figure. “Killed” and “deported, massacred, or marched to their deaths” do not count the same people.",
+    "es": "Lee los verbos que rodean una cifra. «Muertos» y «deportados, masacrados o llevados a marchas hacia la muerte» no cuentan a las mismas personas."
+   }
+  ],
+  [
+   {
+    "en": "Ask who acts in the sentence.",
+    "es": "Pregunta quién actúa en la frase."
+   },
+   {
+    "en": "“Events” and “lost their lives” have no one doing anything. When the actor is missing, look for who left them out.",
+    "es": "«Sucesos» y «perdieron la vida» no tienen a nadie haciendo nada. Cuando falta quien actúa, busca quién lo dejó fuera."
+   }
+  ],
+  [
+   {
+    "en": "Write as carefully as you read.",
+    "es": "Escribe con el mismo cuidado con que lees."
+   },
+   {
+    "en": "Be exact where the evidence is firm and give a range where it is not. Being vague is not being careful.",
+    "es": "Sé exacto donde la evidencia es firme y da un rango donde no lo es. Ser vago no es ser cuidadoso."
+   }
+  ]
+ ],
+ "doubt": [
+  {
+   "en": "We chose which sentences to put in front of you. Each statement is longer than what you read, and each is linked so you can read the whole.",
+   "es": "Nosotros elegimos qué frases ponerte delante. Cada declaración es más larga que lo que leíste, y cada una está enlazada para que puedas leerla entera."
+  },
+  {
+   "en": "You read Americans and a Turkish ministry. You read no Armenian survivor and no Ottoman document in its own language.",
+   "es": "Leíste a estadounidenses y a un ministerio turco. No leíste a ningún sobreviviente armenio ni ningún documento otomano en su propia lengua."
+  },
+  {
+   "en": "The telegram is the version printed by the U.S. State Department, whose editors added a few words in brackets. We read the Turkish press release in the English version posted by a Turkish embassy.",
+   "es": "El telegrama es la versión impresa por el Departamento de Estado de EE. UU., cuyos editores añadieron algunas palabras entre corchetes. Leímos el comunicado turco en la versión en inglés publicada por una embajada turca."
+  },
+  {
+   "en": "Close reading works on the original words. In Spanish you are reading our translation, so the fine points are ours. The English is beside every passage.",
+   "es": "La lectura atenta trabaja sobre las palabras originales. En español lees nuestra traducción, así que los matices finos son nuestros. El inglés está junto a cada pasaje."
+  },
+  {
+   "en": "This archive rates the genocide as Established and the ministry’s claim that there is no evidence as Disproven. You can check both ratings in the record.",
+   "es": "Este archivo califica el genocidio como Establecido y la afirmación del ministerio de que no hay pruebas como Refutada. Puedes comprobar ambas calificaciones en el registro."
+  },
+  {
+   "en": "No historian or teacher has reviewed this lesson yet.",
+   "es": "Ningún historiador ni docente ha revisado todavía esta lección."
+  }
+ ],
+ "next": [
+  {
+   "url": "events/armenian-genocide.html",
+   "name": {
+    "en": "Read the full record",
+    "es": "Lee el registro completo"
+   },
+   "why": {
+    "en": "Every main claim about 1915, each with its own rating and passages.",
+    "es": "Cada afirmación principal sobre 1915, con su calificación y sus pasajes."
+   }
+  },
+  {
+   "url": "workspace.html#cases",
+   "name": {
+    "en": "Be the investigator",
+    "es": "Investiga tú"
+   },
+   "why": {
+    "en": "Cases where the documents arrive one at a time and you decide where you stand.",
+    "es": "Casos en los que los documentos llegan uno por uno y tú decides qué piensas."
+   }
+  },
+  {
+   "url": "methodology.html#claim-ratings",
+   "name": {
+    "en": "How this archive rates a claim",
+    "es": "Cómo califica este archivo una afirmación"
+   },
+   "why": {
+    "en": "Why a death toll can be Contested while the event is Established.",
+    "es": "Por qué una cifra de muertos puede estar Disputada mientras el hecho está Establecido."
+   }
+  }
+ ],
+ "uses": {
+  "s5": {
+   "en": "the ambassador’s telegram of July 10, 1915, with the consul’s report",
+   "es": "el telegrama del embajador del 10 de julio de 1915, con el informe del cónsul"
+  },
+  "s2": {
+   "en": "the president’s statement of 2021",
+   "es": "la declaración del presidente de 2021"
+  },
+  "s4": {
+   "en": "the Turkish ministry’s reply of the same day",
+   "es": "la respuesta del ministerio turco del mismo día"
+  },
+  "s6": {
+   "en": "the House of Representatives’ figure",
+   "es": "la cifra de la Cámara de Representantes"
+  },
+  "s10": {
+   "en": "a museum’s range for the dead",
+   "es": "el rango de muertos que da un museo"
+  }
+ }
+}

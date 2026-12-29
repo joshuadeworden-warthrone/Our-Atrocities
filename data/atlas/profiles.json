@@ -1,0 +1,571 @@
+{
+ "about": "The Site Profiles: one page for each place in data/atlas/places.json that is listed here. scripts/build_places.py writes places/<id>.html. Every dated line and every number names the source it was read in. docs/atlas-in-motion.md explains the fields.",
+ "places": {
+  "hiroshima": {
+   "lead": {
+    "en": "A castle town on a river delta, destroyed by one bomb on the morning of August 6, 1945, and rebuilt as a city of peace.",
+    "es": "Una ciudad nacida junto a un castillo en el delta de un río, destruida por una sola bomba la mañana del 6 de agosto de 1945 y reconstruida como ciudad de la paz."
+   },
+   "sources": {
+    "history": {
+     "title": "The History of Hiroshima City",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/overview/1029882/1009928.html",
+     "read": "2026-12-28"
+    },
+    "realities": {
+     "title": "The Realities of the Atomic Bombing",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/peace/1029920/1009857.html",
+     "read": "2026-12-28"
+    },
+    "hall": {
+     "title": "Before the Atomic Bombing",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/peace/1029869/1009929.html",
+     "read": "2026-12-28"
+    },
+    "dome": {
+     "title": "Preservation of the Atomic Bomb Dome",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/peace/1029869/1009931.html",
+     "read": "2026-12-28"
+    },
+    "heritage": {
+     "title": "Atomic Bomb Dome Registered as World Heritage",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/peace/1029869/1010013.html",
+     "read": "2026-12-28"
+    },
+    "museum": {
+     "title": "Special exhibit on the first years of the museum",
+     "publisher": "Hiroshima Peace Memorial Museum",
+     "url": "https://hpmmuseum.jp/virtual/VirtualMuseum_e/exhibit_e/exh0507_e/exh050701_e.html",
+     "read": "2026-12-28"
+    },
+    "osti": {
+     "title": "The Atomic Bombing of Hiroshima",
+     "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
+     "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm",
+     "read": "2026-12-28"
+    },
+    "rerf": {
+     "title": "Frequently Asked Questions",
+     "publisher": "Radiation Effects Research Foundation",
+     "url": "https://www.rerf.or.jp/en/faq/",
+     "read": "2026-12-17"
+    }
+   },
+   "facts": [
+    {
+     "en": "8:15 a.m.",
+     "es": "8:15 a. m.",
+     "label": {
+      "en": "The bomb was dropped on August 6, 1945. It exploded 43 seconds later, about 600 meters above the city.",
+      "es": "La bomba se lanzó el 6 de agosto de 1945. Estalló 43 segundos después, a unos 600 metros sobre la ciudad.",
+      "src": [
+       "realities"
+      ]
+     }
+    },
+    {
+     "en": "About 350,000",
+     "es": "Unas 350.000",
+     "label": {
+      "en": "people are thought to have been in the city that morning.",
+      "es": "personas estaban en la ciudad esa mañana, según se cree.",
+      "src": [
+       "realities"
+      ]
+     }
+    },
+    {
+     "en": "About 140,000",
+     "es": "Unas 140.000",
+     "label": {
+      "en": "had died by the end of December 1945, the city estimates. The exact number is unknown. A joint U.S.-Japan research body gives 90,000 to 166,000 within two to four months.",
+      "es": "habían muerto a fines de diciembre de 1945, según calcula la ciudad. No se conoce la cifra exacta. Un organismo de investigación de Estados Unidos y Japón da entre 90.000 y 166.000 en los primeros dos a cuatro meses.",
+      "src": [
+       "realities",
+       "rerf"
+      ]
+     }
+    },
+    {
+     "en": "51,787 of 76,327",
+     "es": "51.787 de 76.327",
+     "label": {
+      "en": "buildings were completely destroyed or burned, by the city's survey of 1946.",
+      "es": "edificios quedaron destruidos por completo o quemados, según el estudio de la ciudad de 1946.",
+      "src": [
+       "realities"
+      ]
+     }
+    }
+   ],
+   "spots": {
+    "Hypocenter": {
+     "en": "The ground right under the explosion. Close to it, surfaces reached 3,000 to 4,000 °C.",
+     "es": "El suelo justo debajo de la explosión. Cerca de él, las superficies alcanzaron entre 3.000 y 4.000 °C.",
+     "src": [
+      "realities"
+     ]
+    },
+    "Aioi Bridge": {
+     "en": "A bridge where the river divides. It can be made out in both aerial photographs.",
+     "es": "Un puente donde el río se divide. Se distingue en las dos fotografías aéreas."
+    },
+    "Industrial Promotion Hall, now the A-Bomb Dome": {
+     "en": "Completed in April 1915 as an exhibition hall, designed by the Czech architect Jan Letzel. Its ruin is kept as it was left.",
+     "es": "Terminado en abril de 1915 como salón de exposiciones, obra del arquitecto checo Jan Letzel. Su ruina se conserva tal como quedó.",
+     "src": [
+      "hall",
+      "dome"
+     ]
+    },
+    "Hiroshima Castle": {
+     "en": "Terumoto Mori began building it on the delta in 1589. The city grew around it.",
+     "es": "Terumoto Mori empezó a construirlo en el delta en 1589. La ciudad creció a su alrededor.",
+     "src": [
+      "history"
+     ]
+    }
+   },
+   "years": [
+    [
+     "1589",
+     {
+      "en": "Terumoto Mori begins a castle on the river delta. The city grows from it.",
+      "es": "Terumoto Mori empieza un castillo en el delta del río. De él nace la ciudad.",
+      "src": [
+       "history"
+      ]
+     }
+    ],
+    [
+     "1889",
+     {
+      "en": "Hiroshima becomes one of the first cities in Japan, in the legal sense.",
+      "es": "Hiroshima es una de las primeras localidades de Japón en tener la categoría legal de ciudad.",
+      "src": [
+       "history"
+      ]
+     }
+    ],
+    [
+     "1904",
+     {
+      "en": "With the war against Russia, its port becomes a main military base.",
+      "es": "Con la guerra contra Rusia, su puerto se convierte en una base militar principal.",
+      "src": [
+       "history"
+      ]
+     }
+    ],
+    [
+     "1915",
+     {
+      "en": "The exhibition hall that is now the Atomic Bomb Dome is completed.",
+      "es": "Se termina el salón de exposiciones que hoy es la Cúpula de la Bomba Atómica.",
+      "src": [
+       "hall"
+      ]
+     }
+    ],
+    [
+     "1945",
+     {
+      "en": "August 6, 8:15 a.m. The U.S. bomber Enola Gay drops an atomic bomb on the city.",
+      "es": "6 de agosto, 8:15 a. m. El bombardero estadounidense Enola Gay lanza una bomba atómica sobre la ciudad.",
+      "src": [
+       "realities",
+       "osti"
+      ],
+      "main": true
+     }
+    ],
+    [
+     "1949",
+     {
+      "en": "August 6. A law to rebuild Hiroshima as a Peace Memorial City is enacted.",
+      "es": "6 de agosto. Se promulga una ley para reconstruir Hiroshima como ciudad conmemorativa de la paz.",
+      "src": [
+       "history"
+      ]
+     }
+    ],
+    [
+     "1955",
+     {
+      "en": "The Peace Memorial Museum opens.",
+      "es": "Abre el Museo Conmemorativo de la Paz.",
+      "src": [
+       "museum"
+      ]
+     }
+    ],
+    [
+     "1966",
+     {
+      "en": "July 11. The city council votes to keep the ruined dome. People in Japan and abroad give more than 66 million yen.",
+      "es": "11 de julio. El concejo municipal vota conservar la cúpula en ruinas. Personas de Japón y de otros países donan más de 66 millones de yenes.",
+      "src": [
+       "dome"
+      ]
+     }
+    ],
+    [
+     "1996",
+     {
+      "en": "December 5. The dome becomes a World Heritage site.",
+      "es": "5 de diciembre. La cúpula pasa a ser Patrimonio de la Humanidad.",
+      "src": [
+       "heritage"
+      ]
+     }
+    ]
+   ],
+   "more": [
+    [
+     "people/sadako-sasaki.html",
+     {
+      "en": "Sadako Sasaki",
+      "es": "Sadako Sasaki"
+     },
+     {
+      "en": "She was two when the bomb fell and twelve when she died. Her classmates raised money for the Children's Peace Monument.",
+      "es": "Tenía dos años cuando cayó la bomba y doce cuando murió. Sus compañeros reunieron dinero para el Monumento a la Paz de los Niños."
+     }
+    ],
+    [
+     "events/hiroshima-dome-preserved.html",
+     {
+      "en": "How the dome was saved",
+      "es": "Cómo se salvó la cúpula"
+     },
+     {
+      "en": "The vote, the donations and the repairs.",
+      "es": "La votación, las donaciones y las reparaciones."
+     }
+    ]
+   ],
+   "ask": [
+    {
+     "en": "What happened at Hiroshima?",
+     "es": "¿Qué pasó en Hiroshima?"
+    },
+    {
+     "en": "Who was Sadako Sasaki?",
+     "es": "¿Quién fue Sadako Sasaki?"
+    }
+   ],
+   "photos_from": [
+    "hiroshima-dome-preserved"
+   ]
+  },
+  "nagasaki": {
+   "lead": {
+    "en": "A trading port that was the bomb's second choice. On August 9, 1945 it destroyed the Urakami valley, home to schools, factories, a medical college and a cathedral.",
+    "es": "Un puerto comercial que fue el segundo objetivo de la bomba. El 9 de agosto de 1945 destruyó el valle de Urakami, con sus escuelas, fábricas, una facultad de medicina y una catedral."
+   },
+   "sources": {
+    "port": {
+     "title": "Nagasaki: International Trading Port",
+     "publisher": "Nagasaki City",
+     "url": "https://www.city.nagasaki.lg.jp/uploaded/attachment/12227.pdf",
+     "read": "2026-12-28"
+    },
+    "osti": {
+     "title": "The Atomic Bombing of Nagasaki",
+     "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
+     "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm",
+     "read": "2026-12-28"
+    },
+    "photo": {
+     "title": "Photographs of the damage, part 2: the explosion",
+     "publisher": "Nagasaki City, Peace and Atomic Bomb",
+     "url": "https://nagasakipeace.jp/en/search/record/photo/part_2_01.html",
+     "read": "2026-12-28"
+    },
+    "damage": {
+     "title": "Damage from the atomic bomb",
+     "publisher": "Nagasaki City",
+     "url": "https://www.city.nagasaki.lg.jp/uploaded/attachment/20002.pdf",
+     "read": "2026-12-28",
+     "lang": "Japanese"
+    },
+    "kids": {
+     "title": "Damage Caused by the Atomic Bombing",
+     "publisher": "Nagasaki City, Peace and Atomic Bomb",
+     "url": "https://nagasakipeace.jp/en/reference/materials/kids/higai.html",
+     "read": "2026-12-28"
+    },
+    "ruins": {
+     "title": "Nationally Designated Historic Site “Nagasaki Atomic Bomb Historic Ruins”",
+     "publisher": "Nagasaki City, Peace and Atomic Bomb",
+     "url": "https://nagasakipeace.jp/en/search/survivors/ruins.html",
+     "read": "2026-12-28"
+    },
+    "cathedral": {
+     "title": "The Ruins of Urakami Cathedral",
+     "publisher": "Nagasaki City, Peace and Atomic Bomb",
+     "url": "https://nagasakipeace.jp/en/search/record/photo/part_2_03.html",
+     "read": "2026-12-28"
+    },
+    "church": {
+     "title": "Urakami Cathedral",
+     "publisher": "Japan's Ministry of Land, Infrastructure, Transport and Tourism",
+     "url": "https://www.mlit.go.jp/tagengo-db/common/001564008.pdf",
+     "read": "2026-12-28"
+    },
+    "school": {
+     "title": "Shiroyama Elementary School Peace Memorial Hall",
+     "publisher": "Nagasaki International Tourism and Convention Association",
+     "url": "https://en.at-nagasaki.jp/spot/61039",
+     "read": "2026-12-28"
+    },
+    "restore": {
+     "title": "The Path to Restoration: Ten Years of History after the Atomic Bombing",
+     "publisher": "Nagasaki City, Peace and Atomic Bomb",
+     "url": "https://nagasakipeace.jp/content/newconts/2021/10/c2c7eaefaa8c2237a2f6844c0fb9b79d.pdf",
+     "read": "2026-12-28"
+    },
+    "rerf": {
+     "title": "Frequently Asked Questions",
+     "publisher": "Radiation Effects Research Foundation",
+     "url": "https://www.rerf.or.jp/en/faq/",
+     "read": "2026-12-17"
+    }
+   },
+   "facts": [
+    {
+     "en": "11:02 a.m.",
+     "es": "11:02 a. m.",
+     "label": {
+      "en": "The bomb exploded on August 9, 1945, about 500 meters above the Urakami valley.",
+      "es": "La bomba estalló el 9 de agosto de 1945, a unos 500 metros sobre el valle de Urakami.",
+      "src": [
+       "osti",
+       "photo"
+      ]
+     }
+    },
+    {
+     "en": "About 240,000",
+     "es": "Unas 240.000",
+     "label": {
+      "en": "people lived in the city, by the ration count of May 31, 1945.",
+      "es": "personas vivían en la ciudad, según el recuento de raciones del 31 de mayo de 1945.",
+      "src": [
+       "damage"
+      ]
+     }
+    },
+    {
+     "en": "73,884",
+     "es": "73.884",
+     "label": {
+      "en": "dead by the end of December 1945, as a city committee estimated in 1950. There is still no exact count. A joint U.S.-Japan research body gives 60,000 to 80,000 within two to four months.",
+      "es": "muertos hasta fines de diciembre de 1945, según calculó un comité de la ciudad en 1950. Aún no hay una cuenta exacta. Un organismo de investigación de Estados Unidos y Japón da entre 60.000 y 80.000 en los primeros dos a cuatro meses.",
+      "src": [
+       "damage",
+       "photo",
+       "rerf"
+      ]
+     }
+    },
+    {
+     "en": "74,909",
+     "es": "74.909",
+     "label": {
+      "en": "injured, by the same committee's estimate.",
+      "es": "heridos, según el cálculo del mismo comité.",
+      "src": [
+       "damage"
+      ]
+     }
+    }
+   ],
+   "spots": {
+    "Hypocenter": {
+     "en": "A tennis court in Matsuyama-machi, 500 to 600 meters north of the industrial zone the bomb was meant for.",
+     "es": "Una cancha de tenis en Matsuyama-machi, entre 500 y 600 metros al norte de la zona industrial a la que iba dirigida la bomba.",
+     "src": [
+      "photo"
+     ]
+    },
+    "Urakami Cathedral": {
+     "en": "Begun in 1895 and consecrated in 1914. It collapsed and burned. Father Saburo Nishida and some ten parishioners were killed by the falling walls.",
+     "es": "Empezada en 1895 y consagrada en 1914. Se derrumbó y ardió. El padre Saburo Nishida y unos diez fieles murieron bajo los muros.",
+     "src": [
+      "church",
+      "cathedral"
+     ]
+    },
+    "Shiroyama National School": {
+     "en": "A primary school. More than 1,400 people lost their lives here: children, teachers, weapons workers and mobilized students.",
+     "es": "Una escuela primaria. Aquí perdieron la vida más de 1.400 personas: niños, maestros, obreros de una fábrica de armas y estudiantes movilizados.",
+     "src": [
+      "school",
+      "ruins"
+     ]
+    },
+    "Nagasaki Medical College": {
+     "en": "The best-equipped medical institute in the city. The bomb killed 890 of its teachers and students. One of its gateposts still stands.",
+     "es": "El centro médico mejor equipado de la ciudad. La bomba mató a 890 de sus profesores y estudiantes. Aún se conserva un pilar de su entrada.",
+     "src": [
+      "kids",
+      "ruins"
+     ]
+    }
+   },
+   "years": [
+    [
+     "1571",
+     {
+      "en": "The first Portuguese ships enter the port. Nagasaki grows into a place of trade with the world.",
+      "es": "Entran en el puerto los primeros barcos portugueses. Nagasaki crece como lugar de comercio con el mundo.",
+      "src": [
+       "port"
+      ]
+     }
+    ],
+    [
+     "1641",
+     {
+      "en": "The Dutch trading post is moved to Dejima, an island in the harbor.",
+      "es": "La factoría holandesa se traslada a Dejima, una isla en el puerto.",
+      "src": [
+       "port"
+      ]
+     }
+    ],
+    [
+     "1867",
+     {
+      "en": "The fourth crackdown on the hidden Christians of Urakami begins. It lasts until 1873, and many are exiled.",
+      "es": "Empieza la cuarta persecución de los cristianos ocultos de Urakami. Dura hasta 1873, y muchos son desterrados.",
+      "src": [
+       "church"
+      ]
+     }
+    ],
+    [
+     "1914",
+     {
+      "en": "After the ban on Christianity ends, their cathedral is built and consecrated.",
+      "es": "Terminada la prohibición del cristianismo, se construye y consagra su catedral.",
+      "src": [
+       "church"
+      ]
+     }
+    ],
+    [
+     "1945",
+     {
+      "en": "August 9, 11:02 a.m. Smoke and haze hide Kokura, the first target, so the crew turns to Nagasaki and drops the second atomic bomb.",
+      "es": "9 de agosto, 11:02 a. m. El humo y la bruma ocultan Kokura, el primer objetivo, y la tripulación se dirige a Nagasaki, donde lanza la segunda bomba atómica.",
+      "src": [
+       "osti"
+      ],
+      "main": true
+     }
+    ],
+    [
+     "1949",
+     {
+      "en": "August 9. A law to rebuild Nagasaki as an international city of culture is enacted, after a vote by the city's people.",
+      "es": "9 de agosto. Se promulga una ley para reconstruir Nagasaki como ciudad internacional de la cultura, tras una votación de sus habitantes.",
+      "src": [
+       "restore"
+      ]
+     }
+    ],
+    [
+     "1955",
+     {
+      "en": "August 8. The Peace Statue is unveiled, paid for by gifts from Nagasaki, the rest of Japan and abroad.",
+      "es": "8 de agosto. Se inaugura la Estatua de la Paz, pagada con donaciones de Nagasaki, del resto de Japón y del extranjero.",
+      "src": [
+       "restore"
+      ]
+     }
+    ],
+    [
+     "1959",
+     {
+      "en": "The rebuilt cathedral is completed.",
+      "es": "Se termina la catedral reconstruida.",
+      "src": [
+       "church"
+      ]
+     }
+    ],
+    [
+     "2016",
+     {
+      "en": "October 3. Five places, among them the hypocenter, the school and the cathedral's fallen belfry, become one National Historic Site.",
+      "es": "3 de octubre. Cinco lugares, entre ellos el hipocentro, la escuela y el campanario caído de la catedral, pasan a ser un Sitio Histórico Nacional.",
+      "src": [
+       "ruins"
+      ]
+     }
+    ]
+   ],
+   "more": [],
+   "ask": [
+    {
+     "en": "What happened at Nagasaki?",
+     "es": "¿Qué pasó en Nagasaki?"
+    },
+    {
+     "en": "How many people died in Nagasaki?",
+     "es": "¿Cuántas personas murieron en Nagasaki?"
+    }
+   ]
+  }
+ },
+ "shared": {
+  "hiroshima-nagasaki": {
+   "disputed": {
+    "en": "People still disagree on whether the bombings were needed to end the war, and on whether they were a war crime. In 1963 a Tokyo court found that they violated international law. The record sets out what is disputed, with sources.",
+    "es": "Todavía se discute si los bombardeos fueron necesarios para terminar la guerra y si fueron un crimen de guerra. En 1963 un tribunal de Tokio concluyó que violaron el derecho internacional. El registro expone lo que se discute, con sus fuentes."
+   },
+   "more": [
+    [
+     "people/harry-s-truman.html",
+     {
+      "en": "Harry S. Truman",
+      "es": "Harry S. Truman"
+     },
+     {
+      "en": "The president who approved the use of the bomb.",
+      "es": "El presidente que aprobó el uso de la bomba."
+     }
+    ],
+    [
+     "events/world-war-ii.html",
+     {
+      "en": "World War II",
+      "es": "Segunda Guerra Mundial"
+     },
+     {
+      "en": "The war these bombings ended in.",
+      "es": "La guerra en la que ocurrieron estos bombardeos."
+     }
+    ],
+    [
+     "history/japan.html",
+     {
+      "en": "Japan's history",
+      "es": "Historia de Japón"
+     },
+     {
+      "en": "The country's turning points, with sources.",
+      "es": "Los momentos decisivos del país, con fuentes."
+     }
+    ]
+   ]
+  }
+ }
+}

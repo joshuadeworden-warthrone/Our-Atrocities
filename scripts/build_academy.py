@@ -30,7 +30,8 @@ def load(lesson_id):
     events = read("events.json"); ev = next((e for e in (events if isinstance(events, list) else events["events"]) if e["id"] == x["record"]), None)
     if not ev or ev.get("status") != "published": stop(f'{x["record"]} is not a published record')
     sources = {s["id"]: s for s in ev["sources"]}
-    claims = {k["id"]: k for k in json.loads((ROOT / "data/evidence" / f'{x["record"]}.json').read_text(encoding="utf-8")).get("key_claims", [])}
+    rated = ROOT / "data/evidence" / f'{x["record"]}.json'  # a record with no rated claims has no such file: then every passage carries the day its source was read
+    claims = {k["id"]: k for k in json.loads(rated.read_text(encoding="utf-8")).get("key_claims", [])} if rated.exists() else {}
     for pid, p in x["passages"].items():
         s = sources.get(p["source"])
         if not s or "opened and read" not in s.get("link_status", ""): stop(f"passage {pid} quotes a source that is not marked opened and read")
@@ -103,7 +104,7 @@ def step(x, i, s, root):
     if "link" in s: more += f'<p class="aca-more aca-see"><a href="{root}events/{e_(x["record"])}.html#rated-{s["link"]}" data-es="Ver esta afirmación calificada en el registro">See this rated claim in the record</a></p>'
     ask = f'<h2 class="aca-ask" tabindex="-1" data-es="{e_(s["ask"]["es"])}">{e_(s["ask"]["en"])}</h2>'
     extra = f' data-target="{s["target"]}"' if s["kind"] == "mark" else f' data-again="{s["again"]}"' if "again" in s else ""
-    return (f'<li class="aca-step" id="step-{i + 1}" data-kind="{s["kind"]}"{extra}><p class="aca-q">{label}</p>{tag("p", s["say"], " class=" + chr(34) + "aca-say" + chr(34))}'
+    return (f'<li class="aca-step" id="step-{i + 1}" data-kind="{s["kind"]}"{extra}><p class="aca-q">{label}</p>{tag("p", quoted(x, s["say"]), " class=" + chr(34) + "aca-say" + chr(34))}'
             f'{ask + doc if s["kind"] == "mark" else doc + ask}<div class="aca-act">{act}</div><div class="aca-said" aria-live="polite"></div>{more}</li>')
 
 
@@ -122,7 +123,7 @@ def tail(ctx, root):
 
 def lesson_page(ctx, c, n, meta, x):
     root = "../"; total = len(c["lessons"]); ev = x["_event"]
-    photo = (read("media.json")["events"].get(x["record"]) or [None])[0]
+    photo = (read("media.json")["events"].get(x["record"]) or [None])[0] if x.get("photo", True) else None  # "photo": false where the record's picture shows the dead
     size = read("photos.json").get(photo["src"], {}) if photo else {}
     figure = (f'<figure class="aca-photo"><img src="{root}{e_(photo["src"])}" alt="{e_(photo["alt"])}" width="{size.get("w", 1200)}" height="{size.get("h", 800)}" fetchpriority="high"><figcaption>{e_(photo["caption"])} '
               f'<a href="{e_(photo["link"])}"{OUT}>{e_(photo["credit"])}</a></figcaption></figure>') if photo else ""
@@ -130,11 +131,13 @@ def lesson_page(ctx, c, n, meta, x):
     steps = "".join(step(x, i, s, root) for i, s in enumerate(x["steps"]))
     learned = "".join(f'<li>{tag("b", a)} {two(b)}</li>' for a, b in x["learned"])
     doubt = "".join(f'<li>{two(t)}</li>' for t in x["doubt"])
+    after = next((m for m in c["lessons"][n:] if m["state"] == "open"), None)  # the next lesson that is written
+    if after: x = x | {"next": [{"url": f'academy/{after["id"]}.html', "name": {"en": f'Next lesson: {after["title"]["en"]}', "es": f'Lección siguiente: {after["title"]["es"]}'}, "why": after["learn"]}] + x["next"]}
     nxt = "".join(f'<li><a href="{root}{e_(m["url"])}">{tag("b", m["name"])}{two(m["why"])}</a></li>' for m in x["next"])
     srcs = "".join(f'<li><a href="{e_(x["_sources"][sid]["url"])}"{OUT} lang="en">{e_(x["_sources"][sid]["title"])}</a>, {e_(x["_sources"][sid]["publisher"])}. {es("Used for ", "Se usó para ")}{two(use)}.</li>' for sid, use in x["uses"].items())
     title = meta["title"]["en"]
     return head(ctx, f"{title} (Historical Literacy Academy)", meta["learn"]["en"], f'academy/{x["id"]}.html', root) + f'''<main class="aca aca-lesson" id="main" data-lesson="{x["id"]}" data-steps="{len(x["steps"])}">
-<header class="aca-top"><div><p class="aca-crumb"><a href="{root}academy.html" data-es="Academia de Alfabetización Histórica">Historical Literacy Academy</a></p>
+<header class="aca-top{"" if photo else " no-photo"}"><div><p class="aca-crumb"><a href="{root}academy.html" data-es="Academia de Alfabetización Histórica">Historical Literacy Academy</a></p>
 <p class="aca-kicker">{es(f"Lesson {n} of {total}", f"Lección {n} de {total}")} · {two(meta["skill"])} · {es(f"about {meta['minutes']} minutes", f"unos {meta['minutes']} minutos")}</p>
 <h1 data-es="{e_(meta["title"]["es"])}">{e_(title)}</h1>{tag("p", meta["learn"], ' class="aca-lead"')}</div>{figure}</header>
 <section class="aca-scene" id="scene" aria-labelledby="scene-h"><h2 id="scene-h" tabindex="-1" data-es="El caso">The case</h2>{"".join(tag("p", t) for t in x["scene"])}
@@ -173,7 +176,8 @@ def home(ctx, c, loaded):
                 f'<h3 data-es="{e_(m["title"]["es"])}">{e_(m["title"]["en"])}</h3>{tag("p", m["learn"])}<p class="aca-cardgo">{go}</p></div></li>')
     cards = "".join(card(n, m) for n, m in enumerate(c["lessons"], 1))
     how = "".join(f"<div><dt>{es(a, b)}</dt><dd>{es(d, f)}</dd></div>" for a, b, d, f in HOW)
-    count = (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
+    count = (f"All {total} lessons are open.", f"Las {total} lecciones están abiertas.") if len(open_) == total else \
+            (f"{len(open_)} of the {total} lessons is open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones está abierta. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.") if len(open_) == 1 else \
             (f"{len(open_)} of the {total} lessons are open. The others are planned and not written yet, and their names may change.", f"{len(open_)} de las {total} lecciones están abiertas. Las demás están previstas y aún no escritas, y sus nombres pueden cambiar.")
     desc = "Short lessons on real documents: how to judge a source, spot bias and propaganda, check a claim and reach your own conclusion. Free, with no account."
     return head(ctx, "Historical Literacy Academy", desc, "academy.html", "") + f'''<main class="aca aca-home" id="main">
@@ -203,7 +207,9 @@ def write(ctx):
         if not (m["title"].get("es") and m["skill"].get("es") and m["learn"].get("es")): raise SystemExit(f'data/academy.json: {m["id"]} lacks a text in one language')
         if m["state"] == "open":
             loaded[m["id"]] = x = load(m["id"])
-            (ROOT / "academy" / f'{m["id"]}.html').write_text(lesson_page(ctx, c, n, m, x), encoding="utf-8")
+            page = lesson_page(ctx, c, n, m, x)
+            if "{q:" in page: raise SystemExit(f'{m["id"]}: a quotation mark {{q:...}} was left unfilled on the page')
+            (ROOT / "academy" / f'{m["id"]}.html').write_text(page, encoding="utf-8")
         elif (ROOT / "data/academy" / f'{m["id"]}.json').exists(): raise SystemExit(f'data/academy.json: {m["id"]} has a file but is not marked open')
     if not loaded: raise SystemExit("data/academy.json: no lesson is open")
     (ROOT / "academy.html").write_text(home(ctx, c, loaded), encoding="utf-8")
@@ -217,5 +223,5 @@ def paths():
 if __name__ == "__main__":
     if "--check" in sys.argv:
         n = [load(m["id"]) for m in course()["lessons"] if m["state"] == "open"]
-        print(f"Academy: {len(n)} open lesson, every passage matches its record")
+        print(f"Academy: {len(n)} open lessons, every passage matches its record")
     else: raise SystemExit("Run scripts/build_pages.py, or this file with --check.")

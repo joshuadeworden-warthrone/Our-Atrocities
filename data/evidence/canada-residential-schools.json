@@ -1,0 +1,125 @@
+{
+  "event": "canada-residential-schools",
+  "format": 1,
+  "checked": "2026-12-28",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "At least 150,000 First Nation, Métis and Inuit children passed through the residential schools.",
+      "label": "well-documented",
+      "why": "The number is the federal government's estimate, reported by the Truth and Reconciliation Commission. No second count has been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Introduction",
+          "excerpt": "The federal government has estimated that at least 150,000 First Nation, Métis, and Inuit students passed through the system.",
+          "shows": "The estimate. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s1",
+          "locator": "Introduction",
+          "excerpt": "although most of the schools had closed by the 1980s, the last federally supported residential schools remained in operation until the late 1990s",
+          "shows": "How long the system ran."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k2",
+      "claim": "The schools were meant to assimilate Indigenous children by cutting them off from their families and culture.",
+      "label": "established",
+      "why": "The commission found it and quotes the prime minister who set up the system saying so in 1883. Canada's government called the policy one of assimilation when it apologized in 2008.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Introduction",
+          "excerpt": "Canada separated children from their parents, sending them to residential schools. This was done not to educate them, but primarily to break their link to their culture and identity.",
+          "shows": "The commission's finding. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s1",
+          "locator": "Introduction, quoting Macdonald in 1883",
+          "excerpt": "Indian children should be withdrawn as much as possible from the parental influence",
+          "shows": "The prime minister's stated aim. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of June 11, 2008",
+          "excerpt": "Today, we recognize this policy of assimilation was wrong, has caused great harm, and has no place in our country.",
+          "shows": "The government's own description of the policy."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k3",
+      "claim": "The policy amounted to cultural genocide.",
+      "label": "well-documented",
+      "why": "This is the commission's conclusion, and it explains what it means by the term. It is one body's judgment; no court ruling or second finding has been opened.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "The establishment and operation of residential schools were a central element of this policy, which can best be described as “cultural genocide.”",
+          "shows": "The conclusion. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s1",
+          "locator": "Opening",
+          "excerpt": "Cultural genocide is the destruction of those structures and practices that allow the group to continue as a group.",
+          "shows": "What the commission means by it."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k4",
+      "claim": "At least 3,201 children are recorded as having died at the schools, and the true number is not known.",
+      "label": "well-documented",
+      "why": "The count is the commission's own, from its death register as of January 2015. The commission says records were destroyed and deaths went unreported, so the figure is a minimum.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Section on deaths",
+          "excerpt": "The same analysis of a combination of the Named and Unnamed registers identified 3,201 reported deaths.",
+          "shows": "The count. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s1",
+          "locator": "Section on deaths",
+          "excerpt": "The number of students who died at Canada’s residential schools is not likely ever to be known in full.",
+          "shows": "Its limit. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        },
+        {
+          "source": "s1",
+          "locator": "Section on deaths",
+          "excerpt": "Between 1936 and 1944, 200,000 Indian Affairs files were destroyed.",
+          "shows": "One reason the record is incomplete. The scanned report drops some letters; the excerpt restores them and changes nothing else."
+        }
+      ],
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "k5",
+      "claim": "In 2008 Canada's prime minister apologized to former students on behalf of the government.",
+      "label": "well-documented",
+      "why": "The government's own announcement says so. It is one source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Announcement of June 11, 2008",
+          "excerpt": "Prime Minister Stephen Harper offered an historic formal apology today to former students of Indian Residential Schools",
+          "shows": "The apology."
+        },
+        {
+          "source": "s2",
+          "locator": "Announcement of June 11, 2008",
+          "excerpt": "The Government of Canada sincerely apologizes and asks the forgiveness of the Aboriginal peoples of this country for failing them so profoundly.",
+          "shows": "Its words."
+        }
+      ],
+      "checked": "2026-12-28"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ def check_came_out(events):
     bad += [f"vault-tags: {rid}: unknown record or topic" for rid, tags in vault.get("topic", {}).items() if rid not in known or not set(tags) <= TOPICS]
     if bad: raise SystemExit("\n".join(bad))
 
-ASSET_V = "20270203a"
+ASSET_V = "20270210a"
 e_ = lambda s: html.escape(str(s if s is not None else ""))
 US_ROLES = {"perpetrated": "Perpetrated by the U.S.", "backed": "U.S.-backed or complicit",
             "response": "U.S. witness, relief or response", "none": "Little or no U.S. role"}
@@ -275,6 +275,17 @@ def write_academy(base):
     seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
     return build_academy.write({"header": lambda root: site_header(root, "academy.html"), "seo": seo, "version": ASSET_V})
 
+def write_places(base):
+    import build_places
+    from urllib.parse import quote
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_places.write({"header": lambda root: site_header(root, "atlas.html"), "seo": seo, "version": ASSET_V, "quote": quote})
+
+def write_documents(base):
+    import build_documents
+    seo = lambda title, desc, path: seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website")
+    return build_documents.write({"header": lambda root: site_header(root, "documents.html"), "seo": seo, "version": ASSET_V})
+
 def with_seo(page_html, base, title, path, desc, jsonld=None):
     head = "<!-- seo:start -->\n" + seo_head(base, title, desc, path, f"{base}assets/og/site.jpg", "website", jsonld) + "\n<!-- seo:end -->"
     out, n = re.subn(r"<!-- seo:start -->.*?<!-- seo:end -->", lambda m: head, page_html, count=1, flags=re.S)
@@ -359,6 +370,11 @@ def vault_front(page_html, events, people):
 # The same Settings button as the Atlas header, so it is there from the first paint.
 SETTINGS_BUTTON = re.sub(r"icons\.svg\?v=\w+", f"icons.svg?v={menu.VERSION}", re.search(r'<button type="button" id="open-settings".*?</button>', (ROOT / "atlas.html").read_text(encoding="utf-8"), re.S).group(0))
 
+def site_profiles(record):
+    """Links to the Site Profiles of the places a record happened in."""
+    here = [p for p in json.loads((ROOT / "data/atlas/places.json").read_text(encoding="utf-8"))["places"] if p["record"] == record and p.get("profile")]
+    return "".join(f'<a class="record-go" href="{p["profile"]}"><svg class="ico" aria-hidden="true"><use href="assets/img/icons.svg?v={menu.VERSION}#place"/></svg><span data-es="{e_("El lugar: " + p["name"])}">{e_("The place: " + p["name"])}</span></a>' for p in here)
+
 def record_page(ev, base, desc, body, jsonld):
     """events/<id>.html: one record's reading page in the Evidence Vault. body comes from scripts/render_records.mjs."""
     path, v = f"events/{ev['id']}.html", f"?v={ASSET_V}"
@@ -368,6 +384,7 @@ def record_page(ev, base, desc, body, jsonld):
     evidence = "".join(claim_evidence_html(ev))
     from build_network import answers  # a person of the Historical Web in whose life this event stands
     if who := answers().get(f"event:{ev['id']}"): body += f'<p class="record-person"><a href="web/{who["id"]}.html"><span data-es="{e_("Parte de la vida de " + who["name"]["es"])}">{e_("Part of the life of " + who["name"]["en"])}</span></a></p>'
+    if sites := site_profiles(ev["id"]): body = body.replace('</div><div class="record-tools">', f'{sites}</div><div class="record-tools">', 1)
     if evidence: body = body.replace('<details class="oa-citation-coverage">', f'<noscript>{evidence}</noscript><details class="oa-citation-coverage">', 1)
     return f"""<!DOCTYPE html>
 <html lang="en" class="oa-institution text-view record-page"><head>
@@ -699,7 +716,7 @@ def main():
     killers = write_killers(base)
     belief = write_belief(base)
     (OUT / "index.html").write_text(page("All events", "Every documented event on the Our Atrocities map, by era and by U.S. relationship.", "<p><a href='../index.html'>Search the Evidence Vault →</a></p>" + index_body(events), "events/index.html"), encoding="utf-8")
-    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
+    urls = [base] + [f"{base}events/{e['id']}.html" for e in events] + [f"{base}people/{p['id']}.html" for p in people + leaders] + [f"{base}events/index.html", f"{base}research.html", f"{base}report.html", f"{base}corrections.html", f"{base}gaza-timeline.html", f"{base}about.html", f"{base}support.html", f"{base}guardians.html", f"{base}give-to-humanity.html", f"{base}funding.html", f"{base}places/hiroshima.html", f"{base}places/nagasaki.html", f"{base}atlas.html", f"{base}web.html", f"{base}people/index.html", f"{base}power.html", f"{base}people/names.html", f"{base}transparency.html", f"{base}methodology.html", f"{base}now.html", f"{base}sky-laboratory.html", f"{base}celestial-globe.html", f"{base}progress.html", f"{base}workspace.html", f"{base}teachers.html", f"{base}glossary.html", f"{base}source.html", f"{base}sanctuary.html", f"{base}museum.html", f"{base}observatory.html", f"{base}sky-through-time.html", f"{base}sky-and-power.html", f"{base}sky-lessons.html", f"{base}two-skies.html", f"{base}sacred-sky.html", f"{base}age-of-discovery.html", f"{base}beyond-earth.html", f"{base}celestial-sanctuary.html", f"{base}celestial-codex.html"] + [base + path for path in __import__("build_academy").paths()] + [base + path for path in __import__("build_documents").paths()] + [f"{base}codex/{p.stem}.html" for p in sorted((ROOT / "codex").glob("*.html"))] + [f"{base}museum/{p.stem}.html" for p in sorted((ROOT / "data/museum").glob("*.json"))] + [f"{base}web/{p.stem}.html" for p in sorted((ROOT / "data/network").glob("*.json"))] + [base + path for path in histories + killers + belief]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{e_(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
@@ -723,6 +740,8 @@ def main():
     print(f"Wrote about.html: {write_about(base)} translated lines")
     print(f"Wrote support.html, guardians.html, give-to-humanity.html and funding.html: {write_mission(base)} pages")
     print(f"Wrote the Historical Literacy Academy: {len(write_academy(base))} pages")
+    print(f"Wrote the Site Profiles: {len(write_places(base))} pages")
+    print(f"Wrote the Historical Document Reader: {len(write_documents(base))} pages")
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")

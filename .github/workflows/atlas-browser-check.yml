@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +25,7 @@ jobs:
           python3 scripts/check_claims_records.py
           python3 scripts/check_claim_evidence.py
           python3 scripts/build_academy.py --check
+          python3 scripts/build_documents.py --check
           for file in assets/js/*.js assets/js/*.mjs; do node --check "$file"; done
           python -m py_compile scripts/build_pages.py scripts/build_web.py
           python scripts/build_web.py --check
@@ -46,6 +47,9 @@ jobs:
           node scripts/test_atlas_history.mjs browser
           node scripts/test_atlas_loading.mjs
           node scripts/test_atlas_view.mjs
+          node scripts/test_atlas_motion.mjs
+          node scripts/test_places.mjs
+          node scripts/test_atlas_layers.mjs
           node scripts/test_reconstruction.mjs browser
       - name: Check that the main pages stay light and steady while they load
         run: |
@@ -97,6 +101,19 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sources.log 2>&1 &
           sleep 1
           node scripts/test_sources.mjs
+  # The second half of the page tests. They ran in the job above until it neared its time limit; every test file is still run.
+  browser-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
       - name: Exercise About Our Mission
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-11.log 2>&1 &
@@ -104,6 +121,7 @@ jobs:
           node scripts/test_about.mjs
           node scripts/test_mission.mjs
           node scripts/test_academy.mjs
+          node scripts/test_documents.mjs
       - name: Exercise the Evidence Vault record pages
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
