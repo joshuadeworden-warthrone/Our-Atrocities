@@ -20,7 +20,8 @@ SORTS = {"fact": ("Established", "Establecido"), "reading": ("Interpretation", "
 TURNS = ("cross", "dip", "light", "push", "arrive", "lay", "trace", "open", "rebuild")  # as in assets/js/museum/stage.js
 PICTURE = {"object": ("Original object", "Objeto original"), "site": ("Photograph of the place", "Fotografía del lugar"), "replica": ("Replica", "Réplica"), "diagram": ("Our drawing", "Nuestro dibujo"), "reconstruction": ("Interpretation: our reconstruction", "Interpretación: nuestra reconstrucción"), "artwork": ("Interpretation: artwork made later", "Interpretación: obra de arte posterior"), "footage": ("Film footage", "Imágenes filmadas")}
 SKY = sorted((ROOT / "assets/js/observatory").glob("*.js"))  # the Observatory, for films with a sky
-SCRIPTS = ["timeline", "clock", "stage", "photo", "footage", "map", "diagrams", "solid", "newgrange", "gobekli", "ambience", "lens", "ruler", "takehome", "store", "viewer", "player"]
+SCRIPTS = ["timeline", "clock", "stage", "photo", "footage", "map", "diagrams", "solid", "newgrange", "gobekli", "ambience", "lens", "ruler", "takehome", "store", "viewer", "prologue", "player"]
+ORIGINALS = ["opening", "emblem", "earth", "lens", "titles"]  # the opening before a film (docs/originals.md)
 PERIODS = [("deep", 50000, 1e9, ("Before 50,000 years ago", "Hace más de 50.000 años")), ("ice", 12000, 50000, ("The Ice Age, 50,000 to 12,000 years ago", "La Edad de Hielo, hace 50.000 a 12.000 años")), ("stone", 5300, 12000, ("The first builders and farmers", "Los primeros constructores y agricultores")), ("written", 0, 5300, ("Since writing began", "Desde que existe la escritura"))]
 e_ = lambda s: escape(str(s), quote=True)
 es = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
@@ -56,6 +57,9 @@ def check(f):
         elif isinstance(x, list):
             for i, v in enumerate(x): words(v, path + [i])
     words({k: v for k, v in f.items() if k != "timing"}, [])
+    if f.get("opening"):
+        read = lambda n: json.loads((ROOT / f"data/originals/{n}.json").read_text(encoding="utf-8"))[n]; p = read("places").get(f["opening"]["place"])
+        if not p or not p.get("es") or f["opening"]["edition"] not in read("editions"): stop("the opening needs a place with Spanish words and an edition, both from data/originals")
     chapters, scenes, cited = {c["id"] for c in f["chapters"]}, {s["id"] for s in f["scenes"]}, set()
     def cite(ids, where):
         for i in ids:
@@ -193,6 +197,10 @@ def exhibition(f, header, seo, version, footer, standards):
     drawn = [f"drawings-{f['drawn']}"] if f.get("drawn") else []; names = SCRIPTS + drawn; v = "?v=" + stamp(*(ROOT / f"assets/js/museum/{s}.js" for s in names)); base = "./../assets/js/museum/"
     maps = {f"{base}{s}.js": f"{base}{s}.js{v}" for s in names}
     if any(x["type"] == "sky" for s in f["scenes"] for x in s["shots"]): o = sky_version(); maps |= {f"./../assets/js/observatory/{p.name}": f"./../assets/js/observatory/{p.name}?v={o}" for p in SKY}
+    first = ""
+    if f.get("opening"):
+        d = ROOT / "data/originals"; files = [ROOT / f"assets/js/originals/{s}.js" for s in ORIGINALS]; o = stamp(*files, d / "editions.json", d / "places.json", ROOT / f"assets/originals/opening-{f['opening']['edition']}.mp3")
+        maps |= {f"./../assets/js/originals/{p.name}": f"./../assets/js/originals/{p.name}?v={o}" for p in files}; first = f' data-opening="{o}"'
     maps = json.dumps({"imports": maps})
     option = lambda o: "".join(f'<option value="{k}">{t}</option>' for k, t in o)
     tick = lambda id_, en, sp: f'<label class="mu-check"><input type="checkbox" id="set-{id_}"> {es(en, sp)}</label>'
@@ -200,7 +208,7 @@ def exhibition(f, header, seo, version, footer, standards):
     return head(f["title"]["en"], f["summary"]["en"], seo, version, root, stamp(ROOT / "assets/css/museum.css"), f'<script type="importmap">{maps}</script><link rel="modulepreload" href="{root}assets/js/museum/player.js{v}">') + f"""
 <body class="museum-film" data-mode="watch"><!-- Written by scripts/build_museum.py from data/museum/{f["id"]}.json. Edit those files, not this one. --><a class="skip" href="#main">Skip to content</a>{header}
 <main id="main" class="mu">
-<section class="mu-screen" id="mu-screen" aria-label="Film" data-es-label="Película" data-film="{f["id"]}" data-base="{root}" data-src="{root}data/museum/{f["id"]}.json?v={stamp(*data)}" data-timing="{root}assets/museum/{f["id"]}/timing.json?v={stamp(t_)}">
+<section class="mu-screen" id="mu-screen" aria-label="Film" data-es-label="Película" data-film="{f["id"]}" data-base="{root}" data-src="{root}data/museum/{f["id"]}.json?v={stamp(*data)}" data-timing="{root}assets/museum/{f["id"]}/timing.json?v={stamp(t_)}"{first} tabindex="-1">
 <div class="mu-frame" id="mu-frame">
 <div class="mu-stage" id="mu-stage">
 <p class="mu-name" id="mu-name" aria-hidden="true" hidden></p><p class="mu-filmname" id="mu-filmname" aria-hidden="true" style="opacity:0">{two(f["title"])}</p>
@@ -223,7 +231,7 @@ def exhibition(f, header, seo, version, footer, standards):
 <label>{es("Journey", "Recorrido")}<select id="set-journey">{"".join(f'<option value="{x["id"]}" data-es="{e_(x["title"]["es"])}">{e_(x["title"]["en"])}</option>' for x in f["journeys"])}</select></label>
 <label>{es("Speed", "Velocidad")}<select id="set-rate">{option([("0.75", "0.75×"), ("1", "1×"), ("1.25", "1.25×"), ("1.5", "1.5×")])}</select></label><label>{es("Volume", "Volumen")}<input type="range" id="set-volume" min="0" max="1" step="0.05"></label><label>{es("Quiet sound under the voice", "Sonido suave bajo la voz")}<input type="range" id="set-music" min="0" max="1" step="0.05"></label>
 <p class="mu-switches"><button type="button" class="btn" id="mu-music" aria-pressed="true">{es("Quiet sound", "Sonido suave")}</button><button type="button" class="btn" id="mu-audio" aria-pressed="false">{es("Listen only", "Solo escuchar")}</button><button type="button" class="btn" id="mu-help">{es("Keyboard", "Teclado")}</button></p>
-{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{tick("each", "Stop after every scene", "Parar tras cada escena")}
+{tick("still", "Keep the camera still", "Mantener la cámara quieta")}{tick("flat", "Drawings instead of 3D", "Dibujos en lugar de 3D")}{tick("hard", "Show pictures of human remains", "Mostrar imágenes de restos humanos")}{tick("describe", "Describe the pictures aloud", "Describir las imágenes en voz alta")}{tick("each", "Stop after every scene", "Parar tras cada escena")}{tick("opening", "Play the opening before the film", "Reproducir la apertura antes de la película") if f.get("opening") else ""}
 <label>Language / Idioma<select id="set-lang">{option([("en", "English"), ("es", "Español")])}</select></label><button type="button" class="mu-link" id="mu-forget">{es("Forget my place and bookmarks", "Olvidar mi lugar y mis marcadores")}</button></div></details>
 {button("full", "Full screen", "Pantalla completa", icon(part("fullscreen")))}
 </div>

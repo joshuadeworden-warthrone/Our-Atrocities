@@ -165,7 +165,8 @@ const PARTS = {
   },
   async hold() {
     // With a mouse: hold, undo, hold again on the pinned place. A short press still opens the page.
-    let page = await visit('about.html'); await open(page); const pins = () => page.evaluate(() => JSON.parse(localStorage.getItem('oa-control-center') || '{}').pins || []), press = async (q, ms) => { const b = await page.locator(q).boundingBox(); await page.mouse.move(b.x + 20, b.y + 15); await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up(); };
+    // The finger stays down until the pin has changed: a busy machine can be late with it, and letting go before that is a short press.
+    let page = await visit('about.html'); await open(page); const pins = () => page.evaluate(() => JSON.parse(localStorage.getItem('oa-control-center') || '{}').pins || []), press = async (q, ms) => { const b = await page.locator(q).boundingBox(), was = JSON.stringify(await pins()); await page.mouse.move(b.x + 20, b.y + 15); await page.mouse.down(); await page.waitForTimeout(ms); if (ms > 500) await page.waitForFunction(was => JSON.stringify(JSON.parse(localStorage.getItem('oa-control-center') || '{}').pins || []) !== was, was); await page.mouse.up(); };
     await press('.cc-tile[data-cc=flame]', 750); assert.deepEqual(await pins(), ['flame']); assert.match(page.url(), /about\.html$/, 'holding does not open the page'); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Eternal Flame']);
     await page.click('.cc-told button'); assert.deepEqual(await pins(), []); await press('.cc-tile[data-cc=flame]', 750); await press('.cc-own .cc-chip[data-cc=flame]', 750); assert.deepEqual(await pins(), [], 'holding it again unpins it');
     await press('.cc-tile[data-cc=histories]', 60); await page.waitForURL(/history\/index\.html/); await page.context().close();

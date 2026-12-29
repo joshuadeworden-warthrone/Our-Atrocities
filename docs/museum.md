@@ -15,6 +15,7 @@ What an exhibition may say is in section 20 of the [evidence standard](evidence-
 | Clock | `clock.js` | The voice leads. Without a voice the clock keeps time by itself |
 | Director | `stage.js` | Draws the moment it is given: `photo.js`, `map.js`, `diagrams.js`, `footage.js`, and 3D scenes such as `newgrange.js` and `gobekli.js`, which share the light, stone and clean-up in `solid.js` |
 | Sound | `ambience.js` | A quiet chord and wind under the voice, made by the browser. No sound file |
+| Opening | `prologue.js` | The Our Atrocities Originals opening before the full film: see “The opening” |
 | Evidence Lens | `lens.js` | A drawer beside the film with two sides. Claims: what is claimed at this moment, and how well it stands. Sources: every sentence and picture of the scene with where it comes from |
 | Time ruler | `ruler.js` | Where the scene stands in 300,000 years, on its title |
 | Player | `player.js` | Controls, the three modes, evidence, bookmarks, links and class view |
@@ -45,6 +46,16 @@ The way one shot takes over from the last follows from what the two are: from a 
 A film with drawings of its own puts them in `drawings-<name>.js`, says `"drawn": "<name>"`, and builds them from the helpers that `diagrams.js` exports.
 
 `sensitive: true` on a shot lets the visitor hide it.
+
+## The opening
+
+A film with `"opening": { "place": "padua", "edition": "prestige" }` begins, when somebody presses “Watch the film”, with the Originals opening ([originals.md](originals.md)). The place comes from `data/originals/places.json` and needs its words in Spanish (`es`). In the last 1.6 seconds the opening gives way to the film, which has already begun under it.
+
+- Nothing of it is fetched before the press. Then it is about 7.5 MB on a computer and 3.5 MB on a phone.
+- It can be skipped at once: with the button, Escape or N. K or a click holds it. Going to another part of the page ends it.
+- It does not play before Highlights, with the pictures described, from a link to a moment, or when going on from an earlier place. It does not play either with the camera kept still, sound only, drawings instead of 3D, or when “Play the opening before the film” is turned off in the settings.
+- If it cannot start within 12 seconds, or at all, the film begins without it.
+- Its sound follows the switch for the quiet sound and the volume of the voice.
 
 ## The voices
 
