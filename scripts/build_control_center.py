@@ -61,6 +61,7 @@ TRUST = [  # How we work, in a place of its own under the groups: the owner want
     ("transparency", "transparency.html", "Transparency", "Transparencia", "lens", "coverage verification cobertura"),
 ]
 LESS = [  # The quiet row at the foot
+    ("start", "start.html", "Start Here", "Empiece aquí", "lens", "welcome introduction beginner new visitor first visit tour guide how it works bienvenida introduccion principiante primera visita guia"),
     ("gaza", "gaza-timeline.html", "Gaza timeline", "Cronología de Gaza", "today", "palestine israel palestina"),
     ("glossary", "glossary.html", "Glossary", "Glosario", "glossary", "terms words definitions terminos definiciones"),
     ("corrections", "corrections.html", "Corrections", "Correcciones", "edit", "changes errors cambios errores"),
