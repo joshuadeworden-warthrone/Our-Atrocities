@@ -1,0 +1,139 @@
+{
+  "event": "comfort-women-system",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Japanese military set up and ran the \"comfort stations\".",
+      "label": "established",
+      "why": "A United Nations investigator found it from orders issued by army officers, Japan's government admitted the military's part, and a historian found the documents in Japan's own defense archive.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "the Japanese Imperial Army initiated, regulated and controlled the vast network of comfort stations",
+          "shows": "The United Nations investigator's conclusion."
+        },
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "the then Japanese military was directly or indirectly involved in the establishment and management of comfort stations and the transfer of 'comfort women'",
+          "shows": "Japan's admission, as the report quotes it."
+        },
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "discovered documents in the archives of Japan’s National Institute for Defense Studies that proved the direct involvement of the government and the military in the establishment and operation of “comfort stations”",
+          "shows": "The archive documents found in 1992."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Most of the women were taken or kept against their will, by deception or force.",
+      "label": "established",
+      "why": "The United Nations investigator concluded it from the matching accounts of women from different countries, and Japan's government admitted that recruitment went against the women's will. The investigator notes that almost no official papers on recruitment survive, so the evidence is mostly the women's testimony.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "The Special Rapporteur is absolutely convinced that most of the women kept at the comfort stations were taken against their will",
+          "shows": "The investigator's conclusion."
+        },
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "It also admitted that military personnel took part directly in the recruitment, which was carried out against the will of the women",
+          "shows": "What Japan's government admitted."
+        },
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "Women were frequently deceived with a promise of lucrative jobs and were held in debt bondage, unable to leave after realizing the nature of the “work” expected of them.",
+          "shows": "How historians describe the recruitment."
+        },
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "Nearly all evidence concerning the recruitment of \"comfort women\" comes from the oral testimony of the victims themselves.",
+          "shows": "The limit of the evidence."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The stations were private brothels for which the Japanese state and army were not responsible.",
+      "label": "disproven",
+      "why": "This was the Japanese government's first position. Documents from its own defense archive showed the military's direct part, and in 1993 the government acknowledged it.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "At first, the Japanese government evaded responsibility for the human rights violations in the “comfort women” system, blaming private contractors and individual traffickers.",
+          "shows": "The claim."
+        }
+      ],
+      "against": [
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "which acknowledged the imperial Japanese government’s role as well as the use of force and deception in the recruitment of “comfort women.”",
+          "shows": "The 1993 statement."
+        },
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "Photocopies of original orders were also supplied containing special requests made by field officers for the recruitment and transportation of comfort women.",
+          "shows": "Army orders the investigator saw."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Tens of thousands to hundreds of thousands of women were held.",
+      "label": "well-documented",
+      "why": "No official count exists. Scholars build estimates from troop numbers and other assumptions, which is why the range is so wide. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "Experts using the best documentation estimate the number of “comfort women” at tens or hundreds of thousands.",
+          "shows": "The range."
+        },
+        {
+          "source": "s3",
+          "locator": "Fact sheet, 2015",
+          "excerpt": "In the absence of any official government figures, estimates of the total number of “comfort women” are based on the aggregation of other estimates",
+          "shows": "Why there is no single figure."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Japan's government apologized in 1993.",
+      "label": "established",
+      "why": "The United States House of Representatives records the apology in a resolution, and the United Nations report quotes the government's words.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "House Resolution 121, preamble",
+          "excerpt": "the 1993 statement by Chief Cabinet Secretary Yohei Kono on the ``comfort women'', which expressed the Government's sincere apologies and remorse for their ordeal",
+          "shows": "The apology."
+        },
+        {
+          "source": "s2",
+          "locator": "Report of January 4, 1996",
+          "excerpt": "that this was an act that severely injured the honour and dignity of many women",
+          "shows": "The government's words, as the United Nations report quotes them."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

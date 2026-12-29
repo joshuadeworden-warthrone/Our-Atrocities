@@ -9193,6 +9193,7 @@
   {
     "status": "published",
     "evidence_strength": "well-documented",
+    "claim_ratings": true,
     "content_warning": true,
     "last_checked": "2026-12-22",
     "changelog": [
@@ -9330,7 +9331,7 @@
         "url": "https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
         "archived_url": "https://web.archive.org/web/20261207081157/https://costsofwar.watson.brown.edu/paper/blood-and-treasure-united-states-budgetary-costs-and-human-costs-20-years-war-iraq-and-syria",
         "checked": "2026-12-22",
-        "link_status": "opened; landing page gives 550,000–580,000 killed in Iraq and Syria, not the IBC range 2026-12-22"
+        "link_status": "opened and read (the paper's summary page); the 550,000 to 580,000 figure checked 2026-12-29"
       },
       {
         "id": "s2",
@@ -14562,6 +14563,7 @@
       "notes": "The landing was bloodless; the harm recorded is loss of sovereignty and land."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "On January 16, 1893, U.S. Minister John L. Stevens had U.S. naval forces land in Honolulu in support of a Committee of Safety that represented American and European sugar planters, descendants of missionaries and financiers [s2]. On January 17 the committee declared a provisional government [s2]. Queen Liliʻuokalani yielded her authority to the United States under protest, to avoid bloodshed [s2]. An annexation treaty failed to win two-thirds of the Senate, and in 1898 the United States annexed Hawaii by the Newlands Joint Resolution, without the consent of the Native Hawaiian people [s2].",
@@ -37009,6 +37011,7 @@
       "notes": "No official count exists. Experts estimate tens or hundreds of thousands of women (Asia-Pacific Journal fact sheet). Korean victims' groups cite about 200,000 Korean women (as reported in the 1996 UN report)."
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": true,
     "sections": {
       "what_happened": "Between 1932 and 1945 the Japanese military set up and ran 'comfort stations' near its troops across occupied Asia, where women and girls were held and forced into sexual service for soldiers. Many were deceived with promises of jobs, and in China, the Philippines and Indonesia the military kidnapped local women. Women came from Korea, China, Taiwan, the Philippines, Indonesia, Japan and elsewhere.",
@@ -49917,6 +49920,7 @@
       ]
     },
     "evidence_strength": "established",
+    "claim_ratings": true,
     "content_warning": false,
     "sections": {
       "what_happened": "From 1952 to 1963 Britain tested nuclear weapons in Australia, with the Australian government’s permission [s3]. There were twelve nuclear explosions, including seven major blasts at Maralinga in South Australia in 1956 and 1957 [s3]. Hundreds of smaller trials followed, and it was these that spread plutonium over the site [s3] [s4]. Aboriginal people, including the Maralinga Tjarutja, were moved from their lands and kept away for more than thirty years, and some were exposed to fallout [s2].",
