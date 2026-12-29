@@ -1,0 +1,184 @@
+{
+  "event": "sudan-rsf-genocide",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The Rapid Support Forces took El Fasher in late October 2025 after an 18-month siege and killed more than 6,000 people in three days.",
+      "label": "established",
+      "why": "United Nations investigators and the United States Treasury both describe the siege and the killings.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "UN News, July 8, 2026",
+          "excerpt": "killing more than 6,000 people in three days",
+          "shows": "The United Nations figure."
+        },
+        {
+          "source": "s8",
+          "locator": "U.S. Treasury, February 19, 2026",
+          "excerpt": "From May 2024 to October 2025, the RSF and allied militias maintained an effective siege of El-Fasher",
+          "shows": "The siege."
+        },
+        {
+          "source": "s8",
+          "locator": "U.S. Treasury, February 19, 2026",
+          "excerpt": "Once it fully captured the city on October 26, RSF fighters accelerated its systematic and widespread killings, detentions, and sexual violence",
+          "shows": "After the city fell."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "People were killed and raped because of their ethnic group, above all Zaghawa and Fur.",
+      "label": "established",
+      "why": "United Nations investigators, the United States Treasury and the United States Secretary of State each say so.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "carried out ethnically targeted killings, widespread sexual violence and enforced disappearances",
+          "shows": "The investigators."
+        },
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "“Is there anyone Zaghawa among you? If we find Zaghawa, we will kill them all”",
+          "shows": "What survivors heard fighters say."
+        },
+        {
+          "source": "s8",
+          "locator": "U.S. Treasury, February 19, 2026",
+          "excerpt": "targeting civilians based on their ethnicity and tribal identity, irrespective of gender and age",
+          "shows": "The Treasury."
+        },
+        {
+          "source": "s2",
+          "locator": "Secretary of State, January 7, 2025",
+          "excerpt": "have systematically murdered men and boys—even infants—on an ethnic basis",
+          "shows": "The Secretary of State, before El Fasher fell."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The siege deliberately cut the city off from food, water and medicine.",
+      "label": "established",
+      "why": "United Nations investigators found it, and the United States Treasury describes the wall built round the city to keep food out.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "systematically weakened the targeted population through starvation, deprivation, trauma and confinement",
+          "shows": "The investigators' report."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, July 8, 2026",
+          "excerpt": "it spent months systematically cutting off civilians’ access to food, water, medical supplies and humanitarian assistance",
+          "shows": "The same finding, restated."
+        },
+        {
+          "source": "s8",
+          "locator": "U.S. Treasury, February 19, 2026",
+          "excerpt": "built a berm—or earthen wall—around the city to prevent food and aid from entering",
+          "shows": "The wall."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "United Nations investigators and the United States government have each concluded that the RSF committed genocide.",
+      "label": "established",
+      "why": "This rates the fact that both reached that conclusion, which their own statements show. No court has ruled on it yet: the International Criminal Court is still investigating, so the legal question is left unrated.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Secretary of State, January 7, 2025",
+          "excerpt": "I have now concluded that members of the RSF and allied militias have committed genocide in Sudan.",
+          "shows": "The United States determination."
+        },
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "The RSF acted with intent to destroy, in whole or in part, the Zaghawa and Fur communities in El Fasher.",
+          "shows": "A member of the UN mission."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, July 8, 2026",
+          "excerpt": "bear the markers of genocide, independent UN human rights investigators reported on Wednesday",
+          "shows": "The mission's second report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "The RSF's claim that accounts of its abuses were invented by its enemies.",
+      "label": "disproven",
+      "why": "United Nations investigators documented the crimes from survivors, the United States Treasury says one commander filmed himself killing unarmed civilians, and the RSF's own leader has said that fighters who committed abuses were arrested.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Al Jazeera, July 9, 2026",
+          "excerpt": "The RSF has denied such abuses in more than three years of war with the Sudanese military, saying the accounts have been manufactured by its enemies",
+          "shows": "The denial."
+        }
+      ],
+      "against": [
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "the evidence establishes that at least three underlying acts of genocide were committed",
+          "shows": "The investigators' finding."
+        },
+        {
+          "source": "s8",
+          "locator": "U.S. Treasury, February 19, 2026",
+          "excerpt": "is an RSF brigadier general who filmed himself in El-Fasher killing unarmed civilians and bragging about killing thousands",
+          "shows": "A commander's own video."
+        },
+        {
+          "source": "s7",
+          "locator": "Radio Tamazuj, December 11, 2026",
+          "excerpt": "Hemedti said RSF members involved in abuses had been arrested and punished but provided few details.",
+          "shows": "The RSF leader himself."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "The world was warned before El Fasher fell and did not protect the people there.",
+      "label": "established",
+      "why": "The Security Council demanded an end to the siege sixteen months before the city fell, and United Nations investigators found that nothing effective was done.",
+      "evidence": [
+        {
+          "source": "s6",
+          "locator": "UN News, June 13, 2024",
+          "excerpt": "received 14 votes in favour, none against, with Russia abstaining",
+          "shows": "The Security Council vote."
+        },
+        {
+          "source": "s4",
+          "locator": "UN News, February 19, 2026",
+          "excerpt": "Despite these warnings, no effective measures were taken by any party to protect the civilian population",
+          "shows": "The investigators' finding."
+        },
+        {
+          "source": "s1",
+          "locator": "UN News, July 8, 2026",
+          "excerpt": "the UN repeatedly warned about the risk of atrocities in El Fasher before the city fell, but that those warnings were not heeded",
+          "shows": "Restated in July 2026."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

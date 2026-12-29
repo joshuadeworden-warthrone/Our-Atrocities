@@ -1,0 +1,146 @@
+{
+  "event": "gnadenhutten-massacre",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In March 1782, American militia killed between about 90 and 96 Christian Indians at the Moravian mission towns on the Muskingum.",
+      "label": "established",
+      "why": "The commander of Fort Pitt reported about ninety to George Washington six weeks later. The missionary David Zeisberger recorded 96 from a prisoner's account, and a later study of the records gives 96.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Irvine to Washington, April 20, 1782",
+          "excerpt": "they found about ninety Men, Women & Children, all of whom they put to death",
+          "shows": "The commander of Fort Pitt."
+        },
+        {
+          "source": "s3",
+          "locator": "Zeisberger's diary, 1782",
+          "excerpt": "he said the militia had 96 scalps, but our Indians numbered only 86, who went away from us",
+          "shows": "The missionary's record."
+        },
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "the Americans bludgeoned ninety-six men, women, and children to death",
+          "shows": "The scholarly study."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "The militia promised the people that no harm would come to them, then bound them, and they sang hymns before they were killed.",
+      "label": "established",
+      "why": "Zeisberger wrote it down from two boys who escaped, and the commander of Fort Pitt reported the binding and the hymns separately.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Zeisberger's diary, March 23, 1782",
+          "excerpt": "telling them no harm should befall them. They trusted and went, but were all bound",
+          "shows": "The promise and the binding."
+        },
+        {
+          "source": "s3",
+          "locator": "Zeisberger's diary, March 23, 1782",
+          "excerpt": "They prayed and sang until the tomahawks struck into their heads.",
+          "shows": "The hymns."
+        },
+        {
+          "source": "s4",
+          "locator": "Irvine to Washington, April 20, 1782",
+          "excerpt": "the whole were collected into their Church, and tied when singing Hymns",
+          "shows": "The commander's report."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The people had gone back to their old towns because they were starving and corn was still in the fields.",
+      "label": "well-documented",
+      "why": "Zeisberger, who was with them at Sandusky that winter, says so in his diary. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Zeisberger's diary, March 23, 1782",
+          "excerpt": "in our towns there was corn enough and that they had nothing to fear in going there to get it",
+          "shows": "Why they went."
+        },
+        {
+          "source": "s3",
+          "locator": "Zeisberger's diary, March 23, 1782",
+          "excerpt": "they saw nothing else before them if they remained, than that they and their children must starve",
+          "shows": "The hunger."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "The killing was decided on after discussion, not done in the heat of a fight.",
+      "label": "well-documented",
+      "why": "The commander of Fort Pitt reported it as what was being said when he arrived, and the scholarly study describes a council from a missionary's account. Neither writer was present.",
+      "evidence": [
+        {
+          "source": "s4",
+          "locator": "Irvine to Washington, April 20, 1782",
+          "excerpt": "tis said after cool deliberation and considering the matter for three days",
+          "shows": "What the commander heard."
+        },
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "the militia held “a Councill of the Manner in which they should be put to Death.”",
+          "shows": "The council, from Heckewelder's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Not all of the militiamen agreed to the killing or took part in it.",
+      "label": "well-documented",
+      "why": "The scholarly study compares the accounts and finds that they agree on this, though not on how many took part. One source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "all sources agree that the decision was not unanimous and that some men refused to participate in the massacre",
+          "shows": "The study's finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "“thirty or forty of the party [at most one in four] gave their consent or assisted in the Catastrofy.”",
+          "shows": "What a local official was told."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "No one was punished, although Congress and Pennsylvania asked for an investigation.",
+      "label": "well-documented",
+      "why": "The scholarly study traces what became of the investigation. One source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "even after Congress and the state of Pennsylvania demanded an investigation into the massacre",
+          "shows": "The demand."
+        },
+        {
+          "source": "s5",
+          "locator": "Miller, dissertation, 2017",
+          "excerpt": "Williamson’s men were never held accountable for their actions.",
+          "shows": "The outcome."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
