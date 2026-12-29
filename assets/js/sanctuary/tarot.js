@@ -183,6 +183,8 @@ export function tarot(ui) {
         el('div', { class: 's-stack' }, P.length < MOST_PLACES ? btn(t('Add a place'), () => { P.push({ name: '' }); save(); draw(); app.querySelector('.s-edit>li:last-child input').focus(); }) : el('p', { class: 's-hint' }, t('A spread can have 12 places.'))), el('div', { class: 's-row' }, btn(t('Done'), () => go('home'), { class: 's-act' }), btn(t('Delete this spread'), () => { s.spreads.splice(i, 1); own = null; save(); go('home'); toast(t('Spread deleted'), () => { s.spreads.splice(i, 0, x); save(); draw(); }); }, { class: 's-link' }))]; }
   };
   addEventListener('resize', arrange);
-  return { relay, tell, box, sync, open, waits: () => !!R(), panel: () => D ? VIEW[view.at](view.id).filter(Boolean) : waiting(), reset() { view = { at: 'home' }; at = null; own = null; mode = null; L.reset(); }, moved() { if (view.at === 'spread') view = { at: 'home' }; at = null; own = null; },
+  // One card inside a guided practice: its picture, its name and what to think about
+  const one = code => { const c = card(code), deck = S().tarot.deck; return D ? el('div', { class: 's-drew', 'data-card': c.id }, el('div', { class: c.reversed ? 'is-turned' : '' }, picture(c.id, deck, 'thumb')), el('div', {}, el('h3', {}, name(c.id), el('small', {}, way(c.reversed))), think(c.id, c.reversed))) : el('div', { class: 's-drew' }, waiting()); };
+  return { one, relay, tell, box, sync, open, waits: () => !!R(), panel: () => D ? VIEW[view.at](view.id).filter(Boolean) : waiting(), reset() { view = { at: 'home' }; at = null; own = null; mode = null; L.reset(); }, moved() { if (view.at === 'spread') view = { at: 'home' }; at = null; own = null; },
     esc() { if (!on()) return false; if (now() === 'card') L.back(); else if (now() === 'library') shut(); else if (at != null && R() && laid()) { at = null; draw(); focus('h2'); } else if (!R() && view.at !== 'home') go('home'); else shut(); return true; }, on };
 }

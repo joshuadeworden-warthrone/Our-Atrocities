@@ -1,6 +1,6 @@
 // The room itself: camera, light, the altar and what stands on it. It knows nothing about buttons; ui.js drives it.
 import * as T from 'three';
-import { TABLE, reach, top, under } from './state.js';
+import { TABLE, reach, top, under, late } from './state.js';
 import { air, rainfall, motes, flicker } from './effects.js';
 import { PLACE, TOP } from './places.js';
 import { build, drop, cloth, known, look, lid, LID } from './things.js';
@@ -80,7 +80,7 @@ export class Room {
   async setPlace(name, weather = 'clear') {  // Resolves true when shown, false when another choice overtook it. Rejects when a picture did not load.
     const turn = ++this.places, g = new T.Group(), old = this.place, had = new Set(this.textures.keys()), used = new Set();
     const tex = (n, more) => { used.add(n); used.add(n + '-n'); return this.tex(n, more); };
-    const p = await (name === 'hall' ? hall : PLACE[name] || (await import('./rooms.js')).ROOMS[name])(g, tex, this.rich());
+    const p = await (name === 'hall' ? hall : PLACE[name] || (await late('rooms')).ROOMS[name])(g, tex, this.rich());
     if (turn !== this.places) { drop(g); return false; }
     this.scene.fog ||= new T.FogExp2(0, .01); await this.ready(g); if (turn !== this.places) { drop(g); return false; }
     this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
@@ -159,7 +159,7 @@ export class Room {
 
   setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); this.wanted = new Map(); this.look.on = null; list.forEach(o => this.add(o)); }
   add(o) {  // Pieces that few altars have come in a file of their own. What is asked for meanwhile waits for it, unless it is taken away again.
-    this.wanted ??= new Map(); if (!known(o.type)) { this.wanted.set(o.id, o); (this.pieces ??= import('./pieces.js').catch(e => { this.pieces = null; throw e; })).then(() => { if (!this.wanted.delete(o.id)) return; this.add(o); if (this.chosen === o.id) this.choose(o.id); }).catch(() => this.events.dispatchEvent(new Event('missing'))); return; }
+    this.wanted ??= new Map(); if (!known(o.type)) { this.wanted.set(o.id, o); (this.pieces ??= late('pieces').catch(e => { this.pieces = null; throw e; })).then(() => { if (!this.wanted.delete(o.id)) return; this.add(o); if (this.chosen === o.id) this.choose(o.id); }).catch(() => this.events.dispatchEvent(new Event('missing'))); return; }
     const g = build(o); g.userData.o = o; g.userData.seed = Math.random() * 40; g.userData.drawn = () => this.changed(); if (this.counted?.get(o.id)) g.userData.bead?.(this.counted.get(o.id)); this.items.set(o.id, g); this.altar.add(g); this.level_(); this.changed(true); if (this.picked?.has(o.id)) this.select(this.picked);
   }
   remove(id) { this.wanted?.delete(id); if (this.look.on === id) this.near(null); const g = this.items.get(id); if (!g) return; drop(g); this.items.delete(id); if (this.chosen === id) this.choose(null); this.level_(); this.changed(true); }
