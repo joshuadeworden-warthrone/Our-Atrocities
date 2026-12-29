@@ -190,6 +190,7 @@
     return Object.keys(v).length ? v : null;
   }
   function viewLink() {
+    var trip = window.OAExpeditions && window.OAExpeditions.link(); if (trip) return trip;
     var here = window.OAMotion && window.OAMotion.here(); if (here) return location.href.split('#')[0] + '#travel=' + here;
     var A = window.OAAtlas, p = new URLSearchParams(location.hash.replace(/^#/, '')), mode = A ? A.mode() : 'globe', at = null, set = [];
     if (mode === 'map') { var f = A.flatView(); at = [f.lat, f.lng, 2.3 / f.scale]; }
@@ -224,8 +225,9 @@
       if (globe) { globe.controls().autoRotate = false; globe.pointOfView(v.at, 0); }
     }
   }
-  function copyView(btn) {
-    var was = btn.textContent, t = window.OAPrefs && window.OAPrefs.t || String, url = viewLink();
+  function copyView(btn) { copyLink(btn, viewLink()); }
+  function copyLink(btn, url) {
+    var was = btn.textContent, t = window.OAPrefs && window.OAPrefs.t || String;
     var done = function () { btn.textContent = t('Link copied'); setTimeout(function () { btn.textContent = was; }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(t('Copy this link'), url); });
     else prompt(t('Copy this link'), url);
@@ -630,6 +632,7 @@
         $('globe').style.setProperty('--zoom', z.toFixed(2));
         if(window.OAMotion)window.OAMotion.moved(pov);
         if(window.OALayers)window.OALayers.moved();
+        if(window.OAExpeditions)window.OAExpeditions.moved();
         if(!window.OAAtlas||window.OAAtlas.layerOptions().base==='photo')sharpTiles(pov.altitude);
       });
     }
@@ -709,13 +712,16 @@
   }
   // Atlas Layers (atlas-layers.js) are asked for when the Layers panel first opens, or by a shared link.
   var eventsOff = false, layersIn = null;
+  function stamp() { var own = document.querySelector('script[src*="assets/js/app.js"]'); return own && (/\?.*$/.exec(own.getAttribute('src')) || [''])[0] || ''; }
+  function addPart(name) {   // a style sheet and a script of the same name
+    var v = stamp(), add = function (el) { return new Promise(function (ok, no) { el.onload = ok; el.onerror = no; document.head.appendChild(el); }); };
+    var css = document.createElement('link'), js = document.createElement('script');
+    css.rel = 'stylesheet'; css.href = 'assets/css/' + name + '.css' + v; js.src = 'assets/js/' + name + '.js' + v;
+    return Promise.all([add(css), add(js)]);
+  }
   function layersReady() {
     if (layersIn) return layersIn;
-    var own = document.querySelector('script[src*="assets/js/app.js"]'), v = own && (/\?.*$/.exec(own.getAttribute('src')) || [''])[0] || '';
-    var add = function (el) { return new Promise(function (ok, no) { el.onload = ok; el.onerror = no; document.head.appendChild(el); }); };
-    var css = document.createElement('link'), js = document.createElement('script');
-    css.rel = 'stylesheet'; css.href = 'assets/css/atlas-layers.css' + v; js.src = 'assets/js/atlas-layers.js' + v;
-    layersIn = Promise.all([add(css), add(js)]).then(function () { return window.OALayers.start(layersHost); }).then(function () { return window.OALayers; });
+    layersIn = addPart('atlas-layers').then(function () { return window.OALayers.start(layersHost); }).then(function () { return window.OALayers; });
     layersIn.catch(function () { layersIn = null; $('oal-panel').innerHTML = '<p class="oa-layer-hint">' + esc(window.OAPrefs && window.OAPrefs.lang() === 'es' ? 'No se pudieron cargar las capas. Cierra el panel y ábrelo de nuevo.' : 'The layers could not be loaded. Close the panel and open it again.') + '</p>'; });
     return layersIn;
   }
@@ -755,6 +761,27 @@
       globe.pointOfView(framing({ location: at }, Math.max(.16, globe.pointOfView().altitude * .45)), window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
     }
   };
+  // Historical Expeditions (expeditions.js) are asked for when a reader opens one, or by a link: #expedition=<id>.<stop>.
+  var expeditionsIn = null;
+  function openExpedition(id, stop) {
+    if (TEXT_VIEW) return;
+    if (!expeditionsIn) {
+      expeditionsIn = addPart('expeditions').then(function () { return window.OAExpeditions.start(expeditionHost, stamp()); });
+      expeditionsIn.catch(function () { expeditionsIn = null; });
+    }
+    var b = $('open-expeditions'); b.setAttribute('aria-busy', 'true');
+    expeditionsIn.then(function () { b.removeAttribute('aria-busy'); window.OAExpeditions.open(id, stop); }, function () { location.href = 'expeditions/' + (id || 'the-road-to-the-bomb') + '.html'; });
+  }
+  function expeditionLink() { var m = /[#&]expedition=([\w-]+)(?:\.(\d+))?/.exec(location.hash); return m ? { id: m[1], stop: +m[2] || 0 } : null; }
+  var expeditionHost = Object.assign({}, layersHost, {
+    hold: function () { flight++; if (globe) globe.controls().autoRotate = false; if (window.OAMotion) window.OAMotion.stop(); },
+    year: function (y) { if (window.OABorders && window.OABorders.wanted() !== y) window.OABorders.set(y); },
+    eventsOn: function () { return !eventsOff; }, records: function (on) { layersHost.events(on); },
+    flatTo: function (lat, lng, scale) { window.OAAtlas.setFlat(lat, lng, scale); }, toMap: function () { window.OAAtlas.showMode(globe ? 'globe' : 'map'); },
+    center: function () { centerGlobe(); }, settle: function () { settledMarkers = null; updateAtlasLabels(); },
+    lessons: function () { openLessons(); },
+    copy: function (b, url) { copyLink(b, url); }
+  });
   // The lowest the camera may go over a place, in Earth radii.
   function lowest(p) { return window.OAMotion ? window.OAMotion.floor(p.lat, p.lng) : .13; }
   // Spread out markers that share the same spot (many records sit in Washington, DC).
@@ -976,6 +1003,8 @@
     var W = window.innerWidth, H = window.innerHeight, body = document.body.classList, a = { left: 0, right: W, top: 0, bottom: H };
     var recon = body.contains('recon-open') && !body.contains('story-open') && $('oa-recon');
     if (recon && W <= 900) { a.top = document.querySelector('.oa-mapbar').getBoundingClientRect().bottom; a.bottom = recon.getBoundingClientRect().top; return a; }
+    var trip = body.contains('oax-open') && $('oax'); if (trip && trip.hidden) trip = null;
+    if (trip && W <= 700) { a.top = document.querySelector('.oa-mapbar').getBoundingClientRect().bottom; a.bottom = trip.offsetTop; return a; }
     if (W <= 700) return a;
     var at = function (el) { return el && !el.hidden && getComputedStyle(el).display !== 'none' ? el : null; };
     var bar = document.querySelector('.oa-mapbar'), line = at($('timeline')), foot = at(document.querySelector('.foot'));
@@ -983,7 +1012,7 @@
     a.top = bar ? bar.offsetTop + bar.offsetHeight : 0;
     a.bottom = line ? line.getBoundingClientRect().top : foot ? foot.getBoundingClientRect().top : H;
     if (side) a.right = Math.max(W * .3, side.offsetLeft);
-    var left = tour.active ? at($('tour')) : at($('topics'));
+    var left = trip || (tour.active ? at($('tour')) : at($('topics')));
     if (left && left.offsetWidth < W * .5) a.left = Math.min(a.right - 120, left.offsetLeft + left.offsetWidth);
     if (!(a.bottom - a.top > 160)) { a.top = 0; a.bottom = H; }
     return a;
@@ -2058,6 +2087,7 @@
     if (!def) return;
     if (!wholeHere) { withRecords('lesson:' + name, function () { startTour(name, resume); }, function () { location.href = 'teachers.html'; }); return; }
     if (tour.active) endTour(true);
+    if (window.OAExpeditions) window.OAExpeditions.end(true);
     closeAboutPanel();
     $('lessons').hidden = true;
     $('story').hidden = true; state.event = ''; state.person = '';
@@ -2398,7 +2428,7 @@
   function init(data) {
     events = data.filter(function (e) { return e.location && typeof e.location.lat === 'number'; });
     events.forEach(function (e) { if (e.parent) hasChildren[e.parent] = true; if (provinces[e.id]) e._admin = provinces[e.id]; });
-    var lessonLink = lessonFromHash();   // read before writeHash() rewrites the address
+    var expedition = expeditionLink(); var lessonLink = lessonFromHash();   // read before writeHash() rewrites the address
     state = readHash();
     setupFilters();
     setupTimeline();
@@ -2502,10 +2532,13 @@
     new MutationObserver(syncOpen).observe($('story'), { attributes: true, attributeFilter: ['hidden'], childList:true }); syncOpen();
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     if (lessonLink) startTour(lessonLink, true);
+    if (expedition) { writeHash(); openExpedition(expedition.id, expedition.stop); }
+    $('open-expeditions').addEventListener('click', function () { openExpedition(); });
     window.addEventListener('hashchange', function () {
       knownHash = location.hash;
       var trip = /[#&]travel=([\w-]+)/.exec(location.hash);
       if (trip && window.OAMotion) { writeHash(); window.OAMotion.travel({ place: trip[1], pace: 'standard' }); return; }
+      var journey = expeditionLink(); if (journey) { writeHash(); openExpedition(journey.id, journey.stop); return; }
       var link = lessonFromHash();
       if (link) { startTour(link, true); return; }
       if (tour.active) endTour();

@@ -69,6 +69,17 @@ The Layers panel starts with what the map shows. Code: `assets/js/atlas-layers.j
 - `ways` holds the lines: `a` and `b` as latitude and longitude, `to` and `to_es` for the name of the end. `both` means people left in both directions.
 - This is a first set of 18, not a survey. Large movements are missing, and most land in the Atlas has none marked.
 
+## Historical Expeditions
+
+An expedition follows one subject across the globe in a chosen order of places. At each stop the reader sees why the journey goes there, what happened, and the evidence. It is not a lesson (Lessons teach a collection of records and ask questions) and not free exploring (closing the panel gives the Atlas back as it was: year, records and timeline).
+
+- Words, sources, pictures and stops: `data/atlas/expeditions.json`, in English and Spanish. Every claim lists the sources (`src`) that say it. A stop with `close` goes down to a place in `places.json`; its position is read from there.
+- The line on the map shows the order of the journey. It is not a route that people or cargo took, and the panel says so.
+- `assets/js/expeditions.js` and `assets/css/expeditions.css` load only when a reader opens an expedition, or by a link: `atlas.html#expedition=<id>.<stop>`.
+- `film` on a stop links to a documentary. Use it only when a published one covers the subject. The first expedition has none, and its last card says so.
+- `python3 scripts/build_expeditions.py` writes `expeditions/<id>.html`, the same journey as a page with a drawn map, for readers without 3D. `--check` holds the data against its rules. `build_pages.py` runs it too.
+- Test: `node scripts/test_expeditions.mjs`.
+
 ## Links and other pages
 
 `atlas.html#travel=<place>` opens the Atlas and travels there. From code: `OAMotion.travel({ place, year, from, pace, speed })`. It resolves to true on arrival and sends `oa-arrived`. `from` and `speed` let another scene hand over a camera that is already moving. Paces are `short`, `standard`, `prestige` and `remembrance`.
