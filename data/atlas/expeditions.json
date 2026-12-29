@@ -1,0 +1,926 @@
+{
+ "about": "Historical Expeditions: one subject followed from place to place. docs/atlas-in-motion.md explains every field. A sentence without a source in src stops the build.",
+ "expeditions": [
+  {
+   "id": "the-road-to-the-bomb",
+   "title": {
+    "en": "The Road to the Bomb",
+    "es": "El camino a la bomba"
+   },
+   "years": {
+    "en": "1940 to 1958",
+    "es": "1940 a 1958"
+   },
+   "lead": {
+    "en": "Follow the atomic bomb across the globe, from the mine its uranium came from to the cities it destroyed and the islands where it was tested.",
+    "es": "Sigue la bomba atómica por el globo, desde la mina de la que salió su uranio hasta las ciudades que destruyó y las islas donde se probó."
+   },
+   "question": {
+    "en": "Who paid for the bomb, before and after it fell?",
+    "es": "¿Quién pagó el precio de la bomba, antes y después de que cayera?"
+   },
+   "end": {
+    "en": "Before the bomb fell, it had already cost people in Congo, Tennessee, Washington and New Mexico their labor, land or safety. After the war it cost the people of Bikini their home. The archive holds more on each.",
+    "es": "Antes de caer, la bomba ya había costado a gente del Congo, Tennessee, Washington y Nuevo México su trabajo, su tierra o su seguridad. Después de la guerra costó a los habitantes de Bikini su hogar. El archivo tiene más sobre cada historia."
+   },
+   "record": "hiroshima-nagasaki",
+   "stops": [
+    {
+     "id": "shinkolobwe",
+     "name": {
+      "en": "Shinkolobwe",
+      "es": "Shinkolobwe"
+     },
+     "place": {
+      "en": "Belgian Congo, today the Democratic Republic of the Congo",
+      "es": "Congo Belga, hoy República Democrática del Congo"
+     },
+     "when": {
+      "en": "1940 to 1945",
+      "es": "1940 a 1945"
+     },
+     "year": 1940,
+     "lat": -11.054,
+     "lng": 26.547,
+     "altitude": 0.5,
+     "point": {
+      "text": {
+       "en": "The point is one mine at Shinkolobwe. The position is approximate.",
+       "es": "El punto es una mina en Shinkolobwe. La posición es aproximada."
+      },
+      "source": "https://www.mindat.org/loc-4340.html",
+      "by": "Mindat"
+     },
+     "title": {
+      "en": "The ore came from a mine in Congo",
+      "es": "El mineral salió de una mina del Congo"
+     },
+     "text": [
+      {
+       "en": "Shinkolobwe held some of the purest uranium ore in the world. In 1940 the Belgian mining company Union Minière shipped about 1,200 tons of it to the United States.",
+       "es": "Shinkolobwe tenía uno de los minerales de uranio más puros del mundo. En 1940 la empresa minera belga Union Minière envió unas 1.200 toneladas a Estados Unidos.",
+       "src": [
+        "ware"
+       ]
+      },
+      {
+       "en": "In the end, the company supplied about two-thirds of the uranium that the Manhattan Project acquired. That was the secret American program to build an atomic bomb.",
+       "es": "Al final, la empresa suministró unos dos tercios del uranio que adquirió el Proyecto Manhattan, el programa secreto de Estados Unidos para fabricar una bomba atómica.",
+       "src": [
+        "ware",
+        "cns"
+       ]
+      },
+      {
+       "en": "Few records, if any, were kept of the miners' working conditions. The historian Susan Williams says forced labor was used to mine the uranium.",
+       "es": "Se guardaron pocos registros, o ninguno, de las condiciones de trabajo de los mineros. La historiadora Susan Williams afirma que se usó trabajo forzado para extraer el uranio.",
+       "src": [
+        "ahf",
+        "bt"
+       ]
+      }
+     ],
+     "gap": {
+      "en": "We have not found a photograph of the wartime mine that we can verify and are free to show.",
+      "es": "No hemos encontrado ninguna fotografía de la mina durante la guerra que podamos comprobar y mostrar libremente."
+     }
+    },
+    {
+     "id": "oak-ridge",
+     "lead": {
+      "en": "The ore crossed the Atlantic. To make a bomb from it, one rare part, uranium-235, had to be separated from the rest. That work was done in Tennessee.",
+      "es": "El mineral cruzó el Atlántico. Para hacer una bomba con él había que separar del resto una parte escasa, el uranio 235. Ese trabajo se hizo en Tennessee.",
+      "src": [
+       "ware",
+       "or2"
+      ]
+     },
+     "name": {
+      "en": "Oak Ridge",
+      "es": "Oak Ridge"
+     },
+     "place": {
+      "en": "Tennessee, United States",
+      "es": "Tennessee, Estados Unidos"
+     },
+     "when": {
+      "en": "1942 to 1945",
+      "es": "1942 a 1945"
+     },
+     "year": 1943,
+     "lat": 36.0107,
+     "lng": -84.2697,
+     "altitude": 0.4,
+     "point": {
+      "text": {
+       "en": "The point is the town of Oak Ridge.",
+       "es": "El punto es la ciudad de Oak Ridge."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "A secret city on taken land",
+      "es": "Una ciudad secreta en tierras tomadas"
+     },
+     "text": [
+      {
+       "en": "The government took 59,000 acres. About 3,000 people, some 1,000 families, had to leave. They were paid little and often had only a few weeks.",
+       "es": "El gobierno tomó 59.000 acres, unas 24.000 hectáreas. Unas 3.000 personas, alrededor de 1.000 familias, tuvieron que irse. Se les pagó poco y a menudo tuvieron solo unas semanas.",
+       "src": [
+        "or1",
+        "or2"
+       ]
+      },
+      {
+       "en": "A city of about 75,000 people rose in their place. The Black workers among them lived in segregation. The plants there enriched the uranium for the bomb dropped on Hiroshima.",
+       "es": "En su lugar creció una ciudad de unos 75.000 habitantes. Los trabajadores negros vivían segregados. Sus plantas enriquecieron el uranio de la bomba lanzada sobre Hiroshima.",
+       "src": [
+        "or1",
+        "or2"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/oak-ridge-control-room.webp",
+       "alt": {
+        "en": "A long corridor of tall control panels with dials. Women sit on stools in front of them, watching the readings.",
+        "es": "Un largo pasillo de altos paneles de control con indicadores. Varias mujeres, sentadas en taburetes, vigilan las lecturas."
+       },
+       "caption": {
+        "en": "Operators at the control panels of the Y-12 plant, which separated uranium-235.",
+        "es": "Operadoras ante los paneles de control de la planta Y-12, que separaba el uranio 235."
+       },
+       "date": {
+        "en": "1944",
+        "es": "1944"
+       },
+       "credit": "National Archives (United States), 434-OR-69-Y-12-142",
+       "source": "https://catalog.archives.gov/id/505634842",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "hanford",
+     "lead": {
+      "en": "The project did not rely on uranium alone. It also built reactors to make another metal, plutonium. They stood across the country, on the Columbia River.",
+      "es": "El proyecto no dependía solo del uranio. También construyó reactores para producir otro metal, el plutonio. Estaban al otro lado del país, junto al río Columbia.",
+      "src": [
+       "ha2"
+      ]
+     },
+     "name": {
+      "en": "Hanford",
+      "es": "Hanford"
+     },
+     "place": {
+      "en": "Washington State, United States",
+      "es": "Estado de Washington, Estados Unidos"
+     },
+     "when": {
+      "en": "1943 to 1945",
+      "es": "1943 a 1945"
+     },
+     "year": 1943,
+     "lat": 46.6297,
+     "lng": -119.6464,
+     "altitude": 0.4,
+     "point": {
+      "text": {
+       "en": "The point is the B Reactor, from the map reference in its National Register file.",
+       "es": "El punto es el reactor B, según la referencia cartográfica de su expediente del Registro Nacional."
+      },
+      "source": "https://catalog.archives.gov/id/75611987",
+      "by": "National Park Service"
+     },
+     "title": {
+      "en": "Thirty days to leave the valley",
+      "es": "Treinta días para dejar el valle"
+     },
+     "text": [
+      {
+       "en": "In March 1943 people in Hanford, White Bluffs and the farms around them were told to be gone within 30 days. About 2,000 people were displaced.",
+       "es": "En marzo de 1943 se ordenó a los habitantes de Hanford, White Bluffs y las granjas de alrededor que se fueran en 30 días. Unas 2.000 personas fueron desplazadas.",
+       "src": [
+        "ha1"
+       ]
+      },
+      {
+       "en": "The Wanapum people lost access to their valley. They were given permission to fish near White Bluffs, and the military took it back two years later.",
+       "es": "El pueblo wanapum perdió el acceso a su valle. Recibió permiso para pescar cerca de White Bluffs, y los militares se lo retiraron dos años después.",
+       "src": [
+        "ha1"
+       ]
+      },
+      {
+       "en": "The B Reactor started in September 1944. Its plutonium went into the first atomic test and into the bomb dropped on Nagasaki.",
+       "es": "El reactor B arrancó en septiembre de 1944. Su plutonio se usó en la primera prueba atómica y en la bomba lanzada sobre Nagasaki.",
+       "src": [
+        "ha3"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/hanford-1943.webp",
+       "alt": {
+        "en": "Two Native people in beaded and fringed clothing stand beside two Army officers in uniform. One officer shakes hands with the man next to him.",
+        "es": "Dos personas indígenas con ropa de cuentas y flecos junto a dos oficiales del Ejército con uniforme. Un oficial estrecha la mano del hombre que tiene al lado."
+       },
+       "caption": {
+        "en": "Army officers meet Native people of the Priest Rapids area. The typed caption on the back says they asked for help in the war effort, and that the people “can no longer enter lands that are part of the Hanford Engineering Works.” It does not give the people's names.",
+        "es": "Oficiales del Ejército se reúnen con indígenas de la zona de Priest Rapids. El texto mecanografiado al dorso dice que les pidieron ayuda para la guerra y que ya no podían entrar en las tierras del complejo de Hanford. No da los nombres de las personas."
+       },
+       "date": {
+        "en": "1943",
+        "es": "1943"
+       },
+       "credit": "National Archives (United States), 434-OR-41-MED-378",
+       "source": "https://catalog.archives.gov/id/617583564",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "los-alamos",
+     "lead": {
+      "en": "Hanford sent its plutonium to Los Alamos, New Mexico. Oak Ridge sent its enriched uranium there too. In that laboratory the bombs were designed and built.",
+      "es": "Hanford enviaba su plutonio a Los Álamos, en Nuevo México. Oak Ridge también enviaba allí su uranio enriquecido. En ese laboratorio se diseñaron y construyeron las bombas.",
+      "src": [
+       "ha2",
+       "or2"
+      ]
+     },
+     "name": {
+      "en": "Los Alamos",
+      "es": "Los Álamos"
+     },
+     "place": {
+      "en": "New Mexico, United States",
+      "es": "Nuevo México, Estados Unidos"
+     },
+     "when": {
+      "en": "1943 to 1945",
+      "es": "1943 a 1945"
+     },
+     "year": 1944,
+     "lat": 35.8911,
+     "lng": -106.2977,
+     "altitude": 0.36,
+     "point": {
+      "text": {
+       "en": "The point is the town of Los Alamos.",
+       "es": "El punto es la ciudad de Los Alamos."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "title": {
+      "en": "A laboratory on a plateau",
+      "es": "Un laboratorio en una meseta"
+     },
+     "text": [
+      {
+       "en": "The Army took this plateau in late 1942. Hispanic families, who had thirty of its 36 homesteads, were paid $7 to $23 an acre. A private school there was paid $225.",
+       "es": "El Ejército tomó esta meseta a fines de 1942. A las familias hispanas, dueñas de treinta de sus 36 fincas, se les pagó entre 7 y 23 dólares por acre. A una escuela privada del lugar, 225.",
+       "src": [
+        "la2"
+       ]
+      },
+      {
+       "en": "Some families said they were forced out at gunpoint. A descendant recalled that letters came in English, with nobody to translate them.",
+       "es": "Algunas familias dijeron que las echaron a punta de pistola. Una descendiente contó que las cartas llegaban en inglés, sin nadie que las tradujera.",
+       "src": [
+        "la2"
+       ]
+      },
+      {
+       "en": "J. Robert Oppenheimer directed the laboratory. It designed the test device and both bombs used on Japan.",
+       "es": "J. Robert Oppenheimer dirigió el laboratorio. Allí se diseñaron el artefacto de prueba y las dos bombas usadas contra Japón.",
+       "src": [
+        "la1"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/los-alamos-barracks.webp",
+       "alt": {
+        "en": "A row of low wooden barracks on bare ground, with stovepipes, laundry over a rail and two cars.",
+        "es": "Una hilera de barracones bajos de madera sobre tierra desnuda, con chimeneas de estufa, ropa tendida en una baranda y dos autos."
+       },
+       "caption": {
+        "en": "Temporary barracks at Los Alamos, used to house scientists and their families.",
+        "es": "Barracones provisionales en Los Álamos, donde se alojaban científicos y sus familias."
+       },
+       "date": {
+        "en": "1945",
+        "es": "1945"
+       },
+       "credit": "National Archives (United States), 434-OR-42-MED-329",
+       "source": "https://catalog.archives.gov/id/617585284",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "trinity",
+     "lead": {
+      "en": "In July 1945 the first device was set off in the desert of the same state.",
+      "es": "En julio de 1945 se detonó el primer artefacto en el desierto del mismo estado.",
+      "src": [
+       "la1",
+       "tr1"
+      ]
+     },
+     "name": {
+      "en": "Trinity Site",
+      "es": "Sitio Trinity"
+     },
+     "place": {
+      "en": "New Mexico, United States",
+      "es": "Nuevo México, Estados Unidos"
+     },
+     "when": {
+      "en": "July 16, 1945, 5:29 a.m.",
+      "es": "16 de julio de 1945, 5:29 a. m."
+     },
+     "year": 1945,
+     "lat": 33.6773,
+     "lng": -106.4753,
+     "altitude": 0.3,
+     "point": {
+      "text": {
+       "en": "The point is the marker at the place of the explosion.",
+       "es": "El punto es el monumento en el lugar de la explosión."
+      },
+      "source": "https://topoquest.com/place-detail.php?id=932298",
+      "by": "TopoQuest"
+     },
+     "title": {
+      "en": "The first atomic explosion",
+      "es": "La primera explosión atómica"
+     },
+     "text": [
+      {
+       "en": "Tens of thousands of people lived within 50 miles of the test. Some ranchers were 13 miles away. No one told them what it was until after Hiroshima and Nagasaki had been bombed.",
+       "es": "Decenas de miles de personas vivían a menos de 80 kilómetros de la prueba. Algunos rancheros estaban a 21. Nadie les dijo qué había sido hasta después de los bombardeos de Hiroshima y Nagasaki.",
+       "src": [
+        "tr2"
+       ]
+      },
+      {
+       "en": "Those in charge gathered no data on how much radiation civilians received. They were concerned that asking would alarm the public.",
+       "es": "Los responsables no recogieron datos sobre la radiación que recibió la población civil. Les preocupaba alarmar al público.",
+       "src": [
+        "tr2"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/trinity-fireball.webp",
+       "alt": {
+        "en": "A smooth, glowing dome of fire over a skirt of dust, against a black sky.",
+        "es": "Una cúpula de fuego lisa y brillante sobre un borde de polvo, contra un cielo negro."
+       },
+       "caption": {
+        "en": "The fireball 0.053 seconds after the explosion.",
+        "es": "La bola de fuego 0,053 segundos después de la explosión."
+       },
+       "date": {
+        "en": "July 16, 1945",
+        "es": "16 de julio de 1945"
+       },
+       "credit": "National Archives (United States), 434-OR-42-MED-333",
+       "source": "https://catalog.archives.gov/id/617585455",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ]
+    },
+    {
+     "id": "tinian",
+     "lead": {
+      "en": "Nine days after the test, an order was signed: use the bomb as soon as the weather allows, after about August 3. The planes would leave from an island in the Pacific.",
+      "es": "Nueve días después de la prueba se firmó una orden: usar la bomba en cuanto lo permitiera el tiempo, después del 3 de agosto, más o menos. Los aviones saldrían de una isla del Pacífico.",
+      "src": [
+       "order",
+       "ti1"
+      ]
+     },
+     "name": {
+      "en": "Tinian",
+      "es": "Tinián"
+     },
+     "place": {
+      "en": "Northern Mariana Islands",
+      "es": "Islas Marianas del Norte"
+     },
+     "when": {
+      "en": "August 1945",
+      "es": "Agosto de 1945"
+     },
+     "year": 1945,
+     "lat": 15.0724,
+     "lng": 145.6382,
+     "altitude": 0.9,
+     "point": {
+      "text": {
+       "en": "The point is North Field, the airfield the bombers used.",
+       "es": "El punto es North Field, el aeródromo que usaron los bombarderos."
+      },
+      "source": "https://ourairports.com/data/",
+      "by": "OurAirports"
+     },
+     "title": {
+      "en": "The runway",
+      "es": "La pista"
+     },
+     "text": [
+      {
+       "en": "The United States took Tinian from Japan in a battle that began on July 24, 1944. About 15,700 civilians were on the island, and hundreds of them died.",
+       "es": "Estados Unidos arrebató Tinián a Japón en una batalla que empezó el 24 de julio de 1944. En la isla había unos 15.700 civiles, y cientos de ellos murieron.",
+       "src": [
+        "ti1"
+       ]
+      },
+      {
+       "en": "The Americans built some of the largest runways of the war here. The atomic bombs were assembled at North Field, and pits were dug to load them, because the bombs were so large.",
+       "es": "Los estadounidenses construyeron aquí algunas de las pistas más grandes de la guerra. Las bombas atómicas se montaron en North Field, y se cavaron fosos para cargarlas, por su gran tamaño.",
+       "src": [
+        "ti1",
+        "ti2"
+       ]
+      },
+      {
+       "en": "Before three in the morning on August 6, the bomber Enola Gay left for Hiroshima.",
+       "es": "Antes de las tres de la madrugada del 6 de agosto, el bombardero Enola Gay salió hacia Hiroshima.",
+       "src": [
+        "ti1",
+        "ti3"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/tinian-pit.webp",
+       "alt": {
+        "en": "Two young men without shirts pull a canvas cover over a large bomb on a cradle in a concrete pit.",
+        "es": "Dos hombres jóvenes sin camisa retiran la lona que cubre una gran bomba sobre un soporte, en un foso de hormigón."
+       },
+       "caption": {
+        "en": "Two enlisted men take the cover off a “Little Boy” unit in the loading pit. This was the type of bomb dropped on Hiroshima.",
+        "es": "Dos soldados quitan la lona de una unidad «Little Boy» en el foso de carga. De este tipo fue la bomba lanzada sobre Hiroshima."
+       },
+       "date": {
+        "en": "The archive gives no date",
+        "es": "El archivo no da la fecha"
+       },
+       "credit": "National Archives (United States), 77-BT-121",
+       "source": "https://catalog.archives.gov/id/76048681",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ],
+     "document": {
+      "id": "order-to-use-the-atomic-bomb",
+      "text": {
+       "en": "Read the order itself, line by line",
+       "es": "Lee la orden original, línea por línea"
+      }
+     }
+    },
+    {
+     "id": "hiroshima",
+     "lead": {
+      "en": "The plane reached Japan that same morning.",
+      "es": "El avión llegó a Japón esa misma mañana.",
+      "src": [
+       "ti3"
+      ]
+     },
+     "name": {
+      "en": "Hiroshima",
+      "es": "Hiroshima"
+     },
+     "place": {
+      "en": "Japan",
+      "es": "Japón"
+     },
+     "when": {
+      "en": "August 6, 1945, 8:15 a.m.",
+      "es": "6 de agosto de 1945, 8:15 a. m."
+     },
+     "year": 1945,
+     "close": "hiroshima",
+     "title": {
+      "en": "The uranium bomb",
+      "es": "La bomba de uranio"
+     },
+     "text": [
+      {
+       "en": "The bomb exploded about 600 meters above the city. About 350,000 people are thought to have been there that morning. Most of the dead were civilians.",
+       "es": "La bomba estalló a unos 600 metros sobre la ciudad. Se cree que esa mañana había allí unas 350.000 personas. La mayoría de los muertos eran civiles.",
+       "src": [
+        "hi1",
+        "rec"
+       ]
+      },
+      {
+       "en": "The city estimates that about 140,000 people had died by the end of December. A joint U.S.-Japan research body gives 90,000 to 166,000 within two to four months. The exact number is unknown.",
+       "es": "La ciudad calcula que unas 140.000 personas habían muerto a fines de diciembre. Un organismo de investigación de Estados Unidos y Japón da entre 90.000 y 166.000 en los primeros dos a cuatro meses. No se conoce la cifra exacta.",
+       "src": [
+        "hi1",
+        "rerf"
+       ]
+      }
+     ],
+     "note": {
+      "en": "On the globe you see the city photographed from the air before and after the bombing. No dead or injured people can be made out in the pictures.",
+      "es": "En el globo ves la ciudad fotografiada desde el aire antes y después del bombardeo. En las imágenes no se distinguen personas muertas ni heridas."
+     }
+    },
+    {
+     "id": "nagasaki",
+     "lead": {
+      "en": "Three days later a second plane left Tinian with a plutonium bomb. Its first target, Kokura, was hidden from sight. The crew turned to Nagasaki.",
+      "es": "Tres días después, un segundo avión salió de Tinián con una bomba de plutonio. Su primer objetivo, Kokura, no se veía. La tripulación se dirigió a Nagasaki.",
+      "src": [
+       "ti1",
+       "ti3",
+       "na1"
+      ]
+     },
+     "name": {
+      "en": "Nagasaki",
+      "es": "Nagasaki"
+     },
+     "place": {
+      "en": "Japan",
+      "es": "Japón"
+     },
+     "when": {
+      "en": "August 9, 1945, 11:02 a.m.",
+      "es": "9 de agosto de 1945, 11:02 a. m."
+     },
+     "year": 1945,
+     "close": "nagasaki",
+     "title": {
+      "en": "The plutonium bomb",
+      "es": "La bomba de plutonio"
+     },
+     "text": [
+      {
+       "en": "The plutonium had been made at Hanford. The bomb exploded about 500 meters above the Urakami valley. Within two to four months, 60,000 to 80,000 people had died.",
+       "es": "El plutonio se había producido en Hanford. La bomba estalló a unos 500 metros sobre el valle de Urakami. En los primeros dos a cuatro meses murieron entre 60.000 y 80.000 personas.",
+       "src": [
+        "ha3",
+        "na1",
+        "rerf"
+       ]
+      },
+      {
+       "en": "People still argue over whether the bombings were needed to end the war. U.S. leaders said they avoided an invasion. The government's own survey concluded in 1946 that Japan would very likely have surrendered before the end of 1945 without them. The record sets out both.",
+       "es": "Todavía se discute si los bombardeos eran necesarios para acabar la guerra. Los dirigentes de Estados Unidos dijeron que evitaron una invasión. Un estudio del propio gobierno concluyó en 1946 que Japón muy probablemente se habría rendido antes de fines de 1945 sin ellos. El registro expone ambas posturas.",
+       "src": [
+        "rec"
+       ]
+      }
+     ],
+     "note": {
+      "en": "On the globe you see the Urakami valley photographed from the air before and after the bombing.",
+      "es": "En el globo ves el valle de Urakami fotografiado desde el aire antes y después del bombardeo."
+     }
+    },
+    {
+     "id": "bikini",
+     "lead": {
+      "en": "Japan announced its surrender on August 15, 1945. Less than a year later the United States set off atomic bombs again, this time as tests, on islands where people lived.",
+      "es": "Japón anunció su rendición el 15 de agosto de 1945. Menos de un año después, Estados Unidos volvió a detonar bombas atómicas, esta vez como pruebas, en islas donde vivía gente.",
+      "src": [
+       "rec",
+       "bi2"
+      ]
+     },
+     "name": {
+      "en": "Bikini Atoll",
+      "es": "Atolón de Bikini"
+     },
+     "place": {
+      "en": "Marshall Islands",
+      "es": "Islas Marshall"
+     },
+     "when": {
+      "en": "1946 to 1958",
+      "es": "1946 a 1958"
+     },
+     "year": 1946,
+     "lat": 11.6,
+     "lng": 165.3806,
+     "altitude": 0.8,
+     "record": "marshall-islands-nuclear-testing",
+     "point": {
+      "text": {
+       "en": "The point is the atoll, as UNESCO places it.",
+       "es": "El punto es el atolón, según la posición que da la UNESCO."
+      },
+      "source": "https://whc.unesco.org/en/list/1339",
+      "by": "UNESCO"
+     },
+     "title": {
+      "en": "“For the good of mankind”",
+      "es": "«Por el bien de la humanidad»"
+     },
+     "text": [
+      {
+       "en": "In February 1946 a U.S. Navy commodore told the people of Bikini that they had to leave so that bombs could be tested “for the good of mankind.” In March, 167 people were moved to Rongerik, where food and water ran short.",
+       "es": "En febrero de 1946 un comodoro de la Marina de Estados Unidos dijo a los habitantes de Bikini que debían irse para probar bombas «por el bien de la humanidad». En marzo, 167 personas fueron trasladadas a Rongerik, donde escaseaban la comida y el agua.",
+       "src": [
+        "bi2",
+        "bi1"
+       ]
+      },
+      {
+       "en": "They had been told it was temporary. Between 1946 and 1958 the United States carried out 67 nuclear tests at Bikini and Enewetak. About 100 people moved back in 1972 and were evacuated again in 1978, when high levels of radioactive material were found.",
+       "es": "Se les había dicho que era temporal. Entre 1946 y 1958 Estados Unidos hizo 67 pruebas nucleares en Bikini y Enewetak. Unas 100 personas volvieron en 1972 y fueron evacuadas de nuevo en 1978, cuando se hallaron niveles altos de material radiactivo.",
+       "src": [
+        "bi1"
+       ]
+      }
+     ],
+     "pictures": [
+      {
+       "file": "assets/expeditions/bikini-loading.webp",
+       "alt": {
+        "en": "People stand on a beach among crates, baskets and bundles of palm leaves. Behind them a large landing ship numbered 1108 lies open at the shore.",
+        "es": "Varias personas en una playa entre cajas, cestas y haces de hojas de palma. Detrás, un gran buque de desembarco con el número 1108 abierto en la orilla."
+       },
+       "caption": {
+        "en": "The people of Bikini load what they own onto a landing ship, with thatch for new homes.",
+        "es": "Los habitantes de Bikini cargan sus pertenencias en un buque de desembarco, con hojas para techar casas nuevas."
+       },
+       "date": {
+        "en": "The archive gives no date. They left in March 1946",
+        "es": "El archivo no da la fecha. Se fueron en marzo de 1946"
+       },
+       "credit": "National Archives (United States), 374-ANT-18-CR-146",
+       "source": "https://catalog.archives.gov/id/146763080",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      },
+      {
+       "file": "assets/expeditions/bikini-filmed.webp",
+       "alt": {
+        "en": "Under palm trees, film cameras on tripods point at a group of men who stand before a seated crowd.",
+        "es": "Bajo las palmeras, cámaras de cine sobre trípodes apuntan a un grupo de hombres de pie ante una multitud sentada."
+       },
+       "caption": {
+        "en": "A Navy crew films Commodore Wyatt as he speaks to people preparing to leave.",
+        "es": "Un equipo de la Marina filma al comodoro Wyatt mientras habla con quienes se preparan para irse."
+       },
+       "date": {
+        "en": "The archive gives no date",
+        "es": "El archivo no da la fecha"
+       },
+       "credit": "National Archives (United States), 374-ANT-18-CR-113",
+       "source": "https://catalog.archives.gov/id/146763076",
+       "license": {
+        "en": "Public domain. Cut to its edges.",
+        "es": "Dominio público. Recortada por los bordes."
+       }
+      }
+     ]
+    }
+   ],
+   "more": [
+    [
+     "events/nevada-test-site-downwinders.html",
+     {
+      "en": "The people downwind in Nevada",
+      "es": "Los afectados por el viento en Nevada"
+     },
+     {
+      "en": "Tests in the open air, 1951 to 1962.",
+      "es": "Pruebas al aire libre, 1951 a 1962."
+     }
+    ],
+    [
+     "events/us-human-radiation-experiments.html",
+     {
+      "en": "Radiation experiments on people",
+      "es": "Experimentos de radiación con personas"
+     },
+     {
+      "en": "Patients injected with plutonium without their knowledge.",
+      "es": "Pacientes a quienes se inyectó plutonio sin que lo supieran."
+     }
+    ],
+    [
+     "events/maralinga-nuclear-tests.html",
+     {
+      "en": "British tests at Maralinga",
+      "es": "Las pruebas británicas en Maralinga"
+     },
+     {
+      "en": "Nuclear tests in Australia, 1952 to 1963.",
+      "es": "Pruebas nucleares en Australia, 1952 a 1963."
+     }
+    ],
+    [
+     "places/hiroshima.html",
+     {
+      "en": "Hiroshima: Site Profile",
+      "es": "Hiroshima: perfil del lugar"
+     },
+     {
+      "en": "The city before and after, and its sources.",
+      "es": "La ciudad antes y después, y sus fuentes."
+     }
+    ],
+    [
+     "places/nagasaki.html",
+     {
+      "en": "Nagasaki: Site Profile",
+      "es": "Nagasaki: perfil del lugar"
+     },
+     {
+      "en": "The Urakami valley before and after.",
+      "es": "El valle de Urakami antes y después."
+     }
+    ]
+   ],
+   "ask": [
+    {
+     "en": "Were the atomic bombings necessary?",
+     "es": "¿Fueron necesarios los bombardeos atómicos?"
+    },
+    {
+     "en": "What happened to the people of Bikini?",
+     "es": "¿Qué pasó con los habitantes de Bikini?"
+    },
+    {
+     "en": "Who was harmed by nuclear tests?",
+     "es": "¿A quiénes dañaron las pruebas nucleares?"
+    }
+   ],
+   "sources": {
+    "cns": {
+     "title": "Shinkolobwe mine map",
+     "publisher": "James Martin Center for Nonproliferation Studies, Middlebury",
+     "url": "https://www.middlebury.edu/nonproliferation/node/33212",
+     "read": "2026-12-29"
+    },
+    "ware": {
+     "title": "Staten Island warehouse",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/staten-island-warehouse.htm",
+     "read": "2026-12-29"
+    },
+    "ahf": {
+     "title": "Uranium mining",
+     "publisher": "Atomic Heritage Foundation, Nuclear Museum",
+     "url": "https://ahf.nuclearmuseum.org/ahf/history/uranium-mining/",
+     "read": "2026-12-29"
+    },
+    "bt": {
+     "title": "Belgium's little-known role in creating the atomic bomb",
+     "publisher": "The Brussels Times",
+     "url": "https://www.brusselstimes.com/belgium/1692302/belgiums-little-known-role-in-creating-the-atomic-bomb/",
+     "read": "2026-12-29"
+    },
+    "or1": {
+     "title": "About Oak Ridge",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/mapr/about-oak-ridge.htm",
+     "read": "2026-12-29"
+    },
+    "or2": {
+     "title": "Oak Ridge: Clinton Engineer Works",
+     "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
+     "url": "https://www.osti.gov/opennet/manhattan-project-history/Places/OakRidge/oak-ridge.html",
+     "read": "2026-12-29"
+    },
+    "ha1": {
+     "title": "Displacement at Hanford",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/displacement-at-hanford.htm",
+     "read": "2026-12-29"
+    },
+    "ha2": {
+     "title": "About Hanford",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/mapr/about-hanford.htm",
+     "read": "2026-12-29"
+    },
+    "ha3": {
+     "title": "B Reactor",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/places/000/b-reactor.htm",
+     "read": "2026-12-29"
+    },
+    "la1": {
+     "title": "About Los Alamos",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/mapr/about-losalamos.htm",
+     "read": "2026-12-29"
+    },
+    "la2": {
+     "title": "Hispanic Homesteaders and the Los Alamos National Laboratory",
+     "publisher": "U.S. National Park Service",
+     "url": "https://home.nps.gov/articles/000/hispanic-homesteaders-and-the-los-alamos-national-laboratory.htm",
+     "read": "2026-12-29"
+    },
+    "tr1": {
+     "title": "Trinity Site",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/places/000/trinity-site.htm",
+     "read": "2026-12-29"
+    },
+    "tr2": {
+     "title": "Trinity Test Downwinders",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/trinity-test-downwinders.htm",
+     "read": "2026-12-29"
+    },
+    "order": {
+     "title": "The order to use the atomic bomb, 25 July 1945",
+     "publisher": "Our Atrocities, Historical Document Reader, from the National Archives",
+     "url": "documents/order-to-use-the-atomic-bomb.html",
+     "read": "2026-12-29"
+    },
+    "ti1": {
+     "title": "Tinian Island during the Manhattan Project",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/tinian-island-during-the-manhattan-project.htm",
+     "read": "2026-12-29"
+    },
+    "ti2": {
+     "title": "Reexamining Tinian's Role in Ending WWII",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/reexamining-tinian-s-role-in-ending-wwii.htm",
+     "read": "2026-12-29"
+    },
+    "ti3": {
+     "title": "National Register nomination: Tinian Landing Beaches, Ushi Point and North Fields",
+     "publisher": "U.S. National Park Service",
+     "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/85003268_text",
+     "read": "2026-12-29"
+    },
+    "hi1": {
+     "title": "The Realities of the Atomic Bombing",
+     "publisher": "City of Hiroshima",
+     "url": "https://www.city.hiroshima.lg.jp/english/peace/1029920/1009857.html",
+     "read": "2026-12-28"
+    },
+    "rerf": {
+     "title": "Frequently Asked Questions",
+     "publisher": "Radiation Effects Research Foundation",
+     "url": "https://www.rerf.or.jp/en/faq/",
+     "read": "2026-12-17"
+    },
+    "na1": {
+     "title": "The Atomic Bombing of Nagasaki",
+     "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
+     "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm",
+     "read": "2026-12-28"
+    },
+    "rec": {
+     "title": "Hiroshima and Nagasaki: the full record, with its sources",
+     "publisher": "Our Atrocities",
+     "url": "events/hiroshima-nagasaki.html",
+     "read": "2026-12-29"
+    },
+    "bi1": {
+     "title": "Marshall Islands",
+     "publisher": "U.S. National Park Service",
+     "url": "https://www.nps.gov/articles/000/marshall-islands.htm",
+     "read": "2026-12-29"
+    },
+    "bi2": {
+     "title": "The Bikini bomb tests, July 1946",
+     "publisher": "National Security Archive, George Washington University",
+     "url": "https://nsarchive.gwu.edu/briefing-book/environmental-diplomacy-nuclear-vault/2016-07-22/bikini-bomb-tests-july-1946",
+     "read": "2026-12-29"
+    }
+   }
+  }
+ ]
+}
