@@ -66,6 +66,8 @@ const parts={
   await one('left',async()=>{const v=await visit({opening:true}),{page}=v;await page.click('[data-start=full]');await page.waitForSelector('.mu-opening');await page.click('#tab-explore');await page.waitForSelector('.mu-opening',{state:'detached'});assert.equal((await v.now()).playing,false,'somebody who goes elsewhere is not followed by the film');await v.close();});
   await Promise.all([['highlights',{},'highlights'],['camera kept still',{reducedMotion:'reduce'},'full'],['turned off',{opening:false},'full'],['described',{},'described']].map(([name,o,start])=>one(name,async()=>{const v=await visit({opening:true,...o}),{page}=v;await page.click(`[data-start=${start}]`);assert.equal(await page.locator('.mu-opening').count(),0,name+': straight to the film');assert.ok((await v.now()).playing,name);await v.close();})));
   await one('missing',async()=>{const v=await visit({opening:true,fails:true,routes:p=>p.route('**/data/originals/places.json*',r=>r.abort())}),{page}=v;await page.click('[data-start=full]');await v.until(rest);assert.ok((await v.now()).playing,'without its files the film just begins');await v.close();});
+  await one('silent',async()=>{const v=await visit({opening:true,size:[960,700],init:()=>{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'currentTime');Object.defineProperty(HTMLMediaElement.prototype,'currentTime',{configurable:true,get(){return this.src.includes('/originals/')?this.still??0:d.get.call(this);},set(v){if(this.src.includes('/originals/'))this.still=v;d.set.call(this,v);}});}}),{page}=v;
+   await page.click('[data-start=full]');await v.until(showing);await page.evaluate(()=>{const p=oaMuseum.before;p.pause();p.t=5;p.play();});await v.until(()=>oaMuseum.before.t>7);await page.keyboard.press('Escape');await v.until(rest);await v.close();});  // a sound that stands still does not hold the opening
  },
  // The film by itself: voice, picture and subtitle stay together, scenes follow one another, pause holds still, and it ends.
  async play(){
@@ -265,5 +267,6 @@ const parts={
  },
 };
 const names=want.length?want:Object.keys(parts);let failed=0;
-for(const n of names){const t=performance.now();try{await parts[n]();console.log('ok',n,((performance.now()-t)/1000).toFixed(1)+' s');}catch(e){failed++;console.log('FAILED',n,e.stack.split('\n').slice(0,6).join('\n'));}}
+for(const n of names){const t=performance.now();try{await parts[n]();console.log('ok',n,((performance.now()-t)/1000).toFixed(1)+' s');}catch(e){failed++;console.log('FAILED',n,e.stack.split('\n').slice(0,6).join('\n'));
+ for(const c of browser.contexts()){for(const p of c.pages())console.log('  left at',await Promise.race([p.evaluate(()=>JSON.stringify({page:location.pathname,opening:window.oaMuseum?.before&&{t:oaMuseum.before.t,playing:oaMuseum.before.playing},film:window.oaMuseum&&{t:oaMuseum.clock.t,playing:oaMuseum.clock.playing,waiting:oaMuseum.clock.waiting,sound:oaMuseum.clock.el.readyState}})).catch(()=>'closed'),new Promise(r=>setTimeout(r,3000,'no answer'))]));await c.close();}}}  // a film left playing would slow the parts after it
 await browser.close();server.close();console.log(failed?`${failed} of ${names.length} parts failed.`:`Passed: ${names.join(', ')}.`);process.exit(failed?1:0);

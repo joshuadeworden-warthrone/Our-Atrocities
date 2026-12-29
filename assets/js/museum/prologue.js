@@ -3,13 +3,13 @@
 import { opening, HANDOVER } from '../originals/opening.js';
 import { titles, faces } from '../originals/titles.js';
 
-const FADE = 1.6, PATIENCE = globalThis.oaPatience || 12000;   // seconds in which the opening gives way to the film; how long a visitor waits at most
+const FADE = 1.6, PATIENCE = globalThis.oaPatience || 12000, STUCK = 1500;   // seconds in which the opening gives way to the film; how long a visitor waits at most
 export async function prologue({ stage, base, version, want, lang, tr, light, volume, sound, film, ready }) {
   const get = async f => (await fetch(`${base}data/originals/${f}.json?v=${version}`)).json(), box = document.createElement('div'); box.className = 'mu-opening is-loading';
   const picture = document.createElement('canvas'), words = document.createElement('canvas'), wait = document.createElement('p'), skip = document.createElement('button');
   picture.setAttribute('role', 'img'); words.setAttribute('aria-hidden', 'true'); wait.textContent = tr('Preparing the opening', 'Preparando la apertura'); wait.className = 'mu-opening-wait'; skip.type = 'button'; skip.className = 'btn mu-opening-skip'; skip.textContent = tr('Skip the opening', 'Saltar la apertura');
   box.append(picture, words, wait, skip); stage.append(box); skip.focus({ preventScroll: true });
-  let show, ed, place, t = 0, playing = false, over = false, handed = false, began = 0, last = 0, slow = 0, sharp = light ? 1.5 : 1.25, watch, end; const done = new Promise(r => { end = r; }), pen = words.getContext('2d');
+  let show, ed, place, t = 0, playing = false, over = false, handed = false, began = 0, last = 0, heard = 0, since = 0, slow = 0, sharp = light ? 1.5 : 1.25, watch, end; const done = new Promise(r => { end = r; }), pen = words.getContext('2d');
   // The film begins under the last picture of the opening, or at once.
   const close = (fast, start = true) => { if (over) return; over = true; playing = false; watch?.disconnect(); document.removeEventListener('visibilitychange', hidden); removeEventListener('keydown', keys, true); box.style.pointerEvents = 'none'; box.style.transition = `opacity ${fast ? .5 : FADE}s linear`; skip.hidden = true;
     if (start) film(); requestAnimationFrame(() => { box.style.opacity = 0; }); const from = sound.volume, t0 = performance.now(), long = fast ? 500 : FADE * 1000;
@@ -18,13 +18,15 @@ export async function prologue({ stage, base, version, want, lang, tr, light, vo
   const size = () => { if (!show) return; const w = stage.clientWidth, h = stage.clientHeight, dpr = devicePixelRatio || 1; if (!w || !h) return; show.size(w, h, Math.min(dpr, sharp)); words.width = Math.round(w * Math.min(dpr, 2)); words.height = Math.round(h * Math.min(dpr, 2)); draw(); };
   const draw = () => { show.draw(t); titles(pen, words.width, words.height, t, ed, place, tr('Through the Eye of History', 'A través del ojo de la historia')); };
   function tick(now) {
-    if (!playing || over) return; if (!sound.paused && sound.readyState > 1) { t = Math.max(t, sound.currentTime); began = now - t * 1000; } else t = Math.max(t, (now - began) / 1000);
+    if (!playing || over) return; if (sound.currentTime !== heard) { heard = sound.currentTime; since = now; }
+    if (!sound.paused && now - since > STUCK) { sound.pause(); began = now - t * 1000; }  // a sound that says it plays but stands still must not hold the picture
+    if (!sound.paused && sound.readyState > 1) { t = Math.max(t, sound.currentTime); began = now - t * 1000; } else t = Math.max(t, (now - began) / 1000);
     if (!handed && t >= ed.handover) { handed = true; dispatchEvent(new CustomEvent('originals:handover', { detail: { place: place.id, lat: place.lat, lng: place.lng, ...HANDOVER, speed: show.score.speed(ed.handover) } })); }
     if (t >= ed.end - FADE) { t = ed.end - FADE; return close(false); }
     draw(); const took = now - last; last = now; if (took > 45 && took < 500) { if (++slow > 20 && sharp > .6) { sharp *= .8; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
     requestAnimationFrame(tick);
   }
-  const play = () => { if (over || playing || !show) return; playing = true; last = performance.now(); began = last - t * 1000; sound.play().catch(() => {}); box.classList.remove('is-paused'); requestAnimationFrame(tick); };
+  const play = () => { if (over || playing || !show) return; playing = true; last = since = performance.now(); began = last - t * 1000; sound.play().catch(() => {}); box.classList.remove('is-paused'); requestAnimationFrame(tick); };
   const pause = () => { if (over || !playing) return; playing = false; sound.pause(); box.classList.add('is-paused'); };
   const hidden = () => document.hidden ? pause() : play();
   function keys(e) { if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab' || e.key === 'Shift' || e.target.closest?.('input,select,textarea,dialog[open]')) return; const k = e.key.toLowerCase();
