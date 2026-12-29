@@ -7,7 +7,7 @@ import {chromium} from 'playwright';
 const base=process.env.OA_BASE||'http://localhost:8765/';
 const MAIN=['Evidence Vault','Atlas of Humanity','Human Cost'],ROW=[...MAIN,'Historical Web','Virtual Museum','Sanctuary','Now'],TRUST=['Methodology','Transparency'];
 const GRID=['Research workspace','Research sources','Claims Observatory','Secrets Exposed','Now','Teach This History','Country histories','Historical Web','Thematic collections','Power and Accountability','Celestial Observatory','Sanctuary','Virtual Museum','Belief & Power','Eternal Flame','Stolen Lives','Acts of Humanity','Our Mission'];
-const LESS=['Gaza timeline','Glossary','Corrections','Report a mistake'];
+const LESS=['Start Here','Gaza timeline','Glossary','Corrections','Report a mistake'];
 const person=JSON.parse(fs.readFileSync('data/people.json','utf8')).people[0].id;
 const pages=[...fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!['library.html','remembrance.html'].includes(f)),'people/index.html','people/names.html',`people/${person}.html`,'serial-killers/zodiac.html','belief/christianity.html','museum/origins-of-belief.html','museum/galileo.html','history/index.html','history/china.html','events/index.html','events/my-lai-massacre.html'];
 const browser=await chromium.launch(),queue=[...pages];let checked=0;

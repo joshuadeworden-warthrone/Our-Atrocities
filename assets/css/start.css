@@ -1,0 +1,64 @@
+/* Start Here (start.html). It shares the doors, the questions and the record of the day with vault.css. */
+.start h1{margin:-.08em 0 0}
+.start h2{margin:0}
+.start .st-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,72px);align-items:start;padding:clamp(34px,5vw,80px) 0 clamp(26px,3.4vw,52px)}
+.st-hero .vault-lead{margin:0 0 14px;max-width:26em;text-wrap:pretty}
+.st-hero p:not([class]){margin:0;max-width:60ch;font-size:16px;line-height:1.65;color:#d2cabd}
+.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:22px 0 0}
+.st-go .btn{width:auto;margin:0}
+.st-go>a:not(.btn),.st-links a{display:inline-block;padding:8px 0}
+.st-language{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.st-language select{min-height:40px;padding:6px 10px;border:1px solid #443e36;border-radius:7px;background:#151412;color:var(--text)}
+.start .vault-begin{padding-top:0}.start .vault-begin h2{text-align:left;margin-bottom:20px}
+.start :is(.st-read,.vault-ask,.st-learn,.st-places){border-top:1px solid var(--line);margin:0 var(--edge);padding:clamp(28px,3.4vw,50px) 0 clamp(34px,4vw,56px)}
+.st-read>header p,.start .vault-ask>p{margin:8px 0 24px;max-width:62ch;font-size:16px;color:#d2cabd}
+.start .vault-ask h2{font:500 clamp(25px,2.4vw,34px)/1.2 var(--serif);color:var(--text)}
+
+/* A real record, with a note beside each of its parts. The left side is the record; the notes hang on a line to the right. */
+.st-record{--note:clamp(230px,29vw,400px)}
+.st-record>header{display:grid;grid-template-columns:clamp(150px,21vw,300px) minmax(0,1fr);gap:26px;align-items:end;margin-right:calc(var(--note) + 34px);padding:22px 24px;border:1px solid #443e36;border-bottom:0;border-radius:10px 10px 0 0;background:#161413}
+.st-record figure{margin:0}
+.st-record figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.st-record figcaption{margin-top:7px}
+.st-record h3{font-size:clamp(28px,3.1vw,46px);line-height:1.08;margin:6px 0 0;text-wrap:balance}
+.st-record h3 a{color:var(--text);text-decoration:none}.st-record h3 a:hover{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
+.st-record dl{margin:0}
+.st-part{display:grid;grid-template-columns:minmax(0,1fr) var(--note);column-gap:34px}
+.st-part dt{grid-column:1;padding:16px 24px 2px;border:solid #443e36;border-width:1px 1px 0;background:#161413;font:600 14px/1.4 var(--sans);color:var(--accent)}
+.st-part dd{margin:0}
+.st-shown{grid-column:1;padding:0 24px 18px;border:solid #443e36;border-width:0 1px;background:#161413;font:500 18px/1.5 var(--serif)}
+.st-shown p{margin:0;max-width:62ch}
+.st-part:last-child .st-shown{border-bottom-width:1px;border-radius:0 0 10px 10px}
+.st-part .st-note{grid-column:2;grid-row:1/3;position:relative;align-self:start;margin-top:14px;padding:2px 0 14px 18px;border-left:2px solid var(--accent);font-size:15px;line-height:1.55;color:#d2cabd}
+.st-note::before{content:"";position:absolute;top:12px;right:100%;width:34px;border-top:1px solid var(--accent)}
+.st-label{display:inline-block;padding:3px 11px;border:1px solid #7fae8f;border-radius:6px;color:#b9dcc5;font:600 14px/1.5 var(--sans)}
+
+.st-learn ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,38px)}
+.st-learn h3{font-size:22px;line-height:1.25;margin:0 0 6px}
+.st-learn p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+.st-care{display:grid;grid-template-columns:96px minmax(0,1fr);gap:26px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid var(--line)}
+.st-care p{margin:8px 0 0;max-width:66ch;font-size:16px;line-height:1.65;color:#d2cabd}
+.st-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.st-places>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(16px,2vw,30px);margin-top:22px}
+.st-places h3{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--accent);margin:0 0 6px}
+.st-places ul{list-style:none;margin:0;padding:0}
+.st-places a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:62px;padding:7px 0;color:var(--text);text-decoration:none}
+.st-places img{width:40px;height:40px;object-fit:contain}
+.st-places b{display:block;font-weight:600;line-height:1.3}
+.st-places small{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
+.st-places a:is(:hover,:focus-visible) b{color:#f1d4a8;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1150px){.st-places>div{grid-template-columns:repeat(3,minmax(0,1fr))}.st-learn ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.start .st-hero{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:26px}
+.st-record>header{margin-right:0;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
+.st-part{display:block}
+.st-part dt{padding:16px 16px 2px}
+.st-shown{padding:0 16px 12px;font-size:17px}
+.st-part .st-note{margin:0;padding:0 16px 14px 30px;border:solid #443e36;border-width:0 1px;background:#161413;font-size:14.5px}
+.st-note::before{top:4px;bottom:16px;left:16px;right:auto;width:0;border-top:0;border-left:2px solid var(--accent)}
+.st-part:last-child .st-shown{border-bottom-width:0;border-radius:0}
+.st-part:last-child .st-note{border-bottom-width:1px;border-radius:0 0 10px 10px}
+.st-places>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-care{grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}.st-care img{width:64px;height:64px}
+}
+@media(max-width:520px){.st-places>div,.st-learn ul{grid-template-columns:minmax(0,1fr)}}
