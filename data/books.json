@@ -1,0 +1,18 @@
+{
+ "about": "The Historical Library of the Sanctuary (assets/js/sanctuary/books.js). Each book has a file of its own in data/books; how to write one: docs/historical-library.md. Every text is a pair, English and Spanish.",
+ "name": ["Historical library", "Biblioteca histórica"],
+ "line": ["Real books of magic, photographed page by page. For each one we say who wrote it, how we know, and what is only legend. Then you can open it and look for yourself.", "Libros de magia reales, fotografiados página a página. De cada uno decimos quién lo escribió, cómo lo sabemos y qué es solo leyenda. Después puedes abrirlo y mirar por tu cuenta."],
+ "books": ["agrippa", "key-of-solomon", "magus"],
+ "compare": {
+  "name": ["Follow a seal from book to book", "Sigue un sello de un libro a otro"],
+  "line": ["The seal of Mars, printed in 1651 and engraved in 1801. Zoom into both and look for what the copyist kept and what slipped.", "El sello de Marte, impreso en 1651 y grabado en 1801. Acércate a los dos y busca qué conservó el copista y qué se le escapó."],
+  "pages": [["agrippa-259", 47, 38, 1.35], ["magus-172", 48, 81, 1.7]],
+  "points": [
+   ["The twenty-five numbers are the same, in the same places.", "Los veinticinco números son los mismos, en los mismos lugares."],
+   ["The seal of the intelligence of Mars has a gap in its line. Both books have it, in the same corner.", "El sello de la inteligencia de Marte tiene un hueco en su línea. Los dos libros lo tienen, en la misma esquina."],
+   ["In the Hebrew square of 1651, the two letters of 23 stand the wrong way round, as we read them. In 1801 they are right.", "En el cuadrado hebreo de 1651, las dos letras del 23 están al revés, según las leemos. En 1801 están bien."],
+   ["In 1801 two other letters went wrong: the one for 5 became the one for 8, and the one for 6 became the one for 10.", "En 1801 se torcieron otras dos letras: la del 5 se convirtió en la del 8, y la del 6 en la del 10."]
+  ],
+  "end": ["Someone copied these shapes with care, and Hebrew letters were shapes to them too. That is how old signs travel: a mistake can become part of the tradition. This is our own comparison of the two pages. Look, and tell us if you read them differently.", "Alguien copió estas formas con cuidado, y para esa persona las letras hebreas también eran formas. Así viajan los signos antiguos: un error puede volverse parte de la tradición. Esta comparación de las dos páginas es nuestra. Mira, y dinos si las lees de otra manera."]
+ }
+}

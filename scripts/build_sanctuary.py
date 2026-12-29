@@ -12,7 +12,7 @@ from build_museum import sky_version
 from build_belief import EVIDENCE, LANGUAGE, curly, shell, slug
 
 TITLE, DESC = "The Sanctuary", "A quiet place to remember, reflect and learn. Arrange your own altar in 3D and read where each thing on it comes from."
-SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons"]
+SCRIPTS = ["deck", "state", "words", "sound", "effects", "symbols", "hours", "things", "pieces", "places", "rooms", "hall", "scene", "moon", "research", "sit", "practice", "art", "studio", "tarot", "signs", "oracles", "flame", "journal", "calendar", "almanac", "altar", "welcome", "sketch", "today", "library", "sheet", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books"]
 
 ROOM = ["effects", "hours", "things", "places", "hall", "scene"]  # What only the 3D room needs. rooms.js holds the later places and is fetched when one of them is chosen. pieces.js holds the later things and is fetched when an altar has one. welcome.js is the guided first altar, fetched for someone who has nothing saved here or asks for it. sketch.js draws the altar for whoever goes in without 3D. today.js is the session for today and the people someone remembers, fetched when either is opened.
 
@@ -178,6 +178,8 @@ def search_index():
     for d in days["days"]: put(d["name"], d["es"], f"#about-days-{d['for']}", f"A day of {names[d['for']]['name']}", f"Un día de {names[d['for']]['es']}", f"holy day festival calendar {names[d['for']]['name']}")
     for v in read("grimoire.json")["volumes"]:
         for l in volume(v): put(l["title"][0], l["title"][1], f"#lesson={l['id']}", f"A lesson of the Learning Grimoire: {l['topic'][0]}", f"Una lección del grimorio: {l['topic'][1]}", "lesson learn course grimoire " + l["topic"][0] + " " + " ".join(w[0][0] for w in l["words"]))
+    for b in old_books(): put(b["title"][0], b["title"][1], f"#book={b['id']}", f"{b['by'][0]}, {b['year']}. An old book to open page by page, with our notes", f"{b['by'][1]}, {b['year']}. Un libro antiguo para abrir página a página, con nuestras notas", "historical library manuscript scan grimoire occult magic book " + " ".join(p["name"][0] for p in b["pages"]))
+    put("Historical library", "Biblioteca histórica", "#inside=books", "Old books of magic, page by page: who wrote them, how we know, and what is only legend", "Libros antiguos de magia, página a página: quién los escribió, cómo lo sabemos y qué es solo leyenda", "historical library manuscripts old books scans grimoires occult Agrippa Solomon Barrett")
     put("The Our Atrocities Grimoire", "El grimorio de Our Atrocities", "#inside=learn", "Free lessons on humanity’s spiritual history, each around one piece of evidence", "Lecciones gratuitas sobre la historia espiritual de la humanidad, cada una en torno a una prueba", "learning grimoire lessons course curriculum religion magic ritual")
     put("Research library", "Biblioteca de investigación", "#library", "The Sanctuary’s objects, practices, traditions, signs, days and places, with their sources", "Los objetos, prácticas, tradiciones, signos, días y lugares del Santuario, con sus fuentes", "research library encyclopedia sources objects practices traditions divination sacred days environments")
     put("Sources of the research library", "Fuentes de la biblioteca de investigación", "#sources", "Every source the Sanctuary’s library cites, with the entries that cite it", "Todas las fuentes que cita su biblioteca, con las entradas que las citan", "sources references bibliography citations")
@@ -290,11 +292,48 @@ def learning():
     g.pop("about"); text = json.dumps(g, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/grimoire.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
+RECORD = {"title", "author", "certain", "written", "printed", "earliest", "language", "origin", "matters", "context", "pictures", "copy", "rights", "evidence", "disputes"}
+BOOK = {"id", "work", "scan", "cover", "count", "year", "title", "by", "line", "cite", "record", "related", "links", "pages", "sources"}
+def old_books(): return [json.loads((ROOT / "data/books" / f"{b}.json").read_text(encoding="utf-8")) for b in read("books.json")["books"]]
+
+def check_book(b, refs):
+    """An old book says everything a record has to say, in both languages, with its sources; and each page we show has its scan, what is printed on it, what it means today, and our notes with their places on the scan."""
+    who = f"data/books/{b.get('id')}.json"
+    if set(b) != BOOK or set(b["record"]) != RECORD: raise SystemExit(f"{who} needs exactly these parts: {sorted(BOOK)}, and in its record {sorted(RECORD)}")
+    pairs = [b["title"], b["by"], b["line"], *b["record"].values(), *(n for _, n in b["links"])]
+    for p in b["pages"]:
+        if not {"n", "printed", "name", "kind", "lang", "alt", "text", "plain", "notes", "words"} <= set(p) or set(p) - {"n", "printed", "name", "kind", "lang", "alt", "text", "plain", "notes", "words", "summary", "partial", "rtl"}: raise SystemExit(f"{who}, picture {p.get('n')}, has a part too many or too few")
+        if not all((ROOT / f"assets/sanctuary/books/{b['id']}-{p['n']}{s}.webp").exists() for s in ("", "-small")): raise SystemExit(f"{who}: picture {p['n']} has no file yet. Run scripts/make_books.py")
+        if not all(0 < x < 100 and 0 < y < 100 for x, y, _ in p["notes"]): raise SystemExit(f"{who}, picture {p['n']}: a note lies outside the scan")
+        if len({tuple(len(row) for row in t) for t in p["text"] if isinstance(t, list)} & {()}): raise SystemExit(f"{who}, picture {p['n']}: an empty table")
+        pairs += [p["printed"], p["name"], p["alt"], *p["plain"], *(n for _, _, n in p["notes"]), *(x for w in p["words"] for x in w), *([p["partial"]] if "partial" in p else [])]
+    for pair in pairs:
+        if len(pair) != 2 or not all(x.strip() for x in pair): raise SystemExit(f"{who} has a text in one language only: {pair}")
+        if sorted(re.findall(CITE, pair[0])) != sorted(re.findall(CITE, pair[1])): raise SystemExit(f"{who} cites other sources in Spanish than in English: {pair[0][:70]}")
+    cited(who, " ".join(p[0] for p in pairs), b["sources"])
+    if any(set(s) != {"title", "who", "url", "read", "for"} for s in b["sources"]): raise SystemExit(f"{who} has a source without all its parts")
+    words = json.loads((ROOT / f"assets/sanctuary/books/{b['id']}.words.json").read_text(encoding="utf-8"))
+    if len(words) != b["count"] or b["cover"] not in [p["n"] for p in b["pages"]]: raise SystemExit(f"{who}: the machine-read text or the cover does not fit the book")
+    if set(b["related"]) - refs: raise SystemExit(f"{who} names things that do not exist: {sorted(set(b['related']) - refs)}")
+    linked(who, [(h, 0) for h, _ in b["links"]])
+
+def bookshelf():
+    """assets/sanctuary/books.json: the shelf. Each book is a file of its own, fetched when it is opened, and what a machine read on all its pages is another, fetched when someone searches."""
+    shelf, all_ = read("books.json"), old_books(); stamp = lambda f: f"{f}?v=" + hashlib.sha256((ROOT / f).read_bytes()).hexdigest()[:10]
+    pages = {f"page:{b['id']}-{p['n']}" for b in all_ for p in b["pages"]}
+    refs = pages | {f"about:{l['id']}" for l in read("sanctuary.json")["learn"]} | {f"faith:{t['id']}" for t in read("sanctuary-practices.json")["traditions"]} | {f"lesson:{l['id']}" for v in read("grimoire.json")["volumes"] for l in volume(v)}
+    for b in all_: check_book(b, refs)
+    if {f"page:{p[0]}" for p in shelf["compare"]["pages"]} - pages: raise SystemExit("data/books.json compares a page that is not shown")
+    names_ = {f"lesson:{l['id']}": l["title"] for v in read("grimoire.json")["volumes"] for l in volume(v)}
+    shelf["books"] = [{k: b[k] for k in ("id", "title", "by", "line", "year", "count", "cover", "scan")} | {"file": stamp(f"data/books/{b['id']}.json"), "words": stamp(f"assets/sanctuary/books/{b['id']}.words.json"), "pages": [[p["n"], p["name"]] for p in b["pages"]], "named": {r: names_[r] for r in b["related"] if r in names_}} for b in all_]
+    shelf.pop("about"); text = json.dumps(shelf, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/books.json").write_text(text, encoding="utf-8")
+    return hashlib.sha256(text.encode()).hexdigest()[:10]
+
 def names():
-    """assets/sanctuary/names.json: what a page of My Grimoire can name on the rest of this site: every record (1: still under review) and every document of the reader, by its id. Nothing but names and dates."""
+    """assets/sanctuary/names.json: what a page of My Grimoire can name on the rest of this site: every record (1: still under review), every document of the reader, every lesson and every old book with the pages we show, by its id. Nothing but names and dates."""
     records = [[e["id"], e["title"], e["date"]["display"], *([1] if e["status"] != "published" else [])] for e in read("events.json")]
     docs = [[d["id"], d["title"]["en"], d["title"]["es"], d["date"]["en"], d["date"]["es"], d["small"]] for d in read("documents.json")["documents"]]
-    text = json.dumps({"events": records, "docs": docs, "lessons": [[l["id"], *l["title"]] for v in read("grimoire.json")["volumes"] for l in volume(v)]}, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/names.json").write_text(text, encoding="utf-8")
+    text = json.dumps({"events": records, "docs": docs, "lessons": [[l["id"], *l["title"]] for v in read("grimoire.json")["volumes"] for l in volume(v)], "books": [[b["id"], *b["title"], b["count"], [[p["n"], *p["name"]] for p in b["pages"]]] for b in old_books()]}, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/names.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
 SHORT = "This is a short list. The tradition keeps more days than these."
@@ -499,16 +538,16 @@ def write(header, seo, version):
     days, site = read("sanctuary-calendar.json"), read("site.json"); check_calendar(days, practices["traditions"]); check_spanish()
     versioned = lambda f: f"data/{f}?v=" + hashlib.sha256((ROOT / "data" / f).read_bytes()).hexdigest()[:10]
     # The room's own files carry a version made from what is in them, so a change here never touches the other pages.
-    mine = [ROOT / "assets/css/sanctuary.css", ROOT / "assets/css/sanctuary-easel.css", ROOT / "assets/css/sanctuary-grimoire.css", ROOT / "assets/css/sanctuary-lessons.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
+    mine = [ROOT / "assets/css/sanctuary.css", ROOT / "assets/css/sanctuary-easel.css", ROOT / "assets/css/sanctuary-grimoire.css", ROOT / "assets/css/sanctuary-lessons.css", ROOT / "assets/css/sanctuary-books.css", *(ROOT / f"assets/js/sanctuary/{s}.js" for s in [*SCRIPTS, "ui"])]
     v = "?v=" + hashlib.sha256(b"".join(f.read_bytes() for f in mine)).hexdigest()[:10]
     three = "assets/vendor/three/"
     room = [three + "three.core.min.js", three + "three.module.min.js", *(f"assets/js/sanctuary/{s}.js{v}" for s in ROOM)]
-    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "shelves", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "names": "assets/sanctuary/names.json?v=" + names(), "grimoire": "assets/sanctuary/grimoire.json?v=" + learning(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
+    app = json.dumps({"room": room} | {k: data[k] for k in ("places", "things", "shelves", "which", "from", "kinds", "learn")} | {"practices": {k: practices[k] for k in ("intentions", "traditions", "rituals")}, "tarot": versioned("sanctuary-tarot.json"), "divination": versioned("sanctuary-divination.json"), "iching": versioned("sanctuary-iching.json"), "research": research(practices["traditions"]), "flame": "assets/sanctuary/flame.json?v=" + flame(), "names": "assets/sanctuary/names.json?v=" + names(), "grimoire": "assets/sanctuary/grimoire.json?v=" + learning(), "books": "assets/sanctuary/books.json?v=" + bookshelf(), "calendar": "assets/sanctuary/calendar.json?v=" + calendar(days), "spanish": versioned("sanctuary-es.json"), "moving": site.get("moving_to", "")}, ensure_ascii=False).replace("<", "\\u003c")
     header = header.replace('class="site-header"', 'class="site-header" data-out', 1).replace('class="main-row"', 'class="main-row" data-out', 1)
     maps = json.dumps({"imports": {"three": "./assets/vendor/three/three.module.min.js", **{f"./assets/js/sanctuary/{s}.js": f"./assets/js/sanctuary/{s}.js{v}" for s in SCRIPTS}, **{f"./assets/js/observatory/{s}.js": f"./assets/js/observatory/{s}.js?v={sky_version()}" for s in ["catalog", "frames", "orbits", "places", "time"]}}})  # the real stars, for the place under the stars
     # The large picture is asked for first of all: left to itself, a phone fetches some twenty scripts before it. A phone sees only the middle of the wide picture, so it gets the middle.
     # The import map has to come before anything that is loaded with it. The files that the page's own script names one after another are asked for at once.
-    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons"])])
+    early = "".join(f'<link rel="modulepreload" href="assets/js/sanctuary/{s}.js{v}">' for s in ["ui", *(s for s in SCRIPTS if s not in [*ROOM, "rooms", "pieces", "welcome", "sketch", "today", "builder", "desk", "workbench", "drawing", "easel", "grimoire", "lessons", "books"])])
     later = "".join(f"<li><h3>{es(a, b)}</h3><p data-tx>{e_(c)}</p></li>" for a, b, c in data["later"])
     moving = f'<section class="s-moving"><p><b>{es(f"This site is moving to {e_(site['moving_to'])}.", f"Este sitio se muda a {site['moving_to']}.")}</b> {es("If you wrote or arranged anything in the Sanctuary, enter it, open your journal, choose Copies, and save a copy as a file. You can open that file at the new address. A browser does not take saved things along by itself.", "Si has escrito o dispuesto algo en el Santuario, entra, abre tu diario, elige Copias y guarda una copia en un archivo. Podrás abrir ese archivo en la nueva dirección. Un navegador no se lleva por sí solo lo guardado.")}</p></section>' if site.get("moving_to") else ""
     # The library. Each part is written under its own tab, so that an entry knows where it stands. Related entries are filled in last, when every name is known.

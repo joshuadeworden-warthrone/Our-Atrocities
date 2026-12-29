@@ -1,0 +1,155 @@
+{
+  "event": "king-philips-war",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "The war began in June 1675, after Plymouth Colony executed three Wampanoag men for murder.",
+      "label": "well-documented",
+      "why": "Two historians give the month, and one gives the executions. Neither is a record from the time.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Gordon S. Wood, New York Review of Books, April 9, 1998",
+          "excerpt": "in June 1675 they were executed by Plymouth Colony. The executions touched off Indian attacks on English settlements",
+          "shows": "The executions and what followed."
+        },
+        {
+          "source": "s9",
+          "locator": "Rhode Island Historical Society, interview with James A. Warren, December 19, 2020",
+          "excerpt": "That uprising began in June 1675",
+          "shows": "The month."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Thousands died: an English official counted about 600 English and upward of 3,000 Native people killed.",
+      "label": "established",
+      "why": "The count is in a report written for the Crown in 1676, and a historian's account agrees that thousands on both sides were killed.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Edward Randolph's report, 1676, in Hart, American History Told by Contemporaries",
+          "excerpt": "about 600 men have been slain",
+          "shows": "The English dead."
+        },
+        {
+          "source": "s3",
+          "locator": "Edward Randolph's report, 1676, in Hart, American History Told by Contemporaries",
+          "excerpt": "upward of 3000 Indians men women and children destroyed",
+          "shows": "The Native dead."
+        },
+        {
+          "source": "s1",
+          "locator": "Gordon S. Wood, New York Review of Books, April 9, 1998",
+          "excerpt": "thousands of people had been killed, both English and natives",
+          "shows": "A historian's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Native forces destroyed 25 English towns, more than half of those in New England.",
+      "label": "well-documented",
+      "why": "A historian's summary of Jill Lepore's study says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Gordon S. Wood, New York Review of Books, April 9, 1998",
+          "excerpt": "twenty-five English towns, more than half of all the English communities in New England, had been destroyed",
+          "shows": "The towns."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "On December 19, 1675, a colonial army attacked the Narragansett fort in the Great Swamp and killed hundreds, many of them non-combatants who died when the fort was set on fire.",
+      "label": "well-documented",
+      "why": "A historian of the attack gives the estimate and says no one knows the number with certainty. A second study confirms the raid.",
+      "evidence": [
+        {
+          "source": "s9",
+          "locator": "Rhode Island Historical Society, interview with James A. Warren, December 19, 2020",
+          "excerpt": "an estimated 300-600 Narragansett people were killed in the battle",
+          "shows": "The estimate."
+        },
+        {
+          "source": "s9",
+          "locator": "Rhode Island Historical Society, interview with James A. Warren, December 19, 2020",
+          "excerpt": "Surely half that number and probably more were old men, women, and children, most of whom were killed when the Puritans set the fort alight.",
+          "shows": "Who died."
+        },
+        {
+          "source": "s5",
+          "locator": "Linford D. Fisher, Ethnohistory, 2017",
+          "excerpt": "the English raid on the palisaded Narragansett stronghold in southern Rhode Island in December 1675",
+          "shows": "The raid, in a second study."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Native people who surrendered were enslaved and sold, some of them overseas.",
+      "label": "well-documented",
+      "why": "A peer-reviewed study built on colonial letters, shipping records and court cases found it. The university's summary is of the same study, so this is one source.",
+      "evidence": [
+        {
+          "source": "s5",
+          "locator": "Linford D. Fisher, Ethnohistory, 2017",
+          "excerpt": "Indians were enslaved en masse and either distributed locally or sent overseas to a variety of destinations",
+          "shows": "The finding."
+        },
+        {
+          "source": "s5",
+          "locator": "Linford D. Fisher, Ethnohistory, 2017",
+          "excerpt": "facing execution, overseas enslavement, local limited-term enslavement, and forced relocation",
+          "shows": "What those who surrendered met."
+        },
+        {
+          "source": "s2",
+          "locator": "Brown University, February 15, 2017",
+          "excerpt": "who surrendered during King Philip’s War to avoid enslavement were enslaved at nearly the same rate as captured combatants",
+          "shows": "The university's summary."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Christian Native people loyal to the English were held on barren islands, where many died of cold and hunger.",
+      "label": "well-documented",
+      "why": "A historian's summary of Jill Lepore's study says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Gordon S. Wood, New York Review of Books, April 9, 1998",
+          "excerpt": "Most were removed from their “praying towns” and imprisoned on barren islands, where many died of cold and hunger.",
+          "shows": "The islands."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Metacom, called King Philip, was shot in August 1676.",
+      "label": "well-documented",
+      "why": "A historian's account gives the month. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Gordon S. Wood, New York Review of Books, April 9, 1998",
+          "excerpt": "By the time Philip was shot fourteen months later, in August 1676",
+          "shows": "His death."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}

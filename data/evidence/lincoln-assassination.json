@@ -1,0 +1,189 @@
+{
+  "event": "lincoln-assassination",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "John Wilkes Booth shot President Lincoln at Ford's Theatre on the night of April 14, 1865.",
+      "label": "established",
+      "why": "The National Park Service, which keeps the site, says so on two pages, and a historian's review treats it as settled.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "Booth shot President Lincoln in the back of the head during the play at about 10:15 pm.",
+          "shows": "The shooting."
+        },
+        {
+          "source": "s3",
+          "locator": "National Park Service, The Assassin's Escape, Friday, April 14",
+          "excerpt": "John Wilkes Booth assassinated President Abraham Lincoln at Ford’s Theatre and fled via Baptist Alley, behind the theater.",
+          "shows": "The same event on a second page."
+        },
+        {
+          "source": "s8",
+          "locator": "Thomas R. Turner, H-Net review of Blood on the Moon, May 2002",
+          "excerpt": "He attempted to capture Lincoln and finally killed him",
+          "shows": "A historian's account."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Booth first plotted to kidnap Lincoln, and turned to murder in April 1865.",
+      "label": "established",
+      "why": "The Park Service and a historian's review of the leading study describe the same change of plan.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "In 1864, he began assembling a ring of conspirators with the goal of kidnapping the president.",
+          "shows": "The first plot."
+        },
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "John Wilkes Booth decided that kidnapping Lincoln was no longer good enough",
+          "shows": "The change."
+        },
+        {
+          "source": "s8",
+          "locator": "Thomas R. Turner, H-Net review of Blood on the Moon, May 2002",
+          "excerpt": "the organizing force behind Booth's plan to capture Abraham Lincoln and exchange him for Confederate prisoners",
+          "shows": "The kidnapping plan, as one study describes it."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "The same night Lewis Powell stabbed Secretary of State William Seward at his home.",
+      "label": "well-documented",
+      "why": "The Park Service's account says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "Powell entered the Secretary's home in Lafayette Square and stabbed Seward and others in the house.",
+          "shows": "The attack."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "Booth was cornered and killed at the Garrett farm in Virginia on April 26, 1865.",
+      "label": "well-documented",
+      "why": "Both pages are the Park Service's, so this counts as one source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "was cornered and killed at the Garrett farm in Virginia on April 26, 1865",
+          "shows": "The date and place."
+        },
+        {
+          "source": "s3",
+          "locator": "National Park Service, The Assassin's Escape",
+          "excerpt": "His escape continued for the next twelve days and covered over ninety miles through the District of Columbia, Maryland, and Virginia.",
+          "shows": "The flight."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "A military tribunal tried eight people; four were hanged on July 7, 1865, and four were imprisoned.",
+      "label": "well-documented",
+      "why": "The Park Service's account gives the trial and each sentence. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "The remaining eight were charged in the conspiracy and tried by a military tribunal.",
+          "shows": "The trial."
+        },
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "At the conclusion, four of the accused were sentenced to death by hanging. The other four were imprisoned.",
+          "shows": "The sentences."
+        },
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "Mary Surratt died by hanging on July 7, 1865.",
+          "shows": "The date of the hangings."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k6",
+      "claim": "Mary Surratt was part of Booth's plot.",
+      "label": "contested",
+      "why": "She was convicted and hanged, and a later-found statement supports the main witness against her. Historians still debate her guilt, and the same review says the evidence ties her to the kidnapping plot, not necessarily to the murder.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "According to Lloyd, she asked him to “have those shooting irons ready,” referring to guns hidden behind a false wall of the tavern.",
+          "shows": "The testimony she was convicted on."
+        },
+        {
+          "source": "s8",
+          "locator": "Thomas R. Turner, H-Net review of Blood on the Moon, May 2002",
+          "excerpt": "presents a strong case that both Mary Surratt and Samuel Mudd were a lot more fully involved with Booth than previous defenders have believed",
+          "shows": "The case for her involvement."
+        }
+      ],
+      "against": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, The Lincoln Conspirators",
+          "excerpt": "Her guilt or innocence, and the appropriateness of her death sentence, has been much debated by historians.",
+          "shows": "The debate."
+        },
+        {
+          "source": "s8",
+          "locator": "Thomas R. Turner, H-Net review of Blood on the Moon, May 2002",
+          "excerpt": "While it does not necessarily follow that Surratt and Mudd were involved in the murder",
+          "shows": "The limit of the evidence."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k7",
+      "claim": "Secretary of War Edwin Stanton plotted the assassination.",
+      "label": "disproven",
+      "why": "A leading Civil War historian calls the theory bogus and says a 1983 study took apart every such conspiracy theory.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "James M. McPherson, Perspectives on History, January 2004",
+          "excerpt": "The most durable modern theory is that Secretary of War Edwin M. Stanton plotted the assassination, using John Wilkes Booth as his tool",
+          "shows": "The theory, as the historian states it."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "James M. McPherson, Perspectives on History, January 2004",
+          "excerpt": "which demolished every one of the elaborate conspiracy theories",
+          "shows": "His judgment of the theories, citing William C. Hanchett's 1983 book."
+        },
+        {
+          "source": "s2",
+          "locator": "James M. McPherson, Perspectives on History, January 2004",
+          "excerpt": "some of the bogus accounts of Lincoln’s assassination were endorsed by historians or archivists",
+          "shows": "His word for such accounts."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
