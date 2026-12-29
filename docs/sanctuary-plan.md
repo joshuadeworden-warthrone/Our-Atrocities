@@ -48,7 +48,7 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | 3 | The Workbench beside the altar, the short move between them, last place remembered | 2 | Download size, phones | Live since December 29, 2026 (PR 345). Destinations that later phases make are added when they work |
 | 4 | My Grimoire and the drawing studio, with the second store and its backup | 3 | Losing private work | Built December 29, 2026: the drawing studio, and My Grimoire with twelve sections, chapters, search and connections. No synchronizing between devices, because there are no accounts; a copy as a file does it by hand |
 | 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | Built: the reader, seven kinds of exercise, Volumes I and II with eight lessons each and Volumes III to VI with nine each, some with pictures. The lessons of Volume VI lead to the tools they are about |
-| 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | |
+| 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | In parts. 6a, the Historical Library with three books, fourteen explained pages and the viewer: built December 29, 2026. 6b rituals, 6c objects and 6d symbols: not yet |
 | 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
 | 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven); Guardian designs once there is an unlock system | 4 | Payments are off | |
 | 9 | Light, camera, objects, sound and speed for all places | 3 | Slow devices | |
