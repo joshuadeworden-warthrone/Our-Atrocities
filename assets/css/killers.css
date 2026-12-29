@@ -229,3 +229,5 @@
  .sk-unheard blockquote{font-size:clamp(40px,12.4vw,64px)}.sk-unheard .is-long blockquote{font-size:33px}
  .sk-rows .sk-count b.is-words{font-size:27px}#sk-pick label{flex:1}#sk-pick select{font-size:18px;padding:8px 26px 8px 12px}
 }
+/* On the narrowest phones the title can take one more line, most of all before its font arrives: room for that keeps the name off the candles */
+@media(max-width:360px){.now-page>.sk-hero{min-height:860px}}

@@ -149,6 +149,8 @@
 .mis-needs b{color:#e2887c;font-weight:600;font-size:15px}.mis-needs .is-met b{color:#8dc3a2}
 
 @media(max-width:1000px){.mis-give form{grid-template-columns:minmax(0,1fr)}.mis-sum{position:static}}
+/* Three columns on a tablet leave little room for long Spanish words, whichever font has loaded */
+@media(max-width:1000px){.mis-ways a{grid-template-columns:44px minmax(0,1fr);gap:12px;padding-right:10px}}
 @media(max-width:760px){
  .mis-buried,.mis-duty,.mis-belong,.mis-crest,.mis-do ul,.mis-card,.mis-later,.mis-rules,.mis-check ol,.mis-family ul{grid-template-columns:minmax(0,1fr)}
  .mis-duty:nth-child(even) figure{order:0}
