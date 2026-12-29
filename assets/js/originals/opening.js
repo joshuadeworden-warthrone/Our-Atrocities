@@ -84,7 +84,7 @@ export async function opening({ base = '', place, edition, light = false, canvas
   }
   return { renderer, canvas: renderer.domElement, ground: G.ground, draw, get score() { return S; },
     set(next) { ed = next; plan(); }, size(a, b, ratio = 1) { w = a; h = b; renderer.setPixelRatio(ratio); renderer.setSize(a, b, false); glass.size(Math.round(a * ratio), Math.round(b * ratio)); plan(); },
-    dispose() { E.dispose(); G.dispose(); glass.dispose(); env.dispose(); name.dispose(); renderer.dispose(); renderer.forceContextLoss(); } };
+    dispose() { E.dispose(); G.dispose(); glass.dispose(); env.dispose(); name.dispose(); renderer.dispose(); } };   // never forceContextLoss(): where 3D is drawn without a graphics card it stops the whole page from drawing for half a minute
 }
 
 // The name, cast in the same gold and standing under the emblem, so the camera leaves it behind like everything else.
