@@ -83,7 +83,7 @@ body:is(.recon-open,.oax-open,.story-open,.touring) .shelf-h{display:none}
 .oa-institution body .oa-borders-now{top:calc(var(--oa-top) + 14px);bottom:auto}
 @media(min-width:701px){
  .oa-institution body :is(.story,.filters,.topics){top:calc(var(--oa-top) + 12px);bottom:var(--oa-floor);height:auto;max-height:none}
- .oa-institution body .oa-recon{top:calc(var(--oa-top) + 12px);bottom:var(--oa-floor)}
+ .oa-institution body .oa-recon{bottom:var(--oa-floor)}
  .oa-institution body .oa-cluster-tray:not(.expanded){top:calc(var(--oa-top) + 12px);bottom:var(--oa-floor);max-height:none}
  .oa-institution body .oax{top:calc(var(--oa-top) + 12px)!important;bottom:var(--oa-floor)}
  .oa-institution body .oa-flat-map{top:var(--oa-top)}
@@ -166,3 +166,7 @@ body.discover-open :is(.legend,.first-hint){display:none!important}
 @media(max-height:620px){.shelf-h{display:none}}@media(max-height:560px){.oa-institution .timeline .histogram{display:none}.oa-institution .timeline .t-eras button{height:42px}}
 @media(min-width:901px){.oa-institution .oa-mapbar #filter-count{position:absolute;right:1px;top:9px}.oa-institution .oa-mapbar #toggle-filters{padding-inline:22px 28px}}
 .oa-institution .oa-mapbar #toggle-filters .ico{width:21px;height:21px}@media(max-width:900px){.oa-institution .oa-mapbar #toggle-filters .ico{width:23px;height:23px}}
+@media(min-width:901px){.oa-institution body .oa-recon{top:calc(var(--oa-top) + 12px)}}
+@media(max-width:900px){.oa-institution .oa-mapbar #filter-count{right:auto}
+ /* The flat map keeps the room above the open reconstruction. */
+ .oa-institution body.recon-open .oa-flat-map{right:0;bottom:calc(var(--oa-floor) + min(36dvh,calc(100dvh - var(--oa-timeline-room,220px) - 218px)))}}
