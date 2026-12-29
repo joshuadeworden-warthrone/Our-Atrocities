@@ -1,0 +1,101 @@
+{
+  "event": "washita-massacre",
+  "format": 1,
+  "checked": "2026-12-29",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "On November 27, 1868, Custer's 7th Cavalry made a surprise dawn attack on the Cheyenne village of Peace Chief Black Kettle.",
+      "label": "well-documented",
+      "why": "The Park Service, which keeps the site, says so. Both of this record's sources are pages of the same National Park Service site, so they count as one.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Park Service, Washita Battlefield, home page",
+          "excerpt": "On November 27, 1868, Lt. Colonel George Armstrong Custer led the 7th US Cavalry on a surprise dawn attack on a Cheyenne village led by Peace Chief Black Kettle.",
+          "shows": "The attack."
+        },
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "came splashing across the frigid Washita River into the sleeping Cheyenne camp of Chief Black Kettle",
+          "shows": "The same attack in the site's history."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k2",
+      "claim": "Black Kettle had survived the Sand Creek Massacre and had tried to avoid conflict.",
+      "label": "well-documented",
+      "why": "The Park Service's history says so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "the village was that of Black Kettle, who had survived Sand Creek and who had tried so diligently to avoid conflict",
+          "shows": "The Park Service's words."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k3",
+      "claim": "Soldiers killed Black Kettle and his wife, Medicine Woman Later, as they tried to cross the river.",
+      "label": "well-documented",
+      "why": "The Park Service's history says so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "Black Kettle, and his wife Medicine Woman Later, were killed by soldiers while trying to cross the Washita River",
+          "shows": "Their deaths."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k4",
+      "claim": "About 30 to 60 Cheyenne and 20 cavalrymen were killed.",
+      "label": "well-documented",
+      "why": "This is the Park Service's figure. No other count is among this record's sources.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "approximately 30 to 60 Cheyenne and 20 cavalrymen lay dead in the snow and mud",
+          "shows": "The figure."
+        }
+      ],
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "k5",
+      "claim": "Custer had the lodges burned with the winter food and clothing, had most of the 875 captured animals killed, and took 53 women and children captive.",
+      "label": "well-documented",
+      "why": "The Park Service's history gives each detail. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "Custer also ordered the burning of the Cheyenne lodges, with all their winter supply of food and clothing",
+          "shows": "The burning."
+        },
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "Custer cuts out 225 animals and orders the killing of the rest.",
+          "shows": "The herd of 875 animals."
+        },
+        {
+          "source": "s2",
+          "locator": "National Park Service, Washita Battlefield, History & Culture",
+          "excerpt": "retreated to Camp Supply with his captives - 53 women and children",
+          "shows": "The captives."
+        }
+      ],
+      "checked": "2026-12-29"
+    }
+  ]
+}
