@@ -43,44 +43,6 @@
    "line": [
     "What people do, and what it means to them.",
     "Lo que la gente hace y lo que significa para ella."
-   ],
-   "topics": [
-    [
-     "Ritual structure",
-     "La estructura del ritual"
-    ],
-    [
-     "Prayer",
-     "La oración"
-    ],
-    [
-     "Meditation",
-     "La meditación"
-    ],
-    [
-     "Remembrance",
-     "El recuerdo"
-    ],
-    [
-     "Offerings",
-     "Las ofrendas"
-    ],
-    [
-     "Purification traditions",
-     "Tradiciones de purificación"
-    ],
-    [
-     "Seasonal observances",
-     "Celebraciones de las estaciones"
-    ],
-    [
-     "Ceremonial customs",
-     "Costumbres ceremoniales"
-    ],
-    [
-     "Personal reflection",
-     "La reflexión personal"
-    ]
    ]
   },
   {
@@ -248,7 +210,8 @@
    "lessons": [
     "religion-and-spirituality",
     "belief-and-evidence",
-    "what-is-magic"
+    "what-is-magic",
+    "when-the-lamp-is-out"
    ]
   },
   {
@@ -266,7 +229,8 @@
     "belief-and-evidence",
     "out-of-place",
     "seven-hands",
-    "temple-or-town"
+    "temple-or-town",
+    "an-ear-for-a-god"
    ]
   },
   {
@@ -301,7 +265,8 @@
     "what-is-magic",
     "one-flood-many-stories",
     "before-you-borrow",
-    "the-horse-that-pulled-the-sun"
+    "the-horse-that-pulled-the-sun",
+    "one-line-about-eostre"
    ]
   },
   {
@@ -317,7 +282,8 @@
    "lessons": [
     "what-is-magic",
     "before-you-borrow",
-    "belief-and-evidence"
+    "belief-and-evidence",
+    "one-line-about-eostre"
    ]
   },
   {
@@ -352,7 +318,9 @@
     "one-flood-many-stories",
     "if-horses-had-gods",
     "the-worm-eaten-book",
-    "one-rock-two-languages"
+    "one-rock-two-languages",
+    "steps-into-the-water",
+    "the-seated-figure"
    ]
   },
   {
@@ -384,7 +352,10 @@
     "before-you-borrow",
     "religion-and-spirituality",
     "out-of-place",
-    "words-for-a-dead-king"
+    "words-for-a-dead-king",
+    "hands-that-did-not-make-it",
+    "the-flame-from-1936",
+    "here-lived"
    ]
   },
   {
@@ -402,7 +373,25 @@
     "one-flood-many-stories",
     "what-is-magic",
     "seven-hands",
-    "the-first-signature"
+    "the-first-signature",
+    "a-prayer-too-small-to-read"
+   ]
+  },
+  {
+   "id": "prayer",
+   "name": [
+    "Prayer, silence and remembrance",
+    "Oración, silencio y recuerdo"
+   ],
+   "line": [
+    "Quiet practices, and what they ask of us.",
+    "Prácticas silenciosas, y lo que nos piden."
+   ],
+   "lessons": [
+    "a-prayer-too-small-to-read",
+    "the-seated-figure",
+    "here-lived",
+    "when-the-lamp-is-out"
    ]
   }
  ]
