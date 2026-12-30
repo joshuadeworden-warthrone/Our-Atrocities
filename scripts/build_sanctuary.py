@@ -225,6 +225,8 @@ def check_calendar(c, traditions):
     if list(faiths) != [t["id"] for t in traditions]: raise SystemExit(f"{who}: faiths must be the traditions of sanctuary-practices.json, in the same order")
     if len({d["id"] for d in c["days"]}) != len(c["days"]): raise SystemExit(f"{who}: two days have the same id")
     cited(f"{who}: sky", " ".join(c["sky"]["text"]), c["sky"]["sources"])
+    if [e[0] for e in c["eclipses"]] != sorted({e[0] for e in c["eclipses"]}) or not all(re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d", e[0]) and int(e[0][:4]) in years and e[1] in ("sun", "moon") and e[2] in ("total", "partial", "annular", "hybrid") and len(e) == 5 for e in c["eclipses"]): raise SystemExit(f"{who}: an eclipse is out of order or cannot be read")
+    if not all(len(s) == 7 and 0 <= s[3] < 360 and s[5] in ("", "north", "south") for s in c["showers"]): raise SystemExit(f"{who}: a meteor shower cannot be read")
     for key, f in faiths.items():
         own = [d for d in c["days"] if d["for"] == key]
         if ("none" in f) == bool(own): raise SystemExit(f"{who}: {key} needs days, or else none: the reason why there are none")
@@ -239,7 +241,11 @@ def check_calendar(c, traditions):
 
 def calendar(c):
     """assets/sanctuary/calendar.json: the days of the traditions, and the days of remembrance that the Eternal Flame also shows."""
-    out = {k: c[k] for k in ("from", "until", "sky", "faiths", "days")} | {"remember": read("sanctuary-flame.json")["days"]}
+    known = {"guide:" + r["id"]: [r["title"], r["es"]] for r in read("sanctuary-practices.json")["rituals"]} | {"lesson:" + l["id"]: l["title"] for v in read("grimoire.json")["volumes"] for l in volume(v)} | {"entry:" + e["id"]: e["title"] for e in entries()}
+    def named(refs):  # What someone can do or read on that day, with its name in both languages
+        if set(refs) - set(known): raise SystemExit(f"sanctuary-calendar.json: a day names what does not exist: {sorted(set(refs) - set(known))}")
+        return [[r, *known[r]] for r in refs]
+    out = {k: c[k] for k in ("from", "until", "sky", "eclipses", "showers", "faiths")} | {"days": [d | {"with": named(d["with"])} if "with" in d else d for d in c["days"]], "full": named(c["full"]), "remember": read("sanctuary-flame.json")["days"]}
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":")); (ROOT / "assets/sanctuary/calendar.json").write_text(text, encoding="utf-8")
     return hashlib.sha256(text.encode()).hexdigest()[:10]
 
