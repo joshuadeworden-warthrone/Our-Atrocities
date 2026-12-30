@@ -2037,6 +2037,763 @@
      "read": "2026-12-29"
     }
    }
+  },
+  {
+   "id": "how-empires-and-cities-grew",
+   "title": {
+    "en": "How Empires and Cities Grew",
+    "es": "Cómo crecieron imperios y ciudades"
+   },
+   "years": {
+    "en": "264 BCE to 1950",
+    "es": "264 a. e. c. a 1950"
+   },
+   "lead": {
+    "en": "Watch four empires spread across the map and two cities fill with people, at six stops.",
+    "es": "Mira cómo cuatro imperios se extienden por el mapa y cómo dos ciudades se llenan de gente, en seis paradas."
+   },
+   "question": {
+    "en": "Who paid for the growth?",
+    "es": "¿Quién pagó el crecimiento?"
+   },
+   "end": {
+    "en": "The four empires grew through war. The two cities grew mostly because people moved to them, and Chicago grew on land the Potawatomi had been made to leave. Six stops are not a full history. To follow other powers through time, open “Borders by year” in the Atlas and choose “Follow an empire or state”.",
+    "es": "Los cuatro imperios crecieron con la guerra. Las dos ciudades crecieron sobre todo porque la gente se mudó a ellas, y Chicago creció en tierras que los potawatomi habían tenido que dejar. Seis paradas no son una historia completa. Para seguir a otras potencias en el tiempo, abre «Fronteras por año» en el Atlas y elige «Seguir un imperio o estado»."
+   },
+   "record": "mongol-conquests",
+   "line": false,
+   "stops": [
+    {
+     "id": "rome",
+     "name": {
+      "en": "Rome",
+      "es": "Roma"
+     },
+     "place": {
+      "en": "Italy",
+      "es": "Italia"
+     },
+     "when": {
+      "en": "264 BCE to 476 CE",
+      "es": "264 a. e. c. a 476 e. c."
+     },
+     "lat": 41.89,
+     "lng": 12.49,
+     "altitude": 0.8,
+     "title": {
+      "en": "An empire built by war",
+      "es": "Un imperio construido con la guerra"
+     },
+     "text": [
+      {
+       "en": "Between 264 and 146 BCE, Rome fought three wars against Carthage. At the end the city was razed and its people were enslaved.",
+       "es": "Entre 264 y 146 a. e. c., Roma libró tres guerras contra Cartago. Al final la ciudad fue arrasada y su gente, esclavizada.",
+       "src": [
+        "extent"
+       ]
+      },
+      {
+       "en": "Under Trajan, who ruled from 98 to 117, wars of conquest in Dacia and Parthia took the empire further east than ever before or after.",
+       "es": "Con Trajano, que gobernó de 98 a 117, las guerras de conquista en Dacia y Partia llevaron el imperio más al este que nunca antes o después.",
+       "src": [
+        "met-rome",
+        "extent"
+       ]
+      },
+      {
+       "en": "No one knows how many people lived in the city of Rome. Many have believed there were a million; one study says about 450,000.",
+       "es": "No se sabe cuántas personas vivían en la ciudad de Roma. Muchos han creído que un millón; un estudio dice que unas 450.000.",
+       "src": [
+        "storey"
+       ]
+      }
+     ],
+     "note": {
+      "en": "In 476 the color shows the eastern half of the empire, which lived on.",
+      "es": "En 476 el color muestra la mitad oriental del imperio, que siguió existiendo."
+     },
+     "record": "siege-of-jerusalem-70",
+     "wide": 70,
+     "point": {
+      "text": {
+       "en": "The point marks the city.",
+       "es": "El punto marca la ciudad."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "year": -264,
+     "look": {
+      "lat": 38,
+      "lng": 17
+     },
+     "years": [
+      -264,
+      -146,
+      -27,
+      117,
+      476
+     ],
+     "follow": {
+      "names": [
+       "Roman Republic",
+       "Roman Empire",
+       "Western Roman Empire",
+       "Eastern Roman Empire",
+       "Byzantine Empire"
+      ],
+      "title": {
+       "en": "Rome",
+       "es": "Roma"
+      }
+     },
+     "land": [
+      [
+       -264,
+       120000
+      ],
+      [
+       -146,
+       640000
+      ],
+      [
+       -27,
+       3000000
+      ],
+      [
+       117,
+       5200000
+      ],
+      [
+       476,
+       2000000
+      ]
+     ]
+    },
+    {
+     "id": "mongols",
+     "name": {
+      "en": "Karakorum",
+      "es": "Karakórum"
+     },
+     "place": {
+      "en": "Mongolia",
+      "es": "Mongolia"
+     },
+     "when": {
+      "en": "1206 to 1279",
+      "es": "1206 a 1279"
+     },
+     "lat": 47.479,
+     "lng": 102.678,
+     "altitude": 1.5,
+     "title": {
+      "en": "The largest unbroken land empire",
+      "es": "El mayor imperio terrestre continuo"
+     },
+     "text": [
+      {
+       "en": "At its peak it covered the largest contiguous territory in history. Karakorum was its capital.",
+       "es": "En su apogeo abarcó el mayor territorio continuo de la historia. Karakórum fue su capital.",
+       "src": [
+        "natgeo-mongols",
+        "orkhon"
+       ]
+      },
+      {
+       "en": "When Baghdad fell in February 1258, the Mongols slaughtered thousands of its people. Their commander Hülegü himself put the number at more than 200,000.",
+       "es": "Cuando Bagdad cayó en febrero de 1258, los mongoles masacraron a miles de sus habitantes. Su propio comandante, Hulagu, calculó más de 200.000.",
+       "src": [
+        "baghdad"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "The next empire began in 1206 on the steppe, when Temüjin took power. The world knows him as Genghis Khan.",
+      "es": "El siguiente imperio empezó en 1206 en la estepa, cuando Temüjin tomó el poder. El mundo lo conoce como Gengis Kan.",
+      "src": [
+       "natgeo-mongols"
+      ]
+     },
+     "record": "mongol-conquests",
+     "wide": 150,
+     "point": {
+      "text": {
+       "en": "UNESCO gives this point for the valley where Karakorum stood.",
+       "es": "La UNESCO da este punto para el valle donde estaba Karakórum."
+      },
+      "source": "https://whc.unesco.org/en/list/1081",
+      "by": "UNESCO"
+     },
+     "year": 1206,
+     "look": {
+      "lat": 42,
+      "lng": 85
+     },
+     "years": [
+      1206,
+      1220,
+      1227,
+      1241,
+      1279
+     ],
+     "follow": {
+      "names": [
+       "Mongol Empire",
+       "Yuan Dynasty",
+       "Golden Horde",
+       "Ilkhanate",
+       "Chagatai Khanate"
+      ],
+      "title": {
+       "en": "the Mongol Empire",
+       "es": "Imperio mongol"
+      }
+     },
+     "land": [
+      [
+       1206,
+       2500000
+      ],
+      [
+       1220,
+       8600000
+      ],
+      [
+       1227,
+       14000000
+      ],
+      [
+       1241,
+       22000000
+      ],
+      [
+       1279,
+       27000000
+      ]
+     ]
+    },
+    {
+     "id": "tenochtitlan",
+     "name": {
+      "en": "Tenochtitlan",
+      "es": "Tenochtitlan"
+     },
+     "place": {
+      "en": "Today Mexico City",
+      "es": "Hoy Ciudad de México"
+     },
+     "when": {
+      "en": "1428 to 1521",
+      "es": "1428 a 1521"
+     },
+     "lat": 19.43,
+     "lng": -99.13,
+     "altitude": 0.42,
+     "title": {
+      "en": "Tribute made the city rich",
+      "es": "El tributo enriqueció a la ciudad"
+     },
+     "text": [
+      {
+       "en": "Conquered city-states could govern themselves, but they had to pay regular, heavy tribute and sometimes send soldiers.",
+       "es": "Las ciudades conquistadas podían gobernarse, pero debían pagar un tributo regular y pesado, y a veces enviar soldados.",
+       "src": [
+        "met-mexico"
+       ]
+      },
+      {
+       "en": "Tenochtitlan had perhaps as many as 200,000 people when the Spanish came. Another estimate is between 150,000 and 300,000.",
+       "es": "Tenochtitlan tenía quizá hasta 200.000 habitantes cuando llegaron los españoles. Otro cálculo da entre 150.000 y 300.000.",
+       "src": [
+        "met-tenochtitlan",
+        "natgeo-aztec"
+       ]
+      },
+      {
+       "en": "In 1521, after a siege, the empire fell to the Spanish.",
+       "es": "En 1521, tras un asedio, el imperio cayó ante los españoles.",
+       "src": [
+        "met-mexico"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In 1428 three cities, Tenochtitlan, Texcoco and Tlacopan, joined forces in Mexico.",
+      "es": "En 1428 tres ciudades, Tenochtitlan, Texcoco y Tlacopan, unieron sus fuerzas en México.",
+      "src": [
+       "natgeo-aztec"
+      ]
+     },
+     "record": "conquest-of-mexico",
+     "wide": 22,
+     "point": {
+      "text": {
+       "en": "The point marks the city.",
+       "es": "El punto marca la ciudad."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "year": 1429,
+     "look": {
+      "lat": 18.6,
+      "lng": -97.5
+     },
+     "years": [
+      1429,
+      1450,
+      1475,
+      1502,
+      1522
+     ],
+     "follow": {
+      "names": [
+       "Aztec Triple Alliance"
+      ],
+      "title": {
+       "en": "the Aztec Triple Alliance",
+       "es": "Triple Alianza azteca"
+      }
+     },
+     "land": [
+      [
+       1429,
+       5900
+      ],
+      [
+       1450,
+       54000
+      ],
+      [
+       1475,
+       120000
+      ],
+      [
+       1502,
+       210000
+      ],
+      [
+       1522,
+       0
+      ]
+     ]
+    },
+    {
+     "id": "cusco",
+     "name": {
+      "en": "Cusco",
+      "es": "Cusco"
+     },
+     "place": {
+      "en": "Peru",
+      "es": "Perú"
+     },
+     "when": {
+      "en": "1438 to 1540",
+      "es": "1438 a 1540"
+     },
+     "lat": -13.52,
+     "lng": -71.97,
+     "altitude": 0.75,
+     "title": {
+      "en": "Millions ruled, millions moved",
+      "es": "Millones gobernados, millones trasladados"
+     },
+     "text": [
+      {
+       "en": "Between 1470 and 1532, three Inka rulers led military campaigns to expand their land.",
+       "es": "Entre 1470 y 1532, tres soberanos incas dirigieron campañas militares para ampliar su territorio.",
+       "src": [
+        "inka-road"
+       ]
+      },
+      {
+       "en": "One scholar estimates that they ruled 10 to 12 million people, and moved some three to five million of them to other places.",
+       "es": "Un especialista calcula que gobernaban a entre 10 y 12 millones de personas, y que trasladaron a otros lugares a entre tres y cinco millones.",
+       "src": [
+        "nova-inca"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In the same century a small kingdom in the Andes became an empire. Its center was Cusco.",
+      "es": "En el mismo siglo un pequeño reino de los Andes se convirtió en imperio. Su centro era Cusco.",
+      "src": [
+       "inka-road"
+      ]
+     },
+     "record": "spanish-conquest-of-the-inca",
+     "wide": 52,
+     "point": {
+      "text": {
+       "en": "The point marks the city.",
+       "es": "El punto marca la ciudad."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "year": 1450,
+     "look": {
+      "lat": -16,
+      "lng": -71
+     },
+     "years": [
+      1450,
+      1475,
+      1482,
+      1497,
+      1540
+     ],
+     "follow": {
+      "names": [
+       "Inca Empire"
+      ],
+      "title": {
+       "en": "the Inca Empire",
+       "es": "Imperio inca"
+      }
+     },
+     "land": [
+      [
+       1450,
+       150000
+      ],
+      [
+       1475,
+       440000
+      ],
+      [
+       1482,
+       540000
+      ],
+      [
+       1497,
+       2100000
+      ],
+      [
+       1540,
+       4900
+      ]
+     ]
+    },
+    {
+     "id": "london",
+     "name": {
+      "en": "London",
+      "es": "Londres"
+     },
+     "place": {
+      "en": "United Kingdom",
+      "es": "Reino Unido"
+     },
+     "when": {
+      "en": "1801 to 1901",
+      "es": "1801 a 1901"
+     },
+     "lat": 51.507,
+     "lng": -0.128,
+     "altitude": 0.35,
+     "title": {
+      "en": "More than four times as many in a century",
+      "es": "Más de cuatro veces más en un siglo"
+     },
+     "text": [
+      {
+       "en": "Death rates fell, because sanitation, building and food improved. But the main cause of the growth was people moving to the city.",
+       "es": "La mortalidad bajó, porque mejoraron el saneamiento, la construcción y los alimentos. Pero la causa principal del crecimiento fue la llegada de gente a la ciudad.",
+       "src": [
+        "panopticon"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "Now a city grows. In 1780 some 750,000 people lived in London.",
+      "es": "Ahora crece una ciudad. En 1780 vivían en Londres unas 750.000 personas.",
+      "src": [
+       "panopticon"
+      ]
+     },
+     "wide": 20,
+     "counts": [
+      [
+       1801,
+       958863
+      ],
+      [
+       1831,
+       1654994
+      ],
+      [
+       1851,
+       2362236
+      ],
+      [
+       1871,
+       3254260
+      ],
+      [
+       1901,
+       4536541
+      ]
+     ],
+     "counted": {
+      "en": "Census counts for London as a registration county.",
+      "es": "Recuentos del censo para Londres como condado de registro.",
+      "src": [
+       "vision"
+      ]
+     },
+     "point": {
+      "text": {
+       "en": "The point marks the city.",
+       "es": "El punto marca la ciudad."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "year": null
+    },
+    {
+     "id": "chicago",
+     "name": {
+      "en": "Chicago",
+      "es": "Chicago"
+     },
+     "place": {
+      "en": "United States",
+      "es": "Estados Unidos"
+     },
+     "when": {
+      "en": "1833 to 1950",
+      "es": "1833 a 1950"
+     },
+     "lat": 41.878,
+     "lng": -87.63,
+     "altitude": 0.35,
+     "title": {
+      "en": "From 4,470 people to over a million in fifty years",
+      "es": "De 4.470 personas a más de un millón en cincuenta años"
+     },
+     "text": [
+      {
+       "en": "The census first counted Chicago in 1840. The city peaked in 1950.",
+       "es": "El censo contó Chicago por primera vez en 1840. La ciudad alcanzó su máximo en 1950.",
+       "src": [
+        "census"
+       ]
+      },
+      {
+       "en": "Migration did most to make it grow in the age of railroads and heavy industry.",
+       "es": "La migración fue lo que más la hizo crecer en la época del ferrocarril y la industria pesada.",
+       "src": [
+        "chicago-people"
+       ]
+      }
+     ],
+     "lead": {
+      "en": "In 1833 the Potawatomi gave up the last of their land in Illinois in the Treaty of Chicago. Their removal to land west of the Mississippi followed.",
+      "es": "En 1833 los potawatomi cedieron las últimas tierras que tenían en Illinois con el Tratado de Chicago. Después llegó su traslado a tierras al oeste del Misisipi.",
+      "src": [
+       "chicago-treaties"
+      ]
+     },
+     "wide": 20,
+     "counts": [
+      [
+       1840,
+       4470
+      ],
+      [
+       1860,
+       112172
+      ],
+      [
+       1880,
+       503185
+      ],
+      [
+       1890,
+       1099850
+      ],
+      [
+       1910,
+       2185283
+      ],
+      [
+       1930,
+       3376438
+      ],
+      [
+       1950,
+       3620962
+      ]
+     ],
+     "counted": {
+      "en": "Counts of the United States census.",
+      "es": "Recuentos del censo de Estados Unidos.",
+      "src": [
+       "census"
+      ]
+     },
+     "point": {
+      "text": {
+       "en": "The point marks the city.",
+       "es": "El punto marca la ciudad."
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "by": "Natural Earth"
+     },
+     "year": null
+    }
+   ],
+   "more": [
+    [
+     "events/qing-conquest-of-ming.html",
+     {
+      "en": "The Qing conquest of the Ming",
+      "es": "La conquista Qing de los Ming"
+     },
+     {
+      "en": "Another empire’s growth, from 1618 to 1683.",
+      "es": "El crecimiento de otro imperio, de 1618 a 1683."
+     }
+    ],
+    [
+     "events/timur-conquests.html",
+     {
+      "en": "The conquests of Timur",
+      "es": "Las conquistas de Tamerlán"
+     },
+     {
+      "en": "War from 1370 to 1405.",
+      "es": "Guerra de 1370 a 1405."
+     }
+    ],
+    [
+     "events/sacks-of-rome.html",
+     {
+      "en": "The sacks of Rome",
+      "es": "Los saqueos de Roma"
+     },
+     {
+      "en": "What came to the capital in 410 and 455.",
+      "es": "Lo que llegó a la capital en 410 y 455."
+     }
+    ]
+   ],
+   "ask": [
+    {
+     "en": "What were the Mongol conquests?",
+     "es": "¿Qué fueron las conquistas mongolas?"
+    },
+    {
+     "en": "How did the Aztec Empire fall?",
+     "es": "¿Cómo cayó el Imperio azteca?"
+    },
+    {
+     "en": "What happened to the Inca Empire?",
+     "es": "¿Qué pasó con el Imperio inca?"
+    }
+   ],
+   "sources": {
+    "extent": {
+     "title": "The Extent of the Roman Empire, Donald L. Wasson (2016)",
+     "publisher": "World History Encyclopedia",
+     "url": "https://www.worldhistory.org/article/851/the-extent-of-the-roman-empire/",
+     "read": "2026-12-30"
+    },
+    "met-rome": {
+     "title": "The Roman Empire (27 B.C.–393 A.D.)",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d",
+     "read": "2026-12-30"
+    },
+    "storey": {
+     "title": "The population of ancient Rome, Glenn R. Storey",
+     "publisher": "Antiquity, Cambridge University Press",
+     "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X00085859",
+     "read": "2026-12-30"
+    },
+    "natgeo-mongols": {
+     "title": "Who were the Mongols?",
+     "publisher": "National Geographic",
+     "url": "https://www.nationalgeographic.com/culture/article/mongols",
+     "read": "2026-12-30"
+    },
+    "baghdad": {
+     "title": "Baghdad Sacked by the Mongols",
+     "publisher": "History Today",
+     "url": "https://www.historytoday.com/archive/months-past/baghdad-sacked-mongols",
+     "read": "2026-12-30"
+    },
+    "orkhon": {
+     "title": "Orkhon Valley Cultural Landscape",
+     "publisher": "UNESCO World Heritage Centre",
+     "url": "https://whc.unesco.org/en/list/1081",
+     "read": "2026-12-30"
+    },
+    "natgeo-aztec": {
+     "title": "Who were the Aztec?",
+     "publisher": "National Geographic History",
+     "url": "https://www.nationalgeographic.com/history/history-magazine/article/who-were-the-aztec",
+     "read": "2026-12-30"
+    },
+    "met-mexico": {
+     "title": "Central and Southern Mexico, 1400–1600 A.D.",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/toah/ht/08/canm",
+     "read": "2026-12-30"
+    },
+    "met-tenochtitlan": {
+     "title": "Tenochtitlan",
+     "publisher": "The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/en/essays/tenochtitlan",
+     "read": "2026-12-30"
+    },
+    "inka-road": {
+     "title": "The Great Inka Road: Empire Builders",
+     "publisher": "Smithsonian National Museum of the American Indian",
+     "url": "https://b.asp.si.edu/inkaroad/inkauniverse/cusco/empire-builders.html",
+     "read": "2026-12-30"
+    },
+    "nova-inca": {
+     "title": "The Rise of the Inca, interview with Terence D’Altroy (2010)",
+     "publisher": "NOVA, PBS",
+     "url": "https://www.pbs.org/wgbh/nova/article/inca-empire/",
+     "read": "2026-12-30"
+    },
+    "panopticon": {
+     "title": "London, 1780-1900",
+     "publisher": "The Digital Panopticon",
+     "url": "https://www.digitalpanopticon.org/London,_1780-1900",
+     "read": "2026-12-30"
+    },
+    "vision": {
+     "title": "London Registration County: Total Population",
+     "publisher": "A Vision of Britain through Time",
+     "url": "https://www.visionofbritain.org.uk/unit/10166512/cube/TOT_POP",
+     "read": "2026-12-30"
+    },
+    "chicago-treaties": {
+     "title": "Treaties",
+     "publisher": "Encyclopedia of Chicago",
+     "url": "https://encyclopedia.chicagohistory.org/pages/1270.html",
+     "read": "2026-12-30"
+    },
+    "chicago-people": {
+     "title": "Demography",
+     "publisher": "Encyclopedia of Chicago",
+     "url": "https://encyclopedia.chicagohistory.org/pages/962.html",
+     "read": "2026-12-30"
+    },
+    "census": {
+     "title": "October 2021: 1871 Great Chicago Fire",
+     "publisher": "United States Census Bureau",
+     "url": "https://www.census.gov/about/history/stories/monthly/2021/october-2021.html",
+     "read": "2026-12-30"
+    }
+   }
   }
  ]
 }

@@ -61,3 +61,6 @@ body.oax-open :is(#timeline,#legend,.otd-btn,.topics-pill,.topics,.oam-ladder,.o
  .oax-list span{max-width:120px}
  body.oax-open:not(:has(.oax.is-small)) .oa-map-control{display:none!important}
 }
+/* Growth: years with their numbers as bars, and the disc of people over a city. */
+.oax-bars{display:grid;gap:5px}.oax-bars>b{font:600 14px/1.4 var(--oa-sans)}.oax .oax-bars button{display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto 5px;gap:3px 10px;align-items:center;min-height:42px;padding:6px 10px;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}.oax-bars button b{font-weight:600}.oax-bars button i{grid-row:2;grid-column:1/-1;height:5px;min-width:2px;border-radius:3px;background:#a3743a}.oax-bars button span{grid-row:1;grid-column:2;text-align:right}.oax .oax-bars [aria-pressed=true]{border-color:#e0a458;background:#2d2213}.oax-bars [aria-pressed=true] i{background:#f0b25e}
+.oax-way .oax-city{fill:#f0b25e;fill-opacity:.34;stroke:#ffd89a;stroke-width:2}
