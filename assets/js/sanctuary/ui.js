@@ -46,7 +46,7 @@ const faith = o => which(o) && say(...DATA.from[which(o)[2]]), told = o => [fait
 const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 let toastTimer; function toast(text, undo, label = t('Undo')) {
-  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); steady(); }) : ''); const away = () => { toastTimer = setTimeout(() => box.matches(':hover') || box.contains(document.activeElement) ? away() : box.replaceChildren(), undo ? 9000 : 4200); }; away();  // It stays while someone is on it
+  const box = $('.s-toast', app); clearTimeout(toastTimer); if (!text) return box.replaceChildren(); box.replaceChildren(el('span', {}, text), undo ? btn(label, () => { undo(); box.replaceChildren(); steady(); }) : ''); const away = () => { toastTimer = setTimeout(() => box.matches(':hover') || box.contains(document.activeElement) ? away() : box.replaceChildren(), undo ? 9000 : 4200); }, told = box.firstChild; requestAnimationFrame(() => box.firstChild === told && away());  // Its time begins when it can be seen: a slow device may stand still for longer than that. It stays while someone is on it
 }
 // The button that was pressed is gone, so the keyboard goes to what is open now, not back to the top of the page.
 function steady() { const a = document.activeElement; if (inside && (!a || a === document.body)) ($('.s-panel:not([hidden]) h2,.s-now h2,.s-table:not([hidden])>:not([hidden]) h2,.is-book:not([hidden]) h2', app) || (S.flat || !room ? $('.s-leave', app) : $('#s-canvas'))).focus({ preventScroll: true }); }
