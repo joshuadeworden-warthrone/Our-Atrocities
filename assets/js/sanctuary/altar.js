@@ -45,9 +45,9 @@ export function altar(ui) {
     if (attempt(() => carry(list(), o, grid ? near(x + dx) : x + dx, grid ? near(z + dz) : z + dz) && Math.hypot(o.x - x, o.z - z) >= .004)) { done(all); live(`${called(o)}, ${spot(o)}`); }
   }
   function turn(o, by) { keep(snap()); for (const a of group.size > 1 && group.has(o.id) ? chosen() : [o]) { a.turn = (a.turn + by) % 360; room()?.sync(a); } save(); draw(); }
-  function add(type, of) {
+  function add(type, of, how = 'build') {
     const at = list().length < MOST && freeSpot(list(), type); if (!at) return toast(t('The altar is full. Remove something first.'));
-    keep(snap()); mode = 'build'; const o = clean({ things: [{ type, of, ...at, on: false }] }).things[0]; list().push(o); room()?.add(o); save(); ui.choose(o.id, !view); toast(`${called(o)} ${t('added')}, ${spot(o)}`);
+    keep(snap()); mode = how; const o = clean({ things: [{ type, of, ...at, on: false }] }).things[0]; list().push(o); room()?.add(o); save(); ui.choose(o.id, !view); toast(`${called(o)} ${t('added')}, ${spot(o)}`);
   }
   function like(o, at, more) { const c = clean({ things: [{ ...o, ...at, ...more }] }).things[0]; delete c.made; list().push(c); room()?.add(c); return c; }
   function copy(o) { const at = list().length < MOST && freeSpot(list(), o.type, o, o.size); if (!at) return toast(t('The altar is full. Remove something first.')); keep(snap()); const c = like(o, at); save(); ui.choose(c.id, true); toast(`${called(c)} ${t('added')}, ${spot(c)}`); }
@@ -73,7 +73,9 @@ export function altar(ui) {
   function controls(o) {  // The same in the list and on the small card over the picture
     const T = TYPES[o.type], out = use(o), kinds = [];
     const closer = !ui.flat() && btn(t(room()?.look.on === o.id ? 'Step back' : 'Look closely'), () => { room()?.near(room().look.on === o.id ? null : o.id); draw(); }, { class: 's-link' });
-    if (!building()) return [...out, el('div', { class: 's-row' }, closer, btn(t('About this'), () => learn(about(o)), { class: 's-link' }), btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' }))];
+    if (!building()) { const ref = `about:${about(o).replace(':', '-')}`, d = S().desk, held = d.kept.includes(ref);  // Three choices, each with a picture and a color of its own: use it, learn about it, save it
+      return [el('div', { class: 's-three' }, el('div', { class: 'is-use' }, el('b', {}, icon('flame'), t('Use')), out, closer), btn([icon('glossary'), t('Learn')], () => learn(about(o)), { class: 'is-learn' }), !about(o).startsWith('sign:') && btn([icon('star'), t(held ? 'Saved' : 'Save')], () => { held ? d.kept = d.kept.filter(k => k !== ref) : d.kept = [ref, ...d.kept].slice(0, 200); save(); draw(); live(t(held ? 'Not saved' : 'Saved')); }, { class: 'is-save', 'aria-pressed': String(held) })),
+        btn(t('Move or change it'), () => { mode = 'build'; ui.choose(o.id, true); }, { class: 's-link' })]; }
     if (closer) out.push(closer);
     if (T.of) out.push(el('div', { class: 's-one-of' }, o.type === 'symbol' && ui.sign(o.of), pick(t(o.type === 'symbol' ? 'Symbol' : 'Object'), T.of.map(k => [k, `${called({ type: o.type, of: k })} (${faith({ type: o.type, of: k })})`]), o.of, v => { set(o, 'of', v); live(`${called(o)}, ${faith(o)}`); })));
     if (T.colors) out.push(choice(t('Color'), 'color-' + o.id, T.colors.map(c => [c, t(c[0].toUpperCase() + c.slice(1))]), o.color, v => { keep(snap()); o.color = v; done([o]); }));
@@ -158,6 +160,6 @@ export function altar(ui) {
 
   // Dragging on the picture. was is what stood where before the hand went down, so that a whole drag is one step to undo.
   function drag(o, x, z) { const all = group.size > 1 && group.has(o.id) ? withLoad(chosen()) : load(o); if (grid) { x = near(x); z = near(z); } const ok = all.length > 1 && group.has(o.id) && group.size > 1 ? shift(list(), all.map(a => [a, a.x + x - o.x, a.z + z - o.z])) : carry(list(), o, x, z); if (ok) all.forEach(a => room()?.sync(a)); }
-  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, top: () => !view || !!S().session, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [],
+  return { context, meaning, back(was) { if (past.at(-1) === was) { past.pop(); put(was); } }, start() { mode = 'build'; view = null; }, panel, controls, building, move, turn, remove: o => remove([o]), toggle, several: () => several && building(), drag, snap, keep, undo, redo, forget, tidy, lines, top: () => !view || !!S().session, wide: () => !!view && ['add', 'one'].includes(view.at) && !S().session, study: () => { view = { at: 'study' }; }, picks: () => several ? [...group] : [], add,
     esc() { if (view && !S().session) { go(view.at === 'one' ? { at: 'add' } : view.at === 'research' ? { at: 'study' } : null); return true; } if (several) { several = false; group.clear(); tidy(); draw(); return true; } return false; }, reset() { mode = 'use'; grid = several = false; extra = finer = false; view = null; shown = 'all'; forget(); tidy(); lines(); }, home() { view = null; } };
 }

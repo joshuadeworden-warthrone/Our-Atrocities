@@ -1,12 +1,12 @@
 {
- "_note": "The Sanctuary's encyclopedia: what its front page says, the kinds of ritual, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
+ "_note": "The Sanctuary's encyclopedia: what its front page says, its sorts (rituals, objects), the kinds of each, and the order of the entries. Each entry is data/encyclopedia/<id>.json. How to write one: docs/encyclopedia.md.",
  "name": [
-  "Ritual encyclopedia",
-  "Enciclopedia de rituales"
+  "Encyclopedia",
+  "Enciclopedia"
  ],
  "line": [
-  "What people have done, why they say they did it, and how we know. Each sentence says what it rests on.",
-  "Qué ha hecho la gente, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
+  "What people have done and the things they did it with, why they say they did it, and how we know. Each sentence says what it rests on.",
+  "Qué ha hecho la gente y con qué cosas, por qué dice que lo hizo y cómo lo sabemos. Cada frase dice en qué se apoya."
  ],
  "proof": {
   "found": [
@@ -70,9 +70,34 @@
    "Prensa"
   ]
  },
+ "sorts": [
+  {
+   "id": "ritual",
+   "name": [
+    "Rituals",
+    "Rituales"
+   ],
+   "all": [
+    "All rituals",
+    "Todos los rituales"
+   ]
+  },
+  {
+   "id": "object",
+   "name": [
+    "Objects",
+    "Objetos"
+   ],
+   "all": [
+    "All objects",
+    "Todos los objetos"
+   ]
+  }
+ ],
  "groups": [
   {
    "id": "prayer",
+   "sort": "ritual",
    "name": [
     "Prayer",
     "Oración"
@@ -85,6 +110,7 @@
   },
   {
    "id": "worship",
+   "sort": "ritual",
    "name": [
     "Worship",
     "Culto"
@@ -93,6 +119,7 @@
   },
   {
    "id": "remembrance",
+   "sort": "ritual",
    "name": [
     "Remembrance",
     "Recuerdo"
@@ -105,6 +132,7 @@
   },
   {
    "id": "purification",
+   "sort": "ritual",
    "name": [
     "Purification",
     "Purificación"
@@ -113,6 +141,7 @@
   },
   {
    "id": "divination",
+   "sort": "ritual",
    "name": [
     "Divination",
     "Adivinación"
@@ -121,6 +150,7 @@
   },
   {
    "id": "meditation",
+   "sort": "ritual",
    "name": [
     "Meditation",
     "Meditación"
@@ -133,6 +163,7 @@
   },
   {
    "id": "pilgrimage",
+   "sort": "ritual",
    "name": [
     "Pilgrimage",
     "Peregrinación"
@@ -141,6 +172,7 @@
   },
   {
    "id": "initiation",
+   "sort": "ritual",
    "name": [
     "Initiation",
     "Iniciación"
@@ -149,6 +181,7 @@
   },
   {
    "id": "funeral",
+   "sort": "ritual",
    "name": [
     "Funeral customs",
     "Costumbres funerarias"
@@ -157,6 +190,7 @@
   },
   {
    "id": "ceremony",
+   "sort": "ritual",
    "name": [
     "Ceremonies of a community",
     "Ceremonias de una comunidad"
@@ -165,6 +199,7 @@
   },
   {
    "id": "season",
+   "sort": "ritual",
    "name": [
     "Feasts of the year",
     "Fiestas del año"
@@ -181,6 +216,7 @@
   },
   {
    "id": "offering",
+   "sort": "ritual",
    "name": [
     "Offerings",
     "Ofrendas"
@@ -188,6 +224,123 @@
    "practices": [
     "puja"
    ]
+  },
+  {
+   "id": "lamps",
+   "sort": "object",
+   "name": [
+    "Candles and lamps",
+    "Velas y lámparas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "vessels",
+   "sort": "object",
+   "name": [
+    "Vessels",
+    "Recipientes"
+   ],
+   "practices": []
+  },
+  {
+   "id": "chalices",
+   "sort": "object",
+   "name": [
+    "Chalices",
+    "Cálices"
+   ],
+   "practices": []
+  },
+  {
+   "id": "censers",
+   "sort": "object",
+   "name": [
+    "Censers",
+    "Incensarios"
+   ],
+   "practices": []
+  },
+  {
+   "id": "bells",
+   "sort": "object",
+   "name": [
+    "Bells",
+    "Campanas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "beads",
+   "sort": "object",
+   "name": [
+    "Prayer beads",
+    "Cuentas de oración"
+   ],
+   "practices": []
+  },
+  {
+   "id": "textiles",
+   "sort": "object",
+   "name": [
+    "Textiles",
+    "Tejidos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "bowls",
+   "sort": "object",
+   "name": [
+    "Ceremonial bowls",
+    "Cuencos ceremoniales"
+   ],
+   "practices": []
+  },
+  {
+   "id": "manuscripts",
+   "sort": "object",
+   "name": [
+    "Manuscripts",
+    "Manuscritos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "statues",
+   "sort": "object",
+   "name": [
+    "Statues",
+    "Estatuas"
+   ],
+   "practices": []
+  },
+  {
+   "id": "instruments",
+   "sort": "object",
+   "name": [
+    "Instruments",
+    "Instrumentos"
+   ],
+   "practices": []
+  },
+  {
+   "id": "personal",
+   "sort": "object",
+   "name": [
+    "Personal devotion",
+    "Devoción personal"
+   ],
+   "practices": []
+  },
+  {
+   "id": "artifacts",
+   "sort": "object",
+   "name": [
+    "Finds from the ground",
+    "Hallazgos de la tierra"
+   ],
+   "practices": []
   }
  ],
  "entries": [
@@ -202,6 +355,19 @@
   "opening-of-the-mouth",
   "potlatch",
   "nowruz",
-  "capacocha"
+  "capacocha",
+  "oil-lamp",
+  "phiale",
+  "chalice",
+  "censer",
+  "bells",
+  "prayer-beads",
+  "prayer-rug",
+  "incantation-bowl",
+  "torah-scroll",
+  "benin-heads",
+  "sami-drum",
+  "pilgrim-badge",
+  "nebra-disc"
  ]
 }
