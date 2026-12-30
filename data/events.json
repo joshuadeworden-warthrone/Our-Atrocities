@@ -69659,7 +69659,8 @@
     "related": [
       "atlantis-lost-civilizations",
       "flat-earth",
-      "seventy-year-reset-claims"
+      "seventy-year-reset-claims",
+      "missing-blueprints-claims"
     ],
     "last_checked": "2026-12-18",
     "verified_on": "2026-12-18",
@@ -79745,7 +79746,11 @@
       "nubians-aswan-high-dam",
       "worlds-fair-1904-human-displays",
       "rapa-nui-slave-raids",
-      "numbered-institution-graves"
+      "numbered-institution-graves",
+      "dams-old-world-claims",
+      "missing-blueprints-claims",
+      "hidden-old-world-bases-claims",
+      "ancient-tombs-giants-claims"
     ],
     "last_checked": "2026-12-30",
     "verified_on": "2026-12-30",
@@ -80543,7 +80548,8 @@
     "status": "published",
     "related": [
       "seventy-year-reset-claims",
-      "three-gorges-displacement"
+      "three-gorges-displacement",
+      "dams-old-world-claims"
     ],
     "last_checked": "2026-12-30",
     "changelog": [
@@ -81510,7 +81516,8 @@
     "id": "three-gorges-displacement",
     "title": "People moved for China’s Three Gorges Dam",
     "related": [
-      "nubians-aswan-high-dam"
+      "nubians-aswan-high-dam",
+      "dams-old-world-claims"
     ],
     "summary": "China moved about 1.4 million people to make way for the Three Gorges Dam. Officials stole money meant for them, and people who complained were arrested. In 2011 the government said the problems were urgent.",
     "location": {
@@ -81682,6 +81689,1708 @@
     "additions": [
       "Find out what became of the four men arrested in 2001.",
       "Find testimony from people who were moved."
+    ]
+  },
+  {
+    "id": "dams-old-world-claims",
+    "title": "Were dams built to drown an older world?",
+    "status": "published",
+    "location": {
+      "name": "Lake of the Ozarks, Missouri (the claim also names Egypt and China)",
+      "country": "United States",
+      "lat": 38.2,
+      "lng": -92.63,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2025",
+      "end": "",
+      "display": "Online claim, 2025 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the claim: governments and power companies, said to have flooded towns to hide an earlier civilization; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The YouTube channel My Lunch Break says that big dams of the 1900s were built to destroy the remains of an older civilization. Its examples are the Lake of the Ozarks in Missouri [s1], the Aswan High Dam in Egypt [s2] and the Three Gorges Dam in China [s3].",
+      "who_was_affected": "Real people lost homes, towns and family graves to these lakes. That harm is documented, and it needs no hidden civilization to explain it. The archive has records on the Nubians moved for the Aswan dam and the people moved for Three Gorges.",
+      "what_the_records_show": "The dams, the towns and the losses are on the public record. At the Lake of the Ozarks, the company listed the graves it dealt with [s7], and Missouri’s archives hold 845 photographs of the work [s5]. Nothing in the sources read here points to an older civilization.",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "A video channel says that dams in Missouri, Egypt and China were built to hide an earlier civilization. The dams and the losses are real. No evidence was found for the hidden purpose.",
+      "background": "Bagnell Dam was built from 1929 to 1931 to make electricity, and it formed the Lake of the Ozarks [s4][s6]. The Aswan High Dam followed in the 1960s, and the Three Gorges Dam after 1993.",
+      "origins": "The channel made episodes on Egypt and China in April 2025 and on the Ozarks in September 2025, and repeated the Ozarks case in November 2026 [s1][s2][s3].",
+      "documented_facts": [
+        {
+          "text": "The company behind Bagnell Dam burned homes, cut down trees and moved cemeteries before the lake filled [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "Old Linn Creek and other towns went under the water, and new towns, including Camdenton, were founded [s4][s6].",
+          "sources_for": [
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "text": "The company’s records list 60 cemeteries and about 2,800 graves, of which 1,121 are clearly identified. How many were moved is not documented, and one local writer estimates that 1,600 or more may still be there [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "One leader behind the project was imprisoned for fraud, and another was jailed over a secret fund for politicians [s4].",
+          "sources_for": [
+            "s4"
+          ]
+        },
+        {
+          "text": "The temples of Abu Simbel were cut into more than 1,000 blocks and rebuilt 64 meters higher, in a campaign that about 50 countries helped to pay for [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "The buildings of Linn Creek were torn down before the flood, which would be pointless if the water was going to cover them [s1].",
+          "reliability": "The clearing is real [s4]. About 30,000 acres of the lake bed were cleared, trees included [s6]. That fits preparing a lake for boats and turbines, but no source read here gives the company’s own reason.",
+          "sources_for": [
+            "s1",
+            "s4",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "Ha Ha Tonka castle was stone, and fire does not burn stone [s1].",
+          "reliability": "The state park’s history says that chimney sparks set fire to the roof in 1942. The stone walls did not burn, and they still stand [s9].",
+          "sources_for": [
+            "s1",
+            "s9"
+          ]
+        },
+        {
+          "evidence": "The towns of Florida and Stoutsville, Missouri, are under the lake too [s1].",
+          "reliability": "They are in another part of the state, by Mark Twain Lake on the Salt River. A different dam, finished in 1983, made that lake [s14]. The site of Mark Twain’s birthplace is marked in Florida, and the cabin is kept in a museum there [s10].",
+          "sources_for": [
+            "s1",
+            "s10",
+            "s14"
+          ]
+        },
+        {
+          "evidence": "Abu Simbel today is a fake, because the real temple is under water [s2].",
+          "reliability": "The temple was moved in public, block by block, with UNESCO running the campaign [s8].",
+          "sources_for": [
+            "s2",
+            "s8"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Missouri’s state archives hold 845 photographs of Bagnell Dam, most from 1929 to 1931, open to anyone [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "The Snyder family, who owned Ha Ha Tonka castle, sued the power company in open court. In 1932 a federal jury awarded them $350,000 for the damage to the estate, and the case went on for years [s11][s12].",
+          "sources_for": [
+            "s11",
+            "s12"
+          ]
+        },
+        {
+          "text": "Photographs from the Camden County Museum show the churches of Linn Creek being pulled down in 1930 and 1931. The well-known picture of a steeple rising from the lake is not evidence of a hidden town, because no church was left standing [s13].",
+          "sources_for": [
+            "s13"
+          ]
+        },
+        {
+          "text": "The Aswan rescue was announced to the world in 1960, and the temples reopened in 1968 [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The Lake of the Ozarks was built to make and sell electricity [s4][s6].",
+          "sources_for": [
+            "s4",
+            "s6"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How many of the graves listed at the Lake of the Ozarks were left under the water? [s7]",
+        "What did the company itself write about why buildings had to be cleared? No document found so far says."
+      ],
+      "assessment": "Unproven. The dams drowned real towns and graves, and the companies and governments behind them often treated people badly. The records of the work are public, and none read here shows an older civilization or a plan to hide one [s4][s5][s7][s8].",
+      "last_reviewed": "2026-12-30",
+      "inquiry": {
+        "claim": "That large dams were built to destroy and hide the remains of an earlier civilization.",
+        "independent": "partly",
+        "verified": "The history of the Ozarks lake, the list of graves, the castle fire and the move of Abu Simbel were checked against archives, park records and UNESCO [s5][s7][s8][s9].",
+        "missing": "The power company’s own papers on clearing the lake bed, and a full count of graves moved.",
+        "would_strengthen": "A dated company or government paper that names hidden ruins as a reason for a dam, or remains from under a lake that do not fit the known history of the area.",
+        "would_weaken": "Clearing contracts and letters that give the ordinary reasons for taking the buildings down."
+      }
+    },
+    "claims": [
+      {
+        "claim": "Dams were built to hide an earlier civilization.",
+        "believers_say": "Too many old buildings and graves ended up under water for it to be chance.",
+        "evidence": "The projects, photographs and grave lists are public, and none read here mentions such a civilization [s5][s7][s8].",
+        "label": "unproven",
+        "sources_for": [
+          "s5",
+          "s7",
+          "s8"
+        ]
+      },
+      {
+        "claim": "Whole towns and thousands of graves were in the path of the Lake of the Ozarks.",
+        "believers_say": "More than 20 towns and about 2,800 graves were flooded.",
+        "evidence": "Company records list about 2,800 graves in 60 cemeteries [s7]. Several towns were flooded [s4]. No full official count of settlements was found.",
+        "label": "well-documented",
+        "sources_for": [
+          "s4",
+          "s7"
+        ]
+      },
+      {
+        "claim": "Florida, Missouri, lies under the Lake of the Ozarks.",
+        "believers_say": "Mark Twain’s birthplace was submerged by Bagnell Dam.",
+        "evidence": "The village is by Mark Twain Lake, which a different dam made about 50 years later [s14]. The birthplace site is marked there, and the cabin is in a museum [s10].",
+        "label": "disproven",
+        "sources_for": [
+          "s10",
+          "s14"
+        ]
+      },
+      {
+        "claim": "The Abu Simbel temple that visitors see is a fake.",
+        "believers_say": "The original is under the lake.",
+        "evidence": "UNESCO documents how the original was cut into blocks and rebuilt on higher ground [s8].",
+        "label": "disproven",
+        "sources_for": [
+          "s8"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1929-08-06",
+        "event": "Work on Bagnell Dam begins.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1931-02-02",
+        "event": "The Lake of the Ozarks starts to fill.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1932-02",
+        "event": "A federal jury awards the Snyder family $350,000 for damage to the Ha Ha Tonka estate.",
+        "source_id": "s11"
+      },
+      {
+        "date": "1942",
+        "event": "Sparks from a chimney burn Ha Ha Tonka castle.",
+        "source_id": "s9"
+      },
+      {
+        "date": "1968-09-22",
+        "event": "The moved temples of Abu Simbel open.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2025-04-12",
+        "event": "The channel publishes “Dams Destroyed Egypt.”",
+        "source_id": "s2"
+      },
+      {
+        "date": "2025-09-06",
+        "event": "The channel publishes “Dams Destroyed The Ozarks.”",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What do we miss about the people who lost their homes if we look only for a hidden civilization?",
+      "What kind of record would convince you either way?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "Dams Destroyed The Ozarks, My Lunch Break (September 6, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Q3BRfjpdJoE",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "Dams Destroyed Egypt, My Lunch Break (April 12, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=zcslLsQ-mBg",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "Dams Destroyed China, My Lunch Break (April 19, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=bWB5COMVUi0",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "How Missouri made the Lake of the Ozarks: Crimes, sunken homes and dreams of a Midwest oasis (July 27, 2023)",
+        "publisher": "St. Louis Public Radio",
+        "url": "https://www.stlpr.org/culture-history/2023-07-27/how-missouri-made-the-lake-of-the-ozarks-crimes-sunken-homes-and-dreams-of-a-midwest-oasis",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Bagnell Dam Photograph Collection, 1929–1952 (MS285), finding aid",
+        "publisher": "Missouri State Archives",
+        "url": "https://www.sos.mo.gov/CMSImages/Archives/manuscripts/RG998_MS285.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Bagnell Dam",
+        "publisher": "Miller County Museum and Historical Society",
+        "url": "https://www.millercountymuseum.org/bagnell.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Michael Gillespie, Are There Graves Beneath Lake of the Ozarks? (October 31, 2025)",
+        "publisher": "LakeExpo",
+        "url": "https://www.lakeexpo.com/boating/history_of_boating/are-there-graves-beneath-lake-of-the-ozarks-long-ago-these-cemeteries-were-flooded-by/article_846962e9-1a90-4da2-a51d-9bf9cd5ca2a1.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "The Rescue of Nubian Monuments and Sites: Abu Simbel",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/story-abu-simbel",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Park history, Ha Ha Tonka State Park",
+        "publisher": "Missouri State Parks",
+        "url": "https://mostateparks.com/basic-page/park-history-ha-ha-tonka",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Mark Twain Birthplace State Historic Site",
+        "publisher": "Missouri State Parks",
+        "url": "https://mostateparks.com/page/mark-twain-birthplace-state-historic-site/general-information-mark-twain-birthplace",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "National Affairs: Damaged Ozarks (February 15, 1932)",
+        "publisher": "TIME",
+        "url": "https://time.com/archive/6748693/national-affairs-damaged-ozarks/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s12",
+        "tier": 1,
+        "title": "Union Electric Light & Power Co. v. Snyder Estate Co., 15 F. Supp. 379 (W.D. Mo. 1936)",
+        "publisher": "Leagle",
+        "url": "https://leagle.com/decision/193639415fsupp3791305",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; only the opening paragraph is free to read 2026-12-30"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "The Legend of the Lake’s Phantom Steeple",
+        "publisher": "LakeExpo",
+        "url": "https://www.lakeexpo.com/boating/the_lake/the-legend-of-the-lake-s-phantom-steeple/article_ab57d69e-c783-11ea-8bbd-5fdfc23adec9.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s14",
+        "tier": 1,
+        "title": "Clarence Cannon Dam and Mark Twain Lake Master Plan, Project Description",
+        "publisher": "U.S. Army Corps of Engineers, St. Louis District",
+        "url": "https://www.mvs.usace.army.mil/portals/54/docs/recreation/marktwain/sec02_CC-MTL-MP_Project-Description.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "related": [
+      "seventy-year-reset-claims",
+      "nubians-aswan-high-dam",
+      "three-gorges-displacement",
+      "tartaria-mud-flood"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "review_notes": [],
+    "additions": [
+      "Find the power company’s papers on clearing the lake bed.",
+      "Read the China episode in full and check what it says about the underwater museum at White Crane Ridge."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "missing-blueprints-claims",
+    "title": "Do missing blueprints prove that buildings were found, not built?",
+    "status": "published",
+    "location": {
+      "name": "National Archives, Washington, D.C. (the claim names buildings in several countries)",
+      "country": "United States",
+      "lat": 38.8929,
+      "lng": -77.023,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "2023",
+      "end": "",
+      "display": "Online claim, 2023 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the claim: archives and historians, said to have invented building dates; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The YouTube channel My Lunch Break asks archives for the original blueprints of famous buildings. When an archive says it has none, the channel concludes that nobody built the building, and that it was found [s1][s2][s3]. Another episode says that a 1903 photograph from St. Louis proves a building is 100 years older than its date [s4].",
+      "who_was_affected": "Archivists and librarians, whose honest answers are presented as admissions. Readers are affected too, because a gap in one archive is easy to mistake for proof.",
+      "what_the_records_show": "For four of the buildings it names, papers or drawings do survive. The National Archives itself shows a drawing of the New Orleans Custom House online [s5]. The Library of Congress holds early drawings of the U.S. Capitol [s7]. The Albany Institute of History and Art has the architect’s drawings of the city’s cathedral [s10]. The first plans for Big Ben’s clock are cited from a file at Cambridge [s12].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "A video channel says that when an archive has no blueprint, the building was never built by the people credited with it. Drawings or papers for several of its examples survive, some of them online.",
+      "background": "Drawings and accounts for one building are often split between owners, architects, libraries and governments. No single archive’s list shows everything that exists.",
+      "origins": "The channel made the photograph claim in November 2023. It published its emails with archives in a series of episodes in November and December 2026 [s1][s2][s3][s4].",
+      "documented_facts": [
+        {
+          "text": "The National Archives shows two views of the “New Custom House, New Orleans” by its architect, Alexander T. Wood. They come from the Records of the Public Buildings Service [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Work on that custom house began in 1848 and lasted until 1881. The Civil War stopped it, and eight more architects changed the design [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "William Thornton’s drawing of the Capitol’s east front, made between 1793 and 1800, is in the Library of Congress [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "On July 17, 1793, Thomas Jefferson wrote to George Washington about faults in Thornton’s plan, such as columns set too far apart [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        },
+        {
+          "text": "Washington laid the Capitol’s cornerstone on September 18, 1793 [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "text": "The Albany Institute has Robert W. Gibson’s drawings for the Cathedral of All Saints, from about 1883. One is more than 12 feet wide, and another is a plan of a buttress pier [s10][s11].",
+          "sources_for": [
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "text": "On January 29, 1852, Edmund Beckett Denison wrote specifications with two drawings for the Westminster clock. They are in the papers of the Royal Greenwich Observatory [s12].",
+          "sources_for": [
+            "s12"
+          ]
+        },
+        {
+          "text": "The Utah State Archives holds Richard Kletting’s blueprints for the Utah State Capitol, built from 1912 to 1916. They include the framing, the dome and the foundations. It also holds designs that other architects entered in the competition [s20][s21][s22].",
+          "sources_for": [
+            "s20",
+            "s21",
+            "s22"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Utah had too few people in 1911 for a real competition to design its Capitol [s23].",
+          "reliability": "The state archives keep the rules, the designs that were entered and the winner’s blueprints [s20][s21].",
+          "sources_for": [
+            "s23",
+            "s20",
+            "s21"
+          ]
+        },
+        {
+          "evidence": "The National Archives’ master list shows no documents for the New Orleans Custom House [s2].",
+          "reliability": "The same archive displays the architect’s drawing of it [s5]. A list can miss what an archive holds.",
+          "sources_for": [
+            "s2",
+            "s5"
+          ]
+        },
+        {
+          "evidence": "The National Archives has only 10 pages on the Capitol, dated 1935 [s1].",
+          "reliability": "This was not checked against the list. Early drawings are in the Library of Congress [s7], and letters about the plan survive [s8].",
+          "sources_for": [
+            "s1",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "evidence": "A librarian at the Albany Institute found no blueprints for the cathedral, only drawings on tissue [s3].",
+          "reliability": "The drawings are by the cathedral’s architect, and several can be seen online [s10][s11]. The channel is right that they are not a full set of construction plans.",
+          "sources_for": [
+            "s3",
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "evidence": "The Palace of Machinery in St. Louis had “1803” on its walls [s4].",
+          "reliability": "The fair marked 100 years since the Louisiana Purchase [s14], which was signed in 1803 [s15]. The date honors that event.",
+          "sources_for": [
+            "s4",
+            "s14",
+            "s15"
+          ]
+        },
+        {
+          "evidence": "Weights could not have driven a clock as large as Big Ben’s [s19].",
+          "reliability": "Two men used to wind the weights by hand, which took about four hours. A motor was added in 1913 [s13].",
+          "sources_for": [
+            "s19",
+            "s13"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The architects, the builder and the cost of the Palace of Machinery are recorded: $646,533 [s16].",
+          "sources_for": [
+            "s16"
+          ]
+        },
+        {
+          "text": "Most palaces at that fair were made of wood and staff, a plaster mixture. That explains how they could go up quickly [s16].",
+          "sources_for": [
+            "s16"
+          ]
+        },
+        {
+          "text": "A letter of January 12, 1852 discusses the weights, the pendulum and the place of the bells in the clock tower [s17].",
+          "sources_for": [
+            "s17"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        "Old plans were used on site, lent, thrown away or kept by the architect’s office, so a missing set is common and does not date a building. This is our reasoning, not a finding from one source."
+      ],
+      "unanswered_questions": [
+        "Which papers does the National Archives hold on the Capitol, beyond the 10 pages in the list?",
+        "Where are the working plans for the Albany cathedral, if any survive?"
+      ],
+      "assessment": "Unproven as a general claim, because no search can show that every building has complete plans. Several of its main examples are wrong: drawings or papers that the videos call missing can be seen or are cited by historians [s5][s7][s10][s12]. A missing blueprint shows a gap in the records. It does not show who built something, or when.",
+      "last_reviewed": "2026-12-30",
+      "inquiry": {
+        "claim": "That a building was not built when history says if an archive does not hold its original blueprints.",
+        "independent": "yes",
+        "verified": "Drawings and papers for the Custom House, the Capitol, the Albany cathedral and the Westminster clock were found in catalogs, exhibits and a journal article [s5][s7][s10][s12].",
+        "missing": "The full emails and the master list that the channel received.",
+        "would_strengthen": "Dated evidence that a named building stood before its recorded construction, such as an earlier map, painting or deed.",
+        "would_weaken": "More surviving plans, contracts and pay records for the buildings named."
+      }
+    },
+    "claims": [
+      {
+        "claim": "The National Archives holds no document on building the New Orleans Custom House.",
+        "believers_say": "The master list shows none.",
+        "evidence": "The National Archives displays the architect’s drawing in an online exhibit [s5].",
+        "label": "disproven",
+        "sources_for": [
+          "s5"
+        ]
+      },
+      {
+        "claim": "There is zero evidence that the Capitol was begun in the 1790s.",
+        "believers_say": "The archive has only 10 pages, from 1935.",
+        "evidence": "A drawing, a letter of 1793 and the record of the cornerstone all survive [s7][s8][s9].",
+        "label": "disproven",
+        "sources_for": [
+          "s7",
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "claim": "No drawings survive for the first mechanism of Big Ben’s clock.",
+        "believers_say": "No original blueprints show weights and ropes.",
+        "evidence": "A historian cites Denison’s specifications with two drawings, dated January 29, 1852 [s12]. We have not seen the drawings themselves.",
+        "label": "disproven",
+        "sources_for": [
+          "s12"
+        ]
+      },
+      {
+        "claim": "The Palace of Machinery was built in 1803.",
+        "believers_say": "The date is on the building.",
+        "evidence": "The date marks the Louisiana Purchase, which the fair celebrated [s14][s15]. The architects and builder of 1904 are named [s16].",
+        "label": "disproven",
+        "sources_for": [
+          "s14",
+          "s15",
+          "s16"
+        ]
+      },
+      {
+        "claim": "The Albany cathedral has no full set of construction plans in the Albany Institute.",
+        "believers_say": "The librarian saw no blueprints.",
+        "evidence": "The Institute lists drawings by the architect [s10][s11]. We found no catalog entry for a full set, and did not ask the Institute.",
+        "label": "unproven",
+        "sources_for": [
+          "s10",
+          "s11"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1793-07-17",
+        "event": "Jefferson writes to Washington about faults in the Capitol plan.",
+        "source_id": "s8"
+      },
+      {
+        "date": "1793-09-18",
+        "event": "Washington lays the Capitol’s cornerstone.",
+        "source_id": "s9"
+      },
+      {
+        "date": "1848",
+        "event": "Work begins on the New Orleans Custom House.",
+        "source_id": "s6"
+      },
+      {
+        "date": "1852-01-29",
+        "event": "Denison writes specifications for the Westminster clock.",
+        "source_id": "s12"
+      },
+      {
+        "date": "1904-04-30",
+        "event": "The St. Louis fair opens.",
+        "source_id": "s18"
+      },
+      {
+        "date": "2026-11-26",
+        "event": "The channel publishes its emails about the Albany cathedral.",
+        "source_id": "s3"
+      }
+    ],
+    "questions_to_consider": [
+      "If you could not find the plans of your own home, what would that tell you about who built it?",
+      "What other records show when a building went up?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The Undocumented Donkeys, My Lunch Break (December 8, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=z33aNDo_bwo",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "The Origins of the Mainstream History, My Lunch Break (December 10, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=M7vOaIwX_LE",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "Emailing the Mainstream History, My Lunch Break (November 26, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=qiPlNbCjhkc",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 3,
+        "title": "Photos Hold 1803 Words?, My Lunch Break (November 25, 2023), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=uyR80boIM6A",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "New Custom House, New Orleans, La., drawing by Alexander T. Wood",
+        "publisher": "National Archives, Designs for Democracy",
+        "url": "https://www.archives.gov/exhibits/designs_for_democracy/symbols_and_substance/articles/new_custom_house_new_orleans_1.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "U.S. Custom House, New Orleans, LA",
+        "publisher": "U.S. General Services Administration",
+        "url": "https://www.gsa.gov/real-estate/historic-preservation/explore-historic-buildings/find-a-building/us-custom-house-new-orleans-la",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "William Thornton, U.S. Capitol, Washington, D.C. East elevation, low dome (between 1793 and 1800)",
+        "publisher": "Library of Congress",
+        "url": "https://www.loc.gov/item/92519533/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Thomas Jefferson to George Washington, July 17, 1793",
+        "publisher": "Founders Online, National Archives",
+        "url": "https://founders.archives.gov/documents/Washington/05-13-02-0159",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "History of the U.S. Capitol Building",
+        "publisher": "Architect of the Capitol",
+        "url": "https://www.aoc.gov/explore-capitol-campus/buildings-grounds/capitol-building/history",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Cathedral of All Saints, architectural drawing (detail), Robert W. Gibson, c. 1883",
+        "publisher": "Albany Institute of History and Art",
+        "url": "https://www.albanyinstitute.org/collection/details/cathedral-of-all-saints-architectural-drawing-detail",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "Cathedral of All Saints, Plan of Buttress Pier, Robert W. Gibson, c. 1883",
+        "publisher": "Albany Institute of History and Art",
+        "url": "https://albanyinstitute.org/collection/details/cathedral-of-all-saints-plan-of-buttress-pier",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s12",
+        "tier": 2,
+        "title": "Edward J. Gillin, Mechanics and Mathematicians: George Biddell Airy and the social tensions in constructing time at Parliament, 1845–1860 (2019)",
+        "publisher": "History of Science; copy at University College London",
+        "url": "https://discovery.ucl.ac.uk/10142030/1/Gillin_Mechanics%20and%20Mathematicians%20Article%20%20copy.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s13",
+        "tier": 2,
+        "title": "Big Ben: Automatic Winding",
+        "publisher": "Cumbria Clock Company",
+        "url": "https://clockmaker.co.uk/case-studies/big-ben-automatic-winding",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s19",
+        "tier": 3,
+        "title": "Old World Clocks, My Lunch Break (November 19, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=AzA7OPd1m7I",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s14",
+        "tier": 2,
+        "title": "The 1904 World’s Fair: Looking Back at Looking Forward, press release",
+        "publisher": "Missouri Historical Society",
+        "url": "https://mohistory.org/legacy-exhibits/Fair/WF/HTML/NewsEvents/press/Press1.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s15",
+        "tier": 1,
+        "title": "Louisiana Purchase Treaty (1803)",
+        "publisher": "National Archives",
+        "url": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s16",
+        "tier": 2,
+        "title": "The 1904 World’s Fair: the palaces",
+        "publisher": "Missouri Historical Society",
+        "url": "https://mohistory.org/legacy-exhibits/Fair/WF/HTML/Overview/page3.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s17",
+        "tier": 1,
+        "title": "Letter from E. B. Denison to Lord Seymour, January 12, 1852 (WLS/2/199)",
+        "publisher": "UK Parliament, Parliamentary Archives",
+        "url": "https://webtest.parliament.uk/about/living-heritage/building/palace/big-ben/collections/big-ben-letters",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s20",
+        "tier": 1,
+        "title": "Capitol Commission Capitol Building Plans (series 1135)",
+        "publisher": "Utah State Archives",
+        "url": "https://archives.utah.gov/research/digital/capitol-plans",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s21",
+        "tier": 1,
+        "title": "Capitol Commission Capitol Design Competition Renderings",
+        "publisher": "Utah State Archives",
+        "url": "https://archives.utah.gov/research/digital/capitol-design/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s22",
+        "tier": 1,
+        "title": "State Capitol History",
+        "publisher": "Utah State Capitol",
+        "url": "https://utahstatecapitol.utah.gov/state-capitol-history/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s23",
+        "tier": 3,
+        "title": "The Great Architecture Competition, My Lunch Break (October 10, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=tsM7Dk7_Aig",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s18",
+        "tier": 2,
+        "title": "The 1904 World’s Fair: overview",
+        "publisher": "Missouri Historical Society",
+        "url": "https://mohistory.org/legacy-exhibits/Fair/WF/HTML/Overview/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "related": [
+      "seventy-year-reset-claims",
+      "tartaria-mud-flood",
+      "dams-old-world-claims",
+      "worlds-fair-1904-human-displays"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "review_notes": [],
+    "additions": [
+      "Check the National Archives’ master list for the Capitol and the Custom House.",
+      "Look at Denison’s 1852 drawings at Cambridge University Library."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "hidden-old-world-bases-claims",
+    "title": "Are RAND, Pine Gap and wars hiding an older world?",
+    "status": "published",
+    "location": {
+      "name": "Pine Gap, Northern Territory (the claim also names California and Tehran)",
+      "country": "Australia",
+      "lat": -23.8,
+      "lng": 133.74,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2024",
+      "end": "",
+      "display": "Online claim, 2024 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the claim: the United States, its allies and the RAND Corporation, said to hide an earlier civilization; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The YouTube channel My Lunch Break says that the RAND Corporation secretly studies an older civilization [s1], that the Pine Gap base in Australia was found and not built [s2], and that Tehran is a target of war because of its old buildings [s3]. Another episode says that nobody had money in the 1600s, so history must have started around 1700 [s4].",
+      "who_was_affected": "Two real harms sit near these claims. Arrernte traditional owners say they were never consulted about Pine Gap [s7]. Golestan Palace in Tehran was damaged by a strike in 2026 [s10].",
+      "what_the_records_show": "The secrecy around Pine Gap is documented, and Australian lawmakers have complained about it [s6]. The RAND report that the channel presents as hidden is on RAND’s own website [s5]. Money is much older than 1700 [s11].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "A video channel links a research company, a spy base, a war and the history of money to one hidden older world. Some of the secrecy is real. No evidence was found for the older world.",
+      "background": "RAND is an American research organization. Pine Gap is a signals intelligence base that the United States and Australia agreed on in 1966 [s6].",
+      "origins": "The money episode came out in March 2024. The episodes on Iran, Pine Gap and RAND followed in July and August 2025 [s1][s2][s3][s4].",
+      "documented_facts": [
+        {
+          "text": "The Pine Gap agreement took effect on December 9, 1966 [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "In a report on extending the agreement, an Australian parliamentary committee said it had not been given enough information. The minister refused it a visit to the base [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Arrernte traditional owners said in July 2026 that they were never consulted, and called for the base to close [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        },
+        {
+          "text": "RAND’s 1959 volumes collect 45 papers on building deep shelters against nuclear weapons [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "A strike nearby damaged Golestan Palace, a World Heritage site, in March 2026 [s10].",
+          "sources_for": [
+            "s10"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "Pine Gap is closed to the public, and its work was kept from Australians [s2].",
+          "reliability": "This is true [s6]. Secrecy about spying does not show that the base stands on older ruins.",
+          "sources_for": [
+            "s2",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "RAND published pictures of tunnels in 1959 [s1].",
+          "reliability": "The report is about new shelters for the nuclear age. Anyone can download it [s5].",
+          "sources_for": [
+            "s1",
+            "s5"
+          ]
+        },
+        {
+          "evidence": "The CIA removed Australia’s prime minister, Gough Whitlam, in 1975 [s2].",
+          "reliability": "Two historians who looked at the question report no hard evidence of it [s8][s9]. Other writers disagree, and some files may still be closed.",
+          "sources_for": [
+            "s2",
+            "s8",
+            "s9"
+          ]
+        },
+        {
+          "evidence": "Today’s currencies all began within the last 300 years [s4].",
+          "reliability": "A new currency is not the first money. Sweden was using heavy copper coins in the 1600s [s11].",
+          "sources_for": [
+            "s4",
+            "s11"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "Sweden adopted a copper standard for its money in 1624 and founded its central bank in 1668 [s11].",
+          "sources_for": [
+            "s11"
+          ]
+        },
+        {
+          "text": "Golestan Palace grew over centuries. It was begun under the Safavid rulers, and it took most of its present form in the 1800s, under the Qajar rulers [s12].",
+          "sources_for": [
+            "s12"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The secrecy at Pine Gap has a stated reason: it collects intelligence, including from satellites [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "What do the closed files on Pine Gap and the dismissal of Whitlam contain?",
+        "Who approved the use of Arrernte land in 1966, and what were the owners told?"
+      ],
+      "assessment": "Unproven. The channel mixes real secrecy and real harm with a claim that nothing in the sources read here supports. The secrecy at Pine Gap deserves questions. It is not evidence of a lost civilization [s5][s6][s11][s12].",
+      "last_reviewed": "2026-12-30",
+      "inquiry": {
+        "claim": "That RAND, Pine Gap and the war on Iran are part of an effort to find and hide an older civilization.",
+        "independent": "partly",
+        "verified": "The RAND report, the Pine Gap agreement, the history of Golestan Palace and early Swedish money were checked in published records [s5][s6][s11][s12].",
+        "missing": "Building records for Pine Gap, and files on the base that are still secret.",
+        "would_strengthen": "A released document or survey that describes older structures under the base.",
+        "would_weaken": "Release of the construction records for Pine Gap."
+      }
+    },
+    "claims": [
+      {
+        "claim": "Pine Gap was found, not built.",
+        "believers_say": "No one could dig so much in a remote desert.",
+        "evidence": "No survey, photograph or document was found that shows older structures there. The building records were not found either.",
+        "label": "unproven",
+        "sources_for": [
+          "s6"
+        ]
+      },
+      {
+        "claim": "Traditional owners were not consulted about Pine Gap.",
+        "believers_say": "The land was taken without local input.",
+        "evidence": "Arrernte owners say so [s7]. The parliamentary report read here does not mention them [s6]. No government reply was found.",
+        "label": "contested",
+        "sources_for": [
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "claim": "The CIA removed Gough Whitlam.",
+        "believers_say": "He threatened the base.",
+        "evidence": "Historians Peter Edwards and James Curran report no hard evidence [s8][s9].",
+        "label": "unproven",
+        "sources_for": [
+          "s8",
+          "s9"
+        ]
+      },
+      {
+        "claim": "Tehran is attacked in order to destroy an older world.",
+        "believers_say": "The city is full of old palaces.",
+        "evidence": "Golestan Palace was damaged [s10]. No source read here says that this was the aim.",
+        "label": "unproven",
+        "sources_for": [
+          "s10"
+        ]
+      },
+      {
+        "claim": "Nobody had money in the 1600s.",
+        "believers_say": "All currencies are under 300 years old.",
+        "evidence": "Sweden minted copper money in the 1600s, and its bank issued Europe’s first banknotes before 1668 [s11].",
+        "label": "disproven",
+        "sources_for": [
+          "s11"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1624",
+        "event": "Sweden adopts a copper standard for its money.",
+        "source_id": "s11"
+      },
+      {
+        "date": "1959-03-24",
+        "event": "RAND’s symposium on deep shelters opens.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1966-12-09",
+        "event": "The Pine Gap agreement takes effect.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2024-03-16",
+        "event": "The channel publishes “All Money is Brand New?”",
+        "source_id": "s4"
+      },
+      {
+        "date": "2025-08-09",
+        "event": "The channel publishes its RAND episode.",
+        "source_id": "s1"
+      },
+      {
+        "date": "2026-03",
+        "event": "A strike nearby damages Golestan Palace.",
+        "source_id": "s10"
+      }
+    ],
+    "questions_to_consider": [
+      "How can we question real secrecy without filling the gap with a story?",
+      "Who is left out when a land dispute becomes a mystery?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The Rand Corporation, My Lunch Break (August 9, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=KOqDF5-ztXw",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "5 Eyes Pt 1, My Lunch Break (July 26, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=K1HBvZhIXV4",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "Iran: The Target, My Lunch Break (July 19, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=sw4FQKunBdY",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 3,
+        "title": "All Money is Brand New?, My Lunch Break (March 16, 2024), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=ER6-8YSo1z0",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Proceedings of the Second Protective Construction Symposium: Deep Underground Construction, Volume I (1959)",
+        "publisher": "RAND Corporation",
+        "url": "https://www.rand.org/pubs/reports/R341z1.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the summary page was read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 1,
+        "title": "Joint Standing Committee on Treaties, Report 26: agreement on the Joint Defence Facility at Pine Gap",
+        "publisher": "Parliament of Australia",
+        "url": "https://aph.gov.au/~/media/wopapub/house/committee/jsct/reports/report26/report26_pdf.ashx",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Traditional Owners call for Pine Gap spy base shutdown (July 20, 2026)",
+        "publisher": "National Indigenous Times",
+        "url": "https://nit.com.au/20-07-2026/25449/traditional-owners-call-for-pine-gap-spy-base-shutdown",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 2,
+        "title": "Peter Edwards, Arthur Tange, the CIA and the Dismissal (December 22, 2015)",
+        "publisher": "The Strategist, Australian Strategic Policy Institute",
+        "url": "https://www.aspistrategist.org.au/arthur-tange-the-cia-and-the-dismissal/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "James Curran, Gough Whitlam’s Pine Gap problem (November 5, 2014)",
+        "publisher": "United States Studies Centre",
+        "url": "https://ussc.edu.au/gough-whitlams-pine-gap-problem",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "US-Israeli strikes damage UNESCO-listed Golestan Palace in Tehran (March 3, 2026)",
+        "publisher": "The Art Newspaper",
+        "url": "https://www.theartnewspaper.com/2026/03/03/us-israeli-strikes-damage-unesco-listed-golestan-palace-tehran",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 1,
+        "title": "The world’s first central bank and the invention of banknotes",
+        "publisher": "Bank of England Museum",
+        "url": "https://www.bankofengland.co.uk/museum/online-collections/blog/world-first-central-bank-invention-of-banknotes",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s12",
+        "tier": 1,
+        "title": "Golestan Palace",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/1422/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "related": [
+      "seventy-year-reset-claims",
+      "iran-war-2026",
+      "dams-old-world-claims",
+      "missing-blueprints-claims"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "review_notes": [],
+    "additions": [
+      "Look for building records of Pine Gap in the National Archives of Australia."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ]
+  },
+  {
+    "id": "ancient-tombs-giants-claims",
+    "title": "Are ancient tombs hiding a lost race of giants?",
+    "status": "published",
+    "location": {
+      "name": "Paola, Malta (the claim also names Sardinia, Iraq and Egypt)",
+      "country": "Malta",
+      "lat": 35.8697,
+      "lng": 14.5069,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "2024",
+      "end": "",
+      "display": "Online claim, 2024 to today"
+    },
+    "responsible": [
+      {
+        "party": "No state party",
+        "unit": "Accused by the claim: museums and archaeologists, said to have removed or hidden bodies; not supported"
+      }
+    ],
+    "type": {
+      "primary": "claim",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "claim"
+    },
+    "scale": {
+      "killed": null,
+      "affected": null,
+      "notes": ""
+    },
+    "evidence_strength": "unproven",
+    "content_warning": false,
+    "sections": {
+      "what_happened": "The YouTube channel My Lunch Break says that ancient cemeteries hold an older civilization of giants with six fingers, and that museums hide the bodies. Its examples are the Hypogeum in Malta [s1], a cemetery in Sardinia [s2] and the Wadi al-Salam cemetery in Iraq [s3]. It says that the Sumerian King List and a tunnel in Egypt show the same hidden past [s3][s4].",
+      "who_was_affected": "These are real burial places. Families still bury their dead at Wadi al-Salam, and Muslims visit it as a holy place [s9].",
+      "what_the_records_show": "Archaeologists published what they found at these places. The long skulls from Malta are no longer than those of people today, according to the agency that looks after the site [s5]. In Sardinia, diggers recorded two or three bodies in most tombs, not one giant [s7].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": []
+    },
+    "record": {
+      "description": "A video channel says that ancient tombs held a race of giants whose bodies were removed or hidden. The published records of the tombs it names show ordinary burials.",
+      "background": "The Hypogeum is an underground burial place in Malta, used from about 4000 to 2500 BC [s6]. Tuvixeddu, in Sardinia, is a hill of tombs cut by the Carthaginians between the 500s and 200s BC [s8].",
+      "origins": "The channel made these episodes between December 2024 and September 2026 [s1][s2][s3][s4]. Stories about the Malta skulls are much older than the channel [s5].",
+      "documented_facts": [
+        {
+          "text": "The figure of 7,000 people in the Hypogeum is an estimate. The archaeologist Temi Zammit counted kneecaps in one small area and multiplied [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Fewer than 20 skulls from the Hypogeum survive [s6].",
+          "sources_for": [
+            "s6"
+          ]
+        },
+        {
+          "text": "Zammit described 11 skulls as the long-headed type [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Mining at Tuvixeddu destroyed many tombs. The hill supplied cement works until the 1980s [s8].",
+          "sources_for": [
+            "s8"
+          ]
+        },
+        {
+          "text": "Wadi al-Salam has been used for burials for more than 1,400 years, and it covers 917 hectares [s9].",
+          "sources_for": [
+            "s9"
+          ]
+        },
+        {
+          "text": "The Sumerian King List gives its first kings reigns of thousands of years. The best-known copy, from about 1800 BC, is in the Ashmolean Museum in Oxford [s10].",
+          "sources_for": [
+            "s10"
+          ]
+        }
+      ],
+      "proponent_evidence": [
+        {
+          "evidence": "7,000 long skulls were found in Malta, and most were destroyed [s1].",
+          "reliability": "The number is an estimate of people, not a count of long skulls. Only 11 were called long-headed [s5]. It is true that few skulls survive [s6].",
+          "sources_for": [
+            "s1",
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "evidence": "Tomb chambers in Sardinia are 6 to 12 feet long, so the dead were up to 12 feet tall [s2].",
+          "reliability": "A room is larger than the person in it. Diggers in 1868 usually found two or three bodies side by side in each chamber [s7].",
+          "sources_for": [
+            "s2",
+            "s7"
+          ]
+        },
+        {
+          "evidence": "The bodies at Tuvixeddu were removed on purpose [s2].",
+          "reliability": "Many tombs were destroyed by a quarry, and some were looted [s8]. Bodies had often decayed almost completely before anyone dug there [s7].",
+          "sources_for": [
+            "s2",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "evidence": "The King List proves that people once lived for thousands of years, and Iraq’s copy has vanished [s3].",
+          "reliability": "The Ashmolean describes the first part as myth. It says that reigns become realistic when the list reaches kings known from history [s10]. We could not confirm what happened to a copy in Baghdad.",
+          "sources_for": [
+            "s3",
+            "s10"
+          ]
+        },
+        {
+          "evidence": "The tunnel at Taposiris Magna in Egypt, announced in 2022, was known long before [s4].",
+          "reliability": "No source read here says so. The archaeologist who found it compares it to a Greek tunnel that carried water. Its purpose is not settled [s11].",
+          "sources_for": [
+            "s4",
+            "s11"
+          ]
+        }
+      ],
+      "contradictory_evidence": [
+        {
+          "text": "The Malta skulls are no more elongated than modern ones, according to Heritage Malta [s5].",
+          "sources_for": [
+            "s5"
+          ]
+        },
+        {
+          "text": "Digs at Tuvixeddu were written up from the 1860s on, with the depth of the shafts and the position of the bodies [s7].",
+          "sources_for": [
+            "s7"
+          ]
+        }
+      ],
+      "alternative_explanations": [
+        {
+          "text": "The King List seems designed to show that the gods let one city rule at a time. That helped the kings of Isin claim to be the rightful heirs [s10].",
+          "sources_for": [
+            "s10"
+          ]
+        }
+      ],
+      "unanswered_questions": [
+        "How were so many bones from the Hypogeum lost?",
+        "What will new studies of the surviving Malta skulls show?"
+      ],
+      "assessment": "Unproven. Bones were lost and tombs were destroyed, which is a real loss. No measured skeleton of a giant was found in the sources read here, and the published records describe ordinary burials [s5][s7]. An empty or damaged tomb does not show who was in it.",
+      "last_reviewed": "2026-12-30",
+      "inquiry": {
+        "claim": "That ancient tombs held a race of giants, and that their bodies have been removed or hidden.",
+        "independent": "partly",
+        "verified": "The accounts of the Hypogeum, Tuvixeddu, the King List and the tunnel were checked with museums, a journal article and news reports [s5][s7][s10][s11].",
+        "missing": "Measurements of the surviving skulls, published by independent researchers.",
+        "would_strengthen": "A skeleton of unusual size, dated and measured by scientists who publish their data.",
+        "would_weaken": "A full published study of the Hypogeum skulls that finds normal shapes and sizes."
+      }
+    },
+    "claims": [
+      {
+        "claim": "A race of giants is buried in these tombs.",
+        "believers_say": "The chambers are too big for ordinary people.",
+        "evidence": "No giant skeleton is described in the records read here. Diggers in Sardinia usually found two or three bodies in a chamber [s7].",
+        "label": "unproven",
+        "sources_for": [
+          "s7"
+        ]
+      },
+      {
+        "claim": "Malta’s Hypogeum held 7,000 elongated skulls.",
+        "believers_say": "Officials destroyed most of them.",
+        "evidence": "The 7,000 is an estimate of all the people buried there. Eleven skulls were described as long-headed [s5].",
+        "label": "disproven",
+        "sources_for": [
+          "s5"
+        ]
+      },
+      {
+        "claim": "Many human remains from the Hypogeum are missing.",
+        "believers_say": "The public cannot see them.",
+        "evidence": "Fewer than 20 skulls survive, from a site thought to hold thousands of people [s6].",
+        "label": "well-documented",
+        "sources_for": [
+          "s5",
+          "s6"
+        ]
+      },
+      {
+        "claim": "Wadi al-Salam is a UNESCO World Heritage site.",
+        "believers_say": "The channel says it is listed.",
+        "evidence": "Iraq has put it on a tentative list, which is a first step. It is not on the World Heritage List [s9].",
+        "label": "disproven",
+        "sources_for": [
+          "s9"
+        ]
+      },
+      {
+        "claim": "The Sumerian King List shows that people lived for tens of thousands of years.",
+        "believers_say": "It is an ancient document, so its numbers must be true.",
+        "evidence": "The museum that holds the best-known copy describes the early reigns as myth [s10].",
+        "label": "unproven",
+        "sources_for": [
+          "s10"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1868",
+        "event": "Excavators record two or three bodies in most chambers at Tuvixeddu.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1923",
+        "event": "Herbert Weld-Blundell gives the King List prism to the Ashmolean Museum.",
+        "source_id": "s10"
+      },
+      {
+        "date": "2011-01-24",
+        "event": "Iraq puts Wadi al-Salam on its tentative list for World Heritage.",
+        "source_id": "s9"
+      },
+      {
+        "date": "2022-11",
+        "event": "Egypt announces the tunnel at Taposiris Magna.",
+        "source_id": "s11"
+      },
+      {
+        "date": "2025-03-15",
+        "event": "The channel publishes “Removing the Nephilim?”",
+        "source_id": "s2"
+      },
+      {
+        "date": "2026-02-17",
+        "event": "The channel publishes “The Baal Cycle.”",
+        "source_id": "s1"
+      }
+    ],
+    "questions_to_consider": [
+      "What do we owe to people whose graves were lost or destroyed?",
+      "Why might an estimate turn into a fact when it is repeated?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 3,
+        "title": "The Baal Cycle, My Lunch Break (February 17, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Mf4dgnPVh90",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 3,
+        "title": "Removing the Nephilim?, My Lunch Break (March 15, 2025), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=zDfioI9u3Ik",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 3,
+        "title": "The Sumerian King List, My Lunch Break (September 24, 2026), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=dQST0k4bzMA",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 3,
+        "title": "The Hidden Tunnels of Osiris, My Lunch Break (December 14, 2024), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=dCN4O0H7HD4",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "relevant parts of the transcript read; used only for what the channel claims 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Warren Joseph Bugeja (Heritage Malta), Debunking urban legends: The Hypogeum myths (December 10, 2020)",
+        "publisher": "The Malta Independent",
+        "url": "https://www.independent.com.mt/articles/2020-12-10/newspaper-lifestyleculture/Debunking-urban-legends-The-Hypogeum-myths-6736229333",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Prehistoric aliens in Malta? Hypogeum’s trove of elongated skulls to get cutting-edge study (July 22, 2019)",
+        "publisher": "MaltaToday",
+        "url": "https://www.maltatoday.com.mt/news/national/96427/prehistoric_aliens_in_malta_hypogeums_trove_of_elongated_skulls_to_get_cuttingedge_study",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Michela Collu, Scavi e ricerche nella necropoli di Tuvixeddu (Cagliari) tra Ottocento e Novecento (2021)",
+        "publisher": "Layers, University of Cagliari",
+        "url": "https://ojs.unica.it/index.php/layers/article/download/4586/4765",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read in Italian, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Tuvixeddu",
+        "publisher": "Sardegna Turismo, Autonomous Region of Sardinia",
+        "url": "https://www.sardegnaturismo.it/en/explore/tuvixeddu",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 1,
+        "title": "Wadi Al-Salam Cemetery in Najaf, tentative list",
+        "publisher": "UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/tentativelists/5578/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 1,
+        "title": "Sumerian King List",
+        "publisher": "Ashmolean Museum, University of Oxford",
+        "url": "https://ashmolean.org/node/178641",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s11",
+        "tier": 2,
+        "title": "Archaeologists Discover 4,300-Foot-Long Tunnel Under Ancient Egyptian Temple (November 9, 2022)",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smart-news/archaeologists-discover-4300-foot-long-tunnel-under-ancient-egyptian-temple-180981099/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "related": [
+      "seventy-year-reset-claims",
+      "ancient-astronauts",
+      "atlantis-lost-civilizations",
+      "derinkuyu-underground-city"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "review_notes": [],
+    "additions": [
+      "Look for published measurements of the Hypogeum skulls."
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
     ]
   }
 ]
