@@ -1161,6 +1161,13 @@
   "saved": "2026-12-23",
   "sha256": "5182a59bb49f34a1a43fb76718fe6e6e56814e706dfc048a48c2871ed11356ca"
  },
+ "assets/photos/central-state-hospital-cemeteries-3d64dc.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Central_State_Hospital_Cemeteries.jpg",
+  "w": 1200,
+  "h": 900,
+  "saved": "2026-12-30",
+  "sha256": "d35eacd5d01f97e9adc71d74360835a60fb2be637ba9120067db67fbaef9fcd2"
+ },
  "assets/photos/cern-lhc-tunnel1-6e5fd9.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/CERN_LHC_Tunnel1.jpg?width=1200",
   "w": 1200,
@@ -1419,6 +1426,13 @@
   "h": 1200,
   "saved": "2026-12-23",
   "sha256": "d5facc1d836ca4810d0fe849c5ff70b527a11e70491f42e6909e703f1cbc9d06"
+ },
+ "assets/photos/default-377154.webp": {
+  "from": "https://tile.loc.gov/image-services/iiif/service:pnp:stereo:1s40000:1s47000:1s47700:1s47787v/pct:50.4,16,38.6,73/full/0/default.jpg",
+  "w": 396,
+  "h": 388,
+  "saved": "2026-12-30",
+  "sha256": "64b3977772c58df4cdc61672928640aced887a876458400e4f0fa8847dcd2ac4"
  },
  "assets/photos/default-f6fdea.webp": {
   "from": "https://tile.loc.gov/image-services/iiif/service:pnp:matpc:17200:17273v/pct:8.2,5.8,84.6,88.4/full/0/default.jpg",
@@ -2939,6 +2953,13 @@
   "saved": "2026-12-23",
   "sha256": "4415737dc3d5dca21c78255a065e260b98e7900d313a81f390c92fc15076bbc7"
  },
+ "assets/photos/moai-at-hanga-kioe-90a639.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Moai_at_Hanga_Kioe.JPG",
+  "w": 1200,
+  "h": 900,
+  "saved": "2026-12-30",
+  "sha256": "5567f7bccb9bdf3ca530e3d4c7d736e8fe4b976ee1c27954adacf9c592e7f0a6"
+ },
  "assets/photos/mongol-invasion-of-china-8d276a.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Mongol_Invasion_of_China.png?width=1200",
   "w": 1200,
@@ -3939,6 +3960,13 @@
   "h": 1200,
   "saved": "2026-12-25",
   "sha256": "90926aa3d0926056fcb511aaccf6912b62210aaa76f3079d89ca5fdc16a6f481"
+ },
+ "assets/photos/three-gorges-reservoir-flood-mark-709570.webp": {
+  "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Three_Gorges_Reservoir_flood_mark.jpg",
+  "w": 1200,
+  "h": 800,
+  "saved": "2026-12-30",
+  "sha256": "228d5941ce42cc8ce4721d65ec7b7bfb7de107265c72d31e5ad379cd6a76310a"
  },
  "assets/photos/tigray-war-territory-july-2021-d73f66.webp": {
   "from": "https://commons.wikimedia.org/wiki/Special:FilePath/Tigray_War_territory_July_2021.png?width=1200",
