@@ -22,7 +22,7 @@ Joshua's brief of December 29, 2026, in 24 parts. This file says what already ex
 
 ## What the brief names but the site does not have
 
-- **Familiars.** There are none, on main or on any branch. Confirmed on Dec 29: they have not been built yet, so phase 8 makes the first ones. The three to start with are the cat, the owl and the raven.
+- **Familiars.** There were none on December 29, 2026, on main or on any branch. The first three, the cat, the owl and the raven, were built that day: see `familiars.md`.
 - **Guardian unlocks.** There is no unlock system. `guardians.html` promises one insignia for everyone, and payments are off until the requirements in `support.md` are met. Anything tied to a contribution has to wait for that.
 - **A Ritual Encyclopedia under that name.** The library holds object, practice and tradition entries. There are no ritual profiles of the kind part 10 describes.
 - **Accounts and syncing.** There are none and none are planned. The site has no server, so a reminder can only show while the page is open. An exported calendar file lets the visitor's own calendar remind them.
@@ -50,7 +50,7 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | 5 | The Learning Grimoire: six volumes, lessons in batches | 3, 4 | Quality of sources | Built: the reader, seven kinds of exercise, Volumes I and II with eight lessons each and Volumes III to VI with nine each, some with pictures. The lessons of Volume VI lead to the tools they are about |
 | 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | In parts. 6a, the Historical Library with three books, fourteen explained pages and the viewer: built December 29, 2026. 6b, the ritual encyclopedia with twelve entries and a mark on every statement: built December 29, 2026. 6c, thirteen objects with the choices Use, Learn and Save: built December 29, 2026. 6d, twelve symbols with 27 drawings to compare, take apart and trace: built December 29, 2026 |
 | 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
-| 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven), moved up to right after phase 6 on December 29, 2026; Guardian designs once there is an unlock system | 4 | Payments are off | |
+| 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven), built December 29, 2026, ahead of the rest (`familiars.md`); Guardian designs once there is an unlock system | 4 | Payments are off | |
 | 9 | Light, camera, objects, sound and speed for all places | 3 | Slow devices | |
 | 10 | The nine places one by one | 9 | Same | |
 | 11 | Full check against part 24 of the brief | all | | |
