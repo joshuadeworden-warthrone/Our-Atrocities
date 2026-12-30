@@ -1,0 +1,166 @@
+{
+  "event": "japan-war-crimes-asia",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1937 to 1945 Japan's army and navy freely practiced torture, murder and rape in every theater of the war.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal found it after months of testimony. One source, a court's judgment, which Japan accepted by treaty.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "torture, murder, rape and other cruelties of the most inhumane and barbarous character were freely practiced by the Japanese Army and Navy",
+          "shows": "The finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Ministry of Foreign Affairs of Japan, History Issues Q&A, 2021",
+          "excerpt": "Japan has accepted the judgment of the IMTFE under Article 11 of the San Francisco Peace Treaty.",
+          "shows": "Japan's position."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "The atrocities were secretly ordered or willfully permitted by Japan's government or its military leaders.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal drew this conclusion from the scale and common pattern of the crimes. One source, and a conclusion by inference, as the tribunal says.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "the atrocities were either secretly ordered or wilfully permitted by the Japanese Government or individual members thereof and by the leaders of the armed forces",
+          "shows": "The conclusion."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "Japanese troops killed noncombatants in Nanjing in 1937.",
+      "label": "established",
+      "why": "The Tokyo tribunal found it, and Japan's government says it cannot be denied. Only the number is disputed; the next claim rates that.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "the total number of civilians and prisoners of war murdered in Nanking and its vicinity during the first six weeks",
+          "shows": "The tribunal's finding."
+        },
+        {
+          "source": "s2",
+          "locator": "Ministry of Foreign Affairs of Japan, History Issues Q&A, 2021",
+          "excerpt": "it cannot be denied that following the entrance of the Japanese Army into Nanjing in 1937, the killing of noncombatants, looting and other acts occurred",
+          "shows": "Japan's foreign ministry."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "More than 200,000 people were murdered in and around Nanjing in the first six weeks.",
+      "label": "contested",
+      "why": "The Tokyo tribunal estimated it. Japan's government says there are many theories and the correct number is hard to determine. Only the number is disputed, not the killing.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "during the first six weeks of the Japanese occupation was over 200,000",
+          "shows": "The tribunal's estimate."
+        }
+      ],
+      "against": [
+        {
+          "source": "s2",
+          "locator": "Ministry of Foreign Affairs of Japan, History Issues Q&A, 2021",
+          "excerpt": "there are numerous theories as to the actual number of victims, and the Government of Japan believes it is difficult to determine which the correct number is",
+          "shows": "Japan's foreign ministry."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "About 8,000 American and Filipino prisoners died on the Bataan march, and no fewer than 27,500 more at Camp O'Donnell by December 1942.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal's judgment gives both figures and says the march's own toll is not clear. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "The evidence indicates that there were approximately 8,000 deaths of American and Filipino prisoners.",
+          "shows": "The march."
+        },
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "from April to December 1942, no less that 27,500 Americans and Filipinos died",
+          "shows": "The camp. The judgment's text reads 'no less that'."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Twenty-seven percent of American and British prisoners of Japan died in captivity, against 4 percent of those held by Germany and Italy.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal's judgment gives the counts. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "of whom 35,756, or 27 per cent, died in captivity",
+          "shows": "Prisoners of Japan."
+        },
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "of these, 9,348, or 4 percent, died in",
+          "shows": "Prisoners of Germany and Italy. The sentence ends with the word captivity on the next line."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "Japanese medical officers cut open living prisoners.",
+      "label": "well-documented",
+      "why": "The Tokyo tribunal found it. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter VIII",
+          "excerpt": "Vivisection was practiced by Japanese Medical Officers upon prisoners in their hands.",
+          "shows": "The finding."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k8",
+      "claim": "Twenty-eight leaders were charged at the Tokyo tribunal and 25 were convicted.",
+      "label": "established",
+      "why": "The judgment's first chapter gives the number charged, and Japan's foreign ministry gives both numbers.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Tokyo tribunal judgment, 1948, Chapter I",
+          "excerpt": "containing fifty-five counts charging twenty-eight accused with Crimes against Peace, Conventional War Crimes, and Crimes against Humanity",
+          "shows": "The indictment."
+        },
+        {
+          "source": "s2",
+          "locator": "Ministry of Foreign Affairs of Japan, History Issues Q&A, 2021",
+          "excerpt": "28 people were prosecuted for charges, including crimes against peace and crimes against humanity. Of these, 25 were convicted, while the rest died of illness or were dismissed.",
+          "shows": "Japan's foreign ministry."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
