@@ -2,6 +2,7 @@
 // works without a graphics card, without 3D, without a network and without JavaScript. And the film that is played on it shows its skies.
 // Whether the sky is right is another question: scripts/check_sky.mjs.
 // Run: node scripts/test_observatory.mjs   (or name parts: move keys touch find when time layers moments trust fail spanish film sanctuary through power skies lessons sacred discovery globe laboratory beyond celestial codex opening seeing unsure)
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFileSync,existsSync,statSync} from 'node:fs';
@@ -367,7 +368,7 @@ const parts={
   const js=await visit({javaScriptEnabled:false});const text=await js.page.innerText('main');assert.match(text,/Thuban/);assert.match(text,/JavaScript/i);await js.context.close();
  },
  async spanish(){
-  const v=await visit({lang:'es',hash:'#moment=galileo-first-night'}),{page}=v;assert.equal(await page.getAttribute('html','lang'),'es');await v.says('ob-date',/enero/);const left=await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length);assert.equal(left,0);await page.click('#ob-find');await page.fill('#ob-q','osa mayor');assert.ok(await page.locator('#ob-hits li').count()>0,'found by its Spanish name');await page.keyboard.press('Escape');await page.selectOption('#ob-lang','en');await page.waitForSelector('html[lang=en] body[data-ready]');await v.close();
+  const v=await visit({lang:'es',hash:'#moment=galileo-first-night'}),{page}=v;assert.equal(await page.getAttribute('html','lang'),'es');await v.says('ob-date',/enero/);const left=await page.evaluate(()=>[...document.querySelectorAll('[data-es]')].filter(e=>e.textContent!==e.dataset.es).length);assert.equal(left,0);await page.click('#ob-find');await page.fill('#ob-q','osa mayor');assert.ok(await page.locator('#ob-hits li').count()>0,'found by its Spanish name');await page.keyboard.press('Escape');await menuLanguage(page);await page.waitForSelector('html[lang=en] body[data-ready]');await v.close();
  },
  // The film on the museum's stage: its skies are drawn, the same moment gives the same sky, and without a graphics card a drawing stands in
  async film(){

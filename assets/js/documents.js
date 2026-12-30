@@ -13,8 +13,6 @@
     all('main [data-es-label]').forEach(function (el) { el.setAttribute('aria-label', el.dataset.esLabel); if (el.title) el.title = el.dataset.esLabel; });
     all('main [data-es-alt]').forEach(function (el) { el.alt = el.dataset.esAlt; });
   }
-  var menu = $('rd-language');
-  if (menu) { menu.value = spanish ? 'es' : 'en'; menu.addEventListener('change', function () { if (R.write(R.keys.lang, this.value)) location.reload(); }); }
 
   var main = document.querySelector('main[data-doc]');
   if (!main) return;

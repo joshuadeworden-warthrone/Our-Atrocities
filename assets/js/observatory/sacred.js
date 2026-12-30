@@ -10,7 +10,6 @@ import { when, measure, find, lines, where } from './voices.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('tt-lang').value = L; $('tt-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 
 const stage = $('tt-stage'), view = $('tt-view'), slide = $('tt-slide'), calm = matchMedia('(prefers-reduced-motion: reduce)'), light = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700 || navigator.connection?.saveData;
 const S = { thing: null, voice: null, d: 0, western: false, held: true, playing: false }; let dirty = true, scene, list = [], glide = null;

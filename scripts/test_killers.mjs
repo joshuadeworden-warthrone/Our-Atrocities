@@ -1,5 +1,6 @@
 // The Stolen Lives section: opening picture, filters, the four counts and the case pages.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_killers.mjs
+import {menuLanguage} from './menu_language.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
@@ -55,7 +56,7 @@ try{
   const broken=await page.evaluate(()=>[...document.querySelectorAll('.sk-ref')].filter(a=>!document.getElementById(a.hash.slice(1))).length);assert.equal(broken,0,c.id+': every citation has its source');
   for(const [k,v] of Object.entries(c.counts))if(v.n)assert.equal(await page.locator(`.sk-count .sk-dots.is-${k} circle`).count(),v.n,c.id+' '+k+': one mark for each person');
  }
- await page.goto(base+'serial-killers.html');await page.selectOption('#now-language','es');await page.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('Vidas robadas'));
+ await page.goto(base+'serial-killers.html');await menuLanguage(page);await page.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('Vidas robadas'));
  // The share window, on a case page that has no site.css.
  for(const width of [1366,360]){
   await page.setViewportSize({width,height:800});await page.goto(base+'serial-killers/stephen-port.html');await page.click('#sk-share');await page.waitForSelector('#share-modal img[src]');

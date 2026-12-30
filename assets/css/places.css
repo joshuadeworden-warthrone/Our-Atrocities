@@ -107,8 +107,6 @@
 .pl-sources li{padding:5px 0}
 .pl-sources time{white-space:nowrap}
 .pl-sources ol~p{max-width:46rem;margin-top:22px}
-.pl-language{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
-.pl-language select{min-height:44px;padding:0 10px;border:1px solid #4d473e;border-radius:7px;background:#11100f;color:var(--text)}
 
 @media (max-width:1000px){.pl-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-pair{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:650px){

@@ -8,7 +8,6 @@ import { clock, wind } from './words.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = q => [...document.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) e.setAttribute('aria-label', e.dataset.esLabel); for (const e of all('[data-es-alt]')) e.alt = e.dataset.esAlt; }
-$('cx-lang').value = L; $('cx-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 
 const n = (v, k = 0) => v.toLocaleString(L, { minimumFractionDigits: k, maximumFractionDigits: k });
 const count = (v, one, many, k = 0) => `${n(v, k)} ${v === 1 ? one : many}`;

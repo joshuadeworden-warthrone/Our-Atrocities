@@ -1,0 +1,173 @@
+{
+  "event": "nevada-test-site-downwinders",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1951 to 1962 the United States set off about 100 nuclear weapons above ground in Nevada.",
+      "label": "established",
+      "why": "The National Cancer Institute and the National Academies' review give the same count.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Cancer Institute, I-131 Radiation Exposure from Fallout",
+          "excerpt": "the U.S. government conducted about 100 nuclear weapons (atomic bomb) tests in the atmosphere at a test site in Nevada",
+          "shows": "The National Cancer Institute."
+        },
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "During 1951-1962, the United States conducted nearly 100 above-ground nuclear weapons tests in Nevada",
+          "shows": "The National Academies."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Fallout from the tests reached every state, and the largest amounts of iodine-131 fell on parts of Utah, Colorado, Idaho, Nevada and Montana.",
+      "label": "well-documented",
+      "why": "The National Cancer Institute says so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Cancer Institute, I-131 Radiation Exposure from Fallout",
+          "excerpt": "But I-131 traveled to all states, particularly those in the Midwestern, Eastern, and Northeastern United States.",
+          "shows": "The reach."
+        },
+        {
+          "source": "s2",
+          "locator": "National Cancer Institute, I-131 Radiation Exposure from Fallout",
+          "excerpt": "the larger amounts of I-131 from the Nevada test site fell over some parts of Utah, Colorado, Idaho, Nevada, and Montana",
+          "shows": "Where most fell."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "Children who drank fresh milk took in the most iodine-131, because cows and goats grazed on contaminated grass.",
+      "label": "established",
+      "why": "The National Cancer Institute and the National Academies' review agree.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "National Cancer Institute, I-131 Radiation Exposure from Fallout",
+          "excerpt": "Much of the health risk associated with I-131 occurred among milk-drinkers--usually children.",
+          "shows": "The National Cancer Institute."
+        },
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "those who were young children at the time of testing and who routinely drank milk from backyard cows or, especially, goats—had a significant exposure to I-131",
+          "shows": "The National Academies."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "The exposure was enough to cause extra cases of thyroid cancer.",
+      "label": "well-documented",
+      "why": "The National Academies' review says the dose model indicates so, and the National Cancer Institute says those exposed as children are thought to be at higher risk. The review also found little sign of a widespread increase in cancer registries; the next claim rates the number.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "the level of exposure to I-131 was sufficient to cause and continue to cause excess cases of thyroid cancer",
+          "shows": "The National Academies."
+        },
+        {
+          "source": "s2",
+          "locator": "National Cancer Institute, I-131 Radiation Exposure from Fallout",
+          "excerpt": "scientists think that people who were children during the period of atomic bomb testing are at higher risk for developing thyroid cancer",
+          "shows": "The National Cancer Institute."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "How many extra thyroid cancers the tests caused has been measured.",
+      "label": "unproven",
+      "why": "The National Academies' review says it cannot be predicted except within a wide range, and that cancer records give little evidence of a widespread increase. What is missing is studies that measure it.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "cancer is impossible to predict except within a wide range",
+          "shows": "The review. The sentence begins: the number of excess cases of thyroid."
+        },
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "provide little evidence of widespread increases in thyroid cancer risk related to the pattern of exposure to I-131 described in the NCI report",
+          "shows": "What cancer registries show."
+        },
+        {
+          "source": "s3",
+          "locator": "Institute of Medicine and National Research Council, review of the NCI report, 1999, executive summary",
+          "excerpt": "further epidemiologic studies will be necessary to clarify the extent to which Nevada tests increased the incidence of thyroid cancer",
+          "shows": "What is missing."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Federal law pays people who lived downwind and later developed certain cancers, without making them prove the tests were the cause.",
+      "label": "well-documented",
+      "why": "The Justice Department, which runs the program, says so. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "provides partial restitution to individuals who developed certain serious illnesses following exposure to radiation from the U.S. nuclear weapons program",
+          "shows": "The law."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "RECA does not require claimants to prove causation.",
+          "shows": "No proof of cause."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "RECA provides qualifying Downwinders a one-time, lump sum payment of $100,000.",
+          "shows": "The payment today."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "The law covers downwind areas in Idaho, New Mexico, Utah and named counties of Arizona and Nevada, for 1951 to 1962.",
+      "label": "well-documented",
+      "why": "The Justice Department lists them, as the law stands after its 2025 renewal. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "The affected areas under RECA’s downwind provisions include the states of Idaho, New Mexico, and Utah, as well as the following counties",
+          "shows": "The areas."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "In any affected area for 1 year between January 21, 1951, and November 6, 1962",
+          "shows": "The period."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Justice, Radiation Exposure Compensation Act page",
+          "excerpt": "RECA was reauthorized under the One Big Beautiful Bill Act, Pub. L. 119-21, enacted on July 4, 2025.",
+          "shows": "The renewal."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}

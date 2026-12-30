@@ -1,0 +1,167 @@
+{
+  "event": "stonewall-uprising",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In the early hours of June 28, 1969, New York police raided the Stonewall Inn, and the people there resisted.",
+      "label": "established",
+      "why": "The presidential proclamation gives the account, and NBC News reports the same.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "On June 28, 1969, undercover police officers raided the Stonewall Inn around 1:15 a.m., after one of them witnessed the illegal sale of alcohol.",
+          "shows": "The raid."
+        },
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "Customers resisted the police by refusing to show identification or go into a bathroom so that a police officer could verify their sex.",
+          "shows": "The resistance."
+        },
+        {
+          "source": "s3",
+          "locator": "NBC News, June 6, 2019",
+          "excerpt": "The police were met with resistance, which then unfolded into a full-on rebellion.",
+          "shows": "NBC News."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Protests and clashes with police went on for several more days.",
+      "label": "established",
+      "why": "The proclamation and NBC News both say so.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "during the next week several more protests formed, and in some cases, led to new riots and confrontations with the police",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s3",
+          "locator": "NBC News, June 6, 2019",
+          "excerpt": "The uprising lasted several nights",
+          "shows": "NBC News."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "At the time, the law made much of gay life a crime: in New York people were arrested for same-sex dancing and kissing, and in some states sex between adults of the same sex could bring life in prison.",
+      "label": "established",
+      "why": "The proclamation describes the laws, and the National Park Service says the same in general terms.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "LGBT people were frequently arrested for acts such as same-sex dancing and kissing and wearing clothes of the perceived opposite gender",
+          "shows": "New York City."
+        },
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "adults of the same sex caught having consensual sex in their own home could receive sentences of up to life in prison or be confined to a mental institution",
+          "shows": "Some states."
+        },
+        {
+          "source": "s1",
+          "locator": "National Park Service, Stonewall National Monument",
+          "excerpt": "almost everything about living authentically as a lesbian, a bisexual person or a gay man was illegal",
+          "shows": "The National Park Service."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "Police often raided gay bars, and bars run by organized crime paid officers for warnings.",
+      "label": "well-documented",
+      "why": "The presidential proclamation says so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "The police frequently raided LGBT bars for illegally selling alcoholic drinks to \"homosexuals.\"",
+          "shows": "The raids."
+        },
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "LGBT bars operated by organized crime syndicates often paid off members of the police force and in return received tips about when raids were planned.",
+          "shows": "The payoffs."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Stonewall set off the modern movement for gay rights.",
+      "label": "well-documented",
+      "why": "The proclamation says many consider it the catalyst, and NBC News says it is widely credited as the spark. This is a judgment about cause that the sources themselves state with care; organizing had gone on before it.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "The Stonewall Uprising is considered by many to be the catalyst that launched the modern LGBT civil rights movement.",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "building on the work of many before",
+          "shows": "Its caution."
+        },
+        {
+          "source": "s3",
+          "locator": "NBC News, June 6, 2019",
+          "excerpt": "is widely credited with being the spark that ignited the modern-day LGBTQ rights movement",
+          "shows": "NBC News."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Within a year the number of gay organizations in the country grew from about 50 to at least 1,500, and marches were held to mark the anniversary.",
+      "label": "well-documented",
+      "why": "The presidential proclamation gives the figures. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Presidential Proclamation, Establishment of the Stonewall National Monument, June 24, 2016",
+          "excerpt": "One year later, the number of LGBT organizations in the country had grown from around 50 to at least 1,500, and Pride Marches were held in a number of large cities to commemorate the Stonewall Uprising.",
+          "shows": "The proclamation."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "In June 2019 New York's police commissioner apologized and said the department's actions had been wrong.",
+      "label": "well-documented",
+      "why": "NBC News reported his words that day. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "NBC News, June 6, 2019",
+          "excerpt": "“What happened should not have happened. The actions taken by the NYPD were wrong, plain and simple,”",
+          "shows": "The commissioner's words."
+        },
+        {
+          "source": "s3",
+          "locator": "NBC News, June 6, 2019",
+          "excerpt": "“The actions and the laws were discriminatory and oppressive, and for that, I apologize.”",
+          "shows": "The apology."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import { date, clock, year } from './words.js';
 
 const R = window.OAResearch, ES = R.lang() === 'es', L = ES ? 'es' : 'en', tr = (en, es) => ES ? es : en, $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
 if (ES) { document.documentElement.lang = 'es'; for (const e of all('[data-es]')) e.textContent = e.dataset.es; for (const e of all('[data-es-label]')) { e.setAttribute('aria-label', e.dataset.esLabel); if (e.title) e.title = e.dataset.esLabel; } }
-$('tt-lang').value = L; $('tt-lang').addEventListener('change', e => { if (R.write(R.keys.lang, e.target.value)) location.reload(); });
 const stage = $('tt-stage'), view = $('tt-view'), slide = $('tt-slide'), calm = matchMedia('(prefers-reduced-motion: reduce)'), S = { bench: null, choice: null, v: 0, L, playing: false, stars: [] }; let list = [], set, names, dirty = true, tilt, worst = {};
 const num = S.num = (v, k = 0) => v.toLocaleString(L, { minimumFractionDigits: k, maximumFractionDigits: k }), starAt = (name, tt) => star(set, names.find(s => s[1] === name)[0], tt), day = d => date(calendar(d), L);
 S.color = T => { let a = -.4, b = 2; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (4600 * (1 / (.92 * m + 1.7) + 1 / (.92 * m + .62)) > T) a = m; else b = m; } return `rgb(${tint(a).map(c => Math.round(c * 255))})`; };
