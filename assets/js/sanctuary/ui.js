@@ -117,6 +117,14 @@ function apart() {
 }
 const range = (label, value, input, name) => el('label', { class: 's-range' }, label, el('input', { type: 'range', name, min: 0, max: 100, step: 5, value: Math.round(value * 100), oninput: e => input(e.target.value / 100) }));
 
+// The air of the place. It stays folded until someone wants it, or has changed it. Only what can be seen here and now is offered.
+let airy = null;
+function airs() {
+  const open = airy ?? Object.values(S.air).some(v => v !== .5), wet = OPEN.includes(S.place) && S.weather !== 'clear', one = (k, name) => range(name, S.air[k], v => { S.air[k] = v; room?.breathe(S.air); save(); }, 'air-' + k);
+  return el('div', { class: 's-apart' }, btn(say('The air', 'El aire'), () => { airy = !open; draw(); }, { class: 's-link s-more', 'aria-expanded': String(open), 'data-more': 'air' }),
+    open && el('div', { class: 's-mix', role: 'group', 'aria-label': say('The air', 'El aire') }, !still() && one('draft', say('Draft that moves the flames', 'Corriente que mueve las llamas')), room?.at?.air && one('dust', say('Specks floating in the light', 'Motas que flotan en la luz')), wet && one('weather', S.weather === 'rain' ? say('How hard it rains', 'Cuánto llueve') : say('How thick the mist is', 'Cómo de espesa es la niebla')),
+      el('p', { class: 's-hint' }, say('The middle is as the place has it.', 'El centro es como lo tiene el lugar.'))));
+}
 /* ---------- Panels ---------- */
 const PANELS = {
   place: ['Place', () => [
@@ -153,7 +161,7 @@ const PANELS = {
     !S.flat && !hall.on() && el('div', {}, ['sky', 'newgrange'].includes(S.place) ? el('p', { class: 's-hint' }, t(S.place === 'sky' ? 'This place has the real night sky, so it keeps its own light.' : 'This place has its own sunrise, so it keeps its own light.')) : [choice(t('Time of day'), 'hour', HOURS.map(h => [h, t({ place: 'As the place has it', clock: 'By your clock', dawn: 'Dawn', day: 'Day', dusk: 'Dusk', night: 'Night' }[h])]), S.hour, v => { S.hour = v; save(); room?.setHour(v); draw(); }), S.hour === 'clock' && el('p', { class: 's-hint s-after' }, t('It follows the clock of your device and changes slowly while you are here.')),
       choice(t('Color of the light'), 'tint', TINTS.map(k => [k, t(TINT[k]), k !== 'own' && el('i', { class: 's-swatch is-tint-' + k })]), S.tint, v => { S.tint = v; save(); room?.setMood(S); }, 's-cloths'),
       choice(t('The light falls'), 'from', FROMS.map(k => [k, t({ place: 'As the place has it', left: 'From the left', right: 'From the right', front: 'From the front', back: 'From behind', above: 'From above' }[k])]), S.from, v => { S.from = v; save(); room?.setMood(S); })]),
-    !S.flat && !hall.on() && el('div', {}, range(t('Candlelight'), S.glow, v => { S.glow = v; save(); room?.setMood(S); }, 'glow'), ownLight() && btn(t('Back to the light of the place'), () => { const was = moodOf(S); Object.assign(S, moodOf({})); lit(); save(); draw(); toast(t('The light is as the place has it'), () => { Object.assign(S, was); lit(); save(); draw(); }); }, { class: 's-link s-relight' })),
+    !S.flat && !hall.on() && el('div', {}, range(t('Candlelight'), S.glow, v => { S.glow = v; save(); room?.setMood(S); }, 'glow'), ownLight() && btn(t('Back to the light of the place'), () => { const was = moodOf(S); Object.assign(S, moodOf({})); lit(); save(); draw(); toast(t('The light is as the place has it'), () => { Object.assign(S, was); lit(); save(); draw(); }); }, { class: 's-link s-relight' }), airs()),
     jump(t('Sound'), choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')], ['stream', t('A stream')], ['birds', t('Birds')], ['mix', t('Several at once')]], S.sound, v => { if (v === 'mix' && !Object.keys(S.mix).length) S.mix = { [S.sound === 'none' || S.sound === 'mix' ? 'fire' : S.sound]: .8 }; S.sound = v; sound.level(S.volume, S.mute); sound.play(v, S.mix); save(); draw(); })),
     S.sound === 'mix' && el('div', { class: 's-mix', role: 'group', 'aria-label': t('Several at once') }, SOUNDS.slice(1).map(k => range(t(HEARD[k]), S.mix[k] || 0, v => { v ? S.mix[k] = v : delete S.mix[k]; sound.play('mix', S.mix); save(); }))),
     range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), apart(),
