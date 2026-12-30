@@ -43,8 +43,8 @@ async function fullLesson(viewport) {
     for (const f of ['events.json', 'expansion.json', 'good.json']) for (const e of await get(f)) y[e.id] = parseInt(e.date.start, 10);
     window.__years = y;
   });
-  await page.evaluate(() => document.getElementById('start-tour-top').click());
-  await page.click('[data-lesson="native-nations"]'); await page.waitForTimeout(400);
+  await page.click('#discover-journeys'); await page.click('[data-jo-tab=lesson]');
+  await page.click('[data-journey="lesson:native-nations"]'); await page.click('#journeys [data-jo=go]'); await page.waitForTimeout(400);
   const T = n => `${p.name}: ${n}`;
   check(await p.count() === 11, T('map holds only the 11 lesson stops'), await p.count());
   await p.shot('intro');

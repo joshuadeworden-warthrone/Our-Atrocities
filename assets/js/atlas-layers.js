@@ -179,8 +179,8 @@
   /* ---------- The panel ---------- */
   function panel() {
     $('oal-panel').innerHTML = '<h3>' + esc(T('What the map shows')) + '</h3>' + ROWS.map(function (r) {
-      return '<label class="oal-row"><input type="checkbox" data-layer="' + r.id + '">' + mark(r.id) + '<span><b>' + esc(T(r.name)) + '</b> <em data-count="' + r.id + '"></em><small>' + esc(T(r.hint)) + '</small></span></label>';
-    }).join('') + '<label class="oal-row is-years"><input type="checkbox" id="oal-years"><span><b>' + esc(T('Only places from the years on the timeline')) + '</b></span></label>' +
+      return '<label class="oal-row">' + mark(r.id) + '<span><b>' + esc(T(r.name)) + '</b> <em data-count="' + r.id + '"></em><small>' + esc(T(r.hint)) + '</small></span><input type="checkbox" class="oa-switch" role="switch" data-layer="' + r.id + '"></label>';
+    }).join('') + '<label class="oal-row is-years"><span><b>' + esc(T('Only places from the years on the timeline')) + '</b></span><input type="checkbox" class="oa-switch" role="switch" id="oal-years"></label>' +
       '<p id="oal-status" class="oa-layer-hint" role="status"></p><div id="oal-list"><button type="button" class="oal-now" aria-expanded="false" aria-controls="oal-places"></button><ul id="oal-places" hidden></ul></div><p class="oa-layer-hint">' + esc(T('The museums, memorials and sites are a first selection, most of them from UNESCO’s World Heritage List. An empty area does not mean that nothing happened there.')) + '</p>';
     $('oal-panel').addEventListener('change', function (ev) {
       var k = ev.target.getAttribute('data-layer'); if (k) turn(k, ev.target.checked); else if (ev.target.id === 'oal-years') { byYears = ev.target.checked; choose(); }

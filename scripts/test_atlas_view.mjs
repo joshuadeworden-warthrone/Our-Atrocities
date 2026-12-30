@@ -22,7 +22,7 @@ async function layout() {
   const page = await open('#from=1992&view=map', { width: 1440, height: 900 });
   await page.waitForSelector('#oa-flat-markers [data-cluster]');
   // Layers sits in the last space of the map buttons on phones, and a panel may cover what it replaces only if that is hidden.
-  const parts = ['#timeline', '#legend', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel summary', '#oam-now', '#discover', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
+  const parts = ['#timeline', '#legend', '#oa-atlas-status', '.oa-view-switch', '.oa-map-control', '#oa-layer-panel>summary', '#oam-now', '#discover', '#oa-cluster-tray', '#filters.open', '.first-hint', '.foot'];
   const bad = [];
   for (const state of ['', 'cluster', 'filters', 'borders', 'borders cluster', 'discover']) {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -57,11 +57,11 @@ async function layout() {
   for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const what of ['list', 'layers']) {
     await page.setViewportSize({ width, height });
     if (what === 'list') { await page.locator('#oa-atlas-status-open').click(); await page.locator('#oa-atlas-list .oa-record-row').first().waitFor(); }
-    if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel summary').click(); }
+    if (what === 'layers') { if (width < 701) continue; await page.locator('#oa-layer-panel>summary').click(); }
     await page.waitForTimeout(300);
     const look = () => page.evaluate(sel => { const a = document.querySelector(sel).getBoundingClientRect(); return ['#timeline', ...(sel === '#filters' && innerWidth > 900 ? ['.oa-view-switch', '#oa-atlas-status'] : [])].filter(s => { const e = document.querySelector(s); if (!e.checkVisibility()) return false; const b = e.getBoundingClientRect(); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1; }); }, what === 'list' ? '#oa-atlas-list' : '.oa-layer-content');
     let hit = await look(); for (let k = 0; hit.length && k < 20; k++) { await page.waitForTimeout(250); hit = await look(); } // a slow machine moves the timeline late. A real overlap stays, and fails
-    if (what === 'layers') await page.locator('#oa-layer-panel summary').evaluate(e => e.parentElement.removeAttribute('open'));
+    if (what === 'layers') await page.locator('#oa-layer-panel>summary').evaluate(e => e.parentElement.removeAttribute('open'));
     if (what === 'list') await page.locator('#close-filters').click();
     assert.deepEqual(hit, [], `${what} at ${width}x${height}`);
   }

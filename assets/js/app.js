@@ -477,8 +477,19 @@
     link: function () { return location.href.split('#')[0].replace(/[^/]*$/, 'atlas.html') + hashOf(); }, hash: hashOf, copy: function (b) { copyView(b); },
     regions: function () { return Object.keys(REGIONS); }, places: placeList, place: choosePlace, begin: startFrom, frame: function () { picked = true; frameEvents(shown, shown[0]); }, discover: discover, way: function () { return way; },
     glimpse: glimpse, all: showAll, get totals() { return totals; }, list: function () { discover(''); openResearch('records'); }, within: regionOfCountry,
-    lessons: function () { return photosIn.catch(function () {}).then(function () { var used = {}; return lessonList().map(function (l) { var c = lessonCover(l, used); if (c) used[c.src] = 1; return { key: l.key, title: l.def.title, n: l.steps.length, cover: c }; }); }); }, lesson: function (key) { discover(''); startTour(key); },
-    expeditions: function () { return getJson('data/atlas/expeditions.json').then(function (d) { return d.expeditions; }); }, expedition: function (id) { openExpedition(id); }
+    lessons: function () { return photosIn.catch(function () {}).then(lessonCards); }, lesson: function (key, again) { discover(''); if (again) resetLesson(key); startTour(key, !again); },
+    // The page opens at the press, or the browser would stop it as a pop-up. The full texts then arrive in it.
+    worksheet: function (key) {
+      var w = window.open('', '_blank'); if (!w) return false; w.document.write('<p style="font:16px sans-serif;margin:40px">' + esc(L('Preparing the worksheet…', 'Preparando la hoja…')) + '</p>');
+      Promise.all((tours[key].steps || []).map(function (s) { return s.event && brief[s.event] ? fillRecord(s.event).catch(function () {}) : null; })).then(function () { openWorksheet(key, w); });
+      return true;
+    },
+    part: addPart,
+    lessonLink: function (key, b) { copyText(siteBase() + 'atlas.html#lesson=' + key, b, L('Link copied', 'Enlace copiado')); },
+    journeyTab: function () { var t = journeyTab; journeyTab = ''; return t; },
+    expeditions: function () { return Promise.all([getJson('data/atlas/expeditions.json'), getJson('data/atlas/film-places.json').catch(function () { return { films: [] }; }), window.OAMotion && window.OAMotion.ready ? window.OAMotion.ready().catch(function () {}) : null]).then(function (d) { return d[0].expeditions.concat(d[1].films); }); }, expedition: function (id, stop) { openExpedition(id, stop); },
+    closeUps: function () { return window.OAMotion && window.OAMotion.places ? window.OAMotion.places() : []; },
+    land: function () { return placeFeatures ? placeFeatures.countries : []; }, preview: previewStops, borders: function (y) { if (window.OABorders) window.OABorders.set(y); }
   };
   function hashOf() { var p = new URLSearchParams(filterHash()); ['event', 'person'].forEach(function (k) { p.delete(k); }); return '#' + p.toString().replace(/%2C/g, ',').replace(/%7C/g, '|'); }
 
@@ -488,6 +499,7 @@
     var up = shelfUp();
     if (mode === 'period') { mode = ''; openTimeline(!document.body.classList.contains('timeline-open')); if (document.body.classList.contains('timeline-open')) $('t-from').focus({ preventScroll: true }); }
     else if (mode) { if (mode === way && mode !== 'narrow') mode = ''; openTimeline(false); }
+    if (way === 'journeys' && mode !== way) glimpse('');   // a journey that was only looked at leaves the Earth as it was
     way = mode; $('discover').hidden = !mode; document.body.classList.toggle('discover-open', !!mode);
     Array.prototype.forEach.call(document.querySelectorAll('[data-discover]'), function (b) { var k = b.getAttribute('data-discover'); if (k !== 'period') b.setAttribute('aria-expanded', String(k === mode)); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-way]'), function (d) { d.hidden = d.getAttribute('data-way') !== mode; });
@@ -502,7 +514,7 @@
     if (document.body.classList.contains('timeline-open') === on) return;
     if (!on) landed = false;
     document.body.classList.toggle('timeline-open', on); $('discover-period').setAttribute('aria-expanded', String(on));
-    if (on) eraCounts();
+    if (on) { eraCounts(); researchPart().then(function (R) { if (document.body.classList.contains('timeline-open')) R.discover('period'); }).catch(function () {}); }
     timelineRoom(); syncTimeline(); shelfMoved();
   }
   // Countries and states a reader can name, with how many records stand in each.
@@ -642,11 +654,13 @@
             updateAtlasLabels();
           }
           modernPolygons = states.concat(countries);   // the globe opens over the United States
+          // The surface of every land is there to be pointed at. Only the one under the pointer is drawn: drawing the clear ones too took more than half of the work of every frame.
+          var cap = function (color, opacity) { return new window.THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: opacity, side: window.THREE.DoubleSide, forceSinglePass: true, visible: opacity > 0 }); };
+          var capMaterials = { none: cap('#000000', 0), state: cap('#e0a458', .42), country: cap('#e0a458', .26) };
           globe.polygonAltitude(function (d) { return d.properties.kind === 'state' ? 0.005 : 0.004; })
-            .polygonCapColor(function (d) {
-              if (d !== hovered) return 'rgba(0,0,0,0)';
-              return d.properties.kind === 'state' ? 'rgba(224,164,88,0.22)' : 'rgba(255,255,255,0.08)';
-            })
+            // a color of some kind is what gives a land a surface at all; its look comes from the material
+            .polygonCapColor(function () { return '#000000'; })
+            .polygonCapMaterial(function (d) { return d !== hovered ? capMaterials.none : d.properties.kind === 'state' ? capMaterials.state : capMaterials.country; })
             .polygonSideColor(function () { return null; })   // no side walls: they cannot be seen
             .polygonStrokeColor(function (d) { return !bordersVisible?'rgba(0,0,0,0)':d.properties.kind === 'state' ? 'rgba(201,164,106,0.33)' : 'rgba(210,221,231,0.33)'; })
             .polygonLabel(function (d) {
@@ -656,7 +670,7 @@
             .onPolygonHover(function (d) {
               if (d && d.properties.kind === 'country' && d.properties.name === 'United States of America' && hovered && hovered.properties.kind === 'state') return;
               hovered = d || null;
-              globe.polygonCapColor(globe.polygonCapColor());
+              globe.polygonCapMaterial(globe.polygonCapMaterial());
             })
             .onPolygonClick(function (d, ev, at) {
               if(window.OAAtlas&&window.OAAtlas.suppressGeography(ev))return;
@@ -759,6 +773,7 @@
       clear: function () { if (tour.active) endTour(true); if (!$('story').hidden) closeStory(); if (window.OAAtlas) window.OAAtlas.closeGroup(); showTopics(false); },
       open: function (id) { openStory(id, { noFly: true }); },
       stop: function () { flight++; if (globe) globe.controls().autoRotate = false; },
+      room: function () { if (state.borders == null) openTimeline(false); },   // the World panel takes the place of the timeline
       settle: function () { settledMarkers = null; updateAtlasLabels(); scheduleMarkerSeparation(); }
     });
   }
@@ -822,8 +837,7 @@
       expeditionsIn = addPart('expeditions').then(function () { return window.OAExpeditions.start(expeditionHost, stamp()); });
       expeditionsIn.catch(function () { expeditionsIn = null; });
     }
-    var b = $('open-expeditions'); b.setAttribute('aria-busy', 'true');
-    expeditionsIn.then(function () { b.removeAttribute('aria-busy'); window.OAExpeditions.open(id, stop, line); }, function () { location.href = (film ? 'museum/' : 'expeditions/') + (id || 'the-road-to-the-bomb') + '.html'; });
+    expeditionsIn.then(function () { window.OAExpeditions.open(id, stop, line); }, function () { location.href = (film ? 'museum/' : 'expeditions/') + (id || 'the-road-to-the-bomb') + '.html'; });
   }
   function expeditionLink() {   // #expedition=<id>.<stop>, or #film=<id>.<scene>.<line> from a documentary
     var m = /[#&]expedition=([\w-]+)(?:\.(\d+))?/.exec(location.hash), f = /[#&]film=([\w-]+)(?:\.([\w-]+))?(?:\.(\d+))?/.exec(location.hash);
@@ -945,7 +959,7 @@
   // Nothing is drawn behind a panel that covers the Earth.
   var restTimer = 0, resting = false;
   function covered() {
-    return !$('about').hidden || !$('lessons').hidden || document.body.classList.contains('cluster-expanded');
+    return !$('about').hidden || document.body.classList.contains('cluster-expanded');
   }
   function rest() {
     if (!globe || !globe.pauseAnimation) return;
@@ -955,7 +969,7 @@
   }
   function watchCover() {
     var o = new MutationObserver(rest); o.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-    ['about', 'lessons'].forEach(function (id) { o.observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
+    ['about'].forEach(function (id) { o.observe($(id), { attributes: true, attributeFilter: ['hidden'] }); });
     window.addEventListener('resize', rest);
   }
   // A group that comes back, because a filter or the timeline went there and back, brings its own element with it.
@@ -1573,9 +1587,13 @@
     // What a clean Earth is for, in one line. The stylesheet shows it only while the map is empty and nothing is open.
     var hint = document.createElement('div');
     hint.className = 'first-hint';
-    hint.innerHTML = '<span>' + esc(L('Turn the Earth and choose a country, or start from the menu below.', 'Gira la Tierra y elige un país, o empieza por el menú de abajo.')) + '</span><button type="button">' + esc(L('Show the records', 'Mostrar los registros')) + '</button>';
+    hint.innerHTML = '<span><b>' + esc(L('Open a subject to begin', 'Abre un tema para empezar')) + '</b>' + esc(L('Choose Now, History, Secrets Exposed and more. You can also turn the Earth and press a country.', 'Elige Ahora, Historia, Secretos revelados y más. También puedes girar la Tierra y pulsar un país.')) + '</span><button type="button" class="primary" data-hint="subjects">' + esc(L('Open the subjects', 'Abrir los temas')) + '</button><button type="button" data-hint="all">' + esc(L('Show every record', 'Mostrar todos los registros')) + '</button><i aria-hidden="true"></i>';
     document.body.appendChild(hint);
-    hint.querySelector('button').addEventListener('click', showEverything);
+    hint.querySelector('[data-hint=all]').addEventListener('click', showEverything);
+    hint.querySelector('[data-hint=subjects]').addEventListener('click', function () { discover('subject'); $('discover-subject').focus({ preventScroll: true }); });
+    // The arrow of the tip stands over the button it speaks of, however wide the menu is.
+    var aim = function () { var b = $('discover-subject').getBoundingClientRect(), t = hint.getBoundingClientRect(); if (t.width) hint.style.setProperty('--aim', Math.max(22, Math.min(t.width - 22, b.left + b.width / 2 - t.left)) + 'px'); };
+    if (window.ResizeObserver) new ResizeObserver(aim).observe(hint); window.addEventListener('resize', aim);
     return close;
   }
   function refreshColors() {
@@ -2125,35 +2143,18 @@
     for (var j = 0; j < l.steps.length; j++) if (l.steps[j].image) return l.steps[j].image;
     return null;
   }
-  function renderLessons() {
-    var color = function (t) { return (typeInfo[t] || {}).color || '#e0a458'; };
-    $('lessons-body').innerHTML = lessonList().map(function (l) {
-      var n = l.steps.length, p = loadProgress(l.key);
-      var at = Math.max(0, Math.min(n, p.done ? n : p.i + 1));
-      var pct = Math.round(at / n * 100);
-      var cta = p.done ? 'Review' : at > 0 ? 'Continue: stop ' + Math.min(n, at + (p.i >= 0 ? 0 : 1)) + ' of ' + n : 'Start';
-      var g = window.OATypeIcons ? window.OATypeIcons.svg(l.def.icon) : '';
-      var cover = lessonCover(l);
-      var art = '<div class="lesson-art" style="--c:' + color(l.def.icon) + '"><span class="lesson-glyph">' + g + '</span>' +
-        (cover ? '<img src="' + esc(cover.src.replace(/^(assets\/photos\/.+)\.webp$/, '$1-small.webp')) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
-        (p.done ? '<span class="lesson-done">Completed</span>' : '') + '</div>';
-      var chapters = [];
+  // What the Journeys shelf shows of a lesson (atlas-journeys.js draws it).
+  function lessonCards() {
+    var used = {};
+    return lessonList().map(function (l) {
+      var c = lessonCover(l, used), p = loadProgress(l.key), n = l.steps.length, chapters = []; if (c) used[c.src] = 1;
       l.steps.forEach(function (s) { if (s.chapter && chapters.indexOf(s.chapter) === -1) chapters.push(s.chapter); });
-      return '<article class="lesson-card" style="--c:' + color(l.def.icon) + '">' + art +
-        '<div class="lesson-info"><span class="eyebrow">' + n + ' stops · about ' + Math.max(5, n * 2) + ' min</span>' +
-        '<h3>' + esc(l.def.title) + '</h3><p>' + esc(l.def.blurb || '') + '</p>' +
-        ((l.def.learn || []).length ? '<ul class="learn">' + l.def.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-        (chapters.length > 1 ? '<p class="chapters">' + chapters.map(esc).join(' · ') + '</p>' : '') +
-        '<div class="lesson-progress" aria-label="' + pct + '% complete"><span style="width:' + pct + '%"></span></div>' +
-        '<button type="button" class="primary" data-lesson="' + esc(l.key) + '">' + esc(cta) + '</button>' +
-        ' <button type="button" class="link" data-worksheet="' + esc(l.key) + '">Printable worksheet</button>' +
-        ' <button type="button" class="link" data-lesson-link="' + esc(l.key) + '">Copy link to this lesson</button>' +
-        (at > 0 ? ' <button type="button" class="link" data-restart="' + esc(l.key) + '">Start over</button>' : '') +
-        '</div></article>';
-    }).join('') || '<p class="notes">Lessons will appear here once their events are on the map.</p>';
+      return { key: l.key, title: l.def.title, n: n, cover: c, blurb: l.def.blurb || '', learn: l.def.learn || [], chapters: chapters, done: !!p.done, at: p.done ? n : Math.max(0, Math.min(n, p.i + 1)),
+        stops: l.steps.map(function (s) { return { id: s.event._stop ? '' : s.event.id, title: s.event.title, when: s.event.date.display || '', chapter: s.chapter || '', lat: s.event._stop ? s.event.location.lat : plat(s.event), lng: s.event._stop ? s.event.location.lng : plng(s.event) }; }) };
+    });
   }
   // Teacher mode: a print-ready worksheet with an answer key on its own page.
-  function openWorksheet(key) {
+  function openWorksheet(key, w) {
     var def = tours[key]; if (!def) return;
     var steps = tourSteps(def, key), base = siteBase();
     var lines = function (n) { return '<div class="lines">' + new Array(n + 1).join('<span></span>') + '</div>'; };
@@ -2183,30 +2184,15 @@
       '<p>' + esc(def.intro || '') + '</p>' + ((def.learn || []).length ? '<p><b>You will learn:</b></p><ul>' + def.learn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       body + '<section class="key"><h1>Answer key</h1><ol style="list-style:none;padding:0">' + (keyRows.join('') || '<li>Open questions only: answers vary.</li>') + '</ol>' +
       '<p class="meta">Every summary comes from the event\'s full story, which links to court records, government archives and scholarship. Site: ' + esc(base) + '</p></section></body></html>';
-    var w = window.open('', '_blank');
-    if (!w) { alert('Allow pop-ups to open the worksheet.'); return; }
     w.document.open(); w.document.write(html); w.document.close();
   }
-  function openLessons() {
+  function openLessons(key) {
     closeAboutPanel();
     if (tour.active) endTour();
-    renderLessons();
-    discover(''); $('lessons').hidden = false;
-    var b = $('lessons-body').querySelector('button'); if (b) b.focus();
+    if (way === 'journeys') discover('');
+    journeyTab = 'lessons:' + (typeof key === 'string' ? key : ''); discover('journeys');
   }
-  function setupLessons() {
-    $('lessons-close').addEventListener('click', function () { $('lessons').hidden = true; });
-    $('lessons').addEventListener('click', function (ev) {
-      if (ev.target === $('lessons')) { $('lessons').hidden = true; return; }
-      var ws = ev.target.closest('[data-worksheet]');
-      if (ws) { openWorksheet(ws.getAttribute('data-worksheet')); return; }
-      var b = ev.target.closest('[data-lesson]'), r = ev.target.closest('[data-restart]');
-      var ln = ev.target.closest('[data-lesson-link]');
-      if (ln) { copyText(siteBase() + 'atlas.html#lesson=' + ln.getAttribute('data-lesson-link'), ln, 'Link copied'); return; }
-      if (r) { resetLesson(r.getAttribute('data-restart')); startTour(r.getAttribute('data-restart'), false); }
-      else if (b) startTour(b.getAttribute('data-lesson'), true);
-    });
-  }
+  var journeyTab = '';
   function loadProgress(name) {
     try { return JSON.parse(localStorage.getItem('oa-tour-' + name + '-pos')) || { i: -1 }; }
     catch (e) { return { i: -1 }; }
@@ -2292,7 +2278,6 @@
     if (tour.active) endTour(true);
     if (window.OAExpeditions) window.OAExpeditions.end(true);
     closeAboutPanel();
-    $('lessons').hidden = true;
     $('story').hidden = true; state.event = ''; state.person = '';
     if (window.OAAtlas) window.OAAtlas.closeCluster(false);
     $('filters').classList.remove('open'); document.body.classList.remove('filters-open'); $('toggle-filters').setAttribute('aria-expanded', 'false');
@@ -2573,7 +2558,6 @@
       var s = tour.steps[tour.i]; if (s) openStory(s.event.id, { noFly: true });
     });
     $('tour-all').addEventListener('click', function () { tour.showAll = !tour.showAll; update(); renderMapNote(); });
-    $('start-tour-top').addEventListener('click', openLessons);
     $('about-tour').addEventListener('click', openLessons);
     document.addEventListener('keydown', function (ev) {
       if (!tour.active || !$('story').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
@@ -2636,6 +2620,13 @@
       if (to && globe) { var p = globe.pointOfView(); turnedFrom = turnedFrom || { lat: p.lat, lng: p.lng }; turnTo({ lat: to[0], lng: to[1] }); }
     } finally { state = was; shown = all; answer = keptAnswer; answerKey = keptKey; }
   }
+  // A journey that is only looked at shows its stops on the Earth. Null brings back what was there.
+  function previewStops(stops) {
+    if (!stops) { glimpse(''); return; }
+    var ids = {}; stops.forEach(function (s) { if (s.id) ids[s.id] = 1; }); glimpsed = true; totals = null; mapped = events.filter(function (e) { return ids[e.id]; }); setNodes(mapped); if (window.OAAtlas) window.OAAtlas.update(mapped, state.event, null);
+    var x = 0, y = 0, z = 0, rad = Math.PI / 180; stops.forEach(function (s) { if (s.lat == null) return; var c = Math.cos(s.lat * rad); x += c * Math.cos(s.lng * rad); y += c * Math.sin(s.lng * rad); z += Math.sin(s.lat * rad); });
+    if (globe && (x || y || z)) { var p = globe.pointOfView(); turnedFrom = turnedFrom || { lat: p.lat, lng: p.lng }; turnTo({ lat: Math.max(-50, Math.min(55, Math.atan2(z, Math.hypot(x, y)) / rad)), lng: Math.atan2(y, x) / rad }); }
+  }
   function chooseTotal(t) { glimpsed = false; picked = true; if (totals && totals.length === 1) { showAll(); frameEvents(shown, shown[0]); return; } choose(t.total, [t.name]); frameEvents(shown, shown[0]); }
   function totalElement(t) {
     var el = document.createElement('div'), word = window.OAPrefs && window.OAPrefs.t ? window.OAPrefs.t(t.name) : t.name; el.className = 'oa-total-anchor'; el.total = t;
@@ -2694,7 +2685,6 @@
     var closeAbout = setupAbout();
     closeAboutPanel = closeAbout;
     setupTour();
-    setupLessons();
     setupTopics();
     renderLegend();
     if (window.OAAtlas) window.OAAtlas.connect({
@@ -2796,7 +2786,6 @@
     if (/[#&]lessons\b/.test(location.hash)) openLessons();
     if (lessonLink) startTour(lessonLink, true);
     if (expedition) { writeHash(); openExpedition(expedition.id, expedition.stop, expedition.line, expedition.film); }
-    $('open-expeditions').addEventListener('click', function () { openExpedition(); });
     window.addEventListener('hashchange', function () {
       knownHash = location.hash;
       var trip = /[#&]travel=([\w-]+)/.exec(location.hash);
@@ -2818,7 +2807,7 @@
       var sm = $('share-modal'), od = $('otd');
       if (sm && !sm.hidden) { window.OACards.close(); return; }
       if (od && !od.hidden) { od.hidden = true; return; }
-      if (!$('about').hidden) closeAbout(); else if (!$('lessons').hidden) $('lessons').hidden = true; else if ($('filters').classList.contains('open') && ($('story').hidden || $('filters').contains(document.activeElement))) { closeFilters(); $('toggle-filters').focus(); } else if (way) { var b = document.querySelector('[data-discover="' + way + '"]'); discover(''); b.focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
+      if (!$('about').hidden) closeAbout(); else if ($('filters').classList.contains('open') && ($('story').hidden || $('filters').contains(document.activeElement))) { closeFilters(); $('toggle-filters').focus(); } else if (way) { var b = document.querySelector('[data-discover="' + way + '"]'); discover(''); b.focus(); } else if (!$('story').hidden) closeStory(); else if (tour.active) endTour();
     });
   }
 

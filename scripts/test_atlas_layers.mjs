@@ -70,7 +70,7 @@ function data() {
 async function desktop() {
   const page = await open('#at=39,-98,2.3', { width: 1440, height: 900 });
   assert(!page.asked.some(u => /atlas-layers|layers\.json/.test(u)), 'the layers were loaded before anyone asked');
-  await page.click('#oa-layer-panel summary'); await page.waitForSelector('#oal-panel [data-layer=events]:checked');
+  await page.click('#oa-layer-panel>summary'); await page.waitForSelector('#oal-panel [data-layer=events]:checked');
   assert.equal(await page.locator('#oal-panel [data-layer]:checked').count(), 1, 'only the events are on at first');
   await layer(page, 'memorials'); await has(page, 'memorials'); await shot(page, 'layers-america');
   await layer(page, 'sites'); await has(page, 'sites'); await shot(page, 'layers-panel');
@@ -94,11 +94,11 @@ async function desktop() {
   await browser.close();
   // Movements of people load only when asked for, and their lines go with them.
   const moves = await open('#at=39,-98,2.3&layers=memorials', { width: 1440, height: 900 }); await has(moves, 'memorials'); assert(!moves.asked.some(u => /moves\.json/.test(u)), 'the movements were loaded before anyone asked');
-  await moves.click('#oa-layer-panel summary'); await layer(moves, 'moves'); await has(moves, 'moves'); await moves.waitForFunction(() => document.querySelectorAll('#oal-ways .oal-way').length > 3); await moves.click('#oa-layer-close'); await apart(moves, 50);
+  await moves.click('#oa-layer-panel>summary'); await layer(moves, 'moves'); await has(moves, 'moves'); await moves.waitForFunction(() => document.querySelectorAll('#oal-ways .oal-way').length > 3); await moves.click('#oa-layer-close'); await apart(moves, 50);
   await moves.evaluate(() => OALayers.open('moves:armenians-1915')); await moves.waitForFunction(() => document.querySelectorAll('#oal-ways .is-open .oal-head').length === 2); await moves.waitForTimeout(500); await shot(moves, 'layers-moves');
   assert.match(await moves.innerText('#oal-card'), /Forced removal\. From Eastern Anatolia to Syrian desert, Iraq\.[\s\S]*does not show the route[\s\S]*Holocaust Memorial Museum/);
   assert(await moves.evaluate(() => { const c = document.querySelector('#oal-card').getBoundingClientRect(); return [...document.querySelectorAll('#oal-ways .is-open .oal-head')].every(h => { const r = h.getBoundingClientRect(); return r.left > c.right && r.right < innerWidth && r.top > 0 && r.bottom < innerHeight; }); }), 'both ends are in view beside the card');
-  await moves.click('#oal-card .oal-close, #oal-card [data-do=close]'); await moves.click('#oa-layer-panel summary'); await layer(moves, 'moves'); await moves.waitForFunction(() => !document.querySelector('#oal-ways path')); await browser.close();
+  await moves.click('#oal-card .oal-close, #oal-card [data-do=close]'); await moves.click('#oa-layer-panel>summary'); await layer(moves, 'moves'); await moves.waitForFunction(() => !document.querySelector('#oal-ways path')); await browser.close();
   // Closer in: photographs, credited, and never one that shows the dead or injured.
   const near = await open('#at=44,20,.5&layers=photos.good', { width: 1440, height: 900 }); await has(near, 'photos'); await has(near, 'good'); await apart(near, 50); await shot(near, 'layers-near');
   const skip = Object.keys(json('data/card-photos.json').skip), pictures = await near.evaluate(() => OALayers.shown().filter(k => k.startsWith('photos:')));
@@ -115,13 +115,13 @@ async function flat() {
 }
 async function phone() {
   const page = await open('#at=35,20,1.6&layers=memorials.sites', { width: 390, height: 844 }, { hasTouch: true, isMobile: true }); await has(page, 'sites'); await apart(page, 24);
-  await page.click('#oa-layer-panel summary'); await page.waitForSelector('#oal-panel [data-layer=events]'); await shot(page, 'layers-phone');
+  await page.click('#oa-layer-panel>summary'); await page.waitForSelector('#oal-panel [data-layer=events]'); await shot(page, 'layers-phone');
   assert(await page.evaluate(() => { const c = document.querySelector('.oa-layer-content'); return c.scrollWidth <= c.clientWidth && c.getBoundingClientRect().right <= innerWidth; }), 'the panel is wider than the phone');
   await page.click('#oa-layer-close'); await page.evaluate(() => OALayers.open('memorials:auschwitz')); await page.waitForTimeout(900); await shot(page, 'layers-phone-card');
   assert(await page.evaluate(() => { const m = document.querySelector('.oal-mark.is-open:not(.is-away)').getBoundingClientRect(), c = document.querySelector('#oal-card').getBoundingClientRect(); return m.top < c.top && c.right <= innerWidth; }), 'the card hides its own place');
 }
 async function spanish() {
-  const page = await open('#at=35,20,1.6&layers=films.close', { width: 1024, height: 768 }, { locale: 'es-ES' }); await has(page, 'films'); await page.click('#oa-layer-panel summary');
+  const page = await open('#at=35,20,1.6&layers=films.close', { width: 1024, height: 768 }, { locale: 'es-ES' }); await has(page, 'films'); await page.click('#oa-layer-panel>summary');
   const text = await page.innerText('#oal-panel'); assert.match(text, /Yacimientos arqueológicos/); assert.doesNotMatch(text, /\b(the|places|years|when)\b/i);
   await page.evaluate(() => OALayers.open('films:origins-of-belief-gobekli')); assert.match(await page.innerText('#oal-card'), /Ver esta escena/); await shot(page, 'layers-spanish');
   await page.evaluate(() => OALayers.open('moves:partition-1947')); await page.waitForFunction(() => /ambas direcciones/.test(document.querySelector('#oal-card').textContent)); assert.match(await page.innerText('#oal-card'), /No muestra la ruta[\s\S]*29 de diciembre de 2026/);
