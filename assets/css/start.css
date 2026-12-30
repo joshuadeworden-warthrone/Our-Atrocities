@@ -1,19 +1,40 @@
-/* Start Here (start.html). It shares the doors, the questions and the record of the day with vault.css. */
-.start h1{margin:-.08em 0 0}
+/* Start Here (start.html). It shares the questions, the record of the day and its neighbours with vault.css. */
 .start h2{margin:0}
-.start .st-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,72px);align-items:start;padding:clamp(34px,5vw,80px) 0 clamp(26px,3.4vw,52px)}
-.st-hero .vault-lead{margin:0 0 14px;max-width:26em;text-wrap:pretty}
-.st-hero p:not([class]){margin:0;max-width:60ch;font-size:16px;line-height:1.65;color:#d2cabd}
-.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:22px 0 0}
+.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0 0}
 .st-go .btn{width:auto;margin:0}
-.st-go>a:not(.btn),.st-links a{display:inline-block;padding:8px 0}
-.st-language{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-.st-language select{min-height:40px;padding:6px 10px;border:1px solid #443e36;border-radius:7px;background:#151412;color:var(--text)}
-.start .vault-begin{padding-top:0}.start .vault-begin h2{text-align:left;margin-bottom:20px}
-.start :is(.st-read,.vault-ask,.st-learn,.st-places){border-top:1px solid var(--line);margin:0 var(--edge);padding:clamp(28px,3.4vw,50px) 0 clamp(34px,4vw,56px)}
-.st-read>header p,.start .vault-ask>p{margin:8px 0 24px;max-width:62ch;font-size:16px;color:#d2cabd}
-.start .vault-ask h2{font:500 clamp(25px,2.4vw,34px)/1.2 var(--serif);color:var(--text)}
+.start :is(.st-read,.vault-ask,.st-here,.st-places,.st-care){margin-block:0;margin-inline:var(--edge);padding:clamp(40px,5vw,84px) 0 0}
 
+/* The letter is the opening: it stands at full size and runs off the edge of the page. */
+.start>.st-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);column-gap:clamp(30px,4.6vw,88px);height:clamp(560px,46vw,760px);margin-inline:0;padding-left:var(--edge);border-bottom:1px solid var(--line)}
+.st-welcome{align-self:center;padding:34px 0}
+.start h1{margin:0 0 20px;font-size:clamp(56px,6.4vw,112px);line-height:.94;letter-spacing:-.045em}
+.st-hero .vault-lead{margin:0 0 16px;max-width:25em;font-size:clamp(20px,1.65vw,27px);text-wrap:pretty}
+.st-welcome p:not([class]){margin:0;max-width:56ch;font-size:16px;line-height:1.65;color:#d2cabd}
+.st-hero figure{position:relative;margin:0;min-width:0}
+.st-hero figure>a{position:absolute;inset:0}
+.st-hero figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.st-hero figcaption{position:absolute;right:0;bottom:0;padding:7px max(14px,1vw) 8px 14px;border-radius:8px 0 0;background:#161413eb;color:#d2cabd}
+.st-hero figcaption a{color:inherit}
+
+/* What is here: the eight parts. The larger the picture, the more there is behind it. */
+.st-here ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
+.st-here li{margin:0;grid-column:span 3}
+.st-here :is(.is-vault,.is-web){grid-column:span 7}.st-here :is(.is-atlas,.is-people){grid-column:span 5}
+.st-here a{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid #443e36;border-radius:12px;background:#161413;color:var(--text);text-decoration:none;transition:border-color .2s,background .2s}
+.st-here a:is(:hover,:focus-visible){border-color:var(--accent);background:#201d1a}
+.st-pic{display:block;width:100%;height:clamp(150px,13vw,215px);object-fit:cover;background:#11100f;transition:filter .2s}
+.st-here :is(.is-vault,.is-atlas,.is-people,.is-web) .st-pic{height:clamp(200px,21vw,350px)}
+.st-here a:hover .st-pic{filter:brightness(1.12)}
+.is-vault .st-pic{filter:brightness(1.5)}.is-vault a:hover .st-pic{filter:brightness(1.7)}
+.st-says{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 20px 18px;font-size:15px;line-height:1.5;color:#d2cabd}
+.st-name{display:flex;align-items:center;gap:12px;color:var(--text)}
+.st-name img{flex:none;width:44px;height:44px;object-fit:contain}
+.st-name b{font:500 clamp(20px,1.5vw,25px)/1.15 var(--serif)}
+.st-here :is(.is-vault,.is-atlas,.is-people,.is-web) .st-name b{font-size:clamp(24px,2vw,33px)}
+.st-says small{margin-top:auto;padding-top:4px;font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+
+.st-read>header p,.start .vault-ask>p{margin:10px 0 24px;max-width:66ch;font-size:16px;line-height:1.6;color:#d2cabd;text-wrap:pretty}
+.start .vault-ask h2,.start .st-places h2{font:500 clamp(25px,2.4vw,34px)/1.2 var(--serif);color:var(--text)}
 /* A real record, with a note beside each of its parts. The left side is the record; the notes hang on a line to the right. */
 .st-record{--note:clamp(230px,29vw,400px)}
 .st-record>header{display:grid;grid-template-columns:clamp(150px,21vw,300px) minmax(0,1fr);gap:26px;align-items:end;margin-right:calc(var(--note) + 34px);padding:22px 24px;border:1px solid #443e36;border-bottom:0;border-radius:10px 10px 0 0;background:#161413}
@@ -21,7 +42,7 @@
 .st-record figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
 .st-record figcaption{margin-top:7px}
 .st-record h3{font-size:clamp(28px,3.1vw,46px);line-height:1.08;margin:6px 0 0;text-wrap:balance}
-.st-record h3 a{color:var(--text);text-decoration:none}.st-record h3 a:hover{color:#f1d4a8;text-decoration:underline;text-decoration-thickness:1px}
+.st-record h3 a{color:var(--text);text-decoration:none}.st-record h3 a:hover{color:#f1d4a8}
 .st-record dl{margin:0}
 .st-part{display:grid;grid-template-columns:minmax(0,1fr) var(--note);column-gap:34px}
 .st-part dt{grid-column:1;padding:16px 24px 2px;border:solid #443e36;border-width:1px 1px 0;background:#161413;font:600 14px/1.4 var(--sans);color:var(--accent)}
@@ -33,23 +54,41 @@
 .st-note::before{content:"";position:absolute;top:12px;right:100%;width:34px;border-top:1px solid var(--accent)}
 .st-label{display:inline-block;padding:3px 11px;border:1px solid #7fae8f;border-radius:6px;color:#b9dcc5;font:600 14px/1.5 var(--sans)}
 
-.st-learn ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,38px)}
-.st-learn h3{font-size:22px;line-height:1.25;margin:0 0 6px}
-.st-learn p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
-.st-care{display:grid;grid-template-columns:96px minmax(0,1fr);gap:26px;align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-top:1px solid var(--line)}
-.st-care p{margin:8px 0 0;max-width:66ch;font-size:16px;line-height:1.65;color:#d2cabd}
-.st-links{display:flex;flex-wrap:wrap;gap:0 24px}
-.st-places>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px clamp(16px,2vw,30px);margin-top:22px}
-.st-places h3{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--accent);margin:0 0 6px}
-.st-places ul{list-style:none;margin:0;padding:0}
-.st-places a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:62px;padding:7px 0;color:var(--text);text-decoration:none}
-.st-places img{width:40px;height:40px;object-fit:contain}
-.st-places b{display:block;font-weight:600;line-height:1.3}
-.st-places small{display:block;font-size:13px;line-height:1.35;color:var(--muted)}
-.st-places a:is(:hover,:focus-visible) b{color:#f1d4a8;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1150px){.st-places>div{grid-template-columns:repeat(3,minmax(0,1fr))}.st-learn ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st-trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;margin-top:26px}
+.st-trust p{margin:0;max-width:52ch;color:#d2cabd}
+
+.start .vault-side{grid-template-columns:36% minmax(0,1fr);column-gap:0;overflow:hidden;border:1px solid #443e36;border-radius:12px;background:#161413;transition:border-color .2s,background .2s}
+.start .vault-side:is(:hover,:focus-within){border-color:var(--accent);background:#201d1a}
+.start .vault-side img{border-radius:0}
+.start .vault-side :is(h3,p){margin-inline:18px 16px}
+.start .vault-side h3{margin-top:15px}.start .vault-side .vault-credit{margin-bottom:14px}
+.start>.vault-more{margin-top:clamp(40px,5vw,84px);padding-bottom:0}
+.st-learn,.st-places ul{list-style:none;margin:clamp(18px,2vw,28px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st-learn li,.st-places li{margin:0}
+.st-learn a,.st-places a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;height:100%;padding:13px 16px;border:1px solid #443e36;border-radius:10px;background:#161413;color:var(--muted);font-size:14px;line-height:1.45;text-decoration:none;transition:border-color .2s,background .2s}
+.st-learn a:is(:hover,:focus-visible),.st-places a:is(:hover,:focus-visible){border-color:var(--accent);background:#201d1a}
+.st-learn img,.st-places img{width:44px;height:44px;object-fit:contain}
+.st-learn b{display:block;margin-bottom:2px;font:500 18px/1.25 var(--serif);color:var(--text)}
+.st-places b{display:block;font-weight:600;font-size:15px;line-height:1.3;color:var(--text)}
+.st-places small{display:block;font-size:13px;line-height:1.35}
+.st-places ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-search{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 0 20px;padding:7px 7px 7px 16px;border:1px solid #5a5146;border-radius:11px;background:#11100f}
+.st-search:focus-within{border-color:var(--accent)}
+.st-search .theia-eye{position:static;flex:none;transform:none}
+.st-search input{flex:1;min-width:0;min-height:46px;border:0;outline:0;background:none;color:var(--text);font-size:17px}
+.st-search .btn{flex:none;width:auto;margin:0;min-height:46px;padding-inline:24px;font-size:15px}
+.st-care{display:grid;grid-template-columns:96px minmax(0,1fr);gap:26px;align-items:center}
+.st-care p:not(.st-go){margin:8px 0 0;max-width:66ch;font-size:16px;line-height:1.65;color:#d2cabd}
+.st-care .st-go{margin-top:16px}
+.start .vault-pictures{margin-top:clamp(40px,5vw,84px)}
+@media(max-width:1150px){.st-places ul{grid-template-columns:repeat(3,minmax(0,1fr))}.st-here li{grid-column:span 6}.st-here :is(.is-vault,.is-web,.is-atlas,.is-people){grid-column:span 6}.st-pic{height:200px}}
+@media(max-width:900px){
+.start>.st-hero{display:block;height:auto;padding:0}
+.st-welcome{padding:26px var(--edge) 26px}
+.st-hero figure{height:clamp(250px,62vw,440px)}
+.st-learn,.st-places ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:760px){
-.start .st-hero{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:26px}
 .st-record>header{margin-right:0;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px}
 .st-part{display:block}
 .st-part dt{padding:16px 16px 2px}
@@ -58,7 +97,18 @@
 .st-note::before{top:4px;bottom:16px;left:16px;right:auto;width:0;border-top:0;border-left:2px solid var(--accent)}
 .st-part:last-child .st-shown{border-bottom-width:0;border-radius:0}
 .st-part:last-child .st-note{border-bottom-width:1px;border-radius:0 0 10px 10px}
-.st-places>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 .st-care{grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}.st-care img{width:64px;height:64px}
 }
-@media(max-width:520px){.st-places>div,.st-learn ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+.start h1{font-size:clamp(50px,16vw,68px);margin-bottom:14px}
+.st-here ul{gap:11px}
+.st-here li,.st-here :is(.is-vault,.is-web,.is-atlas,.is-people){grid-column:1/-1}
+.st-here :is(.is-vault,.is-web,.is-atlas,.is-people) .st-pic{height:44vw}
+.st-here :is(.is-academy,.is-museum,.is-observatory,.is-workspace) a{display:grid;grid-template-columns:32% minmax(0,1fr)}
+.st-here :is(.is-academy,.is-museum,.is-observatory,.is-workspace) .st-pic{height:100%;min-height:150px;contain:size}
+.st-says{padding:12px 15px 14px;gap:5px}.st-name{gap:10px}.st-name img{width:36px;height:36px}
+.st-learn,.st-places ul{grid-template-columns:minmax(0,1fr);gap:8px}
+.st-hero .st-go .btn,.st-trust .btn{flex:1 1 auto}
+.st-search{padding-left:12px}.st-search .btn{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){.st-here a,.st-pic,.st-learn a,.st-places a{transition:none}}

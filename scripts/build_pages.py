@@ -328,8 +328,8 @@ def archive_stats(events):
 START = {}  # the parts of Start Here that vault_front has made
 
 def vault_front(page_html, events, people):
-    """Fill the Evidence Vault's page: its counts, its eras and the credits of the wall. What welcomes a visitor (the questions, the record of
-    the day, the lesson and the person, all from data/vault-front.json) goes to Start Here: it is kept in START for scripts/build_start.py."""
+    """Fill the Evidence Vault's page: its counts, the document of the day, its eras and the credits of the wall. What welcomes a visitor (the questions, the record of
+    the day, the lesson and the person, from data/vault-front.json) goes to Start Here: it is kept in START for scripts/build_start.py."""
     read = lambda name: json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
     cfg, cards, media, tours = read("vault-front.json"), read("card-photos.json"), read("media.json")["events"], read("tours.json")
     by_id, folk = {e["id"]: e for e in events}, {p["id"]: p for p in people}
@@ -376,6 +376,7 @@ def vault_front(page_html, events, people):
         "searches": "".join(f'<li><a href="index.html?q={quote(q["ask"])}" data-finds="{e_(q["finds"])}"><img src="assets/img/vault-ask/{e_(q["finds"])}.webp" alt="" width="176" height="176"><span data-es="{e_(q["es"])}">{e_(q["ask"])}</span></a></li>' for q in cfg["searches"]),
         "documents": "".join(dict.fromkeys(documents)),
         "kept": vault_kept(events),
+        "papers": vault_papers(cfg["papers"]["list"], by_id),
         "human-cost": f'<b data-es="El costo humano.">Human Cost.</b> <span data-es="{sum(p["status"] == "published" for p in people)} historias publicadas de personas detrás de los registros.">{sum(p["status"] == "published" for p in people)} published life stories of the people behind the records.</span>',
         "faces": "".join(f"<li>{e_(n)}. {link(m)}{licence(m)}</li>" for n, m in faces),
         "days": "".join(days),
@@ -434,12 +435,35 @@ def record_page(ev, base, desc, body, jsonld):
 PERIODS = [("ancient", -99999, 1499, "Before 1500", "Antes de 1500"), ("early", 1500, 1799, "1500 to 1799", "1500 a 1799"), ("1800", 1800, 1899, "1800 to 1899", "1800 a 1899"),
            ("1900", 1900, 1945, "1900 to 1945", "1900 a 1945"), ("cold", 1946, 1991, "1946 to 1991", "1946 a 1991"), ("modern", 1992, 99999, "1992 to today", "1992 a hoy")]
 
+def vault_papers(chosen, by_id):
+    """In the Vault, between Theia and the collections: a real document, another one each day. The line that matters is marked on the page itself."""
+    from build_vault_wall import paper_box
+    both = lambda en, sp, tag="span", more="": f'<{tag}{more} data-es="{e_(sp)}">{e_(en)}</{tag}>'
+    out = []
+    for p in chosen:
+        d = json.loads((ROOT / f"data/documents/{p['id']}.json").read_text(encoding="utf-8"))
+        if by_id.get(d["record"], {}).get("status") != "published": raise SystemExit(f"data/vault-front.json: the record of {p['id']} is not published")
+        page, _, marks = paper_box(p)
+        text = " ".join(l["t"] for l in page["lines"][p["lines"][0]:p["lines"][1] + 1])
+        plain = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+        if not p.get("translated") and plain(p["says"]) not in plain(text): raise SystemExit(f"data/vault-front.json: {p['id']} does not say {p['says']!r} in the marked lines: {text!r}")
+        marked = "".join(f'<i style="left:{x:.1f}%;top:{y:.1f}%;width:{w:.1f}%;height:{h:.1f}%"></i>' for x, y, w, h in marks)
+        alt = {"en": f"Part of the page: {d['title']['en']}. The line that is marked is quoted beside it.", "es": f"Parte de la página: {d['title']['es']}. La línea marcada se cita al lado."}
+        out.append(f'<article class="vault-paper-day" hidden><figure><div class="vault-paper-page"><img src="assets/img/vault-paper/{e_(p["id"])}.webp" alt="{e_(alt["en"])}" data-es-alt="{e_(alt["es"])}" width="1280" height="545" loading="lazy">{marked}</div>'
+                   f'<figcaption><a href="{e_(d["url"])}" target="_blank" rel="noopener">{both(d["holder"]["name"], d["holder"]["name_es"])}</a></figcaption></figure>'
+                   f'<div><blockquote>{both("“" + p["says"] + "”", "«" + p["es"] + "»", "p")}</blockquote>'
+                   f'<p class="vault-paper-who">{both(d["who"]["en"], d["who"]["es"])}. {both(d["date"]["en"], d["date"]["es"])}.{" " + both("Our translation from the German.", "Traducción nuestra del alemán.") if p.get("translated") else ""}</p>{both(d["why"]["en"], d["why"]["es"], "p")}'
+                   f'<p class="vault-paper-go"><a class="btn primary" href="events/{e_(d["record"])}.html">{both("See the record it helps prove", "Ver el registro que ayuda a probar")}</a><a class="btn" href="documents/{e_(p["id"])}.html">{both("Read the whole document", "Leer el documento completo")}</a></p></div></article>')
+    return (f'<section class="vault-paper" aria-labelledby="paper-h">{both("Today’s document", "El documento de hoy", "h2", " id=" + chr(34) + "paper-h" + chr(34))}{"".join(out)}</section>'
+            "<script>(function(){var all=document.querySelectorAll('.vault-paper-day');all[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%all.length].hidden=false;})();</script>"
+            "<noscript><style>.vault-paper-day:first-of-type{display:grid!important}</style></noscript>")
+
 def vault_kept(events):
     """In the Vault: the records by era, beside the themes."""
     both = lambda en, sp: f'<span data-es="{e_(sp)}">{e_(en)}</span>'
     eras = "".join(f'<li><a href="index.html?period={k}" data-era="{k}">{both(en, sp)}<small>{sum(lo <= year(e) <= hi for e in events)}</small></a></li>' for k, lo, hi, en, sp in PERIODS)
     return (f'<section class="vault-kept" id="eras" aria-labelledby="eras-h"><h3 id="eras-h">{both("By era", "Por época")}</h3><ul class="vault-eras">{eras}</ul>'
-        f'<p class="vault-eras-all"><a href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
+        f'<p class="vault-eras-all"><a class="btn" href="events/index.html">{both("Every record in one plain list", "Todos los registros en una lista simple")}</a></p></section>')
 
 def index_body(events):
     """All events grouped by era, then by how the U.S. relates to them; good actions listed last."""
@@ -766,6 +790,19 @@ def main():
     import build_theia_index
     n, m, size = build_theia_index.build()
     print(f"Wrote data/theia-index.json: {n} entries, {m} personal stories, {size // 1024} KB")
+
+    raise_versions()
+
+# Pages with parts written by hand. sanctuary.html raises its own.
+BY_HAND = ("index", "transparency", "teachers", "report", "web", "workspace", "collections", "glossary", "methodology", "atlas", "source", "corrections", "originals-opening", "people/index")
+
+def raise_versions():
+    """A changed style or script must never be read from a visitor's older copy: give every hand-written page the current version."""
+    for name in BY_HAND:
+        path = ROOT / f"{name}.html"
+        old = path.read_text(encoding="utf-8")
+        new = re.sub(r"(assets/(?:css|js|vendor)/[\w/.-]+\.(?:css|m?js)\?v=)\d{8}[a-z]", rf"\g<1>{ASSET_V}", old)
+        if new != old: path.write_text(new, encoding="utf-8")
 
 if __name__ == "__main__":
     main()

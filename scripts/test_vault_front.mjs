@@ -11,10 +11,19 @@ try{
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.waitForSelector('.record-card');
   // The order of the page is the order of the work: ask, choose a collection, see what it holds, read the results, then how they were checked.
-  const order=['#library-search','#library-categories','#themes','#vault-counts','#library-results','#method'];
+  const order=['#library-search','.vault-paper','#library-categories','#themes','#vault-counts','#library-results','#method'];
   assert.deepEqual(await page.evaluate(o=>[...o].sort((a,b)=>document.querySelector(a).getBoundingClientRect().top-document.querySelector(b).getBoundingClientRect().top),order),order,`the order at ${width}`);
   assert.equal(await page.locator('.vault-door,.vault-day,.vault-ask').count(),0,'the welcome lives on Start Here');assert.equal(await page.locator('.vault-new a').getAttribute('href'),'start.html');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`no sideways scrolling at ${width}`);
+  // It opens on Now, the first collection: that is where to begin, not a filter. The address stays clean and the totals are the whole archive's.
+  const tiles=page.locator('#library-categories button'),shown=()=>page.locator('#library-count').textContent().then(t=>parseInt(t)),every=JSON.parse(readFileSync(new URL('../data/archive-stats.json',import.meta.url))).records;
+  assert.deepEqual(await tiles.evaluateAll(l=>l.map(b=>b.dataset.libraryCategory+(b.getAttribute('aria-pressed')==='true'?'*':''))),['now*','history','covert','claims','good','killers']);
+  assert.equal(await shown(),await tiles.first().locator('small').textContent().then(Number));assert.equal(new URL(page.url()).search,'');assert.equal(await page.locator('#active-filters button').count(),0);assert(await page.locator('.vault-whole').isVisible());
+  // One document a day, with its line marked on the page, a way to its record and to the whole of it.
+  assert.equal(await page.locator('.vault-paper-day:visible').count(),1);assert(await page.locator('.vault-paper-day:visible i').count()>0);assert.equal(await page.locator('.vault-paper-day:visible .vault-paper-go a.btn').count(),2);
+  // Nothing is only underlined text: every link outside a sentence, a credit or the footer has a shape of its own.
+  const bare=()=>page.evaluate(()=>[...document.querySelectorAll('main a,main button')].filter(e=>e.offsetParent&&e.textContent.trim()&&!e.closest('figcaption,.vault-pictures,.vault-credit,.record-media,.st-record header')&&getComputedStyle(e).textDecorationLine==='underline').map(e=>e.textContent.trim()));
+  assert.deepEqual(await bare(),[]);
   // With nothing chosen the page draws the same totals that were written into it; then they follow what is listed.
   const totals=()=>page.locator('#vault-counts b').evaluateAll(l=>l.map(b=>+b.textContent.replace(/,/g,''))),stamped=[...readFileSync(new URL('../index.html',import.meta.url),'utf8').match(/<!-- counts:start -->(.*?)<!-- counts:end -->/s)[1].matchAll(/<b>([\d,]+)/g)].map(m=>+m[1].replace(/,/g,''));
   assert.deepEqual(await totals(),stamped);assert(await page.locator('#library-narrow').isHidden(),'nothing is suggested before something is chosen');
@@ -23,6 +32,12 @@ try{
   assert.equal((await totals())[0],await page.locator('[data-library-category="claims"] small').textContent().then(Number));assert.match(await page.locator('#vault-counts').textContent(),/ of \d+ records/);
   // A suggestion made from the list leaves exactly as many records as it says.
   const hint=page.locator('#library-narrow button').first(),left=await hint.locator('small').textContent();await hint.click();await page.waitForFunction(n=>document.querySelector('#library-count').textContent.startsWith(n+' '),left);
+  // Choosing Now again is the opening view; a link to every record still lists them all; a link to Now stays a filter.
+  await page.goto(base+'?category=history');await page.waitForSelector('.record-card');await page.click('[data-library-category="now"]');await page.waitForFunction(()=>!location.search);
+  await page.goto(base+'?category=');await page.waitForFunction(n=>document.querySelector('#library-count').textContent.startsWith(n+' '),every);await page.waitForFunction(()=>/category=/.test(location.search));
+  await page.goto(base+'?category=now');await page.waitForSelector('.record-card');assert.match(page.url(),/category=now/);
+  // A period, chosen from the opening view, looks through every record and not only through Now.
+  await page.goto(base);await page.waitForSelector('.record-card');await page.click('#mobile-filters');await page.selectOption('#filter-period','ancient');await page.waitForFunction(()=>location.search==='?period=ancient');assert.equal(await shown(),await page.locator('[data-era="ancient"] small').textContent().then(Number));
   await page.goto(base);await page.waitForSelector('.record-card');
   await page.fill('#library-query','Tuskegee');await page.waitForSelector('.vault-browsing');
   assert(await page.locator('.vault-lead').isHidden(),'a search shows its results under the search box');
@@ -154,18 +169,29 @@ try{
   await page.goto(link('stored','Another','atlas.html#other'));await count(JSON.parse(readFileSync(new URL('../data/archive-stats.json',import.meta.url))).records);assert.match(await page.locator('#set-note').textContent(),/All the records are shown/);
   await page.locator('#set-note a').last().click();await page.waitForSelector('.vault-lead',{state:'visible'});assert.deepEqual(errors,[]);await page.close();
  }
- // Start Here: a way in for a newcomer, with everything the Vault's front page used to show.
+ // Every document that can be the day's has its picture, its record and its page.
+ {
+  const page=await browser.newPage();await page.goto(base);const all=await page.locator('.vault-paper-day').evaluateAll(l=>l.map(e=>[e.querySelector('img').getAttribute('src'),...[...e.querySelectorAll('.vault-paper-go a')].map(a=>a.getAttribute('href'))]));
+  assert(all.length>=5);for(const u of all.flat())assert.equal((await page.request.get(base+u)).status(),200,u);
+  // Dressing the page for another day shows another document.
+  const day=async t=>{const p=await browser.newPage();await p.clock.setFixedTime(new Date(t));await p.goto(base);const q=await p.locator('.vault-paper-day:visible img').getAttribute('src');await p.close();return q;};
+  assert.notEqual(await day('2027-01-04T12:00:00'),await day('2027-01-05T12:00:00'));await page.close();
+ }
+ // Start Here: what this place is, its eight main parts, how a record is made, and a first thing to do.
  for(const [width,es] of [[1280,0],[820,1],[390,0],[320,1]]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
   if(es)await page.addInitScript(()=>localStorage.setItem('oa-research-language','"es"'));
   await page.goto(base+'start.html');await page.waitForFunction(()=>window.OAResearch);
   assert.equal(await page.locator('h1').textContent(),es?'Empiece aquí':'Start Here');
+  assert.deepEqual(await page.locator('.st-here a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['index.html','atlas.html','people/index.html','web.html','academy.html','museum.html','observatory.html','workspace.html']);
+  for(const text of await page.locator('.st-says small').allTextContents())assert(text.trim().length>5&&!/undefined|NaN|\b0 /.test(text),'a real figure: '+text);
+  assert.equal(await page.locator('main select').count(),0,'the language is chosen in the menu');
   assert.equal(await page.locator('.vault-day:visible').count(),1);assert.equal(await page.locator('.vault-side:visible').count(),2,'a lesson and one person');
-  assert.deepEqual(await page.locator('.vault-door h3 a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['atlas.html','web.html','people/index.html']);
   const first=await page.locator('.vault-day:visible h3').textContent();await page.click('#vault-another');assert.notEqual(await page.locator('.vault-day:visible h3').textContent(),first);
   assert.equal(await page.locator('.st-part').count(),5);for(const text of await page.locator('.st-shown').allTextContents())assert(text.trim().length>8,'every part of the opened record says something: '+text);
+  assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('main a,main button')].filter(e=>e.offsetParent&&e.textContent.trim()&&!e.closest('figcaption,.vault-pictures,.vault-credit')&&getComputedStyle(e).textDecorationLine==='underline').map(e=>e.textContent.trim())),[],'no button is only underlined text');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`no sideways scrolling at ${width}`);
-  await page.selectOption('#start-language',es?'en':'es');if(!es)await page.waitForFunction(()=>document.querySelector('h1').textContent==='Empiece aquí');
+  await page.fill('.st-search input','Tuskegee');await page.click('.st-search button');await page.waitForURL(/index\.html\?q=Tuskegee/);await page.waitForSelector('.vault-browsing .record-card');
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('Passed the Vault home page, Start Here and the old links.');
