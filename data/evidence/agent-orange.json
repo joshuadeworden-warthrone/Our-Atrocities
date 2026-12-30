@@ -1,0 +1,146 @@
+{
+  "event": "agent-orange",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "From 1961 to 1971 the U.S. military sprayed 18 to 20 million gallons of herbicides over southern Vietnam, 11 to 12 million of them Agent Orange.",
+      "label": "established",
+      "why": "The Congressional Research Service gives the figures, the Department of Veterans Affairs confirms the spraying, and a study in Nature gives the years.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "sprayed an estimated 18-20 million gallons of herbicides—including approximately 11-12 million gallons of Agent Orange",
+          "shows": "The Congressional Research Service."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Veterans Affairs, Agent Orange exposure page",
+          "excerpt": "The U.S. military sprayed millions of gallons of Agent Orange and other herbicides on trees and vegetation during the Vietnam War.",
+          "shows": "The Department of Veterans Affairs."
+        },
+        {
+          "source": "s2",
+          "locator": "Stellman and others, Nature 422, 2003, abstract",
+          "excerpt": "were sprayed by United States forces for military purposes during the Vietnam War (1961–1971)",
+          "shows": "The study in Nature."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "Agent Orange was contaminated with TCDD, the most toxic dioxin.",
+      "label": "established",
+      "why": "The Department of Veterans Affairs and the Congressional Research Service both say so.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Veterans Affairs, Agent Orange exposure page",
+          "excerpt": "which contained traces of 2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD)",
+          "shows": "The Department of Veterans Affairs."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Veterans Affairs, Agent Orange exposure page",
+          "excerpt": "TCDD is the most toxic of the dioxins and is classified as a human carcinogen by the Environmental Protection Agency.",
+          "shows": "Its toxicity."
+        },
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "a developmental toxicant and a probable human carcinogen according to the U.S. Environmental Protection Agency",
+          "shows": "The Congressional Research Service."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "Millions of Vietnamese were probably sprayed directly.",
+      "label": "well-documented",
+      "why": "A study in Nature found it from village census data. One source, and its own word is 'likely'.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Stellman and others, Nature 422, 2003, abstract",
+          "excerpt": "Hamlet census data reveal that millions of Vietnamese were likely to have been sprayed upon directly.",
+          "shows": "The study."
+        },
+        {
+          "source": "s2",
+          "locator": "Stellman and others, Nature 422, 2003, abstract",
+          "excerpt": "Estimates for the amount of dioxin sprayed are almost doubled.",
+          "shows": "It also raised the dioxin estimate."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "The U.S. government treats a list of cancers and other illnesses in its own veterans as linked to Agent Orange.",
+      "label": "well-documented",
+      "why": "The Department of Veterans Affairs lists them and presumes exposure for those who served in Vietnam. One source.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Veterans Affairs, Agent Orange exposure page",
+          "excerpt": "Certain cancers and other health problems are associated with exposure to Agent Orange or other herbicides during military service.",
+          "shows": "The department."
+        },
+        {
+          "source": "s1",
+          "locator": "U.S. Department of Veterans Affairs, Agent Orange exposure page",
+          "excerpt": "VA presumes that Veterans were exposed to Agent Orange or other herbicides if they served between January 9, 1962, and May 7, 1975",
+          "shows": "The presumption."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Former U.S. airbases at Bien Hoa, Da Nang and Phu Cat are contaminated with dioxin far above accepted levels.",
+      "label": "well-documented",
+      "why": "The Congressional Research Service reports it from environmental surveys. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "that are contaminated with TCDD well above internationally acceptable levels",
+          "shows": "The finding."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "From 2007 to 2019 Congress set aside nearly 255 million dollars for cleanup and health programs in Vietnam, and most went to cleaning Da Nang airport.",
+      "label": "well-documented",
+      "why": "The Congressional Research Service gives the amounts. One source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "Between fiscal years (FY) 2007 and 2019, Congress appropriated nearly $255 million to address these two issues.",
+          "shows": "The total."
+        },
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "Most of the appropriated funds have been used by USAID for the environmental cleanup of Danang airport",
+          "shows": "Where it went."
+        },
+        {
+          "source": "s3",
+          "locator": "Congressional Research Service, R44268, February 21, 2019",
+          "excerpt": "The funds have generally been used for disability assistance programs regardless of the cause of the disability",
+          "shows": "The health money."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
