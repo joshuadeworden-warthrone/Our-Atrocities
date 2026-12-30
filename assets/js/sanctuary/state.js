@@ -33,6 +33,9 @@ export const SOUNDS = ['none', 'fire', 'wind', 'rain', 'night', 'stream', 'birds
 // The visitor's own light. tint: the color of the light that falls into the place. from: where it falls from. glow: how bright the candles are, .5 as they were made. mix: several sounds at once, each with its own loudness.
 export const TINTS = ['own', 'white', 'warm', 'amber', 'rose', 'violet', 'moon', 'green'], FROMS = ['place', 'left', 'right', 'front', 'back', 'above'];
 const mood = m => ({ light: num(m?.light, 0, 1, .5), hour: one(m?.hour, HOURS, 'place'), tint: one(m?.tint, TINTS, 'own'), from: one(m?.from, FROMS, 'place'), glow: num(m?.glow, 0, 1, .5) });
+// The familiar beside the altar (familiar.js, company.js). The first color of each is the one it comes with.
+export const COATS = { cat: ['black', 'tabby', 'ginger', 'tuxedo'], owl: ['brown', 'gray', 'white'], raven: ['black', 'brown', 'white'] }, FAMILIARS = ['none', 'cat', 'owl', 'raven'];
+export const familiar = f => { const kind = one(f?.kind, FAMILIARS, 'none'), c = COATS[kind] || ['']; return { kind, coat: one(f?.coat, c, c[0]), name: words(f?.name, 40), side: one(f?.side, ['left', 'right'], 'right'), rest: f?.rest === true, voice: f?.voice === true }; };
 export const moodOf = s => mood(s);
 const mix = v => Object.fromEntries(SOUNDS.slice(1).map(k => [k, num(v?.[k], 0, 1, 0)]).filter(([, n]) => n));
 
@@ -224,13 +227,13 @@ function cleaned(s) {
     candles: candles(s.candles), cast: cast(s.cast), casts: lone(list(s.casts, MOST_CASTS).map(cast).filter(c => c && done(c))),
     entries: entries(s.entries), folders: folders(s.folders), reminders: list(s.reminders, MOST_REMINDERS).map(reminder).filter(Boolean), lights: list(s.lights, MOST_LIGHTS).map(light).filter(Boolean), people: list(s.people, MOST_PEOPLE).map(person).filter(Boolean),
     leaves: apiece(list(s.leaves, MOST_LEAVES).map(leaf)), chapters: chapters(s.chapters), book: { last: refs(s.book?.last, 6) }, learn: { last: slug(s.learn?.last), read: [...new Set((Array.isArray(s.learn?.read) ? s.learn.read : []).slice(0, 300).map(slug).filter(Boolean))] }, books: { last: slug(s.books?.last), marks: refs(s.books?.marks, 300).filter(r => r.startsWith('page:')), far: s.books?.far === true },
-    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit) };
+    calendar: { hide: [...new Set((Array.isArray(s.calendar?.hide) ? s.calendar.hide : []).slice(0, 60).filter(ofOurs))] }, copied: day(s.copied), sit: sit(s.sit), familiar: familiar(s.familiar) };
 }
 
 // The same visitor may have the Sanctuary open in several tabs, and one of them may run an older copy of this file. So a tab never writes its whole
 // memory over what is saved: it writes the parts that it changed and leaves the rest as it finds it, parts that it does not know included.
 // Give a new kind of data its own key at the top level. Raise V only when an older copy of this file must stop saving, and let needs() say when that is.
-const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
+const LISTS = ['saved', 'rituals', 'notes', 'spreads', 'readings', 'candles', 'casts', 'entries', 'folders', 'reminders', 'lights', 'people', 'blocks', 'leaves', 'chapters'], SINGLE = ['draft', 'tarot', 'table', 'cast', 'calendar', 'copied', 'desk', 'book', 'learn', 'books', 'familiar'], ALTAR = ['things', 'cloth', 'surface', 'session'];  // What tabs share as it happens. The other keys are settings, and each tab keeps its own until it is opened again.
 const LIMIT = { saved: MOST_SAVED, rituals: MOST_RITUALS, notes: MOST_NOTES, spreads: MOST_SPREADS, readings: MOST_READINGS, candles: MOST_CANDLES, casts: MOST_CASTS, entries: MOST_ENTRIES, folders: MOST_FOLDERS, reminders: MOST_REMINDERS, lights: MOST_LIGHTS, people: MOST_PEOPLE, blocks: MOST_BLOCKS, leaves: MOST_LEAVES, chapters: MOST_CHAPTERS };
 export const BIGGEST = 7e7;  // The largest file we open. The browser keeps about five million characters of this and forty million of drawings, so our own files are always smaller.
 export const plain = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x);  // Ids are made anew in every tab, so they never count as a change.

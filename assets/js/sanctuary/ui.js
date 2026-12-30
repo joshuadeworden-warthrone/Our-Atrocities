@@ -113,6 +113,7 @@ const PANELS = {
   place: ['Place', () => [
     // First, so that it is in reach without passing every place. The box keeps one height, so the places below do not jump.
     !S.flat && el('div', { class: 's-weather' }, OPEN.includes(S.place) ? choice(t('Weather'), 'weather', WEATHER.map(w => [w, t(w[0].toUpperCase() + w.slice(1))]), S.weather, v => { S.weather = v; save(); room?.setWeather(v); }) : el('p', { class: 's-hint' }, t('This place is indoors, so it has no weather.'))),
+    btn(t('A familiar'), () => to('familiar'), { class: 's-link' }),
     el('div', { class: 's-places', role: 'radiogroup', 'aria-label': t('Place') }, PLACES.map(p => el('label', {}, el('input', { type: 'radio', name: 'place', value: p, checked: S.place === p, onchange: () => { S.place = p; save(); go(p); draw(); tray.reveal(); } }), el('img', { src: `assets/sanctuary/place-${p}.webp`, alt: '', loading: 'lazy' }), el('span', {}, el('b', {}, say(DATA.places[p][0], DATA.places[p][1])), el('i', { class: 's-made' }, DATA.places[p][4] ? say(...DATA.kinds.rebuilt) : t('Imagined')), el('span', { class: 's-tells' }, say(DATA.places[p][2], DATA.places[p][3])))))),
     el('p', { class: 's-hint s-here' }, say(DATA.places[S.place][2], DATA.places[S.place][3])),  // On a phone, instead of a text under every picture
     S.place === 'sky' && el('p', { class: 's-hint' }, t('They are placed for the city whose clock you share. We never ask where you are. By day they are up there too, behind the light.'), ' ', el('a', { href: 'observatory.html' }, t('See them named in the Observatory'))),
@@ -244,6 +245,9 @@ async function daily() {
   catch (e) { dayFails = true; toast(t('This did not load. Check your connection and try again.')); draw(); }
 }
 async function session() { if (!await daily() || !inside || S.session || hall.on() || start?.on() || day.on()) return; $('.s-toast', app).replaceChildren(); bench.reset(); panel = null; asked = null; chosen = null; room?.choose(null); day.begin(); }
+// The familiar beside the altar (company.js)
+let pets; const petted = async () => { try { return pets ??= (await late('company')).company({ el, btn, choice, state: () => S, save, draw, toast, live, room: () => room }); } catch (e) { toast(t('This did not load. Check your connection and try again.')); } };
+PANELS.familiar = ['A familiar', () => pets ? pets.panel() : (petted().then(p => p && panel === 'familiar' && draw()), [el('p', { class: 's-hint' }, say('One moment', 'Un momento'))])];
 PANELS.people = ['People you remember', () => { if (day) return day.panel(); if (!dayFails) daily().then(d => d && panel === 'people' && draw()); return [el('p', { class: 's-hint' }, t(dayFails ? 'This did not load. Check your connection and try again.' : 'Opening')), dayFails && btn(t('Try again'), () => { dayFails = false; draw(); })]; }];
 async function people(id) { dayFails = false; panel = null; day?.show(id); open('people'); if (id && !day && await daily()) { day.show(id); draw(); } }
 
@@ -289,7 +293,7 @@ const saving = !!navigator.connection?.saveData, modest = saving || (navigator.d
 // The files of the room name each other one after another. Asking for all of them at once saves a phone several trips.
 function ahead() { for (const u of ahead.done ? [] : DATA.room) document.head.append(el('link', { rel: 'modulepreload', href: u })); ahead.done = true; }
 // Before anyone enters, the page shows our own first altar. The visitor's altar, with any names on it, appears only inside.
-function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setHour(s.hour); r.setMood(s); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
+function dress(r, mine) { const s = mine ? S : clean(null); r.setLight(s.light); r.setHour(s.hour); r.setMood(s); r.setSurface(s.surface); r.setCloth(s.cloth); r.setThings(s.things); r.keep(mine && s.familiar); if (mine && hall.on()) hall.paint(true); return r.setPlace(mine ? where() : s.place, s.weather); }
 let opening, gone; function openRoom() {
   if (room || S.flat) return Promise.resolve(!!room);
   return opening ??= (async () => {
@@ -374,7 +378,7 @@ const down = h => { const o = find(h.id); room?.hold(null); if (chosen) room?.ch
 const lift = e => { hands.delete(e.pointerId); if (!hold || !inside) return; const h = hold; if (h.pinch) { if (!hands.size) hold = null; return; } hold = null; canvas.style.cursor = ''; if (h.moved) { if (h.was) down(h); return; } if (e.type === 'pointercancel') return;
   if (hall.on()) { if (!hall.busy() && !app.classList.contains('is-quiet')) hall.touch(h.light); return; }
   if (atDesk) { if (h.desk && !app.classList.contains('is-quiet')) desk?.touch(h.desk); return; }
-  const o = h.id && find(h.id); if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); };
+  const o = h.id && find(h.id); if (o && bench.building() && (e.shiftKey || bench.several())) return bench.toggle(o.id); if (h.id === 'familiar') return petted().then(p => p?.touch(hush() ? null : () => to('familiar'))); if (!o) return choose(null); if (hush() || chosen === o.id) act(o); else choose(o.id); };
 canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
 canvas.addEventListener('wheel', e => { if (!inside || !room) return; e.preventDefault(); room.aim({ far: room.look.far * Math.exp(Math.sign(e.deltaY) * Math.min(80, Math.abs(e.deltaY)) * .0014) }); }, { passive: false });
 canvas.addEventListener('keydown', e => {

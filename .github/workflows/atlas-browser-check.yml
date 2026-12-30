@@ -280,7 +280,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-grimoire.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs desk draw tome learn books encyclopedia sheet
+          node scripts/test_sanctuary.mjs desk draw tome learn books encyclopedia sheet familiar
   # The Virtual Museum plays its film with sound in a browser without a graphics card.
   museum:
     runs-on: ubuntu-latest

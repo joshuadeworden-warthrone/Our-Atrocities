@@ -1,6 +1,7 @@
 // Quiet sounds, made here from filtered noise and sine waves. No recordings are used and nothing plays until the visitor asks.
 let ctx, out, now = null, volume = .5, mute = false;
 const wake = () => { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); level(volume, mute); };
+export const lend = () => { wake(); return { ctx, out }; };  // For the voice of a familiar (company.js)
 export function level(v, m) { volume = v; mute = m; if (ctx) out.gain.setTargetAtTime(m ? 0 : v * v, ctx.currentTime, .12); }
 
 function hiss(kind) {  // Eight seconds of noise, joined at the ends so that the loop cannot be heard

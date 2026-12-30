@@ -83,7 +83,7 @@ export class Room {
     const p = await (name === 'hall' ? hall : PLACE[name] || (await late('rooms')).ROOMS[name])(g, tex, this.rich());
     if (turn !== this.places) { drop(g); return false; }
     this.scene.fog ||= new T.FogExp2(0, .01); await this.ready(g); if (turn !== this.places) { drop(g); return false; }
-    this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
+    this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; if (this.friend) this.friend.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
@@ -157,6 +157,14 @@ export class Room {
     for (const c of this.at.hall.all()) { v.copy(c.v); v.y += (c.tall || .08) + .03; const near = v.distanceTo(this.cam.position); v.project(this.cam); if (v.z > 1) continue; const d = Math.hypot(b.left + (v.x + 1) / 2 * b.width - x, b.top + (1 - v.y) / 2 * b.height - y); if (d < Math.max(16, 90 / near) && (!best || d < best.d)) best = { id: c.id, d }; } return best?.id ?? null; }
   whereLight(id) { const c = this.at?.hall?.all().find(c => c.id === id); if (!c) return null; const v = c.v.clone(); v.y += (c.tall || .08) + .03; v.project(this.cam); const b = this.canvas.getBoundingClientRect(); return { x: b.left + (v.x + 1) / 2 * b.width, y: b.top + (1 - v.y) / 2 * b.height }; }
 
+  // The familiar beside the altar (familiar.js). It is fetched for those who chose one, and stands behind a corner of the altar, never on it.
+  async keep(f) {
+    const as = f && f.kind !== 'none' ? [f.kind, f.coat, f.kind === 'cat' && f.rest, this.level === 'high' ? 'high' : this.level === 'low' ? 'low' : 'balanced'].join() : ''; this.friendly = f;
+    if (as !== this.friendAs) { this.friendAs = as; let g = null; if (as) try { g = await (await late('familiar')).familiar({ ...f, level: as.split(',')[3] }); } catch (e) { if (this.friendAs === as) { this.friendAs = ''; this.events.dispatchEvent(new Event('missing')); } return; }
+      if (this.friendAs !== as) { g && drop(g); return; } if (this.friend) drop(this.friend); this.friend = g; if (g) this.scene.add(g); }
+    if (this.friend) { this.friend.userData.place(this.friendly, this.cam.position, this.cam.aspect < .8); this.friend.visible = !this.at?.hall; } this.changed(true);
+  }
+  greet() { this.friend?.userData.greet(this.cam.position); this.changed(); }
   setThings(list) { for (const id of [...this.items.keys()]) this.remove(id); this.wanted = new Map(); this.look.on = null; list.forEach(o => this.add(o)); }
   add(o) {  // Pieces that few altars have come in a file of their own. What is asked for meanwhile waits for it, unless it is taken away again.
     this.wanted ??= new Map(); if (!known(o.type)) { this.wanted.set(o.id, o); (this.pieces ??= late('pieces').catch(e => { this.pieces = null; throw e; })).then(() => { if (!this.wanted.delete(o.id)) return; this.add(o); if (this.chosen === o.id) this.choose(o.id); }).catch(() => this.events.dispatchEvent(new Event('missing'))); return; }
@@ -200,7 +208,7 @@ export class Room {
   leave(px, py) { this.shift.tx = px; this.shift.ty = py; if (this.still) { this.shift.x = px; this.shift.y = py; } this.changed(); }  // Keep the altar in the middle of what a panel leaves free
 
   pick(x, y) { this.point(x, y); if (this.atDesk) return this.bench?.pick(this.ray) ?? null; const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
-    if (o) return o.userData.o.id; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
+    if (o) return o.userData.o.id; if (this.friend?.visible && this.ray.intersectObject(this.friend.userData.body, false)[0]) return 'familiar'; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
     let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - reach(g.userData.o); if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
   point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
   onTop(x, y) { this.point(x, y); const v = new T.Vector3(); return this.ray.ray.intersectPlane(this.top, v) ? { x: v.x, z: v.z } : null; }
@@ -211,7 +219,7 @@ export class Room {
   stir(dx, dy) { if (!this.still) { this.push.x += T.MathUtils.clamp(dx * .0016, -.16, .16); this.push.y += T.MathUtils.clamp(dy * .0008, -.08, .08); } }
 
   sharp() { const most = this.fixed ? Infinity : Math.sqrt(MOST_PIXELS / Math.max(1, this.canvas.clientWidth * this.canvas.clientHeight)); return Math.min(devicePixelRatio || 1, this.ratio, most); }
-  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(this.sharp()); if (this.at?.stars) this.at.stars.material.uniforms.uPx.value = this.gl.getPixelRatio(); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = this.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
+  size() { const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.gl.setPixelRatio(this.sharp()); if (this.at?.stars) this.at.stars.material.uniforms.uPx.value = this.gl.getPixelRatio(); this.gl.setSize(w, h, false); const thin = this.cam.aspect < .8; this.cam.aspect = w / h; if (this.friend && thin !== w / h < .8) this.friend.userData.place(this.friendly, this.cam.position, !thin); this.cam.fov = this.fov = T.MathUtils.lerp(52, 36, T.MathUtils.smoothstep(w / h, .5, 1.3)); this.changed(); }
   changed(shadows) { this.touched = performance.now(); if (shadows) this.gl.shadowMap.needsUpdate = true; this.dirty = 3; if (this.still && this.running && !this.asked) { this.asked = true; requestAnimationFrame(() => { this.asked = false; if (!this.gone) this.frame(.05); }); } }
 
   frame(dt) {
@@ -226,6 +234,7 @@ export class Room {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + n.seat * 12; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
+    if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); this.friend.userData.step(dt, t, { eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); }
     this.burn(dt, t); this.gl.render(this.scene, this.cam); this.after?.();
   }
   burn(dt, t) {  // Share the lamps out among the burning candles, nearest ones together.
@@ -275,5 +284,5 @@ export class Room {
   }
   pause() { cancelAnimationFrame(this.raf); }
   stop() { this.running = false; this.pause(); }
-  setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (was) this.start(); }
+  setStill(v) { if (this.still === v) return; const was = this.running; this.stop(); this.still = v; if (this.friend) this.friend.userData.place(this.friendly, this.cam.position, this.cam.aspect < .8); if (was) this.start(); }
 }
