@@ -52,7 +52,7 @@ export const M = {  // Shared by every piece, so ten candles cost no more than o
 // What a thing can be made of, by the names in TYPES (state.js). Made once, when the first piece asks for it, and then shared like M.
 const SHELF = {}, ASK = {
   black: () => worn(mat(0x1d1b1a, .5, .85), 'metal'), dark: () => worn(mat(0x1c0f0a, .4), 'wood'), pale: () => worn(mat(0xa98455, .5), 'wood'), stone: () => worn(mat(0x7a756c, .72), 'stone'), slate: () => worn(mat(0x2b2e33, .5), 'stone'),
-  marble: () => worn(mat(0xd9d4ca, .24), 'marble'), ivory: () => worn(mat(0xcbb994, .5), 'clay'), 'stone-dark': () => worn(mat(0x2c2b2b, .55), 'stone'), 'stone-pale': () => worn(mat(0xb6ab98, .66), 'stone'), 'stone-red': () => worn(mat(0x7c4232, .64), 'stone'),
+  marble: () => worn(mat(0xd9d4ca, .24), 'marble'), ivory: () => worn(mat(0xcbb994, .5), 'clay'), 'stone-dark': () => worn(mat(0x2c2b2b, .55), 'stone'), 'stone-pale': () => worn(mat(0xb6ab98, .66), 'stone'), 'stone-red': () => worn(mat(0x7c4232, .64), 'stone'), 'stone-blue': () => worn(mat(0x1c3f92, .38), 'stone'),
   'book-brown': () => worn(mat(0x3f2412, .55), 'clay'), 'book-black': () => worn(mat(0x141110, .5), 'clay'), 'book-blue': () => worn(mat(0x14234a, .52), 'clay'), 'book-green': () => worn(mat(0x17301f, .52), 'clay'),
   ...Object.fromEntries([['rose', 0xf0b3bd], ['violet', 0xa98ad8], ['smoke', 0x5b4c42]].map(([k, c]) => ['quartz-' + k, () => { const m = M.quartz.clone(); m.color.setHex(c); m.opacity = .72; return m; }])),
   'top-marble': () => worn(mat(0xcfcac0, .3), 'marble'), 'top-slate': () => worn(mat(0x34373c, .46), 'marble'), 'top-oak': () => worn(mat(0x8a5f35, .55), 'board'), 'top-walnut': () => worn(mat(0x4a2a17, .45), 'board')
