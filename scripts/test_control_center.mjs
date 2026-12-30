@@ -94,7 +94,8 @@ const PARTS = {
   },
   async atlas() {
     const page = await visit('atlas.html'); await page.waitForFunction(() => document.querySelector('#oa-atlas-loading')?.hidden, null, {timeout: 90000}); await open(page); assert.deepEqual(await names(page, '.cc-own .cc-chip'), ['Map layers', 'Borders by year', 'Filters', 'Flat map']);
-    await page.click('.cc-chip:has-text("Map layers")'); await page.waitForSelector('#oa-layer-panel[open]'); assert.equal(await page.locator('.oa-map-control .ico').count(), 7, 'the map buttons use the site\'s icons'); assert.deepEqual(page.errors, []);
+    await page.click('.cc-chip:has-text("Borders by year")'); await page.waitForFunction(() => document.querySelector('#t-borders').getAttribute('aria-pressed') === 'true' && document.querySelector('#t-borders-row').getClientRects().length, null, {timeout: 60000}); await open(page);
+    await page.click('.cc-chip:has-text("Map layers")'); await page.waitForSelector('#oa-layer-panel[open]'); assert.equal(await page.locator('[data-map-action] .ico').count(), 7, 'the map buttons use the site\'s icons'); assert.deepEqual(page.errors, []);
   },
   async observatory() { const page = await visit('observatory.html'); await page.waitForTimeout(1500); await open(page); const list = await names(page, '.cc-own .cc-chip'); assert.ok(list.length, 'the sky has its own tools'); await page.context().close(); },
   async inside() {

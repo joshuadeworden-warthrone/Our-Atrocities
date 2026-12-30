@@ -1,0 +1,10 @@
+/* Rows and chips of the Connections, Exhibits and Geography tabs (atlas-country.js). */
+.place-rows{list-style:none;margin:0;padding:0;border-top:1px solid #443e35}
+.place-rows li{border-bottom:1px solid #37322b}
+.oa-institution .story .place-rows :is(a,button){display:block;width:100%;min-height:44px;padding:9px 4px;border:0;border-radius:0;background:none;color:#f1ebdf;font:400 14px/1.4 var(--oa-sans);text-align:left;text-decoration:none;cursor:pointer}
+.oa-institution .story .place-rows :is(a,button):hover{background:#2a2621}
+.place-rows b{display:block;font-weight:600}.place-rows span{display:block;color:#bdb4a6;font-size:13px}.place-rows em{display:block;color:#e0c69b;font-size:12.5px;font-style:normal}
+.place-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#e9c98f;font-size:14px}
+.place-chips{display:flex;flex-wrap:wrap;gap:7px}
+.oa-institution .story .place-chips button{min-height:38px;padding:7px 12px;border:1px solid #554b3d;border-radius:7px;background:#26221d;color:#f1ebdf;font:500 13.5px/1.3 var(--oa-sans);cursor:pointer}
+.oa-institution .story .place-chips button:hover{background:#363029}
