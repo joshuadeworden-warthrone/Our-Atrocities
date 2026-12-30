@@ -30,6 +30,10 @@ if __name__ == "__main__":
     earth = Image.open(ROOT / "assets/img/earth-blue-marble.jpg").convert("RGB")  # the globe: full size, and the small one shown first
     earth.save(ROOT / "assets/img/earth-blue-marble.webp", quality=80, method=6)
     earth.resize((2048, 1024), Image.LANCZOS).save(ROOT / "assets/img/earth-blue-marble-lite.webp", quality=74, method=6)
+    # Close up, the relief and the water mask. The .jpg and .png are the originals the site no longer sends.
+    Image.MAX_IMAGE_PIXELS = None
+    for name, src, quality in (("earth-blue-marble-8k", "jpg", 86), ("earth-topology", "jpg", 80), ("earth-water", "png", 80)):
+        Image.open(ROOT / f"assets/img/{name}.{src}").convert("RGB").save(ROOT / f"assets/img/{name}.webp", quality=quality, method=6)
     # The browser's tab icon, 256 colors: every page carries it. In full color it was 44 KB.
     icon = Image.open(ROOT / "assets/img/favicon-192.png")
     if icon.mode != "P":

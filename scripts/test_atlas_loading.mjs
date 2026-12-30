@@ -28,8 +28,9 @@ try{await Promise.all([
     await p.goto(base+'atlas.html');await ready(p);await p.waitForLoadState('networkidle').catch(e=>{throw new Error(`${e.message} Still open: ${[...open].map(r=>r.url()).join(', ')||'nothing'}`);});
     assert.deepEqual([...seen].filter(([,q])=>q.size>1).map(([f])=>f),[],'the same file was fetched under two addresses');
     assert.ok(![...seen.keys()].some(x=>x.endsWith('history.json')),'the histories wait until a place\'s History is chosen');
+    assert.ok(![...seen.keys()].some(x=>/data\/(events\.json|records\/)/.test(x)),'full texts wait until a record is opened');
     assert.deepEqual(tooSoon,[],'these should wait until the globe is on screen');
-    for(const f of ['earth-blue-marble.webp','earth-water.png','earth-topology.jpg']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
+    for(const f of ['earth-blue-marble.webp','earth-water.webp','earth-topology.webp']){for(let i=0;i<100&&![...seen.keys()].some(x=>x.endsWith(f));i++)await p.waitForTimeout(100);assert.ok([...seen.keys()].some(x=>x.endsWith(f)),f+' never arrives');}
   }),
   run('a place opened before the histories arrive gets its history when they do',browser,async p=>{
     let go;const gate=new Promise(r=>{go=r;});await p.route('**/data/history.json',async r=>{await gate;await r.continue();});
