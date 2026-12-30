@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {store,clean,ritual,deed,SORTS,settle,carry,shift,touching,under,reach,altarFile,altarFrom,freeSpot,TYPES,PLACES,OPEN,TABLE,MOST,FIRST,DOES,MOST_STEPS} from '../assets/js/sanctuary/state.js';
-import {moon,next,sun,season} from '../assets/js/sanctuary/moon.js';
+import {moon,next,sun,season,passes} from '../assets/js/sanctuary/moon.js';
 import {dayOf} from '../assets/js/sanctuary/flame.js';
 import {falls,phases,when} from '../assets/js/sanctuary/calendar.js';
 import {SIGN} from '../assets/js/sanctuary/symbols.js';
@@ -1160,6 +1160,8 @@ const PARTS={
  async calendar(){
   const D=JSON.parse(readFileSync(new URL('../assets/sanctuary/calendar.json',import.meta.url))),of=id=>D.days.find(d=>d.id===id);
   // Solstices and equinoxes in universal time, as the U.S. Naval Observatory lists them.
+  // The International Meteor Organization's own dates for 2027, from its calendar
+  for(const [point,at] of [[283.15,'2027-01-04'],[32.32,'2027-04-23'],[45.5,'2027-05-06'],[128,'2027-07-31'],[140,'2027-08-13'],[208,'2027-10-22'],[235.27,'2027-11-18'],[262.2,'2027-12-14'],[270.7,'2027-12-23']])assert.equal(new Date(passes(2027,point)).toISOString().slice(0,10),at);
   for(const [y,k,at] of [[2025,0,'2025-03-20T09:01Z'],[2025,1,'2025-06-21T02:42Z'],[2026,2,'2026-09-23T00:05Z'],[2026,3,'2026-12-21T20:50Z']])assert(Math.abs(season(y,k)-Date.parse(at))<3*6e4,at);
   assert.equal(phases(Date.parse('2026-05-01'),Date.parse('2026-06-01')).filter(p=>p.goal===180).length,2,'two full moons in May 2026');
   // Known days, as their own communities or the usual tables give them.
@@ -1187,6 +1189,7 @@ const PARTS={
    const kept=(await S()).reminders[1];assert.deepEqual([kept.time,kept.long,kept.every,kept.on,kept.until,kept.zone],['19:30',90,'week',[1,3],'2027-01-31',undefined]);assert.equal((await saved()).v,15);assert.match(await page.textContent('.s-events'),/Choir7:30.PM to 9:00.PM/);
    await page.click('.s-events button:has-text("Choir")');await page.click('button:has-text("Skip this one")');assert(!(await page.textContent('.s-panel')).includes('Choir'));await page.click('.s-toast button');assert.match(await page.textContent('.s-events'),/Choir/);
    await way('soon');assert.match(await page.textContent('.s-coming'),/Christmas/);await page.fill('[name=sought]','choir');assert.match(await page.textContent('.s-coming'),/^10 days found/);await page.fill('[name=sought]','easter');assert.match(await page.textContent('.s-coming'),/Easter/);assert.equal(await page.evaluate(()=>document.activeElement.name),'sought');await page.fill('[name=sought]','');
+   await page.fill('[name=sought]','eclipse');assert.match(await page.textContent('.s-coming'),/Total eclipse of the sun/);await page.click('.s-coming button:has-text("Total eclipse of the sun")');assert.match(await page.textContent('.s-coming .is-on'),/2027.*southern Spain.*Never look at the sun/s);await page.fill('[name=sought]','perseid');assert.match(await page.textContent('.s-coming'),/^2 days found|Perseids/);await page.fill('[name=sought]','');
    await page.click('button:has-text("Choose what to show")');await page.uncheck('[name=show-mine]',{force:true});await page.click('.s-back');assert(!(await page.textContent('.s-coming')).includes('Choir'));await page.click('button:has-text("Choose what to show")');await page.check('[name=show-mine]',{force:true});await page.click('.s-back');
    await page.click('button:has-text("Calendar files")');const [got]=await Promise.all([page.waitForEvent('download'),page.click('button:has-text("My own days")')]),text=readFileSync(await got.path(),'utf8');assert(/SUMMARY:Choir/.test(text)&&/RRULE:FREQ=WEEKLY;BYDAY=MO,WE;UNTIL=20270131T235959/.test(text));const [all]=await Promise.all([page.waitForEvent('download'),page.click('button:has-text("The moon and the days")')]);const shown=readFileSync(await all.path(),'utf8');assert(/SUMMARY:Christmas/.test(shown)&&!/Choir/.test(shown),'the public days hold nothing of the visitor');
    const give=(name,t)=>page.setInputFiles('.s-file input[type=file]',{name,mimeType:'text/calendar',buffer:Buffer.from(t)});await give('a.ics',text);await page.waitForSelector('.s-ask:has-text("already")');await give('b.ics','BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270110T150000Z\nSUMMARY:<b>Visit</b>\nEND:VEVENT\nEND:VCALENDAR');await page.waitForSelector('.s-ask:has-text("Visit")');await page.click('button:has-text("Bring them in")');assert.equal((await S()).reminders.length,3);assert.match(await page.textContent('.s-coming'),/<b>Visit<\/b>10:00.AM/,'by the clock of the device, and as plain text');

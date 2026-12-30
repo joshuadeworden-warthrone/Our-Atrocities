@@ -34,3 +34,7 @@ export function season(year, k) {
   const y = (year - 2000) / 1000, day = MEAN[k].reduce((s, c, i) => s + c * y ** i, 0), T = (day - 2451545) / 36525, W = (35999.373 * T - 2.47) * rad;
   return (day + 1e-5 * PULL.reduce((s, [a, b, c]) => s + a * Math.cos((b + c * T) * rad), 0) / (1 + .0334 * Math.cos(W) + .0007 * Math.cos(2 * W)) - 2440587.5) * DAY - 72e3;
 }
+// The moment in that year when the sun reaches a point of its path that is counted from the equinox of the year 2000, as meteor showers are. The equinox itself moves by 1.4 degrees in a hundred years.
+export function passes(year, point) {
+  let ms = season(point > 280.5 ? year - 1 : year, 0) + point / 360 * 365.2422 * DAY; for (let i = 0; i < 6; i++) ms += ((point + .013969 * (year - 2000) - sun(ms)) % 360 + 540) % 360 * 1.014562 * DAY - 180 * 1.014562 * DAY; return ms;
+}
