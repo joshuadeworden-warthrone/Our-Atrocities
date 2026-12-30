@@ -13,7 +13,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "events-list.json"
 EACH = ROOT / "data" / "records"   # one file for each record, whole: what the Atlas fetches when a record is opened
 KEEP = ("id", "title", "kind", "parent", "date", "location", "type", "status", "evidence_strength",
-        "corporate", "theory", "current", "court", "came_out", "content_warning", "timeline", "declassified", "last_checked")
+        "corporate", "theory", "current", "court", "came_out", "content_warning", "timeline", "declassified", "last_checked",
+        "exposed_by")   # the People page lists these people
 LEAD = 700  # enough of the opening for the one or two sentences in a list row (summaryLine in atlas-ux.js)
 
 def light(ev):
