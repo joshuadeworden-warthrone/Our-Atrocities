@@ -57,14 +57,17 @@ export const ROOMS = {
     const [stone, ground, floor, bark, rock] = await Promise.all([tex('stone', { roughness: .95, color: 0xdfe8f6 }), tex('ground', { roughness: 1 }), tex('floor', { roughness: .8, color: 0xc6ccd6 }), tex('bark', { roughness: 1 }), tex('rock', { roughness: .92, color: 0xd2d6dc })]);
     const moon = V(-1.45, 2.05, -13), top = 0x0a1326, low = 0x2b3c55; g.add(sky(top, low, 0x64799a, moon, .55));
     await moonrise(g, moon, 1.0);
-    add(g, flat(40, 40, 2.4), ground, 0, -.02, -8, false);
+    add(g, flat(40, 48, 2.4), ground, 0, -.02, -4, false);
     // The paved terrace, the long pool with its stone edge, and a path on each side of it
-    add(g, map(new T.BoxGeometry(5.6, .1, 5), 2.1), floor, 0, -.05, .9); altarBlock(g, rock, 1.4);
+    add(g, map(new T.BoxGeometry(5.6, .1, 7.2), 2.1), floor, 0, -.05, 2); altarBlock(g, rock, 1.4);
     const pool = water(new T.PlaneGeometry(1.9, 6).rotateX(-Math.PI / 2), top, low, moon); pool.position.set(0, .06, -5.1); g.add(pool);
     for (const x of [-1, 1]) { add(g, block(.26, .16, 6.5, 1.3, .02), rock, x * 1.08, .05, -5.1); add(g, map(new T.BoxGeometry(.95, .06, 6.6), 2.1), floor, x * 1.7, -.01, -5.1); } for (const z of [-1.98, -8.22]) add(g, block(2.42, .16, .26, 1.3, .02), rock, 0, .05, z);
     // The garden wall, with an open arch at the end of the pool
     const wall = new T.Shape([[-9, 0], [9, 0], [9, 2.5], [-9, 2.5]].map(p => new T.Vector2(...p))), gate = new T.Path(); gate.moveTo(-.75, .01); gate.lineTo(.75, .01); gate.lineTo(.75, 1.45); gate.absarc(0, 1.45, .75, 0, Math.PI, false); gate.lineTo(-.75, .01); wall.holes.push(gate);
-    add(g, map(new T.ExtrudeGeometry(wall, { depth: .4, bevelEnabled: false, curveSegments: 32 }), 1.7), stone, 0, 0, -10.4); for (const x of [-1, 1]) { add(g, block(8.4, .14, .6, 1.4, .02), rock, x * 4.9, 2.56, -10.2); add(g, map(new T.BoxGeometry(.4, 2.5, 13), 1.7), stone, x * 5.6, 1.25, -4.4); add(g, block(.6, .14, 13, 1.4, .02), rock, x * 5.6, 2.56, -4.4); }
+    add(g, map(new T.ExtrudeGeometry(wall, { depth: .4, bevelEnabled: false, curveSegments: 32 }), 1.7), stone, 0, 0, -10.4); for (const x of [-1, 1]) { add(g, block(8.4, .14, .6, 1.4, .02), rock, x * 4.9, 2.56, -10.2); add(g, map(new T.BoxGeometry(.4, 2.5, 18.4), 1.7), stone, x * 5.6, 1.25, -1.7); add(g, block(.6, .14, 18.4, 1.4, .02), rock, x * 5.6, 2.56, -1.7);
+      add(g, map(new T.BoxGeometry(4.5, 2.5, .4), 1.7), stone, x * 3.35, 1.25, 7.4); add(g, block(4.7, .14, .6, 1.4, .02), rock, x * 3.35, 2.56, 7.4); add(g, block(.5, 2.9, .56, 1.3, .02), rock, x * 1.1, 1.45, 7.4); }
+    // Behind the visitor the wall goes on to a wooden door, closed for the night, under a lintel
+    add(g, block(2.9, .24, .62, 1.4, .02), rock, 0, 2.98, 7.4); add(g, new T.BoxGeometry(1.75, 2.86, .1), new T.MeshStandardMaterial({ color: 0x2a1d14, roughness: .85 }), 0, 1.43, 7.44); for (let i = 0; i < 7; i++) add(g, block(.225, 2.8, .04, .9, .006), tinted(bark, 0x8a7258), -.72 + i * .24, 1.42, 7.36, false); for (const y of [.55, 2.2]) add(g, new T.BoxGeometry(1.6, .07, .02), new T.MeshStandardMaterial({ color: 0x17161a, roughness: .5, metalness: .8 }), 0, y, 7.33, false);
     // Over the arch the coping rises one step, and cut stones frame the opening
     add(g, block(1.9, .3, .56, 1.4, .02), rock, 0, 2.62, -10.2); add(g, block(2.14, .12, .66, 1.4, .02), rock, 0, 2.83, -10.2); for (let i = 0; i < 11; i++) { const a = (i + .5) / 11 * Math.PI, o = add(g, block(.235, i === 5 ? .4 : .3, .5, 1.1, .012), rock, Math.cos(a) * .9, 1.45 + Math.sin(a) * (i === 5 ? .94 : .9), -10.16); o.rotation.z = a - Math.PI / 2; } for (const x of [-1, 1]) for (let i = 0; i < 3; i++) add(g, block(i % 2 ? .3 : .38, .47, .5, 1.1, .012), rock, x * (i % 2 ? .9 : .94), .24 + i * .48, -10.16);
     // Ivy that has climbed the wall, thickest at the foot and along the top
@@ -75,7 +78,7 @@ export const ROOMS = {
     for (const x of [-1, 1]) add(g, new T.BoxGeometry(.6, .72, 6.4), new T.MeshStandardMaterial({ color: 0x0d150e, roughness: 1 }), x * 2.72, .36, -5.1);
     many(g, leaf, green, n, i => { const s = i % 2 ? 1 : -1, f = Math.random(); if (i % 9 < 1) return [V(s * (2.72 + rand(-.32, .32)), rand(.02, .74), -1.88 + rand(-.03, .03)), [rand(0, 6), rand(0, 6), rand(0, 6)], rand(.7, 1.4), [rand(.26, .36), .28, rand(.35, .8)]]; const x = f < .4 ? -.31 : f < .85 ? rand(-.32, .32) : .32, y = f < .4 || f >= .85 ? rand(.02, .74) : .73; return [V(s * (2.72 + x) + rand(-.03, .03), y + rand(-.03, .03), rand(-8.35, -1.85)), [rand(0, 6), rand(0, 6), rand(0, 6)], rand(.7, 1.4), [rand(.26, .36), .28, rand(.35, .8)]]; });
     const petal = new T.CircleGeometry(.034, 6).scale(.55, 1, 1).translate(0, .03, 0), white = new T.MeshStandardMaterial({ color: 0xf1f0ea, roughness: .7, side: T.DoubleSide, emissive: 0x2c3442, emissiveIntensity: .5 }), heads = Array.from({ length: q ? 620 : 240 }, (_, i) => V((i % 2 ? 1 : -1) * rand(2.22, 2.42), rand(.16, .46), rand(-8.3, -1.9)));
-    for (let i = 0; i < (q ? 170 : 70); i++) heads.push(V((i % 2 ? 1 : -1) * rand(2.95, 4.6), rand(.2, .6), rand(-2.6, .4)));
+    for (let i = 0; i < (q ? 170 : 70); i++) heads.push(V((i % 2 ? 1 : -1) * rand(2.95, 4.9), rand(.2, .6), rand(-2.6, i % 5 < 3 ? 1.2 : 6.6)));
     many(g, petal, white, heads.length * 6, i => { const p = heads[i / 6 | 0]; return [p, new T.Quaternion().setFromAxisAngle(UP, (i / 6 | 0) + i * Math.PI / 3).multiply(new T.Quaternion().setFromAxisAngle(V(1, 0, 0), 1.05)), 1, null]; });
     many(g, new T.CylinderGeometry(.003, .004, 1, 4).translate(0, -.5, 0), green, heads.length, i => [heads[i], [0, 0, 0], V(1, heads[i].y, 1), [.3, .3, .5]]);
     many(g, leaf, green, heads.length * 7, i => { const p = heads[i / 7 | 0]; return [V(p.x + rand(-.09, .09), rand(.02, p.y * .85), p.z + rand(-.09, .09)), [rand(0, 6), rand(0, 6), rand(0, 6)], rand(.9, 1.8), [rand(.27, .36), .3, rand(.35, .75)]]; });
@@ -153,7 +156,7 @@ export const ROOMS = {
     }
     add(g, boulder(2.7, .36, 2.2), rock, 0, RECESS + .1, -2.55);
     // Behind the stones: the mound, seen only as darkness between them
-    add(g, new T.BoxGeometry(9, 7, 7.5), new T.MeshStandardMaterial({ color: 0x0b0a09, roughness: 1, side: T.BackSide }), 0, 3.4, 0, false).receiveShadow = false;
+    add(g, new T.BoxGeometry(9, 7, 11.5), new T.MeshStandardMaterial({ color: 0x0b0a09, roughness: 1, side: T.BackSide }), 0, 3.4, 2, false).receiveShadow = false;
     // The roof: rings of flat slabs, each reaching a little further in than the one below, closed by one stone. The number of rings is ours.
     const shapes = [0, 1, 2, 3].map(() => boulder(1, .34, .95, .026)), rings = 11, foot = RECESS + .3;
     for (let k = 0; k < rings; k++) { const f = k / (rings - 1), y = foot + f * (HIGH - .35 - foot), r = T.MathUtils.lerp(1.62, .42, f ** 1.25), n = Math.max(6, Math.round(r * 7.2));
@@ -165,7 +168,10 @@ export const ROOMS = {
     lying(.62, 1.05, -.36, -2.5, .1); lying(.52, .9, .34, -2.35, -.14); lying(.9, 1.2, -2.45, -.35, .06); lying(1.2, 1.8, 2.5, -.35, .04); basin(1.2, 1, .2, 2.5, .13, -.35);
     // The triple spiral, about 30 by 28 cm, on a stone of the end recess
     const cut = spirals(), mark = new T.Mesh(new T.PlaneGeometry(.3, .28), new T.MeshStandardMaterial({ map: cut, emissiveMap: cut, emissive: 0xffffff, emissiveIntensity: .12, transparent: true, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4 })); mark.position.set(.1, .15, .16); mark.receiveShadow = true; carved.add(mark);
-    add(g, flat(8, 7, 1.9), tinted(rock, 0x4f4a42), 0, 0, 0, false); table(g, wood);  // The table is ours, and made of wood so that no one takes it for part of the tomb.
+    add(g, flat(8, 11, 1.9), tinted(rock, 0x4f4a42), 0, 0, 2, false); table(g, wood);
+    // Behind the visitor, where the real passage is only about a meter wide, a plain ring of rough stones and a low roof make room for the other stations. They are ours, and the text about this place says so.
+    for (const [x, z, a, w] of [[-3.05, 2.0, 1.4, 1.5], [-3.15, 3.5, 1.62, 1.6], [-2.75, 5.0, 2.05, 1.6], [-1.6, 6.0, 2.7, 1.5], [0, 6.3, Math.PI, 1.7], [1.6, 6.0, -2.7, 1.5], [2.75, 5.0, -2.05, 1.6], [3.15, 3.5, -1.62, 1.6], [3.05, 2.0, -1.4, 1.5]]) slab(w, RECESS + .25, .3, x, z, a, deep);
+    for (const [x, z, w, d] of [[-2.1, 3.9, 2.7, 5.4], [0, 4.4, 1.9, 4.4], [2.1, 3.9, 2.7, 5.4]]) add(g, boulder(w, .4, d), deep, x, RECESS + .42, z);  // The table is ours, and made of wood so that no one takes it for part of the tomb.
     if (q) g.add(beam(V(.0, 1.05, 3.4), V(0, .12, -3.0), .1, .2, 0xffc27a, .1));
     return { fog: [0x0b0908, .045], sun: [0xffcf9c, 42, V(.5, 2.3, 7.6), V(0, .9, -2.6), .26], fill: [0x9aa0a6, 0x34322f, 1.15], air: q && motes(90, box([-1.3, .2, -2.8], [1.3, 2.6, 1.6]), 0xffd3a0, 10, .3), env: .5, draft: .1, bounce: [0xffdcbc, 1.3], views: { turn: .42, near: 1.35, far: 3.3, low: 1.6, high: 1.08 } };
   }

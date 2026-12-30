@@ -1,12 +1,11 @@
-// The Workbench as a picture: a scholar's desk that stands beside the altar in every place. Fetched, and built, the first time someone goes there.
+// The Grimoire's station as a picture: a scholar's desk, a quarter turn to the right of the altar in every place (compass.js). Built once, after the altar is there.
 // Everything on it is drawn here or taken from the altar's own pieces. What can be opened carries the name of what it opens; workbench.js does the rest.
 import * as T from 'three';
 import { M, mat, worn, build, known } from './things.js';
 import { clean, late } from './state.js';
 import { shade } from './effects.js';
 
-export const AT = new T.Vector3(1.98, 0, 2.28), HIGH = .77;  // Where the desk stands, clear of every place's own stones and pillars, and how high it is
-export const LIMIT = { turn: .5, near: .85, far: 2.3, low: 1.22, high: .8 }, SEATED = { turn: -.05, up: .8, far: 1.42 };
+const HIGH = .77;  // How high it is
 const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d).translate(x, y, z), m); b.castShadow = b.receiveShadow = true; return b; };
 
 function sheet(draw, w = 1024, h = 1408) {  // A page: paper with its fibers and a darker edge, then whatever is written on it
@@ -61,7 +60,7 @@ function closed(w, h, d, color) {  // A bound book lying flat, with raised bands
 
 export async function desk(room, say) {
   if (!known('quill')) await import('./pieces.js'); await document.fonts?.load('600 40px "Source Serif 4"').catch(() => {});
-  const g = new T.Group(), top = new T.Group(), items = [], oak = worn(mat(0x3a1c10, .42), 'board'), dark = worn(mat(0x24110a, .5), 'wood'), L = 1.46, B = .8; g.position.copy(AT); top.position.y = HIGH; g.add(top);
+  const g = new T.Group(), top = new T.Group(), items = [], oak = worn(mat(0x3a1c10, .42), 'board'), dark = worn(mat(0x24110a, .5), 'wood'), L = 1.46, B = .8; top.position.y = HIGH; g.add(top);
   const add = (o, x, z, turn = 0, y = 0) => { o.position.set(x, y, z); o.rotation.y = turn; top.add(o); return o; }, piece = (type, x, z, more = {}, turn = 0) => { const p = build(clean({ things: [{ type, x: 0, z: 0, on: true, ...more }] }).things[0]); p.userData.seed = x * 17 + 9; add(p, x, z, turn); items.push(p); return p; }, opens = (name, ...all) => all.forEach(o => { o.userData.opens = name; });
   // The desk: a thick top with a rounded edge and two brass lines, over two chests of drawers
   const edge = new T.Shape(), r = .02; edge.moveTo(-L / 2 + r, -B / 2); edge.lineTo(L / 2 - r, -B / 2); edge.quadraticCurveTo(L / 2, -B / 2, L / 2, -B / 2 + r); edge.lineTo(L / 2, B / 2 - r); edge.quadraticCurveTo(L / 2, B / 2, L / 2 - r, B / 2); edge.lineTo(-L / 2 + r, B / 2); edge.quadraticCurveTo(-L / 2, B / 2, -L / 2, B / 2 - r); edge.lineTo(-L / 2, -B / 2 + r); edge.quadraticCurveTo(-L / 2, -B / 2, -L / 2 + r, -B / 2);
@@ -76,7 +75,7 @@ export async function desk(room, say) {
   // The visitor's own book, bound as they had it bound (bound.js). It is made again when the binding has changed.
   const mine = new T.Group(); add(mine, -.565, .285, .1); let worn_ = '', asked = 0;
   async function bind(c, title) { const now = JSON.stringify([c, title]); if (now === worn_) return; worn_ = now; const n = ++asked; try { const [m, k] = await Promise.all([late('bound'), late('cover')]), art = await k.inked(c); await k.ready(); const b = await m.make(c, title, art, 512, () => n === asked); if (!b) return; b.scale.setScalar(.205); b.rotation.x = -Math.PI / 2; b.position.y = m.SIZE.d / 2 * .205 + .002; opens('mine', mine); for (const o of [...mine.children]) { mine.remove(o); o.userData.dispose(); } mine.add(b); room.changed(true); } catch (e) { if (n === asked) worn_ = ''; } }
-  g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); g.visible = false; room.scene.add(g);
+  g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); 
   const ray = [book, a, b, c, paper, mine, ...items];
   return { group: g, items, bind, pick: k => { const hit = k.intersectObjects(ray, true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.opens && o !== g) o = o.parent; return o?.userData.opens ? 'desk:' + o.userData.opens : null; } };
 }

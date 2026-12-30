@@ -58,7 +58,7 @@ export function encyclopedia(ui) {
     return el('div', { class: 'y-ways' },
       way('use', 'flame', say('Use', 'Usar'), id ? [el('p', {}, el('span', {}, say('Ours is a drawing, not this object. ', 'El nuestro es un dibujo, no este objeto. ')), el('span', { lang: EN(l.here) }, l.here)), act(say('Put ours on your altar', 'Poner el nuestro en tu altar'), () => away(() => ui.lay(id)), { 'data-do': 'lay' })] : el('p', {}, x(e.ours.none))),
       way('learn', 'glossary', say('Learn', 'Aprender'), el('p', {}, say(`${claims(e)} statements about the real ones, from ${e.sources.length} sources.`, `${claims(e)} afirmaciones sobre los de verdad, de ${e.sources.length} fuentes.`)), act(say('Read on', 'Seguir leyendo'), () => { const h = $('.y-part h3'); h.scrollIntoView({ behavior: ui.still() ? 'auto' : 'smooth' }); h.focus({ preventScroll: true }); }, { 'data-do': 'learn' })),
-      way('save', 'star', say('Save', 'Guardar'), el('p', {}, say('It stays in this browser, at the Workbench and in My Grimoire.', 'Se queda en este navegador, en la Mesa de trabajo y en Mi grimorio.')), el('div', { class: 'y-row' }, star, note)));
+      way('save', 'star', say('Save', 'Guardar'), el('p', {}, say('It stays in this browser, at the desk and in My Grimoire.', 'Se queda en este navegador, en la Mesa de trabajo y en Mi grimorio.')), el('div', { class: 'y-row' }, star, note)));
   }
   // A symbol: its forms side by side, drawn by us from the same parts as a visitor's own drawings (drawing.js). Each can be taken apart, and traced on a page of one's own.
   function forms(e) {
