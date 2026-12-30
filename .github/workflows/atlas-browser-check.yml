@@ -38,6 +38,8 @@ jobs:
           python scripts/build_events_list.py --check
           python scripts/check_internal_links.py
           node scripts/check_classification.mjs
+          node scripts/test_atlas_facets.mjs
+          python scripts/build_atlas_research.py --check
       - name: Install browser test dependencies
         run: |
           npm install --no-save --package-lock=false playwright@1.62.1
@@ -48,6 +50,7 @@ jobs:
           node scripts/test_atlas_browser.mjs
           node scripts/test_atlas_history.mjs browser
           node scripts/test_atlas_loading.mjs
+          node scripts/test_atlas_research.mjs
           node scripts/test_atlas_view.mjs
           node scripts/test_atlas_motion.mjs
           node scripts/test_places.mjs
@@ -59,6 +62,8 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-speed.log 2>&1 &
           sleep 1
           node scripts/test_speed.mjs
+          node scripts/test_atlas_performance.mjs desk
+          node scripts/test_atlas_performance.mjs phone
       - name: Check that the first moment of loading is the finished design
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-5.log 2>&1 &
@@ -275,7 +280,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-grimoire.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs desk draw tome learn books sheet
+          node scripts/test_sanctuary.mjs desk draw tome learn books encyclopedia sheet
   # The Virtual Museum plays its film with sound in a browser without a graphics card.
   museum:
     runs-on: ubuntu-latest

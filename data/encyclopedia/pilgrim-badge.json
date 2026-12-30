@@ -1,0 +1,200 @@
+{
+ "id": "pilgrim-badge",
+ "sort": "object",
+ "group": "personal",
+ "title": [
+  "The pilgrim’s badge",
+  "La insignia de peregrino"
+ ],
+ "line": [
+  "A few grams of tin that said: I have been there.",
+  "Unos gramos de estaño que decían: yo he estado allí."
+ ],
+ "also": [
+  {
+   "name": "ampulla",
+   "lang": "la",
+   "means": [
+    "a small flask, for holy water or oil",
+    "un frasquito para agua o aceite santos"
+   ]
+  }
+ ],
+ "where": [
+  "Shrines of Western Europe; this entry follows Canterbury",
+  "Santuarios de Europa occidental; esta entrada sigue a Canterbury"
+ ],
+ "when": [
+  "From the late 11th to the 16th century",
+  "De finales del siglo XI al XVI"
+ ],
+ "year": 1370,
+ "ours": {
+  "none": [
+   "There is no badge for your altar. You earned one by making the journey.",
+   "No hay insignia para tu altar. Se ganaba haciendo el viaje."
+  ]
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "They were made and sold in Western Europe from the late 11th century [1].",
+     "Se hacían y vendían en Europa occidental desde finales del siglo XI [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Tin or pewter, poured into molds of limestone, so that many could be made quickly. Some are as small as the head of a pin, others as large as a hand [1].",
+     "Estaño o peltre vertido en moldes de piedra caliza, para hacer muchas deprisa. Unas son como la cabeza de un alfiler, otras como una mano [1]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "Pilgrims pinned them to a hat or cloak, and wore the flasks around the neck. At home they buried them, pinned them to a cattle trough, or dipped them in water or wine to drink as medicine. Many were thrown into rivers [1].",
+     "Los peregrinos las prendían en el sombrero o la capa y llevaban los frascos al cuello. En casa las enterraban, las clavaban en un abrevadero o las mojaban en agua o vino que bebían como medicina. Muchas se arrojaron a los ríos [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "They were to cure illness, keep off evil and help the soul [1]. A flask from Canterbury says that Thomas is the best doctor for the worthy sick [2].",
+     "Debían curar enfermedades, alejar el mal y ayudar al alma [1]. Un frasco de Canterbury dice que Tomás es el mejor médico de los enfermos dignos [2]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "For the churches there was another use: people who could buy a badge were less likely to chip a piece off the shrine [1].",
+     "Para las iglesias tenían otra utilidad: quien podía comprar una insignia era menos dado a arrancar un trozo del santuario [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "A badge made between 1350 and 1400 shows the shrine of Thomas Becket at Canterbury, with its jewels and a small figure that points at a great ruby. It is among the best pictures of the shrine that are left [3].",
+     "Una insignia hecha entre 1350 y 1400 muestra el santuario de Tomás Becket en Canterbury, con sus joyas y una figurita que señala un gran rubí. Es una de las mejores imágenes que quedan del santuario [3]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "Many flasks have come out of the mud of the Thames in London. They held water said to be mixed with drops of Becket’s blood [2].",
+     "Muchos frascos han salido del barro del Támesis en Londres. Contenían agua que, según se decía, llevaba gotas de la sangre de Becket [2]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "Becket, the archbishop, was killed in his cathedral by knights of King Henry II in 1170, and was made a saint in 1173 [2]. Another King Henry, the Eighth, had the shrine plundered in 1538 [3].",
+     "Al arzobispo Becket lo mataron en su catedral caballeros del rey Enrique II en 1170, y fue hecho santo en 1173 [2]. Otro Enrique, el Octavo, mandó saquear el santuario en 1538 [3]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Such badges still turn up on riverbanks. In many places finds must be reported, and the place where a thing lay is half of what it can tell.",
+     "Estas insignias siguen apareciendo en las orillas de los ríos. En muchos lugares hay que declarar los hallazgos, y el sitio donde estaba una cosa es la mitad de lo que puede contar."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "unknown",
+    "text": [
+     "Why so many lie in rivers is not known. They may have been offerings, or thanks for a safe journey, or simply lost.",
+     "No se sabe por qué hay tantas en los ríos. Pudieron ser ofrendas, un agradecimiento por un buen viaje o, simplemente, perderse."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Pilgrim Souvenirs",
+   "who": "The Becket Story",
+   "url": "https://www.thebecketstory.org.uk/pilgrimage/souvenirs",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "how badges were made, worn and used",
+    "cómo se hacían, llevaban y usaban las insignias"
+   ]
+  },
+  {
+   "title": "Thomas Becket: deciphering these medieval pilgrim badges",
+   "who": "Kirstin Barnard, London Museum, 2020",
+   "url": "https://www.londonmuseum.org.uk/blog/thomas-becket-deciphering-these-medieval-pilgrim-badges/",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "the flasks from the Thames, and Becket’s story",
+    "los frascos del Támesis y la historia de Becket"
+   ]
+  },
+  {
+   "title": "Pilgrim’s Badge of the Shrine of St. Thomas Becket at Canterbury",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/473470",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the badge that shows the shrine",
+    "la insignia que muestra el santuario"
+   ]
+  }
+ ],
+ "refs": [
+  "entry:hajj"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/christianity.html",
+   [
+    "Christianity",
+    "Cristianismo"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/pilgrim-badge.webp",
+  "small": "assets/sanctuary/encyclopedia/pilgrim-badge-small.webp",
+  "w": 868,
+  "h": 920,
+  "alt": [
+   "A dark metal badge in the shape of a shrine with a pointed roof, a figure lying under it",
+   "Insignia de metal oscuro con forma de santuario de tejado a dos aguas y una figura tendida debajo"
+  ],
+  "text": [
+   "The shrine of Thomas Becket at Canterbury, in tin and lead, 1350 to 1400, 7.9 cm high. The shrine itself was destroyed; the badge is among the best pictures of it that are left.",
+   "El santuario de Tomás Becket en Canterbury, en estaño y plomo, 1350 a 1400, 7,9 cm de alto. El santuario fue destruido; la insignia es una de las mejores imágenes que quedan de él."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/473470",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "oil-lamp",
+ "sort": "object",
+ "group": "lamps",
+ "title": [
+  "The oil lamp",
+  "La lámpara de aceite"
+ ],
+ "line": [
+  "A dish, some oil and a wick: light for the house, for the gods and for the grave.",
+  "Un plato, aceite y una mecha: luz para la casa, para los dioses y para la tumba."
+ ],
+ "also": [
+  {
+   "name": "cocked-hat lamp",
+   "lang": "en",
+   "means": [
+    "an early shape, a dish pinched to hold the wick",
+    "una forma antigua, un plato pellizcado para sujetar la mecha"
+   ]
+  },
+  {
+   "name": "arati",
+   "lang": "hi",
+   "means": [
+    "in Hindu worship, the offering of light",
+    "en el culto hindú, la ofrenda de la luz"
+   ]
+  }
+ ],
+ "where": [
+  "The ancient Mediterranean, and worship in India today",
+  "El Mediterráneo antiguo y el culto en la India de hoy"
+ ],
+ "when": [
+  "Clay lamps in this entry from about 1500 BCE to the 8th century CE",
+  "Las lámparas de barro de esta entrada van de hacia el 1500 a. C. al siglo VIII d. C."
+ ],
+ "year": -1500,
+ "ours": {
+  "thing": "lamp"
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "The first lamps were shallow bowls with a wick lying in the oil. In the next ones the rim was folded by hand to hold the wick; one of these is dated to about 1500 to 600 BCE [1].",
+     "Las primeras lámparas eran cuencos poco hondos con una mecha en el aceite. En las siguientes se doblaba el borde a mano para sujetar la mecha; una de ellas se fecha hacia 1500 a 600 a. C. [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Most were clay, and some were metal. The usual fuel was olive oil, and the wick was probably linen, papyrus or another plant fiber [1].",
+     "La mayoría eran de barro y algunas de metal. El combustible habitual era el aceite de oliva, y la mecha era probablemente de lino, papiro u otra fibra vegetal [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "Greek potters turned them on the wheel in the 6th and 5th centuries BCE. From about 300 BCE they pressed them in molds, so that one model gave a great many lamps. Roman workshops often stamped their name on them [1].",
+     "Los alfareros griegos las hicieron en el torno en los siglos VI y V a. C. Desde hacia el 300 a. C. las sacaron de moldes, y un solo modelo daba muchísimas lámparas. Los talleres romanos solían estampar en ellas su nombre [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "A lamp from Egypt, of the 2nd to 5th centuries CE, has the shape of a frog. Frogs belonged to the Nile flood and to the goddess Heqet [1].",
+     "Una lámpara de Egipto, de los siglos II a V d. C., tiene forma de rana. Las ranas se asociaban a la crecida del Nilo y a la diosa Heqet [1]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "They were light that could be carried. They were also used in ceremonies, given as offerings and put in burial chambers [1].",
+     "Eran luz que se podía llevar. También se usaban en ceremonias, se daban como ofrendas y se ponían en cámaras funerarias [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In Hindu worship a lamp is circled before the deity and then carried among the people [2].",
+     "En el culto hindú se mueve una lámpara en círculos ante la deidad y luego se lleva entre la gente [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "In arati, the light stands for fire, one of the elements offered to the deity [2].",
+     "En el arati, la luz representa el fuego, uno de los elementos que se ofrecen a la deidad [2]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "found",
+    "text": [
+     "Wesleyan University in Connecticut keeps 23 ancient lamps. One early Christian lamp there looks like its neighbors, but for the sign of Christ, ☧ [1].",
+     "La Universidad Wesleyan de Connecticut guarda 23 lámparas antiguas. Una lámpara cristiana temprana es como sus vecinas, salvo por el signo de Cristo, ☧ [1]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "A real flame needs someone beside it. On the altar here the flame is drawn, and burns nothing.",
+     "Una llama de verdad necesita a alguien al lado. En el altar de aquí la llama está dibujada y no quema nada."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "unknown",
+    "text": [
+     "A plain lamp does not say whether it lit a kitchen or a shrine. Without the place where it was found, nobody can tell.",
+     "Una lámpara sencilla no dice si alumbró una cocina o un santuario. Sin el lugar donde se halló, nadie puede saberlo."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Ancient oil lamps",
+   "who": "Archaeology and Anthropology Collections, Wesleyan University",
+   "url": "https://www.wesleyan.edu/libr/collections/arch-anth/highlights/ancient_oil_lamps.html",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "how lamps were made, dated and used",
+    "cómo se hacían, se fechan y se usaban las lámparas"
+   ]
+  },
+  {
+   "title": "Lamp offerings: Hindu worship",
+   "who": "Pluralism Project, Harvard University",
+   "url": "https://pluralism.org/lamp-offerings-hindu-worship",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "the lamp in Hindu worship",
+    "la lámpara en el culto hindú"
+   ]
+  }
+ ],
+ "refs": [
+  "about:lamp",
+  "about:candle",
+  "about:artifact-lamp"
+ ],
+ "practices": [
+  "puja"
+ ],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/oil-lamp.webp",
+  "small": "assets/sanctuary/encyclopedia/oil-lamp-small.webp",
+  "w": 690,
+  "h": 920,
+  "alt": [
+   "A round clay lamp with a relief of a winged woman between two smaller figures",
+   "Lámpara redonda de barro con el relieve de una mujer alada entre dos figuras menores"
+  ],
+  "text": [
+   "Roman, 1st century CE, 11.6 cm long. Victory stands with a horn of plenty, between two guardian spirits of soldiers. The wick lay in the hole at the bottom. We found no record of where it was dug up.",
+   "Romana, siglo I d. C., 11,6 cm de largo. La Victoria, con un cuerno de la abundancia, entre dos espíritus guardianes de los soldados. La mecha salía por el agujero de abajo. No encontramos ningún dato de dónde se halló."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/247457",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

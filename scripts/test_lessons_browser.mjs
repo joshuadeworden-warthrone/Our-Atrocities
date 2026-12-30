@@ -111,8 +111,8 @@ async function linkAndReadOnly() {
   check(await p.count() > 17, T('other events can be shown'));
   await page.click('#tour-all'); await page.waitForTimeout(300);
   check(await p.count() === 17, T('and hidden again'));
-  await page.click('.oa-canvas-tools [data-view="list"]'); await page.waitForTimeout(400);
-  check(await page.locator('#oa-atlas-list-body [data-record]').count() === 17, T('the list view shows the same stops'));
+  await page.evaluate(() => document.getElementById('oa-atlas-status-open').click()); await page.waitForSelector('#oa-atlas-list-body [data-record]'); await page.waitForTimeout(400);
+  check(await page.locator('#oa-atlas-list-body [data-record]').count() === 17, T('the list of records shows the same stops'));
   await page.locator('[data-record^="stop-genocide-law-"]').first().click(); await page.waitForTimeout(300);
   check(/Stop \d+ of 17/.test(await page.textContent('#tour-step')) && !/Stop 1 of/.test(await page.textContent('#tour-step')), T('choosing a stop goes to it'), await page.textContent('#tour-step'));
   check(!p.errors.length, T('no page errors'), p.errors); await page.context().close();

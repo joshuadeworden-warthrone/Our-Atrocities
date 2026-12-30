@@ -1,0 +1,214 @@
+{
+ "id": "oracle-bones",
+ "sort": "ritual",
+ "group": "divination",
+ "title": [
+  "Reading the cracks in bone",
+  "Leer las grietas del hueso"
+ ],
+ "line": [
+  "The kings of the Shang put a question to a bone, heated it, and read how it cracked.",
+  "Los reyes Shang hacían una pregunta a un hueso, lo calentaban y leían cómo se agrietaba."
+ ],
+ "also": [
+  {
+   "name": "甲骨",
+   "lang": "zh",
+   "means": [
+    "jiǎgǔ, “shell and bone”",
+    "jiǎgǔ, «caparazón y hueso»"
+   ]
+  },
+  {
+   "name": "pyromancy",
+   "lang": "en",
+   "means": [
+    "divination by fire",
+    "adivinación por el fuego"
+   ]
+  },
+  {
+   "name": "scapulimancy",
+   "lang": "en",
+   "means": [
+    "divination with shoulder blades",
+    "adivinación con omóplatos"
+   ]
+  }
+ ],
+ "where": [
+  "Anyang, China; related customs from Japan to Labrador",
+  "Anyang, China; costumbres parecidas de Japón a Labrador"
+ ],
+ "when": [
+  "The Shang kings, about 1250 to 1050 BCE",
+  "Los reyes Shang, hacia 1250 a 1050 a. C."
+ ],
+ "year": -1250,
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "The bones were found near Anyang, at the last capital of the Shang. Much of what we have comes from the reign of Wu Ding, about 1250 to 1192 BCE [1][2]. They are the oldest Chinese texts that survive [3].",
+     "Los huesos se hallaron cerca de Anyang, en la última capital de los Shang. Gran parte de lo conservado es del reinado de Wu Ding, hacia 1250 a 1192 a. C. [1][2]. Son los textos chinos más antiguos que se conservan [3]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "The custom faded after the Shang fell around 1050 BCE [1].",
+     "La costumbre se fue perdiendo tras la caída de los Shang, hacia 1050 a. C. [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In 1899 the scholar Wang Yirong is said to have seen writing on “dragon bones” that he was given as medicine. Until then farmers had sold them to pharmacies, to be ground into powder [1][3].",
+     "Se cuenta que en 1899 el erudito Wang Yirong vio escritura en unos «huesos de dragón» que le dieron como medicina. Hasta entonces los campesinos los vendían a las boticas para molerlos [1][3]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "Shoulder blades were read from Japan to Arabia. The Naskapi of Labrador read those of caribou to choose where to hunt [3].",
+     "Se leían omóplatos desde Japón hasta Arabia. Los naskapi de Labrador leían los de caribú para decidir dónde cazar [3]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "In the 1950s Omar Khayyam Moore proposed that such chance kept the Naskapi from always hunting in the same place [3].",
+     "En los años cincuenta Omar Khayyam Moore propuso que ese azar evitaba que los naskapi cazaran siempre en el mismo lugar [3]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "Hollows were cut into the shoulder blade of an ox or the lower shell of a turtle. Heat made it crack, and the cracks were read as an answer [1][3].",
+     "Se tallaban huecos en el omóplato de un buey o en la parte inferior del caparazón de una tortuga. El calor lo agrietaba, y las grietas se leían como respuesta [1][3]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The date, the diviner and the question were cut into the bone, and sometimes what came of it [1]. A question was often put both ways: there will be a good harvest, there will not be a good harvest [2].",
+     "La fecha, el adivino y la pregunta se grababan en el hueso, y a veces lo que resultó [1]. A menudo se preguntaba de las dos maneras: habrá buena cosecha, no habrá buena cosecha [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "The answers came from the spirits. The king asked about war, harvests, births, hunting, and once about his toothache [1][3].",
+     "Las respuestas venían de los espíritus. El rey preguntaba por la guerra, las cosechas, los partos, la caza y una vez por su dolor de muelas [1][3]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "The historian David Keightley called this daily reassurance something without which the Shang kings could not live [3].",
+     "El historiador David Keightley dijo que los reyes Shang no podían vivir sin esta tranquilidad diaria [3]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The readings may have served to support what the king already wanted, says the museum in Edinburgh [1].",
+     "Las lecturas quizá servían para apoyar lo que el rey ya quería, dice el museo de Edimburgo [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The king himself was the chief diviner [3].",
+     "El propio rey era el adivino principal [3]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "No bone of an animal is needed to understand this. The Sanctuary shows it as history and offers nothing to act out.",
+     "No hace falta el hueso de ningún animal para entender esto. El Santuario lo muestra como historia y no ofrece nada que representar."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "unknown",
+    "text": [
+     "We have the questions of kings. Whether farmers asked bones too, and what about, is not written on these.",
+     "Tenemos las preguntas de los reyes. Si los campesinos también preguntaban a los huesos, y sobre qué, no está escrito en ellos."
+    ]
+   },
+   {
+    "proof": "disputed",
+    "text": [
+     "The story of Wang Yirong and his medicine is told everywhere, but the museum itself gives it only as a report [1].",
+     "La historia de Wang Yirong y su medicina se cuenta en todas partes, pero el propio museo la da solo como algo que se dice [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Oracle bones",
+   "who": "National Museums Scotland",
+   "url": "https://www.nms.ac.uk/oraclebones",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "how they were made, asked and found",
+    "cómo se hacían, se consultaban y se hallaron"
+   ]
+  },
+  {
+   "title": "Inscribed Turtle Plastron",
+   "who": "Smithsonian Institution",
+   "url": "https://si.edu/object/3d/inscribed-turtle-plastron:58be9e1e-9966-4f22-8eb8-b62a0205c697",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the reign of Wu Ding, and the question put both ways",
+    "el reinado de Wu Ding y la pregunta en los dos sentidos"
+   ]
+  },
+  {
+   "title": "How to Read Bones Like a Scapulimancer",
+   "who": "Jacob Mikanowski, JSTOR Daily, 2016",
+   "url": "https://daily.jstor.org/how-to-read-bones-like-a-scapulimancer/",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the king as diviner, Keightley, Moore and other peoples",
+    "el rey como adivino, Keightley, Moore y otros pueblos"
+   ]
+  }
+ ],
+ "refs": [
+  "lesson:the-king-who-kept-score",
+  "faith:daoism"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ]
+}

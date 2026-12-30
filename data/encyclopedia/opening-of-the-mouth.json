@@ -1,0 +1,211 @@
+{
+ "id": "opening-of-the-mouth",
+ "sort": "ritual",
+ "group": "funeral",
+ "title": [
+  "The Opening of the Mouth",
+  "La Apertura de la Boca"
+ ],
+ "line": [
+  "The rite that gave a statue or a dead person back the use of their mouth.",
+  "El rito que devolvía a una estatua o a una persona muerta el uso de la boca."
+ ],
+ "also": [
+  {
+   "name": "wpt-r",
+   "lang": "egy",
+   "means": [
+    "the Egyptian name, “opening of the mouth”",
+    "el nombre egipcio, «apertura de la boca»"
+   ]
+  }
+ ],
+ "where": [
+  "Egypt",
+  "Egipto"
+ ],
+ "when": [
+  "From before about 2350 BCE to Roman times",
+  "Desde antes de hacia el 2350 a. C. hasta la época romana"
+ ],
+ "year": -2350,
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "The tools of the rite are named in the Pyramid Texts of King Unas, who died in the middle of the 24th century BCE, and in lists of offerings from the same age [1][2].",
+     "Los instrumentos del rito se nombran en los Textos de las Pirámides del rey Unas, que murió a mediados del siglo XXIV a. C., y en listas de ofrendas de la misma época [1][2]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "A stone tray with model vessels and a forked blade for this rite, now in New York, was made between about 2465 and 2150 BCE [3].",
+     "Una bandeja de piedra con vasijas en miniatura y una hoja ahorquillada para este rito, hoy en Nueva York, se hizo entre 2465 y 2150 a. C. aproximadamente [3]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The Egyptologist Ann Macy Roth thinks that the rite for the dead first used the little fingers, then blades shaped like fingers, and from the Sixth Dynasty an adze, a carpenter’s tool, borrowed from the rite for statues [1].",
+     "La egiptóloga Ann Macy Roth cree que el rito de los muertos usó primero los meñiques, luego unas hojas con forma de dedos y, desde la dinastía VI, una azuela de carpintero tomada del rito de las estatuas [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "Older tools went on being named beside the newer ones [1].",
+     "Los instrumentos antiguos siguieron nombrándose junto a los nuevos [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "The rite was used until Roman times. The fullest version, with 75 acts, is on the walls of the tomb of Rekhmire [4].",
+     "El rito se usó hasta la época romana. La versión más completa, con 75 actos, está en los muros de la tumba de Rejmira [4]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "A forked blade was touched to the mouth of the mummy or the statue. The set in New York has small vessels for milk, for salt water and for fresh water [3].",
+     "Se tocaba con una hoja ahorquillada la boca de la momia o de la estatua. El juego de Nueva York tiene vasijas pequeñas para leche, para agua salada y para agua dulce [3]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "After the rite the dead could eat, drink and speak again, and a statue could receive offerings [1][3].",
+     "Después del rito los muertos podían volver a comer, beber y hablar, y una estatua podía recibir ofrendas [1][3]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "Roth sees in it a birth. A midwife clears the mouth of a newborn child with her little fingers. The dead are born again, and have to learn to eat [1].",
+     "Roth ve en él un nacimiento. La partera limpia con los meñiques la boca del recién nacido. Los muertos nacen otra vez y tienen que aprender a comer [1]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The words for the dead were first the privilege of kings. Later queens had them, and in time people outside the royal family [2].",
+     "Las palabras para los muertos fueron primero privilegio de los reyes. Después las tuvieron las reinas y, con el tiempo, personas ajenas a la familia real [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "The objects come from graves, and many mummies stand in museums far from Egypt. They were people. This site shows no picture of a mummy.",
+     "Los objetos proceden de tumbas, y muchas momias están en museos lejos de Egipto. Fueron personas. Este sitio no muestra imágenes de momias."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Eberhard Otto, who edited the texts, took the adze for the main tool of the rite. Roth argues that it came late to the rite for the dead [1].",
+     "Eberhard Otto, que editó los textos, tomó la azuela por el instrumento principal. Roth sostiene que llegó tarde al rito de los muertos [1]."
+    ]
+   },
+   {
+    "proof": "unknown",
+    "text": [
+     "What the forked blade was really for is not certain. There are signs that it was used to cut the cord at birth [3].",
+     "No es seguro para qué servía en realidad la hoja ahorquillada. Hay indicios de que se usaba para cortar el cordón al nacer [3]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Fingers, Stars, and the “Opening of the Mouth”: the nature and function of the nṯrwj-blades",
+   "who": "Ann Macy Roth, Journal of Egyptian Archaeology 79, 1993",
+   "url": "https://www.gizapyramids.org/static/pdf library/roth_jea_79_1993.pdf",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the tools, their order, and the idea of a birth",
+    "los instrumentos, su orden y la idea de un nacimiento"
+   ]
+  },
+  {
+   "title": "The Pyramid Texts: Pyramid of King Unas",
+   "who": "Brendan Hainline, Database of Religious History, 2024",
+   "url": "https://zenodo.org/records/12573626",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the age of the texts and their spread",
+    "la edad de los textos y su difusión"
+   ]
+  },
+  {
+   "title": "Model of the “Opening of the Mouth” ritual equipment",
+   "who": "The Metropolitan Museum of Art, 07.228.117",
+   "url": "https://www.metmuseum.org/art/collection/search/543920",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "the tray, its date and its use",
+    "la bandeja, su fecha y su uso"
+   ]
+  },
+  {
+   "title": "Opening of the mouth ceremony",
+   "who": "Wikipedia, at Wikiwand, for its overview",
+   "url": "https://wikiwand.com/en/articles/Opening_of_the_mouth_ceremony",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "how long the rite was used, and its 75 acts",
+    "cuánto tiempo se usó el rito, y sus 75 actos"
+   ]
+  }
+ ],
+ "refs": [
+  "lesson:words-for-a-dead-king",
+  "lesson:hands-that-did-not-make-it",
+  "about:bowl"
+ ],
+ "practices": [],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/opening-of-the-mouth.webp",
+  "small": "assets/sanctuary/encyclopedia/opening-of-the-mouth-small.webp",
+  "w": 900,
+  "h": 900,
+  "alt": [
+   "A small stone tray with a forked blade in the middle and little jars and cups on both sides",
+   "Bandeja pequeña de piedra con una hoja ahorquillada en el centro y jarritas y vasos a los lados"
+  ],
+  "text": [
+   "The model set in New York, about 2465 to 2150 BCE, 22 cm long: the forked blade, and vessels for milk, salt water and fresh water. It was made to go into a grave.",
+   "El juego en miniatura de Nueva York, hacia 2465 a 2150 a. C., 22 cm de largo: la hoja ahorquillada y vasijas para leche, agua salada y agua dulce. Se hizo para una tumba."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/543920",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

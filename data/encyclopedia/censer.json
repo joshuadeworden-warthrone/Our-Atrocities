@@ -1,0 +1,204 @@
+{
+ "id": "censer",
+ "sort": "object",
+ "group": "censers",
+ "title": [
+  "The censer",
+  "El incensario"
+ ],
+ "line": [
+  "A vessel that turns resin into smoke. Religions that agree on little else have used one.",
+  "Un recipiente que convierte la resina en humo. Lo han usado religiones que coinciden en poco más."
+ ],
+ "also": [
+  {
+   "name": "thurible",
+   "lang": "en",
+   "means": [
+    "one that swings on chains",
+    "el que se balancea con cadenas"
+   ]
+  },
+  {
+   "name": "incensario",
+   "lang": "es",
+   "means": [
+    "the Spanish word, also used for those of ancient Mexico and Guatemala",
+    "también se llama así a los del México y la Guatemala antiguos"
+   ]
+  },
+  {
+   "name": "香道",
+   "lang": "ja",
+   "means": [
+    "kōdō, “the way of fragrance”",
+    "kōdō, «el camino de la fragancia»"
+   ]
+  }
+ ],
+ "where": [
+  "Egypt, the Near East, the Mediterranean, Mexico, Guatemala, China and Japan",
+  "Egipto, Oriente Próximo, el Mediterráneo, México, Guatemala, China y Japón"
+ ],
+ "when": [
+  "Incense for Egypt’s gods from about 2450 BCE; still used",
+  "Incienso para los dioses de Egipto desde hacia el 2450 a. C.; se sigue usando"
+ ],
+ "year": -800,
+ "ours": {
+  "thing": "incense"
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "Egyptians offered incense to their gods from about 2450 BCE. The oldest burner in the museum of the University of Missouri is of about 800 BCE, probably from Jordan [1].",
+     "Los egipcios ofrecían incienso a sus dioses desde hacia el 2450 a. C. El quemador más antiguo del museo de la Universidad de Misuri es de hacia el 800 a. C., probablemente de Jordania [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Clay, metal and porcelain. Holes in the side let in air, and hooks or chains let a burner hang [1].",
+     "Barro, metal y porcelana. Los agujeros del costado dejan entrar el aire, y con ganchos o cadenas se puede colgar [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "What burned was often frankincense from Arabia or Africa, which was costly. Cedar, sage and other plants were cheaper. In Mexico it was probably copal, a tree resin [1].",
+     "A menudo se quemaba olíbano de Arabia o África, que era caro. El cedro, la salvia y otras plantas eran más baratos. En México era probablemente copal, una resina de árbol [1]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "scholar",
+    "text": [
+     "A burner from Colima in western Mexico, made between 300 BCE and 300 CE, is a standing dog. Dogs may have been guides for the dead. On a Maya one the jaguar may be a god of the underworld [1].",
+     "Un incensario de Colima, en el oeste de México, hecho entre 300 a. C. y 300 d. C., es un perro de pie. Los perros quizá guiaban a los muertos. En uno maya, el jaguar puede ser un dios del inframundo [1]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "In Catholic and Orthodox churches the clergy still swing or carry a censer on chains [1].",
+     "En las iglesias católicas y ortodoxas el clero sigue llevando o balanceando un incensario con cadenas [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In Japan kōdō makes an art of attending to scent, with its own tools and boxes [1].",
+     "En Japón el kōdō hace un arte de prestar atención al aroma, con sus propios utensilios y cajas [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "Egyptians held that the smoke pleased the gods and carried messages to them. Christians have compared it to prayer that rises to heaven, as in Psalm 141 [1].",
+     "Los egipcios creían que el humo agradaba a los dioses y les llevaba mensajes. Los cristianos lo han comparado con la oración que sube al cielo, como en el salmo 141 [1]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "The trade in frankincense and myrrh made the kingdoms of southwestern Arabia rich for about a thousand years [2].",
+     "El comercio del olíbano y la mirra enriqueció durante unos mil años a los reinos del suroeste de Arabia [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Smoke of any kind can trouble people with weak lungs. On the altar here it is only drawn.",
+     "Cualquier humo puede molestar a quien tiene los pulmones delicados. En el altar de aquí solo está dibujado."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "The oldest burner in this entry is said to come from the area of Mount Nebo. The museum bought it, and nobody recorded the dig [1].",
+     "Del quemador más antiguo de esta entrada se dice que viene de la zona del monte Nebo. El museo lo compró, y nadie documentó la excavación [1]."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Holy Smoke: Incense and Incense Containers",
+   "who": "Museum of Art and Archaeology, University of Missouri",
+   "url": "https://maa.missouri.edu/sites/default/files/file-uploads/2022-06/Holy%20Smoke%20Incense%20and%20Incense%20Containers.pdf",
+   "kind": "museum",
+   "read": "2026-12-29",
+   "for": [
+    "the burners, what was burned and what it meant",
+    "los incensarios, lo que se quemaba y lo que significaba"
+   ]
+  },
+  {
+   "title": "Incense burner, southwestern Arabia",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/en/art/collection/search/324075",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the incense trade",
+    "el comercio del incienso"
+   ]
+  }
+ ],
+ "refs": [
+  "about:incense",
+  "about:brazier",
+  "about:herbs"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/origins.html",
+   [
+    "Origins of Belief",
+    "Orígenes de las creencias"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/censer.webp",
+  "small": "assets/sanctuary/encyclopedia/censer-small.webp",
+  "w": 690,
+  "h": 920,
+  "alt": [
+   "A small silver bowl with figures in relief, hanging from three long chains",
+   "Cuenco pequeño de plata con figuras en relieve, colgado de tres cadenas largas"
+  ],
+  "text": [
+   "Byzantine silver, about 582 to 602 CE, probably made in Constantinople. Christ, Mary, Peter, Paul and two archangels stand around it. An inscription says that it was a gift to a church or shrine.",
+   "Plata bizantina, hacia 582 a 602 d. C., probablemente hecha en Constantinopla. La rodean Cristo, María, Pedro, Pablo y dos arcángeles. Una inscripción dice que fue un regalo a una iglesia o santuario."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/466121",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

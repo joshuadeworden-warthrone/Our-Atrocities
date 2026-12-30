@@ -1,0 +1,214 @@
+{
+ "id": "chalice",
+ "sort": "object",
+ "group": "chalices",
+ "title": [
+  "The chalice",
+  "El cáliz"
+ ],
+ "line": [
+  "The cup of the Christian Eucharist. Who may drink from it has been argued over for centuries.",
+  "La copa de la eucaristía cristiana. Durante siglos se ha discutido quién puede beber de ella."
+ ],
+ "also": [
+  {
+   "name": "calix",
+   "lang": "la",
+   "means": [
+    "“cup”",
+    "«copa»"
+   ]
+  }
+ ],
+ "where": [
+  "Christian churches",
+  "Las iglesias cristianas"
+ ],
+ "when": [
+  "Since the first Christian centuries",
+  "Desde los primeros siglos cristianos"
+ ],
+ "year": 550,
+ "ours": {
+  "thing": "chalice"
+ },
+ "claims": {
+  "first": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The first Christians probably used glass most often. Cups of precious metal, ivory, wood and clay are known too [1].",
+     "Los primeros cristianos usaron probablemente sobre todo vidrio. También se conocen copas de metal precioso, marfil, madera y barro [1]."
+    ]
+   }
+  ],
+  "made": [
+   {
+    "proof": "found",
+    "text": [
+     "Catholic law came to ask for gold or silver, with pewter for the poor and in times of persecution. Glass and wood were forbidden [1].",
+     "La ley católica llegó a pedir oro o plata, con peltre para quienes eran pobres y en tiempos de persecución. El vidrio y la madera se prohibieron [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "Early ones often looked like a vase with two handles. Medieval ones have a knob between cup and foot, and later ones grew taller [1].",
+     "Los antiguos solían parecer un jarrón con dos asas. Los medievales tienen un nudo entre la copa y el pie, y los posteriores crecieron en altura [1]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "It holds the wine at the Eucharist. In the Middle Ages many people drank from it through a reed or a pipe [1].",
+     "Contiene el vino en la eucaristía. En la Edad Media muchas personas bebían de él con una caña o un tubo [1]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In the Catholic Church a bishop consecrates it with holy oil before it is used [1].",
+     "En la Iglesia católica, un obispo lo consagra con óleo santo antes de usarlo [1]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "It recalls the cup of the Last Supper. Catholics hold that the wine in it becomes the blood of Christ, and handle it accordingly [1].",
+     "Recuerda la copa de la Última Cena. Los católicos sostienen que el vino se convierte en la sangre de Cristo, y lo tratan en consecuencia [1]."
+    ]
+   }
+  ],
+  "seen": [
+   {
+    "proof": "disputed",
+    "text": [
+     "The silver Antioch “chalice”, made between 500 and 550, was shown at the Chicago World’s Fair of 1933 as the Holy Grail. That was never substantiated. The Metropolitan Museum now finds that it looks more like a standing lamp [2].",
+     "El «cáliz» de plata de Antioquía, hecho entre 500 y 550, se mostró en la Exposición Universal de Chicago de 1933 como el Santo Grial. Nunca se demostró. El Museo Metropolitano ve hoy en él más bien una lámpara de pie [2]."
+    ]
+   },
+   {
+    "proof": "found",
+    "text": [
+     "In 1890 two men found a chalice of the 13th century in a crevice near Dolgellau in Wales [3].",
+     "En 1890 dos hombres hallaron un cáliz del siglo XIII en una grieta cerca de Dolgellau, en Gales [3]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "found",
+    "text": [
+     "Henry VIII’s seizures of 1536 to 1541 destroyed most of the older church silver of England. Later most parish chalices were melted and made into plain cups. The new cups were for everyone at Communion, not for the priest alone [3].",
+     "Las incautaciones de Enrique VIII de 1536 a 1541 destruyeron la mayor parte de la plata antigua de las iglesias de Inglaterra. Después, la mayoría de los cálices parroquiales se fundieron para hacer copas sencillas. Las nuevas copas eran para todas las personas que comulgaban, no solo para el sacerdote [3]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "Ours is a plain cup without a cross. It is not consecrated, and no sacrament takes place on this page.",
+     "El nuestro es una copa sencilla sin cruz. No está consagrado, y en esta página no tiene lugar ningún sacramento."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The Dolgellau chalice was probably hidden from the king’s men, perhaps by the monks of Cymer Abbey, and not stolen [3].",
+     "El cáliz de Dolgellau probablemente se escondió de los hombres del rey, quizá por los monjes de la abadía de Cymer, y no fue robado [3]."
+    ]
+   },
+   {
+    "proof": "unknown",
+    "text": [
+     "No cup is known to be the one of the Last Supper.",
+     "No se conoce ninguna copa de la que se sepa que fue la de la Última Cena."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Chalice",
+   "who": "Catholic Encyclopedia, 1908, at New Advent",
+   "url": "https://www.newadvent.org/cathen/03561a.htm",
+   "kind": "community",
+   "read": "2026-12-29",
+   "for": [
+    "materials, shapes and church law, told by Catholics",
+    "materiales, formas y derecho de la Iglesia, contados por católicos"
+   ]
+  },
+  {
+   "title": "Antioch “Chalice”",
+   "who": "The Metropolitan Museum of Art",
+   "url": "https://www.metmuseum.org/art/collection/search/468346",
+   "kind": "object",
+   "read": "2026-12-29",
+   "for": [
+    "the cup that was called the Grail",
+    "la copa que llamaron el Grial"
+   ]
+  },
+  {
+   "title": "The Dolgellau Chalice and Paten",
+   "who": "Allison Stielau, Yale University, 2014",
+   "url": "https://mavcor.yale.edu/sites/default/files/article_pdf/stielau_allison.pdf",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "what the Reformation did to chalices in England and Wales",
+    "lo que la Reforma hizo con los cálices en Inglaterra y Gales"
+   ]
+  }
+ ],
+ "refs": [
+  "about:chalice",
+  "about:artifact-kiddush"
+ ],
+ "practices": [],
+ "links": [
+  [
+   "belief/christianity.html",
+   [
+    "Christianity",
+    "Cristianismo"
+   ]
+  ]
+ ],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/chalice.webp",
+  "small": "assets/sanctuary/encyclopedia/chalice-small.webp",
+  "w": 736,
+  "h": 920,
+  "alt": [
+   "A silver cup on a foot, its shell cut into vines with seated figures",
+   "Copa de plata con pie, cuya cubierta calada forma vides con figuras sentadas"
+  ],
+  "text": [
+   "The Antioch “chalice”, silver, 500 to 550 CE, 19.6 cm high. Once shown as the Holy Grail, now thought to be more like a lamp. It came to light in the early 1900s, in Antioch or in a village southeast of it.",
+   "El «cáliz» de Antioquía, plata, 500 a 550 d. C., 19,6 cm de alto. Se expuso como el Santo Grial; hoy se cree que se parece más a una lámpara. Apareció a principios del siglo XX, en Antioquía o en un pueblo al sureste."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/468346",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}

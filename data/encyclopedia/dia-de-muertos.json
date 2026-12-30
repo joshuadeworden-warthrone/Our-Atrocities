@@ -1,0 +1,242 @@
+{
+ "id": "dia-de-muertos",
+ "sort": "ritual",
+ "group": "remembrance",
+ "title": [
+  "Day of the Dead",
+  "Día de Muertos"
+ ],
+ "line": [
+  "For two days the dead come home, and the table is laid for them.",
+  "Durante dos días los muertos vuelven a casa, y se les pone la mesa."
+ ],
+ "also": [
+  {
+   "name": "Día de Muertos",
+   "lang": "es",
+   "means": [
+    "the name in Mexico",
+    "el nombre en México"
+   ]
+  },
+  {
+   "name": "Todos Santos",
+   "lang": "es",
+   "means": [
+    "an older name, All Saints",
+    "un nombre más antiguo"
+   ]
+  }
+ ],
+ "where": [
+  "Mexico; related days in Guatemala, Bolivia, Peru, Ecuador and the United States",
+  "México; días parecidos en Guatemala, Bolivia, Perú, Ecuador y Estados Unidos"
+ ],
+ "when": [
+  "Since colonial times, on November 1 and 2",
+  "Desde la época colonial, el 1 y el 2 de noviembre"
+ ],
+ "year": 1550,
+ "claims": {
+  "first": [
+   {
+    "proof": "found",
+    "text": [
+     "November 2 is a Christian date. Odilo, abbot of Cluny in France, set it as a day for the dead around the year 998 [1].",
+     "El 2 de noviembre es una fecha cristiana. Odilón, abad de Cluny, en Francia, la fijó como día de los difuntos hacia el año 998 [1]."
+    ]
+   },
+   {
+    "proof": "disputed",
+    "text": [
+     "How much is older than the Spanish conquest? UNESCO speaks of a meeting of pre-Hispanic rites and Catholic feasts [2]. The historian Israel Álvarez Moctezuma says of a special day of the dead before the conquest: “No hay evidencia de ello”, there is no evidence of it [1].",
+     "¿Cuánto es anterior a la conquista española? La UNESCO habla de un encuentro de ritos prehispánicos y fiestas católicas [2]. El historiador Israel Álvarez Moctezuma dice de un día de muertos particular antes de la conquista: «No hay evidencia de ello» [1]."
+    ]
+   }
+  ],
+  "grew": [
+   {
+    "proof": "found",
+    "text": [
+     "Friars used the feast to make Christians of the peoples of Mexico [1].",
+     "Los frailes usaron la fiesta para cristianizar a los pueblos de México [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "Elsa Malvido found that the government of Lázaro Cárdenas, in the 1930s, took the feast from the Church and made it a symbol of the nation [1].",
+     "Elsa Malvido documentó que el gobierno de Lázaro Cárdenas, en los años treinta, tomó la fiesta de la Iglesia y la convirtió en símbolo nacional [1]."
+    ]
+   },
+   {
+    "proof": "scholar",
+    "text": [
+     "By the 1960s it was fading. In the 1970s the state promoted it for tourism, and Mexican American artists brought it to the United States [3].",
+     "Hacia los años sesenta se iba perdiendo. En los setenta el Estado la promovió para el turismo, y artistas chicanos la llevaron a Estados Unidos [3]."
+    ]
+   }
+  ],
+  "kinds": [
+   {
+    "proof": "found",
+    "text": [
+     "In many Indigenous communities each kind of dead has its own day, by age, by sex or by how they died [2].",
+     "En muchas comunidades indígenas cada clase de difuntos tiene su propio día, según la edad, el sexo o la forma en que murieron [2]."
+    ]
+   }
+  ],
+  "done": [
+   {
+    "proof": "found",
+    "text": [
+     "Families lay petals, candles and gifts along the way from the graveyard to the house. They cook what the dead liked best and set it out at a home altar and at the grave, with flowers and cut paper [2].",
+     "Las familias ponen pétalos, velas y ofrendas en el camino del cementerio a la casa. Cocinan lo que más gustaba a los difuntos y lo colocan en un altar casero y en la tumba, con flores y papel picado [2]."
+    ]
+   }
+  ],
+  "aim": [
+   {
+    "proof": "belief",
+    "text": [
+     "Those who have died come back for a short while, and are shown the way and made welcome [2].",
+     "Quienes han muerto regresan por poco tiempo, y se les muestra el camino y se les recibe [2]."
+    ]
+   }
+  ],
+  "things": [
+   {
+    "proof": "scholar",
+    "text": [
+     "The sugar skull is often called Aztec. Regina Marchi finds “scant evidence” for that. Sugar came with the Spanish, and sweets in the shape of bones were common in Europe [3].",
+     "De la calavera de azúcar se dice a menudo que es azteca. Regina Marchi encuentra «scant evidence», escasas pruebas. El azúcar llegó con los españoles, y los dulces con forma de huesos eran comunes en Europa [3]."
+    ]
+   }
+  ],
+  "power": [
+   {
+    "proof": "scholar",
+    "text": [
+     "A nation told itself that the feast was thousands of years old. For the historians quoted here, that story is itself a piece of 20th century politics [1].",
+     "Una nación se contó a sí misma que la fiesta tenía miles de años. Para los historiadores aquí citados, ese relato es en sí mismo política del siglo XX [1]."
+    ]
+   }
+  ],
+  "today": [
+   {
+    "proof": "found",
+    "text": [
+     "UNESCO put the custom of Mexico’s Indigenous communities on its list of living heritage in 2008 [2].",
+     "La UNESCO incluyó en 2008 la costumbre de las comunidades indígenas de México en su lista del patrimonio vivo [2]."
+    ]
+   }
+  ],
+  "care": [
+   {
+    "proof": "found",
+    "text": [
+     "It is a family’s feast before it is a costume. If you are a guest at a grave, ask before you take a picture.",
+     "Es la fiesta de una familia antes que un disfraz. Si visitas una tumba, pregunta antes de hacer una foto."
+    ]
+   }
+  ],
+  "limits": [
+   {
+    "proof": "disputed",
+    "text": [
+     "Orlando Casares, an archaeologist at Mexico’s national institute, puts the European share at 80 to 90 percent [4]. The article does not say how that was counted, so we do not use it as a measure.",
+     "Orlando Casares, arqueólogo del INAH, calcula que entre el 80 y el 90 por ciento es de origen europeo [4]. El artículo no dice cómo se contó, así que no lo usamos como medida."
+    ]
+   },
+   {
+    "proof": "unknown",
+    "text": [
+     "Few sources tell what families did at home in the first century after the conquest.",
+     "Pocas fuentes cuentan qué hacían las familias en casa durante el primer siglo tras la conquista."
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "title": "Día de Muertos, una fiesta para evangelizar (in Spanish)",
+   "who": "Fernando Guzmán Aguilar, Gaceta UNAM, 2020",
+   "url": "https://www.gaceta.unam.mx/dia-de-muertos-una-fiesta-para-evangelizar/",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the date, the friars, Malvido and Cárdenas",
+    "la fecha, los frailes, Malvido y Cárdenas"
+   ]
+  },
+  {
+   "title": "Indigenous festivity dedicated to the dead",
+   "who": "UNESCO, Intangible Cultural Heritage, 2008",
+   "url": "https://ich.unesco.org/en/RL/the-indigenous-festivity-dedicated-to-the-dead-00054",
+   "kind": "reference",
+   "read": "2026-12-29",
+   "for": [
+    "what families do, and what it means to them",
+    "qué hacen las familias y qué significa para ellas"
+   ]
+  },
+  {
+   "title": "Day of the Dead in Latin America and the United States",
+   "who": "Regina Marchi, Berkley Center, Georgetown University, 2018",
+   "url": "https://berkleycenter.georgetown.edu/posts/day-of-the-dead-in-latin-america-and-the-united-states",
+   "kind": "study",
+   "read": "2026-12-29",
+   "for": [
+    "the skulls, other countries, and the years since 1960",
+    "las calaveras, otros países y los años desde 1960"
+   ]
+  },
+  {
+   "title": "Día de Muertos, de origen europeo adoptado en México (in Spanish)",
+   "who": "Ilse Noh, Diario de Yucatán, 2024",
+   "url": "https://www.yucatan.com.mx/merida/2024/10/31/dia-de-muertos-de-origen-europeo-adoptado-en-mexico-no-prehispanico.html",
+   "kind": "press",
+   "read": "2026-12-29",
+   "for": [
+    "the view of Orlando Casares",
+    "la opinión de Orlando Casares"
+   ]
+  }
+ ],
+ "refs": [
+  "about:candle",
+  "about:flowers",
+  "about:name",
+  "faith:christianity"
+ ],
+ "practices": [
+  "someone"
+ ],
+ "links": [],
+ "history": [
+  {
+   "date": "2026-12-29",
+   "what": [
+    "Written",
+    "Escrito"
+   ]
+  }
+ ],
+ "picture": {
+  "src": "assets/sanctuary/encyclopedia/dia-de-muertos.webp",
+  "small": "assets/sanctuary/encyclopedia/dia-de-muertos-small.webp",
+  "w": 804,
+  "h": 920,
+  "alt": [
+   "A print of a skeleton in a wide hat and a skirt, sitting and selling cheese",
+   "Grabado de un esqueleto con sombrero ancho y falda, sentado y vendiendo queso"
+  ],
+  "text": [
+   "A skeleton sells cheese: a print by José Guadalupe Posada, Mexico, about 1880 to 1910. His skeletons were cheap sheets for the street, and laughed at the living.",
+   "Un esqueleto vende queso: grabado de José Guadalupe Posada, México, hacia 1880 a 1910. Sus calaveras se vendían baratas en la calle y se reían de los vivos."
+  ],
+  "link": "https://www.metmuseum.org/art/collection/search/735944",
+  "credit": "The Metropolitan Museum of Art, New York",
+  "license": "CC0"
+ }
+}
