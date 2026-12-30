@@ -5,7 +5,7 @@
    docs/atlas-in-motion.md ("Historical Expeditions") says how it works. */
 (function () {
   'use strict';
-  var host, all = [], x = null, at = -1, best = 0, leg = 1, flight = 0, frame = 0, before = null, opener = null, small = false, moment = null, pair = 0, gone = 0, shown = null, RAD = Math.PI / 180;
+  var host, all = [], x = null, at = -1, best = 0, leg = 1, flight = 0, frame = 0, before = null, opener = null, small = false, moment = null, pair = 0, gone = 0, shown = null, grown = 0, painted = '', RAD = Math.PI / 180;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var spanish = function () { return !!(window.OAPrefs && window.OAPrefs.lang() === 'es'); };
@@ -13,6 +13,8 @@
   var still = function () { return !!(window.OAPrefs && window.OAPrefs.reducedMotion && window.OAPrefs.reducedMotion()); };
   var phone = function () { return innerWidth <= 700; };
   var OUT = function (u) { return /^https/.test(u) ? ' target="_blank" rel="noopener"' : ''; };
+  var Y = function (y) { return y < 0 ? -y + S(' BCE', ' a. e. c.') : String(y); }, N = function (n) { return n.toLocaleString(spanish() ? 'es' : 'en'); };
+  var km = function (n) { return S('about ', 'unos ') + (n >= 1e6 ? (n / 1e6).toLocaleString(spanish() ? 'es' : 'en') + S(' million', n >= 2e6 ? ' millones de' : ' millón de') : N(n)) + ' km²'; };
   function saved(id, n) { try { if (n == null) return +localStorage.getItem('oa-expedition-' + id) || 0; localStorage.setItem('oa-expedition-' + id, n); } catch (e) { return 0; } }
 
   /* ---------- The way between two stops ---------- */
@@ -55,17 +57,38 @@
     }
   };
 
-  /* What happens at a stop once the camera is there. A stop has `years` (the borders change from one year to the next), `ways` (lines of a documented
-     movement of people grow from `a` to `b`), or both; `acts` gives the order if it is not that one. The panel offers the same years as buttons, so nothing
+  /* What happens at a stop once the camera is there. A stop has `years` (the borders change from one year to the next; with `follow` the land of one power
+     stands out from the rest), `ways` (lines of a documented movement of people grow from `a` to `b`), `counts` (a disc grows with the people counted in a
+     city), or more than one; `acts` gives the order if it is not that one. The panel offers the same years as buttons, so nothing
      is only to be seen in motion. */
   var ACTS = {
     years: function (s, go) {
       return s.years.slice(1).reduce(function (before, y) { return before.then(function () { return go() && wait(2600); }).then(function () { return go() && turn(y); }); }, wait(0));
     },
+    // From one count to the next. The disc grows in between, but a number is shown only for a year that was counted.
+    counts: function (s, go) {
+      grown = 0; tally(s, 0);
+      return s.counts.slice(1).reduce(function (before, c, i) {
+        return before.then(function () { return go() && wait(1100); }).then(function () {
+          return go() && new Promise(function (done) { var from = performance.now(); requestAnimationFrame(function step(now) {
+            if (!go()) { if (x && x.stops[at] === s) { grown = s.told; draw(); } done(); return; } var t = Math.max(0, Math.min(1, (now - from) / 900)); grown = i + t * t * (3 - 2 * t); if (t === 1) tally(s, i + 1); draw(); if (t < 1) requestAnimationFrame(step); else done();
+          }); });
+        });
+      }, wait(0));
+    },
     ways: function (s, go) {
       return new Promise(function (done) { var from = performance.now(); gone = 0; requestAnimationFrame(function step(now) { if (!go()) { gone = 1; draw(); done(); return; } gone = Math.max(0, Math.min(1, (now - from) / 2800)); draw(); if (gone < 1) requestAnimationFrame(step); else done(); }); }).then(function () { return go() && s.years && wait(1200); });
     }
   };
+  function tally(s, i) {   // the count the panel and the map name
+    document.querySelectorAll('#oax [data-count]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.count === i)); });
+    s.told = i; $('oax-say').textContent = s.counts[i][0] + ': ' + N(s.counts[i][1]) + ' ' + S('people', 'personas');
+  }
+  // The land of one power stands out: the same two colors as "Follow an empire" in Historical Reconstruction.
+  function follow(s) {
+    var key = s && s.follow ? s.follow.names.join() : ''; if (key === painted || !window.OABorders) return; painted = key;
+    window.OABorders.paint(key ? function (p) { return s.follow.names.indexOf(p.ruler || p.name) !== -1 || s.follow.names.indexOf(p.name) !== -1 ? { globe: 'rgba(224,164,88,.58)', flat: '#a3743a' } : { globe: 'rgba(120,114,104,.10)', flat: '#2a2825' }; } : null);
+  }
   function turn(y) {   // to the borders of another year; done once they are on the map, so that on a slow machine every year is still seen for its time
     var asked = shown = y, there = new Promise(function (ok) {
       var over = function () { document.removeEventListener('oa-borders', over); clearTimeout(late); requestAnimationFrame(function () { requestAnimationFrame(ok); }); }, late = setTimeout(over, 8000);
@@ -73,13 +96,13 @@
     });
     host.year(y); draw();
     document.querySelectorAll('#oax [data-year]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.year === asked)); });
-    if (x && x.stops[at]) $('oax-say').textContent = S('Borders in', 'Fronteras en') + ' ' + y;
+    if (x && x.stops[at]) $('oax-say').textContent = S('Borders in', 'Fronteras en') + ' ' + Y(y);
     return there;
   }
   function play(s) {
-    if (!s.years && !s.ways) return; if (still()) { gone = 1; draw(); return; }
+    if (!s.years && !s.ways && !s.counts) return; if (still()) { gone = 1; draw(); return; }
     var my = flight, go = function () { return x && x.stops[at] === s && my === flight; }; if (s.years && shown !== s.years[0]) turn(s.years[0]); if (s.ways) gone = 0;
-    (s.acts || ['years', 'ways']).filter(function (k) { return s[k]; }).reduce(function (before, k) { return before.then(function () { return go() && ACTS[k](s, go); }); }, wait(300)).then(function () { if (x && x.stops[at] === s) { gone = 1; draw(); } });
+    (s.acts || ['years', 'ways', 'counts']).filter(function (k) { return s[k]; }).reduce(function (before, k) { return before.then(function () { return go() && ACTS[k](s, go); }); }, wait(300)).then(function () { if (x && x.stops[at] === s) { gone = 1; draw(); } });
   }
 
   /* ---------- The journey drawn on the map ---------- */
@@ -116,6 +139,7 @@
       svg.innerHTML += own.ways.map(function (w) { var d = line(see, spot(w.a), spot(w.b), gone); return '<path class="oax-under" d="' + d + '"/><path class="oax-went" d="' + d + '"/>'; }).join('');
       own.ways.forEach(function (w) { var p = along(spot(w.a), spot(w.b), gone); ends.push({ lat: p.lat, lng: p.lng, html: gone === 1 ? L(w.to) : '' }); });
     }
+    if (own && own.counts) { var c0 = see(own); if (c0) svg.innerHTML += '<circle class="oax-city" cx="' + c0.x.toFixed(1) + '" cy="' + c0.y.toFixed(1) + '" r="' + disc(own).toFixed(1) + '"/>'; }
     var me = own && see(own), long = function (html) { return html.replace(/<small>.*/, '').length * 8.4 + 34; }, limit = f ? f.right : innerWidth, flip = !!me && me.x + long(L(own.name)) > limit, taken = me ? [{ left: me.x - (flip ? long(L(own.name)) : 0), right: me.x + (flip ? 0 : long(L(own.name))), y: me.y }] : [];
     box.lastElementChild.innerHTML = ends.map(function (e) {   // a name that would cover another goes to the left of its point, or is left to the panel
       var c = see(e), w = long(e.html); if (!c) return '';
@@ -123,7 +147,7 @@
       var left = e.html && !fits(place(false)), name = e.html && (!left || fits(place(true))); if (name) taken.push(place(left));
       return '<div class="oax-twin' + (left ? ' is-left' : '') + '" style="transform:translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px)"><i></i>' + (name ? '<span>' + e.html + '</span>' : '') + '</div>';
     }).join('');
-    $('oax-year').hidden = !(own && own.years && shown != null); if (!$('oax-year').hidden) { var o = free(); $('oax-year').textContent = S('Borders in', 'Fronteras en') + ' ' + shown; $('oax-year').style.left = (phone() ? 12 : o.x) + 'px'; $('oax-year').style.top = (phone() ? headerEnd() + 12 : document.querySelector('.oa-mapbar').getBoundingClientRect().top - 40) + 'px'; }
+    $('oax-year').hidden = !(own && (own.years && shown != null || own.counts)); if (!$('oax-year').hidden) { var o = free(); $('oax-year').textContent = own.counts ? own.counts[own.told][0] + ' · ' + N(own.counts[own.told][1]) + ' ' + S('people', 'personas') : S('Borders in', 'Fronteras en') + ' ' + Y(shown); $('oax-year').style.left = (phone() ? 12 : o.x) + 'px'; $('oax-year').style.top = (phone() ? headerEnd() + 12 : document.querySelector('.oa-mapbar').getBoundingClientRect().top - 40) + 'px'; }
     x.stops.forEach(function (s, i) {
       var b = box.children[i], c = see(s); if (c && f && (c.x < f.left || c.x > f.right || c.y < f.top || c.y > f.bottom)) c = null; b.classList.toggle('is-away', !c); b.classList.toggle('is-here', i === at); b.classList.toggle('is-flip', i === at && flip); b.classList.toggle('is-past', i < at); if (!c) return;
       b.style.transform = 'translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px)'; put.push({ b: b, c: c, i: i });
@@ -133,6 +157,11 @@
     var said = []; put.forEach(function (p) {
       var hit = said.some(function (o) { return Math.abs(o.x - p.c.x) < 78 && Math.abs(o.y - p.c.y) < 30; }); p.b.classList.toggle('is-mute', hit || p.i !== at && !!(own && own.ways)); p.b.classList.toggle('is-under', said.some(function (o) { return Math.hypot(o.x - p.c.x, o.y - p.c.y) < 20; })); said.push(p.c);
     });
+  }
+  // The disc's area stands for the number of people. Between two counts its size is in between.
+  function disc(s) {
+    var i = Math.floor(grown), a = s.counts[i][1], b = (s.counts[i + 1] || s.counts[i])[1], most = Math.max.apply(null, s.counts.map(function (c) { return c[1]; }));
+    return Math.min(120, free().room * .24) * Math.sqrt((a + (b - a) * (grown - i)) / most);
   }
   function spot(p) { return { lat: p[0], lng: p[1] }; }
   function moved() { if (x && !frame) frame = requestAnimationFrame(function () { frame = 0; draw(); }); }
@@ -157,7 +186,7 @@
   }
   var pick = function (e) { return '<button type="button" class="oax-pick" data-pick="' + e.id + '"><b>' + L(e.title) + '</b><span>' + L(e.lead) + '</span></button>'; };
   function intro() {
-    at = -1; leg = 1; pair = 0; small = false;
+    at = -1; leg = 1; pair = 0; small = false; follow(null);
     if (!x) {
       paint(head(S('Historical Expeditions', 'Expediciones históricas')) + '<div class="oax-body"><h2>' + S('Choose an expedition', 'Elige una expedición') + '</h2>' + all.filter(function (e) { return !e.film; }).map(pick).join('') + '<h3>' + S('Follow a documentary on the globe', 'Sigue un documental en el globo') + '</h3>' + all.filter(function (e) { return e.film; }).map(pick).join('') + '</div>', true); draw(); return;
     }
@@ -175,6 +204,13 @@
     return '<details class="oax-src"><summary>' + (order.length ? S('Sources for this stop', 'Fuentes de esta parada') + ' (' + order.length + ')' : S('About this point on the map', 'Sobre este punto del mapa')) + '</summary><ol>' + order.map(function (k) { var s = x.sources[k]; return '<li><a href="' + esc(s.url) + '"' + OUT(s.url) + '>' + esc(s.title) + '</a>, ' + esc(s.publisher) + '.' + (s.read ? ' ' + S('Read', 'Leída el') + ' ' + s.read + '.' : '') + '</li>'; }).join('') + '</ol>' +
       (x.stops[at].point ? '<p>' + L(x.stops[at].point.text) + (x.stops[at].point.source ? ' <a href="' + esc(x.stops[at].point.source) + '"' + OUT(x.stops[at].point.source) + '>' + esc(x.stops[at].point.by) + '</a>' : '') + '</p>' : '') + '</details>';
   }
+  // Years as buttons, each with its number and a bar as long as the number is large.
+  function bars(title, rows, kind, say, on) {
+    var most = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    return '<div class="oax-bars" role="group" aria-label="' + title + '"><b>' + title + '</b>' + rows.map(function (r, i) {
+      var key = kind === 'year' ? r[0] : i; return '<button type="button" data-' + kind + '="' + key + '" aria-pressed="' + (key === on) + '"><b>' + Y(r[0]) + '</b><i style="width:' + (r[1] / most * 100).toFixed(1) + '%"></i><span>' + say(r[1]) + '</span></button>';
+    }).join('') + '</div>';
+  }
   function stop(i, focus) {
     var s = x.stops[i], order = [], last = i === x.stops.length - 1;
     var lead = s.lead ? '<p class="oax-from">' + L(s.lead) + notes(s.lead, order) + '</p>' : '';
@@ -183,17 +219,20 @@
       return '<figure><a href="' + esc(p.file) + '" target="_blank" rel="noopener" aria-label="' + S('Open the photograph in full', 'Abrir la fotografía completa') + '"><img src="' + esc(p.file) + '" alt="' + L(p.alt) + '" decoding="async"></a><figcaption><b>' + S('Primary evidence', 'Prueba primaria') + '.</b> ' + L(p.caption) + ' ' + L(p.date) + '. <a href="' + esc(p.source) + '"' + OUT(p.source) + '>' + esc(p.credit) + '</a></figcaption></figure>';
     }).join('') + (s.gap ? '<p class="oax-gap">' + L(s.gap) + '</p>' : '');
     if (x.film) pics = '<h3>' + S('In plain words', 'En palabras sencillas') + '</h3><p>' + L(s.note) + '</p>' + (s.care ? '<p class="oax-small">' + L(s.care) + '</p>' : '') + (s.other ? '<p class="oax-gap">' + S('Straight over the ground, it is about ', 'En línea recta sobre el suelo hay unos ') + far(s, s.other) + S(' from here to ', ' de aquí a ') + L(s.other.name) + ', ' + L(s.other.place) + '. <a href="' + esc(s.other.source) + '" target="_blank" rel="noopener">' + esc(s.other.by) + '</a></p>' : '');
-    if (s.years) pics += '<div class="oax-years" role="group" aria-label="' + S('Borders in', 'Fronteras en') + '"><b>' + S('Borders in', 'Fronteras en') + '</b>' + s.years.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="' + (y === s.years[0]) + '">' + y + '</button>'; }).join('') + '</div><p class="oax-small">' +
+    if (s.years) pics += (s.land ? bars(S('Land of ', 'Tierra de: ') + L(s.follow.title), s.land, 'year', function (n) { return n ? km(n) : S('not on the map', 'no está en el mapa'); }, s.years[0]) :
+      '<div class="oax-years" role="group" aria-label="' + S('Borders in', 'Fronteras en') + '"><b>' + S('Borders in', 'Fronteras en') + '</b>' + s.years.map(function (y) { return '<button type="button" data-year="' + y + '" aria-pressed="' + (y === s.years[0]) + '">' + Y(y) + '</button>'; }).join('') + '</div>') + '<p class="oax-small">' +
+      (s.land ? S('The areas are measured on this map, so they are approximate. ', 'Las superficies se midieron en este mapa, así que son aproximadas. ') : '') +
       S('This map shows who controlled the land, not who had a right to it. Borders: ', 'Este mapa muestra quién controlaba la tierra, no quién tenía derecho a ella. Fronteras: ') + '<a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Cliopatria</a>' + S(' to 1945, ', ' hasta 1945, ') + '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>' + S(' after.', ' después.') + '</p>';
     if (s.ways) pics += '<p class="oax-gap">' + S('The lines go to: ', 'Las líneas van a: ') + s.ways.map(function (w) { return L(w.to); }).filter(function (n, k, all) { return all.indexOf(n) === k; }).join(', ') + '. ' + S('They are not routes, and their ends are approximate.', 'No son rutas, y sus extremos son aproximados.') + '</p>';
-    if ((s.ways || s.years) && !still()) pics += '<button type="button" class="oax-link oax-again" data-do="again">' + S('Play it again', 'Verlo otra vez') + '</button>';
+    if (s.counts) pics += bars(S('People counted', 'Personas contadas'), s.counts, 'count', N, s.told) + '<p class="oax-small">' + L(s.counted) + notes(s.counted, order) + ' ' + S('The disc’s area stands for the number of people, not for the size of the city on the ground.', 'La superficie del disco representa el número de personas, no el tamaño de la ciudad sobre el terreno.') + '</p>';
+    if ((s.ways || s.years || s.counts) && !still()) pics += '<button type="button" class="oax-link oax-again" data-do="again">' + S('Play it again', 'Verlo otra vez') + '</button>';
     var links = (x.film ? '<a href="' + esc(page(s)) + '"><b>' + (moment && moment.id === s.id ? S('Go back to the film', 'Vuelve a la película') : S('Watch this moment', 'Mira este momento')) + '</b>' + L(x.title) + '</a>' : '') + (s.document ? '<a href="documents/' + s.document.id + '.html"><b>' + S('Primary evidence', 'Prueba primaria') + '</b>' + L(s.document.text) + '</a>' : '') + (s.film ? '<a href="' + esc(s.film.link) + '"><b>' + S('Documentary', 'Documental') + '</b>' + L(s.film.text) + '</a>' : '') +
       (s.record || s.close ? '<button type="button" data-record="' + (s.record || x.record) + '"><b>' + S('Record', 'Registro') + '</b>' + S('Read the full record', 'Lee el registro completo') + '</button>' : '');
     paint(head(S('Stop', 'Parada') + ' ' + (i + 1) + ' ' + S('of', 'de') + ' ' + x.stops.length) + strip() + '<div class="oax-body">' + lead + (x.film ? '<p class="oax-small">' + S('From the documentary ', 'Del documental ') + '<a href="' + esc(page(s)) + '">' + L(x.title) + '</a></p>' : '') + '<p class="oax-when">' + L(s.when) + '</p><h2>' + L(s.name) + '</h2><p class="oax-place">' + L(s.place) + (x.film && s.year == null ? S('. The borders shown are today’s.', '. Las fronteras son las de hoy.') : '') + '</p><h3>' + L(s.title) + '</h3>' + text + (s.note && !x.film ? '<p class="oax-small">' + L(s.note) + '</p>' : '') + pics + (links ? '<div class="oax-links">' + links + '</div>' : '') + sources(order) + '</div>' +
       '<footer><button type="button" data-do="' + (i ? 'back' : 'intro') + '">' + S('Back', 'Atrás') + '</button><button type="button" class="is-main" data-do="' + (last ? 'finish' : 'next') + '">' + (last ? S('Finish', 'Terminar') : S('On to', 'Hacia') + ' ' + L(x.stops[i + 1].name)) + '</button></footer>', focus);
   }
   function finish() {
-    ++flight; pair = 0; at = x.stops.length; leg = 1; small = false; best = 0; saved(x.id, 0); host.year(before.year);
+    ++flight; pair = 0; at = x.stops.length; leg = 1; small = false; best = 0; saved(x.id, 0); follow(null); host.year(before.year);
     if (x.film) {
       paint(head(kind()) + '<div class="oax-body"><h2>' + L(x.question) + '</h2><p class="oax-lead">' + S('That was the last place of this documentary on the globe.', 'Ese era el último lugar de este documental en el globo.') + '</p><div class="oax-links"><a href="' + page() + '"><b>' + S('Watch the film', 'Ver la película') + '</b>' + L(x.title) + '</a></div><h3>' + S('Go further', 'Sigue adelante') + '</h3>' + all.filter(function (e) { return e !== x; }).map(pick).join('') + '</div>' +
         '<footer><button type="button" data-do="copy">' + S('Copy link', 'Copiar enlace') + '</button><button type="button" class="is-main" data-do="end">' + S('Back to the Atlas', 'Volver al Atlas') + '</button></footer>', true);
@@ -219,7 +258,7 @@
   function flat() { var s = x && x.stops[at]; if (!s || host.mode() !== 'map') return; var f = free(); host.show(look(s), { x: f.x, y: f.y }, { wide: s.wide || 34, room: Math.max(160, f.room) }); }
   function go(i) {
     var s = x.stops[i], forward = i === at + 1 && i > 0, globe = host.globe(), my; if (!s) return;
-    host.clear(); at = i; if (!phone()) small = false; best = Math.max(best, i); saved(x.id, best); host.year(s.year == null ? null : s.year); stop(i, true); my = ++flight; pair = s.other ? 1 : 0; gone = s.ways && still() ? 1 : 0; shown = s.years ? s.year : null;
+    host.clear(); at = i; if (!phone()) small = false; best = Math.max(best, i); saved(x.id, best); follow(s); if (s.counts) { s.told = still() ? s.counts.length - 1 : 0; grown = s.told; } host.year(s.year == null ? null : s.year); stop(i, true); my = ++flight; pair = s.other ? 1 : 0; gone = s.ways && still() ? 1 : 0; shown = s.years ? s.year : null;
     if (host.mode() !== 'globe' || !globe) { leg = 1; flat(); draw(); say(s); play(s); return; }
     var there = { lat: look(s).lat, lng: look(s).lng, altitude: s.close ? .3 : s.altitude * (phone() ? s.look ? 2.8 : 1.5 : 1) }, down = function () { if (s.close) window.OAMotion.travel({ place: s.close, borders: false }); };
     if (still()) { leg = 1; host.hold(); globe.controls().minDistance = globe.getGlobeRadius() * 1.0001; if (!s.close) globe.pointOfView(there, 0); draw(); down(); say(s); return; }
@@ -243,7 +282,7 @@
   }
   function end(quiet) {
     if (!$('oax') || $('oax').hidden) return; flight++; x = null; at = -1; $('oax').hidden = true; document.body.classList.remove('oax-open', 'oax-flying'); $('oax-say').textContent = ''; draw();
-    host.year(before.year); if (before.events) host.records(true); host.center();
+    follow(null); host.year(before.year); if (before.events) host.records(true); host.center();
     var globe = host.globe(); if (globe && !quiet && globe.pointOfView().altitude < .2) { var p = globe.pointOfView(); host.hold(); globe.pointOfView({ lat: p.lat, lng: p.lng, altitude: 1.6 }, still() ? 0 : 1500); }
     if (!quiet && opener && opener.isConnected && opener.offsetParent) opener.focus({ preventScroll: true });
   }
@@ -252,6 +291,7 @@
     if (b.dataset.pick) { x = all.find(function (e) { return e.id === b.dataset.pick; }); intro(); }
     else if (b.dataset.stop) go(+b.dataset.stop);
     else if (b.dataset.year) { flight++; gone = 1; turn(+b.dataset.year); }
+    else if (b.dataset.count) { flight++; grown = +b.dataset.count; tally(x.stops[at], grown); draw(); }
     else if (b.dataset.record) host.open(b.dataset.record);
     else if (d === 'start') { best = 0; go(0); } else if (d === 'next') go(at + 1); else if (d === 'back') go(at - 1); else if (d === 'again') { flight++; if (x.stops[at].ways) gone = 0; play(x.stops[at]); } else if (d === 'intro') intro(); else if (d === 'finish') finish(); else if (d === 'end') end();
     else if (d === 'lessons') { end(true); host.lessons(); }
