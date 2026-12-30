@@ -79,12 +79,12 @@ export function hills(g, near, air, y0, tall, trees = 0) {
   const wood = (n, k) => { const o = new Float32Array(n + 1), chance = i => Math.abs(Math.sin(i * 91.7 + k * 13.1) * 43758.5) % 1; for (let i = 0, t = 0; i < n; t++) { const wide = 3 + Math.floor(chance(t) * 6), high = .25 + .75 * chance(t + .5) ** 1.5, thick = .55 + .45 * Math.sin(t * .05 + k) * Math.sin(t * .13), point = 1.1 + chance(t + .3) * 1.2; for (let j = 0; j < wide && i <= n; j++, i++) o[i] = (.3 + .7 * (1 - Math.abs(j / (wide - 1) * 2 - 1) ** point)) * high * Math.max(.15, thick); } return o; };
   for (let k = 0; k < 4; k++) {
     const R = 17 + k * 8, wooded = k < 2 ? trees : 0, n = wooded ? 2400 : 260, tops = wooded && wood(n, k), geo = new T.PlaneGeometry(1, 1, n, 1), pos = geo.attributes.position, land = new Float32Array(pos.count * 2), far = (k / 3.2) ** 1.2;
-    for (let i = 0; i <= n; i++) { const a = Math.PI * 1.1 * (i / n) - Math.PI * .05, y = y0 + (k * .55 + (Math.sin(a * 5 + k * 2) + Math.sin(a * 11 + k) * .5 + Math.sin(a * 27 + k * 5) * .16 + Math.sin(a * 61) * .05 + Math.sin(a * 143 + k) * .022) * (.34 + k * .24)) * tall + (tops ? wooded * tops[i] : 0); pos.setXYZ(i, -Math.cos(a) * R, y, -Math.sin(a) * R); pos.setXYZ(i + n + 1, -Math.cos(a) * R, -9, -Math.sin(a) * R); land.set([a * 17, 0], i * 2); land.set([a * 17, y + 9], (i + n + 1) * 2); }
+    for (let i = 0; i <= n; i++) { const a = Math.PI * (i / n), y = y0 + (k * .55 + (Math.sin(a * 5 + k * 2) + Math.sin(a * 11 + k) * .5 + Math.sin(a * 27 + k * 5) * .16 + Math.sin(a * 61) * .05 + Math.sin(a * 143 + k) * .022) * (.34 + k * .24)) * tall + (tops ? wooded * tops[i] : 0); pos.setXYZ(i, -Math.cos(a) * R, y, -Math.sin(a) * R); pos.setXYZ(i + n + 1, -Math.cos(a) * R, -9, -Math.sin(a) * R); land.set([a * 17, 0], i * 2); land.set([a * 17, y + 9], (i + n + 1) * 2); }
     geo.setAttribute('land', new T.BufferAttribute(land, 2));
     const m = new T.MeshBasicMaterial({ color: new T.Color(near).lerp(new T.Color(air), far), fog: false, side: T.DoubleSide }), haze = { value: new T.Color(air) }, o = new T.Mesh(geo, m);
     m.onBeforeCompile = s => { s.uniforms.haze = haze; s.uniforms.far = { value: far }; s.vertexShader = 'attribute vec2 land;varying vec2 vL;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvL=land;');
       s.fragmentShader = `varying vec2 vL;uniform vec3 haze;uniform float far;${NOISE}\n` + s.fragmentShader.replace('#include <color_fragment>', `vec2 q=vec2(vL.x*.62+vL.y*.22,vL.y*.55-vL.x*.1)+far*7.;q+=.35*fb(q*1.7+3.);float e=fb(q),l=(fb(q+vec2(.16,-.12))-e)*(1.-far*.5);diffuseColor.rgb*=1.+clamp(l*3.2,-.4,.55)+(e-.5)*.3*(1.-far);diffuseColor.rgb=mix(diffuseColor.rgb,haze,smoothstep(.05,2.2,vL.y)*(.12+.2*far));`); };
-    o.frustumCulled = false; o.userData.ridge = [near, far]; o.userData.haze = haze.value; g.add(o);
+    o.frustumCulled = false; o.userData.ridge = [near, far]; o.userData.haze = haze.value; g.add(o); const back = new T.Mesh(geo, m); back.scale.z = -1; back.frustumCulled = false; g.add(back);  // The other half, behind the visitor: the same hills seen in a mirror, so that both ends meet
   }
 }
 
@@ -134,16 +134,16 @@ export const PLACE = {
       c.computeVertexNormals(); return c;
     };
     const H = 4.4, col = shaft(H, .34), base = block(.94, .2, .94, 1.4, .02), cap = map(new T.CylinderGeometry(.5, .3, .26, 40), 1.4), slab = block(1.02, .2, 1.02, 1.4, .02);
-    [-1, 1].forEach(x => [-1.9, -4.5, -7.1, -9.7, 1.0].forEach((z, i) => {
-      const broken = (x < 0 && i === 1) || (x > 0 && i === 4), at = x * 2.45; add(g, base, warm, at, .1, z);
+    [-1, 1].forEach(x => [-1.9, -4.5, -7.1, -9.7, 1.0, 4.9, 7.5, 10.1].forEach((z, i) => {
+      const broken = (x < 0 && (i === 1 || i === 6)) || (x > 0 && (i === 4 || i === 5)), at = x * 2.45; add(g, base, warm, at, .1, z);
       if (broken) { const s = add(g, shaft(1.9, .34), lime, at, 1.15, z); s.rotation.y = i; return; }
       add(g, col, lime, at, .2 + H / 2, z).rotation.y = i * 1.7; add(g, cap, lime, at, H + .3, z); add(g, slab, warm, at, H + .52, z);
     }));
-    for (const x of [-1, 1]) for (const [z, l] of x < 0 ? [[-8.4, 3.9], [-.45, 3.9]] : [[-8.4, 3.9], [-4.5, 3.9], [-1.2, 2.7]]) add(g, chip(block(.8, .62, l, 1.5, .03), .008, 5), warm, x * 2.45, H + .93, z);
+    for (const x of [-1, 1]) for (const [z, l] of x < 0 ? [[-8.4, 3.9], [-.45, 3.9]] : [[-8.4, 3.9], [-4.5, 3.9], [-1.2, 2.7], [8.8, 3.9]]) add(g, chip(block(.8, .62, l, 1.5, .03), .008, 5), warm, x * 2.45, H + .93, z);
     // The far wall and its doorway, open to the evening
     for (const x of [-1, 1]) for (let i = 0; i < 6; i++) { const w = i % 2 ? [2.1, 1.16] : [1.16, 2.1]; add(g, chip(block(w[0], .85, .8 + (i % 3) * .03, 1.6, .022), .006, 4), lime, x * (1 + w[0] / 2), .43 + i * .865, -11.8); add(g, chip(block(w[1], .85, .8 + (i % 2) * .04, 1.6, .022), .006, 4), lime, x * (1.012 + w[0] + w[1] / 2), .43 + i * .865, -11.8); }  // of cut blocks, laid in bond
     add(g, chip(block(3.6, .8, .95, 1.6, .03), .01, 4), lime, 0, 3.75, -11.8);
-    add(g, map(new T.BoxGeometry(18, .3, 26), 2.6), floor, 0, -.15, -4);
+    add(g, map(new T.BoxGeometry(18, .3, 32), 2.6), floor, 0, -.15, -1);
     add(g, block(3.5, .17, 2.3, 2.1, .02), floor, 0, .05, 0); altarBlock(g, warm, 1.5);
     const f = add(g, shaft(1.5, .33), lime, -1.75, .32, -3.4); f.rotation.set(Math.PI / 2, 0, .9);
     for (let i = 0; i < 16; i++) { const s = .1 + Math.random() * .22, side = i % 2 ? 1 : -1, r = add(g, chip(block(s * 1.5, s, s * 1.2, 1.2, .02), .02, 9), warm, side * (1.5 + Math.random() * 1.1), s * .42, 1 - Math.random() * 9); r.rotation.set(Math.random() * .4, Math.random() * 6, Math.random() * .4); }
@@ -191,8 +191,8 @@ export const PLACE = {
   async sky(g, tex, q) {
     const [rock, st] = await Promise.all([tex('rock', { roughness: .95 }), stars(q ? 9000 : 5000)]), dark = rock.clone(); dark.color.set(0xa4a8b4); if (st) g.add(st);
     g.add(sky(0x02040a, 0x182338, 0x101a2e, V(0, -.1, -1))); 
-    add(g, chip(map(new T.CylinderGeometry(3.6, 3.9, .5, 72, 4), 2.2), .01, 4), dark, 0, -.25, 0);
-    for (let i = 0; i < 11; i++) { const a = Math.PI * (i / 10) + Math.PI, h = .34 + (i * 7 % 5) * .07; const s = add(g, chip(block(.5, h, .34, 1.2, .05), .02, 7), dark, Math.cos(a) * 3.2, h / 2 - .02, Math.sin(a) * 3.2); s.rotation.y = -a + Math.PI / 2; }
+    add(g, chip(map(new T.CylinderGeometry(5.0, 5.3, .5, 96, 4), 2.2), .01, 4), dark, 0, -.25, 1.6);
+    for (let i = 0; i < 26; i++) { const a = Math.PI * (i / 13) + Math.PI, h = .34 + (i * 7 % 5) * .07; const s = add(g, chip(block(.5, h, .34, 1.2, .05), .02, 7), dark, Math.cos(a) * 4.55, h / 2 - .02, 1.6 + Math.sin(a) * 4.55); s.rotation.y = -a + Math.PI / 2; }  // Around the whole terrace
     // Hills below, one behind another
     hills(g, 0x0b111e, 0x22304a, -1.1, 1, .13);
     altarBlock(g, dark, 1.3);

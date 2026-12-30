@@ -5,12 +5,14 @@ import { air, rainfall, motes, flicker } from './effects.js';
 import { PLACE, TOP } from './places.js';
 import { build, drop, cloth, known, look, lid, LID } from './things.js';
 import { hall } from './hall.js';
+import { MID, AROUND, POSTS, BETWEEN } from './compass.js';
 import { shade as hourly, clock, HOUR, FIXED, TINT, FROM, tinted } from './hours.js';
 
 const HALF = ['stone', 'floor', 'plaster', 'wood'];  // The pictures that also come in half the size (scripts/make_sanctuary_textures.py)
 
 const MOST_PIXELS = 6e6, REST = 45e3;  // On its own setting: the most pixels to draw at once, and how long after the last touch the picture slows down to save the battery
 const STEPS = [2, 1.6, 1.25, 1, .75];  // On its own setting: how sharp the picture may be, in dots of the picture for each dot of the page. Below 1.25 other things are left out too.
+const ALTAR = new T.Box3(new T.Vector3(-1.05, 0, -.5), new T.Vector3(1.05, 1.25, .5));  // Room enough for the altar and what stands on it
 const LIGHTS = 4;  // A fixed number of lamps shared by all candles: lighting one never makes the graphics card start over.
 
 // A picture of stone or wood repeats every meter or two, and the eye finds the repeat at once. So each surface is also shaded by where it stands in the room:
@@ -43,7 +45,7 @@ export class Room {
     const r = this.gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(36, 1, .05, 140); this.altar = new T.Group(); this.altar.position.y = TOP; this.scene.add(this.altar);
-    this.look = { turn: 0, up: 1.43, far: 2.95 }; this.now = { ...this.look }; this.limit = { turn: .6, near: 1.35, far: 3.4, low: 1.45, high: 1 }; this.shift = { x: 0, y: 0, tx: 0, ty: 0 };
+    this.post = 'altar'; this.posts = {}; this.look = { turn: 0, up: 1.43, far: 2.95 }; this.now = { ...this.look }; this.limit = { turn: .6, near: 1.35, far: 3.4, low: 1.45, high: 1 }; this.shift = { x: 0, y: 0, tx: 0, ty: 0 };
     this.lamps = Array.from({ length: LIGHTS }, (_, i) => { const l = new T.PointLight(0xffa862, 0, 9, 2); if (i < 2) { l.castShadow = !i; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.004; l.shadow.normalBias = .012; l.shadow.radius = 5; l.shadow.camera.near = .04; l.shadow.camera.far = 7; } this.scene.add(l); return l; });
     this.sun = new T.SpotLight(0xffffff, 0, 40, .3, .7, 1.2); this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048); this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .02; this.sun.shadow.radius = 4; this.scene.add(this.sun, this.sun.target);
     this.fill = new T.HemisphereLight(0xffffff, 0x222222, 0); this.scene.add(this.fill); this.bounce = new T.PointLight(0xffffff, 0, 12, 1.4); this.bounce.position.set(0, 2.1, 2.6); this.scene.add(this.bounce);
@@ -83,13 +85,13 @@ export class Room {
     const p = await (name === 'hall' ? hall : PLACE[name] || (await late('rooms')).ROOMS[name])(g, tex, this.rich());
     if (turn !== this.places) { drop(g); return false; }
     this.scene.fog ||= new T.FogExp2(0, .01); await this.ready(g); if (turn !== this.places) { drop(g); return false; }
-    this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; if (this.friend) this.friend.visible = !p.hall; this.toward = this.spotAt = null; if (p.hall) this.remember();
+    this.scene.add(g); if (p.air) g.add(p.air); const came = this.at?.name; this.place = g; this.at = { ...p, name }; this.reflections(); this.altar.visible = !p.hall; if (this.friend) this.friend.visible = !p.hall; for (const x of Object.values(this.posts)) x.group.visible = !p.hall; if (p.hall) this.post = 'altar'; this.toward = this.spotAt = null; if (p.hall) this.remember();
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
-    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; 
+    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.bounds();
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
-    if (this.atDesk) this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
+    if (this.post !== 'altar') this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
     return true;
   }
@@ -197,28 +199,43 @@ export class Room {
 
   // seat: as if sitting at the altar, which may come closer than the place otherwise lets a visitor stand, and sees more to the sides. film: the slow walk of view('film').
   // Whatever the visitor does with the picture ends both, because aim() is what every drag, wheel and key calls.
-  aim(v, keep) { const l = this.limit, k = this.look; if (!keep) { this.film = false; if (v.far !== undefined) k.seat = 0; } Object.assign(k, v); k.turn = T.MathUtils.clamp(k.turn, -l.turn, l.turn); k.up = T.MathUtils.clamp(k.up, l.high * .62, l.low); k.far = T.MathUtils.clamp(k.far, k.on ? .34 : k.seat ? Math.min(1, l.near) : l.near, k.on ? 1.3 : l.far); if (this.still) this.now = { ...k }; this.changed(); }
+  aim(v, keep) { const l = this.limit, k = this.look; if (!keep) { this.film = false; if (v.far !== undefined) k.seat = 0; } Object.assign(k, v); k.turn = T.MathUtils.clamp(k.turn, -l.turn, l.turn); k.up = T.MathUtils.clamp(k.up, l.high * .62, l.low); k.far = T.MathUtils.clamp(k.far || l.far, k.on ? .34 : k.seat ? Math.min(1, l.near) : l.near, k.on ? 1.3 : l.far); if (this.still) this.now = { ...k }; this.changed(); }
   view(name) {
+    this.go('altar');
     const l = this.limit; this.look.on = null; this.aim({ seat: 0, ...{ front: { turn: 0, up: 1.43, far: 2.95 }, near: { turn: 0, up: 1.24, far: 1.55 }, above: { turn: 0, up: .64, far: 2.2 }, left: { turn: -9, up: 1.38, far: 2.6 }, right: { turn: 9, up: 1.38, far: 2.6 },
       seat: { turn: 0, up: 1.27, far: 1, seat: 1 }, film: { turn: Math.min(.2, l.turn), up: 1.33, far: Math.min(2.5, l.far) } }[name] }, true);
     this.film = name === 'film'; this.filmed = air.time.value; this.named = name;
   }
   spot() { const { turn, up, far } = this.look; return { turn, up, far }; }  // Where the visitor stands now, to keep
-  stand(v) { this.near(null); this.aim({ seat: 0, turn: v.turn, up: v.up, far: v.far }); this.named = 'own'; }
+  stand(v) { this.go('altar'); this.near(null); this.aim({ seat: 0, turn: v.turn, up: v.up, far: v.far }); this.named = 'own'; }
   // A slow walk past the altar: the view drifts from side to side and a little nearer and further, never faster than about two degrees a second, and never when movement is turned off.
   stroll(t) { if (!this.film || this.still || this.at?.hall) return; const l = this.limit, s = t - this.filmed, w = Math.min(.24, l.turn * .8), k = this.look; k.seat = 0;
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
-  // The Workbench (desk.js) stands beside the altar and is drawn only while someone is there. The view goes over in about a second, and back to where it was; any drag or key takes it up on the way.
-  async desk(on, say) {
-    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (on) this.bench.bind(...say.mine); if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
-    if (on) { this.look.on = null; this.film = false; this.kept = { ...this.look, seat: 0 }; this.seated = true; this.bench.group.visible = true; this.limit = this.bench.LIMIT; this.aim({ seat: 0, ...this.bench.SEATED }); } else { this.seated = false; this.limit = this.at.views; this.aim(this.kept || { turn: 0, up: 1.43, far: 2.95 }); }
-    this.changed(true);
+  // The circle. Someone stands in the middle, or at one of the four stations around it (compass.js says where they are). Going from one to another only turns the view: the room and all that is in it stays as it is.
+  bounds() { return this.post === 'altar' ? this.at?.views || this.limit : (POSTS[this.post] || BETWEEN).views; }
+  go(post) {
+    if (this.post === post || this.at?.hall && post !== 'altar') return; const was = this.post, from = this.eye && { ...this.eye, v: this.eye.v.clone() }, k = this.look;
+    if (was === 'altar') this.kept = { turn: k.turn, up: k.up, far: k.far, seat: 0 }; k.on = null; this.film = false; this.post = post; this.limit = this.bounds();
+    // In the middle the eyes stay where they were turned to, but are lifted from the table.
+    this.aim({ seat: 0, ...(post === 'altar' ? this.kept || { turn: 0, up: 1.43, far: 2.95 } : post === 'middle' ? { turn: from ? from.turn : 0, up: BETWEEN.start.up } : POSTS[post].start) }); this.now = { ...this.look };
+    if (from && !this.still) { const to = this.eyes(0, 0), d = Math.atan2(Math.sin(to.turn - from.turn), Math.cos(to.turn - from.turn)); this.swing = { from, s: 0, long: .6 + .75 * Math.abs(d) / (Math.PI / 2) }; } else this.swing = null; this.changed(true);
   }
+  // The tables of the other stations (desk.js, circle.js): made once, after the altar is there, and then part of every place.
+  async furnish(say) {
+    this.making ??= Promise.all([late('desk'), late('circle')]).then(async ([d, c]) => ({ desk: await d.desk(this, say), ...await c.tables(this) })).catch(e => { this.making = null; throw e; }); const all = await this.making;
+    if (!this.bench) { this.posts = all; this.bench = all.desk; for (const [name, p] of Object.entries(all)) { const [x, z] = POSTS[name].at, g = p.group; g.position.set(x, 0, z); g.rotation.y = -POSTS[name].side; g.visible = !this.at?.hall; this.scene.add(g); g.updateMatrixWorld(true); p.box = new T.Box3().setFromObject(g); for (const o of p.items) o.userData.at = o.getWorldPosition(new T.Vector3()); } this.changed(true); }
+    this.bench.bind(...say.mine);
+  }
+  heading() { return this.eye ? ((-this.eye.turn * 180 / Math.PI) % 360 + 360) % 360 : 0; }  // Which way the visitor looks: 0 is the altar, 90 to the right of it
+  // A drag or an arrow key. At a station the visitor moves around what stands there; in the middle it is the head that turns, and the world follows the hand.
+  pan(turn, up, dx, dy) { const s = this.post === 'middle' ? -1 : 1; this.aim({ turn: turn - s * dx, up: up - s * dy }); }
   leave(px, py) { this.shift.tx = px; this.shift.ty = py; if (this.still) { this.shift.x = px; this.shift.y = py; } this.changed(); }  // Keep the altar in the middle of what a panel leaves free
 
-  pick(x, y) { this.point(x, y); if (this.atDesk) return this.bench?.pick(this.ray) ?? null; const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
-    if (o) return o.userData.o.id; if (this.friend?.visible && this.ray.intersectObject(this.friend.userData.body, false)[0]) return 'familiar'; const p = this.onTop(x, y); if (!p) return null;  // Small things are hard to touch, so a near miss counts.
-    let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - reach(g.userData.o); if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? null; }
+  pick(x, y) { this.point(x, y); if (this.post !== 'altar') { const own = this.posts[this.post]?.pick(this.ray); return own ?? this.toward_(); } const hit = this.ray.intersectObjects([...this.items.values()], true).find(h => h.object.visible && !h.object.material.isShaderMaterial && h.object.material.blending !== T.AdditiveBlending); let o = hit?.object; while (o && !o.userData.o) o = o.parent;
+    if (o) return o.userData.o.id; if (this.friend?.visible && this.ray.intersectObject(this.friend.userData.body, false)[0]) return 'familiar'; const p = this.onTop(x, y); if (!p) return this.toward_();  // Small things are hard to touch, so a near miss counts.
+    let best = null; for (const [id, g] of this.items) { const d = Math.hypot(g.position.x - p.x, g.position.z - p.z) - reach(g.userData.o); if (d < .03 && (!best || d < best.d)) best = { id, d }; } return best?.id ?? this.toward_(); }
+  // Another station that was touched from here, as go:<name>
+  toward_() { const v = new T.Vector3(), from = this.ray.ray.origin; let best = null; for (const [name, b] of [['altar', ALTAR], ...Object.entries(this.posts).map(([k, p]) => [k, p.box])]) if (name !== this.post && !b.containsPoint(from) && this.ray.ray.intersectBox(b, v)) { const d = v.distanceTo(from); if (!best || d < best.d) best = { name, d }; } return best && !this.at?.hall ? 'go:' + best.name : null; }
   point(x, y) { const b = this.canvas.getBoundingClientRect(); this.ray.setFromCamera(new T.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), this.cam); }
   onTop(x, y) { this.point(x, y); const v = new T.Vector3(); return this.ray.ray.intersectPlane(this.top, v) ? { x: v.x, z: v.z } : null; }
   where(id) { const g = this.items.get(id); if (!g) return null; const b = new T.Box3().setFromObject(g), v = new T.Vector3(g.position.x, TOP + .1, g.position.z).project(this.cam), r = this.canvas.getBoundingClientRect(); return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, b }; }
@@ -234,17 +251,27 @@ export class Room {
   frame(dt) {
     air.time.value += this.still ? 0 : dt; const t = air.time.value, ease = this.still ? 1 : 1 - Math.exp(-dt * 4.5), n = this.now, k = this.look;
     this.stroll(t); n.seat ??= 0; k.seat ??= 0; for (const a of ['turn', 'up', 'far', 'seat']) n[a] += (k[a] - n[a]) * (this.film ? Math.min(ease, 1 - Math.exp(-dt * 1.2)) : ease); this.shift.x += (this.shift.tx - this.shift.x) * ease; this.shift.y += (this.shift.ty - this.shift.y) * ease;
-    // Narrow screens step back, so the whole altar stays in view.
-    const focus = this.at?.focus, back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : k.on ? Math.max(1, .8 / this.cam.aspect) : Math.max(1, (this.seated ? .8 / 1.42 : .98 / 2.95) / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect))), breathe = this.still ? 0 : Math.sin(t * .23) * .006, up = n.up;
-    const aim = this.aimAt ??= new T.Vector3(), low = T.MathUtils.smoothstep(back, 1.4, 3); focus ? (this.spotAt ??= focus.clone()).lerp(this.toward || focus, ease) && aim.copy(this.spotAt) : aim.set(0, TOP + .1 + low * .3, 0);
-    const at = !focus && k.on && this.items.get(k.on), close = this.closer ??= { k: 0, v: new T.Vector3() }; if (at) close.v.lerp(new T.Vector3(at.position.x, TOP + at.position.y + this.tall * .45, at.position.z), close.k < .02 ? 1 : ease); close.k += ((at ? 1 : 0) - close.k) * ease; if (close.k > .001) aim.lerp(close.v, close.k);
-    const s = this.side ??= { k: 0 }; if (this.bench && (s.k > 0 || this.seated)) { s.k += ((this.seated ? 1 : 0) - s.k) * ease; if (s.k < .002 && !this.seated) { s.k = 0; this.bench.group.visible = false; this.gl.shadowMap.needsUpdate = true; } aim.lerp(s.v ??= this.bench.AT.clone().setY(this.bench.HIGH + .02), s.k); }
-    this.cam.position.set(aim.x + Math.sin(n.turn + breathe) * Math.sin(up) * back, aim.y + Math.cos(up) * back, aim.z + Math.cos(n.turn + breathe) * Math.sin(up) * back); this.cam.lookAt(aim);
-    const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + n.seat * 12; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
+    const e = this.eyes(t, ease), w0 = this.swing; let v = e.v, turn = e.turn, up = e.up;
+    if (w0) { w0.s = Math.min(1, w0.s + dt / w0.long); const k = w0.s, q = k * k * k * (k * (k * 6 - 15) + 10), f = w0.from, d = Math.atan2(Math.sin(turn - f.turn), Math.cos(turn - f.turn)); v = f.v.clone().lerp(v, q); turn = f.turn + d * q; up = f.up + (up - f.up) * q; e.wide = f.wide + (e.wide - f.wide) * q; if (k === 1) this.swing = null; else this.dirty = 3; }  // Slow at both ends, and level all the way
+    this.eye = { v, turn, up, wide: e.wide }; this.cam.position.copy(v); this.cam.lookAt(v.x - Math.sin(turn) * Math.sin(up), v.y - Math.cos(up), v.z - Math.cos(turn) * Math.sin(up));
+    const w = this.canvas.clientWidth, h = this.canvas.clientHeight; this.cam.fov = this.fov + e.wide; if (Math.abs(this.shift.x) + Math.abs(this.shift.y) > .5) this.cam.setViewOffset(w, h, this.shift.x, this.shift.y, w, h); else this.cam.clearViewOffset(); this.cam.updateProjectionMatrix();
     this.push.multiplyScalar(Math.exp(-dt * 2.2)); this.wind.lerp(this.push, 1 - Math.exp(-dt * 5)); const d = air.draft.value, gust = this.still ? 0 : Math.sin(t * .31) * Math.sin(t * .83 + 1); air.wind.value.set(this.wind.x + gust * .1 * d, this.wind.y + Math.cos(t * .47) * .06 * d);
     if (this.at && !this.at.hall) { if (this.hour === 'clock' && t - (this.told ?? -99) > 60) { this.told = t; this.goal = this.aimed(); } if (this.paint(this.still ? 1 : 1 - Math.exp(-dt * .9))) this.dirty = 3; }
     if (this.friend?.visible && !this.still) { const on = this.items.get(this.held || this.chosen); this.friend.userData.step(dt, t, { eye: this.cam.position, thing: on && (this.seen ??= new T.Vector3()).copy(on.position).setY(TOP + on.position.y + .1), dark: 1 - this.dim * .7 }); }
     this.burn(dt, t); this.gl.render(this.scene, this.cam); this.soft(); this.after?.();
+  }
+  // Where the eyes are, and which way they look from there. turn: around the room, seen from above, counted from the altar. up: from straight down (0) over level (half of pi).
+  eyes(t, ease) {
+    const n = this.now, k = this.look, breathe = this.still ? 0 : Math.sin(t * .23) * .006, tan = Math.tan(this.fov * Math.PI / 360) * this.cam.aspect;
+    if (this.post === 'middle') return { v: new T.Vector3(0, BETWEEN.eye, MID), turn: n.turn + breathe, up: n.up, wide: 14 };
+    const own = POSTS[this.post], aim = this.aimAt ??= new T.Vector3(); let back, side = 0;
+    if (this.post !== 'altar') { back = Math.min(own.most, n.far * Math.max(1, .5 / tan)); side = own.side; aim.set(own.at[0], own.high, own.at[1]); }
+    else {
+      // Narrow screens step back, so the whole altar stays in view.
+      const focus = this.at?.focus; back = n.far * (focus ? Math.min(1.12, Math.max(1, .62 / this.cam.aspect)) : k.on ? Math.max(1, .8 / this.cam.aspect) : Math.max(1, (.98 / 2.95) / tan)); const low = T.MathUtils.smoothstep(back, 1.4, 3); focus ? (this.spotAt ??= focus.clone()).lerp(this.toward || focus, ease) && aim.copy(this.spotAt) : aim.set(0, TOP + .1 + low * .3, 0);
+      const at = !focus && k.on && this.items.get(k.on), close = this.closer ??= { k: 0, v: new T.Vector3() }; if (at) close.v.lerp(new T.Vector3(at.position.x, TOP + at.position.y + this.tall * .45, at.position.z), close.k < .02 ? 1 : ease); close.k += ((at ? 1 : 0) - close.k) * ease; if (close.k > .001) aim.lerp(close.v, close.k);
+    }
+    const turn = n.turn + breathe - side; return { v: new T.Vector3(aim.x + Math.sin(turn) * Math.sin(n.up) * back, aim.y + Math.cos(n.up) * back, aim.z + Math.cos(turn) * Math.sin(n.up) * back), turn, up: n.up, wide: n.seat * 12 };
   }
   soft() {  // The soft shade where things meet (depth.js), for a device that shows the finest step without effort. It goes first when the picture has to get simpler.
     if (this.level !== 'high' && (this.level !== 'auto' || this.modest || this.ratio < this.best)) return;
@@ -255,11 +282,13 @@ export class Room {
     if (this.at?.hall) { if (this.at.hall.step(this.still ? 1 : dt) && this.still) this.changed(); const all = this.at.hall.lamps(t, this.still); this.lamps.forEach((l, i) => { const s = all[i]; l.distance = 16; l.intensity = s ? s.p * (i ? 1 : .45 + this.dim * 1.1) : 0; if (s) l.position.set(s.x, s.y, s.z); }); return; }
     for (const g of this.items.values()) { const u = g.userData; if (u.step && u.step(this.still ? 1 : dt)) busy = true;
       if (u.power && u.life > 0) { const f = this.still ? 1 : flicker(t, u.seed, air.draft.value); u.beat?.(f); lit.push({ x: g.position.x, y: TOP + g.position.y + u.glow * u.size, z: g.position.z, p: u.power * u.life * f * (this.glow || 1) }); } }
-    if (this.bench?.group.visible) for (const g of this.bench.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); lit.push({ x: this.bench.AT.x + g.position.x, y: this.bench.HIGH + u.glow * u.size, z: this.bench.AT.z + g.position.z, p: u.power * f * (this.glow || 1), first: this.seated }); } }
     if (busy && this.still) this.changed();
-    const groups = []; for (const c of lit.sort((a, b) => a.x - b.x)) { const near = groups.length && (groups.length === LIGHTS || c.x - groups.at(-1).x < .3) ? groups.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else groups.push({ ...c }); }
-    groups.sort((a, b) => !!b.first - !!a.first || b.p - a.p); const share = .92 / (1 + lit.length * .1);
-    this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p * share : 0; if (s) { if (l.castShadow && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
+    // The candles of each station share its light among themselves. The four lamps go to the station someone is at first.
+    const groups = [], share_ = (all, first, along) => { const own = [], part = .92 / (1 + all.length * .1); for (const c of all.sort((a, b) => along(a) - along(b))) { const near = own.length && (own.length === LIGHTS || along(c) - along(own.at(-1)) < .3) ? own.at(-1) : null; if (near) { const s = near.p + c.p; for (const a of ['x', 'y', 'z']) near[a] = (near[a] * near.p + c[a] * c.p) / s; near.p = s; } else own.push({ ...c, first }); } for (const o of own) { o.p *= part; groups.push(o); } };
+    share_(lit, this.post === 'altar' || this.post === 'middle', c => c.x);
+    for (const [name, p] of Object.entries(this.posts)) if (p.group.visible) { const own = []; for (const g of p.items) { const u = g.userData, f = this.still ? 1 : flicker(t, u.seed, .4); u.step?.(this.still ? 1 : dt); if (u.power) { u.beat?.(f); own.push({ x: u.at.x, y: u.at.y + u.glow * u.size, z: u.at.z, p: u.power * f * (this.glow || 1) }); } } share_(own, this.post === name, name === 'studio' ? c => c.x : c => c.z); }
+    groups.sort((a, b) => !!b.first - !!a.first || b.p - a.p);
+    this.lamps.forEach((l, i) => { l.distance = 9; const s = groups[i]; l.intensity = s ? s.p : 0; if (s) { if (l.castShadow && Math.hypot(l.position.x - s.x, l.position.z - s.z) > .02) this.gl.shadowMap.needsUpdate = true; l.position.set(s.x, s.y + .02, s.z); } });
   }
 
   start() {
