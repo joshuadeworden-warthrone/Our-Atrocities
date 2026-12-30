@@ -926,15 +926,17 @@
   // The Earth is drawn sharp. When this device cannot keep up while the Earth moves, it is drawn a little softer until it
   // stands still, and sharp again at once. A fast device never sees the difference. docs/speed.md
   function paceOf(globe, sharp) {
-    var STEPS = [1, .75, .55], at = 0, slow = 0, last = 0, seen = 0, spent = 0, moving = false, idle = 0, was = null;
+    var STEPS = [1, .75, .55], at = 0, slow = 0, last = 0, seen = 0, spent = 0, moving = false, idle = 0, was = null, at0 = 0;
     var draw = globe.renderer(), set = function (i) { if (i === at) return; at = i; draw.setPixelRatio(sharp * STEPS[i]); };
     draw.setPixelRatio(sharp);
     var frame = function (t) {
-      // A tenth of a pixel or so in one frame is the last of a glide: it counts as standing still.
-      var v = globe.pointOfView(), going = !was || Math.abs(v.lat - was.lat) + Math.abs(v.lng - was.lng) > v.altitude * .02 || Math.abs(v.altitude - was.altitude) > v.altitude * .0005;
-      was = v; idle = going ? 0 : idle + 1; if (going && at < slow) set(slow);
+      // A tenth of a pixel or so in a sixtieth of a second is the last of a glide: it counts as standing still. It is measured by the clock,
+      // because a glide takes the same number of frames everywhere, which on a very slow device would keep the Earth soft for half a minute.
+      var v = globe.pointOfView(), ticks = at0 ? Math.max(1, (t - at0) / 16.7) : 1, far = was ? Math.abs(v.lat - was.lat) + Math.abs(v.lng - was.lng) : 9;
+      var going = !was || far > v.altitude * .02 * ticks || Math.abs(v.altitude - was.altitude) > v.altitude * .0005 * ticks || (globe.controls().autoRotate && far > v.altitude * .02);
+      was = v; at0 = t; idle = going ? 0 : idle + 1; if (going && at < slow) set(slow);
       if (idle > 3) { moving = false; last = 0; if (at) set(0); return; }
-      if (last && t - last < 500) { seen++; spent += t - last; }
+      if (last && t - last < 1500) { seen++; spent += t - last; }
       last = t;
       if (seen >= 8) { if (spent / seen > 38 && at < STEPS.length - 1) { slow = at + 1; set(slow); } seen = spent = 0; }
       requestAnimationFrame(frame);
