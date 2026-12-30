@@ -181,6 +181,8 @@ body.discover-open :is(.legend,.first-hint){display:none!important}
 .oa-institution .timeline:focus{outline:0}
 @media(max-width:900px){.oa-institution .timeline{max-height:min(48dvh,450px,max(150px,calc(100dvh - 312px)))}}
 body:is(.oa-borders-on,.recon-open,.oax-open,.story-open,.touring) .t-more{display:none}
+/* Beside an open panel the timeline is short, so that both can be used at once. */
+body:is(.filters-open,.cluster-open) .t-more,body:has(#oa-layer-panel[open]) .t-more{display:none}
 .oa-institution body:is(.oa-borders-on,.recon-open,.oax-open,.story-open,.touring) .timeline{max-height:none;overflow:visible}
 
 /* World: how close the camera is, and where to go */
