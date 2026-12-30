@@ -8155,7 +8155,8 @@
     ],
     "related": [
       "samar-campaign-1901",
-      "bud-dajo-massacre"
+      "bud-dajo-massacre",
+      "worlds-fair-1904-human-displays"
     ],
     "last_checked": "2026-12-17",
     "changelog": [
@@ -8170,6 +8171,10 @@
       {
         "date": "2026-12-24",
         "change": "Reclassified: map category changed from War crime, Torture and detention abuse, Forced removal and internment to War or military campaign, Torture and detention abuse, Forced removal and internment."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Linked the new record on people displayed at the 1904 World’s Fair."
       }
     ],
     "review_notes": [],
@@ -15865,7 +15870,8 @@
     "status": "published",
     "related": [
       "slavery-united-states",
-      "columbus-hispaniola"
+      "columbus-hispaniola",
+      "rapa-nui-slave-raids"
     ],
     "last_checked": "2026-12-27",
     "changelog": [
@@ -41019,7 +41025,8 @@
   {
     "status": "published",
     "related": [
-      "tuskegee-syphilis-study"
+      "tuskegee-syphilis-study",
+      "numbered-institution-graves"
     ],
     "last_checked": "2026-12-22",
     "changelog": [
@@ -79735,7 +79742,10 @@
       "ancient-astronauts",
       "atlantis-lost-civilizations",
       "orphanage-trafficking",
-      "nubians-aswan-high-dam"
+      "nubians-aswan-high-dam",
+      "worlds-fair-1904-human-displays",
+      "rapa-nui-slave-raids",
+      "numbered-institution-graves"
     ],
     "last_checked": "2026-12-30",
     "verified_on": "2026-12-30",
@@ -79761,6 +79771,10 @@
       {
         "date": "2026-12-30",
         "change": "Linked the new record on the Nubians moved for the Aswan High Dam."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Linked the new records on the 1904 World’s Fair displays, the Rapa Nui slave raids and numbered graves."
       }
     ],
     "context": [
@@ -80528,13 +80542,18 @@
   {
     "status": "published",
     "related": [
-      "seventy-year-reset-claims"
+      "seventy-year-reset-claims",
+      "three-gorges-displacement"
     ],
     "last_checked": "2026-12-30",
     "changelog": [
       {
         "date": "2026-12-30",
         "change": "Created while checking online claims about dams. Sources opened and claims checked."
+      },
+      {
+        "date": "2026-12-30",
+        "change": "Linked the new record on the Three Gorges Dam."
       }
     ],
     "id": "nubians-aswan-high-dam",
@@ -80798,5 +80817,871 @@
       "Check whether anything has been done since the 2024 deadline."
     ],
     "verified_on": "2026-12-30"
+  },
+  {
+    "status": "published",
+    "related": [
+      "philippine-american-war",
+      "seventy-year-reset-claims"
+    ],
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ],
+    "id": "worlds-fair-1904-human-displays",
+    "title": "People put on display at the 1904 St. Louis World’s Fair",
+    "summary": "More than 1,200 people from the Philippines, then a U.S. colony, lived on show at the 1904 World’s Fair. At least 17 died. Organizers used the villages to rank peoples by how “civilized” they were said to be.",
+    "location": {
+      "name": "Philippine Village site, Clayton and Forest Park, St. Louis, Missouri",
+      "country": "United States",
+      "lat": 38.6385,
+      "lng": -90.3075,
+      "precision": "approximate"
+    },
+    "date": {
+      "start": "1904",
+      "end": "1904",
+      "display": "1904"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "The colonial government in Manila, which paid for and chose the Philippine display, and the fair’s organizers"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "program",
+      "misconduct": [
+        {
+          "kind": "persecution",
+          "quote": "to rank cultures by “civilization”"
+        },
+        {
+          "kind": "neglect",
+          "quote": "without adequate shelter or clothing"
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "The U.S. colonial government in the Philippines paid for the display and chose who went."
+    },
+    "scale": {
+      "killed": {
+        "low": 17,
+        "high": null,
+        "note": "At least 17 people in the Philippine Village died of pneumonia, malnutrition or suicide [s2][s3]."
+      },
+      "affected": "More than 1,200 people from the Philippines",
+      "notes": "Counts of the people from the Philippines run from more than 1,000 [s4] to more than 1,200 [s2]. People from central Africa and Japan’s Ainu were displayed too [s3]; no source read here gives a total."
+    },
+    "evidence_strength": "established",
+    "content_warning": true,
+    "sections": {
+      "what_happened": "The fair marked 100 years since the Louisiana Purchase and showed off land the United States had just taken [s1]. U.S. officials in Manila set aside money in 1902 and made nearly all the choices about who and what would be sent [s1]. More than 1,200 people were brought from the Philippines to live inside the exhibit for eight months [s2]. Visitors walked through Igorot, Negrito, Visayan and Moro villages [s1]. Mbuti people from central Africa and Ainu people from Japan were displayed as well [s3].",
+      "who_was_affected": "At least 17 people in the Philippine Village died of pneumonia, malnutrition or suicide [s2]. Igorot people ate dog only at certain ceremonies, but at the fair they were given dogs to butcher every day while crowds watched [s4]. Mia Abeya, whose grandfather was on display, called it “really abusing the culture of the Igorots” [s4]. Ota Benga, a young Mbuti man, had been bought from slave traders in the Congo after his wife and children were killed [s7]. A 2020 account says that he spent a cold St. Louis winter without adequate shelter or clothing [s9].",
+      "what_the_records_show": "The Smithsonian’s own 1998 history says the exhibit was partly a trade show and partly an attempt to rank cultures by “civilization” [s1]. The exhibit’s report placed Negrito and Igorot people as least civilized, Moro and Bagobo people in the middle, and Visayan people and the U.S.-run police and scouts at the top [s1]. Participants were paid for their performances [s1]. Smithsonian curator Aleš Hrdlička took brains from three or four Filipinos who had been displayed at the fair [s6]. In 2023 the Smithsonian said that they were collected to support his “racist beliefs” [s6].",
+      "what_those_responsible_said": [],
+      "what_is_disputed": [
+        {
+          "question": "Were the people there by choice?",
+          "positions": [
+            {
+              "view": "The Smithsonian’s 1998 account says participants were paid for their presentations, though how they were chosen was not recorded.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Adam Kloppe of the Missouri Historical Society said that people of color were taken from their homes and displayed for the amusement of white fairgoers.",
+              "source_id": "s5"
+            }
+          ]
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "1902",
+        "event": "U.S. officials in Manila set aside $250,000 for a Philippine exhibit and appoint a man to collect people and goods.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1904-03",
+        "event": "Samuel Verner buys Ota Benga’s freedom at a slave market in the Congo, to bring him to the fair.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1904",
+        "event": "More than 1,200 people from the Philippines live on show for eight months. At least 17 die.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1906-09",
+        "event": "The Bronx Zoo displays Ota Benga in its Monkey House. Black Baptist ministers lead the campaign that ends it.",
+        "source_id": "s7"
+      },
+      {
+        "date": "1906-10",
+        "event": "Truman Hunt, who had toured another group of Igorot people from 1905, is arrested for stealing from them. He is later sentenced to 18 months.",
+        "source_id": "s10"
+      },
+      {
+        "date": "1916-03-20",
+        "event": "Ota Benga dies by suicide in Lynchburg, Virginia.",
+        "source_id": "s7"
+      },
+      {
+        "date": "2020-07-29",
+        "event": "The Wildlife Conservation Society publishes its apology for displaying Ota Benga.",
+        "source_id": "s8"
+      },
+      {
+        "date": "2023-08",
+        "event": "The Smithsonian says it plans to return the remains of 64 people to the Philippines.",
+        "source_id": "s6"
+      },
+      {
+        "date": "2025-04-18",
+        "event": "A historical marker is unveiled at the site of the Philippine Village.",
+        "source_id": "s2"
+      }
+    ],
+    "accountability": {
+      "after": {
+        "changed": [
+          {
+            "when": "2020",
+            "text": "The Wildlife Conservation Society apologized for and condemned the treatment of Ota Benga. [s8]"
+          },
+          {
+            "when": "2023",
+            "text": "The Smithsonian said it would return the remains of 64 Filipinos, collected between 1904 and 1941. [s6]"
+          },
+          {
+            "when": "2025",
+            "text": "Clayton, Missouri, put up a marker, after years of work by the artist Janna Añonuevo Langholz. [s3]"
+          }
+        ],
+        "never": [
+          "The Smithsonian gave no date for finishing the return. [s6]"
+        ]
+      }
+    },
+    "questions_to_consider": [
+      "What did the villages teach millions of visitors about the people their country had just conquered?",
+      "If someone is paid but far from home and watched all day, how free is the choice?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Rethinking the Philippine Exhibit at the 1904 St. Louis World’s Fair, by Richard Kennedy, 1998 Festival of American Folklife program book",
+        "publisher": "Smithsonian Center for Folklife Programs & Cultural Studies",
+        "url": "https://folklife-media.si.edu/docs/festival/program-book-articles/FESTBK1998_14.pdf",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Philippine Village historical marker announcement (April 8, 2025)",
+        "publisher": "City of Clayton, Missouri",
+        "url": "https://www.claytonmo.gov/Home/Components/News/News/5607/17",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "A marker for the Philippine Village at the 1904 World’s Fair, by Hiba Ahmad (April 22, 2025)",
+        "publisher": "KCUR and St. Louis Public Radio",
+        "url": "https://www.kcur.org/history/2025-04-22/clayton-missouri-worlds-fair-philippine-village-human-zoo-marker",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "‘Living Exhibits’ at 1904 World’s Fair Revisited (May 31, 2004)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/2004/05/31/1909651/living-exhibits-at-1904-worlds-fair-revisited",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "This World’s Fair exhibit aims to tell a more complete picture of what happened there, by Gabrielle Hays (April 29, 2024)",
+        "publisher": "PBS News",
+        "url": "https://www.pbs.org/newshour/nation/this-worlds-fair-exhibit-aims-to-tell-a-more-complete-picture-of-what-happened-there",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "US museum to return Filipino remains collected for research without consent (August 15, 2023)",
+        "publisher": "BenarNews",
+        "url": "https://www.benarnews.org/english/news/philippine/us-museum-to-return-remains-08152023135236.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 2,
+        "title": "Ota Benga (ca. 1883–1916)",
+        "publisher": "Encyclopedia Virginia, Virginia Humanities",
+        "url": "https://encyclopediavirginia.org/entries/benga-ota-ca-1883-1916/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s8",
+        "tier": 1,
+        "title": "Understanding Our History (July 29, 2020)",
+        "publisher": "Wildlife Conservation Society",
+        "url": "https://www.wcs.org/understanding-our-history",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s9",
+        "tier": 2,
+        "title": "How the 1904 World’s Fair Destroyed a Man’s Soul, by Jeannette Cooperman (September 2, 2020)",
+        "publisher": "The Common Reader, Washington University in St. Louis",
+        "url": "https://commonreader.wustl.edu/how-the-1904-worlds-fair-destroyed-a-mans-soul/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s10",
+        "tier": 2,
+        "title": "The Igorrote Tribe Traveled the World for Show And Made These Two Men Rich",
+        "publisher": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/history/igorrote-tribe-traveled-world-these-men-took-all-money-180953012/",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "review_notes": [],
+    "additions": [
+      "Find letters or testimony by the people displayed.",
+      "Check the 17 deaths against burial records.",
+      "Check whether the Smithsonian has completed the return."
+    ]
+  },
+  {
+    "status": "published",
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ],
+    "evidence_strength": "established",
+    "content_warning": true,
+    "review_notes": [],
+    "id": "rapa-nui-slave-raids",
+    "title": "The slave raids on Rapa Nui (Easter Island)",
+    "related": [
+      "seventy-year-reset-claims",
+      "atlantic-slave-trade-ouidah"
+    ],
+    "summary": "In 1862 and 1863 ships from Peru seized more than 1,400 people from Easter Island, about a third of everyone living there. Most died within two years. The few who came home brought smallpox with them.",
+    "location": {
+      "name": "Rapa Nui (Easter Island), now part of Chile",
+      "country": "Chile",
+      "lat": -27.15,
+      "lng": -109.43,
+      "precision": "exact"
+    },
+    "date": {
+      "start": "1862",
+      "end": "1863",
+      "display": "1862 to 1863"
+    },
+    "responsible": [
+      {
+        "party": "Peru",
+        "unit": "Ship owners and captains in the Peruvian labor trade"
+      }
+    ],
+    "type": {
+      "primary": "enslavement-forced-labor",
+      "secondary": [
+        "forced-removal"
+      ]
+    },
+    "classification": {
+      "subject": "violence",
+      "misconduct": [
+        {
+          "kind": "slavery",
+          "quote": "seized more than 1,400 islanders"
+        },
+        {
+          "kind": "killing",
+          "quote": "shot and killed about ten islanders"
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role is described in the sources read here."
+    },
+    "scale": {
+      "killed": null,
+      "affected": "About 1,400 to 1,500 people taken",
+      "notes": "Maude counts 1,407 people taken, 34 percent of the island [s1]. Chile’s national library says that about 1,500 are believed to have been taken [s4]. About 90 percent of the captives died within two years, and smallpox then killed about 1,000 more on the island [s2]. No source read here gives one total for all the deaths. None records a punishment for any captain or ship owner."
+    },
+    "sections": {
+      "what_happened": "In late 1862 ships from Peru came to Rapa Nui looking for people to sell as workers. Over several months they seized more than 1,400 islanders [s2]. On December 23, 1862, crews from eight ships landed together. They took over 200 people in one day [s1], and shot and killed about ten islanders [s2].",
+      "who_was_affected": "The captives were about one in three of the people on the island [s1]. They included the last king and the only people who could read the island’s rongorongo writing [s4]. About 90 percent died within two years from hunger, overwork, harsh treatment and disease [s2].",
+      "what_the_records_show": "After protests by France and Britain, orders were given to send the survivors home [s4]. Peru put 470 islanders on a ship built for 160. Of these, 162 had already died before it sailed, and only 15 were alive when it reached the island in September 1863 [s2]. They carried smallpox, which killed about 1,000 more people [s2]. By 1877 the island had 110 people [s3].",
+      "what_is_disputed": [
+        {
+          "question": "How many people were taken?",
+          "positions": [
+            {
+              "view": "The historian H. E. Maude counts 1,407.",
+              "source_id": "s1"
+            },
+            {
+              "view": "Chile’s national library says that about 1,500 are believed to have been taken.",
+              "source_id": "s4"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "timeline": [
+      {
+        "date": "1862-11",
+        "event": "The first ships seize more than 150 people.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1862-12-23",
+        "event": "Crews from eight ships raid the island together.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1863-03-14",
+        "event": "Another raid takes 73 people.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1863-09",
+        "event": "Fifteen survivors are put ashore. Smallpox spreads.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1877",
+        "event": "The island’s population falls to 110.",
+        "source_id": "s3"
+      }
+    ],
+    "context": [
+      {
+        "title": "What a video channel says about the island",
+        "text": "One video channel says that the island’s accepted history is a lie, and hints that the collapse of its population in the 1860s hides something [s5]. The records explain that collapse. Slave ships took a third of the people, and smallpox killed about 1,000 more [s1][s2]."
+      }
+    ],
+    "accountability": {
+      "after": {
+        "changed": [
+          {
+            "when": "1863",
+            "text": "The French consul in Lima pushed for a ban on enslaving Polynesians. [s4]"
+          }
+        ]
+      }
+    },
+    "questions_to_consider": [
+      "What is lost when the only people who can read a script are taken?",
+      "Why might a mystery about statues be better known than the raids?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "Slavers in Paradise: The Peruvian Labour Trade in Polynesia, 1862–1864, by H. E. Maude (1981)",
+        "publisher": "Australian National University Press",
+        "url": "https://openresearch-repository.anu.edu.au/handle/1885/114682",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Slave Traders and Easter Island, by Michael Haas (2023)",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://www.ebsco.com/research-starters/history/slave-traders-and-easter-island",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Riro, Rapu and Rapanui: Refoundations in Easter Island Colonial History, by Grant McCall, Rapa Nui Journal, vol. 11, no. 3 (1997)",
+        "publisher": "University of Hawaii at Manoa",
+        "url": "https://evols.library.manoa.hawaii.edu/server/api/core/bitstreams/2d973c8f-3f5a-4f7d-8572-d5128bd89bad/content",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 1,
+        "title": "Expediciones esclavistas",
+        "publisher": "Memoria Chilena, National Library of Chile",
+        "url": "https://www.memoriachilena.gob.cl/602/w3-article-96631.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 3,
+        "title": "Easter Island, Atlantis & The Land of Mu?, My Lunch Break (February 10, 2024), transcript",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=A81zn6tEcrc",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      }
+    ],
+    "additions": [
+      "Read Maude’s chapter on the return voyages.",
+      "Look for Rapanui accounts of the raids."
+    ]
+  },
+  {
+    "status": "published",
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ],
+    "evidence_strength": "established",
+    "content_warning": false,
+    "review_notes": [],
+    "id": "numbered-institution-graves",
+    "title": "Patients buried under numbers instead of names",
+    "related": [
+      "eugenic-forced-sterilization",
+      "seventy-year-reset-claims"
+    ],
+    "summary": "State hospitals and schools across the United States buried people under numbered markers, or kept their ashes in cans, without their names. In Georgia, Massachusetts and Oregon, families, students and former patients have worked to restore them.",
+    "location": {
+      "name": "Institutions in several states (marker at Central State Hospital, Milledgeville, Georgia)",
+      "country": "United States",
+      "lat": 33.05,
+      "lng": -83.22,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1842",
+      "end": "1979",
+      "display": "1842 to 1979"
+    },
+    "responsible": [
+      {
+        "party": "United States",
+        "unit": "State governments that ran the hospitals and schools"
+      }
+    ],
+    "type": {
+      "primary": "repression",
+      "secondary": []
+    },
+    "classification": {
+      "subject": "institution",
+      "misconduct": [
+        {
+          "kind": "failure",
+          "quote": "Groundskeepers pulled up the markers in the 1960s to make mowing easier"
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "perpetrated",
+      "text": "State governments ran the institutions and their cemeteries."
+    },
+    "scale": {
+      "killed": null,
+      "affected": "Tens of thousands of people",
+      "notes": "These are people buried or cremated without a name on their grave. The sources do not say how many died from neglect or abuse. Nobody has a national count. The three places named here give about 25,000 to 35,000 [s1][s2], 298 [s4] and nearly 3,500 [s5]."
+    },
+    "sections": {
+      "what_happened": "For more than a century, state hospitals and state schools buried people who died in their care in their own cemeteries. Many graves got a number and no name. At the state hospital in Milledgeville, Georgia, the markers were small iron stakes. Groundskeepers pulled up the markers in the 1960s to make mowing easier [s1].",
+      "who_was_affected": "They were people held for mental illness or disability, and some were children. George Oros was 8 when he died after falling from his wheelchair in Massachusetts. Claude Moran, 66, died after he was burned in a shower [s6]. Both were buried at the MetFern Cemetery in Waltham.",
+      "what_the_records_show": "At MetFern, 298 people were buried between 1947 and 1979. Their stones show C for Catholic or P for Protestant, and a number for the order of burial [s4]. In Oregon, the state hospital still holds the ashes of nearly 3,500 people cremated between 1914 and 1973 [s5]. In Georgia, 2,000 numbered iron markers that had been moved from their graves are now on display [s3].",
+      "what_is_disputed": [
+        {
+          "question": "How many people are buried at Milledgeville?",
+          "positions": [
+            {
+              "view": "A 2007 report in Psychiatric News says perhaps 25,000.",
+              "source_id": "s1"
+            },
+            {
+              "view": "The director of the hospital’s museum estimates about 35,000 graves in five cemeteries.",
+              "source_id": "s2"
+            }
+          ]
+        }
+      ],
+      "what_those_responsible_said": []
+    },
+    "timeline": [
+      {
+        "date": "1842",
+        "event": "Georgia’s state hospital opens in Milledgeville.",
+        "source_id": "s2"
+      },
+      {
+        "date": "1914",
+        "event": "Oregon State Hospital begins the cremations whose ashes it still holds.",
+        "source_id": "s5"
+      },
+      {
+        "date": "1947",
+        "event": "The first burial at MetFern Cemetery, Massachusetts.",
+        "source_id": "s4"
+      },
+      {
+        "date": "1979",
+        "event": "The last burial at MetFern.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2014-07-07",
+        "event": "Oregon dedicates a memorial. Each new urn’s place in the wall carries a name and number.",
+        "source_id": "s7"
+      },
+      {
+        "date": "2018",
+        "event": "Historian Alex Green and high school students identify the people buried at MetFern.",
+        "source_id": "s4"
+      }
+    ],
+    "context": [
+      {
+        "title": "Is it proof of a hidden population?",
+        "text": "Some online videos treat mass graves at old institutions as a sign that history was erased. Records of these people do exist. At MetFern, town records and old lists held the names all along [s4][s6]."
+      }
+    ],
+    "accountability": {
+      "after": {
+        "changed": [
+          {
+            "when": "2014",
+            "text": "Oregon’s memorial opened. By 2021 the remains of 894 people had been returned to their families. [s7]"
+          },
+          {
+            "when": "2018",
+            "text": "The names of the people at MetFern were matched to their numbers. [s6]"
+          }
+        ],
+        "never": [
+          "Alex Green said of the unnamed graves, “Why and how this happened, we don’t know.” [s6]"
+        ]
+      }
+    },
+    "questions_to_consider": [
+      "Why might a state choose numbers over names?",
+      "Who should decide whether the names are made public?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "They Died With No Fanfare, But That May Change (November 2, 2007)",
+        "publisher": "Psychiatric News, American Psychiatric Association",
+        "url": "https://psychiatryonline.org/doi/10.1176/pn.42.21.0013a",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 2,
+        "title": "Gone but not forgotten: History students research deaths at Central State Hospital (November 3, 2024)",
+        "publisher": "Georgia College & State University",
+        "url": "https://frontpage.gcsu.edu/node/19794",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "Cedar Lane Cemetery historical marker",
+        "publisher": "Digital Library of Georgia",
+        "url": "https://dlg.usg.edu/record/dlg_ghm_cedar-lane-cemetery",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "MetFern Cemetery (December 11, 2018)",
+        "publisher": "WBUR",
+        "url": "https://www.wbur.org/radioboston/2018/12/11/metfern-cemetery-fernald-metropolitan-state-hospital",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 1,
+        "title": "Cremains",
+        "publisher": "Oregon State Hospital",
+        "url": "https://www.oregon.gov/oha/OSH/Pages/Cremains.aspx",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s6",
+        "tier": 2,
+        "title": "Transcript on the MetFern Cemetery (2019)",
+        "publisher": "NPR",
+        "url": "https://www.npr.org/transcripts/693108992",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s7",
+        "tier": 1,
+        "title": "Memorial",
+        "publisher": "Oregon State Hospital",
+        "url": "https://www.oregon.gov/oha/OSH/Pages/Memorial.aspx",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "additions": [
+      "Add New York and other states."
+    ]
+  },
+  {
+    "status": "published",
+    "last_checked": "2026-12-30",
+    "verified_on": "2026-12-30",
+    "changelog": [
+      {
+        "date": "2026-12-30",
+        "change": "Created. Sources opened and claims checked."
+      }
+    ],
+    "evidence_strength": "established",
+    "content_warning": false,
+    "review_notes": [],
+    "id": "three-gorges-displacement",
+    "title": "People moved for China’s Three Gorges Dam",
+    "related": [
+      "nubians-aswan-high-dam"
+    ],
+    "summary": "China moved about 1.4 million people to make way for the Three Gorges Dam. Officials stole money meant for them, and people who complained were arrested. In 2011 the government said the problems were urgent.",
+    "location": {
+      "name": "Three Gorges reservoir area, Hubei and Chongqing",
+      "country": "China",
+      "lat": 30.82,
+      "lng": 111.0,
+      "precision": "representative"
+    },
+    "date": {
+      "start": "1993",
+      "end": "2012",
+      "display": "1993 to 2012"
+    },
+    "responsible": [
+      {
+        "party": "China",
+        "unit": "The central government and the local officials who ran the resettlement"
+      }
+    ],
+    "type": {
+      "primary": "forced-removal",
+      "secondary": [
+        "repression"
+      ]
+    },
+    "classification": {
+      "subject": "policy",
+      "misconduct": [
+        {
+          "kind": "removal",
+          "quote": "About 1.4 million people were displaced"
+        },
+        {
+          "kind": "corruption",
+          "quote": "punished 369 officials for embezzlement"
+        },
+        {
+          "kind": "suppression",
+          "quote": "were arrested in March 2001"
+        }
+      ]
+    },
+    "us_role": {
+      "bucket": "none",
+      "text": "No U.S. role is described in the sources read here."
+    },
+    "scale": {
+      "killed": null,
+      "affected": "About 1.4 million people moved",
+      "notes": "The count was reported in 2011 [s3]. No source read here counts deaths caused by the move."
+    },
+    "sections": {
+      "what_happened": "China’s legislature approved the dam in April 1992, with almost one-third of delegates voting against it or abstaining [s1]. Building began in 1993 [s2]. The reservoir runs for about 600 kilometers [s1]. About 1.4 million people were displaced [s3].",
+      "who_was_affected": "Families lost homes, fields and towns along the Yangtze. Four men from Gaoyang township who had gone to complain about the resettlement, He Kechang, Rang Chongxin, Jiang Qingshan and Wen Dingchun, were arrested in March 2001 [s4]. The charges included disturbing public order and leaking state secrets [s4].",
+      "what_the_records_show": "Chinese state media reported 327 cases of misused resettlement money between 1993 and 2004, and said that the government punished 369 officials for embezzlement [s2]. The journalist Dai Qing, who published a book of criticism in 1989, was held for about ten months, and her book was banned [s1]. In May 2011 China’s cabinet said there were problems in moving residents “that must be urgently resolved” [s3].",
+      "what_is_disputed": [],
+      "what_those_responsible_said": []
+    },
+    "timeline": [
+      {
+        "date": "1989-10",
+        "event": "China bans Dai Qing’s book against the dam.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1992-04",
+        "event": "The legislature approves the dam.",
+        "source_id": "s1"
+      },
+      {
+        "date": "1993",
+        "event": "Building begins.",
+        "source_id": "s2"
+      },
+      {
+        "date": "2001-03",
+        "event": "Four men who complained about the resettlement are arrested.",
+        "source_id": "s4"
+      },
+      {
+        "date": "2010",
+        "event": "The water reaches its highest level. Landslides and similar disasters then rise by 70 percent, a ministry says.",
+        "source_id": "s5"
+      },
+      {
+        "date": "2011-05-18",
+        "event": "China’s cabinet admits urgent problems.",
+        "source_id": "s3"
+      }
+    ],
+    "accountability": {
+      "warnings": [
+        {
+          "when": "1989",
+          "who": "Dai Qing and other critics",
+          "text": "They published a book of arguments against the dam. [s1]",
+          "then": "The book was banned and Dai Qing was jailed. [s1]"
+        }
+      ],
+      "after": {
+        "changed": [
+          {
+            "when": "1993 to 2004",
+            "text": "Officials were punished for stealing resettlement money. [s2]"
+          }
+        ],
+        "never": [
+          "A ministry official later said that another 100,000 people might have to move because of landslides. [s5]"
+        ]
+      }
+    },
+    "questions_to_consider": [
+      "How can people object to a project when criticism is a crime?",
+      "What would fair payment for a drowned town look like?"
+    ],
+    "sources": [
+      {
+        "id": "s1",
+        "tier": 2,
+        "title": "The Three Gorges Dam in China: Forced Resettlement, Suppression of Dissent and Labor Rights Concerns (1995)",
+        "publisher": "Human Rights Watch",
+        "url": "https://hrw.org/reports/1995/China1.htm",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened in part; the passages cited here were read, not the whole document 2026-12-30"
+      },
+      {
+        "id": "s2",
+        "tier": 1,
+        "title": "Three Gorges Project Results in More Evictions, Land Scandals, and Corruption (December 2005)",
+        "publisher": "Congressional-Executive Commission on China",
+        "url": "https://www.cecc.gov/publications/commission-analysis/three-gorges-project-results-in-more-evictions-land-scandals-and",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s3",
+        "tier": 2,
+        "title": "China admits Three Gorges Dam ills, Agence France-Presse (May 20, 2011)",
+        "publisher": "Taipei Times",
+        "url": "https://www.taipeitimes.com/News/world/archives/2011/05/20/2003503714",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s4",
+        "tier": 2,
+        "title": "China: Imminent Trial of Three Gorges Dam Protestors (April 20, 2001)",
+        "publisher": "Human Rights Watch",
+        "url": "https://www.hrw.org/news/2001/04/20/china-imminent-trial-three-gorges-dam-protestors",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      },
+      {
+        "id": "s5",
+        "tier": 2,
+        "title": "Danger from Three Gorges Dam may force out 100,000",
+        "publisher": "Yahoo News",
+        "url": "https://news.yahoo.com/danger-three-gorges-dam-may-force-100-000-121936605--finance.html",
+        "archived_url": "",
+        "checked": "2026-12-30",
+        "link_status": "opened and read; claims checked 2026-12-30"
+      }
+    ],
+    "additions": [
+      "Find out what became of the four men arrested in 2001.",
+      "Find testimony from people who were moved."
+    ]
   }
 ]
