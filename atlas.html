@@ -22,13 +22,13 @@
 <meta name="twitter:description" content="A free public 3D globe of documented atrocities, war crimes, covert programs and the good governments did, with every claim linked to its source.">
 <meta name="twitter:image" content="https://joshuadeworden-warthrone.github.io/Our-Atrocities/assets/og/site.jpg">
 <!-- seo:end -->
-<link rel="stylesheet" href="assets/css/site.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/theia.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/institution.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/accountability.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/atlas-motion.css?v=20270309a">
-<link rel="stylesheet" href="assets/css/atlas-dock.css?v=20270309a">
+<link rel="stylesheet" href="assets/css/site.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/theia.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/institution.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/accountability.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/atlas-history.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/atlas-motion.css?v=20270310a">
+<link rel="stylesheet" href="assets/css/atlas-dock.css?v=20270310a">
 <link rel="modulepreload" href="assets/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="assets/vendor/three/three.core.min.js">
 <link rel="preload" href="assets/vendor/globe.gl.min.js" as="script">
@@ -49,10 +49,11 @@
 <script>
 /* Runs before anything is drawn, so the first paint is already the right view. */
 (function(){
-/* The map needs only the light list of records. A link that opens a record or a lesson needs the whole archive (app.js). */
+/* The map needs only the light list of records. A link to one record also needs that record's own file (app.js). */
 window.OA_TRAVEL=(/[#&]travel=([\w-]+)/.exec(location.hash)||[])[1]||'';   /* a link to one place, seen from close up (atlas-motion.js) */
-window.OA_WHOLE=!!window.OA_START||/[#&](event|person|lesson|lessons|ask|q)\b/.test(location.hash);
+window.OA_WHOLE=/[#&](ask|q)\b/.test(location.hash);   /* Theia reads the whole archive */
 var d=document.createElement('link');d.rel='preload';d.as='fetch';d.crossOrigin='anonymous';d.href=window.OA_WHOLE?'data/events.json':'data/events-list.json';document.head.appendChild(d);
+var one=/[#&]event=([\w-]+)/.exec(location.hash);if(one&&!window.OA_WHOLE){d=d.cloneNode();d.href='data/records/'+one[1]+'.json';document.head.appendChild(d);}
 var h=document.documentElement,n=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
 h.classList.add('oa-js');
 if(/[?&]view=text\b/.test(location.search))h.classList.add('text-view');
@@ -62,7 +63,7 @@ window.OAFail=function(){var l=document.getElementById('oa-atlas-loading');if(wi
 h.classList.add('oa-failed');h.classList.remove('oa-fresh');var es=h.lang==='es';
 l.innerHTML='<h2>'+(es?'El Atlas no está disponible':'Atlas unavailable')+'</h2><p>'+(es?'El globo no terminó de cargar. Puedes volver a intentarlo o seguir con los registros.':'The globe did not finish loading. You can try again or carry on with the records.')+'</p><a href="'+location.pathname+location.search+location.hash+'" onclick="location.reload();return false">'+(es?'Reintentar':'Try again')+'</a><a href="index.html">'+(es?'Abrir la Bóveda de evidencias':'Open the Evidence Vault')+'</a><a href="events/index.html">'+(es?'Lista de todos los eventos':'List of every event')+'</a>';};})();
 </script>
-<script src="assets/js/prefs.js?v=20270309a"></script>
+<script src="assets/js/prefs.js?v=20270310a"></script>
 </head>
 <body>
 <a class="skip-link" id="skip-records" href="events/index.html">Skip to the list of records</a>
@@ -257,25 +258,25 @@ window.OAEarly={of:null,keep:function(e){var b=e.target.closest&&e.target.closes
 </noscript>
 
 <script>setTimeout(function(){OAFail();},25000);</script>
-<script type="module" src="assets/js/boot.mjs?v=20270309a" onerror="OAFail()"></script>
+<script type="module" src="assets/js/boot.mjs?v=20270310a" onerror="OAFail()"></script>
 <script nomodule>document.documentElement.className+=' oa-basic';</script>
-<script nomodule src="assets/vendor/globe.gl.min.js?v=20270309a"></script>
-<script nomodule src="assets/vendor/topojson-client.min.js?v=20270309a"></script>
-<script nomodule src="assets/js/map-places.js?v=20270309a"></script>
-<script nomodule src="assets/js/type-icons.js?v=20270309a"></script>
-<script nomodule src="assets/js/borders.js?v=20270309a"></script>
-<script nomodule src="assets/js/textures.js?v=20270309a"></script>
-<script nomodule src="assets/js/atlas-motion.js?v=20270309a"></script>
-<script nomodule src="assets/js/claim-evidence.js?v=20270309a"></script>
-<script nomodule src="assets/js/lesson-lab.js?v=20270309a"></script>
-<script nomodule src="assets/js/share-cards.js?v=20270309a"></script>
-<script nomodule src="assets/js/web-kinds.js?v=20270309a"></script>
-<script nomodule src="assets/js/event-web.js?v=20270309a"></script>
-<script nomodule src="assets/js/lesson-web.js?v=20270309a"></script>
-<script nomodule src="assets/js/classification.js?v=20270309a"></script>
-<script nomodule src="assets/js/story.js?v=20270309a"></script>
-<script nomodule src="assets/js/atlas-facets.js?v=20270309a"></script>
-<script nomodule src="assets/js/app.js?v=20270309a"></script>
-<script nomodule src="assets/js/theia.js?v=20270309a"></script>
+<script nomodule src="assets/vendor/globe.gl.min.js?v=20270310a"></script>
+<script nomodule src="assets/vendor/topojson-client.min.js?v=20270310a"></script>
+<script nomodule src="assets/js/map-places.js?v=20270310a"></script>
+<script nomodule src="assets/js/type-icons.js?v=20270310a"></script>
+<script nomodule src="assets/js/borders.js?v=20270310a"></script>
+<script nomodule src="assets/js/textures.js?v=20270310a"></script>
+<script nomodule src="assets/js/atlas-motion.js?v=20270310a"></script>
+<script nomodule src="assets/js/claim-evidence.js?v=20270310a"></script>
+<script nomodule src="assets/js/lesson-lab.js?v=20270310a"></script>
+<script nomodule src="assets/js/share-cards.js?v=20270310a"></script>
+<script nomodule src="assets/js/web-kinds.js?v=20270310a"></script>
+<script nomodule src="assets/js/event-web.js?v=20270310a"></script>
+<script nomodule src="assets/js/lesson-web.js?v=20270310a"></script>
+<script nomodule src="assets/js/classification.js?v=20270310a"></script>
+<script nomodule src="assets/js/story.js?v=20270310a"></script>
+<script nomodule src="assets/js/atlas-facets.js?v=20270310a"></script>
+<script nomodule src="assets/js/app.js?v=20270310a"></script>
+<script nomodule src="assets/js/theia.js?v=20270310a"></script>
 </body>
 </html>

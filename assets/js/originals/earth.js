@@ -61,7 +61,7 @@ export async function earth(renderer, base, place, light) {
   u.base.value.fromArray(place.tone.base); u.truth.value.fromArray(place.tone.true); u.power.value = place.tone.power; u.tint.value.fromArray(place.tint);
   u.lng0 = { value: place.lng * RAD }; u.lat0 = { value: place.lat * RAD };
   const big = !light && renderer.capabilities.maxTextureSize >= 8192;
-  const [day, water, relief, stars] = await Promise.all([load(big ? 'assets/img/earth-blue-marble-8k.jpg' : light ? 'assets/img/earth-blue-marble.webp' : 'assets/img/earth-blue-marble.jpg'), load('assets/img/earth-water.png', false), load('assets/img/earth-topology.jpg', false), load('assets/img/night-sky-lite.jpg')]);
+  const [day, water, relief, stars] = await Promise.all([load(big ? 'assets/img/earth-blue-marble-8k.webp' : light ? 'assets/img/earth-blue-marble.webp' : 'assets/img/earth-blue-marble.jpg'), load('assets/img/earth-water.webp', false), load('assets/img/earth-topology.webp', false), load('assets/img/night-sky-lite.jpg')]);
   Object.assign(u.day, { value: day }); u.water.value = water; u.relief.value = relief; u.stars.value = stars;
   const off = b => new THREE.Vector4(b[0] - place.lng, b[1] - place.lat, b[2] - place.lng, b[3] - place.lat), dir = `assets/originals/places/${place.id}/`;
   // The close pictures come after the globe, in the order the camera needs them.
