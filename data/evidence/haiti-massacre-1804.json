@@ -1,0 +1,167 @@
+{
+  "event": "haiti-massacre-1804",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "Haiti declared its independence from France on January 1, 1804.",
+      "label": "established",
+      "why": "The French national library's account and a historian's article agree.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Carolyn Fick, Bibliothèque nationale de France, Shared Heritage",
+          "excerpt": "On January 1st, 1804, Haiti proclaimed independence and consecrated it in a solemn act presented and signed by Dessalines and 36 generals and officers of the Indigenous Army",
+          "shows": "The French national library."
+        },
+        {
+          "source": "s3",
+          "locator": "Philippe R. Girard, OUPblog, January 3, 2014",
+          "excerpt": "on 1 January 1804, Haiti formally declared its independence from France at the end of a bitter war against forces sent by Napoléon Bonaparte",
+          "shows": "The historian."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "In the months after independence, Jean-Jacques Dessalines ordered the killing of the French who remained in Haiti.",
+      "label": "established",
+      "why": "All three sources say he ordered it. They differ on how wide the order was: the French national library says those suspected of a part in earlier atrocities, the others say the remaining colonists or most of the planters.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Carolyn Fick, Bibliothèque nationale de France, Shared Heritage",
+          "excerpt": "On February 29, 1804, in one of his first acts, Dessalines ordered the arrest, and in April the massacre, of all remaining French persons suspected of having taken part in the atrocities ordered by Leclerc and Rochambeau.",
+          "shows": "The order and its dates."
+        },
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "he ordered the killing of the remaining white French colonists in the republic as a means towards preserving Haiti’s independence",
+          "shows": "The editors' introduction."
+        },
+        {
+          "source": "s3",
+          "locator": "Philippe R. Girard, OUPblog, January 3, 2014",
+          "excerpt": "Dessalines personally supervised the massacre of most of Haiti’s white planters",
+          "shows": "The historian."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "The number killed is not known; it may have reached at least 2,000.",
+      "label": "well-documented",
+      "why": "Only the French national library's account gives a number, and it calls the number uncertain.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Carolyn Fick, Bibliothèque nationale de France, Shared Heritage",
+          "excerpt": "The exact number of victims remains uncertain but could have reached at least 2,000.",
+          "shows": "The estimate."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "Some white residents were spared, among them priests, doctors, skilled workers and the Polish soldiers who had joined the Haitian side.",
+      "label": "established",
+      "why": "The French national library lists them, and the introduction to the proclamation adds German colonists.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Carolyn Fick, Bibliothèque nationale de France, Shared Heritage",
+          "excerpt": "priests, doctors, skilled workers and others, as well as Polish soldiers that deserted the French army to fight alongside the Haitians for independence, were spared",
+          "shows": "Who was spared."
+        },
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "Polish and German colonists were spared.",
+          "shows": "The editors' introduction."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "Dessalines owned the killings in public, in a proclamation of April 1804.",
+      "label": "established",
+      "why": "The proclamation's own words say so, and a historian quotes it. The two sources date it April 8 and April 28.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "Yes, we have rendered to these true cannibals war for war, crime for crime, outrage for outrage; yes, I have saved my country; I have avenged America.",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "The avowal I make of it in the face of earth and heaven, constitutes my pride and my glory.",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s3",
+          "locator": "Philippe R. Girard, OUPblog, January 3, 2014",
+          "excerpt": "“I avenged America,” he also explained in a 28 April proclamation.",
+          "shows": "The historian."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Dessalines gave two reasons: vengeance for French atrocities, and the safety of the new country.",
+      "label": "established",
+      "why": "The proclamation lists the atrocities, and the French national library names the French force still on the island.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "At length the hour of vengeance has arrived, and the implacable enemies of the rights of man have suffered the punishment due to their crimes.",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "he justified his actions as both acts of vengeance for the years of white savagery and brutality under French rule, and acts of necessity to preserve the sovereignty of Haiti",
+          "shows": "The editors' introduction."
+        },
+        {
+          "source": "s1",
+          "locator": "Carolyn Fick, Bibliothèque nationale de France, Shared Heritage",
+          "excerpt": "The presence of an active force of some 2,000 French troops commanded by General Ferrand in the eastern part of the island, where Ferrand had restored slavery, posed a palpable threat.",
+          "shows": "The threat that remained."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "Dessalines meant the killings to bind black and mixed-race Haitians together.",
+      "label": "established",
+      "why": "His proclamation says so, and a historian reads it the same way.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "Proclamation of Jean-Jacques Dessalines, April 1804, with editors' introduction",
+          "excerpt": "without doubt it was necessary that our perfect reconciliation should be sealed with the blood of your butchers",
+          "shows": "The proclamation."
+        },
+        {
+          "source": "s3",
+          "locator": "Philippe R. Girard, OUPblog, January 3, 2014",
+          "excerpt": "Dessalines even hoped that a joint massacre of the whites would cement racial unity in Haiti",
+          "shows": "The historian."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
