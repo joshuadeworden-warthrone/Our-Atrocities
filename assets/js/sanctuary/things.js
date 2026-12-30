@@ -286,6 +286,8 @@ export const FOOT = { pillar: [.108], taper: [.104], lamp: [.115, .1], incense: 
   cone: [.1, .045, 1], kiddush: [.07], lota: [.11], lamp_: [.09], shell: [.06, .05, 1], stupa: [.1, .1, 1] };
 // Pieces that few altars have are drawn in pieces.js. It is fetched the first time an altar holds one, and adds itself to MAKE and FOOT.
 export const known = type => !!MAKE[type];
+// Where a model leans out of the round space it is given in state.js (TYPES, r), it is moved to the middle of that space, and made a little smaller if it must be: [x, z, scale]. Measured by the test part `places`.
+const FITS = { lamp: [.009, .001, .98], singing: [.01, .007, 1], beads: [-.001, .014, 1], athame: [.013, 0, 1], branch: [.016, -.009, .905], quill: [.032, .026, 1], lantern: [0, 0, .925] };
 export function build(o) {
   const g = new T.Group(); MAKE[o.type](g, o); const { tips, leg } = g.userData;
   if (tips && o.lean) {  // Only what stands in the frame or stand tips, about its lowest edge. The leg behind it is set to reach its middle again.
@@ -293,7 +295,8 @@ export function build(o) {
     if (leg) { const c = box().getCenter(new T.Vector3()), y = c.y - .006, z = c.z - .01, back = .035; leg.position.set(0, y / 2, z - back / 2); leg.rotation.x = Math.atan2(back, y); leg.scale.y = Math.hypot(y, back) / leg.geometry.parameters.height; }
   }
   g.add(shade(...FOOT[o.type === 'artifact' ? (o.of === 'lamp' ? 'lamp_' : o.of) : o.type])); g.userData.on = o.on; g.userData.look = look(o); g.userData.set?.(o.on, true);
-  const k = o.size || 1; g.userData.size = k; if (k !== 1) { g.scale.setScalar(k); g.traverse(m => { const u = m.material?.uniforms?.uSize; if (u) u.value *= k; }); }  // Flames and embers are drawn to face the visitor and do not follow the scale by themselves.
+  const fit = FITS[o.type], k = (o.size || 1) * (fit?.[2] || 1); if (fit) { const mid = new T.Group(); mid.add(...g.children); mid.position.set(-fit[0], 0, -fit[1]); g.add(mid); }
+  g.userData.size = k; if (k !== 1) { g.scale.setScalar(k); g.traverse(m => { const u = m.material?.uniforms?.uSize; if (u) u.value *= k; }); }  // Flames and embers are drawn to face the visitor and do not follow the scale by themselves.
   g.name = o.id; g.position.set(o.x, 0, o.z); g.rotation.y = -o.turn * Math.PI / 180;
   return g;
 }

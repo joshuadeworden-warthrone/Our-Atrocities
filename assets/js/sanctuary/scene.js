@@ -87,7 +87,7 @@ export class Room {
     if (old) { this.scene.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap']) if (m[k] && ![...this.textures.values()].includes(m[k])) m[k].dispose(); m.dispose(); } o.isInstancedMesh && o.dispose(); }); }
     for (const [k, t] of this.textures) if (!used.has(k) && had.has(k)) { t.dispose(); this.textures.delete(k); }
     this.aimSun(); this.sun.penumbra = .75;
-    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; air.draft.value = p.draft;
+    this.painted = []; g.traverse(o => { if (o.userData.dome || o.userData.ridge) this.painted.push(o); }); this.tones = null; this.bounce.color.setHex(p.bounce[0]); this.limit = this.atDesk ? this.bench.LIMIT : p.views; 
     if (p.stars) p.stars.material.uniforms.uPx.value = this.gl.getPixelRatio();
     if (this.atDesk) this.kept = null; else if (p.start && came !== name) { this.look = { ...p.start }; this.now = { ...p.start }; } else if (came === 'hall' && name !== 'hall') { this.view('front'); this.now = { ...this.look }; }
     this.aim({}); this.setWeather(weather); this.setLight(this.dim); this.thin(); this.changed(true);
@@ -98,18 +98,25 @@ export class Room {
     if (this.gone || !this.gl.getContext().getExtension('KHR_parallel_shader_compile')) return; let late; const all = [this.gl.compileAsync(g, this.cam, this.scene), !this.place && this.gl.compileAsync(this.altar, this.cam, this.scene)];
     await Promise.race([Promise.all(all).catch(() => {}), new Promise(r => { late = setTimeout(r, 6000); })]); clearTimeout(late);
   }
+  // How much of each the visitor wants: 0 is none, .5 as the place has it, 1 twice that.
+  breathe(v = this.airs || {}) {
+    this.airs = { ...v }; const by = k => (v[k] ?? .5) * 2, at = this.at, much = by('weather'), w = this.weather; if (!at) return; air.draft.value = Math.min(1.2, at.draft * by('draft'));
+    if (at.air) { const u = at.air.material.uniforms.uBright; u.value = (at.air.userData.usual ??= u.value) * by('dust'); }
+    if (w?.isLineSegments) w.geometry.setDrawRange(0, Math.round(w.geometry.attributes.position.count / 4 * much) * 2); else if (w) w.material.uniforms.uBright.value = (w.userData.usual ??= w.material.uniforms.uBright.value) * much;
+    if (this.scene.fog) this.scene.fog.density = this.thick[0] + (this.thick[1] - this.thick[0]) * much; this.thin(); this.changed();
+  }
   setWeather(kind) {
     if (this.weather) { drop(this.weather); this.weather = null; }
     if (!this.at?.open) kind = 'clear';
     const [c, thick] = this.at.fog, f = kind === 'mist' ? 1.45 : kind === 'rain' ? 1.5 : 1;
-    this.scene.fog = new T.FogExp2(c, Math.max(thick * f, kind === 'mist' ? .075 : 0)); this.scene.background = new T.Color(c); this.tones = null;
-    if (kind === 'rain') this.weather = rainfall(this.rich() ? 900 : 350);
+    this.thick = [thick, Math.max(thick * f, kind === 'mist' ? .075 : 0)]; this.scene.fog = new T.FogExp2(c, thick); this.scene.background = new T.Color(c); this.tones = null;
+    if (kind === 'rain') this.weather = rainfall(this.rich() ? 1800 : 700);
     if (kind === 'mist') this.weather = motes(this.rich() ? 34 : 14, new T.Box3(new T.Vector3(-5, -.1, -7), new T.Vector3(5, 1.3, 1)), 0x9aa8b8, 2300, .035);
-    if (this.weather) this.scene.add(this.weather);
+    if (this.weather) this.scene.add(this.weather); this.breathe();
     this.setLight(this.dim); this.changed();
   }
   // The visitor's own light: its color, where it falls from, and how bright the candles are. A place with a real sky, a real sunrise or only a fire keeps its light, and there only the candles change.
-  setMood({ tint = 'own', from = 'place', glow = .5 }) { this.tint = tint; this.from = from; this.glow = .3 + glow * 1.4; if (this.at) { this.aimSun(); this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
+  setMood({ tint = 'own', from = 'place', glow = .5, air }) { if (air) this.breathe(air); this.tint = tint; this.from = from; this.glow = .3 + glow * 1.4; if (this.at) { this.aimSun(); this.goal = this.aimed(); if (this.still || !this.running) this.tones = null; this.setLight(this.dim); } }
   aimSun() {
     const p = this.at, [, , at, to, wide] = p.sun, way = !FIXED.includes(p.name) && FROM[this.from]; this.sunward = 1; this.sun.position.copy(at); this.sun.target.position.copy(to); this.sun.angle = wide;
     if (way) { const far = 2.7; this.sun.target.position.set(0, TOP, 0); this.sun.position.set(...way).setLength(far).add(this.sun.target.position); this.sun.angle = .52; this.sunward = 46 / p.sun[1]; }  // Nearer than the place's own light, so that no wall stands in between, and strong enough to be seen beside the candles
@@ -196,6 +203,8 @@ export class Room {
       seat: { turn: 0, up: 1.27, far: 1, seat: 1 }, film: { turn: Math.min(.2, l.turn), up: 1.33, far: Math.min(2.5, l.far) } }[name] }, true);
     this.film = name === 'film'; this.filmed = air.time.value; this.named = name;
   }
+  spot() { const { turn, up, far } = this.look; return { turn, up, far }; }  // Where the visitor stands now, to keep
+  stand(v) { this.near(null); this.aim({ seat: 0, turn: v.turn, up: v.up, far: v.far }); this.named = 'own'; }
   // A slow walk past the altar: the view drifts from side to side and a little nearer and further, never faster than about two degrees a second, and never when movement is turned off.
   stroll(t) { if (!this.film || this.still || this.at?.hall) return; const l = this.limit, s = t - this.filmed, w = Math.min(.24, l.turn * .8), k = this.look; k.seat = 0;
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
@@ -283,7 +292,7 @@ export class Room {
     this.ratio = ratio; this.size(); const shade = ratio > 1; this.plainer = ratio <= .75; if (this.thin() || this.lamps[0].castShadow !== shade) this.gl.shadowMap.needsUpdate = true; this.lamps[0].castShadow = shade;
   }
   thin() {  // Dust, and half of the grass and leaves
-    let other = false; const less = this.ratio <= 1 && !this.fixed; if (this.at?.air) this.at.air.visible = !less;
+    let other = false; const less = this.ratio <= 1 && !this.fixed; if (this.at?.air) this.at.air.visible = !less && this.airs?.dust !== 0;
     this.place?.traverse(o => { if (!o.isInstancedMesh || (o.userData.full ??= o.count) <= 2000) return; const n = less && this.plainer ? Math.max(2000, o.userData.full >> 1) : o.userData.full; other ||= o.count !== n; o.count = n; }); return other;
   }
   pause() { cancelAnimationFrame(this.raf); }

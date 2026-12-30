@@ -1,5 +1,5 @@
 // The Sanctuary's doors and controls. The page is plain HTML until the visitor enters; the 3D part is fetched only when it is needed.
-import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, BIGGEST, MOST, freeSpot, late } from './state.js';
+import { store, clean, newId, TYPES, PLACES, OPEN, SOUNDS, WEATHER, HOURS, TINTS, FROMS, moodOf, MOST_SAVED, MOST_SPOTS, BIGGEST, MOST, freeSpot, late } from './state.js';
 import * as sound from './sound.js';
 import { t, speak, controls, lang, EN, learn as spanish, local } from './words.js';
 import { practices } from './practice.js';
@@ -117,6 +117,14 @@ function apart() {
 }
 const range = (label, value, input, name) => el('label', { class: 's-range' }, label, el('input', { type: 'range', name, min: 0, max: 100, step: 5, value: Math.round(value * 100), oninput: e => input(e.target.value / 100) }));
 
+// The air of the place. It stays folded until someone wants it, or has changed it. Only what can be seen here and now is offered.
+let airy = null;
+function airs() {
+  const open = airy ?? Object.values(S.air).some(v => v !== .5), wet = OPEN.includes(S.place) && S.weather !== 'clear', one = (k, name) => range(name, S.air[k], v => { S.air[k] = v; room?.breathe(S.air); save(); }, 'air-' + k);
+  return el('div', { class: 's-apart' }, btn(say('The air', 'El aire'), () => { airy = !open; draw(); }, { class: 's-link s-more', 'aria-expanded': String(open), 'data-more': 'air' }),
+    open && el('div', { class: 's-mix', role: 'group', 'aria-label': say('The air', 'El aire') }, !still() && one('draft', say('Draft that moves the flames', 'Corriente que mueve las llamas')), room?.at?.air && one('dust', say('Specks floating in the light', 'Motas que flotan en la luz')), wet && one('weather', S.weather === 'rain' ? say('How hard it rains', 'Cuánto llueve') : say('How thick the mist is', 'Cómo de espesa es la niebla')),
+      el('p', { class: 's-hint' }, say('The middle is as the place has it.', 'El centro es como lo tiene el lugar.'))));
+}
 /* ---------- Panels ---------- */
 const PANELS = {
   place: ['Place', () => [
@@ -153,17 +161,25 @@ const PANELS = {
     !S.flat && !hall.on() && el('div', {}, ['sky', 'newgrange'].includes(S.place) ? el('p', { class: 's-hint' }, t(S.place === 'sky' ? 'This place has the real night sky, so it keeps its own light.' : 'This place has its own sunrise, so it keeps its own light.')) : [choice(t('Time of day'), 'hour', HOURS.map(h => [h, t({ place: 'As the place has it', clock: 'By your clock', dawn: 'Dawn', day: 'Day', dusk: 'Dusk', night: 'Night' }[h])]), S.hour, v => { S.hour = v; save(); room?.setHour(v); draw(); }), S.hour === 'clock' && el('p', { class: 's-hint s-after' }, t('It follows the clock of your device and changes slowly while you are here.')),
       choice(t('Color of the light'), 'tint', TINTS.map(k => [k, t(TINT[k]), k !== 'own' && el('i', { class: 's-swatch is-tint-' + k })]), S.tint, v => { S.tint = v; save(); room?.setMood(S); }, 's-cloths'),
       choice(t('The light falls'), 'from', FROMS.map(k => [k, t({ place: 'As the place has it', left: 'From the left', right: 'From the right', front: 'From the front', back: 'From behind', above: 'From above' }[k])]), S.from, v => { S.from = v; save(); room?.setMood(S); })]),
-    !S.flat && !hall.on() && el('div', {}, range(t('Candlelight'), S.glow, v => { S.glow = v; save(); room?.setMood(S); }, 'glow'), ownLight() && btn(t('Back to the light of the place'), () => { const was = moodOf(S); Object.assign(S, moodOf({})); lit(); save(); draw(); toast(t('The light is as the place has it'), () => { Object.assign(S, was); lit(); save(); draw(); }); }, { class: 's-link s-relight' })),
+    !S.flat && !hall.on() && el('div', {}, range(t('Candlelight'), S.glow, v => { S.glow = v; save(); room?.setMood(S); }, 'glow'), ownLight() && btn(t('Back to the light of the place'), () => { const was = moodOf(S); Object.assign(S, moodOf({})); lit(); save(); draw(); toast(t('The light is as the place has it'), () => { Object.assign(S, was); lit(); save(); draw(); }); }, { class: 's-link s-relight' }), airs()),
     jump(t('Sound'), choice(t('Sound'), 'sound', [['none', t('Silence')], ['fire', t('Crackling fire')], ['wind', t('Wind')], ['rain', t('Rain')], ['night', t('Night')], ['stream', t('A stream')], ['birds', t('Birds')], ['mix', t('Several at once')]], S.sound, v => { if (v === 'mix' && !Object.keys(S.mix).length) S.mix = { [S.sound === 'none' || S.sound === 'mix' ? 'fire' : S.sound]: .8 }; S.sound = v; sound.level(S.volume, S.mute); sound.play(v, S.mix); save(); draw(); })),
     S.sound === 'mix' && el('div', { class: 's-mix', role: 'group', 'aria-label': t('Several at once') }, SOUNDS.slice(1).map(k => range(t(HEARD[k]), S.mix[k] || 0, v => { v ? S.mix[k] = v : delete S.mix[k]; sound.play('mix', S.mix); save(); }))),
     range(t('Volume'), S.volume, v => { S.volume = v; sound.level(v, S.mute); save(); }), apart(),
     el('p', { class: 's-hint' }, t('The sounds are made by the page. They are not recordings.')),
-    !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right'], ['seat', 'Seated at the altar'], ['film', 'A slow walk']].map(([k, n]) => btn(t(n), () => { room?.view(k); if (k === 'film' && still()) toast(t('Movement is turned off, so the view stays in one place.')); }))), el('p', { class: 's-hint' }, t('A slow walk moves the view gently by itself until you touch the picture.'))),
+    !S.flat && !hall.on() && el('section', {}, el('h3', {}, t('Where you stand')), el('div', { class: 's-add' }, [['front', 'In front'], ['near', 'Close up'], ['above', 'From above'], ['left', 'From the left'], ['right', 'From the right'], ['seat', 'Seated at the altar'], ['film', 'A slow walk']].map(([k, n]) => btn(t(n), () => { room?.view(k); if (k === 'film' && still()) toast(t('Movement is turned off, so the view stays in one place.')); }))), el('p', { class: 's-hint' }, t('A slow walk moves the view gently by itself until you touch the picture.')), !atDesk && spots()),
     !S.flat && jump(t('Movement'), choice(t('Movement'), 'motion', [['moving', t('Moving')], ['still', t('Still')]], still() ? 'still' : 'moving', v => { S.motion = v; save(); root.classList.toggle('s-still', still()); room?.setStill(still()); })),
     !S.flat && choice(t('Picture'), 'quality', [['auto', t('Automatic')], ['low', t('Simple')], ['balanced', t('Balanced')], ['high', t('Full')]], S.quality, async v => { S.quality = v; save(); if (room) { room.setQuality(v); go(where()); } }),
     el('label', { class: 's-tick' }, el('input', { type: 'checkbox', name: 'direct', checked: S.direct, onchange: e => { S.direct = e.target.checked; save(); } }), el('span', {}, t('Go straight to my altar'), el('small', {}, t('When you open the Sanctuary’s page in this browser, it skips the front of the page. Leave works as before.')))),
     el('div', { class: 's-stack' }, btn(t(S.flat ? 'Turn on 3D' : 'Turn off 3D'), () => flat(!S.flat)))]]
 };
+// Views of the visitor's own. Up close to one thing there is nothing to keep, because the thing may be gone tomorrow.
+function spots() {
+  const l = S.spots, name = v => v.name || `${say('My view', 'Mi vista')} ${l.indexOf(v) + 1}`;
+  return el('div', { class: 's-spots' }, el('h4', {}, say('Your own views', 'Tus propias vistas')),
+    l.length ? el('ul', { class: 's-saved' }, l.map(v => el('li', {}, el('input', { type: 'text', value: name(v), maxlength: 40, name: 'spot-' + v.id, 'aria-label': say('Name of this view', 'Nombre de esta vista'), autocomplete: 'off', onchange: e => { v.name = e.target.value.trim(); save(); draw(); } }), btn(say('Go there', 'Ir'), () => { room?.stand(v); live(name(v)); }, { class: 's-link', 'aria-label': `${say('Go there', 'Ir')}: ${name(v)}` }),
+      btn(t('Delete'), () => { const i = l.indexOf(v), said = name(v); l.splice(i, 1); save(); draw(); toast(`“${said}” ${t('deleted')}`, () => { if (S.spots.length < MOST_SPOTS) S.spots.splice(i, 0, v); save(); draw(); }); }, { class: 's-link', 'aria-label': `${t('Delete')} ${name(v)}` })))) : el('p', { class: 's-hint' }, say('Drag the picture until you like what you see, and keep it here.', 'Arrastra la imagen hasta que te guste lo que ves y guárdalo aquí.')),
+    el('div', { class: 's-add' }, btn(say('Keep this view', 'Guardar esta vista'), () => { if (!room) return; if (S.spots.length >= MOST_SPOTS) return toast(say('You can keep 6 views. Delete one first.', 'Puedes guardar 6 vistas. Elimina una primero.')); if (room.look.on) return toast(say('Step back from this thing first. A view is of the whole altar.', 'Aléjate primero de este objeto. Una vista es de todo el altar.')); let n = 1; while (S.spots.some(v => v.name === `${say('My view', 'Mi vista')} ${n}`)) n++; S.spots.push({ id: newId(), name: `${say('My view', 'Mi vista')} ${n}`, ...room.spot() }); save(); draw(); toast(say('View kept', 'Vista guardada')); })));
+}
 const hall = flame({ reading: () => reading(), el, btn, icon, iconBtn, choice, DATA, app, save, toast: (...a) => toast(...a), draw: () => draw(), say, live: s => live(s), still, state: () => S, room: () => room, inside: () => inside, bell: () => { sound.level(S.volume, S.mute); sound.bell(); }, close: () => { panel = null; }, show: name => { panel = name; }, home: () => (S.flat ? $('.s-panel h2', app) : $('#s-canvas'))?.focus({ preventScroll: true }) });
 Object.assign(PANELS, hall.PANELS);
 const where = () => hall.on() ? 'hall' : S.place, STILL = p => `assets/sanctuary/place-${p}.webp`;
