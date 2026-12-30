@@ -1,0 +1,164 @@
+{
+  "event": "chinese-exclusion-act",
+  "format": 1,
+  "checked": "2026-12-30",
+  "key_claims_method": "Each main claim was rated from passages in this record's own sources, opened on the checked date. Excerpts are copied word for word. A rating says how strong the opened evidence is for that one claim, not for the whole record.",
+  "key_claims": [
+    {
+      "id": "k1",
+      "claim": "In May 1882 Congress barred Chinese laborers from coming to the United States for ten years.",
+      "label": "established",
+      "why": "The law's own text says so, and the State Department's historians describe it the same way.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "Chinese Exclusion Act, May 6, 1882, transcript at the National Archives",
+          "excerpt": "the coming of Chinese laborers to the United States be, and the same is hereby, suspended",
+          "shows": "The law's words."
+        },
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "suspended the immigration of Chinese laborers (skilled or unskilled) for a period of 10 years",
+          "shows": "The State Department's account."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k2",
+      "claim": "It was the first federal law to bar a group of workers from entry by ethnicity.",
+      "label": "well-documented",
+      "why": "The National Archives says so in these terms. The State Department's historians say something close: the first law to place broad restrictions on immigration.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Chinese Exclusion Act (1882), milestone document page",
+          "excerpt": "For the first time, federal law proscribed entry of an ethnic working group on the premise that it endangered the good order of certain localities.",
+          "shows": "The National Archives."
+        },
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "The 1882 Act was the first in American history to place broad restrictions on immigration.",
+          "shows": "The State Department."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k3",
+      "claim": "The law also stopped courts from granting citizenship to Chinese residents.",
+      "label": "well-documented",
+      "why": "The National Archives says so. The section of the law itself was beyond the part of the transcript read today.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Chinese Exclusion Act (1882), milestone document page",
+          "excerpt": "Congress, moreover, refused state and federal courts the right to grant citizenship to Chinese resident aliens, although these courts could still deport them.",
+          "shows": "The National Archives."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k4",
+      "claim": "Congress renewed the ban in 1892 with the Geary Act and later made it permanent, and Chinese residents had to carry a certificate or face deportation.",
+      "label": "established",
+      "why": "Both government sources describe the renewal and the indefinite extension; the Archives describes the certificates.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Chinese Exclusion Act (1882), milestone document page",
+          "excerpt": "This extension, made permanent in 1902, added restrictions by requiring each Chinese resident to register and obtain a certificate of residence. Without a certificate, they faced deportation.",
+          "shows": "The National Archives."
+        },
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "In 1892, Congress voted to renew exclusion for ten years in the Geary Act",
+          "shows": "The State Department."
+        },
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "Congress later extended the Exclusion Act indefinitely.",
+          "shows": "The indefinite extension."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k5",
+      "claim": "The 1888 Scott Act shut out even long-term legal residents who had left for a visit to China.",
+      "label": "well-documented",
+      "why": "The State Department's historians say so. One source.",
+      "evidence": [
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "made reentry to the United States after a visit to China impossible, even for long-term legal residents",
+          "shows": "The Scott Act."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k6",
+      "claim": "Congress repealed the exclusion laws in 1943 but let in only about 105 Chinese immigrants a year.",
+      "label": "established",
+      "why": "The National Archives and the State Department's historians give the same year and the same quota.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Chinese Exclusion Act (1882), milestone document page",
+          "excerpt": "Congress repealed all the exclusion acts. However, quotas remained, leaving a yearly limit of 105 Chinese immigrants.",
+          "shows": "The National Archives."
+        },
+        {
+          "source": "s3",
+          "locator": "U.S. State Department, Office of the Historian, Repeal of the Chinese Exclusion Act, 1943",
+          "excerpt": "to establish an immigration quota for China of around 105 visas per year",
+          "shows": "The State Department."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k7",
+      "claim": "The repeal came mainly because of the war: Japan was using exclusion as propaganda against the alliance with China.",
+      "label": "well-documented",
+      "why": "The State Department's historians say so on two pages, which count as one source.",
+      "evidence": [
+        {
+          "source": "s3",
+          "locator": "U.S. State Department, Office of the Historian, Repeal of the Chinese Exclusion Act, 1943",
+          "excerpt": "a decision almost wholly grounded in the exigencies of World War II, as Japanese propaganda made repeated reference to Chinese exclusion",
+          "shows": "The repeal page."
+        },
+        {
+          "source": "s2",
+          "locator": "U.S. State Department, Office of the Historian, Chinese Immigration and the Chinese Exclusion Acts",
+          "excerpt": "only in the interests of aiding the morale of a wartime ally during World War II",
+          "shows": "The exclusion page."
+        }
+      ],
+      "checked": "2026-12-30"
+    },
+    {
+      "id": "k8",
+      "claim": "The Senate in 2011 and the House in 2012 condemned the Chinese Exclusion Act.",
+      "label": "well-documented",
+      "why": "The National Archives reports both resolutions. The resolutions themselves are not among the sources.",
+      "evidence": [
+        {
+          "source": "s1",
+          "locator": "National Archives, Chinese Exclusion Act (1882), milestone document page",
+          "excerpt": "the Senate unanimously passed Senate Resolution 201 in 2011; and the House of Representatives unanimously passed House Resolution 683 in 2012",
+          "shows": "The National Archives."
+        }
+      ],
+      "checked": "2026-12-30"
+    }
+  ]
+}
