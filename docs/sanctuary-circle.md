@@ -1,0 +1,60 @@
+# The Sanctuary Circle: plan
+
+The brief of December 30, 2026 has 21 parts. It asks for one round room with the visitor in the middle and four workstations facing them: the altar (0°), the Grimoire (90°), the Ritual Studio (180°) and Divination (270°). Most of what the stations are for already exists. What was missing is the room that holds them together, and a few deep additions. Nothing that works is built a second time.
+
+## What exists, and what each part still needs
+
+| Part of the brief | Already here | Still missing |
+| --- | --- | --- |
+| 1 Circle | One 3D scene that is never reloaded; altar; a desk beside it | A view all the way round, two more stations, and the side behind the visitor in five of the nine places |
+| 2, 4 Connections, shared context | One saved state (`state.js`), one practice engine (`practice.js`), drafts kept as they are typed, a practice that can be picked up again | Which station someone was at; what is unfinished, told in one place |
+| 3 Compass | Nothing | All of it |
+| 5 Next steps at each station | A practice that starts at the desk is done at the altar, and the desk is there again afterwards | The same for the other stations, always as an offer |
+| 6 Living Grimoire | Contents, reading, writing, lessons, books, encyclopedia, drawings, the visitor's own bound book on the desk | Opening the book in the room itself, on readable pages |
+| 7 Bookbinder | Covers, paper, borders, live preview, kept bindings | Undo, more materials, chapters' own look |
+| 8 Journal in the Grimoire | Journal, search, tags, dates, export, delete, links | One book instead of two; gratitude and own kinds; "keep this reading?" |
+| 9 Ritual Studio | Builder with three levels over the same draft, blocks, checks, saved altars | A station of its own; substitutions; a list of what a ceremony needs |
+| 10 Apothecary | 46 objects with histories and sources, the object encyclopedia | Shelves by material, profiles for herbs, woods, oils, salts and incense, collections. Never a stock to run out of |
+| 11 Tray | A tray as an object on the altar, free places, carrying things together | The tray between stations, kits, required and optional things |
+| 12 Altar | Moving, turning, sizes, collisions, grid, undo, materials, saved altars, a list for everything | Snapping to each other, finer light |
+| 13 Ceremony Director | Steps, choices, pause, back, skip, silence, closing, journal | Repeat, what was done, a free mode, clearing up afterwards |
+| 14 Divination | Tarot, oracle cards, runes, I Ching, geomancy; readings kept | A station of its own; a surface for each method; pendulum and scrying only when they truly work |
+| 15 to 17 Familiars | Cat, owl, raven, one at a time, drawn with care | Several kept profiles, more cats, walking, resting and following |
+| 18 Floor circle | Nothing | All of it, each pattern with its history, none that mixes sacred signs |
+| 19, 20 Front page, orientation | Front page, library outside 3D, first altar step by step | What the circle is, a short tour, reading rooms easier to find |
+| 21 Continuity | Versions, moving old data, file out and in, erasing | "Go on with" for every kind of work |
+
+## Order of work
+
+Each step is one pull request that works by itself.
+
+1. **The circle and the compass.** Four stations in one scene, smooth turns, a view from the middle, the side behind the visitor, the compass with what is unfinished.
+2. **The Tray and the Apothecary**, because ceremonies are prepared with them.
+3. **The Ceremony Director**: what a ceremony needs, free mode, repeat, clearing up, and the way from studio to altar to journal.
+4. **The Living Grimoire**: the book opens in the room, with the journal in it, and the Bookbinder's additions.
+5. **Divination**: a surface for each method, better cards, and the way into the Grimoire.
+6. **My Familiars**: profiles first, then the cats, then walking.
+7. **The floor circle and the altar's finer handling.**
+8. **Front page, orientation and "Go on with"**, last, when there is something finished to show. Then the check of the whole.
+
+## Rules for every step
+
+- One saved state and one practice engine. A new need becomes a new key in `state.js`, never a second store.
+- The room is never built again when a station changes. Stations stand in the same spots in every place: the middle is 2.35 m in front of the altar, the others 1.95 m from it.
+- Suggestions can be ignored. Nothing writes in the journal, changes an altar or starts a practice by itself.
+- Everything works without 3D, by keyboard, with movement turned off, and in Spanish.
+- New parts are fetched when they are needed. The front page stays under 380 KB, the room on a phone under 380 KB.
+- History needs sources. What is ours is called ours.
+
+## What could go wrong
+
+- **Speed.** Two more tables cost drawing time. They are drawn only when they are in view, and measured before and after.
+- **Turning can make people unwell.** Turns are slow at both ends, never tilt, and become a cut when movement is turned off.
+- **Newgrange is a real place.** Its passage is about a meter wide, so no circle ever stood there. What we add behind the visitor is ours, and its description says so.
+- **Old addresses and saved data.** `#inside=desk` and every saved key keep working.
+
+## Measured in step 1 (Dec 30 2026)
+
+- The other three stations are about 32 KB, fetched after the altar shows. The page and the room stay inside their limits (369 and 356 KB of 380 on a phone, 702 of 750 on a large screen).
+- What stands behind the visitor is not drawn (`unseen()` in `scene.js`), and the candles of the other stations light nothing while someone is at the altar. On a machine without a graphics card a picture takes about as long as before; Under the Stars on a phone takes about 17% longer.
+- Not tried: a real phone, Safari, Firefox, a screen reader.
