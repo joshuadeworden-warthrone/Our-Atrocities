@@ -210,7 +210,7 @@ export class Room {
     k.turn = Math.cos(s * .085) * w * (.2 / .24) + Math.sin(s * .031) * w * .2; k.up = T.MathUtils.clamp(1.33 + Math.sin(s * .052) * .06, l.high * .62, l.low); k.far = T.MathUtils.clamp(2.35 + Math.sin(s * .041 + 1) * .35 + .15, l.near, l.far); this.dirty = 3; }
   // The Workbench (desk.js) stands beside the altar and is drawn only while someone is there. The view goes over in about a second, and back to where it was; any drag or key takes it up on the way.
   async desk(on, say) {
-    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
+    this.atDesk = on; if (on && !this.bench) { this.making ??= late('desk').then(async m => ({ ...await m.desk(this, say), AT: m.AT, HIGH: m.HIGH, LIMIT: m.LIMIT, SEATED: m.SEATED })).catch(e => { this.making = null; throw e; }); this.bench = await this.making; } if (on) this.bench.bind(...say.mine); if (this.atDesk !== on || !this.bench || !!this.seated === on) return;
     if (on) { this.look.on = null; this.film = false; this.kept = { ...this.look, seat: 0 }; this.seated = true; this.bench.group.visible = true; this.limit = this.bench.LIMIT; this.aim({ seat: 0, ...this.bench.SEATED }); } else { this.seated = false; this.limit = this.at.views; this.aim(this.kept || { turn: 0, up: 1.43, far: 2.95 }); }
     this.changed(true);
   }

@@ -264,7 +264,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/oa-server-sanctuary-cards.log 2>&1 &
           sleep 1
-          node scripts/test_sanctuary.mjs tarot signs flame sit
+          node scripts/test_sanctuary.mjs tarot signs flame sit binder
   sanctuary-grimoire:
     runs-on: ubuntu-latest
     # On a slow machine the lessons alone can take eleven minutes, so 20 minutes cut the last parts off.
