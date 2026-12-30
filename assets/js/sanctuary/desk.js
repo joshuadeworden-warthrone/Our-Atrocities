@@ -2,7 +2,7 @@
 // Everything on it is drawn here or taken from the altar's own pieces. What can be opened carries the name of what it opens; workbench.js does the rest.
 import * as T from 'three';
 import { M, mat, worn, build, known } from './things.js';
-import { clean } from './state.js';
+import { clean, late } from './state.js';
 import { shade } from './effects.js';
 
 export const AT = new T.Vector3(1.98, 0, 2.28), HIGH = .77;  // Where the desk stands, clear of every place's own stones and pillars, and how high it is
@@ -73,7 +73,10 @@ export async function desk(room, say) {
   const a = add(closed(.2, .042, .27, 0x4a1412), -.585, .03, .12), b = add(closed(.18, .034, .25, 0x14231a), -.58, .035, -.1, .042), c = add(closed(.155, .03, .215, 0x151d33), -.59, .03, .3, .076); opens('read', a, b, c);
   const paper = new T.Group(); [[0, 0, .05, 0], [.012, .0009, -.06, 1]].forEach(([x, y, turn, up]) => { const s = new T.PlaneGeometry(.185, .255, 12, 12).rotateX(-Math.PI / 2), q = s.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, .0016 + y + .012 * Math.max(0, (q.getX(i) + q.getZ(i) * -.7) * 6 - .75) ** 2); s.computeVertexNormals(); const m = new T.Mesh(s, new T.MeshStandardMaterial({ roughness: .9, side: T.DoubleSide, map: sheet((k, w, h) => { if (!up) return; k.fillStyle = INK; k.font = font(76, '600'); k.fillText(say.plan, 130, 210); k.font = font(54, 'italic'); say.steps.forEach((x, i) => { k.fillStyle = RED; k.fillText(`${i + 1}.`, 130, 350 + i * 128); k.fillStyle = INK; k.fillText(x, 210, 350 + i * 128); k.strokeStyle = 'rgba(70,40,16,.3)'; k.lineWidth = 2; k.beginPath(); k.moveTo(130, 382 + i * 128); k.lineTo(w - 120, 382 + i * 128); k.stroke(); }); }, 768, 1056) })); m.position.x = x; m.rotation.y = turn; m.receiveShadow = m.castShadow = true; paper.add(m); }); add(paper, .575, .16, -.14);
   opens('write', paper, piece('quill', .5, -.135, {}, -.5)); opens('days', piece('armillary', .615, -.25, {}, .4)); piece('taper', -.33, -.285); piece('taper', .29, -.29); const lamp = piece('lamp', -.6, -.245, {}, .6); opens('light', lamp);
+  // The visitor's own book, bound as they had it bound (bound.js). It is made again when the binding has changed.
+  const mine = new T.Group(); add(mine, -.565, .285, .1); let worn_ = '', asked = 0;
+  async function bind(c, title) { const now = JSON.stringify([c, title]); if (now === worn_) return; worn_ = now; const n = ++asked; try { const [m, k] = await Promise.all([late('bound'), late('cover')]), art = await k.inked(c); await k.ready(); const b = await m.make(c, title, art, 512, () => n === asked); if (!b) return; b.scale.setScalar(.205); b.rotation.x = -Math.PI / 2; b.position.y = m.SIZE.d / 2 * .205 + .002; opens('mine', mine); for (const o of [...mine.children]) { mine.remove(o); o.userData.dispose(); } mine.add(b); room.changed(true); } catch (e) { if (n === asked) worn_ = ''; } }
   g.traverse(o => { if (o.isMesh && !o.material.isShaderMaterial) o.receiveShadow = true; }); g.visible = false; room.scene.add(g);
-  const ray = [book, a, b, c, paper, ...items];
-  return { group: g, items, pick: k => { const hit = k.intersectObjects(ray, true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.opens && o !== g) o = o.parent; return o?.userData.opens ? 'desk:' + o.userData.opens : null; } };
+  const ray = [book, a, b, c, paper, mine, ...items];
+  return { group: g, items, bind, pick: k => { const hit = k.intersectObjects(ray, true).find(h => h.object.visible && !h.object.material.isShaderMaterial); let o = hit?.object; while (o && !o.userData.opens && o !== g) o = o.parent; return o?.userData.opens ? 'desk:' + o.userData.opens : null; } };
 }
