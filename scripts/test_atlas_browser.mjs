@@ -136,10 +136,9 @@ try{
  async function checkLibraryControls(){
   const result=await page.evaluate(()=>{
    const input=document.querySelector('#library-query').getBoundingClientRect(),eye=document.querySelector('.theia-input-wrap .theia-eye').getBoundingClientRect();
-   const select=document.querySelector('.library-language-field select').getBoundingClientRect(),arrow=document.querySelector('.library-language-chevron').getBoundingClientRect();
-   return {eye:eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom,arrow:arrow.left>=select.left&&arrow.right<select.right&&select.right<=innerWidth};
+   return {eye:eye.left>=input.left&&eye.right<=input.right&&eye.top>=input.top&&eye.bottom<=input.bottom,language:!!document.querySelector('main .library-language-control,main .collection-language')};
   });
-  assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(result.arrow,'language chevron remains inset and visible');
+  assert.ok(result.eye,'Theia eye is inside the search input');assert.ok(!result.language,'the language is chosen in the menu, not on the page');
  }
  await checkLibraryControls();
  await visible('.record-card .record-summary');
