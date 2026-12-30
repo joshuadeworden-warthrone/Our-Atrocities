@@ -101,7 +101,7 @@
 .vault-themes[open] summary::after{transform:translateY(3px) rotate(225deg)}
 .vault-themes summary:hover{color:#f1d4a8}
 #theme-list{display:grid;gap:16px;padding:4px 18px 0}
-.theme-group{--o:#c9a46a}.theme-rights{--o:#9bb9ad}.theme-evidence{--o:#a4bad6}
+.theme-group{--o:#c9a46a}.theme-rights{--o:#9bb9ad}.theme-evidence{--o:#a4bad6}.theme-people{--o:#d6a79b}
 .theme-group h3{font:600 13px/1.4 var(--sans);letter-spacing:0;color:var(--o);margin:0 0 8px}
 .theme-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .theme-group li{margin:0}

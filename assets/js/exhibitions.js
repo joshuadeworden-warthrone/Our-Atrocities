@@ -24,6 +24,12 @@
   documents:'<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19M9 11.5h7M9 15h7M9 18.5h4.5"/>',
   claims:'<circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.7"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/>',
   press:'<path d="M4.5 4.5h12v15h-12zM16.5 8.5h3v9a2 2 0 0 1-2 2h-1"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h4"/>',
+  war:'<path d="M4 4l12 12M20 4 8 16M4 4v3l10.5 10.5M20 4v3L9.5 17.5M13.5 18.5l5-5M10.5 18.5l-5-5M16 16l4 4M8 16l-4 4"/>',
+  detention:'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  faith:'<path d="M12 21v-9M8.5 21h7M12 12c-2-1.3-2.8-3-2-5 .4-1.2 1.5-2 2-4 .5 2 1.6 2.8 2 4 .8 2 0 3.7-2 5zM5 21v-6M19 21v-6M5 12.5v-1M19 12.5v-1"/>',
+  women:'<circle cx="12" cy="8.5" r="5"/><path d="M12 13.5V21M8.5 17.5h7"/>',
+  children:'<circle cx="8" cy="6" r="2.5"/><path d="M8 8.5V15M8 15l-2.5 5.5M8 15l2.5 5.5M4 12l4-1.5 7 3"/><circle cx="17" cy="10.5" r="2"/><path d="M17 12.5V17M17 17l-1.5 3.5M17 17l1.5 3.5M15 13.5l5 1"/>',
+  police:'<path d="M12 2.8 14.5 5h4.7v5.2c0 5-3 8.7-7.2 10.8-4.2-2.1-7.2-5.8-7.2-10.8V5h4.7z"/><path d="m12 8 1.2 2.5 2.8.4-2 1.9.5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-1.9 2.8-.4z"/>',
   _default:'<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/>'
  };
  function icon(id){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+(ICONS[id]||ICONS._default)+'</svg>';}
@@ -86,7 +92,7 @@
    '<div class="exhibition-source-list">'+pairs.slice(0,6).map(sourceRow).join('')+(pairs.length?'':'<p class="small">'+tr('No published primary sources indexed yet.','No hay fuentes primarias publicadas.')+'</p>')+'</div>'+
    (pairs.length>6?'<details class="exhibition-source-more"><summary>'+tr('Show all '+pairs.length+' primary sources','Mostrar las '+pairs.length+' fuentes')+'</summary><div class="exhibition-source-list">'+pairs.slice(6).map(sourceRow).join('')+'</div></details>':'')+'</div>'+
    (people.length?'<div class="exhibition-section" id="exhibition-people"><h2>'+tr('People in the record','Personas en el registro')+'</h2><div class="exhibition-people">'+people.slice(0,8).map(function(p){return '<a href="people/'+encodeURIComponent(p.id)+'.html"><b>'+esc(p.name)+'</b><span>'+esc(p.role||tr('Personal story','Historia personal'))+'</span></a>';}).join('')+'</div></div>':'')+
-   '<details class="collection-method"><summary>'+tr('How the exhibition is assembled','Cómo se organiza la exposición')+'</summary><p>'+tr('Membership follows archive categories and title keywords. This exhibition is a connected research view, not an exhaustive or individually verified historical survey. The reading guidance is distinct from sourced claims. Each record retains its own evidence classification.','La pertenencia sigue categorías y palabras clave. Esta exposición conecta registros; no es un estudio exhaustivo ni verificado individualmente. La guía de lectura es distinta de las afirmaciones documentadas.')+'</p></details>'+
+   '<details class="collection-method"><summary>'+tr('How the exhibition is assembled','Cómo se organiza la exposición')+'</summary><p>'+tr('Membership follows archive categories, title keywords and, for some themes, a list of records chosen one by one. This exhibition is a connected research view, not an exhaustive or individually verified historical survey. The reading guidance is distinct from sourced claims. Each record retains its own evidence classification.','La pertenencia sigue categorías, palabras clave y, en algunos temas, una lista de registros elegidos uno por uno. Esta exposición conecta registros; no es un estudio exhaustivo ni verificado individualmente. La guía de lectura es distinta de las afirmaciones documentadas.')+'</p></details>'+
    (related.length?'<div class="collection-related"><span>'+tr('Related themes','Temas relacionados')+'</span>'+related.map(function(c){return '<a href="collections.html?collection='+encodeURIComponent(c.id)+'">'+esc(tr(c.title,c.title_es||c.title))+'</a>';}).join('')+'</div>':'');
   pager.after(more);
 

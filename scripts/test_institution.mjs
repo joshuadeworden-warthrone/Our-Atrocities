@@ -127,6 +127,9 @@ assert.equal(R.safeURL('javascript:alert(1)'),'');
 const example={id:'test',title:'Example source',publisher:'Archive',url:'https://example.com',date:'1940',kind:'source'};
 assert.match(R.cite([example],'bibtex'),/@misc/);assert.match(R.cite([example],'ris'),/TY  - ELEC/);assert.match(R.cite([example],'plain'),/Example source/);
 assert.ok(data('collections').every(c=>data('collection-guides')[c.id]?.questions?.length>=3));
+// A theme may name records one by one. A name that is not a record would go unseen.
+const known=new Set(['events','expansion','good'].flatMap(f=>{const d=data(f);return (Array.isArray(d)?d:d.events).map(e=>e.id);}));
+for(const c of data('collections'))for(const id of [...(c.records||[]),...(c.except||[])])assert.ok(known.has(id),`theme ${c.id} names ${id}, which is not a record`);
 assert.ok(data('glossary').every(t=>t.term&&t.definition&&t.definition_es&&t.source));
 console.log('Passed historical overlay validation, geographic precision, citation formats, local workspace and exhibition guide coverage.');
 
