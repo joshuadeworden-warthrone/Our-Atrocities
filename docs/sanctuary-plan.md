@@ -51,7 +51,7 @@ No streaks, scores or pressure. No promise that a practice works on events or on
 | 6 | Ritual, object and symbol encyclopedias; the first three historical books and their viewer | 3 | Rights for each edition | In parts. 6a, the Historical Library with three books, fourteen explained pages and the viewer: built December 29, 2026. 6b, the ritual encyclopedia with twelve entries and a mark on every statement: built December 29, 2026. 6c, thirteen objects with the choices Use, Learn and Save: built December 29, 2026. 6d, twelve symbols with 27 drawings to compare, take apart and trace: built December 29, 2026 |
 | 7 | The shared timeline of belief and the Sacred Calendar | 6 | Dates, time zones | |
 | 8 | The Bookbinder, free designs first; the first three familiars (cat, owl, raven), built December 29, 2026, ahead of the rest (`familiars.md`); Guardian designs once there is an unlock system | 4 | Payments are off | |
-| 9 | Light, camera, objects, sound and speed for all places | 3 | Slow devices | |
+| 9 | Light, camera, objects, sound and speed for all places. First part: soft shade where things meet (`depth.js`), at Full and on strong devices at Automatic. Still open: camera, objects, sound, and speed measured on real devices | 3 | Slow devices | In progress |
 | 10 | The nine places one by one | 9 | Same | |
 | 11 | Full check against part 24 of the brief | all | | |
 
