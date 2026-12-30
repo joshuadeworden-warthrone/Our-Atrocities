@@ -1,12 +1,12 @@
 // Links that stand alone look like buttons, and the menu is the one place to change the language.
-// The Vault, Start Here and the Sanctuary are kept elsewhere and are not checked here.
+// The Sanctuary is kept elsewhere and is not checked here.
 // Run: python3 -m http.server 8765 (repo root), then node scripts/test_link_buttons.mjs
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {menuLanguage} from './menu_language.mjs';
 const base = process.env.OA_BASE || 'http://127.0.0.1:8765/', root = new URL('../', import.meta.url);
-const ELSEWHERE = ['index.html', 'collections.html', 'library.html', 'start.html', 'sanctuary.html', 'remembrance.html', 'originals-opening.html'];
+const ELSEWHERE = ['collections.html', 'library.html', 'sanctuary.html', 'remembrance.html', 'originals-opening.html'];
 const pages = [...readdirSync(root).filter(f => f.endsWith('.html') && !ELSEWHERE.includes(f)), 'academy/how-sure-can-we-be.html', 'belief/christianity.html', 'belief/those-who-said-no.html', 'codex/moon.html', 'compare/amritsar.html',
   'documents/annie-davis-letter.html', 'events/index.html', 'events/chemtrails.html', 'expeditions/people-on-the-move.html', 'expeditions/how-empires-and-cities-grew.html', 'history/index.html', 'history/afghanistan.html', 'museum/galileo.html', 'people/index.html', 'people/claudette-colvin.html', 'places/hiroshima.html', 'serial-killers/edmund-kemper.html', 'web/galileo.html'];
 const browser = await chromium.launch({args: ['--no-sandbox']}), queue = [...pages], wrong = [];
